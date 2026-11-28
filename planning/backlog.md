@@ -66,7 +66,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 16 | #244 | 25, 26: NuSEDS windows for every group, the timing track's first piece; a publish that runs as documented (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/250 | H | — | opus |
 | - [ ] 17 | #248 | 12: layers for report repos (3 issues) | open | I | — | opus |
 | - [ ] 18 | #270 | 27: FDIS counts by age class, the workbook second source (1 issue) | open | I | 17, 20 | opus |
-| - [ ] 19 | #271 | 28: link-helper temp tables, the score cache's reading (2 issues) | open | E | — | sonnet |
+| - [x] 19 | #271 | 28: link-helper temp tables, the score cache's reading (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/294 | E | — | sonnet |
 | - [ ] 20 | #272 | 29: research files folded into topic statements (8 issues) | open | K | — | sonnet |
 | - [ ] 21 | #273 | 30: dormant Zotero libraries merged, personal library triaged (1 issue) | open: needs Al present for the Web API writes | L | — | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #140 next), speed (`track:speed`: #85,
@@ -420,7 +420,7 @@ does not reproduce (#246); whether they join `knowledge/fdis/v3` before its firs
 
 ### 28. Link-helper temp tables, the score cache's reading
 
-- [ ] Carried by move 19, #271
+- [x] Carried by move 19, #271 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/294)
 
 #255 (`ANALYZE` the temporary table `knw_link_flow()` joins to, and time the sibling helpers on two ids; results must
 not move) and #260 (the score cache's `spec` gains the stream-size column and the walk source, so two readings cannot

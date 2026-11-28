@@ -40,7 +40,7 @@ intervals; it needs no database and refuses evidence that is not the published b
 Atlas on the database and logs, by life stage, the gradient, MAD and width those segments span, aggregates only.
 
 `minimal_network_check.R` sets two evidence builds of the same groups beside each other, one on link's full network and
-one on its minimal network (#120; `research/minimal_network_tuning.md`): the visits placed, the columns that differ,
+one on its minimal network (#120; `research/minimal_network_tuning.md`): the visits placed,
 the walks and outcomes, access per group, each visit's minimal parent, and with `STORED=TRUE` link's stored habitat km
 per group from the database. `segment_gradient_check.R` takes `EVIDENCE_DIR` as well, and tags its log by it.
 
