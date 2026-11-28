@@ -1,7 +1,6 @@
 # Database builds: what a retune reads, where it can run, and what a second database needs
 
-**Verified:** 2026-10-27, the round-trip check, the structures a comparison runs and `default`'s cost 2026-10-28, and
-"A second database" 2026-11-06 (#161's fix measured the same day; chinook regraded on both 2026-11-12, #165) ·
+**Verified:** 2026-11-28 against the logs below (measured 2026-10-26 to 2026-11-12; the sizes on the host 2026-10-26) ·
 **Issues:** #87 (from #73's run times; #85 and #86 folded in or left open below), #110 (the round-trip check), #112 (the
 structures), #101 (`default`'s cost), #158 (a retune reproduced on a second database; it spawned #161, fixed, and #162), #165 (chinook
 rearing regraded on both after #161, with knowledge's receipts), #197 (the species column order, fixed) ·
@@ -113,19 +112,14 @@ are shared by every rule. Only `door` is published, so since #112 `0330` regener
 
 Each rule cost 5 to 19 worker minutes, against 0.7 to 1.4 for all the groups' copies and indexes, and CH's walks
 about 20. The `door` alone run went second, on a cache the first had warmed, so its wall times flatter it a little;
-the worker-minute shares come from the every-structure run alone. A first pass (`20261028_compare_structures_check.txt`
-and `-2`) overlapped a link run on the same database until 22:18 UTC for WCT and the start of CH; the rows above are
-the reruns on an idle database (`-2` for BT rearing, which started after it, `-3` and `-4`). The contended pass read
-31 % for CH, as the rerun did, and 35 % for WCT against the rerun's 33, on other inputs (#92's staged tables against
-the host's own), so it cannot tell contention from inputs. Applied to #92's minutes for classify, overlay and connect
-(from the remote link), key by key, the shares come to about 46 of its 164, 28 %: CH 31 %, BT rearing's 29 % for RB,
-WCT 33 %, and for CO and ST, which drop two rules like CH but walk to no river, CH's dropped rules' share of its
-minutes without the walks, 47 % (17.6 of 37.1); BT spawning and GR have only `door`. RB, CO and ST borrow another
-key's share, and CH and BT rearing were timed on their 20 largest groups, so the 46 is an estimate on those choices. On every key the `door` alone tables equalled the every-structure run's `default` and `door` rows
-(largest relative difference 9.9e-14, segments' flags identical). WCT rearing's every-structure run also equalled
-#92's tracked tables row for row (1.7e-14), on fresh 0.44.0 where #92 ran 0.43.0, from #92's grade, curve and
-evidence tables staged for the first pass. The reruns read the host's own older tables (2026-10-25's picks), which time
-the rules as well as #92's would, and so differ from the tracked tables as they should (`-4`).
+the worker-minute shares come from the every-structure run alone, on an idle database (a first pass overlapped a link
+run and read 35 % for WCT against the rerun's 33, on other inputs, so it cannot tell contention from inputs). Applied
+key by key to #92's minutes for classify, overlay and connect, the shares come to about 46 of its 164, 28 %; three keys
+(RB, CO and ST) borrow another key's share, BT spawning and GR having only `door`, and CH and BT rearing were timed on their 20 largest groups, so that is an estimate. On
+every key the `door` alone tables equalled the every-structure run's `default` and `door` rows (largest relative
+difference 9.9e-14, segments' flags identical), and WCT rearing's every-structure run equalled #92's tracked tables
+row for row (1.7e-14) on #92's staged grade, curve and evidence tables (fresh 0.44.0 where #92 ran 0.43.0); the
+reruns read the host's own older tables, and so differ from the tracked tables as they should.
 
 ## Reading `default`'s flags instead of making them (measured, not built)
 
@@ -147,15 +141,12 @@ within 4 points):
 | BT rearing (20 largest) | 1.4 | 0 | 19.2 | 11.2 | 60 % (19.2 of 31.8) |
 | WCT rearing (all 16) | 0.8 | 0 | 6.3 | 5.3 | 51 % (6.3 of 12.4) |
 
-Projected onto #87's host run (115.2 min of classify, overlay and connect, less what #112 dropped: about 89 min, with
-#87's CO and ST dropping `free` alone at BT's 29 %), key by key, these shares come to about 27 min on the three measured
-keys, and 25 to 29 more on the other five (RB, CO, ST, BT spawning and GR, none of which walks), which borrow BT's and
-WCT's 51 to 60 %: about 52 to 56 of the 89, so a full `0330`
-of about 2.5 h since #112 would take about 1.6. It is an estimate three ways: CH and BT were timed on their 20 largest
-groups, five keys borrow a share, and a stage's wall time is its slowest worker's, so a share of summed worker minutes
-is its share of the wall time only when the bins are balanced. `0330` now logs each worker's minutes with and without
-`default`'s own (and without the walk where only `default` reads the near-river table), and projects the saving as
-the slowest worker's minutes less the slowest worker's without them (not necessarily the same worker).
+Projected onto #87's host run (about 89 min of classify, overlay and connect after #112), key by key, these shares come
+to about 52 to 56 min of the 89, so a full `0330` of about 2.5 h would take about 1.6. It is an estimate three ways:
+CH and BT were timed on their 20 largest groups, five keys borrow a share, and a stage's wall time is its slowest
+worker's, so a share of summed worker minutes is its share of the wall time only when the bins are balanced. `0330`
+logs each worker's minutes with and without `default`'s own and projects the saving as the slowest worker's minutes
+less the slowest worker's without them (not necessarily the same worker).
 
 **Not built (Al, 2026-10-28):** link's stream layers are being reworked, and a cache keyed on today's build would be
 dropped at the next one before it paid. When it is built, its key is species, stage, link's `config_sha`, the schema's
@@ -201,7 +192,7 @@ every key on 12 workers of a remote machine, 2026-10-23), and grading from a rem
 ms per walk where it cost 116, so a second database pays off only for the comparison or for runs at the same time
 as the host's.
 
-### The published retune, reproduced there (#158)
+### The published retune, reproduced there
 
 **The principle.** The same code run on the same build should give the same answer on any database, but only if
 every choice it makes is decided by the data. A query that asks for "the nearest" row and stops at one leaves a tie to
@@ -250,22 +241,20 @@ Every other `different` traces to one of two ties, neither of them a fault in th
   down to the next. The host's own cold walk reproduces its cache exactly, so the two databases walk differently. A run
   that reads the walk cache never shows it: every walk in this run came from the cache (0 misses).
 
-**After #161's fix, chinook rearing on both (#165).** On 2026-11-12 the evidence and chinook rearing were rebuilt at
-one commit on each database, each grade on its own database's evidence, and compared through the receipts knowledge's
-own writers make (`scripts/logs/habitat/receipt_165/`). The evidence builds shared one recipe and compared `equivalent`
-(`access_check` 5.3e-11 km; `visits_link`'s `mad_pick` now the same on all 45,529 visits). The two chinook grade
-receipts compared `identical`, the pick and the four totals bit for bit, and every segment's grade and length agreed:
-the `different` this table records for chinook's grade table was the tie, and the fix removed it. Every walk came
-from each database's cache, so #162 was not tested. The bytes of `visits_link` and `workbook_sites` differ with the
-same values (#158 saw `workbook_sites`' too): their species columns come out in each database's catalog order (#197),
-so `visits_link`'s md5, and with it the `evidence_md5` every grade table and summary carries, differs. #197 has since
-made `knw_link_place()` sort the species by name, so these two tables carry one column order on any database. That
-order is not the published build's (its ledger lists both species groups in catalog order), so the next evidence build
-moves the two tables' species columns once; its `visits_link` differs from the published build's on other counts too
-(the `segment_fwa_gradient` column #120 added, the parent flows #161's fix moves), so its md5 would change in any
-case. From that build on, two databases holding one build write these tables' columns in one order. `0320` for chinook
-rearing took 14.0 min on the host (14 workers) and 17.2 min on the second (8 workers, beside another session's link
-tests).
+**After the tie fix, chinook rearing on both.** On 2026-11-12 the evidence and chinook rearing were rebuilt at one
+commit on each database and compared through the receipts knowledge's own writers make
+(`scripts/logs/habitat/receipt_165/`). The evidence builds shared one recipe and compared `equivalent` (`access_check`
+5.3e-11 km; `visits_link`'s `mad_pick` the same on all 45,529 visits). The two chinook grade receipts compared
+`identical`, the pick and the four totals bit for bit, and every segment's grade and length agreed: the `different`
+recorded above for chinook's grade table was the tie, and the fix removed it. Every walk came from each database's
+cache, so the walk's landing was not tested. The bytes of `visits_link` and `workbook_sites` differ with the same
+values, because their species columns came out in each database's catalog order (#197); `knw_link_place()` now sorts
+them by name, so, the published build's ledger listing both species groups in catalog order, the next evidence build moves those
+two tables' species columns once (and `visits_link`'s md5, and
+with it every grade table's `evidence_md5`, changes in any case with the `segment_fwa_gradient` column #120 added and the parent flows #161's fix moves). From
+that build on, two databases holding one build write these tables' columns in one order.
+`0320` for chinook rearing took 14.0 min on the host (14 workers) and 17.2 min on the second (8 workers, beside
+another session's link tests).
 
 What a run costs on each:
 
