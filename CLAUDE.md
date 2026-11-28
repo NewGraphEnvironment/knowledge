@@ -560,7 +560,8 @@ Every `data/tune/<key>_grades.csv` row carries the run that made it: `rule`, `ru
 `discharge_load`, `curve_prior_sd`, `grade_withheld`, `null_heldout_curve` (the gate's own number), `evidence_md5`
 (the md5s of the three derived tables) and `curve_grad` (the gradient the curve was fitted on, #92); the summary and
 `<key>_curve.rds` carry `evidence_md5`, `run_uid` and the gradient, and the score cache its settings (`spec`: fit,
-prior, seed, folds, d_floor, extra, evidence, grad). `0320`'s keep-check compares every one of those fields with the
+prior, seed, folds, d_floor, extra, evidence, grad, the three columns `cols` names and `src`: since #260 a cache of another
+reading, or one from before those two were kept, is rescored). `0320`'s keep-check compares every one of those fields with the
 run's own values (`null_heldout_curve` by presence). The readers after it compare what they can hold a field to and
 refuse a table that fails: `0325` and `0330` the rule, run, walk, evidence, gradient and flow load (the live table's),
 and `0325` the reference edge types across tables; `data-raw/vignette_chinook.R` the rule, walk, evidence and gradient;
@@ -674,8 +675,8 @@ Its rows' `src` is `<source>@<mmdd>-<mmdd>`, and its cache rows are keyed on tha
 and weights it was walked on, in `knw.walk_cache_window`. It takes a segment only where every month of the window
 carries a flow on one source, and refuses a NULL month or weight. `knw_walk_md5()` stays the annual walk's, the one every grade names: never edit the annual
 walk for a variant, because its md5 moving regrades every key. A reading on another size column or walk is scored
-with `knw_tune_run(cols =, src =)`, and each reading needs a `cache_dir` of its own: the score cache records neither,
-so two readings in one directory read each other's scores. To set two readings' rules beside each other, score a
+with `knw_tune_run(cols =, src =)`, and the score cache records the size column and `src` (#260), so a reading is never served
+another's score, and a window run still keeps a `cache_dir` per reading beside its `evidence_id`. To set two readings' rules beside each other, score a
 grid of the two rows (`data-raw/chinook_window_tune.R`): `se_diff` is against the grid's best, so only then is it the
 pair's.
 

@@ -13,9 +13,9 @@
 #     58, d_floor 200, link's segment gradient), link's thresholds at the published ledger's commit. A reading is
 #     the column the size test reads (`cols[["mad"]]`) and the walk the exception reads (`src`): MAD or the rearing
 #     window's flow on the stream, the annual walk or the spawning window's on the river.
-#   - A CACHE PER READING. knw_tune_run()'s score cache records neither the size column nor the walk source, so
-#     two readings in one directory would read each other's scores (the plan review, 2026-11-22). Each reading, and
-#     each run without the lower Fraser, has its own directory and its label in the cache's evidence id.
+#   - A CACHE PER READING. each reading, and each run without the lower Fraser, has its own directory and its
+#     label in the cache's evidence id. Since #260 knw_tune_run()'s score cache also records the size column and the
+#     walk source, so a reading cannot read another's score; before it, two readings in one directory did.
 #   - THE CONTROL IS THE PUBLISHED RUN. The MAD reading on the copy must give back data/tune/CH_rear_tune.csv rule
 #     by rule (held-out deviance to its six decimals, the pick, the recommended rule, the region) and the summary's
 #     nested selection, seeds and bootstrap share, or the script stops.
