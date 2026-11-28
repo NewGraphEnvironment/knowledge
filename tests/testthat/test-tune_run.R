@@ -212,3 +212,47 @@ test_that("a species link does not model on the build is not_modelled at every s
   expect_error(knw_tune_run(s$v, s$sp, s$walks, s$thr, species = "CH", modelled = 1), "modelled")
   expect_true("not_modelled" %in% .knw_no_fit)
 })
+
+test_that("a cached score is read back only for the reading it was scored on: size column and flow source (#260)", {
+  skip_if_not_installed("mgcv")
+  s <- sim_build()
+  s$v$mad_alt <- s$v$mad_pick * 2
+  alt <- s$walks
+  alt$src <- "alt"
+  walks2 <- rbind(s$walks, alt)
+  dir <- withr::local_tempdir()
+  small <- list(grid_grad = 0.0549, grid_q = 3, grid_d = 1000)
+  cols0 <- c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick")
+  run <- function(cols = cols0, src = "pick", walks = walks2) {
+    knw_tune_run(s$v, s$sp, walks, s$thr, species = "CH", stages = "rear", n_boot = 5L, seeds_more = integer(),
+                 grid_args = small, cache_dir = dir, cols = cols, src = src)
+  }
+  first <- run()
+  expect_equal(first$CH_rear$score$spec$src, "pick")
+  expect_equal(first$CH_rear$score$spec$cols, cols0)
+  f <- file.path(dir, "CH_rear_score.rds")
+  local_mocked_bindings(knw_tune_score = function(...) stop("rescored"))
+  expect_equal(run()$CH_rear$score$rules$rule, first$CH_rear$score$rules$rule)
+  # another stream-size column or another flow source is another score; so a second reading in one directory
+  # no longer reads the first's
+  expect_error(run(cols = c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_alt")), "rescored")
+  expect_error(run(src = "alt"), "rescored")
+  # the same columns in another order are the same reading
+  expect_equal(run(cols = cols0[c("mad", "grad", "width")])$CH_rear$score$rules$rule,
+               first$CH_rear$score$rules$rule)
+  # a record from before the two fields were kept is rescored
+  old <- first$CH_rear$score
+  old$spec$cols <- NULL
+  old$spec$src <- NULL
+  saveRDS(old, f)
+  expect_error(run(), "rescored")
+  # a cache with no record at all was scored on the Atlas line's gradient, `mad_pick` and `pick`: read back for that
+  # reading alone
+  none <- first$CH_rear$score
+  none$spec <- NULL
+  saveRDS(none, f)
+  fwa <- c(grad = "fwa_gradient", width = "cw_deploy", mad = "mad_pick")
+  expect_message(run(cols = fwa), "records no settings")
+  expect_error(run(cols = c(grad = "fwa_gradient", width = "cw_deploy", mad = "mad_alt")), "rescored")
+  expect_error(run(cols = fwa, src = "alt"), "rescored")
+})
