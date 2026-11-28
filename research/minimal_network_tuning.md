@@ -299,4 +299,4 @@ of the runs `log_recompute` names (a provincial run leaves the previous run's ro
 schema whose rows mix a token with none. A build's evidence directory is `0310`'s `EVIDENCE_DIR`, its ledger tagged
 with the directory's base name; `0330` reads the directory and ledger the run's summaries name. `0310` joins
 link's parent table with `PARENT_DIR` (`knw_parent_join()`), and `0320 GRADIENT=parent_gradient` scores it into
-`grad_parent/`, never promoted. `0320` takes `MIN_WSG` and `FOLDS` (default 5 and 5). 
+`grad_parent/`, never promoted. `0320` takes `MIN_WSG` and `FOLDS` (default 5 and 5).

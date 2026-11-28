@@ -87,12 +87,12 @@ gate. Mechanism decisions, made in the plan:
 - [x] `research/README.md` rows say what each folded file now covers
 - [x] File the new issue for `research/grayling_life_history.md` (quoted fold, `QUOTED`), and update #272's body to name the three-PR split under `## Plan` / `## Decisions`
 - [x] `research_check.sh` over the four files reads OK for each, and no `^#{2,6} .*#[0-9]` heading remains in them (`--added` alone passes with two left); the trim moves no prose into tables, which the check does not count
-- [ ] `/code-check branch`, then `/planning-archive`, then `/gh-pr-push` (one keyword per issue outside any code span: "Closes #261, closes #265, closes #268, closes #269"; `#272` stays open for the later PRs)
+- [x] `/code-check branch`, then `/planning-archive`, then `/gh-pr-push` (one keyword per issue outside any code span: "Closes #261, closes #265, closes #268, closes #269"; `#272` stays open for the later PRs)
 
 ## Validation
 
-- [ ] Tests pass: no test reads these four files, so one run of the suite is a regression check only; the proofs are the greps and `rule_block()` equality below
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass: no test reads these four files, so one run of the suite is a regression check only; the proofs are the greps and `rule_block()` equality below
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 - A fold is proved by: the check's three limits for the file, every citer's named heading found, every figure the citers quote found in the folded text, `rule_block()` returning the same lines at the rule's first commit and now.
