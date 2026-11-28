@@ -205,10 +205,20 @@ test_that("a window is labelled by its dates, and a malformed one is refused", {
 # A new temporary table has no planner statistics, and a join on it planned blind took minutes on a few ids (#255).
 test_that("knw_link_flow() and knw_link_width() ANALYZE their id table before the first query reads it", {
   calls <- character()
+  record <- function(x) calls <<- c(calls, x)
   local_mocked_bindings(
-    dbWriteTable = function(conn, name, ...) { calls <<- c(calls, paste("write", name)); TRUE },
-    dbExecute = function(conn, statement, ...) { calls <<- c(calls, statement); 0 },
-    dbGetQuery = function(conn, statement, ...) { calls <<- c(calls, "query"); stop("halt") },
+    dbWriteTable = function(conn, name, ...) {
+      record(paste("write", name))
+      TRUE
+    },
+    dbExecute = function(conn, statement, ...) {
+      record(statement)
+      0
+    },
+    dbGetQuery = function(conn, statement, ...) {
+      record("query")
+      stop("halt")
+    },
     .package = "DBI"
   )
   for (f in list(knw_link_flow, knw_link_width)) {

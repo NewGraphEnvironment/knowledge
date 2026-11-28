@@ -14,6 +14,18 @@ extra, evidence, grad) lacks `cols[["mad"]]` and `src`.
 - `R/tune_run.R:221` builds `spec`; the check is `.tune_spec_norm(sc$spec[names(spec)])` at line 241, so a missing
   field in an old record already compares unequal; the new tests pin that.
 
+## Measured 2026-11-28 (Phase 1; local database `fwapg`, ids 701747495, 701747496 and the four #161 tie lines)
+
+| helper | before | after ANALYZE |
+|---|---|---|
+| `knw_link_flow()` 2 ids / 6 ids | 14.3 / 10.7 s (10.2 s on a rerun) | 2.7 / 2.3 s |
+| `knw_link_width()` 2 / 6 ids | 27.6 / 34.9 s | 5.6 / 7.9 s |
+| `knw_link_regulated()` (2 points) | 0.6 s | left alone |
+| `knw_link_barrier_dnstr()` (2 points, 2 species) | 0.4 s | left alone |
+
+Rows `identical()` before and after for all six calls. The 168 s of the issue was another database's planner; here the
+gain is 4 to 5 times, still worth it. The live tie test ran in the suite (0 failures).
+
 ## Errors Encountered
 
 | Error | Resolution |

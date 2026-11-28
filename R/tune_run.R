@@ -234,8 +234,8 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
       if (!identical(sc$population[["visits_in"]], nrow(d)) || !all(names(grid) %in% names(sc$rules)) ||
             !identical(as.list(sc$rules[names(grid)]), as.list(grid))) {
         sc <- NULL
-      } else if (is.null(sc$spec) && !(identical(spec$grad, "fwa_gradient") && identical(spec$cols[["mad"]], "mad_pick") &&
-                                         identical(spec$src, "pick"))) {
+      } else if (is.null(sc$spec) && !(identical(spec$grad, "fwa_gradient") &&
+                                         identical(spec$cols[["mad"]], "mad_pick") && identical(spec$src, "pick"))) {
         # a cache from before any record was scored on the Atlas line's gradient (#92), with the size column
         # `mad_pick` and the walk's `pick` source (#260), so it is not this run's if any of them moved
         sc <- NULL

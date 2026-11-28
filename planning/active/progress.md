@@ -40,3 +40,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phases 1 and 2, 2026-11-28
+- Completed: `ANALYZE` in `knw_link_flow()` and `knw_link_width()` (regulated and barrier left: 0.6 s and 0.4 s);
+  `spec` gains `cols` and `src`, no-spec branch requires `mad_pick`/`pick`; tests (call order; two-reading cache, failing
+  on main for 7 assertions); docs, NEWS; `devtools::test()` 0 failures, no lint added
+- Commits: see `git log` (one code commit)
+- Next: `/code-check branch`, archive, PR
