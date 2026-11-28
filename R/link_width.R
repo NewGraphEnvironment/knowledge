@@ -42,6 +42,8 @@ knw_link_width <- function(conn, linear_feature_id, tol = 0.05, agree_min = 0.95
   DBI::dbWriteTable(conn, tmp, data.frame(linear_feature_id = unique(linear_feature_id)),
                     temporary = TRUE, overwrite = TRUE)
   on.exit(try(DBI::dbExecute(conn, paste("DROP TABLE IF EXISTS", tmp)), silent = TRUE), add = TRUE)
+  # the planner knows nothing of a new temporary table; without statistics a call on a few ids can take minutes (#255)
+  DBI::dbExecute(conn, paste("ANALYZE", tmp))
   fs <- DBI::dbGetQuery(conn, sprintf("
     SELECT t.linear_feature_id, s.waterbody_key, s.stream_order AS fwa_stream_order,
            cw.channel_width, cw.channel_width_source,

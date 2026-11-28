@@ -53,9 +53,10 @@
 #'   the same order (every [knw_tune_grid()] column, so a moved `default`
 #'   counts), and the settings the score was made with match (`fit`, `prior_sd`,
 #'   `seed`, `folds`, `d_floor` and `extra`, recorded as `spec` by
-#'   [knw_tune_score()], and the gradient column, `grad`); a cache whose record lacks `grad` is rescored, and one
-#'   written before any record is rescored unless `cols[["grad"]]` is `fwa_gradient`, the gradient every such cache
-#'   was scored on, when it is read back with a message naming the settings it is taken as. `n_boot`, `seed_boot` and
+#'   [knw_tune_score()], the gradient column, `grad`, the three columns `cols` names, and the walk's flow source,
+#'   `src`); a cache whose record lacks `grad`, `cols` or `src` is rescored, and one
+#'   written before any record is rescored unless `cols[["grad"]]` is `fwa_gradient`, `cols[["mad"]]` is `mad_pick`
+#'   and `src` is `pick`, the reading every such cache was scored on, when it is read back with a message naming the settings it is taken as. `n_boot`, `seed_boot` and
 #'   `seeds_more` are not checked: a cache's bootstrap and extra-seed tables are
 #'   read back whatever the run asked for, so give a run with different ones its
 #'   own directory.
@@ -116,6 +117,7 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
   chk::chk_data(visits)
   chk::chk_character(cols)
   chk::chk_subset(c("grad", "width", "mad"), names(cols))
+  chk::chk_string(src)
   chk::chk_list(grid_args)
   chk::chk_list(smoke_args)
   chk::chk_flag(smoke)
@@ -217,9 +219,12 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
     # a scored grid is hours of work: keep it beside the run so a later failure does not cost it
     cache <- if (is.null(cache_dir)) NULL else file.path(cache_dir, paste0(key, "_score.rds"))
     # the gradient joins the settings (#92): a score on the Atlas line's gradient is not one on link's segment
-    # gradient, and a cache from before the record was scored on the Atlas line's, so it is rescored
+    # gradient, and a cache from before the record was scored on the Atlas line's, so it is rescored. The size
+    # column (`cols[["mad"]]`), the width column and the walk's flow source (`src`) join it (#260): two readings
+    # of one grid are two scores, and a cache from before the record names neither, so it is rescored
     spec <- list(fit = fit, prior_sd = prior_sd, seed = seed, folds = folds, d_floor = d_floor, extra = extra,
-                 evidence = if (is.null(evidence_id)) NA_character_ else evidence_id, grad = cols[["grad"]])
+                 evidence = if (is.null(evidence_id)) NA_character_ else evidence_id, grad = cols[["grad"]],
+                 cols = cols[c("grad", "width", "mad")], src = src)
     sc <- NULL
     if (!is.null(cache) && file.exists(cache)) {
       sc <- readRDS(cache)
@@ -229,8 +234,10 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
       if (!identical(sc$population[["visits_in"]], nrow(d)) || !all(names(grid) %in% names(sc$rules)) ||
             !identical(as.list(sc$rules[names(grid)]), as.list(grid))) {
         sc <- NULL
-      } else if (is.null(sc$spec) && !identical(spec$grad, "fwa_gradient")) {
-        # a cache from before any record was scored on the Atlas line's gradient, so it is not this run's (#92)
+      } else if (is.null(sc$spec) && !(identical(spec$grad, "fwa_gradient") &&
+                                         identical(spec$cols[["mad"]], "mad_pick") && identical(spec$src, "pick"))) {
+        # a cache from before any record was scored on the Atlas line's gradient (#92), with the size column
+        # `mad_pick` and the walk's `pick` source (#260), so it is not this run's if any of them moved
         sc <- NULL
       } else if (is.null(sc$spec)) {
         # the settings a score depends on (the fit, the prior, the folds, the extras) are recorded with it since
@@ -248,6 +255,8 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
                            prior_sd = prior_sd)
       sc$spec$evidence <- spec$evidence
       sc$spec$grad <- spec$grad
+      sc$spec$cols <- spec$cols
+      sc$spec$src <- spec$src
       if (!is.null(cache)) saveRDS(sc, cache)
     }
     pick <- sc$rules[sc$rules$recommended, , drop = FALSE]

@@ -33,6 +33,8 @@ knw_link_flow <- function(conn, linear_feature_id) {
   DBI::dbWriteTable(conn, tmp, data.frame(linear_feature_id = unique(linear_feature_id)),
                     temporary = TRUE, overwrite = TRUE)
   on.exit(try(DBI::dbExecute(conn, paste("DROP TABLE IF EXISTS", tmp)), silent = TRUE), add = TRUE)
+  # the planner knows nothing of a new temporary table; without statistics a call on a few ids can take minutes (#255)
+  DBI::dbExecute(conn, paste("ANALYZE", tmp))
   seg <- DBI::dbGetQuery(conn, .knw_link_flow_sql(tmp))
   if (anyDuplicated(seg$linear_feature_id)) stop("a segment matched twice", call. = FALSE)
   own <- !is.na(seg$own_mad)
