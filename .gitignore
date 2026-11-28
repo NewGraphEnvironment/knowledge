@@ -50,3 +50,6 @@ data/stage/
 # Hagen et al. 2026's grayling critical-habitat segments, an EcoCat download whose terms are not settled (inst/NOTICE.md);
 # data-raw/grayling_segments.R fetches it and logs aggregates only
 data/hagen_segments/
+# PSCIS assessments placed on link's segments, one row per crossing: PSCIS is an "Access Only" catalogue layer
+# (inst/NOTICE.md), so data-raw/pscis_gradient_check.R tracks its log's aggregates only
+data/pscis_gradient/

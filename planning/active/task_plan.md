@@ -44,31 +44,21 @@ folded in below and marked "(review)". Decided in the plan as mechanism (one lin
   blue line. If under 70 % of placed crossings are confirmed, the write-up leads with placement as the larger error
   and states the model's agreement on confirmed crossings only.
 
-## Open decisions
-
-1. **How the crossings are placed on the network** (review: a workaround for a gap in link's contract, so it is the
-   owner's). link matches PSCIS to streams inside each group's working schema (150 m, five candidates, name and
-   width/order scores, a pull to the modelled road crossing within 100 m, de-duplication, its hand-made xref
-   corrections) and keeps no such table in its output schemas: `fresh_default` and `fresh_default_minimal` hold only
-   `barriers_pscis_unified` (10,121 barrier rows, no `stream_crossing_id`), and the 126 `working_<wsg>.pscis` tables
-   on the database are leftovers no run record names. Options:
-   - **(a, recommended)** File an issue in link asking it to keep its PSCIS placement (`stream_crossing_id`, blue line,
-     measure, snap distance, scores) in its output schemas, and meanwhile reproduce link's pick in the script
-     (`fresh::frs_point_snap(num_features = 5)` into a scratch table, link's score SQL and pick order with
-     `fresh::frs_candidates_pick()`, its xref corrections from `lnk_load_overrides()`), named as the stand-in for that
-     issue. Costs some SQL copied from link until link keeps the table.
-   - **(b)** Nearest stream within 150 m with `fresh::frs_point_snap()`, plus the placement measures below. Simplest;
-     a crossing on a small tributary beside a road often snaps to the parallel mainstem, a biased error.
-   - **(c)** Call link's internal PSCIS build into a scratch schema per group. Exact, but an unexported function of
-     another package.
-   Phase 1 asks this before its placement task; the tasks after it hold for any answer.
+- **Placement: reproduce link's pick, and ask link to keep it (owner, 2026-11-28, option (a)).** link matches PSCIS to
+  streams inside each group's working schema and keeps no such table in its output schemas (`fresh_default` and
+  `fresh_default_minimal` hold only `barriers_pscis_unified`, no `stream_crossing_id`). An issue in link asks it to keep
+  its PSCIS placement (`stream_crossing_id`, blue line, measure, snap distance, scores) in its output schemas; meanwhile
+  the script reproduces link's pick (`fresh::frs_point_snap(num_features = 5)` into a scratch table, link's score SQL
+  and pick order, its xref corrections from `lnk_load_overrides()`), named as the stand-in for that issue. Rejected:
+  nearest stream within 150 m (biased toward a parallel mainstem) and calling link's unexported build.
 
 ## Phase 1: Batch 24, #235 PSCIS stream slope against link's gradient
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 236 236-backlog-move-15-pscis-stream-slope-again --batch 24` (T from `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
-- [ ] Add `data/pscis_gradient/` to `.gitignore` with a comment naming PSCIS's "Access Only" terms (as `data/hagen_segments/`'s entry does); confirm with `git check-ignore -v data/pscis_gradient/x.csv` (review).
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 236 236-backlog-move-15-pscis-stream-slope-again --batch 24` (T from `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
+- [x] Add `data/pscis_gradient/` to `.gitignore` with a comment naming PSCIS's "Access Only" terms (as `data/hagen_segments/`'s entry does); confirm with `git check-ignore -v data/pscis_gradient/x.csv` (review).
 - [ ] Settle what `STREAM_SLOPE` measures: find and read the 2011 field guide (4th ed.) and its field card (and the PSCIS user guide, v2 2017, where it defines the field): where the slope is taken relative to the structure, over what length, with what instrument and resolution. File the guide to the group library and record the definition, with page, in `findings.md` (fallback above). Then the values: 13,097 of 19,905 assessments carry one (2026-11-28), median 5 %, range −40 to 100, 936 zeros and 69 negatives (review's count); decide from the guide which are sentinels and set the filter as one named constant in the script (review).
-- [ ] Ask the owner Open decision 1 if still open, then write the placement in `data-raw/pscis_gradient_check.R` as answered. Whatever the answer, log by snap-distance band (0–10, 10–25, 25–50, 50–150 m, as `0230` bands its snaps) (review): name agreement (PSCIS `stream_name` against `gnis_name`), width–order compatibility (`downstream_channel_width` against `stream_order`, link's −100 cases), distance to the nearest modelled crossing on the snapped blue line, agreement with link's barrier positions (within 1 m of a `barriers_pscis_unified` row on the same blue line), and agreement with the leftover `working_<wsg>.pscis` picks by `stream_crossing_id` (same blue line, measure difference; said to be unrecorded). The funnel counts every assessment before any filter.
+- [ ] File the link issue asking it to keep its PSCIS placement in its output schemas (above), and name it in the script's stand-in comment.
+- [ ] Write the placement in `data-raw/pscis_gradient_check.R` as answered. Whatever the answer, log by snap-distance band (0–10, 10–25, 25–50, 50–150 m, as `0230` bands its snaps) (review): name agreement (PSCIS `stream_name` against `gnis_name`), width–order compatibility (`downstream_channel_width` against `stream_order`, link's −100 cases), distance to the nearest modelled crossing on the snapped blue line, agreement with link's barrier positions (within 1 m of a `barriers_pscis_unified` row on the same blue line), and agreement with the leftover `working_<wsg>.pscis` picks by `stream_crossing_id` (same blue line, measure difference; said to be unrecorded). The funnel counts every assessment before any filter.
 - [ ] The segments (review: `knw_link_place()` only ever takes the segment at or above a point). Rename `stream_crossing_id` to `site_visit` for the call. On `fresh_default`: `knw_link_place()` gives the segment at or above (`id_segment`, `segment_downstream_m` as d0, `segment_start_offset_m`); "at a break" is `abs(segment_start_offset_m) <= 1`; only there, read the segment below with SQL on `fresh_default.streams` (same group and blue line, `abs(upstream_route_measure - d0) <= 0.01`), NA and counted where d0 is about 0 (the line's mouth); off a break the point lies inside one segment, reported once as the containing segment. Columns by side, `full_up` and `full_dn`. The published reading is the full segment's minimal parent gradient by `knw_parent_read(conn, "fresh_default", "fresh_default_minimal", keys = )` (review), for both sides, beside a direct placement on `fresh_default_minimal`, with the straddles where they differ counted. The Atlas line's gradient (`fwa_gradient`) as the sensitivity. Report the at-break share beside the share whose break is not an FWA line's own start, as an upper bound on agreement with link's cuts: link cuts only crossings in its break order and its filters keep, so the share measures both (review).
 - [ ] The builds held, not only recorded (review): `knw_build_record()` with `run_uid` from `data/thresholds.csv` (`20261102_203300-60ab009d` for `fresh_default_minimal`) and `20261103_163715-269b585a` for `fresh_default`; the knowledge commit and dirty state stamped as `site_gradient_check.R` does; fresh and link versions; PSCIS's provenance (rows, rows with a slope, newest `assessment_date`, md5 of the sorted `(stream_crossing_id, stream_slope)` pairs).
 - [ ] The stream branch for crossings (review): `edge_stream` from `formals(knw_tune_run)`, and no river, lake, wetland or manmade polygon (`segment_waterbody_key` joined to those polygons); the fished-area filter does not apply, and the log says so.
@@ -87,7 +77,7 @@ folded in below and marked "(review)". Decided in the plan as mechanism (one lin
 ## Owed at the end (reported, done after merge)
 
 - [ ] Mark #235 done in #70's Members table, and name the next member (FISS workbook gradients, waiting on #34).
-- [ ] With Open decision 1 answered (a), the link issue's number in `research/field_gradient.md` once filed, and the stand-in placement replaced when link keeps the table.
+- [ ] The stand-in placement replaced when link keeps the table.
 
 ## Validation
 
