@@ -1,13 +1,13 @@
 # data-raw/chinook_window_tune.R
 # ---------------------------------------------------------------------------
 # #226 (#105 Phase 2): is the chinook rearing rule better tuned on flow in a seasonal window than on MAD?
-# research/chinook_window_flow.md ("Phase 2") sets the four readings and the verdict rule; this scores them.
+# research/chinook_window_flow.md ("The four readings", "The verdict rule") sets them; this scores them.
 #
 # WHY / DESIGN NOTES:
 #   - THE RULE COMES FIRST. The script refuses unless the research file, the script and R/ are committed and clean,
 #     and logs the commit that first held the verdict rule, so the rule is on record before any score is made. The
-#     results are later written into the same file, so a rerun also refuses unless the readings and the rule read
-#     as they did at that commit.
+#     results are later written into the same file, so a rerun also refuses unless the verdict rule reads
+#     as it did at that commit.
 #   - FOUR READINGS, ONE TUNING EACH, AS THE PUBLISHED RULE WAS TUNED: knw_tune_run() for chinook rearing at its
 #     defaults (five folds on seed 54, the one-SE region, 200 bootstrap resamples, nested selection, seeds 55 to
 #     58, d_floor 200, link's segment gradient), link's thresholds at the published ledger's commit. A reading is
@@ -70,20 +70,20 @@ if (length(dirty)) {
 }
 # The rule as it was first committed, and unchanged since. The file is revised after a run (its results are written
 # into it), so its newest commit is no proof of order: the commit recorded is the first that holds the verdict rule,
-# and the readings and the rule (from the Phase 2 heading to the end of "The verdict rule") must read today as they
-# did there.
+# and the rule (the "### The verdict rule" section, to the next heading of level 2 or 3) must read today as it did
+# there. The guard protects the rule, not the readings: their tables are tracked in data/tune/flow_window/ and the
+# windows are in data-raw/chinook_window_flow.R.
 rule_block <- function(lines) {
-  a <- grep("^## Phase 2:", lines)[1]
   v <- grep("^### The verdict rule", lines)[1]
-  if (is.na(a) || is.na(v) || v < a) return(NULL)
+  if (is.na(v)) return(NULL)
   nxt <- which(seq_along(lines) > v & grepl("^#{2,3} ", lines))[1]
-  lines[a:(if (is.na(nxt)) length(lines) else nxt - 1L)]
+  lines[v:(if (is.na(nxt)) length(lines) else nxt - 1L)]
 }
 rule_commit <- git("log", "--reverse", "--format=%H", shQuote("-S### The verdict rule"), "--", rule_file)[1]
 if (is.na(rule_commit)) stop(rule_file, " sets no committed verdict rule", call. = FALSE)
 rule_then <- rule_block(git("show", paste0(rule_commit, ":", rule_file)))
 if (is.null(rule_then) || !identical(rule_then, rule_block(readLines(rule_file)))) {
-  stop("the readings and the verdict rule in ", rule_file, " are not as first committed at ", rule_commit,
+  stop("the verdict rule in ", rule_file, " is not as first committed at ", rule_commit,
        call. = FALSE)
 }
 head_sha <- git("rev-parse", "HEAD")
