@@ -164,8 +164,7 @@ the rule's habitat, all of it in small streams near large rivers.
 
 **Where the setups disagree.** On the full network's segments 83,726 km is drawn by every setup. The largest
 disagreements are 2,438 km drawn by all but the Atlas line, 1,581 km by the published and Atlas setups alone (what the
-steeper limits add), and the 1,042 km above. MORK holds the most km of disagreement (236 km of 2,468 km `default`),
-chosen by that rule before drawing:
+steeper limits add), and the 1,042 km above. MORK holds the most km of disagreement (236 km of 2,468 km `default`):
 
 ![Chinook rearing drawn by each setup in MORK](fig/setups_ch_rear_mork.png)
 
@@ -256,7 +255,7 @@ visits, so a rule tuned on the minimal network transfers to the full one through
 the one key four groups can fit, the two setups give byte-identical scores and curves.
 
 These are four groups and a test of the mechanics. No threshold rests on them, and the 52 % is not compared with the
-province's 86 %, since link's cuts changed between the two (link#396).
+province's 86 % (link's cuts changed, link#396).
 
 ### The setups
 
