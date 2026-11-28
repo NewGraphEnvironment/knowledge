@@ -55,10 +55,10 @@ fish: Raleigh et al. (1984) rate a base flow under 25 % of the average annual da
 excellent for trout (rows 1039, 1040; Ford et al. 1995 print 55 %, row 961, which the original does not); Hatfield
 et al. (2002) set juvenile rainbow rearing at 20 % of the mean annual discharge on the Nechako River and Sinmax Creek
 (rows 975, 980); the Blackwater instream flow study recommends a minimum monthly flow of 0.130 m³/s for juveniles in
-Middle Davidson Creek (rows 987, 986); and Hatfield & Bruce (2000) regress the flow giving the most habitat on the
-mean annual flow (rows 1018, 1019). The expectation is a width floor near the low end of Porter's window (about 2 m,
-though theirs is a modelled bankfull width and link's a channel width) and no tight gradient limit. The sources fix
-neither, so the grid has to.
+Middle Davidson Creek and finds 0.268 m³/s gives the most habitat (rows 987, 986); and Hatfield & Bruce (2000) regress the flow giving the most habitat on the
+mean annual flow (rows 1018, 1019). The expectation is a width floor at the low end of Porter's window or below it (about 2 m,
+though theirs is a modelled bankfull width and link's a channel width) and no tight gradient limit; `default`'s 1.5 m is at the low end on width and tighter than Porter's tree on
+gradient. The sources fix neither, so the grid has to.
 
 ## Evidence
 

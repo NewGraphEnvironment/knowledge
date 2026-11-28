@@ -144,7 +144,8 @@ Projected onto #87's host run (about 89 min of classify, overlay and connect aft
 to about 52 to 56 min of the 89, so a full `0330` of about 2.5 h would take about 1.6. It is an estimate three ways:
 CH and BT were timed on their 20 largest groups, five keys borrow a share, and a stage's wall time is its slowest
 worker's, so a share of summed worker minutes is its share of the wall time only when the bins are balanced. `0330`
-logs each worker's minutes with and without `default`'s own and projects the saving from the slowest worker's.
+logs each worker's minutes with and without `default`'s own and projects the saving as the slowest worker's minutes
+less the slowest worker's without them (not necessarily the same worker).
 
 **Not built (Al, 2026-10-28):** link's stream layers are being reworked, and a cache keyed on today's build would be
 dropped at the next one before it paid. When it is built, its key is species, stage, link's `config_sha`, the schema's
@@ -248,7 +249,8 @@ recorded above for chinook's grade table was the tie, and the fix removed it. Ev
 cache, so the walk's landing was not tested. The bytes of `visits_link` and `workbook_sites` differ with the same
 values, because their species columns came out in each database's catalog order (#197); `knw_link_place()` now sorts
 them by name, so the next evidence build moves those two tables' species columns once (and `visits_link`'s md5, and
-with it every grade table's `evidence_md5`, changes in any case with the columns and parent flows added since).
+with it every grade table's `evidence_md5`, changes in any case with the `segment_fwa_gradient` column #120 added and the parent flows #161's fix moves). From
+that build on, two databases holding one build write these tables' columns in one order.
 `0320` for chinook rearing took 14.0 min on the host (14 workers) and 17.2 min on the second (8 workers, beside
 another session's link tests).
 

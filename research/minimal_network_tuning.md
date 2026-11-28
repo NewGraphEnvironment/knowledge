@@ -155,7 +155,7 @@ best, and its pick is the region's rule nearest `default`.
 
 **The transfer.** Carried onto the full network's 3,016,042 chinook segments through `streams_parent`, the minimal
 network's verdicts draw 87,606 km; the parent setup draws 86,608 km. 1,042 km is drawn by the minimal network alone,
-and 44 km by the parent setup alone. All of the 1,042 km fails the flow floor and passes on the minimal network only
+and 44 km by the parent setup alone. All but 0.4 km (the connectivity stage) of the 1,042 km fails the flow floor and passes on the minimal network only
 by the near-river exception: its distance is walked from a segment's downstream end, so a long minimal segment that
 starts within 1 km of the river (3,311 of 3,312 such full segments; median 507 m) credits its whole length, while
 its full-network pieces start farther up (median 1,326 m, none within 1 km). The parent table carries gradient alone,
@@ -237,7 +237,7 @@ Steps 3 and 5 of `minimal_network_check.R` (access per group, stored habitat) ra
   0.20, 0.25, 0.30) at or above the steepest gradient that species passes (`.lnk_pipeline_prep_minimal()`).
 - **Transfer.** A full segment given its minimal parent's gradient reads the minimal network's gradient at all but 79
   of 45,529 visits, and chinook rearing picks the same rule there; the habitat it draws loses 1,042 km of the minimal
-  network's 87,606 km, through the near-river exception's distance (link#462).
+  network's 87,606 km, almost all through the near-river exception's distance (link#462).
 
 ## The four-group test (2026-11-02)
 
@@ -284,6 +284,8 @@ SETN). The segment gradient's rank correlation with 1,178 measured gradients is 
 
 - **A threshold.** Only bull trout rearing has four groups holding both outcomes, and its curve is no better than no
   rule; chinook rearing has three, and the smoke gate refuses its fit.
+- **Access at a dam in a neighbouring group.** link built each proof group without its downstream neighbours, so
+  access read through another group's dams may be incomplete; both networks were built alike.
 - **The transfer cost in km.** That needs a grade and a comparison on the full network with the parent's gradient
   (link#444).
 - **The floors.** The tuning fits a key with at least five groups holding both outcomes, on five folds; these runs used

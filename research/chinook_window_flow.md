@@ -260,7 +260,7 @@ little about a small stream.
 - **The verdict compares recommended rules**, as set beforehand. Where a region is wide the recommended rule is far
   from the best one, which is what happened at the river.
 - **The change is small and one group's.** The lower Fraser holds 138 of the 300 visits that moved and the stream
-  reading's gain in the curve, and only 16 chinook visits moved, a difference always going to be hard to score.
+  reading's gain in the curve, and only 16 chinook visits moved, a difference that small was always going to be hard to score.
 - **Four visits carry a MAD from before a tie was settled.** The published evidence was built before a segment with
   two equally near parents took the lower id's flow (#161); 4 of the 45,529 visits hold the other parent's, all on
   river-polygon lines, none scored.
