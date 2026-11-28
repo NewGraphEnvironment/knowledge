@@ -43,22 +43,18 @@ resume. Decided by the plan, as mechanism (2026-11-28):
 
 The Plan review ran before this baseline (`review-plan.md`): 3 blockers and 10 other findings, all folded below.
 
-## Open decisions
+## Decided by the owner (2026-11-28, at the resume)
 
-1. **Rebuild now, or with move 8's promotion?** The bundle can be rebuilt on its own now, or wait for move 8's
-   promotion, which reruns `vignette_method.R` last. Recommended: now. Move 8 waits on the owner's word for a full
-   retune, and the backlog lists move 8 as waiting on move 12. Phase 5 needs the answer.
-2. **#115's `tuned_as` note.** Proposed: "the comparison reports the door as tuned and compares it with `default`
-   alone; `STRUCTURES=all` also runs every other through-wetland structure (#73, #112)". Phase 2 needs the answer.
-3. **A new evidence id in the private bucket.** The span column moves `fdis_sites.csv`, one of the seven files in the
-   evidence MANIFEST (`R/archive.R`), so the published run's evidence is archived again under a new id (about 210 MB,
-   and rows appended to `data/archive_index.csv`), as move 6 did for `fish.rds`. The restore takes the newest batch
-   (`R/archive.R:365`). Recommended: yes, as move 6's decision of 2026-11-20 implies. If no, Phase 4 is split out to its
-   own issue and the bundle rebuilds without the span. Phase 4 needs the answer.
+1. **Rebuild now**, not with move 8's promotion (Phase 5).
+2. **#115's `tuned_as` note** as proposed: "the comparison reports the door as tuned and compares it with `default`
+   alone; `STRUCTURES=all` also runs every other through-wetland structure (#73, #112)" (Phase 3).
+3. **A new evidence id in the private bucket: yes.** The span moves `fdis_sites.csv`, so the published run's evidence
+   is archived again under a new id (about 210 MB, rows appended to `data/archive_index.csv`), as move 6 did for
+   `fish.rds` (Phases 4 and 7).
 
 ## Phase 1: Batch 19, before building
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 231 231-backlog-move-12-article-wording-and-one --batch 19`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 231 231-backlog-move-12-article-wording-and-one --batch 19`
       (T from `soul_published_tree`); on a non-zero exit (a failed read, or no member under batch 19) or any line but
       `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop
 - [ ] Restore the published run with its grade tables: `PULL=TRUE GRADES=TRUE Rscript scripts/0336-archive.R` (about
@@ -100,14 +96,14 @@ Settled first, because the register labels and step names in Phase 3 use them.
       walk) in plain words in the labels, or defined where the table is introduced; package names in backticks
 - [ ] `settings.csv`: add the full `structures` row (key, step 10, a label without "rule", value `reported`, unit,
       `where` `script:scripts/0330-compare.R:structures`, source `convention`, tested `no`, issue 112); the `tuned_as`
-      note (open decision 2); date the `flow_parent_edges` note
+      note (owner decision 2); date the `flow_parent_edges` note
 - [ ] `vignette_method.R`: diagram text (`dot_flow`, `dot_lin`) says "habitat definition"; `node()`/`lab()` write
       HTML-like labels with package names in monospace
 - [ ] `tuning-method.Rmd`: `detail()` turns backticks into `<code>` after `esc()`; the settings table renders them as
       code
 - [ ] `test-settings-register.R` passes (it resolves `structures` from the one literal at `0330:91`)
 
-## Phase 4: The site span on `fdis_sites.csv` (carried from move 6; open decision 3)
+## Phase 4: The site span on `fdis_sites.csv` (carried from move 6; owner decision 3)
 
 - [ ] `scripts/0240-fdis-evidence.R`: read each blue line's top measure from FWA and add `upstream_route_measure` and
       `flag_span_capped` (`knw_fdis_span()`) by name next to `downstream_route_measure`; its header and the line in
@@ -120,7 +116,7 @@ Settled first, because the register labels and step names in Phase 3 use them.
 - [ ] `research/fdis_export.md` ("The span is computed in the checks, not published") and `0299`'s v3 description of
       `fdis_sites` say the table now carries the span
 
-## Phase 5: The one rebuild (open decision 1)
+## Phase 5: The one rebuild (owner decision 1)
 
 - [ ] Commit Phases 2 to 4 locally (the script refuses uncommitted `R/`, `inst/method/`, itself and the scripts its
       `where` paths name, `vignette_method.R:77-83`), then `Rscript data-raw/vignette_method.R`; push the CSV edits and
