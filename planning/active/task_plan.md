@@ -40,53 +40,53 @@ gate. Mechanism decisions, made in the plan:
 
 ## Phase 1: the pattern, and #261 (`research/chinook_window_flow.md`)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 272 <branch> --batch 29` (T from `soul_published_tree`); on any line but `FREE`, build nothing and write the line under `## Open decisions`
-- [ ] Record each file's citers in `findings.md` (done at the baseline; re-run `grep` before each fold)
-- [ ] Check link is a public repo before a fold keeps a `link#N` reference (else name the work in words)
-- [ ] Fold the file: the answer (window flow does not beat MAD for chinook rearing), the readings, the stop rule, the
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 272 <branch> --batch 29` (T from `soul_published_tree`); on any line but `FREE`, build nothing and write the line under `## Open decisions`
+- [x] Record each file's citers in `findings.md` (done at the baseline; re-run `grep` before each fold)
+- [x] Check link is a public repo before a fold keeps a `link#N` reference (else name the work in words)
+- [x] Fold the file: the answer (window flow does not beat MAD for chinook rearing), the readings, the stop rule, the
   checks, the caveats; Phase 1 and Phase 2 stop being sections; `Window flow on every segment (#42)` keeps its figures
   as a topic section without an issue in its heading
-- [ ] Move `rule_block()`'s anchor as under "Decided at the gate" and update the script's header comment (line 4,
+- [x] Move `rule_block()`'s anchor as under "Decided at the gate" and update the script's header comment (line 4,
   "Phase 2") and lines 72-73; keep the published rule text in the file's quoted block verbatim
-- [ ] Commit the fold, then prove the anchor (the guard stops on an uncommitted file): `rule_block()` applied to
+- [x] Commit the fold, then prove the anchor (the guard stops on an uncommitted file): `rule_block()` applied to
   `git show 267fcd06:research/chinook_window_flow.md` and to the committed folded file returns `identical()` lines
-- [ ] Update every citer that names a phase: `research/README.md:26`, `CLAUDE.md:191-194`, `research/chinook_stream_size.md`,
+- [x] Update every citer that names a phase: `research/README.md:26`, `CLAUDE.md:191-194`, `research/chinook_stream_size.md`,
   `R/link_flow.R`, `scripts/README.md:507`, `data-raw/chinook_window_flow.R` (its newest-commit read of the stop rule
   is untouched); released `NEWS.md` entries name no heading and are not edited
-- [ ] The header's first `**Verified:**` date is the fold's, and "Produced by" lists scripts without phase labels
-- [ ] `research_check.sh research/chinook_window_flow.md` reads OK
+- [x] The header's first `**Verified:**` date is the fold's, and "Produced by" lists scripts without phase labels
+- [x] `research_check.sh research/chinook_window_flow.md` reads OK
 
 ## Phase 2: #265 (`research/database_builds.md`)
 
-- [ ] Re-run the citer grep, then fold to one statement: what a retune reads, where it can run, the round-trip cost,
+- [x] Re-run the citer grep, then fold to one statement: what a retune reads, where it can run, the round-trip cost,
   the structures a comparison runs, what a second database needs; "Verified" carries the fold's date
-- [ ] Keep the numbers `CLAUDE.md:709-724` says the file holds (the round trip, 500 walks per query, the host and
+- [x] Keep the numbers `CLAUDE.md:709-724` says the file holds (the round trip, 500 walks per query, the host and
   remote-link timings, the load recipe); strip the issue from `### The published retune, reproduced there (#158)`
-- [ ] Update citers (`CLAUDE.md`, `research/README.md`)
-- [ ] `research_check.sh` reads OK
+- [x] Update citers (`CLAUDE.md`, `research/README.md`)
+- [x] `research_check.sh` reads OK
 
 ## Phase 3: #268 (`research/minimal_network_tuning.md`)
 
-- [ ] Re-run the citer grep (`research/baseline_anchoring.md`, `research/habitat_thresholds_tuned.md`,
+- [x] Re-run the citer grep (`research/baseline_anchoring.md`, `research/habitat_thresholds_tuned.md`,
   `vignettes/tuning-stream-splits.Rmd`, `data-raw/README.md`, `CLAUDE.md`), then fold: the answer, the setups, the
   checks with their direction, what four groups cannot show
-- [ ] `research/habitat_thresholds_tuned.md:147, 154, 237` cite it: the heading "The full network on the same flows and
+- [x] `research/habitat_thresholds_tuned.md:147, 154, 237` cite it: the heading "The full network on the same flows and
   range" (kept in wording; its `(#145)` goes and the citer follows), `3.4 %` against `3.0 %`, `1,042 km` and `link#462`
   stay in the folded text (a grep for each); `vignettes/tuning-stream-splits.Rmd` only links the file
-- [ ] `research_check.sh` reads OK
+- [x] `research_check.sh` reads OK
 
 ## Phase 4: #269 (`research/rainbow_rearing_tuned.md`)
 
-- [ ] Fold to the retired statement (link does not model rainbow trout on the published builds) with the tuning's
+- [x] Fold to the retired statement (link does not model rainbow trout on the published builds) with the tuning's
   last results kept as one short table; only the file name is cited
   (`research/habitat_thresholds_tuned.md:46`, `research/README.md`), so no heading is pinned
-- [ ] `research_check.sh` reads OK
+- [x] `research_check.sh` reads OK
 
 ## Phase 5: close out
 
-- [ ] `research/README.md` rows say what each folded file now covers
-- [ ] File the new issue for `research/grayling_life_history.md` (quoted fold, `QUOTED`), and update #272's body to name the three-PR split under `## Plan` / `## Decisions`
-- [ ] `research_check.sh` over the four files reads OK for each, and no `^#{2,6} .*#[0-9]` heading remains in them (`--added` alone passes with two left); the trim moves no prose into tables, which the check does not count
+- [x] `research/README.md` rows say what each folded file now covers
+- [x] File the new issue for `research/grayling_life_history.md` (quoted fold, `QUOTED`), and update #272's body to name the three-PR split under `## Plan` / `## Decisions`
+- [x] `research_check.sh` over the four files reads OK for each, and no `^#{2,6} .*#[0-9]` heading remains in them (`--added` alone passes with two left); the trim moves no prose into tables, which the check does not count
 - [ ] `/code-check branch`, then `/planning-archive`, then `/gh-pr-push` (one keyword per issue outside any code span: "Closes #261, closes #265, closes #268, closes #269"; `#272` stays open for the later PRs)
 
 ## Validation

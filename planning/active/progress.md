@@ -42,3 +42,8 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phases 1 to 5, 2026-11-28
+- Completed: folded #261, #265, #268 and #269 (2,717, 2,873, 2,948 and 2,161 prose words, no issue-headed sections); `rule_block()` moved to `### The verdict rule` and proved `identical()` against `267fcd06`; README rows; filed #292 for `grayling_life_history.md`; #272's body names the three-PR split
+- Commits: 8b363726, then the #265, #268 and #269 folds
+- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
