@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.4.53
 
 - Two fixes to code every run reads, with no published number moving
   ([\#271](https://github.com/NewGraphEnvironment/knowledge/issues/271)).

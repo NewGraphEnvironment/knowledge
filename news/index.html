@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">knowledge</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.52</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.53</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,7 +44,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="knowledge-development-version">knowledge (development version)<a class="anchor" aria-label="anchor" href="#knowledge-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.4.53" id="knowledge-0453">knowledge 0.4.53<a class="anchor" aria-label="anchor" href="#knowledge-0453"></a></h2>
 <ul><li>Two fixes to code every run reads, with no published number moving (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/271" class="external-link">#271</a>). <code><a href="../reference/knw_link_flow.html">knw_link_flow()</a></code> and <code><a href="../reference/knw_link_width.html">knw_link_width()</a></code> now <code>ANALYZE</code> the temporary table of segment ids they write, so the planner knows its size: on two ids the calls took 10 to 14 s and 28 to 35 s and now take 2.5 s and 6 to 8 s on this database, with identical rows (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/255" class="external-link">#255</a>). The score cache of <code><a href="../reference/knw_tune_run.html">knw_tune_run()</a></code> now records the stream-size, width and gradient columns and the walk’s flow source, so two readings sharing a <code>cache_dir</code> no longer read each other’s scores; a cache written before it, which names neither, is rescored at the next <code>0320</code> (about 50 minutes for every key), and a cache with no record at all is read back only for the Atlas gradient, <code>mad_pick</code> and <code>pick</code> (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/260" class="external-link">#260</a>).</li>
 </ul></div>
     <div class="section level2">
