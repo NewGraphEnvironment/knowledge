@@ -8,9 +8,9 @@ group_id,item_key,item_type,pdfs,match_kind,library9_key,central_file,decided_by
 2517476,4HXEUIMQ,journalArticle,1,doi,5TBDTFIZ,other,script,present,matched by doi
 2517476,4WGBD8YV,journalArticle,1,none,,none,hand,merge,"eDNA, occupancy or detection-error methods: the literature statistics/detection collects (#216)"
 2517476,565KLFL9,journalArticle,1,none,,none,hand,merge,"eDNA, occupancy or detection-error methods: the literature statistics/detection collects (#216)"
-2517476,5JF2CEY3,attachment,0,none,,same,hand,discard,"a standalone image file, not a work"
+2517476,5JF2CEY3,attachment,0,none,,same,hand,discard,"a standalone image file, not a work; approved by Al 2026-11-28 (#251)"
 2517476,6CL2BA7Q,journalArticle,1,doi,DTIN22SC,other,script,present,matched by doi
-2517476,7JPPXD5R,journalArticle,1,none,,none,hand,discard,protected-area management outside BC freshwater fisheries
+2517476,7JPPXD5R,journalArticle,1,none,,none,hand,discard,protected-area management outside BC freshwater fisheries; approved by Al 2026-11-28 (#251)
 2517476,8ZUPSQSJ,journalArticle,1,none,,none,hand,merge,"eDNA, occupancy or detection-error methods: the literature statistics/detection collects (#216)"
 2517476,9SLXCIJS,journalArticle,1,none,,none,hand,merge,"eDNA, occupancy or detection-error methods: the literature statistics/detection collects (#216)"
 2517476,9UC8N3GB,journalArticle,1,none,,none,hand,merge,"eDNA, occupancy or detection-error methods: the literature statistics/detection collects (#216)"
@@ -31,7 +31,7 @@ group_id,item_key,item_type,pdfs,match_kind,library9_key,central_file,decided_by
 2517476,NL933XPK,attachment,0,title,SA6EFLV6,same,script,present,matched by title
 2517476,NWIAXLDN,attachment,0,title,K36IZGA4,same,script,present,matched by title
 2517476,P4KXX8G3,journalArticle,1,none,,none,hand,merge,evidence and decision-making paper; kept with the library's other method reading
-2517476,P4VQ6SGZ,journalArticle,1,none,,none,hand,discard,reservoir walleye stocking outside BC freshwater fisheries
+2517476,P4VQ6SGZ,journalArticle,1,none,,none,hand,discard,reservoir walleye stocking outside BC freshwater fisheries; approved by Al 2026-11-28 (#251)
 2517476,PHALGG3D,journalArticle,1,none,,none,hand,merge,"eDNA, occupancy or detection-error methods: the literature statistics/detection collects (#216)"
 2517476,PQZGZXUK,journalArticle,1,none,,none,hand,merge,"eDNA, occupancy or detection-error methods: the literature statistics/detection collects (#216)"
 2517476,PY99S5HQ,journalArticle,1,none,,none,hand,merge,"eDNA, occupancy or detection-error methods: the literature statistics/detection collects (#216)"
@@ -45,7 +45,7 @@ group_id,item_key,item_type,pdfs,match_kind,library9_key,central_file,decided_by
 2517476,W29RL3H5,journalArticle,1,doi,8NWZU2SD,other,script,present,matched by doi
 2517476,Y977NHW8,journalArticle,1,none,,none,hand,merge,"eDNA, occupancy or detection-error methods: the literature statistics/detection collects (#216)"
 2517476,ZN7MFWPL,journalArticle,1,none,,none,hand,merge,"eDNA, occupancy or detection-error methods: the literature statistics/detection collects (#216)"
-2769586,2XRV3SBW,journalArticle,0,none,,,hand,discard,"the same work as 2796581 PIW5QNI3, which is merged with its PDF; this copy has none"
+2769586,2XRV3SBW,journalArticle,0,none,,,hand,discard,"the same work as 2796581 PIW5QNI3, which is merged with its PDF; this copy has none; approved by Al 2026-11-28 (#251)"
 2769586,49GV35NP,journalArticle,0,title,XIGKHSTT,,script,present,matched by title
 2769586,4YFU6KYV,journalArticle,0,doi,VIR8K4QM,,script,present,matched by doi
 2769586,5FZTZI4D,journalArticle,0,title,EPBDEU5K,,script,present,matched by title

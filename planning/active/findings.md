@@ -76,7 +76,35 @@ Policy: `CLAUDE.md`, "One Zotero library is the source".
 
 168 rows: 113 present (110 script, 3 hand), 51 merge, 4 discard. Merge reasons: 26 detection methods, 15 fish passage (one with a truncated title), 1 thermal tolerance, 2 evidence and decision-making, 7 single reports and papers (2 with no PDF). Item types of the merges: 43 journal articles, 3 books, 3 reports, 1 thesis, 1 document. The file was written 2026-11-21; `data/detection_additions.csv` last changed 2026-11-25 (#274), so some detection merges may now be held.
 
+## Phase 1 measurements (2026-11-28, m1's Zotero)
+
+- **Build machine.** m4's Zotero holds only two of the five satellite groups (2517476, 2796581), so the triage cannot
+  run there; m1's holds all five and is synced (its `-wal` written the same day). Every Zotero read and Web API write
+  of this issue runs on m1 from a detached worktree of the branch (`~/knw273/wt`); tracked results come back to m4
+  and are committed there.
+- **The triage re-run is unchanged** from 2026-11-21: 168 rows, 113 present, 51 merge, 4 discard, 58 unmatched, 27
+  `present` rows holding a file the central library lacks. No merge row's `match_kind` moved off `none`.
+- **No merge row is held under another title.** Each merge row's title was set against every live central title by
+  word overlap (words over three letters): the highest overlaps were 0.60, 0.50 and 0.42, and the six highest pairs
+  were read by eye (terminal only) and are different works. The 0.50 pair (2796596 `E2ATD4L3` against the central
+  standalone `JXD9K6KJ`, titled only by its file name) was settled by the files' first pages: different documents.
+- **Every stored file is on disk with its recorded md5**, over the 51 merges, the 4 discards and the 27 file-lacking
+  `present` rows. One merge, 2796596 `QA4TGP6A`, holds an HTML snapshot (`text/html`) beside its PDF: the driver
+  uploads it as an imported file with its own type, so its bytes land and the triage reads it as held.
+- **What `item_json()` drops** (decision 3), counted per row: no satellite item has a child note or an annotation,
+  over the merges and every `present` row. Over the merges, discards and file-lacking `present` rows: 35 item tags and
+  37 relations, and 4 linked URLs; over all 113 `present` rows: 15 tags, 6 relations, 10 linked URLs. Across the five
+  libraries the tags are `eDNA` on 43 items and about a dozen single subject tags; every relation (75) is
+  `owl:sameAs` to items of a group our Zotero does not hold; all 13 linked attachments are URLs (`linkMode` 3), none a
+  linked file. Al: carry nothing more.
+- **`F9AFFPEF`'s two PDFs** are the same work in two versions: `XM2JJHNK` the accepted manuscript (24 pages, its
+  title in the PDF metadata) and `39VGGQEZ` a line-numbered submitted version (25 pages). Verdict of #126's kinds:
+  keep one, `XM2JJHNK`; its `files` cell names it.
+- **Group ownership** (Web API `groups/<id>`): the key's account owns 2796581; another Zotero user owns 2517476 (two
+  members), so it can only be left; the key cannot read 2769586, 2796596 or 4573988 (404).
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| Editing `task_plan.md` by `s.index("## Open decisions")` matched the heading's mention inside a paragraph and cut the decisions list | Restored from HEAD; anchor a heading edit on `\n## Heading\n` and assert it occurs once |

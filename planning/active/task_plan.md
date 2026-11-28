@@ -14,7 +14,7 @@ lands.
 
 No plan gate in this pane: a coordinator started this park, and its plan gate reads this plan. The decisions below are
 the drafting session's (2026-11-28), on mechanism, revised by the Plan review (`review-plan.md`); the owner's are under
-`## Open decisions`.
+`## Decided with the owner`.
 
 - **Split.** #273's body asks a batch that is more than one PR's work to carry its first piece and file the rest as
   their own issues naming move 21, and #251 step 4 retires a group "once its merges are done". This PR carries the
@@ -59,7 +59,7 @@ the drafting session's (2026-11-28), on mechanism, revised by the Plan review (`
 - **The 27 files.** `central_file` `none` (the copy holds no file): the driver uploads the satellite's stored files to
   it. `other` and `part`: the two files' text is compared (`pdftotext`; the Word file, 2796596 `XILGZYL7`, through
   `textutil` or `pandoc`). Then one of:
-  - the same document: the row is marked held (Open decision 4 says how);
+  - the same document: the row becomes a hand `present` whose reason starts `same document:`;
   - a better copy of the same work (OCR, complete): on a child attachment, a `replace` row in
     `data/zotero_attachment_verdicts.csv` carried out by `0275`, the file staged under the ignored `data/rag/pdf/` and
     named by keys only; on the two standalone central attachments (2796581 `QVS9MZ3G`, `UKZVACL9`, which `0275`'s
@@ -89,34 +89,28 @@ the drafting session's (2026-11-28), on mechanism, revised by the Plan review (`
   feeds no store (`fish_passage` reads only `passage_limits`, `HJZKI75D`). Each is brought up to date with
   `0150 ACTION=update` and its whole build list, on m1, after Zotero has synced and been quit with a 0-byte `-wal`.
 
-## Open decisions
+## Decided with the owner (2026-11-28, at the resume)
 
-1. **The four `discard` verdicts** (#251 step 2, the owner's): a standalone image file that is not a work; two papers
-   outside BC freshwater fisheries (protected-area management, reservoir walleye stocking); a PDF-less duplicate of a
-   work merged from another satellite library. Approve all four, or name any to merge (then it joins Phase 3's run).
-   Their titles print to the terminal with `python3 data-raw/zotero_library_triage.py --titles`.
-2. **Retiring the five groups** (the owner's, irreversible). When: within this build, once every group reads ready
-   (recommended: the PR then closes #251 with the retirement recorded), or after the merge, which leaves #251 open.
-   And how: a group Al does not own can only be left, not deleted; say for each whether retired means deleted or left.
-3. **What `item_json()` does not carry** (the owner's, since deletion loses it): child notes, PDF annotations, tags,
-   relations and any linked (not stored) files of the 51 merges and the 113 `present` items. Phase 1 counts them;
-   decide whether any are carried over before a group is retired. Recommended: carry child notes and annotations of
-   the merges; leave tags and relations.
-4. **How a file judged the same document is recorded** (the shape of a tracked file): a reason starting
-   `same document:` on a hand `present` row (recommended: no new column, and the script reads it only on hand
-   `present` rows), or a new `file_verdict` column in `data/zotero_library_triage.csv`.
+1. **The four `discard` verdicts are approved** (5JF2CEY3, 7JPPXD5R, P4VQ6SGZ, 2XRV3SBW): each goes with its library.
+2. **The groups are retired in this build**, once every group reads ready: Al deletes the groups Al owns and leaves the
+   others (2517476 is owned by another Zotero user, so it is left; the key's account owns 2796581; the key cannot see
+   the other three). The PR records the date and closes #251.
+3. **Nothing more is carried over.** No satellite item has a child note or an annotation (Phase 1's count); the tags,
+   the `owl:sameAs` relations (all to a group outside our Zotero) and the linked URLs are left.
+4. **A file judged the same document** is a hand `present` row whose reason starts `same document:`; no new column, and
+   the script reads the prefix only on hand `present` rows.
 
 ## Phase 1: Refresh the triage and file the split
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 273 273-backlog-move-21-the-dormant-zotero-libra --batch 30` (T from `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing: write the line under `## Open decisions` and stop.
-- [ ] Zotero synced on the build machine with all five satellite libraries; re-run
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 273 273-backlog-move-21-the-dormant-zotero-libra --batch 30` (T from `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing: write the line under an `## Open decisions` heading and stop.
+- [x] Zotero synced on the build machine with all five satellite libraries; re-run
       `python3 data-raw/zotero_library_triage.py` and record the counts that moved since 2026-11-21 in `findings.md`
       (counts and keys only)
-- [ ] Read each hand `merge` row the re-run now matches; flip a same-work row to hand `present` naming its copy
-- [ ] Check every stored file of the `merge` rows and the 27 `present` rows is on disk under `~/Zotero/storage/`;
+- [x] Read each hand `merge` row the re-run now matches; flip a same-work row to hand `present` naming its copy
+- [x] Check every stored file of the `merge` rows and the 27 `present` rows is on disk under `~/Zotero/storage/`;
       download any Zotero holds on demand
-- [ ] Count, per row, child notes, annotations, tags, relations and linked files (Open decision 3), in `findings.md`
-- [ ] Apply Al's answers to Open decisions 1, 3 and 4 to the triage file and this plan
+- [x] Count, per row, child notes, annotations, tags, relations and linked files (decision 3), in `findings.md`
+- [x] Apply Al's answers to decisions 1, 3 and 4 to the triage file and this plan
 - [ ] File the personal-library triage as its own issue naming move 21 (its body carries #251's step 3, the 11
       several-PDF items, the `YK5IUK37` collection and the gate question on personal reading); edit #251's body so
       those sections name it
@@ -160,7 +154,7 @@ the drafting session's (2026-11-28), on mechanism, revised by the Plan review (`
 
 - [ ] Triage script's `RETIRED` set and guards; proved by runs with a retired group absent (carried), present
       (refused), not ready (refused), and an unlisted group absent (refused)
-- [ ] Al retires the five groups as Open decision 2 settles; after sync, `--check` passes
+- [ ] Al retires the five groups as decision 2 settles; after sync, `--check` passes
 - [ ] `research/zotero_libraries.md` revised (merges done, files, discards, retirement date, the personal triage split
       off); `CLAUDE.md`, "One Zotero library is the source", says the satellite libraries are retired
 
