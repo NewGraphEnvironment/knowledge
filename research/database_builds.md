@@ -114,11 +114,12 @@ Each rule cost 5 to 19 worker minutes, against 0.7 to 1.4 for all the groups' co
 about 20. The `door` alone run went second, on a cache the first had warmed, so its wall times flatter it a little;
 the worker-minute shares come from the every-structure run alone, on an idle database (a first pass overlapped a link
 run and read 35 % for WCT against the rerun's 33, on other inputs, so it cannot tell contention from inputs). Applied
-key by key to #92's minutes for classify, overlay and connect, the shares come to about 46 of its 164, 28 %; five keys
-borrow another key's share and CH and BT rearing were timed on their 20 largest groups, so that is an estimate. On
+key by key to #92's minutes for classify, overlay and connect, the shares come to about 46 of its 164, 28 %; three keys
+(RB, CO and ST) borrow another key's share, BT spawning and GR having only `door`, and CH and BT rearing were timed on their 20 largest groups, so that is an estimate. On
 every key the `door` alone tables equalled the every-structure run's `default` and `door` rows (largest relative
 difference 9.9e-14, segments' flags identical), and WCT rearing's every-structure run equalled #92's tracked tables
-row for row (1.7e-14).
+row for row (1.7e-14) on #92's staged grade, curve and evidence tables (fresh 0.44.0 where #92 ran 0.43.0); the
+reruns read the host's own older tables, and so differ from the tracked tables as they should.
 
 ## Reading `default`'s flags instead of making them (measured, not built)
 
@@ -248,7 +249,8 @@ commit on each database and compared through the receipts knowledge's own writer
 recorded above for chinook's grade table was the tie, and the fix removed it. Every walk came from each database's
 cache, so the walk's landing was not tested. The bytes of `visits_link` and `workbook_sites` differ with the same
 values, because their species columns came out in each database's catalog order (#197); `knw_link_place()` now sorts
-them by name, so the next evidence build moves those two tables' species columns once (and `visits_link`'s md5, and
+them by name, so, the published build's ledger listing both species groups in catalog order, the next evidence build moves those
+two tables' species columns once (and `visits_link`'s md5, and
 with it every grade table's `evidence_md5`, changes in any case with the `segment_fwa_gradient` column #120 added and the parent flows #161's fix moves). From
 that build on, two databases holding one build write these tables' columns in one order.
 `0320` for chinook rearing took 14.0 min on the host (14 workers) and 17.2 min on the second (8 workers, beside

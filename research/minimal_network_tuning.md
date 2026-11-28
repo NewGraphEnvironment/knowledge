@@ -65,13 +65,13 @@ These picks differ from the published ones in three ways at once: the network, w
 after link 0.66.0: 12,083 visit × species rows moved, `in_range` only). The next section separates the network.
 
 Chinook rearing's gradient limit reads 11 % on the published full network (164 rules in region), 9 % on the minimal
-network (102) and 15 % on the whole Atlas line (117). The flow floor (MAD ≥ 0.75 m³/s) and the near-river exception
+network (102) and 15 % on the whole Atlas line (117, on the published evidence). The flow floor (MAD ≥ 0.75 m³/s) and the near-river exception
 (a stream below the floor still counts where a river of at least 3 m³/s lies within 1 km downstream) hold on all three.
 
 ## The full network on the same flows and range
 
 **What changed.** link built a new full `default` network for all 241 groups (run `20261103_163715-269b585a`, link
-0.78.2) beside the minimal one, in the same database, on the same flow load and the same species range, so a tuning on
+0.78.2) beside the minimal one, in the same database, on the same flow load and the same species range (0.78.2 changed no code), so a tuning on
 it differs from the minimal network's in one thing only, the network.
 
 **Is the evidence the same?** Yes, apart from the segments. Both builds place the same 45,529 visits (45,463 at the
@@ -169,8 +169,8 @@ chosen by that rule before drawing:
 
 ![Chinook rearing drawn by each setup in MORK](fig/setups_ch_rear_mork.png)
 
-Every setup's verdict on every segment is in ignored `data/compare/setups/CH_rear_setups.gpkg`
-(`data-raw/setup_compare.R`). The public account, with three example sites, is the article
+Every setup's verdict on every full-network segment is in ignored `data/compare/setups/CH_rear_setups.gpkg`
+(`data-raw/setup_compare.R`). The public account is the article
 [Splitting streams at fish records shifts the steepest slope mapped as habitat](https://newgraphenvironment.github.io/knowledge/articles/tuning-stream-splits.html)
 (`vignettes/tuning-stream-splits.Rmd`).
 
@@ -192,7 +192,8 @@ installed and wet's flow load of 2026-10-24 (loaded for this run; the published 
 load its grades name, and wet keeps no older manifest):
 
 - **Settle and evidence.** `0300` released 241 of 241 groups; `0310` took 23 min and placed the published build's
-  45,529 visits, each at the same blue line, measure and Atlas line.
+  45,529 visits, each at the same blue line, measure and Atlas line (172 sit on a minimal segment that keeps another
+  line's id; the visit's own line is read for its flow, width and walks).
 - **Premise.** The table above; by each species' own outcome the share is 0 to 5.6 % either way.
 - **Measured gradient** (#121's check). On 16,279 stream-branch visits with a gradient measured on site, the minimal
   segment's gradient ranks them with a correlation of 0.678 (published full network 0.690; the Atlas line 0.653).
@@ -229,8 +230,8 @@ Steps 3 and 5 of `minimal_network_check.R` (access per group, stored habitat) ra
 
 - **Fish records.** On the full network they put a catch at the start of its segment (86 % against 10 %); the
   minimal network takes that away (3.4 % against 3.0 %), so a segment's length, and so its gradient, no longer
-  depends on the outcome. Taking out every break but barriers and access gradients barely moves the segment gradient's
-  agreement with gradients measured on site (0.678 against 0.690).
+  depends on the outcome. Taking out every break but barriers and access gradients (on another link version) barely moves the segment gradient's
+  agreement with gradients measured on site (0.678 against 0.690); these runs cannot say how much of that any one break source carries.
 - **Crossings and habitat end points.** The minimal network drops these with the fish records, so these runs cannot
   tell their effect apart.
 - **Access gradients.** The minimal network still cuts at them, for each species link models, at every class (0.15,
@@ -254,7 +255,8 @@ A full segment given its minimal parent's gradient reads exactly the gradient th
 visits, so a rule tuned on the minimal network transfers to the full one through the parent: on bull trout rearing,
 the one key four groups can fit, the two setups give byte-identical scores and curves.
 
-These are four groups and a test of the mechanics. No threshold rests on them.
+These are four groups and a test of the mechanics. No threshold rests on them, and the 52 % is not compared with the
+province's 86 %, since link's cuts changed between the two (link#396).
 
 ### The setups
 
@@ -285,7 +287,7 @@ SETN). The segment gradient's rank correlation with 1,178 measured gradients is 
 - **A threshold.** Only bull trout rearing has four groups holding both outcomes, and its curve is no better than no
   rule; chinook rearing has three, and the smoke gate refuses its fit.
 - **Access at a dam in a neighbouring group.** link built each proof group without its downstream neighbours, so
-  access read through another group's dams may be incomplete; both networks were built alike.
+  access through another group's dams may be incomplete.
 - **The transfer cost in km.** That needs a grade and a comparison on the full network with the parent's gradient
   (link#444).
 - **The floors.** The tuning fits a key with at least five groups holding both outcomes, on five folds; these runs used
@@ -296,8 +298,6 @@ SETN). The segment gradient's rank correlation with 1,178 measured gradients is 
 link's tokens are on `<schema>.log`, one row per pipeline call and group; `knw_build_record()` reads them over the rows
 of the runs `log_recompute` names (a provincial run leaves the previous run's rows in `log`, link#458) and refuses a
 schema whose rows mix a token with none. A build's evidence directory is `0310`'s `EVIDENCE_DIR`, its ledger tagged
-with the directory's base name; `0330` reads the directory and ledger the run's summaries name. The settle log takes
-`SCHEMA` and `POLL_MIN`, and `0310` takes it with `SETTLE=` and gates on its run id, never its schema. `0310` joins
+with the directory's base name; `0330` reads the directory and ledger the run's summaries name. `0310` joins
 link's parent table with `PARENT_DIR` (`knw_parent_join()`), and `0320 GRADIENT=parent_gradient` scores it into
-`grad_parent/`, never promoted. `0320` takes `MIN_WSG` and `FOLDS` (default 5 and 5). `access_check.csv` is per
-species × group, so two builds of the same groups can be set side by side.
+`grad_parent/`, never promoted. `0320` takes `MIN_WSG` and `FOLDS` (default 5 and 5). 
