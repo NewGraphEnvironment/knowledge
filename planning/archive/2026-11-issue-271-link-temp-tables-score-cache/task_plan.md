@@ -68,7 +68,7 @@ No plan gate in this pane: drafted for the coordinator's plan gate (a coordinato
 
 - [x] `devtools::test()` and `lintr::lint_package()` clean; the live-database run covers both fixes
 - [x] `NEWS.md` bullet under the development heading (code changed: do not end it "No package code changed"); `Bump: patch` in the PR body (0.4.52 to 0.4.53)
-- [ ] `/code-check branch`
+- [x] `/code-check branch`
 
 ## Owed at the end (reported, done after merge)
 
@@ -80,10 +80,10 @@ No plan gate in this pane: drafted for the coordinator's plan gate (a coordinato
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Proof: helpers' rows identical before and after on a fixed segment set including #161's ties; timings on two ids in
 seconds; the two-reading cache test fails on `main` and passes on the branch.
