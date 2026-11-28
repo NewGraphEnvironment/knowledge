@@ -1,5 +1,27 @@
 # Changelog
 
+## knowledge (development version)
+
+- Two fixes to code every run reads, with no published number moving
+  ([\#271](https://github.com/NewGraphEnvironment/knowledge/issues/271)).
+  [`knw_link_flow()`](https://newgraphenvironment.github.io/knowledge/reference/knw_link_flow.md)
+  and
+  [`knw_link_width()`](https://newgraphenvironment.github.io/knowledge/reference/knw_link_width.md)
+  now `ANALYZE` the temporary table of segment ids they write, so the
+  planner knows its size: on two ids the calls took 10 to 14 s and 28 to
+  35 s and now take 2.5 s and 6 to 8 s on this database, with identical
+  rows
+  ([\#255](https://github.com/NewGraphEnvironment/knowledge/issues/255)).
+  The score cache of
+  [`knw_tune_run()`](https://newgraphenvironment.github.io/knowledge/reference/knw_tune_run.md)
+  now records the stream-size, width and gradient columns and the walk’s
+  flow source, so two readings sharing a `cache_dir` no longer read each
+  other’s scores; a cache written before it, which names neither, is
+  rescored at the next `0320` (about 50 minutes for every key), and a
+  cache with no record at all is read back only for the Atlas gradient,
+  `mad_pick` and `pick`
+  ([\#260](https://github.com/NewGraphEnvironment/knowledge/issues/260)).
+
 ## knowledge 0.4.52
 
 - A coho store, and the upper Fraser coho records judged by their source

@@ -114,9 +114,11 @@ knw_tune_run(
   made with match (`fit`, `prior_sd`, `seed`, `folds`, `d_floor` and
   `extra`, recorded as `spec` by
   [`knw_tune_score()`](https://newgraphenvironment.github.io/knowledge/reference/knw_tune_score.md),
-  and the gradient column, `grad`); a cache whose record lacks `grad` is
-  rescored, and one written before any record is rescored unless
-  `cols[["grad"]]` is `fwa_gradient`, the gradient every such cache was
+  the gradient column, `grad`, the three columns `cols` names, and the
+  walk's flow source, `src`); a cache whose record lacks `grad`, `cols`
+  or `src` is rescored, and one written before any record is rescored
+  unless `cols[["grad"]]` is `fwa_gradient`, `cols[["mad"]]` is
+  `mad_pick` and `src` is `pick`, the reading every such cache was
   scored on, when it is read back with a message naming the settings it
   is taken as. `n_boot`, `seed_boot` and `seeds_more` are not checked: a
   cache's bootstrap and extra-seed tables are read back whatever the run

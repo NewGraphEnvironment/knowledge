@@ -152,9 +152,10 @@ population has the same number of visits and the grid the same rows, in
 the same order (every <code><a href="knw_tune_grid.html">knw_tune_grid()</a></code> column, so a moved <code>default</code>
 counts), and the settings the score was made with match (<code>fit</code>, <code>prior_sd</code>,
 <code>seed</code>, <code>folds</code>, <code>d_floor</code> and <code>extra</code>, recorded as <code>spec</code> by
-<code><a href="knw_tune_score.html">knw_tune_score()</a></code>, and the gradient column, <code>grad</code>); a cache whose record lacks <code>grad</code> is rescored, and one
-written before any record is rescored unless <code>cols[["grad"]]</code> is <code>fwa_gradient</code>, the gradient every such cache
-was scored on, when it is read back with a message naming the settings it is taken as. <code>n_boot</code>, <code>seed_boot</code> and
+<code><a href="knw_tune_score.html">knw_tune_score()</a></code>, the gradient column, <code>grad</code>, the three columns <code>cols</code> names, and the walk's flow source,
+<code>src</code>); a cache whose record lacks <code>grad</code>, <code>cols</code> or <code>src</code> is rescored, and one
+written before any record is rescored unless <code>cols[["grad"]]</code> is <code>fwa_gradient</code>, <code>cols[["mad"]]</code> is <code>mad_pick</code>
+and <code>src</code> is <code>pick</code>, the reading every such cache was scored on, when it is read back with a message naming the settings it is taken as. <code>n_boot</code>, <code>seed_boot</code> and
 <code>seeds_more</code> are not checked: a cache's bootstrap and extra-seed tables are
 read back whatever the run asked for, so give a run with different ones its
 own directory.</p></dd>
