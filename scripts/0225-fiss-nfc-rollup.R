@@ -39,7 +39,7 @@ stopifnot("run from the repo root" = file.exists(script))
 # ---- groups and inputs --------------------------------------------------------
 wsgs <- sort(basename(dirname(Sys.glob("data/*/fiss_xls_manifest.csv"))))
 stopifnot("no data/<wsg>/fiss_xls_manifest.csv found" = length(wsgs) > 0)
-path <- function(w, f) file.path("data", w, sprintf(f, w))
+path <- function(w, f) file.path("data", w, if (grepl("%s", f, fixed = TRUE)) sprintf(f, w) else f)
 inputs <- unlist(lapply(wsgs, function(w) {
   p <- c(path(w, "fiss_xls_manifest.csv"), path(w, "fiss_xls_reconcile.csv"), path(w, "fiss_xls_fetch_log.csv"),
          path(w, "fiss_sites_%s_all.csv"), path(w, "fiss_sites_%s.csv"), path(w, "fiss_sites_%s.gpkg"))
