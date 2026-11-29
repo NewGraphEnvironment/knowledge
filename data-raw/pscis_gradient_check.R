@@ -302,6 +302,7 @@ pl <- q(sprintf("
 SELECT p.stream_crossing_id, p.watershed_group_code, p.linear_feature_id, p.blue_line_key,
        p.downstream_route_measure::double precision AS downstream_route_measure, p.distance_to_stream, p.placed_by,
        p.name_score, p.width_order_score, p.modelled_xing_dist_instream, p.stream_order, p.crossing_type_code,
+       p.stream_name, f.gnis_name,
        replace(UPPER(p.stream_name), ' CR.', ' CREEK') = UPPER(p.gnis_name) AS name_match,
        a.stream_slope, a.current_barrier_result_code AS barrier_result,
        f.gradient AS fwa_gradient, f.downstream_route_measure AS fwa_line_start_m,
@@ -376,6 +377,13 @@ conf_share <- mean(pl_slope$confirmed)
 say("Confirmed (name match, or within %g m of a link PSCIS barrier row): %s; the bar set before the run is %.0f %%%s.",
     confirm_m, pct(sum(pl_slope$confirmed), nrow(pl_slope)), 100 * confirm_min,
     if (conf_share < confirm_min) ": UNDER it, so placement is the larger error" else ": over it")
+# the barrier test is agreement with link's own placement (the same match), not with the ground; the name test is
+# the independent one, where it can be applied: a PSCIS name that names a stream and a picked line with a name
+nm_ok <- !is.na(pl_slope$stream_name) & !grepl("TRIB|UNNAMED", toupper(pl_slope$stream_name)) &
+  !is.na(pl_slope$gnis_name)
+say(paste("Of those, link's barrier rows agree with this placement by construction (the same match). The name test",
+          "where it applies (a PSCIS name that is not blank, a tributary or unnamed, and a named picked line): %d",
+          "crossings, names matching %s."), sum(nm_ok), pct(sum(pl_slope$name_match[nm_ok]), sum(nm_ok)))
 
 # ---- the segments on each side ------------------------------------------------------------------------------------
 v <- transmute(pl_slope, site_visit = as.character(stream_crossing_id), watershed_group_code, blue_line_key,
@@ -478,7 +486,8 @@ wl <- knw_link_walks(connector, as.data.frame(starts), q_grid = q_walk, sources 
                      cache = "knw.walk_cache")
 cs <- attr(wl, "cache")
 say("")
-say("Walks from %d crossing positions on `pick`, %s m3/s: %s start-and-source pairs read from the walk cache, %s walked and added to it.",
+say(paste("Walks from %d crossing positions on `pick`, %s m3/s: %s start-and-source pairs read from the walk cache,",
+          "%s walked and added to it."),
     nrow(starts), paste(q_walk, collapse = " and "), if (is.null(cs)) "?" else cs[["hit"]],
     if (is.null(cs)) "?" else cs[["miss"]])
 for (qq in q_walk) {
@@ -519,6 +528,10 @@ block("stream branch, by snap band", all_ways(sb, "snap_band", brief))
 block(sprintf("stream branch, confirmed crossings snapped within %g m", snap_bands[3]),
       all_ways(filter(sb, confirmed, distance_to_stream <= snap_bands[3])))
 block("stream branch, by whether the crossing is confirmed", all_ways(sb, "confirmed", brief))
+say("Zero slopes on the stream branch: %d of %d confirmed crossings, %d of %d unconfirmed; by crossing type %s.",
+    sum(sb$meas == 0 & sb$confirmed), sum(sb$confirmed), sum(sb$meas == 0 & !sb$confirmed), sum(!sb$confirmed),
+    paste(sprintf("%s %d of %d", names(table(sb$crossing_type_code)),
+                  tapply(sb$meas == 0, sb$crossing_type_code, sum), table(sb$crossing_type_code)), collapse = ", "))
 
 # context: FDIS site gradients on the same blue line within fdis_window_m (no second reading at a crossing)
 f_vl <- file.path(evidence_dir, "visits_link.csv")
