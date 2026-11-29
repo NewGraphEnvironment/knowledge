@@ -39,6 +39,11 @@ same document, first. A file is held when central_file is `same` or blank, or th
 whose reason starts `same document:` (the satellite's files need not be kept; #251). A group is ready to
 retire when every row is a held `present` or a `discard`; the summary prints one line per group.
 
+A group retired (deleted, or left where another account owns it) is listed in RETIRED with its date. Once
+this database no longer holds it, its rows are carried as they stand; a group listed there that the database
+still holds, or whose rows are not all ready, is refused, and a carried `present` whose central copy is no
+longer live is warned of. Any other group missing from the database is refused, as before.
+
 The tracked file carries Zotero ids only. A satellite library's name, and the titles of
 its items, can name a client or a project, which nothing tracked here may (CLAUDE.md, "One
 discipline"); --titles prints them to the terminal for the review, and nowhere else.
@@ -74,6 +79,7 @@ AUTO = re.compile(r"matched by (pdf_md5|doi|title|title_prefix)")
 PREFIX_MIN = 20
 VERDICTS = {"present", "merge", "discard"}
 SAME = "same document:"
+RETIRED = {}                         # group id -> the date (UTC) it was deleted or left (#251)
 
 
 def norm(s):
@@ -185,6 +191,9 @@ def readiness(rows):
         back = {"to merge": sum(r["verdict"] == "merge" for r in g),
                 "with a file to carry or decide": sum(r["verdict"] == "present" and not held(r) for r in g),
                 "undecided": sum(not r["verdict"] for r in g)}
+        if int(gid) in RETIRED:
+            out.append(f"group {gid}: retired {RETIRED[int(gid)]}")
+            continue
         out.append(f"group {gid}: " + ("ready to retire" if not any(back.values()) else
                                        "holds back " + ", ".join(f"{n} {k}" for k, n in back.items() if n)))
     return out
@@ -220,13 +229,27 @@ def main():
     lib_of = dict(libs)
     if CENTRAL not in lib_of:
         sys.exit(f"group {CENTRAL} is not in this Zotero database")
-    # A satellite group this database lacks (not synced here, or left) would drop every row and hand
+    # A group listed as retired is held to having gone, and to having nothing left in it that is not ready.
+    still = sorted(g for g in RETIRED if g in lib_of)
+    if still:
+        sys.exit(f"group(s) {', '.join(map(str, still))} are listed in RETIRED but this Zotero database still holds "
+                 "them: retire them in Zotero and let it sync, or take them out of RETIRED")
+    carried = [r for (g, _), r in prior.items() if int(g) in RETIRED]
+    unready = sorted({r["group_id"] for r in carried if not (held(r) or r["verdict"] == "discard")})
+    if unready:
+        sys.exit(f"retired group(s) {', '.join(unready)} hold rows that are neither a held `present` nor a "
+                 "`discard`: what they held is lost unless it was carried; decide those rows by hand")
+    # Any other satellite group this database lacks (not synced here, or left) would drop every row and hand
     # verdict of it from the file; refuse instead.
-    gone = sorted({g for g, _ in prior} - {str(g) for g in lib_of})
+    gone = sorted({g for g, _ in prior} - {str(g) for g in lib_of} - {str(g) for g in RETIRED})
     if gone:
         sys.exit(f"group(s) {', '.join(gone)} hold rows in {os.path.relpath(OUT, ROOT)} but are not in this "
-                 "Zotero database: sync them here, or remove their rows by hand if they are retired")
+                 "Zotero database: sync them here, or list them in RETIRED once they are retired and ready")
     idx = index(items(con, lib_of[CENTRAL]))
+    for r in carried:
+        if r["verdict"] == "present" and r["library9_key"] not in idx["keys"]:
+            print(f"WARNING: retired {r['group_id']} {r['item_key']}: its central copy {r['library9_key']} is no longer "
+                  "a live item of the central library", file=sys.stderr)
 
     rows, titles = [], []
     for gid, lib in libs:
@@ -266,6 +289,7 @@ def main():
             rows.append(dict(group_id=gid, item_key=it["key"], item_type=it["type"], pdfs=len(it["pdf"]),
                              match_kind=kind, library9_key=k9, central_file=central_file(it, cands, idx),
                              decided_by=who, verdict=verdict, reason=reason))
+    rows += [{**{c: r[c] for c in COLS}, "group_id": int(r["group_id"])} for r in carried]   # as the live rows hold it
     rows.sort(key=lambda r: (int(r["group_id"]), r["item_key"]))
 
     out = render(rows)

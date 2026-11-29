@@ -158,7 +158,7 @@ the drafting session's (2026-11-28), on mechanism, revised by the Plan review (`
 
 ## Phase 6: Retire
 
-- [ ] Triage script's `RETIRED` set and guards; proved by runs with a retired group absent (carried), present
+- [x] Triage script's `RETIRED` set and guards; proved by runs with a retired group absent (carried), present
       (refused), not ready (refused), and an unlisted group absent (refused)
 - [ ] Al retires the five groups as decision 2 settles; after sync, `--check` passes
 - [ ] `research/zotero_libraries.md` revised (merges done, files, discards, retirement date, the personal triage split

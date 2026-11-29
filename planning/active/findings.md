@@ -132,9 +132,28 @@ collects them. `Fisheries/Fish Passage` itself holds two reports; its `reference
 literature, so the fish-passage merges go there. The two Kootenay reports were placed by the place names on their
 first pages (Columbia; Elk, Fernie).
 
+## The RETIRED guards, proved (2026-11-29, m1)
+
+A harness (`retired_proof.py`, in the session's scratch space) loads the triage script, drops group 2517476 from
+`db()`'s temporary copy of the database (never Zotero's files), sets `RETIRED`, writes a test copy of the triage
+file and runs `--check`:
+
+| case | result |
+|---|---|
+| listed retired, absent from the database | passes: its rows carried, the file current, "group 2517476: retired <date>" |
+| listed retired, still in the database | refused |
+| listed retired, absent, one row a hand `merge` | refused (not ready) |
+| not listed, absent | refused, as before |
+| listed retired, absent, a carried row's central key dead | passes with a warning naming the row |
+| nothing listed, all present | unchanged: "ready to retire" |
+
+The first run failed on the summary's sort: carried rows held `group_id` as text, live rows as an int; the carried
+rows are now cast.
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| `TypeError: '<' not supported between instances of 'int' and 'str'` in the triage summary with a group carried | Carried rows' `group_id` cast to int, as the live rows hold it |
 | `0276` live: `upload of IHEYY9RK to CBDKDPST: auth-fail 500` (server 500 at the file authorization; the attachment item was already made) | The driver's refusal held; trashed the empty attachment and re-ran the row (`exists`) |
 | Editing `task_plan.md` by `s.index("## Open decisions")` matched the heading's mention inside a paragraph and cut the decisions list | Restored from HEAD; anchor a heading edit on `\n## Heading\n` and assert it occurs once |
