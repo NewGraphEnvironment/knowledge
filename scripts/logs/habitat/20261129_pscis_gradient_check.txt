@@ -1,17 +1,17 @@
-PSCIS stream slope against link's gradient, knowledge#235, knowledge c85e18e; link 0.78.1, fresh 0.57.0.
-database round trip 0.8 ms (median of 20 SELECT 1; limit 20 ms)
+PSCIS stream slope against link's gradient, knowledge#235, knowledge 11f6097; link 0.78.1, fresh 0.57.0.
+database round trip 0.9 ms (median of 20 SELECT 1; limit 20 ms)
 minimal build: schema fresh_default_minimal, run 20261102_203300-60ab009d; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.57.0; tokens cut-min.acc-v5.grad-seg.q-fwapg
 full build: schema fresh_default, run 20261103_163715-269b585a; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.57.0; tokens cut-full-top.acc-v5.grad-seg.q-fwapg; log rows of run 20261023_074321-24d85e8c set aside (not in log_recompute)
 The flow load is the one the published grades name (data/tune/CH_rear_grades_record.csv).
 PSCIS assessments (whse_fish.pscis_assessment_svw): 19905 rows, 13097 with a stream slope, newest assessment 2025-11-12, md5 of (id, slope) 2505a7384594. Modelled crossings: 524579.
 link's xref overrides: 3657 rows (md5 c5a46244fcc1).
 
-Placed: 16925 crossings in the 241 groups link built (0 placed in two groups by the xref, kept in the group its modelled crossing names); by the snap 13951, by the xref 2974.
+Placed: 16925 crossings in the 241 groups link built (0 placed in two groups by the xref, each kept once, in the first group by code); by the snap 13951, by the xref 2974.
 link's own PSCIS barrier rows (fresh_default.barriers_pscis_unified): 10121, of which 10121 of 10121 (100.0 %) have a crossing placed here within 1 m on the same blue line.
 Crossings PSCIS calls a barrier or potential barrier: 10000; at one of link's barrier rows: 9920 of 10000 (99.2 %).
 Leftover working_<wsg>.pscis tables (an unrecorded run): 126 tables, 11492 crossings; of the 11492 placed here too, same blue line 11492 of 11492 (100.0 %), and of those within 1 m 11492 of 11492 (100.0 %).
 
-Funnel: 19905 assessments; 13097 with a stream slope; 49 of those negative (dropped), 830 zero (kept); placed 10919 of the 13028 kept.
+Funnel: 19905 assessments; 13097 with a stream slope; 69 of those negative (dropped), 936 zero (kept), 13028 kept; placed 10919 of the 13028 kept (49 negative and 830 zero among all placed crossings).
 
 ## placement by snap band (crossings with a kept slope)
  snap_band crossings name_match_pct at_link_barrier_pct confirmed_pct
@@ -40,7 +40,7 @@ Break class: at a break 10847, inside a segment 64. A segment below found for 10
 Parent table: 5546370 rows, full run 20261103_163715-269b585a, minimal run 20261102_203300-60ab009d (link 193cb8a).
 A direct placement on fresh_default_minimal: 10911 crossings; its gradient differs from the parent read above the crossing at 70 (a full segment straddling two minimal ones, or the window taking another segment).
 On the stream branch (edge types 1000,1100,2000,2300 on both sides, no river, lake, wetland or manmade polygon): 10583 of 10911.
-At or just below a break: 10533 of 10583 (99.5 %) of the stream branch; of those, the break is not an Atlas line's own start (link's cut) at 10515 of 10533 (99.8 %). An upper bound on agreement with link's cuts: link cuts only the crossings its break order and filters keep.
+At or just below a break: 10533 of 10583 (99.5 %) of the stream branch; of those, the break is not an Atlas line's own start (no Atlas line on the blue line starts within 1 m: link's cut) at 10502 of 10533 (99.7 %). An upper bound on agreement with link's cuts: link cuts only the crossings its break order and filters keep.
 
 Walks from 10911 crossing positions on `pick`, 1 and 3 m3/s: 10911 start-and-source pairs read from the walk cache, 0 walked and added to it.
 
