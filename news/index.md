@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.4.54
 
 - The methodology, chinook rearing and stream-splits articles define
   each term before they use it and call one thing by one name
