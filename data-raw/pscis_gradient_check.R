@@ -343,7 +343,7 @@ say(paste("link's own PSCIS barrier rows (%s.barriers_pscis_unified): %d, of whi
 bar <- pl$barrier_result %in% c("BARRIER", "POTENTIAL")
 say(paste("Placed crossings (with or without a slope) PSCIS calls a barrier or potential barrier: %d; at one of",
           "link's barrier rows: %s."), sum(bar), pct(sum(pl$at_link_barrier[bar]), sum(bar)))
-# the leftover working tables of an unrecorded run: another, older reading of link's pick
+# the leftover working tables of an unrecorded run: another reading of link's pick
 wk <- q("SELECT table_schema FROM information_schema.columns
          WHERE table_schema LIKE 'working\\_%' AND table_name = 'pscis'
            AND column_name IN ('stream_crossing_id', 'blue_line_key', 'downstream_route_measure')
@@ -553,6 +553,28 @@ say("Zero slopes on the stream branch: %d of %d confirmed crossings, %d of %d un
     paste(sprintf("%s %d of %d", names(table(sb$crossing_type_code)),
                   tapply(sb$meas == 0, sb$crossing_type_code, sum), table(sb$crossing_type_code)), collapse = ", "))
 
+# the zeros are not spread evenly (they gather at bridges and unconfirmed crossings, and rise with stream order), so
+# every stratum is read again on the crossings with a slope above 0: a stratum's agreement then is not its share of
+# zeros
+nz <- filter(sb, meas > 0)
+say("")
+say("Crossings on the stream branch with a slope above 0: %d of %d.", nrow(nz), nrow(sb))
+block("slope above 0: against each gradient", all_ways(nz))
+block("slope above 0: by whether the crossing is confirmed", all_ways(nz, "confirmed", brief))
+block("slope above 0: by snap band", all_ways(nz, "snap_band", brief))
+block("slope above 0: by stream order", all_ways(nz, "stream_order", brief))
+block(sprintf("slope above 0: by distance above a river of %g m3/s (m)", q_walk[1]),
+      all_ways(nz, paste0("dclass_q", q_walk[1]), brief))
+block("slope above 0: by crossing type", all_ways(nz, "crossing_type_code", brief))
+block(sprintf("slope above 0: confirmed crossings snapped within %g m", snap_bands[3]),
+      all_ways(filter(nz, confirmed, distance_to_stream <= snap_bands[3])))
+block("zero share on the stream branch by stream order and by crossing type",
+      bind_rows(lapply(list(paste("order", sb$stream_order), paste("type", sb$crossing_type_code)), function(k) {
+        sb |>
+          group_by(stratum = k) |>
+          summarise(crossings = n(), zero_pct = round(100 * mean(meas == 0), 1), .groups = "drop")
+      })))
+
 # context: FDIS site gradients on the same blue line within fdis_window_m (no second reading at a crossing)
 f_vl <- file.path(evidence_dir, "visits_link.csv")
 if (file.exists(f_vl)) {
@@ -575,6 +597,10 @@ if (file.exists(f_vl)) {
   block("context: PSCIS slope against the nearest FDIS site gradient (ratio PSCIS/FDIS), and each against the parent",
         bind_rows(pscis_vs_fdis = agree(nn$meas, nn$fdis), pscis_vs_parent = agree(nn$meas, nn$up_parent),
                   fdis_vs_parent = agree(nn$fdis, nn$up_parent), .id = "pair"))
+  n2 <- filter(nn, meas > 0)
+  block(sprintf("the same, the %d of them with a PSCIS slope above 0", nrow(n2)),
+        bind_rows(pscis_vs_fdis = agree(n2$meas, n2$fdis), pscis_vs_parent = agree(n2$meas, n2$up_parent),
+                  fdis_vs_parent = agree(n2$fdis, n2$up_parent), .id = "pair"))
 } else {
   say("No %s: the FDIS context is skipped.", f_vl)
 }
@@ -585,23 +611,28 @@ lim <- thr |>
   filter(component == "gradient", !is.na(value)) |>
   transmute(rule_id, species_code, stage, key = paste(species_code, stage, sep = "_"), limit = as.numeric(value),
             status)
-flips <- bind_rows(lapply(seq_len(nrow(lim)), function(i) {
-  g <- grp$watershed_group_code[grp$rule_id == lim$rule_id[i]]
-  ac <- paste0("dn_access_", tolower(lim$species_code[i]))
-  if (!ac %in% names(sb)) stop("no ", ac, " on ", schema_full, call. = FALSE)
-  dd <- sb[sb$watershed_group_code %in% g & !is.na(sb[[ac]]) & sb[[ac]] > 0, , drop = FALSE]
-  tune <- read_csv(file.path("data/tune", paste0(lim$key[i], "_tune.csv")), show_col_types = FALSE)
-  lad <- sort(unique(tune$grad_max))
-  bind_rows(lapply(c("dn_parent", "up_parent", "fwa_gradient"),
-                   function(a) knw_gradient_flips(dd, lim$limit[i], a, lad))) |>
-    mutate(key = lim$key[i], status = lim$status[i], limit = lim$limit[i], groups = length(g), .before = 1)
-}))
+flip_tbl <- function(pop) {
+  bind_rows(lapply(seq_len(nrow(lim)), function(i) {
+    g <- grp$watershed_group_code[grp$rule_id == lim$rule_id[i]]
+    ac <- paste0("dn_access_", tolower(lim$species_code[i]))
+    if (!ac %in% names(pop)) stop("no ", ac, " on ", schema_full, call. = FALSE)
+    dd <- pop[pop$watershed_group_code %in% g & !is.na(pop[[ac]]) & pop[[ac]] > 0, , drop = FALSE]
+    tune <- read_csv(file.path("data/tune", paste0(lim$key[i], "_tune.csv")), show_col_types = FALSE)
+    lad <- sort(unique(tune$grad_max))
+    bind_rows(lapply(c("dn_parent", "up_parent", "fwa_gradient"),
+                     function(a) knw_gradient_flips(dd, lim$limit[i], a, lad))) |>
+      mutate(key = lim$key[i], status = lim$status[i], limit = lim$limit[i], groups = length(g), .before = 1)
+  }))
+}
+flips <- flip_tbl(sb)
 block(paste("flips at each published limit: stream-branch crossings in the key's groups whose segment below is",
             "accessible to the species (dn_parent: the parent gradient below the crossing; up_parent: above it;",
-            "fwa_gradient: the Atlas line, the sensitivity). The slope is taken on either side of the road, on a",
-            "stretch the form does not size, and the road fill is in the Atlas line's profile, not in the crew's",
-            "slope."),
+            "fwa_gradient: the Atlas line, the sensitivity; band: the modelled gradient within one step of the key's",
+            "ladder, meas_band the same window on the slope). The slope is taken on either side of the road, on a",
+            "stretch the form does not size; the crew is sent beyond the right-of-way only at a lake, wetland or",
+            "river confluence, so the road fill can sit in either reading."),
       flips)
+block("the same, on crossings with a slope above 0", flip_tbl(nz))
 
 # ---- write -------------------------------------------------------------------------------------------------------
 dir.create(dirname(path_csv), showWarnings = FALSE, recursive = TRUE)
