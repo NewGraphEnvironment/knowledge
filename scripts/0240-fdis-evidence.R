@@ -17,6 +17,9 @@
 #     is asserted only where the visit has a known catch (fish of other species, or NFC).
 #   - measured_vs_modelled is reported only where the FWA width is MODELLED: FWA's
 #     FIELD_MEASUREMENT widths are these same FISS sites.
+#   - SITE SPAN (#23, #231): fdis_sites.csv carries the stretch each visit fished, upstream_route_measure, from its
+#     downstream_route_measure up its blue line for the fished length and cut at the line's top (flag_span_capped),
+#     by knw_fdis_span(); a missing, zero or sentinel fished length gives none.
 #   - PLACEMENT is 0230's (#91): fdis_sites.csv carries how each visit reached its stream
 #     (snap_method, snap_confirmed, snap_moved, nearest_distance_m). flag_far_snap in
 #     data/fdis_evidence.csv is 0230's limits (snap_limit unconfirmed, snap_limit_code confirmed),
@@ -107,8 +110,19 @@ basin <- DBI::dbGetQuery(conn, "SELECT linear_feature_id, left(fwa_watershed_cod
                                   FROM whse_basemapping.fwa_stream_networks_sp
                                  WHERE linear_feature_id = ANY($1::bigint[])",
                          params = list(paste0("{", paste(format(lf, scientific = FALSE, trim = TRUE), collapse = ","), "}")))
+# each blue line's top measure, where a visit's fished span is cut (knw_fdis_span())
+blk <- paste0("{", paste(format(unique(na.omit(sites$blue_line_key)), scientific = FALSE, trim = TRUE), collapse = ","),
+              "}")
+line_top <- DBI::dbGetQuery(conn, "SELECT blue_line_key, max(upstream_route_measure) AS line_top_m
+                                     FROM whse_basemapping.fwa_stream_networks_sp
+                                    WHERE blue_line_key = ANY($1::bigint[]) GROUP BY blue_line_key",
+                            params = list(blk))
 DBI::dbDisconnect(conn)
 sites <- sites |> left_join(basin, by = "linear_feature_id")
+span <- knw_fdis_span(sites$downstream_route_measure, sites$fished_length_m,
+                      line_top$line_top_m[match(sites$blue_line_key, line_top$blue_line_key)])
+sites$upstream_route_measure <- span$upstream_route_measure
+sites$span_capped <- span$flag_span_capped
 
 # ---- measured fish -> size class --------------------------------------------
 # knw_size_class() (pkg/R/size_class.R): half-open classes, and an error if the breaks
@@ -176,8 +190,10 @@ site_out <- sites |>
          n_char = n_bt + n_dv + n_char_other,
          across(c(present_CH, present_char), ~ coalesce(.x, FALSE)),
          cw_comparable = channel_width_source == "MODELLED" & !is.na(channel_width_m)) |>
+  # the span's flag is named here, beside its measure, not swept up by starts_with("flag_") below
   select(site_visit, watershed_group_code, fwa_basin, blue_line_key, downstream_route_measure,
-         linear_feature_id, distance_to_stream, snap_method, snap_confirmed, snap_moved, nearest_distance_m,
+         upstream_route_measure, flag_span_capped = span_capped, linear_feature_id, distance_to_stream, snap_method,
+         snap_confirmed, snap_moved, nearest_distance_m,
          gnis_name, utm_zone, utm_easting, utm_northing,
          date, year, month, n_pass, fishing_time_s, area_m2, fished_length_m, agency, data_set,
          gradient_pct, gradient2_pct, channel_width_m, wetted_width_m, n_cw_measures, bed_dominant,

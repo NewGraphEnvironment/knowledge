@@ -423,11 +423,19 @@ pal <- c(knowledge = "#0072B2", fwapg = "#009E73", link = "#D55E00", wet = "#56B
          source = "#DDDDDD")
 ink <- c(knowledge = "#FFFFFF", fwapg = "#FFFFFF", link = "#FFFFFF", wet = "#000000", fresh = "#000000",
          source = "#000000")
+# a Graphviz HTML-like label: wrapped at w characters, escaped, with the registers' backticked package and tool names in
+# a monospace face, as the article sets them in code font
 lab <- function(x, w = 24) {
-  gsub("'", "\u2019", vapply(x, function(s) paste(strwrap(s, w), collapse = "\\n"), ""), fixed = TRUE)
+  one <- function(s) {
+    l <- gsub("&", "&amp;", strwrap(gsub("'", "\u2019", s, fixed = TRUE), w), fixed = TRUE)
+    l <- gsub(">", "&gt;", gsub("<", "&lt;", l, fixed = TRUE), fixed = TRUE)
+    paste(gsub("`([^`]+)`", '<FONT FACE="monospace">\\1</FONT>', l), collapse = "<BR/>")
+  }
+  unname(vapply(x, one, ""))
 }
+plain <- function(x) gsub("`", "", x, fixed = TRUE)
 node <- function(id, label, pkg, shape = "box", w = 24) {
-  sprintf('%s [label="%s", fillcolor="%s", fontcolor="%s", shape=%s]', id, lab(label, w), pal[pkg], ink[pkg], shape)
+  sprintf('%s [label=<%s>, fillcolor="%s", fontcolor="%s", shape=%s]', id, lab(label, w), pal[pkg], ink[pkg], shape)
 }
 # each package box opens the package's site, each source box its source, each step box its section below
 url_pkg <- c(knowledge = "https://newgraphenvironment.github.io/knowledge/",
@@ -439,20 +447,22 @@ src <- tribble(
   "fwa", "Freshwater Atlas",
   "https://www2.gov.bc.ca/gov/content/data/geographic-data-services/topographic-data/freshwater",
   "pcic", "PCIC streamflow", "https://www.pacificclimate.org/",
-  "obs", "bcfishobs", "https://github.com/smnorris/bcfishobs"
+  "obs", "`bcfishobs`", "https://github.com/smnorris/bcfishobs"
 )
 legend <- function(pkgs) {
   paste0('subgraph cluster_leg { label=""; margin=10; color="#BBBBBB"; style="rounded"; ',
          "node [fontsize=10, width=0.95, height=0.3]\n{ rank=same; ",
-         paste(sprintf('l_%s [label="%s", fillcolor="%s", fontcolor="%s"%s]', pkgs, pkgs, pal[pkgs], ink[pkgs],
+         paste(sprintf('l_%s [label=<%s>, fillcolor="%s", fontcolor="%s"%s]', pkgs,
+                       lab(ifelse(pkgs %in% names(url_pkg), paste0("`", pkgs, "`"), pkgs)), pal[pkgs], ink[pkgs],
                        ifelse(pkgs %in% names(url_pkg),
                               sprintf(', URL="%s", target="_top", tooltip="%s"', url_pkg[pkgs], pkgs), "")),
                collapse = "; "), " } }")
 }
 sources_row <- paste0('subgraph cluster_src { label=""; margin=10; color="#BBBBBB"; style="rounded,dashed"; ',
                       "node [fontsize=10, width=1.2, height=0.3]\n{ rank=same; ",
-                      paste(sprintf('x_%s [label="%s", fillcolor="%s", fontcolor="%s", URL="%s", target="_top", tooltip="%s"]',
-                                    src$id, src$label, pal["source"], ink["source"], src$url, src$label),
+                      paste(sprintf(paste('x_%s [label=<%s>, fillcolor="%s", fontcolor="%s", URL="%s",',
+                                          'target="_top", tooltip="%s"]'),
+                                    src$id, lab(src$label), pal["source"], ink["source"], src$url, plain(src$label)),
                             collapse = "; "), " } }")
 head_dot <- paste0('graph [rankdir=TB, nodesep=0.3, ranksep=0.25, fontname="Helvetica", bgcolor="transparent"]\n',
                    'node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, width=2.8, ',
@@ -472,16 +482,16 @@ lin <- tribble(
   "fdis", "FDIS electrofishing export (Province of BC)", "source", "ellipse",
   "fwa", "BC Freshwater Atlas", "source", "ellipse",
   "pcic", "PCIC VIC-GL runoff, routed by Raven", "source", "ellipse",
-  "obs", "bcfishobs fish observations", "source", "ellipse",
+  "obs", "`bcfishobs` fish observations", "source", "ellipse",
   "atlas", "Atlas streams in a database", "fwapg", "box",
-  "cross", "PCIC flows put on Atlas streams (the fwapg fork)", "fwapg", "box",
+  "cross", "PCIC flows put on Atlas streams (the `fwapg` fork)", "fwapg", "box",
   "sites", "sites on the stream map", "knowledge", "box",
-  "segs", "link's stream segments, access and habitat", "link", "box",
-  "flow", "flow on each segment, PCIC's or wet's balance", "wet", "box",
+  "segs", "`link`’s stream segments, access and habitat", "link", "box",
+  "flow", "flow on each segment, PCIC’s or `wet`’s balance", "wet", "box",
   "evid", "each site with its segment", "knowledge", "box",
-  "tune", "rules scored and chosen, curves and grades", "knowledge", "box",
-  "cmp", "both rules run on link's streams", "fresh", "box",
-  "pub", "thresholds and grades for link", "knowledge", "box"
+  "tune", "habitat definitions scored and chosen, curves and grades", "knowledge", "box",
+  "cmp", "both habitat definitions run on `link`’s streams", "fresh", "box",
+  "pub", "thresholds and grades for `link`", "knowledge", "box"
 )
 lin_edges <- c("fwa -> atlas", "fdis -> sites", "atlas -> sites", "atlas -> segs", "obs -> segs",
                "pcic -> cross", "atlas -> cross", "cross -> flow", "sites -> evid", "segs -> evid",
