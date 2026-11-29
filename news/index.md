@@ -1,5 +1,30 @@
 # Changelog
 
+## knowledge (development version)
+
+- The stream slope crews measured at assessed road crossings, set
+  against the gradient every habitat rule reads
+  ([\#235](https://github.com/NewGraphEnvironment/knowledge/issues/235)):
+  the gradient track’s second field check after
+  [\#121](https://github.com/NewGraphEnvironment/knowledge/issues/121)’s
+  FDIS sites. `data-raw/pscis_gradient_check.R` places each PSCIS
+  assessment as `link` 0.78.2 (the published build’s) places it, which
+  `link` keeps in no output table (asked of `link` in
+  NewGraphEnvironment/link#529), reads the segment above and below each
+  crossing on the full network and each one’s minimal parent gradient,
+  and compares them with
+  [\#121](https://github.com/NewGraphEnvironment/knowledge/issues/121)’s
+  statistics. On 10,583 crossings on the tuning’s stream branch the
+  published gradient ranks the crews’ slopes at 0.58, and at 0.685 on
+  the 9,811 whose slope is above 0 (the zeros gather at open-bottom
+  structures and at crossings whose placement is not confirmed), about
+  where FDIS sites stand (0.678); it is ahead of the whole Atlas line’s
+  gradient and level with the full segment’s own. The slope is a
+  clinometer reading on either side of the road over an unrecorded
+  length (the 2011 field guide). `research/field_gradient.md` is the
+  write-up; the per-crossing table stays in the ignored
+  `data/pscis_gradient/`. No package code changed.
+
 ## knowledge 0.5.0
 
 - The no-fish layer and its coverage, for report repos
