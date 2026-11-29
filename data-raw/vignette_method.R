@@ -460,7 +460,8 @@ legend <- function(pkgs) {
 }
 sources_row <- paste0('subgraph cluster_src { label=""; margin=10; color="#BBBBBB"; style="rounded,dashed"; ',
                       "node [fontsize=10, width=1.2, height=0.3]\n{ rank=same; ",
-                      paste(sprintf('x_%s [label=<%s>, fillcolor="%s", fontcolor="%s", URL="%s", target="_top", tooltip="%s"]',
+                      paste(sprintf(paste('x_%s [label=<%s>, fillcolor="%s", fontcolor="%s", URL="%s",',
+                                          'target="_top", tooltip="%s"]'),
                                     src$id, lab(src$label), pal["source"], ink["source"], src$url, plain(src$label)),
                             collapse = "; "), " } }")
 head_dot <- paste0('graph [rankdir=TB, nodesep=0.3, ranksep=0.25, fontname="Helvetica", bgcolor="transparent"]\n',

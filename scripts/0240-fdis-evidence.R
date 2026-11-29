@@ -111,11 +111,12 @@ basin <- DBI::dbGetQuery(conn, "SELECT linear_feature_id, left(fwa_watershed_cod
                                  WHERE linear_feature_id = ANY($1::bigint[])",
                          params = list(paste0("{", paste(format(lf, scientific = FALSE, trim = TRUE), collapse = ","), "}")))
 # each blue line's top measure, where a visit's fished span is cut (knw_fdis_span())
-blk <- unique(na.omit(sites$blue_line_key))
+blk <- paste0("{", paste(format(unique(na.omit(sites$blue_line_key)), scientific = FALSE, trim = TRUE), collapse = ","),
+              "}")
 line_top <- DBI::dbGetQuery(conn, "SELECT blue_line_key, max(upstream_route_measure) AS line_top_m
                                      FROM whse_basemapping.fwa_stream_networks_sp
                                     WHERE blue_line_key = ANY($1::bigint[]) GROUP BY blue_line_key",
-                            params = list(paste0("{", paste(format(blk, scientific = FALSE, trim = TRUE), collapse = ","), "}")))
+                            params = list(blk))
 DBI::dbDisconnect(conn)
 sites <- sites |> left_join(basin, by = "linear_feature_id")
 span <- knw_fdis_span(sites$downstream_route_measure, sites$fished_length_m,

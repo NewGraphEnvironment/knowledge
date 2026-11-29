@@ -125,7 +125,8 @@ tables_v3$description[tables_v3$table %in% c("bt_use_visits", "ch_mad_visits", "
         "From v3 written from visits_link by its script, on the province-wide link run; bt_use_visits no longer carries the held-out role, step-5 class or score284 columns (#57).")
 tables_v3$description[tables_v3$table == "fdis_sites"] <-
   paste(tables_v3$description[tables_v3$table == "fdis_sites"],
-        "From v3 it also carries the stretch each visit fished: upstream_route_measure, from the visit's measure up its blue line for the fished length, and flag_span_capped where the line's top cut it short (#23).")
+        paste("From v3 it also carries the stretch each visit fished: upstream_route_measure, from the visit's measure",
+              "up its blue line for the fished length, and flag_span_capped where the line's top cut it short (#23)."))
 tables <- if (version == "v2") tables_v2 else tables_v3
 rownames(tables) <- NULL
 
