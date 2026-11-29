@@ -96,3 +96,15 @@ mandate; the merge stays with me.
   deleted 2796581 at 02:14 UTC, the script refuses, as designed, until that copy is removed.
 - `research/zotero_libraries.md` revised to the outcome; `CLAUDE.md`, "One Zotero library is the source", says the
   four are retired and the fifth kept.
+
+## Review, 2026-11-29 UTC (`/code-check branch`, five rounds)
+- R1: 4 findings (same-document row held at central_file `none`; a library count; two prose over-claims), fixed ae0d9f44.
+- R2: 2 (inside R1's fix: `other` is not "the named copy holds a file"; the judged-files limit, accepted and
+  documented), fixed e1859027.
+- R3: 3 (inside R2's fix: a live test refusing retired groups' frozen rows; summary wording; the KEPT label), fixed
+  297f49d8.
+- R4: 2 (inside R3's fix: early return on frozen `same`/blank hid a lost file; a docstring refusal the code could not
+  make), fixed 5cadde36.
+- R5: re-walked the enumeration of every read of the triage columns, RETIRED and KEPT and the prose about them, 57
+  rows: 56 match; row 54, a research sentence R4 added, widened the warning to every carried row, cut back to the
+  docstring's same-document scope and checked against the two warnings' code. Ended by that enumeration.

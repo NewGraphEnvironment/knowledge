@@ -168,13 +168,13 @@ the drafting session's (2026-11-28), on mechanism, revised by the Plan review (`
 
 ## Validation
 
-- [ ] `python3 data-raw/zotero_library_triage.py --check` exits 0; every row `present` or `discard`; every group
+- [x] `python3 data-raw/zotero_library_triage.py --check` exits 0; every row `present` or `discard`; every group
       ready (or retired)
-- [ ] A second live `0276` run reports only `copy exists`, with no uploads
-- [ ] The public sweep passes over the branch and the issue text written
-- [ ] Each updated store answers a query with a merged document
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] A second live `0276` run reports only `copy exists`, with no uploads
+- [x] The public sweep passes over the branch and the issue text written
+- [x] Each updated store answers a query with a merged document
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 `devtools::test()` reads none of these files, so it is no evidence here. The proof is the triage script re-run after
