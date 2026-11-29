@@ -24,6 +24,19 @@
 - Commits: 5ac54f8, a4aa941, 87f3645, 3b37b1f, ae9efda, c85e18e.
 - Next: /code-check branch, archive, PR.
 
+## Validation, 2026-11-29
+
+- /code-check branch: four rounds (four reviewer agents), ended on an enumeration. Round 1: six findings (funnel
+  population, "beats the full segment", link-cut test, tie wording, one-way barrier check, a local service name).
+  Round 2: three, one inside round 1's fix (the barrier count's population). Then a first claim enumeration fixed four
+  more. Round 3: the mechanism (a statistic read as its label): the zero slopes gather at open-bottom structures,
+  unconfirmed crossings and larger streams; the script now reads every stratum again on slopes above 0, and the
+  write-up was rewritten from that log (published gradient 0.685 on slopes above 0, about FDIS sites' 0.678). Round 4:
+  four labels inside round 3's rewrite (bridges for OBS, the stream-order clause cut, "mostly", enumeration gaps).
+  Third enumeration by construction: 17 claims, none above its source. Verdict `review-verdict.md` at a5184c0.
+- The log was rerun after each code change; each rerun's diff against the previous log held only the intended lines.
+- Commits: 11f6097, fbd286c, 39f7db1, 9612c53, 84a19d8, 54beef8, a5184c0.
+
 ### Resume into a fresh session
 
 ### Resume
