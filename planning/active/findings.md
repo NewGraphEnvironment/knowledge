@@ -154,6 +154,7 @@ rows are now cast.
 
 | Error | Resolution |
 |-------|------------|
+| A waiter on m1 for habitat_modelling2 to leave the database called `/opt/homebrew/bin/sqlite3`, which m1 does not have: every probe failed, read as "not yet", and the loop ran to its one-hour cap | Read the database through Python's sqlite3 (or the PATH's `sqlite3`); gate a waiter on a positive line its probe prints, and make a failed probe print something the loop stops on |
 | `TypeError: '<' not supported between instances of 'int' and 'str'` in the triage summary with a group carried | Carried rows' `group_id` cast to int, as the live rows hold it |
 | `0276` live: `upload of IHEYY9RK to CBDKDPST: auth-fail 500` (server 500 at the file authorization; the attachment item was already made) | The driver's refusal held; trashed the empty attachment and re-ran the row (`exists`) |
 | Editing `task_plan.md` by `s.index("## Open decisions")` matched the heading's mention inside a paragraph and cut the decisions list | Restored from HEAD; anchor a heading edit on `\n## Heading\n` and assert it occurs once |

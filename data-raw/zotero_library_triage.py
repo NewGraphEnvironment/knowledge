@@ -42,7 +42,8 @@ retire when every row is a held `present` or a `discard`; the summary prints one
 A group retired (deleted, or left where another account owns it) is listed in RETIRED with its date. Once
 this database no longer holds it, its rows are carried as they stand; a group listed there that the database
 still holds, or whose rows are not all ready, is refused, and a carried `present` whose central copy is no
-longer live is warned of. Any other group missing from the database is refused, as before.
+longer live is warned of. Any other group missing from the database is refused, as before. A group in KEPT stays
+live here; its summary line says it is kept.
 
 The tracked file carries Zotero ids only. A satellite library's name, and the titles of
 its items, can name a client or a project, which nothing tracked here may (CLAUDE.md, "One
@@ -79,7 +80,10 @@ AUTO = re.compile(r"matched by (pdf_md5|doi|title|title_prefix)")
 PREFIX_MIN = 20
 VERDICTS = {"present", "merge", "discard"}
 SAME = "same document:"
-RETIRED = {}                         # group id -> the date (UTC) it was deleted or left (#251)
+# group id -> the date (UTC) it was retired (#251): 2796581 deleted; the account was already out of the other three,
+# whose local copies were removed that day. 2517476, a collaborator's shared group, is kept.
+RETIRED = {2769586: "2026-11-29", 2796581: "2026-11-29", 2796596: "2026-11-29", 4573988: "2026-11-29"}
+KEPT = {2517476}                     # a satellite group kept, not retired: its summary line says so (#251)
 
 
 def norm(s):
@@ -194,7 +198,8 @@ def readiness(rows):
         if int(gid) in RETIRED:
             out.append(f"group {gid}: retired {RETIRED[int(gid)]}")
             continue
-        out.append(f"group {gid}: " + ("ready to retire" if not any(back.values()) else
+        ready = "kept, every row held" if int(gid) in KEPT else "ready to retire"
+        out.append(f"group {gid}: " + (ready if not any(back.values()) else
                                        "holds back " + ", ".join(f"{n} {k}" for k, n in back.items() if n)))
     return out
 

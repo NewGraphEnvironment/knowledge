@@ -162,8 +162,8 @@ the drafting session's (2026-11-28), on mechanism, revised by the Plan review (`
 
 - [x] Triage script's `RETIRED` set and guards; proved by runs with a retired group absent (carried), present
       (refused), not ready (refused), and an unlisted group absent (refused)
-- [ ] Al retires the five groups as decision 2 settles; after sync, `--check` passes
-- [ ] `research/zotero_libraries.md` revised (merges done, files, discards, retirement date, the personal triage split
+- [x] Al retires the five groups as decision 2 settles; after sync, `--check` passes
+- [x] `research/zotero_libraries.md` revised (merges done, files, discards, retirement date, the personal triage split
       off); `CLAUDE.md`, "One Zotero library is the source", says the satellite libraries are retired
 
 ## Validation

@@ -86,3 +86,13 @@ mandate; the merge stays with me.
   commit m1 had fetched, which the stores' inputs had reached).
 - Queries (hybrid, every row `method hybrid`): statistics returns lahoz-monfort_etal2016Statisticalapproaches,
   temperature mayer_etal2024Thermaltolerance, habitat_modelling shrimpton_heath2003Census (the chinook Ne paper).
+
+## Phase 6, 2026-11-29 UTC
+- Al deleted 2796581 on zotero.org (the API answered 404 for it from about 01:13 UTC; 200 before) and kept 2517476,
+  the collaborator's shared group. Al's account was already out of 2769586, 2796596 and 4573988; their local copies
+  were removed from m1's Zotero. m4 holds only 2517476 and the central library.
+- `RETIRED` lists the four with 2026-11-29; `KEPT` names 2517476. On m4 the triage carries the four, reads 2517476
+  "kept, every row held", and `--check` reports the file current. On m1, whose Zotero still held a local copy of the
+  deleted 2796581 at 02:14 UTC, the script refuses, as designed, until that copy is removed.
+- `research/zotero_libraries.md` revised to the outcome; `CLAUDE.md`, "One Zotero library is the source", says the
+  four are retired and the fifth kept.
