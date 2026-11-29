@@ -68,7 +68,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 18 | #270 | 27: FDIS counts by age class, the workbook second source (1 issue) | open | I | 17, 20 | opus |
 | - [x] 19 | #271 | 28: link-helper temp tables, the score cache's reading (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/294 | E | — | sonnet |
 | - [ ] 20 | #272 | 29: research files folded into topic statements (8 issues) | open | K | — | sonnet |
-| - [ ] 21 | #273 | 30: dormant Zotero libraries merged, personal library triaged (1 issue) | open: needs Al present for the Web API writes | L | — | opus |
+| - [x] 21 | #273 | 30: dormant Zotero libraries merged, personal library triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/298 | L | — | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #140 next), speed (`track:speed`: #85,
 #101; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and publish (#220,
@@ -447,7 +447,7 @@ files one PR takes.
 
 ### 30. Dormant Zotero libraries merged, personal library triaged
 
-- [ ] Carried by move 21, #273
+- [x] Carried by move 21, #273 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/298)
 
 #251, the rest of #13: carry out the 51 `merge` verdicts and attach the files the central library lacks, Al reviews
 the four `discard` verdicts, triage the personal library (its several-PDF items from #126 among them), then Al deletes
