@@ -1,5 +1,5 @@
-PSCIS stream slope against link's gradient, knowledge#235, knowledge 39f7db1; link 0.78.1, fresh 0.57.0.
-database round trip 0.9 ms (median of 20 SELECT 1; limit 20 ms)
+PSCIS stream slope against link's gradient, knowledge#235, knowledge 84a19d8; link 0.78.1, fresh 0.57.0.
+database round trip 1.0 ms (median of 20 SELECT 1; limit 20 ms)
 minimal build: schema fresh_default_minimal, run 20261102_203300-60ab009d; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.57.0; tokens cut-min.acc-v5.grad-seg.q-fwapg
 full build: schema fresh_default, run 20261103_163715-269b585a; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.57.0; tokens cut-full-top.acc-v5.grad-seg.q-fwapg; log rows of run 20261023_074321-24d85e8c set aside (not in log_recompute)
 The flow load is the one the published grades name (data/tune/CH_rear_grades_record.csv).
@@ -459,6 +459,205 @@ Walks from 10911 crossing positions on `pick`, 1 and 3 m3/s: 10911 start-and-sou
       1.96      0.0312      0.1620             65.3
 Zero slopes on the stream branch: 235 of 9218 confirmed crossings, 537 of 1365 unconfirmed; by crossing type CBS 383 of 9739, OBS 366 of 747, OTHER 23 of 97.
 
+Crossings on the stream branch with a slope above 0: 9811 of 10583.
+
+## slope above 0: against each gradient
+        against pairs zero_pairs spearman log_r ratio_p10 ratio_p50 ratio_p90
+      parent_up  9811        136    0.685 0.587      0.29      0.84      2.17
+      parent_dn  9811        137    0.686 0.587      0.29      0.85      2.19
+        full_up  9811        368    0.664 0.548      0.29      0.86      2.55
+        full_dn  9811        322    0.676 0.568      0.33      0.95      2.67
+ minimal_direct  9811        138    0.683 0.586      0.29      0.84      2.17
+     atlas_line  9811        135    0.646 0.562      0.23      0.75      2.00
+ absdiff_p50 absdiff_p90 model_higher_pct
+      0.0262      0.1206             59.2
+      0.0260      0.1176             58.8
+      0.0280      0.1184             56.0
+      0.0249      0.1100             51.4
+      0.0263      0.1213             59.3
+      0.0316      0.1648             64.1
+
+## slope above 0: by whether the crossing is confirmed
+ confirmed    against pairs zero_pairs spearman log_r ratio_p10 ratio_p50
+     FALSE  parent_up   828         21    0.584 0.456      0.18      0.88
+     FALSE  parent_dn   828         22    0.584 0.454      0.18      0.89
+     FALSE atlas_line   828         21    0.530 0.421      0.13      0.79
+      TRUE  parent_up  8983        115    0.693 0.604      0.30      0.84
+      TRUE  parent_dn  8983        115    0.695 0.605      0.30      0.84
+      TRUE atlas_line  8983        114    0.657 0.581      0.23      0.75
+ ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      2.94      0.0242      0.1515             55.9
+      2.94      0.0243      0.1500             55.6
+      2.64      0.0334      0.1948             58.8
+      2.13      0.0264      0.1173             59.5
+      2.13      0.0261      0.1149             59.1
+      1.96      0.0315      0.1617             64.6
+
+## slope above 0: by snap band
+ snap_band    against pairs zero_pairs spearman log_r ratio_p10 ratio_p50
+    [0,10]  parent_up  5880         83    0.720 0.625      0.30      0.85
+    [0,10]  parent_dn  5880         83    0.721 0.624      0.31      0.85
+    [0,10] atlas_line  5880         82    0.687 0.600      0.24      0.77
+   (10,25]  parent_up  1894         29    0.688 0.594      0.29      0.83
+   (10,25]  parent_dn  1894         29    0.687 0.593      0.30      0.84
+   (10,25] atlas_line  1894         29    0.664 0.578      0.23      0.75
+   (25,50]  parent_up  1089         15    0.627 0.523      0.27      0.83
+   (25,50]  parent_dn  1089         15    0.635 0.529      0.27      0.84
+   (25,50] atlas_line  1089         15    0.574 0.498      0.19      0.69
+  (50,150]  parent_up   941          9    0.527 0.426      0.26      0.85
+  (50,150]  parent_dn   941         10    0.532 0.430      0.27      0.85
+  (50,150] atlas_line   941          9    0.448 0.372      0.17      0.74
+      <NA>  parent_up     7          0    0.018 0.173      0.14      1.08
+      <NA>  parent_dn     7          0   -0.270 0.205      0.15      1.18
+      <NA> atlas_line     7          0    0.072 0.238      0.11      1.33
+ ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      2.04      0.0246      0.1080             58.8
+      2.04      0.0245      0.1063             58.5
+      1.91      0.0296      0.1477             63.5
+      2.13      0.0253      0.1168             61.2
+      2.14      0.0248      0.1138             60.6
+      1.99      0.0294      0.1556             65.7
+      2.34      0.0295      0.1446             58.6
+      2.35      0.0289      0.1391             58.0
+      1.95      0.0395      0.2065             66.0
+      3.29      0.0351      0.1926             58.0
+      3.33      0.0350      0.1826             58.0
+      2.94      0.0477      0.2357             62.7
+      5.83      0.0152      0.0596             42.9
+      8.99      0.0099      0.0538             28.6
+      9.17      0.0258      0.2449             42.9
+
+## slope above 0: by stream order
+ stream_order    against pairs zero_pairs spearman log_r ratio_p10 ratio_p50
+            1  parent_up  4278         29    0.656 0.583      0.25      0.77
+            1  parent_dn  4278         28    0.661 0.586      0.26      0.78
+            1 atlas_line  4278         28    0.580 0.535      0.18      0.65
+            2  parent_up  2997         30    0.677 0.564      0.31      0.87
+            2  parent_dn  2997         32    0.677 0.563      0.31      0.88
+            2 atlas_line  2997         30    0.647 0.550      0.26      0.79
+            3  parent_up  1799         40    0.690 0.535      0.34      0.88
+            3  parent_dn  1799         40    0.689 0.534      0.34      0.89
+            3 atlas_line  1799         40    0.673 0.526      0.30      0.83
+            4  parent_up   592         25    0.621 0.534      0.44      1.02
+            4  parent_dn   592         25    0.620 0.531      0.44      1.02
+            4 atlas_line   592         25    0.618 0.530      0.40      1.02
+            5  parent_up   141         12    0.488 0.362      0.48      1.21
+            5  parent_dn   141         12    0.484 0.360      0.48      1.19
+            5 atlas_line   141         12    0.488 0.362      0.43      1.19
+            6  parent_up     3          0    0.866 0.996      1.07      2.04
+            6  parent_dn     3          0    0.866 0.996      1.07      2.04
+            6 atlas_line     3          0    0.866 0.996      1.07      2.04
+            7  parent_up     1          0       NA    NA      9.09      9.09
+            7  parent_dn     1          0       NA    NA      9.09      9.09
+            7 atlas_line     1          0       NA    NA      9.09      9.09
+ ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      2.04      0.0373      0.1620             63.9
+      2.04      0.0367      0.1547             63.3
+      1.80      0.0498      0.2178             70.2
+      2.05      0.0252      0.1015             57.7
+      2.05      0.0249      0.1015             57.6
+      1.90      0.0291      0.1334             62.9
+      2.27      0.0169      0.0680             56.6
+      2.25      0.0169      0.0672             56.5
+      2.20      0.0192      0.0881             59.7
+      3.44      0.0132      0.0469             45.3
+      3.45      0.0132      0.0468             45.1
+      3.37      0.0133      0.0536             45.9
+      5.86      0.0103      0.0915             36.9
+      5.86      0.0101      0.0915             36.9
+      5.86      0.0101      0.0907             36.9
+      2.34      0.0102      0.0114             33.3
+      2.34      0.0102      0.0114             33.3
+      2.34      0.0102      0.0114             33.3
+      9.09      0.0089      0.0089              0.0
+      9.09      0.0089      0.0089              0.0
+      9.09      0.0089      0.0089              0.0
+
+## slope above 0: by distance above a river of 1 m3/s (m)
+   dclass_q1    against pairs zero_pairs spearman log_r ratio_p10 ratio_p50
+  (-Inf,250]  parent_up  1319         29    0.606 0.454      0.20      0.81
+  (-Inf,250]  parent_dn  1319         29    0.606 0.453      0.21      0.82
+  (-Inf,250] atlas_line  1319         29    0.519 0.424      0.12      0.60
+ (1000,2000]  parent_up  1294         14    0.699 0.624      0.31      0.85
+ (1000,2000]  parent_dn  1294         14    0.701 0.628      0.32      0.86
+ (1000,2000] atlas_line  1294         14    0.676 0.605      0.26      0.77
+ (2000, Inf]  parent_up  5144         82    0.692 0.611      0.31      0.85
+ (2000, Inf]  parent_dn  5144         83    0.693 0.611      0.31      0.85
+ (2000, Inf] atlas_line  5144         81    0.669 0.593      0.27      0.81
+  (250,1000]  parent_up  1938         11    0.690 0.604      0.28      0.82
+  (250,1000]  parent_dn  1938         11    0.691 0.604      0.29      0.84
+  (250,1000] atlas_line  1938         11    0.630 0.566      0.20      0.70
+  none found  parent_up   116          0    0.566 0.529      0.19      0.74
+  none found  parent_dn   116          0    0.566 0.529      0.19      0.74
+  none found atlas_line   116          0    0.538 0.529      0.16      0.63
+ ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      2.50      0.0360      0.2175             59.6
+      2.52      0.0356      0.2083             58.7
+      2.05      0.0688      0.3010             70.7
+      2.16      0.0252      0.1048             59.5
+      2.16      0.0247      0.1022             58.7
+      1.92      0.0320      0.1362             64.4
+      2.10      0.0225      0.0942             58.4
+      2.10      0.0223      0.0930             58.4
+      2.04      0.0249      0.1170             61.0
+      2.17      0.0310      0.1514             60.5
+      2.21      0.0307      0.1469             59.8
+      1.87      0.0426      0.1916             67.2
+      2.13      0.0320      0.1063             63.8
+      2.13      0.0320      0.1063             63.8
+      1.79      0.0434      0.1438             70.7
+
+## slope above 0: by crossing type
+ crossing_type_code    against pairs zero_pairs spearman log_r ratio_p10
+                CBS  parent_up  9356        131    0.688 0.599      0.29
+                CBS  parent_dn  9356        132    0.690 0.599      0.30
+                CBS atlas_line  9356        130    0.650 0.574      0.23
+                OBS  parent_up   381          5    0.683 0.546      0.38
+                OBS  parent_dn   381          5    0.682 0.545      0.38
+                OBS atlas_line   381          5    0.621 0.510      0.29
+              OTHER  parent_up    74          0    0.485 0.342      0.01
+              OTHER  parent_dn    74          0    0.485 0.342      0.01
+              OTHER atlas_line    74          0    0.421 0.344      0.01
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.84      2.16      0.0262      0.1186             59.5
+      0.84      2.17      0.0259      0.1157             59.1
+      0.75      1.99      0.0315      0.1633             64.6
+      1.00      2.91      0.0245      0.1583             49.3
+      1.01      2.91      0.0249      0.1583             49.1
+      0.97      2.63      0.0310      0.1882             51.2
+      0.68      1.88      0.0439      0.1536             68.9
+      0.68      1.88      0.0439      0.1536             68.9
+      0.60      1.87      0.0593      0.1881             67.6
+
+## slope above 0: confirmed crossings snapped within 25 m
+        against pairs zero_pairs spearman log_r ratio_p10 ratio_p50 ratio_p90
+      parent_up  7136         95    0.719 0.634      0.31      0.84      2.05
+      parent_dn  7136         94    0.719 0.634      0.31      0.85      2.05
+        full_up  7136        263    0.695 0.595      0.31      0.87      2.38
+        full_dn  7136        208    0.702 0.604      0.34      0.93      2.44
+ minimal_direct  7136         95    0.717 0.633      0.31      0.84      2.05
+     atlas_line  7136         94    0.690 0.613      0.25      0.76      1.90
+ absdiff_p50 absdiff_p90 model_higher_pct
+      0.0251      0.1091             59.5
+      0.0248      0.1072             59.1
+      0.0268      0.1064             56.2
+      0.0238      0.1029             52.6
+      0.0252      0.1101             59.6
+      0.0296      0.1478             64.3
+
+## zero share on the stream branch by stream order and by crossing type
+    stratum crossings zero_pct
+    order 1      4544      5.9
+    order 2      3196      6.2
+    order 3      1976      9.0
+    order 4       686     13.7
+    order 5       175     19.4
+    order 6         5     40.0
+    order 7         1      0.0
+   type CBS      9739      3.9
+   type OBS       747     49.0
+ type OTHER        97     23.7
+
 FDIS context (~/Projects/repo/knowledge/data/fdis/derived, md5 c746c582): 378 stream-branch crossings with an FDIS site gradient within 200 m on the same blue line.
 
 ## context: PSCIS slope against the nearest FDIS site gradient (ratio PSCIS/FDIS), and each against the parent
@@ -471,7 +670,17 @@ FDIS context (~/Projects/repo/knowledge/data/fdis/derived, md5 c746c582): 378 st
       0.0271      0.1237             61.1
       0.0217      0.0802             59.5
 
-## flips at each published limit: stream-branch crossings in the key's groups whose segment below is accessible to the species (dn_parent: the parent gradient below the crossing; up_parent: above it; fwa_gradient: the Atlas line, the sensitivity). The slope is taken on either side of the road, on a stretch the form does not size, and the road fill is in the Atlas line's profile, not in the crew's slope.
+## the same, the 347 of them with a PSCIS slope above 0
+            pair pairs zero_pairs spearman log_r ratio_p10 ratio_p50 ratio_p90
+   pscis_vs_fdis   347          1    0.497 0.388      0.36      1.00      3.00
+ pscis_vs_parent   347          1    0.644 0.540      0.36      0.89      2.02
+  fdis_vs_parent   347          2    0.707 0.669      0.35      0.85      1.87
+ absdiff_p50 absdiff_p90 model_higher_pct
+      0.0250      0.1050             45.2
+      0.0245      0.0993             57.6
+      0.0223      0.0792             59.9
+
+## flips at each published limit: stream-branch crossings in the key's groups whose segment below is accessible to the species (dn_parent: the parent gradient below the crossing; up_parent: above it; fwa_gradient: the Atlas line, the sensitivity; band: the modelled gradient within one step of the key's ladder, meas_band the same window on the slope). The slope is taken on either side of the road, on a stretch the form does not size; the crew is sent beyond the right-of-way only at a lake, wetland or river confluence, so the road fill can sit in either reading.
       key       status  limit groups      against visits flips_pct         band
   BT_rear       fitted 0.1049     76    dn_parent   4886      16.7 (0.09, 0.11]
   BT_rear       fitted 0.1049     76    up_parent   4886      16.9 (0.09, 0.11]
@@ -538,5 +747,73 @@ FDIS context (~/Projects/repo/knowledge/data/fdis/derived, md5 c746c582): 378 st
                       6                      2
                       6                      4
                       4                     76
+
+## the same, on crossings with a slope above 0
+      key       status  limit groups      against visits flips_pct         band
+  BT_rear       fitted 0.1049     76    dn_parent   4537      16.0 (0.09, 0.11]
+  BT_rear       fitted 0.1049     76    up_parent   4537      16.3 (0.09, 0.11]
+  BT_rear       fitted 0.1049     76 fwa_gradient   4537      22.8 (0.09, 0.11]
+ BT_spawn       fitted 0.2500     22    dn_parent   1584       1.8   (0.2, 0.3]
+ BT_spawn       fitted 0.2500     22    up_parent   1584       2.0   (0.2, 0.3]
+ BT_spawn       fitted 0.2500     22 fwa_gradient   1584       9.9   (0.2, 0.3]
+  CH_rear       fitted 0.0900     45    dn_parent   1843       9.6 (0.07, 0.11]
+  CH_rear       fitted 0.0900     45    up_parent   1843       9.9 (0.07, 0.11]
+  CH_rear       fitted 0.0900     45 fwa_gradient   1843      18.3 (0.07, 0.11]
+  CO_rear       fitted 0.0549     63    dn_parent   1818      28.3 (0.04, 0.07]
+  CO_rear       fitted 0.0549     63    up_parent   1818      28.5 (0.04, 0.07]
+  CO_rear       fitted 0.0549     63 fwa_gradient   1818      32.3 (0.04, 0.07]
+  GR_rear       fitted 0.0549     27    dn_parent    141      28.4 (0.04, 0.07]
+  GR_rear       fitted 0.0549     27    up_parent    141      28.4 (0.04, 0.07]
+  GR_rear       fitted 0.0549     27 fwa_gradient    141      28.4 (0.04, 0.07]
+  ST_rear       fitted 0.0849     11    dn_parent    434      17.7 (0.07, 0.09]
+  ST_rear       fitted 0.0849     11    up_parent    434      17.5 (0.07, 0.09]
+  ST_rear       fitted 0.0849     11 fwa_gradient    434      27.6 (0.07, 0.09]
+ WCT_rear underpowered 0.2500      6    dn_parent    953       0.7   (0.2, 0.3]
+ WCT_rear underpowered 0.2500      6    up_parent    953       0.9   (0.2, 0.3]
+ WCT_rear underpowered 0.2500      6 fwa_gradient    953       8.3   (0.2, 0.3]
+ band_visits band_flips_pct meas_band_visits meas_band_flips_pct meas_on_limit
+         356           35.4              232                50.4             0
+         355           34.9              232                50.4             0
+         326           35.3              232                57.8             0
+          27           18.5               44                27.3            12
+          29           20.7               44                29.5            12
+         122           32.8               44                45.5            12
+         242           39.7              129                30.2            23
+         244           39.8              129                31.0            23
+         249           44.6              129                37.2            23
+         593           42.2              369                48.8             0
+         591           41.6              369                48.2             0
+         439           39.6              369                45.3             0
+          49           46.9               33                48.5             0
+          48           45.8               33                48.5             0
+          38           42.1               33                48.5             0
+          44           40.9               35                48.6             0
+          44           40.9               35                51.4             0
+          48           39.6               35                57.1             0
+           4           25.0               21                19.0             7
+           7           42.9               21                19.0             7
+          74           24.3               21                47.6             7
+ meas_above_model_below meas_below_model_above
+                    291                    437
+                    285                    454
+                    200                    836
+                     27                      1
+                     27                      5
+                     15                    142
+                    108                     69
+                    108                     74
+                     65                    272
+                    197                    318
+                    195                    323
+                    151                    436
+                     12                     28
+                     12                     28
+                     10                     30
+                     32                     45
+                     30                     46
+                     21                     99
+                      6                      1
+                      6                      3
+                      4                     75
 
 Per-crossing table: data/pscis_gradient/20261129_pscis_gradient.csv (ignored: PSCIS is an Access Only layer).

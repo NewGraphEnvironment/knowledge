@@ -30,53 +30,55 @@ is a different reading: two or more places along a surveyed site, as long a dist
 set against the published gradient on each side of the crossing, with #121's statistics: rank and log correlation, the
 spread of the measured/modelled ratio, and flips at each published limit.
 
-**The answer.** On 10,583 crossings on the tuning's stream branch, the published gradient ranks crossings with a
-correlation of 0.58 against the crew's slope, against FDIS sites' 0.68 on the minimal network's own segments (#121's
-rerun). The gap lies in the reading, not the network. Where a crossing is confirmed and snapped within 25 m the
-correlation is 0.71, and on culverts alone 0.65. Where an FDIS site lies within 200 m of a crossing on the same stream,
-the FDIS gradient follows the model (0.73) far better than it follows the crossing's slope (0.36). So a crossing's slope
-is the noisier of the two field readings. It agrees with #121 where #121 was clear: the segment gradients beat the
-whole Atlas line's, the model pulls toward the middle, and near a limit it says little about which side a stream is on.
-Between the published reading and the full segment's own it does not choose: they rank crossings alike, as they did
-FDIS sites (0.678 against 0.690).
+**The answer.** On 10,583 crossings on the tuning's stream branch, the published gradient ranks crews' slopes with a
+correlation of 0.58. That figure is set mostly by the 772 crossings recorded at 0, which gather at bridges (366 of
+747, against 4 % of culverts) and at crossings whose placement is not confirmed (537 of 1,365). On the 9,811 crossings with a slope above 0 the correlation
+is 0.685, the level of FDIS sites against the minimal network's own segments (0.678, #121's rerun, which keeps the
+sites recorded at 0). Where an FDIS site lies within 200 m of such a crossing on the same stream (347 crossings), the
+FDIS gradient follows the model a little better than the crossing's slope does (0.71 against 0.64), and the two field
+readings agree with each other less than either does with the model (0.50). The check agrees with #121 where #121 was
+clear: the segment gradients beat the whole Atlas line's, the model pulls toward the middle, and near a limit it says
+little about which side a stream is on.
 
-| against (stream branch, 10,583 crossings) | rank r | log r | ratio p10–p50–p90 | median abs. difference | model higher |
-|---|---:|---:|---|---:|---:|
-| published: minimal parent, segment above | 0.581 | 0.587 | 0.29–0.84–2.17 | 2.8 points | 62 % |
-| published: minimal parent, segment below | 0.582 | 0.587 | 0.29–0.85–2.19 | 2.8 points | 62 % |
-| full segment above the crossing | 0.568 | 0.548 | 0.29–0.86–2.55 | 2.9 points | 59 % |
-| full segment below the crossing | 0.581 | 0.568 | 0.33–0.95–2.67 | 2.6 points | 54 % |
-| the whole Atlas line | 0.547 | 0.562 | 0.23–0.75–2.00 | 3.3 points | 66 % |
+| against (stream branch) | rank r, all 10,583 | rank r, 9,811 above 0 | median abs. difference, all | p90 abs. difference, all | model higher, all |
+|---|---:|---:|---:|---:|---:|
+| published: minimal parent, segment above | 0.581 | 0.685 | 2.8 points | 13.4 points | 62 % |
+| published: minimal parent, segment below | 0.582 | 0.686 | 2.8 points | 13.3 points | 62 % |
+| full segment above the crossing | 0.568 | 0.664 | 2.9 points | 13.1 points | 59 % |
+| full segment below the crossing | 0.581 | 0.676 | 2.6 points | 12.2 points | 54 % |
+| the whole Atlas line | 0.547 | 0.646 | 3.3 points | 18.0 points | 66 % |
+
+The log also gives each reading's log correlation and measured/modelled ratio; those are taken over the pairs where
+both values are above 0, a different set of crossings for each reading, so they are not compared here.
 
 ## What it shows
 
-- **Both segment gradients beat the Atlas line; neither beats the other.** Against the whole Atlas line, the published
-  reading ranks crossings better (0.581 against 0.547) and its large errors are smaller (p90 13.4 against 18.0
-  points), as at FDIS sites. Against the full segment's own gradient it is a draw: the full segment below a crossing
-  ranks as well (0.581) and is off by less (median difference 2.6 against 2.8 points, p90 12.2 against 13.4), while
-  the published reading ranks confirmed crossings within 25 m better (0.711 against 0.696). The log correlations and
-  ratios in the table are over the pairs where both values are above 0, a different set of crossings for each reading
-  (908 left out against the parent above, 1,094 against the full segment below), so they are not compared here.
-  The full network cuts a segment at almost every assessed crossing (99.5 % of stream-branch crossings sit at a
-  break, 99.7 % of those where no Atlas line starts); the minimal network is cut only at barriers and access
-  gradients, and the published readings above and below a crossing agree with the crew almost identically (rank r
-  0.581 and 0.582).
+- **Both segment gradients beat the Atlas line; neither beats the other.** Against the whole Atlas line the published
+  reading ranks crossings better (0.581 against 0.547; 0.685 against 0.646 above 0) and its large errors are smaller
+  (p90 13.4 against 18.0 points), as at FDIS sites. Against the full segment's own gradient it is a draw: the full
+  segment below a crossing ranks about as well (0.581; 0.676 above 0) and is off by less (median 2.6 against 2.8
+  points, p90 12.2 against 13.4). The full network cuts a segment at almost every assessed crossing (99.5 % of
+  stream-branch crossings sit at a break, 99.7 % of those where no Atlas line starts); the minimal network is cut
+  only at barriers and access gradients, and the published readings above and below a crossing agree with the crew
+  almost identically.
 - **It pulls toward the middle.** The model reads higher than the crew at 96 % of crossings recorded at 0, 72 % of
-  those above 0 up to 3 %, and 15 % of those above 30 %. Agreement falls with stream order (rank r 0.58 on orders 1 and
-  2, 0.41 on order 4, 0.31 on order 5) and within 250 m above a river of 1 m³/s (0.48, against 0.63 farther than 2
-  km).
-- **Bridges and zeros.** Open-bottom structures barely rank at all (rank r 0.07 on 747), because half of them carry a
-  slope of 0; a culvert (9,739) ranks at 0.65. A zero is kept (a clinometer reads 0 on flat water), but most of the
-  stream branch's 772 zeros (537) sit at the 1,365 crossings that are not confirmed, against 235 at the 9,218 that are,
-  and 366 of them at bridges.
-- **Placement.** Agreement falls with snap distance (rank r 0.62 within 10 m, 0.46 at 50 to 150 m). Unconfirmed crossings
-  barely rank (0.03 over 1,365), and 537 of them carry a slope of 0.
+  those above 0 up to 3 %, and 15 % of those above 30 %.
+- **Zeros, not structures or stream size, move most strata.** Over all crossings, agreement looks lower at bridges
+  (rank r 0.07), at unconfirmed crossings (0.03), on larger streams (0.58 on orders 1 and 2, 0.31 on order 5) and
+  within 250 m above a river of 1 m³/s (0.48 against 0.63 beyond 2 km). The zeros' share moves the same way (3.9 %
+  of culverts, 49.0 % of bridges; 5.9 % on order 1, 19.4 % on order 5). On slopes above 0, bridges rank as culverts
+  do (0.68 and 0.69), unconfirmed crossings at 0.58 against 0.69, orders 1 to 4 at 0.62 to 0.69 with order 5 lower
+  (0.49 on 141), and near a river 0.61 against 0.69. Why so many bridges carry a 0 the log cannot say.
+- **Snap distance matters on its own.** On slopes above 0, agreement falls from 0.72 within 10 m to 0.53 at 50 to
+  150 m; confirmed crossings snapped within 25 m rank at 0.72.
 - **At the limits.** Over each species' groups, crossings on the stream branch whose segment below is accessible to it,
-  the share on the other side of the published limit on the ground from the published reading below the crossing: chinook rearing at 9 %, 9.1 % of 1,936; bull trout
-  rearing at 10.49 %, 16.7 % of 4,886; steelhead rearing at 8.49 %, 17.3 % of 498; coho and grayling rearing at
-  5.49 %, 28.1 % of 1,976 and 27.0 % of 148; bull trout spawning and westslope cutthroat rearing at 25 %, 1.7 % and
-  0.8 %. Within one step of each key's ladder either side of its limit, 34 to 47 % flip (bull trout spawning, 18 % of
-  39). Against the Atlas line every key but grayling flips more often (chinook 17.5 %).
+  the share on the other side of the published limit on the ground from the published reading below the crossing:
+  chinook rearing at 9 %, 9.1 % of 1,936; bull trout rearing at 10.49 %, 16.7 % of 4,886; steelhead rearing at
+  8.49 %, 17.3 % of 498; coho and grayling rearing at 5.49 %, 28.1 % of 1,976 and 27.0 % of 148; bull trout spawning
+  and westslope cutthroat rearing at 25 %, 1.7 % and 0.8 %. Leaving out the zeros moves none of these by more than
+  1.4 points. Among crossings whose modelled gradient lies within one step of the key's ladder either side of its
+  limit, 34 to 47 % flip (bull trout spawning, 18 % of 39). Against the Atlas line every key but grayling flips more
+  often (chinook 17.5 %).
 
 **What this is not.** No change to the gradient a rule reads, and no second yardstick: a crossing has one reading, so
 unlike #121 there is no measure of how well two readings at one place agree. The nearby FDIS sites stand in for one,
@@ -92,7 +94,7 @@ on 378 crossings.
 - **Placement.** The crossings are placed by link 0.78.2's own match, reproduced in the script because link keeps no
   PSCIS placement in its output (link#529). The reproduction is exact where link's output can be checked: every one
   of link's 10,121 PSCIS barrier rows has a crossing placed here within 1 m on the same blue line, and the 11,492
-  crossings in leftover working tables of an earlier link run sit on the same line within 1 m. Of the 10,000
+  crossings in leftover working tables of an unrecorded link run sit on the same line within 1 m. Of the 10,000
   crossings placed in link's groups (with or without a slope) that PSCIS calls a barrier or potential barrier, 80 sit
   at none of link's barrier rows: link's barrier set is
   its own reading of PSCIS's status, not PSCIS's status, and this check did not look at why those 80 differ. "Confirmed" (86.8 % of
@@ -117,8 +119,9 @@ on 378 crossings.
   crossing per PSCIS per stream; `fresh::frs_candidates_pick()` with link's filter and order; per group, 5 m clusters
   and one crossing per position; the `pscis_modelledcrossings_streams_xref` overrides (3,657 rows; 2,974 crossings
   placed by them). Run once province-wide with every per-group step partitioned by group.
-- **Segments.** `knw_link_place()` on `fresh_default` gives the segment at or above; where a segment starts within 1 m
-  (all but 64 crossings) the segment ending there is the one below (none at 25, at a line's mouth). Each side's
+- **Segments.** `knw_link_place()` on `fresh_default` gives the segment at or above; where a segment starts from 1 m
+  below to 5 m above the crossing (on this run all but 64 crossings, every one within 1 m) the segment ending there
+  is the one below (none at 25, at a line's mouth). Each side's
   published gradient is its minimal parent's (`knw_parent_read()`); a direct placement on `fresh_default_minimal`
   differs from the parent above at 70. The Atlas line is the picked line's `gradient`.
 - **Statistics.** `knw_gradient_agree()` and `knw_gradient_flips()` (#121's), slope ÷ 100; log and ratio statistics
