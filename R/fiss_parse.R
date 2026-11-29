@@ -57,6 +57,17 @@
 
 .knw_fiss_num <- function(x) suppressWarnings(as.numeric(as.character(x)))
 
+# Step 4's Average Gradient (%) cell is percent-formatted, so it stores 2.5 % as 0.025 (#34). Fraction to percent,
+# rounded to 4 decimals of a percent so the product's float noise stays out of the tables. A value above 1 cannot be
+# such a fraction (that workbook's units differ) and a negative one is no slope the template holds, so both are NA;
+# 0220's stage A gate counts both and fails on any, so no value is set NA unseen.
+.knw_fiss_gradient_pct <- function(x) {
+  x <- .knw_fiss_num(x)
+  out <- round(100 * x, 4)
+  out[!is.na(x) & (x > 1 | x < 0)] <- NA_real_
+  out
+}
+
 .knw_fiss_first_nonempty <- function(v) {
   v <- v[!is.na(v) & nchar(trimws(v)) > 0]
   if (length(v)) trimws(v[1]) else NA_character_

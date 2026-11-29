@@ -59,12 +59,12 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 9 | #178 | 14: fish-passage literature, the access track's first piece (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/237 | C | — | fable then opus |
 | - [x] 10 | #179 | 16, 22: library, keys and our own prose; OCR of the scanned PDFs (2 issues; two of batch 16's members and the rest of #13 left unplaced at the gate, recorded in #179's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/252 | C | 9 | opus |
 | - [ ] 11 | #180 | 17: report-priority pipeline for any group (3 issues) | **waiting** on Al's word to resume the report-priority work, parked 2026-09-04 | C | 10 | opus |
-| - [ ] 12 | #231 | 19: article wording and one method-bundle rebuild (3 issues) | open | E | — | opus |
+| - [x] 12 | #231 | 19: article wording and one method-bundle rebuild (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/300 | E | — | opus |
 | - [ ] 13 | #232 | 20: one research page per key (3 issues) | open | E | 10, 12, 20 | fable then opus |
 | - [x] 14 | #233 | 21: window flow follow-ups (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/257 | G | — | fable then opus |
 | - [ ] 15 | #236 | 24: PSCIS stream slope against link's gradient, the gradient track's first piece (1 issue) | open | F | — | opus |
 | - [x] 16 | #244 | 25, 26: NuSEDS windows for every group, the timing track's first piece; a publish that runs as documented (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/250 | H | — | opus |
-| - [ ] 17 | #248 | 12: layers for report repos (3 issues) | open | I | — | opus |
+| - [x] 17 | #248 | 12: layers for report repos (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/296 | I | — | opus |
 | - [ ] 18 | #270 | 27: FDIS counts by age class, the workbook second source (1 issue) | open | I | 17, 20 | opus |
 | - [x] 19 | #271 | 28: link-helper temp tables, the score cache's reading (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/294 | E | — | sonnet |
 | - [ ] 20 | #272 | 29: research files folded into topic statements (8 issues) | open | K | — | sonnet |
@@ -222,7 +222,7 @@ file on discharge resolution
 
 ### 12. Layers for report repos
 
-- [ ] Carried by move 17, #248
+- [x] Carried by move 17, #248 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/296)
 
 #17 (a cross-group roll-up of the no-fish-captured sites and a coverage layer of the groups processed, stamped with
 the knowledge commit and synced to the bucket), #2 (a helper that pulls a layer at a recorded commit into a report
@@ -307,7 +307,7 @@ private repo of ours has open work that would read the per-pass tables; the plan
 
 ### 19. Article wording and one method-bundle rebuild
 
-- [ ] Carried by move 12, #231
+- [x] Carried by move 12, #231 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/300)
 
 #201 (step names, settings labels and diagrams printed from `method.rds` say "habitat definition"), #202 (define each
 term before use, one name per thing, one precision per number, across the three articles) and #115 (the register's

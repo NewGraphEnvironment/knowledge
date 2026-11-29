@@ -99,7 +99,9 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   the root) and `cred`. Legacy literals in scripts are fixed forward as they are touched.
 - `data/<wsg>/` — per-group snapshots (csv/md) and small spatial deliverables (gpkg/kml). Tracked.
 - `data/` root — cross-group tier: `corpus_tags.csv`, `priority_farmed_all.csv`,
-  `zotero_key_map.csv`, `rag_priorities.{gpkg,kml}`, `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35), `life_history_timing.csv` (seeded by `0260`,
+  `zotero_key_map.csv`, `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
+  no-fish sites of every group `0220` parsed, and one polygon per group with its counts, each row stamped with the
+  commit that built them; report repos read them from the raw URL at a commit, #248), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35), `life_history_timing.csv` (seeded by `0260`,
   then hand-edited; read with `knw_timing_read()`), `literature_evidence.csv` (cited habitat-threshold
   values with verbatim quotes, read with `knw_literature_read()`, gated by `0280`; a row stating an
   intrinsic-potential model's threshold carries that model's `model_id`; a temperature, air-temperature or
@@ -358,7 +360,8 @@ The visit tables sum over passes; the passes themselves are `0230`'s `passes.rds
 and read no database, so `PLACE=FALSE 0230` rebuilds them, `catch.rds` and `fish.rds` and stops before placement: it
 writes the ones absent (a restore brings back `fish.rds` but not `catch.rds` or the passes), keeps any present whose
 contents match, so their bytes stay the build's, and refuses any that differ; then `ONLY=passes 0240` writes the pass
-CSVs and nothing else (a full `0240` would rewrite the restored, md5-pinned `fdis_sites.csv`). A full `0230` also
+CSVs and nothing else (a full `0240` would rewrite the restored, md5-pinned `fdis_sites.csv`, which carries each
+visit's fished span, `upstream_route_measure` and `flag_span_capped`, since #231). A full `0230` also
 rewrites `sites.rds`,
 which need not reproduce: on 2026-11-20 a rerun on another database and fresh 0.53.0 placed 245 of 51,587 visits
 differently from the published build (#246). Restore the published placement with `0336 PULL=TRUE`, never by
@@ -422,8 +425,8 @@ The pre-2012 edition names columns differently (`species_code`, `method`, `haul_
 V2.0 template's 31, 23, 18 and 20 for every banner from 2012 to 2022). The parser is the package's `knw_fiss_*`
 (`R/fiss_parse.R`, `R/fiss_nfc.R`, #7), tested on one synthetic workbook per layout in `inst/testdata/fiss/`
 (`data-raw/fiss_fixtures.R`, which copies only the template's labels and banner lines). Any new column needs checking
-against every layout's header, or it silently comes back NA on the old ones. Step 4's `average_gradient_percent` is a
-fraction as the template's percent-formatted cell stores it; `0250` writes it in percent (#34). A site is no-fish only if no
+against every layout's header, or it silently comes back NA on the old ones. Step 4's `average_gradient_percent` is in
+percent: the template's percent-formatted cell stores a fraction, which `0220` converts and refuses outside 0 to 1 (#34, #248). A site is no-fish only if no
 Step 2 record under its reference number caught anything: one trap with fish makes it a fish
 site. `NFC` and "No Fish Caught" are the no-fish entries (confirmed with Al, 2026-09-28). The
 FDIS export was built from these submissions, so `0250` dedupes against it before counting

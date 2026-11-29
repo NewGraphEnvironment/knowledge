@@ -127,6 +127,8 @@ top <- DBI::dbGetQuery(conn, "SELECT blue_line_key, max(upstream_route_measure) 
                                             "}")))
 DBI::dbDisconnect(conn)
 v$line_top_m <- top$line_top_m[match(v$v_blk, top$blue_line_key)]
+# fdis_sites.csv carries this span from 0240 (#231), by the same function on the same line tops; it is computed here
+# so the check also runs on an evidence build from before the table carried it
 sp <- knw_fdis_span(v$v_drm, v$fished_length_m, v$line_top_m)
 v$v_urm <- sp$upstream_route_measure
 v$flag_span_capped <- sp$flag_span_capped

@@ -32,6 +32,8 @@ wf_farm_priority.js                          farm priority/crossing tables out o
 0210  fetch them            FISS_FETCH=TRUE   <- deliberate; pulls dozens-to-hundreds
 0220  parse -> normalize -> flag No-Fish-Captured -> GPKG + CSV clipped to the group; reconcile gate
       (also writes Step 2 life stage and Step 3 individual fish, raw, per group)
+0225  every group's placeable no-fish sites -> data/nfc.gpkg, one polygon per group with its counts ->
+      data/nfc_coverage.gpkg; stamped with the building commit (after 0220 on every group, committed; PG* database)
 
 --- FDIS electrofishing export (province-wide, not per group) ---
 0230  sync s3://fresh-bc/fdis/, QA, roll passes to site visits, place on FWA with fresh's snap and the 1:50k code
@@ -416,9 +418,10 @@ fishless. Run on five groups (PINE, COTR, UNTH, LNTH, UPCE; #5).
   plus `header_row` and the edition `banner`), then the site tables, then `fiss_xls_reconcile.csv`.
   Template editions name columns differently (`species_code`/`species`, `method`/`sampling_method`,
   `haul_or_pass`/`haul_number_pass_number`, `date_yyyy_mm_day`/`survey_date`); `knw_fiss_columns()$variants`
-  folds them to one name. Step 4's `average_gradient_percent` is written as the cell stores it: the template's cell
-  is percent-formatted, so the per-group tables hold 2.5 % as 0.025. `0250` converts it; the per-group tables and
-  GeoPackages keep the raw fraction under that name (#34). Step 3 (Individual Fish Data) is written raw to `fiss_step3_fish_<wsg>.csv`, and
+  folds them to one name. Step 4's `average_gradient_percent` is written in percent: the template's cell is
+  percent-formatted and stores 2.5 % as 0.025, so `0220` takes each site's value × 100, rounded to 4 decimals of a
+  percent, and a site value above 1 or below 0, which cannot be such a fraction, fails the reconcile before any site
+  table is written (`site_gradient_raw_outside_0_1`; #34, #248). Step 3 (Individual Fish Data) is written raw to `fiss_step3_fish_<wsg>.csv`, and
   a per-fish sheet filed under a Step 2 name is read as Step 3 (`fish_layout` in the parse log).
   The reconciliation is a **gate**: manifest ↔ reports ↔ fetch log ↔ parse log are checked before
   any site table is written and site counts after; any failed check exits non-zero.
@@ -446,6 +449,30 @@ UNTH and LNTH share 10 submissions (both clip the same workbooks). UPCE's inside
 Sites outside the linked group are expected — a submission spans groups — and are kept in
 `fiss_sites_<wsg>_all.csv`. Run logs: `scripts/logs/fiss/`.
 
+## 0225 — the no-fish layer across groups, and what it covers
+
+`0220` writes one group at a time; `0225` puts every group's no-fish sites in one layer for report repos (#17, #248).
+
+- **`data/nfc.gpkg`** (layer `nfc`, BC Albers): the rows of each group's `fiss_sites_<wsg>.gpkg` with `nfc` TRUE, every
+  column kept, sorted by group and `site_key`.
+- **`data/nfc_coverage.gpkg`** (layer `nfc_coverage`): one Freshwater Atlas watershed-group polygon per group `0220` has
+  parsed, so a place with no point reads as "not parsed here" or "parsed, none placed", never as fish present. Its
+  counts: `n_workbooks` parsed, `n_sites` and `n_nfc` over every site in those workbooks wherever it lies (a submission
+  spans groups, and a site without usable coordinates cannot be placed), `n_sites_mapped` and `n_nfc_mapped` inside the
+  group, and `n_no_step2` (sites with no Step 2 record, `nfc` NA). `polygon_source` names the database.
+- **Groups** are those with a `fiss_xls_manifest.csv`; one without a fully passing `0220` reconcile stops the run, as
+  does any count that disagrees with the group's own files or reconcile, a `site_key` in two groups, or a point
+  outside its group's polygon.
+- **`knowledge_commit`** on every row of both layers is the last commit touching `0225` or any file it reads, not
+  `HEAD`; `0225` refuses uncommitted changes to those files, a deletion included. The layers are committed after the
+  run, so the commit that holds them has the stamp as an ancestor. Two runs at one commit write the same bytes on one
+  sf/GDAL build and one database (the polygons are the database's, outside the stamp): `gpkg_contents.last_change` is
+  the stamp's commit date. Rerun `0225` after any change to `0220`'s outputs or to it.
+- **Reading them from a report repo:** the repo is public, so a layer at a commit is
+  `https://raw.githubusercontent.com/NewGraphEnvironment/knowledge/<commit>/data/nfc.gpkg` (and `nfc_coverage.gpkg`),
+  which GDAL reads directly. The `knowledge_commit` column says which commit built the file the URL returns. Their
+  terms of reuse are open (#76, `inst/NOTICE.md`).
+
 ## 0250 — FISS individual fish → size-class evidence
 
 Supplements `0240` (#21). The FDIS export stops at 2020/2022 and at electrofishing; submission
@@ -459,12 +486,14 @@ workbooks carry every method.
   and length (a multiset match: repeated FDIS rows are distinct fish). Only the **electrofishing**
   rows at such a site are dropped. 45 of 68 reports with electrofished fish match ≥ 90 %, 13 match
   none; the radius is not sensitive (50 m → 2 km adds ~1.5 % of matched sites, mostly weak).
-- **Site gradient in percent (#34):** the workbook's `Average Gradient (%)` cell is percent-formatted and stores
-  2.5 % as 0.025, so `gradient_pct` is the raw value × 100, as `fdis_evidence.csv`'s is. A raw value above 1 is set
-  `NA` and **fails** the reconcile (`site_gradient_raw_above_1_set_na`): a workbook's units differ and must be read.
-  `site_gradient_vs_fwa_median_ratio` holds the median ratio of the raw values × 100 to `fwa_gradient_pct` at the same
+- **Site gradient in percent (#34):** `gradient_pct` is `0220`'s `average_gradient_percent`, already in percent, as
+  `fdis_evidence.csv`'s is (`0220` converts the workbook's stored fraction and fails a value that is not one).
+  `site_gradient_vs_fwa_median_ratio` holds the median ratio of `gradient_pct` to `fwa_gradient_pct` at the same
   sites within 0.25–4 (0.925 over 16 sites, 2026-11-20); it is taken over all sites together, so one workbook typed
   in percent with every value at or below 1 % would pass it.
+- **Only a group whose `0220` passed:** `0250` refuses a group whose `fiss_xls_reconcile.csv` is missing or holds a
+  failed check, since `0220` writes its tables before its last check stops it, and one without the
+  `site_gradient_raw_outside_0_1` row, whose tables predate the gradient in percent (#248). `0225` refuses the same.
 - **Life stage vs length:** `data/fiss_stage_vs_class.csv` compares the Step 2 label with the length
   class per fish and per Step 2 row.
 - Outputs: `data/fiss_evidence.csv`, `data/fiss_fdis_overlap.csv`, `data/fiss_stage_vs_class.csv`,

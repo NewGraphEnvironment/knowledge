@@ -12,7 +12,7 @@ the **BC Freshwater Atlas** lakes, rivers and stream network in `inst/vignette-d
 streams in `inst/vignette-data/cut_points_places.rds`, and the watershed group outline, the province drawn from the
 watershed groups and the river names in `inst/vignette-data/bulk_context.rds` (all installed with the package), and the
 Atlas's streams, lakes, rivers and watershed groups drawn in `man/figures/readme-bulk.png` and the maps in
-`research/fig/`; and the fields of the Province's
+`research/fig/`; the watershed group outlines in `data/nfc_coverage.gpkg`; and the fields of the Province's
 [Known BC Fish Observations](https://catalogue.data.gov.bc.ca/dataset/known-bc-fish-observations-and-bc-fish-distributions)
 (`WHSE_FISH.FISS_FISH_OBSRVTN_PNT_SP`, read as bcfishobs places it) in `scripts/logs/coho/*_upper_fraser_records.csv`,
 which `data-raw/coho_upper_fraser_records.R` writes (#284).
@@ -95,7 +95,8 @@ page, which carries no licence of its own; whether its labels need one is open i
 The terms for redistributing these files are open in
 [#76](https://github.com/NewGraphEnvironment/knowledge/issues/76), and this notice does not cover them:
 
-- **EcoCat fish data submissions**: `data/<wsg>/fiss_*` and the tables built from them, `data/fiss_*.csv`.
+- **EcoCat fish data submissions**: `data/<wsg>/fiss_*` and the tables built from them, `data/fiss_*.csv`,
+  `data/nfc.gpkg` and the counts in `data/nfc_coverage.gpkg`.
 - **EcoCat report text**: the `priority_*` files, `data/priority_farmed_all.csv`, `data/rag_priorities.*`,
   `data/corpus_tags.csv`, the `context_*.md` files and `data/pine/reports_found.md`.
 - **bcfishpass**: `data/pine/gnis_seed_ambiguity.csv` and `data/pine/priority_pine_enriched.csv`.

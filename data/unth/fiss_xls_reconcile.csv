@@ -12,6 +12,7 @@ parse_log_rows_vs_steps_per_workbook,148,148,TRUE,
 fish_layout_sheets_read_as_step3,1,1,TRUE,
 workbooks_with_no_step,NA,1,TRUE,50478_24__AttachmentARegion3-Sec2.2SamplingLocationsFINAL_1465427041237_5426374845.xlsx
 workbooks_unopenable_since_fetch,0,0,TRUE,
+site_gradient_raw_outside_0_1,0,0,TRUE,
 utm_zone_non_numeric,NA,0,TRUE,
 step3_fish_without_step1_site,NA,296,TRUE,16389; 16845
 sites_all_rows_vs_distinct_site_keys,989,989,TRUE,

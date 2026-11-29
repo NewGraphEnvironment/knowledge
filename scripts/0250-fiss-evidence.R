@@ -34,7 +34,8 @@
 #     Step 3 fish is presence with unknown abundance (n = NA), as in 0240.
 #
 # INPUT:  data/<wsg>/fiss_step3_fish_<wsg>.csv, fiss_step2_fishcoll_<wsg>.csv,
-#         fiss_sites_<wsg>_all.csv (from 0220, every group that has them);
+#         fiss_sites_<wsg>_all.csv (from 0220, every group that has them), each group read only when its
+#         fiss_xls_reconcile.csv passed every check;
 #         data/fdis/build/{sites,fish}.rds (from 0230); data/fdis_size_breaks.csv;
 #         data/fdis_species_codes.csv. Placement in the fwapg database (PG* environment variables).
 # OUTPUT: data/fiss_evidence.csv            site x species x class x method, fdis shape plus
@@ -65,6 +66,20 @@ num <- function(x) suppressWarnings(as.numeric(x))
 # ---- inputs, one owner group per report ------------------------------------
 wsgs <- sort(basename(dirname(Sys.glob("data/*/fiss_step3_fish_*.csv"))))
 stopifnot("no fiss_step3_fish_<wsg>.csv found; run 0220 first" = length(wsgs) > 0)
+# 0220 writes a group's tables before its last reconcile stop()s, so a group is read only when its reconcile is there
+# and passed every check: tables from a failed run are never taken as evidence
+for (w in wsgs) {
+  f <- file.path("data", w, "fiss_xls_reconcile.csv")
+  if (!file.exists(f)) stop(f, " missing: re-run 0220 for ", toupper(w), call. = FALSE)
+  rc <- read_csv(f, col_types = cols(.default = col_character()), show_col_types = FALSE)
+  if (!nrow(rc) || !all(rc$pass == "TRUE"))
+    stop(toupper(w), "'s 0220 reconcile has a failed check (",
+         paste(rc$check[rc$pass != "TRUE"], collapse = ", "), "): fix and re-run 0220 first", call. = FALSE)
+  # the row marks a 0220 that writes average_gradient_percent in percent (#248); an earlier run's tables hold the
+  # stored fraction under the same name, which this script would read as percent
+  if (!"site_gradient_raw_outside_0_1" %in% rc$check)
+    stop(toupper(w), "'s 0220 tables predate #248 (gradient as a fraction): re-run 0220 first", call. = FALSE)
+}
 load_part <- function(stem) map_dfr(wsgs, \(w) {
   f <- file.path("data", w, sprintf(stem, w))
   if (!file.exists(f)) stop(f, " missing: re-run 0220 for ", toupper(w), call. = FALSE)
@@ -133,20 +148,14 @@ sites <- sites |>
   transmute(site_key, report_id, wsg, gazetted_name,
             date = parse_date(survey_date),
             utm_zone = num(utm_zone), utm_easting = num(utm_easting), utm_northing = num(utm_northing),
-            gradient_raw = num(average_gradient_percent), channel_width_m = num(avg_channel_width_m)) |>
-  # The template's Average Gradient (%) cell is percent-formatted, so it stores 2.5 % as 0.025 (#34): every one of
-  # the 25 reports carrying a gradient (2026-11-20) holds a fraction, 24 in `0.0%` cells and one typed into General
-  # cells. A raw value above 1 cannot be such a fraction: it is set NA and fails the reconcile, because it means a
-  # workbook's units differ and must be read before the table is used. Rounded to 4 decimals of a percent, so the
-  # product's float noise stays out of the table.
-  mutate(gradient_pct = ifelse(gradient_raw > 1, NA_real_, round(100 * gradient_raw, 4)),
-         year = as.integer(format(date, "%Y")), month = as.integer(format(date, "%m")),
+            # in percent: 0220 converts the template's stored fraction and refuses a value that is not one (#34, #248)
+            gradient_pct = num(average_gradient_percent), channel_width_m = num(avg_channel_width_m)) |>
+  mutate(year = as.integer(format(date, "%Y")), month = as.integer(format(date, "%m")),
          # the 0220 plausibility window for BC
          placeable = !is.na(utm_zone) & utm_zone %in% 8:11 &
            !is.na(utm_easting) & utm_easting >= 150000 & utm_easting <= 850000 &
            !is.na(utm_northing) & utm_northing >= 5300000 & utm_northing <= 6700000)
 n_undated <- sum(is.na(sites$date))
-n_gradient_above_1 <- sum(sites$gradient_raw > 1, na.rm = TRUE)
 
 # ---- fish and counts, coded -------------------------------------------------
 breaks <- read_csv("data/fdis_size_breaks.csv", col_types = "cccccc") |>
@@ -296,7 +305,7 @@ stopifnot(!anyDuplicated(placed$site_key), nrow(placed) == nrow(pts))
 site_attr <- sites |>
   left_join(placed, by = "site_key") |>
   transmute(site_key, watershed_group_code, fwa_basin, blue_line_key, downstream_route_measure,
-            month, year, gradient_raw, gradient_pct, channel_width_m, fwa_gradient_pct = fwa_gradient * 100,
+            month, year, gradient_pct, channel_width_m, fwa_gradient_pct = fwa_gradient * 100,
             modelled_channel_width_m, channel_width_source,
             flag_far_snap = !is.na(distance_to_stream) & distance_to_stream > snap_flag_m,
             # FDIS checks placement against its 50k watershed code; FISS has none read here
@@ -366,12 +375,12 @@ disagree <- stage_vs_class |>
 print(as.data.frame(disagree))
 
 # ---- the workbook gradient against the FWA line's ----------------------------
-# on the raw values x 100 at the evidence sites, before the above-1 rule sets any NA, so a unit slip moves the ratio
-# by 100x however many values the rule removed
+# both in percent at the evidence sites: a unit slip in a workbook that stays inside 0220's 0-1 gate (one typed in
+# percent with every value at or below 1 %) moves the ratio by 100x
 grad_sites <- site_attr |>
-  filter(site_key %in% evidence$site_visit, gradient_raw > 0, fwa_gradient_pct > 0)
+  filter(site_key %in% evidence$site_visit, gradient_pct > 0, fwa_gradient_pct > 0)
 grad_n <- nrow(grad_sites)
-grad_ratio <- if (grad_n >= 5) round(median(100 * grad_sites$gradient_raw / grad_sites$fwa_gradient_pct), 3) else NA_real_
+grad_ratio <- if (grad_n >= 5) round(median(grad_sites$gradient_pct / grad_sites$fwa_gradient_pct), 3) else NA_real_
 
 # ---- reconcile: every Step 3 fish lands in exactly one bucket ----------------
 ff_ids <- fish |>
@@ -413,8 +422,6 @@ reconcile <- bind_rows(
   chk("species_labels_unmapped", NA, nrow(unmapped), pass = TRUE,
       note = paste(sprintf("%s=%d", unmapped$species, unmapped$n)[seq_len(min(15, nrow(unmapped)))], collapse = "; ")),
   chk("sites_undated", NA, n_undated, pass = TRUE),
-  chk("site_gradient_raw_above_1_set_na", 0L, n_gradient_above_1,
-      note = "a percent-formatted cell stores a fraction; a value above 1 is not one: read that workbook's cells"),
   # the workbook gradient against the FWA line's at the same sites, both in percent: a unit slip moves the median
   # ratio by 100x, far outside the band (stated before the first run, #34)
   chk("site_gradient_vs_fwa_median_ratio", "0.25-4", grad_ratio,
