@@ -98,3 +98,41 @@ pointer, and every prose line of the log. For each: the value, and what the labe
 | L4 | log: "At or just below a break … link's cut … an upper bound" | break lines | the 1-5 m class is empty on this run | holds |
 
 Nothing in the second set sits above its source.
+
+
+## Third enumeration (after code-check round 4)
+
+Round 4 found four labels wrong inside round 3's rewrite: "bridges" for PSCIS type `OBS` (open-bottom structures,
+which include open-bottom culverts and arches); a rank correlation within a stream order read as that order's
+agreement (a large stream's modelled gradients span a narrow range, and by median difference the orders run the other
+way); "set mostly by the zeros" for a drop of 0.10; and gaps in the second enumeration (A4's "the table gives the direct
+minimal placement", which it does not; the "Zeros … move most strata" heading, "on its own", and "the minimal network
+is cut only at barriers and access gradients" not listed). The order clause was found short in rounds 3 and 4, so it
+was cut, not reworded a third time; the others were rewritten. This set is taken by construction: the rewritten
+sections split into sentences by script (14 sentences, S1-S14, the table rows apart), plus the three one-line
+summaries. Each sentence is read against the log (knowledge 84a19d8) for its value and for what its label says was
+compared.
+
+| # | sentence (short) | value in the log | label matches what was compared | verdict |
+|---|---|---|---|---|
+| S1 | 10,583, rank r 0.58 | parent_up 0.581, stream branch | published reading, all | holds |
+| S2 | zeros lower it by about 0.10; OBS 366 of 747; 4 % of closed-bottom; 537 of 1,365 unconfirmed | 0.685 − 0.581; zero line | `OBS`/`CBS` named as PSCIS types | holds |
+| S3 | 9,811 above 0, 0.685; FDIS 0.678 on the minimal network's own segments, keeping zeros | nz block; `minimal_network_tuning.md` line 198; `fdis_export.md` zero pairs | the FDIS figure is labelled as the minimal segment's | holds |
+| S4 | 347; FDIS vs model 0.71, slope vs model 0.64, slope vs FDIS 0.50 | non-zero FDIS block 0.707, 0.644, 0.497 | "the model" is the parent above (block title) | holds |
+| S5 | agrees with #121 on three points | table; measured-class block; flips band | | holds |
+| S6 | log r and ratio not compared; Atlas comparison 0.581/0.547, 0.685/0.646, p90 13.4/18.0 | both blocks | all-pairs statistics | holds |
+| S7 | draw: 0.581, 0.676; 2.6 vs 2.8; 12.2 vs 13.4 | both blocks | full segment below vs published | holds |
+| S8 | 99.5 %, 99.7 %; minimal network cut only at barriers and access gradients; above and below alike; pull 96/72/15 %; OBS 0.07, unconfirmed 0.03; 49.0 % vs 3.9 % | break lines; `minimal_network_tuning.md` (its description, `research/README.md`); table; measured-class, type, confirmed and zero blocks | stream branch, all | holds |
+| S9 | above 0: OBS 0.68, CBS 0.69; unconfirmed 0.58 vs 0.69 | nz type and confirmed blocks | slope above 0 | holds |
+| S10 | near a river: 0.48 vs 0.63 all; 0.61 vs 0.69 above 0 | q1 blocks | the median difference runs the same way (3.9 against 2.3 points), so the rank's direction is not an artefact of range | holds |
+| S11 | the log cannot say why; snap 0.72 → 0.53 above 0; confirmed within 25 m 0.72 | nz snap and confirmed-25 blocks | heading now "falls with snap distance, above 0 too" (was "on its own", which rested on a figure the log lacks) | fixed |
+| S11b | flips: CH 9.1 % of 1,936 … WCT 0.8 % | flips block dn_parent | reading below named | holds |
+| S12 | zeros move none by more than 1.4 points | nz flips: GR 27.0 → 28.4 | | holds |
+| S13 | 34 to 47 %; BT spawn 18 % of 39 | band_flips_pct dn_parent | band by modelled gradient, named | holds |
+| S14 | Atlas line flips more for all but grayling; CH 17.5 % | fwa rows | | holds |
+| N | NEWS: 0.58; 0.685 on 9,811; zeros at open-bottom structures and unconfirmed crossings; FDIS 0.678; ahead of Atlas, level with full | as S1-S3, S6, S7 | | holds |
+| R | README row: 0.58; 0.685 above 0; zeros at open-bottom structures and unconfirmed | as S1-S3 | | holds |
+| P | fdis_export pointer: above 0 about as well as a site's (0.685 against that section's 0.69); ahead of Atlas; toward the middle | S3, S6, S8 | | holds |
+
+The caveats and specification are unchanged since the second enumeration (rows A20, A21) and the first (rows 25-35).
+Nothing in this set sits above its source.

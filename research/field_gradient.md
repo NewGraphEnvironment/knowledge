@@ -31,8 +31,9 @@ set against the published gradient on each side of the crossing, with #121's sta
 spread of the measured/modelled ratio, and flips at each published limit.
 
 **The answer.** On 10,583 crossings on the tuning's stream branch, the published gradient ranks crews' slopes with a
-correlation of 0.58. That figure is set mostly by the 772 crossings recorded at 0, which gather at bridges (366 of
-747, against 4 % of culverts) and at crossings whose placement is not confirmed (537 of 1,365). On the 9,811 crossings with a slope above 0 the correlation
+correlation of 0.58. The 772 crossings recorded at 0 lower it by about 0.10: they gather at open-bottom structures
+(PSCIS type `OBS`; 366 of 747, against 4 % of closed-bottom ones) and at crossings whose placement is not confirmed
+(537 of 1,365). On the 9,811 crossings with a slope above 0 the correlation
 is 0.685, the level of FDIS sites against the minimal network's own segments (0.678, #121's rerun, which keeps the
 sites recorded at 0). Where an FDIS site lies within 200 m of such a crossing on the same stream (347 crossings), the
 FDIS gradient follows the model a little better than the crossing's slope does (0.71 against 0.64), and the two field
@@ -63,13 +64,13 @@ both values are above 0, a different set of crossings for each reading, so they 
   almost identically.
 - **It pulls toward the middle.** The model reads higher than the crew at 96 % of crossings recorded at 0, 72 % of
   those above 0 up to 3 %, and 15 % of those above 30 %.
-- **Zeros, not structures or stream size, move most strata.** Over all crossings, agreement looks lower at bridges
-  (rank r 0.07), at unconfirmed crossings (0.03), on larger streams (0.58 on orders 1 and 2, 0.31 on order 5) and
-  within 250 m above a river of 1 m³/s (0.48 against 0.63 beyond 2 km). The zeros' share moves the same way (3.9 %
-  of culverts, 49.0 % of bridges; 5.9 % on order 1, 19.4 % on order 5). On slopes above 0, bridges rank as culverts
-  do (0.68 and 0.69), unconfirmed crossings at 0.58 against 0.69, orders 1 to 4 at 0.62 to 0.69 with order 5 lower
-  (0.49 on 141), and near a river 0.61 against 0.69. Why so many bridges carry a 0 the log cannot say.
-- **Snap distance matters on its own.** On slopes above 0, agreement falls from 0.72 within 10 m to 0.53 at 50 to
+- **The zeros move the structure and confirmation strata.** Over all crossings, open-bottom structures barely rank
+  (rank r 0.07) and neither do unconfirmed crossings (0.03); the zeros' share is 49.0 % at open-bottom structures
+  against 3.9 % at closed-bottom ones. On slopes above 0, open-bottom structures rank as closed-bottom ones do (0.68
+  and 0.69), and unconfirmed crossings at 0.58 against 0.69. Within 250 m above a river of 1 m³/s agreement is lower
+  over all crossings (0.48 against 0.63 beyond 2 km) and still lower above 0 (0.61 against 0.69). Why so many
+  open-bottom structures carry a 0 the log cannot say.
+- **Agreement falls with snap distance, above 0 too.** On slopes above 0, it falls from 0.72 within 10 m to 0.53 at 50 to
   150 m; confirmed crossings snapped within 25 m rank at 0.72.
 - **At the limits.** Over each species' groups, crossings on the stream branch whose segment below is accessible to it,
   the share on the other side of the published limit on the ground from the published reading below the crossing:
