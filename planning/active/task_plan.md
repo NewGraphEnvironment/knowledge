@@ -118,21 +118,21 @@ Settled first, because the register labels and step names in Phase 3 use them.
 
 ## Phase 5: The one rebuild (owner decision 1)
 
-- [ ] Commit Phases 2 to 4 locally (the script refuses uncommitted `R/`, `inst/method/`, itself and the scripts its
+- [x] Commit Phases 2 to 4 locally (the script refuses uncommitted `R/`, `inst/method/`, itself and the scripts its
       `where` paths name, `vignette_method.R:77-83`), then `Rscript data-raw/vignette_method.R`; push the CSV edits and
       the rebuilt `method.rds` together, since `test-vignette-data.R:113-123` fails in CI between them
-- [ ] `test-vignette-data.R`, `test-settings-register.R`, the full suite, lintr on the changed R; the method and
+- [x] `test-vignette-data.R`, `test-settings-register.R`, the full suite, lintr on the changed R; the method and
       Bayesian-practice articles' cross-bundle guards hold
 
 ## Phase 6: Check the rendered articles
 
-- [ ] Render after; strip to text and diff against "before": only the intended wording moves; the expected number
+- [x] Render after; strip to text and diff against "before": only the intended wording moves; the expected number
       moves are listed first (the settings count and the untested count each rise by one, `tuning-method.Rmd:477-480`;
       the slope's precision); compare `alt`, `title`, `id` and `href` too
-- [ ] The rendered method article has no "rule" outside "rule of thumb" and code, and no plain package name printed
+- [x] The rendered method article has no "rule" outside "rule of thumb" and code, and no plain package name printed
       from the bundle (#201 counted 37)
 - [ ] Blind readability pass, after, same brief; each finding fixed or listed in the PR
-- [ ] NEWS bullet
+- [x] NEWS bullet
 
 ## Phase 7: Review, then archive
 

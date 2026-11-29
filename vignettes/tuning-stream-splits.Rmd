@@ -161,7 +161,7 @@ fish records, at crossings and at hand-mapped habitat. Yet the two habitat defin
 For someone using this package's thresholds, each slope limit is the best fit for the slopes it was tuned on, and they
 were tuned on the minimal network. A habitat definition tuned there can still be run on the full network, each
 segment reading the slope of the minimal segment it lies in ([what it means for someone using the
-thresholds](#use)). In one watershed group, one of the large drainages the Province divides BC's streams into, the two
+thresholds](#what-does-it-mean-for-someone-using-the-thresholds)). In one watershed group, one of the large drainages the Province divides BC's streams into, the two
 habitat definitions differ in short pieces of small streams:
 
 ```{r map-data}
@@ -566,7 +566,7 @@ slopes choose `r lim(s_of("atlas")$grad_max)`, in a habitat definition that is a
 runs do not show why. How much habitat each habitat definition draws, run through all of `link`’s steps on the segments it was tuned on,
 differs by under `r pc(ceiling(100 * hab_spread) / 100)` across the four.
 
-## What does it mean for someone using the thresholds? {#use}
+## What does it mean for someone using the thresholds?
 
 This package's chinook rearing thresholds, tuned on `r tuned_on`, were tuned on `link`’s minimal network, each segment
 reading its own slope; [how the tuning works](tuning-method.html#cuts) says why. On another network, or with slopes read

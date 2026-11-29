@@ -72,3 +72,14 @@ mandate; the merge stays with me.
 - `0240` writes `upstream_route_measure` and `flag_span_capped` (columns 6 and 7). Full rerun on m4's database
   (`PGSERVICE=fresh_local`): `git diff --stat -- data/` empty; `fdis_sites.csv` 51,587 rows, every old column equal
   value for value; 5,240 visits with no span, 1,249 capped. The two checks keep computing the span (comment says why).
+
+## Phases 5-6, 2026-11-28
+- `vignette_method.R` on m4's database: every bundle element equal to the old one but the registers, the diagrams, the
+  snap examples' site rows (the two span columns only; the FWA lookups identical), and the provenance. Bundle tests
+  263 and 274 pass; full suite 2,674 pass, 0 fail, 3 skip. Lint: three new long lines, wrapped.
+- After render: numbers move only as listed (69 to 70 settings; slopes at three significant figures; the bundle's
+  date and commit, which the Bayesian-practice article prints). "rule" gone from the method article but for "rule of
+  thumb" and a cited title; plain package names printed from the bundle 52 to 0. The new anchor `#use` would have
+  broken links to the stream-splits heading, so the heading keeps its id. Words: method 6,112 to 6,595, chinook 2,326
+  to 2,501, stream splits 2,601 to 2,720 (the definitions added; no cut was forecast).
+- The bundle is rebuilt once more after code review, so its commit names the script that ran.
