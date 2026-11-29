@@ -279,7 +279,7 @@ where catch rates are low. But a blocking code is mostly a fish named too loosel
 (unidentified fish, salmon or trout fry, cutthroat of unstated species; `data/fdis_species_codes.csv`), so a blocked
 absence may be the species itself: missingness caused by the outcome, the case Rethinking calls the worst (Figure
 15.4 d, p. 500; "the variable causes its own missing values" (mcelreath2020StatisticalRethinking, p. 503)). The access gate does not turn
-on the catch: it reads natural barriers as they stood before link's observation overrides (`R/tune_run.R:300`,
+on the catch: it reads natural barriers as they stood before link's observation overrides (`R/tune_run.R:309`,
 `R/link_barrier_dnstr.R`). Nor does the range: link's range is a fixed table per watershed group
 (`wsg_species_presence`, which `scripts/0310-evidence-build.R` reads through `link::lnk_species_pooling()`), so this
 run does not compute it from the visits, though link's review of the table weighs observation records. Under fixed intercepts
