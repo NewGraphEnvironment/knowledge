@@ -36,7 +36,8 @@ bytes), `none` (none
 does, and the central copy holds no file) or blank (the item holds no file). Anything but
 `same` and blank is a file retiring the library would delete: carried over (scripts/0276), or decided the
 same document, first. A file is held when central_file is `same` or blank, or the row is a hand `present`
-whose reason starts `same document:` (the satellite's files need not be kept; #251). A group is ready to
+whose reason starts `same document:` (the satellite's files need not be kept; #251) and whose central copy holds a
+file (central_file not `none`). A group is ready to
 retire when every row is a held `present` or a `discard`; the summary prints one line per group.
 
 A group retired (deleted, or left where another account owns it) is listed in RETIRED with its date. Once
@@ -183,8 +184,11 @@ def central_file(it, cands, idx):
 
 def held(r):
     """The central library holds this row's work and every file it needs kept."""
+    # A same-document verdict says the central copy holds the same document, so it holds only while the central
+    # copy holds a file at all (`none` means it holds none).
     return r["verdict"] == "present" and (r["central_file"] in ("same", "") or
-                                          (r["decided_by"] == "hand" and r["reason"].startswith(SAME)))
+                                          (r["decided_by"] == "hand" and r["reason"].startswith(SAME)
+                                           and r["central_file"] != "none"))
 
 
 def readiness(rows):
@@ -308,7 +312,7 @@ def main():
           "library has no copy of (central_file part, other or none) and none is decided the same document")
     for line in readiness(rows):
         print(line)
-    print(f"{len(rows)} items in {len(libs) - 1} libraries; "
+    print(f"{len(rows)} items in {len(libs) - 1} live and {len({r['group_id'] for r in carried})} retired libraries; "
           f"{sum(r['match_kind'] == 'none' for r in rows)} unmatched, "
           f"{sum(not r['verdict'] for r in rows)} undecided")
     if args.titles:

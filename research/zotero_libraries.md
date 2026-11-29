@@ -47,7 +47,7 @@ common):
 
 - **The same document (12, and 3 carried in part):** identical text, or the central copy's file holds all of the
   satellite's and more (a cover page, appendices), or a scan with no text whose OCR matches the central copy's text.
-  The row is a hand `present` whose reason starts `same document:`, which the script counts as held. Three more rows
+  The row is a hand `present` whose reason starts `same document:`, which the script counts as held while the central copy holds a file. Three more rows
   carry that reason because only one of an item's files was carried: two items held one PDF twice (the same bytes), and one merged
   paper held its accepted manuscript and a submitted version.
 - **A better copy (3):** the typeset paper over an accepted manuscript, a third edition onto a record dated for it that
@@ -79,4 +79,4 @@ Mac's Zotero still held. 2517476 belongs to a collaborator who shares it with us
 worth keeping is in the central library and keeping it costs nothing. The triage script lists the four retired groups
 in `RETIRED` and carries their rows; it refuses a listed group the database still holds or whose rows are not all
 ready, and refuses any other group missing from the database. 2517476 stays live in the triage, so an item its owner
-adds later comes back undecided.
+adds later that the central library does not hold comes back undecided.

@@ -153,9 +153,9 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `merge` or `discard`, with who decided each row (`decided_by`: the script rewrites every column of its own rows each run and refuses one
   whose verdict or reason was edited; a `hand` row keeps its verdict and reason, and a hand `present` its key); Zotero ids only, since a
   satellite library's name or titles can name a client; `data-raw/zotero_library_triage.py`, #13; a hand `present` whose
-  reason starts `same document:` counts its files as held), and `zotero_library_merges.csv` (what `0276` carries into the
+  reason starts `same document:` counts its files as held while its central copy holds a file), and `zotero_library_merges.csv` (what `0276` carries into the
   central library: a `copy` row per `merge` verdict with its collection, an `upload` row per `present` item whose central
-  copy lacks its files, and the files a row carries where not all; Zotero ids only; #251), and
+  copy held no file (`central_file` `none`), and the files a row carries where not all; Zotero ids only; #251), and
   `thresholds.csv` and `thresholds_groups.csv` (the tuned thresholds per species × stage × component in link's
   parameter names, with the near-river pair's scope where a rule has one (`near_river_scope`, from the comparison's
   tuned structure), and the groups each rule was scored on; `0325`, #57, #73). `data/tune/` holds the tuning run's
@@ -309,7 +309,7 @@ The `NewGraphEnvironment` group library (group 4733734) is the single source of 
 A share library holds copies only, and a copy gets a key of its own, so nothing joins on a share-library key. Four
 satellite group libraries were retired on 2026-11-29 (#251) once `0276` had carried their merges and files into the
 central library; the fifth, which a collaborator owns and shares with us, is kept, and `data/zotero_library_triage.csv`
-still reads it, so an item added there comes back undecided. The triage script lists the retired groups in `RETIRED`.
+still reads it, so an item added there that the central library does not hold comes back undecided. The triage script lists the retired groups in `RETIRED`.
 The personal library is triaged separately (#295). `research/zotero_libraries.md` has the counts.
 
 ### Zotero access is local, except for filing
