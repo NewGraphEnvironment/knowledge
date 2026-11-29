@@ -478,9 +478,9 @@ wl <- knw_link_walks(connector, as.data.frame(starts), q_grid = q_walk, sources 
                      cache = "knw.walk_cache")
 cs <- attr(wl, "cache")
 say("")
-say("Walks from %d crossing positions on `pick`, %s m3/s: %s read from the walk cache, %s walked and added to it.",
-    nrow(starts), paste(q_walk, collapse = " and "), if (is.null(cs)) "?" else nrow(cs$hit),
-    if (is.null(cs)) "?" else nrow(cs$miss))
+say("Walks from %d crossing positions on `pick`, %s m3/s: %s start-and-source pairs read from the walk cache, %s walked and added to it.",
+    nrow(starts), paste(q_walk, collapse = " and "), if (is.null(cs)) "?" else cs[["hit"]],
+    if (is.null(cs)) "?" else cs[["miss"]])
 for (qq in q_walk) {
   w <- wl |> filter(qmin == qq) |> transmute(blue_line_key, downstream_route_measure, dist = ifelse(status == "found",
                                                                                                      dist_m, NA_real_))
