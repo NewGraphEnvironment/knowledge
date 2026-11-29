@@ -111,7 +111,7 @@ each):
   with `nfc` TRUE bound into `data/nfc.gpkg` (layer `nfc`, BC Albers); `data/nfc_coverage.gpkg` (layer
   `nfc_coverage`) from the database's watershed-group polygons with each group's counts and `polygon_source`; both
   with `watershed_group_code` and `knowledge_commit`, sorted, `last_change` pinned (see Decided).
-- [ ] Its checks before writing, each against another file:
+- [x] Its checks before writing, each against another file:
   - each group's GeoPackage row count equals the third number of its reconcile's `with_coords_placed_clipped` (COTR
     `736 / 735 / 154`);
   - each group's `nfc` TRUE count in the layer equals its count in `fiss_sites_<wsg>.csv`;
@@ -119,12 +119,12 @@ each):
   - `site_key` is unique across groups (`0220`'s clip uses `st_intersects`, so a point on a shared boundary can land
     in two groups);
   - every no-fish point intersects its own group's unsimplified polygon.
-- [ ] Measure the coverage file's size; simplify the polygons only if it passes about 1 MB, with area computed and the
-  containment check run before simplifying.
-- [ ] Run `0225` twice at one commit: the two runs' md5s match; `git merge-base --is-ancestor <stamp> HEAD` holds. Commit
+- [x] Measure the coverage file's size; simplify the polygons only if it passes about 1 MB, with area computed and the
+  containment check run before simplifying. (1,144 KB: kept unsimplified, so shared group boundaries stay exact.)
+- [x] Run `0225` twice at one commit: the two runs' md5s match; `git merge-base --is-ancestor <stamp> HEAD` holds. Commit
   the outputs in their own commit. Rerun `0225` after any later change to `0220`'s outputs or to `0225`, and after any
   history rewrite.
-- [ ] Render both layers once (a quick static map) to see the points sit in their polygons.
+- [x] Render both layers once (a quick static map) to see the points sit in their polygons.
 - [ ] `inst/NOTICE.md`: both `data/nfc.gpkg` and `data/nfc_coverage.gpkg` under "Terms not yet settled" (the
   coverage counts come from the EcoCat submissions), and the coverage geometry in the Open Government Licence – British
   Columbia paragraph with the Freshwater Atlas. `CLAUDE.md`'s `data/` root list and `scripts/README.md`'s run order
