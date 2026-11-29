@@ -79,6 +79,7 @@ On 2026-11-29 Al deleted 2796581, which Al's account owned. Al's account was alr
 4573988 (absent from the web library; the API key read 404 for each), so retiring them was removing the copies one
 Mac's Zotero still held. 2517476 belongs to a collaborator who shares it with us: it is kept, since everything in it
 worth keeping is in the central library and keeping it costs nothing. The triage script lists the four retired groups
-in `RETIRED` and carries their rows; it refuses a listed group the database still holds or whose rows are not all
-ready, and refuses any other group missing from the database. 2517476 stays live in the triage, so an item its owner
+in `RETIRED` and carries their rows; it refuses a listed group the database still holds or one whose carried rows,
+as last read, were not all ready, warns when the central copy a carried row names later goes or loses its file, and
+refuses any other group missing from the database. 2517476 stays live in the triage, so an item its owner
 adds later that the central library does not hold comes back undecided.

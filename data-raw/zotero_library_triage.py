@@ -35,16 +35,17 @@ satellite's file. central_file says that, over every stored file of the item (an
 bytes), `none` (none
 does, and the central copy holds no file) or blank (the item holds no file). Anything but
 `same` and blank is a file retiring the library would delete: carried over (scripts/0276), or decided the
-same document, first. A file is held when central_file is `same` or blank, or the row is a hand `present`
-whose reason starts `same document:` (the satellite's files need not be kept; #251) and whose central copy, the
-item library9_key names, holds a stored file. The verdict covers the files the item held when it was judged: a file
+same document, first. A row's files are held when it is a hand `present` whose reason starts `same document:` (the
+satellite's files need not be kept; #251) and its central copy, the item library9_key names, holds a stored file;
+any other `present` holds them when central_file is `same` or blank. The verdict covers the files the item held when it was judged: a file
 added to a kept group's item later is not seen, so re-judge such rows before that group is retired. A group is ready to
 retire when every row is a held `present` or a `discard`; the summary prints one line per group.
 
 A group retired (deleted, or left where another account owns it) is listed in RETIRED with its date. Once
-this database no longer holds it, its rows are carried as they stand and judged as they stood when it was last
-read (ready_at_retirement()); a group listed there that the database still holds, or one of whose rows was not
-ready then, is refused. A later change to the central library is warned of, not refused: a carried `present` whose
+this database no longer holds it, its rows are carried as they stand and judged on the fields they carry
+(ready_at_retirement()): a group listed there that the database still holds is refused, and so is one with a row
+that is neither a `discard` nor a `present` whose central_file reads `same` or blank, or, for a same-document row,
+anything but `none`. A later change to the central library is warned of, not refused: a carried `present` whose
 central copy is no longer live, or a `same document:` one whose central copy no longer holds a stored file. Any
 other group missing from the database is refused, as before. A group in KEPT stays live here; its summary line
 says it is kept.
@@ -188,19 +189,28 @@ def central_file(it, cands, idx):
 def held(r, with_file):
     """The central library holds this row's work and every file it needs kept. `with_file` is the set of central
     items holding a stored file (index()'s)."""
-    # A same-document verdict says the named central copy holds the same document, so it holds only while that copy
-    # holds a file. central_file cannot say so: its `other` means any central item the row matched holds one.
-    return r["verdict"] == "present" and (r["central_file"] in ("same", "") or
-                                          (r["decided_by"] == "hand" and r["reason"].startswith(SAME)
-                                           and r["library9_key"] in with_file))
+    # A same-document verdict says the named central copy holds the same document, so it holds exactly while that
+    # copy holds a stored file, read live; central_file cannot say so (its `other` means any central item the row
+    # matched holds one, and a carried row's is frozen).
+    if r["verdict"] != "present":
+        return False
+    if same_document(r):
+        return r["library9_key"] in with_file
+    return r["central_file"] in ("same", "")
+
+
+def same_document(r):
+    return r["decided_by"] == "hand" and r["reason"].startswith(SAME)
 
 
 def ready_at_retirement(r):
     """A carried row as it stood when its group was last read: a discard, or a present whose files were held then.
     Its central_file is that run's, so for a same-document row `none` is the only state it can rule out."""
-    return r["verdict"] == "discard" or (r["verdict"] == "present" and (
-        r["central_file"] in ("same", "") or
-        (r["decided_by"] == "hand" and r["reason"].startswith(SAME) and r["central_file"] != "none")))
+    if r["verdict"] == "discard":
+        return True
+    if r["verdict"] != "present":
+        return False
+    return r["central_file"] != "none" if same_document(r) else r["central_file"] in ("same", "")
 
 
 def readiness(rows, with_file):
