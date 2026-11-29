@@ -62,7 +62,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 12 | #231 | 19: article wording and one method-bundle rebuild (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/300 | E | — | opus |
 | - [ ] 13 | #232 | 20: one research page per key (3 issues) | open | E | 10, 12, 20 | fable then opus |
 | - [x] 14 | #233 | 21: window flow follow-ups (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/257 | G | — | fable then opus |
-| - [ ] 15 | #236 | 24: PSCIS stream slope against link's gradient, the gradient track's first piece (1 issue) | open | F | — | opus |
+| - [x] 15 | #236 | 24: PSCIS stream slope against link's gradient, the gradient track's first piece (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/297 | F | — | opus |
 | - [x] 16 | #244 | 25, 26: NuSEDS windows for every group, the timing track's first piece; a publish that runs as documented (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/250 | H | — | opus |
 | - [x] 17 | #248 | 12: layers for report repos (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/296 | I | — | opus |
 | - [ ] 18 | #270 | 27: FDIS counts by age class, the workbook second source (1 issue) | open | I | 17, 20 | opus |
@@ -374,7 +374,7 @@ scoring cost, measured on one key first) or rename and redescribe it.
 
 ### 24. PSCIS stream slope against link's gradient
 
-- [ ] Carried by move 15, #236
+- [x] Carried by move 15, #236 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/297)
 
 #235, the gradient track's first piece (split from #70 at move 9's gate, 2026-11-18): `STREAM_SLOPE` from the PSCIS
 assessment layer, measured at each assessed crossing, against link's segment gradient, as #121 compared the FDIS site
