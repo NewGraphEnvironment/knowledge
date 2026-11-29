@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.5.1
 
 - The stream slope crews measured at assessed road crossings, set
   against the gradient every habitat rule reads
