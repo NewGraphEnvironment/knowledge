@@ -389,8 +389,8 @@ shows this in full.
   penalised splines are named in *Bayesian Data Analysis* without the
   smoothing library’s penalty scale, so this review stops at what the
   books say.
-- It describes the code at commit c275e250 and the run whose summaries
-  this article’s data, written on 2026-11-14, read.
+- It describes the code at commit e3a4bc48 and the run whose summaries
+  this article’s data, written on 2026-11-28, read.
 
 ## Terms
 

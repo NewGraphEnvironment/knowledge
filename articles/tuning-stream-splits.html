@@ -74,48 +74,29 @@
     
 <p>The R package <a href="https://www.newgraphenvironment.com/link/" class="external-link"><code>link</code></a>
 <span class="citation">(<a href="#ref-link">Irvine 2026b</a>)</span>
-holds the recipes that turn what is known about each fish species’ life
-history into habitat on British Columbia’s stream network. A recipe is a
-config, a few tables and settings files, and each species’ thresholds
-and exceptions are one row of its thresholds table. For each species and
-life stage it sets a <strong>fish habitat definition</strong>: the
-smallest stream the species uses, the steepest slope it holds in, how
-close a large river must be for a smaller stream to likely be used as
-habitat. It also defines what counts as an obstacle to fish passage,
-from falls and steep sections to the road and rail crossings and dams
-below them. <a href="https://github.com/NewGraphEnvironment/fresh" class="external-link"><code>fresh</code></a>
-<span class="citation">(<a href="#ref-fresh">Irvine 2026a</a>)</span>,
-our stream network modelling engine, runs the recipe: it cuts the
-streams of the BC Freshwater Atlas <span class="citation">(<a href="#ref-flnrord2021FreshwaterAtlasb">FLNRORD 2021</a>)</span> into
-<strong>segments</strong>, works out which segments each species can
-reach, and classifies their habitat. Because a recipe is a set of files,
-a model can be changed, run beside another and traced back to the values
-that produced it.</p>
-<p><a href="https://newgraphenvironment.github.io/knowledge/"><code>knowledge</code></a>,
-the package this article belongs to, is our evidence tool for
-<code>link</code>’s habitat definitions. It starts from what is known
-about each species’ life history, from the published literature and past
-reports, and the biology sets the shape of a habitat definition, such as
-young chinook rearing in small streams close to a large river. Where the
-Province’s fish sampling records are rich enough, they tune its values:
-<code>knowledge</code> scores candidate values against where sampling
-caught the species and where it did not, keeps the smallest change to
-<code>link</code>’s standard settings that fits about as well as the
-best, and checks it on parts of the province it was not chosen from (<a href="tuning-method.html">how the tuning works</a>). A habitat map
-steers where restoration and conservation effort goes, and one tuned
-this way rests on where fish have actually been found.</p>
-<p>Chinook rearing is the worked example here; <a href="https://github.com/NewGraphEnvironment/knowledge/blob/main/research/minimal_network_tuning.md" class="external-link">the
-research notes</a> hold every species tuned, each run behind this
-article and its checks.</p>
-<p>A segment’s slope is its drop over its whole length, so where a
-stream is cut decides the slope a habitat definition is tested on, and
-some cuts fall exactly where fish were caught. Change the cuts and the
-habitat definition chosen from those catches can change. Chinook
-rearing’s slope limit is <strong>13 %</strong> on <code>link</code>’s
-full network and <strong>9 %</strong> on its minimal network, which
-leaves out the cuts at fish records, at crossings and at hand-mapped
-habitat. Yet the two habitat definitions draw much the same habitat; on
-the map they differ in short pieces of small streams:</p>
+maps where each fish species can reach and where it can spawn and rear
+on British Columbia’s streams. It cuts each stream of the BC Freshwater
+Atlas <span class="citation">(<a href="#ref-flnrord2021FreshwaterAtlasb">FLNRORD 2021</a>)</span> into
+<strong>segments</strong>, and tests each segment against a <strong>fish
+habitat definition</strong>: the few thresholds a species and life stage
+uses, such as the smallest stream, the steepest slope, and how close a
+large river must be for a smaller stream to count. A segment’s slope is
+its drop over its whole length, so where a stream is cut decides the
+slope a habitat definition is tested on, and some cuts fall exactly
+where fish were caught. Change the cuts and the habitat definition
+chosen from those catches can change. Chinook rearing’s slope limit is
+<strong>13 %</strong> on <code>link</code>’s full network and <strong>9
+%</strong> on its minimal network, which leaves out the cuts at fish
+records, at crossings and at hand-mapped habitat. Yet the two habitat
+definitions draw much the same habitat.</p>
+<p>For someone using this package’s chinook rearing thresholds, the
+slope limit is the best fit for the slopes it was tuned on, the minimal
+network’s. A habitat definition tuned there can still be run on the full
+network, each segment reading the slope of the minimal segment it lies
+in (<a href="#what-does-it-mean-for-someone-using-the-thresholds">what
+it means for someone using the thresholds</a>). In one watershed group,
+one of the large drainages the Province divides BC’s streams into, the
+two habitat definitions differ in short pieces of small streams:</p>
 <div class="figure">
 <img src="tuning-stream-splits_files/figure-html/map-1.png" class="r-plt" alt="Chinook rearing habitat in the Morkill River watershed group, around the Fraser River 63 km north-west of McBride, under two habitat definitions, both run on link’s full network. Grey: drawn by both. Black: drawn only by the habitat definition tuned on each segment's own slope (a 13 % limit). Steel blue: drawn only by the habitat definition tuned on the minimal network, reading each segment's minimal-network slope (9 %). Line width follows stream order. The lower panel enlarges the box outlined above. Stream names are the Freshwater Atlas's. Basemap: Esri World Topographic Map and World Shaded Relief." width="1050"><p class="caption">
 Chinook rearing habitat in the Morkill River watershed group, around the
@@ -136,6 +117,41 @@ network adds 19 km. Most of each difference lies on small streams, of
 stream order 3 or less, against under half of the habitat both draw. The
 group was chosen before drawing as the one where the tunings compared in
 this article disagree over the most km.</p>
+<div class="section level2">
+<h2 id="what-do-link-and-knowledge-do">What do <code>link</code> and <code>knowledge</code> do?<a class="anchor" aria-label="anchor" href="#what-do-link-and-knowledge-do"></a>
+</h2>
+<p><code>link</code> holds the recipes that turn what is known about
+each fish species’ life history into habitat on British Columbia’s
+stream network. A recipe is a config, a few tables and settings files,
+and each species’ thresholds and exceptions are one row of its
+thresholds table. For each species and life stage it sets a habitat
+definition. It also defines what counts as an obstacle to fish passage,
+from falls and steep sections to the road and rail crossings and dams
+below them. <a href="https://github.com/NewGraphEnvironment/fresh" class="external-link"><code>fresh</code></a>
+<span class="citation">(<a href="#ref-fresh">Irvine 2026a</a>)</span>,
+our stream network modelling engine, runs the recipe: it cuts the Atlas
+streams into segments, works out which segments each species can reach,
+and classifies their habitat. Because a recipe is a set of files, a
+model can be changed, run beside another and traced back to the values
+that produced it.</p>
+<p><a href="https://newgraphenvironment.github.io/knowledge/"><code>knowledge</code></a>,
+the package this article belongs to, is our evidence tool for
+<code>link</code>’s habitat definitions. It starts from what is known
+about each species’ life history, from the published literature and past
+reports, and the biology sets the shape of a habitat definition, such as
+young chinook rearing in small streams close to a large river. Where the
+Province’s fish sampling records are rich enough, they tune its values:
+<code>knowledge</code> scores candidate values against where sampling
+caught the species and where it did not, keeps the smallest change to
+<code>link</code>’s current habitat definition that fits about as well
+as the best, and checks it on parts of the province it was not chosen
+from (<a href="tuning-method.html">how the tuning works</a>). A habitat
+map steers where restoration and conservation effort goes, and one tuned
+this way rests on where fish have actually been found.</p>
+<p>Chinook rearing is the worked example here; <a href="https://github.com/NewGraphEnvironment/knowledge/blob/main/research/minimal_network_tuning.md" class="external-link">the
+research notes</a> hold every species tuned, each run behind this
+article and its checks.</p>
+</div>
 <div class="section level2">
 <h2 id="why-does-a-cut-at-a-catch-matter">Why does a cut at a catch matter?<a class="anchor" aria-label="anchor" href="#why-does-a-cut-at-a-catch-matter"></a>
 </h2>
@@ -224,7 +240,7 @@ move them.</p>
 </h2>
 <p>A habitat definition decides how much habitat <code>link</code>
 draws, so it should be one the fish records support. The tuning tries
-many candidate habitat definitions, each a different set of parameters,
+many candidate habitat definitions, each a different set of thresholds,
 and scores each by how well it predicts where chinook were caught in
 watershed groups left out of the fit; lower is better. For chinook
 rearing it scored about 4,900 visits in 45 watershed groups. A score
@@ -234,10 +250,10 @@ apart. For chinook rearing the tuning varies the three parts of the
 habitat definition: the smallest stream (by flow or by channel width),
 the steepest slope, and the allowance near a large river (how large the
 river, and how close). Of the close calls the tuning chooses the one
-closest to <code>link</code>’s standard settings for the species, and
-among equals the best scorer; for chinook rearing every close call
-differs from <code>link</code>’s standard settings in all three parts,
-so the choice is the best scorer.</p>
+that changes the fewest parts of <code>link</code>’s current habitat
+definition for the species, and among equals the best scorer; for
+chinook rearing every close call changes all three parts, so the choice
+is the best scorer.</p>
 </div>
 <div class="section level2">
 <h2 id="what-does-each-network-choose">What does each network choose?<a class="anchor" aria-label="anchor" href="#what-does-each-network-choose"></a>

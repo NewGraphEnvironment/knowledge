@@ -1,51 +1,30 @@
 # Splitting streams at fish records shifts the steepest slope mapped as habitat
 
 The R package [`link`](https://www.newgraphenvironment.com/link/)
-([Irvine 2026b](#ref-link)) holds the recipes that turn what is known
-about each fish species’ life history into habitat on British Columbia’s
-stream network. A recipe is a config, a few tables and settings files,
-and each species’ thresholds and exceptions are one row of its
-thresholds table. For each species and life stage it sets a **fish
-habitat definition**: the smallest stream the species uses, the steepest
-slope it holds in, how close a large river must be for a smaller stream
-to likely be used as habitat. It also defines what counts as an obstacle
-to fish passage, from falls and steep sections to the road and rail
-crossings and dams below them.
-[`fresh`](https://github.com/NewGraphEnvironment/fresh) ([Irvine
-2026a](#ref-fresh)), our stream network modelling engine, runs the
-recipe: it cuts the streams of the BC Freshwater Atlas ([FLNRORD
-2021](#ref-flnrord2021FreshwaterAtlasb)) into **segments**, works out
-which segments each species can reach, and classifies their habitat.
-Because a recipe is a set of files, a model can be changed, run beside
-another and traced back to the values that produced it.
-
-[`knowledge`](https://newgraphenvironment.github.io/knowledge/), the
-package this article belongs to, is our evidence tool for `link`’s
-habitat definitions. It starts from what is known about each species’
-life history, from the published literature and past reports, and the
-biology sets the shape of a habitat definition, such as young chinook
-rearing in small streams close to a large river. Where the Province’s
-fish sampling records are rich enough, they tune its values: `knowledge`
-scores candidate values against where sampling caught the species and
-where it did not, keeps the smallest change to `link`’s standard
-settings that fits about as well as the best, and checks it on parts of
-the province it was not chosen from ([how the tuning
-works](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.md)).
-A habitat map steers where restoration and conservation effort goes, and
-one tuned this way rests on where fish have actually been found.
-
-Chinook rearing is the worked example here; [the research
-notes](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/minimal_network_tuning.md)
-hold every species tuned, each run behind this article and its checks.
-
-A segment’s slope is its drop over its whole length, so where a stream
-is cut decides the slope a habitat definition is tested on, and some
-cuts fall exactly where fish were caught. Change the cuts and the
+([Irvine 2026b](#ref-link)) maps where each fish species can reach and
+where it can spawn and rear on British Columbia’s streams. It cuts each
+stream of the BC Freshwater Atlas ([FLNRORD
+2021](#ref-flnrord2021FreshwaterAtlasb)) into **segments**, and tests
+each segment against a **fish habitat definition**: the few thresholds a
+species and life stage uses, such as the smallest stream, the steepest
+slope, and how close a large river must be for a smaller stream to
+count. A segment’s slope is its drop over its whole length, so where a
+stream is cut decides the slope a habitat definition is tested on, and
+some cuts fall exactly where fish were caught. Change the cuts and the
 habitat definition chosen from those catches can change. Chinook
 rearing’s slope limit is **13 %** on `link`’s full network and **9 %**
 on its minimal network, which leaves out the cuts at fish records, at
 crossings and at hand-mapped habitat. Yet the two habitat definitions
-draw much the same habitat; on the map they differ in short pieces of
+draw much the same habitat.
+
+For someone using this package’s chinook rearing thresholds, the slope
+limit is the best fit for the slopes it was tuned on, the minimal
+network’s. A habitat definition tuned there can still be run on the full
+network, each segment reading the slope of the minimal segment it lies
+in ([what it means for someone using the
+thresholds](#what-does-it-mean-for-someone-using-the-thresholds)). In
+one watershed group, one of the large drainages the Province divides
+BC’s streams into, the two habitat definitions differ in short pieces of
 small streams:
 
 ![Chinook rearing habitat in the Morkill River watershed group, around
@@ -76,6 +55,41 @@ network adds 19 km. Most of each difference lies on small streams, of
 stream order 3 or less, against under half of the habitat both draw. The
 group was chosen before drawing as the one where the tunings compared in
 this article disagree over the most km.
+
+## What do `link` and `knowledge` do?
+
+`link` holds the recipes that turn what is known about each fish
+species’ life history into habitat on British Columbia’s stream network.
+A recipe is a config, a few tables and settings files, and each species’
+thresholds and exceptions are one row of its thresholds table. For each
+species and life stage it sets a habitat definition. It also defines
+what counts as an obstacle to fish passage, from falls and steep
+sections to the road and rail crossings and dams below them.
+[`fresh`](https://github.com/NewGraphEnvironment/fresh) ([Irvine
+2026a](#ref-fresh)), our stream network modelling engine, runs the
+recipe: it cuts the Atlas streams into segments, works out which
+segments each species can reach, and classifies their habitat. Because a
+recipe is a set of files, a model can be changed, run beside another and
+traced back to the values that produced it.
+
+[`knowledge`](https://newgraphenvironment.github.io/knowledge/), the
+package this article belongs to, is our evidence tool for `link`’s
+habitat definitions. It starts from what is known about each species’
+life history, from the published literature and past reports, and the
+biology sets the shape of a habitat definition, such as young chinook
+rearing in small streams close to a large river. Where the Province’s
+fish sampling records are rich enough, they tune its values: `knowledge`
+scores candidate values against where sampling caught the species and
+where it did not, keeps the smallest change to `link`’s current habitat
+definition that fits about as well as the best, and checks it on parts
+of the province it was not chosen from ([how the tuning
+works](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.md)).
+A habitat map steers where restoration and conservation effort goes, and
+one tuned this way rests on where fish have actually been found.
+
+Chinook rearing is the worked example here; [the research
+notes](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/minimal_network_tuning.md)
+hold every species tuned, each run behind this article and its checks.
 
 ## Why does a cut at a catch matter?
 
@@ -193,7 +207,7 @@ move them.
 
 A habitat definition decides how much habitat `link` draws, so it should
 be one the fish records support. The tuning tries many candidate habitat
-definitions, each a different set of parameters, and scores each by how
+definitions, each a different set of thresholds, and scores each by how
 well it predicts where chinook were caught in watershed groups left out
 of the fit; lower is better. For chinook rearing it scored about 4,900
 visits in 45 watershed groups. A score carries error, so every candidate
@@ -202,10 +216,10 @@ cannot rank close calls apart. For chinook rearing the tuning varies the
 three parts of the habitat definition: the smallest stream (by flow or
 by channel width), the steepest slope, and the allowance near a large
 river (how large the river, and how close). Of the close calls the
-tuning chooses the one closest to `link`’s standard settings for the
-species, and among equals the best scorer; for chinook rearing every
-close call differs from `link`’s standard settings in all three parts,
-so the choice is the best scorer.
+tuning chooses the one that changes the fewest parts of `link`’s current
+habitat definition for the species, and among equals the best scorer;
+for chinook rearing every close call changes all three parts, so the
+choice is the best scorer.
 
 ## What does each network choose?
 
