@@ -322,7 +322,7 @@ def main():
             t.update(decided_by="hand", verdict="present", library9_key=gkey,
                      reason=(f"{SAME} {why}; " if why else "") + f"{MERGED} {date} (#251)")
         elif row["action"] == "upload" and why and not t["reason"].startswith(SAME):
-            t.update(decided_by="hand", verdict="present", reason=f"{SAME} {why}; the rest carried {date} (#251)")
+            t.update(decided_by="hand", verdict="present", reason=f"{SAME} {why}; carried {date} (#251)")
         else:
             continue
         write_triage(triage, tcols)

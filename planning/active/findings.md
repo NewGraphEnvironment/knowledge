@@ -136,4 +136,5 @@ first pages (Columbia; Elk, Fernie).
 
 | Error | Resolution |
 |-------|------------|
+| `0276` live: `upload of IHEYY9RK to CBDKDPST: auth-fail 500` (server 500 at the file authorization; the attachment item was already made) | The driver's refusal held; trashed the empty attachment and re-ran the row (`exists`) |
 | Editing `task_plan.md` by `s.index("## Open decisions")` matched the heading's mention inside a paragraph and cut the decisions list | Restored from HEAD; anchor a heading edit on `\n## Heading\n` and assert it occurs once |

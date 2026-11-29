@@ -55,3 +55,12 @@ mandate; the merge stays with me.
   script's same-document rule and per-group ready lines; `0153`'s `upload()` takes a content type, which `0275` passes.
 - Phase 4's file comparison ran first (read only), so the driver's upload action carries only what it needs to.
 - Dry run on m1: 63 rows, 0 failed, no copy already made. Input guards proved on mutated inputs.
+
+## Phase 3 (and Phase 4's uploads), 2026-11-29 UTC
+- Live `0276` on m1 (00:05 to 00:09 UTC): 51 items copied, 12 uploads, 62 of 63 rows clean. The upload to
+  `CBDKDPST` (JR4N7733) failed with a server 500 at the file-authorization step, leaving an attachment with no file;
+  the driver refused it as designed. Trashed the empty attachment (`MEQKH29P`) and re-ran the row: held.
+- Second full run: all 63 rows `copy exists` / `held` / `note present`; nothing copied, uploaded or added.
+- Triage file: 51 merged rows now hand `present` naming their copies; the two partial uploads and F9AFFPEF carry
+  `same document:` reasons; 12 more rows decided the same document from Phase 4's comparison. Three `replace` rows
+  appended to `data/zotero_attachment_verdicts.csv`, files staged on m1 under the ignored `data/rag/pdf/`.
