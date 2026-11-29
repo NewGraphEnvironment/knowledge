@@ -218,13 +218,15 @@ def attach(parent_key, url, fname, exempt_size=False):
     return upload(parent_key, data, fname)
 
 
-def upload(parent_key, data, fname):
+def upload(parent_key, data, fname, ctype=None):
     """Create an imported-file attachment under parent and upload `data` (4-step S3).
 
     Shared with 0270, which uploads PDFs from the local Zotero storage rather than
-    from a URL. Returns a status string and never raises on an HTTP failure.
+    from a URL, and with 0275 and 0276, which pass `ctype` for a file that is not a PDF
+    (with none, anything not named .pdf is application/octet-stream). Returns a status
+    string and never raises on an HTTP failure.
     """
-    ctype = ("application/pdf" if fname.lower().endswith(".pdf") else "application/octet-stream")
+    ctype = ctype or ("application/pdf" if fname.lower().endswith(".pdf") else "application/octet-stream")
     st, bd = api("POST", f"{BASE}/items",
                  data=[{"itemType": "attachment", "parentItem": parent_key, "linkMode": "imported_file",
                         "title": fname, "contentType": ctype, "filename": fname}],

@@ -45,7 +45,7 @@ OUTPUT  Zotero writes only; one status line per row, and the attachment keys
         --dry-run does every read and no write.
 ---------------------------------------------------------------------------
 """
-import argparse, csv, hashlib, importlib.util, json, os, subprocess, sys, tempfile, urllib.parse, urllib.request
+import argparse, csv, hashlib, importlib.util, json, mimetypes, os, subprocess, sys, tempfile, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location("z0153", os.path.join(HERE, "0153-reports-to-zotero.py"))
@@ -103,7 +103,8 @@ def download(att):
 
 
 def upload(item, data, fname):
-    st = z.upload(item, data, fname)
+    # A replacement that is not a PDF (a Word file) keeps its own type, not application/octet-stream.
+    st = z.upload(item, data, fname, mimetypes.guess_type(fname)[0])
     if st not in ("uploaded", "exists"):
         raise RuntimeError(f"upload of {fname} to {item}: {st}")
     new = [c["key"] for c in children(item) if c.get("filename") == fname and not c.get("deleted")]

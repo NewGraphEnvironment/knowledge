@@ -176,6 +176,9 @@ wf_farm_priority.js                          farm priority/crossing tables out o
        removing an override leaves the held value, #216)
 0275  carry out data/zotero_attachment_verdicts.csv on the group's attachments   --dry-run first, then live
       (merge an item's report parts into one PDF, keep one copy, split a separate document to its own item, #126, #151)
+0276  carry data/zotero_library_merges.csv out of the satellite libraries into the group   --dry-run first, then live
+      (copy each `merge` item, upload the files a `present` item's central copy lacks, #251; run where Zotero holds
+       every satellite group, then data-raw/zotero_library_triage.py once Zotero has synced)
 0150  ACTION=build STORE=habitat_modelling COLLECTIONS="U9ZCZ6RN,RXNFPBPH,VHWEK6RE,GELFSUTU,9U54XAND,SW2RXUJC,DQP29KU7,X29BX4U8,W4425VK5,545K8HP4,ZPUIT73I"
       (habitat_modelling, chinook, bull_trout, grayling, species, temperature, wedzin_kwa_chinook, hydrology, the
       two salmon collections and coho (#284), by key)                                     then ACTION=push
@@ -601,6 +604,17 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   local, except for filing" in CLAUDE.md. A row is done when its end state holds, so a re-run after a crash finishes
   the row. It prints the attachments it added and trashed: a cred-built store that holds one is brought up to date
   with `0150 ACTION=update`; a harvest store waits for its next `0152` build.
+- `0276` empties the five satellite group libraries into the central one, so they can be retired (#251, #273). It
+  reads `data/zotero_library_merges.csv`, one row per satellite item: `copy` takes a `merge` verdict of
+  `data/zotero_library_triage.csv` into the central collection `collection_key`, by its library and item key (never
+  its citation key, which is not unique across libraries), with no tags; `upload` carries the files a `present`
+  item's central copy (`library9_key`) lacks. Each uploads every stored file of the item with its own content type,
+  or the attachment keys `files` names, with `why` saying the rest need not be kept; it never puts a second PDF on a
+  central item. Each item it touches gets a child note naming the satellite group and item by id. It refuses a
+  `merge` verdict with no row. A copy already made is finished, not skipped, and the triage row is written only once
+  the item's files are held: a copied row becomes a `hand` `present` naming the copy, and a row carrying only some
+  files one whose reason starts `same document:`. Run `data-raw/zotero_library_triage.py` after Zotero has synced:
+  its summary prints, per group, whether it is ready to retire.
 - `data/literature_evidence.csv` has one row per value a source gives: species, stage, form, variable, the
   model parameter it bears on, bound, value, unit, `metric`, kind, region, key, page, verbatim quote,
   `quote_source`, scale, cited source and `model_id`. `kind = none` records a search that found nothing.

@@ -34,8 +34,21 @@ satellite's file. central_file says that, over every stored file of the item (an
 `other` (none does, and a central item the row matched or names holds a file with other
 bytes), `none` (none
 does, and the central copy holds no file) or blank (the item holds no file). Anything but
-`same` and blank is a file retiring the library would delete: carried over, or decided the
-same document, first.
+`same` and blank is a file retiring the library would delete: carried over (scripts/0276), or decided the
+same document, first. A row's files are held when it is a hand `present` whose reason starts `same document:` (the
+satellite's files need not be kept; #251) and its central copy, the item library9_key names, holds a stored file;
+any other `present` holds them when central_file is `same` or blank. The verdict covers the files the item held when it was judged: a file
+added to a kept group's item later is not seen, so re-judge such rows before that group is retired. A group is ready to
+retire when every row is a held `present` or a `discard`; the summary prints one line per group.
+
+A group retired (deleted, or left where another account owns it) is listed in RETIRED with its date. Once
+this database no longer holds it, its rows are carried as they stand and judged on the fields they carry
+(ready_at_retirement()): a group listed there that the database still holds is refused, and so is one with a row
+that is neither a `discard` nor a `present` whose central_file reads `same` or blank, or, for a same-document row,
+anything but `none`. A later change to the central library is warned of, not refused: a carried `present` whose
+central copy is no longer live, or a `same document:` one whose central copy no longer holds a stored file. Any
+other group missing from the database is refused, as before. A group in KEPT stays live here; its summary line
+says it is kept.
 
 The tracked file carries Zotero ids only. A satellite library's name, and the titles of
 its items, can name a client or a project, which nothing tracked here may (CLAUDE.md, "One
@@ -71,6 +84,11 @@ COLS = ["group_id", "item_key", "item_type", "pdfs", "match_kind", "library9_key
 AUTO = re.compile(r"matched by (pdf_md5|doi|title|title_prefix)")
 PREFIX_MIN = 20
 VERDICTS = {"present", "merge", "discard"}
+SAME = "same document:"
+# group id -> the date (UTC) it was retired (#251): 2796581 deleted; the account was already out of the other three,
+# whose local copies were removed that day. 2517476, a collaborator's shared group, is kept.
+RETIRED = {2769586: "2026-11-29", 2796581: "2026-11-29", 2796596: "2026-11-29", 4573988: "2026-11-29"}
+KEPT = {2517476}                     # a satellite group kept, not retired: its summary line says so (#251)
 
 
 def norm(s):
@@ -168,6 +186,50 @@ def central_file(it, cands, idx):
     return "other" if any(k in idx["with_file"] for k in cands) else "none"
 
 
+def held(r, with_file):
+    """The central library holds this row's work and every file it needs kept. `with_file` is the set of central
+    items holding a stored file (index()'s)."""
+    # A same-document verdict says the named central copy holds the same document, so it holds exactly while that
+    # copy holds a stored file, read live; central_file cannot say so (its `other` means any central item the row
+    # matched holds one, and a carried row's is frozen).
+    if r["verdict"] != "present":
+        return False
+    if same_document(r):
+        return r["library9_key"] in with_file
+    return r["central_file"] in ("same", "")
+
+
+def same_document(r):
+    return r["decided_by"] == "hand" and r["reason"].startswith(SAME)
+
+
+def ready_at_retirement(r):
+    """A carried row as it stood when its group was last read: a discard, or a present whose files were held then.
+    Its central_file is that run's, so for a same-document row `none` is the only state it can rule out."""
+    if r["verdict"] == "discard":
+        return True
+    if r["verdict"] != "present":
+        return False
+    return r["central_file"] != "none" if same_document(r) else r["central_file"] in ("same", "")
+
+
+def readiness(rows, with_file):
+    """One line per group: ready to retire, or what it still holds back."""
+    out = []
+    for gid in sorted({r["group_id"] for r in rows}, key=int):
+        g = [r for r in rows if r["group_id"] == gid]
+        back = {"to merge": sum(r["verdict"] == "merge" for r in g),
+                "with a file to carry or decide": sum(r["verdict"] == "present" and not held(r, with_file) for r in g),
+                "undecided": sum(not r["verdict"] for r in g)}
+        if int(gid) in RETIRED:
+            out.append(f"group {gid}: retired {RETIRED[int(gid)]}")
+            continue
+        kept = "kept, " if int(gid) in KEPT else ""
+        out.append(f"group {gid}: " + kept + (("every row held" if kept else "ready to retire") if not any(back.values())
+                                              else "holds back " + ", ".join(f"{n} {k}" for k, n in back.items() if n)))
+    return out
+
+
 def render(rows):
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=COLS, lineterminator="\n")
@@ -198,13 +260,32 @@ def main():
     lib_of = dict(libs)
     if CENTRAL not in lib_of:
         sys.exit(f"group {CENTRAL} is not in this Zotero database")
-    # A satellite group this database lacks (not synced here, or left) would drop every row and hand
+    # A group listed as retired is held to having gone, and to having nothing left in it that is not ready.
+    still = sorted(g for g in RETIRED if g in lib_of)
+    if still:
+        sys.exit(f"group(s) {', '.join(map(str, still))} are listed in RETIRED but this Zotero database still holds "
+                 "them: retire them in Zotero and let it sync, or take them out of RETIRED")
+    carried = [r for (g, _), r in prior.items() if int(g) in RETIRED]
+    # Any other satellite group this database lacks (not synced here, or left) would drop every row and hand
     # verdict of it from the file; refuse instead.
-    gone = sorted({g for g, _ in prior} - {str(g) for g in lib_of})
+    gone = sorted({g for g, _ in prior} - {str(g) for g in lib_of} - {str(g) for g in RETIRED})
     if gone:
         sys.exit(f"group(s) {', '.join(gone)} hold rows in {os.path.relpath(OUT, ROOT)} but are not in this "
-                 "Zotero database: sync them here, or remove their rows by hand if they are retired")
+                 "Zotero database: sync them here, or list them in RETIRED once they are retired and ready")
     idx = index(items(con, lib_of[CENTRAL]))
+    unready = sorted({r["group_id"] for r in carried if not ready_at_retirement(r)})
+    if unready:
+        sys.exit(f"retired group(s) {', '.join(unready)} hold rows that were neither a held `present` nor a "
+                 "`discard` when last read: what they held is lost unless it was carried; decide those rows by hand")
+    for r in carried:
+        if r["verdict"] != "present":
+            continue
+        if r["library9_key"] not in idx["keys"]:
+            print(f"WARNING: retired {r['group_id']} {r['item_key']}: its central copy {r['library9_key']} is no longer "
+                  "a live item of the central library", file=sys.stderr)
+        elif not held(r, idx["with_file"]):
+            print(f"WARNING: retired {r['group_id']} {r['item_key']}: its central copy {r['library9_key']} no longer "
+                  "holds a stored file", file=sys.stderr)
 
     rows, titles = [], []
     for gid, lib in libs:
@@ -244,6 +325,7 @@ def main():
             rows.append(dict(group_id=gid, item_key=it["key"], item_type=it["type"], pdfs=len(it["pdf"]),
                              match_kind=kind, library9_key=k9, central_file=central_file(it, cands, idx),
                              decided_by=who, verdict=verdict, reason=reason))
+    rows += [{**{c: r[c] for c in COLS}, "group_id": int(r["group_id"])} for r in carried]   # as the live rows hold it
     rows.sort(key=lambda r: (int(r["group_id"]), r["item_key"]))
 
     out = render(rows)
@@ -253,9 +335,12 @@ def main():
         counts[k] = counts.get(k, 0) + 1
     for (gid, kind, verdict), n in sorted(counts.items()):
         print(f"{gid}\t{kind}\t{verdict}\t{n}")
-    print(f"{sum(r['verdict'] == 'present' and r['central_file'] not in ('same', '') for r in rows)} `present` "
-          "items hold a file the central library has no copy of (central_file part, other or none)")
-    print(f"{len(rows)} items in {len(libs) - 1} libraries; "
+    print(f"{sum(r['verdict'] == 'present' and not held(r, idx['with_file']) for r in rows)} `present` items are not held: a file the "
+          "central library has no copy of and no same-document verdict, or a same-document verdict whose central copy "
+          "holds no stored file")
+    for line in readiness(rows, idx["with_file"]):
+        print(line)
+    print(f"{len(rows)} items in {len(libs) - 1} live and {len({r['group_id'] for r in carried})} retired libraries; "
           f"{sum(r['match_kind'] == 'none' for r in rows)} unmatched, "
           f"{sum(not r['verdict'] for r in rows)} undecided")
     if args.titles:
