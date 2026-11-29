@@ -12,6 +12,7 @@ parse_log_rows_vs_steps_per_workbook,192,192,TRUE,
 fish_layout_sheets_read_as_step3,0,0,TRUE,
 workbooks_with_no_step,NA,2,TRUE,16595_2__int_fish_sub_PWFWCP-GethingCr-2005_1248108910816_7d62542d6a9e6ded9da628a4fdd3f6d0c73402cbef992ec60b68e25837ae420a.xls; 50296_30__SculpinTissueMetals_1461709027387_1708479777.xls
 workbooks_unopenable_since_fetch,0,0,TRUE,
+site_gradient_raw_outside_0_1,0,0,TRUE,
 utm_zone_non_numeric,NA,0,TRUE,
 step3_fish_without_step1_site,NA,461,TRUE,16597; 48996
 sites_all_rows_vs_distinct_site_keys,7023,7023,TRUE,
