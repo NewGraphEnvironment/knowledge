@@ -125,7 +125,7 @@ each):
   the outputs in their own commit. Rerun `0225` after any later change to `0220`'s outputs or to `0225`, and after any
   history rewrite.
 - [x] Render both layers once (a quick static map) to see the points sit in their polygons.
-- [ ] `inst/NOTICE.md`: both `data/nfc.gpkg` and `data/nfc_coverage.gpkg` under "Terms not yet settled" (the
+- [x] `inst/NOTICE.md`: both `data/nfc.gpkg` and `data/nfc_coverage.gpkg` under "Terms not yet settled" (the
   coverage counts come from the EcoCat submissions), and the coverage geometry in the Open Government Licence – British
   Columbia paragraph with the Freshwater Atlas. `CLAUDE.md`'s `data/` root list and `scripts/README.md`'s run order
   gain `0225` and the two files.

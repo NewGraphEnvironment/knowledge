@@ -32,6 +32,8 @@ wf_farm_priority.js                          farm priority/crossing tables out o
 0210  fetch them            FISS_FETCH=TRUE   <- deliberate; pulls dozens-to-hundreds
 0220  parse -> normalize -> flag No-Fish-Captured -> GPKG + CSV clipped to the group; reconcile gate
       (also writes Step 2 life stage and Step 3 individual fish, raw, per group)
+0225  every group's placeable no-fish sites -> data/nfc.gpkg, one polygon per group with its counts ->
+      data/nfc_coverage.gpkg; stamped with the building commit (after 0220 on every group, committed; PG* database)
 
 --- FDIS electrofishing export (province-wide, not per group) ---
 0230  sync s3://fresh-bc/fdis/, QA, roll passes to site visits, place on FWA with fresh's snap and the 1:50k code
@@ -446,6 +448,29 @@ UNTH and LNTH share 10 submissions (both clip the same workbooks). UPCE's inside
 76% mainstem-named (Peace, Moberly, Dinosaur); 97 of its 228 NFC sites are on tributaries.
 Sites outside the linked group are expected — a submission spans groups — and are kept in
 `fiss_sites_<wsg>_all.csv`. Run logs: `scripts/logs/fiss/`.
+
+## 0225 — the no-fish layer across groups, and what it covers
+
+`0220` writes one group at a time; `0225` puts every group's no-fish sites in one layer for report repos (#17, #248).
+
+- **`data/nfc.gpkg`** (layer `nfc`, BC Albers): the rows of each group's `fiss_sites_<wsg>.gpkg` with `nfc` TRUE, every
+  column kept, sorted by group and `site_key`.
+- **`data/nfc_coverage.gpkg`** (layer `nfc_coverage`): one Freshwater Atlas watershed-group polygon per group `0220` has
+  parsed, so a place with no point reads as "not parsed here" or "parsed, none placed", never as fish present. Its
+  counts: `n_workbooks` parsed, `n_sites` and `n_nfc` over every site in those workbooks wherever it lies (a submission
+  spans groups, and a site without usable coordinates cannot be placed), `n_sites_mapped` and `n_nfc_mapped` inside the
+  group, and `n_no_step2` (sites with no Step 2 record, `nfc` NA). `polygon_source` names the database.
+- **Groups** are those with a `fiss_xls_manifest.csv`; one without a fully passing `0220` reconcile stops the run, as
+  does any count that disagrees with the group's own files or reconcile, a `site_key` in two groups, or a point
+  outside its group's polygon.
+- **`knowledge_commit`** on every row of both layers is the last commit touching `0225` or any file it reads, not
+  `HEAD`; `0225` refuses uncommitted changes to those files. The layers are committed after the run, so the commit
+  that holds them has the stamp as an ancestor. Two runs at one commit write the same bytes on one sf/GDAL build:
+  `gpkg_contents.last_change` is the stamp's commit date. Rerun `0225` after any change to `0220`'s outputs or to it.
+- **Reading them from a report repo:** the repo is public, so a layer at a commit is
+  `https://raw.githubusercontent.com/NewGraphEnvironment/knowledge/<commit>/data/nfc.gpkg` (and `nfc_coverage.gpkg`),
+  which GDAL reads directly. The `knowledge_commit` column says which commit built the file the URL returns. Their
+  terms of reuse are open (#76, `inst/NOTICE.md`).
 
 ## 0250 — FISS individual fish → size-class evidence
 
