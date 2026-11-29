@@ -42,3 +42,17 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-11-28 (m4)
+
+- Resumed: main merged in (only CLAUDE.md's score-cache passages moved; the plan stood). Al answered the three open
+  decisions, all recommended (close #2; #1 out, body updated; no upload, raw URL); written into the plan and #248's body.
+- Members check (`--skip 1`): FREE #17, FREE #2. Workbooks copied from m1's checkout (347 files, md5s equal to m1's).
+- Baseline: unchanged `0220` on m4's local fwapg (`PGSERVICE=fresh_local`) reproduced every tracked CSV byte for byte
+  but the two database-naming reconcile rows, and each GeoPackage by attributes and geometry.
+- `.knw_fiss_gradient_pct()` and its tests (red against the old behaviour); `0220` converts each site's value and
+  gates `site_gradient_raw_outside_0_1` in stage A; `0250` reads percent and refuses a group without a passing
+  reconcile (both refusals proved by planting a FALSE row and removing the file).
+- Rerun: in `0220`'s 15 site tables only `average_gradient_percent` moved, all 469 non-NA site values exactly x100;
+  reconciles gain one row (database rows restored to the committed values); `fiss_evidence.csv` and `0250`'s other
+  tables byte-identical, its reconcile minus the moved row, ratio 0.925 unchanged.

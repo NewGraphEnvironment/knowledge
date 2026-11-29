@@ -422,8 +422,8 @@ The pre-2012 edition names columns differently (`species_code`, `method`, `haul_
 V2.0 template's 31, 23, 18 and 20 for every banner from 2012 to 2022). The parser is the package's `knw_fiss_*`
 (`R/fiss_parse.R`, `R/fiss_nfc.R`, #7), tested on one synthetic workbook per layout in `inst/testdata/fiss/`
 (`data-raw/fiss_fixtures.R`, which copies only the template's labels and banner lines). Any new column needs checking
-against every layout's header, or it silently comes back NA on the old ones. Step 4's `average_gradient_percent` is a
-fraction as the template's percent-formatted cell stores it; `0250` writes it in percent (#34). A site is no-fish only if no
+against every layout's header, or it silently comes back NA on the old ones. Step 4's `average_gradient_percent` is in
+percent: the template's percent-formatted cell stores a fraction, which `0220` converts and refuses outside 0 to 1 (#34, #248). A site is no-fish only if no
 Step 2 record under its reference number caught anything: one trap with fish makes it a fish
 site. `NFC` and "No Fish Caught" are the no-fish entries (confirmed with Al, 2026-09-28). The
 FDIS export was built from these submissions, so `0250` dedupes against it before counting

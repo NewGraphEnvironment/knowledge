@@ -11,8 +11,8 @@ as a fraction.
 ## Decided at the gate
 
 No plan gate in this pane: a coordinator dispatched this session (`dispatch:knowledge_248`), so the phases below are a
-draft parked for the coordinator's plan gate, and every owner fork is under `## Open decisions`. The phases are
-written on the recommended answer to each; each phase says what changes on the other answer. A Plan review ran before
+draft parked for the coordinator's plan gate, and every owner fork was listed as open; Al answered all three at the
+resume (below), each the recommended one. A Plan review ran before
 the baseline (`review-plan.md`); its corrections are folded in below. Mechanism decided in the plan (one line of why
 each):
 
@@ -60,62 +60,48 @@ each):
   not make the layers reach report repos; #248's "If we do it" is met when the companion issue lands, and the PR body
   says so.
 
-## Open decisions
+## Owner decisions (Al, 2026-11-28, at this resume)
 
-1. **#2, the snapshot helper.** #17 stamps the building commit into both new files, and the repo is public, so any
-   tracked layer at a commit is readable at
-   `https://raw.githubusercontent.com/NewGraphEnvironment/knowledge/<sha>/data/<file>`, which the report side's `url`
-   tier reads through GDAL once a lookup row names it. #2 also covers `data/rag_priorities.gpkg`, which carries no
-   stamp, and a report-side record of SHA, date and md5, which the `url` tier does not keep (it records the licence).
-   Options: **(a, recommended) close #2**, the PR body saying that a layer at a commit is its raw URL, that the stamp
-   covers the two no-fish layers only, and that `rag_priorities.gpkg`'s stamp and the report-side record are left to
-   the report-priority move (move 11), which rewrites `0162`; (b) leave #2 open, its body brought up to date (no
-   `pkg/`, a public repo) and naming move 17, for the next sweep to place; (c) file `knw_snapshot_pull()` as its own
-   issue naming move 17 and close #2 into it.
-2. **#1, the planning-method vignette.** It shares no file with #17 or #2, and its prose (harvest, priority farming,
-   reconciliation, provenance tiers) is a writing piece of its own. Options: **(a, recommended) leave it out of this
-   PR**, its title and body brought up to date (the package is the repo root, the repo is public; `knitr`, `rmarkdown`
-   and `VignetteBuilder` are already in `DESCRIPTION`; the `_pkgdown.yml` articles section it would join), naming move
-   17, for the next sweep to place; (b) close it as no longer wanted.
-3. **How the layers reach report repos.** Both routes are public, and the files' source, EcoCat fish data
-   submissions, is under "Terms not yet settled" in `inst/NOTICE.md` (#76 open), while either route's report-side row
-   needs a licence and attribution string. Options: **(a, recommended) no upload:** the tracked GeoPackages are the
-   published copy, read by the `url` tier from the raw URL; the lookup row reads either a pinned commit (bumped each
-   time the files are regenerated) or `main` (trusting the stamp column), the companion issue to say which; the data
-   are already public in this repo, so this adds no exposure; (b) as #17 proposed, a versioned public set on the
-   bucket's public `knowledge/` prefix (`s3://fresh-bc/knowledge/nfc/v1/`: each layer as GeoPackage and as
-   `<layer>.fgb.zip` holding `<layer>.fgb`, which the `aws` tier reads with a per-layer base and path override, and a
-   manifest), which adds a second public copy and an upload step to every regeneration. Either way: what licence and
-   attribution string the row carries while #76 is open.
+1. **#2 is closed by this PR's body**: a layer at a commit is its raw URL; the stamp covers the two no-fish layers
+   only; `rag_priorities.gpkg`'s stamp and a report-side record of SHA, date and md5 are left to move 11, which
+   rewrites `0162`.
+2. **#1 stays out of this PR**: its title and body are brought up to date (the package is the repo root, the repo is
+   public, `knitr`, `rmarkdown` and `VignetteBuilder` already in `DESCRIPTION`, the `_pkgdown.yml` articles section it
+   would join), naming move 17, and it stays open for the next sweep.
+3. **No upload**: the tracked GeoPackages are the published copy, read by the report side's `url` tier from the raw
+   URL; the companion issue decides pinned commit or `main`, and its licence and attribution string says the terms are
+   pending under #76.
 
 ## Phase 1: Gradient in percent in `0220`'s outputs (owed from #176)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 248 248-backlog-move-17-layers-for-report-repos`
-  (T from `soul_published_tree`), with `--skip` naming each member an answer under Open decisions leaves out of this
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 248 248-backlog-move-17-layers-for-report-repos`
+  (T from `soul_published_tree`), with `--skip` naming each member an owner decision leaves out of this
   PR (#248's body has one `## Members` table, so no `--batch`). On a non-zero exit or any line but `FREE`, build
   nothing: write the line under `## Open decisions` and stop.
-- [ ] Workbooks: copy `data/*/fiss_xls/` (249 workbooks: 30/56/38/48/77 across COTR, LNTH, UNTH, UPCE, PINE) from the
+- [x] Workbooks: copy `data/*/fiss_xls/` (249 workbooks: 30/56/38/48/77 across COTR, LNTH, UNTH, UPCE, PINE) from the
   checkout #176 ran in, and run where its database is reachable. Only if that copy is gone, `0210` re-fetches from
   each group's manifest (it needs `soffice` for conversion), and then `git diff --exit-code data/*/fiss_xls_fetch_log.csv`
   must be empty, or stop: EcoCat answering differently is a finding, not a baseline.
-- [ ] Baseline: the unchanged `0220` on all five groups reproduces every tracked CSV byte for byte except the reconcile
+- [x] Baseline: the unchanged `0220` on all five groups reproduces every tracked CSV byte for byte except the reconcile
   rows that name the database (`enumerate_db_source`, `clip_polygon_source`; #176 measured the same), and each
   GeoPackage by content (it carries its write time). Those reconcile rows are restored to the committed values before
   any commit, unless the run's own values are meant to land, which the commit message says.
-- [ ] `.knw_fiss_gradient_pct()` in `R/fiss_parse.R`: fraction to percent, rounded to 4 decimals of a percent, a value
+- [x] `.knw_fiss_gradient_pct()` in `R/fiss_parse.R`: fraction to percent, rounded to 4 decimals of a percent, a value
   above 1 returned NA, and a negative value returned NA (a slope the template cannot hold). Tests in
   `tests/testthat/test-fiss_parse.R` on vectors (`"0.025000000000000001"` to 2.5, 0.08 to 8, `"1.5"` to NA, NA and
   `""` to NA, a negative to NA), and the existing end-to-end test on `template_v2.xls` asserting 2.5 (the fixtures
   hold only 0.025 and 0.08, so no fixture is regenerated). Restore the old behaviour and confirm the tests go red.
-- [ ] `0220` applies it to the site-level value after the Step 4 `summarise`, and stage A counts site-level raw values
-  above 1 as a failing check `site_gradient_raw_above_1` (expected 0) before any site table is written.
-- [ ] `0250` reads `average_gradient_percent` as `gradient_pct` directly (its FWA ratio check reads it with no ×100),
+- [x] `0220` applies it to the site-level value after the Step 4 `summarise`, and stage A counts site-level raw values
+  above 1 as a failing check `site_gradient_raw_above_1` (expected 0) before any site table is written. (Built as
+  `site_gradient_raw_outside_0_1`: it counts negatives too, since the helper sets them NA and no value should go NA
+  unseen.)
+- [x] `0250` reads `average_gradient_percent` as `gradient_pct` directly (its FWA ratio check reads it with no ×100),
   drops the moved check, rewrites its comments at `:136-142` and `:368-370`, and refuses any group whose
   `fiss_xls_reconcile.csv` is missing or holds a FALSE row.
-- [ ] Rerun `0220` on the five groups and then `0250`: in `0220`'s outputs only `average_gradient_percent` moves, each
+- [x] Rerun `0220` on the five groups and then `0250`: in `0220`'s outputs only `average_gradient_percent` moves, each
   non-NA value ×100 (count the rows); `data/fiss_evidence.csv` and `0250`'s other tables byte-identical; its reconcile
   differs only by the moved row. Commit the code and the outputs.
-- [ ] Docs: `0220`'s header, `scripts/README.md`'s two passages on the gradient (`:419-421`, `:462-467`), the FISS
+- [x] Docs: `0220`'s header, `scripts/README.md`'s two passages on the gradient (`:419-421`, `:462-467`), the FISS
   paragraph of `CLAUDE.md` (`:425-426`), and `research/bt_spawning.md`'s note on #34.
 
 ## Phase 2: The no-fish roll-up and its coverage (#17, steps 1–3)
