@@ -43,3 +43,32 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Resume, 2026-11-28 (m4)
+
+- Main had moved (#271, #272 merged); `git merge origin/main` clean; only `CLAUDE.md` and `NEWS.md` of the plan's files
+  moved, in passages the plan does not touch, so the plan stood.
+- Owner answered the three open decisions: rebuild now; `tuned_as` note as proposed; a new evidence id (written into
+  `task_plan.md` and #231's body).
+
+## Phase 1, 2026-11-28
+- Batch 19 members all `FREE`. Restored the published run with its grade tables (`0336 PULL=TRUE GRADES=TRUE`, 9.6 GB
+  of `data/tune`), then `PLACE=FALSE 0230` (wrote `catch.rds` and the passes, kept `fish.rds`, left `sites.rds`).
+- `test-vignette-data.R` on the baseline registers with the restored evidence: 263 pass, 0 fail (the md5_local checks
+  ran; the grade-table check is opt-in, `KNW_CHECK_GRADES`).
+- "Before" render and text in the session scratchpad; the blind pass's reply is `readability-before.md` (64 term
+  findings, 28 naming, 4 precision, 10 counting).
+
+## Phases 2-3, 2026-11-28
+- Vocabulary in `findings.md`. The method, chinook and stream-splits articles reworded; the Bayesian-practice article
+  uses none of the renamed terms (grep for "standard settings", "dial", `default` as a name), so it is unchanged.
+- `settings.csv`: the five "rule" labels, the jargon labels (MAD, smoke gate, region, exception, nuisance, gradient as
+  slope), package names in backticks, the `structures` row, the `tuned_as` note, the dated `flow_parent_edges` note.
+  `pipeline.csv`: steps 6 and 10 and every `does` text. Diagrams: HTML-like labels, package names in monospace
+  (DiagrammeRsvg keeps `font-family="monospace"`). `test-settings-register.R`: 274 pass.
+- Commit: local, held until the bundle is rebuilt.
+
+## Phase 4, 2026-11-28
+- `0240` writes `upstream_route_measure` and `flag_span_capped` (columns 6 and 7). Full rerun on m4's database
+  (`PGSERVICE=fresh_local`): `git diff --stat -- data/` empty; `fdis_sites.csv` 51,587 rows, every old column equal
+  value for value; 5,240 visits with no span, 1,249 capped. The two checks keep computing the span (comment says why).
