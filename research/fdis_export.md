@@ -1,6 +1,6 @@
 # FDIS electrofishing export: contents, defects, and what it adds
 
-**Verified:** 2026-09-26 (Provenance: 2026-10-16; Where it lives: 2026-11-01; Repeated surveys and the evidence table: 2026-10-17; Placement: 2026-10-27; Measured vs modelled gradient: 2026-10-30; Passes, and where a record sits: 2026-11-20) · **Issues:** #18 (built from), #56 (published), #35 (repeated surveys), #91 (placement), #121 (gradient), #225 (passes), #23 (span and record), #214 (fish.rds archived), NewGraphEnvironment/link#284 (consumer) ·
+**Verified:** 2026-09-26 (Provenance: 2026-10-16; Where it lives: 2026-11-01; Repeated surveys and the evidence table: 2026-10-17; Placement: 2026-10-27; Measured vs modelled gradient: 2026-10-30; Passes, and where a record sits: 2026-11-20; the span on `fdis_sites`: 2026-11-28) · **Issues:** #18 (built from), #56 (published), #35 (repeated surveys), #91 (placement), #121 (gradient), #225 (passes), #23 (span and record), #231 (span published), #214 (fish.rds archived), NewGraphEnvironment/link#284 (consumer) ·
 **Produced by:** direct reads of `s3://fresh-bc/fdis/` and the public BCGW layers (WFS
 `DescribeFeatureType`, local `whse_fish`); placement by `data-raw/snap_candidate_check.R` and
 `data-raw/snap_limit_sensitivity.R` (`scripts/logs/fdis/20261027_snap_*`); gradient by `data-raw/site_gradient_check.R`
@@ -260,8 +260,9 @@ published build's visits (`knw_bcfishobs_match()`, this database's bcfishobs sna
   and 200 m, 90th percentile 800 m; 1,799 record no length), and 338 spans run past their blue line's top. A fish caught on
   a visit came from anywhere in that stretch, which is the location error #137 weighs one discharge per segment
   against.
-- The span is computed in the checks, not published on `fdis_sites`, whose md5 the methodology bundle pins; it joins
-  the table at that bundle's next rebuild (#231).
+- `fdis_sites` carries the span since #231: `0240` writes `upstream_route_measure` and `flag_span_capped` beside the
+  visit's `downstream_route_measure`, by `knw_fdis_span()` on each blue line's top. The checks still compute it, so
+  they run on an evidence build from before.
 
 ## What this adds over the public layers
 

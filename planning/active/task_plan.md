@@ -57,63 +57,63 @@ The Plan review ran before this baseline (`review-plan.md`): 3 blockers and 10 o
 - [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 231 231-backlog-move-12-article-wording-and-one --batch 19`
       (T from `soul_published_tree`); on a non-zero exit (a failed read, or no member under batch 19) or any line but
       `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop
-- [ ] Restore the published run with its grade tables: `PULL=TRUE GRADES=TRUE Rscript scripts/0336-archive.R` (about
+- [x] Restore the published run with its grade tables: `PULL=TRUE GRADES=TRUE Rscript scripts/0336-archive.R` (about
       11 GB; the re-archive in Phase 5 needs every key's grade table, `R/archive.R:212-214`); then
       `PLACE=FALSE Rscript scripts/0230-fdis-load.R` (FDIS export synced from the bucket) for `catch.rds` and the
       passes, which a restore lacks and a full `0240` reads (`0240:83`)
-- [ ] `test-vignette-data.R` passes on the restored build (its `md5_local` check)
-- [ ] Render the four tuning articles from this commit (`pkgdown::build_articles()`); keep the HTML and stripped text
+- [x] `test-vignette-data.R` passes on the restored build (its `md5_local` check)
+- [x] Render the four tuning articles from this commit (`pkgdown::build_articles()`); keep the HTML and stripped text
       as the "before" (scratchpad)
-- [ ] Blind readability pass, before: an `Explore` agent given only the rendered text, asked where a term is used
+- [x] Blind readability pass, before: an `Explore` agent given only the rendered text, asked where a term is used
       before it is explained, where one thing has several names, and where one number has two precisions
 
 ## Phase 2: Settle the words (#202), then the article prose
 
 Settled first, because the register labels and step names in Phase 3 use them.
 
-- [ ] Read `writing.md` in full
-- [ ] Write the vocabulary into `findings.md`: one name for `link`'s current habitat definition (`default` only in
+- [x] Read `writing.md` in full
+- [x] Write the vocabulary into `findings.md`: one name for `link`'s current habitat definition (`default` only in
       code); "threshold" for one cut-off (limit, floor, cut-off, dial, setting and parameter only where they name a
       kind); and the defining sentence for each of "watershed group", "close call", "minimal network", "grade",
       `bcfishpass` and New Graph
-- [ ] Define each in its own place before first use, in each article that uses it (method, chinook rearing, stream
+- [x] Define each in its own place before first use, in each article that uses it (method, chinook rearing, stream
       splits)
-- [ ] One name per thing across the series; one precision per number (the slope printed 5.5 % and 5.49 %); the two
+- [x] One name per thing across the series; one precision per number (the slope printed 5.5 % and 5.49 %); the two
       stability counts (the exact habitat definition in 4 % of redraws, the slope limit in 40 %) said to count different
       things
-- [ ] Stream splits: its question and its answer for a user first, the two paragraphs on `link` and `knowledge` after
-- [ ] Chinook rearing: say what "Sites with chinook, on the habitat" is a share of; state the tie-break before "it is
+- [x] Stream splits: its question and its answer for a user first, the two paragraphs on `link` and `knowledge` after
+- [x] Chinook rearing: say what "Sites with chinook, on the habitat" is a share of; state the tie-break before "it is
       the best scorer"
-- [ ] The method article's settings section: say how "tested" (compared with another value) differs from "tuned"
-- [ ] The Bayesian-practice article: the renames only, where it uses a renamed term
+- [x] The method article's settings section: say how "tested" (compared with another value) differs from "tuned"
+- [x] The Bayesian-practice article: the renames only, where it uses a renamed term
 
 ## Phase 3: Register, pipeline and diagram text (#201, #115, #202's settings table)
 
-- [ ] `pipeline.csv`: steps 6 and 10 labels and `does` text say "habitat definition"; package and tool names in
+- [x] `pipeline.csv`: steps 6 and 10 labels and `does` text say "habitat definition"; package and tool names in
       backticks
-- [ ] `settings.csv`: the five labels (`gradient_col`, `smoke_tol_null`, `flow_src`, `grade_size_mad`,
+- [x] `settings.csv`: the five labels (`gradient_col`, `smoke_tol_null`, `flow_src`, `grade_size_mad`,
       `grade_size_width`) say "habitat definition"; the settings table's jargon (MAD, cloglog, smoke gate, door, hops,
       walk) in plain words in the labels, or defined where the table is introduced; package names in backticks
-- [ ] `settings.csv`: add the full `structures` row (key, step 10, a label without "rule", value `reported`, unit,
+- [x] `settings.csv`: add the full `structures` row (key, step 10, a label without "rule", value `reported`, unit,
       `where` `script:scripts/0330-compare.R:structures`, source `convention`, tested `no`, issue 112); the `tuned_as`
       note (owner decision 2); date the `flow_parent_edges` note
-- [ ] `vignette_method.R`: diagram text (`dot_flow`, `dot_lin`) says "habitat definition"; `node()`/`lab()` write
+- [x] `vignette_method.R`: diagram text (`dot_flow`, `dot_lin`) says "habitat definition"; `node()`/`lab()` write
       HTML-like labels with package names in monospace
-- [ ] `tuning-method.Rmd`: `detail()` turns backticks into `<code>` after `esc()`; the settings table renders them as
+- [x] `tuning-method.Rmd`: `detail()` turns backticks into `<code>` after `esc()`; the settings table renders them as
       code
-- [ ] `test-settings-register.R` passes (it resolves `structures` from the one literal at `0330:91`)
+- [x] `test-settings-register.R` passes (it resolves `structures` from the one literal at `0330:91`)
 
 ## Phase 4: The site span on `fdis_sites.csv` (carried from move 6; owner decision 3)
 
-- [ ] `scripts/0240-fdis-evidence.R`: read each blue line's top measure from FWA and add `upstream_route_measure` and
+- [x] `scripts/0240-fdis-evidence.R`: read each blue line's top measure from FWA and add `upstream_route_measure` and
       `flag_span_capped` (`knw_fdis_span()`) by name next to `downstream_route_measure`; its header and the line in
       `CLAUDE.md` on a full `0240` say the table carries the span
-- [ ] Rerun `0240` in full on the restored build; `git diff --stat -- data/` is empty (the tracked tables it writes
+- [x] Rerun `0240` in full on the restored build; `git diff --stat -- data/` is empty (the tracked tables it writes
       are unchanged) and `fdis_sites.csv` differs from the restored one only by the two columns (every other column
       equal)
-- [ ] `data-raw/fdis_downstream_end_check.R` and `data-raw/segment_flow_resolution_check.R:175`: read the span from
+- [x] `data-raw/fdis_downstream_end_check.R` and `data-raw/segment_flow_resolution_check.R:175`: read the span from
       the table, or keep computing it and say why
-- [ ] `research/fdis_export.md` ("The span is computed in the checks, not published") and `0299`'s v3 description of
+- [x] `research/fdis_export.md` ("The span is computed in the checks, not published") and `0299`'s v3 description of
       `fdis_sites` say the table now carries the span
 
 ## Phase 5: The one rebuild (owner decision 1)

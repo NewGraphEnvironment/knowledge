@@ -19,6 +19,7 @@
 #   - v3, unpublished, also places the visits with fresh's snap and the 1:50k code (#91): fdis_sites
 #     gains snap_method, snap_confirmed, snap_moved and nearest_distance_m, and its blue_line_key,
 #     measure, distance and flags are the new placement's. v3 has not been published, so no bump.
+#     fdis_sites also gains each visit's fished span, upstream_route_measure and flag_span_capped (#23, #231).
 #     It also carries the passes (#225): fdis_passes and fdis_pass_catch, one row per pass of a kept visit and one per
 #     pass and species code caught, written by 0240 from 0230's passes.rds and pass_catch.rds.
 #   - Republishing to a version that exists refuses when any table's sha256 or row count differs
@@ -122,6 +123,9 @@ tables_v3 <- rbind(
 tables_v3$description[tables_v3$table %in% c("bt_use_visits", "ch_mad_visits", "ch_rule_visits", "ch_rule_walks")] <-
   paste(tables_v3$description[tables_v3$table %in% c("bt_use_visits", "ch_mad_visits", "ch_rule_visits", "ch_rule_walks")],
         "From v3 written from visits_link by its script, on the province-wide link run; bt_use_visits no longer carries the held-out role, step-5 class or score284 columns (#57).")
+tables_v3$description[tables_v3$table == "fdis_sites"] <-
+  paste(tables_v3$description[tables_v3$table == "fdis_sites"],
+        "From v3 it also carries the stretch each visit fished: upstream_route_measure, from the visit's measure up its blue line for the fished length, and flag_span_capped where the line's top cut it short (#23).")
 tables <- if (version == "v2") tables_v2 else tables_v3
 rownames(tables) <- NULL
 
