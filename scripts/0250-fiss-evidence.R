@@ -75,6 +75,10 @@ for (w in wsgs) {
   if (!nrow(rc) || !all(rc$pass == "TRUE"))
     stop(toupper(w), "'s 0220 reconcile has a failed check (",
          paste(rc$check[rc$pass != "TRUE"], collapse = ", "), "): fix and re-run 0220 first", call. = FALSE)
+  # the row marks a 0220 that writes average_gradient_percent in percent (#248); an earlier run's tables hold the
+  # stored fraction under the same name, which this script would read as percent
+  if (!"site_gradient_raw_outside_0_1" %in% rc$check)
+    stop(toupper(w), "'s 0220 tables predate #248 (gradient as a fraction): re-run 0220 first", call. = FALSE)
 }
 load_part <- function(stem) map_dfr(wsgs, \(w) {
   f <- file.path("data", w, sprintf(stem, w))

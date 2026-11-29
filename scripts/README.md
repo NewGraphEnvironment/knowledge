@@ -464,9 +464,10 @@ Sites outside the linked group are expected — a submission spans groups — an
   does any count that disagrees with the group's own files or reconcile, a `site_key` in two groups, or a point
   outside its group's polygon.
 - **`knowledge_commit`** on every row of both layers is the last commit touching `0225` or any file it reads, not
-  `HEAD`; `0225` refuses uncommitted changes to those files. The layers are committed after the run, so the commit
-  that holds them has the stamp as an ancestor. Two runs at one commit write the same bytes on one sf/GDAL build:
-  `gpkg_contents.last_change` is the stamp's commit date. Rerun `0225` after any change to `0220`'s outputs or to it.
+  `HEAD`; `0225` refuses uncommitted changes to those files, a deletion included. The layers are committed after the
+  run, so the commit that holds them has the stamp as an ancestor. Two runs at one commit write the same bytes on one
+  sf/GDAL build and one database (the polygons are the database's, outside the stamp): `gpkg_contents.last_change` is
+  the stamp's commit date. Rerun `0225` after any change to `0220`'s outputs or to it.
 - **Reading them from a report repo:** the repo is public, so a layer at a commit is
   `https://raw.githubusercontent.com/NewGraphEnvironment/knowledge/<commit>/data/nfc.gpkg` (and `nfc_coverage.gpkg`),
   which GDAL reads directly. The `knowledge_commit` column says which commit built the file the URL returns. Their
@@ -491,7 +492,8 @@ workbooks carry every method.
   sites within 0.25–4 (0.925 over 16 sites, 2026-11-20); it is taken over all sites together, so one workbook typed
   in percent with every value at or below 1 % would pass it.
 - **Only a group whose `0220` passed:** `0250` refuses a group whose `fiss_xls_reconcile.csv` is missing or holds a
-  failed check, since `0220` writes its tables before its last check stops it.
+  failed check, since `0220` writes its tables before its last check stops it, and one without the
+  `site_gradient_raw_outside_0_1` row, whose tables predate the gradient in percent (#248). `0225` refuses the same.
 - **Life stage vs length:** `data/fiss_stage_vs_class.csv` compares the Step 2 label with the length
   class per fish and per Step 2 row.
 - Outputs: `data/fiss_evidence.csv`, `data/fiss_fdis_overlap.csv`, `data/fiss_stage_vs_class.csv`,

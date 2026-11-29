@@ -16,8 +16,10 @@
 #   - knowledge_commit on both layers is the last commit touching this script or any file it reads, not HEAD, so an
 #     unrelated commit does not change the files. The files are committed after the run, so the commit a raw URL names
 #     holds them and has the stamp as an ancestor. The run refuses uncommitted or untracked changes to any of them.
-#   - Same bytes from two runs at one commit (on one sf/GDAL/SQLite build): rows sorted, the GeoPackages rewritten
-#     whole, and GDAL's OGR_CURRENT_DATE set to the stamped commit's date, which pins gpkg_contents.last_change.
+#   - Same bytes from two runs at one commit, on one sf/GDAL/SQLite build and one database: rows sorted, the GeoPackages
+#     rewritten whole, and GDAL's OGR_CURRENT_DATE set to the stamped commit's date, which pins
+#     gpkg_contents.last_change. The coverage polygons come from the database, outside the stamp; polygon_source names
+#     it, and any fwapg load of the same Freshwater Atlas gives the same watershed groups.
 #
 # INPUT:  data/<wsg>/fiss_xls_manifest.csv (which groups), and for each group from 0220: fiss_xls_reconcile.csv,
 #         fiss_xls_fetch_log.csv, fiss_sites_<wsg>_all.csv, fiss_sites_<wsg>.csv and fiss_sites_<wsg>.gpkg (absent
@@ -40,15 +42,15 @@ stopifnot("run from the repo root" = file.exists(script))
 wsgs <- sort(basename(dirname(Sys.glob("data/*/fiss_xls_manifest.csv"))))
 stopifnot("no data/<wsg>/fiss_xls_manifest.csv found" = length(wsgs) > 0)
 path <- function(w, f) file.path("data", w, if (grepl("%s", f, fixed = TRUE)) sprintf(f, w) else f)
-inputs <- unlist(lapply(wsgs, function(w) {
-  p <- c(path(w, "fiss_xls_manifest.csv"), path(w, "fiss_xls_reconcile.csv"), path(w, "fiss_xls_fetch_log.csv"),
-         path(w, "fiss_sites_%s_all.csv"), path(w, "fiss_sites_%s.csv"), path(w, "fiss_sites_%s.gpkg"))
-  p[file.exists(p)]
-}))
+# what 0225 reads, as git pathspecs rather than the files present now, so a tracked input deleted from the tree (a
+# GeoPackage 0220 removed, a group's manifest) or removed in a commit is still seen by the dirty check and the stamp
+inputs <- c("data/*/fiss_xls_manifest.csv", "data/*/fiss_xls_reconcile.csv", "data/*/fiss_xls_fetch_log.csv",
+            "data/*/fiss_sites_*")
 
 # ---- the stamp: the commit whose code and inputs build these files -------------
 git <- function(...) {
-  out <- suppressWarnings(system2("git", c(...), stdout = TRUE, stderr = TRUE))
+  # quoted: system2 goes through the shell, which would expand a pathspec glob to the files present
+  out <- suppressWarnings(system2("git", shQuote(c(...)), stdout = TRUE, stderr = TRUE))
   if (!is.null(attr(out, "status")))
     stop("git ", paste(c(...), collapse = " "), " failed: ", paste(out, collapse = " "), call. = FALSE)
   out
@@ -71,8 +73,11 @@ lgl <- function(x) x %in% "TRUE"
 groups <- lapply(wsgs, function(w) {
   wsg_up <- toupper(w)
   rc <- if (file.exists(path(w, "fiss_xls_reconcile.csv"))) rd(path(w, "fiss_xls_reconcile.csv")) else NULL
-  if (is.null(rc) || !nrow(rc) || !all(rc$pass == "TRUE"))
-    stop(wsg_up, ": 0220's reconcile is missing or has a failed check; fix and re-run 0220 first", call. = FALSE)
+  # the gradient row marks a run of 0220 that writes average_gradient_percent in percent (#248); an earlier run's
+  # tables hold the stored fraction under the same name
+  if (is.null(rc) || !nrow(rc) || !all(rc$pass == "TRUE") || !"site_gradient_raw_outside_0_1" %in% rc$check)
+    stop(wsg_up, ": 0220's reconcile is missing, has a failed check or predates #248; re-run 0220 first",
+         call. = FALSE)
   rc_val <- function(k) {
     v <- rc$actual[rc$check == k]
     if (length(v) != 1) stop(wsg_up, ": reconcile row ", k, " missing", call. = FALSE)
