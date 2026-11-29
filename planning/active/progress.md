@@ -64,3 +64,12 @@ mandate; the merge stays with me.
 - Triage file: 51 merged rows now hand `present` naming their copies; the two partial uploads and F9AFFPEF carry
   `same document:` reasons; 12 more rows decided the same document from Phase 4's comparison. Three `replace` rows
   appended to `data/zotero_attachment_verdicts.csv`, files staged on m1 under the ignored `data/rag/pdf/`.
+
+## Phase 4 and the end of Phase 3, 2026-11-29 UTC
+- `0275` live on m1: three `replace` rows (Evans et al. 2017's typeset paper; Bell's third edition onto the 1991
+  record, which held the 1986 printing, while the central library keeps a separate 1986 item `8N4AAI5S`; the later
+  revision of the Word file); added `STARGQ26 N6NVWWHX TGGJWK3M`, trashed `84JPQ62P H93U3PAU YD6W7HYD`.
+- The truncated title: the copy `2XWNH9QF` was a book titled with the title's last words and four of eight authors;
+  a `patch` row set it from its PDF's first page (Solà et al. 2011, Limnetica 30(2): 273-292).
+- Triage re-run after sync: every group reads "ready to retire"; `--check` current; 0 file-lacking rows.
+- 26 detection keys appended to `data/detection_members.csv`, the thermal review's to `data/temperature_members.csv`.

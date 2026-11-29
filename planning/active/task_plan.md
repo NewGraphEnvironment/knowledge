@@ -137,16 +137,16 @@ the drafting session's (2026-11-28), on mechanism, revised by the Plan review (`
 
 - [x] `0276 --dry-run`, then live; every row `copied` or `copy exists`
 - [x] A second live run reports only `copy exists` and uploads nothing
-- [ ] Zotero syncs; triage re-run: every satellite row `present` or `discard`, each merged row's key live
-- [ ] The truncated title: a `patch` row, read and swept, `0275` live
-- [ ] Merged citation keys appended to `data/detection_members.csv` and `data/temperature_members.csv`, read and swept
+- [x] Zotero syncs; triage re-run: every satellite row `present` or `discard`, each merged row's key live
+- [x] The truncated title: a `patch` row, read and swept, `0275` live
+- [x] Merged citation keys appended to `data/detection_members.csv` and `data/temperature_members.csv`, read and swept
 
 ## Phase 4: The 27 files
 
 - [x] `none` rows: `0276`'s upload action, dry run then live
-- [ ] `other` and `part` rows: text compared and each decided (same document, `replace`, new parent, or its own
+- [x] `other` and `part` rows: text compared and each decided (same document, `replace`, new parent, or its own
       item), recorded as decided above
-- [ ] Triage re-run after sync: every group's ready line says ready
+- [x] Triage re-run after sync: every group's ready line says ready
 
 ## Phase 5: Stores
 
