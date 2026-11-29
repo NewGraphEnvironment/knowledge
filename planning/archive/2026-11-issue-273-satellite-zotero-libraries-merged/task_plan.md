@@ -175,7 +175,7 @@ the drafting session's (2026-11-28), on mechanism, revised by the Plan review (`
 - [x] Each updated store answers a query with a merged document
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 `devtools::test()` reads none of these files, so it is no evidence here. The proof is the triage script re-run after
 every Zotero sync, which reads the database (file md5s and keys), not the driver's report.

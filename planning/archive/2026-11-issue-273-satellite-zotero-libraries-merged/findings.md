@@ -80,7 +80,7 @@ Policy: `CLAUDE.md`, "One Zotero library is the source".
 
 - **Build machine.** m4's Zotero holds only two of the five satellite groups (2517476, 2796581), so the triage cannot
   run there; m1's holds all five and is synced (its `-wal` written the same day). Every Zotero read and Web API write
-  of this issue runs on m1 from a detached worktree of the branch (`~/knw273/wt`); tracked results come back to m4
+  of this issue runs on m1 from a detached worktree of the branch; tracked results come back to m4
   and are committed there.
 - **The triage re-run is unchanged** from 2026-11-21: 168 rows, 113 present, 51 merge, 4 discard, 58 unmatched, 27
   `present` rows holding a file the central library lacks. No merge row's `match_kind` moved off `none`.
