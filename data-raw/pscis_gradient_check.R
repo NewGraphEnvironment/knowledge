@@ -132,9 +132,8 @@ xref <- read_csv(xref_csv, show_col_types = FALSE,
                  col_types = cols(stream_crossing_id = "i", modelled_crossing_id = "i", linear_feature_id = "d",
                                   watershed_group_code = "c", .default = "c"))
 say("link's xref overrides: %d rows (md5 %s).", nrow(xref), substr(unname(tools::md5sum(xref_csv)), 1, 12))
-DBI::dbWriteTable(conn, "knw_pscis_xref", as.data.frame(xref[, c("stream_crossing_id", "modelled_crossing_id",
-                                                                    "linear_feature_id")]),
-                  temporary = TRUE, overwrite = TRUE)
+cols_xref <- c("stream_crossing_id", "modelled_crossing_id", "linear_feature_id")
+DBI::dbWriteTable(conn, "knw_pscis_xref", as.data.frame(xref[, cols_xref]), temporary = TRUE, overwrite = TRUE)
 # Step 1: every candidate stream within the tolerance
 link::lnk_points_snap(conn, table_in = "whse_fish.pscis_assessment_svw", table_out = "pg_temp.knw_pscis_cand",
                       snap_tolerance = snap_tolerance, num_features = snap_num)
@@ -222,14 +221,17 @@ WHERE a.stream_crossing_id = n.stream_crossing_id AND a.blue_line_key = n.blue_l
   AND a.modelled_crossing_id IS NOT NULL
   AND (a.linear_feature_id, a.modelled_crossing_id) IS DISTINCT FROM (n.linear_feature_id, n.modelled_crossing_id)")
 # Step 4: the per-PSCIS pick, with link 0.78.2's filter and order (.lnk_pscis_pick_order)
-fresh::frs_candidates_pick(
-  conn, table_in = "pg_temp.knw_pscis_s150", table_to = "pg_temp.knw_pscis_picked", col_key = "stream_crossing_id",
-  exp_filter = "name_score != -100 AND width_order_score != -100 AND multiple_match_ind IS NULL",
-  order_by = c("name_score DESC",
-               paste("CASE WHEN modelled_xing_dist_instream IS NOT NULL",
-                     "THEN distance_to_stream - (distance_to_stream * 0.1) ELSE distance_to_stream END ASC"),
-               "linear_feature_id ASC", "modelled_xing_dist ASC", "modelled_crossing_id ASC NULLS LAST"))
-groups_built <- q(sprintf("SELECT DISTINCT watershed_group_code FROM %s.log_recompute", schema_full))$watershed_group_code
+pick_filter <- "name_score != -100 AND width_order_score != -100 AND multiple_match_ind IS NULL"
+pick_order <- c("name_score DESC",
+                paste("CASE WHEN modelled_xing_dist_instream IS NOT NULL",
+                      "THEN distance_to_stream - (distance_to_stream * 0.1) ELSE distance_to_stream END ASC"),
+                "linear_feature_id ASC", "modelled_xing_dist ASC", "modelled_crossing_id ASC NULLS LAST")
+fresh::frs_candidates_pick(conn, table_in = "pg_temp.knw_pscis_s150", table_to = "pg_temp.knw_pscis_picked",
+                           col_key = "stream_crossing_id",
+                           exp_filter = pick_filter,
+                           order_by = pick_order)
+groups_built <- q(sprintf("SELECT DISTINCT watershed_group_code FROM %s.log_recompute",
+                          schema_full))$watershed_group_code
 DBI::dbWriteTable(conn, "knw_pscis_groups", data.frame(watershed_group_code = groups_built), temporary = TRUE,
                   overwrite = TRUE)
 # Step 4b-4d: each group's own table (the stream's group), its 5 m clusters and one crossing per position
@@ -253,7 +255,8 @@ WITH winners AS (
   SELECT DISTINCT ON (watershed_group_code, blue_line_key, downstream_route_measure) stream_crossing_id,
          watershed_group_code
   FROM pg_temp.knw_pscis
-  ORDER BY watershed_group_code, blue_line_key, downstream_route_measure, distance_to_stream ASC, stream_crossing_id ASC)
+  ORDER BY watershed_group_code, blue_line_key, downstream_route_measure, distance_to_stream ASC,
+           stream_crossing_id ASC)
 DELETE FROM pg_temp.knw_pscis p
 WHERE NOT EXISTS (SELECT 1 FROM winners w WHERE w.stream_crossing_id = p.stream_crossing_id
                     AND w.watershed_group_code = p.watershed_group_code)"
@@ -326,9 +329,8 @@ say(paste("Placed: %d crossings in the %d groups link built (%d placed in two gr
 pl <- pl |> arrange(stream_crossing_id, placed_by != "xref") |> distinct(stream_crossing_id, .keep_all = TRUE)
 # link's own placement, where it is persisted: its PSCIS barrier rows (barriers only, no crossing id)
 nb <- q(sprintf("SELECT count(*)::int AS n FROM %s.barriers_pscis_unified", schema_full))$n
-DBI::dbWriteTable(conn, "knw_pscis_pl", as.data.frame(pl[, c("blue_line_key", "watershed_group_code",
-                                                              "downstream_route_measure")]),
-                  temporary = TRUE, overwrite = TRUE)
+cols_pos <- c("blue_line_key", "watershed_group_code", "downstream_route_measure")
+DBI::dbWriteTable(conn, "knw_pscis_pl", as.data.frame(pl[, cols_pos]), temporary = TRUE, overwrite = TRUE)
 nb_hit <- q(sprintf("SELECT count(*)::int AS n FROM %s.barriers_pscis_unified b WHERE EXISTS (
                        SELECT 1 FROM pg_temp.knw_pscis_pl p WHERE p.blue_line_key = b.blue_line_key
                          AND p.watershed_group_code = b.watershed_group_code
@@ -365,7 +367,8 @@ say(paste("Funnel: %d assessments; %d with a stream slope; %d of those negative 
     sum(pl$stream_slope == 0, na.rm = TRUE), nrow(pl_slope),
     q("SELECT count(*)::int AS n FROM whse_fish.pscis_assessment_svw WHERE stream_slope >= 0")$n)
 block("placement by snap band (crossings with a kept slope)",
-      pl_slope |> group_by(snap_band) |>
+      pl_slope |>
+        group_by(snap_band) |>
         summarise(crossings = n(), name_match_pct = round(100 * mean(name_match), 1),
                   at_link_barrier_pct = round(100 * mean(at_link_barrier), 1),
                   confirmed_pct = round(100 * mean(confirmed), 1),
@@ -396,17 +399,17 @@ acc_cols <- paste0("access_", tolower(up$species_access))
 up_t <- up$placed |>
   transmute(site_visit, up_id = id_segment, offset_m = segment_start_offset_m, d0 = segment_downstream_m,
             up_gradient = segment_gradient, up_length_m = segment_length_m, up_edge = segment_edge_type,
-            up_order = segment_stream_order, up_wbkey = segment_waterbody_key, across(all_of(acc_cols), ~ .x,
-                                                                                       .names = "up_{.col}"))
+            up_order = segment_stream_order, up_wbkey = segment_waterbody_key,
+            across(all_of(acc_cols), ~ .x, .names = "up_{.col}"))
 # where a segment starts at or just above the crossing (link's window, -1 to 5 m), the segment ending there is the
 # one below; a crossing inside a segment has it on both sides
 up_t <- up_t |> mutate(break_class = case_when(abs(offset_m) <= 1 ~ "at a break",
                                                offset_m > 1 & offset_m <= 5 ~ "just below a break (1-5 m)",
                                                TRUE ~ "inside a segment"))
-k <- inner_join(v, up_t, by = "site_visit") |> filter(break_class != "inside a segment")
-DBI::dbWriteTable(conn, "knw_pscis_d0", as.data.frame(transmute(k, site_visit, watershed_group_code, blue_line_key,
-                                                                  d0)),
-                  temporary = TRUE, overwrite = TRUE)
+k <- inner_join(v, up_t, by = "site_visit") |>
+  filter(break_class != "inside a segment") |>
+  transmute(site_visit, watershed_group_code, blue_line_key, d0)
+DBI::dbWriteTable(conn, "knw_pscis_d0", as.data.frame(k), temporary = TRUE, overwrite = TRUE)
 dn_t <- q(sprintf("
 SELECT DISTINCT ON (t.site_visit) t.site_visit, s.id_segment AS dn_id, s.gradient AS dn_gradient,
        s.length_metre AS dn_length_m, s.edge_type AS dn_edge, s.waterbody_key AS dn_wbkey, %2$s
@@ -422,7 +425,8 @@ x$dn_id[inside] <- x$up_id[inside]
 for (cc in c("gradient", "length_m", "edge", "wbkey", acc_cols)) {
   x[[paste0("dn_", cc)]][inside] <- x[[paste0("up_", cc)]][inside]
 }
-say("Break class: %s. A segment below found for %s of those at or below a break (none: the line's mouth, %d with d0 < 1 m).",
+say(paste("Break class: %s. A segment below found for %s of those at or below a break (none: the line's mouth, %d",
+          "with d0 < 1 m)."),
     paste(sprintf("%s %d", names(table(x$break_class)), table(x$break_class)), collapse = ", "),
     pct(sum(!inside & !is.na(x$dn_id)), sum(!inside)), sum(!inside & is.na(x$dn_id) & x$d0 < 1))
 
@@ -440,7 +444,8 @@ if (!identical(pp$run_uid_minimal, run_min)) stop("the parent table names minima
                                                   ", not the published ", run_min, call. = FALSE)
 par <- tibble::as_tibble(par) |> transmute(watershed_group_code = wsg, id_segment, gradient_minimal, straddle_m)
 x <- x |>
-  left_join(transmute(pl_slope, site_visit = as.character(stream_crossing_id), watershed_group_code), by = "site_visit") |>
+  left_join(transmute(pl_slope, site_visit = as.character(stream_crossing_id), watershed_group_code),
+            by = "site_visit") |>
   left_join(rename(par, up_id = id_segment, up_parent = gradient_minimal, up_straddle_m = straddle_m),
             by = c("watershed_group_code", "up_id")) |>
   left_join(rename(par, dn_id = id_segment, dn_parent = gradient_minimal, dn_straddle_m = straddle_m),
@@ -453,22 +458,24 @@ say(paste("A direct placement on %s: %d crossings; its gradient differs from the
 
 # the stream branch: the tuning's edge types and no river, lake, wetland or manmade polygon (either side)
 wbk <- unique(na.omit(c(x$up_wbkey, x$dn_wbkey)))
-poly <- if (length(wbk)) {
-  q(paste0("SELECT waterbody_key, kind FROM (",
-           paste(sprintf("SELECT waterbody_key, '%s' AS kind FROM whse_basemapping.%s", c("river", "lake", "wetland",
-                                                                                         "manmade"),
-                         c("fwa_rivers_poly", "fwa_lakes_poly", "fwa_wetlands_poly", "fwa_manmade_waterbodies_poly")),
-                 collapse = " UNION ALL "), ") p WHERE waterbody_key = ANY($1::bigint[])"),
-    params = list(paste0("{", paste(format(wbk, scientific = FALSE, trim = TRUE), collapse = ","), "}"))) |>
+poly_tbl <- c(river = "fwa_rivers_poly", lake = "fwa_lakes_poly", wetland = "fwa_wetlands_poly",
+              manmade = "fwa_manmade_waterbodies_poly")
+poly <- tibble::tibble(waterbody_key = numeric(), kind = character())
+if (length(wbk)) {
+  sql_poly <- paste(sprintf("SELECT waterbody_key, '%s' AS kind FROM whse_basemapping.%s", names(poly_tbl), poly_tbl),
+                    collapse = " UNION ALL ")
+  poly <- q(paste0("SELECT waterbody_key, kind FROM (", sql_poly, ") p WHERE waterbody_key = ANY($1::bigint[])"),
+            params = list(paste0("{", paste(format(wbk, scientific = FALSE, trim = TRUE), collapse = ","), "}"))) |>
     distinct(waterbody_key, .keep_all = TRUE)
-} else tibble::tibble(waterbody_key = numeric(), kind = character())
+}
 x <- x |>
   mutate(up_poly = poly$kind[match(up_wbkey, poly$waterbody_key)],
          dn_poly = poly$kind[match(dn_wbkey, poly$waterbody_key)],
          stream_branch = up_edge %in% edge_stream & dn_edge %in% edge_stream & is.na(up_poly) & is.na(dn_poly))
 
-d <- pl_slope |> mutate(site_visit = as.character(stream_crossing_id)) |> inner_join(x, by = c("site_visit",
-                                                                                              "watershed_group_code"))
+d <- pl_slope |>
+  mutate(site_visit = as.character(stream_crossing_id)) |>
+  inner_join(x, by = c("site_visit", "watershed_group_code"))
 d <- d |> mutate(meas = stream_slope / 100,
                  link_cut = break_class != "inside a segment" & abs(d0 - fwa_line_start_m) > 1)
 sb <- filter(d, stream_branch)
@@ -477,7 +484,8 @@ say("On the stream branch (edge types %s on both sides, no river, lake, wetland 
 say(paste("At or just below a break: %s of the stream branch; of those, the break is not an Atlas line's own start",
           "(link's cut) at %s. An upper bound on agreement with link's cuts: link cuts only the crossings its break",
           "order and filters keep."),
-    pct(sum(sb$break_class != "inside a segment"), nrow(sb)), pct(sum(sb$link_cut), sum(sb$break_class != "inside a segment")))
+    pct(sum(sb$break_class != "inside a segment"), nrow(sb)),
+    pct(sum(sb$link_cut), sum(sb$break_class != "inside a segment")))
 
 # ---- distance above a large river --------------------------------------------------------------------------------
 starts <- distinct(d, blue_line_key, downstream_route_measure)
@@ -491,8 +499,9 @@ say(paste("Walks from %d crossing positions on `pick`, %s m3/s: %s start-and-sou
     nrow(starts), paste(q_walk, collapse = " and "), if (is.null(cs)) "?" else cs[["hit"]],
     if (is.null(cs)) "?" else cs[["miss"]])
 for (qq in q_walk) {
-  w <- wl |> filter(qmin == qq) |> transmute(blue_line_key, downstream_route_measure, dist = ifelse(status == "found",
-                                                                                                     dist_m, NA_real_))
+  w <- wl |>
+    filter(qmin == qq) |>
+    transmute(blue_line_key, downstream_route_measure, dist = ifelse(status == "found", dist_m, NA_real_))
   nm <- paste0("dist_q", qq)
   d <- d |> left_join(rename(w, !!nm := dist), by = c("blue_line_key", "downstream_route_measure"))
   d[[paste0("dclass_q", qq)]] <- ifelse(is.na(d[[nm]]), "none found",
@@ -538,15 +547,18 @@ f_vl <- file.path(evidence_dir, "visits_link.csv")
 if (file.exists(f_vl)) {
   vl <- read_csv(f_vl, show_col_types = FALSE, guess_max = 1e5,
                  col_types = cols(site_visit = "c", species_caught = "c", blocks_absence_of = "c", hydro_zone = "c"))
-  fd <- vl |> filter(!is.na(gradient_pct)) |>
+  fd <- vl |>
+    filter(!is.na(gradient_pct)) |>
     transmute(blue_line_key, fdis_m = downstream_route_measure, fdis = gradient_pct / 100)
   nn <- inner_join(select(sb, stream_crossing_id, blue_line_key, downstream_route_measure, meas, up_parent),
                    fd, by = "blue_line_key", relationship = "many-to-many") |>
     filter(abs(fdis_m - downstream_route_measure) <= fdis_window_m) |>
-    group_by(stream_crossing_id) |> slice_min(abs(fdis_m - downstream_route_measure), n = 1, with_ties = FALSE) |>
+    group_by(stream_crossing_id) |>
+    slice_min(abs(fdis_m - downstream_route_measure), n = 1, with_ties = FALSE) |>
     ungroup()
   say("")
-  say("FDIS context (%s, md5 %s): %d stream-branch crossings with an FDIS site gradient within %g m on the same blue line.",
+  say(paste("FDIS context (%s, md5 %s): %d stream-branch crossings with an FDIS site gradient within %g m on the same",
+            "blue line."),
       sub(path.expand("~"), "~", evidence_dir, fixed = TRUE), substr(unname(tools::md5sum(f_vl)), 1, 8), nrow(nn),
       fdis_window_m)
   block("context: PSCIS slope against the nearest FDIS site gradient (ratio PSCIS/FDIS), and each against the parent",
@@ -567,15 +579,17 @@ flips <- bind_rows(lapply(seq_len(nrow(lim)), function(i) {
   ac <- paste0("dn_access_", tolower(lim$species_code[i]))
   if (!ac %in% names(sb)) stop("no ", ac, " on ", schema_full, call. = FALSE)
   dd <- sb[sb$watershed_group_code %in% g & !is.na(sb[[ac]]) & sb[[ac]] > 0, , drop = FALSE]
-  lad <- sort(unique(read_csv(file.path("data/tune", paste0(lim$key[i], "_tune.csv")), show_col_types = FALSE)$grad_max))
-  bind_rows(knw_gradient_flips(dd, lim$limit[i], "dn_parent", lad), knw_gradient_flips(dd, lim$limit[i], "up_parent", lad),
-            knw_gradient_flips(dd, lim$limit[i], "fwa_gradient", lad)) |>
+  tune <- read_csv(file.path("data/tune", paste0(lim$key[i], "_tune.csv")), show_col_types = FALSE)
+  lad <- sort(unique(tune$grad_max))
+  bind_rows(lapply(c("dn_parent", "up_parent", "fwa_gradient"),
+                   function(a) knw_gradient_flips(dd, lim$limit[i], a, lad))) |>
     mutate(key = lim$key[i], status = lim$status[i], limit = lim$limit[i], groups = length(g), .before = 1)
 }))
 block(paste("flips at each published limit: stream-branch crossings in the key's groups whose segment below is",
             "accessible to the species (dn_parent: the parent gradient below the crossing; up_parent: above it;",
             "fwa_gradient: the Atlas line, the sensitivity). The slope is taken on either side of the road, on a",
-            "stretch the form does not size, and the road fill is in the Atlas line's profile, not in the crew's slope."),
+            "stretch the form does not size, and the road fill is in the Atlas line's profile, not in the crew's",
+            "slope."),
       flips)
 
 # ---- write -------------------------------------------------------------------------------------------------------

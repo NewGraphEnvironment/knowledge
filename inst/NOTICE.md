@@ -77,7 +77,9 @@ cites, so that every value and statement can be checked against its source. The 
 [PSCIS](https://catalogue.data.gov.bc.ca/dataset/pscis-assessments) layers, clipped to a watershed group when the
 report-corpus scripts ran (`scripts/0100`). They are incidental, not a distribution of PSCIS: its BC Data Catalogue
 licence is "Access Only", and the current layers come from the catalogue. The package does not ship them, and
-`knw_pscis_pull()` reads PSCIS from the user's own database.
+`knw_pscis_pull()` reads PSCIS from the user's own database. `data-raw/pscis_gradient_check.R` reads the assessments
+from the same database and tracks aggregates only (`scripts/logs/habitat/*_pscis_gradient_check.txt`,
+`research/field_gradient.md`); its per-crossing table stays in the ignored `data/pscis_gradient/`.
 
 ## Fish Data Submission template labels
 
