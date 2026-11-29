@@ -47,7 +47,9 @@ common):
 
 - **The same document (12, and 3 carried in part):** identical text, or the central copy's file holds all of the
   satellite's and more (a cover page, appendices), or a scan with no text whose OCR matches the central copy's text.
-  The row is a hand `present` whose reason starts `same document:`, which the script counts as held while the central copy holds a file. Three more rows
+  The row is a hand `present` whose reason starts `same document:`, which the script counts as held while the central copy holds a file. The verdict covers the files the item held
+when it was judged, so a file added later to an item of the kept group is not seen: re-judge that group's rows
+before it is ever retired. Three more rows
   carry that reason because only one of an item's files was carried: two items held one PDF twice (the same bytes), and one merged
   paper held its accepted manuscript and a submitted version.
 - **A better copy (3):** the typeset paper over an accepted manuscript, a third edition onto a record dated for it that
