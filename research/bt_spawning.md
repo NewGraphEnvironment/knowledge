@@ -97,7 +97,7 @@ State the layer's delineation method beside any number taken from it.
   53,018 visits, now dropped by 0230, which moved the Aug–Oct spawner rates by at most 0.011 and their rate ratios by at
   most 0.07); FISS
   workbook site gradient read as a fraction (#34; since 2026-11-20 `0250` writes it in percent, so a log of `0293`
-  from before then prints the fraction).
+  from before then prints the fraction; since #248 the per-group tables carry it in percent too).
 
 ## Dead ends, kept because they are evidence
 

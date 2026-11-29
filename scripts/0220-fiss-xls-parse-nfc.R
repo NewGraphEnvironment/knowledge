@@ -20,6 +20,10 @@
 #     exactly "REFERENCE NUMBER". (fpr::fpr_import_hab_con is built for NGE's own
 #     habitat_confirmations.xls with a row-1 header; on the gov template it yields
 #     x, x_2, ... — so we detect the header ourselves.)
+#   - GRADIENT IN PERCENT: Step 4's Average Gradient (%) cell is percent-formatted, so it stores 2.5 % as 0.025.
+#     average_gradient_percent is written in percent (x 100, rounded to 4 decimals of a percent) on each site's
+#     value; a site value above 1 or below 0 is not such a fraction and fails stage A before any site table is written
+#     (#34, #248).
 #   - Column list is PASSED (wanted_cols below), snake_case to match janitor::
 #     clean_names(). Missing columns fill NA (don't error). Comments are pulled by
 #     an explicit name AND a contains("comment") catch, so drift is never missed.
@@ -146,6 +150,14 @@ if (file.exists(reports_path))
   reports <- readr::read_csv(reports_path, show_col_types = FALSE,
                              col_types = readr::cols(report_id = readr::col_character(), .default = readr::col_guess()))
 n_parse_wb <- dplyr::n_distinct(parse_log$path)
+# Step 4's gradient per site as the Step 4 summarise below takes it (the first non-NA row), read here so a value that is
+# not a fraction stops the run before any site table is written: the cell is percent-formatted, so 2.5 % is stored
+# as 0.025, and a value above 1 or below 0 means that workbook's units differ (#34, #248)
+grad_site <- step4 %>%
+  transmute(site_key, report_id, g = num(average_gradient_percent)) %>%
+  group_by(site_key) %>%
+  summarise(report_id = first(report_id), g = first(na.omit(g)), .groups = "drop") %>%
+  filter(!is.na(g) & (g > 1 | g < 0))
 chk <- function(check, expected, actual, pass = expected == actual, note = "")
   tibble(check = check, expected = as.character(expected), actual = as.character(actual), pass = pass, note = note)
 reconcile_a <- bind_rows(
@@ -189,7 +201,9 @@ reconcile_a <- bind_rows(
   # the fetch log said readxl could open it; if 0220 cannot list its sheets the file
   # changed underneath us (deleted, truncated, re-encrypted) — that is a failure
   chk("workbooks_unopenable_since_fetch", 0L, sum(parse_log$status == "sheets_error") %/% n_steps,
-      note = paste(unique(basename(parse_log$path[parse_log$status == "sheets_error"])), collapse = "; "))
+      note = paste(unique(basename(parse_log$path[parse_log$status == "sheets_error"])), collapse = "; ")),
+  chk("site_gradient_raw_outside_0_1", 0L, nrow(grad_site),
+      note = paste(unique(grad_site$report_id), collapse = "; "))
 )
 if (!all(reconcile_a$pass)) {
   readr::write_csv(reconcile_a, file.path(out_dir, "fiss_xls_reconcile.csv"))
@@ -236,7 +250,9 @@ step4_site <- step4 %>%
     hab_utm_northing = first(na.omit(utm_northing)),
     comments_site    = paste(unique(na.omit(as.character(comments))), collapse = " | "),
     .groups = "drop"
-  )
+  ) %>%
+  # in percent, on the site's value (#34, #248); stage A has refused any value outside 0-1
+  mutate(across(any_of("average_gradient_percent"), .knw_fiss_gradient_pct))
 
 # ---- assemble site-level table ----------------------------------------------
 sites <- step1_site %>%

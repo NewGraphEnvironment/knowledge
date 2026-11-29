@@ -172,6 +172,8 @@ area_at <- function(b, m) {
 v$m0 <- seg$m0[match(v$linear_feature_id, seg$linear_feature_id)]
 v$m1 <- seg$m1[match(v$linear_feature_id, seg$linear_feature_id)]
 v$line_top_m <- top$line_top_m[match(v$blue_line_key, top$blue_line_key)]
+# fdis_sites.csv carries this span from 0240 (#231), by the same function on the same line tops; it is computed here
+# so the check also runs on an evidence build from before the table carried it
 sp <- knw_fdis_span(v$downstream_route_measure, v$fished_length_m, v$line_top_m)
 v$m_span_top <- sp$upstream_route_measure
 v$a_seg_bot <- area_at(v$blue_line_key, v$m0)

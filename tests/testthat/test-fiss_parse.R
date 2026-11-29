@@ -118,6 +118,19 @@ test_that("knw_fiss_parse_step() keys rows by report and reference number and re
   s4 <- knw_fiss_parse_step(fx("template_v2.xls"), "17491", "step4_site_data")
   # the template's percent-formatted cell stores 2.5 % as 0.025
   expect_equal(as.numeric(s4$data$average_gradient_percent), c(0.025, 0.08))
+  # 0220 writes it in percent (#34, #248)
+  expect_identical(.knw_fiss_gradient_pct(s4$data$average_gradient_percent), c(2.5, 8))
+})
+
+test_that(".knw_fiss_gradient_pct() turns the stored fraction into percent and refuses what is not a fraction", {
+  expect_identical(.knw_fiss_gradient_pct(c("0.025000000000000001", "0.08", "0.0123456")), c(2.5, 8, 1.2346))
+  expect_identical(.knw_fiss_gradient_pct(c(0, 1, 0.43)), c(0, 100, 43))
+  # above 1 is not a fraction a percent cell stores; a negative is no slope the template holds
+  expect_identical(.knw_fiss_gradient_pct(c("1.5", 2.5, -0.01)), rep(NA_real_, 3))
+  expect_identical(.knw_fiss_gradient_pct(c(NA, "", "steep")), rep(NA_real_, 3))
+  # an all-NA input still comes back double, never logical
+  expect_type(.knw_fiss_gradient_pct(NA), "double")
+  expect_identical(.knw_fiss_gradient_pct(character(0)), numeric(0))
 })
 
 test_that("knw_fiss_parse_step() reports an unreadable workbook as sheets_error", {

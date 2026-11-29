@@ -12,6 +12,7 @@ parse_log_rows_vs_steps_per_workbook,120,120,TRUE,
 fish_layout_sheets_read_as_step3,0,0,TRUE,
 workbooks_with_no_step,NA,1,TRUE,157_1__RMA_1058307641964_f401c59b759d4f4fab73a6ba8cd99869.xls
 workbooks_unopenable_since_fetch,0,0,TRUE,
+site_gradient_raw_outside_0_1,0,0,TRUE,
 utm_zone_non_numeric,NA,0,TRUE,
 step3_fish_without_step1_site,NA,0,TRUE,
 sites_all_rows_vs_distinct_site_keys,736,736,TRUE,
