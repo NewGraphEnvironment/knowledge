@@ -68,7 +68,7 @@ honest <- x$honest
 n0 <- function(v) format(round(v), big.mark = ",", scientific = FALSE, trim = TRUE)
 n1 <- function(v) format(round(v, 1), big.mark = ",", nsmall = 1, scientific = FALSE, trim = TRUE)
 pc <- function(v, d = 0) paste0(formatC(100 * v, format = "f", digits = d), " %")
-grad <- function(g) paste0(signif(100 * g, 4), " %")
+grad <- function(g) paste0(signif(100 * g, 3), " %")
 km_d <- function(d) if (d >= 1000) paste(format(d / 1000, trim = TRUE), "km") else paste(d, "m")
 lst <- function(v, and = "and") if (length(v) < 2) v else paste(paste(v[-length(v)], collapse = ", "), and, v[length(v)])
 words <- function(r) {

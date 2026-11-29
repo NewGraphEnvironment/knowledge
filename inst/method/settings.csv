@@ -1,5 +1,5 @@
 key,step,label,value,unit,where,source,tested,issue,note
-sentinel_min,1,No-value code in the electrofishing records,9999,,script:scripts/0230-fdis-load.R:sentinel_min,measured,no,,"FDIS's no-value codes for counts, fishing time and fished length, measured field by field in research/fdis_export.md"
+sentinel_min,1,Least value read as a no-value code in the electrofishing records,9999,,script:scripts/0230-fdis-load.R:sentinel_min,measured,no,,"FDIS's no-value codes for counts, fishing time and fished length, measured field by field in research/fdis_export.md"
 junk_year_min,1,Earliest visit year kept,1950,,code:scripts/0230-fdis-load.R:year < {value} |,convention,no,,
 junk_year_max,1,Latest visit year kept,2022,,"code:scripts/0230-fdis-load.R:year > {value},",convention,no,,the later export's year
 snap_search,2,Snap search radius,500,m,script:scripts/0230-fdis-load.R:snap_search,inherited,no,91,"fresh::frs_point_snap()'s tolerance, for the nearest snap and the 1:50k-code snap alike; a visit with no stream inside it is not placed"
