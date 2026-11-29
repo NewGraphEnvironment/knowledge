@@ -55,10 +55,12 @@ git <- function(...) {
     stop("git ", paste(c(...), collapse = " "), " failed: ", paste(out, collapse = " "), call. = FALSE)
   out
 }
-dirty <- git("status", "--porcelain", "--untracked-files=all", "--", script, inputs)
+# --glob-pathspecs: `*` stays inside one directory, and an inherited GIT_LITERAL_PATHSPECS or GIT_NOGLOB_PATHSPECS
+# makes git refuse rather than read the patterns as literal names that match nothing
+dirty <- git("--glob-pathspecs", "status", "--porcelain", "--untracked-files=all", "--", script, inputs)
 if (length(dirty)) stop("uncommitted or untracked changes to files 0225 reads; commit them first:\n",
                         paste(dirty, collapse = "\n"), call. = FALSE)
-stamp <- git("log", "-1", "--format=%H", "--", script, inputs)
+stamp <- git("--glob-pathspecs", "log", "-1", "--format=%H", "--", script, inputs)
 stopifnot("no commit touches 0225 or its inputs" = length(stamp) == 1 && grepl("^[0-9a-f]{40}$", stamp))
 stamp_date <- withr::with_envvar(
   c(TZ = "UTC"),
