@@ -84,7 +84,7 @@ folded in below and marked "(review)". Decided in the plan as mechanism (one lin
 - [x] Tests pass
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: the placement by its measures and the acceptance level set above, logged; the segment
 below by a spot check of five crossings' up and down segments against `fresh_default.streams` by hand; the statistics
