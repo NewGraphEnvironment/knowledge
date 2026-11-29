@@ -286,7 +286,7 @@ split `r st$seeds_n` other ways; leaving out one part of the groups, choosing on
 part left out, for each part in turn; and on `r val("n_boot")` random redraws of the groups. For chinook rearing the
 exact habitat definition, all three parts at once, came back on `r st$seeds_same_rec` of the `r st$seeds_n` other
 splits but in only `r pc(st$boot_rec_share)` of the redraws; a count of one part alone, such as the slope limit, would
-be higher. It stayed a close call on all `r st$seeds_rec_in_region` splits, and choosing this way scored better than
+be at least as high. It stayed a close call on all `r st$seeds_rec_in_region` splits, and choosing this way scored better than
 `link`’s current habitat definition on the parts left out (`r n0(st$honest_dev_rec)` against `r n0(st$honest_dev_default)`; lower is
 better).
 
