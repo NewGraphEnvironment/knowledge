@@ -64,7 +64,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 14 | #233 | 21: window flow follow-ups (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/257 | G | — | fable then opus |
 | - [ ] 15 | #236 | 24: PSCIS stream slope against link's gradient, the gradient track's first piece (1 issue) | open | F | — | opus |
 | - [x] 16 | #244 | 25, 26: NuSEDS windows for every group, the timing track's first piece; a publish that runs as documented (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/250 | H | — | opus |
-| - [ ] 17 | #248 | 12: layers for report repos (3 issues) | open | I | — | opus |
+| - [x] 17 | #248 | 12: layers for report repos (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/296 | I | — | opus |
 | - [ ] 18 | #270 | 27: FDIS counts by age class, the workbook second source (1 issue) | open | I | 17, 20 | opus |
 | - [x] 19 | #271 | 28: link-helper temp tables, the score cache's reading (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/294 | E | — | sonnet |
 | - [ ] 20 | #272 | 29: research files folded into topic statements (8 issues) | open | K | — | sonnet |
@@ -222,7 +222,7 @@ file on discharge resolution
 
 ### 12. Layers for report repos
 
-- [ ] Carried by move 17, #248
+- [x] Carried by move 17, #248 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/296)
 
 #17 (a cross-group roll-up of the no-fish-captured sites and a coverage layer of the groups processed, stamped with
 the knowledge commit and synced to the bucket), #2 (a helper that pulls a layer at a recorded commit into a report
