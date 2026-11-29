@@ -5,7 +5,26 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `236-backlog-move-15-pscis-stream-slope-again` off origin/main
 - Scaffolded PWF baseline from issue #236 with the drafted phases
-- Next: parked 2026-11-28; paste the block under ### Resume into a fresh session
+- Next: parked 2026-11-28; paste the block under ## Phase 1 and 2, 2026-11-29 (m4)
+
+- Resumed after merging origin/main (nothing the plan names moved in a way that changes it). Members check: `FREE #235`.
+- Owner answered Open decision 1: option (a). Filed link#529; the script reproduces link 0.78.2's PSCIS match.
+- `STREAM_SLOPE` settled from the 2011 field guide (p. 12): a clinometer reading either side of the culvert, side and
+  length unrecorded. Negatives dropped, zeros kept.
+- `data-raw/pscis_gradient_check.R` run on m4's database (`PGSERVICE=fresh_local`): three runs stopped late on two bugs
+  (an array parameter, the walk-cache attribute's shape) before a clean run; a fourth after adding the name test;
+  a fifth from the linted commit reproduced the fourth's log line for line below the header. Log
+  `scripts/logs/habitat/20261129_pscis_gradient_check.txt` (knowledge c85e18e).
+- Placement reproduces link exactly where link's output can be checked (10,121 of 10,121 barrier rows; 11,492 of 11,492
+  leftover working picks). Spot check of five crossings' segments above and below against `fresh_default.streams` by
+  hand: all five correct.
+- Stream branch rank r 0.581 against the published parent gradient (FDIS 0.678); 0.711 on confirmed crossings within
+  25 m. Written up in `research/field_gradient.md`; README row, fdis_export pointer, NOTICE line, NEWS bullet.
+- Tests: 468, 0 failed, 4 skipped (machine-local evidence absent in the worktree). Nothing in `R/` changed.
+- Commits: 5ac54f8, a4aa941, 87f3645, 3b37b1f, ae9efda, c85e18e.
+- Next: /code-check branch, archive, PR.
+
+### Resume into a fresh session
 
 ### Resume
 

@@ -83,3 +83,12 @@ of xref ids is province-wide in link too.
 
 | Error | Resolution |
 |-------|------------|
+| `malformed array literal` on `waterbody_key = ANY($1)` with an R vector bound | Bind one array literal: `ANY($1::bigint[])` with `"{k1,k2,...}"` |
+| `$ operator is invalid for atomic vectors` on `attr(walks, "cache")$hit` | `knw_link_walks()`'s cache attribute is a named numeric `c(hit =, miss =)`: read `[["hit"]]` |
+
+## Spot check (2026-11-29)
+
+Five stream-branch crossings at a break (seed 235), read by hand from `fresh_default.streams` on their blue line: in
+each the crossing's measure is the segment break, the "up" segment starts there and the "down" segment ends there, with
+the gradients the table carries (e.g. crossing 5384, blue line 356036054 at 742 m: segments 1742 [0, 742] 0.0196 and
+1743 [742, 765] 0.0225).
