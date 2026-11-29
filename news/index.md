@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.5.2
 
 - The dormant Zotero group libraries are merged into the central one,
   and four of the five are retired
