@@ -131,12 +131,12 @@ Settled first, because the register labels and step names in Phase 3 use them.
       the slope's precision); compare `alt`, `title`, `id` and `href` too
 - [x] The rendered method article has no "rule" outside "rule of thumb" and code, and no plain package name printed
       from the bundle (#201 counted 37)
-- [ ] Blind readability pass, after, same brief; each finding fixed or listed in the PR
+- [x] Blind readability pass, after, same brief; each finding fixed or listed in the PR
 - [x] NEWS bullet
 
 ## Phase 7: Review, then archive
 
-- [ ] `/code-check branch` clean
+- [x] `/code-check branch` clean
 - [ ] Archive the evidence again (`scripts/0336-archive.R`): first recompress each grade table and compare it with the
       index's `object_md5`, so no grade table is sent again; then check `PULL=TRUE` in a fresh worktree restores the new
       `fdis_sites.csv` and `test-vignette-data.R` passes there; commit the appended `data/archive_index.csv` rows
@@ -149,8 +149,8 @@ Settled first, because the register labels and step names in Phase 3 use them.
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] Tests pass
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
