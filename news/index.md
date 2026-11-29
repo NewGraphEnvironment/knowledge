@@ -1,5 +1,27 @@
 # Changelog
 
+## knowledge 0.5.0
+
+- The no-fish layer and its coverage, for report repos
+  ([\#248](https://github.com/NewGraphEnvironment/knowledge/issues/248),
+  [\#17](https://github.com/NewGraphEnvironment/knowledge/issues/17),
+  [\#2](https://github.com/NewGraphEnvironment/knowledge/issues/2)). The
+  new `scripts/0225-fiss-nfc-rollup.R` writes `data/nfc.gpkg`, the 660
+  placeable no-fish sites of the five watershed groups `0220` has
+  parsed, and `data/nfc_coverage.gpkg`, one Freshwater Atlas polygon per
+  group with its counts, so a place with no point reads as not parsed,
+  or parsed with none placed, never as fish present. Every row carries
+  `knowledge_commit`, the commit that built the file, and since the repo
+  is public a report repo reads a layer at a commit from its raw URL:
+  nothing is uploaded, and the files’ terms stay open under
+  [\#76](https://github.com/NewGraphEnvironment/knowledge/issues/76).
+  `0220` now writes the workbooks’ Step 4 `average_gradient_percent` in
+  percent (each site’s stored fraction × 100, through
+  `.knw_fiss_gradient_pct()`) and fails its reconcile on a site value
+  outside 0 to 1; in the 15 per-group site tables only that column
+  moved, and `0250` reads the percent directly, so
+  `data/fiss_evidence.csv` is unchanged.
+
 ## knowledge 0.4.54
 
 - The methodology, chinook rearing and stream-splits articles define
