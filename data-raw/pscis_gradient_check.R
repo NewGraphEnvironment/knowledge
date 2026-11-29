@@ -93,7 +93,7 @@ v_link <- as.character(utils::packageVersion("link"))
 v_fresh <- as.character(utils::packageVersion("fresh"))
 if (!v_link %in% link_ok) {
   stop("link ", v_link, " is installed; this reproduces the PSCIS match of link ", paste(link_ok, collapse = "/"),
-       " (the published build's), which link 0.79+ changed (link#478)", call. = FALSE)
+       " (the published build's), which link 0.92.0 changed (link#478)", call. = FALSE)
 }
 say("PSCIS stream slope against link's gradient, knowledge#235, knowledge %s; link %s, fresh %s.", head_sha, v_link,
     v_fresh)

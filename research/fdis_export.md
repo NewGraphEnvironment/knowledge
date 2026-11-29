@@ -370,7 +370,8 @@ share of each species' scored visits whose measured and modelled gradients lie o
 
 **What this is not.** No change to the gradient a rule reads: a point and a segment average are different quantities,
 and this measures how far apart they are. The same check at assessed road crossings, against PSCIS's stream slope, is
-`field_gradient.md` (#235): a noisier reading, which confirms this one.
+`field_gradient.md` (#235): a noisier reading, which agrees with this one that the segment gradient beats the Atlas
+line's and pulls toward the middle.
 
 **Specification.** `data-raw/site_gradient_check.R` on evidence `1bd35829 009698d7 99f499bb` (`knowledge/fdis/v3`, the
 build `data/thresholds.csv` names), log `scripts/logs/habitat/20261030_site_gradient_check.txt`. Measured percent ÷ 100;

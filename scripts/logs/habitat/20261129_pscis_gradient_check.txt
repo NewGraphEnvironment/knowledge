@@ -1,4 +1,4 @@
-PSCIS stream slope against link's gradient, knowledge#235, knowledge 11f6097; link 0.78.1, fresh 0.57.0.
+PSCIS stream slope against link's gradient, knowledge#235, knowledge 39f7db1; link 0.78.1, fresh 0.57.0.
 database round trip 0.9 ms (median of 20 SELECT 1; limit 20 ms)
 minimal build: schema fresh_default_minimal, run 20261102_203300-60ab009d; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.57.0; tokens cut-min.acc-v5.grad-seg.q-fwapg
 full build: schema fresh_default, run 20261103_163715-269b585a; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.57.0; tokens cut-full-top.acc-v5.grad-seg.q-fwapg; log rows of run 20261023_074321-24d85e8c set aside (not in log_recompute)
@@ -8,7 +8,7 @@ link's xref overrides: 3657 rows (md5 c5a46244fcc1).
 
 Placed: 16925 crossings in the 241 groups link built (0 placed in two groups by the xref, each kept once, in the first group by code); by the snap 13951, by the xref 2974.
 link's own PSCIS barrier rows (fresh_default.barriers_pscis_unified): 10121, of which 10121 of 10121 (100.0 %) have a crossing placed here within 1 m on the same blue line.
-Crossings PSCIS calls a barrier or potential barrier: 10000; at one of link's barrier rows: 9920 of 10000 (99.2 %).
+Placed crossings (with or without a slope) PSCIS calls a barrier or potential barrier: 10000; at one of link's barrier rows: 9920 of 10000 (99.2 %).
 Leftover working_<wsg>.pscis tables (an unrecorded run): 126 tables, 11492 crossings; of the 11492 placed here too, same blue line 11492 of 11492 (100.0 %), and of those within 1 m 11492 of 11492 (100.0 %).
 
 Funnel: 19905 assessments; 13097 with a stream slope; 69 of those negative (dropped), 936 zero (kept), 13028 kept; placed 10919 of the 13028 kept (49 negative and 830 zero among all placed crossings).

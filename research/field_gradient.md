@@ -70,9 +70,9 @@ FDIS sites (0.678 against 0.690).
   stream branch's 772 zeros (537) sit at the 1,365 crossings that are not confirmed, against 235 at the 9,218 that are,
   and 366 of them at bridges.
 - **Placement.** Agreement falls with snap distance (rank r 0.62 within 10 m, 0.46 at 50 to 150 m). Unconfirmed crossings
-  do not rank (0.03, 1,365 crossings), most of them because of their zeros.
+  barely rank (0.03 over 1,365), and 537 of them carry a slope of 0.
 - **At the limits.** Over each species' groups, crossings on the stream branch whose segment below is accessible to it,
-  the share on the other side of the published limit on the ground: chinook rearing at 9 %, 9.1 % of 1,936; bull trout
+  the share on the other side of the published limit on the ground from the published reading below the crossing: chinook rearing at 9 %, 9.1 % of 1,936; bull trout
   rearing at 10.49 %, 16.7 % of 4,886; steelhead rearing at 8.49 %, 17.3 % of 498; coho and grayling rearing at
   5.49 %, 28.1 % of 1,976 and 27.0 % of 148; bull trout spawning and westslope cutthroat rearing at 25 %, 1.7 % and
   0.8 %. Within one step of each key's ladder either side of its limit, 34 to 47 % flip (bull trout spawning, 18 % of
@@ -99,7 +99,7 @@ on 378 crossings.
   10,919 placed with a slope, over the 70 % set before the run) is mostly that agreement, so it says the crossing is
   where link put it, not that link chose the right stream. The independent test is the stream name, where one can be
   compared: names match at 1,148 of the 1,719 placed crossings with a kept slope (66.8 %) whose PSCIS name is not blank, a tributary or
-  unnamed and whose picked line has a name; the test is link's, which normalises only "CR.". link 0.79 changed
+  unnamed and whose picked line has a name; the test is link's, which normalises only "CR.". link 0.92.0 changed
   its snap (link#478); the script refuses any link but the published build's.
 - **The population.** 13,097 of 19,905 assessments carry a slope; 69 negatives (entry errors) are dropped and 936
   zeros kept; 10,919 of the 13,028 kept are placed in the 241 groups link built, 10,911 on a full segment, 10,583 on the stream branch (the
