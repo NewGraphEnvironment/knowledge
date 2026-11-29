@@ -83,3 +83,20 @@ mandate; the merge stays with me.
   broken links to the stream-splits heading, so the heading keeps its id. Words: method 6,112 to 6,595, chinook 2,326
   to 2,501, stream splits 2,601 to 2,720 (the definitions added; no cut was forecast).
 - The bundle is rebuilt once more after code review, so its commit names the script that ran.
+
+## Phase 7, 2026-11-28/29
+- `/code-check branch`: five rounds, ended on an enumeration. Round 1: a stream-splits sentence claimed for every
+  threshold what holds for chinook rearing; a term count. Round 2: NEWS's precision sentence. Round 3: inside round 2's
+  fix (the chinook formatter at four significant figures; now three, no printed value moves) and the sentinel label.
+  Round 4 (enumeration, 136 rows): the alignment check's settings table lacked `structures`; the parent-flow count was
+  an earlier build's (26 in the published ledger, not 11); two best-scorer sentences gained guards; a research header.
+  Round 5 (enumeration): one stale code citation round 4 missed; then all 32 code citations in
+  `research/bayesian_alignment.md` resolved by script (`review-enumeration.md`). The three `R/tune_run.R` citations
+  stale on main since #271 were fixed on the way (pre-existing).
+- The bundle was rebuilt after round 3's label change, before round 4, so the reviewed tree holds it.
+- Archive: batch `20261129T005822Z-df34a038`, evidence id `cf4f0020…`, 8 new objects (about 210 MB); the 28 tune
+  objects kept their stored versions (recompression check beforehand: all seven grade tables recompress to the stored
+  md5). A restore of HEAD in a fresh worktree gave a byte-identical `fdis_sites.csv`, and `test-vignette-data.R` passed
+  there (263). A mistaken run of `0336` without `PULL=TRUE` in that empty worktree refused at its first check (no
+  evidence present) and sent nothing.
+- Round 6 covers the index commit, so the verdict names a reviewed tree.
