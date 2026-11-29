@@ -34,8 +34,10 @@ satellite's file. central_file says that, over every stored file of the item (an
 `other` (none does, and a central item the row matched or names holds a file with other
 bytes), `none` (none
 does, and the central copy holds no file) or blank (the item holds no file). Anything but
-`same` and blank is a file retiring the library would delete: carried over, or decided the
-same document, first.
+`same` and blank is a file retiring the library would delete: carried over (scripts/0276), or decided the
+same document, first. A file is held when central_file is `same` or blank, or the row is a hand `present`
+whose reason starts `same document:` (the satellite's files need not be kept; #251). A group is ready to
+retire when every row is a held `present` or a `discard`; the summary prints one line per group.
 
 The tracked file carries Zotero ids only. A satellite library's name, and the titles of
 its items, can name a client or a project, which nothing tracked here may (CLAUDE.md, "One
@@ -71,6 +73,7 @@ COLS = ["group_id", "item_key", "item_type", "pdfs", "match_kind", "library9_key
 AUTO = re.compile(r"matched by (pdf_md5|doi|title|title_prefix)")
 PREFIX_MIN = 20
 VERDICTS = {"present", "merge", "discard"}
+SAME = "same document:"
 
 
 def norm(s):
@@ -168,6 +171,25 @@ def central_file(it, cands, idx):
     return "other" if any(k in idx["with_file"] for k in cands) else "none"
 
 
+def held(r):
+    """The central library holds this row's work and every file it needs kept."""
+    return r["verdict"] == "present" and (r["central_file"] in ("same", "") or
+                                          (r["decided_by"] == "hand" and r["reason"].startswith(SAME)))
+
+
+def readiness(rows):
+    """One line per group: ready to retire, or what it still holds back."""
+    out = []
+    for gid in sorted({r["group_id"] for r in rows}, key=int):
+        g = [r for r in rows if r["group_id"] == gid]
+        back = {"to merge": sum(r["verdict"] == "merge" for r in g),
+                "with a file to carry or decide": sum(r["verdict"] == "present" and not held(r) for r in g),
+                "undecided": sum(not r["verdict"] for r in g)}
+        out.append(f"group {gid}: " + ("ready to retire" if not any(back.values()) else
+                                       "holds back " + ", ".join(f"{n} {k}" for k, n in back.items() if n)))
+    return out
+
+
 def render(rows):
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=COLS, lineterminator="\n")
@@ -253,8 +275,10 @@ def main():
         counts[k] = counts.get(k, 0) + 1
     for (gid, kind, verdict), n in sorted(counts.items()):
         print(f"{gid}\t{kind}\t{verdict}\t{n}")
-    print(f"{sum(r['verdict'] == 'present' and r['central_file'] not in ('same', '') for r in rows)} `present` "
-          "items hold a file the central library has no copy of (central_file part, other or none)")
+    print(f"{sum(r['verdict'] == 'present' and not held(r) for r in rows)} `present` items hold a file the central "
+          "library has no copy of (central_file part, other or none) and none is decided the same document")
+    for line in readiness(rows):
+        print(line)
     print(f"{len(rows)} items in {len(libs) - 1} libraries; "
           f"{sum(r['match_kind'] == 'none' for r in rows)} unmatched, "
           f"{sum(not r['verdict'] for r in rows)} undecided")

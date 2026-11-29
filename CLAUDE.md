@@ -152,7 +152,10 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   and by what evidence, whether it holds the item's file (`central_file`), and the verdict on each it does not, `present`,
   `merge` or `discard`, with who decided each row (`decided_by`: the script rewrites every column of its own rows each run and refuses one
   whose verdict or reason was edited; a `hand` row keeps its verdict and reason, and a hand `present` its key); Zotero ids only, since a
-  satellite library's name or titles can name a client; `data-raw/zotero_library_triage.py`, #13), and
+  satellite library's name or titles can name a client; `data-raw/zotero_library_triage.py`, #13; a hand `present` whose
+  reason starts `same document:` counts its files as held), and `zotero_library_merges.csv` (what `0276` carries into the
+  central library: a `copy` row per `merge` verdict with its collection, an `upload` row per `present` item whose central
+  copy lacks its files, and the files a row carries where not all; Zotero ids only; #251), and
   `thresholds.csv` and `thresholds_groups.csv` (the tuned thresholds per species × stage × component in link's
   parameter names, with the near-river pair's scope where a rule has one (`near_river_scope`, from the comparison's
   tuned structure), and the groups each rule was scored on; `0325`, #57, #73). `data/tune/` holds the tuning run's

@@ -37,13 +37,18 @@ the drafting session's (2026-11-28), on mechanism, revised by the Plan review (`
   - **Half-done items:** a copy `group_copy()` finds is finished, not skipped: collection added, files checked by md5
     and uploaded where missing, triage row written. An attachment item left without a stored file by a failed upload
     is not counted as held, as `0275`'s `stored()` already guards.
-- **Where each merge goes:** a tracked input, `data/zotero_library_merges.csv` (`group_id`, `item_key`,
-  `collection_key`, `files`), one row per `merge` verdict, Zotero ids only. `files` is blank (every stored file) or
+- **Where each merge goes:** a tracked input, `data/zotero_library_merges.csv` (`group_id`, `item_key`, `action`,
+  `collection_key`, `files`, `why`), one `copy` row per `merge` verdict and one `upload` row per `none` row, Zotero ids
+  only; `why` says why the files a row leaves out need not be kept (corrected at the build: the plan had no `action` or
+  `why`). `files` is blank (every stored file) or
   the attachment keys to carry. The driver refuses a row that is not a `merge` verdict and a `merge` verdict with no
   row. Expected placements from the verdicts' reasons: the 26 detection-methods items in `statistics/detection`
-  (`73PNRGJF`), the 16 fish-passage items in `Fisheries/Fish Passage` (`ESNB4BQB`, never `passage_limits`), the
-  thermal-tolerance review in `Fisheries/temperature` (`SW2RXUJC`), the other eight in the existing collection that
-  fits each, read at the build.
+  (`73PNRGJF`), the 15 fish-passage items and the Columbia Basin fish passage analysis in `Fisheries/Fish
+  Passage/references` (`JPYFPKLT`, where the passage literature sits; the parent holds two reports, and never
+  `passage_limits`), the thermal-tolerance review in `Fisheries/temperature` (`SW2RXUJC`), the two evidence and
+  decision-making papers in `statistics` (`LP4R4VYR`), the sockeye paper in `species/sockeye_kokanee` (`RFMHD7P5`),
+  the chinook genetics paper in `species/chinook` (`RXNFPBPH`), the three Elk Valley and Columbia basin reports in
+  `regions/kootenays` (`47SAQN8A`), and the provincial water-quality trends report in `Fisheries` (`TRXPJHQE`).
 - **The merge with two PDFs** (2517476 `F9AFFPEF`) gets a verdict of #126's kinds (merge into one, keep one) before it
   is copied, written in its `files` cell and in `findings.md`: never a second PDF on one central item.
 - **Where it came from:** each copy gets a child note naming the satellite group by id and the item key and the date,
@@ -62,8 +67,9 @@ the drafting session's (2026-11-28), on mechanism, revised by the Plan review (`
   - the same document: the row becomes a hand `present` whose reason starts `same document:`;
   - a better copy of the same work (OCR, complete): on a child attachment, a `replace` row in
     `data/zotero_attachment_verdicts.csv` carried out by `0275`, the file staged under the ignored `data/rag/pdf/` and
-    named by keys only; on the two standalone central attachments (2796581 `QVS9MZ3G`, `UKZVACL9`, which `0275`'s
-    `replace` cannot take, `0275:143-148`), the driver attaches the file to a parent item made for it;
+    named by keys only (`0275`'s upload now passes a Word file's own type). The plan's route for "the two standalone
+    central attachments" (2796581 `QVS9MZ3G`, `UKZVACL9`) is dropped: they are the satellite's standalone
+    attachments, scans with no text, and OCR of three pages matches their central copies' text;
   - a different work: its triage row becomes hand `merge` with a merges-file row, and the driver copies it.
 
   Never a second PDF on one central item, which #126 spent move 3 undoing.
@@ -111,21 +117,21 @@ the drafting session's (2026-11-28), on mechanism, revised by the Plan review (`
       download any Zotero holds on demand
 - [x] Count, per row, child notes, annotations, tags, relations and linked files (decision 3), in `findings.md`
 - [x] Apply Al's answers to decisions 1, 3 and 4 to the triage file and this plan
-- [ ] File the personal-library triage as its own issue naming move 21 (its body carries #251's step 3, the 11
+- [x] File the personal-library triage as its own issue naming move 21 (#295; its body carries #251's step 3, the 11
       several-PDF items, the `YK5IUK37` collection and the gate question on personal reading); edit #251's body so
       those sections name it
 
 ## Phase 2: The merge driver
 
-- [ ] `scripts/0276-zotero-libraries-merge.py` as decided above: copy by `(group_id, item_key)` with its own tags,
+- [x] `scripts/0276-zotero-libraries-merge.py` as decided above: copy by `(group_id, item_key)` with its own tags,
       every stored file with its content type, a provenance note, finish a found copy, write the triage row after a
-      2xx; a second action uploads a `present` row's satellite files to its central copy (or to a new parent of a
-      standalone central attachment); `--dry-run` does every read and no write
-- [ ] `data/zotero_library_merges.csv` written from each item's metadata (Zotero ids only); `F9AFFPEF`'s `files`
+      2xx; a second action uploads a `present` row's satellite files to its central copy; `--dry-run` does every
+      read and no write
+- [x] `data/zotero_library_merges.csv` written from each item's metadata (Zotero ids only); `F9AFFPEF`'s `files`
       decided
-- [ ] Triage script: same-document rows count as held; per-group ready lines
-- [ ] `scripts/README.md`: the `0276` run-order row and its section; `CLAUDE.md`'s data list names the merges file
-- [ ] `--dry-run` reads every row cleanly
+- [x] Triage script: same-document rows count as held; per-group ready lines
+- [x] `scripts/README.md`: the `0276` run-order row and its section; `CLAUDE.md`'s data list names the merges file
+- [x] `--dry-run` reads every row cleanly
 
 ## Phase 3: Carry out the merges (Web API; Al present)
 

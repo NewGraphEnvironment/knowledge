@@ -103,6 +103,35 @@ Policy: `CLAUDE.md`, "One Zotero library is the source".
 - **Group ownership** (Web API `groups/<id>`): the key's account owns 2796581; another Zotero user owns 2517476 (two
   members), so it can only be left; the key cannot read 2769586, 2796596 or 4573988 (404).
 
+## Phase 4 verdicts, measured before the driver was written (2026-11-28)
+
+Each file-lacking `present` row's satellite files were set against its central copy's: `pdftotext` (the Word files
+through `textutil`), pages, words, and two similarities over the words (share of 5-word shingles in common over the
+smaller set; difflib ratio on the first 3,000 words). Titles read in the terminal only.
+
+- **Same document (12 rows: the reason becomes `same document: ...`).** Identical text (shingles 1.00, ratio 1.00):
+  2F4NB3UZ, W29RL3H5, JBW4EK3H, JCEI3V83, MX2FFKM8. The central copy holds all the satellite's text and more (a cover
+  page or appendices): 4HXEUIMQ (4 pages against 3, ratio 0.93), 54NS8XRP (10 against 9), S5LSQKBR (81 against 68,
+  shingles 0.99), V54XUDRH (shingles 0.95, 23 against 24). The `part` row 9D8YUVWD: its unheld PDF is a near copy of
+  the held one (shingles 0.99). QVS9MZ3G and UKZVACL9 are satellite scans with no text layer (77 and 29 pages) whose
+  central copies (Raleigh et al. 1986; Bjornn and Reiser 1991, cited by 98 evidence rows) have text: `tesseract` on
+  three pages of each finds 99 % of its words in the central text (trigrams 0.98 and 0.87).
+- **A better copy, by `0275 replace` (3 rows).** 6CL2BA7Q: the satellite holds the typeset paper (Evans et al. 2017,
+  CJFAS, 16 pages); the central copy holds the "Just-IN" accepted manuscript (42 pages). LDN2VVDC: both items are dated
+  1991, the third edition's date; the satellite holds the 1990 third edition (DTIC AD-A275 026, 353 pages), the central
+  copy the 1986 printing (323 pages). No evidence row cites the key, and the key is in no members file. XILGZYL7: the
+  Word file; the satellite's is the later revision (608 words against 536, every line of the central's plus a passage
+  on photo timestamps).
+- **Upload (12 `none` rows).** The central copy holds no file. Two hold two PDFs of identical text and size (6NXW4DAQ,
+  JR4N7733): one each is carried, the merges file saying why.
+
+## Placements (2026-11-28)
+
+`statistics/detection` holds 30 items and `Fisheries/methods/eDNA` 147; the detection merges go to the first, as #216
+collects them. `Fisheries/Fish Passage` itself holds two reports; its `references` subcollection (89) holds the passage
+literature, so the fish-passage merges go there. The two Kootenay reports were placed by the place names on their
+first pages (Columbia; Elk, Fernie).
+
 ## Errors Encountered
 
 | Error | Resolution |

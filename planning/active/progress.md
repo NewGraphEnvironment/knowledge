@@ -41,3 +41,17 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-11-28
+- Members check FREE (#251). Triage re-run on m1 (m4's Zotero lacks three satellite groups): unchanged from
+  2026-11-21. No merge row is held under another title; every stored file on disk with its md5; no notes or
+  annotations to carry.
+- Al answered the four open decisions (all as recommended). Personal-library triage filed as #295; #251's and
+  #273's bodies point at it.
+- Commits: f2fc4175 (re-run, decisions); the #295 tick rides in Phase 2's commit.
+
+## Phase 2, 2026-11-28
+- `scripts/0276-zotero-libraries-merge.py`; `data/zotero_library_merges.csv` (51 copy, 12 upload rows); the triage
+  script's same-document rule and per-group ready lines; `0153`'s `upload()` takes a content type, which `0275` passes.
+- Phase 4's file comparison ran first (read only), so the driver's upload action carries only what it needs to.
+- Dry run on m1: 63 rows, 0 failed, no copy already made. Input guards proved on mutated inputs.
