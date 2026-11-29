@@ -153,7 +153,8 @@ n_parse_wb <- dplyr::n_distinct(parse_log$path)
 # Step 4's gradient per site as the Step 4 summarise below takes it (the first non-NA row), read here so a value that is
 # not a fraction stops the run before any site table is written: the cell is percent-formatted, so 2.5 % is stored
 # as 0.025, and a value above 1 or below 0 means that workbook's units differ (#34, #248)
-grad_site <- step4 %>% transmute(site_key, report_id, g = num(average_gradient_percent)) %>%
+grad_site <- step4 %>%
+  transmute(site_key, report_id, g = num(average_gradient_percent)) %>%
   group_by(site_key) %>%
   summarise(report_id = first(report_id), g = first(na.omit(g)), .groups = "drop") %>%
   filter(!is.na(g) & (g > 1 | g < 0))

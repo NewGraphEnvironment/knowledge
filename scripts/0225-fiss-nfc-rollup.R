@@ -16,8 +16,8 @@
 #   - knowledge_commit on both layers is the last commit touching this script or any file it reads, not HEAD, so an
 #     unrelated commit does not change the files. The files are committed after the run, so the commit a raw URL names
 #     holds them and has the stamp as an ancestor. The run refuses uncommitted or untracked changes to any of them.
-#   - Same bytes from two runs at one commit (on one sf/GDAL/SQLite build): rows sorted, the GeoPackages rewritten whole,
-#     and GDAL's OGR_CURRENT_DATE set to the stamped commit's date, which pins gpkg_contents.last_change.
+#   - Same bytes from two runs at one commit (on one sf/GDAL/SQLite build): rows sorted, the GeoPackages rewritten
+#     whole, and GDAL's OGR_CURRENT_DATE set to the stamped commit's date, which pins gpkg_contents.last_change.
 #
 # INPUT:  data/<wsg>/fiss_xls_manifest.csv (which groups), and for each group from 0220: fiss_xls_reconcile.csv,
 #         fiss_xls_fetch_log.csv, fiss_sites_<wsg>_all.csv, fiss_sites_<wsg>.csv and fiss_sites_<wsg>.gpkg (absent
@@ -49,8 +49,8 @@ inputs <- unlist(lapply(wsgs, function(w) {
 # ---- the stamp: the commit whose code and inputs build these files -------------
 git <- function(...) {
   out <- suppressWarnings(system2("git", c(...), stdout = TRUE, stderr = TRUE))
-  if (!is.null(attr(out, "status"))) stop("git ", paste(c(...), collapse = " "), " failed: ", paste(out, collapse = " "),
-                                         call. = FALSE)
+  if (!is.null(attr(out, "status")))
+    stop("git ", paste(c(...), collapse = " "), " failed: ", paste(out, collapse = " "), call. = FALSE)
   out
 }
 dirty <- git("status", "--porcelain", "--untracked-files=all", "--", script, inputs)
@@ -58,8 +58,10 @@ if (length(dirty)) stop("uncommitted or untracked changes to files 0225 reads; c
                         paste(dirty, collapse = "\n"), call. = FALSE)
 stamp <- git("log", "-1", "--format=%H", "--", script, inputs)
 stopifnot("no commit touches 0225 or its inputs" = length(stamp) == 1 && grepl("^[0-9a-f]{40}$", stamp))
-stamp_date <- withr::with_envvar(c(TZ = "UTC"),
-  git("log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%dT%H:%M:%S.000Z", stamp))
+stamp_date <- withr::with_envvar(
+  c(TZ = "UTC"),
+  git("log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%dT%H:%M:%S.000Z", stamp)
+)
 message(sprintf("%d groups (%s); stamp %s (%s)", length(wsgs), paste(toupper(wsgs), collapse = ", "),
                 substr(stamp, 1, 12), stamp_date))
 
@@ -67,13 +69,13 @@ message(sprintf("%d groups (%s); stamp %s (%s)", length(wsgs), paste(toupper(wsg
 rd <- function(f) read_csv(f, col_types = cols(.default = col_character()), show_col_types = FALSE)
 lgl <- function(x) x %in% "TRUE"
 groups <- lapply(wsgs, function(w) {
-  W <- toupper(w)
+  wsg_up <- toupper(w)
   rc <- if (file.exists(path(w, "fiss_xls_reconcile.csv"))) rd(path(w, "fiss_xls_reconcile.csv")) else NULL
   if (is.null(rc) || !nrow(rc) || !all(rc$pass == "TRUE"))
-    stop(W, ": 0220's reconcile is missing or has a failed check; fix and re-run 0220 first", call. = FALSE)
+    stop(wsg_up, ": 0220's reconcile is missing or has a failed check; fix and re-run 0220 first", call. = FALSE)
   rc_val <- function(k) {
     v <- rc$actual[rc$check == k]
-    if (length(v) != 1) stop(W, ": reconcile row ", k, " missing", call. = FALSE)
+    if (length(v) != 1) stop(wsg_up, ": reconcile row ", k, " missing", call. = FALSE)
     v
   }
   all_sites <- rd(path(w, "fiss_sites_%s_all.csv"))
@@ -86,19 +88,21 @@ groups <- lapply(wsgs, function(w) {
   n_mapped <- if (is.null(sites)) 0L else nrow(sites)
   # each count held to a different file than the one it is taken from
   if (n_mapped != placed_clipped[3])
-    stop(W, ": ", n_mapped, " sites in the GeoPackage, reconcile says ", placed_clipped[3], " clipped", call. = FALSE)
-  if (is.null(sites) && placed_clipped[3] > 0) stop(W, ": no GeoPackage, but sites were clipped", call. = FALSE)
+    stop(wsg_up, ": ", n_mapped, " sites in the GeoPackage, reconcile says ", placed_clipped[3], " clipped",
+         call. = FALSE)
+  if (is.null(sites) && placed_clipped[3] > 0) stop(wsg_up, ": no GeoPackage, but sites were clipped", call. = FALSE)
   nfc <- if (is.null(sites)) NULL else sites[sites$nfc %in% TRUE, ]
   n_nfc_mapped <- if (is.null(nfc)) 0L else nrow(nfc)
   # with nothing placed 0220 writes the unclipped table under the clipped name, so it is not held to the layer then
   if (!is.null(sites) && n_nfc_mapped != sum(lgl(clipped$nfc)))
-    stop(W, ": ", n_nfc_mapped, " no-fish sites in the GeoPackage, ", sum(lgl(clipped$nfc)), " in fiss_sites_", w,
+    stop(wsg_up, ": ", n_nfc_mapped, " no-fish sites in the GeoPackage, ", sum(lgl(clipped$nfc)), " in fiss_sites_", w,
          ".csv", call. = FALSE)
   n_no_step2 <- sum(is.na(all_sites$nfc))
   if (n_no_step2 != as.integer(rc_val("nfc_na_no_step2")))
-    stop(W, ": ", n_no_step2, " sites with no Step 2 record, reconcile says ", rc_val("nfc_na_no_step2"), call. = FALSE)
+    stop(wsg_up, ": ", n_no_step2, " sites with no Step 2 record, reconcile says ", rc_val("nfc_na_no_step2"),
+         call. = FALSE)
   counts <- tibble(
-    watershed_group_code = W,
+    watershed_group_code = wsg_up,
     n_workbooks    = sum(!is.na(flog$parse_path) & nzchar(flog$parse_path)),
     n_sites        = nrow(all_sites),
     n_sites_mapped = n_mapped,
@@ -126,15 +130,20 @@ conn <- tryCatch(DBI::dbConnect(RPostgres::Postgres()), error = function(e) NULL
 if (is.null(conn)) stop("The database (PG* environment variables) is not reachable: no watershed-group polygons.",
                         call. = FALSE)
 polygon_source <- DBI::dbGetQuery(conn, "SELECT current_database() AS d")$d
-poly <- sf::st_read(conn, query = glue::glue_sql(
+sql <- glue::glue_sql(
   "SELECT watershed_group_code, geom FROM whse_basemapping.fwa_watershed_groups_poly
-   WHERE watershed_group_code IN ({codes*}) ORDER BY watershed_group_code", codes = counts$watershed_group_code,
-  .con = conn), quiet = TRUE)
+   WHERE watershed_group_code IN ({codes*}) ORDER BY watershed_group_code",
+  codes = counts$watershed_group_code, .con = conn
+)
+poly <- sf::st_read(conn, query = sql, quiet = TRUE)
 DBI::dbDisconnect(conn)
 poly <- st_transform(poly, 3005)
 missing_poly <- setdiff(counts$watershed_group_code, poly$watershed_group_code)
 if (length(missing_poly)) stop("no watershed-group polygon for ", paste(missing_poly, collapse = ", "), call. = FALSE)
-poly <- poly |> group_by(watershed_group_code) |> summarise(do_union = TRUE, .groups = "drop") |> st_cast("MULTIPOLYGON")
+poly <- poly |>
+  group_by(watershed_group_code) |>
+  summarise(do_union = TRUE, .groups = "drop") |>
+  st_cast("MULTIPOLYGON")
 # every no-fish point in its own group's polygon, checked on the unsimplified geometry
 hits <- st_intersects(nfc, poly)
 inside <- mapply(function(h, g) g %in% poly$watershed_group_code[h], hits, nfc$watershed_group_code)
