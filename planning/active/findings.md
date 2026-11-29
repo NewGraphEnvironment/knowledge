@@ -48,13 +48,36 @@ track.
 - `R/site_gradient.R` holds the shared statistics (`knw_gradient_agree()`, `knw_gradient_flips()`) that
   `site_gradient_check.R` and the methodology bundle use.
 
-## What `STREAM_SLOPE` measures
+## What `STREAM_SLOPE` measures (settled 2026-11-28)
 
-Not yet settled. Web search (2026-11-28) found FPInnovations' *fish passage culvert assessment pamphlet*
-(gov.bc.ca), which points to the Ministry of Environment's *Field Assessment for Determining Fish Passage Status of
-Closed Bottom Structures* (4th ed., 2011) and its field card, and the *PSCIS user guide* (v2, 2017); it says a slope
-under 4 % (or where a clinometer cannot be used) is read with an auto level to the nearest 0.1 %. It does not say
-where along the stream the slope is taken. Phase 1's first task reads the guide.
+The field guide is already in the group library with its PDF: Ministry of Environment, *Field Assessment for
+Determining Fish Passage Status of Closed Bottom Structures*, 4th ed., August 2011, Better BibTeX key
+`ministryofenvironment2011Fieldassessment` (item `XEN469RH`; duplicates `moe2011Fieldassessment` and
+`moe2011Fieldassessmenta` exist and are left alone). Section 3.2.3, printed page 12 (PDF page 14):
+
+> Stream Slope (%): Measure the slope of a section of stream either upstream or downstream of the culvert using a
+> clinometer. If the stream is at the confluence of a lake, wetland, or larger river, then measure the slope of an
+> upstream section beyond the influence of the road right-of-way.
+
+So: a clinometer reading, on either side of the crossing, side not recorded (the field card, Appendix 1, has one
+"Stream Slope (%)" box), over a length the guide does not state. The 0.1 % level reading that the FPInnovations
+pamphlet mentions is the guide's *culvert* slope (p. 12, "Culvert Slope (%)"), not the stream's. The PSCIS user guide
+(v2, 2017, `provinceofbritishcolumbia2017PSCISUser`) does not define the field (no "slope" or "gradient" in its text).
+
+Values (m4, 2026-11-28): 13,097 of 19,905 assessments carry one; 69 negative (−40 to −0.58), 936 zero, 1,849 not a
+whole percent (a clinometer reads to 1 %; the rest are means or level readings), 88 at 50 % or more, maximum 100.
+Filter (`slope_keep`): a slope is a magnitude, so a negative is an entry error and is dropped; a zero is kept (a
+clinometer reads 0 on flat water) and `knw_gradient_agree()` counts it as a zero pair, outside the log and ratio
+statistics. Nothing above 0 is called a sentinel: the guide gives no ceiling.
+
+## Placement (owner, 2026-11-28: option (a))
+
+link#529 filed (keep the PSCIS placement in the persist schema). Installed link 0.78.1 carries the same
+`.lnk_pipeline_pscis_build()`, `lnk_points_snap()` and xref CSV (md5 `c5a46244…`) as v0.78.2, the published build's;
+link main (0.83.0) changed the snap and the pick's tie keys (link#478: never a placeholder line, ties to the segment
+starting at the vertex), so the script refuses any other installed link. link's per-group steps (4b-4d, 5) run
+province-wide here, partitioned by group: the xref CSV is staged whole for every group (not filtered), so a deletion
+of xref ids is province-wide in link too.
 
 ## Errors Encountered
 
