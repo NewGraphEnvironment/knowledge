@@ -1,6 +1,6 @@
 # How the tuning method stands against Bayesian practice
 
-**Verified:** 2026-11-12, and the gate's figures and the cuts at fish records on 2026-11-14 after the tuning moved to link's minimal network (#120's promotion) · **Issues:** #185 (this review); the store is #95's; it scopes #186 (a partially pooled
+**Verified:** 2026-11-12, and the gate's figures and the cuts at fish records on 2026-11-14 after the tuning moved to link's minimal network (#120's promotion); the settings table, the step labels, the parent-flow count and the code lines on 2026-11-28 (#231) · **Issues:** #185 (this review); the store is #95's; it scopes #186 (a partially pooled
 curve) and feeds the methodology article (#93) and the internal article on Bayesian practice (#204) · **Produced by:** the code at this commit, read line by line; the
 `statistics` store (McElreath 2020 and Gelman et al. 2013, searched through cred); every quote that cites a page
 checked on that page by `data-raw/bayesian_alignment_check.R` (log `scripts/logs/habitat/*_bayesian_alignment_check.txt`) · **Status:**
@@ -205,7 +205,7 @@ so how well the grade compares a segment in one group with a segment in another 
 ### Is the gate a fair comparison? (Rethinking ch. 7; BDA3 ch. 7)
 
 *What the method does.* A curve's grades are withheld when its held-out deviance is no better than the no-rule
-model's on the same visits and folds (`cv$heldout >= null_heldout_curve`, `R/tune_run.R:273`). It is a point
+model's on the same visits and folds (`cv$heldout >= null_heldout_curve`, `R/tune_run.R:282`). It is a point
 comparison: no SE, a tie withholds. The curve's variables (the size measure, the river size of its distance) come
 from the pick, which was chosen on the same folds that then score the curve.
 
@@ -244,7 +244,7 @@ line in #186.
 Or it is there and was missed; zero-inflated models (p. 376) and occupancy models are built for that duality.
 
 *What the method does.* The response is whether the species was caught at the visit (`d$U <- as.integer(d$present)`,
-`R/tune_run.R:302`), and the grade says what it is: expected use per standard electrofishing visit, not habitat
+`R/tune_run.R:311`), and the grade says what it is: expected use per standard electrofishing visit, not habitat
 quality (`R/grade.R:9`).
 
 *Where it stands.* **Differs**, honestly labelled. Read as detection per visit, the model is what it says; read as
@@ -269,7 +269,7 @@ is the right move); link's full network cuts segments at fish records, so there 
 shorter segment whose gradient depends on that catch, which is why the tuning reads the minimal network, cut at no
 fish record, since 2026-11-13 (`gradient_col`, #120; fixed-window gradients are #70); and one exclusion turns on the outcome: a
 visit whose catch blocks the species' absence (`status == "blocked"`, `R/fdis_species.R`) is left out
-(`R/tune_run.R:299`), and only a visit that did not catch the species can be blocked, so the gate drops some zeros and
+(`R/tune_run.R:308`), and only a visit that did not catch the species can be blocked, so the gate drops some zeros and
 no ones among the recorded values. A blocked absence is a missing outcome, and dropping it is complete-case analysis:
 
 > "Complete case analysis is at best inefficient. It throws away data. But it can also produce bias, depending upon the causal details." (mcelreath2020StatisticalRethinking, p. 499)
@@ -305,14 +305,14 @@ is named in its text, and its settings and unkeyed choices carry their own verdi
 |---|---|---|---|
 | 1 | The fish records | Reads the export and keeps one copy of a survey loaded twice: data, not inference. | no bearing |
 | 2 | Putting sites on the stream map | A visit's placement is an estimate carried as exact; the snap limits drop the worst (Rethinking ch. 15). | differs |
-| 3 | link's stream segments | link's full network cuts segments at the fish records of the species it models, so there a segment's length and gradient depend on the outcome (an arrow from outcome to predictor; Rethinking ch. 6). Since 2026-11-13 the tuning reads the minimal network, which makes no such cut (#120); the rules' reading of it is step 7's `gradient_col` (#70). | aligned |
+| 3 | `link`’s stream segments | link's full network cuts segments at the fish records of the species it models, so there a segment's length and gradient depend on the outcome (an arrow from outcome to predictor; Rethinking ch. 6). Since 2026-11-13 the tuning reads the minimal network, which makes no such cut (#120); the rules' reading of it is step 7's `gradient_col` (#70). | aligned |
 | 4 | How much water each stream carries | A modelled flow read as measured (Rethinking ch. 15). | differs |
 | 5 | Joining each site to its segment | Joins the inputs and each species' presence where link expects it. Access reads barriers before observation overrides and range is link's table per group, so neither is decided by the visit's catch; an absence blocked by another code is dropped, which removes recorded zeros only, some of which may be the species under a looser name: complete-case analysis (Rethinking pp. 499, 503). | differs |
-| 6 | Candidate rules | A set of candidate models compared out of sample, as Rethinking ch. 7 asks; the larger the set, the more the winner's score flatters it (BDA3 p. 182), and the grid is that set (the bias of choosing among it is step 7's). | aligned |
+| 6 | Candidate habitat definitions | A set of candidate models compared out of sample, as Rethinking ch. 7 asks; the larger the set, the more the winner's score flatters it (BDA3 p. 182), and the grid is that set (the bias of choosing among it is step 7's). | aligned |
 | 7 | Scoring and choosing | Whole groups held out and the SE of a difference taken over groups (aligned); a plug-in deviance with each held-out group's intercept refit on its own outcomes, fixed group intercepts, a one-SE width, and a pick by nearness to `default` inside the region (differs, each defensible), with the region anchored on the best score, which choosing among thousands of rules flatters (BDA3 p. 182; step 8's nested check would measure it, and is not nested); since the tuning moved to the minimal network no cut the rules' gradient reads is made at a fish record, though a visit with fish still sits at a cut slightly more often (3.4 % against 3.0 %; `gradient_col`, #120). | differs |
 | 8 | Checking the choice is not luck | Other fold seeds (aligned); a bootstrap of fixed scores, which measures stability, not estimation uncertainty (differs); and a nested check that is not nested (should change, `honest_nesting`). | differs |
 | 9 | A curve and a grade | Groups pooled as a REML random effect and smooths penalised (aligned), graded at the average group (aligned); scored by refit intercepts on an outcome-selected set of groups, and gated by a point comparison on the folds that chose its variables (differs); an unseen sampling level handled unlike the scorer (should change, `curve_unseen_mode`). | differs |
-| 10 | Running the rule on link's streams | Regenerates link's flags under each rule: no inference, apart from the lift's bootstrap of placed record locations (`cmp_n_boot`). | no bearing |
+| 10 | Running the habitat definitions on `link`’s streams | Regenerates link's flags under each rule: no inference, apart from the lift's bootstrap of placed record locations (`cmp_n_boot`). | no bearing |
 | 11 | Publishing | Publishes a pick, its region's range and a 1.96 reading, not a distribution of thresholds (Rethinking ch. 3's summaries of a posterior). | differs |
 
 ## The settings
@@ -332,7 +332,7 @@ One row per key of `inst/method/settings.csv`. `no bearing` means no statistical
 | `ws50_code_zeros` | 2 | 42 characters | A format check on the 1:50k code. | no bearing |
 | `flow_far_low` | 4 | 0.2 ratio | Which modelled flow a segment carries. The flow is an estimate read as if measured: predictor measurement error (Rethinking ch. 15), never carried into the fit. | differs |
 | `cw_agree_min` | 5 | 0.9 share | A control on the width model, not an input to any fit. | no bearing |
-| `flow_parent_edges` | 5 | 1100; 1150; 1300; 1350; 2300 FWA edge type | Topology of the parent-flow fallback (11 visits on the full-network run; not recounted on the minimal network's). | no bearing |
+| `flow_parent_edges` | 5 | 1100; 1150; 1300; 1350; 2300 FWA edge type | Topology of the parent-flow fallback (26 visits in the published evidence build, its ledger's `flow_from_parent`). | no bearing |
 | `regulated_edges` | 5 | 1100; 1150; 1300; 1350; 2300 FWA edge type | Topology of a dam's regulated reach. | no bearing |
 | `walk_q` | 5 | 1; 3; 5; 10; 20; 30; 50 m3/s | The river sizes a walk is measured to; each is a candidate in the grid and scored out of sample. | no bearing |
 | `place_window` | 5 | 5 m | How a visit is matched to its segment's start. | no bearing |
@@ -388,6 +388,7 @@ One row per key of `inst/method/settings.csv`. `no bearing` means no statistical
 | `cmp_n_boot` | 10 | 200 | 200 resamples of placed bcfishobs record locations for the comparison's lift. Locations cluster by group and the bootstrap ignores it, so the interval is likely too narrow (Rethinking ch. 13's clusters; not measured). | differs |
 | `cmp_check_edges` | 10 | 1000; 1050; 1100; 1150; 2000; 2100; 2300; 1250; 1350 FWA edge type | Which visits the comparison counts. | no bearing |
 | `tuned_as` | 10 | door | Which wetland structure is reported as tuned. | no bearing |
+| `structures` | 10 | reported | Which through-wetland structures the comparison runs: the reported one beside `default`, or every one a species has. | no bearing |
 | `cmp_seed_boot` | 10 | 542 | The comparison bootstrap's seed. | no bearing |
 | `link_default_flow` | 10 | unset | Which flow link's `default` reads. | no bearing |
 
@@ -398,8 +399,8 @@ when that line no longer holds the code it names or the code appears elsewhere i
 
 | choice | where | what it does, against the books | verdict |
 |---|---|---|---|
-| `response_presence` | `R/tune_run.R:302` | The rearing response is whether the species was caught at the visit; a miss reads as an absence (Rethinking p. 499). | differs |
-| `population_gate` | `R/tune_run.R:299` | Visits outside link's range for the species (a fixed table per group) or with a blocked absence are left out (the barrier filter on the next line is `barrier_natural`). Only the blocked absence turns on the catch: it drops recorded zeros only, some of which may be the species under a looser name (Rethinking pp. 499, 503). | differs |
+| `response_presence` | `R/tune_run.R:311` | The rearing response is whether the species was caught at the visit; a miss reads as an absence (Rethinking p. 499). | differs |
+| `population_gate` | `R/tune_run.R:308` | Visits outside link's range for the species (a fixed table per group) or with a blocked absence are left out (the barrier filter on the next line is `barrier_natural`). Only the blocked absence turns on the catch: it drops recorded zeros only, some of which may be the species under a looser name (Rethinking pp. 499, 503). | differs |
 | `cloglog_link` | `R/tune_score.R:256` | A binomial GLM with a complementary log-log link: a hazard reading, natural for detection with effort. BDA3 names it a standard link (p. 407); neither book fits it. The GLM frame is Rethinking ch. 10's. | aligned |
 | `log_area_free` | `R/tune_score.R:224` | Effort as a free, unpenalised coefficient, not an offset: the hypothesis that the catch rate per square metre changes with the area fished (Rethinking p. 357). | differs |
 | `one_outcome_groups` | `R/tune_score.R:201` | Groups whose visits all caught the species, or none did, are dropped before scoring and before the curve: under fixed intercepts they inform nothing, under pooling they would. | differs |
@@ -415,7 +416,7 @@ when that line no longer holds the code it names or the code appears elsewhere i
 | `boot_no_refit` | `R/tune_score.R:167` | Resamples groups of the fixed score matrix and re-picks, refitting nothing. | differs |
 | `curve_group_effect` | `R/tune_curve.R:104` | The group as a random effect by REML: partial pooling with its variance estimated, not integrated (Rethinking ch. 13; BDA3 ch. 5). | aligned |
 | `curve_reference` | `R/tune_curve.R:114` | The curve and grade are read at the median effort, the commonest data set and the latest era: a reference point, a convention. | no bearing |
-| `grade_gate` | `R/tune_run.R:273` | Grades withheld when the curve's held-out deviance is no lower than no rule's on the same visits: a point comparison, a tie withholds. | differs |
+| `grade_gate` | `R/tune_run.R:282` | Grades withheld when the curve's held-out deviance is no lower than no rule's on the same visits: a point comparison, a tie withholds. | differs |
 | `grade_average_group` | `R/grade.R:64` | The grade leaves the group effect out: Rethinking's average actor (p. 428), an average cluster, right for comparing segments across groups. | aligned |
 
 ## What to try in the retune

@@ -10,7 +10,7 @@ ws50_code_length,2,1:50k code length the check reads,45,characters,"code:scripts
 ws50_code_zeros,2,"1:50k code digits below the basin that, all zero, mark a code not checked",42,characters,"code:scripts/0230-fdis-load.R:!= strrep(""0"", {value})",source,no,91,the code's length less its 3-digit basin
 flow_far_low,4,Routed flow kept unless under this share of the balance's,0.2,ratio,ext:wet:scripts/pcic_routed_lib.R:routed_far_low,convention,no,,"wet's default pick, set in wet#57; one cut scored at the calibration gauges"
 cw_agree_min,5,Width model control: least share within 5 %,0.9,share,script:scripts/0310-evidence-build.R:cw_agree_min,measured,no,,0296 measured 96.2 % province-wide
-flow_parent_edges,5,Edge types a parent's flow is never taken from,1100;1150;1300;1350;2300,FWA edge type,code:R/link_flow.R:AND p.edge_type NOT IN ({value}),convention,no,,a segment with no picked flow takes its parent's (11 visits on the full-network run of 2026-11-03)
+flow_parent_edges,5,Edge types a parent's flow is never taken from,1100;1150;1300;1350;2300,FWA edge type,code:R/link_flow.R:AND p.edge_type NOT IN ({value}),convention,no,,a segment with no picked flow takes its parent's (26 visits in the published evidence build: its ledger's flow_from_parent)
 regulated_edges,5,Edge types a dam's regulated reach never follows,1100;1150;1300;1350;2300,FWA edge type,code:R/link_regulated.R:s.edge_type NOT IN ({value}),convention,no,,
 walk_q,5,River sizes a walk looks for downstream,1;3;5;10;20;30;50,m3/s,fn:knw_link_walks:q_grid;script:scripts/0310-evidence-build.R:q_grid,convention,no,,
 place_window,5,Segment start taken as the visit's segment within,5,m,fn:knw_link_place:start_window_m,convention,no,92,

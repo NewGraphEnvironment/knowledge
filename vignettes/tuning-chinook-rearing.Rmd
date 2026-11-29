@@ -80,6 +80,8 @@ words <- function(r) {
 }
 # every rule in the close-call set has the same shape, link's rule is outside it, and the recommended rule draws less
 # habitat than link's, losing more than it gains; the sentences below say so
+# and "the choice is the best scorer of them all": the recommended rule scores lowest among the close calls
+stopifnot(rec$ddev_best == min(region$ddev_best))
 stopifnot(all(region$size_var == "mad"), all(!is.na(region$exc_q)), dflt$ddev_best > dflt$se_diff,
           all(region$departures == 3), is.na(dflt$exc_q), dflt$size_var == "width", all_row$change_pct < 0,
           all_row$lost_km > all_row$gained_km, all_row$gained_exception_km > 0)

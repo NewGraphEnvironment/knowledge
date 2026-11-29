@@ -102,6 +102,12 @@ stopifnot(hab_spread < 0.03)
 tuned_on <- paste(as.integer(format(d_on, "%d")), format(d_on, "%B %Y"))
 # every close call changes all three parts of link's rule, on every setup
 stopifnot(all(vapply(x$tune, function(t) all(t$departures[t$in_region == "TRUE"] == "3"), TRUE)))
+# so each setup's choice is its best scorer among the close calls (the opening and the tuning section say so)
+stopifnot(all(vapply(names(x$tune), function(s) {
+  t <- x$tune[[s]]
+  d <- as.numeric(t$ddev_best)
+  identical(d[t$rule == s_of(s)$pick], min(d[t$in_region == "TRUE"]))
+}, TRUE)))
 # rules other than the chosen one with a given limit that are close calls on a setup's records
 n_lim <- function(region_of, g) {
   t <- x$tune[[region_of]]
