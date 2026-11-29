@@ -147,7 +147,7 @@ each):
 
 ## Phase 4: #2 and #1 (as the open decisions settle them)
 
-- [ ] #2: on 1(a), the PR body closes #2 with the reason open decision 1 gives; on 1(b), #2's body is brought up to
+- [x] #2: on 1(a), the PR body closes #2 with the reason open decision 1 gives; on 1(b), #2's body is brought up to
   date and names move 17; on 1(c), the new issue is filed naming move 17 and #2 closed into it.
 - [x] #1: on 2(a), retitle and rewrite #1's body as open decision 2 says, naming move 17, and leave it open for the next
   sweep; on 2(b), the PR body closes it with the reason.
@@ -155,10 +155,10 @@ each):
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`), and `R CMD check` adds no error, warning or note
-- [ ] `lintr` per file, linter and line against `origin/main` in a worktree: no new lint
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (`devtools::test()`), and `R CMD check` adds no error, warning or note
+- [x] `lintr` per file, linter and line against `origin/main` in a worktree: no new lint
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: Phase 1 by the baseline (CSVs byte-identical but the database-naming reconcile rows), the

@@ -67,3 +67,14 @@ mandate; the merge stays with me.
 - Filed NewGraphEnvironment/gq#126 (styles) and the report-side package's companion issue (lookup rows; named in
   words here). #1 retitled and rewritten, left open for the next sweep; "Owed from #176" ticked in #248's body.
   #2 is closed by the PR body.
+
+## Validation, 2026-11-29 (m4)
+
+- `devtools::test()`: 469 tests, 0 failed, 3 skipped. `R CMD check`: 0 errors, 0 warnings, 1 note (Rd example line
+  widths in five files the branch does not touch). lintr per file, linter and line against origin/main: the new lints
+  in 0225 and 0220's gate fixed (b55f3de); what remains is the scripts' existing style.
+- `/code-check branch`: 4 rounds. Round 1: 3 (stamp blind to deleted inputs; polygons outside the stamp, documented;
+  pre-#248 tables passing the gates), fixed. Round 2: clean. Round 3: 3 (unchecked "same database"
+  claim, empty-layer crash, header wording), fixed. Round 4: 1, inside round 1's fix (inherited literal-pathspec
+  variables), fixed with `--glob-pathspecs`. Ended by enumeration (`review-enumeration.md`): every refusal the branch
+  adds, planted in a scratch worktree, fired or inspected. 0225 rerun at 60d0327 (same md5s twice) and committed.
