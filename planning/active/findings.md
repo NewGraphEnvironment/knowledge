@@ -59,6 +59,38 @@ build's evidence, or waits for move 8's promotion, which reruns it last; and #11
 - `knw_fdis_span()` is also called by `data-raw/fdis_downstream_end_check.R:130` and
   `data-raw/segment_flow_resolution_check.R:175`.
 
+## Vocabulary for the three articles (Phase 2, settled 2026-11-28)
+
+Written after reading `writing.md` in full; the definitions come from the code named.
+
+- **`link`’s current habitat definition** (plural where several species): the one name for what `link` uses now. In a
+  table column, "`link` now". `default` appears only as code, naming the config (with its link), never as the name of
+  the habitat definition. "Standard settings" and "`link`’s `default`" go.
+- **Part**: a habitat definition has up to three parts, the smallest stream, the steepest slope and the allowance for
+  small streams near a large river. The tie-break counts parts changed (`departures` in `knw_tune_repick()`, ties to the
+  lower score). "Dial" goes.
+- **Threshold**: one cut-off value of a part. A **floor** is a minimum (flow floor, width floor) and a **limit** a
+  maximum (slope limit): each names its kind, so both stay. "Cut-off", "parameter" and "setting" are not used for a
+  threshold; "setting" keeps its meaning in the method article's register (every number that shapes a result).
+- **Watershed group**: one of the large drainages the Province divides BC's streams into (the Bayesian article's
+  glossary). The tuning leaves out whole groups when scoring.
+- **Close call**: a habitat definition whose score is within one standard error (of its difference from the best) of
+  the best: the records cannot rank close calls apart.
+- **Segment**, **full network**, **minimal network**: `link` cuts each Atlas stream into segments, each with its own
+  slope. Its full network cuts at barriers and steep sections, and also at road and rail crossings, at the ends of
+  hand-mapped habitat and at fish records; its minimal network leaves out those last three, and the habitat
+  definitions are tuned on it.
+- **Grade**: a segment's expected use, the curve's predicted catch rate divided by the 95th percentile of that rate
+  over the species' reachable stream segments and capped at 1 (`knw_grade()`, `R/grade.R:72-73`), so 0 to 1.
+- **`bcfishpass`**: an open model of which BC streams fish can reach and which could hold spawning or rearing, built to
+  rank road and rail crossings for fixing. **New Graph**: New Graph Environment, which builds `link` and `knowledge`.
+- **Trial run** for the "smoke gate"; **walk**: following a stream downstream to the first river of a given flow;
+  **hop**: one jump from a stream to the one it flows into (`inst/sql/ch_dist_profile.sql:172`); the **door**: testing
+  a line through a wetland with the stream line's test, size or near-a-river allowance (`R/compare_rules.R:35-37`).
+- One precision for a slope: three significant figures (5.49 %, 9 %, 13 %), as the stream-splits article prints.
+- The two stability counts: a redraw returning the exact habitat definition (all three parts at once) and one returning
+  its slope limit alone count different things; each article that prints one says which.
+
 ## Errors Encountered
 
 | Error | Resolution |
