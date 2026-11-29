@@ -23,8 +23,8 @@
 #
 # INPUT:  data/<wsg>/fiss_xls_manifest.csv (which groups), and for each group from 0220: fiss_xls_reconcile.csv,
 #         fiss_xls_fetch_log.csv, fiss_sites_<wsg>_all.csv, fiss_sites_<wsg>.csv and fiss_sites_<wsg>.gpkg (absent
-#         when nothing placed). Watershed-group polygons from the fwapg database the PG* environment variables name
-#         (the one 0220 clipped with); unreachable -> stop().
+#         when nothing placed). Watershed-group polygons from the fwapg database the PG* environment variables name;
+#         unreachable -> stop().
 # OUTPUT: data/nfc.gpkg            layer nfc, BC Albers: placeable no-fish sites, watershed_group_code, knowledge_commit
 #         data/nfc_coverage.gpkg   layer nfc_coverage, BC Albers: one polygon per group with its counts, area_km2,
 #                                  polygon_source (the database) and knowledge_commit
@@ -121,14 +121,16 @@ nfc_parts <- Filter(Negate(is.null), lapply(groups, `[[`, "nfc"))
 cols <- unique(lapply(nfc_parts, names))
 if (length(cols) > 1) stop("the groups' fiss_sites layers carry different columns; re-run 0220 for every group",
                            call. = FALSE)
-nfc <- do.call(rbind, nfc_parts)
+# with no group holding a placeable no-fish site the layer is empty, and the coverage layer still says so
+nfc <- if (length(nfc_parts)) do.call(rbind, nfc_parts) else
+  st_sf(watershed_group_code = character(), site_key = character(), geom = st_sfc(crs = 3005))
 stopifnot(st_crs(nfc) == st_crs(3005), all(nfc$watershed_group_code %in% counts$watershed_group_code))
 nfc <- nfc[order(nfc$watershed_group_code, nfc$site_key, method = "radix"), ]
 # 0220 clips with st_intersects, so a point on a shared boundary could sit in two groups' layers
 dup <- unique(nfc$site_key[duplicated(nfc$site_key)])
 if (length(dup)) stop(length(dup), " site_key(s) in more than one group: ", paste(head(dup, 10), collapse = ", "),
                       call. = FALSE)
-nfc$knowledge_commit <- stamp
+nfc$knowledge_commit <- rep(stamp, nrow(nfc))
 
 # ---- coverage polygons -----------------------------------------------------------
 conn <- tryCatch(DBI::dbConnect(RPostgres::Postgres()), error = function(e) NULL)
@@ -151,7 +153,8 @@ poly <- poly |>
   st_cast("MULTIPOLYGON")
 # every no-fish point in its own group's polygon, checked on the unsimplified geometry
 hits <- st_intersects(nfc, poly)
-inside <- mapply(function(h, g) g %in% poly$watershed_group_code[h], hits, nfc$watershed_group_code)
+inside <- vapply(seq_len(nrow(nfc)),
+                 function(i) nfc$watershed_group_code[i] %in% poly$watershed_group_code[hits[[i]]], NA)
 if (!all(inside)) stop(sum(!inside), " no-fish point(s) outside their own group's polygon: ",
                        paste(head(nfc$site_key[!inside], 10), collapse = ", "), call. = FALSE)
 coverage <- poly |>

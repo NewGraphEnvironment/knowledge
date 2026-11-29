@@ -22,7 +22,7 @@
 #     x, x_2, ... — so we detect the header ourselves.)
 #   - GRADIENT IN PERCENT: Step 4's Average Gradient (%) cell is percent-formatted, so it stores 2.5 % as 0.025.
 #     average_gradient_percent is written in percent (x 100, rounded to 4 decimals of a percent) on each site's
-#     value; a site value above 1 or below 0 is not such a fraction and fails stage A before any table is written
+#     value; a site value above 1 or below 0 is not such a fraction and fails stage A before any site table is written
 #     (#34, #248).
 #   - Column list is PASSED (wanted_cols below), snake_case to match janitor::
 #     clean_names(). Missing columns fill NA (don't error). Comments are pulled by
