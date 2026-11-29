@@ -157,7 +157,7 @@ biology adds, such as chinook rearing's allowance for small streams within a set
 threshold starts as the value `link` uses now, which came from the literature and/or judgment. It is then tested
 against the fish records, and it changes only where the records support a different value.
 
-Two more terms recur. A **watershed group** is one of the large drainages the Province divides BC's streams into; the
+A few more terms recur. A **watershed group** is one of the large drainages the Province divides BC's streams into; the
 tuning scores habitat definitions on whole groups left out of the fit. `link` cuts each Atlas stream into
 **segments**, each with its own slope. Its **minimal network** cuts streams at barriers and at slopes a species cannot
 pass, and the habitat definitions here are tuned on it ([why](#cuts)); its **full network** also cuts at road and rail
@@ -263,7 +263,7 @@ remain.
 
 ### 6. `r pipe$label[6]` {#step-6}
 
-For each species we build thousands of habitat definitions around `link`’s current values: different minimum stream sizes, slope
+For each species we build thousands of habitat definitions around `link`’s current habitat definition: different minimum stream sizes, slope
 limits, and an allowance for small streams close to a big river.
 
 `r detail(6)`

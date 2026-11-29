@@ -165,7 +165,7 @@ chinook in more of the province's small streams near large rivers, and in fewer 
 habitat definition**, its few thresholds on stream size and slope for chinook rearing, allows. `link` [@link] is an R package that maps where each
 fish species can reach and where it can spawn and rear on BC's streams. Its current habitat definitions, kept in its
 [`default`](`r link_default`) config, start from the thresholds that New Graph Environment, which builds `link` and
-this package, runs [`bcfishpass`](https://github.com/smnorris/bcfishpass) with [@norris2024smnorrisbcfishpass], an
+this package, [`knowledge`](https://newgraphenvironment.github.io/knowledge/), runs [`bcfishpass`](https://github.com/smnorris/bcfishpass) with [@norris2024smnorrisbcfishpass], an
 open model of which streams fish can reach and which could hold spawning or rearing, built to help choose which road
 and rail crossings to look at first. For chinook rearing, `link`’s current habitat definition is `r words(dflt)`. The
 records support **`r words(rec)`**.
@@ -185,10 +185,11 @@ grid::grid.raster(png::readPNG(f1))
 knw_compare_mapgl(seg, water, title = "Habitat definition", background = "esri_topo", scale = TRUE)
 ```
 
-In the Bulkley watershed group, around Smithers, the recommended habitat definition draws `r n0(map_row$tuned_km)` km of rearing
+In the Bulkley watershed group, one of the large drainages the Province divides BC's streams into, around Smithers,
+the recommended habitat definition draws `r n0(map_row$tuned_km)` km of rearing
 habitat against `r n0(map_row$default_km)` under `link`’s, on `link`’s **minimal network**, the segments the habitat
-definitions were tuned on, which `link` cuts at barriers and at slopes chinook cannot pass but not at fish records,
-road and rail crossings or hand-mapped habitat; the map, the totals and the rates below are all on that network. What it drops (orange) is mostly the upper reaches of
+definitions were tuned on, which `link` cuts at barriers and at slopes chinook cannot pass but not where fish have
+been observed, at road and rail crossings or at hand-mapped habitat; the map, the totals and the rates below are all on that network. What it drops (orange) is mostly the upper reaches of
 tributaries, where flow falls below its floor more than `r km_d(rec$exc_d)` from a river. What it adds (green) is
 short reaches of small streams beside a river. The rest comes from the two habitat definitions' own slope limits and flow
 floors, and from `link`’s step that keeps rearing only where it connects to spawning: that step keeps different stretches
