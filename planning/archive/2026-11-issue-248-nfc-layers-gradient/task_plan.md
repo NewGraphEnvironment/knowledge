@@ -159,7 +159,7 @@ each):
 - [x] `lintr` per file, linter and line against `origin/main` in a worktree: no new lint
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: Phase 1 by the baseline (CSVs byte-identical but the database-naming reconcile rows), the
 ×100-only diff and the unchanged `fiss_evidence.csv`; the helper by tests that go red with the old behaviour; Phase 2
