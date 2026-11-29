@@ -98,9 +98,11 @@ the drafting session's (2026-11-28), on mechanism, revised by the Plan review (`
 ## Decided with the owner (2026-11-28, at the resume)
 
 1. **The four `discard` verdicts are approved** (5JF2CEY3, 7JPPXD5R, P4VQ6SGZ, 2XRV3SBW): each goes with its library.
-2. **The groups are retired in this build**, once every group reads ready: Al deletes the groups Al owns and leaves the
-   others (2517476 is owned by another Zotero user, so it is left; the key's account owns 2796581; the key cannot see
-   the other three). The PR records the date and closes #251.
+2. **The groups are retired in this build**, once every group reads ready, and the PR records the date and closes
+   #251. Revised with Al at the retirement (2026-11-29): 2517476 is a group a collaborator owns and shares with us, so it
+   is **kept**, not left (everything in it worth keeping is already in the central library, and keeping it costs
+   nothing); Al deletes 2796581, which Al's account owns; Al's account was already out of the other three (absent from
+   the web library, 404 to the key), so retiring them is removing the local copies m1's Zotero still held.
 3. **Nothing more is carried over.** No satellite item has a child note or an annotation (Phase 1's count); the tags,
    the `owl:sameAs` relations (all to a group outside our Zotero) and the linked URLs are left.
 4. **A file judged the same document** is a hand `present` row whose reason starts `same document:`; no new column, and
@@ -150,11 +152,11 @@ the drafting session's (2026-11-28), on mechanism, revised by the Plan review (`
 
 ## Phase 5: Stores
 
-- [ ] The store list derived from the merges file and Phase 4's touched items against `scripts/README.md`
-- [ ] On m1, Zotero synced and quit with a 0-byte `-wal`: `0150 ACTION=update` for each store on it (expected
+- [x] The store list derived from the merges file and Phase 4's touched items against `scripts/README.md`
+- [x] On m1, Zotero synced and quit with a 0-byte `-wal`: `0150 ACTION=update` for each store on it (expected
       `statistics`, `temperature`, `habitat_modelling`) with each whole build list; push, read each push's result
       before any verified connect
-- [ ] A query on each updated store returns a merged document
+- [x] A query on each updated store returns a merged document
 
 ## Phase 6: Retire
 

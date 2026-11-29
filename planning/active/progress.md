@@ -73,3 +73,16 @@ mandate; the merge stays with me.
   a `patch` row set it from its PDF's first page (Solà et al. 2011, Limnetica 30(2): 273-292).
 - Triage re-run after sync: every group reads "ready to retire"; `--check` current; 0 file-lacking rows.
 - 26 detection keys appended to `data/detection_members.csv`, the thermal review's to `data/temperature_members.csv`.
+
+## Phase 5, 2026-11-29 UTC
+- Store list derived from the collections of every central item the merges, uploads, replacements and patch touched,
+  against `scripts/README.md`'s build lines: `statistics` (73PNRGJF, LP4R4VYR, Z7JP8UN2), `temperature` and
+  `habitat_modelling` (SW2RXUJC; RXNFPBPH). `Fisheries/Fish Passage/*`, `regions/kootenays`, `species/sockeye_kokanee`,
+  `Fisheries` and `methods/*` feed no store.
+- On m1, Zotero quit with a 0-byte `-wal`; each store pulled into the worktree's `data/rag/` and updated with its whole
+  build list (cred 0.8.1): statistics 38 -> 68 documents, temperature 54 -> 55, habitat_modelling 463 -> 465; none
+  dropped. Pushed; each manifest md5 matches its local file. The first push ran from a detached worktree and recorded
+  `branch: HEAD`; re-pushed from the issue branch, so the entries name it (their `head_sha` is 04bafa87, the branch's
+  commit m1 had fetched, which the stores' inputs had reached).
+- Queries (hybrid, every row `method hybrid`): statistics returns lahoz-monfort_etal2016Statisticalapproaches,
+  temperature mayer_etal2024Thermaltolerance, habitat_modelling shrimpton_heath2003Census (the chinook Ne paper).
