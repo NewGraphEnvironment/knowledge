@@ -106,7 +106,7 @@ each):
 
 ## Phase 2: The no-fish roll-up and its coverage (#17, steps 1–3)
 
-- [ ] Commit `scripts/0225-fiss-nfc-rollup.R` before running it (it refuses an uncommitted tree): groups from
+- [x] Commit `scripts/0225-fiss-nfc-rollup.R` before running it (it refuses an uncommitted tree): groups from
   `data/*/fiss_xls_manifest.csv`, each refused without a fully passing reconcile; each group's `fiss_sites_<wsg>.gpkg`
   with `nfc` TRUE bound into `data/nfc.gpkg` (layer `nfc`, BC Albers); `data/nfc_coverage.gpkg` (layer
   `nfc_coverage`) from the database's watershed-group polygons with each group's counts and `polygon_source`; both
