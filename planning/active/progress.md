@@ -56,3 +56,14 @@ mandate; the merge stays with me.
 - Rerun: in `0220`'s 15 site tables only `average_gradient_percent` moved, all 469 non-NA site values exactly x100;
   reconciles gain one row (database rows restored to the committed values); `fiss_evidence.csv` and `0250`'s other
   tables byte-identical, its reconcile minus the moved row, ratio 0.925 unchanged.
+
+## Phases 2-4, 2026-11-28 (m4)
+
+- `0225` committed (73f696c), its sprintf warnings fixed (fcbd048), run twice at fcbd048: same md5s
+  (`nfc.gpkg` 7980651e…, `nfc_coverage.gpkg` 32247f6a…), `last_change` = the stamp's commit date. 660 placeable
+  no-fish points over COTR, LNTH, PINE, UNTH, UPCE; coverage 1,144 KB, kept unsimplified. Outputs in 1972aca.
+- Docs and NOTICE (9544a59). Pushed; both files fetched from the raw URL at 9544a59 have the local md5s, the stamp is
+  an ancestor, and GDAL reads the coverage over `/vsicurl/`.
+- Filed NewGraphEnvironment/gq#126 (styles) and the report-side package's companion issue (lookup rows; named in
+  words here). #1 retitled and rewritten, left open for the next sweep; "Owed from #176" ticked in #248's body.
+  #2 is closed by the PR body.

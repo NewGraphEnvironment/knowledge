@@ -132,14 +132,14 @@ each):
 
 ## Phase 3: Reaching report repos (#17, steps 4–5)
 
-- [ ] On option 3(a): `scripts/README.md` gives the raw URL as the way in, and says the stamp is the building commit,
+- [x] On option 3(a): `scripts/README.md` gives the raw URL as the way in, and says the stamp is the building commit,
   an ancestor of the commit the URL names. After the branch is pushed, fetch `data/nfc.gpkg` and
   `data/nfc_coverage.gpkg` from the raw URL at the branch's commit: each fetched file's md5 equals the local file's,
   and the stamp is an ancestor of that commit.
-- [ ] On option 3(b) instead: `0225 PUBLISH=TRUE` writes `<layer>.fgb.zip` (holding `<layer>.fgb`) beside each
+- [x] (n/a: Al chose 3(a)) On option 3(b) instead: `0225 PUBLISH=TRUE` writes `<layer>.fgb.zip` (holding `<layer>.fgb`) beside each
   GeoPackage and uploads both with a manifest (md5s, rows, commit) to `s3://fresh-bc/knowledge/nfc/v1/`, refusing to
   overwrite a published version with other contents; an HTTPS GET of each file answers 200 and its md5 matches.
-- [ ] File the gq issue (two styles: no-fish points, coverage outlines that make "not processed" legible), and the
+- [x] File the gq issue (two styles: no-fish points, coverage outlines that make "not processed" legible), and the
   companion issue in the consuming report repo: where the lookup rows live (the report-side package's shipped lookups
   or a per-project override), the layer names in the form the tier requires (lowercase `schema.table` for `url`,
   `<layer>.fgb.zip` and its source-list entry for `aws`), pinned commit or `main`, and the licence and attribution
@@ -149,9 +149,9 @@ each):
 
 - [ ] #2: on 1(a), the PR body closes #2 with the reason open decision 1 gives; on 1(b), #2's body is brought up to
   date and names move 17; on 1(c), the new issue is filed naming move 17 and #2 closed into it.
-- [ ] #1: on 2(a), retitle and rewrite #1's body as open decision 2 says, naming move 17, and leave it open for the next
+- [x] #1: on 2(a), retitle and rewrite #1's body as open decision 2 says, naming move 17, and leave it open for the next
   sweep; on 2(b), the PR body closes it with the reason.
-- [ ] Tick "Owed from #176" in #248's body.
+- [x] Tick "Owed from #176" in #248's body.
 
 ## Validation
 
