@@ -322,11 +322,13 @@ pl <- pl |>
          snap_band = cut(distance_to_stream, snap_bands, include.lowest = TRUE, dig.lab = 4))
 twice <- pl$stream_crossing_id[duplicated(pl$stream_crossing_id)]
 say("")
-say(paste("Placed: %d crossings in the %d groups link built (%d placed in two groups by the xref, kept in the group",
-          "its modelled crossing names); by the snap %d, by the xref %d."),
+say(paste("Placed: %d crossings in the %d groups link built (%d placed in two groups by the xref, each kept once,",
+          "in the first group by code); by the snap %d, by the xref %d."),
     n_distinct(pl$stream_crossing_id), length(groups_built), length(unique(twice)), sum(pl$placed_by == "snap"),
     sum(pl$placed_by == "xref"))
-pl <- pl |> arrange(stream_crossing_id, placed_by != "xref") |> distinct(stream_crossing_id, .keep_all = TRUE)
+pl <- pl |>
+  arrange(stream_crossing_id, placed_by != "xref", watershed_group_code) |>
+  distinct(stream_crossing_id, .keep_all = TRUE)
 # link's own placement, where it is persisted: its PSCIS barrier rows (barriers only, no crossing id)
 nb <- q(sprintf("SELECT count(*)::int AS n FROM %s.barriers_pscis_unified", schema_full))$n
 cols_pos <- c("blue_line_key", "watershed_group_code", "downstream_route_measure")
@@ -362,10 +364,13 @@ if (length(wk)) {
 # ---- the funnel: every assessment before any filter -------------------------------------------------------------
 pl_slope <- filter(pl, slope_keep(stream_slope))
 say("")
-say(paste("Funnel: %d assessments; %d with a stream slope; %d of those negative (dropped), %d zero (kept);",
-          "placed %d of the %d kept."), prov$rows, prov$with_slope, sum(pl$stream_slope < 0, na.rm = TRUE),
-    sum(pl$stream_slope == 0, na.rm = TRUE), nrow(pl_slope),
-    q("SELECT count(*)::int AS n FROM whse_fish.pscis_assessment_svw WHERE stream_slope >= 0")$n)
+fun <- q("SELECT sum((stream_slope < 0)::int)::int AS neg, sum((stream_slope = 0)::int)::int AS zero,
+                  sum((stream_slope >= 0)::int)::int AS kept FROM whse_fish.pscis_assessment_svw")
+stopifnot(fun$kept + fun$neg == prov$with_slope)
+say(paste("Funnel: %d assessments; %d with a stream slope; %d of those negative (dropped), %d zero (kept), %d kept;",
+          "placed %d of the %d kept (%d negative and %d zero among all placed crossings)."), prov$rows,
+    prov$with_slope, fun$neg, fun$zero, fun$kept, nrow(pl_slope), fun$kept, sum(pl$stream_slope < 0, na.rm = TRUE),
+    sum(pl$stream_slope == 0, na.rm = TRUE))
 block("placement by snap band (crossings with a kept slope)",
       pl_slope |>
         group_by(snap_band) |>
@@ -419,7 +424,12 @@ JOIN %1$s.streams s ON s.watershed_group_code = t.watershed_group_code AND s.blu
 LEFT JOIN %1$s.streams_access a ON a.id_segment = s.id_segment AND a.watershed_group_code = s.watershed_group_code
 ORDER BY t.site_visit, s.downstream_route_measure DESC, s.id_segment", schema_full,
                   paste0("a.", acc_cols, " AS dn_", acc_cols, collapse = ", ")))
-x <- left_join(up_t, dn_t, by = "site_visit")
+# whether a break is an Atlas line's own start (any line on the blue line starting within 1 m), or a cut of link's
+atlas_start <- q("SELECT t.site_visit, EXISTS (SELECT 1 FROM whse_basemapping.fwa_stream_networks_sp f
+                    WHERE f.blue_line_key = t.blue_line_key AND abs(f.downstream_route_measure - t.d0) <= 1)
+                    AS atlas_start
+                  FROM pg_temp.knw_pscis_d0 t")
+x <- left_join(up_t, dn_t, by = "site_visit") |> left_join(atlas_start, by = "site_visit")
 inside <- x$break_class == "inside a segment"
 x$dn_id[inside] <- x$up_id[inside]
 for (cc in c("gradient", "length_m", "edge", "wbkey", acc_cols)) {
@@ -477,12 +487,13 @@ d <- pl_slope |>
   mutate(site_visit = as.character(stream_crossing_id)) |>
   inner_join(x, by = c("site_visit", "watershed_group_code"))
 d <- d |> mutate(meas = stream_slope / 100,
-                 link_cut = break_class != "inside a segment" & abs(d0 - fwa_line_start_m) > 1)
+                 link_cut = break_class != "inside a segment" & !(atlas_start %in% TRUE))
 sb <- filter(d, stream_branch)
 say("On the stream branch (edge types %s on both sides, no river, lake, wetland or manmade polygon): %d of %d.",
     paste(edge_stream, collapse = ","), nrow(sb), nrow(d))
 say(paste("At or just below a break: %s of the stream branch; of those, the break is not an Atlas line's own start",
-          "(link's cut) at %s. An upper bound on agreement with link's cuts: link cuts only the crossings its break",
+          "(no Atlas line on the blue line starts within 1 m: link's cut) at %s. An upper bound on agreement with",
+          "link's cuts: link cuts only the crossings its break",
           "order and filters keep."),
     pct(sum(sb$break_class != "inside a segment"), nrow(sb)),
     pct(sum(sb$link_cut), sum(sb$break_class != "inside a segment")))

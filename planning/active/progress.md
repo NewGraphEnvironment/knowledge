@@ -5,13 +5,13 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `236-backlog-move-15-pscis-stream-slope-again` off origin/main
 - Scaffolded PWF baseline from issue #236 with the drafted phases
-- Next: parked 2026-11-28; paste the block under ## Phase 1 and 2, 2026-11-29 (m4)
+- Next: parked 2026-11-28; paste the block under ## Phase 1 and 2, 2026-11-29
 
 - Resumed after merging origin/main (nothing the plan names moved in a way that changes it). Members check: `FREE #235`.
 - Owner answered Open decision 1: option (a). Filed link#529; the script reproduces link 0.78.2's PSCIS match.
 - `STREAM_SLOPE` settled from the 2011 field guide (p. 12): a clinometer reading either side of the culvert, side and
   length unrecorded. Negatives dropped, zeros kept.
-- `data-raw/pscis_gradient_check.R` run on m4's database (`PGSERVICE=fresh_local`): three runs stopped late on two bugs
+- `data-raw/pscis_gradient_check.R` run on the database's host (`PGSERVICE=<entry>`): three runs stopped late on two bugs
   (an array parameter, the walk-cache attribute's shape) before a clean run; a fourth after adding the name test;
   a fifth from the linted commit reproduced the fourth's log line for line below the header. Log
   `scripts/logs/habitat/20261129_pscis_gradient_check.txt` (knowledge c85e18e).

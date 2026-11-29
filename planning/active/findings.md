@@ -30,7 +30,7 @@ track.
 > Not here: FISS workbook gradients (after #34), fixed-window and mouth-reach gradients and the lidar pilot (fresh's
 > window and lidar work), each a later member of the gradient track.
 
-## Exploration, 2026-11-28 (m4, `PGSERVICE=fresh_local`)
+## Exploration, 2026-11-28 (the database's host, `PGSERVICE=<entry>`)
 
 - `whse_fish.pscis_assessment_svw`: 19,905 rows, one per `stream_crossing_id`; 13,097 carry `stream_slope` (12,092
   above 0), median 5, range −40 to 100; assessment dates 1998-06-08 to 2025-11-12.
@@ -64,7 +64,7 @@ So: a clinometer reading, on either side of the crossing, side not recorded (the
 pamphlet mentions is the guide's *culvert* slope (p. 12, "Culvert Slope (%)"), not the stream's. The PSCIS user guide
 (v2, 2017, `provinceofbritishcolumbia2017PSCISUser`) does not define the field (no "slope" or "gradient" in its text).
 
-Values (m4, 2026-11-28): 13,097 of 19,905 assessments carry one; 69 negative (−40 to −0.58), 936 zero, 1,849 not a
+Values (2026-11-28): 13,097 of 19,905 assessments carry one; 69 negative (−40 to −0.58), 936 zero, 1,849 not a
 whole percent (a clinometer reads to 1 %; the rest are means or level readings), 88 at 50 % or more, maximum 100.
 Filter (`slope_keep`): a slope is a magnitude, so a negative is an entry error and is dropped; a zero is kept (a
 clinometer reads 0 on flat water) and `knw_gradient_agree()` counts it as a zero pair, outside the log and ratio
