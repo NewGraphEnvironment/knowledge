@@ -86,7 +86,7 @@ git_out <- function(args) {
   out
 }
 head_sha <- substr(git_out(c("rev-parse", "HEAD")), 1, 7)
-dirty <- git_out(c("status", "--porcelain", "--untracked-files=no", "--", "data-raw/pscis_gradient_check.R", "R",
+dirty <- git_out(c("status", "--porcelain", "--", "data-raw/pscis_gradient_check.R", "R",
                    "data/thresholds.csv", "data/thresholds_groups.csv", "data/tune"))
 if (length(dirty)) head_sha <- paste0(head_sha, " with uncommitted changes to ", paste(trimws(dirty), collapse = ", "))
 v_link <- as.character(utils::packageVersion("link"))
@@ -341,8 +341,8 @@ nb_hit <- q(sprintf("SELECT count(*)::int AS n FROM %s.barriers_pscis_unified b 
 say(paste("link's own PSCIS barrier rows (%s.barriers_pscis_unified): %d, of which %s have a crossing placed here",
           "within %g m on the same blue line."), schema_full, nb, pct(nb_hit, nb), confirm_m)
 bar <- pl$barrier_result %in% c("BARRIER", "POTENTIAL")
-say("Crossings PSCIS calls a barrier or potential barrier: %d; at one of link's barrier rows: %s.", sum(bar),
-    pct(sum(pl$at_link_barrier[bar]), sum(bar)))
+say(paste("Placed crossings (with or without a slope) PSCIS calls a barrier or potential barrier: %d; at one of",
+          "link's barrier rows: %s."), sum(bar), pct(sum(pl$at_link_barrier[bar]), sum(bar)))
 # the leftover working tables of an unrecorded run: another, older reading of link's pick
 wk <- q("SELECT table_schema FROM information_schema.columns
          WHERE table_schema LIKE 'working\\_%' AND table_name = 'pscis'

@@ -53,9 +53,10 @@ FDIS sites (0.678 against 0.690).
 - **Both segment gradients beat the Atlas line; neither beats the other.** Against the whole Atlas line, the published
   reading ranks crossings better (0.581 against 0.547) and its large errors are smaller (p90 13.4 against 18.0
   points), as at FDIS sites. Against the full segment's own gradient it is a draw: the full segment below a crossing
-  ranks as well (0.581), reads closer in the middle (median ratio 0.95, median difference 2.6 against 2.8 points) and
-  has smaller large errors (p90 12.2 points), while the published reading has the higher log correlation (0.587
-  against 0.568) and the narrower ratio spread, and leads on confirmed crossings within 25 m (0.711 against 0.696).
+  ranks as well (0.581) and is off by less (median difference 2.6 against 2.8 points, p90 12.2 against 13.4), while
+  the published reading ranks confirmed crossings within 25 m better (0.711 against 0.696). The log correlations and
+  ratios in the table are over the pairs where both values are above 0, a different set of crossings for each reading
+  (908 left out against the parent above, 1,094 against the full segment below), so they are not compared here.
   The full network cuts a segment at almost every assessed crossing (99.5 % of stream-branch crossings sit at a
   break, 99.7 % of those where no Atlas line starts); the minimal network is cut only at barriers and access
   gradients, and the published readings above and below a crossing agree with the crew almost identically (rank r
@@ -92,11 +93,12 @@ on 378 crossings.
   PSCIS placement in its output (link#529). The reproduction is exact where link's output can be checked: every one
   of link's 10,121 PSCIS barrier rows has a crossing placed here within 1 m on the same blue line, and the 11,492
   crossings in leftover working tables of an earlier link run sit on the same line within 1 m. Of the 10,000
-  crossings PSCIS calls a barrier or potential barrier, 80 sit at none of link's barrier rows: link's barrier set is
+  crossings placed in link's groups (with or without a slope) that PSCIS calls a barrier or potential barrier, 80 sit
+  at none of link's barrier rows: link's barrier set is
   its own reading of PSCIS's status, not PSCIS's status, and this check did not look at why those 80 differ. "Confirmed" (86.8 % of
   10,919 placed with a slope, over the 70 % set before the run) is mostly that agreement, so it says the crossing is
   where link put it, not that link chose the right stream. The independent test is the stream name, where one can be
-  compared: names match at 1,148 of the 1,719 placed crossings (66.8 %) whose PSCIS name is not blank, a tributary or
+  compared: names match at 1,148 of the 1,719 placed crossings with a kept slope (66.8 %) whose PSCIS name is not blank, a tributary or
   unnamed and whose picked line has a name; the test is link's, which normalises only "CR.". link 0.79 changed
   its snap (link#478); the script refuses any link but the published build's.
 - **The population.** 13,097 of 19,905 assessments carry a slope; 69 negatives (entry errors) are dropped and 936
