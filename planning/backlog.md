@@ -85,7 +85,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24 | opus |
 | - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 23, 25 | opus |
 | - [ ] 27 | #312 | 38, 39: articles as hubs and spokes, the planning-method article, the terms a readability pass finds (3 issues) | open | R | 13, 20, 22, 23, 25 | fable then opus |
-| - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 22 | opus |
+| - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 27 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 next, then #281; #140 done in PR #283), speed (`track:speed`: #85,
 #101; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and publish (#301,
@@ -610,7 +610,7 @@ Gate: rebuild the bundle with this move, on the database's host against the publ
 
 **Touches:** `vignettes/tuning-method.Rmd`, `vignettes/tuning-chinook-rearing.Rmd`, `vignettes/tuning-stream-splits.Rmd`,
 `inst/method/settings.csv`, `inst/method/pipeline.csv`, `data-raw/vignette_method.R`, `inst/vignette-data/method.rds`,
-`tests/testthat/test-vignette-data.R`
+`tests/testthat/test-vignette-data.R`, `tests/testthat/test-settings-register.R`, `research/bayesian_alignment.md`
 
 ### 40. Personal Zotero library triaged
 
@@ -622,7 +622,8 @@ verdicts through `0276`. Gate: whether a personal item that is only reading is d
 Web API writes need Al present.
 
 **Touches:** `data-raw/zotero_library_triage.py`, `data/zotero_library_triage.csv`, `scripts/0276-zotero-libraries-merge.py`,
-`data/zotero_library_merges.csv`, `data/zotero_attachment_verdicts.csv`, `research/zotero_libraries.md`
+`data/zotero_library_merges.csv`, `data/zotero_attachment_verdicts.csv`, `research/zotero_libraries.md`, `CLAUDE.md`,
+`scripts/README.md`, `scripts/0153-reports-to-zotero.py`, `scripts/0275-zotero-attachments-tidy.py`
 
 ## Singles
 

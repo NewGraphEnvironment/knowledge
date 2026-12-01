@@ -82,3 +82,10 @@ mandate; the merge stays with me.
   floor on every action, the push's included; batch 31's Touches gains `0275` and `0276`, which compare `upload()`'s
   return, so move 28 (which edits `0276`) waits on move 22; #272's body gains `research/grayling_life_history.md` on
   batch 29's Touches, as the file has it.
+- Round 3 (asked for the mechanism; 2 findings, both reproduced and fixed): Touches lines were written from the member
+  issues' words, not from what the last PR of the same kind changed. Batch 40 gains `CLAUDE.md`, `scripts/README.md`,
+  `0153` and `0275` (PR #298, the batch #295 split from, edited them; `CLAUDE.md` and `scripts/README.md` still name the
+  five satellite libraries and #295), which makes move 28 clash with 13, 20, 23, 25 and 27: by the plan's rule (the
+  latest new move waits) it now waits on 13, 20, 22, 23, 25 and 27. Batch 39 gains `research/bayesian_alignment.md`
+  (PR #300 kept its label tables in step) and `tests/testthat/test-settings-register.R`; no new clash. #312's and
+  #313's bodies match. Every `CLASH` pair `lanes` prints is now ordered one way.
