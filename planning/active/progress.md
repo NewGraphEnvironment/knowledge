@@ -94,3 +94,8 @@ mandate; the merge stays with me.
   touches `CLAUDE.md` too (here and in #310), which orders move 26 before 27 and 28 and puts 22 in 26's waits directly;
   batch 29's Moves row, Order row and section now say PR #293 merged its first PR on 2026-11-28 (closing #261, #265,
   #268, #269) and that #272's plan settled both gates. Every `CLASH` pair is ordered and `waits on` has no cycle.
+- Round 5 (re-ran round 4's clash, umbrella and affected-row enumeration on the fixed file; 2 findings, both in notes
+  I had added to umbrella bodies, both cut rather than reworded): #313's note listed move 28's waits without 26, and
+  now points at the file's `waits on` cell; #310's note said `CLAUDE.md`'s `data/` list names "each" root table, which
+  seven tracked CSVs disprove, and is gone (`CLAUDE.md` stays on the Touches line, on the merged PRs' evidence). The
+  file itself held on every row.
