@@ -250,7 +250,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
   comment without closing it (the PR body closes it at the merge); nothing is closed before the merge
 - [x] Step 8 on this branch, never the default branch; remove `planning/active/backlog_draft.md` in the same commit
 - [x] `/code-check` after the last edit to `planning/backlog.md`
-- [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #305` and, on the owner's yes, `Closes #81`,
+- [x] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #305` and, on the owner's yes, `Closes #81`,
   outside any code span
 
 ## Validation
@@ -258,7 +258,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] Tests pass (no code changes; the backlog parser's `list`, `next`, `unplaced` and `lanes` read the file cleanly)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Verification: step 5's coverage check (every frozen issue placed), step 6's scan clean, step 7's tick check (every open
 move ticks cleanly on a copy) and lanes run on the numbered file matching this report's pairs.
