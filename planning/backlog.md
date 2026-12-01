@@ -33,8 +33,9 @@ to name no private repo or project; no closures
 
 **Verified:** 2026-11-30 against 71 open issues · **Produced by:** a read of the 23 open issues the file did not name
 (#1, #81, #227, #275 to #278, #280 to #282, #285 to #287, #289 to #292, #295, #299 and #301 to #304) and their comments;
-each premise checked against `origin/main` a7a0320c (`0280`'s log of 2026-11-27 still fails the 42 rows; `0150`'s cred
-floor is still 0.5.0, below the 0.9.0 push that prints only the pushed store's entry; `0270` sets `publicationTitle` from CrossRef as deposited; `0250` keeps no grayling;
+each premise checked against `origin/main` a7a0320c (`0280`'s log of 2026-11-27 still fails the 42 rows; `0150` checks
+cred 0.5.0 before a build or update and no version before a push, so a push on cred below 0.9.0 still prints every
+store's entry; `0270` sets `publicationTitle` from CrossRef as deposited; `0250` keeps no grayling;
 every task of #81 landed in PR #212); cred 0.12.0 and 0.13.0, released 2026-11-29, ship the WAL-aware read #130 waited on
 and the item record #14 waited on (cred 0.9.0 already prints only the pushed store's manifest entry, #290's ask); the peer issues the new batches touch (link, cred, wet) · the pass's own issue, #305
 · moves 22 to 28; #292 joins batch 29; #130 and #14 leave the singles for batch 32; the Order table gains `headless`;
@@ -84,7 +85,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24 | opus |
 | - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 23, 25 | opus |
 | - [ ] 27 | #312 | 38, 39: articles as hubs and spokes, the planning-method article, the terms a readability pass finds (3 issues) | open | R | 13, 20, 22, 23, 25 | fable then opus |
-| - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | — | opus |
+| - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 22 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 next, then #281; #140 done in PR #283), speed (`track:speed`: #85,
 #101; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and publish (#301,
@@ -139,7 +140,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 29 | #272 | research files folded into topic statements: #261, #263, #264, #265, #266, #267, #268, #269, #292 | 9 | #261's anchor; how many files per PR | — | one review of each file's citations and quote checks |
 | 30 | #273 | dormant Zotero libraries merged, personal library triaged: #251 | 1 | the personal library's disposition; Al reviews the discards and deletes the groups | — | one sitting with Zotero and the Web API key |
 | 31 | #306 | `0270`'s failed uploads and CrossRef entities: #286, #278 | 2 | how the held `&amp;` item is corrected: a re-run's patch or a one-off | — | both edit `0270`'s item and attachment writes; one dry run and one live run test both |
-| 32 | #306 | `0150` on cred's item record and WAL read: #130, #290, #14 | 3 | which stores are rebuilt, and whether the harvest documents in `fraser`, `peace` and `pine` go into Zotero first; whether `0280` and `0270` follow cred's guarded copy (filed as its own piece) | — | one cred floor (0.13.0), one change to `0150`'s build, one rebuild of each cred-built store, whose push logs commit as printed |
+| 32 | #306 | `0150` on cred's item record and WAL read: #130, #290, #14 | 3 | which stores are rebuilt, and whether the harvest documents in `fraser`, `peace` and `pine` go into Zotero first; whether `0280` and `0270` follow cred's guarded copy (filed as its own piece) | — | one cred floor (0.13.0) on every action, the push's included, one change to `0150`'s build, one rebuild of each cred-built store, whose push logs commit as printed |
 | 33 | #307 | two new literature stores: #304, #275 | 2 | collection names and parents; one store per collection; scope and build list; the counting rule offered to link | — | `0270`, `0150` build and push in one sitting, on the tooling batches 31 and 32 fix |
 | 34 | #308 | the evidence gate passes again: #282 | 1 | — | likely | every later `0280` run needs a gate that exits 0: move 20's quoted folds and batch 35 among them, so it waits on nothing |
 | 35 | #309 | coho life history: #287 | 1 | the topics, BC first | — | quoted from the `coho` store and checked by `0280`, which batch 34 makes pass |
@@ -490,10 +491,12 @@ Web API writes need Al present.
 #286 (a failed PDF upload leaves an attachment with no file, and the rerun adds a second: `ensure()` reuses or trashes
 it) and #278 (`publicationTitle` from CrossRef's `container-title` keeps `&amp;`: pass it through `plain()`, then
 correct the one held item). Gate: whether a re-run patches the held item or a one-off patch does, after reading which
-of `0270`'s comparison sites would see it as changed.
+of `0270`'s comparison sites would see it as changed. If `0153`'s `upload()` comes to return the attachment key it
+creates, its callers `0275` and `0276` change with it (both compare its return to `"uploaded"` and `"exists"`), so move
+28, which edits `0276`, waits on this move.
 
-**Touches:** `scripts/0270-habitat-collection-build.py`, `scripts/0153-reports-to-zotero.py` (if its upload function returns the
-attachment key it creates), `scripts/README.md`
+**Touches:** `scripts/0270-habitat-collection-build.py`, `scripts/0153-reports-to-zotero.py`,
+`scripts/0275-zotero-attachments-tidy.py`, `scripts/0276-zotero-libraries-merge.py`, `scripts/README.md`
 
 ### 32. `0150` on cred's item record and WAL read
 
@@ -502,7 +505,7 @@ attachment key it creates), `scripts/README.md`
 #130 (switch `0150 ACTION=build` to cred's WAL-aware read, shipped in cred 0.12.0 with an exported guarded copy; drop
 `0150`'s copy of `snapshot()` and its check in `data-raw/zotero_copy_check.R`, the `-wal` warning and its CLAUDE.md
 caveats), #290 (a push log that commits as printed: cred 0.9.0 already prints only the pushed store's manifest entry,
-so what is left is `0150`'s cred floor, still 0.5.0) and #14 (cred 0.13.0 records each document's parent item, library
+so what is left is a floor on `0150`'s push, which checks no cred version; its build and update check 0.5.0) and #14 (cred 0.13.0 records each document's parent item, library
 and version, and `crd_store_check()` reads them; a document is still identified by its attachment path: rebuild each
 cred-built store so the record fills, run the check, extend `data/zotero_key_map.csv`). Whether `0280` and `0270`
 follow cred's guarded copy is decided here and filed as its own piece, so `0280` stays out of this move. Gate: which

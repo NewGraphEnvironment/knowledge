@@ -77,3 +77,8 @@ mandate; the merge stays with me.
   batch 32 drops `0150`'s copy of the guard that `research/zotero_database.md` names, so the file joins its Touches
   (here and in #306's body) and move 22 waits on move 24, which edits it too. The plan's report is left as the record
   the owner read.
+- Round 2 (3 findings, all reproduced and fixed; the first inside round 1's fix): `0150` checks cred 0.5.0 only before a
+  build or update and no version before a push, so the Verified line, batch 32, Order row 32 and #306 now ask for the
+  floor on every action, the push's included; batch 31's Touches gains `0275` and `0276`, which compare `upload()`'s
+  return, so move 28 (which edits `0276`) waits on move 22; #272's body gains `research/grayling_life_history.md` on
+  batch 29's Touches, as the file has it.
