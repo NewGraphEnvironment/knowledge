@@ -27,15 +27,10 @@ Sweep: 7 moves, 10 batches, 1 closures, 70/70 placed
 - Mechanism, decided here: `bull_trout_tuned.md`, `chinook_rearing_tuned.md` and `grayling_rearing_tuned.md` stay
   covered by #211 (move 13), as the 2026-11-24 pass decided, and the other length flags by move 20's issues; only
   `habitat_literature.md` (flagged for age) has no issue, so one is proposed.
-
-## Open decisions
-
-1. **Close #81 as done?** Every task in its body is ticked and each landed in PR #212 (move 4), checked against
-   `origin/main` a7a0320c and confirmed by the Plan review. Its decisions came from Al (2026-10-20, 2026-10-27), so it
-   closes only on Al's word. On a no, the build writes no closure and places #81 in `## Singles` with the reason given.
-2. **Two existing rows change their `waits on`:** move 13 (#232) adds 22 and 23 (it clashes with each on `CLAUDE.md`
-   or `research/README.md`, and both rank above it); move 8 (#177) adds 27 (both edit `vignettes/tuning-method.Rmd`
-   and `inst/method/pipeline.csv`; move 8 waits on your word for the next retune, so ready work does not wait on it).
+- Answered at the plan gate (#305's body, 2026-12-01, OWNER), which is also the go:
+  1. **Close #81 as done?** a: yes. The build writes the closure, comments its reason, and the PR body closes it.
+     (Every task in its body landed in PR #212, move 4, checked against `origin/main` a7a0320c.)
+  2. **Two existing rows change their `waits on`:** a: yes. Move 13 (#232) adds 22 and 23; move 8 (#177) adds 27.
 
 ## The report
 
@@ -244,16 +239,16 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Build (on the go)
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s frozen set to `$GD/backlog_frozen.txt`
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s frozen set to `$GD/backlog_frozen.txt`
   when that file is absent
-- [ ] `/backlog-sweep` step 5: re-list against the frozen set; copy `planning/active/backlog_draft.md` over
+- [x] `/backlog-sweep` step 5: re-list against the frozen set; copy `planning/active/backlog_draft.md` over
   `planning/backlog.md`, then apply the go (on a no to #81: drop its two closure lines and the Verified clause, place it
   in `## Singles`) and any `GO-CLOSED`; coverage check with `SWEEP_ISSUE=305`. Then step 6: draft the seven umbrella
   bodies after the go stamp, `UMBRELLAS=7`, scan the file and the drafts
-- [ ] Step 7: file the seven umbrellas and the research issue, write the umbrella numbers into the Moves table, the
+- [x] Step 7: file the seven umbrellas and the research issue, write the umbrella numbers into the Moves table, the
   Order table and the batch sections in place of 9022 to 9028, tick-check and lanes; post #81's closure reason as a
   comment without closing it (the PR body closes it at the merge); nothing is closed before the merge
-- [ ] Step 8 on this branch, never the default branch; remove `planning/active/backlog_draft.md` in the same commit
+- [x] Step 8 on this branch, never the default branch; remove `planning/active/backlog_draft.md` in the same commit
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #305` and, on the owner's yes, `Closes #81`,
   outside any code span

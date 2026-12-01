@@ -56,3 +56,18 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Build, 2026-12-01
+
+- Resumed on the parked branch; nothing in the plan's files moved on `origin/main` (still a7a0320c). #305's body
+  (OWNER) answered both open decisions "a" (2026-12-01): #81 closes, moves 13 and 8 gain their waits. That is the go.
+- Step 5: re-listed 71 open against 71 frozen, no `GO-CLOSED`, `GO-NEW` or `GO-MERGED`; the draft copied over
+  `planning/backlog.md` (its last line, #81's closure, had been cut mid-sentence: completed); coverage: all 71 placed.
+- Step 6: seven umbrella bodies drafted after the go stamp; the scan of the file, the bodies, the research issue and
+  the plan files ran clean.
+- Step 7: filed the umbrellas, moves 22 to 28 as #306, #307, #308, #309, #310, #312, #313 (two `gh issue create`
+  calls failed with a GraphQL error and filed nothing, checked before each retry; move 28 went through the REST API),
+  and the research issue #311; each filed body read back identical to its draft. Numbers written in place of 9022 to
+  9028; tick check clean on a copy; lanes print exactly the report's pairs, each waiting as reported; models valid.
+  #81's closure reason commented, the issue left open for the PR to close.
+- Step 8: no row waits on a PR; committed with `planning/active/backlog_draft.md` removed.
