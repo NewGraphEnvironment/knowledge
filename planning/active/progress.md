@@ -71,3 +71,9 @@ mandate; the merge stays with me.
   9028; tick check clean on a copy; lanes print exactly the report's pairs, each waiting as reported; models valid.
   #81's closure reason commented, the issue left open for the PR to close.
 - Step 8: no row waits on a PR; committed with `planning/active/backlog_draft.md` removed.
+- `/code-check branch` round 1 (3 findings, all reproduced and fixed): #223 closed 2026-11-21, before the 2026-11-24
+  pass (the Verified line and the closed list said "since the last pass"); the Verified paragraph listed "`0150`'s
+  push prints cred's whole merged manifest" as a checked premise, true only below cred 0.9.0, now stated as the floor;
+  batch 32 drops `0150`'s copy of the guard that `research/zotero_database.md` names, so the file joins its Touches
+  (here and in #306's body) and move 22 waits on move 24, which edits it too. The plan's report is left as the record
+  the owner read.

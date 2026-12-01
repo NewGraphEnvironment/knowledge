@@ -33,12 +33,12 @@ to name no private repo or project; no closures
 
 **Verified:** 2026-11-30 against 71 open issues · **Produced by:** a read of the 23 open issues the file did not name
 (#1, #81, #227, #275 to #278, #280 to #282, #285 to #287, #289 to #292, #295, #299 and #301 to #304) and their comments;
-each premise checked against `origin/main` a7a0320c (`0280`'s log of 2026-11-27 still fails the 42 rows; `0150`'s push
-prints cred's whole merged manifest; `0270` sets `publicationTitle` from CrossRef as deposited; `0250` keeps no grayling;
+each premise checked against `origin/main` a7a0320c (`0280`'s log of 2026-11-27 still fails the 42 rows; `0150`'s cred
+floor is still 0.5.0, below the 0.9.0 push that prints only the pushed store's entry; `0270` sets `publicationTitle` from CrossRef as deposited; `0250` keeps no grayling;
 every task of #81 landed in PR #212); cred 0.12.0 and 0.13.0, released 2026-11-29, ship the WAL-aware read #130 waited on
 and the item record #14 waited on (cred 0.9.0 already prints only the pushed store's manifest entry, #290's ask); the peer issues the new batches touch (link, cred, wet) · the pass's own issue, #305
 · moves 22 to 28; #292 joins batch 29; #130 and #14 leave the singles for batch 32; the Order table gains `headless`;
-#223 closed since the last pass; #81 closed as done; #76 named on the publish track, not the singles
+#223 closed 2026-11-21, before the 2026-11-24 pass, which left it in the singles; #81 closed as done; #76 named on the publish track, not the singles
 
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
@@ -78,7 +78,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 19 | #271 | 28: link-helper temp tables, the score cache's reading (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/294 | E | — | sonnet |
 | - [ ] 20 | #272 | 29: research files folded into topic statements (9 issues) | open | K | — | sonnet |
 | - [x] 21 | #273 | 30: dormant Zotero libraries merged, personal library triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/298 | L | — | opus |
-| - [ ] 22 | #306 | 31, 32: `0270`'s uploads and entities, `0150` on cred's item record and WAL read (5 issues) | open | M | 20 | opus |
+| - [ ] 22 | #306 | 31, 32: `0270`'s uploads and entities, `0150` on cred's item record and WAL read (5 issues) | open | M | 20, 24 | opus |
 | - [ ] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (2 issues) | open | N | 20, 22 | fable then opus |
 | - [ ] 24 | #308 | 34: the evidence gate passes again (1 issue) | open | O | — | sonnet |
 | - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24 | opus |
@@ -507,9 +507,11 @@ and version, and `crd_store_check()` reads them; a document is still identified 
 cred-built store so the record fills, run the check, extend `data/zotero_key_map.csv`). Whether `0280` and `0270`
 follow cred's guarded copy is decided here and filed as its own piece, so `0280` stays out of this move. Gate: which
 stores are rebuilt, and whether the harvest documents in `fraser`, `peace` and `pine` go into Zotero first.
+`research/zotero_database.md` names `0150`'s copy of the guard, so it changes with it, and move 22 waits on move 24,
+which edits that file too.
 
 **Touches:** `scripts/0150-store.R`, `data-raw/zotero_copy_check.R`, `data/zotero_key_map.csv`, `scripts/README.md`,
-`CLAUDE.md`
+`CLAUDE.md`, `research/zotero_database.md`
 
 ### 33. Two new literature stores
 
@@ -647,7 +649,7 @@ Web API writes need Al present.
 - #80: closed: superseded by #141 (the pick from the flow start) and #73 (the wetland door); the open decision with
   link on flow numbers, and the articles' section comparing the two starting points, moved to #139
 - #8: transferred to the skills repository, where the skill lives
-- #223: closed since the last pass
+- #223: closed 2026-11-21 (the 2026-11-24 pass left it in the singles)
 - #81: closed: done in PR #212 (move 4): `0330` draws no maps, writes GeoPackages only when asked and the floodplain
   table as its own step; `data-raw/readme_figure.R` draws the example map; every PNG left in `research/fig/` is shown
   in a research file or an article
