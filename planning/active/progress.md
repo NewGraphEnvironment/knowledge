@@ -47,3 +47,8 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phases 1-3, 2026-12-01
+- Completed: 41 of 42 rows re-quoted and verified; replace-procedure notes in `scripts/README.md` and `0275`'s docstring
+- Open: row 698 cannot state its value from the replacement (Open decisions, task_plan.md)
+- Commits: see the branch log

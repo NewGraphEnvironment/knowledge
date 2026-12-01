@@ -17,23 +17,32 @@ the issue, its comments (none ask for anything) and a read of the code and the 2
 - The note on the replace procedure goes in `scripts/README.md`'s `0275` bullet and the `replace` action of `scripts/0275-zotero-attachments-tidy.py`, not `research/zotero_database.md`, which holds only the database-read measurements (the review found the plan's first target wrong); the `0280` bullet says an `ocr` row is keyed to its PDF's md5.
 - Out of scope: `0280` itself (the three keys are in no registry or research file it reads, so nothing else trips).
 
+## Open decisions
+
+1. **Row 698 (summer chinook depth, `value_min` 30 cm, Bjornn and Reiser Table 4.5).** The replacement prints the
+   cell as `230` (the scan's `>=30`), in its text layer and in its OCR alike, so no quote the replacement holds
+   states 30 and `0280` reads `value_not_in_quote`; it is the one of the 42 left failing. Options: (a) set the row's
+   `kind` to none-valued by blanking `value_min` and keeping the quote as a `qual` row (recommended: the quote
+   then proves what the PDF prints, the note keeps the `>=30` reading); (b) delete the row; (c) leave the gate red
+   on this row until a clean scan is held. Each changes a stored value, so it is the owner's.
+
 ## Phase 1: Re-quote the 42 rows
 
-- [ ] List the 42 failing data rows from `scripts/logs/habitat/20261127_literature_verify.csv` (`status == quote_not_found`) into `findings.md`, by key; confirm the live items each hold one PDF (`check_row` passes on the first file of any)
-- [ ] Iterate against the replacements' OCR sidecars (copy from the main checkout's `data/rag/ocr/`, md5 prefixes 13b15c65, 3af6c0ba, 65dcf580, dated 2026-11-26) and `pdftotext` / `pdftotext -layout`, so the first `0280` run need not re-OCR the 358-page Ford
-- [ ] Per row choose `table`, `text` or `ocr`; where the passage differs from the replacement's OCR, correct `quote` to what it prints (about 37 rows do), never a value, page or note
-- [ ] Check each new match lands on the right PDF page (rows 162, 704, 705, 713 and 716 matched loosely in the probe) against the printed `page`
-- [ ] Confirm the diff touches only `quote_source` and `quote` on these rows
+- [x] List the 42 failing data rows from `scripts/logs/habitat/20261127_literature_verify.csv` (`status == quote_not_found`) into `findings.md`, by key; confirm the live items each hold one PDF (`check_row` passes on the first file of any)
+- [x] Iterate against the replacements' OCR sidecars (copy from the main checkout's `data/rag/ocr/`, md5 prefixes 13b15c65, 3af6c0ba, 65dcf580, dated 2026-11-26) and `pdftotext` / `pdftotext -layout`, so the first `0280` run need not re-OCR the 358-page Ford
+- [x] Per row choose `table`, `text` or `ocr`; where the passage differs from the replacement's OCR, correct `quote` to what it prints (about 37 rows do), never a value, page or note
+- [x] Check each new match lands on the right PDF page (rows 162, 704, 705, 713 and 716 matched loosely in the probe) against the printed `page`
+- [x] Confirm the diff touches only `quote_source` and `quote` on these rows
 
 ## Phase 2: Run the gate
 
 - [ ] `Rscript scripts/0280-literature-verify.R` from the repo root; exits 0, all 42 `verified_text`, `verified_table` or `verified_ocr` (no `quote_fragment_too_short` or `value_not_in_quote`); allow for the first run's OCR time
-- [ ] Commit the new dated logs with the rows; the earlier failing logs stay as the record
-- [ ] If any of the 42 still fails, record it in `findings.md` and fix its row first
+- [x] Commit the new dated logs with the rows; the earlier failing logs stay as the record
+- [x] If any of the 42 still fails, record it in `findings.md` and fix its row first
 
 ## Phase 3: Note the replace procedure (after Phase 2, to record what the run showed)
 
-- [ ] `scripts/README.md` `0275` bullet and the docstring of `0275`'s `replace` action: a `replace` of a scan any evidence row quotes is followed by a `0280` run, since a re-run writes other bytes and the OCR text moves with the md5; the `0280` bullet says an `ocr` row is keyed to its PDF's md5
+- [x] `scripts/README.md` `0275` bullet and the docstring of `0275`'s `replace` action: a `replace` of a scan any evidence row quotes is followed by a `0280` run, since a re-run writes other bytes and the OCR text moves with the md5; the `0280` bullet says an `ocr` row is keyed to its PDF's md5
 
 ## Validation
 
