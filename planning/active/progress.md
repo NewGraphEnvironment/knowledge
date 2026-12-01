@@ -89,3 +89,8 @@ mandate; the merge stays with me.
   latest new move waits) it now waits on 13, 20, 22, 23, 25 and 27. Batch 39 gains `research/bayesian_alignment.md`
   (PR #300 kept its label tables in step) and `tests/testthat/test-settings-register.R`; no new clash. #312's and
   #313's bodies match. Every `CLASH` pair `lanes` prints is now ordered one way.
+- Round 4 (the enumeration: every file each new batch's work must change, every added fact, every `CLASH` pair, every
+  umbrella body; 2 findings, both reproduced and fixed): batch 37 adds a tracked table at the root of `data/`, so it
+  touches `CLAUDE.md` too (here and in #310), which orders move 26 before 27 and 28 and puts 22 in 26's waits directly;
+  batch 29's Moves row, Order row and section now say PR #293 merged its first PR on 2026-11-28 (closing #261, #265,
+  #268, #269) and that #272's plan settled both gates. Every `CLASH` pair is ordered and `waits on` has no cycle.

@@ -77,15 +77,15 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 17 | #248 | 12: layers for report repos (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/296 | I | — | opus |
 | - [ ] 18 | #270 | 27: FDIS counts by age class, the workbook second source (1 issue) | open | I | 17, 20 | opus |
 | - [x] 19 | #271 | 28: link-helper temp tables, the score cache's reading (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/294 | E | — | sonnet |
-| - [ ] 20 | #272 | 29: research files folded into topic statements (9 issues) | open | K | — | sonnet |
+| - [ ] 20 | #272 | 29: research files folded into topic statements (9 issues; PR #293 closed four) | open | K | — | sonnet |
 | - [x] 21 | #273 | 30: dormant Zotero libraries merged, personal library triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/298 | L | — | opus |
 | - [ ] 22 | #306 | 31, 32: `0270`'s uploads and entities, `0150` on cred's item record and WAL read (5 issues) | open | M | 20, 24 | opus |
 | - [ ] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (2 issues) | open | N | 20, 22 | fable then opus |
 | - [ ] 24 | #308 | 34: the evidence gate passes again (1 issue) | open | O | — | sonnet |
 | - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24 | opus |
-| - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 23, 25 | opus |
-| - [ ] 27 | #312 | 38, 39: articles as hubs and spokes, the planning-method article, the terms a readability pass finds (3 issues) | open | R | 13, 20, 22, 23, 25 | fable then opus |
-| - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 27 | opus |
+| - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 22, 23, 25 | opus |
+| - [ ] 27 | #312 | 38, 39: articles as hubs and spokes, the planning-method article, the terms a readability pass finds (3 issues) | open | R | 13, 20, 22, 23, 25, 26 | fable then opus |
+| - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 next, then #281; #140 done in PR #283), speed (`track:speed`: #85,
 #101; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and publish (#301,
@@ -137,7 +137,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 26 | #244 | a publish that runs as documented: #230 | 1 | log outside the repo then copied in, or the log directory exempt | — | #240 reads the published parquet; one sitting on the NuSEDS source |
 | 27 | #270 | FDIS counts by age class, the workbook second source: #245 | 1 | one PR or two; age tables through `PLACE=FALSE 0230` only | — | follows move 7's tested FISS parser (PR #249) |
 | 28 | #271 | link-helper temp tables, the score cache's reading: #255, #260 | 2 | what a cache without the new fields does | — | both found in #226; one live-database test run checks both |
-| 29 | #272 | research files folded into topic statements: #261, #263, #264, #265, #266, #267, #268, #269, #292 | 9 | #261's anchor; how many files per PR | — | one review of each file's citations and quote checks |
+| 29 | #272 | research files folded into topic statements: #261, #263, #264, #265, #266, #267, #268, #269, #292 | 9 | decided 2026-11-28 in #272's plan: #261's anchor moved, not retired; three PRs, the first merged (PR #293: #261, #265, #268, #269), then #263, #266, #267, then #264, #292 | — | one review of each file's citations and quote checks |
 | 30 | #273 | dormant Zotero libraries merged, personal library triaged: #251 | 1 | the personal library's disposition; Al reviews the discards and deletes the groups | — | one sitting with Zotero and the Web API key |
 | 31 | #306 | `0270`'s failed uploads and CrossRef entities: #286, #278 | 2 | how the held `&amp;` item is corrected: a re-run's patch or a one-off | — | both edit `0270`'s item and attachment writes; one dry run and one live run test both |
 | 32 | #306 | `0150` on cred's item record and WAL read: #130, #290, #14 | 3 | which stores are rebuilt, and whether the harvest documents in `fraser`, `peace` and `pine` go into Zotero first; whether `0280` and `0270` follow cred's guarded copy (filed as its own piece) | — | one cred floor (0.13.0) on every action, the push's included, one change to `0150`'s build, one rebuild of each cred-built store, whose push logs commit as printed |
@@ -464,8 +464,9 @@ share scores). Both found while building #226. Gate: what a cache written withou
 seven files the research-file check flagged on 2026-11-24: #263 (`bayesian_alignment.md`), #264
 (`bull_trout_life_history.md`), #265 (`database_builds.md`), #266 (`fdis_export.md`), #267
 (`habitat_thresholds_tuned.md`), #268 (`minimal_network_tuning.md`), #269 (`rainbow_rearing_tuned.md`), and #292 (`grayling_life_history.md`, added by #140 since). Every citation
-of each file is kept or updated; quotes stay verbatim and their checks are rerun. Gate: #261's anchor, and how many
-files one PR takes.
+of each file is kept or updated; quotes stay verbatim and their checks are rerun. Decided 2026-11-28 in #272's plan: #261's anchor is
+moved, not retired, and the folds are three PRs. The first, PR #293, merged on 2026-11-28 and closed #261, #265, #268 and
+#269; #263, #266 and #267 are next, #264 and #292 last.
 
 **Touches:** `research/chinook_window_flow.md`, `data-raw/chinook_window_tune.R`, `research/bayesian_alignment.md`,
 `research/bull_trout_life_history.md`, `research/database_builds.md`, `research/fdis_export.md`,
@@ -581,7 +582,7 @@ Gate: flag segments whose window flow lies near a threshold, or ask wet for a dr
 hand.
 
 **Touches:** a new `data-raw/window_low_flow.R`, a new `data/window_low_flow_gauges.csv`, a new
-`research/window_low_flow.md`, `research/README.md`, `inst/NOTICE.md`
+`research/window_low_flow.md`, `research/README.md`, `inst/NOTICE.md`, `CLAUDE.md`
 
 ### 38. Articles as hubs and spokes, the planning-method article
 
