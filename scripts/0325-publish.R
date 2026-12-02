@@ -133,6 +133,14 @@ mispick <- names(heads)[!vapply(names(heads), function(f) {
 }, logical(1))]
 if (length(mispick)) stop("grade tables graded under another pick, link run, evidence build or gradient than the thresholds table's row (or a ",
                           "row with no evidence or gradient record); rerun 0320: ", paste(mispick, collapse = ", "))
+# the provenance, notes and receipts name the tuning run from the records while the values come from the summaries, so
+# each key's record must name its summary's run (round 2 of #219's branch review)
+run_off <- names(recs)[!vapply(names(recs), function(f) {
+  sm <- read_csv(file.path(tune_dir, sub("_grades\\.csv$", "_summary.csv", f)), show_col_types = FALSE,
+                 col_types = cols(.default = "c"))
+  identical(unique(sm$tune_run), recs[[f]]$tune_run)
+}, logical(1))]
+if (length(run_off)) stop("grade records whose tuning run is not their summary's: ", paste(run_off, collapse = ", "))
 # and every fitted row has its grade table (a withheld key's table is written too), so a run that stopped between the
 # picks and the grades cannot publish the picks alone
 fitted_keys <- unique(sub("_v1$", "", tt$thresholds$rule_id[tt$thresholds$status %in% c("fitted", "underpowered")]))
