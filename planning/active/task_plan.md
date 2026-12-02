@@ -117,9 +117,8 @@ How each change is proved:
 - A second run on the database's host gives the same log apart from its timestamps and timings.
 - Every number in the research prose is traced to a log line.
 
-## Open decisions
+## Decisions after the review
 
 - The write-up no longer sets repeat field readings beside the model: two rewordings of that comparison each failed
-  review (round 2, then round 3 found its populations still differ). The repeats stay in the log; a caveat giving them
-  was cut too after round 4 found its population claims unmeasured. Whether to compare them with the model on one population (placed, stream-branch repeat pairs) is
-  the owner's call; round 3's probe found the model ahead in every gap class but one there.
+  review (rounds 3 and 4). The repeats stay in the log; comparing them with the model on one population is filed as
+  #320 on the gradient track.
