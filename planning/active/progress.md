@@ -33,3 +33,10 @@
   comment.
 - Commits: 65d75edc and this one
 - Next: lintr against origin/main, the article render diff, Phase 4
+- lintr on the five changed files, against an origin/main worktree: the brace, indentation and length lints the rewrite
+  added are cleared (904a41e0); what remains is main's same lints on reworded lines. Both articles rendered with
+  load_all on main and the branch: the text differs only in the methodology article's build line (the citation block
+  rendered empty in the main worktree, a render artifact: DESCRIPTION and inst/CITATION are unchanged).
+
+## Phase 4, 2026-12-02
+- NEWS bullet under the development heading; `Bump: minor` goes in the PR body.

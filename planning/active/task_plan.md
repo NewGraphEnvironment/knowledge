@@ -80,12 +80,12 @@ what stays published. Member 1 of umbrella #301.
       slots (the new column) may differ; anything else is a finding and stops the phase. Bring the bundles back with `scp`.
 - [x] Also run full `0325` (no PUBLISH) on m4, to show full mode still passes on the published grade tables and
       writes the same `data/thresholds*.csv` as phase 2.
-- [ ] `devtools::test()` (with `test-vignette-data.R` green), `lintr` per file against `origin/main`, render the
+- [x] `devtools::test()` (with `test-vignette-data.R` green), `lintr` per file against `origin/main`, render the
       chinook and methodology articles, and diff the text before and after (nothing should change but the build
       line).
 
 ## Phase 4: close out
-- [ ] NEWS bullet; PR body carries `Bump: minor` (a published table gains a column).
+- [x] NEWS bullet; PR body carries `Bump: minor` (a published table gains a column).
 - [ ] Mark the first three Proposed boxes in #219's body done by hand once this PR lands; the umbrella row (#301)
       needs no change.
 
