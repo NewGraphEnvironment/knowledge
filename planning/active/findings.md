@@ -54,7 +54,7 @@ Relates to #139, #220, NewGraphEnvironment/link#389
 
 ## Phase 1 (2026-12-02)
 
-- `data-raw/bcfishpass_sets_read.R` at bcfishpass 7bafb952: rearing rules R1 `cwf` (cw 16, MAD 29), R2 `fptwg` (cw 45),
+- `data-raw/parameter_sets_read.R` at bcfishpass 7bafb952: rearing rules R1 `cwf` (cw 16, MAD 29), R2 `fptwg` (cw 45),
   R3 `newgraph` = link's `default` at 193cb8aa (cw 45, 0.0549), R4 `psf_fraser` (MAD 29, 16 unlisted), R5 `testing`
   (1 of the 45, not scored); `ccira` no CH thresholds. Spawning ids follow the same split (S3 shared by `newgraph` and
   link's `default`).

@@ -11,7 +11,7 @@
 #
 # d: visits with the columns `cols` names and `edge_type`. set: one row with bcfishpass's rearing thresholds.
 # methods: named character, group code to "cw" or "mad". Returns logical of nrow(d).
-.bfp_rule_in <- function(d, set, methods,
+.set_rule_in <- function(d, set, methods,
                          cols = c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick", wsg = "wsg"),
                          edge_stream = c(1000L, 1100L, 2000L, 2300L)) {
   cols_thr <- c("rear_gradient_max", "rear_channel_width_min", "rear_channel_width_max", "rear_mad_min",

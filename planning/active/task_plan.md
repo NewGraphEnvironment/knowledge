@@ -63,7 +63,7 @@ session's decisions (2026-12-02), each mechanism, revised by the Plan review (`p
   best there, the best and region move, which is the result the report needs, not a failure.
 - **Set rows join the grid as candidates that can never be picked:** `departures` NA (sorted last by `.tune_pick()`),
   `is_default` FALSE, `exc_q`, `exc_d`, `departures_flow` NA, names that cannot collide with a grid rule string
-  (`bfp_<set>_<flow>`). The joint call's `pick` and `recommended` columns are not written as findings. Each set's
+  (`set_<set>_<flow>`). The joint call's `pick` and `recommended` columns are not written as findings. Each set's
   region membership on seeds 55 to 58 comes from one `extra = FALSE` call per seed.
 - **The fair comparator is the nested selection,** not the pick: the pick's held-out total is the minimum over 5,239
   patterns chosen on the same deviances, while the sets are fixed in advance. Each set's total and per-fold sums sit
@@ -80,11 +80,11 @@ session's decisions (2026-12-02), each mechanism, revised by the Plan review (`p
   intercept), so `psf_fraser` is not charged for the 54 detections in its 16 unlisted groups' 1,465 visits, and "no
   habitat" scores as "all habitat" would. The report says so.
 - **The bcfishpass commit is pinned by full sha** in the script, and every file is read at it.
-- **Outputs are tracked under `data/tune/bcfishpass_sets/`,** a subdirectory, as `data/tune/flow_window/` is: `0325`,
+- **Outputs are tracked under `data/tune/parameter_sets/`,** a subdirectory, as `data/tune/flow_window/` is: `0325`,
   `0330` and `knw_thresholds_table()` list `data/tune/` without recursing, so nothing published reads them, and no
   promotion is involved. No home path reaches a tracked file or log: the evidence directory is recorded by its md5s
   and a relative label (`.knw_path_rel()`).
-- **The report is a research file,** `research/bcfishpass_parameter_sets.md`, written as a plain-language walk with
+- **The report is a research file,** `research/parameter_sets.md`, written as a plain-language walk with
   the specification below it. The articles are not changed here.
 - **Chinook spawning: option (b), Al at this session's resume (2026-12-02).** The spawning sets are listed unscored
   beside link's `default` with why, and a follow-up issue is filed in Phase 5 to score them against another spawning
@@ -95,8 +95,8 @@ session's decisions (2026-12-02), each mechanism, revised by the Plan review (`p
 
 ## Phase 1: Read and reduce the sets
 
-- [x] `data-raw/bcfishpass_sets_read.R`: read every example folder's two files and README at the pinned bcfishpass sha
-      (full sha in the script, files fetched over HTTPS at that sha); write `data/tune/bcfishpass_sets/ch_sets.csv`
+- [x] `data-raw/parameter_sets_read.R`: read every example folder's two files and README at the pinned bcfishpass sha
+      (full sha in the script, files fetched over HTTPS at that sha); write `data/tune/parameter_sets/ch_sets.csv`
       (one row per folder: CH rearing and spawning thresholds, method counts, groups listed, groups of the 45 covered,
       the distinct-rule id it shares, why a folder is not scored) and `ch_set_methods.csv` (folder × group × method,
       for the groups listed)
@@ -115,19 +115,19 @@ session's decisions (2026-12-02), each mechanism, revised by the Plan review (`p
       pattern share values; `se_diff` is reproduced from it; `group_null` sums to the no-rule total
 - [x] `knw_tune_score()` returns `group_dev` and `group_null`; roxygen `@return`; `devtools::document()`; NEWS bullet;
       `knw_tune_run()`'s score cache still reads back a cache without them
-- [x] Tests first (`tests/testthat/test-bfp_rule_in.R`): the internal set closure (`R/bfp_rule_in.R`) at its bounds
+- [x] Tests first (`tests/testthat/test-set_rule_in.R`): the internal set closure (`R/set_rule_in.R`) at its bounds
       (> against ≥ for MAD and width), NA width or MAD, a group the method file does not list, the ≤ 100 MAD cap, the
       first-order exception needing a width, no NA returned; then the function
 
 ## Phase 3: Pre-register the readings
 
-- [x] In `research/bcfishpass_parameter_sets.md`, before any score: what counts as a set beating, matching or trailing
+- [x] In `research/parameter_sets.md`, before any score: what counts as a set beating, matching or trailing
       the tuned rule (against the best's SE and region on the main seed and seeds 55 to 58, and against the nested
       selection's 1322.677), and which readings are reported; commit it
 
 ## Phase 4: Score the sets on chinook rearing
 
-- [ ] `data-raw/bcfishpass_sets_score.R`: `EVIDENCE_DIR` (default `data/fdis/derived`; from a worktree, the main
+- [ ] `data-raw/parameter_sets_score.R`: `EVIDENCE_DIR` (default `data/fdis/derived`; from a worktree, the main
       checkout's), refused unless its three md5s are `CH_rear_summary.csv`'s `evidence_md5`; the population cut as
       `0320` cuts it; the closure: published rules through `knw_rule_in()` with `knw_walk_index(walks)`, `src = "pick"`,
       `cols = c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick")` and `edge_stream`, set rows through
@@ -149,21 +149,21 @@ session's decisions (2026-12-02), each mechanism, revised by the Plan review (`p
       (both in, set only, rule only, neither, with detections), overall and by group
 - [ ] Write `ch_rear_scores.csv`, `ch_rear_by_group.csv`, `ch_rear_agree.csv` and `ch_rear_run.csv` (bcfishpass sha,
       knowledge commit, `tune_run` 20261103_0838, evidence md5s and relative label, population counts, settings) to
-      `data/tune/bcfishpass_sets/`, and the log to `scripts/logs/habitat/<date>_bcfishpass_sets_score.txt`
+      `data/tune/parameter_sets/`, and the log to `scripts/logs/habitat/<date>_parameter_sets_score.txt`
 
 ## Phase 5: Report
 
-- [ ] `research/bcfishpass_parameter_sets.md` completed under its pre-registered readings: what the sets are and what
+- [ ] `research/parameter_sets.md` completed under its pre-registered readings: what the sets are and what
       each assumes, what was asked, how it was judged (a held-out score on groups the fit did not see; the region; why
       the nested selection is the fair comparator), the table of each set beside the tuned pick, `default` and the
       nested selection, where they agree and differ, channel width against MAD by group, spawning unscored and why,
       the caveats (no connectivity stage, `cw_deploy` widths, the inert first-order exception, link's segment
       gradient, the MAD source, constant-group scoring), then the specification; every number from the tables, with
       the run it came from
-- [ ] `research/README.md` row; `CLAUDE.md` layout line for `data/tune/bcfishpass_sets/` (and that no publisher reads
+- [ ] `research/README.md` row; `CLAUDE.md` layout line for `data/tune/parameter_sets/` (and that no publisher reads
       it); `scripts/README.md` if the data-raw scripts are listed there
 - [ ] #276's body links the research file and states the result in two sentences
-- [ ] File the spawning follow-up issue (decision (b)): score the CH spawning sets, link's `default` and a tuned
+- [x] File the spawning follow-up issue (decision (b)), filed as #323: score the CH spawning sets, link's `default` and a tuned
       spawning rule against bcfishpass's `user_habitat_classification.csv` (and NuSEDS or the Province's spawning
       observations if they serve), its first step defining a test for a presence-mostly response; linked from #276's
       body and the research file

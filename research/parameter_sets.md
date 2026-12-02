@@ -1,9 +1,9 @@
 # Chinook habitat: bcfishpass's example parameter sets, scored by the tuning's tests
 
 **Verified:** 2026-12-02, readings and verdict rule only; no set has been scored yet · **Issues:** #276, #301, #139 ·
-**Produced by:** `data-raw/bcfishpass_sets_read.R` (tables `data/tune/bcfishpass_sets/ch_sets.csv` and
+**Produced by:** `data-raw/parameter_sets_read.R` (tables `data/tune/parameter_sets/ch_sets.csv` and
 `ch_set_methods.csv`, bcfishpass at `7bafb952c2602efc51bf86b5176ee063e3f14054`) and, to come,
-`data-raw/bcfishpass_sets_score.R`.
+`data-raw/parameter_sets_score.R`.
 
 **Status:** open. The readings and the verdict rule below are set before any score is made; the scoring script
 refuses to run unless they are committed and unchanged.

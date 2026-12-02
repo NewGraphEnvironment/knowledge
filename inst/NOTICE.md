@@ -103,8 +103,8 @@ The terms for redistributing these files are open in
 - **EcoCat report text**: the `priority_*` files, `data/priority_farmed_all.csv`, `data/rag_priorities.*`,
   `data/corpus_tags.csv`, the `context_*.md` files and `data/pine/reports_found.md`.
 - **bcfishpass**: `data/pine/gnis_seed_ambiguity.csv` and `data/pine/priority_pine_enriched.csv`; and the example
-  parameter sets' chinook thresholds and per-group methods in `data/tune/bcfishpass_sets/`, which
-  `data-raw/bcfishpass_sets_read.R` copies from bcfishpass's `parameters/` and the tables scored from them (#276).
+  parameter sets' chinook thresholds and per-group methods in `data/tune/parameter_sets/`, which
+  `data-raw/parameter_sets_read.R` copies from bcfishpass's `parameters/` and the tables scored from them (#276).
   bcfishpass's `LICENSE` puts its software under Apache 2.0 and its database under the ODbL, and does not say which
   covers the parameter files.
 - **Modelled flows** (PCIC's, through wet) carried on the segments in `inst/vignette-data/bulk_segments.rds`.

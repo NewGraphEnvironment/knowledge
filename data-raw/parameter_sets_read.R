@@ -1,4 +1,4 @@
-# data-raw/bcfishpass_sets_read.R
+# data-raw/parameter_sets_read.R
 # ---------------------------------------------------------------------------
 # #276 Phase 1: read bcfishpass's example parameter sets and reduce them to the distinct chinook rules.
 #
@@ -23,9 +23,9 @@
 # INPUT:  bcfishpass at `bfp_sha` over HTTPS (parameters/README.md, each example folder's two CSVs and README, the
 #         CH SQL); data/tune/CH_rear_{groups,summary}.csv; the evidence ledger the summary names; the link
 #         repository at LINK_REPO (default ../link). No database.
-# OUTPUT: data/tune/bcfishpass_sets/ch_sets.csv          one row per example folder, and link's `default`
-#         data/tune/bcfishpass_sets/ch_set_methods.csv   folder x group x method, for the groups each file lists
-# RUN:    Rscript data-raw/bcfishpass_sets_read.R   (repo root)
+# OUTPUT: data/tune/parameter_sets/ch_sets.csv          one row per example folder, and link's `default`
+#         data/tune/parameter_sets/ch_set_methods.csv   folder x group x method, for the groups each file lists
+# RUN:    Rscript data-raw/parameter_sets_read.R   (repo root)
 # ---------------------------------------------------------------------------
 pkgload::load_all(quiet = TRUE)
 options(warn = 1)
@@ -36,7 +36,7 @@ sql_path <- "model/02_habitat_linear/sql/load_habitat_linear_ch.sql"
 folders <- c("example_ccira", "example_cwf", "example_fptwg", "example_newgraph", "example_psf_fraser",
              "example_testing")
 link_repo <- Sys.getenv("LINK_REPO", "../link")
-out_dir <- "data/tune/bcfishpass_sets"
+out_dir <- "data/tune/parameter_sets"
 fs::dir_create(out_dir)
 
 fetch <- function(path, required = TRUE) {
@@ -145,17 +145,18 @@ sets$spawn_rule_id <- ids(sig_spawn, "S")
 
 covered <- sets$rear45_cw + sets$rear45_mad
 sets$rear_scored <- sets$ch_thresholds & covered >= 29L & sets$set != "link_default"
-sets$why_not_scored <- ifelse(
-  sets$set == "link_default", "link's default, scored in the published run",
-  ifelse(!sets$ch_thresholds, "no CH thresholds (access model only)",
-         ifelse(covered < 29L, sprintf("lists %d of the 45 groups chinook rearing is scored on", covered), "")))
+sets$why_not_scored <- ""
+sets$why_not_scored[covered < 29L] <- sprintf("lists %d of the 45 groups chinook rearing is scored on",
+                                              covered[covered < 29L])
+sets$why_not_scored[!sets$ch_thresholds] <- "no CH thresholds (access model only)"
+sets$why_not_scored[sets$set == "link_default"] <- "link's default, scored in the published run"
 sets$spawn_scored <- FALSE
-sets$spawn_why_not_scored <- "no chinook spawner evidence among the visits: CH_spawn is no_response in the published run"
-sets$spawn_rule_sql <- ifelse(
-  sets$set == "link_default", "link's own predicate (rules.yaml at the sha)",
-  paste("gradient <= spawn_gradient_max and accessible, and: in a cw group, (channel width > spawn_channel_width_min",
-        "or a river polygon) and channel width <= spawn_channel_width_max; in a mad group, MAD > spawn_mad_min or",
-        "stream order >= 8; streams and rivers only"))
+sets$spawn_why_not_scored <- paste("no chinook spawner evidence among the visits: CH_spawn is no_response in the",
+                                   "published run")
+spawn_sql <- paste("gradient <= spawn_gradient_max and accessible, and: in a cw group, (channel width >",
+                   "spawn_channel_width_min or a river polygon) and channel width <= spawn_channel_width_max; in a",
+                   "mad group, MAD > spawn_mad_min or stream order >= 8; streams and rivers only")
+sets$spawn_rule_sql <- ifelse(sets$set == "link_default", "link's own predicate (rules.yaml at the sha)", spawn_sql)
 sets$discharge_source <- ifelse(sets$set == "link_default", "set by link's own configuration", discharge_source)
 
 utils::write.csv(sets, file.path(out_dir, "ch_sets.csv"), row.names = FALSE, na = "")

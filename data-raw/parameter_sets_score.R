@@ -1,7 +1,7 @@
-# data-raw/bcfishpass_sets_score.R
+# data-raw/parameter_sets_score.R
 # ---------------------------------------------------------------------------
 # #276 Phase 4: score bcfishpass's example parameter sets on chinook rearing with the tuning's own tests.
-# research/bcfishpass_parameter_sets.md ("The readings", "The verdict rule") sets the readings; this scores them.
+# research/parameter_sets.md ("The readings", "The verdict rule") sets the readings; this scores them.
 #
 # WHY / DESIGN NOTES:
 #   - THE RULE COMES FIRST. The script refuses unless the research file, this script and R/ are committed and clean,
@@ -17,32 +17,32 @@
 #     guard is on the control only: in the joint call a set may beat the published best, which moves the best and
 #     the region, and that is a result.
 #   - A SET JOINS THE GRID AS A CANDIDATE NEVER PICKED: departures NA (sorted last by the pick), not the default, no
-#     exception, a name no grid rule can take (bfp_<set>_<flow>). Its in/out comes from .bfp_rule_in(), the
+#     exception, a name no grid rule can take (set_<set>_<flow>). Its in/out comes from .set_rule_in(), the
 #     rendering of bcfishpass's CH rearing SQL. Its region on seeds 55 to 58 comes from one extra = FALSE call per
 #     seed. The joint call's pick and recommended columns are not findings and are not written.
 #   - MAD TWICE: wet's (mad_pick, the tuned rules' flow) and fwapg's (mad_m3s, the visit's own line's
 #     fwa_stream_networks_discharge value, the table bcfishpass's SQL reads). Width is cw_deploy, the tuned rules'
 #     width, never the visits' own field measurements.
-#   - NOTHING IS GRADED, COMPARED OR PUBLISHED. Every output is under data/tune/bcfishpass_sets/, which 0325, 0330 and
+#   - NOTHING IS GRADED, COMPARED OR PUBLISHED. Every output is under data/tune/parameter_sets/, which 0325, 0330 and
 #     knw_thresholds_table() never read (they list data/tune/ at its top level).
 #
 # INPUT:  EVIDENCE_DIR (default data/fdis/derived; from a worktree, the main checkout's) {visits_link,visits_species,
-#         walks}.csv; data/tune/CH_rear_{summary,tune,groups,honest}.csv; data/tune/bcfishpass_sets/ch_sets.csv and
-#         ch_set_methods.csv (data-raw/bcfishpass_sets_read.R); research/bcfishpass_parameter_sets.md committed.
+#         walks}.csv; data/tune/CH_rear_{summary,tune,groups,honest}.csv; data/tune/parameter_sets/ch_sets.csv and
+#         ch_set_methods.csv (data-raw/parameter_sets_read.R); research/parameter_sets.md committed.
 #         No database.
-# OUTPUT: data/tune/bcfishpass_sets/ch_rear_scores.csv    each set row beside the pick, best, default and no rule
-#         data/tune/bcfishpass_sets/ch_rear_by_group.csv  each group's held-out deviance under each
-#         data/tune/bcfishpass_sets/ch_rear_agree.csv     visit cross-tabs of each set against the pick and default
-#         data/tune/bcfishpass_sets/ch_rear_cw_mad.csv    channel width against MAD over the groups, per MAD source
-#         data/tune/bcfishpass_sets/ch_rear_run.csv       the run's record
-# RUN:    EVIDENCE_DIR=<dir> Rscript data-raw/bcfishpass_sets_score.R \
-#           > scripts/logs/habitat/<yyyymmdd>_bcfishpass_sets_score.txt 2>&1     (repo root; WORKERS=8)
+# OUTPUT: data/tune/parameter_sets/ch_rear_scores.csv    each set row beside the pick, best, default and no rule
+#         data/tune/parameter_sets/ch_rear_by_group.csv  each group's held-out deviance under each
+#         data/tune/parameter_sets/ch_rear_agree.csv     visit cross-tabs of each set against the pick and default
+#         data/tune/parameter_sets/ch_rear_cw_mad.csv    channel width against MAD over the groups, per MAD source
+#         data/tune/parameter_sets/ch_rear_run.csv       the run's record
+# RUN:    EVIDENCE_DIR=<dir> Rscript data-raw/parameter_sets_score.R \
+#           > scripts/logs/habitat/<yyyymmdd>_parameter_sets_score.txt 2>&1     (repo root; WORKERS=8)
 # ---------------------------------------------------------------------------
 pkgload::load_all(quiet = TRUE)
 options(warn = 1)
 
-rule_file <- "research/bcfishpass_parameter_sets.md"
-out_dir <- "data/tune/bcfishpass_sets"
+rule_file <- "research/parameter_sets.md"
+out_dir <- "data/tune/parameter_sets"
 key <- "CH_rear"
 ev_dir <- Sys.getenv("EVIDENCE_DIR", "data/fdis/derived")
 workers <- as.integer(Sys.getenv("WORKERS", max(1L, min(8L, parallel::detectCores() - 2L))))
@@ -55,7 +55,7 @@ git <- function(...) {
   if (!is.null(attr(out, "status"))) stop("git ", paste(c(...), collapse = " "), " failed", call. = FALSE)
   out
 }
-dirty <- git("status", "--porcelain", "--", rule_file, "data-raw/bcfishpass_sets_score.R", "R", "DESCRIPTION",
+dirty <- git("status", "--porcelain", "--", rule_file, "data-raw/parameter_sets_score.R", "R", "DESCRIPTION",
              file.path(out_dir, "ch_sets.csv"), file.path(out_dir, "ch_set_methods.csv"))
 if (length(dirty)) {
   stop("commit first, so the run record's HEAD reproduces the run: ", paste(dirty, collapse = "; "), call. = FALSE)
@@ -66,7 +66,7 @@ rule_block <- function(lines) {
   nxt <- which(seq_along(lines) > v & grepl("^#{2,3} ", lines))[1]
   lines[v:(if (is.na(nxt)) length(lines) else nxt - 1L)]
 }
-rule_commit <- git("log", "--reverse", "--format=%H", shQuote("-S### The verdict rule"), "--", rule_file)[1]
+rule_commit <- git("log", "--follow", "--reverse", "--format=%H", shQuote("-S### The verdict rule"), "--", rule_file)[1]
 if (is.na(rule_commit)) stop(rule_file, " sets no committed verdict rule", call. = FALSE)
 rule_then <- rule_block(git("show", paste0(rule_commit, ":", rule_file)))
 if (is.null(rule_then) || !identical(rule_then, rule_block(readLines(rule_file)))) {
@@ -116,19 +116,21 @@ sets <- utils::read.csv(file.path(out_dir, "ch_sets.csv"), stringsAsFactors = FA
 set_methods <- utils::read.csv(file.path(out_dir, "ch_set_methods.csv"), stringsAsFactors = FALSE)
 bfp_sha <- unique(sets$sha[sets$set != "link_default"])
 if (length(bfp_sha) != 1L) stop("ch_sets.csv names more than one bcfishpass commit", call. = FALSE)
-thr_of <- function(s) sets[sets$set == s, c("rear_gradient_max", "rear_channel_width_min", "rear_channel_width_max",
-                                             "rear_mad_min", "rear_mad_max")]
+cols_thr <- c("rear_gradient_max", "rear_channel_width_min", "rear_channel_width_max", "rear_mad_min", "rear_mad_max")
+thr_of <- function(s) {
+  sets[sets$set == s, cols_thr]
+}
 meth_of <- function(s) {
   m <- set_methods[set_methods$set == s, ]
   stats::setNames(m$model, m$watershed_group_code)
 }
 wsg45 <- levels(dm$wsg)
 row_def <- data.frame(
-  rule = c("bfp_fptwg", "bfp_cwf_wet", "bfp_cwf_fwapg", "bfp_psf_fraser_wet", "bfp_psf_fraser_fwapg",
-           "bfp_allmad_wet", "bfp_allmad_fwapg"),
-  bfp_set = c("example_fptwg", "example_cwf", "example_cwf", "example_psf_fraser", "example_psf_fraser",
-              "allmad", "allmad"),
-  bfp_mad = c("mad_pick", "mad_pick", "mad_m3s", "mad_pick", "mad_m3s", "mad_pick", "mad_m3s"),
+  rule = c("set_fptwg", "set_cwf_wet", "set_cwf_fwapg", "set_psf_fraser_wet", "set_psf_fraser_fwapg",
+           "set_allmad_wet", "set_allmad_fwapg"),
+  set_name = c("example_fptwg", "example_cwf", "example_cwf", "example_psf_fraser", "example_psf_fraser", "allmad",
+               "allmad"),
+  set_mad = c("mad_pick", "mad_pick", "mad_m3s", "mad_pick", "mad_m3s", "mad_pick", "mad_m3s"),
   stringsAsFactors = FALSE
 )
 set_thr <- list(example_fptwg = thr_of("example_fptwg"), example_cwf = thr_of("example_cwf"),
@@ -139,7 +141,7 @@ set_meth <- list(example_fptwg = meth_of("example_fptwg"), example_cwf = meth_of
 if (!identical(unlist(set_thr$allmad), unlist(set_thr$example_psf_fraser))) {
   stop("allmad takes example_cwf's thresholds, which should be example_psf_fraser's too", call. = FALSE)
 }
-if (any(grepl("^bfp_", tab_pub$rule))) stop("a published rule takes a set row's name", call. = FALSE)
+if (any(grepl("^set_", tab_pub$rule))) stop("a published rule takes a set row's name", call. = FALSE)
 
 # ---- the grids and the closure ----
 cols_grid <- c("rule", "size_var", "size_min", "grad_max", "exc_q", "exc_d", "departures", "departures_flow",
@@ -147,42 +149,43 @@ cols_grid <- c("rule", "size_var", "size_min", "grad_max", "exc_q", "exc_d", "de
 grid_pub <- tab_pub[, cols_grid]
 grid_pub$is_default <- as.logical(grid_pub$is_default)
 grid_pub$is_link_tuned <- as.logical(grid_pub$is_link_tuned)
-grid_pub$bfp_set <- NA_character_
-grid_pub$bfp_mad <- NA_character_
-grid_sets <- data.frame(rule = row_def$rule, size_var = "bfp", size_min = NA_real_,
-                        grad_max = vapply(row_def$bfp_set, function(s) set_thr[[s]]$rear_gradient_max, numeric(1)),
+grid_pub$set_name <- NA_character_
+grid_pub$set_mad <- NA_character_
+grid_sets <- data.frame(rule = row_def$rule, size_var = "set", size_min = NA_real_,
+                        grad_max = vapply(row_def$set_name, function(s) set_thr[[s]]$rear_gradient_max, numeric(1)),
                         exc_q = NA_real_, exc_d = NA_real_, departures = NA_integer_, departures_flow = NA_integer_,
-                        is_default = FALSE, is_link_tuned = FALSE, bfp_set = row_def$bfp_set,
-                        bfp_mad = row_def$bfp_mad, stringsAsFactors = FALSE)
+                        is_default = FALSE, is_link_tuned = FALSE, set_name = row_def$set_name,
+                        set_mad = row_def$set_mad, stringsAsFactors = FALSE)
 rownames(grid_sets) <- NULL
 grid_joint <- rbind(grid_pub, grid_sets)
 wi <- knw_walk_index(walks)
 cols_pub <- c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick")
 set_in <- function(dd, r) {
-  .bfp_rule_in(dd, set_thr[[r$bfp_set]], set_meth[[r$bfp_set]],
-               cols = c(grad = "segment_gradient", width = "cw_deploy", mad = r$bfp_mad, wsg = "wsg"),
+  .set_rule_in(dd, set_thr[[r$set_name]], set_meth[[r$set_name]],
+               cols = c(grad = "segment_gradient", width = "cw_deploy", mad = r$set_mad, wsg = "wsg"),
                edge_stream = edge_stream)
 }
 rule_in <- function(dd, r) {
-  if (!is.na(r$bfp_set)) return(set_in(dd, r))
+  if (!is.na(r$set_name)) return(set_in(dd, r))
   knw_rule_in(dd, r, walks = wi, cols = cols_pub, src = "pick", edge_stream = edge_stream)
 }
 
 # ---- hard checks on the rendering, and the counts the report quotes ----
-X <- vapply(seq_len(nrow(grid_sets)), function(i) set_in(dm, grid_sets[i, , drop = FALSE]), logical(nrow(dm)))
-colnames(X) <- grid_sets$rule
+ins_sets <- vapply(seq_len(nrow(grid_sets)), function(i) set_in(dm, grid_sets[i, , drop = FALSE]),
+                   logical(nrow(dm)))
+colnames(ins_sets) <- grid_sets$rule
 in_default <- rule_in(dm, grid_pub[grid_pub$is_default, , drop = FALSE])
 in_pick <- rule_in(dm, grid_pub[grid_pub$rule == summ$rule_recommended, , drop = FALSE])
-in_newgraph <- .bfp_rule_in(dm, thr_of("example_newgraph"), meth_of("example_newgraph"),
+in_newgraph <- .set_rule_in(dm, thr_of("example_newgraph"), meth_of("example_newgraph"),
                             cols = c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick", wsg = "wsg"),
                             edge_stream = edge_stream)
 g <- dm$segment_gradient
 checks <- c(
   newgraph_is_default = identical(in_newgraph, in_default),
-  fptwg_differs_only_0.05_to_0.0549 = all(in_default[X[, "bfp_fptwg"] != in_default] &
-                                            g[X[, "bfp_fptwg"] != in_default] > 0.05 &
-                                            g[X[, "bfp_fptwg"] != in_default] <= 0.0549),
-  psf_fwapg_is_allmad_fwapg = identical(X[, "bfp_psf_fraser_fwapg"], X[, "bfp_allmad_fwapg"]),
+  fptwg_differs_only_0.05_to_0.0549 = all(in_default[ins_sets[, "set_fptwg"] != in_default] &
+                                            g[ins_sets[, "set_fptwg"] != in_default] > 0.05 &
+                                            g[ins_sets[, "set_fptwg"] != in_default] <= 0.0549),
+  psf_fwapg_is_allmad_fwapg = identical(ins_sets[, "set_psf_fraser_fwapg"], ins_sets[, "set_allmad_fwapg"]),
   no_first_order_width = !any(dm$stream_order %in% 1L & !is.na(dm$cw_deploy))
 )
 print(checks)
@@ -208,7 +211,7 @@ if (!identical(sort(names(has_fwapg)[!has_fwapg]), sort(setdiff(wsg45, psf_mad))
   cat("note: the groups with no fwapg MAD are not exactly example_psf_fraser's unlisted ones\n")
 }
 cat("\nvisits in / detections in:\n")
-ins <- cbind(X, default = in_default, pick = in_pick)
+ins <- cbind(ins_sets, default = in_default, pick = in_pick)
 print(data.frame(rule = colnames(ins), visits_in = colSums(ins), detections_in = colSums(ins * dm$U)),
       row.names = FALSE)
 
@@ -292,8 +295,8 @@ score_row <- function(r) {
   data.frame(
     rule = r, kind = if (r %in% grid_sets$rule) "set" else if (r == rec_rule) "pick" else if (r == def_rule)
       "default" else if (r == best_rule) "best" else "link_tuned",
-    bfp_set = if (r %in% grid_sets$rule) grid_sets$bfp_set[grid_sets$rule == r] else NA,
-    mad_source = if (r %in% grid_sets$rule) grid_sets$bfp_mad[grid_sets$rule == r] else NA,
+    set_name = if (r %in% grid_sets$rule) grid_sets$set_name[grid_sets$rule == r] else NA,
+    mad_source = if (r %in% grid_sets$rule) grid_sets$set_mad[grid_sets$rule == r] else NA,
     visits_in = row$n_in, detections_in = row$n_detect_in, dev_heldout = row$dev_heldout,
     ddev_best = row$ddev_best, se_diff = row$se_diff, in_region = row$in_region,
     boot_region_share = row$boot_region_share,
@@ -308,19 +311,22 @@ score_row <- function(r) {
 }
 scores <- do.call(rbind, lapply(show, score_row))
 null_fs <- vapply(1:5, function(k) sum(jt$group_null[fold == k]), numeric(1))
-scores <- rbind(scores, data.frame(
-  rule = "no rule", kind = "null", bfp_set = NA, mad_source = NA, visits_in = 0, detections_in = 0,
+row_null <- data.frame(
+  rule = "no rule", kind = "null", set_name = NA, mad_source = NA, visits_in = 0, detections_in = 0,
   dev_heldout = sum(jt$group_null), ddev_best = NA, se_diff = NA, in_region = NA, boot_region_share = NA,
   seeds_in_region = NA, seeds_best = NA, seed55_in_region = NA, seed56_in_region = NA, seed57_in_region = NA,
   seed58_in_region = NA, diff_default = NA, se_default = NA, diff_pick = NA, se_pick = NA, dev_fold1 = null_fs[1],
-  dev_fold2 = null_fs[2], dev_fold3 = null_fs[3], dev_fold4 = null_fs[4], dev_fold5 = null_fs[5], verdict = NA),
-  data.frame(
-  rule = "nested selection", kind = "nested", bfp_set = NA, mad_source = NA, visits_in = NA, detections_in = NA,
+  dev_fold2 = null_fs[2], dev_fold3 = null_fs[3], dev_fold4 = null_fs[4], dev_fold5 = null_fs[5], verdict = NA
+)
+row_nested <- data.frame(
+  rule = "nested selection", kind = "nested", set_name = NA, mad_source = NA, visits_in = NA, detections_in = NA,
   dev_heldout = sum(ctl$honest$dev_rec), ddev_best = NA, se_diff = NA, in_region = NA, boot_region_share = NA,
   seeds_in_region = NA, seeds_best = NA, seed55_in_region = NA, seed56_in_region = NA, seed57_in_region = NA,
   seed58_in_region = NA, diff_default = NA, se_default = NA, diff_pick = NA, se_pick = NA,
   dev_fold1 = ctl$honest$dev_rec[1], dev_fold2 = ctl$honest$dev_rec[2], dev_fold3 = ctl$honest$dev_rec[3],
-  dev_fold4 = ctl$honest$dev_rec[4], dev_fold5 = ctl$honest$dev_rec[5], verdict = NA))
+  dev_fold4 = ctl$honest$dev_rec[4], dev_fold5 = ctl$honest$dev_rec[5], verdict = NA
+)
+scores <- rbind(scores, row_null, row_nested)
 if (max(abs(ctl$honest$dev_rec - hon_pub$dev_rec)) > 1e-3) stop("the nested selection moved", call. = FALSE)
 num <- vapply(scores, is.double, logical(1))
 scores[num] <- lapply(scores[num], round, 6)
@@ -331,9 +337,10 @@ print(scores[, c("rule", "kind", "visits_in", "detections_in", "dev_heldout", "d
 
 # ---- reading 2: example_psf_fraser on its own 29 groups ----
 psf_rows <- rownames(gd)[rownames(gd) %in% psf_mad]
-psf_own <- do.call(rbind, lapply(c("bfp_psf_fraser_wet", "bfp_psf_fraser_fwapg"), function(r) {
+psf_own <- do.call(rbind, lapply(c("set_psf_fraser_wet", "set_psf_fraser_fwapg"), function(r) {
   p <- pair(r, rec_rule, psf_rows)
-  data.frame(rule = r, groups = length(psf_rows), dev_set = sum(gd[psf_rows, r]), dev_pick = sum(gd[psf_rows, rec_rule]),
+  data.frame(rule = r, groups = length(psf_rows), dev_set = sum(gd[psf_rows, r]),
+             dev_pick = sum(gd[psf_rows, rec_rule]),
              dev_default = sum(gd[psf_rows, def_rule]), dev_null = sum(jt$group_null[psf_rows]),
              diff_pick = p[["diff"]], se_pick = p[["se"]])
 }))
@@ -355,8 +362,8 @@ for (i in seq_len(nrow(scores))) {
   nm <- if (scores$kind[i] == "set") scores$rule[i] else scores$kind[i]
   by_group[[paste0("dev_", nm)]] <- unname(gd[, scores$rule[i]])
 }
-by_group$cw_minus_mad_wet <- by_group$dev_bfp_fptwg - by_group$dev_bfp_allmad_wet
-by_group$cw_minus_mad_fwapg <- ifelse(by_group$fwapg_mad, by_group$dev_bfp_fptwg - by_group$dev_bfp_allmad_fwapg, NA)
+by_group$cw_minus_mad_wet <- by_group$dev_set_fptwg - by_group$dev_set_allmad_wet
+by_group$cw_minus_mad_fwapg <- ifelse(by_group$fwapg_mad, by_group$dev_set_fptwg - by_group$dev_set_allmad_fwapg, NA)
 num <- vapply(by_group, is.double, logical(1))
 by_group[num] <- lapply(by_group[num], round, 6)
 cw_mad <- do.call(rbind, lapply(c("wet", "fwapg"), function(src) {
@@ -379,8 +386,8 @@ xt <- function(a, b, u, wsg) {
   rbind(cbind(watershed_group_code = "all", all), agg)
 }
 agree <- do.call(rbind, lapply(grid_sets$rule, function(r) {
-  rbind(cbind(set = r, against = "pick", xt(X[, r], in_pick, dm$U, as.character(dm$wsg))),
-        cbind(set = r, against = "default", xt(X[, r], in_default, dm$U, as.character(dm$wsg))))
+  rbind(cbind(set = r, against = "pick", xt(ins_sets[, r], in_pick, dm$U, as.character(dm$wsg))),
+        cbind(set = r, against = "default", xt(ins_sets[, r], in_default, dm$U, as.character(dm$wsg))))
 }))
 agree <- agree[order(agree$set, agree$against, agree$watershed_group_code != "all", agree$watershed_group_code,
                      agree$cell), ]
@@ -402,7 +409,8 @@ utils::write.csv(scores, file.path(out_dir, "ch_rear_scores.csv"), row.names = F
 utils::write.csv(by_group, file.path(out_dir, "ch_rear_by_group.csv"), row.names = FALSE, na = "")
 utils::write.csv(agree, file.path(out_dir, "ch_rear_agree.csv"), row.names = FALSE, na = "")
 utils::write.csv(cbind(cw_mad), file.path(out_dir, "ch_rear_cw_mad.csv"), row.names = FALSE, na = "")
-utils::write.csv(cbind(run, psf_own_wet_diff = round(psf_own$diff_pick[1], 6), psf_own_wet_se = round(psf_own$se_pick[1], 6),
+utils::write.csv(cbind(run, psf_own_wet_diff = round(psf_own$diff_pick[1], 6),
+                       psf_own_wet_se = round(psf_own$se_pick[1], 6),
                        psf_own_fwapg_diff = round(psf_own$diff_pick[2], 6),
                        psf_own_fwapg_se = round(psf_own$se_pick[2], 6),
                        psf_own_dev_wet = round(psf_own$dev_set[1], 6), psf_own_dev_fwapg = round(psf_own$dev_set[2], 6),
