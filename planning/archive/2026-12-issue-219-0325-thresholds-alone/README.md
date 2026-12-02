@@ -14,7 +14,7 @@ What was learned: the review rounds found three cases of one mechanism (a fact a
 another artifact or a wider key set than the values themselves): the ledger's tokens parsed with an assumed line
 shape, the tuning run taken from the records while the values come from the summaries, and the grade set's run
 taken over withheld keys. Round 4 enumerated all 33 published values against their sources. The bundle rebuild
-turned up a host-state trap: m4's main checkout holds the archived `fdis_sites.csv` (`2de46c60`), while #231's
+turned up a host-state pitfall: m4's main checkout holds the archived `fdis_sites.csv` (`2de46c60`), while #231's
 bundle had pinned the copy with the site span (`081ef5be`, only in m4's `knowledge-231` worktree). A rebuild from
 the main checkout silently dropped two example columns; the slot-by-slot comparison caught it.
 
