@@ -117,7 +117,8 @@ wfs_hits <- function(cql = NULL) {
 layer_rds <- Sys.getenv("LAYER_RDS", "")
 if (nzchar(layer_rds)) {
   ly <- readRDS(layer_rds)
-  say("Layer: %s as saved in %s (%d rows with a gradient, read %s).", layer, layer_rds, nrow(ly), attr(ly, "read_at"))
+  say("Layer: %s as saved in %s: %d rows of %s with a gradient (the WFS's own counts), read %s.", layer, layer_rds,
+      nrow(ly), format(attr(ly, "rows_all")), attr(ly, "read_at"))
 } else {
   n_all <- wfs_hits()
   n_grad <- wfs_hits("GRADIENT IS NOT NULL")
