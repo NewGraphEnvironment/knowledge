@@ -101,8 +101,11 @@ tt <- knw_thresholds_table(tune_dir, evidence_version, run_uid, link_sha, compar
 # the grade set's description says how the grades were made: each table records it from the call that made it (#72), and
 # a table written before the record (#57, #65) or on another convention is refused rather than described wrongly.
 # ONLY=thresholds holds the rows to the records, which are those first rows' constant columns (#119)
-heads <- if (thr_only) recs else lapply(gfiles, function(f) read_csv(f, n_max = 1, show_col_types = FALSE,
-                                                                     col_types = cols(.default = "c")))
+if (thr_only) {
+  heads <- recs
+} else {
+  heads <- lapply(gfiles, function(f) read_csv(f, n_max = 1, show_col_types = FALSE, col_types = cols(.default = "c")))
+}
 names(heads) <- gnames
 stale <- names(heads)[!vapply(heads, function(h) {
   all(c("ref_population", "ref_edge", "walk", "walk_md5", "discharge_load", "grade_withheld", "null_heldout_curve",
@@ -153,8 +156,8 @@ if (length(led_load) != 1 || !identical(loads, led_load)) {
        "\n  ledger:  ", paste(led_load, collapse = " | "))
 }
 if (length(led_tok) != 1 || !identical(gsub(".", " ", led_tok, fixed = TRUE), link_tokens)) {
-  stop("the grade records' link build (", link_tokens, ") is not the one ", ledger_path, " records (build_record tokens: ",
-       paste(led_tok, collapse = " | "), ")")
+  stop("the grade records' link build (", link_tokens, ") is not the one ", ledger_path,
+       " records (build_record tokens: ", paste(led_tok, collapse = " | "), ")")
 }
 if (!thr_only) {
   # the database's discharge load when this publishes, which wet republished on 2026-10-19 (wet#103), after #57 tuned
@@ -207,9 +210,11 @@ tables_thr <- data.frame(
     paste0("One row per species x stage x component (size, gradient, exception_q, exception_d) of the rule recommended by the tuning run (", tune_runs, ", by the method of knowledge#57): the value in link's parameter name and unit, the range of values within one SE (a parsimony rule of thumb fixed before the run) on the main reading, the readings the rule holds in, the rule the same pick makes at 1.96 SE (rule_196) and whether it keeps the row's value (holds_196), the same picks from link's flow version of default (rule_flow, rule_flow_196), the scope link applies the near-river pair on as the comparison ran it (near_river_scope: both, or wetland_flow; empty where the rule has no pair), default's value and whether default is inside the region, the visits, detections and groups scored, the power label, the gradient the rule was scored on (curve_grad: segment_gradient, link's own segment gradient, knowledge#92), the evidence version, link run and link build the rule was scored on (link_tokens, the build in link's own tokens: ", link_tokens, ", link's ", network, "), and config, the link bundle whose parameter names the values are given in. The grade is expected use, not habitat quality."),
     "The watershed groups each rule_id was scored on (groups with both outcomes), with the fold each held out in."),
   stringsAsFactors = FALSE)
+note_thr <- sprintf(paste("Tuned thresholds for every species and stage the electrofishing evidence can speak to,",
+                          "scored on link's %s (link run %s, build %s) in tuning run %s."),
+                    network, run_uid, link_tokens, tune_runs)
 man_thr <- knw_publish(tables_thr, "data/publish/thresholds_v1", id = "knowledge/thresholds/v1",
-                  note = sprintf("Tuned thresholds for every species and stage the electrofishing evidence can speak to, scored on link's %s (link run %s, build %s) in tuning run %s.",
-                                 network, run_uid, link_tokens, tune_runs),
+                  note = note_thr,
                   provenance = prov, s3 = if (publish) s3 else NULL, republish = republish,
                   receipt = list(output = "thresholds", recipe = recipe_of(gnames), summary = list(rows = nrow(tt$thresholds))))
 
@@ -245,9 +250,11 @@ tables_gr <- data.frame(
   table = "habitat_grade", source = gpath, script = "scripts/0325-publish.R",
   description = paste0("One row per segment of link's ", network, " (link_tokens ", link_tokens, ") x species x stage: the segment's FWA position key, its link access code, and its grade (expected use per standard electrofishing visit, read at the segment's own walked distance, from its downstream end to the bank of the first river of the rule's exception flow, or of 10 m3/s where the rule has none, relative to the 95th percentile of accessible stream-branch segments, 0-1, NA where inaccessible or the size or gradient is missing) in fifths; stream_branch, TRUE on the FWA edge types the curve's visits were on (", paste(edge_stream, collapse = ", "), "), FALSE on lines through lakes, wetlands and double-line rivers and on other connectors, where the grade extrapolates the curve past the visits it was fitted on; with the rule_id it was graded under, config (the link bundle whose parameter names the rule's values are given in), link's build as its tokens, and the link run and evidence version (knowledge#57, knowledge#65, knowledge#73)."),
   stringsAsFactors = FALSE)
+note_grade <- sprintf(paste("Expected-use grades for every segment of each tuned species' groups on link's %s",
+                            "(link run %s, build %s), from tuning run %s. Hive-partitioned by species_code and stage."),
+                      network, run_uid, link_tokens, tune_runs)
 man_grade <- knw_publish(tables_gr, "data/publish/habitat_grade_v1", id = "knowledge/habitat_grade/v1",
-                  note = sprintf("Expected-use grades for every segment of each tuned species' groups on link's %s (link run %s, build %s), from tuning run %s. Hive-partitioned by species_code and stage.",
-                                 network, run_uid, link_tokens, tune_runs),
+                  note = note_grade,
                   provenance = prov_grade, s3 = if (publish) s3 else NULL, republish = republish, hive = "habitat_grade",
                   receipt = list(output = "habitat_grade", recipe = recipe_of(gfiles),
                                  summary = list(rows = nrow(grades), graded_rows = sum(!is.na(grades$grade)),
