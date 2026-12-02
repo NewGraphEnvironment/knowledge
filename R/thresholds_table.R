@@ -37,7 +37,12 @@
 #' @param tune_dir `character(1)` the directory `scripts/0320` wrote (one
 #'   `<sp>_<stage>_summary.csv` per species × stage, bound here).
 #' @param evidence_version,link_run_uid,link_sha,config `character(1)` the
-#'   provenance every row carries.
+#'   provenance every row carries. `config` is the link bundle whose parameter
+#'   names the values are given in.
+#' @param link_tokens `character(1)` link's build as its output tokens,
+#'   `"<cut> <acc> <grad> <flow>"` (`scripts/0325` reads them from the grade
+#'   records), written on every row as `link_tokens`, last; `NA` where not
+#'   given (#219).
 #' @param d_floor `numeric(1)` the run's shortest exception distance (m), as given
 #'   to [knw_tune_run()], so the 1.96 replay picks as the run did.
 #' @param compare_dir `NULL` or `character(1)` the directory `scripts/0330` wrote
@@ -50,16 +55,20 @@
 #' @examples
 #' \dontrun{
 #' t <- knw_thresholds_table("data/tune", "knowledge/fdis/v3", "20261017_004619-3f4c713b",
-#'                           "a17e9177", "default", compare_dir = "data/compare")
+#'                           "a17e9177", "default", link_tokens = "cut-min acc-v5 grad-seg q-fwapg",
+#'                           compare_dir = "data/compare")
 #' t$thresholds
 #' }
 knw_thresholds_table <- function(tune_dir, evidence_version, link_run_uid, link_sha, config = "default",
-                                 d_floor = 200, compare_dir = NULL) {
+                                 d_floor = 200, compare_dir = NULL, link_tokens = NA_character_) {
   chk::chk_dir(tune_dir)
   if (!is.null(compare_dir)) chk::chk_dir(compare_dir)
   chk::chk_string(evidence_version)
   chk::chk_string(link_run_uid)
   chk::chk_string(link_sha)
+  chk::chk_string(config)
+  chk::chk_scalar(link_tokens)
+  if (!is.na(link_tokens)) chk::chk_string(link_tokens)
   files <- list.files(tune_dir, "_summary\\.csv$", full.names = TRUE)
   if (!length(files)) stop("no *_summary.csv in ", tune_dir, call. = FALSE)
   parts <- lapply(files, utils::read.csv, stringsAsFactors = FALSE)
@@ -178,6 +187,7 @@ knw_thresholds_table <- function(tune_dir, evidence_version, link_run_uid, link_
   thr$link_run_uid <- link_run_uid
   thr$link_sha <- link_sha
   thr$config <- config
+  thr$link_tokens <- as.character(link_tokens)
   gr <- do.call(rbind, groups)
   list(thresholds = tibble::as_tibble(thr), groups = tibble::as_tibble(gr))
 }

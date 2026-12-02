@@ -137,3 +137,11 @@ knw_build_record <- function(conn, schema, run_uid = NULL) {
   list(runs = keep, aside = lab[!kept], where = " WHERE run_uid = ANY($1::text[])",
        params = list(paste0("{", paste(keep, collapse = ","), "}")), fallback = FALSE)
 }
+
+# the tokens field of knw_build_record()'s line, as written there (link's tokens joined by "."), or NA where the line
+# carries none: the field ends at the next "; ", which a set-aside or fallback note may follow (#219)
+.knw_build_line_tokens <- function(line) {
+  if (length(line) != 1L || is.na(line)) return(NA_character_)
+  m <- regmatches(line, regexec("; tokens ([^;]+)", line))[[1]]
+  if (length(m) < 2L) NA_character_ else m[2]
+}

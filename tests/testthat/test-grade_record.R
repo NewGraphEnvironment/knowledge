@@ -66,3 +66,28 @@ test_that("a table from before the record's columns, a malformed record and a wr
   expect_error(knw_grade_record_read(p), "lacks grades_md5")
   expect_error(.knw_grade_record_path("data/tune/CH_rear_summary.csv"), "not a grade table")
 })
+
+# link's build tokens, read from the records 0325 publishes beside every row (#219)
+tok_rec <- function(cut = "cut-min", acc = "acc-v5", grad = "grad-seg", flow = "q-fwapg") {
+  data.frame(token_cut = cut, token_acc = acc, token_grad = grad, token_flow = flow, stringsAsFactors = FALSE)
+}
+
+test_that("the records' shared tokens come back as one string in link's order", {
+  expect_identical(.knw_link_tokens(list(tok_rec(), tok_rec())), "cut-min acc-v5 grad-seg q-fwapg")
+  expect_identical(.knw_link_tokens(list(a = tok_rec(cut = "cut-full-top"))), "cut-full-top acc-v5 grad-seg q-fwapg")
+})
+
+test_that("records on two builds, or with a token missing, name no build", {
+  expect_error(.knw_link_tokens(list(tok_rec(), tok_rec(acc = "acc-v6"))), "different link builds")
+  expect_error(.knw_link_tokens(list(tok_rec(), tok_rec(flow = NA))), "no link build tokens")
+  expect_error(.knw_link_tokens(list(tok_rec(grad = ""))), "no link build tokens")
+  expect_error(.knw_link_tokens(list()), "no grade records")
+})
+
+test_that("the cut token names the network in words, and an unknown one stops", {
+  expect_identical(.knw_network_words("cut-min"), "minimal network")
+  expect_identical(.knw_network_words("cut-full-top"), "full network")
+  expect_identical(.knw_network_words("cut-full-top-4"), "full network")
+  expect_error(.knw_network_words("cut-other"), "no words for link's cut token")
+  expect_error(.knw_network_words(NA_character_), "no words for link's cut token")
+})
