@@ -127,27 +127,27 @@ session's decisions (2026-12-02), each mechanism, revised by the Plan review (`p
 
 ## Phase 4: Score the sets on chinook rearing
 
-- [ ] `data-raw/parameter_sets_score.R`: `EVIDENCE_DIR` (default `data/fdis/derived`; from a worktree, the main
+- [x] `data-raw/parameter_sets_score.R`: `EVIDENCE_DIR` (default `data/fdis/derived`; from a worktree, the main
       checkout's), refused unless its three md5s are `CH_rear_summary.csv`'s `evidence_md5`; the population cut as
       `0320` cuts it; the closure: published rules through `knw_rule_in()` with `knw_walk_index(walks)`, `src = "pick"`,
       `cols = c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick")` and `edge_stream`, set rows through
       the set closure
-- [ ] Set rows: `fptwg` (all cw, 0.05), `psf_fraser` (its 29 MAD groups, 0.05; wet and fwapg), `cwf` (its methods,
+- [x] Set rows: `fptwg` (all cw, 0.05), `psf_fraser` (its 29 MAD groups, 0.05; wet and fwapg), `cwf` (its methods,
       0.05; wet and fwapg), and `allmad` (MAD in all 45, 0.05; wet and fwapg) for the per-group method comparison
-- [ ] Hard checks, printed and stopping on failure: `newgraph`'s in/out identical to `default`'s on every visit;
+- [x] Hard checks, printed and stopping on failure: `newgraph`'s in/out identical to `default`'s on every visit;
       `fptwg` differs from `default` only where 0.05 < gradient ≤ 0.0549; `psf` on fwapg identical to `allmad` on
       fwapg; each set's visits in and detections in logged (the review measured `default` 2,639/189, `fptwg`
       2,498/182, `cwf` wet 1,325/127, fwapg 1,242/103, `psf` wet 682/91, fwapg 599/67)
-- [ ] The control call and its guard (Decided at the gate), then the joint call, then seeds 55 to 58 with
+- [x] The control call and its guard (Decided at the gate), then the joint call, then seeds 55 to 58 with
       `extra = FALSE`; counts logged: visits with MAD over 100 on each source (none in the population), visits with no
       fwapg MAD (1,539; 74 in `psf_fraser`'s MAD groups), first-order visits with no width (1,082)
-- [ ] Readings: (1) every set's `dev_heldout`, `ddev_best`, `se_diff`, `in_region`, `boot_region_share` and region on
+- [x] Readings: (1) every set's `dev_heldout`, `ddev_best`, `se_diff`, `in_region`, `boot_region_share` and region on
       seeds 55 to 58, beside the pick, `default` and the nested selection, with per-fold sums beside
       `CH_rear_honest.csv`; (2) `psf_fraser` on its own 29 groups, with a paired SE against the pick; (3) per group,
       all-cw (`fptwg`) against all-MAD (`allmad`, wet; fwapg in the 29) beside the method `cwf` gives the group;
       (4) where they agree and differ: a visit-level cross-tab of each set against the pick and against `default`
       (both in, set only, rule only, neither, with detections), overall and by group
-- [ ] Write `ch_rear_scores.csv`, `ch_rear_by_group.csv`, `ch_rear_agree.csv` and `ch_rear_run.csv` (bcfishpass sha,
+- [x] Write `ch_rear_scores.csv`, `ch_rear_by_group.csv`, `ch_rear_agree.csv` and `ch_rear_run.csv` (bcfishpass sha,
       knowledge commit, `tune_run` 20261103_0838, evidence md5s and relative label, population counts, settings) to
       `data/tune/parameter_sets/`, and the log to `scripts/logs/habitat/<date>_parameter_sets_score.txt`
 

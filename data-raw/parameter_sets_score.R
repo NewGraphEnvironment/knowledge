@@ -64,7 +64,9 @@ rule_block <- function(lines) {
   v <- grep("^### The verdict rule", lines)[1]
   if (is.na(v)) return(NULL)
   nxt <- which(seq_along(lines) > v & grepl("^#{2,3} ", lines))[1]
-  lines[v:(if (is.na(nxt)) length(lines) else nxt - 1L)]
+  b <- lines[v:(if (is.na(nxt)) length(lines) else nxt - 1L)]
+  # the results are written after the rule, so the blank line before the next heading is not part of it
+  b[seq_len(max(which(nzchar(trimws(b)))))]
 }
 # the oldest commit that holds the rule, followed across the file's rename, with the file's name there (git's
 # --follow ignores --reverse, so the oldest is the last listed)

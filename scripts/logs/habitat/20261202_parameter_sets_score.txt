@@ -1,0 +1,150 @@
+verdict rule: research/parameter_sets.md first committed at 6464baa6384c9042261b76094ff932a2d1fba76e and unchanged since
+HEAD:         b942fe646ef4f3fa01cc3cbfb04f674f2c690452 
+started:      2026-12-02T22:40:54Z 
+workers:      8 
+
+published run: 20261103_0838 recommended mad>=0.75|g<=0.09|Q3@D1000 
+evidence:      ../knowledge/data/fdis/derived c746c5829c605fb7711feba0ec9d4d93;6a2e28f1afb46a02c357ac044f8d09e3;2e0f0f419022da0f5ac51a3869486a80 
+population: 7823 visits in 111 groups; modelled 4858 visits, 234 with chinook, 45 groups
+              newgraph_is_default fptwg_differs_only_0.05_to_0.0549 
+                             TRUE                              TRUE 
+        psf_fwapg_is_allmad_fwapg              no_first_order_width 
+                             TRUE                              TRUE 
+           visits_mad_pick_over_100             visits_mad_m3s_over_100 
+                                  0                                   0 
+                  visits_no_mad_m3s visits_no_mad_m3s_in_psf_mad_groups 
+                               1539                                  74 
+                 visits_no_mad_pick                  first_order_visits 
+                                  0                                1082 
+        first_order_visits_no_width            visits_negative_gradient 
+                               1082                                   0 
+              groups_with_fwapg_mad                 psf_unlisted_groups 
+                                 29                                  16 
+                psf_unlisted_visits             psf_unlisted_detections 
+                               1465                                  54 
+
+visits in / detections in:
+                 rule visits_in detections_in
+            set_fptwg      2498           182
+          set_cwf_wet      1325           127
+        set_cwf_fwapg      1242           103
+   set_psf_fraser_wet       682            91
+ set_psf_fraser_fwapg       599            67
+       set_allmad_wet       998           122
+     set_allmad_fwapg       599            67
+              default      2639           189
+                 pick      1400           197
+
+scored 6149 rules on seed 54 in 10.2 min
+control: largest held-out difference from the published table 0; nested 1322.6767, seeds 4, boot 0.095
+      folds  population       rules dev_heldout        pick recommended 
+       TRUE        TRUE        TRUE        TRUE        TRUE        TRUE 
+  in_region        n_in n_detect_in   converged     summary 
+       TRUE        TRUE        TRUE        TRUE        TRUE 
+scored 6156 rules on seed 54 in 2.8 min
+scored 6156 rules on seed 55 in 2.5 min
+scored 6156 rules on seed 56 in 2.3 min
+scored 6156 rules on seed 57 in 2.3 min
+scored 6156 rules on seed 58 in 2.4 min
+
+joint call: best mad>=0.75|g<=0.09|Q3@D1000 (1222.169), 102 rules in the region; joint region holds the published pick: TRUE
+                       rule       kind visits_in detections_in dev_heldout
+                  set_fptwg        set      2498           182    1461.693
+                set_cwf_wet        set      1325           127    1432.663
+              set_cwf_fwapg        set      1242           103    1470.936
+         set_psf_fraser_wet        set       682            91    1441.099
+       set_psf_fraser_fwapg        set       599            67    1484.645
+             set_allmad_wet        set       998           122    1432.627
+           set_allmad_fwapg        set       599            67    1484.645
+ mad>=0.75|g<=0.09|Q3@D1000       pick      1400           197    1222.169
+  width>=1.5|g<=0.0549|none    default      2639           189    1460.446
+   mad>=0.28|g<=0.0549|none link_tuned      1049           129    1421.429
+                    no rule       null         0             0    1509.258
+           nested selection     nested        NA            NA    1322.677
+ ddev_best  se_diff in_region seeds_in_region diff_default se_default verdict
+  239.5237 93.32841     FALSE               0     1.247381   8.542499  trails
+  210.4934 86.16751     FALSE               0   -27.782914  27.006784  trails
+  248.7669 90.36723     FALSE               0    10.490563  27.854491  trails
+  218.9299 84.96553     FALSE               0   -19.346410  29.318193  trails
+  262.4757 89.79463     FALSE               0    24.199420  29.676224  trails
+  210.4572 85.59785     FALSE               0   -27.819102  27.553927  trails
+  262.4757 89.79463     FALSE               0    24.199420  29.676224  trails
+    0.0000  0.00000      TRUE               4  -238.276318  94.962493    <NA>
+  238.2763 94.96249     FALSE               0     0.000000   0.000000    <NA>
+  199.2602 84.78746     FALSE               0   -39.016143  29.031559    <NA>
+        NA       NA        NA              NA           NA         NA    <NA>
+        NA       NA        NA              NA           NA         NA    <NA>
+
+example_psf_fraser on its own groups:
+                 rule groups  dev_set dev_pick dev_default dev_null diff_pick
+   set_psf_fraser_wet     29 1049.956 820.4434    1081.068 1112.268  229.5125
+ set_psf_fraser_fwapg     29 1090.811 820.4434    1081.068 1112.268  270.3679
+  se_pick
+ 78.42726
+ 82.16061
+
+channel width (example_fptwg) against MAD (allmad), summed over groups (negative favours width):
+ mad_source groups cw_lower mad_lower equal  sum_diff       se    reading
+        wet     45       19        26     0  29.06648 25.09681 MAD better
+      fwapg     29       14        15     0 -12.40091 29.14996    neither
+
+agreement over all 45 groups (visits / detections):
+                  set against watershed_group_code      cell visits detections
+     set_allmad_fwapg default                  all      both    597         66
+     set_allmad_fwapg default                  all   neither   2217         44
+     set_allmad_fwapg default                  all rule_only   2042        123
+     set_allmad_fwapg default                  all  set_only      2          1
+     set_allmad_fwapg    pick                  all      both    387         60
+     set_allmad_fwapg    pick                  all   neither   3246         30
+     set_allmad_fwapg    pick                  all rule_only   1013        137
+     set_allmad_fwapg    pick                  all  set_only    212          7
+       set_allmad_wet default                  all      both    987        121
+       set_allmad_wet default                  all   neither   2208         44
+       set_allmad_wet default                  all rule_only   1652         68
+       set_allmad_wet default                  all  set_only     11          1
+       set_allmad_wet    pick                  all      both    692        113
+       set_allmad_wet    pick                  all   neither   3152         28
+       set_allmad_wet    pick                  all rule_only    708         84
+       set_allmad_wet    pick                  all  set_only    306          9
+        set_cwf_fwapg default                  all      both   1240        102
+        set_cwf_fwapg default                  all   neither   2217         44
+        set_cwf_fwapg default                  all rule_only   1399         87
+        set_cwf_fwapg default                  all  set_only      2          1
+        set_cwf_fwapg    pick                  all      both    704         89
+        set_cwf_fwapg    pick                  all   neither   2920         23
+        set_cwf_fwapg    pick                  all rule_only    696        108
+        set_cwf_fwapg    pick                  all  set_only    538         14
+          set_cwf_wet default                  all      both   1324        127
+          set_cwf_wet default                  all   neither   2218         45
+          set_cwf_wet default                  all rule_only   1315         62
+          set_cwf_wet default                  all  set_only      1          0
+          set_cwf_wet    pick                  all      both    749        113
+          set_cwf_wet    pick                  all   neither   2882         23
+          set_cwf_wet    pick                  all rule_only    651         84
+          set_cwf_wet    pick                  all  set_only    576         14
+            set_fptwg default                  all      both   2498        182
+            set_fptwg default                  all   neither   2219         45
+            set_fptwg default                  all rule_only    141          7
+            set_fptwg    pick                  all      both    936        158
+            set_fptwg    pick                  all   neither   1896         13
+            set_fptwg    pick                  all rule_only    464         39
+            set_fptwg    pick                  all  set_only   1562         24
+ set_psf_fraser_fwapg default                  all      both    597         66
+ set_psf_fraser_fwapg default                  all   neither   2217         44
+ set_psf_fraser_fwapg default                  all rule_only   2042        123
+ set_psf_fraser_fwapg default                  all  set_only      2          1
+ set_psf_fraser_fwapg    pick                  all      both    387         60
+ set_psf_fraser_fwapg    pick                  all   neither   3246         30
+ set_psf_fraser_fwapg    pick                  all rule_only   1013        137
+ set_psf_fraser_fwapg    pick                  all  set_only    212          7
+   set_psf_fraser_wet default                  all      both    681         91
+   set_psf_fraser_wet default                  all   neither   2218         45
+   set_psf_fraser_wet default                  all rule_only   1958         98
+   set_psf_fraser_wet default                  all  set_only      1          0
+   set_psf_fraser_wet    pick                  all      both    432         84
+   set_psf_fraser_wet    pick                  all   neither   3208         30
+   set_psf_fraser_wet    pick                  all rule_only    968        113
+   set_psf_fraser_wet    pick                  all  set_only    250          7
+
+wrote data/tune/parameter_sets/ch_rear_scores.csv data/tune/parameter_sets/ch_rear_by_group.csv data/tune/parameter_sets/ch_rear_agree.csv data/tune/parameter_sets/ch_rear_cw_mad.csv data/tune/parameter_sets/ch_rear_run.csv 
+finished: 2026-12-02T23:03:29Z 
