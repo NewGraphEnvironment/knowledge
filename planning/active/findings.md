@@ -86,8 +86,40 @@ Government Licence – British Columbia) is far bigger (read 2026-12-01):
   those carry an FDIS gradient, 12,755 within 0.5 points, rank 0.972. 36,165 do not match.
 - `GRADIENT_COMMENT` sometimes holds the separate readings ("1, 2, 3"), rarely.
 
+## The layer and its site card (Phase 1, 2026-12-01)
+
+- `DATA_SOURCE` splits the 53,550 gradient rows into three source databases: "FDIS Database: site_survey_id N" 39,333,
+  "FHIIP Database" 10,729, "RAB Database: survey_id N" 3,488.
+- The layer's FDIS `site_survey_id` does not join the FDIS export's `site_visit` (whose first token is `fshclctn_id`;
+  11,558 of the 39,333 ids coincide by accident), so the same-survey test stays space and time: same date, within 100 m.
+- Coordinates: `GIS_UTM_*` on all 53,550 rows, `FIELD_UTM_*` on 20,841. Where both sit in one zone (20,833), field to
+  GIS is p10 0 m, median 9, p75 51, p90 174, p95 345, p99 4,550; 6,179 within 1 m. The script snaps the GIS UTM.
+- Every row carries a 56-character `NEW_WATERSHED_CODE` (45 digits once the dashes go); mainstem-only codes fail 0230's
+  all-zero test and stay unhinted. No `STREAM_SAMPLE_SITE_ID` repeats.
+- RISC 2008, *Reconnaissance (1:20,000) Fish and Fish Habitat Inventory: Site Card Field Guide* (Zotero
+  `ministryofenvironment2008Reconnaissance1`): the site UTM is taken "at the downstream end of the site" (p. 8); site
+  length is "The linear measure following the section of stream sampled", at least 100 m on a stream under 10 m wide
+  (else 10 × width), to 1 m or ±5 % (p. 8); gradient is "The slope, or rate of vertical drop per unit of length, of
+  the channel bed", measured "at a minimum of two sites along the sample site over as long a distance as possible",
+  "upstream and downstream directions to maximize the distance", recorded "to the nearest 0.5%", with method codes GE,
+  C, AL, MAP, S, GIS, O, NS (pp. 13-14). The layer carries no method code. So the site reads the segment its
+  downstream end starts in: knw_link_place()'s segment, starting from 1 m below to 5 m above the point.
+- The layer's same-survey FDIS sites agree with FDIS's gradient at rank 0.97: the two hold one record, so that pair is a
+  provenance check, not a second reading. The sites that are not FDIS visits are the same card, so they add sites,
+  places and years, not a different kind of measurement.
+- The workbook table holds 469 rows with a gradient, 353 distinct `site_key`s (one report harvested into two groups);
+  `survey_date` mixes Excel serials and d/m/yyyy text; a workbook's `watershed_group_code` is the harvest group, not
+  where the site is, so the group is taken from the snapped line.
+- Fixed-window or site-span gradients (the surveyed length up from the point) are #70's member 3; this check
+  reads segments only.
+- The first trial run (2026-12-02) found the published builds on the database it reached, both runs held by
+  `knw_build_record()` and the flow load the grades name, so the run needs no other host; it walked 30,078 new
+  start-and-source pairs into the cache in about five minutes.
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
 | `whse_fish.fiss_stream_sample_sites_sp` absent from the database | read the layer from the catalogue with bcdata |
+| Zotero MCP server: missing `ZOTERO_LIBRARY_ID` and `ZOTERO_API_KEY` | read a guarded copy of `zotero.sqlite` |
+| `knw_fdis_place()` flags far snaps rather than dropping them (plan review) | the script drops them as `knw_fdis_quality()` does |

@@ -58,11 +58,11 @@ the workbook sites beside them as the 2006–2021 slice.
 
 ## Phase 1: What the layer's gradient is, and reading it
 
-- [ ] Read the catalogue record (description, fields, licence) and the RISC *Site Card Field Guide* on gradient and
+- [x] Read the catalogue record (description, fields, licence) and the RISC *Site Card Field Guide* on gradient and
       surveyed length. Record what `GRADIENT` and `SURVEYED_LENGTH` are, and how a site is located on the card, in
       findings, with page references
-- [ ] `inst/NOTICE.md`: a row for the layer under its OGL-BC terms (the tracked log carries aggregates from it)
-- [ ] `data-raw/sample_site_gradient_check.R` header (WHY, INPUT, OUTPUT, RUN, as `pscis_gradient_check.R`) and its
+- [x] `inst/NOTICE.md`: a row for the layer under its OGL-BC terms (the tracked log carries aggregates from it)
+- [x] `data-raw/sample_site_gradient_check.R` header (WHY, INPUT, OUTPUT, RUN, as `pscis_gradient_check.R`) and its
       read: bcdata `GRADIENT` not null, held to the server's own count (the WFS 10,000 cap), numerics coerced
       (bcdata types an all-missing column as character), cached in ignored `data/sample_site_gradient/` with the
       fetch date, plus a `.gitignore` line if `data/` does not already ignore it
@@ -72,9 +72,12 @@ the workbook sites beside them as the 2006–2021 slice.
 - [ ] Funnel from every layer row: kept values, placeable UTM, same survey as FDIS (flagged), placed, stream branch
 - [ ] Snap as 0230 does (above); confirmed share and snap distance by class; workbook sites matched against the layer
       and FDIS, with the unmatched ones kept as the slice
-- [ ] `knw_link_place()` on `fresh_default`, the segment below at a break (−1 to 5 m), each side's minimal parent
-      (`knw_parent_read()`, refused unless it names the published minimal run), the direct minimal placement and the
-      Atlas line; both schemas' runs held by `knw_build_record()`
+- [ ] `knw_link_place()` on `fresh_default`: the segment the site's point starts in (−1 to 5 m above it, else the one
+      containing it), its minimal parent (`knw_parent_read()`, refused unless it names the published minimal run), the
+      direct minimal placement and the Atlas line; both schemas' runs held by `knw_build_record()`. Corrected after
+      Phase 1 and the plan review: the card puts the site's UTM at its downstream end and the site runs upstream, so
+      the segment below a break is not the site's (#235 read both sides because a crossing sits at the break); a site
+      starting a segment is a stratum instead
 - [ ] Distance above a 1 and 3 m³/s river by `knw_link_walks()` on `pick` (new walks enter the shared cache)
 
 ## Phase 3: Agreement and flips, to the log

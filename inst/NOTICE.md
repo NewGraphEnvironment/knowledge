@@ -15,7 +15,10 @@ Atlas's streams, lakes, rivers and watershed groups drawn in `man/figures/readme
 `research/fig/`; the watershed group outlines in `data/nfc_coverage.gpkg`; and the fields of the Province's
 [Known BC Fish Observations](https://catalogue.data.gov.bc.ca/dataset/known-bc-fish-observations-and-bc-fish-distributions)
 (`WHSE_FISH.FISS_FISH_OBSRVTN_PNT_SP`, read as bcfishobs places it) in `scripts/logs/coho/*_upper_fraser_records.csv`,
-which `data-raw/coho_upper_fraser_records.R` writes (#284).
+which `data-raw/coho_upper_fraser_records.R` writes (#284); and the aggregates of the Province's
+[Stream Inventory Sample Sites](https://catalogue.data.gov.bc.ca/dataset/e616864b-8991-42d1-a2f9-4d4402c32be8)
+(`WHSE_FISH.FISS_STREAM_SAMPLE_SITES_SP`) in `scripts/logs/habitat/*_sample_site_gradient_check.txt`, which
+`data-raw/sample_site_gradient_check.R` writes (#317).
 
 ## Canadian Geographical Names (Open Government Licence - Canada)
 
