@@ -102,7 +102,11 @@ The terms for redistributing these files are open in
   `data/nfc.gpkg` and the counts in `data/nfc_coverage.gpkg`.
 - **EcoCat report text**: the `priority_*` files, `data/priority_farmed_all.csv`, `data/rag_priorities.*`,
   `data/corpus_tags.csv`, the `context_*.md` files and `data/pine/reports_found.md`.
-- **bcfishpass**: `data/pine/gnis_seed_ambiguity.csv` and `data/pine/priority_pine_enriched.csv`.
+- **bcfishpass**: `data/pine/gnis_seed_ambiguity.csv` and `data/pine/priority_pine_enriched.csv`; and the example
+  parameter sets' chinook thresholds and per-group methods in `data/tune/bcfishpass_sets/`, which
+  `data-raw/bcfishpass_sets_read.R` copies from bcfishpass's `parameters/` and the tables scored from them (#276).
+  bcfishpass's `LICENSE` puts its software under Apache 2.0 and its database under the ODbL, and does not say which
+  covers the parameter files.
 - **Modelled flows** (PCIC's, through wet) carried on the segments in `inst/vignette-data/bulk_segments.rds`.
 - **EcoCat spatial data**: Hagen et al. 2026's Arctic grayling critical-habitat segments (EcoCat report 65150), read by
   `data-raw/grayling_segments.R` into the aggregates in `scripts/logs/habitat/*_grayling_segments.txt` and

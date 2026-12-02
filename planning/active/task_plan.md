@@ -95,17 +95,17 @@ session's decisions (2026-12-02), each mechanism, revised by the Plan review (`p
 
 ## Phase 1: Read and reduce the sets
 
-- [ ] `data-raw/bcfishpass_sets_read.R`: read every example folder's two files and README at the pinned bcfishpass sha
+- [x] `data-raw/bcfishpass_sets_read.R`: read every example folder's two files and README at the pinned bcfishpass sha
       (full sha in the script, files fetched over HTTPS at that sha); write `data/tune/bcfishpass_sets/ch_sets.csv`
       (one row per folder: CH rearing and spawning thresholds, method counts, groups listed, groups of the 45 covered,
       the distinct-rule id it shares, why a folder is not scored) and `ch_set_methods.csv` (folder × group × method,
       for the groups listed)
-- [ ] Record the designed discharge source: none of the READMEs names one; bcfishpass's CH SQL at the pinned sha joins
+- [x] Record the designed discharge source: none of the READMEs names one; bcfishpass's CH SQL at the pinned sha joins
       `whse_basemapping.fwa_stream_networks_discharge` (fwapg). A column in `ch_sets.csv` with its source line
-- [ ] List the spawning thresholds, strict floors and extra pass rules as the SQL states them, beside link's `default`
+- [x] List the spawning thresholds, strict floors and extra pass rules as the SQL states them, beside link's `default`
       CH spawning row read at the published run's link sha (`193cb8aa…`, as `0320` reads it, or the tracked summary),
       unscored, in `ch_sets.csv`
-- [ ] Read bcfishpass's `LICENSE` (Apache 2.0 software section, ODbL database section): add the derived files to
+- [x] Read bcfishpass's `LICENSE` (Apache 2.0 software section, ODbL database section): add the derived files to
       `inst/NOTICE.md` under "Terms not yet settled", and to #76's body
 
 ## Phase 2: Per-group held-out deviance, and the set closure

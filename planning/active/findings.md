@@ -52,6 +52,18 @@ Relates to #139, #220, NewGraphEnvironment/link#389
 - bcfishpass's licence API answer is NOASSERTION; its `LICENSE` file has separate SOFTWARE and other sections, to read
   in Phase 1.
 
+## Phase 1 (2026-12-02)
+
+- `data-raw/bcfishpass_sets_read.R` at bcfishpass 7bafb952: rearing rules R1 `cwf` (cw 16, MAD 29), R2 `fptwg` (cw 45),
+  R3 `newgraph` = link's `default` at 193cb8aa (cw 45, 0.0549), R4 `psf_fraser` (MAD 29, 16 unlisted), R5 `testing`
+  (1 of the 45, not scored); `ccira` no CH thresholds. Spawning ids follow the same split (S3 shared by `newgraph` and
+  link's `default`).
+- READMEs: `example_cwf`'s says "discharge used for linear habitat models where available"; `newgraph`'s and
+  `ccira`'s name no source; `fptwg` and `psf_fraser` have no README. The CH SQL joins fwapg's
+  `fwa_stream_networks_discharge` at lines 42, 80, 133 and 223.
+- bcfishpass's `data/user_habitat_classification.csv` (for the spawning follow-up): 1,949 CH rows in 126 groups, 1,893
+  spawning, 22 not spawning, 24 rearing.
+
 ## Errors Encountered
 
 | Error | Resolution |
