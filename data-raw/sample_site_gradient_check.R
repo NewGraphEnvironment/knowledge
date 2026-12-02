@@ -150,8 +150,10 @@ ly$date[!is.na(yr) & (yr < 1950 | yr > as.integer(format(Sys.Date(), "%Y")))] <-
 stopifnot("a site survey id is repeated" = !anyDuplicated(ly$site_visit))
 ly_md5 <- unname(tools::md5sum(layer_rds))
 say(paste("Layer rows: %d; source databases %s; dated %d (newest %s; %d dates before 1950 or after the read set to",
-          "undated); with a project %d (%d projects); surveyed length on %d; md5 of the saved read %s."), nrow(ly), paste(sprintf("%s %d", names(table(ly$source_db)), table(ly$source_db)), collapse = ", "),
-    sum(!is.na(ly$date)), max(ly$date, na.rm = TRUE), n_junk_date, sum(!is.na(ly$report)), n_distinct(na.omit(ly$report)),
+          "undated); with a project %d (%d projects); surveyed length on %d; md5 of the saved read %s."), nrow(ly),
+    paste(sprintf("%s %d", names(table(ly$source_db)), table(ly$source_db)), collapse = ", "),
+    sum(!is.na(ly$date)), max(ly$date, na.rm = TRUE), n_junk_date, sum(!is.na(ly$report)),
+    n_distinct(na.omit(ly$report)),
     sum(!is.na(ly$surveyed_length_m)), substr(ly_md5, 1, 12))
 
 # ---- the workbook sites --------------------------------------------------------------------------------------------
@@ -428,7 +430,8 @@ main <- filter(sb, source == "layer", !in_fdis, dated)
 say("")
 say(paste("Populations on the stream branch: the layer's sites not FDIS visits %d (the main comparison); the layer's",
           "FDIS visits %d; workbook sites not in the layer %d (the workbook slice), in the layer %d. `projects` in each",
-          "table counts the inventory projects (a workbook's report) among its pairs; the layer's RAB sites carry none."), nrow(main),
+          "table counts the inventory projects (a workbook's report) among its pairs; the layer's RAB sites carry none."),
+    nrow(main),
     sum(sb$source == "layer" & sb$in_fdis), sum(sb$source == "workbook" & !sb$in_layer),
     sum(sb$source == "workbook" & sb$in_layer))
 block("main: the layer's sites that are not FDIS visits, against each gradient", all_ways(main))
