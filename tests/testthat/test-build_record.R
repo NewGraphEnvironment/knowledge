@@ -152,3 +152,17 @@ test_that("the walk's md5 is the md5 of the walk the package installs", {
                    unname(tools::md5sum(system.file("sql/ch_dist_profile.sql", package = "knowledge"))))
   expect_match(knw_walk_md5(), "^[0-9a-f]{32}$")
 })
+
+test_that("the tokens field is read from a build line whatever follows it (#219)", {
+  base <- "build: schema s, run r; flows f; walk w; fresh 0.53.0; tokens cut-min.acc-v5.grad-seg.q-fwapg"
+  expect_identical(.knw_build_line_tokens(base), "cut-min.acc-v5.grad-seg.q-fwapg")
+  expect_identical(.knw_build_line_tokens(paste0(base, "; log rows of run x set aside (not in log_recompute)")),
+                   "cut-min.acc-v5.grad-seg.q-fwapg")
+  expect_identical(.knw_build_line_tokens(paste0(base, "; tokens from log run y (log_recompute names r)")),
+                   "cut-min.acc-v5.grad-seg.q-fwapg")
+  expect_identical(.knw_build_line_tokens("build: schema s, run r; tokens none (before link 0.70.0)"),
+                   "none (before link 0.70.0)")
+  expect_true(is.na(.knw_build_line_tokens("build: schema s, run r; flows f")))
+  expect_true(is.na(.knw_build_line_tokens(character())))
+  expect_true(is.na(.knw_build_line_tokens(NA_character_)))
+})

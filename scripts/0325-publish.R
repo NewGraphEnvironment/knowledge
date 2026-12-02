@@ -150,12 +150,14 @@ if (length(loads) != 1) stop("the grade tables were graded on different flow bui
 # flow load (wet_loaded_build) and link's build in the same tokens (build_record), so neither mode can name a load or
 # build the evidence was not made on, and ONLY=thresholds holds them with no database (the plan review of #219)
 led_load <- led$note[led$step == "wet_loaded_build"]
-led_tok <- sub("^.*; tokens (\\S+)$", "\\1", led$note[led$step == "build_record"])
+led_line <- led$note[led$step == "build_record"]
+led_tok <- if (length(led_line) == 1L) .knw_build_line_tokens(led_line) else NA_character_
 if (length(led_load) != 1 || !identical(loads, led_load)) {
   stop("the grade records' flow load is not the one ", ledger_path, " records (wet_loaded_build):\n  records: ", loads,
        "\n  ledger:  ", paste(led_load, collapse = " | "))
 }
-if (length(led_tok) != 1 || !identical(gsub(".", " ", led_tok, fixed = TRUE), link_tokens)) {
+# compared in the ledger's own form (link's tokens joined by "."), never by splitting it
+if (!identical(led_tok, gsub(" ", ".", link_tokens, fixed = TRUE))) {
   stop("the grade records' link build (", link_tokens, ") is not the one ", ledger_path,
        " records (build_record tokens: ", paste(led_tok, collapse = " | "), ")")
 }
