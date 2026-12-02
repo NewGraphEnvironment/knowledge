@@ -41,7 +41,8 @@
 # gradient are set beside it. Agreement is knw_gradient_agree() (#121's statistics) with GRADIENT / 100, on the
 # tuning's stream branch (knw_tune_run()'s `edge_stream`, no river, lake, wetland or manmade polygon), by stratum; a
 # stratum under 30 pairs prints its count only (set before the run). Distance above a large river: knw_link_walks()
-# from the site on `pick`, 1 and 3 m3/s. Flips at each published gradient limit over the key's groups
+# from the site on `pick`, 1 and 3 m3/s. Coverage: the
+# site's surveyed length over the length of the minimal parent segment whose gradient is published. Flips at each published gradient limit over the key's groups
 # (data/thresholds_groups.csv), sites whose segment is accessible to the species.
 #
 # INPUT:  the catalogue layer, read with bcdata and held to the WFS's own count (or LAYER_RDS=<a saved read>);
@@ -76,6 +77,8 @@ dist_breaks <- c(-Inf, 250, 1000, 2000, Inf)
 q_walk <- c(1, 3)                                            # the published near-river exceptions' sizes
 ladder <- eval(formals(knw_tune_grid)$grid_grad)
 edge_stream <- eval(formals(knw_tune_run)$edge_stream)
+coverage_breaks <- c(0, 0.05, 0.1, 0.25, 0.5, 1, Inf)        # share of the published segment surveyed
+parent_len_breaks <- c(0, 250, 500, 1000, 2000, 4000, Inf)   # the published segment's length, m
 day <- format(Sys.time(), "%Y%m%d", tz = "UTC")
 dir_out <- "data/sample_site_gradient"
 path_txt <- .knw_free_path(file.path("scripts/logs/habitat", paste0(day, "_sample_site_gradient_check.txt")))
@@ -419,7 +422,8 @@ say("Parent table: %s rows, full run %s, minimal run %s (link %s).", pp$rows, pp
     substr(pp$link_sha_minimal, 1, 7))
 if (!identical(pp$run_uid_minimal, run_min)) stop("the parent table names minimal run ", pp$run_uid_minimal,
                                                   ", not the published ", run_min, call. = FALSE)
-par <- tibble::as_tibble(par) |> transmute(watershed_group_code = wsg, id_segment, parent = gradient_minimal)
+par <- tibble::as_tibble(par) |>
+  transmute(watershed_group_code = wsg, id_segment, parent = gradient_minimal, parent_length_m = length_minimal)
 x <- x |>
   inner_join(select(v, site_visit, watershed_group_code), by = "site_visit") |>
   left_join(par, by = c("watershed_group_code", "id_segment"))
@@ -461,6 +465,10 @@ d <- x |>
          # the site runs upstream from its point (its downstream end); seg_top_m is the segment's upstream measure
          past_segment_top = !is.na(surveyed_length_m) & surveyed_length_m > seg_top_m - downstream_route_measure,
          era = cut(as.integer(format(date, "%Y")), era_breaks, right = FALSE, dig.lab = 4),
+         # how much of the stretch the published gradient averages over (the minimal parent) the crew surveyed
+         coverage = surveyed_length_m / parent_length_m,
+         coverage_class = cut(coverage, coverage_breaks),
+         parent_length_class = cut(parent_length_m, parent_len_breaks, dig.lab = 5),
          # #235's name test, the one check independent of the code: a name that names a stream, against the line's
          name_test = !is.na(gazetted_name) & !grepl("TRIB|UNNAMED", toupper(gazetted_name)) & !is.na(gnis_name),
          name_match = name_test & toupper(trimws(gazetted_name)) == toupper(gnis_name))
@@ -530,6 +538,16 @@ block("main, by the measured gradient's step on the tuning's ladder",
       all_ways(mutate(main, measured = cut(meas, c(-Inf, 0, ladder, Inf), dig.lab = 4)), "measured", brief))
 block("main, by stream order (the picked Atlas line's)", all_ways(main, "stream_order", brief))
 block("main, by surveyed length (m)", all_ways(main, "length_class", brief))
+qs <- function(x) paste(round(stats::quantile(x, c(0.1, 0.25, 0.5, 0.75, 0.9), na.rm = TRUE), 2), collapse = " / ")
+say("")
+say("Lengths on main (10th / 25th / median / 75th / 90th percentile): surveyed %s m (%d with none); full segment %s m;",
+    qs(main$surveyed_length_m), sum(is.na(main$surveyed_length_m)), qs(main$seg_length_m))
+say("published (minimal parent) segment %s m; share of the published segment surveyed %s.",
+    qs(main$parent_length_m), qs(main$coverage))
+block("main, by the share of the published (minimal parent) segment the crew surveyed",
+      all_ways(filter(main, !is.na(coverage_class)), "coverage_class", brief))
+block("main, by the published (minimal parent) segment's length (m)",
+      all_ways(main, "parent_length_class", brief))
 block("main, by whether the surveyed length runs past the top of the site's segment",
       all_ways(main, "past_segment_top", brief))
 for (qq in q_walk) {
