@@ -166,9 +166,7 @@ against FDIS, so they are left out of it.
 **The answer.** On those 24,216 sites, from 648 inventory projects, the published gradient ranks the crews' gradients
 with a correlation of 0.668, and 0.687 on the 23,790 above 0. That is the level #121 found at FDIS sites and #235
 at road crossings with a slope above 0. The 298 sites from the FISS submission workbooks (2001–2021) agree at 0.719,
-but they come from 23 reports. A field reading repeats about as well as the model follows it: 292 sites within 100 m
-of an FDIS visit surveyed more than a year earlier or later rank-correlate with it at 0.664 (sites anywhere, not only
-on the stream branch).
+but they come from 23 reports.
 
 | field check (stream branch) | sites | rank r, all | rank r, above 0 | median abs. difference | model higher |
 |---|---:|---:|---:|---:|---:|
@@ -207,15 +205,16 @@ FDIS sites against the minimal network's own segments rank at 0.678 (#121's reru
 
 **What this is not.** No change to the gradient a rule reads, and not a different kind of measurement from #121's:
 the same card, at more sites, places and years. Where the layer and the FDIS export hold the same survey (16,223 FDIS
-visits), they carry one value (rank 0.977, median difference 0), so that pair shows the two share their records, not
-that two readings agree. The workbook sites are the same: the layer holds 289 of the 353 as sites with no survey date
+visits), they agree closely but not always exactly (rank 0.977, median difference 0, 90 % within 1.7 points), so that
+pair shows the two hold the same surveys, not that two readings agree. The workbook sites are the same: the layer holds 289 of the 353 as sites with no survey date
 and the workbook's gradient.
 
 ### Caveats
 
-- **The repeat readings are not on one card.** #121's yardstick was two rows on one card (rank 0.90). Here two
-  surveys within 100 m of each other may have read different stretches, and 100 m can reach a neighbouring stream.
-  Pairs surveyed within a week of each other, often one crew on consecutive days, rank lower (0.590 on 126).
+- **Repeat readings are logged, not compared with the model.** The log sets the layer's sites beside the nearest
+  FDIS visit within 100 m on another date (571 pairs, every kept site, not placed): they rank at 0.590 within a week,
+  0.564 a week to a year apart and 0.664 over a year. They are not on one card, as #121's two rows (rank 0.90) were,
+  and their sites are not the main comparison's.
 - **The FDIS match is by place within 100 m, and some of the same surveys lie further apart.** 4,552 of the 24,216
   main sites have an FDIS visit on the same date 100 m to 1 km away. Over all the layer's dated unmatched sites, the
   nearest such visit carries the same gradient (within 0.5 points) at 36 %, against 75 % for the 100 m matches and

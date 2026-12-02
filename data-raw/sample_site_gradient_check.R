@@ -24,10 +24,10 @@
 # FDIS: the layer and the FDIS export are two cuts of the same database, and the export is electrofishing only, so a
 # layer site that is an FDIS visit was compared by #121. A site is the same survey as an FDIS visit when it has the
 # same date and lies within 100 m (the layer's survey ids do not join the export's keys); the main comparison is the
-# sites that are not, and the matched ones check that the two cuts carry one value. A workbook site is matched to the
-# layer and to FDIS the same way; the layer also holds workbook surveys with no date, so an undated layer site within
-# 100 m carrying the workbook's gradient is the same record. Undated layer sites stay out of the main comparison, so
-# the workbook slice is every workbook site, dated, and adds no site twice.
+# sites that are not, and the matched ones show how closely the two cuts agree on one survey. A workbook site is
+# matched to the layer and to FDIS the same way; the layer also holds workbook surveys with no date, so an undated
+# layer site within 100 m carrying the workbook's gradient is the same record. Undated layer sites stay out of the
+# main comparison, so the workbook slice is every workbook site, dated, and adds no site twice.
 #
 # PLACEMENT: FDIS's (#91), as scripts/0230-fdis-load.R runs it (fresh::frs_point_snap(), 500 m, edge type 6010 left
 # out): the nearest stream, and each 20k stream the site's 1:50k NEW_WATERSHED_CODE names through

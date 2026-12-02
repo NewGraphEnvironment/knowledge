@@ -374,7 +374,7 @@ and this measures how far apart they are. The same check at assessed road crossi
 `field_gradient.md` (#235): where a crossing's slope is above 0 it agrees with the model about as well as a site's
 does here, and it too finds the segment gradient ahead of the Atlas line's and pulling toward the middle. The same
 file's sample-site check (#317) reads the site cards that are not FDIS electrofishing visits, from the Province's stream inventory layer:
-the published gradient ranks them at 0.668, and where the layer and the export hold one survey they carry one value.
+the published gradient ranks them at 0.668, and where the layer and the export hold one survey they agree closely (rank 0.977).
 
 **Specification.** `data-raw/site_gradient_check.R` on evidence `1bd35829 009698d7 99f499bb` (`knowledge/fdis/v3`, the
 build `data/thresholds.csv` names), log `scripts/logs/habitat/20261030_site_gradient_check.txt`. Measured percent ÷ 100;
