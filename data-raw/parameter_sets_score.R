@@ -66,7 +66,9 @@ rule_block <- function(lines) {
   nxt <- which(seq_along(lines) > v & grepl("^#{2,3} ", lines))[1]
   lines[v:(if (is.na(nxt)) length(lines) else nxt - 1L)]
 }
-rule_commit <- git("log", "--follow", "--reverse", "--format=%H", shQuote("-S### The verdict rule"), "--", rule_file)[1]
+# the oldest commit that holds the rule, followed across the file's rename (git's --follow ignores --reverse)
+rule_commit <- utils::tail(git("log", "--follow", "--format=%H", shQuote("-S### The verdict rule"), "--", rule_file), 1)
+if (!length(rule_commit)) rule_commit <- NA_character_
 if (is.na(rule_commit)) stop(rule_file, " sets no committed verdict rule", call. = FALSE)
 rule_then <- rule_block(git("show", paste0(rule_commit, ":", rule_file)))
 if (is.null(rule_then) || !identical(rule_then, rule_block(readLines(rule_file)))) {
