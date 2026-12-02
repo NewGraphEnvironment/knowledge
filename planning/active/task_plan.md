@@ -121,7 +121,7 @@ session's decisions (2026-12-02), each mechanism, revised by the Plan review (`p
 
 ## Phase 3: Pre-register the readings
 
-- [ ] In `research/bcfishpass_parameter_sets.md`, before any score: what counts as a set beating, matching or trailing
+- [x] In `research/bcfishpass_parameter_sets.md`, before any score: what counts as a set beating, matching or trailing
       the tuned rule (against the best's SE and region on the main seed and seeds 55 to 58, and against the nested
       selection's 1322.677), and which readings are reported; commit it
 
