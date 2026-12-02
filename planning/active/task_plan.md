@@ -95,12 +95,12 @@ the workbook sites beside them as the 2006–2021 slice.
 
 ## Phase 4: Write-up
 
-- [ ] `research/field_gradient.md`: a section on the sample sites and the workbook slice, opening with a plain-language
+- [x] `research/field_gradient.md`: a section on the sample sites and the workbook slice, opening with a plain-language
       walk and a before/after table, then caveats, then the specification; revise the header line (Verified, Issues,
       Produced by, Status) and the opening paragraph's count of field checks
-- [ ] `research/README.md` row; one cross-reference line in `research/fdis_export.md`'s gradient section; #70's body
+- [x] `research/README.md` row; one cross-reference line in `research/fdis_export.md`'s gradient section; #70's body
       Status
-- [ ] Check every number in the prose against the log (`every`, `each` and `between` checked against the evidence)
+- [x] Check every number in the prose against the log (`every`, `each` and `between` checked against the evidence)
 
 ## Validation
 

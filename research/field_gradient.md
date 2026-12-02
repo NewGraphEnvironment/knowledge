@@ -1,15 +1,19 @@
 # Field gradient: how link's segment gradient compares with slopes crews measured
 
-**Verified:** 2026-11-29 · **Issues:** #235, #236 (this), #121 (the FDIS check), #70 (the gradient track); link's side
-link#529 · **Produced by:** `data-raw/pscis_gradient_check.R`, log
-`scripts/logs/habitat/20261129_pscis_gradient_check.txt`, on link's published builds (`fresh_default_minimal` run
-`20261102_203300-60ab009d`, whose parent table the full build `fresh_default` run `20261103_163715-269b585a` carries)
-and the Province's PSCIS assessments as read on 2026-11-29 (newest assessment 2025-11-12) · **Status:** the PSCIS
-check is done; FISS workbook gradients (after #34) are the track's next member.
+**Verified:** 2026-12-02 · **Issues:** #235 and #236 (PSCIS), #317 (the sample sites), #121 (the FDIS check), #70 (the
+gradient track); link's side link#529 · **Produced by:** `data-raw/pscis_gradient_check.R`, log
+`scripts/logs/habitat/20261129_pscis_gradient_check.txt`, and `data-raw/sample_site_gradient_check.R`, log
+`scripts/logs/habitat/20261202_sample_site_gradient_check.txt`, on link's published builds (`fresh_default_minimal`
+run `20261102_203300-60ab009d`, whose parent table the full build `fresh_default` run `20261103_163715-269b585a`
+carries), the Province's PSCIS assessments as read on 2026-11-29 (newest assessment 2025-11-12) and its stream
+inventory sample sites as read on 2026-12-02 · **Status:** the PSCIS
+and sample-site checks are done; #70's Members table holds what is next.
 
-The gradient track checks the gradient every habitat rule reads against slopes measured in the field. Two field
+The gradient track checks the gradient every habitat rule reads against slopes measured in the field. Three field
 checks exist: #121's, on FDIS electrofishing sites (`fdis_export.md`, "Measured vs modelled gradient", and
-`minimal_network_tuning.md` for its rerun on the published network), and this one, on assessed road crossings.
+`minimal_network_tuning.md` for its rerun on the published network); this file's first, on assessed road crossings;
+and its second, on the Province's stream inventory sample sites and the FISS submission workbooks ("Stream inventory
+sample sites", below).
 
 ## What was asked, and the answer
 
@@ -132,3 +136,114 @@ on 378 crossings.
   on the segment below (`access_<sp> > 0`).
 - **Builds held.** Both schemas' runs checked by `knw_build_record()`; the flow load is the one the published grades
   name; link 0.78.1 (the same PSCIS code as 0.78.2), fresh 0.57.0.
+
+## Stream inventory sample sites (#317)
+
+**What was asked.** How closely does the published gradient follow the channel slope inventory crews measured at
+sample sites, at the sites #121 did not see? #121 compared FDIS electrofishing sites. The Province's Stream Inventory
+Sample Sites layer (`WHSE_FISH.FISS_STREAM_SAMPLE_SITES_SP`, read 2026-12-02) holds the site cards from three
+inventory databases (FDIS, FHIIP and RAB), most of them surveyed between 1995 and 2005, and two thirds of them are not
+FDIS electrofishing visits.
+
+**What a sample site's gradient is.** The same site card as FDIS's: "The slope, or rate of vertical drop per unit of
+length, of the channel bed", measured "at a minimum of two sites along the sample site over as long a distance as
+possible" and recorded to the nearest 0.5 % (RISC 2008, *Site Card Field Guide*, pp. 13–14;
+`ministryofenvironment2008Reconnaissance1`). The layer carries no method code. The site's coordinates are taken "at
+the downstream end of the site" (p. 8), and the site runs upstream from there for its surveyed length, at least 100 m
+on a stream under 10 m wide. So each site is compared with the segment its downstream end starts in. A site reading
+and a segment gradient are different quantities: the crew reads a stretch of a hundred metres or so, and the model
+averages the Freshwater Atlas over the whole segment, so a riffle or a step moves one and not the other.
+
+**How it was judged.** Each site was placed on the stream network as FDIS's visits are (#91): the nearest stream, and
+the stream its 1:50,000 watershed code names where one lies within reach. Its gradient was then set against link's
+published gradient (the full-network segment read through its minimal parent's), the full segment's own and the whole
+Atlas line's, with #121's statistics. A rank correlation of 1 would mean the model orders sites exactly as the crews
+do, and 0 that it orders them no better than chance. A flip is a site on the other side of a published limit on the
+ground from where the model puts it. The main comparison is the 24,216 dated sites on the tuning's stream branch that
+are not FDIS visits. Sites with no survey date (5,632) cannot be tested against FDIS, so they are left out of it.
+
+**The answer.** On those 24,216 sites, from 648 inventory projects, the published gradient ranks the crews' gradients
+with a correlation of 0.668, and 0.687 on the 23,790 above 0. That is the level #121 found at FDIS sites and #235
+at road crossings with a slope above 0. The 298 sites from the FISS submission workbooks (2001–2021) agree at 0.719,
+but they come from 23 reports. Two crews' readings near one place on different dates agree with each other less
+well than the model agrees with the crews: 571 sites within 100 m of an FDIS visit surveyed on another date (a median
+one year apart) rank-correlate at 0.626.
+
+| field check (stream branch) | sites | rank r, all | rank r, above 0 | median abs. difference | model higher |
+|---|---:|---:|---:|---:|---:|
+| sample sites not in FDIS, published gradient | 24,216 | 0.668 | 0.687 | 2.5 points | 58 % |
+| the same sites, full segment | 24,216 | 0.672 | 0.692 | 2.5 points | 56 % |
+| the same sites, whole Atlas line | 24,216 | 0.645 | 0.666 | 2.7 points | 60 % |
+| workbook sites, published gradient | 298 | 0.719 | | 2.9 points | 49 % |
+| PSCIS crossings, published gradient (above) | 10,583 | 0.581 | 0.685 | 2.8 points | 62 % |
+
+FDIS sites against the minimal network's own segments rank at 0.678 (#121's rerun, `minimal_network_tuning.md`).
+
+### What it shows
+
+- **The segment gradients beat the Atlas line; the full segment and the published reading are level.** Against the
+  whole Atlas line the published reading ranks sites better (0.668 against 0.645) and its large errors are smaller
+  (p90 12.0 against 14.0 points). The full segment's own gradient ranks a little better than its minimal parent's
+  (0.672), with about the same median error.
+- **It pulls toward the middle.** The model reads higher than the crew at 95 % of sites recorded at 0, 73 % of those
+  above 0 up to 3 %, and 18 % of those above 30 %.
+- **Placement matters most.** Sites whose 1:50,000 code confirms the stream rank at 0.695, the others at 0.598;
+  agreement falls from 0.697 within 25 m of the stream to 0.475 at 200 to 500 m. Where the site card's stream name
+  names a stream and the picked line has a name, the two match at 4,494 of 4,541 sites, which rank at 0.708.
+- **Length and position matter less.** Sites of 50 to 100 m rank lower (0.535) than those of 100 to 200 m (0.662)
+  and longer (0.671); the 1,162 under 50 m rank at 0.655. Sites whose surveyed length runs past the top of their segment rank at 0.651,
+  the rest at 0.676; sites that start a segment of their own, at 0.608 against 0.675. Within 250 m above a river of
+  1 m³/s the published reading holds up (0.657) where the Atlas line drops (0.600). Stream order 3 ranks best
+  (0.685), first-order streams at 0.630 and fifth-order at 0.560.
+- **The recent sites rank lower.** The layer's 353 main sites from 2005 on, from 16 projects, rank at 0.507; those of
+  1995 to 2005 at 0.648 to 0.694.
+- **At the limits.** Over each species' groups, sites whose segment is accessible to it, the share on the other side
+  of the published limit on the ground: chinook rearing at 9 %, 12.3 % of 3,492; bull trout rearing at 10.49 %,
+  16.8 % of 9,982; steelhead rearing at 8.49 %, 13.2 % of 790; coho and grayling rearing at 5.49 %, 24.9 % of 3,168
+  and 22.4 % of 661; bull trout spawning and westslope cutthroat rearing at 25 %, 3.4 % and 2.7 %. Among sites whose
+  modelled gradient lies within one step of the key's ladder either side of its limit, 28 to 41 % flip (bull trout
+  spawning, 20 % of 60). Against the Atlas line every key flips more often (chinook 16.2 %).
+
+**What this is not.** No change to the gradient a rule reads, and not a different kind of measurement from #121's:
+the same card, at more sites, places and years. Where the layer and the FDIS export hold the same survey (16,223 FDIS
+visits), they carry one value (rank 0.977, median difference 0), so that pair shows the two share their records, not
+that two readings agree. The workbook sites are the same: the layer holds 289 of the 353 as sites with no survey date
+and the workbook's gradient.
+
+### Caveats
+
+- **The repeat readings are not on one card.** #121's yardstick was two rows on one card (rank 0.90). Here two crews
+  within 100 m of each other may have read different stretches, and 100 m can reach a neighbouring stream.
+- **The workbook slice is small.** 298 sites from 23 reports, so its 0.719 rests on few crews.
+- **Coordinates.** Each site is snapped from its GIS coordinates, which every row carries; the field coordinates some
+  rows also carry are not used.
+- **Projects.** The project count clusters FDIS and FHIIP sites by `SOURCE_REF`; the layer's 2,129 RAB sites in the
+  main comparison carry none.
+
+### Specification
+
+`data-raw/sample_site_gradient_check.R` (`PGSERVICE=<entry>`, on the database's host), log
+`scripts/logs/habitat/20261202_sample_site_gradient_check.txt`; the layer as read and the per-site table stay in the
+ignored `data/sample_site_gradient/`.
+
+- **The layer.** Read with bcdata, held to the WFS's own count (53,550 of 68,842 rows carry a gradient). One gradient
+  below 0 and three above 100 dropped; 1,196 zeros kept. Survey years before 1950 or after the read (6) read as
+  undated.
+- **FDIS and the workbooks.** The same survey as an FDIS visit (`data/fdis/build/sites.rds`): the same date and within
+  100 m, the nearest of the same-date visits (17,551 sites); the layer's survey ids do not join the export's keys.
+  The workbook sites (`data/<wsg>/fiss_sites_<wsg>_all.csv`, one row per `site_key`) are matched to the layer the same
+  way or, where the layer site has no date, by the same gradient within 0.5 points.
+- **Placement.** `scripts/0230-fdis-load.R`'s snap, copied: `fresh::frs_point_snap()` within 500 m, edge type 6010
+  left out, nearest and hinted by `fwa_streams_20k_50k`; `knw_fdis_place()` at 200 m and 500 m, and
+  `knw_fdis_quality()`'s drops (278 with no stream within 500 m, 789 beyond the limit, 1,036 whose code was checked and
+  named no stream within reach). Workbook sites carry no code and are snapped to the nearest stream. 51,478 of 53,546
+  layer sites placed (35,141 confirmed), 318 of 353 workbook sites; the group is the snapped line's.
+- **Segments.** `knw_link_place()` on `fresh_default` (the segment starting from 1 m below to 5 m above the point, else
+  the one containing it); its published gradient is its minimal parent's (`knw_parent_read()`, refused unless it names
+  the published minimal run); a direct placement on `fresh_default_minimal` differs from the parent at 51 sites. Stream
+  branch: the tuning's edge types, no river, lake, wetland or manmade polygon (44,592 of 51,679 on a segment).
+- **Statistics.** `knw_gradient_agree()` and `knw_gradient_flips()` (#121's), gradient ÷ 100; a stratum or flip band
+  under 30 pairs prints its count only. Distance above a river: `knw_link_walks()` on `pick` at 1 and 3 m³/s. Flips: each
+  limit in `data/thresholds.csv` over its key's groups and ladder, access read on the site's segment.
+- **Builds held.** Both schemas' runs checked by `knw_build_record()`; the flow load is the one the published grades
+  name; link 0.78.1, fresh 0.56.0.

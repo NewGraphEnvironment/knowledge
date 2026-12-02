@@ -18,3 +18,15 @@
 - Commits: 575f5620
 - Filed #318 (the duplicate Site Card Field Guide items in the group library)
 - Next: the logged run (in flight), then Phase 2 and 3 boxes against its log, then Phase 4's write-up
+
+## Phases 2–4, 2026-12-02
+
+- Completed: the logged run (`scripts/logs/habitat/20261202_sample_site_gradient_check.txt`); a second run gives the
+  same log but for the commit, the read time, the saved read's md5 (it carries the read time) and the round trip; five
+  sites checked by hand against the layer and the database. The runs found the layer holds the workbook surveys
+  undated, and a missing report URL counted as one cluster; both fixed before the logged run. Write-up in
+  `research/field_gradient.md` ("Stream inventory sample sites"), the README row, a line in `fdis_export.md`, #70's
+  body (status, and row 2b: a province-wide harvest adds dates more than sites). Every number in the new section was
+  checked against the log; one stale count (the name test) and two unlogged coordinate figures were fixed.
+- Commits: 8eef3d82, 81558f11, 37f9fd39, d3fc7e8c, de4880b6, 49a56f6b, and this one
+- Next: Validation (tests, `/code-check branch`, archive, PR)
