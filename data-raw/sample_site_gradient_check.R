@@ -230,6 +230,25 @@ p_wb$layer_gradient_pct <- p_ly$gradient_pct[i]
 i <- nearest_same(p_wb, p_fd)
 p_wb$in_fdis <- !is.na(i)
 p_wb$fdis_gradient_pct <- p_fd$fdis_gradient_pct[i]
+# the same place on another date: the nearest point within same_m whose date differs (or is unknown) and that carries a
+# gradient. Two crews' readings at one place, years apart, say how far a field reading repeats
+nearest_other <- function(a, b, value) {
+  hit <- st_is_within_distance(a, b, same_m)
+  vapply(seq_along(hit), function(k) {
+    j <- hit[[k]]
+    j <- j[!is.na(value[j]) & (is.na(b$date[j]) | is.na(a$date[k]) | b$date[j] != a$date[k])]
+    if (!length(j)) return(NA_integer_)
+    j[which.min(as.numeric(st_distance(a[k, ], b[j, ])))]
+  }, integer(1))
+}
+years_apart <- function(d1, d2) round(stats::median(abs(as.numeric(d1 - d2)) / 365.25, na.rm = TRUE), 1)
+i <- nearest_other(p_ly, p_fd, p_fd$fdis_gradient_pct)
+i[p_ly$in_fdis] <- NA_integer_
+rep_ly <- tibble::tibble(meas = p_ly$gradient_pct / 100, other = p_fd$fdis_gradient_pct[i] / 100,
+                         d1 = p_ly$date, d2 = p_fd$date[i])[!is.na(i), ]
+i <- nearest_other(p_wb, p_ly, p_ly$gradient_pct)
+rep_wb <- tibble::tibble(meas = p_wb$gradient_pct / 100, other = p_ly$gradient_pct[i] / 100, d1 = p_wb$date,
+                         d2 = p_ly$date[i])[!is.na(i), ]
 say(paste("Same survey (same date, within %g m) as an FDIS visit (data/fdis/build/sites.rds, md5 %s): %s of the",
           "layer's kept sites; %d of those carry an FDIS gradient."), same_m,
     substr(unname(tools::md5sum("data/fdis/build/sites.rds")), 1, 8), pct(sum(p_ly$in_fdis), nrow(p_ly)),
@@ -246,6 +265,14 @@ block(paste("the layer against FDIS at the same surveys (GRADIENT against FDIS's
       bind_rows(layer_vs_fdis = with(distinct(st_drop_geometry(p_ly)[p_ly$in_fdis, ], fdis_visit, .keep_all = TRUE),
                                      knw_gradient_agree(gradient_pct / 100, fdis_gradient_pct / 100)),
                 workbook_vs_layer = knw_gradient_agree(p_wb$gradient_pct / 100, p_wb$layer_gradient_pct / 100),
+                .id = "pair"))
+block(paste("the same place on another date (within %g m): two crews' readings, a measure of how far a field reading",
+            "repeats; the layer's sites against the nearest FDIS visit with a gradient on another date, the workbook",
+            "sites against the nearest layer site") |> sprintf(same_m),
+      bind_rows(layer_vs_fdis_other_date = mutate(knw_gradient_agree(rep_ly$meas, rep_ly$other),
+                                                  years_apart_p50 = years_apart(rep_ly$d1, rep_ly$d2)),
+                workbook_vs_layer_other_date = mutate(knw_gradient_agree(rep_wb$meas, rep_wb$other),
+                                                      years_apart_p50 = years_apart(rep_wb$d1, rep_wb$d2)),
                 .id = "pair"))
 
 # ---- placement: FDIS's (#91), as 0230 runs it ------------------------------------------------------------------------
