@@ -53,3 +53,6 @@ data/hagen_segments/
 # PSCIS assessments placed on link's segments, one row per crossing: PSCIS is an "Access Only" catalogue layer
 # (inst/NOTICE.md), so data-raw/pscis_gradient_check.R tracks its log's aggregates only
 data/pscis_gradient/
+# The Stream Inventory Sample Sites layer as read by data-raw/sample_site_gradient_check.R and its sites placed on
+# link's segments: 53,550 rows, read once per run (or passed back as LAYER_RDS), so only its log's aggregates are tracked
+data/sample_site_gradient/
