@@ -125,8 +125,11 @@ Government Licence – British Columbia) is far bigger (read 2026-12-01):
   workbook slice repeats none of its sites; it gives them their dates.
 - The layer's 5,632 undated kept sites include the workbook surveys it holds (289 of them), so its undated rows may
   lean recent: "mostly 1995-2005" describes the dated rows, and the era strata cover dated sites only.
-- Two crews near one place on different dates (571 pairs, a median year apart) rank at 0.626, far below #121's two
-  readings on one card (0.90): either resurveys disagree as much as the model does, or 100 m pairs different stretches.
+- Readings at one place on another date (571 pairs) rank at 0.626, but a fifth are within a week (one crew on
+  consecutive days, 0.590); those over a year apart rank at 0.664, level with the model (round 2). #121's two
+  readings on one card ranked at 0.90.
+- Same-date FDIS visits 100 m to 1 km away share the gradient at 36 %, between the 100 m matches (75 %) and visits
+  1 to 3 km away (17 %): some are the same survey, more are other sites that day (round 2 corrected round 1's fix).
 - Owed before the PR: #317's body "Rules set before the run" still lacks the review's changes (quality drops, the
   snapped line's group, undated sites out, the starting segment instead of both sides, project counts, junk years,
   the 30-pair floor on flips, the name test, the undated workbook match).
