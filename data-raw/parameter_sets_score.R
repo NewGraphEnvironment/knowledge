@@ -56,7 +56,8 @@ git <- function(...) {
   out
 }
 dirty <- git("status", "--porcelain", "--", rule_file, "data-raw/parameter_sets_score.R", "R", "DESCRIPTION",
-             file.path(out_dir, "ch_sets.csv"), file.path(out_dir, "ch_set_methods.csv"))
+             file.path(out_dir, "ch_sets.csv"), file.path(out_dir, "ch_set_methods.csv"),
+             file.path("data/tune", paste0("CH_rear_", c("summary", "tune", "groups", "honest"), ".csv")))
 if (length(dirty)) {
   stop("commit first, so the run record's HEAD reproduces the run: ", paste(dirty, collapse = "; "), call. = FALSE)
 }

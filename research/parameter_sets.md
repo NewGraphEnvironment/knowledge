@@ -56,8 +56,9 @@ this is not a score of bcfishpass's full chinook model on its own network.
 
 bcfishpass ships six example parameter sets in its `parameters/` folder. Each gives per-species thresholds and, per
 watershed group, whether habitat is drawn on channel width (`cw`) or mean annual discharge (`mad`). Read at
-bcfishpass `7bafb952` (`parameters/` last changed at `1fae4eae67`, 2026-07-07), they reduce to four chinook rearing
-rules on the 45 watershed groups chinook rearing is scored on (`ch_sets.csv`, `rear_rule_id`):
+bcfishpass `7bafb952` (`parameters/` last changed at `1fae4eae67`, 2026-07-07), they reduce to five chinook rearing
+rules (`ch_sets.csv`, `rear_rule_id`), four of which cover enough of the 45 watershed groups chinook rearing is
+scored on to score:
 
 | set | rearing gradient at most | method in the 45 groups | scored |
 |---|---|---|---|
@@ -196,7 +197,7 @@ these same groups.
 
 On wet's MAD nearly all of the difference sits in the 29 groups `example_cwf` reads on MAD (summed +28.3; MAD
 lower in 17, width in 12). In the 16 groups it reads on width the two are level (summed +0.8; MAD lower in 9, width
-in 7). No single group's difference passes 12 units.
+in 7). On wet's MAD no single group's difference passes 12 units; on fwapg's one group's reaches 22.7.
 
 ### Where the sets and the tuned rule agree and differ
 

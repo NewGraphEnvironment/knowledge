@@ -43,7 +43,7 @@ Relates to #139, #220, NewGraphEnvironment/link#389
 - The published chinook rearing run (`20261103_0838`, evidence md5s c746c582…, 6a2e28f1…, 2e0f0f41…): 4,858 visits
   modelled in 45 groups, 234 detections. Published `dev_heldout`: pick and best `mad>=0.75|g<=0.09|Q3@D1000` 1222.1693;
   `default` `width>=1.5|g<=0.0549|none` 1460.4456 (se 94.96); link's flow default `mad>=0.28|g<=0.0549|none` 1421.4295.
-- m1's main checkout's `data/fdis/derived` holds the published evidence (md5s match). It carries `mad_pick` (wet),
+- The main checkout's `data/fdis/derived` on the machine that holds the published evidence holds it (md5s match). It carries `mad_pick` (wet),
   `mad_m3s` (fwapg, the visit's own line), `cw_deploy`, `segment_gradient`, `stream_order`; no parent stream order.
   Over all 45,529 visits: 3,702 with wet MAD over 100, 87 with fwapg MAD over 100, 18,153 with no fwapg MAD (to be
   counted again inside the population).
