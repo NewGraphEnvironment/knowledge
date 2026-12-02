@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">knowledge</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,11 +40,11 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/v0.6.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="knowledge-development-version">knowledge (development version)<a class="anchor" aria-label="anchor" href="#knowledge-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.6.0" id="knowledge-060">knowledge 0.6.0<a class="anchor" aria-label="anchor" href="#knowledge-060"></a></h2>
 <ul><li>
 <code>scripts/0325-publish.R</code> describes the run it publishes and can publish the thresholds alone (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/219" class="external-link">#219</a>). Every row of the thresholds and grade sets now carries <code>link_tokens</code>, <code>link</code>’s build in its own output tokens, read from the grade records (<code>cut-min acc-v5 grad-seg q-fwapg</code> for the minimal network the published run was tuned on). <code>config</code> stays <code>default</code>, the <code>link</code> bundle whose parameter names the values are given in. The notes and descriptions name the network, the <code>link</code> run and the tuning run from the same records, where they said <code>link</code>’s province-wide <code>default</code> run. <code>ONLY=thresholds</code> builds and publishes <code>knowledge/thresholds/v1</code> alone from tracked files: it holds each thresholds row to its key’s grade record instead of the grade table, and reads no database. Both modes hold the records to the evidence ledger’s flow load and tokens. <code><a href="../reference/knw_thresholds_table.html">knw_thresholds_table()</a></code> gains <code>link_tokens</code>, so <code>data/thresholds.csv</code> gains the column, and the chinook and methodology bundles were rebuilt on it (no other value moved; the methodology bundle takes <code>inst/method/settings.csv</code>’s current note on the parent flow). Nothing is uploaded yet: <code>knowledge/fdis/v3</code> and then <code>knowledge/thresholds/v1</code> go up on Al’s word.</li>
 </ul></div>

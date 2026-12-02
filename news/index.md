@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.6.0
 
 - `scripts/0325-publish.R` describes the run it publishes and can
   publish the thresholds alone
