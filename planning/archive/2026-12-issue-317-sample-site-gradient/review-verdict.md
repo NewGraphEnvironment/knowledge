@@ -2,7 +2,7 @@
 
 mode: branch
 ended: enumeration
-rounds: 4
+rounds: 7
 inside-fix: yes
-reviewed: dffb0d58e75e5488eb880c29cca8371552b96b72
-set: the 109 sentences, script comments and log strings the branch writes, enumerated by round 3 and the rows its fixes touched re-checked by round 4; round 4's two rows cut
+reviewed: fedebe1ad5bbd4b04a1b9855759c82bba2a147b1
+set: the 109 sentences of rounds 1-4, then round 7's 43-row enumeration of every number and quantifier the class-check prose adds or changes, its three mismatches fixed and re-checked against the logs
