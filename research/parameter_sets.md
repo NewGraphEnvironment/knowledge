@@ -180,8 +180,9 @@ other folds did worse there than no rule did.
 ### `example_psf_fraser` on its own groups
 
 The set lists 29 of the 45 groups. In the other 16 (1,465 visits, 54 with chinook) it draws nothing, and a rule
-that is the same for every visit of a group scores what no rule scores there, so the 45-group score charges it
-nothing for them. On its own 29 groups it scores 1050.0 on wet's MAD and 1090.8 on fwapg's, against 820.4 for the
+that is the same for every visit of a group scores close to what no rule scores there (within 3 units in each of
+the 16): there it totals 391.1 on wet's MAD and 393.8 on fwapg's against no rule's 397.0, so the 45-group score
+credits it 5.9 and 3.2 for them. On its own 29 groups it scores 1050.0 on wet's MAD and 1090.8 on fwapg's, against 820.4 for the
 tuned pick (229.5 behind, SE 78.4, on wet's), 1081.1 for `default` and 1112.3 for no rule. The pick was chosen on
 these same groups.
 
@@ -231,8 +232,7 @@ reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked sp
   without link's third stage, which drops rearing with no spawning within 10 km, and so are the sets.
 - **Width is `cw_deploy`.** bcfishpass reads fwapg's channel width table, which holds field measurements at 2,318
   of the 4,858 visits (48 %): scoring a width rule against the visits' own measured widths would credit it with what
-  was measured at the visit, so the sets read the tuned rules' modelled width. This is the one place the rendering
-  departs from bcfishpass's.
+  was measured at the visit, so the sets read the tuned rules' modelled width.
 - **The first-order exception never fires here.** bcfishpass passes a first-order stream off a parent of order 5
   or more whatever its width, but only where a width exists, and none of the population's 1,082 first-order visits
   has one (fwapg models no width on first-order streams).
@@ -240,8 +240,9 @@ reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked sp
 - **Two MAD sources.** fwapg has no MAD at 1,539 of the 4,858 visits: 1,465 in the 16 groups where it has none
   (exactly `example_psf_fraser`'s unlisted groups and `example_cwf`'s width groups) and 74 in the other 29; wet has
   one at every visit. No visit carries more than 100 m³/s on either.
-- **A rule constant within a group scores what no rule does there**, so a set that leaves a group out is neither
-  charged nor credited for it.
+- **A rule constant within a group scores close to what no rule does there**, so a set that leaves a group out is
+  charged or credited little for it: `example_psf_fraser` gains 5.9 (wet's MAD) and 3.2 (fwapg's) over its 16
+  unlisted groups.
 - **One published run.** The comparison holds for run `20261103_0838` on the minimal network; a later chinook
   promotion stales it.
 

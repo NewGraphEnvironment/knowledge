@@ -78,14 +78,25 @@ mad_line <- grep("fwa_stream_networks_discharge", sql)
 if (!length(mad_line)) stop("the CH SQL joins no fwapg discharge table at ", bfp_sha, call. = FALSE)
 discharge_source <- sprintf("fwapg whse_basemapping.fwa_stream_networks_discharge (%s lines %s)", sql_path,
                             paste(mad_line, collapse = ";"))
-# the predicates this script describes must still be the SQL's
-needs <- c("cw.channel_width > t.spawn_channel_width_min OR r.waterbody_key IS NOT NULL",
-           "mad.mad_m3s > t.spawn_mad_min OR", "s.stream_order >= 8",
-           "cw.channel_width >= t.rear_channel_width_min OR", "s.stream_order_parent >= 5 AND s.stream_order = 1",
-           "mad.mad_m3s > t.rear_mad_min AND", "mad.mad_m3s <= t.rear_mad_max",
-           "inner join bcfishpass.parameters_habitat_method wsg")
-miss <- needs[!vapply(needs, function(n) any(grepl(tolower(n), tolower(sql), fixed = TRUE)), logical(1))]
-if (length(miss)) stop("the CH SQL no longer reads: ", paste(miss, collapse = " | "), call. = FALSE)
+# the predicates this script and .set_rule_in() render must still be the SQL's, each as often as at the pin: the
+# rearing predicate is written out in three blocks (rearing on spawning streams, downstream and upstream of
+# spawning), so a term changed in one block changes its count. Compared with case and whitespace dropped.
+needs <- c("s.gradient <= t.rear_gradient_max" = 3, "cw.channel_width <= t.rear_channel_width_max" = 3,
+           "cw.channel_width >= t.rear_channel_width_min OR" = 3,
+           "s.stream_order_parent >= 5 AND s.stream_order = 1" = 3, "mad.mad_m3s > t.rear_mad_min AND" = 3,
+           "mad.mad_m3s <= t.rear_mad_max" = 3, "s.gradient <= t.spawn_gradient_max" = 2,
+           "cw.channel_width > t.spawn_channel_width_min OR r.waterbody_key IS NOT NULL" = 1,
+           "mad.mad_m3s > t.spawn_mad_min OR" = 1, "s.stream_order >= 8" = 1,
+           "inner join bcfishpass.parameters_habitat_method wsg" = 4)
+squash <- function(x) gsub("[[:space:]]+", "", tolower(x))
+sql_sq <- squash(paste(sql, collapse = "\n"))
+n_found <- vapply(names(needs), function(n) {
+  lengths(regmatches(sql_sq, gregexpr(squash(n), sql_sq, fixed = TRUE)))
+}, numeric(1))
+miss <- names(needs)[n_found != needs]
+if (length(miss)) {
+  stop("the CH SQL no longer reads, as often as at the pin: ", paste(miss, collapse = " | "), call. = FALSE)
+}
 
 readme_quote <- function(folder) {
   f <- fetch(file.path("parameters", folder, "README.md"), required = FALSE)
