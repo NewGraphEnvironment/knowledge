@@ -105,8 +105,8 @@ the workbook sites beside them as the 2006–2021 slice.
 ## Validation
 
 - [x] Tests pass (`devtools::test()`; no package code changes, so no new tests)
-- [ ] `/code-check branch` clean
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check branch` clean
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive`, then `/gh-pr-push`
 
 How each change is proved:

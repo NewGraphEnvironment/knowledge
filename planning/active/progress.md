@@ -38,4 +38,11 @@
   CLAUDE.md says that test reports where the copies differ (`PULL=TRUE scripts/0336-archive.R` restores it). The
   branch neither reads nor writes `data/fdis/derived/`, and changes no package code or bundle.
 - #317's body: the rules brought up to date with the review's changes, and the result added.
+- `/code-check branch`: four rounds, ended by enumeration (round 3's 109 rows, round 4 on the rows the fixes touched).
+  Round 1: the 100 m FDIS match leaks (now logged and a caveat: main ranks 0.672 without the 4,552 sites with a
+  same-date FDIS visit within 1 km); round 2, inside round 1's fix: those are not all the same survey (agreement
+  rates logged), and the repeat comparison mixed gaps; round 3: "one value" overstated, and the repeat comparison
+  still set two populations side by side; round 4: the rewritten repeat caveat's population claims were unmeasured.
+  The repeat comparison and its caveat are cut (open decisions). Commits 4ee027b, 2b9a6c5, 54a9fde, 536eea5,
+  d683050, dffb0d5.
 
