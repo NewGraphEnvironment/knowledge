@@ -1,0 +1,93 @@
+# Findings — Stream inventory sample-site and FISS workbook gradients against link's segment gradient (#317)
+
+## Issue context
+
+Member 2 of the gradient track (#70, `track:gradient`), after #235's PSCIS crossings and #121's FDIS sites.
+
+## Problem
+
+Every published gradient limit is a limit on link's segment gradient, a Freshwater Atlas slope averaged over a stretch
+of stream. #121 checked it against FDIS electrofishing sites and #235 against PSCIS crossings. The track's next field
+check was to be the FISS submission workbooks, unblocked since #34. They are thin, though: 5 harvested groups (COTR,
+LNTH, PINE, UNTH, UPCE), 353 sites with a gradient, from 25 reports.
+
+The BC Data Catalogue's **Stream Inventory Sample Sites** layer (`WHSE_FISH.FISS_STREAM_SAMPLE_SITES_SP`, Open
+Government Licence – British Columbia) is far bigger (read 2026-12-01):
+
+- 53,550 sites carry `GRADIENT` (−1 to 130). 43,955 also carry `SURVEYED_LENGTH`. They come from 811 reports, mostly
+  surveyed 1995–2005.
+- 17,385 are the same surveys as FDIS visits (same date, within 100 m), and their gradients match FDIS's (rank 0.97).
+  #121 already covered them.
+- **36,165 are not FDIS visits**, twice #121's population.
+- FDIS's measured gradients stop around 2005. The 353 workbook sites (2006–2021) are the only recent slice, and FDIS
+  holds no gradient even at the 165 of them that are FDIS surveys.
+
+## Decided at the gate (2026-12-01)
+
+- **Source:** the layer is the main population, with the workbook sites beside it, averages only (`0220` stays
+  unchanged; it does not read the template's four separate readings).
+- **Placement** reuses FDIS's (#91) as `scripts/0230-fdis-load.R` runs it: `fresh::frs_point_snap()` nearest, then
+  hinted by the layer's 1:50k `NEW_WATERSHED_CODE` through `fwa_streams_20k_50k`, then `knw_fdis_place()` at 0230's
+  limits (200 m, 500 m). The snap block is copied into the script, citing 0230, rather than refactored out of the
+  published build's loader. Workbook sites carry no 1:50k code, so they are snapped nearest only and count as
+  unconfirmed.
+- **No new package function.** The script calls `knw_link_place()`, `knw_parent_read()`, `knw_link_walks()`,
+  `knw_gradient_agree()`, `knw_gradient_flips()`, `knw_build_record()` and `knw_db_latency_check()`, with #235's
+  both-sides reading at a segment break. It runs on the database's host, against the published builds.
+- **Rules set before the run:**
+  - Values: drop `GRADIENT` < 0 or > 100 (FDIS's sentinel rule); keep 0 as a zero pair.
+  - One row per `STREAM_SAMPLE_SITE_ID`.
+  - Same survey as an FDIS visit means the same date and within 100 m. Workbook against layer uses the same test.
+  - A stratum under 30 pairs prints its count only.
+  - Main comparison: the not-in-FDIS sites on the tuning's stream branch (`knw_tune_run()`'s `edge_stream`, no
+    river, lake, wetland or manmade polygon).
+
+## Plan
+
+### Phase 1: What the layer's gradient is, and reading it
+- [ ] The catalogue record and the RISC *Site Card Field Guide* on gradient, surveyed length and site location
+- [ ] `inst/NOTICE.md` row for the layer
+- [ ] `data-raw/sample_site_gradient_check.R`: its header, and a bcdata read held to the server's count, cached in
+      ignored `data/sample_site_gradient/`
+
+### Phase 2: Placement on link's published segments
+- [ ] Funnel from every layer row; FDIS same-survey flag; workbook sites matched against the layer and FDIS
+- [ ] Snap as 0230 does; `knw_link_place()` on `fresh_default`, both sides at a break, minimal parents, direct
+      minimal placement and the Atlas line; builds held by `knw_build_record()`
+- [ ] Distance above a 1 and 3 m³/s river (`knw_link_walks()`)
+
+### Phase 3: Agreement and flips
+- [ ] `knw_gradient_agree()` for the not-in-FDIS sites, all layer sites, the same-survey sites against FDIS, and
+      the workbook slice; strata by gradient class, stream order, surveyed length, distance above a river, break
+      class, placement and era
+- [ ] `knw_gradient_flips()` at each published limit; log `scripts/logs/habitat/<date>_sample_site_gradient_check.txt`
+
+### Phase 4: Write-up
+- [ ] A section in `research/field_gradient.md`, a `research/README.md` row, a cross-reference in
+      `research/fdis_export.md`, and #70's body
+
+## Exploration (2026-12-01, before the gate)
+
+- FISS workbook tables (`data/<wsg>/fiss_sites_<wsg>_all.csv`, 5 groups): 9,670 sites, 353 with
+  `average_gradient_percent` (0.1 to 43 %, all above 0), from 25 reports, surveyed 2001 to 2021 (86 in 2006, 69 in
+  2020). 165 are the same survey as an FDIS visit (same date, within 50 m), and FDIS holds no gradient at any of them.
+- FDIS (`data/fdis/build/sites.rds`): 20,683 of 51,587 visits carry `gradient_pct`, all in data set `FDIS`, none in
+  `FDS`; by year they stop around 2005 (2006 onward: 46).
+- `data/fiss_evidence.csv` carries a gradient at only 16 sites: the evidence keeps sites with focal fish after the
+  FDIS dedupe, so most gradient sites are not in it.
+- The template's Step 4 records `Gradient #1 (%)` to `#4` beside `Average Gradient (%)`; `0220` reads only the average.
+- FISS observation points with a report link, province-wide: 5,147 distinct report ids
+  (`whse_fish.fiss_fish_obsrvtn_pnt_sp`); the 5 groups' manifests list 278 report pages.
+- Stream Inventory Sample Sites (`WHSE_FISH.FISS_STREAM_SAMPLE_SITES_SP`, catalogue record
+  `e616864b-8991-42d1-a2f9-4d4402c32be8`, Open Government Licence – British Columbia), read by bcdata: 53,550 rows with
+  `GRADIENT` (−1 to 130, median 4; 52,353 above 0), 43,955 with `SURVEYED_LENGTH`, 811 report URLs. Survey years:
+  before 1990 3,467; 1990–94 136; 1995–99 30,332; 2000–04 12,893; 2005–09 903; 2010–14 188; undated 5,631. Not loaded in
+  either database. Against FDIS (same date, GIS UTM within 100 m of the nearest FDIS visit): 17,385 match; 16,906 of
+  those carry an FDIS gradient, 12,755 within 0.5 points, rank 0.972. 36,165 do not match.
+- `GRADIENT_COMMENT` sometimes holds the separate readings ("1, 2, 3"), rarely.
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
+| `whse_fish.fiss_stream_sample_sites_sp` absent from the database | read the layer from the catalogue with bcdata |
