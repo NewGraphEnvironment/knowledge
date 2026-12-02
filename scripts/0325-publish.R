@@ -243,6 +243,11 @@ if (length(withheld)) {
 }
 gfiles <- gfiles[!basename(gfiles) %in% withheld]
 if (!length(gfiles)) stop("every grade table's grades were withheld")
+# the grade set names the tuning run(s) of the tables it publishes, as its receipt does (recipe_of(gfiles)), not of the
+# withheld keys' records too (round 3 of #219's branch review)
+tune_runs_grade <- paste(sort(unique(vapply(recs[basename(gfiles)], function(r) r$tune_run, character(1))),
+                              method = "radix"), collapse = ";")
+prov_grade$tune_run <- tune_runs_grade
 # the stream branch: the edge types the curves' visits were on and the reference was taken over, as the tables record
 # them. Off it, on lakes, wetlands and river polygons, the grade extrapolates the curve past its visits, so the table
 # says which segments those are
@@ -262,7 +267,7 @@ tables_gr <- data.frame(
   stringsAsFactors = FALSE)
 note_grade <- sprintf(paste("Expected-use grades for every segment of each tuned species' groups on link's %s",
                             "(link run %s, build %s), from tuning run %s. Hive-partitioned by species_code and stage."),
-                      network, run_uid, link_tokens, tune_runs)
+                      network, run_uid, link_tokens, tune_runs_grade)
 man_grade <- knw_publish(tables_gr, "data/publish/habitat_grade_v1", id = "knowledge/habitat_grade/v1",
                   note = note_grade,
                   provenance = prov_grade, s3 = if (publish) s3 else NULL, republish = republish, hive = "habitat_grade",
