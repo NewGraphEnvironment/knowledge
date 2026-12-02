@@ -1,5 +1,5 @@
-# sample-site gradient classes: crews against the published gradient (2026-12-02 09:05 MST)
-knowledge 2c3dc803; per-site table data/sample_site_gradient/20261202_sample_site_gradient.csv (md5 2e8c96a2aacab694aad262f5fa66280a); link 0.78.1, parameters_fresh.csv md5 f3030fa62414881f1a019c5a93ad5324, parameters_habitat_thresholds.csv md5 a4fd259a4194b9752474a9738dc069e9
+# sample-site gradient classes: crews against the published gradient (2026-12-02 17:19 UTC)
+knowledge c1d69eeb; per-site table data/sample_site_gradient/20261202_sample_site_gradient.csv (md5 9ff69418298664f7f0a6b4bd71edc6e1); link 0.78.1, parameters_fresh.csv md5 f3030fa62414881f1a019c5a93ad5324, parameters_habitat_thresholds.csv md5 a4fd259a4194b9752474a9738dc069e9
 Main sites with both readings: 24216.
 
 ## limits (fraction): the stage's gradient limit (published where tuned, else link's default) and the access gradient

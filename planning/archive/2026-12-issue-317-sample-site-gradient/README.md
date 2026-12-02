@@ -24,6 +24,17 @@ resurveys with the model failed review twice and was cut; it is #320.
 - Same-date FDIS visits 100 m to 1 km away share the gradient (within 0.5 points) at 36 %, against 75 % for the 100 m
   matches and 17 % at 1 to 3 km: some are the same survey (review round 2 corrected round 1's fix, which called them
   all likely the same survey).
+- Classes (`data-raw/sample_site_class_check.R`): on segments the model calls accessible, the crew's slope moves 12
+  to 25 % of sites into or out of rearing habitat (6.6 % WCT) and 22 to 30 % for spawning on link's defaults (2.9 %
+  BT); access disagrees at 8.5 to 16.8 % of sites, in no consistent direction; where only the crew is at or over the
+  access gradient, the model lets fish in at 16 to 44 %.
+- Coverage: crews surveyed a median 100 m against a published segment of median 696 m; each site's share has a
+  median of 19 %; agreement is 0.636 to 0.680 across coverage classes (median difference 2.9 to 2.4 points), so
+  coverage barely matters and placement matters most.
+- Wrong turns kept: binned by the crew's slope, the model looked flatter on steep ground (higher at 18 % above 30 %);
+  binned by the model's own it looked steeper (84 %), so the first write-up's "the model flattens steep ground" was
+  regression to the mean and was withdrawn (rounds 5 and 6). The class check first compared access with `>` where
+  link uses `>=` (round 6), and summed km on segment id alone, which is unique only within a group (round 7).
 - Wrong turns kept: the first runs read the workbook sites' undated layer copies as resurveys (rank 0.995, "14 years
   apart"), and a missing report URL counted as one cluster; both fixed before the logged run.
 
