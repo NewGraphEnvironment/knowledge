@@ -52,3 +52,7 @@ mandate; the merge stays with me.
 - Completed: 41 of 42 rows re-quoted and verified; replace-procedure notes in `scripts/README.md` and `0275`'s docstring
 - Open: row 698 cannot state its value from the replacement (Open decisions, task_plan.md)
 - Commits: see the branch log
+
+## Gate run, 2026-12-01
+- Row 698 set to `qual` per decision 1; `0280` run: 1304 rows, none failing (verified_ocr 117, verified_table 337, verified_text 783)
+- Next: /code-check branch, archive, PR

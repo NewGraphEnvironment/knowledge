@@ -21,3 +21,5 @@ followed by a `0280` run.
 - Gate run 2026-12-01: 1304 rows, 1 failing: row 698, `value_not_in_quote` (the replacement prints the depth `>=30` as `230`). Everything else, registry, research files and grids passes. See Open decisions in `task_plan.md`.
 - Only `quote` and `quote_source` changed, on 42 rows; no row inserted or removed.
 - Printed page against PDF page: the extracts' PDF pages run printed 84 -> 2, 91 -> 5, 94/95 -> 7, 113 -> 16, 114 -> 17, 129 -> 24; the matches land on those.
+
+- Final gate run 2026-12-01 after row 698 became `qual`: 0 failing of 1304.

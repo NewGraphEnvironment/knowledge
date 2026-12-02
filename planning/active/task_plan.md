@@ -13,18 +13,13 @@ No plan gate in this pane: parked for the coordinator's plan gate (the dispatch 
 the issue, its comments (none ask for anything) and a read of the code and the 2026-11-27 log.
 
 - The replacements carry a text layer, but the plan review (probed 2026-12-01) found plain `text` fits few of the 42 rows: most quote table cells or figure OCR noise. Each row is a three-way choice, `table` (checked against `pdftotext -layout`, the likely main outcome for the Bjornn and Reiser rows), `text`, or `ocr` re-quoted to what the replacement's OCR prints (Hubert's suitability-curve rows 915-921 and 924 likely stay `ocr`).
-- Only the `quote_source` and `quote` columns of the 42 rows may change; every value, `page` and `note` is kept (`page` is the printed page and 0280 does not check it), no row is inserted or removed (data row N is file line N + 1). A rewritten `quote` still states every `value_min` and `value_max` (`value_not_in_quote` otherwise).
+- Only the `quote_source` and `quote` columns of the 42 rows may change (row 698 excepted, decision 1); every value, `page` and `note` is kept (`page` is the printed page and 0280 does not check it), no row is inserted or removed (data row N is file line N + 1). A rewritten `quote` still states every `value_min` and `value_max` (`value_not_in_quote` otherwise).
 - The note on the replace procedure goes in `scripts/README.md`'s `0275` bullet and the `replace` action of `scripts/0275-zotero-attachments-tidy.py`, not `research/zotero_database.md`, which holds only the database-read measurements (the review found the plan's first target wrong); the `0280` bullet says an `ocr` row is keyed to its PDF's md5.
 - Out of scope: `0280` itself (the three keys are in no registry or research file it reads, so nothing else trips).
 
-## Open decisions
+## Decisions
 
-1. **Row 698 (summer chinook depth, `value_min` 30 cm, Bjornn and Reiser Table 4.5).** The replacement prints the
-   cell as `230` (the scan's `>=30`), in its text layer and in its OCR alike, so no quote the replacement holds
-   states 30 and `0280` reads `value_not_in_quote`; it is the one of the 42 left failing. Options: (a) set the row's
-   `kind` to none-valued by blanking `value_min` and keeping the quote as a `qual` row (recommended: the quote
-   then proves what the PDF prints, the note keeps the `>=30` reading); (b) delete the row; (c) leave the gate red
-   on this row until a clean scan is held. Each changes a stored value, so it is the owner's.
+- 1. Row 698 (summer chinook depth, `value_min` 30 cm): answered at the plan gate 2026-12-02, option (a): `value_min` blanked, the row kept as a `qual` row (`bound` and `unit` blank too, as every `qual` row has), note revised.
 
 ## Phase 1: Re-quote the 42 rows
 
@@ -36,7 +31,7 @@ the issue, its comments (none ask for anything) and a read of the code and the 2
 
 ## Phase 2: Run the gate
 
-- [ ] `Rscript scripts/0280-literature-verify.R` from the repo root; exits 0, all 42 `verified_text`, `verified_table` or `verified_ocr` (no `quote_fragment_too_short` or `value_not_in_quote`); allow for the first run's OCR time
+- [x] `Rscript scripts/0280-literature-verify.R` from the repo root; exits 0, all 42 `verified_text`, `verified_table` or `verified_ocr` (no `quote_fragment_too_short` or `value_not_in_quote`); allow for the first run's OCR time
 - [x] Commit the new dated logs with the rows; the earlier failing logs stay as the record
 - [x] If any of the 42 still fails, record it in `findings.md` and fix its row first
 
@@ -46,7 +41,7 @@ the issue, its comments (none ask for anything) and a read of the code and the 2
 
 ## Validation
 
-- [ ] `0280` exits 0 and its logs are committed
+- [x] `0280` exits 0 and its logs are committed
 - [ ] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
