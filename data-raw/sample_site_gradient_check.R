@@ -17,8 +17,9 @@
 # stream under 10 m wide (p. 8). So a site is compared with the segment its downstream end starts in: the one
 # knw_link_place() gives (a segment starting from 1 m below to 5 m above the point, else the one containing it).
 # Values below 0 or above 100 are dropped (FDIS's sentinel rule); 0 is kept as a zero pair.
-# Beside them, the 2006-2021 slice: the FISS submission workbooks' Step 4 "Average Gradient (%)" (0220's
-# average_gradient_percent, in percent since #34), on the template's site card, from the five harvested groups.
+# Beside them, the workbook slice (2001-2021, mostly 2006 on): the FISS submission workbooks' Step 4 "Average
+# Gradient (%)" (0220's average_gradient_percent, in percent since #34), on the template's site card, from the five
+# harvested groups.
 #
 # FDIS: the layer and the FDIS export are two cuts of the same database, and the export is electrofishing only, so a
 # layer site that is an FDIS visit was compared by #121. A site is the same survey as an FDIS visit when it has the
@@ -138,12 +139,20 @@ ly <- ly |>
             utm_zone = num(GIS_UTM_ZONE), utm_easting = num(GIS_UTM_EASTING), utm_northing = num(GIS_UTM_NORTHING),
             date = as.Date(substr(as.character(SURVEY_DATE), 1, 10)),
             watershed_code_50k = gsub("-", "", NEW_WATERSHED_CODE),
-            report = sub(".*reportId=", "", ACAT_REPORT_URL), gazetted_name = GAZETTED_NAME)
+            # the inventory project (SOURCE_REF) clusters sites by crew and method; RAB rows carry none
+            report = ifelse(is.na(SOURCE_REF), NA_character_,
+                            paste(source_db, sub("^Project ID/Name: ([0-9]+)/.*", "\\1", SOURCE_REF))),
+            gazetted_name = GAZETTED_NAME)
+# a survey year before 1950 or after the read is a keying error, read as undated
+yr <- as.integer(format(ly$date, "%Y"))
+n_junk_date <- sum(!is.na(yr) & (yr < 1950 | yr > as.integer(format(Sys.Date(), "%Y"))))
+ly$date[!is.na(yr) & (yr < 1950 | yr > as.integer(format(Sys.Date(), "%Y")))] <- NA
 stopifnot("a site survey id is repeated" = !anyDuplicated(ly$site_visit))
 ly_md5 <- unname(tools::md5sum(layer_rds))
-say(paste("Layer rows: %d; source databases %s; dated %d (newest %s); surveyed length on %d; md5 of the saved read",
-          "%s."), nrow(ly), paste(sprintf("%s %d", names(table(ly$source_db)), table(ly$source_db)), collapse = ", "),
-    sum(!is.na(ly$date)), max(ly$date, na.rm = TRUE), sum(!is.na(ly$surveyed_length_m)), substr(ly_md5, 1, 12))
+say(paste("Layer rows: %d; source databases %s; dated %d (newest %s; %d dates before 1950 or after the read set to",
+          "undated); with a project %d (%d projects); surveyed length on %d; md5 of the saved read %s."), nrow(ly), paste(sprintf("%s %d", names(table(ly$source_db)), table(ly$source_db)), collapse = ", "),
+    sum(!is.na(ly$date)), max(ly$date, na.rm = TRUE), n_junk_date, sum(!is.na(ly$report)), n_distinct(na.omit(ly$report)),
+    sum(!is.na(ly$surveyed_length_m)), substr(ly_md5, 1, 12))
 
 # ---- the workbook sites --------------------------------------------------------------------------------------------
 wb_files <- Sys.glob("data/*/fiss_sites_*_all.csv")
@@ -159,7 +168,7 @@ wb <- map_dfr(wb_files, \(f) read_csv(f, col_types = cols(.default = "c"), show_
   distinct(site_key, .keep_all = TRUE) |>              # a report parsed in several groups gives the same site
   transmute(site_visit = paste0("W", site_key), gradient_pct = num(average_gradient_percent),
             utm_zone = num(utm_zone), utm_easting = num(utm_easting), utm_northing = num(utm_northing),
-            date = parse_date(survey_date), report = report_id, gazetted_name) |>
+            date = parse_date(survey_date), report = paste("workbook", report_id), gazetted_name) |>
   filter(!is.na(gradient_pct))
 say("Workbook sites with an average gradient: %d, from %s (dated %d, %s to %s).", nrow(wb),
     paste(toupper(basename(dirname(wb_files))), collapse = ", "), sum(!is.na(wb$date)), min(wb$date, na.rm = TRUE),
@@ -226,10 +235,10 @@ say(paste("Same survey (same date, within %g m) as an FDIS visit (data/fdis/buil
 say(paste("Of the layer's kept sites not matched: %d undated (never matchable, left out of the main comparison);",
           "%d dated within %g m of an FDIS visit on another date (the same place, kept)."),
     sum(!p_ly$dated), sum(p_ly$dated & p_ly$fdis_place_only), same_m)
-say(paste("Workbook sites the layer holds: %s; that FDIS holds: %d (%d with an FDIS gradient); the slice (not in the",
-          "layer): %d."),
-    pct(sum(!is.na(p_wb$layer_site)), nrow(p_wb)), sum(p_wb$in_fdis), sum(!is.na(p_wb$fdis_gradient_pct)),
-    sum(is.na(p_wb$layer_site)))
+say(paste("Workbook sites the layer holds: %s (%d within %g m of a layer site on any date); that FDIS holds: %d (%d",
+          "with an FDIS gradient); the slice (not in the layer): %d."),
+    pct(sum(!is.na(p_wb$layer_site)), nrow(p_wb)), sum(lengths(st_is_within_distance(p_wb, p_ly, same_m)) > 0), same_m,
+    sum(p_wb$in_fdis), sum(!is.na(p_wb$fdis_gradient_pct)), sum(is.na(p_wb$layer_site)))
 block(paste("the layer against FDIS at the same surveys (GRADIENT against FDIS's gradient_pct, both / 100; one pair",
             "per FDIS visit): shared records, not a second reading"),
       bind_rows(layer_vs_fdis = with(distinct(st_drop_geometry(p_ly)[p_ly$in_fdis, ], fdis_visit, .keep_all = TRUE),
@@ -399,16 +408,16 @@ for (qq in q_walk) {
 against <- c(published = "parent", full_segment = "seg_gradient", minimal_direct = "min_gradient",
              atlas_line = "fwa_gradient")
 brief <- against[c("published", "atlas_line")]
-agree_floor <- function(m, g, reports) {
+agree_floor <- function(m, g, projects) {
   a <- knw_gradient_agree(m, g)
   if (a$pairs < min_pairs) a[, setdiff(names(a), "pairs")] <- NA
-  tibble::add_column(a, reports = reports, .after = "pairs")
+  tibble::add_column(a, projects = projects, .after = "pairs")
 }
 all_ways <- function(z, grp = NULL, cols = against) {
   f <- function(dd) {
     bind_rows(lapply(cols, function(cc) {
       ok <- !is.na(dd$meas) & !is.na(dd[[cc]])
-      agree_floor(dd$meas, dd[[cc]], n_distinct(dd$report[ok]))
+      agree_floor(dd$meas, dd[[cc]], n_distinct(na.omit(dd$report[ok])))
     }), .id = "against")
   }
   if (is.null(grp)) return(f(z))
@@ -418,7 +427,8 @@ sb <- filter(d, stream_branch)
 main <- filter(sb, source == "layer", !in_fdis, dated)
 say("")
 say(paste("Populations on the stream branch: the layer's sites not FDIS visits %d (the main comparison); the layer's",
-          "FDIS visits %d; workbook sites not in the layer %d (the 2006-2021 slice), in the layer %d."), nrow(main),
+          "FDIS visits %d; workbook sites not in the layer %d (the workbook slice), in the layer %d. `projects` in each",
+          "table counts the inventory projects (a workbook's report) among its pairs; the layer's RAB sites carry none."), nrow(main),
     sum(sb$source == "layer" & sb$in_fdis), sum(sb$source == "workbook" & !sb$in_layer),
     sum(sb$source == "workbook" & sb$in_layer))
 block("main: the layer's sites that are not FDIS visits, against each gradient", all_ways(main))
