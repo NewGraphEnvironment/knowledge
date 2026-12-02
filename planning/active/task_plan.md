@@ -69,29 +69,29 @@ the workbook sites beside them as the 2006–2021 slice.
 
 ## Phase 2: Placement on link's published segments (script, run on the database's host)
 
-- [ ] Funnel from every layer row: kept values, placeable UTM, same survey as FDIS (flagged), placed, stream branch
-- [ ] Snap as 0230 does (above); confirmed share and snap distance by class; workbook sites matched against the layer
+- [x] Funnel from every layer row: kept values, placeable UTM, same survey as FDIS (flagged), placed, stream branch
+- [x] Snap as 0230 does (above); confirmed share and snap distance by class; workbook sites matched against the layer
       and FDIS, with the unmatched ones kept as the slice
-- [ ] `knw_link_place()` on `fresh_default`: the segment the site's point starts in (−1 to 5 m above it, else the one
+- [x] `knw_link_place()` on `fresh_default`: the segment the site's point starts in (−1 to 5 m above it, else the one
       containing it), its minimal parent (`knw_parent_read()`, refused unless it names the published minimal run), the
       direct minimal placement and the Atlas line; both schemas' runs held by `knw_build_record()`. Corrected after
       Phase 1 and the plan review: the card puts the site's UTM at its downstream end and the site runs upstream, so
       the segment below a break is not the site's (#235 read both sides because a crossing sits at the break); a site
       starting a segment is a stratum instead
-- [ ] Distance above a 1 and 3 m³/s river by `knw_link_walks()` on `pick` (new walks enter the shared cache)
+- [x] Distance above a 1 and 3 m³/s river by `knw_link_walks()` on `pick` (new walks enter the shared cache)
 
 ## Phase 3: Agreement and flips, to the log
 
-- [ ] `knw_gradient_agree()` against the published reading (above, below), the full segment and the Atlas line: the
+- [x] `knw_gradient_agree()` against the published reading (above, below), the full segment and the Atlas line: the
       not-in-FDIS sites, all layer sites, the FDIS same-survey sites against FDIS's own value (the layer/FDIS check),
       and the workbook slice
-- [ ] Strata: gradient class, stream order, surveyed length class (does a longer site agree better?), distance above a
+- [x] Strata: gradient class, stream order, surveyed length class (does a longer site agree better?), distance above a
       river, break class (does the site start a segment?), placement confirmed or not, and survey era
-- [ ] `knw_gradient_flips()` at each published limit over the key's groups (`data/thresholds_groups.csv`) and ladder,
+- [x] `knw_gradient_flips()` at each published limit over the key's groups (`data/thresholds_groups.csv`) and ladder,
       access read on the segment (`access_<sp> > 0`)
-- [ ] Log `scripts/logs/habitat/<yyyymmdd>_sample_site_gradient_check.txt` (aggregates only); the per-site table goes
+- [x] Log `scripts/logs/habitat/<yyyymmdd>_sample_site_gradient_check.txt` (aggregates only); the per-site table goes
       to the ignored `data/sample_site_gradient/`
-- [ ] Run on the database's host and copy the log back
+- [x] Run on the database's host and copy the log back
 
 ## Phase 4: Write-up
 

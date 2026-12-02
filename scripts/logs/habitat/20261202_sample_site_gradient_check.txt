@@ -1,0 +1,617 @@
+Stream inventory sample-site gradient against link's gradient, knowledge#317, knowledge de4880b; link 0.78.1, fresh 0.56.0.
+Layer: WHSE_FISH.FISS_STREAM_SAMPLE_SITES_SP read 2026-12-02 04:41 UTC, 53550 rows of 68842 with a gradient (the WFS's own counts); saved to data/sample_site_gradient/20261202_layer.rds.
+Layer rows: 53550; source databases FDIS Database 39333, FHIIP Database 10729, RAB Database 3488; dated 47917 (newest 2014-09-10; 6 dates before 1950 or after the read set to undated); with a project 50062 (1350 projects); surveyed length on 43955; md5 of the saved read b0ec9aae1699.
+Workbook sites with an average gradient: 353, from COTR, LNTH, PINE, UNTH, UPCE (dated 353, 2001-10-18 to 2021-10-02).
+Funnel (layer): 53550 rows; 1 below 0 and 3 above 100 dropped; 1196 zero kept; 53546 kept; 53546 of them with a placeable UTM.
+Funnel (workbooks): 353 kept of 353; 353 with a placeable UTM.
+Same survey (same date, within 100 m) as an FDIS visit (data/fdis/build/sites.rds, md5 39f751b1): 17551 of 53546 (32.8 %) of the layer's kept sites; 17064 of those carry an FDIS gradient.
+Of the layer's kept sites not matched: 5632 undated (never matchable, left out of the main comparison); 2244 dated within 100 m of an FDIS visit on another date (the same place, kept).
+Workbook sites the layer holds: 289 of 353 (81.9 %) (289 as an undated layer site within 100 m carrying the workbook's gradient; 295 within 100 m of any layer site); that FDIS holds: 180 (0 with an FDIS gradient); not in the layer: 64.
+
+## the layer against FDIS at the same surveys (GRADIENT against FDIS's gradient_pct, both / 100; one pair per FDIS visit): shared records, not a second reading
+              pair pairs zero_pairs spearman log_r ratio_p10 ratio_p50
+     layer_vs_fdis 16223        315    0.977 0.975      0.88         1
+ workbook_vs_layer   289          0    1.000 1.000      1.00         1
+ ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      1.18           0      0.0167             23.2
+      1.00           0      0.0000              8.3
+
+## the same place on another date (within 100 m): two crews' readings, a measure of how far a field reading repeats; the layer's sites against the nearest FDIS visit with a gradient on another date, the workbook sites against the nearest layer site
+                         pair pairs zero_pairs spearman log_r ratio_p10
+     layer_vs_fdis_other_date   571         23    0.626 0.601      0.32
+ workbook_vs_layer_other_date     5          0    1.000 0.979      0.77
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct years_apart_p50
+      1.00      2.96      0.0200      0.1050             46.9             1.0
+      0.87      1.14      0.0175      0.0333             80.0            14.9
+database round trip 1.4 ms (median of 20 SELECT 1; limit 20 ms)
+minimal build: schema fresh_default_minimal, run 20261102_203300-60ab009d; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.56.0; tokens cut-min.acc-v5.grad-seg.q-fwapg
+full build: schema fresh_default, run 20261103_163715-269b585a; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.56.0; tokens cut-full-top.acc-v5.grad-seg.q-fwapg; log rows of run 20261023_074321-24d85e8c set aside (not in log_recompute)
+The flow load is the one the published grades name (data/tune/CH_rear_grades_record.csv).
+Placement drops, as knw_fdis_quality(): no stream within 500 m 278; beyond its limit 789; 1:50k code checked and no named stream within reach 1036.
+Placed: 51478 of 53546 (96.1 %) of the layer's kept sites (35141 confirmed by their 1:50k code) and 318 of 353 (90.1 %) of the workbook sites; limits 200 m unconfirmed, 500 m confirmed.
+Placed sites in groups link did not build: 117.
+On fresh_default (241 groups built): 51679 of 51679 placed sites on a segment; overlap check 0 points, largest 0.0000 m.
+Parent table: 5546370 rows, full run 20261103_163715-269b585a, minimal run 20261102_203300-60ab009d (link 193cb8a).
+A direct placement on fresh_default_minimal: 51679 sites; its gradient differs from the parent read at 51.
+On the stream branch (edge types 1000,1100,2000,2300, no river, lake, wetland or manmade polygon): 44592 of 51679 sites on a segment.
+Walks from 43017 site positions on `pick`, 1 and 3 m3/s: 43017 start-and-source pairs read from the walk cache, 0 walked and added to it.
+
+Populations on the stream branch: the layer's sites not FDIS visits 24216 (the main comparison); the layer's FDIS visits 15422; workbook sites 298 (the workbook slice), 244 of them held in the layer. `projects` in each table counts the inventory projects (a workbook's report) among its pairs; the layer's RAB sites carry none.
+
+## main: the layer's sites that are not FDIS visits, against each gradient
+        against pairs projects zero_pairs spearman log_r ratio_p10 ratio_p50
+      published 24216      648        721    0.668 0.658      0.28      0.88
+   full_segment 24216      648        818    0.672 0.656      0.29      0.90
+ minimal_direct 24216      648        721    0.668 0.658      0.28      0.88
+     atlas_line 24216      648        838    0.645 0.644      0.25      0.84
+ ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      2.22      0.0252      0.1202             57.6
+      2.35      0.0245      0.1176             56.5
+      2.22      0.0252      0.1202             57.6
+      2.13      0.0272      0.1397             59.9
+
+## every layer site on the stream branch
+        against pairs projects zero_pairs spearman log_r ratio_p10 ratio_p50
+      published 44294     1283       1206    0.677 0.657      0.30      0.88
+   full_segment 44294     1283       1442    0.681 0.653      0.31      0.90
+ minimal_direct 44294     1283       1210    0.677 0.657      0.30      0.88
+     atlas_line 44294     1283       1367    0.654 0.639      0.26      0.84
+ ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      2.16      0.0237      0.1117             57.3
+      2.27      0.0233      0.1096             56.2
+      2.16      0.0237      0.1117             57.3
+      2.08      0.0256      0.1314             59.7
+
+## the layer's FDIS visits (#121's population, read from the layer and placed here)
+        against pairs projects zero_pairs spearman log_r ratio_p10 ratio_p50
+      published 15422      550        324    0.702 0.665      0.31      0.87
+   full_segment 15422      550        400    0.707 0.662      0.32      0.88
+ minimal_direct 15422      550        323    0.703 0.665      0.31      0.87
+     atlas_line 15422      550        369    0.674 0.640      0.28      0.83
+ ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      1.93      0.0224      0.1017             58.6
+      2.00      0.0219      0.0994             57.6
+      1.93      0.0223      0.1017             58.6
+      1.87      0.0242      0.1217             61.0
+
+## the workbook slice: every workbook site on the stream branch
+        against pairs projects zero_pairs spearman log_r ratio_p10 ratio_p50
+      published   298       23          3    0.719 0.680      0.39      1.04
+   full_segment   298       23          3    0.728 0.687      0.38      1.03
+ minimal_direct   298       23          3    0.719 0.680      0.39      1.04
+     atlas_line   298       23          3    0.721 0.674      0.39      1.08
+ ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      2.61      0.0290      0.1234             48.7
+      2.76      0.0259      0.1236             45.6
+      2.61      0.0290      0.1234             48.7
+      2.63      0.0302      0.1265             46.6
+
+## the workbook slice, by whether the layer holds the site (with no date or the same date)
+ in_layer    against pairs projects zero_pairs spearman log_r ratio_p10
+    FALSE  published    54       13          1    0.608 0.570      0.35
+    FALSE atlas_line    54       13          1    0.636 0.580      0.35
+     TRUE  published   244       22          2    0.745 0.711      0.40
+     TRUE atlas_line   244       22          2    0.746 0.704      0.44
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      1.18      4.53      0.0339      0.1367             38.9
+      1.18      4.53      0.0339      0.1470             33.3
+      0.97      2.42      0.0261      0.1185             50.8
+      0.99      2.45      0.0292      0.1255             49.6
+
+## main, by the published gradient's step on the tuning's ladder
+ published_class    against pairs projects zero_pairs spearman  log_r ratio_p10
+        (-Inf,0]  published   315      154        315       NA     NA        NA
+        (-Inf,0] atlas_line   315      154        299    0.161  0.543      0.24
+        (0,0.03]  published  5617      473        138    0.311  0.276      0.44
+        (0,0.03] atlas_line  5617      473        174    0.316  0.309      0.40
+     (0.03,0.04]  published  2153      377         34    0.054  0.042      0.29
+     (0.03,0.04] atlas_line  2153      377         53    0.088  0.129      0.28
+   (0.04,0.0549]  published  2737      441         39    0.082  0.072      0.25
+   (0.04,0.0549] atlas_line  2737      441         54    0.098  0.097      0.23
+   (0.0549,0.07]  published  2392      404         33    0.087  0.077      0.26
+   (0.0549,0.07] atlas_line  2392      404         49    0.061  0.032      0.19
+     (0.07,0.09]  published  2527      410         30    0.115  0.104      0.25
+     (0.07,0.09] atlas_line  2527      410         42    0.114  0.070      0.21
+     (0.09,0.11]  published  1800      386         21    0.108  0.096      0.27
+     (0.09,0.11] atlas_line  1800      386         30    0.118  0.079      0.22
+     (0.11,0.13]  published  1267      337         15    0.139  0.129      0.25
+     (0.11,0.13] atlas_line  1267      337         22    0.108  0.057      0.22
+     (0.13,0.15]  published  1100      315         16    0.099  0.092      0.30
+     (0.13,0.15] atlas_line  1100      315         21    0.113  0.076      0.28
+      (0.15,0.2]  published  1723      367         23    0.093  0.068      0.26
+      (0.15,0.2] atlas_line  1723      367         31    0.143  0.129      0.25
+      (0.2,0.25]  published   904      268         12    0.105  0.075      0.22
+      (0.2,0.25] atlas_line   904      268         12    0.096  0.077      0.23
+      (0.25,0.3]  published   613      218         11    0.090  0.064      0.19
+      (0.25,0.3] atlas_line   613      218         12    0.130  0.080      0.22
+      (0.3, Inf]  published  1068      245         34    0.037 -0.044      0.13
+      (0.3, Inf] atlas_line  1068      245         39    0.067  0.027      0.15
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+        NA        NA      0.0100      0.0400              0.0
+      0.56      5.04      0.0100      0.0400              3.8
+      1.24      4.00      0.0086      0.0309             40.0
+      1.20      3.76      0.0089      0.0351             41.8
+      0.84      2.31      0.0162      0.0444             59.7
+      0.82      2.20      0.0169      0.0570             61.3
+      0.84      2.04      0.0213      0.0497             62.7
+      0.79      1.85      0.0225      0.0664             65.4
+      0.82      1.96      0.0294      0.0620             61.8
+      0.76      1.84      0.0320      0.0986             65.9
+      0.80      1.90      0.0360      0.0779             63.0
+      0.74      1.73      0.0389      0.1090             67.2
+      0.83      1.81      0.0440      0.0948             62.9
+      0.73      1.67      0.0488      0.1310             68.2
+      0.88      1.75      0.0471      0.1108             60.2
+      0.81      1.69      0.0550      0.1412             65.6
+      0.86      1.73      0.0545      0.1277             61.2
+      0.82      1.70      0.0591      0.1525             64.9
+      0.83      1.50      0.0622      0.1455             65.1
+      0.78      1.53      0.0673      0.1712             66.9
+      0.79      1.42      0.0836      0.1909             64.9
+      0.79      1.56      0.0844      0.1989             62.5
+      0.74      1.33      0.0992      0.2432             73.7
+      0.78      1.49      0.0949      0.2334             69.5
+      0.58      1.16      0.1809      0.4150             84.0
+      0.62      1.23      0.1656      0.3977             80.1
+
+## main, by the measured gradient's step on the tuning's ladder
+      measured    against pairs projects zero_pairs spearman  log_r ratio_p10
+      (-Inf,0]  published   426      107        426       NA     NA        NA
+      (-Inf,0] atlas_line   426      107        426       NA     NA        NA
+      (0,0.03]  published  8736      532        246    0.286  0.273      0.17
+      (0,0.03] atlas_line  8736      532        292    0.277  0.260      0.14
+   (0.03,0.04]  published  2031      397         20    0.085  0.077      0.35
+   (0.03,0.04] atlas_line  2031      397         31    0.080  0.068      0.29
+ (0.04,0.0549]  published  1901      386          8    0.069  0.078      0.38
+ (0.04,0.0549] atlas_line  1901      386         23    0.073  0.077      0.30
+ (0.0549,0.07]  published  2147      429          7    0.084  0.058      0.43
+ (0.0549,0.07] atlas_line  2147      429         15    0.085  0.066      0.37
+   (0.07,0.09]  published  1643      400          2    0.059  0.051      0.46
+   (0.07,0.09] atlas_line  1643      400         10    0.056  0.052      0.42
+   (0.09,0.11]  published  1444      350          6    0.069  0.046      0.52
+   (0.09,0.11] atlas_line  1444      350         13    0.071  0.041      0.45
+   (0.11,0.13]  published  1074      322          3    0.124  0.118      0.58
+   (0.11,0.13] atlas_line  1074      322          7    0.128  0.126      0.48
+   (0.13,0.15]  published   871      310          0    0.020 -0.002      0.57
+   (0.13,0.15] atlas_line   871      310          5    0.021 -0.009      0.51
+    (0.15,0.2]  published  1428      363          1    0.115  0.103      0.62
+    (0.15,0.2] atlas_line  1428      363          7    0.120  0.100      0.57
+    (0.2,0.25]  published  1001      307          1    0.055  0.021      0.68
+    (0.2,0.25] atlas_line  1001      307          3    0.040  0.015      0.67
+    (0.25,0.3]  published   579      227          0    0.086  0.080      0.76
+    (0.25,0.3] atlas_line   579      227          3    0.082  0.093      0.76
+    (0.3, Inf]  published   935      247          1    0.066 -0.017      0.85
+    (0.3, Inf] atlas_line   935      247          3    0.091 -0.003      0.85
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+        NA        NA      0.0494      0.2614             95.3
+        NA        NA      0.0545      0.3219             95.8
+      0.56      1.72      0.0142      0.0642             72.9
+      0.54      1.70      0.0148      0.0798             73.0
+      0.81      1.92      0.0175      0.0707             63.6
+      0.78      1.92      0.0196      0.0932             64.5
+      0.84      1.91      0.0212      0.0801             61.9
+      0.81      1.91      0.0230      0.1089             63.1
+      0.91      1.94      0.0231      0.0838             57.6
+      0.84      1.89      0.0263      0.1132             61.1
+      0.98      2.08      0.0288      0.0966             51.3
+      0.91      2.04      0.0310      0.1147             56.7
+      1.02      2.06      0.0344      0.0970             47.9
+      0.95      1.98      0.0356      0.1217             54.2
+      1.07      2.44      0.0385      0.1007             43.2
+      1.00      2.24      0.0417      0.1299             49.9
+      1.09      2.37      0.0446      0.1186             42.8
+      0.99      2.08      0.0490      0.1434             50.5
+      1.21      2.66      0.0618      0.1420             33.5
+      1.11      2.45      0.0617      0.1539             39.5
+      1.28      3.22      0.0797      0.1840             30.5
+      1.19      3.00      0.0758      0.1792             34.5
+      1.38      3.79      0.1021      0.2180             24.4
+      1.36      3.39      0.0983      0.2116             25.4
+      1.57      6.81      0.1605      0.4005             18.3
+      1.56      5.59      0.1574      0.3866             17.4
+
+## main, by stream order (the picked Atlas line's)
+ stream_order    against pairs projects zero_pairs spearman log_r ratio_p10
+            1  published  9201      547        273    0.630 0.625      0.23
+            1 atlas_line  9201      547        303    0.590 0.596      0.20
+            2  published  6416      547        179    0.668 0.659      0.27
+            2 atlas_line  6416      547        201    0.650 0.648      0.25
+            3  published  4720      485        132    0.685 0.663      0.34
+            3 atlas_line  4720      485        161    0.666 0.662      0.31
+            4  published  2765      357         88    0.655 0.603      0.42
+            4 atlas_line  2765      357        118    0.636 0.601      0.41
+            5  published  1019      178         45    0.560 0.476      0.48
+            5 atlas_line  1019      178         51    0.542 0.467      0.45
+            6  published    95       26          4    0.595 0.463      0.57
+            6 atlas_line    95       26          4    0.593 0.474      0.57
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.82      2.11      0.0368      0.1664             61.3
+      0.74      1.96      0.0432      0.1971             65.3
+      0.86      2.01      0.0272      0.1124             59.7
+      0.82      1.92      0.0288      0.1254             61.4
+      0.90      2.23      0.0202      0.0861             56.6
+      0.87      2.16      0.0211      0.0944             58.3
+      1.00      2.71      0.0133      0.0644             49.3
+      0.98      2.78      0.0135      0.0672             49.6
+      1.14      3.98      0.0087      0.0357             40.1
+      1.13      3.93      0.0091      0.0389             40.4
+      1.38      4.67      0.0072      0.0310             33.7
+      1.38      4.67      0.0072      0.0310             33.7
+
+## main, by surveyed length (m)
+ length_class    against pairs projects zero_pairs spearman log_r ratio_p10
+       [0,50)  published  1162      111         65    0.655 0.668      0.30
+       [0,50) atlas_line  1162      111         71    0.624 0.648      0.26
+     [50,100)  published  1612      189         88    0.535 0.561      0.23
+     [50,100) atlas_line  1612      189        107    0.506 0.556      0.21
+    [100,200)  published 13052      617        352    0.662 0.639      0.27
+    [100,200) atlas_line 13052      617        407    0.640 0.624      0.24
+    [200,Inf)  published  5997      464        148    0.671 0.659      0.32
+    [200,Inf) atlas_line  5997      464        181    0.643 0.640      0.29
+         <NA>  published  2393        3         68    0.654 0.645      0.28
+         <NA> atlas_line  2393        3         72    0.654 0.639      0.25
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.92      2.23      0.0354      0.1756             58.9
+      0.86      2.05      0.0412      0.2187             61.8
+      0.88      2.43      0.0316      0.1658             58.1
+      0.83      2.29      0.0340      0.1907             60.0
+      0.87      2.22      0.0281      0.1300             58.3
+      0.82      2.11      0.0304      0.1475             61.0
+      0.93      2.26      0.0233      0.1030             54.4
+      0.89      2.19      0.0247      0.1145             56.5
+      0.82      2.05      0.0121      0.0604             60.5
+      0.80      1.98      0.0127      0.0721             61.8
+
+## main, by whether the surveyed length runs past the top of the site's segment
+ past_segment_top    against pairs projects zero_pairs spearman log_r ratio_p10
+            FALSE  published 16278      620        438    0.676 0.672      0.28
+            FALSE atlas_line 16278      620        518    0.651 0.654      0.25
+             TRUE  published  7938      583        283    0.651 0.628      0.29
+             TRUE atlas_line  7938      583        320    0.631 0.622      0.25
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.86      2.16      0.0251      0.1225             59.5
+      0.83      2.12      0.0271      0.1377             60.8
+      0.93      2.36      0.0253      0.1169             53.7
+      0.85      2.15      0.0276      0.1423             58.2
+
+## main, by distance above a river of 1 m3/s (m)
+   dclass_q1    against pairs projects zero_pairs spearman log_r ratio_p10
+  (-Inf,250]  published  4379      414        143    0.657 0.636      0.30
+  (-Inf,250] atlas_line  4379      414        232    0.600 0.621      0.24
+ (1000,2000]  published  2138      371         71    0.647 0.659      0.28
+ (1000,2000] atlas_line  2138      371         70    0.633 0.647      0.26
+ (2000, Inf]  published 14595      588        407    0.675 0.664      0.28
+ (2000, Inf] atlas_line 14595      588        439    0.664 0.656      0.26
+  (250,1000]  published  2792      399         96    0.651 0.656      0.26
+  (250,1000] atlas_line  2792      399         93    0.613 0.620      0.22
+  none found  published   312       15          4    0.660 0.667      0.18
+  none found atlas_line   312       15          4    0.634 0.659      0.17
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.93      2.78      0.0200      0.1353             53.2
+      0.86      2.57      0.0232      0.1944             56.9
+      0.86      2.05      0.0273      0.1400             60.7
+      0.83      2.00      0.0286      0.1456             62.1
+      0.88      2.15      0.0248      0.1096             57.7
+      0.85      2.11      0.0263      0.1219             59.5
+      0.85      2.14      0.0320      0.1401             59.4
+      0.79      1.95      0.0360      0.1635             63.5
+      0.62      1.67      0.0345      0.1330             75.0
+      0.61      1.62      0.0394      0.1588             76.9
+
+## main, by distance above a river of 3 m3/s (m)
+   dclass_q3    against pairs projects zero_pairs spearman log_r ratio_p10
+  (-Inf,250]  published  2250      302         77    0.631 0.597      0.26
+  (-Inf,250] atlas_line  2250      302        157    0.538 0.566      0.19
+ (1000,2000]  published  1538      290         62    0.655 0.680      0.28
+ (1000,2000] atlas_line  1538      290         59    0.632 0.663      0.26
+ (2000, Inf]  published 17823      619        497    0.676 0.666      0.29
+ (2000, Inf] atlas_line 17823      619        540    0.665 0.660      0.27
+  (250,1000]  published  2131      307         78    0.650 0.653      0.26
+  (250,1000] atlas_line  2131      307         75    0.613 0.617      0.22
+  none found  published   474       24          7    0.660 0.655      0.20
+  none found atlas_line   474       24          7    0.640 0.641      0.18
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.89      2.81      0.0246      0.1437             54.9
+      0.79      2.46      0.0300      0.2143             59.0
+      0.86      2.17      0.0264      0.1504             59.9
+      0.84      2.09      0.0278      0.1548             61.5
+      0.89      2.18      0.0244      0.1125             57.2
+      0.85      2.12      0.0258      0.1274             59.1
+      0.85      2.27      0.0307      0.1378             60.3
+      0.79      2.00      0.0353      0.1607             64.6
+      0.71      2.18      0.0320      0.1414             66.2
+      0.67      2.11      0.0383      0.1969             68.8
+
+## main, by whether the site starts a segment (link cuts at records)
+ starts_segment    against pairs projects zero_pairs spearman log_r ratio_p10
+          FALSE  published 21460      643        641    0.675 0.669      0.28
+          FALSE atlas_line 21460      643        639    0.658 0.655      0.25
+           TRUE  published  2756      427         80    0.608 0.566      0.27
+           TRUE atlas_line  2756      427        199    0.543 0.557      0.22
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.88      2.22      0.0250      0.1201             57.6
+      0.84      2.12      0.0269      0.1376             60.2
+      0.88      2.30      0.0264      0.1222             57.3
+      0.82      2.26      0.0300      0.1555             57.9
+
+## main, by whether the placement is confirmed by the 1:50k code
+ snap_confirmed    against pairs projects zero_pairs spearman log_r ratio_p10
+          FALSE  published  9133      517        269    0.598 0.592      0.25
+          FALSE atlas_line  9133      517        301    0.559 0.562      0.21
+           TRUE  published 15083      615        452    0.695 0.680      0.31
+           TRUE atlas_line 15083      615        537    0.678 0.674      0.28
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.86      2.39      0.0363      0.1688             58.3
+      0.79      2.20      0.0415      0.1959             61.8
+      0.89      2.14      0.0200      0.0926             57.1
+      0.86      2.10      0.0212      0.1043             58.8
+
+## main, sites whose name names a stream: by whether it matches the picked line's (#235's name test)
+ name_match    against pairs projects zero_pairs spearman log_r ratio_p10
+      FALSE  published    47       18          5    0.648 0.622      0.34
+      FALSE atlas_line    47       18          5    0.620 0.608      0.32
+       TRUE  published  4494      375        131    0.708 0.679      0.39
+       TRUE atlas_line  4494      375        142    0.696 0.672      0.37
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      1.01      5.54      0.0093      0.0373             44.7
+      0.97      5.52      0.0096      0.0504             46.8
+      0.95      2.56      0.0136      0.0686             52.3
+      0.93      2.53      0.0141      0.0755             53.7
+
+## the workbook slice, sites whose name names a stream: by name match
+ name_match    against pairs projects zero_pairs spearman log_r ratio_p10
+      FALSE  published     2        2         NA       NA    NA        NA
+      FALSE atlas_line     2        2         NA       NA    NA        NA
+       TRUE  published    37       13          0    0.817 0.818      0.38
+       TRUE atlas_line    37       13          0    0.833 0.827      0.40
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+        NA        NA          NA          NA               NA
+        NA        NA          NA          NA               NA
+      0.84      2.42      0.0176      0.0803             67.6
+      0.84      2.42      0.0154      0.0705             67.6
+
+## main, by whether an FDIS visit on another date lies within 100 m
+ fdis_place_only    against pairs projects zero_pairs spearman log_r ratio_p10
+           FALSE  published 22393      634        660    0.665 0.657      0.28
+           FALSE atlas_line 22393      634        728    0.645 0.643      0.25
+            TRUE  published  1823      384         61    0.694 0.664      0.31
+            TRUE atlas_line  1823      384        110    0.638 0.652      0.27
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.88      2.22      0.0258      0.1221             57.6
+      0.84      2.12      0.0277      0.1417             60.1
+      0.88      2.27      0.0202      0.0947             57.0
+      0.83      2.22      0.0221      0.1168             58.3
+
+## main, by snap band (m)
+ snap_band    against pairs projects zero_pairs spearman log_r ratio_p10
+    [0,25]  published 18735      634        529    0.697 0.683      0.29
+    [0,25] atlas_line 18735      634        645    0.673 0.669      0.26
+   (25,50]  published  1749      141         73    0.573 0.593      0.27
+   (25,50] atlas_line  1749      141         75    0.543 0.571      0.24
+  (50,100]  published  1689      173         51    0.564 0.586      0.27
+  (50,100] atlas_line  1689      173         52    0.547 0.566      0.24
+ (100,200]  published  1361      162         45    0.527 0.507      0.24
+ (100,200] atlas_line  1361      162         45    0.511 0.496      0.22
+ (200,500]  published   682      142         23    0.475 0.450      0.20
+ (200,500] atlas_line   682      142         21    0.481 0.453      0.19
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.88      2.14      0.0258      0.1214             57.5
+      0.84      2.06      0.0280      0.1417             60.0
+      0.88      2.38      0.0205      0.0957             58.1
+      0.85      2.33      0.0216      0.1145             59.3
+      0.86      2.45      0.0240      0.1135             58.9
+      0.81      2.38      0.0253      0.1307             61.4
+      0.87      2.82      0.0269      0.1438             57.5
+      0.83      2.67      0.0283      0.1589             59.5
+      0.88      2.65      0.0238      0.1149             55.3
+      0.84      2.64      0.0244      0.1256             57.8
+
+## main, by source database
+      source_db    against pairs projects zero_pairs spearman log_r ratio_p10
+  FDIS Database  published 13385      551        385    0.655 0.633      0.27
+  FDIS Database atlas_line 13385      551        477    0.633 0.623      0.24
+ FHIIP Database  published  8702       97        272    0.652 0.656      0.30
+ FHIIP Database atlas_line  8702       97        293    0.623 0.632      0.26
+   RAB Database  published  2129        0         64    0.626 0.601      0.28
+   RAB Database atlas_line  2129        0         68    0.626 0.600      0.25
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.87      2.32      0.0288      0.1389             57.6
+      0.83      2.21      0.0311      0.1577             59.9
+      0.92      2.14      0.0250      0.1107             56.5
+      0.87      2.06      0.0274      0.1310             59.3
+      0.80      1.94      0.0107      0.0509             61.7
+      0.78      1.92      0.0112      0.0597             63.0
+
+## main, by survey era
+         era    against pairs projects zero_pairs spearman log_r ratio_p10
+ [-Inf,1995)  published  2227        3         67    0.647 0.628      0.29
+ [-Inf,1995) atlas_line  2227        3         73    0.642 0.623      0.25
+ [1995,2000)  published 17190      423        545    0.648 0.644      0.28
+ [1995,2000) atlas_line 17190      423        645    0.621 0.627      0.25
+ [2000,2005)  published  4446      237         99    0.694 0.652      0.28
+ [2000,2005) atlas_line  4446      237        110    0.678 0.641      0.24
+ [2005, Inf)  published   353       16         10    0.507 0.454      0.32
+ [2005, Inf) atlas_line   353       16         10    0.490 0.438      0.25
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.80      1.95      0.0111      0.0541             61.6
+      0.78      1.92      0.0116      0.0645             62.9
+      0.88      2.22      0.0275      0.1260             57.7
+      0.84      2.14      0.0299      0.1447             60.0
+      0.90      2.27      0.0270      0.1263             56.2
+      0.85      2.13      0.0285      0.1482             59.1
+      1.03      5.92      0.0253      0.1652             47.3
+      0.92      5.59      0.0275      0.2165             51.3
+
+Main sites with a gradient above 0: 23790 of 24216.
+
+## main, gradient above 0: against each gradient
+        against pairs projects zero_pairs spearman log_r ratio_p10 ratio_p50
+      published 23790      646        295    0.687 0.658      0.28      0.88
+   full_segment 23790      646        392    0.692 0.656      0.29      0.90
+ minimal_direct 23790      646        295    0.687 0.658      0.28      0.88
+     atlas_line 23790      646        412    0.666 0.644      0.25      0.84
+ ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      2.22      0.0249      0.1184             56.9
+      2.35      0.0242      0.1158             55.8
+      2.22      0.0249      0.1184             56.9
+      2.13      0.0270      0.1369             59.3
+
+## main, gradient above 0: by stream order
+ stream_order    against pairs projects zero_pairs spearman log_r ratio_p10
+            1  published  8991      544         63    0.654 0.625      0.23
+            1 atlas_line  8991      544         93    0.615 0.596      0.20
+            2  published  6299      545         62    0.683 0.659      0.27
+            2 atlas_line  6299      545         84    0.665 0.648      0.25
+            3  published  4650      483         62    0.698 0.663      0.34
+            3 atlas_line  4650      483         91    0.680 0.662      0.31
+            4  published  2740      354         63    0.657 0.603      0.42
+            4 atlas_line  2740      354         93    0.640 0.601      0.41
+            5  published  1016      178         42    0.562 0.476      0.48
+            5 atlas_line  1016      178         48    0.543 0.467      0.45
+            6  published    94       26          3    0.583 0.463      0.57
+            6 atlas_line    94       26          3    0.581 0.474      0.57
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.82      2.11      0.0365      0.1634             60.4
+      0.74      1.96      0.0426      0.1935             64.6
+      0.86      2.01      0.0270      0.1105             59.1
+      0.82      1.92      0.0285      0.1244             60.8
+      0.90      2.23      0.0201      0.0845             56.2
+      0.87      2.16      0.0210      0.0924             57.8
+      1.00      2.71      0.0132      0.0644             48.9
+      0.98      2.78      0.0135      0.0671             49.2
+      1.14      3.98      0.0087      0.0358             40.0
+      1.13      3.93      0.0091      0.0390             40.3
+      1.38      4.67      0.0075      0.0312             33.0
+      1.38      4.67      0.0075      0.0312             33.0
+
+## main, gradient above 0: by surveyed length (m)
+ length_class    against pairs projects zero_pairs spearman log_r ratio_p10
+       [0,50)  published  1108      110         11    0.687 0.668      0.30
+       [0,50) atlas_line  1108      110         17    0.657 0.648      0.26
+     [50,100)  published  1539      187         15    0.595 0.561      0.23
+     [50,100) atlas_line  1539      187         34    0.566 0.556      0.21
+    [100,200)  published 12838      614        138    0.675 0.639      0.27
+    [100,200) atlas_line 12838      614        193    0.653 0.624      0.24
+    [200,Inf)  published  5919      462         70    0.689 0.659      0.32
+    [200,Inf) atlas_line  5919      462        103    0.664 0.640      0.29
+         <NA>  published  2386        3         61    0.654 0.645      0.28
+         <NA> atlas_line  2386        3         65    0.654 0.639      0.25
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.92      2.23      0.0347      0.1728             57.0
+      0.86      2.05      0.0400      0.2111             60.0
+      0.88      2.43      0.0305      0.1600             56.3
+      0.83      2.29      0.0325      0.1846             58.2
+      0.87      2.22      0.0279      0.1280             57.7
+      0.82      2.11      0.0302      0.1459             60.5
+      0.93      2.26      0.0231      0.1015             53.9
+      0.89      2.19      0.0245      0.1130             56.0
+      0.82      2.05      0.0121      0.0604             60.4
+      0.80      1.98      0.0127      0.0721             61.7
+
+## main, gradient above 0: by whether the placement is confirmed
+ snap_confirmed    against pairs projects zero_pairs spearman log_r ratio_p10
+          FALSE  published  8942      517         78    0.622 0.592      0.25
+          FALSE atlas_line  8942      517        110    0.583 0.562      0.21
+           TRUE  published 14848      613        217    0.710 0.680      0.31
+           TRUE atlas_line 14848      613        302    0.695 0.674      0.28
+ ratio_p50 ratio_p90 absdiff_p50 absdiff_p90 model_higher_pct
+      0.86      2.39      0.0357      0.1657             57.5
+      0.79      2.20      0.0408      0.1927             61.0
+      0.89      2.14      0.0199      0.0914             56.6
+      0.86      2.10      0.0210      0.1023             58.3
+
+## flips at each published limit: main sites in the key's groups whose segment is accessible to the species (parent: the published gradient; fwa_gradient: the Atlas line, the sensitivity; band: the modelled gradient within one step of the key's ladder, meas_band the same window on the measured gradient)
+      key       status  limit groups      against visits flips_pct         band
+  BT_rear       fitted 0.1049     76       parent   9982      16.8 (0.09, 0.11]
+  BT_rear       fitted 0.1049     76 fwa_gradient   9982      20.0 (0.09, 0.11]
+ BT_spawn       fitted 0.2500     22       parent   5262       3.4   (0.2, 0.3]
+ BT_spawn       fitted 0.2500     22 fwa_gradient   5262       7.5   (0.2, 0.3]
+  CH_rear       fitted 0.0900     45       parent   3492      12.3 (0.07, 0.11]
+  CH_rear       fitted 0.0900     45 fwa_gradient   3492      16.2 (0.07, 0.11]
+  CO_rear       fitted 0.0549     63       parent   3168      24.9 (0.04, 0.07]
+  CO_rear       fitted 0.0549     63 fwa_gradient   3168      27.7 (0.04, 0.07]
+  GR_rear       fitted 0.0549     27       parent    661      22.4 (0.04, 0.07]
+  GR_rear       fitted 0.0549     27 fwa_gradient    661      25.0 (0.04, 0.07]
+  ST_rear       fitted 0.0849     11       parent    790      13.2 (0.07, 0.09]
+  ST_rear       fitted 0.0849     11 fwa_gradient    790      17.7 (0.07, 0.09]
+ WCT_rear underpowered 0.2500      6       parent   1844       2.7   (0.2, 0.3]
+ WCT_rear underpowered 0.2500      6 fwa_gradient   1844       7.0   (0.2, 0.3]
+ band_visits band_flips_pct meas_band_visits meas_band_flips_pct meas_on_limit
+         798           38.5              612                41.5             0
+         747           37.2              612                43.5             0
+          60           20.0              226                34.5            17
+         228           38.2              226                41.6            17
+         509           34.6              330                37.3            49
+         498           36.7              330                41.2            49
+         938           41.0              572                41.8             0
+         742           39.5              572                41.6             0
+         190           40.5               87                48.3             0
+         164           42.7               87                49.4             0
+          78           28.2               42                42.9             0
+          70           32.9               42                50.0             0
+          17             NA               69                30.4             5
+         107           40.2               69                42.0             5
+ meas_above_model_below meas_below_model_above
+                    940                    741
+                    752                   1249
+                    170                      7
+                    139                    258
+                    314                    117
+                    241                    323
+                    321                    467
+                    279                    600
+                     52                     96
+                     46                    119
+                     54                     50
+                     40                    100
+                     39                     11
+                     31                     99
+
+## the same, every layer site on the stream branch
+      key       status  limit groups      against visits flips_pct         band
+  BT_rear       fitted 0.1049     76       parent  17140      16.1 (0.09, 0.11]
+  BT_rear       fitted 0.1049     76 fwa_gradient  17140      19.5 (0.09, 0.11]
+ BT_spawn       fitted 0.2500     22       parent   9755       2.4   (0.2, 0.3]
+ BT_spawn       fitted 0.2500     22 fwa_gradient   9755       6.1   (0.2, 0.3]
+  CH_rear       fitted 0.0900     45       parent   6939      11.9 (0.07, 0.11]
+  CH_rear       fitted 0.0900     45 fwa_gradient   6939      16.3 (0.07, 0.11]
+  CO_rear       fitted 0.0549     63       parent   5768      25.6 (0.04, 0.07]
+  CO_rear       fitted 0.0549     63 fwa_gradient   5768      28.3 (0.04, 0.07]
+  GR_rear       fitted 0.0549     27       parent   1662      17.6 (0.04, 0.07]
+  GR_rear       fitted 0.0549     27 fwa_gradient   1662      18.9 (0.04, 0.07]
+  ST_rear       fitted 0.0849     11       parent   1266      13.9 (0.07, 0.09]
+  ST_rear       fitted 0.0849     11 fwa_gradient   1266      18.7 (0.07, 0.09]
+ WCT_rear underpowered 0.2500      6       parent   2927       2.2   (0.2, 0.3]
+ WCT_rear underpowered 0.2500      6 fwa_gradient   2927       5.7   (0.2, 0.3]
+ band_visits band_flips_pct meas_band_visits meas_band_flips_pct meas_on_limit
+        1401           39.3             1049                42.1             0
+        1324           38.4             1049                44.0             0
+         113           16.8              371                30.2            28
+         410           40.2              371                37.5            28
+        1020           37.2              706                39.5            89
+         929           39.6              706                43.2            89
+        1806           41.7             1156                40.7             0
+        1435           40.8             1156                41.3             0
+         402           38.6              195                44.1             0
+         359           39.0              195                44.6             0
+         127           30.7               65                35.4             0
+         104           33.7               65                41.5             0
+          35           45.7               92                28.3             9
+         151           39.7               92                35.9             9
+ meas_above_model_below meas_below_model_above
+                   1505                   1253
+                   1201                   2136
+                    223                     15
+                    188                    411
+                    565                    262
+                    439                    693
+                    629                    848
+                    533                   1098
+                    109                    183
+                     96                    218
+                    100                     76
+                     81                    156
+                     49                     15
+                     39                    128
+
+Per-site table: data/sample_site_gradient/20261202_sample_site_gradient.csv (ignored).

@@ -116,6 +116,18 @@ Government Licence – British Columbia) is far bigger (read 2026-12-01):
   `knw_build_record()` and the flow load the grades name, so the run needs no other host; it walked 30,078 new
   start-and-source pairs into the cache in about five minutes.
 
+## From the logged runs (2026-12-02)
+
+- The layer holds the workbook surveys as FDIS Database rows with no survey date: 295 of the 353 workbook sites have a
+  layer site within 100 m, nearly all undated and carrying the workbook's gradient exactly (projects such as a 2008
+  highway upgrade and 2011 salvage surveys). A same-date test misses them; the first repeat comparison read them as
+  second readings (rank 0.995, median difference 0). Undated layer sites are outside the main comparison, so the
+  workbook slice repeats none of its sites; it gives them their dates.
+- The report URL clusters only FDIS rows (20,711 carry one; FHIIP and RAB none). `SOURCE_REF` names the inventory
+  project for FDIS and FHIIP rows (1,350 projects over 50,062 rows); RAB rows carry none.
+- Six survey dates fall before 1950 or after the read (0996, 1196, 1903, 1906, 9609): keying errors, read as undated.
+- The layer and FDIS at one survey: rank 0.977, one pair per FDIS visit (16,223): the same record in two cuts.
+
 ## Errors Encountered
 
 | Error | Resolution |
