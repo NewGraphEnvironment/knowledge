@@ -17,8 +17,8 @@
 #     guard is on the control only: in the joint call a set may beat the published best, which moves the best and
 #     the region, and that is a result.
 #   - A SET JOINS THE GRID AS A CANDIDATE NEVER PICKED: departures NA (sorted last by the pick), not the default, no
-#     exception, a name no grid rule can take (set_<set>_<flow>). Its in/out comes from .set_rule_in(), the
-#     rendering of bcfishpass's CH rearing SQL. Its region on seeds 55 to 58 comes from one extra = FALSE call per
+#     exception, a name no grid rule can take (set_<set>, with _wet or _fwapg where it reads MAD). Its in/out comes
+#     from .set_rule_in(), the rendering of bcfishpass's CH rearing SQL. Its region on seeds 55 to 58 comes from one extra = FALSE call per
 #     seed. The joint call's pick and recommended columns are not findings and are not written.
 #   - MAD TWICE: wet's (mad_pick, the tuned rules' flow) and fwapg's (mad_m3s, the visit's own line's
 #     fwa_stream_networks_discharge value, the table bcfishpass's SQL reads). Width is cw_deploy, the tuned rules'
@@ -55,7 +55,8 @@ git <- function(...) {
   if (!is.null(attr(out, "status"))) stop("git ", paste(c(...), collapse = " "), " failed", call. = FALSE)
   out
 }
-dirty <- git("status", "--porcelain", "--untracked-files=all", "--", rule_file, "data-raw/parameter_sets_score.R", "R", "DESCRIPTION",
+dirty <- git("status", "--porcelain", "--untracked-files=all", "--", rule_file, "data-raw/parameter_sets_score.R", "R",
+             "DESCRIPTION",
              file.path(out_dir, "ch_sets.csv"), file.path(out_dir, "ch_set_methods.csv"),
              file.path("data/tune", paste0("CH_rear_", c("summary", "tune", "groups", "honest"), ".csv")))
 if (length(dirty)) {

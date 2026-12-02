@@ -20,9 +20,9 @@
 #     link's `default` CH row and method file are listed beside them, read at the link commit the published
 #     evidence was built on (the ledger's `run_link_sha`), from the link repository at LINK_REPO.
 #
-# INPUT:  bcfishpass at `bfp_sha` over HTTPS (parameters/README.md, each example folder's two CSVs and README, the
-#         CH SQL); data/tune/CH_rear_{groups,summary}.csv; the evidence ledger the summary names; the link
-#         repository at LINK_REPO (default ../link). No database.
+# INPUT:  bcfishpass at `bfp_sha` over HTTPS (each example folder's two CSVs and README, the CH SQL);
+#         data/tune/CH_rear_{groups,summary}.csv; the evidence ledger the summary names; the link repository at
+#         LINK_REPO (default ../link). No database.
 # OUTPUT: data/tune/parameter_sets/ch_sets.csv          one row per example folder, and link's `default`
 #         data/tune/parameter_sets/ch_set_methods.csv   folder x group x method, for the groups each file lists
 # RUN:    Rscript data-raw/parameter_sets_read.R   (repo root)
@@ -87,6 +87,9 @@ needs <- c("s.gradient <= t.rear_gradient_max" = 3, "cw.channel_width <= t.rear_
            "mad.mad_m3s <= t.rear_mad_max" = 3, "s.gradient <= t.spawn_gradient_max" = 2,
            "cw.channel_width > t.spawn_channel_width_min OR r.waterbody_key IS NOT NULL" = 1,
            "mad.mad_m3s > t.spawn_mad_min OR" = 1, "s.stream_order >= 8" = 1,
+           "cw.channel_width <= t.spawn_channel_width_max" = 1,
+           "av.barriers_ch_cm_co_pk_sk_dnstr = array[]::text[]" = 4, "s.edge_type IN (1000,1100,2000,2300)" = 4,
+           "wb.waterbody_type = 'R'" = 4,
            "inner join bcfishpass.parameters_habitat_method wsg" = 4)
 squash <- function(x) gsub("[[:space:]]+", "", tolower(x))
 sql_sq <- squash(paste(sql, collapse = "\n"))

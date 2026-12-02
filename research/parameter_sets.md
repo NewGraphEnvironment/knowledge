@@ -136,7 +136,7 @@ differs with the tuned pick and with `default`, visit by visit.
 
 The control gave the published run back: all 6,149 rules' held-out deviances to the published table's six decimals,
 the same pick, recommended rule, region (102 rules) and folds, the nested selection 1322.677, the pick on all four
-other seeds and a bootstrap share of 0.095. The rendering checks held: `example_newgraph` puts the same visits in as
+other seeds, and the pick recommended in 0.095 of 200 bootstrap resamples (in the one-SE region in 0.665). The rendering checks held: `example_newgraph` puts the same visits in as
 `default`, `example_fptwg` differs from it only at gradients between 5 and 5.49 %, and `example_psf_fraser` on
 fwapg's MAD is the all-MAD rule on fwapg's MAD.
 
@@ -233,9 +233,11 @@ reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked sp
 - **Width is `cw_deploy`.** bcfishpass reads fwapg's channel width table, which holds field measurements at 2,318
   of the 4,858 visits (48 %): scoring a width rule against the visits' own measured widths would credit it with what
   was measured at the visit, so the sets read the tuned rules' modelled width.
-- **The first-order exception never fires here.** bcfishpass passes a first-order stream off a parent of order 5
-  or more whatever its width, but only where a width exists, and none of the population's 1,082 first-order visits
-  has one (fwapg models no width on first-order streams).
+- **The first-order exception is not read here.** bcfishpass passes a first-order stream off a parent of order 5
+  or more whatever its width, but only where a width exists. The sets read `cw_deploy`, which has no value at any of
+  the population's 1,082 first-order visits (fwapg models no width on first-order streams; 256 of those visits carry
+  a field-measured width in fwapg's table, which the sets do not read), and the evidence carries no parent stream
+  order, so the scoring does not pass the exception to `.set_rule_in()` at all.
 - **Gradient is link's segment gradient**, as the tuned rules read it; bcfishpass reads its own segments'.
 - **Two MAD sources.** fwapg has no MAD at 1,539 of the 4,858 visits: 1,465 in the 16 groups where it has none
   (exactly `example_psf_fraser`'s unlisted groups and `example_cwf`'s width groups) and 74 in the other 29; wet has
@@ -256,7 +258,7 @@ reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked sp
 - `.set_rule_in()` (`R/set_rule_in.R`, tested in `tests/testthat/test-set_rule_in.R`) is a set's rearing predicate.
 - `data-raw/parameter_sets_score.R` refuses unless this file's verdict rule is as committed at `6464baa6` and the
   evidence's md5s are the published run's; cuts the population as `0320` does; scores the published grid alone and
-  stops unless it gives the published run back; scores the grid with the seven set rows (`set_<set>_<flow>`,
+  stops unless it gives the published run back; scores the grid with the seven set rows (`set_<set>`, with `_wet` or `_fwapg` where it reads MAD,
   never picked) with the bootstrap and nested selection, and again on seeds 55 to 58; and writes the readings from
   `knw_tune_score()`'s `group_dev` and `group_null`. `ch_rear_run.csv` records the bcfishpass and knowledge
   commits, the run, the evidence, the population, the settings and the counts quoted above.
