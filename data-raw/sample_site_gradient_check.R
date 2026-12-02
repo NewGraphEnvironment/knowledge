@@ -467,7 +467,8 @@ d <- x |>
          past_segment_top = !is.na(surveyed_length_m) & surveyed_length_m > seg_top_m - downstream_route_measure,
          era = cut(as.integer(format(date, "%Y")), era_breaks, right = FALSE, dig.lab = 4),
          # how much of the stretch the published gradient averages over (the minimal parent) the crew surveyed
-         coverage = surveyed_length_m / parent_length_m,
+         # a surveyed length of 0 or below is no length (217 zeros and one negative on the 2026-12-02 read)
+         coverage = ifelse(surveyed_length_m > 0, surveyed_length_m / parent_length_m, NA_real_),
          coverage_class = cut(coverage, coverage_breaks),
          parent_length_class = cut(parent_length_m, parent_len_breaks, dig.lab = 5),
          # #235's name test, the one check independent of the code: a name that names a stream, against the line's
@@ -541,10 +542,12 @@ block("main, by stream order (the picked Atlas line's)", all_ways(main, "stream_
 block("main, by surveyed length (m)", all_ways(main, "length_class", brief))
 qs <- function(x) paste(round(stats::quantile(x, c(0.1, 0.25, 0.5, 0.75, 0.9), na.rm = TRUE), 2), collapse = " / ")
 say("")
-say("Lengths on main (10th / 25th / median / 75th / 90th percentile): surveyed %s m (%d with none); full segment %s m;",
-    qs(main$surveyed_length_m), sum(is.na(main$surveyed_length_m)), qs(main$seg_length_m))
-say("published (minimal parent) segment %s m; share of the published segment surveyed %s.",
-    qs(main$parent_length_m), qs(main$coverage))
+say(paste("Lengths on main (10th / 25th / median / 75th / 90th percentile): surveyed %s m (%d with none, %d at 0 or",
+          "below, both left out); full segment %s m;"),
+    qs(main$surveyed_length_m[main$surveyed_length_m > 0]), sum(is.na(main$surveyed_length_m)),
+    sum(main$surveyed_length_m <= 0, na.rm = TRUE), qs(main$seg_length_m))
+say("published (minimal parent) segment %s m; share of the published segment surveyed, each site's own, %s (%d sites).",
+    qs(main$parent_length_m), qs(main$coverage), sum(!is.na(main$coverage)))
 block("main, by the share of the published (minimal parent) segment the crew surveyed",
       all_ways(filter(main, !is.na(coverage_class)), "coverage_class", brief))
 block("main, by the published (minimal parent) segment's length (m)",
