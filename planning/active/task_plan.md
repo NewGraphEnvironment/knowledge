@@ -27,7 +27,7 @@ session's decisions (2026-12-02), each mechanism, revised by the Plan review (`p
 - **Spawning cannot be scored by the tests the tuned rules face.** The evidence carries spawner evidence for char
   only, so `CH_spawn` is `no_response` in the published run (`data/tune/CH_spawn_summary.csv`). The spawning sets are
   read, reduced and listed beside link's `default`, unscored, with the SQL's extra pass rules (river polygons pass in
-  cw groups, stream order ≥ 8 passes in MAD groups). Anything more is under Open decisions.
+  cw groups, stream order ≥ 8 passes in MAD groups). Anything more is the follow-up issue the last decision below files.
 - **The test is the tuned rules' own:** the rule's segment predicate read at each visit of the published chinook
   rearing population (`.tune_base()`, `.tune_population()`, `0320`'s `edge_stream` and `area_range`), scored by
   `knw_tune_score()` called directly (never through a score cache) on the published fold seed, folds, fit, prior,
@@ -86,15 +86,12 @@ session's decisions (2026-12-02), each mechanism, revised by the Plan review (`p
   and a relative label (`.knw_path_rel()`).
 - **The report is a research file,** `research/bcfishpass_parameter_sets.md`, written as a plain-language walk with
   the specification below it. The articles are not changed here.
-
-## Open decisions
-
-- **Chinook spawning (the issue's title names it).** The tests the tuned rules face cannot score it: electrofishing
-  records carry no chinook spawner evidence. Options: (a) list the spawning sets unscored beside link's `default` and
-  say why, nothing more here (recommended: the issue's own test does not exist for this stage); (b) as (a), and file a
-  follow-up issue to score them against another spawning response (NuSEDS spawning reaches, or spawning records among
-  the Province's fish observations), whose test would first need defining; (c) widen this issue to do (b) now. The
-  phases below are written for (a); (b) adds one filed issue in Phase 5.
+- **Chinook spawning: option (b), Al at this session's resume (2026-12-02).** The spawning sets are listed unscored
+  beside link's `default` with why, and a follow-up issue is filed in Phase 5 to score them against another spawning
+  response. Al pointed to bcfishpass's known-habitat file, `data/user_habitat_classification.csv`: at the pinned sha
+  it holds 1,949 CH rows in 126 groups, 1,893 marked spawning (999 from FISS spawning points, 839 from the Pacific
+  Salmon Foundation), 22 marked not spawning and 24 marked rearing, so as a spawning response it is nearly
+  presence-only, and the follow-up must define a test that can use it.
 
 ## Phase 1: Read and reduce the sets
 
@@ -166,6 +163,10 @@ session's decisions (2026-12-02), each mechanism, revised by the Plan review (`p
 - [ ] `research/README.md` row; `CLAUDE.md` layout line for `data/tune/bcfishpass_sets/` (and that no publisher reads
       it); `scripts/README.md` if the data-raw scripts are listed there
 - [ ] #276's body links the research file and states the result in two sentences
+- [ ] File the spawning follow-up issue (decision (b)): score the CH spawning sets, link's `default` and a tuned
+      spawning rule against bcfishpass's `user_habitat_classification.csv` (and NuSEDS or the Province's spawning
+      observations if they serve), its first step defining a test for a presence-mostly response; linked from #276's
+      body and the research file
 
 ## Owed at the end (reported, done after merge)
 
