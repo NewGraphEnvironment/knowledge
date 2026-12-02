@@ -3,7 +3,7 @@
 **Verified:** 2026-12-02 · **Issues:** #235 and #236 (PSCIS), #317 (the sample sites), #121 (the FDIS check), #70 (the
 gradient track); link's side link#529 · **Produced by:** `data-raw/pscis_gradient_check.R`, log
 `scripts/logs/habitat/20261129_pscis_gradient_check.txt`, and `data-raw/sample_site_gradient_check.R`, log
-`scripts/logs/habitat/20261202_sample_site_gradient_check.txt`, on link's published builds (`fresh_default_minimal`
+`scripts/logs/habitat/20261202_sample_site_gradient_check.txt` (classes: `data-raw/sample_site_class_check.R`), on link's published builds (`fresh_default_minimal`
 run `20261102_203300-60ab009d`, whose parent table the full build `fresh_default` run `20261103_163715-269b585a`
 carries), the Province's PSCIS assessments as read on 2026-11-29 (newest assessment 2025-11-12) and its stream
 inventory sample sites as read on 2026-12-02 · **Status:** the PSCIS
@@ -42,7 +42,7 @@ is 0.685, the level of FDIS sites against the minimal network's own segments (0.
 sites recorded at 0). Where an FDIS site lies within 200 m of such a crossing on the same stream (347 crossings), the
 FDIS gradient follows the model a little better than the crossing's slope does (0.71 against 0.64), and the two field
 readings agree with each other less than either does with the model (0.50). The check agrees with #121 where #121 was
-clear: the segment gradients beat the whole Atlas line's, the model pulls toward the middle, and near a limit it says
+clear: the segment gradients beat the whole Atlas line's, and near a limit it says
 little about which side a stream is on.
 
 | against (stream branch) | rank r, all 10,583 | rank r, 9,811 above 0 | median abs. difference, all | p90 abs. difference, all | model higher, all |
@@ -66,8 +66,10 @@ both values are above 0, a different set of crossings for each reading, so they 
   stream-branch crossings sit at a break, 99.7 % of those where no Atlas line starts); the minimal network is cut
   only at barriers and access gradients, and the published readings above and below a crossing agree with the crew
   almost identically.
-- **It pulls toward the middle.** The model reads higher than the crew at 96 % of crossings recorded at 0, 72 % of
-  those above 0 up to 3 %, and 15 % of those above 30 %.
+- **Which reads steeper depends on which one the crossings are sorted by.** Sorted by the crew's slope, the model
+  reads higher at 95 % of crossings recorded at 0, 72 % of those above 0 up to 3 %, and 15 % of those above 30 %;
+  sorted by the published reading above the crossing, at 40 % of those it puts above 0 up to 3 % and 88 % of those
+  above 30 %. Two readings that each carry their own error do that whichever one is sorted on.
 - **The zeros move the structure and confirmation strata.** Over all crossings, open-bottom structures barely rank
   (rank r 0.07) and neither do unconfirmed crossings (0.03); the zeros' share is 49.0 % at open-bottom structures
   against 3.9 % at closed-bottom ones. On slopes above 0, open-bottom structures rank as closed-bottom ones do (0.68
@@ -184,8 +186,11 @@ FDIS sites against the minimal network's own segments rank at 0.678 (#121's reru
   whole Atlas line the published reading ranks sites better (0.668 against 0.645) and its large errors are smaller
   (p90 12.0 against 14.0 points). The full segment's own gradient ranks a little better than its minimal parent's
   (0.672), with about the same median error.
-- **It pulls toward the middle.** The model reads higher than the crew at 95 % of sites recorded at 0, 73 % of those
-  above 0 up to 3 %, and 18 % of those above 30 %.
+- **Which reads steeper depends on which one the sites are sorted by.** Over all the sites the model reads a little
+  steeper than the crew: higher at 58 %, and the crew's reading is 0.88 of the model's at the median. Sorted by the
+  crew's gradient, the model reads higher at 73 % of sites above 0 up to 3 % and at 18 % of those above 30 %; sorted
+  by the model's own, at 40 % and 84 %. Two readings that each carry their own error do that whichever one is
+  sorted on, so neither ordering shows which reading flattens the steep ground.
 - **Placement matters most.** Sites whose 1:50,000 code confirms the stream rank at 0.695, the others at 0.598;
   agreement falls from 0.697 within 25 m of the stream to 0.475 at 200 to 500 m. Where the site card's stream name
   names a stream and the picked line has a name, the two match at 4,494 of 4,541 sites, which rank at 0.708.
@@ -202,6 +207,22 @@ FDIS sites against the minimal network's own segments rank at 0.678 (#121's reru
   and 22.4 % of 661; bull trout spawning and westslope cutthroat rearing at 25 %, 3.4 % and 2.7 %. Among sites whose
   modelled gradient lies within one step of the key's ladder either side of its limit, 28 to 41 % flip (bull trout
   spawning, 20 % of 60). Against the Atlas line every key flips more often (chinook 16.2 %).
+- **What the disagreements do to the classes.** A gradient puts a segment in one of three classes for a species:
+  habitat (at or under the stage's limit), accessible only (over it, under the species' access gradient), or at or
+  over the access gradient, the boundary at which link blocks a species. Read on the sites whose segment the model calls accessible, with only the gradient part of
+  each rule, the crew's reading moves a site into or out of habitat at 12 % (chinook) to 25 % (coho) of sites
+  for rearing, 7 % for westslope cutthroat, whose 25 % limit lies above its 20 % access gradient, and at 22 % to 30 %
+  for spawning on link's default limits (2.9 % for bull trout spawning, whose limit is its 25 % access gradient). The
+  segments those sites sit on add up to 59 to 1,030 km per species and stage. The changes run both ways: for chinook
+  rearing the model calls habitat at 566 sites the crew's reading puts over the limit and the reverse at 222, while
+  for coho and grayling, at 5.49 %, the crew's reading finds more habitat than the model (736 against 531, 219
+  against 114). On the access gradient the two readings differ at 8.5 % (bull trout) to 16.8 % (westslope cutthroat)
+  of all sites in each species' groups, and which reading is more often the only one at or over it varies by species (only the
+  model at 895 sites and only the crew at 898 for bull trout, 927 and 1,017 for chinook, 310 and 254 for grayling). Where only the model reads at or over the access
+  gradient it blocks the segment at 96.9 % (westslope cutthroat) to 100 %; where only the crew does, the model lets
+  fish in at 16 % (grayling) to 44 % (bull trout). One site over the access gradient is not a barrier, since link draws one where the stream's
+  gradient over 100 m reaches an access class, so those sites are places to look, not access the model got wrong.
+  Each count is a disagreement between two readings that each carry error, not a model error.
 
 **What this is not.** No change to the gradient a rule reads. Where the layer and the FDIS export hold the same
 survey (16,223 FDIS visits), they agree closely but not always exactly (rank 0.977, median difference 0, 90 % within
@@ -226,8 +247,15 @@ the same: the layer holds 289 of the 353 as sites with no survey date and the wo
 
 `data-raw/sample_site_gradient_check.R` (`PGSERVICE=<entry>`, on the database's host), log
 `scripts/logs/habitat/20261202_sample_site_gradient_check.txt`; the layer as read and the per-site table stay in the
-ignored `data/sample_site_gradient/`.
+ignored `data/sample_site_gradient/`. `data-raw/sample_site_class_check.R` reads that table (no database), log
+`scripts/logs/habitat/20261202_sample_site_class_check.txt`.
 
+- **Classes.** For each species with a tuned rearing key (BT, CH, CO, GR, ST, WCT), its rearing and spawning limits
+  (published where tuned, else link's default) and its access gradient (`access_gradient_max` in link's
+  `parameters_fresh.csv`, identical at the published build's link commit), at or over which a reading is over access,
+  as link blocks a species at a gradient class at or over it; habitat ends below the access gradient. The main comparison's sites in groups where link modelled the species (`access_<sp>` not NA); the class
+  table over those whose segment is accessible (`access_<sp>` > 0), the access table over all. Km is the length of the
+  distinct full-network segments behind a count, not habitat km a rule would move.
 - **The layer.** Read with bcdata, held to the WFS's own count (53,550 of 68,842 rows carry a gradient). One gradient
   below 0 and three above 100 dropped; 1,196 zeros kept. Survey years before 1950 or after the read (6) read as
   undated.

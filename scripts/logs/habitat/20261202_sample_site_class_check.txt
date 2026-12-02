@@ -1,0 +1,149 @@
+# sample-site gradient classes: crews against the published gradient (2026-12-02 09:05 MST)
+knowledge 2c3dc803; per-site table data/sample_site_gradient/20261202_sample_site_gradient.csv (md5 2e8c96a2aacab694aad262f5fa66280a); link 0.78.1, parameters_fresh.csv md5 f3030fa62414881f1a019c5a93ad5324, parameters_habitat_thresholds.csv md5 a4fd259a4194b9752474a9738dc069e9
+Main sites with both readings: 24216.
+
+## limits (fraction): the stage's gradient limit (published where tuned, else link's default) and the access gradient
+ species_code stage  limit       source access_max
+           BT spawn 0.2500       fitted       0.25
+           BT  rear 0.1049       fitted       0.25
+           CH spawn 0.0449      default       0.15
+           CH  rear 0.0900       fitted       0.15
+           CO spawn 0.0549      default       0.15
+           CO  rear 0.0549       fitted       0.15
+           GR spawn 0.0249      default       0.15
+           GR  rear 0.0549       fitted       0.15
+           ST spawn 0.0449      default       0.20
+           ST  rear 0.0849       fitted       0.20
+          WCT spawn 0.0549      default       0.20
+          WCT  rear 0.2500 underpowered       0.20
+
+## BT spawn: limit 0.25 (fitted), access 0.25; 14223 sites on segments the model calls accessible (7048.2 km), of 21104 in its groups
+rows: the published gradient's class; columns: the crew's; cells: sites (km of distinct segments)
+           model        habitat accessible only over access
+         habitat 13809 (6921.9)         0 (0.0) 399 (157.6)
+ accessible only        0 (0.0)         0 (0.0)     0 (0.0)
+     over access       12 (2.4)         0 (0.0)     3 (0.1)
+
+## BT rear: limit 0.1049 (fitted), access 0.25; 14223 sites on segments the model calls accessible (7048.2 km), of 21104 in its groups
+rows: the published gradient's class; columns: the crew's; cells: sites (km of distinct segments)
+           model        habitat accessible only over access
+         habitat 10559 (5669.5)    1051 (549.8)  194 (87.5)
+ accessible only   1011 (405.7)    1188 (442.8)  205 (70.1)
+     over access       10 (1.9)         2 (0.5)     3 (0.1)
+
+## CH spawn: limit 0.0449 (default), access 0.15; 6571 sites on segments the model calls accessible (3324.7 km), of 14225 in its groups
+rows: the published gradient's class; columns: the crew's; cells: sites (km of distinct segments)
+           model       habitat accessible only over access
+         habitat 3269 (1779.3)     589 (346.1)  106 (55.6)
+ accessible only  1066 (556.2)    1360 (650.2)  176 (65.8)
+     over access       3 (0.3)         0 (0.0)     2 (0.1)
+
+## CH rear: limit 0.09 (fitted), access 0.15; 6571 sites on segments the model calls accessible (3324.7 km), of 14225 in its groups
+rows: the published gradient's class; columns: the crew's; cells: sites (km of distinct segments)
+           model       habitat accessible only over access
+         habitat 5603 (2980.8)     344 (185.1) 222 (107.9)
+ accessible only    219 (71.0)      118 (37.3)   60 (13.5)
+     over access       3 (0.3)         0 (0.0)     2 (0.1)
+
+## CO spawn: limit 0.0549 (default), access 0.15; 5011 sites on segments the model calls accessible (2493.6 km), of 10687 in its groups
+rows: the published gradient's class; columns: the crew's; cells: sites (km of distinct segments)
+           model       habitat accessible only over access
+         habitat 2942 (1598.7)     415 (228.6)  116 (62.7)
+ accessible only   733 (340.6)     686 (305.6)  114 (38.1)
+     over access       3 (0.3)         0 (0.0)     2 (0.1)
+
+## CO rear: limit 0.0549 (fitted), access 0.15; 5011 sites on segments the model calls accessible (2493.6 km), of 10687 in its groups
+rows: the published gradient's class; columns: the crew's; cells: sites (km of distinct segments)
+           model       habitat accessible only over access
+         habitat 2942 (1598.7)     415 (228.6)  116 (62.7)
+ accessible only   733 (340.6)     686 (305.6)  114 (38.1)
+     over access       3 (0.3)         0 (0.0)     2 (0.1)
+
+## GR spawn: limit 0.0249 (default), access 0.15; 1461 sites on segments the model calls accessible (919 km), of 3971 in its groups
+rows: the published gradient's class; columns: the crew's; cells: sites (km of distinct segments)
+           model     habitat accessible only over access
+         habitat 430 (298.7)       91 (47.4)     7 (3.2)
+ accessible only 338 (226.9)     561 (350.5)   33 (17.0)
+     over access     0 (0.0)         0 (0.0)     1 (0.0)
+
+## GR rear: limit 0.0549 (fitted), access 0.15; 1461 sites on segments the model calls accessible (919 km), of 3971 in its groups
+rows: the published gradient's class; columns: the crew's; cells: sites (km of distinct segments)
+           model     habitat accessible only over access
+         habitat 926 (630.1)       99 (64.3)    15 (9.2)
+ accessible only 219 (127.2)      176 (96.8)   25 (11.0)
+     over access     0 (0.0)         0 (0.0)     1 (0.0)
+
+## ST spawn: limit 0.0449 (default), access 0.2; 4326 sites on segments the model calls accessible (2066.3 km), of 7780 in its groups
+rows: the published gradient's class; columns: the crew's; cells: sites (km of distinct segments)
+           model      habitat accessible only over access
+         habitat 1855 (960.3)     362 (192.7)   54 (28.7)
+ accessible only  738 (378.0)    1214 (549.5)  100 (32.0)
+     over access      2 (0.1)         1 (0.0)     0 (0.0)
+
+## ST rear: limit 0.0849 (fitted), access 0.2; 4326 sites on segments the model calls accessible (2066.3 km), of 7780 in its groups
+rows: the published gradient's class; columns: the crew's; cells: sites (km of distinct segments)
+           model       habitat accessible only over access
+         habitat 3209 (1656.9)     332 (170.5)   93 (46.3)
+ accessible only   306 (115.1)     322 (119.5)   61 (14.4)
+     over access       2 (0.1)         1 (0.0)     0 (0.0)
+
+## WCT spawn: limit 0.0549 (default), access 0.2; 2677 sites on segments the model calls accessible (1188.9 km), of 5560 in its groups
+rows: the published gradient's class; columns: the crew's; cells: sites (km of distinct segments)
+           model      habitat accessible only over access
+         habitat 1043 (548.6)      165 (69.6)    24 (9.8)
+ accessible only  399 (170.7)     883 (366.7)  137 (45.7)
+     over access      4 (1.1)        11 (3.7)    11 (4.5)
+
+## WCT rear: limit 0.25 (underpowered), access 0.2; 2677 sites on segments the model calls accessible (1188.9 km), of 5560 in its groups
+rows: the published gradient's class; columns: the crew's; cells: sites (km of distinct segments)
+           model       habitat accessible only over access
+         habitat 2490 (1134.7)         0 (0.0)  161 (55.5)
+ accessible only       0 (0.0)         0 (0.0)     0 (0.0)
+     over access      15 (3.9)         0 (0.0)    11 (4.5)
+
+## summary: sites on segments the model calls accessible; a habitat change is a site whose class moves into or out
+## of habitat between the two readings, an over-access change one that moves into or out of over access
+ species_code stage  limit access_max sites same_class_pct habitat_model_only habitat_crew_only habitat_change_pct habitat_change_km
+           BT spawn 0.2500       0.25 14223           97.1                399                12                2.9             160.0
+           BT  rear 0.1049       0.25 14223           82.6               1245              1021               15.9            1030.2
+           CH spawn 0.0449       0.15  6571           70.5                695              1069               26.8             953.2
+           CH  rear 0.0900       0.15  6571           87.1                566               222               12.0             358.6
+           CO spawn 0.0549       0.15  5011           72.4                531               736               25.3             623.4
+           CO  rear 0.0549       0.15  5011           72.4                531               736               25.3             623.4
+           GR spawn 0.0249       0.15  1461           67.9                 98               338               29.8             277.5
+           GR  rear 0.0549       0.15  1461           75.5                114               219               22.8             198.4
+           ST spawn 0.0449       0.20  4326           70.9                416               740               26.7             595.5
+           ST  rear 0.0849       0.20  4326           81.6                425               308               16.9             327.6
+          WCT spawn 0.0549       0.20  2677           72.4                189               403               22.1             251.2
+          WCT  rear 0.2500       0.20  2677           93.4                161                15                6.6              59.4
+ over_access_model_only over_access_crew_only over_access_change_pct
+                     12                   399                    2.9
+                     12                   399                    2.9
+                      3                   282                    4.3
+                      3                   282                    4.3
+                      3                   230                    4.6
+                      3                   230                    4.6
+                      0                    40                    2.7
+                      0                    40                    2.7
+                      3                   154                    3.6
+                      3                   154                    3.6
+                     15                   161                    6.6
+                     15                   161                    6.6
+
+## the access side, every site in the species' groups: whether each reading is at or over the species' access gradient;
+## blocked: the model's access code on the segment is 0 (a barrier on or below it); the last two columns: of the
+## sites only the model reads over, the share it blocks, and of those only the crew reads over, the share it lets in
+ species_code access_max sites blocked_pct both_under both_over model_over_only crew_over_only change_pct change_km
+           BT       0.25 21104        32.6      18677       634             895            898        8.5    1004.8
+           CH       0.15 14225        53.8      11216      1065             927           1017       13.7     976.2
+           CO       0.15 10687        53.1       8405       808             743            731       13.8     759.1
+           GR       0.15  3971        63.2       3028       379             310            254       14.2     316.9
+           ST       0.20  7780        44.4       6672       309             417            382       10.3     416.1
+          WCT       0.20  5560        51.9       3981       645             483            451       16.8     482.3
+ model_over_only_blocked_pct crew_over_only_accessible_pct
+                        98.7                          44.4
+                        99.7                          27.7
+                        99.6                          31.5
+                       100.0                          15.7
+                        99.3                          40.3
+                        96.9                          35.7

@@ -338,8 +338,9 @@ share of each species' scored visits whose measured and modelled gradients lie o
   ratio nearer 1, a narrower ratio spread on the log scale and a smaller large error (p90 9.3 against 13.0 points),
   which is what #92 moved the tuning to it for. It agrees with the site about as well as modelled width does (log r
   0.64 against width's 0.54), and well short of a second reading.
-- The model pulls toward the middle: it reads higher than the site at 87 % of sites measured at 0 and 67 % of those
-  above 0 up to 3 %, and at only 23 % of those measured above 30 %. Agreement is best on segments 50 to 250 m long and
+- Sorted by the site's gradient, the model reads higher than the site at 87 % of sites measured at 0 and 67 % of
+  those above 0 up to 3 %, and at only 23 % of those measured above 30 %. Two readings that each carry their own
+  error do that whichever one is sorted on, so this does not show which of them flattens the steep ground. Agreement is best on segments 50 to 250 m long and
   on orders 2 to 4 (rank r 0.70 to 0.73), worst on segments of 10 m or less (0.53) and on orders 5 and 6, where the
   site reads steeper than the segment (median ratio 1.24 and 2.05). On river, wetland and lake segments, which the
   tuning does not score, it barely agrees (rank r 0.37, 0.21, 0.33).
@@ -372,7 +373,7 @@ share of each species' scored visits whose measured and modelled gradients lie o
 **What this is not.** No change to the gradient a rule reads: a point and a segment average are different quantities,
 and this measures how far apart they are. The same check at assessed road crossings, against PSCIS's stream slope, is
 `field_gradient.md` (#235): where a crossing's slope is above 0 it agrees with the model about as well as a site's
-does here, and it too finds the segment gradient ahead of the Atlas line's and pulling toward the middle. The same
+does here, and it too finds the segment gradient ahead of the Atlas line's. The same
 file's sample-site check (#317) reads the site cards that are not FDIS electrofishing visits, from the Province's stream inventory layer:
 the published gradient ranks them at 0.668, and where the layer and the export hold one survey they agree closely (rank 0.977).
 
