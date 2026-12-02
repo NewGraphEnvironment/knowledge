@@ -80,7 +80,7 @@ say <- function(...) { s <- sprintf(...); log_lines <<- c(log_lines, s); message
 put <- function(x) { s <- capture.output(print(as.data.frame(x), row.names = FALSE)); log_lines <<- c(log_lines, s)
                      message(paste(s, collapse = "\n")) }
 
-say("# sample-site gradient classes: crews against the published gradient (%s)", format(Sys.time(), "%Y-%m-%d %H:%M %Z"))
+say("# sample-site gradient classes: crews against the published gradient (%s)", format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"))
 say("knowledge %s; per-site table %s (md5 %s); link %s, %s md5 %s, %s md5 %s", system("git rev-parse --short HEAD",
     intern = TRUE), csv, unname(tools::md5sum(csv)), format(packageVersion("link")), basename(f_acc),
     unname(tools::md5sum(f_acc)), basename(f_hab), unname(tools::md5sum(f_hab)))
@@ -139,6 +139,6 @@ say("## blocked: the model's access code on the segment is 0 (a barrier on or be
 say("## sites only the model reads over, the share it blocks, and of those only the crew reads over, the share it lets in")
 put(bind_rows(acc_rows))
 
-out <- file.path("scripts/logs/habitat", paste0(format(Sys.Date(), "%Y%m%d"), "_sample_site_class_check.txt"))
+out <- file.path("scripts/logs/habitat", paste0(format(Sys.time(), "%Y%m%d", tz = "UTC"), "_sample_site_class_check.txt"))
 writeLines(log_lines, out)
 message("Written ", out)
