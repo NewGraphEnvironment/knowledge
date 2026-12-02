@@ -153,16 +153,16 @@ session's decisions (2026-12-02), each mechanism, revised by the Plan review (`p
 
 ## Phase 5: Report
 
-- [ ] `research/parameter_sets.md` completed under its pre-registered readings: what the sets are and what
+- [x] `research/parameter_sets.md` completed under its pre-registered readings: what the sets are and what
       each assumes, what was asked, how it was judged (a held-out score on groups the fit did not see; the region; why
       the nested selection is the fair comparator), the table of each set beside the tuned pick, `default` and the
       nested selection, where they agree and differ, channel width against MAD by group, spawning unscored and why,
       the caveats (no connectivity stage, `cw_deploy` widths, the inert first-order exception, link's segment
       gradient, the MAD source, constant-group scoring), then the specification; every number from the tables, with
       the run it came from
-- [ ] `research/README.md` row; `CLAUDE.md` layout line for `data/tune/parameter_sets/` (and that no publisher reads
+- [x] `research/README.md` row; `CLAUDE.md` layout line for `data/tune/parameter_sets/` (and that no publisher reads
       it); `scripts/README.md` if the data-raw scripts are listed there
-- [ ] #276's body links the research file and states the result in two sentences
+- [x] #276's body links the research file and states the result in two sentences
 - [x] File the spawning follow-up issue (decision (b)), filed as #323: score the CH spawning sets, link's `default` and a tuned
       spawning rule against bcfishpass's `user_habitat_classification.csv` (and NuSEDS or the Province's spawning
       observations if they serve), its first step defining a test for a presence-mostly response; linked from #276's
