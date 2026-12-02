@@ -140,7 +140,7 @@ on 378 crossings.
 ## Stream inventory sample sites (#317)
 
 **What was asked.** How closely does the published gradient follow the channel slope inventory crews measured at
-sample sites, at the sites #121 did not see? #121 compared FDIS electrofishing sites. The Province's Stream Inventory
+sample sites, at the sites that are not FDIS electrofishing visits? #121 compared FDIS electrofishing sites. The Province's Stream Inventory
 Sample Sites layer (`WHSE_FISH.FISS_STREAM_SAMPLE_SITES_SP`, read 2026-12-02) holds the site cards from three
 inventory databases (FDIS, FHIIP and RAB), most of them surveyed between 1995 and 2005, and two thirds of them are not
 FDIS electrofishing visits.
@@ -160,7 +160,8 @@ published gradient (the full-network segment read through its minimal parent's),
 Atlas line's, with #121's statistics. A rank correlation of 1 would mean the model orders sites exactly as the crews
 do, and 0 that it orders them no better than chance. A flip is a site on the other side of a published limit on the
 ground from where the model puts it. The main comparison is the 24,216 dated sites on the tuning's stream branch that
-are not FDIS visits. Sites with no survey date (5,632) cannot be tested against FDIS, so they are left out of it.
+are not FDIS visits (no FDIS visit on the same date within 100 m). Sites with no survey date (5,632) cannot be tested
+against FDIS, so they are left out of it.
 
 **The answer.** On those 24,216 sites, from 648 inventory projects, the published gradient ranks the crews' gradients
 with a correlation of 0.668, and 0.687 on the 23,790 above 0. That is the level #121 found at FDIS sites and #235
@@ -214,6 +215,10 @@ and the workbook's gradient.
 
 - **The repeat readings are not on one card.** #121's yardstick was two rows on one card (rank 0.90). Here two crews
   within 100 m of each other may have read different stretches, and 100 m can reach a neighbouring stream.
+- **The FDIS match is by place within 100 m, and it leaks.** 4,552 of the 24,216 main sites have an FDIS visit on
+  the same date 100 m to 1 km away, likely the same survey under coordinates further apart; of the layer's 5,216
+  such sites, 1,763 carry the FDIS visit's gradient within 0.5 points. Without the 4,552, the published gradient
+  ranks the other 19,664 at 0.672, so the answer does not rest on them.
 - **The workbook slice is small.** 298 sites from 23 reports, so its 0.719 rests on few crews.
 - **Coordinates.** Each site is snapped from its GIS coordinates, which every row carries; the field coordinates some
   rows also carry are not used.
@@ -231,6 +236,7 @@ ignored `data/sample_site_gradient/`.
   undated.
 - **FDIS and the workbooks.** The same survey as an FDIS visit (`data/fdis/build/sites.rds`): the same date and within
   100 m, the nearest of the same-date visits (17,551 sites); the layer's survey ids do not join the export's keys.
+  A same-date FDIS visit 100 m to 1 km away is logged beside it, and main is read without those sites too.
   The workbook sites (`data/<wsg>/fiss_sites_<wsg>_all.csv`, one row per `site_key`) are matched to the layer the same
   way or, where the layer site has no date, by the same gradient within 0.5 points.
 - **Placement.** `scripts/0230-fdis-load.R`'s snap, copied: `fresh::frs_point_snap()` within 500 m, edge type 6010
