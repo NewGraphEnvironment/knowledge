@@ -89,7 +89,8 @@ needs <- c("s.gradient <= t.rear_gradient_max" = 3, "cw.channel_width <= t.rear_
            "mad.mad_m3s > t.spawn_mad_min OR" = 1, "s.stream_order >= 8" = 1,
            "cw.channel_width <= t.spawn_channel_width_max" = 1,
            "av.barriers_ch_cm_co_pk_sk_dnstr = array[]::text[]" = 4, "s.edge_type IN (1000,1100,2000,2300)" = 4,
-           "wb.waterbody_type = 'R'" = 4,
+           "wb.waterbody_type = 'R'" = 4, "wb.waterbody_type IS NULL" = 4, "wsg.model = 'cw'" = 4,
+           "wsg.model = 'mad'" = 4, "t.species_code = 'CH'" = 4,
            "inner join bcfishpass.parameters_habitat_method wsg" = 4)
 squash <- function(x) gsub("[[:space:]]+", "", tolower(x))
 sql_sq <- squash(paste(sql, collapse = "\n"))

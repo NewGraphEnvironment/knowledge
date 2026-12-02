@@ -16,10 +16,11 @@
 #     and the summary's nested selection, seed agreement and bootstrap share to 1e-3, or the script stops. The
 #     guard is on the control only: in the joint call a set may beat the published best, which moves the best and
 #     the region, and that is a result.
-#   - A SET JOINS THE GRID AS A CANDIDATE NEVER PICKED: departures NA (sorted last by the pick), not the default, no
+#   - A SET JOINS THE GRID AS A CANDIDATE PASSED OVER: departures NA, so the pick sorts it after every published
+#     rule in the region (it is picked only where no published rule is in the region); not the default, no
 #     exception, a name no grid rule can take (set_<set>, with _wet or _fwapg where it reads MAD). Its in/out comes
-#     from .set_rule_in(), the rendering of bcfishpass's CH rearing SQL. Its region on seeds 55 to 58 comes from one extra = FALSE call per
-#     seed. The joint call's pick and recommended columns are not findings and are not written.
+#     from .set_rule_in(), the rendering of bcfishpass's CH rearing SQL. Its region on seeds 55 to 58 comes from one
+#     extra = FALSE call per seed. The joint call's pick and recommended columns are not findings and are not written.
 #   - MAD TWICE: wet's (mad_pick, the tuned rules' flow) and fwapg's (mad_m3s, the visit's own line's
 #     fwa_stream_networks_discharge value, the table bcfishpass's SQL reads). Width is cw_deploy, the tuned rules'
 #     width, never the visits' own field measurements.
@@ -215,7 +216,12 @@ counts <- c(
   groups_with_fwapg_mad = sum(has_fwapg),
   psf_unlisted_groups = sum(!wsg45 %in% names(set_meth$example_psf_fraser)),
   psf_unlisted_visits = sum(!dm$wsg %in% names(set_meth$example_psf_fraser)),
-  psf_unlisted_detections = sum(dm$U[!dm$wsg %in% names(set_meth$example_psf_fraser)])
+  psf_unlisted_detections = sum(dm$U[!dm$wsg %in% names(set_meth$example_psf_fraser)]),
+  visits_field_width = sum(dm$fwa_cw_source %in% "FIELD_MEASURMENT"),
+  first_order_visits_field_width = sum(dm$stream_order %in% 1L & dm$fwa_cw_source %in% "FIELD_MEASURMENT"),
+  visits_on_waterbody_line = sum(!is.na(dm$waterbody_key)),
+  visits_on_waterbody_segment = sum(!is.na(dm$segment_waterbody_key)),
+  detections_on_waterbody_segment = sum(dm$U[!is.na(dm$segment_waterbody_key)])
 )
 print(counts)
 if (!identical(sort(names(has_fwapg)[!has_fwapg]), sort(setdiff(wsg45, psf_mad)))) {

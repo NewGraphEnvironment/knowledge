@@ -26,7 +26,7 @@ inside it in none of 200 bootstrap resamples.
   and which use MAD. `example_newgraph`'s rule is link's `default`.
 - **How they were judged.** A rule is scored on how well it predicts, on groups the fit never saw, whether chinook
   were caught at a visit (held-out deviance; lower is better). Each set joined the published grid of 6,149 rules
-  as a candidate that could not be picked, after the published grid alone had given the published run back
+  as a candidate the pick passes over, after the published grid alone had given the published run back
   exactly.
 - **What came back.** Every set row, on either MAD source, **trails** the tuned rules. Against `default` most are
   within one SE; `example_cwf` and an all-MAD rule on wet's MAD are ahead of it by just over one SE. Every set
@@ -88,8 +88,8 @@ the set does not list. MAD is read twice, from wet (`mad_pick`, the tuned rules'
 source the sets were drawn on). An all-MAD row (`allmad`, gradient 5 %, MAD in all 45 groups) is scored beside them
 for the channel width against MAD comparison.
 
-The sets are scored as the tuned rules were: each joins the published grid of 6,149 rules as a candidate that can
-never be picked, and the grid is scored on the published five folds of groups (seed 54), each group scored only when
+The sets are scored as the tuned rules were: each joins the published grid of 6,149 rules as a candidate the pick
+passes over while any published rule is in the region, and the grid is scored on the published five folds of groups (seed 54), each group scored only when
 held out, with the bootstrap, the nested selection and four more fold seeds (55 to 58). A lower held-out deviance is
 better. Before the sets are scored, the published grid alone must give the published run back, or the scoring stops.
 
@@ -259,6 +259,6 @@ reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked sp
 - `data-raw/parameter_sets_score.R` refuses unless this file's verdict rule is as committed at `6464baa6` and the
   evidence's md5s are the published run's; cuts the population as `0320` does; scores the published grid alone and
   stops unless it gives the published run back; scores the grid with the seven set rows (`set_<set>`, with `_wet` or `_fwapg` where it reads MAD,
-  never picked) with the bootstrap and nested selection, and again on seeds 55 to 58; and writes the readings from
+  passed over by the pick) with the bootstrap and nested selection, and again on seeds 55 to 58; and writes the readings from
   `knw_tune_score()`'s `group_dev` and `group_null`. `ch_rear_run.csv` records the bcfishpass and knowledge
   commits, the run, the evidence, the population, the settings and the counts quoted above.

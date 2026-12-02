@@ -7,7 +7,9 @@
 # method file does not list draws nothing (the SQL inner-joins the method table). A missing gradient, width or MAD
 # fails its test as SQL's NULL does, and the result holds no NA. The first-order exception is read only when `cols`
 # names `order` and `order_parent`, and like the SQL's needs a width. Only the segment predicate: bcfishpass's
-# rearing-on-spawning and connectivity steps are not here, as link's third stage is not in [knw_rule_in()].
+# rearing-on-spawning and connectivity steps are not here, as link's third stage is not in [knw_rule_in()]. Nor is
+# the SQL's waterbody filter (a river polygon, or no waterbody): the visits are the tuned rules' population, which
+# already leaves out river, wetland and lake visits, and it keeps any on a smaller waterbody's line.
 #
 # d: visits with the columns `cols` names and `edge_type`. set: one row with bcfishpass's rearing thresholds.
 # methods: named character, group code to "cw" or "mad". Returns logical of nrow(d).
