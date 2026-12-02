@@ -120,6 +120,6 @@ How each change is proved:
 ## Open decisions
 
 - The write-up no longer sets repeat field readings beside the model: two rewordings of that comparison each failed
-  review (round 2, then round 3 found its populations still differ). The repeats stay in the log and in a caveat with
-  their numbers. Whether to compare them with the model on one population (placed, stream-branch repeat pairs) is
+  review (round 2, then round 3 found its populations still differ). The repeats stay in the log; a caveat giving them
+  was cut too after round 4 found its population claims unmeasured. Whether to compare them with the model on one population (placed, stream-branch repeat pairs) is
   the owner's call; round 3's probe found the model ahead in every gap class but one there.

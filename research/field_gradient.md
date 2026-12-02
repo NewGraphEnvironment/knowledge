@@ -203,18 +203,13 @@ FDIS sites against the minimal network's own segments rank at 0.678 (#121's reru
   modelled gradient lies within one step of the key's ladder either side of its limit, 28 to 41 % flip (bull trout
   spawning, 20 % of 60). Against the Atlas line every key flips more often (chinook 16.2 %).
 
-**What this is not.** No change to the gradient a rule reads, and not a different kind of measurement from #121's:
-the same card, at more sites, places and years. Where the layer and the FDIS export hold the same survey (16,223 FDIS
-visits), they agree closely but not always exactly (rank 0.977, median difference 0, 90 % within 1.7 points), so that
-pair shows the two hold the same surveys, not that two readings agree. The workbook sites are the same: the layer holds 289 of the 353 as sites with no survey date
-and the workbook's gradient.
+**What this is not.** No change to the gradient a rule reads. Where the layer and the FDIS export hold the same
+survey (16,223 FDIS visits), they agree closely but not always exactly (rank 0.977, median difference 0, 90 % within
+1.7 points), so that pair shows the two hold the same surveys, not that two readings agree. The workbook sites are
+the same: the layer holds 289 of the 353 as sites with no survey date and the workbook's gradient.
 
 ### Caveats
 
-- **Repeat readings are logged, not compared with the model.** The log sets the layer's sites beside the nearest
-  FDIS visit within 100 m on another date (571 pairs, every kept site, not placed): they rank at 0.590 within a week,
-  0.564 a week to a year apart and 0.664 over a year. They are not on one card, as #121's two rows (rank 0.90) were,
-  and their sites are not the main comparison's.
 - **The FDIS match is by place within 100 m, and some of the same surveys lie further apart.** 4,552 of the 24,216
   main sites have an FDIS visit on the same date 100 m to 1 km away. Over all the layer's dated unmatched sites, the
   nearest such visit carries the same gradient (within 0.5 points) at 36 %, against 75 % for the 100 m matches and
