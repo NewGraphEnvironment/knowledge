@@ -25,7 +25,9 @@
 # layer site that is an FDIS visit was compared by #121. A site is the same survey as an FDIS visit when it has the
 # same date and lies within 100 m (the layer's survey ids do not join the export's keys); the main comparison is the
 # sites that are not, and the matched ones check that the two cuts carry one value. A workbook site is matched to the
-# layer and to FDIS the same way, and the slice is the workbook sites the layer does not hold.
+# layer and to FDIS the same way; the layer also holds workbook surveys with no date, so an undated layer site within
+# 100 m carrying the workbook's gradient is the same record. Undated layer sites stay out of the main comparison, so
+# the workbook slice is every workbook site, dated, and adds no site twice.
 #
 # PLACEMENT: FDIS's (#91), as scripts/0230-fdis-load.R runs it (fresh::frs_point_snap(), 500 m, edge type 6010 left
 # out): the nearest stream, and each 20k stream the site's 1:50k NEW_WATERSHED_CODE names through
@@ -225,18 +227,30 @@ p_ly$in_fdis <- !is.na(i)
 p_ly$dated <- !is.na(p_ly$date)
 p_ly$fdis_place_only <- !p_ly$in_fdis & lengths(st_is_within_distance(p_ly, p_fd, same_m)) > 0
 i <- nearest_same(p_wb, p_ly)
+# the layer also holds workbook surveys without their date: an undated layer site within same_m with the workbook's
+# gradient (within 0.5 points, the card's precision) is the same record
+und <- st_is_within_distance(p_wb, p_ly, same_m)
+i_und <- vapply(seq_along(und), function(k) {
+  j <- und[[k]]
+  j <- j[is.na(p_ly$date[j]) & abs(p_ly$gradient_pct[j] - p_wb$gradient_pct[k]) <= 0.5]
+  if (!length(j)) return(NA_integer_)
+  j[which.min(as.numeric(st_distance(p_wb[k, ], p_ly[j, ])))]
+}, integer(1))
+p_wb$layer_undated <- is.na(i) & !is.na(i_und)
+i[is.na(i)] <- i_und[is.na(i)]
 p_wb$layer_site <- p_ly$site_visit[i]
 p_wb$layer_gradient_pct <- p_ly$gradient_pct[i]
 i <- nearest_same(p_wb, p_fd)
 p_wb$in_fdis <- !is.na(i)
 p_wb$fdis_gradient_pct <- p_fd$fdis_gradient_pct[i]
-# the same place on another date: the nearest point within same_m whose date differs (or is unknown) and that carries a
+# the same place on another date: the nearest point within same_m, both dated and on different dates, that carries a
 # gradient. Two crews' readings at one place, years apart, say how far a field reading repeats
 nearest_other <- function(a, b, value) {
   hit <- st_is_within_distance(a, b, same_m)
   vapply(seq_along(hit), function(k) {
     j <- hit[[k]]
-    j <- j[!is.na(value[j]) & (is.na(b$date[j]) | is.na(a$date[k]) | b$date[j] != a$date[k])]
+    if (is.na(a$date[k])) return(NA_integer_)
+    j <- j[!is.na(value[j]) & !is.na(b$date[j]) & b$date[j] != a$date[k]]
     if (!length(j)) return(NA_integer_)
     j[which.min(as.numeric(st_distance(a[k, ], b[j, ])))]
   }, integer(1))
@@ -256,10 +270,12 @@ say(paste("Same survey (same date, within %g m) as an FDIS visit (data/fdis/buil
 say(paste("Of the layer's kept sites not matched: %d undated (never matchable, left out of the main comparison);",
           "%d dated within %g m of an FDIS visit on another date (the same place, kept)."),
     sum(!p_ly$dated), sum(p_ly$dated & p_ly$fdis_place_only), same_m)
-say(paste("Workbook sites the layer holds: %s (%d within %g m of a layer site on any date); that FDIS holds: %d (%d",
-          "with an FDIS gradient); the slice (not in the layer): %d."),
-    pct(sum(!is.na(p_wb$layer_site)), nrow(p_wb)), sum(lengths(st_is_within_distance(p_wb, p_ly, same_m)) > 0), same_m,
-    sum(p_wb$in_fdis), sum(!is.na(p_wb$fdis_gradient_pct)), sum(is.na(p_wb$layer_site)))
+say(paste("Workbook sites the layer holds: %s (%d as an undated layer site within %g m carrying the workbook's",
+          "gradient; %d within %g m of any layer site); that FDIS holds: %d (%d with an FDIS gradient); not in the",
+          "layer: %d."),
+    pct(sum(!is.na(p_wb$layer_site)), nrow(p_wb)), sum(p_wb$layer_undated), same_m,
+    sum(lengths(st_is_within_distance(p_wb, p_ly, same_m)) > 0), same_m, sum(p_wb$in_fdis),
+    sum(!is.na(p_wb$fdis_gradient_pct)), sum(is.na(p_wb$layer_site)))
 block(paste("the layer against FDIS at the same surveys (GRADIENT against FDIS's gradient_pct, both / 100; one pair",
             "per FDIS visit): shared records, not a second reading"),
       bind_rows(layer_vs_fdis = with(distinct(st_drop_geometry(p_ly)[p_ly$in_fdis, ], fdis_visit, .keep_all = TRUE),
@@ -456,18 +472,19 @@ sb <- filter(d, stream_branch)
 main <- filter(sb, source == "layer", !in_fdis, dated)
 say("")
 say(paste("Populations on the stream branch: the layer's sites not FDIS visits %d (the main comparison); the layer's",
-          "FDIS visits %d; workbook sites not in the layer %d (the workbook slice), in the layer %d. `projects` in",
+          "FDIS visits %d; workbook sites %d (the workbook slice), %d of them held in the layer. `projects` in",
           "each table counts the inventory projects (a workbook's report) among its pairs; the layer's RAB sites",
           "carry none."),
     nrow(main),
-    sum(sb$source == "layer" & sb$in_fdis), sum(sb$source == "workbook" & !sb$in_layer),
+    sum(sb$source == "layer" & sb$in_fdis), sum(sb$source == "workbook"),
     sum(sb$source == "workbook" & sb$in_layer))
 block("main: the layer's sites that are not FDIS visits, against each gradient", all_ways(main))
 block("every layer site on the stream branch", all_ways(filter(sb, source == "layer")))
 block("the layer's FDIS visits (#121's population, read from the layer and placed here)",
       all_ways(filter(sb, source == "layer", in_fdis)))
-block("the workbook slice (not in the layer), and the workbook sites the layer holds",
-      all_ways(filter(sb, source == "workbook"), "in_layer"))
+block("the workbook slice: every workbook site on the stream branch", all_ways(filter(sb, source == "workbook")))
+block("the workbook slice, by whether the layer holds the site (with no date or the same date)",
+      all_ways(filter(sb, source == "workbook"), "in_layer", brief))
 block("main, by the published gradient's step on the tuning's ladder",
       all_ways(mutate(main, published_class = cut(parent, c(-Inf, 0, ladder, Inf), dig.lab = 4)), "published_class",
                brief))
@@ -485,7 +502,7 @@ block("main, by whether the placement is confirmed by the 1:50k code", all_ways(
 block("main, sites whose name names a stream: by whether it matches the picked line's (#235's name test)",
       all_ways(filter(main, name_test), "name_match", brief))
 block("the workbook slice, sites whose name names a stream: by name match",
-      all_ways(filter(sb, source == "workbook", !in_layer, name_test), "name_match", brief))
+      all_ways(filter(sb, source == "workbook", name_test), "name_match", brief))
 block("main, by whether an FDIS visit on another date lies within 100 m", all_ways(main, "fdis_place_only", brief))
 block("main, by snap band (m)", all_ways(main, "snap_band", brief))
 block("main, by source database", all_ways(main, "source_db", brief))
