@@ -100,8 +100,8 @@ what stays published. Member 1 of umbrella #301.
 ## Validation
 - [x] Tests pass
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is shown to work: the unit tests above for the helpers and the column; `ONLY=thresholds` run with no
 database reproduces `data/thresholds.csv` apart from the new column; full mode on m4 writes the same CSVs; the
