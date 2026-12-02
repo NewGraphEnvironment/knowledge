@@ -1,5 +1,33 @@
 # Changelog
 
+## knowledge 0.6.1
+
+- The Province’s Stream Inventory Sample Sites layer, set against the
+  gradient every habitat rule reads
+  ([\#317](https://github.com/NewGraphEnvironment/knowledge/issues/317)):
+  the gradient track’s third field check, after
+  [\#121](https://github.com/NewGraphEnvironment/knowledge/issues/121)’s
+  FDIS sites and
+  [\#235](https://github.com/NewGraphEnvironment/knowledge/issues/235)’s
+  PSCIS crossings. `data-raw/sample_site_gradient_check.R` reads the
+  layer’s 53,550 sites with a gradient, places each on the stream
+  network as FDIS’s visits are placed
+  ([\#91](https://github.com/NewGraphEnvironment/knowledge/issues/91)),
+  and compares crews’ gradients with `link`‘s published gradient, the
+  full segment and the Atlas line, with the FISS workbook sites beside
+  them. On the 24,216 dated sites not matched to an FDIS visit the
+  published gradient ranks crews’ readings at 0.668 (0.687 above 0), the
+  level of the other two checks, and ahead of the Atlas line.
+  `data-raw/sample_site_class_check.R` (no database) counts where the
+  two readings put a site in different classes: on segments the model
+  calls accessible the crew’s reading moves a site into or out of
+  habitat at 12 to 25 % of sites for rearing and 22 to 30 % for
+  spawning. Crews surveyed a median 100 m of a median 696 m published
+  segment, and agreement barely moves with that share.
+  `research/field_gradient.md` opens with a summary of all three field
+  checks; `inst/NOTICE.md` names the layer under its OGL-BC terms. No
+  package code changed.
+
 ## knowledge 0.6.0
 
 - `scripts/0325-publish.R` describes the run it publishes and can
