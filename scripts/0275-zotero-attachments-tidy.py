@@ -26,7 +26,9 @@ ACTIONS (data/zotero_attachment_verdicts.csv, applied in file order)
   relabel      PATCH `fields` (JSON) onto the one attachment in `attachments`
   patch        PATCH `fields` (JSON) onto `item`
   replace      upload the local file `file` (path from the repo root) to `item`,
-               then trash the one attachment in `attachments`
+               then trash the one attachment in `attachments`. A replaced scan that
+               an evidence row quotes needs a `0280` run next: the new file has other
+               bytes, and an `ocr` row's text is the OCR of its PDF, keyed to the md5
   merge-items  `item` takes the place of `attachments` (an item or a standalone
                attachment): it joins that one's collections, records
                dc:replaces, and the other is trashed
