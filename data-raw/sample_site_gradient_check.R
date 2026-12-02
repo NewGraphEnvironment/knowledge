@@ -227,13 +227,23 @@ p_ly$in_fdis <- !is.na(i)
 p_ly$dated <- !is.na(p_ly$date)
 p_ly$fdis_place_only <- !p_ly$in_fdis & lengths(st_is_within_distance(p_ly, p_fd, same_m)) > 0
 # the 100 m test misses a survey whose two records' coordinates lie further apart (the layer's GIS and field UTMs
-# differ by up to hundreds of metres): an FDIS visit on the same date within near_m, and the same gradient within
-# 0.5 points (the card's precision), is likely the same survey. Both are logged, and main is read without them
+# differ by up to hundreds of metres), so some sites with an FDIS visit on the same date within near_m are the same
+# survey, and others the same crew's other sites that day. How often the nearest such visit carries the same gradient
+# (within 0.5 points, the card's precision) is logged beside the rate for the 100 m matches (the same survey) and for
+# a same-date visit 1 to 3 km away (another survey); main is read without them as well
 near_m <- 1000
 i_near <- nearest_same(p_ly, p_fd, near_m)
 p_ly$fdis_same_date_near <- !p_ly$in_fdis & !is.na(i_near)
 p_ly$fdis_near_twin <- p_ly$fdis_same_date_near &
   (abs(p_fd$fdis_gradient_pct[i_near] - p_ly$gradient_pct) <= 0.5) %in% TRUE
+same_grad <- function(k, j) {
+  ok <- !is.na(j) & !is.na(p_fd$fdis_gradient_pct[j]) & k
+  c(n = sum(ok), same = sum(abs(p_fd$fdis_gradient_pct[j[ok]] - p_ly$gradient_pct[ok]) <= 0.5))
+}
+i_far <- nearest_same(p_ly, p_fd, 3 * near_m)
+rate_match <- same_grad(p_ly$in_fdis, match(p_ly$fdis_visit, p_fd$fdis_visit))
+rate_near <- same_grad(p_ly$fdis_same_date_near, i_near)
+rate_far <- same_grad(p_ly$dated & !p_ly$in_fdis & !p_ly$fdis_same_date_near, i_far)
 i <- nearest_same(p_wb, p_ly)
 # the layer also holds workbook surveys without their date: an undated layer site within same_m with the workbook's
 # gradient (within 0.5 points, the card's precision) is the same record
@@ -252,7 +262,8 @@ i <- nearest_same(p_wb, p_fd)
 p_wb$in_fdis <- !is.na(i)
 p_wb$fdis_gradient_pct <- p_fd$fdis_gradient_pct[i]
 # the same place on another date: the nearest point within same_m, both dated and on different dates, that carries a
-# gradient. Two crews' readings at one place, years apart, say how far a field reading repeats
+# gradient. Readings at one place on another date say how far a field reading repeats; those within a week are often
+# one crew on consecutive days, so the pairs are split by how far apart they were surveyed
 nearest_other <- function(a, b, value) {
   hit <- st_is_within_distance(a, b, same_m)
   vapply(seq_along(hit), function(k) {
@@ -268,6 +279,9 @@ i <- nearest_other(p_ly, p_fd, p_fd$fdis_gradient_pct)
 i[p_ly$in_fdis] <- NA_integer_
 rep_ly <- tibble::tibble(meas = p_ly$gradient_pct / 100, other = p_fd$fdis_gradient_pct[i] / 100,
                          d1 = p_ly$date, d2 = p_fd$date[i])[!is.na(i), ]
+gap_class <- function(d1, d2) {
+  cut(abs(as.numeric(d1 - d2)), c(0, 7, 365.25, Inf), labels = c("within a week", "a week to a year", "over a year"))
+}
 i <- nearest_other(p_wb, p_ly, p_ly$gradient_pct)
 rep_wb <- tibble::tibble(meas = p_wb$gradient_pct / 100, other = p_ly$gradient_pct[i] / 100, d1 = p_wb$date,
                          d2 = p_ly$date[i])[!is.na(i), ]
@@ -278,9 +292,15 @@ say(paste("Same survey (same date, within %g m) as an FDIS visit (data/fdis/buil
 say(paste("Of the layer's kept sites not matched: %d undated (never matchable, left out of the main comparison);",
           "%d dated within %g m of an FDIS visit on another date (the same place, kept)."),
     sum(!p_ly$dated), sum(p_ly$dated & p_ly$fdis_place_only), same_m)
-say(paste("Of the layer's dated sites not matched: %d have an FDIS visit on the same date %g m to %g m away (likely",
-          "the same survey under coordinates further apart), %d of them with the same gradient within 0.5 points."),
-    sum(p_ly$fdis_same_date_near), same_m, near_m, sum(p_ly$fdis_near_twin))
+say(paste("Of the layer's dated sites not matched: %d have an FDIS visit on the same date %g m to %g m away (some the",
+          "same survey under coordinates further apart, some another site that day), %d of them with the nearest such",
+          "visit's gradient within 0.5 points. The same gradient within 0.5 points: %d of %d (%.0f %%) at the 100 m",
+          "matches (the same survey), %d of %d (%.0f %%) at the nearest same-date visit %g m to %g m away, %d of %d",
+          "(%.0f %%) where it lies %g m to %g m away (another survey)."),
+    sum(p_ly$fdis_same_date_near), same_m, near_m, sum(p_ly$fdis_near_twin),
+    rate_match[["same"]], rate_match[["n"]], 100 * rate_match[["same"]] / rate_match[["n"]],
+    rate_near[["same"]], rate_near[["n"]], 100 * rate_near[["same"]] / rate_near[["n"]], same_m, near_m,
+    rate_far[["same"]], rate_far[["n"]], 100 * rate_far[["same"]] / rate_far[["n"]], near_m, 3 * near_m)
 say(paste("Workbook sites the layer holds: %s (%d as an undated layer site within %g m carrying the workbook's",
           "gradient; %d within %g m of any layer site); that FDIS holds: %d (%d with an FDIS gradient); not in the",
           "layer: %d."),
@@ -293,14 +313,19 @@ block(paste("the layer against FDIS at the same surveys (GRADIENT against FDIS's
                                      knw_gradient_agree(gradient_pct / 100, fdis_gradient_pct / 100)),
                 workbook_vs_layer = knw_gradient_agree(p_wb$gradient_pct / 100, p_wb$layer_gradient_pct / 100),
                 .id = "pair"))
-block(paste("the same place on another date (within %g m): two crews' readings, a measure of how far a field reading",
-            "repeats; the layer's sites against the nearest FDIS visit with a gradient on another date, the workbook",
-            "sites against the nearest layer site") |> sprintf(same_m),
+block(paste("the same place on another date (within %g m), every kept site (not only the stream branch): how far a",
+            "field reading repeats; the layer's sites against the nearest FDIS visit with a gradient on another date,",
+            "the workbook sites against the nearest layer site") |> sprintf(same_m),
       bind_rows(layer_vs_fdis_other_date = mutate(knw_gradient_agree(rep_ly$meas, rep_ly$other),
                                                   years_apart_p50 = years_apart(rep_ly$d1, rep_ly$d2)),
                 workbook_vs_layer_other_date = mutate(knw_gradient_agree(rep_wb$meas, rep_wb$other),
                                                       years_apart_p50 = years_apart(rep_wb$d1, rep_wb$d2)),
                 .id = "pair"))
+block("the layer's sites against FDIS on another date, by how far apart they were surveyed",
+      bind_rows(lapply(split(rep_ly, gap_class(rep_ly$d1, rep_ly$d2)), function(x) {
+        if (nrow(x) < 30) return(tibble::tibble(pairs = nrow(x)))
+        mutate(knw_gradient_agree(x$meas, x$other), years_apart_p50 = years_apart(x$d1, x$d2))
+      }), .id = "apart"))
 
 # ---- placement: FDIS's (#91), as 0230 runs it ------------------------------------------------------------------------
 conn <- DBI::dbConnect(RPostgres::Postgres(), bigint = "numeric")
