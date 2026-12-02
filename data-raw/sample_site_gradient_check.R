@@ -202,8 +202,8 @@ p_ly <- to_pts(ly)
 p_wb <- to_pts(wb)
 
 # same survey: the nearest point of another source within same_m with the same date
-nearest_same <- function(a, b) {
-  hit <- st_is_within_distance(a, b, same_m)
+nearest_same <- function(a, b, within = same_m) {
+  hit <- st_is_within_distance(a, b, within)
   vapply(seq_along(hit), function(k) {
     j <- hit[[k]]
     dt <- a$date[k]
@@ -226,6 +226,14 @@ p_ly$in_fdis <- !is.na(i)
 # visit on another date is the same place, not the same survey
 p_ly$dated <- !is.na(p_ly$date)
 p_ly$fdis_place_only <- !p_ly$in_fdis & lengths(st_is_within_distance(p_ly, p_fd, same_m)) > 0
+# the 100 m test misses a survey whose two records' coordinates lie further apart (the layer's GIS and field UTMs
+# differ by up to hundreds of metres): an FDIS visit on the same date within near_m, and the same gradient within
+# 0.5 points (the card's precision), is likely the same survey. Both are logged, and main is read without them
+near_m <- 1000
+i_near <- nearest_same(p_ly, p_fd, near_m)
+p_ly$fdis_same_date_near <- !p_ly$in_fdis & !is.na(i_near)
+p_ly$fdis_near_twin <- p_ly$fdis_same_date_near &
+  (abs(p_fd$fdis_gradient_pct[i_near] - p_ly$gradient_pct) <= 0.5) %in% TRUE
 i <- nearest_same(p_wb, p_ly)
 # the layer also holds workbook surveys without their date: an undated layer site within same_m with the workbook's
 # gradient (within 0.5 points, the card's precision) is the same record
@@ -270,6 +278,9 @@ say(paste("Same survey (same date, within %g m) as an FDIS visit (data/fdis/buil
 say(paste("Of the layer's kept sites not matched: %d undated (never matchable, left out of the main comparison);",
           "%d dated within %g m of an FDIS visit on another date (the same place, kept)."),
     sum(!p_ly$dated), sum(p_ly$dated & p_ly$fdis_place_only), same_m)
+say(paste("Of the layer's dated sites not matched: %d have an FDIS visit on the same date %g m to %g m away (likely",
+          "the same survey under coordinates further apart), %d of them with the same gradient within 0.5 points."),
+    sum(p_ly$fdis_same_date_near), same_m, near_m, sum(p_ly$fdis_near_twin))
 say(paste("Workbook sites the layer holds: %s (%d as an undated layer site within %g m carrying the workbook's",
           "gradient; %d within %g m of any layer site); that FDIS holds: %d (%d with an FDIS gradient); not in the",
           "layer: %d."),
@@ -406,10 +417,12 @@ if (length(wbk)) {
 }
 attr_ly <- st_drop_geometry(p_ly) |>
   transmute(site_visit, source = "layer", source_db, gradient_pct, surveyed_length_m, date, dated, in_fdis,
-            fdis_place_only, fdis_gradient_pct, in_layer = TRUE, report, gazetted_name)
+            fdis_place_only, fdis_same_date_near, fdis_near_twin, fdis_gradient_pct, in_layer = TRUE, report,
+            gazetted_name)
 attr_wb <- st_drop_geometry(p_wb) |>
   transmute(site_visit, source = "workbook", source_db = "workbook", gradient_pct, surveyed_length_m = NA_real_,
-            date, dated = !is.na(date), in_fdis, fdis_place_only = NA, fdis_gradient_pct,
+            date, dated = !is.na(date), in_fdis, fdis_place_only = NA, fdis_same_date_near = NA, fdis_near_twin = NA,
+            fdis_gradient_pct,
             in_layer = !is.na(layer_site), report, gazetted_name)
 attr_pts <- bind_rows(attr_ly, attr_wb)
 d <- x |>
@@ -504,6 +517,10 @@ block("main, sites whose name names a stream: by whether it matches the picked l
 block("the workbook slice, sites whose name names a stream: by name match",
       all_ways(filter(sb, source == "workbook", name_test), "name_match", brief))
 block("main, by whether an FDIS visit on another date lies within 100 m", all_ways(main, "fdis_place_only", brief))
+block("main, by whether an FDIS visit on the same date lies 100 m to 1 km away (a survey the 100 m test may miss)",
+      all_ways(main, "fdis_same_date_near", brief))
+block("main without the sites that have an FDIS visit on the same date within 1 km",
+      all_ways(filter(main, !fdis_same_date_near)))
 block("main, by snap band (m)", all_ways(main, "snap_band", brief))
 block("main, by source database", all_ways(main, "source_db", brief))
 block("main, by survey era", all_ways(main, "era", brief))

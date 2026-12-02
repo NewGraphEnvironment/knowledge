@@ -171,7 +171,7 @@ one year apart) rank-correlate at 0.626.
 
 | field check (stream branch) | sites | rank r, all | rank r, above 0 | median abs. difference | model higher |
 |---|---:|---:|---:|---:|---:|
-| sample sites not in FDIS, published gradient | 24,216 | 0.668 | 0.687 | 2.5 points | 58 % |
+| sample sites not FDIS electrofishing visits, published gradient | 24,216 | 0.668 | 0.687 | 2.5 points | 58 % |
 | the same sites, full segment | 24,216 | 0.672 | 0.692 | 2.5 points | 56 % |
 | the same sites, whole Atlas line | 24,216 | 0.645 | 0.666 | 2.7 points | 60 % |
 | workbook sites, published gradient | 298 | 0.719 | | 2.9 points | 49 % |

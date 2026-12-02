@@ -30,3 +30,12 @@
   checked against the log; one stale count (the name test) and two unlogged coordinate figures were fixed.
 - Commits: 8eef3d82, 81558f11, 37f9fd39, d3fc7e8c, de4880b6, 49a56f6b, and this one
 - Next: Validation (tests, `/code-check branch`, archive, PR)
+
+## Validation, 2026-12-02
+
+- `devtools::test()`: FAIL 1, PASS 2680, SKIP 3. The failure is `test-vignette-data.R:131`, this machine's ignored
+  `data/fdis/derived/fdis_sites.csv` (written 2026-11-19) against the methodology bundle's pin: an older local copy, as
+  CLAUDE.md says that test reports where the copies differ (`PULL=TRUE scripts/0336-archive.R` restores it). The
+  branch neither reads nor writes `data/fdis/derived/`, and changes no package code or bundle.
+- #317's body: the rules brought up to date with the review's changes, and the result added.
+
