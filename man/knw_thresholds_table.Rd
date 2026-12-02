@@ -11,7 +11,8 @@ knw_thresholds_table(
   link_sha,
   config = "default",
   d_floor = 200,
-  compare_dir = NULL
+  compare_dir = NULL,
+  link_tokens = NA_character_
 )
 }
 \arguments{
@@ -19,7 +20,8 @@ knw_thresholds_table(
 \verb{<sp>_<stage>_summary.csv} per species × stage, bound here).}
 
 \item{evidence_version, link_run_uid, link_sha, config}{\code{character(1)} the
-provenance every row carries.}
+provenance every row carries. \code{config} is the link bundle whose parameter
+names the values are given in.}
 
 \item{d_floor}{\code{numeric(1)} the run's shortest exception distance (m), as given
 to \code{\link[=knw_tune_run]{knw_tune_run()}}, so the 1.96 replay picks as the run did.}
@@ -28,6 +30,11 @@ to \code{\link[=knw_tune_run]{knw_tune_run()}}, so the 1.96 replay picks as the 
 (one \verb{<sp>_<stage>_compare.csv} per compared key), read for
 \code{near_river_scope}; a fitted rule with a pair and no comparison there, or a
 comparison of another rule (\code{tuned_rule}), is an error.}
+
+\item{link_tokens}{\code{character(1)} link's build as its output tokens,
+\code{"<cut> <acc> <grad> <flow>"} (\code{scripts/0325} reads them from the grade
+records), written on every row as \code{link_tokens}, last; \code{NA} where not
+given (#219).}
 }
 \value{
 A list: \code{thresholds} and \code{groups} (one row per \code{rule_id} and
@@ -71,7 +78,8 @@ per stage with \code{status} saying why and no values.
 \examples{
 \dontrun{
 t <- knw_thresholds_table("data/tune", "knowledge/fdis/v3", "20261017_004619-3f4c713b",
-                          "a17e9177", "default", compare_dir = "data/compare")
+                          "a17e9177", "default", link_tokens = "cut-min acc-v5 grad-seg q-fwapg",
+                          compare_dir = "data/compare")
 t$thresholds
 }
 }

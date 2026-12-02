@@ -220,3 +220,14 @@ test_that("a candidate run under the tuning directory is never read (#111)", {
   expect_identical(after, before)
   expect_false("BT" %in% after$thresholds$species_code)
 })
+
+test_that("every row carries the config and link's build tokens, last (#219)", {
+  d <- tune_dir_fx()
+  t <- knw_thresholds_table(d, "knowledge/fdis/v3", "run1", "abc1234",
+                            link_tokens = "cut-min acc-v5 grad-seg q-fwapg")$thresholds
+  expect_identical(utils::tail(names(t), 2), c("config", "link_tokens"))
+  expect_identical(unique(t$config), "default")
+  expect_identical(unique(t$link_tokens), "cut-min acc-v5 grad-seg q-fwapg")
+  expect_true(all(is.na(knw_thresholds_table(d, "v", "r", "s")$thresholds$link_tokens)))
+  expect_error(knw_thresholds_table(d, "v", "r", "s", link_tokens = c("a", "b")))
+})

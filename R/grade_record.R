@@ -125,3 +125,30 @@ knw_grade_record_check <- function(record, grades_path) {
   }
   invisible(TRUE)
 }
+
+# link's build as its output tokens, `"<cut> <acc> <grad> <flow>"` in that order, from the grade records of one run: the
+# string 0325 writes on every published row as `link_tokens` (#219). A record from before link 0.70.0 carries no tokens
+# and records on two builds name none, so both stop rather than describe a build wrongly
+.knw_link_tokens <- function(recs) {
+  if (!length(recs)) stop("no grade records to read link's build tokens from", call. = FALSE)
+  cols <- c("token_cut", "token_acc", "token_grad", "token_flow")
+  tok <- vapply(recs, function(r) {
+    v <- vapply(cols, function(cl) as.character(r[[cl]][1]), character(1))
+    if (anyNA(v) || any(!nzchar(v))) NA_character_ else paste(v, collapse = " ")
+  }, character(1))
+  if (anyNA(tok)) {
+    stop("grade records with no link build tokens (written before link 0.70.0?): ",
+         paste(names(recs)[is.na(tok)], collapse = ", "), call. = FALSE)
+  }
+  tok <- unique(tok)
+  if (length(tok) != 1L) stop("grade records on different link builds: ", paste(tok, collapse = " | "), call. = FALSE)
+  tok
+}
+
+# link's cut token in words, for the published sets' notes and descriptions (#219): `cut-min` is the minimal network,
+# a `cut-full` token the full one. Any other token stops, so the prose never names a network it was not told about
+.knw_network_words <- function(token_cut) {
+  if (identical(token_cut, "cut-min")) return("minimal network")
+  if (isTRUE(grepl("^cut-full", token_cut))) return("full network")
+  stop("no words for link's cut token ", token_cut, ": add it to .knw_network_words()", call. = FALSE)
+}

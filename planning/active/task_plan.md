@@ -41,15 +41,17 @@ what stays published. Member 1 of umbrella #301.
   `inst/receipt/{thresholds,habitat_grade}.yaml` or `test-receipt.R`. Phase 1 checks this instead of assuming it.
 
 ## Phase 1: link's tokens on every row (tests first)
-- [ ] `R/grade_record.R`: internal `.knw_link_tokens(recs)`, which returns the one `"<cut> <acc> <grad> <flow>"`
+- [x] `R/grade_record.R`: internal `.knw_link_tokens(recs)`, which returns the one `"<cut> <acc> <grad> <flow>"`
       string a set of grade records shares. It refuses blank tokens (a record from before link 0.70.0) and records
       that disagree. Add `.knw_network_words(token_cut)` beside it for the prose. Tests in
       `tests/testthat/test-grade_record.R`: the same records, disagreeing records, a blank token, and an unknown cut.
-- [ ] `R/thresholds_table.R`: `knw_thresholds_table(..., config = "default", link_tokens = NA_character_)` writes a
+- [x] `R/thresholds_table.R`: `knw_thresholds_table(..., config = "default", link_tokens = NA_character_)` writes a
       `link_tokens` column after `config`. Update roxygen (`@param`, and the example passes it). Add a test in
       `test-thresholds_table.R` that the column is there and holds the value; re-run `devtools::document()`.
-- [ ] Confirm the receipt yamls and `test-receipt.R` need no change (no column list); if a test pins the
-      thresholds columns, update it.
+      (Landed as the last formal, after `compare_dir`, so positional callers of `d_floor` and `compare_dir` are
+      unchanged; the column still sits after `config`.)
+- [x] Confirm the receipt yamls and `test-receipt.R` need no change (no column list); if a test pins the
+      thresholds columns, update it. (Checked: no yaml or test names the thresholds columns.)
 
 ## Phase 2: `0325` text and `ONLY=thresholds`
 - [ ] Header (`scripts/0325-publish.R:1-29`): `ONLY=thresholds` added to RUN and OUTPUT. Provenance `config` stays,
