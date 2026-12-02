@@ -221,7 +221,7 @@ tuned rules face cannot score the spawning sets. `ch_sets.csv` lists each set's 
 SQL applies: gradient at most 3 % (`example_cwf`, `example_psf_fraser`), 4 % (`example_fptwg`, `example_testing`) or
 4.49 % (`example_newgraph`, and link's `default`); in a channel-width group a width over 4 m or a river polygon; in a
 MAD group a MAD over 0.46 m³/s or a stream of order 8 or more. #323 scores them against bcfishpass's known spawning
-reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked spawning in 126 groups at bcfishpass
+reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked spawning in 125 groups at bcfishpass
 `7bafb952`, 22 marked not spawning), once a test that a response with so few absences can support is set.
 
 ## Caveats

@@ -55,7 +55,7 @@ git <- function(...) {
   if (!is.null(attr(out, "status"))) stop("git ", paste(c(...), collapse = " "), " failed", call. = FALSE)
   out
 }
-dirty <- git("status", "--porcelain", "--", rule_file, "data-raw/parameter_sets_score.R", "R", "DESCRIPTION",
+dirty <- git("status", "--porcelain", "--untracked-files=all", "--", rule_file, "data-raw/parameter_sets_score.R", "R", "DESCRIPTION",
              file.path(out_dir, "ch_sets.csv"), file.path(out_dir, "ch_set_methods.csv"),
              file.path("data/tune", paste0("CH_rear_", c("summary", "tune", "groups", "honest"), ".csv")))
 if (length(dirty)) {
@@ -285,7 +285,8 @@ pair <- function(a, b, rows = rownames(gd)) {
   c(diff = sum(x), se = sqrt(length(x)) * stats::sd(x))
 }
 seed_region <- function(r) vapply(seed_runs, function(s) s$rules$in_region[s$rules$rule == r], logical(1))
-seed_best <- function(r) vapply(seed_runs, function(s) s$rules$rule[which.min(s$rules$dev_heldout)] == r, logical(1))
+# the best rule on a seed, read as on the main seed: no rule scores lower (a tie with a published rule counts)
+seed_best <- function(r) vapply(seed_runs, function(s) s$rules$ddev_best[s$rules$rule == r] == 0, logical(1))
 verdict <- function(r) {
   row <- jr[jr$rule == r, ]
   sr <- seed_region(r)
