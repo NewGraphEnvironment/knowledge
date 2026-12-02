@@ -429,8 +429,9 @@ sb <- filter(d, stream_branch)
 main <- filter(sb, source == "layer", !in_fdis, dated)
 say("")
 say(paste("Populations on the stream branch: the layer's sites not FDIS visits %d (the main comparison); the layer's",
-          "FDIS visits %d; workbook sites not in the layer %d (the workbook slice), in the layer %d. `projects` in each",
-          "table counts the inventory projects (a workbook's report) among its pairs; the layer's RAB sites carry none."),
+          "FDIS visits %d; workbook sites not in the layer %d (the workbook slice), in the layer %d. `projects` in",
+          "each table counts the inventory projects (a workbook's report) among its pairs; the layer's RAB sites",
+          "carry none."),
     nrow(main),
     sum(sb$source == "layer" & sb$in_fdis), sum(sb$source == "workbook" & !sb$in_layer),
     sum(sb$source == "workbook" & sb$in_layer))
