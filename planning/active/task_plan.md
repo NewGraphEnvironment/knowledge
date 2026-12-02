@@ -86,10 +86,11 @@ what stays published. Member 1 of umbrella #301.
 
 ## Phase 4: close out
 - [x] NEWS bullet; PR body carries `Bump: minor` (a published table gains a column).
-- [ ] Mark the first three Proposed boxes in #219's body done by hand once this PR lands; the umbrella row (#301)
-      needs no change.
 
 ## Owed at the end (reported, done after merge; each on Al's word)
+
+- [ ] Mark the first three Proposed boxes in #219's body done by hand once this PR lands; the umbrella row (#301)
+      needs no change.
 
 - [ ] `PUBLISH=TRUE 0299` → `knowledge/fdis/v3`, on the database host, by the recipe in #219's body (`0336
       PULL=TRUE`, `PLACE=FALSE 0230`, `ONLY=passes 0240`), then tell the private detection package's issue.
@@ -97,7 +98,7 @@ what stays published. Member 1 of umbrella #301.
       manifest once it lands (any clean checkout with AWS credentials).
 
 ## Validation
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
