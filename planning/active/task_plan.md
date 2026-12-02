@@ -110,10 +110,10 @@ session's decisions (2026-12-02), each mechanism, revised by the Plan review (`p
 
 ## Phase 2: Per-group held-out deviance, and the set closure
 
-- [ ] Tests first (`tests/testthat/test-tune_score.R`): `group_dev` has one row per modelled group in `names(folds)`
+- [x] Tests first (`tests/testthat/test-tune_score.R`): `group_dev` has one row per modelled group in `names(folds)`
       order and one column per grid rule named by `rule`; its column sums equal `dev_heldout`; rules with one in/out
       pattern share values; `se_diff` is reproduced from it; `group_null` sums to the no-rule total
-- [ ] `knw_tune_score()` returns `group_dev` and `group_null`; roxygen `@return`; `devtools::document()`; NEWS bullet;
+- [x] `knw_tune_score()` returns `group_dev` and `group_null`; roxygen `@return`; `devtools::document()`; NEWS bullet;
       `knw_tune_run()`'s score cache still reads back a cache without them
 - [ ] Tests first (`tests/testthat/test-bfp_rule_in.R`): the internal set closure (`R/bfp_rule_in.R`) at its bounds
       (> against ≥ for MAD and width), NA width or MAD, a group the method file does not list, the ≤ 100 MAD cap, the

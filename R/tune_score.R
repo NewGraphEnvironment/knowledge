@@ -71,6 +71,10 @@
 #'   `raw_rate_in`, `raw_rate_out`, `pick`, `recommended`, `pick_flow`,
 #'   `recommended_flow` (`NA` with no flow start), and with `extra`
 #'   `boot_region_share`, `boot_rec_share` and `boot_rec_share_flow`; `folds`, the fold of each group;
+#'   `group_dev`, each group's held-out deviance under each rule on the main seed (a matrix, rows the modelled
+#'   groups in `names(folds)` order, columns the grid's rules named by `rule`; its column sums are
+#'   `dev_heldout`, and the SE against the best is `sqrt(groups)` times the SD of its columns' differences from
+#'   the best's); `group_null`, each group's held-out deviance with no rule, in the same order;
 #'   `honest`, `seeds`, `boot_recs` (with `extra`), and `population`, counts.
 #' @export
 #' @examples
@@ -152,7 +156,9 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
   res$recommended <- seq_len(nrow(grid)) == pk[["recommended"]]
   res$pick_flow <- if (flow_start) seq_len(nrow(grid)) == pkf[["pick"]] else NA
   res$recommended_flow <- if (flow_start) seq_len(nrow(grid)) == pkf[["recommended"]] else NA
-  out <- list(rules = res, folds = sw$fold,
+  group_dev <- sw$Sw[, col, drop = FALSE]
+  dimnames(group_dev) <- list(rownames(sw$Sw), grid$rule)
+  out <- list(rules = res, folds = sw$fold, group_dev = group_dev, group_null = sw$null[rownames(sw$Sw)],
               # the settings the score depends on, compared by knw_tune_run() before a cache is read back
               spec = list(fit = fit, prior_sd = prior_sd, seed = seed, folds = folds, d_floor = d_floor, extra = extra),
               population = c(visits_in = n_all, visits_modelled = nrow(d), detections = sum(y),
