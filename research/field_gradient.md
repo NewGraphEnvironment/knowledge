@@ -137,7 +137,7 @@ on 378 crossings.
 - **Builds held.** Both schemas' runs checked by `knw_build_record()`; the flow load is the one the published grades
   name; link 0.78.1 (the same PSCIS code as 0.78.2), fresh 0.57.0.
 
-## Stream inventory sample sites (#317)
+## Stream inventory sample sites
 
 **What was asked.** How closely does the published gradient follow the channel slope inventory crews measured at
 sample sites, at the sites that are not FDIS electrofishing visits? #121 compared FDIS electrofishing sites. The Province's Stream Inventory
