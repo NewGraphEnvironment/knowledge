@@ -54,19 +54,19 @@ what stays published. Member 1 of umbrella #301.
       thresholds columns, update it. (Checked: no yaml or test names the thresholds columns.)
 
 ## Phase 2: `0325` text and `ONLY=thresholds`
-- [ ] Header (`scripts/0325-publish.R:1-29`): `ONLY=thresholds` added to RUN and OUTPUT. Provenance `config` stays,
+- [x] Header (`scripts/0325-publish.R:1-29`): `ONLY=thresholds` added to RUN and OUTPUT. Provenance `config` stays,
       and `link_tokens` is added to `prov`.
-- [ ] Build `heads` from the tracked records in `ONLY=thresholds` mode (`knw_grade_record_read()`), and from the
+- [x] Build `heads` from the tracked records in `ONLY=thresholds` mode (`knw_grade_record_read()`), and from the
       table heads in full mode, held to their records (`knw_grade_record_check()`) as today. The stale, mispick,
       no-grade, one-evidence, one-edge and one-load checks run on `heads` in both modes. Only full mode connects to
       the database and compares the live load.
-- [ ] Notes and descriptions are generated from the tokens, the run and the tuning run(s). Thresholds: "on link's
+- [x] Notes and descriptions are generated from the tokens, the run and the tuning run(s). Thresholds: "on link's
       minimal network (link run …, tuning run …)". Grades: "One row per segment of link's <network> build (link_tokens)
       × species × stage". Both say what `config` and `link_tokens` mean.
-- [ ] The grade rows carry `link_tokens` too. `ONLY=thresholds` stops after the thresholds set: no grade set and no
+- [x] The grade rows carry `link_tokens` too. `ONLY=thresholds` stops after the thresholds set: no grade set and no
       grade-table read.
-- [ ] `scripts/README.md` 0325 entry; CLAUDE.md's `thresholds.csv` line (the `link_tokens` column, `ONLY=thresholds`).
-- [ ] Run `Rscript scripts/0325-publish.R` with `ONLY=thresholds` here (m1, no database). Expected:
+- [x] `scripts/README.md` 0325 entry; CLAUDE.md's `thresholds.csv` line (the `link_tokens` column, `ONLY=thresholds`).
+- [x] Run `Rscript scripts/0325-publish.R` with `ONLY=thresholds` here (m1, no database). Expected:
       `git diff data/thresholds.csv` shows only the new last column (`link_tokens` = `cut-min acc-v5 grad-seg
       q-fwapg` on every row), `data/thresholds_groups.csv` is unchanged, and the local manifest, note and receipt
       read right. Commit the rewritten CSV.

@@ -160,7 +160,9 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   copy held no file (`central_file` `none`), and the files a row carries where not all; Zotero ids only; #251), and
   `thresholds.csv` and `thresholds_groups.csv` (the tuned thresholds per species × stage × component in link's
   parameter names, with the near-river pair's scope where a rule has one (`near_river_scope`, from the comparison's
-  tuned structure), and the groups each rule was scored on; `0325`, #57, #73). `data/tune/` holds the tuning run's
+  tuned structure), and link's build the rule was scored on in link's own tokens (`link_tokens`, from the grade
+  records), and the groups each rule was scored on; `0325`, #57, #73, #219; `ONLY=thresholds 0325` builds and
+  publishes them alone from tracked files, with no grade table or database). `data/tune/` holds the tuning run's
   per-rule scores and curves (its grade tables and fitted curves are ignored; each grade table's record,
   `<key>_grades_record.csv`, is tracked, and `0336` keeps the tables in the bucket's private `archive/knowledge/`, with
   `data/archive_index.csv` saying where, #119, `research/run_archive.md`), `data/compare/` the comparison
