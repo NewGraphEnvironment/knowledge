@@ -20,3 +20,16 @@
   `thresholds_groups.csv` unchanged. Mutation checks: a record's rule changed (mispick refuses), a record's acc token
   changed (different link builds refuses), GR's record removed (no grade record refuses), `ONLY=both` refuses
 - Next: Phase 3, the two bundles on m4
+
+## Phase 3, 2026-12-02
+- Completed: the bundles rebuilt on m4 from fca3e3e5 in a worktree linking only the main checkout's ignored files
+  (chinook first, then method, the order a promotion uses). chinook_rearing.rds differs only in its thresholds
+  slot and meta. The first method rebuild read m4's main-checkout `fdis_sites.csv` (`2de46c60`, the archived
+  one), not the `081ef5be` copy with the site span that #231's bundle pinned, and dropped two example columns; rebuilt
+  on `knowledge-231`'s evidence copy (the other five evidence md5s equal), so method.rds differs only in meta and
+  settings row 12's note. Full 0325 on m4 passed (5 keys graded, CO and WCT withheld, 13,841,252 rows) and wrote the
+  same `data/thresholds*.csv`. devtools::test(): 0 fail, 2691 pass, 4 skip.
+- Plan review folded in (review-219.md): a ledger cross-check (flow load, tokens) in both modes, the receipt yaml's
+  comment.
+- Commits: 65d75edc and this one
+- Next: lintr against origin/main, the article render diff, Phase 4

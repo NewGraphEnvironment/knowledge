@@ -143,6 +143,19 @@ ref_edges <- unique(vapply(heads, function(h) h$ref_edge, character(1)))
 if (length(ref_edges) != 1) stop("the grade tables took their reference over different edge types: ", paste(ref_edges, collapse = " | "))
 loads <- unique(vapply(heads, function(h) h$discharge_load, character(1)))
 if (length(loads) != 1) stop("the grade tables were graded on different flow builds: ", paste(loads, collapse = " | "))
+# the records are held to the evidence build the thresholds were scored on, as its tracked ledger records it: the same
+# flow load (wet_loaded_build) and link's build in the same tokens (build_record), so neither mode can name a load or
+# build the evidence was not made on, and ONLY=thresholds holds them with no database (the plan review of #219)
+led_load <- led$note[led$step == "wet_loaded_build"]
+led_tok <- sub("^.*; tokens (\\S+)$", "\\1", led$note[led$step == "build_record"])
+if (length(led_load) != 1 || !identical(loads, led_load)) {
+  stop("the grade records' flow load is not the one ", ledger_path, " records (wet_loaded_build):\n  records: ", loads,
+       "\n  ledger:  ", paste(led_load, collapse = " | "))
+}
+if (length(led_tok) != 1 || !identical(gsub(".", " ", led_tok, fixed = TRUE), link_tokens)) {
+  stop("the grade records' link build (", link_tokens, ") is not the one ", ledger_path, " records (build_record tokens: ",
+       paste(led_tok, collapse = " | "), ")")
+}
 if (!thr_only) {
   # the database's discharge load when this publishes, which wet republished on 2026-10-19 (wet#103), after #57 tuned
   # the thresholds on the load before it (#65). Since #72 every grade table records the load it was graded on

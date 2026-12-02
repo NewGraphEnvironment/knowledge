@@ -72,13 +72,13 @@ what stays published. Member 1 of umbrella #301.
       read right. Commit the rewritten CSV.
 
 ## Phase 3: rebuild the two article bundles on m4
-- [ ] Push the branch. On m4, in a worktree of it pointed at the main checkout's ignored `data/` (the evidence,
+- [x] Push the branch. On m4, in a worktree of it pointed at the main checkout's ignored `data/` (the evidence,
       grade tables and compare caches the scripts read), run `data-raw/vignette_method.R`, then
       `SCHEMA=fresh_default_minimal PGSERVICE=fresh_local Rscript data-raw/vignette_chinook.R`. Read
       `pg_stat_activity` first. Gate on printed output, since ssh to m4 exits 0 whatever happens.
-- [ ] Compare old and new bundles element by element. Only `meta` (commit, date, md5/md5_rows) and the thresholds
+- [x] Compare old and new bundles element by element. Only `meta` (commit, date, md5/md5_rows) and the thresholds
       slots (the new column) may differ; anything else is a finding and stops the phase. Bring the bundles back with `scp`.
-- [ ] Also run full `0325` (no PUBLISH) on m4, to show full mode still passes on the published grade tables and
+- [x] Also run full `0325` (no PUBLISH) on m4, to show full mode still passes on the published grade tables and
       writes the same `data/thresholds*.csv` as phase 2.
 - [ ] `devtools::test()` (with `test-vignette-data.R` green), `lintr` per file against `origin/main`, render the
       chinook and methodology articles, and diff the text before and after (nothing should change but the build
