@@ -49,7 +49,8 @@ knw_thresholds_table(
   link_sha,
   config = "default",
   d_floor = 200,
-  compare_dir = NULL
+  compare_dir = NULL,
+  link_tokens = NA_character_
 )
 ```
 
@@ -62,7 +63,8 @@ knw_thresholds_table(
 
 - evidence_version, link_run_uid, link_sha, config:
 
-  `character(1)` the provenance every row carries.
+  `character(1)` the provenance every row carries. `config` is the link
+  bundle whose parameter names the values are given in.
 
 - d_floor:
 
@@ -77,6 +79,13 @@ knw_thresholds_table(
   `near_river_scope`; a fitted rule with a pair and no comparison there,
   or a comparison of another rule (`tuned_rule`), is an error.
 
+- link_tokens:
+
+  `character(1)` link's build as its output tokens,
+  `"<cut> <acc> <grad> <flow>"` (`scripts/0325` reads them from the
+  grade records), written on every row as `link_tokens`, last; `NA`
+  where not given (#219).
+
 ## Value
 
 A list: `thresholds` and `groups` (one row per `rule_id` and watershed
@@ -87,7 +96,8 @@ group the rule was scored on), both `tibble`s.
 ``` r
 if (FALSE) { # \dontrun{
 t <- knw_thresholds_table("data/tune", "knowledge/fdis/v3", "20261017_004619-3f4c713b",
-                          "a17e9177", "default", compare_dir = "data/compare")
+                          "a17e9177", "default", link_tokens = "cut-min acc-v5 grad-seg q-fwapg",
+                          compare_dir = "data/compare")
 t$thresholds
 } # }
 ```

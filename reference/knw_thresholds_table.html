@@ -153,7 +153,8 @@ per stage with <code>status</code> saying why and no values.</p>
 <span>  <span class="va">link_sha</span>,</span>
 <span>  config <span class="op">=</span> <span class="st">"default"</span>,</span>
 <span>  d_floor <span class="op">=</span> <span class="fl">200</span>,</span>
-<span>  compare_dir <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  compare_dir <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  link_tokens <span class="op">=</span> <span class="cn">NA_character_</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -168,7 +169,8 @@ per stage with <code>status</code> saying why and no values.</p>
 
 <dt id="arg-evidence-version-link-run-uid-link-sha-config">evidence_version, link_run_uid, link_sha, config<a class="anchor" aria-label="anchor" href="#arg-evidence-version-link-run-uid-link-sha-config"></a></dt>
 <dd><p><code>character(1)</code> the
-provenance every row carries.</p></dd>
+provenance every row carries. <code>config</code> is the link bundle whose parameter
+names the values are given in.</p></dd>
 
 
 <dt id="arg-d-floor">d_floor<a class="anchor" aria-label="anchor" href="#arg-d-floor"></a></dt>
@@ -182,6 +184,13 @@ to <code><a href="knw_tune_run.html">knw_tune_run()</a></code>, so the 1.96 repl
 <code>near_river_scope</code>; a fitted rule with a pair and no comparison there, or a
 comparison of another rule (<code>tuned_rule</code>), is an error.</p></dd>
 
+
+<dt id="arg-link-tokens">link_tokens<a class="anchor" aria-label="anchor" href="#arg-link-tokens"></a></dt>
+<dd><p><code>character(1)</code> link's build as its output tokens,
+<code>"&lt;cut&gt; &lt;acc&gt; &lt;grad&gt; &lt;flow&gt;"</code> (<code>scripts/0325</code> reads them from the grade
+records), written on every row as <code>link_tokens</code>, last; <code>NA</code> where not
+given (#219).</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -193,7 +202,8 @@ watershed group the rule was scored on), both <code>tibble</code>s.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="va">t</span> <span class="op">&lt;-</span> <span class="fu">knw_thresholds_table</span><span class="op">(</span><span class="st">"data/tune"</span>, <span class="st">"knowledge/fdis/v3"</span>, <span class="st">"20261017_004619-3f4c713b"</span>,</span></span>
-<span class="r-in"><span>                          <span class="st">"a17e9177"</span>, <span class="st">"default"</span>, compare_dir <span class="op">=</span> <span class="st">"data/compare"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>                          <span class="st">"a17e9177"</span>, <span class="st">"default"</span>, link_tokens <span class="op">=</span> <span class="st">"cut-min acc-v5 grad-seg q-fwapg"</span>,</span></span>
+<span class="r-in"><span>                          compare_dir <span class="op">=</span> <span class="st">"data/compare"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">t</span><span class="op">$</span><span class="va">thresholds</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 </code></pre></div>
