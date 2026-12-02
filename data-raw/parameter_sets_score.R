@@ -68,12 +68,12 @@ rule_block <- function(lines) {
 }
 # the oldest commit that holds the rule, followed across the file's rename, with the file's name there (git's
 # --follow ignores --reverse, so the oldest is the last listed)
-hist <- git("log", "--follow", "--format=commit %H", "--name-only", shQuote("-S### The verdict rule"), "--",
+hist <- git("log", "--follow", "--format=commit:%H", "--name-only", shQuote("-S### The verdict rule"), "--",
             rule_file)
 hist <- hist[nzchar(hist)]
-at <- grep("^commit ", hist)
+at <- grep("^commit:", hist)
 if (!length(at)) stop(rule_file, " sets no committed verdict rule", call. = FALSE)
-rule_commit <- sub("^commit ", "", hist[max(at)])
+rule_commit <- sub("^commit:", "", hist[max(at)])
 rule_path <- hist[max(at) + 1L]
 rule_then <- rule_block(git("show", paste0(rule_commit, ":", rule_path)))
 if (is.null(rule_then) || !identical(rule_then, rule_block(readLines(rule_file)))) {
