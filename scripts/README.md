@@ -606,6 +606,9 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   local, except for filing" in CLAUDE.md. A row is done when its end state holds, so a re-run after a crash finishes
   the row. It prints the attachments it added and trashed: a cred-built store that holds one is brought up to date
   with `0150 ACTION=update`; a harvest store waits for its next `0152` build.
+  A `replace` of a scan that an evidence row quotes is followed by a `0280` run, because the replacement is other
+  bytes and an `ocr` row's text is the OCR of that file (#308: three OCRed replacements failed 42 rows until each
+  was re-quoted to what the new file prints).
 - `0276` empties the five satellite group libraries into the central one, so they can be retired (#251, #273). It
   reads `data/zotero_library_merges.csv`, one row per satellite item: `copy` takes a `merge` verdict of
   `data/zotero_library_triage.csv` into the central collection `collection_key`, by its library and item key (never
@@ -635,7 +638,8 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   threshold values: a model's thresholds are the evidence rows carrying its `model_id`.
 - `0280` is the gate. Every key must name one live item in the group library with a PDF on disk. Every quote
   must be found in that PDF: normalized text, the numbers of a table cell on one page, or an OCR of a scan,
-  cached in `data/rag/ocr/`. Registry quotes (flow and validation) are checked the same way. The `model_id`
+  cached in `data/rag/ocr/` and keyed to the PDF's md5, so an `ocr` row is bound to the file it was quoted
+  against. Registry quotes (flow and validation) are checked the same way. The `model_id`
   link must hold both ways on model × species × stage × life-history form: no tagged evidence row without a registry row, and no
   registry row without a tagged evidence row. Every timing-table source must resolve, and every species ×
   parameter cell in its `COVERAGE` list must have a row, and every species × cell of its `THERMAL` grid
