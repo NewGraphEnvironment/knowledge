@@ -123,6 +123,13 @@ Government Licence – British Columbia) is far bigger (read 2026-12-01):
   highway upgrade and 2011 salvage surveys). A same-date test misses them; the first repeat comparison read them as
   second readings (rank 0.995, median difference 0). Undated layer sites are outside the main comparison, so the
   workbook slice repeats none of its sites; it gives them their dates.
+- The layer's 5,632 undated kept sites include the workbook surveys it holds (289 of them), so its undated rows may
+  lean recent: "mostly 1995-2005" describes the dated rows, and the era strata cover dated sites only.
+- Two crews near one place on different dates (571 pairs, a median year apart) rank at 0.626, far below #121's two
+  readings on one card (0.90): either resurveys disagree as much as the model does, or 100 m pairs different stretches.
+- Owed before the PR: #317's body "Rules set before the run" still lacks the review's changes (quality drops, the
+  snapped line's group, undated sites out, the starting segment instead of both sides, project counts, junk years,
+  the 30-pair floor on flips, the name test, the undated workbook match).
 - The report URL clusters only FDIS rows (20,711 carry one; FHIIP and RAB none). `SOURCE_REF` names the inventory
   project for FDIS and FHIIP rows (1,350 projects over 50,062 rows); RAB rows carry none.
 - Six survey dates fall before 1950 or after the read (0996, 1196, 1903, 1906, 9609): keying errors, read as undated.
