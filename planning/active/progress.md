@@ -40,3 +40,13 @@
 
 ## Phase 4, 2026-12-02
 - NEWS bullet under the development heading; `Bump: minor` goes in the PR body.
+
+## Code check (branch), 2026-12-02
+- Merged origin/main (#308) first: scripts/README.md auto-merged.
+- Round 1: the ledger's tokens were cut from build_record's line by a pattern that failed when a set-aside note
+  followed them (6 tracked ledgers) → `.knw_build_line_tokens()`, compared dot-joined (8fa4b8f3).
+- Round 2: clean; named that nothing held a record's tune_run to its summary's → `run_off` (601017c6).
+- Round 3: the grade set's note and provenance named runs over every record, withheld keys included → from the
+  published tables' records (85e28af7); full 0325 on m4 at that commit passes and names one run in note, provenance
+  and receipt.
+- Round 4: clean, with the enumeration of the 33 values 0325 publishes, each held to its source or pre-existing.
