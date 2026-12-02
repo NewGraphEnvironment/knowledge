@@ -42,8 +42,8 @@ the issue, its comments (none ask for anything) and a read of the code and the 2
 ## Validation
 
 - [x] `0280` exits 0 and its logs are committed
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check branch`: 3 rounds, ended by enumeration of the 42 rows (`review-verdict.md`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification of the change: the gate's own run is the proof (each row's quote found in the replacement PDF), and the
