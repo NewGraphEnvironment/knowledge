@@ -81,7 +81,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 21 | #273 | 30: dormant Zotero libraries merged, personal library triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/298 | L | — | opus |
 | - [ ] 22 | #306 | 31, 32: `0270`'s uploads and entities, `0150` on cred's item record and WAL read (5 issues) | open | M | 20, 24 | opus |
 | - [ ] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (2 issues) | open | N | 20, 22 | fable then opus |
-| - [ ] 24 | #308 | 34: the evidence gate passes again (1 issue) | open | O | — | sonnet |
+| - [x] 24 | #308 | 34: the evidence gate passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/316 | O | — | sonnet |
 | - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24 | opus |
 | - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 22, 23, 25 | opus |
 | - [ ] 27 | #312 | 38, 39: articles as hubs and spokes, the planning-method article, the terms a readability pass finds (3 issues) | open | R | 13, 20, 22, 23, 25, 26 | fable then opus |
@@ -534,7 +534,7 @@ Gate: collection names and parents, one store per collection, each scope and bui
 
 ### 34. The evidence gate passes again
 
-- [ ] Carried by move 24, #308
+- [x] Carried by move 24, #308 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/316)
 
 #282: the 42 rows quoted with `ocr` against the scans #217 replaced fail `quote_not_found`, so `0280` exits 1 on every
 run and a new row's failure hides among them. Re-quote each against the replacement (`text` where its text layer
