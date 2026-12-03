@@ -56,3 +56,13 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Build, 2026-12-03
+
+- Completed: step 0; step 5's re-list at the go (81 open against 81 frozen, no difference) and the eight backlog edits
+  (the plan's draft, its diff checked equal to them); coverage 81 of 81; step 6's seven drafts and a clean scan; step 7's
+  edits to #312, #139 and #70 (each read back equal to its draft) and #326 to #329 filed; tick, lanes, model,
+  `members_check.sh` and `umbrella.sh` checks; step 8's commit and push; `/code-check branch`, four rounds, ended on an
+  enumeration (`review-verdict.md`)
+- Commits: 6025244b (the pass), 8bd30794, db2c2ba8, b8b36b03, 8986c80a (review fixes), 6e6448d0 (verdict)
+- Next: the PR, closing #324; the next pass places #326 to #329
