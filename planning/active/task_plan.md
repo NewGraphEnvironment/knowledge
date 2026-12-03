@@ -174,10 +174,10 @@ session's decisions (2026-12-02), each mechanism, revised by the Plan review (`p
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`, `NOT_CRAN=true`)
-- [ ] `lintr::lint_package()` adds no lint (compared per file, linter and line against `origin/main`)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (`devtools::test()`, `NOT_CRAN=true`)
+- [x] `lintr::lint_package()` adds no lint (compared per file, linter and line against `origin/main`)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: `group_dev` and the set closure by their tests; the scoring by the control call's guard,
