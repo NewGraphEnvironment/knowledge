@@ -139,14 +139,14 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 1: Set up the build
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s frozen set to
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s frozen set to
   `$GD/backlog_frozen.txt` when that file is absent
 
 ## Phase 2: Write the pass
 
-- [ ] `/backlog-sweep` step 5 (re-list against the frozen set, apply each `GO-CLOSED`, leave each `GO-NEW`; write the
+- [x] `/backlog-sweep` step 5 (re-list against the frozen set, apply each `GO-CLOSED`, leave each `GO-NEW`; write the
   backlog edits in `findings.md`, "Backlog edits", into `planning/backlog.md`; coverage check with `SWEEP_ISSUE=324`)
-- [ ] `/backlog-sweep` step 6: draft #312's, #139's and #70's edited bodies from their live bodies (`gh api`), applying
+- [x] `/backlog-sweep` step 6: draft #312's, #139's and #70's edited bodies from their live bodies (`gh api`), applying
   only the edits in `findings.md` and confirming each draft's diff from the live body shows nothing else, and the four
   research bodies, all under the git dir as `umbrella_*.md` (the step 6 blocks read only that glob), `UMBRELLAS=7`;
   then the scan. On a `LEAK`: rewrite the body, then stop and put the changed body to the owner under `## Open
@@ -154,12 +154,12 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 3: File and edit
 
-- [ ] Step 7: edit #312's, #139's and #70's bodies, file the four research issues; no closure comments (none agreed); tick
+- [x] Step 7: edit #312's, #139's and #70's bodies, file the four research issues; no closure comments (none agreed); tick
   check on a copy, `lanes` (expect no new `CLASH`), the model read
 
 ## Phase 4: Commit and push
 
-- [ ] Step 8 on this branch, never `main`: `prwaits`/`unwait`, then commit `planning/backlog.md` ("Backlog pass: 0
+- [x] Step 8 on this branch, never `main`: `prwaits`/`unwait`, then commit `planning/backlog.md` ("Backlog pass: 0
   moves, 1 batches, 0 closures") and push the branch
 
 ## Phase 5: Review

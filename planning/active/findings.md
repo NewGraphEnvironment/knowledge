@@ -228,6 +228,19 @@ Fold it after #320 and #322, which both add to it, so the fold is done once.
 - [ ] Rerun the research-file check on it
 ```
 
+## Build (2026-12-03)
+
+- Step 5's re-list at the go: 81 open against 81 frozen; no `GO-CLOSED`, `GO-NEW` or `GO-MERGED`. The draft's diff from
+  the file was exactly the eight backlog edits above; coverage placed all 81, and `lanes` printed the same lines as on
+  `main`.
+- Step 6: seven bodies drafted (#312, #139 and #70 from their live bodies, each diff only the planned edit; #70's live
+  table already held a hand-added #322 row at its foot, which the member-first rewrite folds into its 2b row); scan clean.
+- Step 7: #312, #139 and #70 edited (each live body read back equal to its draft); filed #326 (`bt_spawning`), #327
+  (`habitat_weights`), #328 (`ip_models`) and #329 (`field_gradient` fold), left for the next pass to place. Tick check
+  clean on a copy; `lanes` unchanged; every model cell in the rubric; `members_check.sh --list` reads #315 under batch
+  41; `umbrella.sh` on #139 lists #323 and answers `NEXT #280`, on #70 lists #235, #317, #320, #322 and #71 and answers
+  `NEXT #320`.
+
 ## Frozen set
 
 #1
@@ -317,3 +330,4 @@ Fold it after #320 and #322, which both add to it, so the fold is done once.
 | Error | Resolution |
 |-------|------------|
 | `umbrella.sh next 70` printed usage | Takes the repo-qualified number `umbrella.sh list` prints, not a bare one |
+| `diff -q` printed git-diff usage | `diff` in this shell is a git-diff wrapper; compare bodies with `cmp` or Python |
