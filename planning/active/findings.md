@@ -1,0 +1,63 @@
+# Findings — Backlog move 18: FDIS counts by age class and the workbook second source (#270)
+
+## Issue context
+
+**If we do it:** each FDIS visit carries its catch by age class, and the Fish Data Submission workbooks add the catch, effort and fished span of the sites the export lacks, each classed against bcfishobs. **If we never do:** counts stay summed over ages, and the workbook years and methods the export lacks join bcfishobs records with no count, effort or span.
+
+Backlog move 18 in `planning/backlog.md` (batch 27). Run `/planning-init 270`.
+
+When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and files each other piece as its own issue naming move 18, for the next `/backlog-sweep` to place in another move.
+
+## 27. FDIS counts by age class, and the workbook second source
+
+**Why here:** #245 was split from move 7's gate (#176) to follow its tested `knw_fiss_*` parser, which has merged (PR #249). Both halves read the FISS and FDIS loads; its own gate decides one PR or two.
+
+**Touches:** `scripts/0230-fdis-load.R`, `R/fdis_passes.R`, `scripts/0220-fiss-xls-parse-nfc.R`, `scripts/0250-fiss-evidence.R`, `research/fdis_export.md`
+
+**Decide at the gate:** one PR or two (the age classes touch the FDIS load, the workbook source the FISS scripts); the age tables rebuilt through `PLACE=FALSE 0230`, which reads no database, never a full rerun, whose placement does not reproduce (#246); whether the age tables join `knowledge/fdis/v3` before its first upload (#219).
+
+| issue | title |
+|---|---|
+| #245 | FDIS counts by age class, and the Fish Data Submission workbooks as a second source beside bcfishobs |
+
+## Member #245 (the batch's one issue), as read at planning
+
+Its two asks: keep `counts.csv`'s age split per visit (or pass), species and age code, with the same sentinel and
+missing-count handling, and say how the age codes map to the size classes `0240` assigns; and class each workbook site ×
+species × date against bcfishobs (in the export; in bcfishobs only; new), with counts per class by year and species.
+
+## Planning measurements (2026-12-03, raw export, before the repeat drop)
+
+- `counts.csv`: 114,217 rows on 100,644 KEY × species pairs. My first read called the 10,559 multi-row pairs "the age
+  split"; the Plan review measured, through `0230`'s reader, that of 10,292 fish-code pairs with several rows only 1,685
+  hold more than one age: most extra rows are length bins (8,650 KEY × species × age groups repeat, 5,641 with differing
+  bounds).
+- `AGE` values: 15,331 rows (13 %) carry any non-blank code; whole-year codes (`N` or `N+`) are 6.0 % of rows and 7.0 %
+  of fish counted with sentinels excluded (review A4). Blank `AGE` carries 742,682 of 990,606 fish counted (fish codes,
+  sentinels excluded); my first figure, 5.77 M, included the 99999 and 9999 sentinels. Codes span whole years, ranges,
+  sets (`1+,2+`), open bounds (`>2`), letters (`YOY`, `J`, `A`, `F`, `M`, `P`) and typos; the 2022 fish files add about 57
+  more (scale-reading marks such as `REGEN`, `NO SCAL`; `PARR`, `ADULT`; values 27 to 59). These are raw-export figures,
+  before the repeat drop: the research section re-measures on the kept visits.
+- `0230`'s reader (`rd()`) folds a blank, a written `NA` and a lone space into one `NA` and trims whitespace.
+- 257 fish-code count rows (2,189 fish) sit on a `KEY` with no `visits.csv` row, on visits that exist: `catch` counts
+  them and `knw_fdis_passes()` does not (885 visit × species with no pass row in the published build's log).
+- The main checkout's `data/fdis/build/` holds no `passes.rds` or `pass_catch.rds`; the `knowledge-231` worktree's build
+  holds both (checked 2026-12-03). `MANIFEST.md5` lists 26 files, all md5-checked by `0230`.
+- `0230` drops `AGE` when it reads `counts` (it reads `KEY`, `SPECIES_CODE`, `NUMBER_CAUGHT`, the length bounds), so
+  the sum over age rows happens in `catch`'s and `knw_fdis_passes()`'s group-by.
+- `fish.rds` keeps each measured fish's `age` already.
+
+## What planning found on the workbook half
+
+- `knw_fiss_visits()` (R/fiss_visits.R) already builds workbook sites as site × species × method rows with step-2 effort.
+- `0250` dedupes workbook fish against the export (same date and zone, 50 m, a shared species and length) and reads no
+  bcfishobs.
+- `knw_bcfishobs_match()` joins by the FDIS collection id in bcfishobs' `source`; a workbook record has none, so the
+  workbook class needs a new match by species, date and distance, against the database's `bcfishobs.observations`.
+- The workbooks under `data/<wsg>/fiss_xls/` are ignored and held on one machine (and a worktree copy).
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
+| Plan built the visit age table from the passes, which cannot sum to `catch` (review B1) | Each table built from `counts` at its own grain |
