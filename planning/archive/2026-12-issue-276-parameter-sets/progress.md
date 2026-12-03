@@ -56,3 +56,16 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-02 (resume to PR)
+
+- Resumed from the park; main merged clean (docs only moved). Spawning decided by Al at the resume: option (b),
+  follow-up #323 against bcfishpass's known spawning reaches.
+- Phase 1: `data-raw/parameter_sets_read.R` (first committed as `bcfishpass_sets_read.R`, f4813f2d); NOTICE and #76.
+- Phase 2: `knw_tune_score()` returns `group_dev` and `group_null` (741d2ed6); `.set_rule_in()` (ac6dfea4).
+- Phase 3: readings and verdict rule committed before any score (6464baa6).
+- Phase 4: first run stopped after its control passed, at Al's word to name the scripts for what they do
+  (dbdf00c3); rerun at b942fe64 and again at 12478e42 after review (score tables byte for byte); results bb185fdf.
+- Phase 5: write-up, research README row, CLAUDE.md, scripts README, NEWS, #276 body (bb185fdf).
+- Validation: 485 tests, 0 failed; three new lints (two the house header line, one installed-package lag);
+  `/code-check branch` ten rounds, ended on an enumeration (7ccc63aa).
