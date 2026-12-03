@@ -105,8 +105,8 @@ minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups ow
 (in flight), #302, #303 and #76, in #301's order), access (#132, `track:access`: #234 first, in move 9, then #238, the records above modelled gradient barriers; #131 a member) and gradient (#70,
 `track:gradient`: #235 done in move 15 and #317 in PR #321; #320 next, on
 `data-raw/sample_site_gradient_check.R` and `research/field_gradient.md`, which no open move holds; then #322, which
-also edits `data-raw/site_gradient_check.R`, `CLAUDE.md` and `research/fdis_export.md` (moves 18 and 20 hold it), so it
-follows move 20 and never runs beside move 18; #71 a member; its windows and lidar wait on fresh#257). Move 9 split into the
+also edits `data-raw/site_gradient_check.R`, `CLAUDE.md` and `research/fdis_export.md` (`research/fdis_export.md` is in
+moves 18 and 20, `CLAUDE.md` in every open move but 18), so it follows move 20 and runs beside no open move; #71 a member; its windows and lidar wait on fresh#257). Move 9 split into the
 two on 2026-11-18, at its gate. Timing (#243, `track:timing`, 2026-11-19): #240 first, in move 16; then #241 (Skeena
 groups, the BULK and MORR chinook rows among them) and #242 (Fraser and Thompson groups), each after #240.
 

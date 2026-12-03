@@ -21,7 +21,7 @@ finding below was probed before it was folded or declined. Its one write was a `
    drafted (`UMBRELLAS=7`). #132's same shape is noted and not touched.
 4. **Assumption: the #276 premise was stale.** Its branch tip 0ddd7fb6 holds `research/parameter_sets.md`, the
    parameter-set tables and scripts, and its planning archive. Reproduced with `git log` and `git ls-tree` (11 paths).
-   **Folded:** the premise is corrected, and "Also noticed" names #276 as finished, still `in-flight`, with no PR open.
+   **Folded:** the premise is corrected, and "Also noticed" names #276 as finished, still `in-flight`, with no PR open (wrong: PR #325 had opened at 00:59 UTC; corrected at code-check round 2).
 5. **Assumption: #323 after #281.** **Declined, kept after #281.** #139's table has no `waits on` column, so a #323 row
    ahead of #280 would be offered before #276 lands. **Folded:** the bcfishpass terms side note becomes a clause in
    #323's row and the baselines track line.

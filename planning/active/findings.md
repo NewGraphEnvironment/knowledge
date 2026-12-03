@@ -26,13 +26,14 @@ Start it with `/planning-init <this issue> park review`.
 
 - #323: `data/tune/CH_spawn_summary.csv` reads `CH,spawn,S,no_response`; no `data/tune/parameter_sets/` or
   `research/parameter_sets.md` on `main`. #276's branch (tip 0ddd7fb6, "Archive planning files for issue #276") holds
-  both, with `data-raw/parameter_sets_{read,score}.R`, and #276's body carries its result; no PR is open, and #276 still
+  both, with `data-raw/parameter_sets_{read,score}.R`, and #276's body carries its result; PR #325 is open, and #276 still
   carries `in-flight`. Holds; follows #276 (corrected by the plan review).
 - #322: `data-raw/sample_site_gradient_check.R` lines 465 and 467 class `length_class` and `past_segment_top` on the raw
   `surveyed_length_m`, while `coverage` (line 471) treats 0 or below as none. Holds.
 - #320: `scripts/logs/habitat/20261202_sample_site_gradient_check.txt` and `research/field_gradient.md` on `main`. Holds.
-- #318: `git grep Reconnaissance1` on `main` finds only the kept key `ministryofenvironment2008Reconnaissance1`
-  (`data-raw/sample_site_gradient_check.R`, `research/field_gradient.md`, #317's archive); no tracked file cites `…1a`.
+- #318: `git grep Reconnaissance1a` on `main` finds nothing: no tracked file cites `…1a`. The kept key
+  `ministryofenvironment2008Reconnaissance1` is cited in `data-raw/sample_site_gradient_check.R`,
+  `research/field_gradient.md` and #317's archive.
 - #315: the article's line 368 says "at natural barriers and at the steep sections"; no `cut-min` token in its prose;
   line 99 pins `token_cut == "cut-full-top"` for setup `published`. `data-raw/vignette_cut_points.R` line 118 carries
   `link_run` and `token_cut` per setup, so the build sentence prints from the bundle.
@@ -82,7 +83,7 @@ three by #211 and the pages it files when it lands, one by #311 · the pass's ow
    `#219's code merged in PR #319 and its two uploads wait on Al's word; then #276 (in flight), #302, #303 and #76, in #301's order)`
    (batch 18 is done, and #219's body already counts the pass tables in v3).
 5. Tracks paragraph, gradient: `#235 first, in move 15; #71 a member;` becomes
-   `#235 done in move 15 and #317 in PR #321; #320 next, on `data-raw/sample_site_gradient_check.R` and `research/field_gradient.md`, which no open move holds; then #322, which also edits `data-raw/site_gradient_check.R`, `CLAUDE.md` and `research/fdis_export.md` (moves 18 and 20 hold it), so it follows move 20 and never runs beside move 18; #71 a member;`.
+   `#235 done in move 15 and #317 in PR #321; #320 next, on `data-raw/sample_site_gradient_check.R` and `research/field_gradient.md`, which no open move holds; then #322, which also edits `data-raw/site_gradient_check.R`, `CLAUDE.md` and `research/fdis_export.md` (`research/fdis_export.md` is in moves 18 and 20, `CLAUDE.md` in every open move but 18), so it follows move 20 and runs beside no open move; #71 a member;`.
 6. Order table, after row 40:
 
 ```

@@ -70,8 +70,8 @@ No new move. One new batch:
 
 - **Gradient** (#70): #235 done in move 15, #317 in PR #321; #320 next, on `data-raw/sample_site_gradient_check.R`
   and `research/field_gradient.md`, which no open move holds; then #322, which also edits
-  `data-raw/site_gradient_check.R`, `CLAUDE.md` and `research/fdis_export.md` (moves 18 and 20 hold it), so it follows
-  move 20 and never runs beside move 18.
+  `data-raw/site_gradient_check.R`, `CLAUDE.md` and `research/fdis_export.md` (`research/fdis_export.md` is in moves 18
+  and 20, `CLAUDE.md` in every open move but 18), so it follows move 20 and runs beside no open move.
 - **Baselines** (#139): #280 next, then #281, then #323, once the publish track's #276 (in flight) lands the
   parameter-set tables and `research/parameter_sets.md` that #323 extends (bcfishpass-derived, so under #76's
   open terms).
@@ -81,8 +81,8 @@ No new move. One new batch:
 
 ### Ranked top three
 
-1. **Move 20** (#272, in flight): every other open move waits on it through `CLAUDE.md` or `research/README.md`, and
-   #322 waits on its `fdis_export.md` fold. Finish it first.
+1. **Move 20** (#272, in flight): every other open move waits on it (its `waits on` cell names move 20), and #322
+   waits on its `fdis_export.md` fold. Finish it first.
 2. **Move 22** (#306), once move 20 merges: its `0270` and `0150` fixes are what moves 23 and 25 build their stores on.
    Move 18 frees at the same moment and `backlog_moves.sh next` names it first (its row comes first), but its gate
    turns on whether the age tables join `knowledge/fdis/v3` before #219's upload, which waits on Al's word; take move
@@ -131,8 +131,8 @@ was left open in a ticked batch.
   Its uploads wait on Al's word either way; releasing the label is his call or the next session's on #219.
 - #132's members table puts the order column before the issue column, as #70's did, so `umbrella.sh` reads every row
   as `?`; the build rewrites #70's only.
-- #276 is finished on its branch (tip 0ddd7fb6, its planning archived, its result in its body) with no PR open, and
-  still carries `in-flight`. #323 waits on its merge.
+- #276 is finished on its branch (tip 0ddd7fb6, its planning archived, its result in its body), in PR #325 (opened
+  2026-12-03 during this plan), and still carries `in-flight`. #323 waits on its merge.
 - Move 18's gate (age tables in `knowledge/fdis/v3` before its first upload) is timed by #219's upload, which now waits
   only on Al's word.
 
