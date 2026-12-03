@@ -181,8 +181,7 @@ other folds did worse there than no rule did.
 
 The set lists 29 of the 45 groups. In the other 16 (1,465 visits, 54 with chinook) it draws nothing, and a rule
 that is the same for every visit of a group scores close to what no rule scores there (within 3 units in each of
-the 16): there it totals 391.1 on wet's MAD and 393.8 on fwapg's against no rule's 397.0, so the 45-group score
-credits it 5.9 and 3.2 for them. On its own 29 groups it scores 1050.0 on wet's MAD and 1090.8 on fwapg's, against 820.4 for the
+the 16): there it totals 391.1 on wet's MAD and 393.8 on fwapg's against no rule's 397.0. On its own 29 groups it scores 1050.0 on wet's MAD and 1090.8 on fwapg's, against 820.4 for the
 tuned pick (229.5 behind, SE 78.4, on wet's), 1081.1 for `default` and 1112.3 for no rule. The pick was chosen on
 these same groups.
 
@@ -219,7 +218,7 @@ out) and leave out visits the pick puts in where they often were (8.4 % for `exa
 The visits carry no chinook spawner evidence, so `CH_spawn` is `no_response` in the published run and the tests the
 tuned rules face cannot score the spawning sets. `ch_sets.csv` lists each set's spawning thresholds beside link's
 `default` (read at link `193cb8aa`, the commit the published evidence was built on) with the predicate bcfishpass's
-SQL applies: gradient at most 3 % (`example_cwf`, `example_psf_fraser`), 4 % (`example_fptwg`, `example_testing`) or
+SQL applies, in the groups its species-presence table marks as holding chinook: gradient at most 3 % (`example_cwf`, `example_psf_fraser`), 4 % (`example_fptwg`, `example_testing`) or
 4.49 % (`example_newgraph`, and link's `default`); in a channel-width group a width over 4 m or a river polygon; in a
 MAD group a MAD over 0.46 m³/s or a stream of order 8 or more. #323 scores them against bcfishpass's known spawning
 reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked spawning in 125 groups at bcfishpass
@@ -240,15 +239,14 @@ reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked sp
   order, so the scoring does not pass the exception to `.set_rule_in()` at all.
 - **Gradient is link's segment gradient**, as the tuned rules read it; bcfishpass reads its own segments'.
 - **The waterbody filter is the population's.** bcfishpass draws rearing only on a river polygon or a line in no
-  waterbody. The tuned rules' population already leaves out river, wetland and lake visits, but keeps a line inside
-  a small wetland or a manmade waterbody: 2 of the 4,858 visits sit on such a line (14 on link's segment's waterbody
-  key), none with chinook, and the sets read them as bcfishpass would not.
+  waterbody. 2 of the 4,858 visits sit on an Atlas line inside another waterbody, none with chinook, and the sets
+  put them in where bcfishpass would not.
 - **Two MAD sources.** fwapg has no MAD at 1,539 of the 4,858 visits: 1,465 in the 16 groups where it has none
   (exactly `example_psf_fraser`'s unlisted groups and `example_cwf`'s width groups) and 74 in the other 29; wet has
   one at every visit. No visit carries more than 100 m³/s on either.
 - **A rule constant within a group scores close to what no rule does there**, so a set that leaves a group out is
-  charged or credited little for it: `example_psf_fraser` gains 5.9 (wet's MAD) and 3.2 (fwapg's) over its 16
-  unlisted groups.
+  charged or credited little for it: over its 16 unlisted groups `example_psf_fraser` totals 391.1 on wet's MAD and
+  393.8 on fwapg's, against no rule's 397.0.
 - **One published run.** The comparison holds for run `20261103_0838` on the minimal network; a later chinook
   promotion stales it.
 

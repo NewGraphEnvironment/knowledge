@@ -90,7 +90,7 @@ needs <- c("s.gradient <= t.rear_gradient_max" = 3, "cw.channel_width <= t.rear_
            "cw.channel_width <= t.spawn_channel_width_max" = 1,
            "av.barriers_ch_cm_co_pk_sk_dnstr = array[]::text[]" = 4, "s.edge_type IN (1000,1100,2000,2300)" = 4,
            "wb.waterbody_type = 'R'" = 4, "wb.waterbody_type IS NULL" = 4, "wsg.model = 'cw'" = 4,
-           "wsg.model = 'mad'" = 4, "t.species_code = 'CH'" = 4,
+           "wsg.model = 'mad'" = 4, "t.species_code = 'CH'" = 4, "p.ch is true" = 1,
            "inner join bcfishpass.parameters_habitat_method wsg" = 4)
 squash <- function(x) gsub("[[:space:]]+", "", tolower(x))
 sql_sq <- squash(paste(sql, collapse = "\n"))
@@ -170,7 +170,8 @@ sets$spawn_why_not_scored <- paste("no chinook spawner evidence among the visits
                                    "published run")
 spawn_sql <- paste("gradient <= spawn_gradient_max and accessible, and: in a cw group, (channel width >",
                    "spawn_channel_width_min or a river polygon) and channel width <= spawn_channel_width_max; in a",
-                   "mad group, MAD > spawn_mad_min or stream order >= 8; streams and rivers only")
+                   "mad group, MAD > spawn_mad_min or stream order >= 8; streams and rivers only; in a group",
+                   "wsg_species_presence marks as holding chinook")
 sets$spawn_rule_sql <- ifelse(sets$set == "link_default", "link's own predicate (rules.yaml at the sha)", spawn_sql)
 sets$discharge_source <- ifelse(sets$set == "link_default", "set by link's own configuration", discharge_source)
 
