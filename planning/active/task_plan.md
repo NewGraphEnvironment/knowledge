@@ -30,9 +30,11 @@ Mechanism, decided in the plan (2026-12-03), each open to the owner's regrouping
   #311.
 - **No closures.** PR #319 left #219 open on purpose: its body still owes two uploads on Al's word.
 - **#70's members table is rewritten member-first** (plan review, finding 3): `umbrella.sh` reads the member from the
-  first cell, so today it reads every row of #70 as `?` and would never offer #320 or #322. Only the column order and
-  the `waits on` cells change (`#272 merged` for #322; the fresh waits as `<owner/repo#N> merged`); every piece stays
-  word for word. #132's table has the same shape and is left for its own track (noted below).
+  first cell, so today it reads every row of #70 but a hand-added #322 row at its foot as `?`, and `next` stops at
+  `TOFILE 1`, never offering #320 or #322. The columns swap and the waits move into the tool's grammar (`#272 merged`
+  for #322; the fresh waits as `<owner/repo#N> merged`); a wait the grammar cannot read moves into its row's piece,
+  #322's row takes the place of order 2b with a clause on its `fdis_export.md` fold, and the FISS-harvest row becomes 2c
+  (the shape in `findings.md`). #132's table has the same shape and is left for its own track (noted below).
 - **#323 stays after #281 on #139**, not first: #139's table has no `waits on` column, so a #323 row ahead of #280 would
   be offered before #276 lands. Its row says it follows #276 and that its bcfishpass-derived tables fall under #76's
   open terms.
@@ -101,7 +103,8 @@ names both).
 
 ### Research issues to file (not placed this pass)
 
-Duplicate search: no issue, open or closed, names any of the four files. Bodies in `findings.md`, "Research issue
+Duplicate search: no issue, open or closed, re-verifies or folds any of the four files (#33, #64, #70, #320 and #322 name
+them in their bodies for other work). Bodies in `findings.md`, "Research issue
 bodies".
 
 1. `research/bt_spawning.md: re-verify against what it describes` (age: verified 2026-10-02, 1,145 words)

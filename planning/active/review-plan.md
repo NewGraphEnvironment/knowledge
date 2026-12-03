@@ -17,8 +17,9 @@ finding below was probed before it was folded or declined. Its one write was a `
    **Folded:** top three item 3 is #320, and the track line reads "#320 next … then #322".
 3. **Gap: #70's members table is unreadable by `umbrella.sh`.** `members` prints `?` rows and `next` answers
    `TOFILE 1` (reproduced). The reviewer offered it as the owner's choice. **Decided in the plan as mechanism:** the table
-   is rewritten member-first, waits put in the tool's grammar and every piece kept word for word, so a seventh body is
-   drafted (`UMBRELLAS=7`). #132's same shape is noted and not touched.
+   is rewritten member-first, waits put in the tool's grammar and each piece kept except where `findings.md`'s shape
+   adds to it (corrected at code-check round 3: "every piece kept word for word" was not what the shape drafted), so a
+   seventh body is drafted (`UMBRELLAS=7`). #132's same shape is noted and not touched.
 4. **Assumption: the #276 premise was stale.** Its branch tip 0ddd7fb6 holds `research/parameter_sets.md`, the
    parameter-set tables and scripts, and its planning archive. Reproduced with `git log` and `git ls-tree` (11 paths).
    **Folded:** the premise is corrected, and "Also noticed" names #276 as finished, still `in-flight`, with no PR open (wrong: PR #325 had opened at 00:59 UTC; corrected at code-check round 2).

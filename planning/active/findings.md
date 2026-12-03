@@ -16,7 +16,8 @@ Start it with `/planning-init <this issue> park review`.
   `bull_trout_life_history` (#264), `bull_trout_tuned`, `chinook_rearing_tuned` and `grayling_rearing_tuned` (#211's
   pages), `fdis_export` (#266; also sections and age), `field_gradient` (new issue), `grayling_life_history` (#292),
   `habitat_thresholds_tuned` (#267; also sections). Age only: `bt_spawning`, `habitat_weights`, `ip_models` (new
-  issues), `habitat_literature` (#311). Duplicate search over all states for each new file's name: no hit.
+  issues), `habitat_literature` (#311). Duplicate search over all states for each new file's name: no issue re-verifies or folds one (#33, #64, #70, #320 and
+  #322 name them for other work).
 - Claims: move 20's umbrella #272 is claimed (branch not on origin); no other open move umbrella is. #219 and #276 carry
   `in-flight`; #219's branch merged in PR #319.
 - `umbrella.sh`: #139 lists #141, #140, #280, #281 (next #280); #70 and #132 read as `?` rows (order column first);
@@ -43,7 +44,9 @@ Start it with `/planning-init <this issue> park review`.
 
 - `link`, open issues on `cut-min` / "minimal network": its provincial run speed-up, the province-wide parent-gradient
   build, and drawing our tuned thresholds on the parent gradient for the review map. The last two bear on batch 41's
-  parent-gradient sentence; named in its gate in words. No open `link` issue or PR on known spawning habitat (#323).
+  parent-gradient sentence; named in its gate in words. On known spawning habitat (#323): link#132 (open) threads bcfishpass's user habitat classification, the known spawning
+  reaches #323 scores against, into link's classification once a fresh change ships; #323 reads that file onto link's
+  segments itself (its step 2).
 
 ## Placed count
 
@@ -144,8 +147,8 @@ and after batch 39's members table:
 ```
 
 **#70:** its `## Members` table is rewritten with the member in the first cell, as `umbrella.sh` reads it (today
-`members` prints every row as `?` and `next` answers `TOFILE 1`), each row's piece kept word for word from the live body,
-and each `waits on` cell in `umbrella.sh`'s grammar (`<member> merged`, or `-`):
+`members` prints every row but a hand-added #322 row at its foot as `?`, and `next` answers `TOFILE 1`), each row's
+piece kept from the live body except where the shape below adds to it, and each `waits on` cell in `umbrella.sh`'s grammar (`<member> merged`, or `-`):
 
 ```
 | issue | order | piece | waits on |
