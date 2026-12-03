@@ -45,7 +45,7 @@ and the item record #14 waited on (cred 0.9.0 already prints only the pushed sto
 (#311, #315, #318, #320, #322, #323) and their comments; each premise checked against `origin/main` 490c089a (`CH_spawn`
 is `no_response` in `data/tune/CH_spawn_summary.csv`, and #276's parameter-set tables are not yet on `main`;
 `data-raw/sample_site_gradient_check.R` still classes a surveyed length of 0 m under 50 m; no tracked file cites the
-duplicate Site Card key; the stream-splits article names neither network's cut tokens); link's open work on its
+duplicate Site Card key; the stream-splits article's prose names neither network's cut tokens); link's open work on its
 minimal network and its province-wide parent-gradient build, which batch 41's sentence names; soul's research-file
 check, which flagged thirteen files: four new issues (three for age, one for length), five files carried by batch 29,
 three by #211 and the pages it files when it lands, one by #311 · the pass's own issue, #324 · batch 41 joins move 27;

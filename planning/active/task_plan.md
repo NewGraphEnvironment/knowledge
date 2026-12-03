@@ -95,8 +95,9 @@ No recurrence found: no unplaced issue names a failure that has happened again s
 ### Lanes
 
 The draft's `lanes` output is identical to the current file's: batch 41's only path is already in move 27's Touches,
-and no `waits on` cell changes. Every open move still chains through `CLAUDE.md` (move 20 first), so the backlog runs
-one move at a time.
+and no `waits on` cell changes. Move 20 comes first: every other open move waits on it (moves 8 and 11 wait on Al's word).
+Once it merges, moves 18 and 22 can run at once, since they clash on nothing (`free`, with move 20 ticked on a copy,
+names both).
 
 ### Research issues to file (not placed this pass)
 
