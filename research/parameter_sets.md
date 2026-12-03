@@ -49,13 +49,15 @@ inside it in none of 200 bootstrap resamples.
 | no rule | 1509.3 | | | |
 
 **What this is not.** It scores each set's segment predicate alone, as the tuned rules are scored. bcfishpass then
-keeps rearing only on or near spawning streams, which link's third stage also does and the tuning leaves out, so
-this is not a score of bcfishpass's full chinook model on its own network.
+keeps rearing only on spawning streams or where it connects to spawning (the caveats give the rule), and link's
+third stage, which the tuning leaves out, drops rearing with no spawning within 10 km; so this is not a score of
+bcfishpass's full chinook model on its own network.
 
 ## The sets
 
-bcfishpass ships six example parameter sets in its `parameters/` folder. Each gives per-species thresholds and, per
-watershed group, whether habitat is drawn on channel width (`cw`) or mean annual discharge (`mad`). Read at
+bcfishpass ships six example parameter sets in its `parameters/` folder. A set gives per-species thresholds and, per
+watershed group, whether habitat is drawn on channel width (`cw`) or mean annual discharge (`mad`); `example_ccira`
+gives neither (it models access only). Read at
 bcfishpass `7bafb952` (`parameters/` last changed at `1fae4eae67`, 2026-07-07), they reduce to five chinook rearing
 rules (`ch_sets.csv`, `rear_rule_id`), four of which cover enough of the 45 watershed groups chinook rearing is
 scored on to score:
@@ -239,8 +241,8 @@ reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked sp
   order, so the scoring does not pass the exception to `.set_rule_in()` at all.
 - **Gradient is link's segment gradient**, as the tuned rules read it; bcfishpass reads its own segments'.
 - **The waterbody filter is the population's.** bcfishpass draws rearing only on a river polygon or a line in no
-  waterbody. 2 of the 4,858 visits sit on an Atlas line inside another waterbody, none with chinook, and the sets
-  put them in where bcfishpass would not.
+  waterbody, and the sets do not test it: 2 of the 4,858 visits sit on an Atlas line inside another waterbody, none
+  with chinook.
 - **Two MAD sources.** fwapg has no MAD at 1,539 of the 4,858 visits: 1,465 in the 16 groups where it has none
   (exactly `example_psf_fraser`'s unlisted groups and `example_cwf`'s width groups) and 74 in the other 29; wet has
   one at every visit. No visit carries more than 100 m³/s on either.
