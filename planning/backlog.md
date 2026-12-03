@@ -41,6 +41,16 @@ and the item record #14 waited on (cred 0.9.0 already prints only the pushed sto
 · moves 22 to 28; #292 joins batch 29; #130 and #14 leave the singles for batch 32; the Order table gains `headless`;
 #223 closed 2026-11-21, before the 2026-11-24 pass, which left it in the singles; #81 closed as done; #76 named on the publish track, not the singles
 
+**Verified:** 2026-12-03 against 81 open issues · **Produced by:** a read of the 6 open issues the file did not name
+(#311, #315, #318, #320, #322, #323) and their comments; each premise checked against `origin/main` 490c089a (`CH_spawn`
+is `no_response` in `data/tune/CH_spawn_summary.csv`, and #276's parameter-set tables are not yet on `main`;
+`data-raw/sample_site_gradient_check.R` still classes a surveyed length of 0 m under 50 m; no tracked file cites the
+duplicate Site Card key; the stream-splits article's prose names neither network's cut tokens); link's open work on its
+minimal network and its province-wide parent-gradient build, which batch 41's sentence names; soul's research-file
+check, which flagged thirteen files: four new issues (three for age, one for length), five files carried by batch 29,
+three by #211 and the pages it files when it lands, one by #311 · the pass's own issue, #324 · batch 41 joins move 27;
+#311 and #318 are singles; #320 and #322 are named on the gradient track and #323 on the baselines track; no closures
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and
@@ -84,14 +94,19 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 24 | #308 | 34: the evidence gate passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/316 | O | — | sonnet |
 | - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24 | opus |
 | - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 22, 23, 25 | opus |
-| - [ ] 27 | #312 | 38, 39: articles as hubs and spokes, the planning-method article, the terms a readability pass finds (3 issues) | open | R | 13, 20, 22, 23, 25, 26 | fable then opus |
+| - [ ] 27 | #312 | 38, 39, 41: articles as hubs and spokes, the planning-method article, the terms a readability pass finds, where each network cuts (4 issues) | open | R | 13, 20, 22, 23, 25, 26 | fable then opus |
 | - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27 | opus |
-Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 next, then #281; #140 done in PR #283), speed (`track:speed`: #85,
+Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 next, then #281, then #323, chinook spawning scored against bcfishpass's known
+spawning reaches, once the publish track's #276 lands the parameter-set tables it extends (bcfishpass-derived, so under
+#76's open terms); #140 done in PR #283), speed (`track:speed`: #85,
 #101; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and publish (#301,
-`track:publish`, which folded in #220: #219 first, then #276, #302, #303 and #76, in #301's order; #219's upload of
-`knowledge/fdis/v3` is the moment batch 18's per-pass tables can join v3 without a new version), access (#132, `track:access`: #234 first, in move 9, then #238, the records above modelled gradient barriers; #131 a member) and gradient (#70,
-`track:gradient`: #235 first, in move 15; #71 a member; its windows and lidar wait on fresh#257). Move 9 split into the
+`track:publish`, which folded in #220: #219's code merged in PR #319 and its two uploads wait on Al's word; then #276
+(in flight), #302, #303 and #76, in #301's order), access (#132, `track:access`: #234 first, in move 9, then #238, the records above modelled gradient barriers; #131 a member) and gradient (#70,
+`track:gradient`: #235 done in move 15 and #317 in PR #321; #320 next, on
+`data-raw/sample_site_gradient_check.R` and `research/field_gradient.md`, which no open move holds; then #322, which
+also edits `data-raw/site_gradient_check.R`, `CLAUDE.md` and `research/fdis_export.md` (`research/fdis_export.md` is in
+moves 18 and 20, `CLAUDE.md` in every open move but 18), so it follows move 20 and runs beside no open move; #71 a member; its windows and lidar wait on fresh#257). Move 9 split into the
 two on 2026-11-18, at its gate. Timing (#243, `track:timing`, 2026-11-19): #240 first, in move 16; then #241 (Skeena
 groups, the BULK and MORR chinook rows among them) and #242 (Fraser and Thompson groups), each after #240.
 
@@ -149,6 +164,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 38 | #312 | articles as hubs and spokes, the planning-method article: #291, #1 | 2 | which articles are hubs; what the outcomes hub computes from; #1's section and menu entry, describing the report-priority pipeline as it stands while move 11 waits | — | one article menu, one navbar test, one site build |
 | 39 | #312 | terms the second readability pass finds: #299 | 1 | rebuild the method bundle with this move or with move 8's promotion | — | after the hubs settle where each term is first used; one bundle rebuild, one blind readability pass |
 | 40 | #313 | personal Zotero library triaged: #295 | 1 | whether a personal item that is only reading is discarded or kept where it is | — | one sitting with Zotero and the Web API key, Al present |
+| 41 | #312 | where each network cuts, in the stream-splits article: #315 | 1 | which `link` release the token links point at; how the parent-gradient sentence reads while `link`'s province-wide parent-gradient build is open | — | the same article and site build as batch 38, after it settles the article's sections |
 
 ### 1. Evidence-build and test fixes
 
@@ -626,6 +642,20 @@ Web API writes need Al present.
 `data/zotero_library_merges.csv`, `data/zotero_attachment_verdicts.csv`, `research/zotero_libraries.md`, `CLAUDE.md`,
 `scripts/README.md`, `scripts/0153-reports-to-zotero.py`, `scripts/0275-zotero-attachments-tidy.py`
 
+### 41. Where each network cuts, in the stream-splits article
+
+- [ ] Carried by move 27, #312
+
+#315: the stream-splits article says in prose where `link`'s two networks cut a stream. A short table in "Why does a cut
+at a catch matter?" sets each kind of cut (Atlas line ends, the 15, 20 and 25 % gradient barriers, falls, user-definite
+barriers, fish records, crossings, hand-mapped habitat ends) against the two networks, with `link`'s token for each; one
+sentence names the builds compared, printed from the bundle's metadata; and the parent-gradient setup is linked where
+the article says a definition tuned on the minimal network can run on the full one. Text and a table only: no rerun, and
+`cut_points.rds` is not rebuilt. After batch 38, which settles the article's sections. Gate: which `link` release the
+token links point at; how the parent-gradient sentence reads while `link`'s province-wide parent-gradient build is open.
+
+**Touches:** `vignettes/tuning-stream-splits.Rmd`
+
 ## Singles
 
 - #51: age-0 length against degree-days, its own analysis of FDIS lengths and station temperatures
@@ -646,6 +676,11 @@ Web API writes need Al present.
   questions are the owner's (whether EB joins group `char`, which would hide BT absences). After #281 on the baselines
   track, which edits the same table; any edit is a new evidence recipe, so before or after #219's `fdis/v3` upload is
   part of its gate (model: opus)
+- #311: re-verify `research/habitat_literature.md` against `data/literature_evidence.csv`, now that the evidence gate
+  passes again (move 24); the three re-verify issues this pass files join it at the next pass (model: sonnet)
+- #318: merge the duplicate Site Card Field Guide item through the Web API, a person present, and read the six repeated
+  catalogue captures before merging any; no tracked file changes, so it rides any Zotero sitting, move 22's or move 28's
+  (model: sonnet)
 
 ## Closed and transferred
 
