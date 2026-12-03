@@ -239,6 +239,10 @@ reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked sp
   a field-measured width in fwapg's table, which the sets do not read), and the evidence carries no parent stream
   order, so the scoring does not pass the exception to `.set_rule_in()` at all.
 - **Gradient is link's segment gradient**, as the tuned rules read it; bcfishpass reads its own segments'.
+- **The waterbody filter is the population's.** bcfishpass draws rearing only on a river polygon or a line in no
+  waterbody. The tuned rules' population already leaves out river, wetland and lake visits, but keeps a line inside
+  a small wetland or a manmade waterbody: 2 of the 4,858 visits sit on such a line (14 on link's segment's waterbody
+  key), none with chinook, and the sets read them as bcfishpass would not.
 - **Two MAD sources.** fwapg has no MAD at 1,539 of the 4,858 visits: 1,465 in the 16 groups where it has none
   (exactly `example_psf_fraser`'s unlisted groups and `example_cwf`'s width groups) and 74 in the other 29; wet has
   one at every visit. No visit carries more than 100 m³/s on either.
@@ -261,4 +265,5 @@ reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked sp
   stops unless it gives the published run back; scores the grid with the seven set rows (`set_<set>`, with `_wet` or `_fwapg` where it reads MAD,
   passed over by the pick) with the bootstrap and nested selection, and again on seeds 55 to 58; and writes the readings from
   `knw_tune_score()`'s `group_dev` and `group_null`. `ch_rear_run.csv` records the bcfishpass and knowledge
-  commits, the run, the evidence, the population, the settings and the counts quoted above.
+  commits, the run, the evidence, the population, the settings and the counts the caveats quote (visits with a
+  field-measured width, first-order visits, MAD over 100 m³/s and missing on each source, waterbody visits).

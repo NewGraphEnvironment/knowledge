@@ -1,6 +1,6 @@
 verdict rule: research/parameter_sets.md first committed at 6464baa6384c9042261b76094ff932a2d1fba76e and unchanged since
-HEAD:         b942fe646ef4f3fa01cc3cbfb04f674f2c690452 
-started:      2026-12-02T22:40:54Z 
+HEAD:         12478e422101520de8a05ed0f1bc9940b7e22a1a 
+started:      2026-12-02T23:52:46Z 
 workers:      8 
 
 published run: 20261103_0838 recommended mad>=0.75|g<=0.09|Q3@D1000 
@@ -22,6 +22,12 @@ population: 7823 visits in 111 groups; modelled 4858 visits, 234 with chinook, 4
                                  29                                  16 
                 psf_unlisted_visits             psf_unlisted_detections 
                                1465                                  54 
+                 visits_field_width      first_order_visits_field_width 
+                               2318                                 256 
+           visits_on_waterbody_line         visits_on_waterbody_segment 
+                                  2                                  14 
+    detections_on_waterbody_segment 
+                                  0 
 
 visits in / detections in:
                  rule visits_in detections_in
@@ -35,17 +41,17 @@ visits in / detections in:
               default      2639           189
                  pick      1400           197
 
-scored 6149 rules on seed 54 in 10.2 min
+scored 6149 rules on seed 54 in 10.1 min
 control: largest held-out difference from the published table 0; nested 1322.6767, seeds 4, boot 0.095
       folds  population       rules dev_heldout        pick recommended 
        TRUE        TRUE        TRUE        TRUE        TRUE        TRUE 
   in_region        n_in n_detect_in   converged     summary 
        TRUE        TRUE        TRUE        TRUE        TRUE 
-scored 6156 rules on seed 54 in 2.8 min
+scored 6156 rules on seed 54 in 2.5 min
 scored 6156 rules on seed 55 in 2.5 min
-scored 6156 rules on seed 56 in 2.3 min
-scored 6156 rules on seed 57 in 2.3 min
-scored 6156 rules on seed 58 in 2.4 min
+scored 6156 rules on seed 56 in 2.4 min
+scored 6156 rules on seed 57 in 2.6 min
+scored 6156 rules on seed 58 in 2.7 min
 
 joint call: best mad>=0.75|g<=0.09|Q3@D1000 (1222.169), 102 rules in the region; joint region holds the published pick: TRUE
                        rule       kind visits_in detections_in dev_heldout
@@ -147,4 +153,4 @@ agreement over all 45 groups (visits / detections):
    set_psf_fraser_wet    pick                  all  set_only    250          7
 
 wrote data/tune/parameter_sets/ch_rear_scores.csv data/tune/parameter_sets/ch_rear_by_group.csv data/tune/parameter_sets/ch_rear_agree.csv data/tune/parameter_sets/ch_rear_cw_mad.csv data/tune/parameter_sets/ch_rear_run.csv 
-finished: 2026-12-02T23:03:29Z 
+finished: 2026-12-03T00:15:45Z 
