@@ -254,8 +254,8 @@ reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked sp
 
 ## Specification
 
-- `data-raw/parameter_sets_read.R` reads bcfishpass's `parameters/` (both files and the README of each example
-  folder) and the chinook SQL over HTTPS at `7bafb952`, stops unless the SQL still reads the predicates rendered
+- `data-raw/parameter_sets_read.R` reads bcfishpass's `parameters/` (both files of each example folder, and its README
+  where it has one) and the chinook SQL over HTTPS at `7bafb952`, stops unless the SQL still reads the predicates rendered
   here, and writes `ch_sets.csv` (one row per folder and link's `default`: rearing and spawning thresholds, method
   counts, the 45 groups' methods, the distinct rule ids, why a folder is not scored, the README's words on discharge
   and the SQL's discharge table with its lines) and `ch_set_methods.csv` (folder, group, method).

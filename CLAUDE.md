@@ -203,8 +203,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   published tables with `flow_0801_0930` on every visit and the window walk's rows on `pick@0815-0915`, built without
   `0310`, so it has no ledger and `0320` cannot read it.
 - `data/tune/parameter_sets/` (tracked, #276) — bcfishpass's example parameter sets reduced to their chinook rules at
-  one pinned bcfishpass commit (`data-raw/parameter_sets_read.R`) and their rearing rules scored beside the published
-  chinook rearing grid (`data-raw/parameter_sets_score.R`, `ch_rear_*.csv`); `research/parameter_sets.md`
+  one pinned bcfishpass commit (`data-raw/parameter_sets_read.R`) and the rearing rules that cover enough of the 45
+  groups scored beside the published chinook rearing grid (`data-raw/parameter_sets_score.R`, `ch_rear_*.csv`); `research/parameter_sets.md`
   is the write-up. `0325`, `0330` and `knw_thresholds_table()` never read it, and a chinook promotion stales it (its
   run table names the tuning run it was scored beside).
 

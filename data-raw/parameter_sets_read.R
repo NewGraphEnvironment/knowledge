@@ -20,7 +20,8 @@
 #     link's `default` CH row and method file are listed beside them, read at the link commit the published
 #     evidence was built on (the ledger's `run_link_sha`), from the link repository at LINK_REPO.
 #
-# INPUT:  bcfishpass at `bfp_sha` over HTTPS (each example folder's two CSVs and README, the CH SQL);
+# INPUT:  bcfishpass at `bfp_sha` over HTTPS (each example folder's two CSVs, its README where it has
+#         one, and the CH SQL);
 #         data/tune/CH_rear_{groups,summary}.csv; the evidence ledger the summary names; the link repository at
 #         LINK_REPO (default ../link). No database.
 # OUTPUT: data/tune/parameter_sets/ch_sets.csv          one row per example folder, and link's `default`
