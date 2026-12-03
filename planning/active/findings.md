@@ -16,8 +16,7 @@ Start it with `/planning-init <this issue> park review`.
   `bull_trout_life_history` (#264), `bull_trout_tuned`, `chinook_rearing_tuned` and `grayling_rearing_tuned` (#211's
   pages), `fdis_export` (#266; also sections and age), `field_gradient` (new issue), `grayling_life_history` (#292),
   `habitat_thresholds_tuned` (#267; also sections). Age only: `bt_spawning`, `habitat_weights`, `ip_models` (new
-  issues), `habitat_literature` (#311). Duplicate search over all states for each new file's name: no issue re-verifies or folds one (#33, #64, #70, #320 and
-  #322 name them for other work).
+  issues), `habitat_literature` (#311). Duplicate search over all states for each new file's name: no issue re-verifies or folds one.
 - Claims: move 20's umbrella #272 is claimed (branch not on origin); no other open move umbrella is. #219 and #276 carry
   `in-flight`; #219's branch merged in PR #319.
 - `umbrella.sh`: #139 lists #141, #140, #280, #281 (next #280); #70 and #132 read as `?` rows (order column first);

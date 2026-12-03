@@ -103,8 +103,7 @@ names both).
 
 ### Research issues to file (not placed this pass)
 
-Duplicate search: no issue, open or closed, re-verifies or folds any of the four files (#33, #64, #70, #320 and #322 name
-them in their bodies for other work). Bodies in `findings.md`, "Research issue
+Duplicate search: no issue, open or closed, re-verifies or folds any of the four files. Bodies in `findings.md`, "Research issue
 bodies".
 
 1. `research/bt_spawning.md: re-verify against what it describes` (age: verified 2026-10-02, 1,145 words)
