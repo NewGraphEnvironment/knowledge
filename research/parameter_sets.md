@@ -25,7 +25,7 @@ inside it in none of 200 bootstrap resamples.
   1.5 m wide or carrying more than 0.28 m³/s of mean annual discharge (MAD). They differ in which groups use width
   and which use MAD. `example_newgraph`'s rule is link's `default`.
 - **How they were judged.** A rule is scored on how well it predicts, on groups the fit never saw, whether chinook
-  were caught at a visit (held-out deviance; lower is better). Seven set rows were scored (three sets, two of them on both MAD sources, and an all-MAD rule); each joined the published grid of 6,149 rules
+  were caught at a visit (held-out deviance; lower is better). Seven set rows were scored (`ch_rear_scores.csv`); each joined the published grid of 6,149 rules
   as a candidate the pick passes over, after the published grid alone had given the published run back
   exactly.
 - **What came back.** Every set row, on either MAD source, **trails** the tuned rules. Against `default` most are
