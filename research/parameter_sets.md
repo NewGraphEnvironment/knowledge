@@ -15,7 +15,7 @@ scored by these tests and is #323.
 
 **bcfishpass's example chinook rearing rules predict where chinook were caught about as well as link's `default`
 does, and well short of the tuned rule.** Scored by the tuned rules' own tests, on the same 4,858 electrofishing
-visits in the same 45 watershed groups, each set is 210 to 262 units of held-out deviance behind the best rule (2.4
+visits in the same 45 watershed groups, each scored set row is 210 to 262 units of held-out deviance behind the best rule (2.4
 to 2.9 times its SE). Each is outside the one-SE region on the main folds and on all four other fold seeds, and
 inside it in none of 200 bootstrap resamples.
 
@@ -25,12 +25,12 @@ inside it in none of 200 bootstrap resamples.
   1.5 m wide or carrying more than 0.28 m³/s of mean annual discharge (MAD). They differ in which groups use width
   and which use MAD. `example_newgraph`'s rule is link's `default`.
 - **How they were judged.** A rule is scored on how well it predicts, on groups the fit never saw, whether chinook
-  were caught at a visit (held-out deviance; lower is better). Each set joined the published grid of 6,149 rules
+  were caught at a visit (held-out deviance; lower is better). Seven set rows were scored (three sets, two of them on both MAD sources, and an all-MAD rule); each joined the published grid of 6,149 rules
   as a candidate the pick passes over, after the published grid alone had given the published run back
   exactly.
 - **What came back.** Every set row, on either MAD source, **trails** the tuned rules. Against `default` most are
-  within one SE; `example_cwf` and an all-MAD rule on wet's MAD are ahead of it by just over one SE. Every set
-  that reads MAD scores worse on fwapg's MAD, the source bcfishpass reads, than on wet's.
+  within one SE; `example_cwf` and an all-MAD rule, both on wet's MAD, are ahead of it by just over one SE.
+  Every set row that reads MAD scores worse on fwapg's MAD, the source bcfishpass reads, than on wet's.
 - **Channel width against MAD.** On wet's MAD, MAD scores better than channel width over the 45 groups by the rule
   set beforehand (by 29.1 against an SE of 25.1); on fwapg's, in the 29 groups where it has a value, neither does.
 
@@ -48,7 +48,7 @@ inside it in none of 200 bootstrap resamples.
 | `example_psf_fraser` or all MAD, fwapg's MAD | 1484.6 | 262.5 | 89.8 | trails |
 | no rule | 1509.3 | | | |
 
-**What this is not.** It scores each set's segment predicate alone, as the tuned rules are scored. bcfishpass then
+**What this is not.** It scores each set row's segment predicate alone, as the tuned rules are scored. bcfishpass then
 keeps rearing only on spawning streams or where it connects to spawning (the caveats give the rule), and link's
 third stage, which the tuning leaves out, drops rearing with no spawning within 10 km; so this is not a score of
 bcfishpass's full chinook model on its own network.
@@ -82,7 +82,7 @@ unlisted ones.
 
 ### What is scored
 
-Each set's rearing rule is read at each visit of the published chinook rearing population (run `20261103_0838`:
+Each scored set's rearing rule is read at each visit of the published chinook rearing population (run `20261103_0838`:
 4,858 visits in the 45 groups with both outcomes, 234 with chinook), as bcfishpass's chinook SQL reads a stream
 segment: gradient at most the set's maximum, on link's segment gradient; in a channel-width group a width of at least
 1.5 m (the tuned rules' width, `cw_deploy`); in a MAD group a MAD above 0.28 and at most 100 m³/s; nothing in a group
@@ -90,7 +90,7 @@ the set does not list. MAD is read twice, from wet (`mad_pick`, the tuned rules'
 source the sets were drawn on). An all-MAD row (`allmad`, gradient 5 %, MAD in all 45 groups) is scored beside them
 for the channel width against MAD comparison.
 
-The sets are scored as the tuned rules were: each joins the published grid of 6,149 rules as a candidate the pick
+The scored sets are scored as the tuned rules were: each set row joins the published grid of 6,149 rules as a candidate the pick
 passes over while any published rule is in the region, and the grid is scored on the published five folds of groups (seed 54), each group scored only when
 held out, with the bootstrap, the nested selection and four more fold seeds (55 to 58). A lower held-out deviance is
 better. Before the sets are scored, the published grid alone must give the published run back, or the scoring stops.
@@ -159,15 +159,15 @@ region: by the verdict rule, each **trails**. The tuned pick is in the region on
 | link's `default` | 2,639 | 189 | 238.3 | 95.0 | | |
 | tuned pick | 1,400 | 197 | 0 | | −238.3 | 95.0 |
 
-A negative difference against `default` favours the set. Only `example_cwf` and the all-MAD rule on wet's MAD are
+A negative difference against `default` favours the set. Only `example_cwf` and the all-MAD rule, both on wet's MAD, are
 ahead of `default` by more than one SE, and by little more. link's `default_tuned` rule, `mad>=0.28|g<=0.0549|none`,
 is ahead of it by 39.0 (SE 29.0).
 
 ### Against the nested selection
 
 The best rule is the lowest of thousands of rules scored on the same groups, so its 1222.2 flatters the tuning. The
-nested selection, which chooses on four folds and scores the fifth, totals 1322.7, and every set's total (1432.6 to
-1484.6) is above it. Fold by fold the sets are behind it on four of the five folds. On fold 4 every set (279.8 to
+nested selection, which chooses on four folds and scores the fifth, totals 1322.7, and every set row's total (1432.6 to
+1484.6) is above it. Fold by fold the set rows are behind it on four of the five folds. On fold 4 every set row (279.8 to
 286.6), `default` (276.2) and no rule (283.4) score lower than the nested selection's 297.0: the rule chosen on the
 other folds did worse there than no rule did.
 
@@ -211,14 +211,14 @@ visits that caught chinook, over the 45 groups and group by group. Two examples:
 | `example_fptwg` | 936 (158 chinook) | 1,562 (24) | 464 (39) | 1,896 (13) |
 | `example_cwf`, wet | 749 (113) | 576 (14) | 651 (84) | 2,882 (23) |
 
-The sets put in many visits where chinook were seldom caught (1.5 % of `example_fptwg`'s visits the pick leaves
+These two put in many visits where chinook were seldom caught (1.5 % of `example_fptwg`'s visits the pick leaves
 out) and leave out visits the pick puts in where they often were (8.4 % for `example_fptwg`, 12.9 % for
 `example_cwf`).
 
 ## Spawning
 
 The visits carry no chinook spawner evidence, so `CH_spawn` is `no_response` in the published run and the tests the
-tuned rules face cannot score the spawning sets. `ch_sets.csv` lists each set's spawning thresholds beside link's
+tuned rules face cannot score the spawning sets. `ch_sets.csv` lists each set's spawning thresholds (`example_ccira` has none) beside link's
 `default` (read at link `193cb8aa`, the commit the published evidence was built on) with the predicate bcfishpass's
 SQL applies, in the groups its species-presence table marks as holding chinook: gradient at most 3 % (`example_cwf`, `example_psf_fraser`), 4 % (`example_fptwg`, `example_testing`) or
 4.49 % (`example_newgraph`, and link's `default`); in a channel-width group a width over 4 m or a river polygon; in a
@@ -230,18 +230,18 @@ reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked sp
 
 - **The segment predicate only.** bcfishpass keeps rearing only on spawning streams and in clusters connected to
   spawning (downstream of it, or upstream within 10 km with no 5 % slope between); the tuned rules are scored
-  without link's third stage, which drops rearing with no spawning within 10 km, and so are the sets.
+  without link's third stage, which drops rearing with no spawning within 10 km, and so are the set rows.
 - **Width is `cw_deploy`.** bcfishpass reads fwapg's channel width table, which holds field measurements at 2,318
   of the 4,858 visits (48 %): scoring a width rule against the visits' own measured widths would credit it with what
-  was measured at the visit, so the sets read the tuned rules' modelled width.
+  was measured at the visit, so the set rows read the tuned rules' modelled width.
 - **The first-order exception is not read here.** bcfishpass passes a first-order stream off a parent of order 5
-  or more whatever its width, but only where a width exists. The sets read `cw_deploy`, which has no value at any of
+  or more whatever its width, but only where a width exists. The set rows read `cw_deploy`, which has no value at any of
   the population's 1,082 first-order visits (fwapg models no width on first-order streams; 256 of those visits carry
-  a field-measured width in fwapg's table, which the sets do not read), and the evidence carries no parent stream
+  a field-measured width in fwapg's table, which the set rows do not read), and the evidence carries no parent stream
   order, so the scoring does not pass the exception to `.set_rule_in()` at all.
 - **Gradient is link's segment gradient**, as the tuned rules read it; bcfishpass reads its own segments'.
 - **The waterbody filter is the population's.** bcfishpass draws rearing only on a river polygon or a line in no
-  waterbody, and the sets do not test it: 2 of the 4,858 visits sit on an Atlas line inside another waterbody, none
+  waterbody, and the set rows do not test it: 2 of the 4,858 visits sit on an Atlas line inside another waterbody, none
   with chinook.
 - **Two MAD sources.** fwapg has no MAD at 1,539 of the 4,858 visits: 1,465 in the 16 groups where it has none
   (exactly `example_psf_fraser`'s unlisted groups and `example_cwf`'s width groups) and 74 in the other 29; wet has
