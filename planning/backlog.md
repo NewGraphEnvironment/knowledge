@@ -87,7 +87,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 17 | #248 | 12: layers for report repos (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/296 | I | — | opus |
 | - [ ] 18 | #270 | 27: FDIS counts by age class, the workbook second source (1 issue) | open | I | 17, 20 | opus |
 | - [x] 19 | #271 | 28: link-helper temp tables, the score cache's reading (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/294 | E | — | sonnet |
-| - [ ] 20 | #272 | 29: research files folded into topic statements (9 issues; PR #293 closed four) | open | K | — | sonnet |
+| - [x] 20 | #272 | 29: research files folded into topic statements (9 issues; PR #293 closed four) | done: https://github.com/NewGraphEnvironment/knowledge/pull/293 | K | — | sonnet |
 | - [x] 21 | #273 | 30: dormant Zotero libraries merged, personal library triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/298 | L | — | opus |
 | - [ ] 22 | #306 | 31, 32: `0270`'s uploads and entities, `0150` on cred's item record and WAL read (5 issues) | open | M | 20, 24 | opus |
 | - [ ] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (2 issues) | open | N | 20, 22 | fable then opus |
@@ -474,7 +474,7 @@ share scores). Both found while building #226. Gate: what a cache written withou
 
 ### 29. Research files folded into topic statements
 
-- [ ] Carried by move 20, #272
+- [x] Carried by move 20, #272 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/293)
 
 #261 (`chinook_window_flow.md`, whose verdict-rule guard in `data-raw/chinook_window_tune.R` moves with it) and the
 seven files the research-file check flagged on 2026-11-24: #263 (`bayesian_alignment.md`), #264
