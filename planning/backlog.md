@@ -115,7 +115,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 30 | #344 | 43: research files folded, the last PR (2 issues) | open | T | 29, 31 | sonnet |
 | - [ ] 31 | #342 | 44: research files re-verified (4 issues) | open | U | — | sonnet |
 | - [ ] 32 | #345 | 45: the workbook second source (1 issue) | **waiting** on #346's code fix (not the evidence rebuild it leads to), which #333's body now names as its first task (filed after this pass's go; the next pass places it) | I | 23, 29 | opus |
-Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 next (in flight; it goes before move 32, which also edits `0250`), then #323, chinook spawning scored against bcfishpass's known
+Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 next, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under terms not yet settled), then #331, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
 #101; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
