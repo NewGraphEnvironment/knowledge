@@ -57,3 +57,16 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-04
+
+- Merged origin/main (v0.7.0, #276); the plan files it moved (CLAUDE.md, NEWS.md, inst/NOTICE.md, scripts/README.md)
+  changed only in sections this plan does not edit, so the plan stands.
+- Gate answers read from #270's body (OWNER): two PRs; the age tables and the codes table join v3. Recorded in
+  task_plan.md; "## Open decisions" removed.
+- `members_check.sh`: `FREE #245`.
+- Filed the workbook second source as #333; #245's body now points its workbook half there.
+- Proof build assembled in this worktree (`data/fdis/`: the four manifest entries linked to the main checkout, the
+  build files copied; catch/fish/sites md5s equal in the main checkout and knowledge-231, passes and pass_catch from
+  knowledge-231). Baseline `PLACE=FALSE 0230`: "wrote nothing; kept catch.rds, fish.rds, passes.rds, pass_catch.rds
+  (contents equal)", md5s unchanged (`scripts/logs/fdis/20261204_fdis_load-place-false-baseline.log`).

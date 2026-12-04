@@ -13,7 +13,7 @@ upload (#219).
 ## Decided at the gate
 
 Parked for the coordinator's plan gate: nobody approved this draft in its pane. The decisions below are mechanism,
-decided in the plan (mechanism is a promoted class); the two real forks are under `## Open decisions`. The Plan review
+decided in the plan (mechanism is a promoted class); the two real forks were answered at the plan gate (last bullet). The Plan review
 (`review-plan.md`) changed several of them; each says so.
 
 - **The age tables are rebuilt only through `PLACE=FALSE 0230`**, never a full `0230`, whose placement does not
@@ -65,31 +65,20 @@ decided in the plan (mechanism is a promoted class); the two real forks are unde
   and `0230` only calls it. `inst/NOTICE.md` already covers `data/fdis_*.csv` (its FDIS row), so the codes table needs
   no NOTICE edit (review G5).
 
-## Open decisions
-
-1. **One PR or two.** Recommended: two. This PR carries the age split (the FDIS load, no database, checked byte for byte
-   by `PLACE=FALSE`); the workbook second source becomes its own issue naming move 18 (Phase 1), because it needs the
-   database's bcfishobs snapshot, a fresh bcfishobs load to check the class-3 rate against, and the workbooks, which are
-   ignored and held on one machine. If the owner says one PR, Phase 1's issue draft becomes phases here instead and the
-   build needs the database's host.
-2. **Whether the age tables, and the code reading, join `knowledge/fdis/v3` before its first upload.** Recommended: yes,
-   as three tables: the two age tables, carrying the code as recorded, and `fdis_age_codes`, the reading as its own
-   lookup. v3 is not yet uploaded, and #219's owed upload already runs `PLACE=FALSE 0230` and `ONLY=passes 0240` for the
-   pass tables, so the age CSVs come from the same two commands; added after the upload they would be a new version (a
-   change of tables is a new version, CLAUDE.md, the FDIS section). Publishing the reading as a lookup, not inside the
-   age tables, keeps a revised reading from moving the age tables (the review's S1: which form is published is a
-   data-meaning choice, so it is named here). If yes, Phase 4's v3 items run, and #219's body names the three tables in
-   its owed upload step. If no, Phase 4 stops at the CSVs and the tables stay local.
+- **Answered at the plan gate, 2026-12-03 (issue body, OWNER).** (1) Two PRs: this PR carries the age split, and the
+  workbook second source is filed as its own issue naming move 18 (Phase 1). (2) Yes: the two age tables and the code
+  reading join `knowledge/fdis/v3` before its first upload, as three tables (`fdis_catch_age`, `fdis_pass_catch_age`,
+  `fdis_age_codes`), so Phase 4 runs.
 
 ## Phase 1: Before building
 
-- [ ] `bash "$T/skills/_shared/members_check.sh" <origin> 270 270-backlog-move-18-fdis-counts-by-age-class --batch 27`
+- [x] `bash "$T/skills/_shared/members_check.sh" <origin> 270 270-backlog-move-18-fdis-counts-by-age-class --batch 27`
   (`T` from `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the
   line under `## Open decisions` and stop.
-- [ ] Read the owner's answers first: the issue body's last `### Answered at the plan gate` subsection, if any; record
+- [x] Read the owner's answers first: the issue body's last `### Answered at the plan gate` subsection, if any; record
   them under "Decided at the gate" and move them out of `## Open decisions`. Each phase below that depends on one says
   which.
-- [ ] If open decision 1 is two: file the workbook second source as its own issue, naming move 18 and #245, carrying
+- [x] If open decision 1 is two: file the workbook second source as its own issue, naming move 18 and #245, carrying
   #245's "The workbook second source" section and what planning found: `0310` already writes
   `data/fdis/derived/workbook_sites.csv` and `workbook_species.csv` (review S3) and `knw_fiss_visits()` turns `0250`'s
   evidence into site × species × method rows with the step-2 effort; `0250` dedupes against the export by date, UTM
@@ -99,13 +88,13 @@ decided in the plan (mechanism is a promoted class); the two real forks are unde
   workbooks under `data/<wsg>/fiss_xls/`. Leave it out of `planning/backlog.md`: the next `/backlog-sweep` places it.
   Edit #245's body: the age half is this PR's, the workbook half continues in the new issue, linked (review O2: done
   first, so the body is right before the PR).
-- [ ] Assemble the proof build (review B3, O1). In this worktree make `data/fdis/` a real directory; link into it every
+- [x] Assemble the proof build (review B3, O1). In this worktree make `data/fdis/` a real directory; link into it every
   top-level entry of the main checkout's `data/fdis/` except `build/` and `derived/` (`0230` md5-checks all 26 files
   `MANIFEST.md5` lists, `fiss-database-structure/` and `queries/` among them); make `data/fdis/build/` a copy of the main
   checkout's `catch.rds`, `fish.rds`, `sites.rds` and `reconcile.csv` and of the `passes.rds` and `pass_catch.rds` held in
   the `knowledge-231` worktree's build (the only built pass files; its `catch.rds`, `fish.rds` and `sites.rds` share the
   main checkout's md5s, checked before copying). Record every md5.
-- [ ] Baseline: on this branch before any code change, `PLACE=FALSE Rscript scripts/0230-fdis-load.R` must print
+- [x] Baseline: on this branch before any code change, `PLACE=FALSE Rscript scripts/0230-fdis-load.R` must print
   "wrote nothing; kept catch.rds, fish.rds, passes.rds, pass_catch.rds (contents equal)". If it does not, stop and write
   why under `## Open decisions`. Log to `scripts/logs/fdis/`.
 
