@@ -1,5 +1,22 @@
 # Changelog
 
+## knowledge (development version)
+
+- `scripts/0150-store.R` reads Zotero through cred’s guarded copy of the
+  database and its log (`crd_zot_snapshot()`, cred 0.12.0), so a store
+  build sees what Zotero has synced and not yet checkpointed
+  ([\#130](https://github.com/NewGraphEnvironment/knowledge/issues/130));
+  its own copy of the guard and the warning about an unread log are
+  gone. Every action needs cred 0.13.0, which records each document’s
+  Zotero item beside its attachment path
+  ([\#14](https://github.com/NewGraphEnvironment/knowledge/issues/14)),
+  and a new `ACTION=check` compares that record with Zotero now
+  (`crd_store_check()`). The ten stores built from Zotero were rebuilt
+  so the record fills. A push’s log names no other repository
+  ([\#290](https://github.com/NewGraphEnvironment/knowledge/issues/290)).
+  `data-raw/zotero_copy_check.R` tests cred’s guard beside the scripts’
+  own.
+
 ## knowledge 0.9.0
 
 - FDIS counts by age code
