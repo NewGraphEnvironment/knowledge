@@ -137,14 +137,14 @@ section.
 ## Phase 4: close
 
 - [x] `NEWS.md` bullet (data and evidence change; `Bump: patch` in the PR body).
-- [ ] `/code-check branch` (three-round floor), fixes as follow-up commits.
+- [x] `/code-check branch` (three-round floor), fixes as follow-up commits.
 - [ ] `/planning-archive`, then `/gh-pr-push` (`Closes #281`).
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: 0250's baseline run reproduces the tracked outputs before any edit; after the edit, the

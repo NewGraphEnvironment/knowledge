@@ -92,3 +92,15 @@ mandate; the merge stays with me.
   range, 13 on a stream-branch edge type, 10 with no natural barrier downstream; none of the 10 has electrofishing
   effort. 300 in-range sites lie on river-polygon lines, 245 of them on 5 m3/s or more. The own-line lookup first ran
   10 min unfinished: the temp table's double `blue_line_key` kept the integer index out; cast, it takes seconds.
+
+## Phase 4, 2026-12-04
+
+- `/code-check branch`: six rounds, ended on round 5's enumeration of the 84 sentences and hand-written lists the
+  branch wrote or changed (round 6 reviewed round 5's one fix). Round 2 found a defect inside round 1's fix (the
+  stamp's glob expanded by the shell), and rounds 3-4 inside the prose fixes. Round 3 found that `knw_fiss_visits()`
+  reads workbook effort only from rows coded `EF` and sums a pass's seconds once per species row: filed as #346
+  (pre-existing, outside this branch), with a task in #333's body.
+- Full `devtools::test()`: 505 tests, 1 failure, `test-vignette-data.R` "every ignored source of the methodology
+  article, where present, is unchanged", only while `data/fdis/derived` was symlinked to m4's main checkout, whose
+  `fdis_sites.csv` is the older archived copy (2de46c60) rather than the one the bundle pins. With the symlink removed
+  the file passes (0 failed, 2 skipped). The branch reads no `fdis_sites.csv`.
