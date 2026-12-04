@@ -369,11 +369,15 @@ The 2022 `Details*` files contain every 2020 fish row, and exact duplicate rows 
 from it, and `research/fdis_export.md` is the reference. The FWA "field measurement" channel
 widths are these same sites, so never score the width model against them.
 The visit tables sum over passes; the passes themselves are `0230`'s `passes.rds` and `pass_catch.rds`
-(`knw_fdis_passes()`, #225), published as `fdis_passes` and `fdis_pass_catch` in v3. They are built before placement
-and read no database, so `PLACE=FALSE 0230` rebuilds them, `catch.rds` and `fish.rds` and stops before placement: it
-writes the ones absent (a restore brings back `fish.rds` but not `catch.rds` or the passes), keeps any present whose
-contents match, so their bytes stay the build's, and refuses any that differ; then `ONLY=passes 0240` writes the pass
-CSVs and nothing else (a full `0240` would rewrite the restored, md5-pinned `fdis_sites.csv`, which carries each
+(`knw_fdis_passes()`, #225), published as `fdis_passes` and `fdis_pass_catch` in v3. `counts` records each count by
+age code, and often by length range: `catch_age.rds` and `pass_catch_age.rds` keep the age split, the counted number
+per visit (pass), species and code as recorded (`knw_fdis_age_catch()`, #245; `fdis_catch_age` and
+`fdis_pass_catch_age` in v3), and the tracked `data/fdis_age_codes.csv` (published as `fdis_age_codes`) reads each code,
+so a revised reading never moves the age tables; `0230` refuses a code the table lacks. These are built before
+placement and read no database, so `PLACE=FALSE 0230` rebuilds them, `catch.rds` and `fish.rds` and stops before
+placement: it writes the ones absent (a restore brings back `fish.rds` but not `catch.rds`, the passes or the age
+tables), keeps any present whose contents match, so their bytes stay the build's, and refuses any that differ; then
+`ONLY=passes 0240` writes the pass and age CSVs and nothing else (a full `0240` would rewrite the restored, md5-pinned `fdis_sites.csv`, which carries each
 visit's fished span, `upstream_route_measure` and `flag_span_capped`, since #231). A full `0230` also
 rewrites `sites.rds`,
 which need not reproduce: on 2026-11-20 a rerun on another database and fresh 0.53.0 placed 245 of 51,587 visits

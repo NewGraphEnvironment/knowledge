@@ -1,0 +1,13 @@
+Fri Dec  4 00:58:27 UTC 2026
+a7b790eb98091dd6099c29defc9a5f2d0a069377
+Cache verified: 26 files match MANIFEST.md5
+Repeated surveys: 1431 visits dropped from 1308 groups
+Passes: 61388 passes, 73567 pass x species rows; status fish 35642, nfc 25279, no_record 467; visit x species caught with no pass row (catch on a KEY with no visits.csv row): 885; visit x species whose passes sum above the visit's n_caught (counts short of measured on some pass): 161; below it: 0
+PLACE=FALSE: wrote nothing; kept catch.rds, fish.rds, passes.rds, pass_catch.rds (contents equal); sites.rds and reconcile.csv untouched in data/fdis/build
+exit=0
+a31fd7bbe2febbe31d70fc8f4cd3a161 data/fdis/build/catch.rds
+8cf273515ce2b692c3719130eac75b93 data/fdis/build/fish.rds
+ed9f261ddf151372a20b7eae41f13af1 data/fdis/build/pass_catch.rds
+ef0edabb72156fe23b784f433cccce1b data/fdis/build/passes.rds
+aab0088a3b9fe99e0b459b9a1d1fc1b6 data/fdis/build/reconcile.csv
+39f751b174aea4a14eb0dc0d3e3b126d data/fdis/build/sites.rds

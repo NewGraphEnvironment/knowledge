@@ -3,10 +3,11 @@
 # with other tables, and carries none. Every table is fingerprinted from its CSV as text, so held exact, except
 # access_check's km, read as a number and held to the evidence build's rounding (inst/receipt/evidence.yaml says why).
 # Five of its tables are the evidence build's (visits_link, visits_species, walks, bcfishobs_fdis_match, access_check),
-# which #165 found exact but access_check's km across two databases. The other eight, fdis_sites (0240),
-# fdis_repeat_surveys (0230), the passes fdis_passes and fdis_pass_catch (0230, #225) and the tables 0290, 0294 and 0296
-# build from the evidence, have not been compared across databases, so holding them exact is provisional (the passes
-# read no database).
+# which #165 found exact but access_check's km across two databases. The other eleven, fdis_sites (0240),
+# fdis_repeat_surveys (0230), the passes fdis_passes and fdis_pass_catch (0230, #225), the counts by age code
+# fdis_catch_age and fdis_pass_catch_age (0230, #245), their code reading fdis_age_codes (tracked) and the tables 0290,
+# 0294 and 0296 build from the evidence, have not been compared across databases, so holding them exact is provisional
+# (the passes, the age tables and the code reading read no database).
 receipt_keys: 1
 output: fdis
 recipe:
@@ -32,5 +33,8 @@ result:
     ch_rule_walks: {}
     fdis_passes: {}
     fdis_pass_catch: {}
+    fdis_catch_age: {}
+    fdis_pass_catch_age: {}
+    fdis_age_codes: {}
   summary:
     visits: {}
