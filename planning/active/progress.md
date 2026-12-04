@@ -72,3 +72,10 @@ mandate; the merge stays with me.
 - Research write-up, anchoring after, README, CLAUDE.md, NEWS; link#580 filed; #280 and #139 bodies edited.
 - Commits: 45009ad3 and the commit carrying this entry
 - Next: /code-check branch, /planning-archive, /gh-pr-push
+
+## Validation, 2026-12-04
+- `/code-check branch`: four rounds (05:49-06:21 UTC). Round 1: 3 findings; round 2: 7, two inside round 1's fixes;
+  round 3: 6, ended on an enumeration of every sentence and every NULL/skip path; round 4: clean over round 3's
+  changes. Fixes in fafbbd30, 14bba1bc, 59a48753; logs regenerated on the final register (md5 14534ba3, knowledge
+  59a48753). Full suite after: 2,761 passed, 0 failed, 3 skipped.
+- Owed after the archive: re-point link#580's evidence links to the final commit (round 4).
