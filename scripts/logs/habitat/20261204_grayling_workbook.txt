@@ -1,0 +1,129 @@
+What the FISS workbooks add for grayling, knowledge#281, knowledge 2e1f3c8. Evidence data/fdis/derived (md5 c746c582 6a2e28f1 2e0f0f41); fiss_evidence.csv md5 7314fb64.
+
+## Step 2 rows under each grayling label, by the group whose workbooks were parsed (a report parsed in two groups counts in both)
+ wsg_parsed         species step2_rows
+       PINE Arctic Grayling        139
+       PINE              GR         10
+       UPCE Arctic Grayling        240
+       UPCE Arctic grayling         34
+       UPCE              GR        804
+       UPCE arctic grayling          2
+
+## Workbook grayling, all methods (rows are site x method)
+ sites rows fish reports groups score score_sites
+   388  388 1100      23      7     5           5
+
+## By method; `score` counts rows with electrofishing effort (only the method `electrofishing` can score)
+              method sites rows fish reports score score_sites
+ boat electrofishing   236  236  375       7     0           0
+                  RS    61   61  243       1     0           0
+             angling    33   33  121       3     0           0
+      electrofishing    25   25  113       9     5           5
+                  TN    23   23   24       3     0           0
+                  SN     4    4   14       2     0           0
+      method unknown     2    2    2       1     0           0
+ swimming/snorkeling     2    2  202       1     0           0
+         dip netting     1    1    5       1     0           0
+             seining     1    1    1       1     0           0
+
+## By watershed group (the group fwa_indexpoint() placed the site in)
+ watershed_group_code sites rows fish reports score score_sites
+                 UPCE   308  308  692      14     4           4
+                 LPCE    36   36   45       3     0           0
+                 PINE    23   23  140       8     1           1
+                 LHAF     9    9  210       4     0           0
+                 UHAF     9    9   10       3     0           0
+           (unplaced)     2    2    2       1     0           0
+                 MURR     1    1    1       1     0           0
+Electrofished grayling the FDIS dedupe dropped as already in FDIS (0250's reconcile): 1544 fish (GR electrofishing=1542; GR boat electrofishing=2).
+Boat electrofishing: 236 sites, 375 fish; none scores.
+Backpack (method `electrofishing`): 25 sites, 113 fish; 5 score.
+
+## FDIS visits (every visit in the evidence; those that caught GR) beside the workbook GR sites, by group
+ watershed_group_code fdis_visits fdis_visits_gr workbook_sites_gr workbook_fish_gr workbook_score_sites_gr
+                 UPCE        2635            553               308              692                       4
+                 LPCE         474            107                36               45                       0
+                 PINE         544             10                23              140                       1
+                 LHAF         407             84                 9              210                       0
+                 UHAF         100             27                 9               10                       0
+                 MURR         563             17                 1                1                       0
+Province-wide, FDIS visits that caught GR: 1231, in 50 groups.
+
+build: schema fresh_default_minimal, run 20261102_203300-60ab009d; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.57.1; tokens cut-min.acc-v5.grad-seg.q-fwapg
+
+## Workbook grayling sites: placement and population funnel
+                                                  step sites fish sites_ef_effort
+                                     workbook GR sites   388 1100               4
+ placed on an FWA stream (fwa_indexpoint within 500 m)   386 1098               4
+                                   + on a link segment   315  986               4
+                                       + in GR's range   315  986               4
+                        + on a stream-branch edge type    13  104               0
+                              + not in a river polygon    13  104               0
+                            + not in a wetland or lake    13  104               0
+                 + no natural barrier to GR downstream    10   28               0
+
+## Workbook GR sites placed on an FWA stream by their own line's edge type
+ edge_type sites
+      1000    11
+      1100     9
+      1150     1
+      1200     1
+      1250   244
+      1350    55
+      1450    65
+
+## Workbook GR sites placed on an FWA stream with no link segment, by their own line's edge type
+ edge_type sites
+      1100     7
+      1350    45
+      1450    19
+
+## Workbook GR sites in GR's range on a river polygon (edge type 1250, 1350 or 1450, or a river waterbody), by MAD class
+       mad_class sites fish boat_ef_sites                   groups
+    < 0.021 m3/s    30   52            27      LHAF;LPCE;UHAF;UPCE
+ 0.021-0.05 m3/s     2    4             0                PINE;UHAF
+   0.05-0.2 m3/s    19   29            16                LPCE;UPCE
+    0.2-0.5 m3/s     3    5             3                     UPCE
+      0.5-1 m3/s     0    0             0                         
+        1-5 m3/s     1    6             0                     PINE
+       5-20 m3/s    90  215            33           PINE;UHAF;UPCE
+      >= 20 m3/s   155  567            97 LHAF;LPCE;PINE;UHAF;UPCE
+Population sites on the same blue line within 50 m of an FDIS visit in the same year and month: 1; those FDIS visits: 1, 1 in gr_use.csv's population (1 caught GR).
+
+## Population sites by group and method
+ watershed_group_code             methods sites
+                 LHAF      electrofishing     1
+                 LPCE boat electrofishing     2
+                 MURR      electrofishing     1
+                 PINE      electrofishing     2
+                 PINE         dip netting     1
+                 UHAF boat electrofishing     1
+                 UPCE      electrofishing     2
+
+## Workbook GR sites by class, beside gr_use.csv's FDIS visits (also data/gr_use_workbook.csv)
+      variable           class workbook_sites workbook_fish workbook_sites_ef_effort workbook_sites_at_fdis_visit fdis_visits fdis_gr_caught workbook_site_share fdis_gr_caught_share
+      gradient        <= 0.5 %              2            13                        0                            1         158             33                 0.2                0.144
+      gradient         0.5-1 %              1             2                        0                            0         151             29                 0.1                0.127
+      gradient           1-2 %              4             6                        0                            0         385             78                 0.4                0.341
+      gradient        2-2.49 %              0             0                        0                            0         134             19                 0.0                0.083
+      gradient     2.49-3.49 %              1             5                        0                            0         251             35                 0.1                0.153
+      gradient     3.49-5.49 %              1             1                        0                            0         295             28                 0.1                0.122
+      gradient        5.49-8 %              0             0                        0                            0         152              2                 0.0                0.009
+      gradient          8-12 %              1             1                        0                            0          49              5                 0.1                0.022
+      gradient          > 12 %              0             0                        0                            0           5              0                 0.0                0.000
+ channel_width         < 1.5 m              2             3                        0                            0          88              6                 0.2                0.026
+ channel_width         1.5-2 m              0             0                        0                            0         106              7                 0.0                0.031
+ channel_width           2-4 m              1             1                        0                            0         478             64                 0.1                0.279
+ channel_width           4-8 m              1             2                        0                            0         481            105                 0.1                0.459
+ channel_width          8-15 m              4            19                        0                            1         195             35                 0.4                0.153
+ channel_width         15-30 m              0             0                        0                            0          11              2                 0.0                0.009
+ channel_width         >= 30 m              0             0                        0                            0           4              0                 0.0                0.000
+ channel_width        no width              2             3                        0                            0         217             10                 0.2                0.044
+           mad    < 0.021 m3/s              1             1                        0                            0         445             28                 0.1                0.122
+           mad 0.021-0.05 m3/s              2             3                        0                            0         244             40                 0.2                0.175
+           mad   0.05-0.2 m3/s              3             5                        0                            0         400             75                 0.3                0.328
+           mad    0.2-0.5 m3/s              0             0                        0                            0         241             49                 0.0                0.214
+           mad      0.5-1 m3/s              3             8                        0                            0         139             18                 0.3                0.079
+           mad        1-5 m3/s              1            11                        0                            1         107             19                 0.1                0.083
+           mad       5-20 m3/s              0             0                        0                            0           2              0                 0.0                0.000
+           mad      >= 20 m3/s              0             0                        0                            0           2              0                 0.0                0.000

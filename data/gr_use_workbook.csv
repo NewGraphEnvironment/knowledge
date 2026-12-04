@@ -1,0 +1,26 @@
+variable,class,workbook_sites,workbook_fish,workbook_sites_ef_effort,workbook_sites_at_fdis_visit,fdis_visits,fdis_gr_caught,workbook_site_share,fdis_gr_caught_share
+gradient,<= 0.5 %,2,13,0,1,158,33,0.2,0.144
+gradient,0.5-1 %,1,2,0,0,151,29,0.1,0.127
+gradient,1-2 %,4,6,0,0,385,78,0.4,0.341
+gradient,2-2.49 %,0,0,0,0,134,19,0,0.083
+gradient,2.49-3.49 %,1,5,0,0,251,35,0.1,0.153
+gradient,3.49-5.49 %,1,1,0,0,295,28,0.1,0.122
+gradient,5.49-8 %,0,0,0,0,152,2,0,0.009
+gradient,8-12 %,1,1,0,0,49,5,0.1,0.022
+gradient,> 12 %,0,0,0,0,5,0,0,0
+channel_width,< 1.5 m,2,3,0,0,88,6,0.2,0.026
+channel_width,1.5-2 m,0,0,0,0,106,7,0,0.031
+channel_width,2-4 m,1,1,0,0,478,64,0.1,0.279
+channel_width,4-8 m,1,2,0,0,481,105,0.1,0.459
+channel_width,8-15 m,4,19,0,1,195,35,0.4,0.153
+channel_width,15-30 m,0,0,0,0,11,2,0,0.009
+channel_width,>= 30 m,0,0,0,0,4,0,0,0
+channel_width,no width,2,3,0,0,217,10,0.2,0.044
+mad,< 0.021 m3/s,1,1,0,0,445,28,0.1,0.122
+mad,0.021-0.05 m3/s,2,3,0,0,244,40,0.2,0.175
+mad,0.05-0.2 m3/s,3,5,0,0,400,75,0.3,0.328
+mad,0.2-0.5 m3/s,0,0,0,0,241,49,0,0.214
+mad,0.5-1 m3/s,3,8,0,0,139,18,0.3,0.079
+mad,1-5 m3/s,1,11,0,1,107,19,0.1,0.083
+mad,5-20 m3/s,0,0,0,0,2,0,0,0
+mad,>= 20 m3/s,0,0,0,0,2,0,0,0

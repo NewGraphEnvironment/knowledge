@@ -79,7 +79,8 @@ git_out <- function(args) {
   out
 }
 head_sha <- substr(git_out(c("rev-parse", "HEAD")), 1, 7)
-dirty <- git_out(c("status", "--porcelain", "--untracked-files=no", "--", "data-raw/grayling_use.R", "R", "data/thresholds.csv"))
+dirty <- git_out(c("status", "--porcelain", "--untracked-files=no", "--", "data-raw/grayling_use.R",
+                   "data-raw/grayling_classes.R", "R", "data/thresholds.csv"))
 if (length(dirty)) head_sha <- paste0(head_sha, " with uncommitted changes to ", paste(trimws(dirty), collapse = ", "))
 
 vl <- read_csv(f_ev[1], show_col_types = FALSE, guess_max = 1e5,
@@ -114,23 +115,7 @@ block("Visits in GR's range by FWA edge type, and those that caught GR",
                                                            by = "edge_type"))
 
 # ---- classes --------------------------------------------------------------------------------------------------
-lab <- function(b, unit) {
-  c(paste0("< ", b[2], unit), paste0(b[2:(length(b) - 2)], "-", b[3:(length(b) - 1)], unit),
-    paste0(">= ", b[length(b) - 1], unit))
-}
-cut_lo <- function(x, b) cut(x, b, labels = FALSE, right = FALSE)   # [lower, upper)
-cut_hi <- function(x, b) cut(x, b, labels = FALSE, right = TRUE)    # (lower, upper]
-grad_b <- c(-Inf, 0.005, 0.01, 0.02, 0.0249, 0.0349, 0.0549, 0.08, 0.12, Inf)
-grad_lab <- c("<= 0.5 %", "0.5-1 %", "1-2 %", "2-2.49 %", "2.49-3.49 %", "3.49-5.49 %", "5.49-8 %", "8-12 %", "> 12 %")
-width_b <- c(-Inf, 1.5, 2, 4, 8, 15, 30, Inf)
-width_lab <- c(lab(width_b, " m"), "no width")
-mad_b <- c(-Inf, 0.021, 0.05, 0.2, 0.5, 1, 5, 20, Inf)
-mad_lab <- lab(mad_b, " m3/s")
-vars <- list(
-  gradient = list(lab = grad_lab, ref = "1-2 %", f = function(d) grad_lab[cut_hi(d$segment_gradient, grad_b)]),
-  channel_width = list(lab = width_lab, ref = "4-8 m",
-                       f = function(d) ifelse(is.na(d$cw_deploy), "no width", width_lab[cut_lo(d$cw_deploy, width_b)])),
-  mad = list(lab = mad_lab, ref = "0.2-0.5 m3/s", f = function(d) mad_lab[cut_lo(d$mad_pick, mad_b)]))
+source("data-raw/grayling_classes.R")   # grad_lab, width_lab, mad_lab and `vars`, shared with grayling_workbook_use.R (#281)
 for (v in names(vars)) {
   if (!vars[[v]]$ref %in% vars[[v]]$lab) stop("reference class ", vars[[v]]$ref, " is not a ", v, " class")
   if (anyNA(vars[[v]]$f(d0))) stop("a visit has no ", v, " class")
