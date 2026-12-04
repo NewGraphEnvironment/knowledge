@@ -233,8 +233,9 @@ the same surveys submitted twice, and are not counted again. The rest were caugh
 sites), angling and methods the workbooks record only by code (`RS`, `TN`), and only 5 sites were electrofished with a
 recorded effort, 4 of them with the fished area the tuning needs to score a visit.
 
-Placed on link's segments, 300 of the 315 sites in grayling's range lie in double-line rivers, 245 of them on rivers
-carrying 5 m³/s or more: the Peace and its large tributaries. Only 10 sites reach the small and mid-sized streams the
+Placed on link's segments, 300 of the 315 sites on a segment (all in grayling's range) lie in double-line rivers, 245
+of them on rivers carrying 5 m³/s or more: the Peace and its large tributaries. Most of the 71 sites with no segment
+lie on river side channels and connectors too. Only 10 sites reach the small and mid-sized streams the
 tables above describe, none with an electrofishing effort, and they fall in the classes where FDIS's grayling were
 caught (eight under 3.49 % gradient, all but one at or over 0.021 m³/s). They change nothing in the tables above or in
 the proposed baseline (#280). What they add is more of the picture this file already draws: where grayling are most
