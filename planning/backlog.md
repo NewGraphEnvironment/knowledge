@@ -508,9 +508,8 @@ Web API writes need Al present.
 #286 (a failed PDF upload leaves an attachment with no file, and the rerun adds a second: `ensure()` reuses or trashes
 it) and #278 (`publicationTitle` from CrossRef's `container-title` keeps `&amp;`: pass it through `plain()`, then
 correct the one held item). Gate: whether a re-run patches the held item or a one-off patch does, after reading which
-of `0270`'s comparison sites would see it as changed. If `0153`'s `upload()` comes to return the attachment key it
-creates, its callers `0275` and `0276` change with it (both compare its return to `"uploaded"` and `"exists"`), so move
-28, which edits `0276`, waits on this move.
+of `0270`'s comparison sites would see it as changed. `0153`'s `upload()` still returns a status string (it trashes
+the attachment a failed upload leaves, #306), so its callers `0275` and `0276` need no change on its account.
 
 **Touches:** `scripts/0270-habitat-collection-build.py`, `scripts/0153-reports-to-zotero.py`,
 `scripts/0275-zotero-attachments-tidy.py`, `scripts/0276-zotero-libraries-merge.py`, `scripts/README.md`
