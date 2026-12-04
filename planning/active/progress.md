@@ -74,3 +74,22 @@ The store-search runner, if its log has no `DONE` line (from the worktree root):
 ```
 for st in fraser peace habitat_modelling bull_trout sturgeon; do v=TRUE; for q in "telling juvenile kokanee from juvenile sockeye in lake surveys" "kokanee and sockeye in the same lake distinguished by size, gill rakers or genetics" "kokanee above a falls or barrier that sockeye cannot pass" "kokanee introduced or stocked into a lake or reservoir"; do echo "### store=$st query=$q"; ACTION=query STORE=$st QUERY="$q" TOPK=5 VERIFY=$v Rscript scripts/0150-store.R 2>&1; echo "### exit=$?"; v=FALSE; done; done > scripts/logs/rag/20261204_query_kokanee_existing_stores.log; echo DONE >> scripts/logs/rag/20261204_query_kokanee_existing_stores.log
 ```
+
+## Session 2026-12-04 (m4, third login): Phases 1 to 6 done, /code-check branch in flight
+
+- Phase 1: store search recorded (20 hybrid queries; readable `_hits.log`), candidate table, coverage; owner's hand
+  downloads (10) and Hyatt 2018 fetched. Phase 2: `data/sockeye_kokanee_{members,additions}.csv` (35 members, 26
+  additions). Phase 3: `0270` dry, live, dry (no `would`); `RFMHD7P5` 10 to 63 items, 58 with a PDF.
+  Phase 4: store built (49 documents; 7 scans owed OCR, #352), check ok, four queries, pushed (ETag match);
+  `habitat_modelling` 465 to 505 documents (40 added, all from `RFMHD7P5`), pushed (ETag match).
+  Phase 5: `data-raw/kokanee_presence_rules.R` (reproduces link's five counts; rule 126 present, 11 undecided of
+  137), `research/kokanee_sockeye.md` (26 quotes; full `0280` gate exits 0, 446 research quotes), meaning audit in
+  findings. Phase 6: docs, backlog split (#275 unplaced), issue bodies #304/#307/#275, follow-ups #352 (OCR) and #353
+  (duplicates).
+- Fixed a log collision: `20261204_push_habitat_modelling.log` was #306's; restored, this branch's renamed `_rfmhd7p5`.
+- Merged origin/main (e1185416), clean; tests 2,806 passed, 0 failed.
+- `0280` runs from a scratch library holding link 0.105.0 and crate 0.24.0 (`R_LIBS=`), leaving m4's link 0.78.1.
+- Commits: 33b0295c to e1185416 (see `git log`).
+- Next: `/code-check branch` round 1 spawned 18:33 UTC, findings to `planning/active/review-round1.md`; then
+  rounds 2 and 3 (floor), the verdict (4b), `/planning-archive`, `/gh-pr-push`. Owed after merge: link's kokanee
+  issue body (rule, counts, pointer), Price et al. 2019's PDF by hand.
