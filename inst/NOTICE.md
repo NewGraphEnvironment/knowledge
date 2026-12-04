@@ -99,7 +99,7 @@ The terms for redistributing these files are open in
 [#76](https://github.com/NewGraphEnvironment/knowledge/issues/76), and this notice does not cover them:
 
 - **EcoCat fish data submissions**: `data/<wsg>/fiss_*` and the tables built from them, `data/fiss_*.csv`,
-  `data/nfc.gpkg` and the counts in `data/nfc_coverage.gpkg`.
+  `data/gr_use_workbook.csv`, `data/nfc.gpkg` and the counts in `data/nfc_coverage.gpkg`.
 - **EcoCat report text**: the `priority_*` files, `data/priority_farmed_all.csv`, `data/rag_priorities.*`,
   `data/corpus_tags.csv`, the `context_*.md` files and `data/pine/reports_found.md`.
 - **bcfishpass**: `data/pine/gnis_seed_ambiguity.csv` and `data/pine/priority_pine_enriched.csv`; and the example

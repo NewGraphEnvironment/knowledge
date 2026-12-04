@@ -129,14 +129,14 @@ section.
       `cw_deploy` and `mad_pick`. Refuses a schema whose build is not the published run (`knw_build_record()`).
 - [x] Writes `data/gr_use_workbook.csv`: variable x class, workbook grayling sites and fish (and those with
       electrofishing effort), beside `gr_use.csv`'s `n_visits` and `n_detect` for `gr_caught`; and its log.
-- [ ] `inst/NOTICE.md`: the EcoCat row names `data/gr_use_workbook.csv`.
-- [ ] `research/grayling_habitat.md`: what the workbooks add (Phase 2's counts), whether their sites sit in the classes
+- [x] `inst/NOTICE.md`: the EcoCat row names `data/gr_use_workbook.csv`.
+- [x] `research/grayling_habitat.md`: what the workbooks add (Phase 2's counts), whether their sites sit in the classes
       FDIS's grayling sit in, and whether anything in #280's proposed `default` reads differently; plain-language
       walk first, specification below (`CLAUDE.md`, "Report a result as a plain-language walk").
 
 ## Phase 4: close
 
-- [ ] `NEWS.md` bullet (data and evidence change; `Bump: patch` in the PR body).
+- [x] `NEWS.md` bullet (data and evidence change; `Bump: patch` in the PR body).
 - [ ] `/code-check branch` (three-round floor), fixes as follow-up commits.
 - [ ] `/planning-archive`, then `/gh-pr-push` (`Closes #281`).
 
