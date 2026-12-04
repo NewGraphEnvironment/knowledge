@@ -89,7 +89,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 19 | #271 | 28: link-helper temp tables, the score cache's reading (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/294 | E | — | sonnet |
 | - [x] 20 | #272 | 29: research files folded into topic statements (9 issues; PR #293 closed four) | done: https://github.com/NewGraphEnvironment/knowledge/pull/293 | K | — | sonnet |
 | - [x] 21 | #273 | 30: dormant Zotero libraries merged, personal library triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/298 | L | — | opus |
-| - [ ] 22 | #306 | 31, 32: `0270`'s uploads and entities, `0150` on cred's item record and WAL read (5 issues) | open | M | 20, 24 | opus |
+| - [x] 22 | #306 | 31, 32: `0270`'s uploads and entities, `0150` on cred's item record and WAL read (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/340 | M | 20, 24 | opus |
 | - [ ] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (2 issues) | open | N | 20, 22 | fable then opus |
 | - [x] 24 | #308 | 34: the evidence gate passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/316 | O | — | sonnet |
 | - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24 | opus |
@@ -503,7 +503,7 @@ Web API writes need Al present.
 
 ### 31. `0270`'s failed uploads and CrossRef entities
 
-- [ ] Carried by move 22, #306
+- [x] Carried by move 22, #306 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/340)
 
 #286 (a failed PDF upload leaves an attachment with no file, and the rerun adds a second: `ensure()` reuses or trashes
 it) and #278 (`publicationTitle` from CrossRef's `container-title` keeps `&amp;`: pass it through `plain()`, then
@@ -516,7 +516,7 @@ the attachment a failed upload leaves, #306), so its callers `0275` and `0276` n
 
 ### 32. `0150` on cred's item record and WAL read
 
-- [ ] Carried by move 22, #306
+- [x] Carried by move 22, #306 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/340)
 
 #130 (switch `0150 ACTION=build` to cred's WAL-aware read, shipped in cred 0.12.0 with an exported guarded copy; drop
 `0150`'s copy of `snapshot()` and its check in `data-raw/zotero_copy_check.R`, the `-wal` warning and its CLAUDE.md
