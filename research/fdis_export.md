@@ -1,11 +1,12 @@
 # FDIS electrofishing export: contents, defects, and what it adds
 
-**Verified:** 2026-09-26 (Provenance: 2026-10-16; Where it lives: 2026-11-01; Repeated surveys and the evidence table: 2026-10-17; Placement: 2026-10-27; Measured vs modelled gradient: 2026-10-30; Passes, and where a record sits: 2026-11-20; the span on `fdis_sites`: 2026-11-28) · **Issues:** #18 (built from), #56 (published), #35 (repeated surveys), #91 (placement), #121 (gradient), #225 (passes), #23 (span and record), #231 (span on `fdis_sites`), #214 (fish.rds archived), NewGraphEnvironment/link#284 (consumer) ·
+**Verified:** 2026-09-26 (Provenance: 2026-10-16; Where it lives: 2026-11-01; Repeated surveys and the evidence table: 2026-10-17; Placement: 2026-10-27; Measured vs modelled gradient: 2026-10-30; Passes, and where a record sits: 2026-11-20; the span on `fdis_sites`: 2026-11-28; Counts by age code: 2026-12-04) · **Issues:** #18 (built from), #56 (published), #35 (repeated surveys), #91 (placement), #121 (gradient), #225 (passes), #23 (span and record), #231 (span on `fdis_sites`), #214 (fish.rds archived), #245 (counts by age code), NewGraphEnvironment/link#284 (consumer) ·
 **Produced by:** direct reads of `s3://fresh-bc/fdis/` and the public BCGW layers (WFS
 `DescribeFeatureType`, local `whse_fish`); placement by `data-raw/snap_candidate_check.R` and
 `data-raw/snap_limit_sensitivity.R` (`scripts/logs/fdis/20261027_snap_*`); gradient by `data-raw/site_gradient_check.R`
 (`scripts/logs/habitat/20261030_site_gradient_check.txt`); where a record sits by `data-raw/fdis_downstream_end_check.R`
-(`scripts/logs/fdis/20261119_fdis_downstream_end_check.txt`) · **Status:** evidence built (`scripts/0230`, `scripts/0240`); first calibration read below.
+(`scripts/logs/fdis/20261119_fdis_downstream_end_check.txt`); the age codes by `data-raw/fdis_age_codes.R` and
+`data-raw/fdis_age_size_check.R` (`scripts/logs/fdis/20261204_fdis_age_*`) · **Status:** evidence built (`scripts/0230`, `scripts/0240`); first calibration read below.
 
 ## Provenance
 
@@ -44,7 +45,7 @@ which is **one electrofishing pass**. A **site visit** is the first three parts.
 | `2020-11-16/visits.csv` | 62,892 | pass | UTM, dates, fishing time (s), fished length/width (m), EF settings, agency |
 | `2020-11-16/habitat.csv` | 26,565 | pass | `GRADIENT11..22` (%), `CHANNELWIDTH1..7`, `WETTEDWIDTH1..7` (m), bed material, temperature; no saved query |
 | `2020-11-16/details.csv` | 326,388 | fish | species, length (mm), weight, age, sex, egg count, maturity |
-| `2020-11-16/counts.csv` | 114,217 | pass × species × age | number caught, min/max length |
+| `2020-11-16/counts.csv` | 114,217 | pass × species, by age and often by length range | number caught, min/max length, age code |
 | `2022-03-22-ef-export/Details*.csv` | 341,607 | fish | same fields as `details` plus UTM, watershed code, gazetted name |
 
 - **The 2022 fish files contain every 2020 fish row.** Compared as a multiset on (KEY, species,
@@ -61,9 +62,54 @@ which is **one electrofishing pass**. A **site visit** is the first three parts.
   passes and 73,567 pass x species rows; 35,642
   passes caught a fish, 25,279 recorded only "no fish caught" and 467 have no catch record (unknown, never zero).
   Every kept visit's passes number its `n_pass` and sum to its fishing time and area. 885 visit x species caught have
-  no pass row, because their catch sits on a `KEY` with no `visits.csv` row; 161 sum above the visit's `n_caught` over
+  no pass row, because their catch sits on a `KEY` with no `visits.csv` row; none of their site visits has any
+  `visits.csv` row (2026-12-04, `scripts/logs/fdis/20261204_fdis_load-place-false.log`), so they are in no visit table
+  either. 161 sum above the visit's `n_caught` over
   their passes, because a pass's count is short of its measured fish and the larger is taken per pass. The workbook
-  passes (`knw_fiss_visits()`) stay summed: they are #245's second source.
+  passes (`knw_fiss_visits()`) stay summed: they are #333's second source.
+
+## Counts by age code
+
+Measured 2026-12-04 (#245). A row of `counts.csv` is one species on one pass, tallied by an age code and, where the crew split the tally, by a
+length range too; the visit and pass tables sum over both. `0230` also keeps the age split: `catch_age.rds` (visit ×
+species × age code) and `pass_catch_age.rds` (pass × species × age code), the counted number with the code as recorded
+(`knw_fdis_age_catch()`; `fdis_catch_age` and `fdis_pass_catch_age` in v3). Each is built from the counts at its
+sibling's grain, and `0230` stops unless each sums over ages to its sibling's counted number. They hold counted fish
+only: the visit table's `n_caught` takes the larger of counted and measured, which no age split reproduces, and each
+measured fish keeps its own age in `fish.rds`. On the published build's export: 66,015 visit rows and 75,273 pass rows
+(`scripts/logs/fdis/20261204_fdis_load-place-false.log`).
+
+**The codes are free text.** `counts.csv` and the 2022 fish files hold 126 distinct age codes
+(`scripts/logs/fdis/20261204_fdis_age_codes.txt`). `data/fdis_age_codes.csv` reads each one, apart from the tables, so
+a revised reading never moves them: whole years (`2` and `2+` both read 2), a range (`2+-3+`), a set (`1+,2+`, read by
+its envelope), an open bound (`>2`), a life stage (`YOY` reads age 0 and fry; `PARR`, `ADULT`, `J`), a scale that
+could not be read (`REGEN`, `NO SCAL`), or unknown. A letter whose meaning the export does not give (`A`, `F`, `M`,
+`P`, `R`) is unknown, never guessed. Ages 9 to 25 in the fish files sit mostly on suckers, mountain whitefish and char (226 of 267
+fish; the rest mostly walleye and goldeye), at median lengths of 392 to 552 mm by age, so they read as ages; 27 to 30, 58 and 59 sit on sculpins, a small whitefish and
+rainbow trout and do not. `0+-8+` is one count of 11 bull trout at 60 to 510 mm (a survey loaded under three collection ids, kept once), a
+mixed-age count.
+
+**Little of the catch carries an age** (`scripts/logs/fdis/20261204_fdis_age_size_check.txt`, kept visits, sentinel
+counts excluded). Of 978,820 fish counted, 25.1 % carry an age code and 7.0 % one that reads as an age: 18.1 % carry a
+code that does not (mostly one written unknown), and 74.9 % none. The share read falls from 11.2 % in the 1990s and 10.5 % in the 2000s to 4.3 % in the
+2010s. By species it is 15.1 % of rainbow trout, 12.0 % of coho and 7.5 % of chinook (43.9 % in the 2000s, 3.1 % and
+2.1 % in the decades either side), and under 2 % of mountain whitefish, sculpins, longnose dace, threespine stickleback and redside shiner.
+
+**A size class is an age class only at the bottom.** `0240`'s classes are lengths (`data/fdis_size_breaks.csv`,
+chinook and the char group). Among measured char with a single-year age, 1,164 of 1,310 in the fry class (under 80
+mm) are age 0, and 355 of 356 adults (350 mm and over) are 3 or older; the juvenile class (80 to 200 mm) spans age 1
+(584), 2 (509) and 3 or older (329), with 35 at age 0, and the subadult class is mostly 3 or older (289 of 406). Count
+rows whose length bounds fall in one class agree: 1,977 of 2,123 char counted in the fry class with a single-year age
+are age 0, and the juvenile class again spans ages 1 to 3 and older. Chinook carry too few ages to say much: 54 of
+4,697 measured chinook have a single-year age, 51 of them age 0, every aged parr-class fish (70 to 120 mm) among them,
+as the class's basis (late-summer age 0) expects; chinook counts in the fry class with an age are 1,005 at age 0 and
+324 at age 1. So the fry break separates age 0 from older fish, and above it a size class mixes ages. Of the count
+rows, those with both bounds in one class are 646 chinook rows (13,419 fish) and 4,667 char rows (13,087 fish); 300
+and 1,682 span classes, 670 and 3,665 carry no bounds, 11 and 219 one bound, and 1 and 2 a minimum above the maximum;
+none has a bound at 9999 or above (19 rows of the whole export do, none of them chinook or char on a kept visit).
+
+**What this is not.** No age is assigned from a length, and no size class from an age code: the age tables carry the
+code as recorded, and the reading is a lookup a reader joins.
 
 ## Units and codes
 

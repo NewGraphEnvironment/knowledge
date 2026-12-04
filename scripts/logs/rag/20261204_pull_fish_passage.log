@@ -1,0 +1,14 @@
+Downloaded fish_passage (25 docs, 6717 chunks, embedded with nomic-embed-text).
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpvXfUua/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+# A tibble: 1 × 13
+  citation_key item_key library origin chunk_id start   end  page page_end text 
+  <chr>        <chr>    <chr>   <chr>     <int> <int> <int> <int>    <int> <chr>
+1 mount_etal2… <NA>     <NA>    /User…     3531 16703 19449    NA       NA "fro…
+# ℹ 3 more variables: score <dbl>, metric <chr>, method <chr>

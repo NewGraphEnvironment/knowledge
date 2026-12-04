@@ -1,0 +1,44 @@
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/Rtmp0rb6ZL/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+[dry run] would upload data/rag/coho.duckdb -> s3://fresh-bc/rag/coho.duckdb
+[dry run] merged manifest would hold: fraser, vca_refs, peace, pine, habitat_modelling, temperature, flow, bull_trout_grayling, sturgeon, statistics, westslope_cutthroat, bull_trout, fish_passage, coho
+{
+  "date_updated": "2026-12-04T02:10:55Z",
+  "manifest_note": "Provenance is per store. Push must merge into this file, never replace it.",
+  "chunking": "ragnar defaults (ragnar_store_ingest)",
+  "generating_script": "cred::crd_store_push()",
+  "stores": {
+    "coho": {
+      "documents": 53,
+      "chunks": 10059,
+      "embedding_size": 768,
+      "embedding_model": "nomic-embed-text",
+      "ragnar_version": "0.4.0",
+      "store_schema": "0.4.0",
+      "store_name": "store_001",
+      "bytes": 140259328,
+      "md5": "f49860b58ec31198f8d2d59af2b1f28b",
+      "repo": "NewGraphEnvironment/knowledge",
+      "branch": "306-batch-32-0150-cred-item-record",
+      "head_sha": "a258f8186669978f661a0b648ef07e098b67504f",
+      "built_by": "cred::crd_store_push()",
+      "date_completed": "2026-12-04T02:10:55Z"
+    }
+  }
+} 
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/Rtmp0rb6ZL/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+Uploading coho.duckdb (134 MB)
+Manifest updated -- now holds: fraser, vca_refs, peace, pine, habitat_modelling, temperature, flow, bull_trout_grayling, sturgeon, statistics, westslope_cutthroat, bull_trout, fish_passage, coho

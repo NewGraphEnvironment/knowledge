@@ -1,0 +1,31 @@
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpEYMmV4/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+25 keys across 1 collections
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpEYMmV4/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+Ingesting 25 PDF(s) into data/rag/fish_passage.duckdb
+Read with pdftools, because markitdown could not:
+  washingtondepartmentoffishwildlife2009FishPassage (wdfw00061.pdf): Embedded NUL in string.
+Store built: data/rag/fish_passage.duckdb | docs: 25 | chunks: 6717 | model: nomic-embed-text
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpEYMmV4/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+25 documents before, 25 after: 0 added, 0 dropped
+Built data/rag/fish_passage.duckdb. It is not in the bucket until ACTION=push.

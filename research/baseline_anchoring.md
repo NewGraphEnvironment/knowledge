@@ -1,7 +1,7 @@
 # How much the starting point chooses the published rule
 
-**Verified:** 2026-11-04 · **Issues:** #141 (this measure), for #139 (the baseline review) and #280 (grayling's
-baseline from #140's evidence, read against the "before" below); the second start is #80, where the anchoring showed is #120 ·
+**Verified:** 2026-11-04; grayling rearing's "after" 2026-12-04 · **Issues:** #141 (this measure), for #139 (the
+baseline review) and #280 (grayling's baseline from #140's evidence, read against the "before" below); the second start is #80, where the anchoring showed is #120 ·
 **Produced by:** `data-raw/tune_anchor_check.R` over the saved tuning tables, through `knw_tune_anchor()`; logs
 `scripts/logs/habitat/20261104_tune_anchor_check-*` · **Status:** measured on #92's published tables (published until #145's promotion of 2026-11-04) and on the
 minimal-network candidate; every later run of `scripts/0320` writes the same columns into each summary and its pick
@@ -110,6 +110,16 @@ Both readings move `default`'s gradient limit to 5.49 % and leave the near-river
 50 m³/s within 500 m) off the pick, because `default` has none. The size floor is where the start shows: the best sits
 at 1 m on one reading and 2 m on the other, and the picks at 2 and 1.5 m. A rebuilt baseline (#280, from #140's evidence: `research/grayling_habitat.md`) is read by
 running the same check on its tuning: if the pick moves fewer parts from the best, the start chooses less.
+
+**The after (#280, 2026-12-04).** The proposed baseline (`inst/method/baselines.csv`) moves the rearing gradient to
+5.49 % and keeps the width floor of 1.5 m and the MAD floor of 0.021 m³/s, so its start is `width>=1.5|g<=0.0549|none`.
+Retuned from it on the published run's evidence (`scripts/0320` `START=register`, DEV), and picked again from each saved table
+(`data-raw/baseline_repick.R`), every row of the table above stands: the same picks, the same distances and the same
+parts from the best. On the minimal network the new start is the pick and inside the region (9.3 behind, SE 10.9). On
+#92's tables it stays outside (10.0, SE 5.5), and the pick is one part from it, the size. The start now carries the
+one-SE picks' gradient, but it chooses no less: the width floor and the exception the best carries are still set by the
+start (logs `scripts/logs/habitat/20261204_tune_anchor_check-gr-{control,proposed}.*`,
+`20261204_baseline_repick-GR_rear.*`; the write-up is `research/grayling_habitat.md`).
 
 ## What this is not
 

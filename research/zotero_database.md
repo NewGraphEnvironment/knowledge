@@ -1,8 +1,9 @@
 # Reading Zotero's local database while Zotero runs
 
-**Verified:** 2026-10-31 · **Issues:** #127 (built here), #122 (where WAL mode was met), NewGraphEnvironment/cred#45
-(cred's reads) · **Produced by:** `data-raw/zotero_copy_check.R` (fixtures, interference, stress, live reads), on
-SQLite 3.53.3 through RSQLite and Python's `sqlite3`
+**Verified:** 2026-10-31; cred's guard 2026-12-03 · **Issues:** #127 (built here), #122 (where WAL mode was met),
+NewGraphEnvironment/cred#45 (cred's reads), #306 (`0150` moved to cred's guard; `0280`'s move is #337)
+· **Produced by:** `data-raw/zotero_copy_check.R` (fixtures, interference, stress, live reads), on SQLite 3.53.3
+through RSQLite and Python's `sqlite3`; cred 0.17.0 (`scripts/logs/rag/20261203_zotero_copy_check.txt`)
 
 ## What is known
 
@@ -13,7 +14,8 @@ stays put.
 
 **A copy of the main file alone is silently stale.** On a fixture whose `-wal` held 3 of 8 rows, the main file alone
 opened, read-write or `mode=ro`, passed `PRAGMA quick_check`, and read 5 rows. An `immutable=1` read of the live
-file reads 5 too, which is cred's blind spot (cred#45). `quick_check` cannot tell, so it is no test for a missed WAL.
+file reads 5 too, which was cred's blind spot until cred 0.12.0 (cred#45). `quick_check` cannot tell, so it is no
+test for a missed WAL.
 
 **The main file and its `-wal`, copied together, read every committed row.** No `-shm` is needed: SQLite rebuilds the
 wal-index from the pair, read-write or `mode=ro`, and from a writer in exclusive locking mode too.
@@ -22,10 +24,35 @@ wal-index from the pair, read-write or `mode=ro`, and from a writer in exclusive
 rollback journal it did, because Zotero held an exclusive lock. The readers here still copy, which keeps them off the
 live files in either mode.
 
+## Where the guard lives
+
+- **cred** (0.12.0 on): `crd_zot_snapshot()` copies the pair, keeps it only when both files' size and mtime (to the
+  microsecond) held across the copy, unlinks a refused try's copies, and folds the `-wal` into the copy
+  (`wal_checkpoint(TRUNCATE)`, then `journal_mode = DELETE`), so it returns one ordinary file. cred's own reads
+  in `crd_store_build()`, `crd_store_update()` and `crd_store_check()` take that copy whenever the `-wal` holds
+  anything (and stop when every try is refused), and read the live file `immutable=1` when it is 0 bytes. The keys
+  `crd_search()` names fall back instead: on a refused copy cred warns (`cred_zot_snapshot_fallback`) and reads the
+  live file `immutable=1`, so during a sync a key added since the last checkpoint reads `NA`. `0150` reads
+  through it since #306: `collection_keys()` calls `crd_zot_snapshot(tries = 6)` up to 6 times, 15 s apart, while it is
+  refused (`cred_zot_snapshot_unstable`), where its own copy tried 6 times, waiting 15 s after each refusal; cred's own reads
+  in a build take cred's 3 tries 0.5 s apart.
+- **`0280`'s `snapshot()`**, until its move to `crd_zot_snapshot()` (#337).
+- **`0270`'s `db()`**, which stays: `0270` is Python, and cred is an R package.
+
+cred's guard has no `quick_check` and no check for an open rollback journal. Neither piece was found to matter in WAL
+mode (below), and an open journal can exist only in rollback mode, which Zotero 10 does not use; a Zotero that went
+back to a rollback journal would need it again.
+
+**cred's guard, measured (2026-12-03, cred 0.17.0):** it reads every fixture's rows; it refuses a try during which
+the main file or the `-wal` was written, and after a checkpoint between two tries reads the later state (its copy
+seam hooked to copy the two files one at a time); in 90 s against the writer below it accepted 650 of 653 copies,
+every one a committed state, and gave up 3 times on 3 tries. cred's read path (the snapshot, or the live file
+immutable when the `-wal` is empty) accepted 653 of 653, every one committed. On the live database every guard read
+what a pair read taken at the same moment read.
+
 ## What a guarded copy needs
 
-The guard is in `0270`'s `db()`, `0280`'s `snapshot()`, and `0150`'s copy of it. Each piece below was measured by
-removing it:
+Each piece below was measured by removing it from the scripts' guards; cred's guard has all three:
 
 - **Copy the `-wal` with the main file.** Without it, the copy reads 5 rows of 8.
 - **Check stability.** Compare both files' mtime and size before and after the copy, and refuse the try if they

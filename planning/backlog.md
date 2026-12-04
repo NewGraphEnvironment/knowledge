@@ -85,11 +85,11 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 15 | #236 | 24: PSCIS stream slope against link's gradient, the gradient track's first piece (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/297 | F | — | opus |
 | - [x] 16 | #244 | 25, 26: NuSEDS windows for every group, the timing track's first piece; a publish that runs as documented (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/250 | H | — | opus |
 | - [x] 17 | #248 | 12: layers for report repos (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/296 | I | — | opus |
-| - [ ] 18 | #270 | 27: FDIS counts by age class, the workbook second source (1 issue) | open | I | 17, 20 | opus |
+| - [x] 18 | #270 | 27: FDIS counts by age class, the workbook second source (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/336 | I | 17, 20 | opus |
 | - [x] 19 | #271 | 28: link-helper temp tables, the score cache's reading (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/294 | E | — | sonnet |
 | - [x] 20 | #272 | 29: research files folded into topic statements (9 issues; PR #293 closed four) | done: https://github.com/NewGraphEnvironment/knowledge/pull/293 | K | — | sonnet |
 | - [x] 21 | #273 | 30: dormant Zotero libraries merged, personal library triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/298 | L | — | opus |
-| - [ ] 22 | #306 | 31, 32: `0270`'s uploads and entities, `0150` on cred's item record and WAL read (5 issues) | open | M | 20, 24 | opus |
+| - [x] 22 | #306 | 31, 32: `0270`'s uploads and entities, `0150` on cred's item record and WAL read (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/340 | M | 20, 24 | opus |
 | - [ ] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (2 issues) | open | N | 20, 22 | fable then opus |
 | - [x] 24 | #308 | 34: the evidence gate passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/316 | O | — | sonnet |
 | - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24 | opus |
@@ -451,7 +451,7 @@ goes outside the repo and is copied in after the run (keeps the check whole), or
 
 ### 27. FDIS counts by age class, the workbook second source
 
-- [ ] Carried by move 18, #270
+- [x] Carried by move 18, #270 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/336)
 
 #245 (split from #23 at move 6's gate, and from move 7 at its gate): keep the export's age split in the visit and pass
 counts, and class each Fish Data Submission workbook site against bcfishobs (in the export, in bcfishobs only, or
@@ -503,21 +503,20 @@ Web API writes need Al present.
 
 ### 31. `0270`'s failed uploads and CrossRef entities
 
-- [ ] Carried by move 22, #306
+- [x] Carried by move 22, #306 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/340)
 
 #286 (a failed PDF upload leaves an attachment with no file, and the rerun adds a second: `ensure()` reuses or trashes
 it) and #278 (`publicationTitle` from CrossRef's `container-title` keeps `&amp;`: pass it through `plain()`, then
 correct the one held item). Gate: whether a re-run patches the held item or a one-off patch does, after reading which
-of `0270`'s comparison sites would see it as changed. If `0153`'s `upload()` comes to return the attachment key it
-creates, its callers `0275` and `0276` change with it (both compare its return to `"uploaded"` and `"exists"`), so move
-28, which edits `0276`, waits on this move.
+of `0270`'s comparison sites would see it as changed. `0153`'s `upload()` still returns a status string (it trashes
+the attachment a failed upload leaves, #306), so its callers `0275` and `0276` need no change on its account.
 
 **Touches:** `scripts/0270-habitat-collection-build.py`, `scripts/0153-reports-to-zotero.py`,
 `scripts/0275-zotero-attachments-tidy.py`, `scripts/0276-zotero-libraries-merge.py`, `scripts/README.md`
 
 ### 32. `0150` on cred's item record and WAL read
 
-- [ ] Carried by move 22, #306
+- [x] Carried by move 22, #306 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/340)
 
 #130 (switch `0150 ACTION=build` to cred's WAL-aware read, shipped in cred 0.12.0 with an exported guarded copy; drop
 `0150`'s copy of `snapshot()` and its check in `data-raw/zotero_copy_check.R`, the `-wal` warning and its CLAUDE.md

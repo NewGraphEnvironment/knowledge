@@ -21,7 +21,8 @@ wf_farm_priority.js                          farm priority/crossing tables out o
 0161  reconcile farmed rows -> PSCIS, stamp watershed_group_code
 0162  spatialize -> rag_priorities.gpkg
 0150  query the rag store            ACTION=query STORE=fraser QUERY="..."
-0150  update a store in place     ACTION=update STORE=sturgeon COLLECTIONS=WEUFTSDC  (its whole build list; cred >= 0.8.1, whose update compacts the file, cred#48)
+0150  update a store in place     ACTION=update STORE=sturgeon COLLECTIONS=WEUFTSDC  (its whole build list; every action needs cred >= 0.13.0)
+0150  check a store's items       ACTION=check STORE=sturgeon  (each document's recorded Zotero item against Zotero now)
 
 0154  content-tag the corpus (any time after 0152)
 0156  dedup the store        (before pushing it)
@@ -38,10 +39,12 @@ wf_farm_priority.js                          farm priority/crossing tables out o
 --- FDIS electrofishing export (province-wide, not per group) ---
 0230  sync s3://fresh-bc/fdis/, QA, roll passes to site visits, place on FWA with fresh's snap and the 1:50k code
       (#91; fwapg database (PG* env vars), fresh >= 0.40.0; SNAP_LIMIT / SNAP_LIMIT_CODE override the limits)
-      also keeps the passes: data/fdis/build/{passes,pass_catch}.rds, knw_fdis_passes() (#225). PLACE=FALSE writes
-      only what precedes placement (catch, fish, passes) and stops, with no database: the remedy on a restored build
-0240  size classes + CH / char evidence + summary vs thresholds -> data/fdis_*.csv; fdis_sites.csv and the passes
-      as fdis_passes.csv / fdis_pass_catch.csv (data/fdis/derived, for 0299); ONLY=passes writes the pass CSVs alone
+      also keeps the passes: data/fdis/build/{passes,pass_catch}.rds, knw_fdis_passes() (#225), and the counts by
+      age code: {catch_age,pass_catch_age}.rds, knw_fdis_age_catch() (#245). PLACE=FALSE writes only what precedes
+      placement (catch, fish, passes, age tables) and stops, with no database: the remedy on a restored build
+0240  size classes + CH / char evidence + summary vs thresholds -> data/fdis_*.csv; fdis_sites.csv, the passes
+      as fdis_passes.csv / fdis_pass_catch.csv and the age tables as fdis_catch_age.csv / fdis_pass_catch_age.csv
+      (data/fdis/derived, for 0299); ONLY=passes writes the pass and age CSVs alone
 
 --- FISS individual fish -> size-class evidence (after 0220 on each group, and 0230) ---
 0250  Step 3 fish + Step 2 counts, deduped against FDIS -> data/fiss_evidence.csv (fwapg database (PG* env vars))
@@ -250,6 +253,14 @@ A report is reachable from more than one place; using only one axis misses repor
   EcoCat serves for it attached** — main report + appendices + map sheets + data files
 - `python3 0153-reports-to-zotero.py --from-store data/rag/fraser.duckdb` (or `--reports COTR:137,157`)
 - Idempotent: reports already in the collection are skipped; Zotero dedups files by md5
+- A failed upload leaves no empty attachment (#286): `upload()`, which `0270`, `0275` and `0276` share, reads the
+  attachment it created back after any failure, returns `uploaded` where the file landed and otherwise trashes it
+  (`; attachment <key> trashed`, or `; TRASH-FAIL <key>`), never once a file has landed on it. Where a file may yet
+  land it leaves the attachment: when that read fails (`UNREAD, left`), and when the authorization or the registration
+  was sent and not refused with a 4xx (`UNSETTLED, left`). A later `0270` run clears one that stays empty beside a
+  stored PDF of its name; any other waits to be trashed by hand (`0275` and `0276` refuse an item holding one) The Web API's `numChildren` counts a trashed child, so a
+  report whose only upload failed still reads as filed and is skipped on a re-run, as it was when the empty
+  attachment stayed
 - The Web API key comes from `ZOTERO_API_KEY`, or when that is unset from the first non-blank line of the file
   `ZOTERO_API_KEY_FILE` names (#168); `0270` reads it through the same `api_key()`. Neither set: exits at once.
 - **Never skip this step.** The rag store holds only extracted text and the harvest dir is in `/tmp`;
@@ -293,7 +304,8 @@ A report is reachable from more than one place; using only one axis misses repor
   resolves and would be dropped: all of `fraser`, `peace` and `pine`), and prints the document counts before and after and every document it dropped. The
   update writes the store into a fresh file, the size a fresh build would be, from cred 0.8.1
   (NewGraphEnvironment/cred#48; before it, #194's updates left 32 to 76 % of their blocks free and an updated store was
-  rebuilt before its push), and `0150` refuses an update on an older cred. A rebuild re-reads every PDF, so it drops
+  rebuilt before its push). An update records each kept document's Zotero item but reads no page range for it, which
+  a rebuild does. A rebuild re-reads every PDF, so it drops
   any the current reader finds no text in, which an update keeps (#194's dropped 1 and 10 image-only scans, #217).
   cred names those only in a warning R cuts at 1,000 characters, so `0150` prints a rebuild's whole dropped list, as
   it does an update's: read it before the push.
@@ -305,9 +317,10 @@ A report is reachable from more than one place; using only one axis misses repor
   the group (`hydrology`, `salmon`) is refused and its keys are printed; pass a key. A name that exists only
   in a personal library no longer resolves (it used to, and a name in both was refused).
 - `ACTION=build STORE=<name> COLLECTIONS="<zotero collection>[,...]"` builds a store from the citation keys
-  of the collections' items, each document named by its Zotero attachment path (`storage/<attachment key>/<file>`, #14),
-  from the local `~/Zotero` (no API key; cred reads it immutable, so it warns when Zotero's `-wal` holds
-  commits not yet checkpointed, cred#45). It names every member it leaves out (no citation key, no live PDF, a
+  of the collections' items, each document named by its Zotero attachment path (`storage/<attachment key>/<file>`), with
+  its parent item, library, attachment and version recorded beside it (#14), from the local `~/Zotero` (no API key;
+  cred and `collection_keys()` read a consistent copy of the database with its `-wal`, so a build sees what Zotero has
+  synced and not yet checkpointed, cred#45). It names every member it leaves out (no citation key, no live PDF, a
   standalone PDF no keyed item of the build holds), because cred is handed keys and never sees those members (#122). That naming carries no watershed group and no
   reportId; it needs `data/zotero_key_map.csv` to join the farm. Group-scoped work goes through the
   harvest (`wf_report_harvest.js` → `0152`), which names documents `<EXTENT>__<reportId>.pdf`
@@ -316,9 +329,17 @@ A report is reachable from more than one place; using only one axis misses repor
   pull rather than rebuild. The `rag/` prefix stays **private permanently**: these stores accumulate
   unpublished reports, at-risk-species and culturally-important-site locations
 - Semantic search is weak on proper nouns — for a specific creek name, grep the PDFs
-- Replaced `0150`/`0151` (build), `0155` (query) and `0157` (sync) in September 2026; `cred` 0.3.0. `ACTION=query` needs `cred`
-  0.4.0 or later (0.3.0's `crd_search()` failed under ragnar 0.3.0, cred#27), and `ACTION=build` 0.5.0 (cred#40: a key
-  resolved across libraries, to the trash and to the newest of several PDFs); each refuses an older cred
+- `ACTION=check STORE=<name>` runs cred's `crd_store_check()` on the local store: counts by status, then every document
+  that is not `ok` (`changed`: the item was edited since the document was read; `attachment_gone`, `trashed`, `missing`;
+  `no_library`: the recorded library is not in this Zotero, so nothing was compared; `not_recorded`: a store built
+  before cred 0.13.0 and not since updated). After a rebuild, a pass is every row `ok`, with any `changed` row
+  explained (#306)
+- A push's dry run prints only the pushed store's manifest entry and the names of the others, and the push itself only
+  the names (cred 0.9.0); `CONFIRM=TRUE` prints its dry run first, so each push log holds its own store's entry and
+  names no other repository (#290)
+- Replaced `0150`/`0151` (build), `0155` (query) and `0157` (sync) in September 2026; `cred` 0.3.0. Every action needs
+  cred 0.13.0 and refuses an older one (the item record; the read with the `-wal`, 0.12.0; the push, 0.9.0; the
+  compacting update, 0.8.1; a key resolved inside one library, 0.5.0)
 
 ## wf_farm_priority.js
 - One agent per report PDF; lifts priority / crossing / habitat-reach tables into structured rows
@@ -350,6 +371,13 @@ and maturity, per-pass effort, measured channel width and gradient, and explicit
 - **Grain is the site visit**, not the pass: depletion passes repeat one population. The passes are kept beside
   it (#225): one row per pass of a kept visit and one per pass and species code caught, for removal estimates
   and repeat-survey models (`knw_fdis_passes()`; `fdis_passes` and `fdis_pass_catch` in `knowledge/fdis/v3`).
+- **Counts by age code (#245):** `counts.csv` records each count by age code and often by length range; the visit and
+  pass tables sum over both, and `catch_age.rds` / `pass_catch_age.rds` keep the age split, the counted number per
+  visit (pass), species and age code as recorded (`knw_fdis_age_catch()`; `fdis_catch_age` and `fdis_pass_catch_age`
+  in `knowledge/fdis/v3`). `data/fdis_age_codes.csv` (tracked, hand-maintained, published as `fdis_age_codes`) reads
+  each code as whole years, a range, a set, an open bound, a life stage, unreadable or unknown;
+  `data-raw/fdis_age_codes.R` lists the codes weighted by fish and stops on one the table lacks, and `0230` refuses
+  one too.
 - **Abundance comes from `counts`**; `details` is a length subsample (87% of counted CH have no length).
 - **Placement (#91):** `fresh::frs_point_snap()` (500 m radius), to the nearest stream and to each stream
   FDIS's own 1:50k watershed code names; `knw_fdis_place()` takes the nearest named stream in reach, else the
@@ -359,13 +387,13 @@ and maturity, per-pass effort, measured channel width and gradient, and explicit
   (SP/ST, or M in Aug–Oct), not length.
 - Outputs: `data/fdis_evidence.csv`, `data/fdis_summary_ch_bt.csv`, `data/fdis_size_breaks.csv`,
   `data/fdis_maturity_check.csv` (tracked), and `fdis_sites.{csv,gpkg}` (about 19 and 16 MB, ignored) and
-  `fdis_passes.csv` / `fdis_pass_catch.csv` (ignored), which `0299` publishes as Parquet under
-  `s3://fresh-bc/knowledge/fdis/<version>/` (the passes from v3).
+  `fdis_passes.csv` / `fdis_pass_catch.csv` and `fdis_catch_age.csv` / `fdis_pass_catch_age.csv` (ignored), which
+  `0299` publishes as Parquet under `s3://fresh-bc/knowledge/fdis/<version>/` (the passes and age tables from v3).
 - Checks on the built tables: `data-raw/fdis_downstream_end_check.R` (#23: where a bcfishobs record sits against
   its visit's fished span) and `data-raw/segment_flow_resolution_check.R` (#137: how far flow grows within a segment,
   against where records sit), each on the published build: `0336 PULL=TRUE` restores `sites.rds`, `fish.rds` and
-  the visit tables, `PLACE=FALSE 0230` adds `catch.rds` and the passes, which the archive does not hold, and
-  `ONLY=passes 0240` writes the pass CSVs without rewriting the restored `fdis_sites.csv`.
+  the visit tables, `PLACE=FALSE 0230` adds `catch.rds`, the passes and the age tables, which the archive does not
+  hold, and `ONLY=passes 0240` writes the pass and age CSVs without rewriting the restored `fdis_sites.csv`.
 - Logs: `scripts/logs/fdis/` (the flow check's in `scripts/logs/flow/`).
 
 ## 0200 / 0210 / 0220 — FISS `.xls` → No-Fish-Captured layer
@@ -571,6 +599,12 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   - linked files from the old Windows machine (`D:\...\storage\...`) are rebased onto Zotero's
     `baseAttachmentPath`;
   - a PDF counts only when the server has its md5.
+
+  A failed upload leaves nothing behind (`0153`'s `upload()` trashes the attachment it created, #286), and a run that
+  finds an item holding a stored PDF trashes an empty attachment `upload()` left beside it (`trashed empty <key>`):
+  one with no file, titled with its file name, named as a stored PDF of the item, and added over an hour ago. So a
+  rerun clears one left before #286, and never a different document or an upload still in flight. A journal name from CrossRef is decoded as the title is (`&amp;` to `&`,
+  #278).
 
   Live state is read from the Web API. The local database is read from a **checked copy** of the file and its
   `-wal`, because Zotero locks the live file, an `immutable` read during a sync sees half-written pages, and

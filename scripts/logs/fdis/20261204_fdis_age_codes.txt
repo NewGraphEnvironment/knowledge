@@ -1,0 +1,144 @@
+# FDIS age codes, weighted (data-raw/fdis_age_codes.R)
+# run 2026-12-04 01:47:08 UTC; knowledge 3fb74662
+# counts.csv and the 2022 fish files through 0230's reader, before the repeat drop; counted_fish sums
+# NUMBER_CAUGHT on fish species codes with sentinels (9999 and above) excluded; fish_rows counts measured fish
+# rows.
+# 126 distinct codes, every one in data/fdis_age_codes.csv (126 rows; 0 unused)
+
+## by status
+ age_status codes count_rows counted_fish fish_rows
+    unknown    44     107241       920663    322322
+      known    43       6902        69540     19135
+      range    18         60          306         4
+        set    13         13           96         1
+       open     1          1            1         0
+ unreadable     7          0            0       145
+
+## by code
+ age_code count_rows counted_fish fish_rows age_status life_stage
+     <NA>      98886       742486    321879    unknown       <NA>
+  Unknown       7660       172370         0    unknown       <NA>
+       0+       3028        48711      2674      known       <NA>
+       1+       2027        13645      2377      known       <NA>
+       2+        858         3349      1506      known       <NA>
+        1        168          848      2291      known       <NA>
+        0        129          582      2507      known       <NA>
+       NS        204         2726        16    unknown       <NA>
+        2        115          558      1863      known       <NA>
+       3+        412         1373       733      known       <NA>
+  unknown        252         1609         0    unknown       <NA>
+        3         39          106      1486      known       <NA>
+        U        171         1172         0    unknown       <NA>
+        4         14           31      1103      known       <NA>
+        5          3            8       935      known       <NA>
+        6          0            0       564      known       <NA>
+       4+         72          143       233      known       <NA>
+        7          1           40       311      known       <NA>
+        -          1            2       198    unknown       <NA>
+        J         21          163         2    unknown   juvenile
+        8          0            0       145      known       <NA>
+       5+         13           19        79      known       <NA>
+    2+-3+         19           87         0      range       <NA>
+      N/A          5           10        72    unknown       <NA>
+        9          0            0        75      known       <NA>
+        R          0            0        75    unknown       <NA>
+       RG          0            0        64 unreadable       <NA>
+      0++          3           54         1      known       <NA>
+       10          0            0        55      known       <NA>
+        A         16           50         1    unknown       <NA>
+       UK         11           47         0    unknown       <NA>
+    1+-2+         10           43         0      range       <NA>
+    REGEN          0            0        40 unreadable       <NA>
+       6+          7            9        30      known       <NA>
+       11          0            0        37      known       <NA>
+    0+-8+          3           33         0      range       <NA>
+      UNK          0            0        32    unknown       <NA>
+       14          1           14        15      known       <NA>
+    2+-4+          3           27         0      range       <NA>
+       13          0            0        24      known       <NA>
+    3+-5+          6           24         0      range       <NA>
+  0+,1+,2          1           22         0        set       <NA>
+    1+,2+          2           22         0        set       <NA>
+    3+-4+          2           20         0      range       <NA>
+    4+-5+          4           20         0      range       <NA>
+       O+          6           20         0      known       <NA>
+  1+,2+,3          1           19         0        set       <NA>
+       7+          3            4        15      known       <NA>
+      0+_          1           17         1      known       <NA>
+       12          0            0        17      known       <NA>
+   REGEN.          0            0        16 unreadable       <NA>
+  1+ - 4+          1           14         0      range       <NA>
+      YOY          1            7         7      known        fry
+      .75          2           12         0    unknown       <NA>
+       15          0            0        12      known       <NA>
+      REG          0            0        12 unreadable       <NA>
+  1+ - 3+          1            9         0      range       <NA>
+       16          0            0         9      known       <NA>
+  NO SCAL          0            0         9 unreadable       <NA>
+    1+ 2+          1            8         0        set       <NA>
+  0+ - 2+          2            6         0      range       <NA>
+    0+/1+          1            6         0        set       <NA>
+    1+-3+          2            6         0      range       <NA>
+       18          0            0         6      known       <NA>
+  3+ - 4+          2            6         0      range       <NA>
+        ?          0            0         6    unknown       <NA>
+     F.R.          0            0         6    unknown       <NA>
+       UN          2            5         1    unknown       <NA>
+  0+ - 1+          2            5         0      range       <NA>
+  -------          0            0         4    unknown       <NA>
+   1+, 2+          1            4         0        set       <NA>
+     1+2+          1            4         0        set       <NA>
+       8+          0            0         4      known       <NA>
+       UR          0            0         4    unknown       <NA>
+       !+          2            2         1    unknown       <NA>
+  1+ - 2+          1            3         0      range       <NA>
+      1+_          0            0         3      known       <NA>
+       17          0            0         3      known       <NA>
+       19          0            0         3      known       <NA>
+   2+/ 3+          1            3         0        set       <NA>
+  SEENOTE          0            0         3    unknown       <NA>
+       *2          0            0         2    unknown       <NA>
+   1+, 3+          1            2         0        set       <NA>
+    1+/2+          1            2         0        set       <NA>
+  2+ - 3+          1            2         0      range       <NA>
+    2+,3+          1            2         0        set       <NA>
+    2+,4+          1            2         0        set       <NA>
+      2-5          1            1         1      range       <NA>
+       21          0            0         2      known       <NA>
+       25          0            0         2      known       <NA>
+      3 +          1            2         0      known       <NA>
+      3-5          0            0         2      range       <NA>
+       9+          0            0         2      known       <NA>
+        F          2            2         0    unknown       <NA>
+  F.R.___          0            0         2    unknown       <NA>
+      N/S          0            0         2    unknown       <NA>
+   NO SCA          0            0         2 unreadable       <NA>
+       NR          0            0         2    unknown       <NA>
+     POOR          0            0         2 unreadable       <NA>
+        `          2            2         0    unknown       <NA>
+        j          1            2         0    unknown   juvenile
+        *          0            0         1    unknown       <NA>
+       *1          0            0         1    unknown       <NA>
+      11+          0            0         1      known       <NA>
+      13+          0            0         1      known       <NA>
+      14+          0            0         1      known       <NA>
+       20          0            0         1      known       <NA>
+       23          0            0         1      known       <NA>
+       27          0            0         1    unknown       <NA>
+       28          0            0         1    unknown       <NA>
+       29          0            0         1    unknown       <NA>
+   3+, 4+          0            0         1        set       <NA>
+      3+?          0            0         1    unknown       <NA>
+      3-4          0            0         1      range       <NA>
+       30          0            0         1    unknown       <NA>
+       58          0            0         1    unknown       <NA>
+       59          0            0         1    unknown       <NA>
+       >2          1            1         0       open       <NA>
+       ??          0            0         1    unknown       <NA>
+    ADULT          0            0         1    unknown      adult
+      C/A          0            0         1    unknown       <NA>
+        M          1            1         0    unknown       <NA>
+       NP          0            0         1    unknown       <NA>
+        P          1            1         0    unknown       <NA>
+     PARR          0            0         1    unknown       parr
+       ~1          1            1         0    unknown       <NA>

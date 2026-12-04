@@ -58,7 +58,11 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   reads the ledger the published tables name (`knw_run_ledger()`), and refuses on a machine whose `data/fdis/derived`
   is not that build's evidence. `tests/testthat/test-settings-register.R` fails when a register value and the code
   disagree: change both together, and add a row for any new number that shapes a result (the test cannot see one with
-  no row). `test-vignette-data.R` holds `settings.csv` to the copy in `method.rds` on every column the article prints
+  no row). Beside it, `inst/method/baselines.csv` (#139, #280) is the baselines register: one row per species × stage × part
+  of link's `default` rule we stand behind, with the link version that holds it (or `proposed`), its sources
+  (`literature_evidence:<row>`, `gr_use:<response>:<variable>:<class>`, `hagen_segments`, `borrowed:`, `start`), purpose
+  and standing; `test-baselines-register.R` holds each row with a version to link's `default` at tag `v<version>` in the
+  checkout `LINK_REPO` names (default `../link`), and `0320 START=register` (DEV only) reads the tuning's start from it. `test-vignette-data.R` holds `settings.csv` to the copy in `method.rds` on every column the article prints
   (all but `where` and `note`), so a changed value, label, unit, step, source, tested or issue, or a row added or
   removed, stales the bundle and a moved `where` path does not (#118). `method.rds` pins each grade table's tracked record (`data/tune/<key>_grades_record.csv`), not the table
   (#119), and the md5s of the ignored evidence it was built from, which `test-vignette-data.R` checks wherever they
@@ -250,12 +254,14 @@ cred-built store up to date after a library change, `0150 ACTION=update` with th
 a store holding any document from outside Zotero storage (`fraser`, `peace`, `pine`). From cred 0.8.1 an update
 writes the store into a fresh file, the size a fresh build would be (NewGraphEnvironment/cred#48; before it, #194's
 updates left 32 to 76 % of their blocks free, `habitat_modelling` 3.6 GiB holding 0.9, and an updated store was rebuilt
-before its push), and `0150` refuses an update on an older cred (`scripts/README.md`, the `ACTION=update` bullet, which
-says what a rebuild drops that an update keeps).
+before its push); `scripts/README.md`'s `ACTION=update` bullet says what a rebuild reads that an update does not.
 
 `crd_store_build()` reads the local `~/Zotero/zotero.sqlite`, takes the Better BibTeX citation keys it is given, and
 names each document by its attachment's path (`storage/<attachment key>/<file>`), which `crd_search()` resolves back to
-a citation key. Keying on the parent item, its library and its version is #14. That is a different identity from the harvest's `<EXTENT>__<reportId>.pdf`, which
+a citation key. From cred 0.13.0 it also records each document's parent item, library, attachment and version (#14),
+and `0150 ACTION=check` (`crd_store_check()`) compares that record with Zotero now: a store built before reads
+`not_recorded` until it is rebuilt or updated, and an update records kept documents' items but reads no page range. The path stays the document's
+identity. That is a different identity from the harvest's `<EXTENT>__<reportId>.pdf`, which
 `0152`–`0156` parse out of `origin` for watershed-group attribution. A key-named store needs
 `data/zotero_key_map.csv` to join the farm. `peace.duckdb` is key-named and never deduped; the
 manifest entry says so.
@@ -270,30 +276,31 @@ read-only connection blocked and an `immutable=1` read taken during a sync could
 which keeps them off the live files in either mode): a commit sits in
 `zotero.sqlite-wal` until a checkpoint folds it into the main file, so a copy of the main file
 alone, like an `immutable=1` read, opens, passes `quick_check` and silently misses it, and a sync
-moves the `-wal`'s mtime while the main file's stays put (#127). `0270`'s `db()`, `0280`'s
-`snapshot()` and `0150`'s copy of it (read by `collection_keys()`) copy the main file with its
-`-wal` (not the `-shm`, which SQLite rebuilds) and keep the pair only when both files' mtime and
-size and the header's journal mode are unchanged across the copy, no rollback journal is open,
-and the copy opens and passes `quick_check`. The header change counter is no guard: SQLite did
-not bump it per commit in Zotero's exclusive mode, and need not in WAL mode.
-`data-raw/zotero_copy_check.R` runs the three on fixtures whose `-wal` holds rows the main file
-lacks; what each piece of the guard is for, measured by removing it, is
-`research/zotero_database.md`. cred still reads immutable
-(NewGraphEnvironment/cred#45), so an `0150 ACTION=build` can miss what Zotero has not yet
-checkpointed. After a Web API write (`0275`, `0270`), quit Zotero once it has synced and build only with a 0-byte `-wal`: a
-`replace` keeps the citation key, so a build that misses the sync takes the old attachment again and gives no sign
-beyond `0150`'s `-wal` warning (#217, 2026-11-21). `0150 ACTION=push` prints the bucket's whole merged
-manifest, whose other entries name the repositories that pushed them: a committed push log keeps only its
-own store's entry. The entry's `branch` and `head_sha` are read with `git -C` on the store file's directory, so push
+moves the `-wal`'s mtime while the main file's stays put (#127). cred 0.12.0's `crd_zot_snapshot()`
+copies the main file with its `-wal`, keeps the pair only when both files' size and mtime held across the copy, and
+folds the log into the copy; a cred build, update or check takes it whenever the `-wal` holds anything (the keys
+`crd_search()` names fall back to the live file, with a warning, when the copy is refused), and `0150`'s
+`collection_keys()` reads through it (#306). `0270`'s `db()` (Python) and `0280`'s `snapshot()` (until #337) keep their
+own guard: the pair copied (not the `-shm`, which SQLite rebuilds), kept only when both files' mtime and size and the
+header's journal mode are unchanged across the copy, no rollback journal is open, and the copy opens and passes
+`quick_check`. The header change counter is no guard: SQLite did not bump it per commit in Zotero's exclusive mode,
+and need not in WAL mode. `data-raw/zotero_copy_check.R` runs cred's snapshot and read path and the two scripts' guards
+on fixtures whose `-wal` holds rows the main file lacks; what each piece of the guard is for, measured by removing it
+from the scripts' guards, and cred's guard measured on the same fixtures, interference and stress, are
+`research/zotero_database.md`. After a Web API write (`0275`, `0270`),
+build only once Zotero has synced it: a `replace` keeps the citation key, so a build before the sync takes the old
+attachment again and gives no sign (#217, 2026-11-21). From cred 0.9.0 a push's dry run prints only the pushed store's
+manifest entry and the names of the others, and the push itself only the names; `0150 ACTION=push CONFIRM=TRUE` prints
+its dry run first, so each push log holds its own store's entry and names no other repository (#290). The entry's `branch` and `head_sha` are read with `git -C` on the store file's directory, so push
 from a checkout or worktree of the issue's branch holding a real `data/rag/` (a symlinked one resolves to the checkout
 it points into; #223). Citation keys are not unique across libraries (the same key names different
 papers in the personal and group libraries), so resolve a key inside the group
 (`groups.groupID = 4733734`), never across the whole database.
 
-`0150 ACTION=query` needs cred 0.4.0 or later: 0.3.0's `crd_search()` failed on every store under ragnar 0.3.0
-(NewGraphEnvironment/cred#27); under 0.4.0 it returns hybrid results (2026-10-30), and `0150` refuses an older cred.
-`ACTION=build` needs cred 0.5.0, the first that resolves a key inside one library, skips the trash and ingests every
-live PDF of an item (NewGraphEnvironment/cred#40); `0150` passes the group as `library` and refuses an older cred.
+Every `0150` action needs cred 0.13.0, which `0150` checks first: the item record and `crd_store_check()` (0.13.0,
+`ACTION=check`), the read with the `-wal` (0.12.0), the push that prints only its own entry (0.9.0), the compacting
+update (0.8.1, NewGraphEnvironment/cred#48) and a key resolved inside one library, the trash skipped and every live PDF
+of an item ingested (0.5.0, NewGraphEnvironment/cred#40); `0150` passes the group as `library`.
 
 ### An EcoCat report is several documents
 
@@ -329,8 +336,8 @@ and no key. `0153` and `0270` write to the group library through the Web API wit
 `0153`'s `api_key()`, which `0270` reaches through its load of `0153`), and exit at once when neither gives a key,
 because an empty key otherwise reads as a JSON parse error three calls later. Items `0270` creates through the Web API sync and
 get Better BibTeX keys without a Zotero restart (measured 2026-10-02), so `0270` → `0150` build →
-`0280` runs end to end in one sitting, except that the build's cred reads miss what Zotero has not
-checkpointed (NewGraphEnvironment/cred#45): `0150` warns when the `-wal` is not empty.
+`0280` runs end to end in one sitting, once Zotero has synced `0270`'s writes (cred reads what Zotero has not yet
+checkpointed from 0.12.0, NewGraphEnvironment/cred#45).
 
 CrossRef's record can be wrong against the work's title page, and a Better BibTeX key is set from what 0270 files,
 so check each DOI row's built title and creators against its PDF before the live run (#216): titles deposited in
@@ -365,11 +372,15 @@ The 2022 `Details*` files contain every 2020 fish row, and exact duplicate rows 
 from it, and `research/fdis_export.md` is the reference. The FWA "field measurement" channel
 widths are these same sites, so never score the width model against them.
 The visit tables sum over passes; the passes themselves are `0230`'s `passes.rds` and `pass_catch.rds`
-(`knw_fdis_passes()`, #225), published as `fdis_passes` and `fdis_pass_catch` in v3. They are built before placement
-and read no database, so `PLACE=FALSE 0230` rebuilds them, `catch.rds` and `fish.rds` and stops before placement: it
-writes the ones absent (a restore brings back `fish.rds` but not `catch.rds` or the passes), keeps any present whose
-contents match, so their bytes stay the build's, and refuses any that differ; then `ONLY=passes 0240` writes the pass
-CSVs and nothing else (a full `0240` would rewrite the restored, md5-pinned `fdis_sites.csv`, which carries each
+(`knw_fdis_passes()`, #225), published as `fdis_passes` and `fdis_pass_catch` in v3. `counts` records each count by
+age code, and often by length range: `catch_age.rds` and `pass_catch_age.rds` keep the age split, the counted number
+per visit (pass), species and code as recorded (`knw_fdis_age_catch()`, #245; `fdis_catch_age` and
+`fdis_pass_catch_age` in v3), and the tracked `data/fdis_age_codes.csv` (published as `fdis_age_codes`) reads each code,
+so a revised reading never moves the age tables; `0230` refuses a code the table lacks. These are built before
+placement and read no database, so `PLACE=FALSE 0230` rebuilds them, `catch.rds` and `fish.rds` and stops before
+placement: it writes the ones absent (a restore brings back `fish.rds` but not `catch.rds`, the passes or the age
+tables), keeps any present whose contents match, so their bytes stay the build's, and refuses any that differ; then
+`ONLY=passes 0240` writes the pass and age CSVs and nothing else (a full `0240` would rewrite the restored, md5-pinned `fdis_sites.csv`, which carries each
 visit's fished span, `upstream_route_measure` and `flag_span_capped`, since #231). A full `0230` also
 rewrites `sites.rds`,
 which need not reproduce: on 2026-11-20 a rerun on another database and fresh 0.53.0 placed 245 of 51,587 visits
@@ -1302,6 +1313,14 @@ rather than propose (no imperative, a polite one included), and leave them every
   soul's `research/upstream-projects.md`, revised after every reply.
 
 *37 lines of evidence for this rule are in `conventions/agent-operations.md`.*
+
+### Review and thank outside PRs
+
+Edit the default `CONTRIBUTING.md` in `NewGraphEnvironment/.github`. Review outside pull requests
+as ours, asking for `Assisted-by:` if AI helped; thank the author in `NEWS.md` where kept, and as
+`ctb` if substantial.
+
+*4 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
 ### Credit Claude; a session link only on a cloud PR in a private repo
 

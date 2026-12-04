@@ -1,0 +1,15 @@
+Downloaded bull_trout_grayling (208 docs, 31255 chunks, embedded with nomic-embed-text).
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpEm7L3n/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+# A tibble: 2 × 13
+  citation_key item_key library origin chunk_id start   end  page page_end text 
+  <chr>        <chr>    <chr>   <chr>     <int> <int> <int> <int>    <int> <chr>
+1 mcpherson20… <NA>     <NA>    /User…     8485 51155 52836    NA       NA "The…
+2 denbeste_mc… <NA>     <NA>    /User…    30497 19144 20783    NA       NA "Ove…
+# ℹ 3 more variables: score <dbl>, metric <chr>, method <chr>

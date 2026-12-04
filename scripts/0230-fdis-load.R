@@ -10,6 +10,10 @@
 #     The passes are kept too (#225): passes.rds and pass_catch.rds, one row per pass of a kept visit and
 #     one per pass and species code caught (knw_fdis_passes()), for removal and repeat-survey models;
 #     nothing in the visit tables reads them.
+#   - AGE (#245): counts.csv records each count by age code (AGE), and often by length range too. The visit and pass
+#     tables sum over both; catch_age.rds and pass_catch_age.rds keep the age split (knw_fdis_age_catch()), the counted
+#     number per visit (pass), species and age code as recorded. data/fdis_age_codes.csv reads each code
+#     (data-raw/fdis_age_codes.R); the load refuses a code it lacks and carries no reading into the tables.
 #   - ABUNDANCE COMES FROM `counts`, NOT `details`. `details` is a length subsample:
 #     36,446 of 41,916 CH counted are in pass x species pairs with no measured fish.
 #     Measured fish give size-class proportions only (0240).
@@ -56,13 +60,15 @@
 #         data/fdis/build/fish.rds     one row per measured fish, keyed to site visit
 #         data/fdis/build/passes.rds   one row per pass of a kept visit (#225)
 #         data/fdis/build/pass_catch.rds  pass x species code caught (#225)
+#         data/fdis/build/catch_age.rds       site visit x species x age code: n counted (#245)
+#         data/fdis/build/pass_catch_age.rds  pass x species x age code: n counted (#245)
 #         data/fdis/build/reconcile.csv
 #         data/fdis_repeat_surveys.csv   each dropped copy, the copy kept, and what differs
 # RUN:    Rscript scripts/0230-fdis-load.R   (from the repo root)
 #         PLACE=FALSE Rscript scripts/0230-fdis-load.R   builds only what precedes placement (catch.rds, fish.rds,
-#                 passes.rds, pass_catch.rds), writes those absent, keeps those present with equal contents, refuses
-#                 any that differ, and stops, with no database: the remedy for a build restored from the archive (0336
-#                 PULL=TRUE, which holds fish.rds but neither catch.rds nor the passes), whose sites.rds and
+#                 passes.rds, pass_catch.rds, catch_age.rds, pass_catch_age.rds), writes those absent, keeps those
+#                 present with equal contents, refuses any that differ, and stops, with no database: the remedy for a build restored from the archive (0336
+#                 PULL=TRUE, which holds fish.rds but not catch.rds, the passes or the age tables), whose sites.rds and
 #                 reconcile.csv a full run would rewrite with a placement that need not reproduce (#246)
 # ---------------------------------------------------------------------------
 suppressMessages({
@@ -93,6 +99,10 @@ sentinel_min     <- 9999                # counts, fishing time, fished length/wi
 # (names from whse_fish.species_cd); an unclassified code stops the run below
 species_codes    <- read_csv("data/fdis_species_codes.csv", col_types = cols(.default = "c"), na = "")
 zero_catch_codes <- species_codes$code[species_codes$catch_class == "zero_catch"]
+# age codes: every code in counts.csv is in data/fdis_age_codes.csv (one empty row for no code), which reads each;
+# knw_fdis_age_catch() refuses a code it lacks
+age_codes        <- .knw_age_codes_check(read_csv("data/fdis_age_codes.csv", col_types = cols(.default = "c"), na = "",
+                                                  trim_ws = FALSE))
 nonfish_codes    <- species_codes$code[species_codes$catch_class == "not_fish"]
 temp_valid       <- c(-1, 35)           # deg C
 easting_valid    <- c(1e5, 9e5)         # UTM, BC
@@ -239,7 +249,7 @@ sites <- sites |>
 
 # ---- catch: counts (abundance) + details (measured fish) --------------------
 counts <- rd(file.path(cache, "2020-11-16/counts.csv")) |>
-  transmute(KEY, site_visit = site_of(KEY), species_code = SPECIES_CODE,
+  transmute(KEY, site_visit = site_of(KEY), species_code = SPECIES_CODE, age_code = AGE,
             n = num(NUMBER_CAUGHT),
             min_length_mm = nodata(num(MINIMUM_LENGTH), lo = 1e-9),   # 0 = not recorded
             max_length_mm = nodata(num(MAXIMUM_LENGTH), lo = 1e-9)) |>
@@ -476,6 +486,15 @@ message("Passes: ", nrow(pp$passes), " passes, ", nrow(pp$pass_catch), " pass x 
         sum(pc_sum$n_pass_sum > pc_sum$n_caught, na.rm = TRUE),
         "; below it: ", sum(pc_sum$n_pass_sum < pc_sum$n_caught, na.rm = TRUE))
 
+# ---- catch by age code (#245) ------------------------------------------------
+# each from counts at its sibling's grain: the visit table over every KEY of a kept visit, as catch; the pass table over
+# the kept passes, as pass_catch
+ag <- knw_fdis_age_catch(counts, pp$passes, keep = sites$site_visit, codes = species_codes, ages = age_codes)
+message("Age: ", nrow(ag$visit_age), " visit x species x age rows, ", nrow(ag$pass_age), " pass x species x age rows; ",
+        n_distinct(ag$visit_age$age_code, na.rm = TRUE), " age codes on kept visits; fish counted with an age code ",
+        sum(ag$visit_age$n_counted[!is.na(ag$visit_age$age_code)], na.rm = TRUE), " of ",
+        sum(ag$visit_age$n_counted, na.rm = TRUE))
+
 # ---- checks on what precedes placement -------------------------------------
 # above the PLACE=FALSE gate, so the outputs it writes are checked as a full run's are (review of move 6, round 2)
 n_counts_fish <- sum(counts$n[!counts$species_code %in% c(zero_catch_codes, nonfish_codes)], na.rm = TRUE)
@@ -503,6 +522,19 @@ if (!isTRUE(all.equal(n_counts_fish + n_counted_dropped, n_counted_all))) stop("
 if (sum(catch$n_measured) != sum(!fish$is_nfc & !fish$species_code %in% nonfish_codes)) stop("measured fish lost in the catch roll-up")
 # rows dropped as "0 caught, nothing measured" carry n_counted 0, so the sum is unchanged
 if (!isTRUE(all.equal(sum(catch$n_counted, na.rm = TRUE), n_counts_fish))) stop("counted fish lost in the catch roll-up")
+# the age tables against their siblings' counted numbers: summed over ages per visit (pass) x species, each equals
+# n_counted where the sibling has a row (NA where n_counted is, 0 where n_counted is 0 and the age rows were dropped); a group the
+# sibling lacks (its catch dropped as 0 caught, nothing measured) holds no counted fish; and the totals agree. The age
+# tables cover the kept visits, so catch is compared on them: catch also holds counts on site visits with no visits.csv
+# row at all, which are not in sites (.knw_age_sum_check(), which 0240 runs again on the files it writes)
+catch_no_site <- catch |> filter(!site_visit %in% sites$site_visit)
+age_off_catch <- .knw_age_sum_check(ag$visit_age, filter(catch, site_visit %in% sites$site_visit),
+                        c("site_visit", "species_code"), "catch")
+age_off_pass  <- .knw_age_sum_check(ag$pass_age, pp$pass_catch, c("KEY", "species_code"), "pass_catch")
+message("Age tables sum to catch (on kept visits) and pass_catch; age groups with no sibling row (0 counted): ",
+        age_off_catch, " visit x species, ", age_off_pass, " pass x species; catch rows on a site visit with no ",
+        "visits.csv row, in no age table: ", nrow(catch_no_site), " (", sum(catch_no_site$n_counted, na.rm = TRUE),
+        " fish counted)")
 if (sum(sites$catch_status == "fish") + sum(sites$catch_status == "zero") +
     sum(sites$catch_status == "unknown") != nrow(sites)) stop("catch status does not partition sites")
 
@@ -512,7 +544,8 @@ if (sum(sites$catch_status == "fish") + sum(sites$catch_status == "zero") +
 # could break the ledger's md5 though the data are equal), refused where they differ, and written where absent;
 # sites.rds, reconcile.csv and data/fdis_repeat_surveys.csv are left as they are (#246; review of move 6, round 3)
 if (place == "FALSE") {
-  outs <- list(catch.rds = catch, fish.rds = fish, passes.rds = pp$passes, pass_catch.rds = pp$pass_catch)
+  outs <- list(catch.rds = catch, fish.rds = fish, passes.rds = pp$passes, pass_catch.rds = pp$pass_catch,
+               catch_age.rds = ag$visit_age, pass_catch_age.rds = ag$pass_age)
   here <- file.exists(file.path(build, names(outs)))
   differ <- names(outs)[here][!mapply(function(f, x) identical(readRDS(file.path(build, f)), x),
                                       names(outs)[here], outs[here])]
@@ -676,4 +709,7 @@ saveRDS(catch, file.path(build, "catch.rds"))
 saveRDS(fish,  file.path(build, "fish.rds"))
 saveRDS(pp$passes, file.path(build, "passes.rds"))
 saveRDS(pp$pass_catch, file.path(build, "pass_catch.rds"))
-message("Wrote sites.rds, catch.rds, fish.rds, passes.rds, pass_catch.rds, reconcile.csv to ", build)
+saveRDS(ag$visit_age, file.path(build, "catch_age.rds"))
+saveRDS(ag$pass_age, file.path(build, "pass_catch_age.rds"))
+message("Wrote sites.rds, catch.rds, fish.rds, passes.rds, pass_catch.rds, catch_age.rds, pass_catch_age.rds, ",
+        "reconcile.csv to ", build)
