@@ -250,12 +250,14 @@ cred-built store up to date after a library change, `0150 ACTION=update` with th
 a store holding any document from outside Zotero storage (`fraser`, `peace`, `pine`). From cred 0.8.1 an update
 writes the store into a fresh file, the size a fresh build would be (NewGraphEnvironment/cred#48; before it, #194's
 updates left 32 to 76 % of their blocks free, `habitat_modelling` 3.6 GiB holding 0.9, and an updated store was rebuilt
-before its push), and `0150` refuses an update on an older cred (`scripts/README.md`, the `ACTION=update` bullet, which
-says what a rebuild drops that an update keeps).
+before its push); `scripts/README.md`'s `ACTION=update` bullet says what a rebuild reads that an update does not.
 
 `crd_store_build()` reads the local `~/Zotero/zotero.sqlite`, takes the Better BibTeX citation keys it is given, and
 names each document by its attachment's path (`storage/<attachment key>/<file>`), which `crd_search()` resolves back to
-a citation key. Keying on the parent item, its library and its version is #14. That is a different identity from the harvest's `<EXTENT>__<reportId>.pdf`, which
+a citation key. From cred 0.13.0 it also records each document's parent item, library, attachment and version (#14),
+and `0150 ACTION=check` (`crd_store_check()`) compares that record with Zotero now: a store built before reads
+`not_recorded`, and an update records kept documents' items but reads no page range. The path stays the document's
+identity. That is a different identity from the harvest's `<EXTENT>__<reportId>.pdf`, which
 `0152`–`0156` parse out of `origin` for watershed-group attribution. A key-named store needs
 `data/zotero_key_map.csv` to join the farm. `peace.duckdb` is key-named and never deduped; the
 manifest entry says so.
@@ -270,30 +272,29 @@ read-only connection blocked and an `immutable=1` read taken during a sync could
 which keeps them off the live files in either mode): a commit sits in
 `zotero.sqlite-wal` until a checkpoint folds it into the main file, so a copy of the main file
 alone, like an `immutable=1` read, opens, passes `quick_check` and silently misses it, and a sync
-moves the `-wal`'s mtime while the main file's stays put (#127). `0270`'s `db()`, `0280`'s
-`snapshot()` and `0150`'s copy of it (read by `collection_keys()`) copy the main file with its
-`-wal` (not the `-shm`, which SQLite rebuilds) and keep the pair only when both files' mtime and
-size and the header's journal mode are unchanged across the copy, no rollback journal is open,
-and the copy opens and passes `quick_check`. The header change counter is no guard: SQLite did
-not bump it per commit in Zotero's exclusive mode, and need not in WAL mode.
-`data-raw/zotero_copy_check.R` runs the three on fixtures whose `-wal` holds rows the main file
-lacks; what each piece of the guard is for, measured by removing it, is
-`research/zotero_database.md`. cred still reads immutable
-(NewGraphEnvironment/cred#45), so an `0150 ACTION=build` can miss what Zotero has not yet
-checkpointed. After a Web API write (`0275`, `0270`), quit Zotero once it has synced and build only with a 0-byte `-wal`: a
-`replace` keeps the citation key, so a build that misses the sync takes the old attachment again and gives no sign
-beyond `0150`'s `-wal` warning (#217, 2026-11-21). `0150 ACTION=push` prints the bucket's whole merged
-manifest, whose other entries name the repositories that pushed them: a committed push log keeps only its
-own store's entry. The entry's `branch` and `head_sha` are read with `git -C` on the store file's directory, so push
+moves the `-wal`'s mtime while the main file's stays put (#127). cred 0.12.0's `crd_zot_snapshot()`
+copies the main file with its `-wal`, keeps the pair only when both files' size and mtime held across the copy, and
+folds the log into the copy; every cred Zotero read takes it whenever the `-wal` holds anything, and `0150`'s
+`collection_keys()` reads through it (#306). `0270`'s `db()` (Python) and `0280`'s `snapshot()` (until #337) keep their
+own guard: the pair copied (not the `-shm`, which SQLite rebuilds), kept only when both files' mtime and size and the
+header's journal mode are unchanged across the copy, no rollback journal is open, and the copy opens and passes
+`quick_check`. The header change counter is no guard: SQLite did not bump it per commit in Zotero's exclusive mode,
+and need not in WAL mode. `data-raw/zotero_copy_check.R` runs cred's snapshot and read path and the two scripts' guards
+on fixtures whose `-wal` holds rows the main file lacks; what each piece of the guard is for, measured by removing it,
+and cred's guard measured the same way, are `research/zotero_database.md`. After a Web API write (`0275`, `0270`),
+build only once Zotero has synced it: a `replace` keeps the citation key, so a build before the sync takes the old
+attachment again and gives no sign (#217, 2026-11-21). From cred 0.9.0 an `0150 ACTION=push` dry run prints only the
+pushed store's manifest entry and the names of the others, and a real push only the names, so a committed push log
+names no other repository (#290). The entry's `branch` and `head_sha` are read with `git -C` on the store file's directory, so push
 from a checkout or worktree of the issue's branch holding a real `data/rag/` (a symlinked one resolves to the checkout
 it points into; #223). Citation keys are not unique across libraries (the same key names different
 papers in the personal and group libraries), so resolve a key inside the group
 (`groups.groupID = 4733734`), never across the whole database.
 
-`0150 ACTION=query` needs cred 0.4.0 or later: 0.3.0's `crd_search()` failed on every store under ragnar 0.3.0
-(NewGraphEnvironment/cred#27); under 0.4.0 it returns hybrid results (2026-10-30), and `0150` refuses an older cred.
-`ACTION=build` needs cred 0.5.0, the first that resolves a key inside one library, skips the trash and ingests every
-live PDF of an item (NewGraphEnvironment/cred#40); `0150` passes the group as `library` and refuses an older cred.
+Every `0150` action needs cred 0.13.0, which `0150` checks first: the item record and `crd_store_check()` (0.13.0,
+`ACTION=check`), the read with the `-wal` (0.12.0), the push that prints only its own entry (0.9.0), the compacting
+update (0.8.1, NewGraphEnvironment/cred#48) and a key resolved inside one library, the trash skipped and every live PDF
+of an item ingested (0.5.0, NewGraphEnvironment/cred#40); `0150` passes the group as `library`.
 
 ### An EcoCat report is several documents
 
@@ -329,8 +330,8 @@ and no key. `0153` and `0270` write to the group library through the Web API wit
 `0153`'s `api_key()`, which `0270` reaches through its load of `0153`), and exit at once when neither gives a key,
 because an empty key otherwise reads as a JSON parse error three calls later. Items `0270` creates through the Web API sync and
 get Better BibTeX keys without a Zotero restart (measured 2026-10-02), so `0270` → `0150` build →
-`0280` runs end to end in one sitting, except that the build's cred reads miss what Zotero has not
-checkpointed (NewGraphEnvironment/cred#45): `0150` warns when the `-wal` is not empty.
+`0280` runs end to end in one sitting, once Zotero has synced `0270`'s writes (cred reads what Zotero has not yet
+checkpointed from 0.12.0, NewGraphEnvironment/cred#45).
 
 CrossRef's record can be wrong against the work's title page, and a Better BibTeX key is set from what 0270 files,
 so check each DOI row's built title and creators against its PDF before the live run (#216): titles deposited in

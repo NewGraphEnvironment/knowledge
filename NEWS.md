@@ -1,5 +1,7 @@
 # knowledge (development version)
 
+* `scripts/0150-store.R` reads Zotero through cred's guarded copy of the database and its log (`crd_zot_snapshot()`, cred 0.12.0), so a store build sees what Zotero has synced and not yet checkpointed (#130); its own copy of the guard and the warning about an unread log are gone. Every action needs cred 0.13.0, which records each document's Zotero item beside its attachment path (#14), and a new `ACTION=check` compares that record with Zotero now (`crd_store_check()`). The ten stores built from Zotero were rebuilt so the record fills. A push's log names no other repository (#290). `data-raw/zotero_copy_check.R` tests cred's guard beside the scripts' own.
+
 * A failed Zotero upload no longer leaves an empty attachment (#286). `scripts/0153-reports-to-zotero.py`'s `upload()`, which `0270`, `0275` and `0276` share, reads back the attachment it made after any failure, a dropped connection or timeout included, and trashes it only where no file can have landed (it leaves it where the server may still commit one); `0270` trashes an empty attachment `upload()` left beside a stored PDF of the same name, so a rerun clears one an earlier failure left. A journal name taken from CrossRef is decoded as the title is, so `&amp;` no longer reaches a bibliography (#278); the one group item that held it was patched through `0275`. `data-raw/zotero_upload_check.py` checks both on a fake of the group library, with no network.
 
 # knowledge 0.7.0

@@ -21,7 +21,8 @@ wf_farm_priority.js                          farm priority/crossing tables out o
 0161  reconcile farmed rows -> PSCIS, stamp watershed_group_code
 0162  spatialize -> rag_priorities.gpkg
 0150  query the rag store            ACTION=query STORE=fraser QUERY="..."
-0150  update a store in place     ACTION=update STORE=sturgeon COLLECTIONS=WEUFTSDC  (its whole build list; cred >= 0.8.1, whose update compacts the file, cred#48)
+0150  update a store in place     ACTION=update STORE=sturgeon COLLECTIONS=WEUFTSDC  (its whole build list; every action needs cred >= 0.13.0)
+0150  check a store's items       ACTION=check STORE=sturgeon  (each document's recorded Zotero item against Zotero now)
 
 0154  content-tag the corpus (any time after 0152)
 0156  dedup the store        (before pushing it)
@@ -301,7 +302,8 @@ A report is reachable from more than one place; using only one axis misses repor
   resolves and would be dropped: all of `fraser`, `peace` and `pine`), and prints the document counts before and after and every document it dropped. The
   update writes the store into a fresh file, the size a fresh build would be, from cred 0.8.1
   (NewGraphEnvironment/cred#48; before it, #194's updates left 32 to 76 % of their blocks free and an updated store was
-  rebuilt before its push), and `0150` refuses an update on an older cred. A rebuild re-reads every PDF, so it drops
+  rebuilt before its push). An update records each kept document's Zotero item but reads no page range for it, which
+  a rebuild does. A rebuild re-reads every PDF, so it drops
   any the current reader finds no text in, which an update keeps (#194's dropped 1 and 10 image-only scans, #217).
   cred names those only in a warning R cuts at 1,000 characters, so `0150` prints a rebuild's whole dropped list, as
   it does an update's: read it before the push.
@@ -313,9 +315,10 @@ A report is reachable from more than one place; using only one axis misses repor
   the group (`hydrology`, `salmon`) is refused and its keys are printed; pass a key. A name that exists only
   in a personal library no longer resolves (it used to, and a name in both was refused).
 - `ACTION=build STORE=<name> COLLECTIONS="<zotero collection>[,...]"` builds a store from the citation keys
-  of the collections' items, each document named by its Zotero attachment path (`storage/<attachment key>/<file>`, #14),
-  from the local `~/Zotero` (no API key; cred reads it immutable, so it warns when Zotero's `-wal` holds
-  commits not yet checkpointed, cred#45). It names every member it leaves out (no citation key, no live PDF, a
+  of the collections' items, each document named by its Zotero attachment path (`storage/<attachment key>/<file>`), with
+  its parent item, library, attachment and version recorded beside it (#14), from the local `~/Zotero` (no API key;
+  cred and `collection_keys()` read a consistent copy of the database with its `-wal`, so a build sees what Zotero has
+  synced and not yet checkpointed, cred#45). It names every member it leaves out (no citation key, no live PDF, a
   standalone PDF no keyed item of the build holds), because cred is handed keys and never sees those members (#122). That naming carries no watershed group and no
   reportId; it needs `data/zotero_key_map.csv` to join the farm. Group-scoped work goes through the
   harvest (`wf_report_harvest.js` → `0152`), which names documents `<EXTENT>__<reportId>.pdf`
@@ -324,9 +327,15 @@ A report is reachable from more than one place; using only one axis misses repor
   pull rather than rebuild. The `rag/` prefix stays **private permanently**: these stores accumulate
   unpublished reports, at-risk-species and culturally-important-site locations
 - Semantic search is weak on proper nouns — for a specific creek name, grep the PDFs
-- Replaced `0150`/`0151` (build), `0155` (query) and `0157` (sync) in September 2026; `cred` 0.3.0. `ACTION=query` needs `cred`
-  0.4.0 or later (0.3.0's `crd_search()` failed under ragnar 0.3.0, cred#27), and `ACTION=build` 0.5.0 (cred#40: a key
-  resolved across libraries, to the trash and to the newest of several PDFs); each refuses an older cred
+- `ACTION=check STORE=<name>` runs cred's `crd_store_check()` on the local store: counts by status, then every document
+  that is not `ok` (`changed`: the item was edited since the document was read; `attachment_gone`, `trashed`, `missing`;
+  `not_recorded`: a store built before cred 0.13.0). After a rebuild, a pass is no `missing`, `trashed`,
+  `attachment_gone` or `not_recorded` row, with any `changed` row explained (#306)
+- A push's dry run prints only the pushed store's manifest entry and the names of the others, and a real push only the
+  names (cred 0.9.0), so a committed push log names no other repository (#290)
+- Replaced `0150`/`0151` (build), `0155` (query) and `0157` (sync) in September 2026; `cred` 0.3.0. Every action needs
+  cred 0.13.0 and refuses an older one (the item record; the read with the `-wal`, 0.12.0; the push, 0.9.0; the
+  compacting update, 0.8.1; a key resolved inside one library, 0.5.0)
 
 ## wf_farm_priority.js
 - One agent per report PDF; lifts priority / crossing / habitat-reach tables into structured rows
