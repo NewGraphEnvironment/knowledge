@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">knowledge</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,11 +40,11 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/v0.9.2/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="knowledge-development-version">knowledge (development version)<a class="anchor" aria-label="anchor" href="#knowledge-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.9.2" id="knowledge-092">knowledge 0.9.2<a class="anchor" aria-label="anchor" href="#knowledge-092"></a></h2>
 <ul><li>Grayling from the Fish Data Submission workbooks (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/281" class="external-link">#281</a>). <code>scripts/0250</code> keeps grayling as a presence species, with its counts and no size class (none is defined for grayling), so <code>data/fiss_evidence.csv</code> gains 388 grayling sites and 1,100 fish caught (the 1,544 measured electrofished grayling already in FDIS are dropped, as for every species); every other row is unchanged. <code>data-raw/grayling_workbook_use.R</code> counts them and places them on the published build: 300 of the 315 sites on a link segment lie in double-line rivers, 245 on rivers of 5 m³/s or more, and 10 reach the small and mid-sized streams <code>data/gr_use.csv</code> describes, none with an effort the tuning reads (it reads only rows coded <code>EF</code>, <a href="https://github.com/NewGraphEnvironment/knowledge/issues/346" class="external-link">#346</a>). They sit where FDIS’s grayling were caught and change nothing in the proposed grayling baseline (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/280" class="external-link">#280</a>). <code>0250</code> keeps only sites where a kept species was caught, so these are grayling presences without the workbook visits that missed grayling, and they are counted in their own table, <code>data/gr_use_workbook.csv</code>, with no model; <code>research/grayling_habitat.md</code> reads them.</li>
 </ul></div>
     <div class="section level2">

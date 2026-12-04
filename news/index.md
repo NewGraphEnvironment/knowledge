@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.9.2
 
 - Grayling from the Fish Data Submission workbooks
   ([\#281](https://github.com/NewGraphEnvironment/knowledge/issues/281)).
