@@ -45,8 +45,8 @@
 #         data/fdis_maturity_check.csv   size class x maturity code agreement
 # RUN:    Rscript scripts/0240-fdis-evidence.R   (after 0230, from the repo root)
 #         ONLY=passes Rscript scripts/0240-fdis-evidence.R   writes fdis_passes.csv, fdis_pass_catch.csv and the two age
-#                 CSVs alone, from 0230's passes and age tables, and nothing else: on a build restored from the archive (0336 PULL=TRUE, then
-#                 PLACE=FALSE 0230), whose fdis_sites.csv and tracked tables a full run would rewrite (#246)
+#                 CSVs alone, from 0230's passes and age tables, and nothing else: on a build restored from the archive
+#                 (0336 PULL=TRUE, then PLACE=FALSE 0230), whose fdis_sites.csv and tracked tables a full run would rewrite (#246)
 # ---------------------------------------------------------------------------
 suppressMessages({ library(dplyr); library(readr); library(tidyr); library(DBI); library(RPostgres) })
 pkgload::load_all(quiet = TRUE)

@@ -158,7 +158,7 @@ decided in the plan (mechanism is a promoted class); the two real forks were ans
 
 ## Phase 6: Close out
 
-- [ ] `devtools::document()`, `devtools::test()` (with `r$failed > 0 | r$error`), `lintr::lint_package()` per file and
+- [x] `devtools::document()`, `devtools::test()` (with `r$failed > 0 | r$error`), `lintr::lint_package()` per file and
   linter against `origin/main`, `pkgdown::check_pkgdown()`.
 - [ ] `/code-check branch`, three rounds at least.
 - [ ] `/planning-archive`, with the archive README's Measurement and Evidence sections.

@@ -106,3 +106,13 @@ mandate; the merge stays with me.
   Three claims checked against the data before keeping them (no bound at 9999+ among chinook/char on kept visits; the
   species behind ages 9 to 25, 226 of 267 fish; the coded-but-unread share).
 - NEWS bullet under a development heading.
+
+## Phase 6, 2026-12-04
+
+- `devtools::document()` clean; `pkgdown::check_pkgdown()` no problems; `devtools::test()` 2,761 passed, 0 failed,
+  0 errors, 3 skipped (no database schema, `KNW_CHECK_GRADES`, the cut-points stage).
+- Lint per file, linter and line against `origin/main` (a detached worktree): 42 new on the changed files. Fixed the
+  long lines and pipe continuations in new code; left those that repeat their file's existing shape (`rd()`'s brace,
+  header path lines read as commented code, data-masked columns, `0299`'s long descriptions) and the test's
+  installed-package lookup of the new export. Both data-raw logs regenerated with identical numbers; `PLACE=FALSE 0230`
+  rerun after the rewrap: "wrote nothing".

@@ -80,7 +80,9 @@ mf <- fish |>
          size_class = factor(knw_size_class(group, length_mm, breaks), levels = class_levels),
          age = age_class(age))
 mf_tab <- mf |> filter(!is.na(size_class)) |> count(group, size_class, age, .drop = TRUE)
-mf_aged <- mf |> filter(!is.na(size_class)) |> group_by(group) |>
+mf_aged <- mf |>
+  filter(!is.na(size_class)) |>
+  group_by(group) |>
   summarise(measured = n(), with_single_age = sum(grepl("^age ", age)), .groups = "drop")
 
 # ---- 2. counts: rows whose bounds fall in one size class --------------------
@@ -112,7 +114,9 @@ cn_screen <- bind_rows(
   group_by(group, screen) |>
   summarise(rows = n(), fish_counted = sum(n, na.rm = TRUE), .groups = "drop") |>
   arrange(group, desc(rows))
-cn_tab <- cn_class |> filter(one_class) |> group_by(group, size_class, age) |>
+cn_tab <- cn_class |>
+  filter(one_class) |>
+  group_by(group, size_class, age) |>
   summarise(n = sum(n, na.rm = TRUE), .groups = "drop")
 
 # ---- 3. the share of fish counted with a read age ---------------------------
@@ -128,9 +132,14 @@ share <- function(x) {
 }
 by_decade <- cn_all |> group_by(decade) |> share()
 top_sp <- cn_all |> count(species_code, wt = n, sort = TRUE) |> slice_head(n = 8) |> pull(species_code)
-by_species <- cn_all |> filter(species_code %in% top_sp) |> group_by(species_code) |> share() |>
+by_species <- cn_all |>
+  filter(species_code %in% top_sp) |>
+  group_by(species_code) |>
+  share() |>
   arrange(desc(fish_counted))
-by_sp_decade <- cn_all |> filter(species_code %in% top_sp) |> group_by(species_code, decade) |>
+by_sp_decade <- cn_all |>
+  filter(species_code %in% top_sp) |>
+  group_by(species_code, decade) |>
   summarise(read_age_pct = round(100 * sum(n[read]) / sum(n), 1), .groups = "drop") |>
   pivot_wider(names_from = decade, values_from = read_age_pct, names_sort = TRUE)
 overall <- cn_all |> share()
@@ -148,12 +157,13 @@ out <- c(
   "## 1. measured fish (fish.rds, kept visits): own age code against size class, fish",
   capture.output(print(as.data.frame(mf_aged), row.names = FALSE)),
   "",
-  tab(mf_tab |> rename(n = n)),
+  tab(mf_tab),
   "",
   "## 2. count rows (counts.csv through 0230's reader, kept visits): length bounds screened, rows and fish counted",
   capture.output(print(as.data.frame(cn_screen), row.names = FALSE)),
   "",
-  "## 2b. count rows with both bounds in one size class: age code against that class, fish counted (sentinels excluded)",
+  "## 2b. count rows with both bounds in one size class: age code against that class, fish counted (sentinels",
+  "##     excluded)",
   tab(cn_tab),
   "",
   "## 3. fish counted (all fish species, kept visits, sentinel counts excluded) with any age code, and with a read age",

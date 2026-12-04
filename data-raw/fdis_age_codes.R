@@ -8,7 +8,8 @@
 # hand-maintained) holds one row per distinct code and its reading, so a reading can be revised without touching the
 # age tables. Its columns: `age_code` (unique; the empty value is the one row for no code), `age_min` and `age_max`
 # (whole years, blank where not read), `age_status` (`known`, `range`, `set`, `open`, `unreadable` or `unknown`),
-# `life_stage` (`fry`, `parr`, `juvenile`, `adult` or blank) and `note`. An ambiguous letter is `unknown`, never guessed.
+# `life_stage` (`fry`, `parr`, `juvenile`, `adult` or blank) and `note`. An ambiguous letter is `unknown`, never
+# guessed.
 #
 # This script lists every distinct code 0230's reader returns from counts.csv and the 2022 fish files, weighted by
 # rows and fish counted, so a reviewer of a reading sees how many fish it carries, and stops on a code the table lacks
@@ -47,7 +48,9 @@ read_ok <- with(ages, case_when(
   age_status == "open" ~ xor(is.na(age_min), is.na(age_max)),
   TRUE ~ is.na(age_min) & is.na(age_max)
 ))
-if (!all(read_ok)) stop("age_min and age_max do not fit age_status for: ", paste(ages$age_code[!read_ok], collapse = ", "))
+if (!all(read_ok)) {
+  stop("age_min and age_max do not fit age_status for: ", paste(ages$age_code[!read_ok], collapse = ", "))
+}
 
 counts <- rd(file.path(cache, "2020-11-16/counts.csv"))
 n <- suppressWarnings(as.numeric(counts$NUMBER_CAUGHT))
@@ -56,34 +59,37 @@ counts <- counts |>
 fish <- map(list.files(file.path(cache, "2022-03-22-ef-export"), pattern = "\\.csv$", full.names = TRUE), rd) |>
   list_rbind()
 weights <- full_join(
-  counts |> group_by(age_code = AGE) |>
+  counts |>
+    group_by(age_code = AGE) |>
     summarise(count_rows = n(), counted_fish = sum(n[is_fish], na.rm = TRUE), .groups = "drop"),
   fish |> count(age_code = AGE, name = "fish_rows"),
   by = "age_code"
 ) |>
   mutate(across(c(count_rows, counted_fish, fish_rows), ~ coalesce(.x, 0))) |>
-  left_join(ages |> select(age_code, age_status, life_stage), by = "age_code") |>
+  left_join(select(ages, age_code, age_status, life_stage), by = "age_code") |>
   arrange(desc(counted_fish + fish_rows), age_code)
 
 missing <- weights$age_code[is.na(weights$age_status)]
 if (length(missing)) stop("codes in the export that data/fdis_age_codes.csv lacks: ", paste(missing, collapse = ", "))
 unused <- setdiff(ages$age_code, weights$age_code)
 
+by_status <- weights |>
+  group_by(age_status) |>
+  summarise(codes = n(), count_rows = sum(count_rows), counted_fish = sum(counted_fish), fish_rows = sum(fish_rows)) |>
+  arrange(desc(counted_fish))
 log <- file.path("scripts/logs/fdis", paste0(format(Sys.time(), "%Y%m%d", tz = "UTC"), "_fdis_age_codes.txt"))
 out <- c(
   "# FDIS age codes, weighted (data-raw/fdis_age_codes.R)",
   paste("# run", format(Sys.time(), "%Y-%m-%d %H:%M:%S", tz = "UTC"), "UTC; knowledge",
         system2("git", c("rev-parse", "--short", "HEAD"), stdout = TRUE)),
   "# counts.csv and the 2022 fish files through 0230's reader, before the repeat drop; counted_fish sums",
-  "# NUMBER_CAUGHT on fish species codes with sentinels (9999 and above) excluded; fish_rows counts measured fish rows.",
+  "# NUMBER_CAUGHT on fish species codes with sentinels (9999 and above) excluded; fish_rows counts measured fish",
+  "# rows.",
   paste0("# ", nrow(weights), " distinct codes, every one in data/fdis_age_codes.csv (", nrow(ages), " rows; ",
          length(unused), " unused)"),
   "",
   "## by status",
-  capture.output(print(as.data.frame(weights |> group_by(age_status) |>
-                                       summarise(codes = n(), count_rows = sum(count_rows),
-                                                 counted_fish = sum(counted_fish), fish_rows = sum(fish_rows)) |>
-                                       arrange(desc(counted_fish))), row.names = FALSE)),
+  capture.output(print(as.data.frame(by_status), row.names = FALSE)),
   "",
   "## by code",
   capture.output(print(as.data.frame(weights), row.names = FALSE))

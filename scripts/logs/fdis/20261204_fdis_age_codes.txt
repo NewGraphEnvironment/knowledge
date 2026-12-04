@@ -1,7 +1,8 @@
 # FDIS age codes, weighted (data-raw/fdis_age_codes.R)
-# run 2026-12-04 01:01:01 UTC; knowledge 9dc16066
+# run 2026-12-04 01:17:54 UTC; knowledge ca29a7d6
 # counts.csv and the 2022 fish files through 0230's reader, before the repeat drop; counted_fish sums
-# NUMBER_CAUGHT on fish species codes with sentinels (9999 and above) excluded; fish_rows counts measured fish rows.
+# NUMBER_CAUGHT on fish species codes with sentinels (9999 and above) excluded; fish_rows counts measured fish
+# rows.
 # 126 distinct codes, every one in data/fdis_age_codes.csv (126 rows; 0 unused)
 
 ## by status

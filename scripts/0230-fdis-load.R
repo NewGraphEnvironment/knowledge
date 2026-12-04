@@ -66,8 +66,8 @@
 #         data/fdis_repeat_surveys.csv   each dropped copy, the copy kept, and what differs
 # RUN:    Rscript scripts/0230-fdis-load.R   (from the repo root)
 #         PLACE=FALSE Rscript scripts/0230-fdis-load.R   builds only what precedes placement (catch.rds, fish.rds,
-#                 passes.rds, pass_catch.rds, catch_age.rds, pass_catch_age.rds), writes those absent, keeps those present with equal contents, refuses
-#                 any that differ, and stops, with no database: the remedy for a build restored from the archive (0336
+#                 passes.rds, pass_catch.rds, catch_age.rds, pass_catch_age.rds), writes those absent, keeps those
+#                 present with equal contents, refuses any that differ, and stops, with no database: the remedy for a build restored from the archive (0336
 #                 PULL=TRUE, which holds fish.rds but not catch.rds, the passes or the age tables), whose sites.rds and
 #                 reconcile.csv a full run would rewrite with a placement that need not reproduce (#246)
 # ---------------------------------------------------------------------------
@@ -521,8 +521,8 @@ if (!isTRUE(all.equal(n_counts_fish + n_counted_dropped, n_counted_all))) stop("
 if (sum(catch$n_measured) != sum(!fish$is_nfc & !fish$species_code %in% nonfish_codes)) stop("measured fish lost in the catch roll-up")
 # rows dropped as "0 caught, nothing measured" carry n_counted 0, so the sum is unchanged
 if (!isTRUE(all.equal(sum(catch$n_counted, na.rm = TRUE), n_counts_fish))) stop("counted fish lost in the catch roll-up")
-# the age tables against their siblings' counted numbers: summed over ages per visit (pass) x species, each equals n_counted
-# where the sibling has a row (NA where n_counted is, 0 where n_counted is 0 and the age rows were dropped); a group the
+# the age tables against their siblings' counted numbers: summed over ages per visit (pass) x species, each equals
+# n_counted where the sibling has a row (NA where n_counted is, 0 where n_counted is 0 and the age rows were dropped); a group the
 # sibling lacks (its catch dropped as 0 caught, nothing measured) holds no counted fish; and the totals agree. The age
 # tables cover the kept visits, so catch is compared on them: catch also holds counts on site visits with no visits.csv
 # row at all, which are not in sites
@@ -530,11 +530,12 @@ age_vs <- function(age, sib, by, sib_name) {
   s <- age |>
     group_by(across(all_of(by))) |>
     summarise(n_age = if (all(is.na(n_counted))) NA_real_ else sum(n_counted, na.rm = TRUE), .groups = "drop")
-  j <- full_join(s, sib |> select(all_of(by), n_counted), by = by) |>
+  j <- s |>
+    full_join(select(sib, all_of(by), n_counted), by = by) |>
     mutate(n_age = if_else(is.na(n_age) & coalesce(n_counted == 0, FALSE), 0, n_age))
   on_sib <- !is.na(match(paste(j[[by[1]]], j[[by[2]]]), paste(sib[[by[1]]], sib[[by[2]]])))
-  bad_on <- on_sib & !((is.na(j$n_age) & is.na(j$n_counted)) |
-                         (!is.na(j$n_age) & !is.na(j$n_counted) & abs(j$n_age - j$n_counted) <= 1e-9 * pmax(1, j$n_counted)))
+  same <- !is.na(j$n_age) & !is.na(j$n_counted) & abs(j$n_age - j$n_counted) <= 1e-9 * pmax(1, j$n_counted)
+  bad_on <- on_sib & !((is.na(j$n_age) & is.na(j$n_counted)) | same)
   bad_off <- !on_sib & coalesce(j$n_age, 0) != 0
   if (any(bad_on) || any(bad_off)) {
     stop("the age table does not sum to ", sib_name, "'s n_counted on ", sum(bad_on), " ",
@@ -546,8 +547,8 @@ age_vs <- function(age, sib, by, sib_name) {
   sum(!on_sib)
 }
 catch_no_site <- catch |> filter(!site_visit %in% sites$site_visit)
-age_off_catch <- age_vs(ag$visit_age, catch |> filter(site_visit %in% sites$site_visit), c("site_visit", "species_code"),
-                        "catch")
+age_off_catch <- age_vs(ag$visit_age, filter(catch, site_visit %in% sites$site_visit),
+                        c("site_visit", "species_code"), "catch")
 age_off_pass  <- age_vs(ag$pass_age, pp$pass_catch, c("KEY", "species_code"), "pass_catch")
 message("Age tables sum to catch (on kept visits) and pass_catch; age groups with no sibling row (0 counted): ",
         age_off_catch, " visit x species, ", age_off_pass, " pass x species; catch rows on a site visit with no ",
