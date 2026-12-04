@@ -69,17 +69,18 @@ corrections (`review-plan.md`) are folded in and marked "(review)":
 
 Not run now: the plan and its review only. The build starts on the coordinator's plan gate or the owner's word.
 
-## Open decisions
+## Answered at the plan gate (owner, #280's body, 2026-12-04)
 
-1. **May a baseline rest on the tuning's own capture records?** `data/gr_use.csv` counts the same 1,580 visits the
-   tuning scores. #139's register spec lists the capture tables as a source, but a start set from those visits is not
-   independent of the region it is read against, so the anchoring "after" cannot show the start choosing less on its
-   own. (a) Allow it, the row's source naming `gr_use` and the write-up stating the dependence (recommended, as #139
-   lists the capture tables); (b) literature and Hagen et al.'s segments only, which leaves the rearing gradient with
-   sites holding grayling on segments to 6.96 % (row 1263) and no limit; (c) allow it only beside a literature source,
-   `placeholder` otherwise. Its answer sets the rearing gradient's standing in decision 2.
-2. **The six values to propose** (rearing and spawning gradient, width, MAD). The draft below is read from
-   `research/grayling_habitat.md`; the build writes whatever the owner confirms. Draft:
+- **1. May a baseline rest on the tuning's own capture records: (a).** Allowed; the row's source names `gr_use` and the
+  write-up states that the start is not independent of the region it is read against.
+- **2. The six values to propose: (a), the draft as written.** Rearing gradient 5.49 % (`biological`, `grounded` under
+  1 (a)), width 1.5 m (`screening`, `placeholder`), MAD 0.021 m³/s (`screening`, `placeholder`); spawning gradient
+  2.49 % (`biological`, `grounded`), width 3 m (`biological`, `placeholder`), MAD 0.2 m³/s (`biological`,
+  `placeholder`). The draft's table and its sources are kept below for the build.
+- **3. The standing in the published thresholds table: (a).** `data/thresholds.csv`'s columns stay as they are; #280's
+  "standing in the thresholds table" moves to #139's "To file when reached", and #280's body says so.
+
+### The draft the owner confirmed (decision 2)
 
    | stage | part | now | draft | rests on | purpose | standing |
    |---|---|---|---|---|---|---|
@@ -93,30 +94,23 @@ Not run now: the plan and its review only. The build starts on the coordinator's
    Note for the owner: the drafted rearing rule (`width>=1.5|g<=0.0549|none`) is the published pick on the minimal
    network, so the retune from it picks it again by construction (0 departures). A different width or MAD would make
    the retune say more.
-3. **The standing in the published thresholds table.** `data/thresholds.csv` (`knowledge/thresholds/v1`, not yet
-   uploaded; link plans to read it) prints `default_value`, link's current `default`, while the register holds the
-   proposed value, which link has not adopted. (a) Leave the table's columns as they are in #280 and move #280's
-   "standing in the thresholds table" to #139's "To file when reached" (whose standing item already waits "once
-   several species have rows"), editing #280's body to say so (recommended: no published-schema change for a value
-   nobody uses yet); (b) add a `default_standing` column now through `ONLY=thresholds 0325` (local build only),
-   reading `placeholder` for every current grayling value.
 
 ## Phase 1: The proposed default and the baselines register
 
-- [ ] Read the owner's answers first: the last `### Answered at the plan gate` subsection of #280's body. Record each
+- [x] Read the owner's answers first: the last `### Answered at the plan gate` subsection of #280's body. Record each
   under "Decided at the gate" and take it out of `## Open decisions` (the last one out takes the heading with it); ask
   what the heading still lists before the phase that needs it
-- [ ] Re-read #139's register specification (its `## Order` paragraph) and #280's body against this plan
-- [ ] `inst/method/baselines.csv`: one row per species × stage × part, columns `species_code`, `stage`,
+- [x] Re-read #139's register specification (its `## Order` paragraph) and #280's body against this plan
+- [x] `inst/method/baselines.csv`: one row per species × stage × part, columns `species_code`, `stage`,
   `link_parameter` (link's column name, e.g. `rear_gradient_max`), `value`, `unit`, `link_version` (the version the
   value is in, or `proposed`), `source` (`;`-joined, the forms above), `purpose` (`biological` or `screening`),
   `standing` (`grounded`, `borrowed` or `placeholder`), `note`; grayling's six rows with the confirmed values
-- [ ] An internal checker (`R/`, taking the register as a data frame) and `tests/testthat/test-baselines-register.R`:
+- [x] An internal checker (`R/`, taking the register as a data frame) and `tests/testthat/test-baselines-register.R`:
   columns and vocabularies; unique species × stage × part; `link_parameter` one of link's six threshold columns;
   `value` numeric and in link's units (fractions for gradient); every cited source resolves as above (skipped with no
   source tree); a row with a link version equals link's `default` at `v<version>` from `LINK_REPO` (skipped, naming
   why, with no checkout or no tag)
-- [ ] Restore-the-bug through the checker on modified copies: a wrong value against link at a version, a bad standing,
+- [x] Restore-the-bug through the checker on modified copies: a wrong value against link at a version, a bad standing,
   a cited row of another species, stage or parameter, and a `gr_use` class that does not exist each fail; record in
   findings
 - [ ] `devtools::test()`, `lintr::lint_package()` and `devtools::check()` (no source tree) clean
@@ -154,7 +148,7 @@ Not run now: the plan and its review only. The build starts on the coordinator's
   answer leaves); header `**Verified:**` and Status revised. Plain-language walk first, specification below (CLAUDE.md)
 - [ ] `research/baseline_anchoring.md`'s grayling "before" section gains the "after"; `research/README.md`'s rows for
   both files and a row note for the register
-- [ ] The standing in the thresholds table, as Open decision 3 settles it
+- [ ] The standing in the thresholds table, as decision 3 (a) settles it: #280's body and #139's "To file when reached" edited
 - [ ] CLAUDE.md's Layout gains one sentence on `inst/method/baselines.csv` and its test, beside `settings.csv`
 - [ ] File the proposal in link as an issue beside link's open issue on re-tuning `default_tuned`'s GR, RB and KO MAD minima on wet (link is our repo): the six values,
   the register rows, the evidence (`research/grayling_habitat.md` at the branch's commit), and the retune; name it in

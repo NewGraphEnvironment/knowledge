@@ -63,3 +63,19 @@ Relates to #139 (the baseline review and the register's specification), #140 (th
 
 | Error | Resolution |
 |-------|------------|
+
+## Phase 1: the register and its checker (2026-12-04)
+
+- #139's `## Order` paragraph re-read: the register's columns, sources, purpose and standing match the plan; nothing
+  moved.
+- Owner's answers (#280's body, 2026-12-04): 1 (a), 2 (a) the draft, 3 (a).
+- The checker (`R/baselines_register.R`, `.knw_baselines_check()`) returns one string per problem; the test feeds it
+  the shipped register (no problems) and modified copies. Restore-the-bug, each a test block that fails if its check
+  is removed: a bad standing, purpose, unit, part, stage-crossed parameter, gradient written in percent, version,
+  source form, `borrowed` without a borrowed source, a duplicate and reordered columns (rows alone); a cited
+  literature row of another species (CH), stage (GR rearing) or parameter, a row past the table's end, a `gr_use`
+  class that does not exist (`5-8 %`) and a `gr_use` source on a non-grayling row (sources); a doubled value against
+  link's `default` at v0.104.0 and a tag link lacks (`v0.0.1`) (link). 24 expectations, 0 failed, with `../link` at
+  v0.104.0's tag present.
+- lintr flags `.knw_baselines_read` as no visible global in the test file because lintr resolves against the
+  installed package (code-check-r.md); it is defined in the source tree.
