@@ -72,16 +72,16 @@ resume. These are mechanism choices made while planning, each with why. The Plan
 
 ## Phase 2: Batch 32, `0150` on cred's item record and WAL read (#130, #290, #14)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 306 306-backlog-move-22-0270-s-uploads-and-entit --batch 32` (`T` from soul's `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
-- [ ] `scripts/0150-store.R`: one cred floor, 0.13.0, checked before every action, push included, replacing the three
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 306 306-backlog-move-22-0270-s-uploads-and-entit --batch 32` (`T` from soul's `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
+- [x] `scripts/0150-store.R`: one cred floor, 0.13.0, checked before every action, push included, replacing the three
   per-action checks; the message names what 0.13.0 brings (the item record) and what 0.12.0 brought (the WAL read).
   The header's floor notes and its note that cred opens the live file immutable are rewritten to match.
-- [ ] `collection_keys()` reads `crd_zot_snapshot(tries = 6)`'s copy (its directory removed on exit), retrying on a
+- [x] `collection_keys()` reads `crd_zot_snapshot(tries = 6)`'s copy (its directory removed on exit), retrying on a
   `cred_zot_snapshot_unstable` error up to 6 times 15 s apart, which keeps `snapshot()`'s tolerance for a sync in
   progress; `0150`'s `snapshot()` and the `-wal` warning before a build are deleted.
-- [ ] `ACTION=check STORE=<name>`: `crd_store_check()` on the local store; prints counts by `status` and every row
+- [x] `ACTION=check STORE=<name>`: `crd_store_check()` on the local store; prints counts by `status` and every row
   that is not `ok`.
-- [ ] `data-raw/zotero_copy_check.R`: the guards it runs become cred's `crd_zot_snapshot()`, cred's own read path
+- [x] `data-raw/zotero_copy_check.R`: the guards it runs become cred's `crd_zot_snapshot()`, cred's own read path
   (`.crd_zot_connect()`, which reads the live file immutable when the `-wal` is empty), `0280`'s `snapshot()` and
   `0270`'s `db()`; the check that `0150`'s and `0280`'s copies agree byte for byte goes. For cred: refusals are read
   by condition class (`cred_zot_snapshot_unstable`), not message; the interference hook replaces cred's copy seam
@@ -91,7 +91,7 @@ resume. These are mechanism choices made while planning, each with why. The Plan
   cred sleeps 0.5 s between tries and has no `wait`. Run it (fixtures, interference, `STRESS_SECS=90`, live) and log
   it. If cred's guard fails a case, file the reprex as an issue in cred, keep `snapshot()` for `collection_keys()`
   until it ships, and say so in the research file.
-- [ ] `research/zotero_database.md`: where the guard lives now (cred, `0280`, `0270`), that `0150`'s builds read
+- [x] `research/zotero_database.md`: where the guard lives now (cred, `0280`, `0270`), that `0150`'s builds read
   through cred's, the stress figures for cred's guard, that cred has no open-journal or `quick_check` piece (safe
   while Zotero keeps WAL mode), the tries and waits beside `0150`'s old ones, and why `0270` keeps its own. Then
   `research/README.md`'s row for it. File `0280`'s switch to `crd_zot_snapshot()` as its own issue naming move 22.

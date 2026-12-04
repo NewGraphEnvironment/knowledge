@@ -6,34 +6,44 @@
 #
 #   ACTION=build STORE=peace COLLECTIONS="pine - PINE,peace arm - PCEA"  Rscript scripts/0150-store.R
 #   (COLLECTIONS takes names or 8-character Zotero keys, resolved in the NGE group
-#    library only; GROUP_ID= for another group. An ambiguous name is refused.
-#    build needs cred >= 0.5.0, the first that resolves a key inside one library, cred#40)
+#    library only; GROUP_ID= for another group. An ambiguous name is refused.)
 #   ACTION=update STORE=sturgeon COLLECTIONS=WEUFTSDC                      Rscript scripts/0150-store.R
 #   (update brings an existing local store up to date with Zotero through cred's
 #    crd_store_update(): new and changed PDFs are ingested, documents whose source no
 #    longer resolves are dropped, the rest are kept unread. COLLECTIONS must be the
 #    store's whole build list, as in scripts/README.md: a document outside it is dropped.
-#    Pull the store first (ACTION=query VERIFY=TRUE). update needs cred >= 0.8.1, the first whose
-#    update writes a compacted file, the size of a fresh build (NewGraphEnvironment/cred#48).)
+#    Pull the store first (ACTION=query VERIFY=TRUE). An update records the item of each kept
+#    document but reads no page range for it; a build reads both.)
 #   ACTION=query STORE=fraser QUERY="beaver dam culvert" TOPK=5           Rscript scripts/0150-store.R
-#   (query needs cred >= 0.4.0, the first whose crd_search() works under ragnar 0.3)
 #   (query opens an existing local store unverified; VERIFY=TRUE re-checks it
 #    against the manifest and REPLACES it if the md5 differs. Set AWS_PROFILE
 #    if your bucket credentials live under a named profile.)
+#   ACTION=check STORE=coho                                               Rscript scripts/0150-store.R
+#   (check compares each document's recorded Zotero item with the local Zotero now, through
+#    cred's crd_store_check(): counts by status, then every row that is not "ok". A store built
+#    before cred 0.13.0 reads not_recorded until it is rebuilt.)
 #   ACTION=push  STORE=peace                                              Rscript scripts/0150-store.R
+#   (push prints a dry run, then uploads and merges the manifest with CONFIRM=TRUE.)
+#
+# Every action needs cred >= 0.13.0, checked first: 0.13.0 records each document's Zotero item
+# (parent key, library, attachment, version) and adds crd_store_check(); 0.12.0 brought the read
+# of zotero.sqlite with its -wal (crd_zot_snapshot(), cred#45); 0.9.0's push prints only the
+# pushed store's manifest entry (#290); 0.8.1's update compacts the store (cred#48); 0.5.0
+# resolves a key inside one library (cred#40).
 #
 # What changed from 0151, and why it matters downstream:
 #   - cred reads the LOCAL ~/Zotero/zotero.sqlite (read-only), not the Web API.
 #     No API key, no `op`. The Zotero data dir must be synced on this machine.
-#     cred opens the live file `immutable=1`, which misses commits Zotero 10 still holds
-#     in zotero.sqlite-wal (cred#45, #127): collection_keys() reads a guarded copy, but
-#     cred's own reads in a build do not, so a build soon after a sync can miss them.
+#     cred reads a consistent copy of the file and its -wal whenever the -wal holds commits
+#     (cred 0.12.0, cred#45, #127), and collection_keys() reads through the same copy, so a
+#     build sees what Zotero has synced and not yet checkpointed.
 #   - cred takes ONE collection or a vector of citation keys. The old build
 #     unioned several collections, so `build` here resolves each named
 #     collection to its citation keys and passes the union.
 #   - A cred-built store is built from Better BibTeX citation keys and names each
-#     document by its attachment path (storage/<attachment key>/<file>; #14), not by
-#     `<EXTENT>__<reportId>.pdf`. It has no watershed-group attribution and
+#     document by its attachment path (storage/<attachment key>/<file>), not by
+#     `<EXTENT>__<reportId>.pdf`; cred records the parent item, library and version beside
+#     it (#14), which ACTION=check reads. It has no watershed-group attribution and
 #     needs data/zotero_key_map.csv to join the farm (0154, 0161). Items with
 #     no citation key or no PDF attachment are absent; build names each one
 #     (a standalone PDF a keyed item of the build also holds is not listed, #122). Prefer the
@@ -45,54 +55,18 @@
 # ---------------------------------------------------------------------------
 suppressPackageStartupMessages(library(cred))
 
-action <- match.arg(Sys.getenv("ACTION", "query"), c("build", "update", "query", "push"))
+action <- match.arg(Sys.getenv("ACTION", "query"), c("build", "update", "query", "check", "push"))
+# One floor for every action (see the header): below 0.13.0 a store carries no item record, and
+# below 0.9.0 a push prints every repository's manifest entry into its log.
+if (utils::packageVersion("cred") < "0.13.0") {
+  stop("ACTION=", action, " needs cred >= 0.13.0, which records each document's Zotero item and reads ",
+       "zotero.sqlite with its -wal (0.12.0), not ", utils::packageVersion("cred"),
+       ": pak::pak(\"NewGraphEnvironment/cred\")")
+}
 store  <- Sys.getenv("STORE")
 stopifnot("STORE=<name> is required" = nzchar(store))
 store_path <- file.path("data", "rag", paste0(store, ".duckdb"))
 dir.create(dirname(store_path), recursive = TRUE, showWarnings = FALSE)
-
-# Reads go to a copy, never the live file: under its old rollback journal Zotero held the file
-# in exclusive locking mode, so a read-only connection blocked and an immutable one could see a
-# sync half-written. Zotero 10 runs the database in WAL mode (a plain read-only connection did
-# not block on 2026-10-31), where a commit sits in zotero.sqlite-wal until a checkpoint folds it
-# into the main file, so the copy takes the -wal with the main file: the main file alone opens,
-# passes quick_check and silently misses those commits (#127, data-raw/zotero_copy_check.R).
-# The -shm is not copied; SQLite rebuilds it. Each try clears the copy's -wal first, so one
-# left by an earlier try never sits beside a newer main file. Keep a copy only when nothing
-# wrote meanwhile: both files' mtime and size and the header's journal mode are unchanged across
-# the copy, no rollback-journal transaction is open (journal absent or its header zeroed, before
-# and after), and the copy opens and passes quick_check. The header change counter is no guard:
-# SQLite did not bump it per commit in Zotero's exclusive mode, and need not in WAL mode (same
-# rule as 0270's db()).
-# The same function as 0280's snapshot(), byte for byte; data-raw/zotero_copy_check.R checks they agree.
-snapshot <- function(live = path.expand("~/Zotero/zotero.sqlite"), tries = 6, wait = 15) {
-  wal <- paste0(live, "-wal")
-  journal <- paste0(live, "-journal")
-  snap <- tempfile(fileext = ".sqlite")
-  state <- function() {
-    info <- file.info(c(live, wal))
-    open_txn <- file.exists(journal) && file.size(journal) >= 8 &&
-      any(readBin(journal, "raw", 8) != as.raw(0))
-    list(mtime = as.numeric(info$mtime), size = info$size,
-         mode = readBin(live, "raw", 20)[19:20], open_txn = open_txn)
-  }
-  for (i in seq_len(tries)) {
-    before <- state()
-    unlink(paste0(snap, c("", "-wal", "-shm")))
-    copied <- file.copy(live, snap) && (!file.exists(wal) || file.copy(wal, paste0(snap, "-wal")))
-    if (!copied || !identical(state(), before) || before$open_txn) {
-      Sys.sleep(wait)
-      next
-    }
-    con <- tryCatch(DBI::dbConnect(RSQLite::SQLite(), snap), error = function(e) NULL)
-    ok <- !is.null(con) && tryCatch(DBI::dbGetQuery(con, "PRAGMA quick_check")[[1]][1] == "ok",
-                                    error = function(e) FALSE)
-    if (ok) return(con)
-    if (!is.null(con)) DBI::dbDisconnect(con)
-    Sys.sleep(wait)
-  }
-  stop("no consistent copy of zotero.sqlite after ", tries, " tries; is Zotero mid-sync?")
-}
 
 # Citation keys of every item with a PDF attachment in the given collections,
 # from the local Zotero database. Collections are resolved inside ONE library
@@ -106,8 +80,19 @@ collection_keys <- function(collections, zotero_dir = "~/Zotero",
                             group_id = Sys.getenv("GROUP_ID", "4733734")) {
   db <- file.path(path.expand(zotero_dir), "zotero.sqlite")
   stopifnot("zotero.sqlite not found; sync Zotero on this machine" = file.exists(db))
-  con <- snapshot(live = db)
-  on.exit(DBI::dbDisconnect(con), add = TRUE)
+  # cred's consistent copy of the file and its -wal, folded into one file (cred 0.12.0). It
+  # refuses a try during which Zotero wrote; a sync can write for longer than its own tries,
+  # so a refusal is retried 6 times 15 s apart, the tolerance 0150's own copy had.
+  snap <- NULL
+  for (i in 1:6) {
+    snap <- tryCatch(crd_zot_snapshot(zotero_dir, tries = 6), cred_zot_snapshot_unstable = function(e) e)
+    if (!inherits(snap, "cred_zot_snapshot_unstable")) break
+    if (i == 6) stop(conditionMessage(snap), call. = FALSE)
+    Sys.sleep(15)
+  }
+  on.exit(unlink(dirname(snap), recursive = TRUE), add = TRUE)
+  con <- DBI::dbConnect(RSQLite::SQLite(), snap, flags = RSQLite::SQLITE_RO)
+  on.exit(DBI::dbDisconnect(con), add = TRUE, after = FALSE)
   lib <- DBI::dbGetQuery(con, "SELECT libraryID FROM groups WHERE groupID = ?",
                          params = list(as.integer(group_id)))$libraryID
   if (length(lib) != 1) stop("Zotero group ", group_id, " is not in this Zotero database")
@@ -194,12 +179,6 @@ if (action %in% c("build", "update")) {
   colls <- trimws(strsplit(Sys.getenv("COLLECTIONS"), ",")[[1]])
   stopifnot("COLLECTIONS=<name>[,<name>] is required for build and update" =
               length(colls) > 0 && all(nzchar(colls)))
-  # Below cred 0.5.0 a key resolved across libraries, to trashed attachments, and to the
-  # newest of several PDFs (cred#40). The library is named because a key is unique only in one.
-  if (utils::packageVersion("cred") < "0.5.0") {
-    stop("ACTION=", action, " needs cred >= 0.5.0, not ", utils::packageVersion("cred"),
-         ": pak::pak(\"NewGraphEnvironment/cred\")")
-  }
   doc_origins <- function() {
     con <- DBI::dbConnect(duckdb::duckdb(), store_path, read_only = TRUE)
     on.exit(DBI::dbDisconnect(con, shutdown = TRUE))
@@ -221,11 +200,6 @@ if (action %in% c("build", "update")) {
     })
   }
   if (action == "update") {
-    # Before 0.8.1 an update left the space it freed in the file, 32 to 76 % of it (cred#48, #194).
-    if (utils::packageVersion("cred") < "0.8.1") {
-      stop("ACTION=update needs cred >= 0.8.1, whose update compacts the store (NewGraphEnvironment/cred#48), not ",
-           utils::packageVersion("cred"), ": pak::pak(\"NewGraphEnvironment/cred\")")
-    }
     if (!file.exists(store_path)) {
       stop(store_path, " is not here to update: pull it first with ACTION=query STORE=", store, " VERIFY=TRUE")
     }
@@ -241,14 +215,6 @@ if (action %in% c("build", "update")) {
     }
   }
   keys <- collection_keys(colls)
-  # cred reads the live file immutable, which skips Zotero's -wal (cred#45, #127). Zotero truncates
-  # the -wal at a checkpoint, so one that holds anything may hold commits the build cannot see,
-  # though collection_keys() above read them.
-  wal <- path.expand("~/Zotero/zotero.sqlite-wal")
-  if (file.exists(wal) && file.size(wal) > 0) {
-    warning("zotero.sqlite-wal holds ", file.size(wal), " bytes, which cred reads past (cred#45): the store ",
-            "may lack what Zotero has synced since its last checkpoint", call. = FALSE)
-  }
   lib <- as.integer(Sys.getenv("GROUP_ID", "4733734"))
   if (action == "build") {
     crd_store_build(store_path, citation_keys = keys, library = lib,
@@ -264,11 +230,6 @@ if (action %in% c("build", "update")) {
   }
   message(if (action == "build") "Built " else "Updated ", store_path, ". It is not in the bucket until ACTION=push.")
 } else if (action == "query") {
-  # cred 0.3.0's crd_search() fails on every store under ragnar 0.3.0 (cred#27).
-  if (utils::packageVersion("cred") < "0.4.0") {
-    stop("ACTION=query needs cred >= 0.4.0, not ", utils::packageVersion("cred"),
-         ": pak::pak(\"NewGraphEnvironment/cred\")")
-  }
   # A verified connect replaces a local file whose md5 differs from the manifest.
   # That is the state after build / 0152 / 0156, so an existing local store is
   # opened UNVERIFIED unless VERIFY=TRUE; a missing one is always downloaded.
@@ -276,6 +237,18 @@ if (action %in% c("build", "update")) {
   s <- crd_store_connect(store, dir = dirname(store_path), verify = verify)
   res <- crd_search(s, Sys.getenv("QUERY"), top_k = as.integer(Sys.getenv("TOPK", "5")))
   print(res)
+} else if (action == "check") {
+  if (!file.exists(store_path)) {
+    stop(store_path, " is not here to check: pull it first with ACTION=query STORE=", store, " VERIFY=TRUE")
+  }
+  chk <- crd_store_check(store_path)
+  message(sprintf("%s: %d document-item rows", store_path, nrow(chk)))
+  print(as.data.frame(table(status = chk$status), responseName = "rows"), row.names = FALSE)
+  bad <- chk[chk$status != "ok", c("origin", "citation_key", "item_key", "status")]
+  if (nrow(bad)) {
+    message(nrow(bad), " not ok:")
+    print(as.data.frame(bad), row.names = FALSE, right = FALSE)
+  }
 } else {
   crd_store_push(store_path, dry_run = TRUE)
   if (!identical(Sys.getenv("CONFIRM"), "TRUE")) {

@@ -13,6 +13,18 @@ What was read while planning, and batch 31's measurements, are in
   `sturgeon`, `westslope_cutthroat`, `coho`, `temperature`, `flow`, `fish_passage`, `statistics`.
 - Batch 31 wrote to the group library on 2026-12-03 (the PCNQD8KE patch); no attachment changed.
 
+## Measured in batch 32 (2026-12-03)
+
+- Batch 32 members check: #130, #290, #14 FREE.
+- `collection_keys()` through `crd_zot_snapshot()` on `species/coho` (ZPUIT73I): 55 keys (coho's 40 members and 21
+  additions less the six with no PDF), and no snapshot directory left in the session's tempdir.
+- `data-raw/zotero_copy_check.R` with cred's guards (`scripts/logs/rag/20261203_zotero_copy_check.txt`, STRESS_SECS=90):
+  every guard reads every fixture's rows; cred's `crd_zot_snapshot()` refuses both mid-copy writes and reads the later
+  state after a checkpoint between tries; stress 653 calls each, cred's snapshot accepted 650 (3 gave up on 3 tries),
+  cred's read path 653, `0280` 653, `0270` 653, none of them an uncommitted state; live, every guard read the pair's
+  7,552 items. cred's guard passes, so `collection_keys()` drops `0150`'s `snapshot()` (no cred issue needed).
+- `0280`'s switch filed as #337.
+
 ## Errors Encountered
 
 | Error | Resolution |
