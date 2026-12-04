@@ -61,6 +61,39 @@ test_that("extra gives the bootstrap, nested selection and extra seeds", {
   expect_equal(nrow(s$boot_recs), 20)
 })
 
+test_that("group_dev and group_null are each group's held-out deviance, the totals' source", {
+  g <- rbind(grid3, data.frame(rule = "same_as_default", size_var = "mad", size_min = 0.1, grad_max = 0.05,
+                               exc_q = NA, exc_d = NA, departures = 1L, is_default = FALSE))
+  s <- knw_tune_score(pop(), rin, g, "U", seed = 1)
+  gd <- s$group_dev
+  # one row per modelled group in the folds' order, one column per grid rule named by its rule
+  expect_identical(rownames(gd), names(s$folds))
+  expect_identical(colnames(gd), g$rule)
+  # the columns sum to the held-out totals, and rules with one pattern share values
+  expect_equal(unname(colSums(gd)), s$rules$dev_heldout)
+  expect_identical(unname(gd[, "default"]), unname(gd[, "same_as_default"]))
+  # the paired SE against the best is reproduced from it
+  best <- which.min(colSums(gd))
+  se <- sqrt(nrow(gd)) * apply(gd - gd[, best], 2, stats::sd)
+  expect_equal(unname(se), s$rules$se_diff)
+  # the no-rule deviance per group, in the same order, sums to the no-rule total
+  expect_identical(names(s$group_null), names(s$folds))
+  expect_equal(sum(s$group_null), s$rules$dev_heldout[1] - s$rules$ddev_null[1])
+  # a group dropped for one outcome is in neither
+  d <- pop()
+  d$U[d$wsg == "W01"] <- 0L
+  s1 <- knw_tune_score(d, rin, grid3, "U", seed = 1)
+  expect_false("W01" %in% rownames(s1$group_dev))
+  expect_equal(nrow(s1$group_dev), 7)
+})
+
+test_that("a rule constant within every group scores the no-rule deviance in each", {
+  g <- rbind(grid3, data.frame(rule = "all", size_var = "mad", size_min = -1, grad_max = 0.05,
+                               exc_q = NA, exc_d = NA, departures = 1L, is_default = FALSE))
+  s <- knw_tune_score(pop(), rin, g, "U", seed = 1)
+  expect_equal(unname(s$group_dev[, "all"]), unname(s$group_null), tolerance = 1e-6)
+})
+
 test_that("too few groups for the folds is refused", {
   expect_error(knw_tune_score(pop(n_wsg = 3), rin, grid3, "U", seed = 1), "3 groups")
 })
