@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.7.1
 
 - A failed Zotero upload no longer leaves an empty attachment
   ([\#286](https://github.com/NewGraphEnvironment/knowledge/issues/286)).
