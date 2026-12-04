@@ -8,5 +8,10 @@ PASS (g) a trashed PDF is not present: trashed PDF not counted
 PASS (h) dry run writes nothing, names the trash: member; would upload a.pdf; would trash empty K0000002; member; pdf present; would trash empty K0000005
 PASS (i) a failed trash is TRASH-FAIL: auth-fail 500; TRASH-FAIL K0000002 (patch-500); member; pdf present; TRASH-FAIL K0000003
 PASS (j) CrossRef container-title entity: Computational Statistics & Data Analysis
+PASS (k) an empty attachment of another name is kept: member; pdf present
+PASS (l) a recent empty attachment is kept: member; pdf present
+PASS (m) an empty attachment titled unlike its file is kept: member; pdf present
+PASS (n) a failed read-back leaves the attachment: register-500; attachment K0000002 UNREAD, left
+PASS (o) the trash refuses an attachment holding the bytes: uploaded
 
-10 of 10 passed
+15 of 15 passed

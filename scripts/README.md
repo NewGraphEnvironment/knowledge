@@ -252,7 +252,8 @@ A report is reachable from more than one place; using only one axis misses repor
 - Idempotent: reports already in the collection are skipped; Zotero dedups files by md5
 - A failed upload leaves no empty attachment (#286): `upload()`, which `0270`, `0275` and `0276` share, reads the
   attachment it created back after any failure, returns `uploaded` where the file landed and otherwise trashes it
-  (`; attachment <key> trashed`, or `; TRASH-FAIL <key>`). The Web API's `numChildren` counts a trashed child, so a
+  (`; attachment <key> trashed`, or `; TRASH-FAIL <key>`); where that read fails it leaves the attachment
+  (`; attachment <key> UNREAD, left`), since the file may have landed. The Web API's `numChildren` counts a trashed child, so a
   report whose only upload failed still reads as filed and is skipped on a re-run, as it was when the empty
   attachment stayed
 - The Web API key comes from `ZOTERO_API_KEY`, or when that is unset from the first non-blank line of the file
@@ -578,8 +579,9 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   - a PDF counts only when the server has its md5.
 
   A failed upload leaves nothing behind (`0153`'s `upload()` trashes the attachment it created, #286), and a run that
-  finds an item holding a stored PDF trashes any empty PDF attachment beside it (`trashed empty <key>`; one left by a
-  run before #286), so a rerun clears it. A journal name from CrossRef is decoded as the title is (`&amp;` to `&`,
+  finds an item holding a stored PDF trashes an empty attachment `upload()` left beside it (`trashed empty <key>`):
+  one with no file, titled with its file name, named as a stored PDF of the item, and added over an hour ago. So a
+  rerun clears one left before #286, and never a different document or an upload still in flight. A journal name from CrossRef is decoded as the title is (`&amp;` to `&`,
   #278).
 
   Live state is read from the Web API. The local database is read from a **checked copy** of the file and its

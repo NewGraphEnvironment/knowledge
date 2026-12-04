@@ -1,6 +1,6 @@
 # knowledge (development version)
 
-* A failed Zotero upload no longer leaves an empty attachment (#286). `scripts/0153-reports-to-zotero.py`'s `upload()`, which `0270`, `0275` and `0276` share, reads back the attachment it made after any failure, a dropped connection or timeout included, and trashes it unless the file landed; `0270` trashes an empty PDF attachment it finds beside a stored PDF, so a rerun clears one an earlier failure left. A journal name taken from CrossRef is decoded as the title is, so `&amp;` no longer reaches a bibliography (#278); the one group item that held it was patched through `0275`. `data-raw/zotero_upload_check.py` checks both on a fake of the group library, with no network.
+* A failed Zotero upload no longer leaves an empty attachment (#286). `scripts/0153-reports-to-zotero.py`'s `upload()`, which `0270`, `0275` and `0276` share, reads back the attachment it made after any failure, a dropped connection or timeout included, and trashes it unless the file landed; `0270` trashes an empty attachment `upload()` left beside a stored PDF of the same name, so a rerun clears one an earlier failure left. A journal name taken from CrossRef is decoded as the title is, so `&amp;` no longer reaches a bibliography (#278); the one group item that held it was patched through `0275`. `data-raw/zotero_upload_check.py` checks both on a fake of the group library, with no network.
 
 # knowledge 0.7.0
 

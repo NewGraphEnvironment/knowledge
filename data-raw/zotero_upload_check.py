@@ -24,12 +24,18 @@ Cases:
   (g) a trashed child PDF with an md5 does not count as a PDF present;
   (h) a dry run writes nothing and names the attachment it would trash;
   (i) a trash that fails gives an upper-case TRASH-FAIL step, in upload() and ensure();
-  (j) crossref_item() decodes an entity in a deposited container-title.
+  (j) crossref_item() decodes an entity in a deposited container-title;
+  (k) an empty attachment named unlike every stored PDF (another document), (l) one added
+      within EMPTY_AGE (an upload in flight) and (m) one titled unlike its file name (the
+      desktop client's or the Connector's) are kept;
+  (n) a read-back that fails leaves the attachment, saying UNREAD, and trashes nothing;
+  (o) an attachment that comes to hold the bytes' md5 between the read-back and the
+      trash's own read is not trashed, and the upload reads `uploaded`.
 
 Exit status 1 when any case fails.
 ---------------------------------------------------------------------------
 """
-import hashlib, importlib.util, io, json, os, sys, traceback, urllib.error, urllib.parse, urllib.request
+import datetime, hashlib, importlib.util, io, json, os, sys, traceback, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 os.environ["ZOTERO_API_KEY"] = "dummy-key-for-the-fake"     # 0153 reads a key at load; no call leaves this process
@@ -41,6 +47,9 @@ z = m270.z
 BASE = z.BASE
 S3 = "https://s3.fake.invalid/upload"
 PDF = b"%PDF-1.4 fake bytes " + b"x" * 600
+NOW = datetime.datetime.now(datetime.timezone.utc)
+OLD = (NOW - datetime.timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+RECENT = (NOW - datetime.timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 class Fake:
@@ -50,6 +59,7 @@ class Fake:
     def __init__(self, fail=None):
         self.items, self.n, self.writes, self.fail = {}, 0, [], dict(fail or {})
         self.pending = {}                     # attachment key -> md5 sent at authorization
+        self.gets = {}                        # attachment key -> GETs served
 
     def add(self, data):
         self.n += 1
@@ -70,11 +80,17 @@ class Fake:
             it = self.items.get(parts[1])
             if not it:
                 return 404, b"Not found"
+            n = self.gets[parts[1]] = self.gets.get(parts[1], 0) + 1
+            if it["data"].get("itemType") == "attachment" and parts[1] in self.pending:
+                if self.fail.get("readback") == "fail" and n == 1:
+                    return 500, b"server error"
+                if self.fail.get("readback") == "late" and n == 2:   # the file shows up after the first read
+                    it["data"]["md5"] = self.pending[parts[1]]
             return 200, json.dumps(it).encode()
         if method == "GET" and len(parts) == 3 and parts[2] == "children":
             return 200, json.dumps(self.children(parts[1])).encode()
         if method == "POST" and parts == ["items"]:
-            key = self.add(data[0])
+            key = self.add(dict(data[0], dateAdded=NOW.strftime("%Y-%m-%dT%H:%M:%SZ")))
             return 200, json.dumps({"successful": {"0": {"key": key}}}).encode()
         if method == "PATCH" and len(parts) == 2:
             if "patch" in self.fail:
@@ -128,9 +144,10 @@ def parent(fake):
     return fake.add({"itemType": "journalArticle", "title": "A work", "collections": ["COLL"]})
 
 
-def pdf_attachment(fake, par, md5=None, deleted=False):
+def pdf_attachment(fake, par, md5=None, deleted=False, filename="a.pdf", title=None, added=OLD):
     d = {"itemType": "attachment", "parentItem": par, "linkMode": "imported_file",
-         "contentType": "application/pdf", "filename": "a.pdf"}
+         "contentType": "application/pdf", "filename": filename,
+         "title": filename if title is None else title, "dateAdded": added}
     if md5:
         d["md5"] = md5
     if deleted:
@@ -244,6 +261,42 @@ def case_j():
     return got
 
 
+def kept(**kw):
+    def case():
+        fake = Fake()
+        install(fake)
+        par = parent(fake)
+        pdf_attachment(fake, par, md5=hashlib.md5(PDF).hexdigest())
+        other = pdf_attachment(fake, par, **kw)
+        steps = m270.ensure(par, "COLL", False, lambda: None)
+        assert not fake.items[other]["data"].get("deleted"), f"trashed {other}: {steps}"
+        assert not any("trash" in st for st in steps), steps
+        return "; ".join(steps)
+    return case
+
+
+def case_n():
+    fake = Fake({"register": 500, "readback": "fail"})
+    install(fake)
+    par = parent(fake)
+    res = z.upload(par, PDF, "a.pdf")
+    made = created_attachments(fake, par)
+    assert "UNREAD" in res and res not in ("uploaded", "exists"), f"upload returned {res!r}"
+    assert not made[0].get("deleted"), "an attachment whose read failed was trashed"
+    return res
+
+
+def case_o():
+    fake = Fake({"register": 500, "readback": "late"})
+    install(fake)
+    par = parent(fake)
+    res = z.upload(par, PDF, "a.pdf")
+    made = created_attachments(fake, par)
+    assert res == "uploaded", f"upload returned {res!r}"
+    assert not made[0].get("deleted"), "an attachment holding the bytes was trashed"
+    return res
+
+
 CASES = [
     ("a", "500 at file authorization", failed_upload({"auth": 500})),
     ("b", "S3 HTTPError", failed_upload({"s3": "http"})),
@@ -255,6 +308,11 @@ CASES = [
     ("h", "dry run writes nothing, names the trash", case_h),
     ("i", "a failed trash is TRASH-FAIL", case_i),
     ("j", "CrossRef container-title entity", case_j),
+    ("k", "an empty attachment of another name is kept", kept(filename="supplement.pdf")),
+    ("l", "a recent empty attachment is kept", kept(added=RECENT)),
+    ("m", "an empty attachment titled unlike its file is kept", kept(title="Full Text PDF")),
+    ("n", "a failed read-back leaves the attachment", case_n),
+    ("o", "the trash refuses an attachment holding the bytes", case_o),
 ]
 
 if __name__ == "__main__":

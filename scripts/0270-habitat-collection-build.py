@@ -268,34 +268,50 @@ def find_collection(dry):
         sys.exit(f"collection create failed: {st} {bd[:200]!r}")
 
 
-def pdf_children(item_key):
-    """-> (stored, empty): whether the group item has a live imported PDF attachment whose
-    file is stored, and the keys of its live imported PDF attachments holding no file.
+EMPTY_AGE = 3600     # seconds: an empty attachment younger than this may be an upload still in flight
 
-    md5 is set only once a file is stored: an attachment left by an upload that failed after
-    its first step (before #286, 0153's upload() left one) has none, and must not count as
-    a PDF. The children listing omits trashed items unless asked (measured 2026-12-03); a
+
+def pdf_children(item_key, now=None):
+    """-> (stored, empty): the file names of the group item's live imported PDF attachments
+    whose file is stored, and (key, file name) of each live attachment shaped like one
+    0153's upload() left after a failed upload (before #286 it left them): an imported_file
+    PDF holding no file, titled with its file name, added over EMPTY_AGE ago.
+
+    md5 is set only once a file is stored, so an attachment with none must not count as a
+    PDF. The children listing omits trashed items unless asked (measured 2026-12-03); a
     child marked `deleted` is skipped all the same."""
-    stored, empty = False, []
+    import datetime
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    stored, empty = set(), []
     for ch in get_json(f"{z.BASE}/items/{item_key}/children?limit=100"):
         d = ch["data"]
         if (d.get("deleted") or d.get("itemType") != "attachment" or d.get("contentType") != "application/pdf"
                 or d.get("linkMode") not in ("imported_file", "imported_url")):
             continue
         if d.get("md5"):
-            stored = True
-        else:
-            empty.append(ch["key"])
+            stored.add(d.get("filename") or "")
+            continue
+        try:
+            added = datetime.datetime.strptime(d.get("dateAdded", ""), "%Y-%m-%dT%H:%M:%SZ").replace(
+                tzinfo=datetime.timezone.utc)
+        except ValueError:
+            continue
+        if (d.get("linkMode") == "imported_file" and d.get("filename") and d.get("title") == d["filename"]
+                and (now - added).total_seconds() > EMPTY_AGE):
+            empty.append((ch["key"], d["filename"]))
     return stored, empty
 
 
 def has_pdf(item_key):
     """True when the group item has an imported PDF attachment whose file is stored."""
-    return pdf_children(item_key)[0]
+    return bool(pdf_children(item_key)[0])
 
 
-def clear_empty(keys, dry):
-    """Trash empty PDF attachments, once the item is known to hold a stored PDF. -> steps."""
+def clear_empty(empty, names, dry):
+    """Trash each empty attachment in `empty` named as one of `names`, the item's stored PDFs
+    (or, in a dry run, the PDF it would upload): only a copy of a PDF the item holds goes, never a
+    different document whose upload is pending. -> steps."""
+    keys = [k for k, name in empty if name in names]
     if dry:
         return [f"would trash empty {k}" for k in keys]
     return [f"trashed empty {k}" if z.trash(k) == "trashed" else f"TRASH-FAIL {k}" for k in keys]
@@ -370,7 +386,7 @@ def ensure(gkey, coll, dry, find_pdf, required=False):
     stored, empty = pdf_children(gkey)
     if stored:
         steps.append("pdf present")
-        return steps + clear_empty(empty, dry)
+        return steps + clear_empty(empty, stored, dry)
     found = find_pdf()
     if not found:
         steps.append("PDF-MISSING: named in the input, not found" if required else "no-pdf: none local")
@@ -389,16 +405,16 @@ def ensure(gkey, coll, dry, find_pdf, required=False):
         name += ".pdf"
     if dry:
         steps.append(f"would upload {name}")
-        return steps + clear_empty(empty, dry)
+        return steps + clear_empty(empty, {name}, dry)
     res = z.upload(gkey, data, name)
     if res not in ("uploaded", "exists"):
         steps.append(f"PDF-FAIL {res}")
         return steps
     steps.append(f"pdf {res}")
     # An empty attachment left by an earlier failed upload goes only once the item is read
-    # back holding a stored PDF; otherwise it waits for the next run.
-    if empty and has_pdf(gkey):
-        steps += clear_empty(empty, dry)
+    # back holding a stored PDF of its name; otherwise it waits for the next run.
+    if empty:
+        steps += clear_empty(empty, pdf_children(gkey)[0], dry)
     return steps
 
 

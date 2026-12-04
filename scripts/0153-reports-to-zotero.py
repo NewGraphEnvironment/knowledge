@@ -218,10 +218,11 @@ def attach(parent_key, url, fname, exempt_size=False):
     return upload(parent_key, data, fname)
 
 
-def trash(key):
-    """Move an item to the trash: read its version, then PATCH `deleted: 1` at it.
+def trash(key, unless_md5=None):
+    """Move an item to the trash: read it, then PATCH `deleted: 1` at its version.
 
-    Returns "trashed" (also for an item already in the trash) or the failure, and never
+    Returns "trashed" (also for an item already in the trash), "holds-md5" when the item
+    holds `unless_md5` (an upload that landed is never trashed), or the failure, and never
     raises, so a caller cleaning up after a failed upload still reports that upload.
     """
     try:
@@ -231,6 +232,8 @@ def trash(key):
         it = json.loads(bd)
         if it["data"].get("deleted"):
             return "trashed"
+        if unless_md5 and it["data"].get("md5") == unless_md5:
+            return "holds-md5"
         st, _ = api("PATCH", f"{BASE}/items/{key}", data={"deleted": 1},
                     headers={"Content-Type": "application/json",
                              "If-Unmodified-Since-Version": str(it["version"])})
@@ -240,12 +243,15 @@ def trash(key):
 
 
 def _stored_md5(key):
-    """The md5 the server holds for an attachment's file, or None (none stored, or unreadable)."""
+    """-> (read, md5): whether the attachment could be read, and the md5 the server holds
+    for its file (None when none is stored). A read that fails is not "no file"."""
     try:
         st, bd = api("GET", f"{BASE}/items/{key}")
-        return json.loads(bd)["data"].get("md5") if st == 200 else None
+        if st != 200:
+            return False, None
+        return True, json.loads(bd)["data"].get("md5")
     except Exception:
-        return None
+        return False, None
 
 
 def _send(att, data, fname, md5):
@@ -281,8 +287,10 @@ def upload(parent_key, data, fname, ctype=None):
     timeout) leaves no empty attachment behind (#286): the attachment is read once, and
     if it holds the bytes' md5 the upload landed and "uploaded" is returned (api()
     retries a 503 with If-None-Match: *, so a retry of a registration that succeeded
-    reads 412); otherwise it is trashed, and the failure is returned with
-    "; attachment <key> trashed", or "; TRASH-FAIL <key>" when the trash failed too.
+    reads 412); if it holds none it is trashed, and the failure is returned with
+    "; attachment <key> trashed", or "; TRASH-FAIL <key>" when the trash failed too. When
+    the attachment cannot be read back, whether the file landed is unknown, so it is left
+    ("; attachment <key> UNREAD, left"), and 0270 clears it on a later run if it stays empty.
     """
     ctype = ctype or ("application/pdf" if fname.lower().endswith(".pdf") else "application/octet-stream")
     st = None
@@ -301,9 +309,16 @@ def upload(parent_key, data, fname, ctype=None):
         res = f"error {type(e).__name__}"
     if res in ("uploaded", "exists"):
         return res
-    if _stored_md5(att) == md5:
+    read, held = _stored_md5(att)
+    if read and held == md5:
         return "uploaded"
-    t = trash(att)
+    if not read:
+        # Unknown whether the file landed (the read failed, as it may just after a dropped
+        # connection), so the attachment is left: 0270 clears one that stays empty.
+        return f"{res}; attachment {att} UNREAD, left"
+    t = trash(att, unless_md5=md5)
+    if t == "holds-md5":
+        return "uploaded"
     return f"{res}; attachment {att} trashed" if t == "trashed" else f"{res}; TRASH-FAIL {att} ({t})"
 
 
