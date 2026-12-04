@@ -114,7 +114,89 @@ counts under "What exploration found" hold.
 | with a PDF on disk | 9 (all but `JQT2A9EM`) |
 | MB on disk | 27.2 |
 
+### Existing-store search (queries written before any run, 2026-12-04)
+
+Stores: `fraser`, `peace`, `habitat_modelling`, `bull_trout`, `sturgeon`; `ACTION=query TOPK=5`, each query on each.
+
+1. `telling juvenile kokanee from juvenile sockeye in lake surveys`
+2. `kokanee and sockeye in the same lake distinguished by size, gill rakers or genetics`
+3. `kokanee above a falls or barrier that sockeye cannot pass`
+4. `kokanee introduced or stocked into a lake or reservoir`
+
+Expected: kokanee reports on Williston, Endako, Francois and Burns lakes in `peace` and `fraser`; little elsewhere.
+
+### Group items outside the collection, judged (2026-12-04; title page read for each, scans as rendered images)
+
+In scope (members rows to write in Phase 2): `AFM6VEG9` Levy & Nicklin 2018; `UGGV6DIG` comparative kokanee study,
+Fraser and Burns lakes 2001; `2CJGDYHM` Weir & Irvine 2023 Duncan kokanee (with a 2023 genetic addendum);
+`JSDILMU2` Coxson et al. 2020 Williston kokanee nutrients (member; `A56NJA3Z` is its duplicate); `S3U7AMJ9` Francois
+Lake sockeye production 1970 (scan); `JWTMA6QG` and `RRFVNTDV` Endako flow augmentation for chinook and kokanee (two
+reports; scans; `JWTMA6QG`'s title page reads June 2003 against Zotero's 1998); `GZ8ET2SW` Francois Lake kokanee
+1962 (spring spawners; scan); `FAG8JCM9` Williston kokanee genetics 2021; `GDYLZZ4T` Kinbasket and Revelstoke kokanee
+monitoring 2008-2019 (the final synthesis; `B9IR2EDD`, years 1-9, superseded, out); `66P9S2H6` Endako kokanee fry
+migration 2002 (scan); `BMQQE8EM` Cluculz kokanee spawning 1998 (scan); `U8EU23NN` lake origin of Endako kokanee
+spawners 2001; `DN8J55CI` and `E26IZIB8` Fraser sockeye rearing-lake maps (scans); `FEUDAE4P` Morice-Nanika sockeye
+recovery 2005; `KUZRJC4U` Nadina sockeye spawning channel 1970 (scan); `NTWAU974` Skeena habitat report cards
+(river sockeye); `JW875NXZ` Williston spawning-site fidelity 2021; `SF4JDQ4Q` Williston spawner distribution 2018;
+`SQSF9FQY` Stiff et al. 2015 Babine temperature and migration (Zotero's date 1973 is wrong); `UYPBN25D` Skeena sockeye
+lakes hydroacoustic surveys 2016 (standalone PDF: an additions row with `pdf` = `zotero:UYPBN25D`).
+
+Out (marine, fishery, predator removal, fertilisation, no PDF or not a document): `UJ6IZL8I`, `K3J7UN8A`, `EIZEE75S`,
+`WQRHWMKH`, `EMME9N3Y`, `RNE3MUKR` (Kootenay Lake fertilisation thesis), `CYR6H5CI`, `4RSS7Y8I`, `4Z5EFYEH`,
+`YDYV3PNZ` (docx), `IRZVIU7R`, `YIC6B8HS`, `NX44CXEI`, `JFMTWE3B`, `3HCYYJRT`, `IIMFYKYN` (Arrow Lakes
+fertilisation), the two Williams Lake Tribune pages, `Z8BAE4P6`, `B9IR2EDD`.
+
+Duplicates (list for the follow-up issue, merge none): COSEWIC 2017 `6GXE6L6W` (member) and `BSV85PJ2`; Coxson et
+al. 2020 `JSDILMU2` and `A56NJA3Z`; First Nations information gathering 2019 `42PRL6XM` and `B4XUZZ6P` (no PDF);
+Ericksen et al. 2009 Kootenai kokanee `WZJXVVJL`, `XBVCXFAG`, `BCBNSQ7B` (no PDF).
+
+### Candidates to add, confirmed (CrossRef record or publisher/catalogue page read 2026-12-04)
+
+Fetched to `data/rag/pdf/sockeye_kokanee/` (ignored; on m4's knowledge-307 worktree), each starting `%PDF`, title
+page read:
+- `beacham2017.pdf`: Beacham & Withler 2017, PLOS ONE, 10.1371/journal.pone.0183713 (open).
+- `elliott2020.pdf`: Elliott, Ward & Russello 2020, CJFAS, 10.1139/cjfas-2019-0034: the accepted manuscript from
+  the University of Toronto repository, not the version of record.
+- `foerster1968.pdf`: Foerster 1968, Bulletin 162 (DFO WAVES Library/9969.pdf; 447 pages; poor OCR on the cover).
+- `fieldkey.pdf`: McPhail & Carveth, Field key to the freshwater fishes of BC (RIC), zoology.ubc.ca copy. Its keys
+  take adults and juveniles only to "Sockeye salmon (Kokanee)": the key does not separate the two forms (question 2).
+- `recce2001.pdf`: Reconnaissance (1:20 000) Fish and Fish Habitat Inventory: Standards and Procedures v2.0, RIC
+  2001 (www2.gov.bc.ca .../nr-laws-policy/risc/recce2c.pdf). No mention of kokanee.
+- `fishcol1997.pdf`: Fish Collection Methods and Standards v4.0, RIC 1997 (.../risc/fishml04.pdf): trawling "is most
+  commonly used for sampling juvenile sockeye and kokanee populations rearing in lakes"; species code KO.
+
+Open but refused to a script (hand-download list): Wood et al. 2008 Evol. Appl. 10.1111/j.1752-4571.2008.00028.x
+(PMC3352436); Veale & Russello 2016 Evol. Appl. 10.1111/eva.12430 (PMC5108220); Hyatt et al. 2021 NAJFM
+10.1002/nafm.10635 (Wiley hybrid OA); Hyatt et al. 2018 Open Fish Sci. J. 10.2174/1874401x01811010001 (the PDF link
+returned HTML); McCart 1970 UBC thesis (open.library.ubc.ca collections/831 item 1.0101938); Wilson 2021 UNBC thesis,
+10.24124/2021/59210 (unbc.arcabc.ca unbc:59210, on kokanee introduced to Williston), not yet tried.
+
+Closed (CrossRef confirmed; no open copy found; publisher fetch refused by auto mode as unauthorized): with a CrossRef
+abstract, so `pdf` = `none` is possible but cannot be quoted: Ricker 1938 10.1139/f38-018; Ricker 1959
+10.1139/f59-063; Foote, Wood & Withler 1989 10.1139/f89-020; Rieman, Myers & Nielsen 1994 10.1139/f94-009; Lemay &
+Russello 2015 10.1111/mec.13066; Taylor & Foote 1991 10.1111/j.1095-8649.1991.tb03130.x; Godbout et al. 2011
+10.1139/f2011-089; McGurk 2000 10.1139/z00-106; Quinn et al. 2015 10.1007/s11284-015-1255-5. With no abstract:
+Nelson 1968a 10.1139/f68-032 and 1968b (gill rakers) 10.1139/f68-033; Taylor, Foote & Wood 1996
+10.1111/j.1558-5646.1996.tb04502.x; Wood & Foote 1996 10.1111/j.1558-5646.1996.tb02367.x; Hume, Shortreed & Morton
+1996 10.1139/f95-237. The group's own CJFAS PDFs were downloaded by hand from cdnsciencepub, so the owner may be able
+to download these: ask before filing any as abstract-only.
+
+Not found open: Burgner 1991 (Groot & Margolis chapter; the hearing exhibit `nmfs_26` is Healey's chinook chapter);
+Holtby & Ciruna 2007 (WAVES 338255.pdf is SAR 2009/055, not it); McPhail 2007 (book). Not yet searched: Shortreed et
+al. 2001 CSAS; Wood 1995; the provincial range layer's catalogue record (a data source: link's
+`research/species_presence.md` at v0.95.1 calls "Provincial Fish Ranges - Watersheds" a Warehouse custom download
+whose codes 1, 2 and 8 were overwritten from the records, so not independent of them).
+
+### Existing-store search: running at the park
+
+`scripts/logs/rag/20261204_query_kokanee_existing_stores.log` (started 17:09 UTC; ends with a `DONE` line). It pulls
+`fraser`, `peace`, `habitat_modelling`, `bull_trout` and `sturgeon` into this worktree's `data/rag/` (verified). If it
+has no `DONE` line, rerun `/private/tmp`-free: the runner is the loop in the resume note.
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| `0153` exits at import with no API key, even for `fetch` | set `ZOTERO_API_KEY_FILE=~/.config/newgraph/zotero-api-key` |
+| A slice splice on "## Open decisions" matched the intro's inline mention | splice on `\n## Open decisions\n` |
+| Fetch from cdnsciencepub refused by auto mode (unauthorized access) | closed papers go to the owner's hand-download list |

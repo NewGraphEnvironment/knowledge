@@ -56,3 +56,21 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-04 (resume on m4, parked again at 17:3x UTC for a login change)
+
+- Recorded the owner's answers (A(a), B(a), C(b), D(a)) and re-planned Phases 1, 4 and 6 for C(b); corrected batch
+  33's Touches line (commit c324128f, amended into one commit with the findings).
+- Phase 1: member check `FREE #304`; `RFMHD7P5` re-measured (before column in `findings.md`); the 10 members' title
+  pages read; the group's kokanee and sockeye items judged; link's range-layer note read; candidates confirmed and
+  six PDFs fetched into this worktree's ignored `data/rag/pdf/sockeye_kokanee/`. All in `findings.md`.
+- Still open in Phase 1: the existing-store search (its run was in flight at the park, below), the candidate table
+  in one place, Shortreed 2001, Wood 1995, Wilson 2021 (UNBC), and the coverage check.
+- Next: ask the owner once for the hand-download list (findings, "Open but refused" and "Closed"), saved into
+  `data/rag/pdf/sockeye_kokanee/` of this worktree; then Phase 2.
+
+The store-search runner, if its log has no `DONE` line (from the worktree root):
+
+```
+for st in fraser peace habitat_modelling bull_trout sturgeon; do v=TRUE; for q in "telling juvenile kokanee from juvenile sockeye in lake surveys" "kokanee and sockeye in the same lake distinguished by size, gill rakers or genetics" "kokanee above a falls or barrier that sockeye cannot pass" "kokanee introduced or stocked into a lake or reservoir"; do echo "### store=$st query=$q"; ACTION=query STORE=$st QUERY="$q" TOPK=5 VERIFY=$v Rscript scripts/0150-store.R 2>&1; echo "### exit=$?"; v=FALSE; done; done > scripts/logs/rag/20261204_query_kokanee_existing_stores.log; echo DONE >> scripts/logs/rag/20261204_query_kokanee_existing_stores.log
+```

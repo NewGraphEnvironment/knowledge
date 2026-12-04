@@ -134,7 +134,7 @@ No owner gate ran in this pane. These are mechanism choices made in the plan (pl
 - [x] In `planning/backlog.md`, correct batch 33's Touches line to what this branch touches (it omits
   `scripts/0280-literature-verify.R`, `inst/NOTICE.md` and `data-raw/kokanee_presence_rules.R`, and names the CSVs
   `kokanee_sockeye`), in this phase's first commit, so a sweep run meanwhile reads the overlap with #337.
-- [ ] Read the title page of each of the 10 members and say what it is. Each of the 8 keyed members is a members row,
+- [x] Read the title page of each of the 10 members and say what it is. Each of the 8 keyed members is a members row,
   `source` "#304: in species/sockeye_kokanee before this issue". For the two standalone PDFs (`K4MCXZR7`, `ZIG4UXLQ`)
   plan a parent item (an additions row with `pdf` = `zotero:<attachment key>`; `0270` gives it a parent and leaves the
   standalone a member); for `JQT2A9EM` look for a PDF.
@@ -142,7 +142,7 @@ No owner gate ran in this pane. These are mechanism choices made in the plan (pl
   title page, never the title match alone) and mark the ones in scope (decision C(b)). Each
   becomes a members row. Where the group holds a work twice, the member is the keyed copy that has a PDF; a trashed
   copy is restored, not recreated. List every duplicate pair or triple, with keys, in `findings.md`; merge none.
-- [ ] Read link's `research/species_presence.md` at the tag Phase 5 pins, for what it says of the provincial range
+- [x] Read link's `research/species_presence.md` at the tag Phase 5 pins, for what it says of the provincial range
   layer's dependence on the records, and find the layer's own documentation as a candidate.
 - [ ] Search the existing stores for passages on telling kokanee from juvenile sockeye, with the queries written in
   `findings.md` before any runs (`ACTION=query` on `fraser`, `peace`, `habitat_modelling`, `bull_trout` and
