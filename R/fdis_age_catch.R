@@ -124,7 +124,8 @@ knw_fdis_age_catch <- function(counts, passes, keep, codes, ages) {
 }
 
 # The age code table's own rules (#245), run wherever it is read for a build or a publish (`0230`, `0299`,
-# `data-raw/fdis_age_codes.R`): each code once, one row for no code (`NA`), `age_status` and `life_stage` from their
+# `data-raw/fdis_age_codes.R`, each reading the file with `trim_ws = FALSE`): each code once, no code with surrounding
+# space, one row for no code (`NA`), `age_status` and `life_stage` from their
 # vocabularies, and `age_min` / `age_max` fitting the status. A second row for a code would double every count on it
 # in a reader's join. Stops on the first rule broken; returns `ages` invisibly.
 .knw_age_codes_check <- function(ages, src = "data/fdis_age_codes.csv") {
@@ -135,6 +136,12 @@ knw_fdis_age_catch <- function(counts, passes, keep, codes, ages) {
          call. = FALSE)
   }
   if (sum(is.na(ages$age_code)) != 1) stop(src, " needs one row for no code (an empty age_code)", call. = FALSE)
+  # the load trims each code it reads, and the publish keeps the file's bytes, so a code with surrounding space would be
+  # published as no code the tables carry (read the file with trim_ws = FALSE for this to see it)
+  padded <- stats::na.omit(ages$age_code[ages$age_code != trimws(ages$age_code)])
+  if (length(padded)) {
+    stop(src, " has a code with leading or trailing space: '", paste(padded, collapse = "', '"), "'", call. = FALSE)
+  }
   bad <- c(setdiff(ages$age_status, c("known", "range", "set", "open", "unreadable", "unknown")),
            setdiff(stats::na.omit(ages$life_stage), c("fry", "parr", "juvenile", "adult")))
   if (length(bad)) stop(src, " has values outside the vocabularies: ", paste(bad, collapse = ", "), call. = FALSE)

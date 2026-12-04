@@ -180,11 +180,14 @@ test_that("the age code table's rules are checked", {
   bad$age_min <- as.character(bad$age_min)
   bad$age_min[2] <- "1.5"
   expect_error(.knw_age_codes_check(bad), "not a whole number")
+  bad <- ok
+  bad$age_code[2] <- "1+ "
+  expect_error(.knw_age_codes_check(bad), "leading or trailing space: '1\\+ '")
 })
 
 test_that("the tracked age code table keeps its rules", {
   f <- testthat::test_path("..", "..", "data", "fdis_age_codes.csv")
   skip_if_not(file.exists(f), "data/ is not in the built package")
-  ages <- utils::read.csv(f, colClasses = "character", na.strings = "")
+  ages <- utils::read.csv(f, colClasses = "character", na.strings = "", strip.white = FALSE)
   expect_silent(.knw_age_codes_check(ages))
 })

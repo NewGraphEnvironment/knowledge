@@ -1,5 +1,5 @@
 # FDIS age codes against the size classes (data-raw/fdis_age_size_check.R)
-# run 2026-12-04 01:17:56 UTC; knowledge ca29a7d6
+# run 2026-12-04 01:47:09 UTC; knowledge 3fb74662
 # kept visits: 51587 (sites.rds md5 39f751b174aea4a14eb0dc0d3e3b126d; fish.rds md5 8cf273515ce2b692c3719130eac75b93)
 # size classes from data/fdis_size_breaks.csv (chinook and the char group only); ages read through
 # data/fdis_age_codes.csv, a single whole year with 3 and above pooled

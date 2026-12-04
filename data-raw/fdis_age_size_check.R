@@ -36,8 +36,9 @@ rd <- function(f) read_csv(f, col_types = cols(.default = col_character()),
 num <- function(x) suppressWarnings(as.numeric(x))
 site_of <- function(key) sub("^([^_]+_[^_]+_[^_]+)_.*$", "\\1", key)
 
-ages <- read_csv("data/fdis_age_codes.csv", col_types = cols(.default = "c", age_min = "i", age_max = "i"),
-                 na = "")
+ages <- .knw_age_codes_check(read_csv("data/fdis_age_codes.csv",
+                                     col_types = cols(.default = "c", age_min = "i", age_max = "i"), na = "",
+                                     trim_ws = FALSE))
 breaks <- read_csv("data/fdis_size_breaks.csv", col_types = cols(.default = "c", length_min_mm = "d",
                                                                  length_max_mm = "d"), na = "")
 species_codes <- read_csv("data/fdis_species_codes.csv", col_types = cols(.default = "c"), na = "")

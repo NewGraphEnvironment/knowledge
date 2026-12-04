@@ -33,7 +33,7 @@ rd <- function(f) read_csv(f, col_types = cols(.default = col_character()),
                            locale = locale(encoding = "latin1"), na = c("", "NA"),
                            trim_ws = TRUE, progress = FALSE)
 ages <- read_csv("data/fdis_age_codes.csv", col_types = cols(.default = "c", age_min = "i", age_max = "i"),
-                 na = "")
+                 na = "", trim_ws = FALSE)
 species_codes <- read_csv("data/fdis_species_codes.csv", col_types = cols(.default = "c"), na = "")
 fish_codes <- species_codes$code[species_codes$catch_class == "fish"]
 

@@ -52,3 +52,7 @@ exit=0
 --- sixth run, 2026-12-04 01:40:25 UTC, after round 3 added .knw_age_codes_check() to the load (branch 68dc3e64 plus the fix, uncommitted)
 PLACE=FALSE: wrote nothing; kept catch.rds, fish.rds, passes.rds, pass_catch.rds, catch_age.rds, pass_catch_age.rds (contents equal); sites.rds and reconcile.csv untouched in data/fdis/build
 exit=0
+
+--- seventh run, 2026-12-04 01:47:09 UTC, after round 4 read the codes table untrimmed (branch 3fb74662 plus the fix, uncommitted)
+PLACE=FALSE: wrote nothing; kept catch.rds, fish.rds, passes.rds, pass_catch.rds, catch_age.rds, pass_catch_age.rds (contents equal); sites.rds and reconcile.csv untouched in data/fdis/build
+exit=0

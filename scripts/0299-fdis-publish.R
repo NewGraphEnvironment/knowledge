@@ -200,9 +200,10 @@ if (!file.exists(path_readme)) stop("missing ", path_readme, call. = FALSE)
 # code, or a join doubles the counts on it)
 if ("fdis_age_codes" %in% tables$table) {
   .knw_age_codes_check(readr::read_csv(tables$source[tables$table == "fdis_age_codes"],
-                                       col_types = readr::cols(.default = "c"), na = "", progress = FALSE))
+                                       col_types = readr::cols(.default = "c"), na = "", trim_ws = FALSE,
+                                       progress = FALSE))
   age_col <- function(f) readr::read_csv(f, col_types = readr::cols(.default = "c"), col_select = "age_code", na = "",
-                                         progress = FALSE)$age_code
+                                         trim_ws = FALSE, progress = FALSE)$age_code
   unread <- setdiff(unlist(lapply(tables$source[tables$table %in% c("fdis_catch_age", "fdis_pass_catch_age")], age_col)),
                     age_col(tables$source[tables$table == "fdis_age_codes"]))
   if (length(unread)) {
