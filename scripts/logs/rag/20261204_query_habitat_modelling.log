@@ -1,0 +1,18 @@
+Opening data/rag/habitat_modelling.duckdb unverified (verify = FALSE).
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpCbLwM3/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+# A tibble: 5 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 roberge_etal200… B3TYJ9I9 4733734 /User…     9107  46424  47952    16       16
+2 roberge_etal200… B3TYJ9I9 4733734 /User…    10077 822417 823955   260      261
+3 interiorfraserc… ITQXXMWV 4733734 /User…     3835  11347  12710     9        9
+4 denbeste_mccart… K6MCJVI5 4733734 /User…    74899  19144  20783    15       16
+5 levy_slaney1993… NTCDJ37E 4733734 /User…    11356   4789   7234     4        5
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>

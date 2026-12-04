@@ -1,0 +1,87 @@
+== fixtures (rows expected: wal_pending 8, wal_exclusive 8, wal_empty 5, wal_closed 5, rollback 5)
+       fixture mode_bytes   wal       way opened quick_check n error
+   wal_pending      02 02  TRUE   main_rw   TRUE          ok 5      
+   wal_pending      02 02  TRUE   main_ro   TRUE          ok 5      
+   wal_pending      02 02  TRUE   pair_rw   TRUE          ok 8      
+   wal_pending      02 02  TRUE   pair_ro   TRUE          ok 8      
+   wal_pending      02 02  TRUE immutable   TRUE          ok 5      
+ wal_exclusive      02 02  TRUE   main_rw   TRUE          ok 5      
+ wal_exclusive      02 02  TRUE   main_ro   TRUE          ok 5      
+ wal_exclusive      02 02  TRUE   pair_rw   TRUE          ok 8      
+ wal_exclusive      02 02  TRUE   pair_ro   TRUE          ok 8      
+ wal_exclusive      02 02  TRUE immutable   TRUE          ok 5      
+     wal_empty      02 02  TRUE   main_rw   TRUE          ok 5      
+     wal_empty      02 02  TRUE   main_ro   TRUE          ok 5      
+     wal_empty      02 02  TRUE   pair_rw   TRUE          ok 5      
+     wal_empty      02 02  TRUE   pair_ro   TRUE          ok 5      
+     wal_empty      02 02  TRUE immutable   TRUE          ok 5      
+    wal_closed      02 02 FALSE   main_rw   TRUE          ok 5      
+    wal_closed      02 02 FALSE   main_ro   TRUE          ok 5      
+    wal_closed      02 02 FALSE   pair_rw   TRUE          ok 5      
+    wal_closed      02 02 FALSE   pair_ro   TRUE          ok 5      
+    wal_closed      02 02 FALSE immutable   TRUE          ok 5      
+      rollback      01 01 FALSE   main_rw   TRUE          ok 5      
+      rollback      01 01 FALSE   main_ro   TRUE          ok 5      
+      rollback      01 01 FALSE   pair_rw   TRUE          ok 5      
+      rollback      01 01 FALSE   pair_ro   TRUE          ok 5      
+      rollback      01 01 FALSE immutable   TRUE          ok 5      
+cred 0.17.0 
+
+== guards
+                   guard       fixture rows expected   ok
+ cred crd_zot_snapshot()   wal_pending    8        8 TRUE
+ cred crd_zot_snapshot() wal_exclusive    8        8 TRUE
+ cred crd_zot_snapshot()     wal_empty    5        5 TRUE
+ cred crd_zot_snapshot()    wal_closed    5        5 TRUE
+ cred crd_zot_snapshot()      rollback    5        5 TRUE
+          cred read path   wal_pending    8        8 TRUE
+          cred read path wal_exclusive    8        8 TRUE
+          cred read path     wal_empty    5        5 TRUE
+          cred read path    wal_closed    5        5 TRUE
+          cred read path      rollback    5        5 TRUE
+         0280 snapshot()   wal_pending    8        8 TRUE
+         0280 snapshot() wal_exclusive    8        8 TRUE
+         0280 snapshot()     wal_empty    5        5 TRUE
+         0280 snapshot()    wal_closed    5        5 TRUE
+         0280 snapshot()      rollback    5        5 TRUE
+               0270 db()   wal_pending    8        8 TRUE
+               0270 db() wal_exclusive    8        8 TRUE
+               0270 db()     wal_empty    5        5 TRUE
+               0270 db()    wal_closed    5        5 TRUE
+               0270 db()      rollback    5        5 TRUE
+
+== interference (NA: the guard refused every try, as it must)
+                   guard      event rows expected   ok
+ cred crd_zot_snapshot() touch_main   NA       NA TRUE
+ cred crd_zot_snapshot()  touch_wal   NA       NA TRUE
+ cred crd_zot_snapshot() checkpoint   10       10 TRUE
+         0280 snapshot() touch_main   NA       NA TRUE
+         0280 snapshot()  touch_wal   NA       NA TRUE
+         0280 snapshot() checkpoint   10       10 TRUE
+               0270 db() touch_main   NA       NA TRUE
+               0270 db()  touch_wal   NA       NA TRUE
+               0270 db() checkpoint   10       10 TRUE
+
+== stress (90 s of copies against a writer committing in bursts)
+                   guard calls gave_up accepted not_committed min_rows max_rows
+               0270 db()   653       0      653             0       40    16260
+         0280 snapshot()   653       0      653             0       40    16260
+ cred crd_zot_snapshot()   653       3      650             0       40    16260
+          cred read path   653       0      653             0       40    16260
+
+== live: zotero.sqlite 2026-12-04 01:44:47 UTC 28299264 B; zotero.sqlite-wal 2026-12-04 01:45:30 UTC 49472 B; zotero.sqlite-shm 2026-12-04 01:44:47 UTC 32768 B
+       way opened quick_check    n              newest error
+   main_rw   TRUE          ok 7552 2026-12-04 01:23:12      
+   main_ro   TRUE          ok 7552 2026-12-04 01:23:12      
+   pair_rw   TRUE          ok 7552 2026-12-04 01:23:12      
+   pair_ro   TRUE          ok 7552 2026-12-04 01:23:12      
+ immutable   TRUE          ok 7552 2026-12-04 01:23:12      
+
+== live guards
+                   guard pair_rows guard_rows
+ cred crd_zot_snapshot()      7552       7552
+          cred read path      7552       7552
+         0280 snapshot()      7552       7552
+               0270 db()      7552       7552
+
+PASS: every guard read every fixture's rows and handled every interference case, and every stress copy it accepted was committed

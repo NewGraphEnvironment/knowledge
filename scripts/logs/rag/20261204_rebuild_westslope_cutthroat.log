@@ -1,0 +1,35 @@
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpkKyLpZ/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+1 of 85 members left out:
+  NIF4TXB4  hagen_baxter20092008Westslope  (no live PDF)
+84 keys across 1 collections
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpkKyLpZ/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+Ingesting 84 PDF(s) into data/rag/westslope_cutthroat.duckdb
+Read with pdftools, because markitdown could not:
+  evaluationofcauseteam2021EvaluationCause (ocr_ufr_eoc_2021.pdf): Embedded NUL in string.
+  mayhood2019Comments2019 (mayhood2019Comments2019.pdf): Embedded NUL in string.
+  schwarz_etal2013Integratingbatch (schwarz_et_al_2013_integrating_batch_marks_and_radio_tags_to_estimate_the_size_of_a_closed.pdf): no text
+Store built: data/rag/westslope_cutthroat.duckdb | docs: 84 | chunks: 19078 | model: nomic-embed-text
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpkKyLpZ/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+84 documents before, 84 after: 0 added, 0 dropped
+Built data/rag/westslope_cutthroat.duckdb. It is not in the bucket until ACTION=push.
