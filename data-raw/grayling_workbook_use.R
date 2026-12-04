@@ -14,8 +14,8 @@
 #   issue counted with every label 0250 reads as grayling.
 #
 # CLASSES (decision 2 (a) at #281's plan gate): the workbook grayling sites placed on the published build's link
-#   segments and classed beside data/gr_use.csv's FDIS visits, raw counts and no model. The workbooks hold a site only
-#   where a kept species was caught, so they add grayling presences without their absences, which a model pooling them
+#   segments and classed beside data/gr_use.csv's FDIS visits, raw counts and no model. 0250's evidence holds a workbook
+#   site only where a kept species was caught, so these are grayling presences without their absences, which a model pooling them
 #   with FDIS would read as a higher detection rate; gr_use.csv is left as published. A site is placed with
 #   knw_link_place() at the blue line and measure 0250's fwa_indexpoint() gave it; its edge type, flow (knw_link_flow())
 #   and width and waterbody tests (knw_link_width()) are its own FWA line's, as an FDIS visit's are; its downstream
@@ -23,7 +23,8 @@
 #   follows grayling_use.R's, each step logged: placed on a link segment, in GR's range (the groups the published
 #   visits_species.csv marks in_range for GR), on a stream-branch edge type, not in a river polygon, a wetland or a lake,
 #   no natural barrier to GR downstream. "Not blocked" is an absence rule and never applies to a presence. The fished
-#   area range (10 to 10,000 m2) applies to the "with electrofishing effort" column only, the only sites with an area.
+#   area range (10 to 10,000 m2) applies to the "with electrofishing effort" column only, the only sites
+#   knw_fiss_visits() reads an area for (it reads effort only from Step 2 rows coded `EF`, #346).
 #   Classes come from data-raw/grayling_classes.R on segment_gradient, cw_deploy and mad_pick. A workbook site on the
 #   same blue line within 50 m of an FDIS visit's measure, in the same year and month, is marked: it is likely that
 #   survey sampled by another method, at a place gr_use.csv already counts.

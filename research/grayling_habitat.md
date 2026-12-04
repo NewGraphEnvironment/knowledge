@@ -37,8 +37,8 @@ What the evidence says about link's six numbers:
   daily flow, the flow through a sampled pool), from below detection to about 400 m³/s. The catch rate is lowest under
   0.021 m³/s, where few visits caught fish of any kind; among visits that caught some fish it is not lower.
 
-Most visits that caught grayling, nearly all the length of Hagen et al.'s critical-habitat segments, and nearly all the
-grayling in the Province's fish data submission workbooks are in large rivers that link's stream rules leave to its
+Most visits that caught grayling, nearly all the length of Hagen et al.'s critical-habitat segments, and most of the
+grayling sites the Province's fish data submission workbooks add to FDIS are in large rivers that link's stream rules leave to its
 river branch. The small-stream thresholds are where the evidence is
 thinnest.
 
@@ -230,20 +230,22 @@ best studied. Until #281 the workbooks' grayling were not kept.
 They hold 388 sites where grayling were caught, 1,100 fish, in 23 reports, nearly all in the Upper Peace (308 sites),
 the Lower Peace, the Pine and the Halfway. Another 1,544 measured electrofished grayling in them are already in FDIS,
 the same surveys submitted twice, and are not counted again. The rest were caught mostly by boat electrofishing (236
-sites), angling and methods the workbooks record only by code (`RS`, `TN`), and only 5 sites were electrofished with a
-recorded effort, 4 of them with the fished area the tuning needs to score a visit.
+sites), angling and methods the workbooks record only by code (`RS`, `TN`). Most electrofished sites record their
+seconds and fished length and width, but the tuning's reader takes effort only from rows coded `EF` (#346), so only 5
+sites carry an effort it reads and 4 the fished area it needs to score a visit.
 
 Placed on link's segments, 300 of the 315 sites on a segment (all in grayling's range) lie in double-line rivers, 245
 of them on rivers carrying 5 m³/s or more: the Peace and its large tributaries. Most of the 71 sites with no segment
 lie on river side channels and connectors too. Only 10 sites reach the small and mid-sized streams the
 tables above describe, none with an electrofishing effort, and they fall in the classes where FDIS's grayling were
-caught (eight under 3.49 % gradient, all but one at or over 0.021 m³/s). They change nothing in the tables above or in
+caught (eight under 3.49 % gradient, all but one at or over 0.021 m³/s), and none carries an effort the tuning reads.
+They change nothing in the tables above or in
 the proposed baseline (#280). What they add is more of the picture this file already draws: where grayling are most
 studied, they were caught in large rivers.
 
-The workbooks record a site only where some fish was caught, and they are counted here only where a grayling was, so
-they hold grayling presences without the visits that missed them. They cannot set a catch rate, and they are kept in
-their own table, `data/gr_use_workbook.csv`, beside `data/gr_use.csv`'s visits, with raw counts and no model.
+`0250` keeps a workbook site only where a species it keeps was caught, and these are only the sites where a grayling
+was, so they are grayling presences without the workbook visits that missed grayling, which the forms do hold. They
+cannot set a catch rate, and they are kept in their own table, `data/gr_use_workbook.csv`, beside `data/gr_use.csv`'s visits, with raw counts and no model.
 
 ### How they were counted
 
@@ -362,4 +364,5 @@ with a review's class and widths fish selected, many of them large Williston riv
 across BC, the Northwest Territories, Alaska, Alberta, Saskatchewan and Montana. The capture records are summer
 electrofishing on small and mid-sized streams, with most grayling captures on river polygons outside them, few spring
 visits (175 in May and June) and none aimed at spawning. The FISS workbook records (#281) add 10 grayling sites on
-those streams, none scorable, and their large-river sites are presences with no absences beside them.
+those streams, none with an effort the tuning reads, and their large-river sites are presences with no absences beside
+them.
