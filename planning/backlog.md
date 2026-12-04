@@ -542,10 +542,11 @@ collection). Both run `0270`, `0150` build and push in one sitting, after move 2
 and the store keys. #275's search across both stores is `/lit-search`'s or `0150 ACTION=query`'s, decided at the gate.
 Gate: collection names and parents, one store per collection, each scope and build list.
 
-**Touches:** `scripts/0150-store.R`, a new `data/kokanee_sockeye_members.csv`, a new `data/kokanee_sockeye_additions.csv`, a new
-`data/beaver_members.csv`, a new `data/beaver_additions.csv`, a new `data/floodplain_members.csv`, a new
-`data/floodplain_additions.csv`, a new `research/kokanee_sockeye.md`, `research/README.md`, `scripts/README.md`,
-`CLAUDE.md`
+**Touches** (#304, corrected on #307's branch, 2026-12-04): a new `data/sockeye_kokanee_members.csv`, a new
+`data/sockeye_kokanee_additions.csv`, a new `research/kokanee_sockeye.md`, a new `data-raw/kokanee_presence_rules.R`,
+`scripts/0280-literature-verify.R` (one line of `QUOTED_DEFAULT`; open #337 edits the same script), `inst/NOTICE.md`,
+`research/README.md`, `scripts/README.md`, `CLAUDE.md`. #275's, if it were carried: `scripts/0150-store.R` (a search
+across two stores), new `data/beaver_{members,additions}.csv` and `data/floodplain_{members,additions}.csv`.
 
 ### 34. The evidence gate passes again
 

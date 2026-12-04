@@ -8,11 +8,8 @@ Batch 33 of `planning/backlog.md`. Members: #304 (telling kokanee from sockeye i
 store and `research/kokanee_sockeye.md` with a counting rule link can adopt) and #275 (`beaver` and `floodplain`
 stores).
 
-**This plan was drafted with no plan gate in its pane** (2026-12-04): nobody approved it here. The owner's decisions
-are under `## Open decisions`; the phases are written for the recommended answer to each, and each decision says what
-changes otherwise. Before Phase 1, read the owner's answers in #307's body (its last `### Answered at the plan gate`
-subsection), record them under "Decided at the gate", and take them out of `## Open decisions`. **If the owner answers
-A(c) or C(b), stop and re-plan**: no phase below covers them.
+**The owner's answers** (#307's body, and decision D in chat, 2026-12-04) are recorded under "Decided at the gate".
+C(b) widened the scope; the phases below are amended for it (see "Re-plan for C(b)").
 
 A Plan review ran before the park (`planning/active/review-plan.md`). Each phase ends with what it changed.
 
@@ -98,64 +95,43 @@ No owner gate ran in this pane. These are mechanism choices made in the plan (pl
    fallback is two PRs, the collection and store first and the research file and rule second. That is a scope change:
    write it under `## Open decisions` when it arises, do not decide it mid-build.
 
-## Open decisions
+### Answered by the owner (#307's body, "Answered at the plan gate, 2026-12-04"; D in chat, 2026-12-04)
 
-Each is the owner's. Recommended answer first; the phases assume it.
+- **A(a).** This branch carries #304 only; #275 leaves move 23 for the next sweep.
+- **B(a).** Keep the library's name: collection `species/sockeye_kokanee` (`RFMHD7P5`), store `sockeye_kokanee`,
+  files `data/sockeye_kokanee_{members,additions}.csv`; the research file keeps `research/kokanee_sockeye.md`.
+- **C(b).** A species store like `coho`'s: the scope of the old option (a) (what bears on link's four questions and
+  the baselines) plus the core freshwater life-history and habitat literature of both forms (spawning, lake rearing,
+  migration, temperature), BC first; `RFMHD7P5` joins `habitat_modelling`'s build list, so the branch also runs
+  `ACTION=update STORE=habitat_modelling` over its whole list and pushes it, as #284 did for `ZPUIT73I`. The plan
+  marked this answer "stop and re-plan"; the re-plan is the amendment below (Phases 1, 4 and 6), made at the resume
+  from #284's archived Phase 4, since the other phases hold as written.
+- **D(a).** One rule for what the literature can settle; for the two policy questions (introduced and stocked
+  kokanee; lake-resident `SK` above a barrier) each variant with its count of groups and which way the sources lean,
+  the choice made in link's issue.
 
-**A. How much this branch carries.** Three stores and a quoted research file are more than one PR: the coho,
-sturgeon, westslope cutthroat and detection stores were each a PR of their own. Options:
-(a) *Recommended, and what the backlog's header rule says ("Split rather than take it all in one PR").* This branch
-carries #304 only: the kokanee and sockeye collection, its store, and `research/kokanee_sockeye.md` with the counting
-rule, which is what link is held on. #275 is left unplaced: its row leaves #307's member table, its body gains what
-exploration found (the existing `wildlife/beaver` and `GIS/floodplains` collections, the title counts, its gate
-questions, including whether a search across both stores is `/lit-search`'s or `0150 ACTION=query`'s), and the next
-`/backlog-sweep` places it in another move. Move 23 ticks when this PR merges.
-(b) Both members stay in move 23 as two PRs: #304 first on this branch, then #275 planned from its own body on a second
-branch. This departs from the header's "one PR" for a move; move 23 stays open until the second merges, and every
-move that waits on 23 waits with it.
-(c) One PR for all three stores. This is what the header's rule excludes. Stop and re-plan if chosen.
+### Re-plan for C(b) (2026-12-04, at the resume)
 
-**B. The collection's and the store's name.** The group collection is `species/sockeye_kokanee` (`RFMHD7P5`); the
-issue and the backlog say `kokanee_sockeye`. `0270` names its CSVs after the collection and tags each item it creates
-with that name, and the store's name is its file's name in the bucket and its key in the manifest. Options:
-(a) *Recommended.* Keep the library's name: store `sockeye_kokanee`, files `data/sockeye_kokanee_members.csv` and
-`data/sockeye_kokanee_additions.csv`, built from `RFMHD7P5` alone. The research file keeps the name the issues give it,
-`research/kokanee_sockeye.md`. No library change.
-(b) Rename the collection to `kokanee_sockeye` (one Web API PATCH; its key does not change) so the store, the CSVs,
-the item tags and the research file all carry one name. Then every `sockeye_kokanee` below reads `kokanee_sockeye`,
-and Phase 3 opens with the rename, before any `0270` run: a run before it would create a second collection.
-
-**C. Scope and build list.** Options:
-(a) *Recommended.* The collection holds what bears on link's four questions, BC first: how the two forms are told
-apart (field characters, size and timing, otoliths, genetics), co-occurrence in sockeye nursery lakes, kokanee above
-barriers, native against introduced and stocked populations, and the baselines (McPhail 2007, the provincial field
-key and inventory standards, the provincial range layer's documentation, Burgner 1991, COSEWIC). Kokanee management
-literature with no bearing on those (fertilisation programs, predator removal, reservoir productivity) stays out
-unless a document states where a population came from. The 10 members already there stay, since `0270` never removes
-a member. EcoCat searches stay out; a single report behind a judged statement may be gathered. The store is built from
-`RFMHD7P5` alone and does not join `habitat_modelling`'s build list (as sturgeon and westslope cutthroat do not). The
-planner's guess at its size is 40 to 70 items.
-(b) A species store like `coho`'s: all of (a) plus kokanee and sockeye life history and habitat, joined to
-`habitat_modelling`'s list (then `ACTION=update` and a push of that 1.2 GB store too). Stop and re-plan if chosen.
-
-**D. What the rule decides, and what it leaves to you.** Two of link's four questions are policy that sources cannot
-settle: whether introduced and stocked kokanee count as present (question 4), and whether lake-resident `SK` records
-above a barrier are pooled into kokanee (question 1's second option, which needs a new mechanism in link). Options:
-(a) *Recommended.* The research file gives one rule for what the literature can settle (which `KO` records are
-evidence of kokanee, and what to do with records in sockeye lakes that anadromous fish reach). For the two policy
-questions it gives each variant with its count of groups and says which the sources lean to, and the choice is made
-in link's issue.
-(b) The file takes one position on all four, and link adopts or rejects the whole rule.
+- Phase 1's scope adds the core life-history and habitat literature: Burgner 1991 and Foerster 1968 already sit in
+  the starting points; add the freshwater life-history and lake-rearing works the group holds or CrossRef confirms
+  (kokanee spawning, lake rearing and growth, sockeye juvenile lake residence, smolt migration, temperature). Each is
+  confirmed and read like any other candidate; management literature with no habitat or life-history content (lake
+  fertilisation programs, predator removal) stays out unless it states where a population came from.
+- Phase 4 gains the `habitat_modelling` update and push (the boxes copied from #284's Phase 4).
+- Phase 6's `scripts/README.md` and `CLAUDE.md` boxes say the collection also feeds `habitat_modelling`, and the
+  `habitat_modelling` build line gains `RFMHD7P5`.
+- The planner's size guess moves from 40 to 70 items to 60 to 100. Decision 9's fallback (two PRs) is likelier; it
+  stays an owner question if it arises.
 
 ## Phase 1: inventory and the candidate list (no Zotero writes)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 307 307-backlog-move-23-two-new-literature-store --batch 33 --skip 275`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 307 307-backlog-move-23-two-new-literature-store --batch 33 --skip 275`
   (`T` from `soul_published_tree`; `--skip 275` under decision A(a), since #275 is left to other work and its row
-  stays in #307's body until Phase 6; without A(a), drop `--skip`). On a non-zero exit or any line but `FREE`, build
-  nothing of this batch: write the line under `## Open decisions` and stop.
-- [ ] Re-measure `RFMHD7P5` from a guarded copy (`0270`'s `db()` or cred's `crd_zot_snapshot()`): live items, keyed,
+  stays in #307's body until Phase 6). On a non-zero exit or any line but `FREE`, build nothing of this batch: write
+  the line under a new `## Open decisions` heading and stop.
+- [x] Re-measure `RFMHD7P5` from a guarded copy (`0270`'s `db()` or cred's `crd_zot_snapshot()`): live items, keyed,
   PDF on disk, MB. This is the "before" column. Check the counts under "What exploration found" against it.
-- [ ] In `planning/backlog.md`, correct batch 33's Touches line to what this branch touches (it omits
+- [x] In `planning/backlog.md`, correct batch 33's Touches line to what this branch touches (it omits
   `scripts/0280-literature-verify.R`, `inst/NOTICE.md` and `data-raw/kokanee_presence_rules.R`, and names the CSVs
   `kokanee_sockeye`), in this phase's first commit, so a sweep run meanwhile reads the overlap with #337.
 - [ ] Read the title page of each of the 10 members and say what it is. Each of the 8 keyed members is a members row,
@@ -163,7 +139,7 @@ in link's issue.
   plan a parent item (an additions row with `pdf` = `zotero:<attachment key>`; `0270` gives it a parent and leaves the
   standalone a member); for `JQT2A9EM` look for a PDF.
 - [ ] Read each of the group's kokanee and sockeye items outside the collection (title search, then the item's PDF
-  title page, never the title match alone) and mark the ones that bear on a question in scope (decision C). Each
+  title page, never the title match alone) and mark the ones in scope (decision C(b)). Each
   becomes a members row. Where the group holds a work twice, the member is the keyed copy that has a PDF; a trashed
   copy is restored, not recreated. List every duplicate pair or triple, with keys, in `findings.md`; merge none.
 - [ ] Read link's `research/species_presence.md` at the tag Phase 5 pins, for what it says of the provincial range
@@ -281,6 +257,12 @@ Review changed: where this phase runs and what it needs; the `zotero:` rows' che
   run, read it, then `CONFIRM=TRUE`. Read the push's result before any verified connect, and compare the bucket
   object's ETag with the local file (try each part size that gives its part count).
 - [ ] Record in `findings.md`: documents, chunks, bytes, md5, build minutes.
+- [ ] `habitat_modelling` (decision C(b)), on the same machine:
+      - pull the store with a verified connect (`ACTION=query`), and confirm the embedding service is running;
+      - document count and free-page share (`pragma freelist_count` over `page_count`) before and after;
+      - `ACTION=update STORE=habitat_modelling` over its whole list (`scripts/README.md`'s build line) plus
+        `RFMHD7P5`, logged; the documents added are `RFMHD7P5`'s members not already in the store, none dropped;
+      - commit the log, then push (dry run, then `CONFIRM=TRUE`), read the push's result, and compare the ETag.
 
 Review changed: the count of documents against PDFs (a first build prints no dropped list); the `bm25` check on the
 four queries; the build conditions stated here instead of by reference to a note outside the repository.
@@ -339,10 +321,12 @@ quote rules and the abstract-only limit; the audit by sentence; `LOG=` for the s
 ## Phase 6: docs and issues
 
 - [ ] `scripts/README.md`: the `0270 --collection sockeye_kokanee --parent 9U54XAND` line, the
-  `0150 ACTION=build STORE=sockeye_kokanee COLLECTIONS=RFMHD7P5` line, and a sentence in the `0270 / 0280` section
-  saying what the store holds and that it feeds no other store.
+  `0150 ACTION=build STORE=sockeye_kokanee COLLECTIONS=RFMHD7P5` line, `RFMHD7P5` added to the `habitat_modelling`
+  build line and its gloss, and a sentence in the `0270 / 0280` section saying what the store holds and that
+  `RFMHD7P5` is also in `habitat_modelling`'s list, so a change to the collection is followed by `ACTION=update` on
+  both.
 - [ ] `CLAUDE.md`, the `data/` root paragraph: `sockeye_kokanee_{members,additions}.csv` beside the coho files, the
-  store's one input, and that the collection is hand-curated.
+  sole input of the `sockeye_kokanee` store and one of `habitat_modelling`'s, and that the collection is hand-curated.
 - [ ] #304's body: its premise corrected (the collection existed, as `species/sockeye_kokanee`), the outcome, the
   rule in one paragraph, the gap list (confirmed works only).
 - [ ] Under decision A(a): #307's body loses #275's row and gains a dated note that #275 was left unplaced at the
@@ -373,6 +357,8 @@ Review changed: the `## Order` row and batch 33's prose named in the split edit;
 How each change is proved:
 
 - The collection: `0270`'s second dry run prints no `would` line; the before and after table.
+- `habitat_modelling`: documents before and after (added = `RFMHD7P5`'s members it lacked, none dropped); its
+  bucket ETag equals the local file.
 - The store: the build log's left-out list equals the recorded gap; the store's documents equal the PDFs handed over,
   less those named as OCR owed; `ACTION=check` reads every row `ok`; the four queries against expectations written
   first; the bucket ETag equals the local file.

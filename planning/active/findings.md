@@ -100,6 +100,20 @@ measures file; it lists the Province's fish observations as read at run time and
 - `data/fdis_species_codes.csv`, rows `KO` and `SK`: "Juvenile kokanee and sockeye cannot be told apart in the
   field", each blocking the other's absence claim.
 
+## Phase 1 (resume on 2026-12-04)
+
+`members_check.sh --batch 33 --skip 275`: `FREE #304`, exit 0.
+
+`RFMHD7P5` re-measured from a guarded copy (cred 0.17.0 `crd_zot_snapshot()`, m4's synced Zotero, 2026-12-04): the
+counts under "What exploration found" hold.
+
+| `RFMHD7P5` | before (2026-12-04) |
+|---|---|
+| live items | 10 (8 regular items, 2 standalone PDFs) |
+| with a Better BibTeX key | 8 |
+| with a PDF on disk | 9 (all but `JQT2A9EM`) |
+| MB on disk | 27.2 |
+
 ## Errors Encountered
 
 | Error | Resolution |
