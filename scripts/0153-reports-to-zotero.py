@@ -218,24 +218,38 @@ def attach(parent_key, url, fname, exempt_size=False):
     return upload(parent_key, data, fname)
 
 
-def upload(parent_key, data, fname, ctype=None):
-    """Create an imported-file attachment under parent and upload `data` (4-step S3).
+def trash(key):
+    """Move an item to the trash: read its version, then PATCH `deleted: 1` at it.
 
-    Shared with 0270, which uploads PDFs from the local Zotero storage rather than
-    from a URL, and with 0275 and 0276, which pass `ctype` for a file that is not a PDF
-    (with none, anything not named .pdf is application/octet-stream). Returns a status
-    string and never raises on an HTTP failure.
+    Returns "trashed" (also for an item already in the trash) or the failure, and never
+    raises, so a caller cleaning up after a failed upload still reports that upload.
     """
-    ctype = ctype or ("application/pdf" if fname.lower().endswith(".pdf") else "application/octet-stream")
-    st, bd = api("POST", f"{BASE}/items",
-                 data=[{"itemType": "attachment", "parentItem": parent_key, "linkMode": "imported_file",
-                        "title": fname, "contentType": ctype, "filename": fname}],
-                 headers={"Content-Type": "application/json", "Zotero-Write-Token": tok()})
     try:
-        att = json.loads(bd)["successful"]["0"]["key"]
+        st, bd = api("GET", f"{BASE}/items/{key}")
+        if st != 200:
+            return f"get-{st}"
+        it = json.loads(bd)
+        if it["data"].get("deleted"):
+            return "trashed"
+        st, _ = api("PATCH", f"{BASE}/items/{key}", data={"deleted": 1},
+                    headers={"Content-Type": "application/json",
+                             "If-Unmodified-Since-Version": str(it["version"])})
+        return "trashed" if st == 204 else f"patch-{st}"
+    except Exception as e:
+        return type(e).__name__
+
+
+def _stored_md5(key):
+    """The md5 the server holds for an attachment's file, or None (none stored, or unreadable)."""
+    try:
+        st, bd = api("GET", f"{BASE}/items/{key}")
+        return json.loads(bd)["data"].get("md5") if st == 200 else None
     except Exception:
-        return f"att-fail {st}"
-    md5 = hashlib.md5(data).hexdigest()
+        return None
+
+
+def _send(att, data, fname, md5):
+    """Steps 2-4 of an upload into the attachment `att`: authorize, S3, register. -> status."""
     body = f"md5={md5}&filename={urllib.parse.quote(fname)}&filesize={len(data)}&mtime={int(time.time()*1000)}".encode()
     st, bd = api("POST", f"{BASE}/items/{att}/file", data=body, raw=True,
                  headers={"Content-Type": "application/x-www-form-urlencoded", "If-None-Match": "*"})
@@ -253,6 +267,44 @@ def upload(parent_key, data, fname, ctype=None):
     st, _ = api("POST", f"{BASE}/items/{att}/file", data=f"upload={a['uploadKey']}".encode(), raw=True,
                 headers={"Content-Type": "application/x-www-form-urlencoded", "If-None-Match": "*"})
     return "uploaded" if st == 204 else f"register-{st}"
+
+
+def upload(parent_key, data, fname, ctype=None):
+    """Create an imported-file attachment under parent and upload `data` (4-step S3).
+
+    Shared with 0270, which uploads PDFs from the local Zotero storage rather than
+    from a URL, and with 0275 and 0276, which pass `ctype` for a file that is not a PDF
+    (with none, anything not named .pdf is application/octet-stream). Returns a status
+    string, "uploaded" or "exists" on success, and never raises.
+
+    A failure after the attachment is created (an HTTP error, a dropped connection, a
+    timeout) leaves no empty attachment behind (#286): the attachment is read once, and
+    if it holds the bytes' md5 the upload landed and "uploaded" is returned (api()
+    retries a 503 with If-None-Match: *, so a retry of a registration that succeeded
+    reads 412); otherwise it is trashed, and the failure is returned with
+    "; attachment <key> trashed", or "; TRASH-FAIL <key>" when the trash failed too.
+    """
+    ctype = ctype or ("application/pdf" if fname.lower().endswith(".pdf") else "application/octet-stream")
+    st = None
+    try:
+        st, bd = api("POST", f"{BASE}/items",
+                     data=[{"itemType": "attachment", "parentItem": parent_key, "linkMode": "imported_file",
+                            "title": fname, "contentType": ctype, "filename": fname}],
+                     headers={"Content-Type": "application/json", "Zotero-Write-Token": tok()})
+        att = json.loads(bd)["successful"]["0"]["key"]
+    except Exception as e:
+        return f"att-fail {st if st is not None else type(e).__name__}"
+    md5 = hashlib.md5(data).hexdigest()
+    try:
+        res = _send(att, data, fname, md5)
+    except Exception as e:
+        res = f"error {type(e).__name__}"
+    if res in ("uploaded", "exists"):
+        return res
+    if _stored_md5(att) == md5:
+        return "uploaded"
+    t = trash(att)
+    return f"{res}; attachment {att} trashed" if t == "trashed" else f"{res}; TRASH-FAIL {att} ({t})"
 
 
 def file_report(code, rid, coll, all_docs=False):

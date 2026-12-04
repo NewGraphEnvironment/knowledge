@@ -1,0 +1,15 @@
+FAIL (a) 500 at file authorization: the attachment upload() created is live after 'auth-fail 500'
+FAIL (b) S3 HTTPError: the attachment upload() created is live after 's3-403'
+FAIL (c) failed registration: the attachment upload() created is live after 'register-500'
+FAIL (d) S3 URLError: URLError: <urlopen error connection reset by peer>
+    at data-raw/zotero_upload_check.py:155 in case
+    at scripts/0153-reports-to-zotero.py:250 in upload
+    at data-raw/zotero_upload_check.py:114 in urlopen
+FAIL (e) registration 412 after a landed try: upload returned 'register-412'
+FAIL (f) an earlier empty attachment is cleared: live PDF attachments after ensure(): [{'itemType': 'attachment', 'parentItem': 'K0000001', 'linkMode': 'imported_file', 'contentType': 'application/pdf', 'filename': 'a.pdf', 'key': 'K0000002'}, {'itemType': 'attachment', 'parentItem': 'K0000001', 'linkMode': 'imported_file', 'title': 'a.pdf', 'contentType': 'application/pdf', 'filename': 'a.pdf', 'key': 'K0000003', 'md5': 'c143370adc029ec559b218b056f4217a'}]
+PASS (g) a trashed PDF is not present: trashed PDF not counted
+FAIL (h) dry run writes nothing, names the trash: ['member', 'would upload a.pdf']
+FAIL (i) a failed trash is TRASH-FAIL: upload returned 'auth-fail 500'
+FAIL (j) CrossRef container-title entity: 'Computational Statistics &amp; Data Analysis'
+
+1 of 10 passed

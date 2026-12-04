@@ -67,6 +67,25 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
   `fraser`, `peace` and `pine` are harvest stores, which `0150 ACTION=update` refuses.
 - Stale first-party installs on m4 (2026-12-03): cred 0.10.0 (0.17.0 released), among others the work does not use.
 
+## Measured at the resume (2026-12-03, m4)
+
+- **cred 0.17.0 installed on m4 (from 0.10.0) and on m1, the store build host (from 0.8.1)**; ragnar 0.4.0 on both.
+- **`0270 --dry-run --collection coho --parent 9U54XAND` before any edit**
+  (`scripts/logs/rag/20261203_0270_coho_dryrun_before.log`) is line for line the 2026-11-27 `dryrun2` log: 40 members,
+  21 additions, `exists 21 | member 61 | no-pdf 6 | pdf 55`.
+- **The Web API's `numChildren` counts trashed children; `/items/<key>/children` omits them unless
+  `includeTrashed=1`.** Two group items holding a trashed attachment: 64M3RJ5P reads `numChildren` 2 with one live
+  child (two with `includeTrashed=1`, one `deleted`), TPHPJQN7 reads 3 with one live child (three, two `deleted`). So:
+  - `0153`'s `existing_report_ids()` reads a report whose only attachment was trashed as filed with attachments, and
+    skips it: no second parent item is made (the plan's conditional fix does not apply), but the report stays
+    without a file, as it does today with an empty attachment (also counted). The docstring's "items with zero
+    attachments are re-filed" holds only for an item that never had a child. A pre-existing gap: filed as its own
+    issue naming move 22 (Phase 3), not fixed in this batch.
+  - The plan's test (g) assumed the API lists trashed children with `deleted`; it does not by default. `0270`'s PDF
+    read still skips a `deleted` child (cheap, and right if a caller ever asks with `includeTrashed`), and the fake
+    models the API as measured, so (g) is a check that a trashed attachment does not count, green on the current code
+    too (the API's own default does the work), not a red-then-green case.
+
 ## Errors Encountered
 
 | Error | Resolution |

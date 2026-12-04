@@ -53,46 +53,33 @@ resume. These are mechanism choices made while planning, each with why. The Plan
   `crd_zot_snapshot()` (0.12.0). The upgrade brings cred 0.11.0's and 0.14.0's audit-row migrations to any report repo
   on those machines (the first `crd_aud_upd()` after it returns `no`, `corrected` and `context` reviews unreviewed);
   this repo calls no `crd_aud_*`. The final report names it.
-
-## Open decisions
-
-1. **Which stores are rebuilt** (batch 32's gate; stored data). The ten cred-built stores are `habitat_modelling`,
-   `bull_trout_grayling`, `bull_trout`, `sturgeon`, `westslope_cutthroat`, `coho`, `temperature`, `flow`,
-   `fish_passage` and `statistics` (`scripts/README.md`'s build lines). Options:
-   (a) **recommended:** all ten with `ACTION=build OVERWRITE=TRUE`, so each carries cred's item record and page
-   ranges; longest run (every PDF read and embedded again on the build host);
-   (b) all ten with `ACTION=update`: the item record fills for kept documents, but cred 0.13.0 reads no page range
-   without reading the document again, so `crd_search()`'s `page` stays `NA` on them;
-   (c) only the stores a report reads now, the rest at their next library change.
-2. **The harvest documents in `fraser` and `pine`, the key-named `peace`, and how #14 closes** (batch 32's gate;
-   scope). (a) **recommended:** none of them in this move. One new issue naming move 22 carries #14's remaining asks:
-   the key map covering every store document (harvest-named, key-named and the 11 filename-named) without relabelling
-   `0154`'s `origin_kind`, a script that writes the map, whether the unfiled harvest reports go into Zotero first
-   (`0153`), and `peace` rebuilt with Stuart & Chislett 1979's OCRed PDF; #14 closes here with those boxes moved, and
-   with a closing note that cred keeps the attachment path as a document's identity and records the parent item
-   beside it. (b) #14 stays open on those asks, and no new issue. (c) File the harvest reports and rebuild the three
-   stores in this move: several hundred uploads and a renaming of every document in `peace`, more than one PR's work.
-3. **One pull request or two** (scope). Batch 31 (Python, one patch row) shares only `scripts/README.md` with batch
-   32, which waits on a rebuild of up to ten stores, hours on the build host, and a push to the shared bucket. (a)
-   **recommended:** batch 31 goes to a pull request of its own from this branch once Phase 1 and its share of Phase 3
-   are done, and batch 32 continues on a second branch cut from this one; (b) one pull request for the move, as
-   earlier moves did.
+- **Answered at the plan gate (issue body, 2026-12-03), decision 1, which stores are rebuilt: (a)**, all ten
+  cred-built stores (`habitat_modelling`, `bull_trout_grayling`, `bull_trout`, `sturgeon`, `westslope_cutthroat`,
+  `coho`, `temperature`, `flow`, `fish_passage`, `statistics`) with `ACTION=build OVERWRITE=TRUE`, so each carries
+  cred's item record and page ranges.
+- **Decision 2, the harvest documents in `fraser` and `pine`, the key-named `peace`, and how #14 closes: (a)**, none
+  of them in this move; one new issue naming move 22 carries #14's remaining asks (the key map over every store
+  document without relabelling `0154`'s `origin_kind`, a script that writes it, whether the unfiled harvest reports go
+  into Zotero first, `peace` rebuilt from the OCRed Stuart & Chislett 1979), and #14 closes here with a note that cred
+  keeps the attachment path as a document's identity and records the parent item beside it.
+- **Decision 3, one pull request or two: (a)**, batch 31 goes to a pull request of its own from this branch once
+  Phase 1 and its share of Phase 3 are done; batch 32 continues on a second branch cut from this one.
 
 ## Phase 0: Read the answers, install cred
 
-- [ ] Read the owner's answers to `## Open decisions` (the issue body's last `### Answered at the plan gate`); record
+- [x] Read the owner's answers to `## Open decisions` (the issue body's last `### Answered at the plan gate`); record
   them under "Decided at the gate" and take them out of `## Open decisions` (the heading goes with the last). Ask what
   is still listed before the phase that needs it.
-- [ ] Install current cred (0.17.0 at planning; at least 0.13.0, which needs ragnar >= 0.4.0) on this machine and on
+- [x] Install current cred (0.17.0 at planning; at least 0.13.0, which needs ragnar >= 0.4.0) on this machine and on
   the store build host; report the versions (m4 had 0.10.0 on 2026-12-03). (Moved ahead of Phase 1 by the review:
   Phase 1's measurement uses `crd_zot_snapshot()`.)
 
 ## Phase 1: Batch 31, `0270`'s failed uploads and CrossRef entities (#286, #278)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 306 306-backlog-move-22-0270-s-uploads-and-entit --batch 31` (`T` from soul's `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
-- [ ] Before any edit: `0270 --dry-run --collection coho --parent 9U54XAND` on the unedited code, logged under
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 306 306-backlog-move-22-0270-s-uploads-and-entit --batch 31` (`T` from soul's `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
+- [x] Before any edit: `0270 --dry-run --collection coho --parent 9U54XAND` on the unedited code, logged under
   `scripts/logs/rag/` (coho sits under `species`, so `--parent` is required). (Moved first by the review.)
-- [ ] Tests first: `data-raw/zotero_upload_check.py` (stdlib only; `python3 data-raw/zotero_upload_check.py` from the
+- [x] Tests first: `data-raw/zotero_upload_check.py` (stdlib only; `python3 data-raw/zotero_upload_check.py` from the
   repo root). It sets a dummy `ZOTERO_API_KEY` before loading `0270` as a module, patches `m270.z.api` and
   `m270.z.fetch` with an in-memory fake of the group library (children listed with `deleted`, as the Web API returns
   them), stubs `urllib.request.urlopen` for the S3 step and to raise on anything else, and checks: (a) a 500 at the
@@ -104,21 +91,24 @@ resume. These are mechanism choices made while planning, each with why. The Plan
   path writes nothing and names the attachment it would trash; (i) a trash that fails gives an upper-case
   `TRASH-FAIL` step; (j) `crossref_item()` on a deposited `container-title` of "Computational Statistics &amp; Data
   Analysis" gives "Computational Statistics & Data Analysis". Show each red against the current code, then green.
-- [ ] `scripts/0153-reports-to-zotero.py`: a shared `trash(key)` helper (GET the item, PATCH `deleted: 1` with
+- [x] `scripts/0153-reports-to-zotero.py`: a shared `trash(key)` helper (GET the item, PATCH `deleted: 1` with
   `If-Unmodified-Since-Version`; returns a status, never raises). In `upload()`, everything after the attachment is
   created runs in one `try`/`except Exception`; on any failure it reads the attachment: an `md5` equal to the bytes'
   returns `uploaded`; otherwise it trashes it and returns the failure with `; attachment <key> trashed` or
   `; TRASH-FAIL <key>` appended. Docstring says so; the success strings are unchanged.
-- [ ] `0153`'s re-run of a report whose only upload failed: check whether the Web API's `numChildren` counts a trashed
+- [x] `0153`'s re-run of a report whose only upload failed: check whether the Web API's `numChildren` counts a trashed
   child (read one item with a trashed attachment). If it does not, `existing_report_ids()` reads the report as unfiled
   and `file_report()` would create a second parent item; then make `0153` find the existing parent by its report id
-  and attach to it, and say so in the step. Record the measured answer in `findings.md`.
-- [ ] `scripts/0270-habitat-collection-build.py`: one GET of the item's children serves `has_pdf()` and the list of
+  and attach to it, and say so in the step. Record the measured answer in `findings.md`. **Measured: it does count a
+  trashed child**, so no second parent is made; the report stays unfiled as it does today with an empty attachment,
+  which is filed as its own issue (Phase 3). The children listing omits trashed children, so test (g) is green on the
+  current code too (findings).
+- [x] `scripts/0270-habitat-collection-build.py`: one GET of the item's children serves `has_pdf()` and the list of
   live (not `deleted`) imported PDF attachments with no `md5`; `has_pdf()` skips trashed children. After `upload()`
   returns `uploaded` or `exists` and the item holds a stored PDF, `ensure()` trashes each empty one (`trashed empty
   <key>`, or `TRASH-FAIL <key>`, which `main()`'s tally counts as a failure); in a dry run, `would trash empty <key>`.
   An item whose PDF is present and which also holds an empty one gets the same cleanup.
-- [ ] `crossref_item()`: `publicationTitle` through `plain()`, as the title is.
+- [x] `crossref_item()`: `publicationTitle` through `plain()`, as the title is.
 - [ ] Measure through `crd_zot_snapshot()` every group item whose `publicationTitle`, `title`, `volume`, `issue` or
   `pages` holds an HTML entity (`&[A-Za-z]+;`, `&#[0-9]+;`, `&#x[0-9A-Fa-f]+;`), with its key, citation key and DOI,
   and the group's live imported PDF attachments with no stored file (`itemAttachments.storageHash` null); grep each
