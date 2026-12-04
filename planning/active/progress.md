@@ -68,3 +68,14 @@ mandate; the merge stays with me.
   identical to the run before the edits.
 - Commits: 2d861eaf, a03a7802, and the Phase 3 share below.
 - Next: `/code-check branch`, archive batch 31's record, open its pull request; batch 32 on a second branch.
+
+## Code check (batch 31), 2026-12-03
+
+- `/code-check branch`, four rounds, ended on an enumeration (round 4: 37 places where the code infers server state
+  before it writes, each handled or one of the accepted out-of-scope cases). Rounds 2 and 3 each found a defect inside
+  the previous fix: the mechanism, a state read once taken as settled, reached the cleanup's shape (round 1), the
+  read-back (rounds 1 and 2), authorization through md5 dedup (round 3) and the gap between a read and the trash
+  (round 3). `data-raw/zotero_upload_check.py` grew from ten cases to twenty, each new one failing on the code before
+  its fix.
+- Commits: a02305ff, d6e29197, 0984dbca; verdict `planning/active/review-verdict.md`.
+- Next: archive batch 31's record, open its pull request; batch 32 on a second branch.

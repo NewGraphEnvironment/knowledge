@@ -193,8 +193,8 @@ filed for the gap the `numChildren` measurement found. `CLAUDE.md` holds no sent
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] Tests pass (batch 31)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`) (batch 31)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
