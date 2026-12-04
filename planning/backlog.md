@@ -114,7 +114,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 29 | #343 | 42: research files folded, the second PR (3 issues) | open | I | 31 | sonnet |
 | - [ ] 30 | #344 | 43: research files folded, the last PR (2 issues) | open | T | 29, 31 | sonnet |
 | - [ ] 31 | #342 | 44: research files re-verified (4 issues) | open | U | — | sonnet |
-| - [ ] 32 | #345 | 45: the workbook second source (1 issue) | **waiting** on #346, which #333's body now names as its first task (filed after this pass's go; the next pass places it) | I | 23, 29 | opus |
+| - [ ] 32 | #345 | 45: the workbook second source (1 issue) | **waiting** on #346's code fix (not the evidence rebuild it leads to), which #333's body now names as its first task (filed after this pass's go; the next pass places it) | I | 23, 29 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 next (in flight; it goes before move 32, which also edits `0250`), then #323, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under terms not yet settled), then #331, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
@@ -122,8 +122,9 @@ so under terms not yet settled), then #331, chinook's baselines, written into th
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and habitat-map (#301,
 `track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319 and its two uploads wait on Al's word; #276
 done in PR #325; then #302 and #303, in #301's order), access (#132, `track:access`: #234 first, in move 9, then #238, the records above modelled gradient barriers, after move 32, whose match of records to the surveys behind
-them it reads; #131 a member, after moves 29 and 32 (its own part, matching a visit to its observation records, is
-move 32's match), since its new settings key is a
+them it reads; #131 a member, after move 32 (its leave-one-out reads each visit's records through
+`knw_bcfishobs_match()`, which move 32 may change; move 32's match by distance is for workbook records, and an FDIS
+visit keeps its exact match by collection id) and after move 29, since its new settings key is a
 row of `research/bayesian_alignment.md`'s settings table, which `data-raw/bayesian_alignment_check.R` holds to
 `inst/method/settings.csv`) and gradient (#70,
 `track:gradient`: #235 done in move 15 and #317 in PR #321; #320 next, on
