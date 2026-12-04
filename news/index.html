@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">knowledge</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.6.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,7 +44,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="knowledge-development-version">knowledge (development version)<a class="anchor" aria-label="anchor" href="#knowledge-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.7.0" id="knowledge-070">knowledge 0.7.0<a class="anchor" aria-label="anchor" href="#knowledge-070"></a></h2>
 <ul><li><p>bcfishpass’s example parameter sets, scored on chinook rearing by the tests the tuned rules face (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/276" class="external-link">#276</a>). <code>data-raw/parameter_sets_read.R</code> reads the sets at one pinned bcfishpass commit and reduces them to five rearing rules, four of which cover enough of the 45 groups chinook rearing is scored on to score; <code>data-raw/parameter_sets_score.R</code> scores each beside the published grid, after a control that gives the published run back exactly, by a verdict rule committed before any score. Every scored set trails the tuned rule, 210 to 262 units of held-out deviance behind the best and outside its one-SE region on every fold seed, at about link’s <code>default</code> (<code>example_newgraph</code>’s rule is <code>default</code>); each that reads MAD scores worse on fwapg’s MAD than on wet’s. <code>research/parameter_sets.md</code> has the readings, channel width against MAD group by group, and the spawning thresholds listed unscored (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/323" class="external-link">#323</a>). Outputs are in <code>data/tune/parameter_sets/</code>, which nothing published reads.</p></li>
 <li><p><code><a href="../reference/knw_tune_score.html">knw_tune_score()</a></code> also returns each group’s held-out deviance, <code>group_dev</code> (a group by rule matrix whose columns sum to <code>dev_heldout</code>), and each group’s no-rule deviance, <code>group_null</code> (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/276" class="external-link">#276</a>), so a rule can be read on some of the groups or group by group without refitting. A score cache written before them reads back as it did.</p></li>
 </ul></div>

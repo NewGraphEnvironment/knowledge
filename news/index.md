@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.7.0
 
 - bcfishpass’s example parameter sets, scored on chinook rearing by the
   tests the tuned rules face
