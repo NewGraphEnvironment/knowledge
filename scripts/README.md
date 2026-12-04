@@ -39,10 +39,12 @@ wf_farm_priority.js                          farm priority/crossing tables out o
 --- FDIS electrofishing export (province-wide, not per group) ---
 0230  sync s3://fresh-bc/fdis/, QA, roll passes to site visits, place on FWA with fresh's snap and the 1:50k code
       (#91; fwapg database (PG* env vars), fresh >= 0.40.0; SNAP_LIMIT / SNAP_LIMIT_CODE override the limits)
-      also keeps the passes: data/fdis/build/{passes,pass_catch}.rds, knw_fdis_passes() (#225). PLACE=FALSE writes
-      only what precedes placement (catch, fish, passes) and stops, with no database: the remedy on a restored build
-0240  size classes + CH / char evidence + summary vs thresholds -> data/fdis_*.csv; fdis_sites.csv and the passes
-      as fdis_passes.csv / fdis_pass_catch.csv (data/fdis/derived, for 0299); ONLY=passes writes the pass CSVs alone
+      also keeps the passes: data/fdis/build/{passes,pass_catch}.rds, knw_fdis_passes() (#225), and the counts by
+      age code: {catch_age,pass_catch_age}.rds, knw_fdis_age_catch() (#245). PLACE=FALSE writes only what precedes
+      placement (catch, fish, passes, age tables) and stops, with no database: the remedy on a restored build
+0240  size classes + CH / char evidence + summary vs thresholds -> data/fdis_*.csv; fdis_sites.csv, the passes
+      as fdis_passes.csv / fdis_pass_catch.csv and the age tables as fdis_catch_age.csv / fdis_pass_catch_age.csv
+      (data/fdis/derived, for 0299); ONLY=passes writes the pass and age CSVs alone
 
 --- FISS individual fish -> size-class evidence (after 0220 on each group, and 0230) ---
 0250  Step 3 fish + Step 2 counts, deduped against FDIS -> data/fiss_evidence.csv (fwapg database (PG* env vars))
@@ -369,6 +371,13 @@ and maturity, per-pass effort, measured channel width and gradient, and explicit
 - **Grain is the site visit**, not the pass: depletion passes repeat one population. The passes are kept beside
   it (#225): one row per pass of a kept visit and one per pass and species code caught, for removal estimates
   and repeat-survey models (`knw_fdis_passes()`; `fdis_passes` and `fdis_pass_catch` in `knowledge/fdis/v3`).
+- **Counts by age code (#245):** `counts.csv` records each count by age code and often by length range; the visit and
+  pass tables sum over both, and `catch_age.rds` / `pass_catch_age.rds` keep the age split, the counted number per
+  visit (pass), species and age code as recorded (`knw_fdis_age_catch()`; `fdis_catch_age` and `fdis_pass_catch_age`
+  in `knowledge/fdis/v3`). `data/fdis_age_codes.csv` (tracked, hand-maintained, published as `fdis_age_codes`) reads
+  each code as whole years, a range, a set, an open bound, a life stage, unreadable or unknown;
+  `data-raw/fdis_age_codes.R` lists the codes weighted by fish and stops on one the table lacks, and `0230` refuses
+  one too.
 - **Abundance comes from `counts`**; `details` is a length subsample (87% of counted CH have no length).
 - **Placement (#91):** `fresh::frs_point_snap()` (500 m radius), to the nearest stream and to each stream
   FDIS's own 1:50k watershed code names; `knw_fdis_place()` takes the nearest named stream in reach, else the
@@ -378,13 +387,13 @@ and maturity, per-pass effort, measured channel width and gradient, and explicit
   (SP/ST, or M in Aug–Oct), not length.
 - Outputs: `data/fdis_evidence.csv`, `data/fdis_summary_ch_bt.csv`, `data/fdis_size_breaks.csv`,
   `data/fdis_maturity_check.csv` (tracked), and `fdis_sites.{csv,gpkg}` (about 19 and 16 MB, ignored) and
-  `fdis_passes.csv` / `fdis_pass_catch.csv` (ignored), which `0299` publishes as Parquet under
-  `s3://fresh-bc/knowledge/fdis/<version>/` (the passes from v3).
+  `fdis_passes.csv` / `fdis_pass_catch.csv` and `fdis_catch_age.csv` / `fdis_pass_catch_age.csv` (ignored), which
+  `0299` publishes as Parquet under `s3://fresh-bc/knowledge/fdis/<version>/` (the passes and age tables from v3).
 - Checks on the built tables: `data-raw/fdis_downstream_end_check.R` (#23: where a bcfishobs record sits against
   its visit's fished span) and `data-raw/segment_flow_resolution_check.R` (#137: how far flow grows within a segment,
   against where records sit), each on the published build: `0336 PULL=TRUE` restores `sites.rds`, `fish.rds` and
-  the visit tables, `PLACE=FALSE 0230` adds `catch.rds` and the passes, which the archive does not hold, and
-  `ONLY=passes 0240` writes the pass CSVs without rewriting the restored `fdis_sites.csv`.
+  the visit tables, `PLACE=FALSE 0230` adds `catch.rds`, the passes and the age tables, which the archive does not
+  hold, and `ONLY=passes 0240` writes the pass and age CSVs without rewriting the restored `fdis_sites.csv`.
 - Logs: `scripts/logs/fdis/` (the flow check's in `scripts/logs/flow/`).
 
 ## 0200 / 0210 / 0220 — FISS `.xls` → No-Fish-Captured layer

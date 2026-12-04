@@ -26,13 +26,17 @@
 #     while data/fiss_evidence.csv (0250), which binds with it by row, keeps 100 m on
 #     fwa_indexpoint(): one column, two placements.
 #
-# INPUT:  data/fdis/build/{sites,catch,fish,passes,pass_catch}.rds (from 0230), data/fdis_size_breaks.csv
+# INPUT:  data/fdis/build/{sites,catch,fish,passes,pass_catch,catch_age,pass_catch_age}.rds (from 0230),
+#         data/fdis_size_breaks.csv
 #         Size classing is knw_size_class() from the package (shared with 0250).
 # OUTPUT: data/fdis/derived/fdis_sites.{csv,gpkg}  one row per site visit: placement, measured
 #                                        and modelled habitat, effort, catch status, focal
 #                                        counts (ignored; 0299 publishes the csv)
 #         data/fdis/derived/fdis_passes.csv      one row per pass of a kept visit (#225; ignored, 0299 publishes)
 #         data/fdis/derived/fdis_pass_catch.csv  pass x species code caught (#225; ignored, 0299 publishes)
+#         data/fdis/derived/fdis_catch_age.csv       site visit x species x age code counted (#245; ignored, 0299
+#                                                    publishes); data/fdis_age_codes.csv reads the codes
+#         data/fdis/derived/fdis_pass_catch_age.csv  pass x species x age code counted (#245; ignored, 0299 publishes)
 #         data/fdis_evidence.csv         site visit x focal species x size class (measured
 #                                        fish), plus counted-but-unmeasured and spawner rows;
 #                                        `source`/`method` match data/fiss_evidence.csv (0250)
@@ -40,9 +44,9 @@
 #                                        width by species x class, against current thresholds
 #         data/fdis_maturity_check.csv   size class x maturity code agreement
 # RUN:    Rscript scripts/0240-fdis-evidence.R   (after 0230, from the repo root)
-#         ONLY=passes Rscript scripts/0240-fdis-evidence.R   writes fdis_passes.csv and fdis_pass_catch.csv alone, from
-#                 0230's passes, and nothing else: on a build restored from the archive (0336 PULL=TRUE, then
-#                 PLACE=FALSE 0230), whose fdis_sites.csv and tracked tables a full run would rewrite (#246)
+#         ONLY=passes Rscript scripts/0240-fdis-evidence.R   writes fdis_passes.csv, fdis_pass_catch.csv and the two age
+#                 CSVs alone, from 0230's passes and age tables, and nothing else: on a build restored from the archive
+#                 (0336 PULL=TRUE, then PLACE=FALSE 0230), whose fdis_sites.csv and tracked tables a full run would rewrite (#246)
 # ---------------------------------------------------------------------------
 suppressMessages({ library(dplyr); library(readr); library(tidyr); library(DBI); library(RPostgres) })
 pkgload::load_all(quiet = TRUE)
@@ -56,31 +60,69 @@ sites <- readRDS(file.path(build, "sites.rds"))
 # the passes as 0230 kept them (knw_fdis_passes(), #225), for 0299 to publish beside the site table. A build restored
 # from the archive (0336 PULL=TRUE) holds no passes: PLACE=FALSE 0230 rebuilds them from the export before placement
 # with no database and leaves the restored sites.rds alone (#246). Without them, or with passes of other visits, any
-# older pass CSVs are removed, so 0299 refuses a v3 rather than publish passes of another build
+# older pass CSVs are removed, so 0299 refuses a v3 rather than publish passes of another build. The age tables (#245)
+# ride with the passes, built by the same PLACE=FALSE 0230: absent (a build made before them), the pass CSVs are still
+# written and any older age CSVs removed; present, they must sum over ages to this build's counted numbers, catch.rds on
+# its kept visits and pass_catch.rds (.knw_age_sum_check(), 0230's own check: a table from another run, or one emptied,
+# fails it), and pass_catch_age.rds's site_visit must be its KEY's, or every older age CSV is removed and nothing is
+# written
+age_csv <- c("fdis_catch_age.csv", "fdis_pass_catch_age.csv")
 write_passes <- function(site_visits) {
   f_pass <- file.path(build, c("passes.rds", "pass_catch.rds"))
   if (!all(file.exists(f_pass))) {
     unlink(file.path(derived, c("fdis_passes.csv", "fdis_pass_catch.csv")))
+    unlink(file.path(derived, age_csv))
     message("No passes in ", build, " (a build restored from the archive?): run PLACE=FALSE scripts/0230, then ",
-            "ONLY=passes scripts/0240, to write fdis_passes.csv and fdis_pass_catch.csv")
-    return(invisible(FALSE))
+            "ONLY=passes scripts/0240, to write fdis_passes.csv, fdis_pass_catch.csv and the age CSVs")
+    return(invisible(c(passes = FALSE, age = FALSE)))
   }
   pass_tab <- readRDS(f_pass[1])
   pass_catch_tab <- readRDS(f_pass[2])   # both read before either is written, so a failed read splits no pair
   if (!setequal(pass_tab$site_visit, site_visits)) {
-    unlink(file.path(derived, c("fdis_passes.csv", "fdis_pass_catch.csv")))
+    unlink(file.path(derived, c("fdis_passes.csv", "fdis_pass_catch.csv", age_csv)))
     stop("passes.rds is not the passes of sites.rds (older pass CSVs removed): remove passes.rds and pass_catch.rds, ",
          "then run PLACE=FALSE scripts/0230 and ONLY=passes scripts/0240")
+  }
+  f_age <- file.path(build, c("catch_age.rds", "pass_catch_age.rds"))
+  has_age <- all(file.exists(f_age))
+  if (has_age) {
+    catch_age_tab <- readRDS(f_age[1])
+    pass_catch_age_tab <- readRDS(f_age[2])
+    catch_tab <- readRDS(file.path(build, "catch.rds"))
+    ok <- tryCatch({
+      .knw_age_sum_check(catch_age_tab, catch_tab[catch_tab$site_visit %in% site_visits, ], c("site_visit", "species_code"),
+                         "catch.rds")
+      .knw_age_sum_check(pass_catch_age_tab, pass_catch_tab, c("KEY", "species_code"), "pass_catch.rds")
+      ""
+    }, error = function(e) conditionMessage(e))
+    pass_sv <- pass_tab$site_visit[match(pass_catch_age_tab$KEY, pass_tab$KEY)]
+    if (!nzchar(ok) && !identical(pass_sv, pass_catch_age_tab$site_visit)) ok <- "a pass's site_visit is not its KEY's"
+    if (nzchar(ok)) {
+      unlink(file.path(derived, age_csv))
+      stop("catch_age.rds or pass_catch_age.rds is not this build's (", ok, "; older age CSVs removed, nothing ",
+           "written): remove both, then run PLACE=FALSE scripts/0230 and ONLY=passes scripts/0240")
+    }
   }
   dir.create(derived, showWarnings = FALSE)
   write_csv(pass_tab, file.path(derived, "fdis_passes.csv"), na = "")
   write_csv(pass_catch_tab, file.path(derived, "fdis_pass_catch.csv"), na = "")
-  invisible(TRUE)
+  if (has_age) {
+    write_csv(catch_age_tab, file.path(derived, "fdis_catch_age.csv"), na = "")
+    write_csv(pass_catch_age_tab, file.path(derived, "fdis_pass_catch_age.csv"), na = "")
+  } else {
+    unlink(file.path(derived, age_csv))
+    message("No age tables in ", build, " (a build made before #245, or restored from the archive): run PLACE=FALSE ",
+            "scripts/0230, then ONLY=passes scripts/0240, to write ", paste(age_csv, collapse = " and "))
+  }
+  invisible(c(passes = TRUE, age = has_age))
 }
 # first on both paths (site_out below holds sites.rds's visits), so a mismatch stops before anything else is written
 wrote_passes <- write_passes(sites$site_visit)
 if (only == "passes") {
-  if (wrote_passes) message("ONLY=passes: wrote fdis_passes.csv and fdis_pass_catch.csv; nothing else")
+  if (wrote_passes[["passes"]]) {
+    message("ONLY=passes: wrote fdis_passes.csv, fdis_pass_catch.csv",
+            if (wrote_passes[["age"]]) paste0(", ", paste(age_csv, collapse = ", ")) else "", "; nothing else")
+  }
   quit(save = "no", status = 0)
 }
 catch <- readRDS(file.path(build, "catch.rds"))
