@@ -86,7 +86,8 @@ its envelope), an open bound (`>2`), a life stage (`YOY` reads age 0 and fry; `P
 could not be read (`REGEN`, `NO SCAL`), or unknown. A letter whose meaning the export does not give (`A`, `F`, `M`,
 `P`, `R`) is unknown, never guessed. Ages 9 to 25 in the fish files sit mostly on suckers, mountain whitefish and char (226 of 267
 fish; the rest mostly walleye and goldeye), at median lengths of 392 to 552 mm by age, so they read as ages; 27 to 30, 58 and 59 sit on sculpins, a small whitefish and
-rainbow trout and do not. `0+-8+` is three bull trout counts of 11 fish at 60 to 510 mm, a mixed-age count.
+rainbow trout and do not. `0+-8+` is one count of 11 bull trout at 60 to 510 mm (a survey loaded under three collection ids, kept once), a
+mixed-age count.
 
 **Little of the catch carries an age** (`scripts/logs/fdis/20261204_fdis_age_size_check.txt`, kept visits, sentinel
 counts excluded). Of 978,820 fish counted, 25.1 % carry an age code and 7.0 % one that reads as an age: 18.1 % carry a

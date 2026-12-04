@@ -67,7 +67,7 @@ species × date against bcfishobs (in the export; in bcfishobs only; new), with 
   885.
 - The age reading: ages 9 to 25 in the fish files sit on suckers, char and whitefish (median lengths 392 to 552 mm by
   age), so they read as ages; 27 to 30, 58 and 59 sit on sculpins, a small whitefish and rainbow trout and do not.
-  `0+-8+` is three bull trout counts of 11 fish at 60 to 510 mm: a real mixed-age range (0 to 8), not the implausible
+  `0+-8+` is one count of 11 bull trout at 60 to 510 mm (three copies of one survey in the raw export; round 1 corrected "three counts"): a real mixed-age range (0 to 8), not the implausible
   code the plan guessed. 126 distinct codes; `UR` needed a rule the draft lacked.
 - Proof: `PLACE=FALSE 0230` wrote `catch_age.rds` (66,015 rows) and `pass_catch_age.rds` (75,273 rows), kept the four
   existing files by md5; a second run wrote nothing (`scripts/logs/fdis/20261204_fdis_load-place-false.log`). Fish
@@ -79,4 +79,5 @@ species × date against bcfishobs (in the export; in bcfishobs only; new), with 
 |-------|------------|
 | Plan built the visit age table from the passes, which cannot sum to `catch` (review B1) | Each table built from `counts` at its own grain |
 | `0230`'s age check stopped on 209 `catch` rows with no age row | They are on site visits with no `visits.csv` row (not kept); compare `catch` on kept visits, log the rest |
+| `0240`'s age check was a subset test, so an emptied or doubled age table passed (code-check round 1) | `.knw_age_sum_check()` in the package, run by `0230` and by `0240` against `catch.rds` and `pass_catch.rds`; reproduction refused |
 | A stray `git add -A && git commit -o … ; git reset --soft HEAD~1` line staged everything | HEAD checked intact; the index was only staged |

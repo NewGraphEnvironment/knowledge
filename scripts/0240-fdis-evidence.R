@@ -62,8 +62,10 @@ sites <- readRDS(file.path(build, "sites.rds"))
 # with no database and leaves the restored sites.rds alone (#246). Without them, or with passes of other visits, any
 # older pass CSVs are removed, so 0299 refuses a v3 rather than publish passes of another build. The age tables (#245)
 # ride with the passes, built by the same PLACE=FALSE 0230: absent (a build made before them), the pass CSVs are still
-# written and any older age CSVs removed; present, they must lie within this build's visits and passes (a visit or pass
-# with no fish counted has no age row, so within, not equal), or every older age CSV is removed and nothing is written
+# written and any older age CSVs removed; present, they must sum over ages to this build's counted numbers, catch.rds on
+# its kept visits and pass_catch.rds (.knw_age_sum_check(), 0230's own check: a table from another run, or one emptied,
+# fails it), and pass_catch_age.rds's site_visit must be its KEY's, or every older age CSV is removed and nothing is
+# written
 age_csv <- c("fdis_catch_age.csv", "fdis_pass_catch_age.csv")
 write_passes <- function(site_visits) {
   f_pass <- file.path(build, c("passes.rds", "pass_catch.rds"))
@@ -86,10 +88,19 @@ write_passes <- function(site_visits) {
   if (has_age) {
     catch_age_tab <- readRDS(f_age[1])
     pass_catch_age_tab <- readRDS(f_age[2])
-    if (!all(catch_age_tab$site_visit %in% site_visits) || !all(pass_catch_age_tab$KEY %in% pass_tab$KEY)) {
+    catch_tab <- readRDS(file.path(build, "catch.rds"))
+    ok <- tryCatch({
+      .knw_age_sum_check(catch_age_tab, catch_tab[catch_tab$site_visit %in% site_visits, ], c("site_visit", "species_code"),
+                         "catch.rds")
+      .knw_age_sum_check(pass_catch_age_tab, pass_catch_tab, c("KEY", "species_code"), "pass_catch.rds")
+      ""
+    }, error = function(e) conditionMessage(e))
+    pass_sv <- pass_tab$site_visit[match(pass_catch_age_tab$KEY, pass_tab$KEY)]
+    if (!nzchar(ok) && !identical(pass_sv, pass_catch_age_tab$site_visit)) ok <- "a pass's site_visit is not its KEY's"
+    if (nzchar(ok)) {
       unlink(file.path(derived, age_csv))
-      stop("catch_age.rds or pass_catch_age.rds holds visits or passes outside this build (older age CSVs removed, ",
-           "nothing written): remove both, then run PLACE=FALSE scripts/0230 and ONLY=passes scripts/0240")
+      stop("catch_age.rds or pass_catch_age.rds is not this build's (", ok, "; older age CSVs removed, nothing ",
+           "written): remove both, then run PLACE=FALSE scripts/0230 and ONLY=passes scripts/0240")
     }
   }
   dir.create(derived, showWarnings = FALSE)

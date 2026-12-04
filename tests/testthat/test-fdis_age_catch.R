@@ -127,3 +127,27 @@ test_that("an empty catch gives empty tables with their columns", {
   expect_identical(nrow(r$visit_age), 0L)
   expect_identical(ncol(r$visit_age), 7L)
 })
+
+test_that("the sum check passes the tables it is given and refuses any whose counts are not the sibling's", {
+  x <- fx_age()
+  r <- age_run(x)
+  pc <- knw_fdis_passes(x$passes, x$counts, data.frame(KEY = character(), species_code = character(),
+                                                       is_nfc = logical()), x$keep, x$codes)$pass_catch
+  expect_identical(.knw_age_sum_check(r$pass_age, pc, c("KEY", "species_code"), "pass_catch"), 0L)
+  doubled <- r$pass_age
+  doubled$n_counted <- doubled$n_counted * 2
+  expect_error(.knw_age_sum_check(doubled, pc, c("KEY", "species_code"), "pass_catch"),
+               "does not sum to pass_catch's n_counted")
+  expect_error(.knw_age_sum_check(r$pass_age[0, ], pc, c("KEY", "species_code"), "pass_catch"),
+               "does not sum to pass_catch's n_counted")
+  extra <- rbind(r$pass_age, r$pass_age[1, ])
+  extra$species_code[nrow(extra)] <- "RB"
+  extra$KEY[nrow(extra)] <- "1_1_2_1_1"
+  expect_error(.knw_age_sum_check(extra, pc, c("KEY", "species_code"), "pass_catch"), "1 with counted fish")
+  # a sibling row of 0 counted (fish measured) with its age rows dropped reads 0, not a difference
+  zero <- rbind(pc, pc[1, ])
+  zero$species_code[nrow(zero)] <- "RB"
+  zero$KEY[nrow(zero)] <- "1_1_1_1_1"
+  zero$n_counted[nrow(zero)] <- 0
+  expect_identical(.knw_age_sum_check(r$pass_age, zero, c("KEY", "species_code"), "pass_catch"), 0L)
+})

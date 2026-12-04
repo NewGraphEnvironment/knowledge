@@ -90,3 +90,30 @@ knw_fdis_age_catch <- function(counts, passes, keep, codes, ages) {
                          "min_length_mm", "max_length_mm")]
   list(pass_age = dplyr::as_tibble(pass_age), visit_age = dplyr::as_tibble(visit_age))
 }
+
+# Hold an age table to its sibling's counted numbers (#245): summed over ages per `by` (visit or pass, and species),
+# each group equals the sibling's `n_counted` where the sibling has a row (NA where n_counted is NA; 0 where n_counted is
+# 0 and the age rows were dropped as summing to 0), a group the sibling lacks holds no counted fish, and the totals
+# agree. Stops naming `sib_name` on any difference; returns the number of age groups with no sibling row. `0230` runs it
+# on the tables it builds and `0240` on the files it is about to write, so tables from another run cannot be written.
+.knw_age_sum_check <- function(age, sib, by, sib_name) {
+  key <- function(x) do.call(paste, c(unname(as.list(x[by])), sep = "\r"))
+  s <- age |>
+    dplyr::group_by(dplyr::across(dplyr::all_of(by))) |>
+    dplyr::summarise(n_age = if (all(is.na(.data$n_counted))) NA_real_ else sum(.data$n_counted, na.rm = TRUE),
+                     .groups = "drop")
+  j <- dplyr::full_join(s, sib[, c(by, "n_counted")], by = by)
+  on_sib <- key(j) %in% key(sib)
+  j$n_age <- ifelse(is.na(j$n_age) & on_sib & dplyr::coalesce(j$n_counted == 0, FALSE), 0, j$n_age)
+  same <- !is.na(j$n_age) & !is.na(j$n_counted) & abs(j$n_age - j$n_counted) <= 1e-9 * pmax(1, j$n_counted)
+  bad_on <- on_sib & !((is.na(j$n_age) & is.na(j$n_counted)) | same)
+  bad_off <- !on_sib & dplyr::coalesce(j$n_age, 0) != 0
+  if (any(bad_on) || any(bad_off)) {
+    stop("the age table does not sum to ", sib_name, "'s n_counted on ", sum(bad_on), " ", paste(by, collapse = " x "),
+         " (", sum(bad_off), " with counted fish and no ", sib_name, " row)", call. = FALSE)
+  }
+  if (!isTRUE(all.equal(sum(age$n_counted, na.rm = TRUE), sum(sib$n_counted, na.rm = TRUE)))) {
+    stop("the age table's counted fish do not total ", sib_name, "'s", call. = FALSE)
+  }
+  sum(!on_sib)
+}
