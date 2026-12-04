@@ -14,12 +14,14 @@
   utils::read.csv(path, colClasses = "character", na.strings = character(), check.names = FALSE)
 }
 
-# link's `default` thresholds at tag `v<version>` of a link checkout; NULL where the tag is absent
+# link's `default` thresholds at tag `v<version>` of a link checkout; NULL where the tag is absent (`rev-parse
+# --verify --quiet` exits 1), and an error for any other failure (no repository, no git), which is not an absent tag
 .knw_link_default_at <- function(link_repo, version) {
   tag <- paste0("v", version)
   ok <- suppressWarnings(system2("git", c("-C", shQuote(path.expand(link_repo)), "rev-parse", "--verify", "--quiet",
                                           paste0(tag, "^{commit}")), stdout = FALSE, stderr = FALSE))
-  if (!identical(ok, 0L)) return(NULL)
+  if (identical(ok, 1L)) return(NULL)
+  if (!identical(ok, 0L)) stop("git could not read ", link_repo, " (exit ", ok, ")", call. = FALSE)
   f <- tempfile(fileext = ".csv")
   on.exit(unlink(f))
   path <- "inst/extdata/configs/default/parameters_habitat_thresholds.csv"

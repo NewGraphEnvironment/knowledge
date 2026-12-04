@@ -60,12 +60,14 @@ for (cl in cols) {
     say("  %s: %d of %d rules differ.", cl, n_bad, nrow(j))
   }
   if (n_bad) problems <- c(problems, sprintf("%s differs on %d rules", cl, n_bad))
+  if (all(is.na(x)) && all(is.na(y))) problems <- c(problems, sprintf("%s is empty in both tables", cl))
 }
 for (p in picks) {
   ra <- a$rule[a[[p]] %in% TRUE]
   rb <- b$rule[b[[p]] %in% TRUE]
   say("  %s: A %s; B %s.", p, paste(ra, collapse = ";"), paste(rb, collapse = ";"))
   if (!identical(ra, rb)) problems <- c(problems, sprintf("%s differs", p))
+  if (!length(ra) && !length(rb)) problems <- c(problems, sprintf("%s names no rule in either table", p))
 }
 say("Verdict: %s.", if (length(problems)) paste("DIFFERENT:", paste(problems, collapse = "; ")) else "the same")
 writeLines(log_lines, path_txt)

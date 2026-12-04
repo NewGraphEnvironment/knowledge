@@ -80,7 +80,7 @@ What the retune cannot show:
 |---|---|---|---|---|---|---|---|
 | rearing | gradient max | 3.49 % | 5.49 % | proposed | catch rate by gradient class (`gr_use`); sites to 6.96 % (row 1263); reviews call rearing habitat low gradient (rows 1194-1197) and one medium (row 1193), against it | biological | grounded |
 | rearing | channel width min | 1.5 m | 1.5 m | 0.104.0 | juveniles at sites from about 1 m wetted (row 1272) and selecting 1-8 m channels (row 1215); the low catch rate under 2 m goes with few visits catching any fish | screening | placeholder |
-| rearing | MAD min | 0.021 m³/s | 0.021 m³/s | 0.104.0 | no source gives a MAD; the low catch rate under 0.021 m³/s goes with few visits catching any fish | screening | placeholder |
+| rearing | MAD min | 0.021 m³/s | 0.021 m³/s | 0.104.0 | no source gives a MAD limit; the low catch rate under 0.021 m³/s goes with few visits catching any fish | screening | placeholder |
 | spawning | gradient max | 2.49 % | 2.49 % | 0.104.0 | spawning streams of medium (row 1190) and low gradient (1191, 1192), less severe gradient (1255); 99.7 % of the km of Hagen et al.'s spawning segments | biological | grounded |
 | spawning | channel width min | 4 m | 3 m | proposed | one constructed channel averaging 3.0 m drew spawners (row 1203) | biological | placeholder |
 | spawning | MAD min | 0.2 m³/s | 0.2 m³/s | 0.104.0 | peak-spawning flows of 0.21 and 0.25 m³/s in that channel (1224, 1225), spawning flows from 0.096 m³/s (1223); none a MAD | biological | placeholder |

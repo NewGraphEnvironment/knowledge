@@ -113,7 +113,7 @@ running the same check on its tuning: if the pick moves fewer parts from the bes
 
 **The after (#280, 2026-12-04).** The proposed baseline (`inst/method/baselines.csv`) moves the rearing gradient to
 5.49 % and keeps the width floor of 1.5 m and the MAD floor of 0.021 m³/s, so its start is `width>=1.5|g<=0.0549|none`.
-Retuned from it, on the published run's evidence (`scripts/0320` `START=register`, DEV) and from each saved table
+Retuned from it on the published run's evidence (`scripts/0320` `START=register`, DEV), and picked again from each saved table
 (`data-raw/baseline_repick.R`), every row of the table above stands: the same picks, the same distances and the same
 parts from the best. On the minimal network the new start is the pick and inside the region (9.3 behind, SE 10.9). On
 #92's tables it stays outside (10.0, SE 5.5), and the pick is one part from it, the size. The start now carries the

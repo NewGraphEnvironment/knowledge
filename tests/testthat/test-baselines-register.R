@@ -32,9 +32,12 @@ test_that("every value with a link version is link's default at that version", {
   r <- reg()
   v <- setdiff(unique(r$link_version), "proposed")
   skip_if(!length(v), "no register row names a link version")
+  # every row whose tag the checkout holds is checked; only the rows of a missing tag are skipped
   no_tag <- v[vapply(v, function(x) is.null(.knw_link_default_at(link_repo, x)), logical(1))]
-  skip_if(length(no_tag) > 0, paste0("the link checkout lacks tag(s) ", paste0("v", no_tag, collapse = ", ")))
-  expect_identical(.knw_baselines_check(r, link_repo = link_repo), character())
+  held <- r[r$link_version %in% setdiff(v, no_tag), , drop = FALSE]
+  skip_if(!nrow(held), paste0("the link checkout lacks tag(s) ", paste0("v", no_tag, collapse = ", ")))
+  expect_identical(.knw_baselines_check(held, link_repo = link_repo), character())
+  if (length(no_tag)) skip(paste0("rows of tag(s) ", paste0("v", no_tag, collapse = ", "), " not checked: not in the checkout"))
 })
 
 # restore the bug: each check fails on a register carrying the defect it guards against
@@ -85,4 +88,5 @@ test_that("the link check refuses a value link's default does not hold at the ro
   }
   hit(mod(r, "value", i, as.character(as.numeric(r$value[i]) * 2)), "where link's default at v")
   hit(mod(r, "link_version", i, "0.0.1"), "link has no tag v0.0.1")
+  expect_error(.knw_link_default_at(withr::local_tempdir(), r$link_version[i]), "git could not read")
 })
