@@ -83,7 +83,7 @@ collection_keys <- function(collections, zotero_dir = "~/Zotero",
   stopifnot("zotero.sqlite not found; sync Zotero on this machine" = file.exists(db))
   # cred's consistent copy of the file and its -wal, folded into one file (cred 0.12.0). It
   # refuses a try during which Zotero wrote; a sync can write for longer than its own tries,
-  # so a refusal is retried 6 times 15 s apart, the tolerance 0150's own copy had.
+  # so it is called up to 6 times, 15 s apart (0150's own copy tried 6 times, 15 s after each refusal).
   snap <- NULL
   for (i in 1:6) {
     snap <- tryCatch(crd_zot_snapshot(zotero_dir, tries = 6), cred_zot_snapshot_unstable = function(e) e)

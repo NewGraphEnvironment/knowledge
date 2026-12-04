@@ -77,7 +77,7 @@ resume. These are mechanism choices made while planning, each with why. The Plan
   per-action checks; the message names what 0.13.0 brings (the item record) and what 0.12.0 brought (the WAL read).
   The header's floor notes and its note that cred opens the live file immutable are rewritten to match.
 - [x] `collection_keys()` reads `crd_zot_snapshot(tries = 6)`'s copy (its directory removed on exit), retrying on a
-  `cred_zot_snapshot_unstable` error up to 6 times 15 s apart, which keeps `snapshot()`'s tolerance for a sync in
+  `cred_zot_snapshot_unstable` error, called up to 6 times 15 s apart, which keeps `snapshot()`'s tolerance for a sync in
   progress; `0150`'s `snapshot()` and the `-wal` warning before a build are deleted.
 - [x] `ACTION=check STORE=<name>`: `crd_store_check()` on the local store; prints counts by `status` and every row
   that is not `ok`.

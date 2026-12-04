@@ -332,8 +332,9 @@ A report is reachable from more than one place; using only one axis misses repor
   `no_library`: the recorded library is not in this Zotero, so nothing was compared; `not_recorded`: a store built
   before cred 0.13.0 and not since updated). After a rebuild, a pass is every row `ok`, with any `changed` row
   explained (#306)
-- A push's dry run prints only the pushed store's manifest entry and the names of the others, and a real push only the
-  names (cred 0.9.0), so a committed push log names no other repository (#290)
+- A push's dry run prints only the pushed store's manifest entry and the names of the others, and the push itself only
+  the names (cred 0.9.0); `CONFIRM=TRUE` prints its dry run first, so each push log holds its own store's entry and
+  names no other repository (#290)
 - Replaced `0150`/`0151` (build), `0155` (query) and `0157` (sync) in September 2026; `cred` 0.3.0. Every action needs
   cred 0.13.0 and refuses an older one (the item record; the read with the `-wal`, 0.12.0; the push, 0.9.0; the
   compacting update, 0.8.1; a key resolved inside one library, 0.5.0)

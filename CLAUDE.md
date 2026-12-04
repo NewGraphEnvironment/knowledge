@@ -281,12 +281,13 @@ own guard: the pair copied (not the `-shm`, which SQLite rebuilds), kept only wh
 header's journal mode are unchanged across the copy, no rollback journal is open, and the copy opens and passes
 `quick_check`. The header change counter is no guard: SQLite did not bump it per commit in Zotero's exclusive mode,
 and need not in WAL mode. `data-raw/zotero_copy_check.R` runs cred's snapshot and read path and the two scripts' guards
-on fixtures whose `-wal` holds rows the main file lacks; what each piece of the guard is for, measured by removing it,
-and cred's guard measured the same way, are `research/zotero_database.md`. After a Web API write (`0275`, `0270`),
+on fixtures whose `-wal` holds rows the main file lacks; what each piece of the guard is for, measured by removing it
+from the scripts' guards, and cred's guard measured on the same fixtures, interference and stress, are
+`research/zotero_database.md`. After a Web API write (`0275`, `0270`),
 build only once Zotero has synced it: a `replace` keeps the citation key, so a build before the sync takes the old
-attachment again and gives no sign (#217, 2026-11-21). From cred 0.9.0 an `0150 ACTION=push` dry run prints only the
-pushed store's manifest entry and the names of the others, and a real push only the names, so a committed push log
-names no other repository (#290). The entry's `branch` and `head_sha` are read with `git -C` on the store file's directory, so push
+attachment again and gives no sign (#217, 2026-11-21). From cred 0.9.0 a push's dry run prints only the pushed store's
+manifest entry and the names of the others, and the push itself only the names; `0150 ACTION=push CONFIRM=TRUE` prints
+its dry run first, so each push log holds its own store's entry and names no other repository (#290). The entry's `branch` and `head_sha` are read with `git -C` on the store file's directory, so push
 from a checkout or worktree of the issue's branch holding a real `data/rag/` (a symlinked one resolves to the checkout
 it points into; #223). Citation keys are not unique across libraries (the same key names different
 papers in the personal and group libraries), so resolve a key inside the group
