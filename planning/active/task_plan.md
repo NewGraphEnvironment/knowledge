@@ -326,7 +326,8 @@ four queries; the build conditions stated here instead of by reference to a note
 - [ ] Add the file to `QUOTED_DEFAULT` in `scripts/0280-literature-verify.R`. Run it alone first with
   `QUOTED=research/kokanee_sockeye.md` and `LOG=` set to a path outside the tracked logs (both runs otherwise write
   the same file), then the whole gate, whose log under `scripts/logs/habitat/` is the one committed. The gate exits 0.
-- [ ] Run soul's `research_check.sh` on the file (it flags a file grown long or headed by issue numbers).
+- [ ] Run the skills repository's `research_check.sh` on the file (it flags a file grown long or headed by issue
+  numbers).
 - [ ] `inst/NOTICE.md`: add the file to the sentence under "Quotes from published sources".
 - [ ] `research/README.md`: one row for the file.
 

@@ -42,7 +42,7 @@ declined. The reviewer's line numbers were those of the draft it read.
 8. A work filed abstract-only cannot be quoted in a research file. **Folded.** Probed: `0280` passes only
    `verified_text` and `verified_ocr`.
 9. The file-wide quote rules were missing. **Folded:** no stray quotation mark, four words at least, `, OCR` for a
-   scan, the page convention in the header, soul's `research_check.sh`.
+   scan, the page convention in the header, the skills repository's `research_check.sh`.
 10. `data/fdis_species_codes.csv` already states the premise, uncited. **Folded:** a Phase 5 box reads it; a change
     is a follow-up issue. Probed: rows `KO` and `SK` carry the note.
 11. The `## Order` table's row 33 was not in the split edit. **Folded**, worded as row 16 is.
