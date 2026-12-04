@@ -1,0 +1,51 @@
+cred 0.17.0 | read 2026-12-04 01:22:25 UTC 
+
+Group items with an HTML entity in publicationTitle, title, volume, issue or pages: 1 
+ key      field            value                            
+ PCNQD8KE publicationTitle Trends in Ecology &amp; Evolution
+ citation_key                          doi 
+ william_dugo2023traditionalecological <NA>
+
+Live imported PDF attachments with no stored file (storageHash null): 0 
+
+Produced by this R, run from the repo root on m4 (cred 0.17.0), #306 Phase 1:
+
+    # #278/#286 measurement: group items whose bibliographic fields hold an HTML entity, and live
+    # imported PDF attachments with no stored file, read through cred's guarded copy.
+    snap <- cred::crd_zot_snapshot()
+    on.exit(unlink(dirname(snap), recursive = TRUE))
+    con <- DBI::dbConnect(RSQLite::SQLite(), snap, flags = RSQLite::SQLITE_RO)
+    lib <- DBI::dbGetQuery(con, "SELECT libraryID FROM groups WHERE groupID = 4733734")$libraryID
+    ent <- DBI::dbGetQuery(con, sprintf("
+      SELECT i.key, f.fieldName AS field, v.value,
+        (SELECT v2.value FROM itemData d2 JOIN fields f2 ON f2.fieldID = d2.fieldID
+           JOIN itemDataValues v2 ON v2.valueID = d2.valueID
+         WHERE d2.itemID = i.itemID AND f2.fieldName = 'citationKey') AS citation_key,
+        (SELECT v3.value FROM itemData d3 JOIN fields f3 ON f3.fieldID = d3.fieldID
+           JOIN itemDataValues v3 ON v3.valueID = d3.valueID
+         WHERE d3.itemID = i.itemID AND f3.fieldName = 'DOI') AS doi
+      FROM items i JOIN itemData d ON d.itemID = i.itemID JOIN fields f ON f.fieldID = d.fieldID
+      JOIN itemDataValues v ON v.valueID = d.valueID LEFT JOIN deletedItems x ON x.itemID = i.itemID
+      WHERE i.libraryID = %d AND x.itemID IS NULL
+        AND f.fieldName IN ('publicationTitle', 'title', 'volume', 'issue', 'pages')
+      ORDER BY i.key, f.fieldName", lib))
+    ent <- ent[grepl("&[A-Za-z]+;|&#[0-9]+;|&#x[0-9A-Fa-f]+;", ent$value), ]
+    emp <- DBI::dbGetQuery(con, sprintf("
+      SELECT a.key AS attachment, p.key AS parent, ia.path
+      FROM itemAttachments ia JOIN items a ON a.itemID = ia.itemID
+      LEFT JOIN items p ON p.itemID = ia.parentItemID
+      LEFT JOIN deletedItems x ON x.itemID = a.itemID
+      WHERE a.libraryID = %d AND x.itemID IS NULL AND ia.linkMode IN (0, 1)
+        AND ia.contentType = 'application/pdf' AND ia.storageHash IS NULL
+      ORDER BY a.key", lib))
+    DBI::dbDisconnect(con)
+    cat("cred", as.character(packageVersion("cred")), "| read", format(Sys.time(), tz = "UTC", usetz = TRUE), "\n\n")
+    cat("Group items with an HTML entity in publicationTitle, title, volume, issue or pages:", nrow(ent), "\n")
+    if (nrow(ent)) print(ent, row.names = FALSE, right = FALSE)
+    csvs <- list.files("data", pattern = "\\.csv$", full.names = TRUE)
+    for (d in unique(stats::na.omit(ent$doi))) {
+      hit <- csvs[vapply(csvs, function(f) any(grepl(d, readLines(f, warn = FALSE), fixed = TRUE)), logical(1))]
+      cat("DOI", d, "in data/*.csv:", if (length(hit)) paste(hit, collapse = ", ") else "none", "\n")
+    }
+    cat("\nLive imported PDF attachments with no stored file (storageHash null):", nrow(emp), "\n")
+    if (nrow(emp)) print(emp, row.names = FALSE, right = FALSE)

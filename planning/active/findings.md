@@ -86,6 +86,15 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
     models the API as measured, so (g) is a check that a trashed attachment does not count, green on the current code
     too (the API's own default does the work), not a red-then-green case.
 
+- **Entity items and empty attachments** (`scripts/logs/rag/20261203_zotero_entity_measure.txt`, through
+  `crd_zot_snapshot()`): one group item holds an HTML entity in `publicationTitle`, `title`, `volume`, `issue` or
+  `pages`: PCNQD8KE (`william_dugo2023traditionalecological`), "Trends in Ecology &amp; Evolution", with no DOI, and
+  its key in no `data/*.csv`, so no `0270` run reaches it. No live imported PDF attachment in the group lacks a stored
+  file. Patched by `0275 --only PCNQD8KE` (row appended to `data/zotero_attachment_verdicts.csv`; dry run, live, and a
+  re-run reading `done`, logs `20261203_0275_entity_*`).
+- **`0270` on coho after the edits**: the dry run and the live run are line for line the "before" dry run, so the live
+  run wrote nothing; the trash path is proved on the fake only.
+
 ## Errors Encountered
 
 | Error | Resolution |

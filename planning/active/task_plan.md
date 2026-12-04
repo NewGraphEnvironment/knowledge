@@ -109,19 +109,19 @@ resume. These are mechanism choices made while planning, each with why. The Plan
   <key>`, or `TRASH-FAIL <key>`, which `main()`'s tally counts as a failure); in a dry run, `would trash empty <key>`.
   An item whose PDF is present and which also holds an empty one gets the same cleanup.
 - [x] `crossref_item()`: `publicationTitle` through `plain()`, as the title is.
-- [ ] Measure through `crd_zot_snapshot()` every group item whose `publicationTitle`, `title`, `volume`, `issue` or
+- [x] Measure through `crd_zot_snapshot()` every group item whose `publicationTitle`, `title`, `volume`, `issue` or
   `pages` holds an HTML entity (`&[A-Za-z]+;`, `&#[0-9]+;`, `&#x[0-9A-Fa-f]+;`), with its key, citation key and DOI,
   and the group's live imported PDF attachments with no stored file (`itemAttachments.storageHash` null); grep each
   entity item's DOI in `data/*.csv`. Log under `scripts/logs/rag/`. Report the counts; more than a handful of entity
   items goes under `## Open decisions` before any patch.
-- [ ] Append one `patch` row per entity item to `data/zotero_attachment_verdicts.csv` (append, never insert), with its
+- [x] Append one `patch` row per entity item to `data/zotero_attachment_verdicts.csv` (append, never insert), with its
   citation key and a `why` naming #278; `0275 --dry-run --only <item>` for each, then live; log both. Empty
   attachments found are reported in the log, not trashed here, unless the item also holds a stored PDF (then a `keep`
   row, as `0275` records).
-- [ ] `0270 --dry-run --collection coho --parent 9U54XAND` again: the only differences from the first log are the new
+- [x] `0270 --dry-run --collection coho --parent 9U54XAND` again: the only differences from the first log are the new
   step names; no new creates or uploads. Then one live `0270` run on that collection, logged: where no item holds an
   empty attachment it writes nothing, and the log says so (the trash path is then proved on the fake only).
-- [ ] `scripts/README.md`: the `0270` and `0153` sections say what a failed upload leaves (nothing) and that a rerun
+- [x] `scripts/README.md`: the `0270` and `0153` sections say what a failed upload leaves (nothing) and that a rerun
   clears an empty PDF attachment.
 
 ## Phase 2: Batch 32, `0150` on cred's item record and WAL read (#130, #290, #14)
