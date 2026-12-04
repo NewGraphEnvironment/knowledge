@@ -63,8 +63,8 @@ tell from the best, where link's current one is not. On #92's tables it is still
 What the retune cannot show:
 - **Width and the near-river exception.** The best rules on both readings carry a near-river exception (a river of
   50 m³/s within 500 m) and another width floor than the pick. Each pick sits two parts from them, as it did before.
-  The proposed start moves the gradient to where every pick already was, so it says nothing about the width floor or
-  the exception.
+  The proposed start moves the gradient to where every one-SE pick already was, so it says nothing about the width
+  floor or the exception.
 - **Independence.** The rearing gradient rests partly on the capture records the tuning scores. That use was decided
   at #280's plan gate, and it means the retune agreeing with that gradient is no independent check of it.
 - **Spawning.** Spawning is not retuned. Summer electrofishing records no spawning, so the tuning has no response for
@@ -75,7 +75,7 @@ What the retune cannot show:
 
 | stage | part | link now | proposed | in link | rests on | purpose | standing |
 |---|---|---|---|---|---|---|---|
-| rearing | gradient max | 3.49 % | 5.49 % | proposed | catch rate by gradient class (`gr_use`); sites to 6.96 % (row 1263); reviews call rearing habitat low gradient (rows 1193-1197), against it | biological | grounded |
+| rearing | gradient max | 3.49 % | 5.49 % | proposed | catch rate by gradient class (`gr_use`); sites to 6.96 % (row 1263); reviews call rearing habitat low gradient (rows 1194-1197) and one medium (row 1193), against it | biological | grounded |
 | rearing | channel width min | 1.5 m | 1.5 m | 0.104.0 | juveniles at sites from about 1 m wetted (row 1272) and selecting 1-8 m channels (row 1215); the low catch rate under 2 m goes with few visits catching any fish | screening | placeholder |
 | rearing | MAD min | 0.021 m³/s | 0.021 m³/s | 0.104.0 | no source gives a MAD; the low catch rate under 0.021 m³/s goes with few visits catching any fish | screening | placeholder |
 | spawning | gradient max | 2.49 % | 2.49 % | 0.104.0 | spawning streams of medium (row 1190) and low gradient (1191, 1192), less severe gradient (1255); 99.7 % of the km of Hagen et al.'s spawning segments | biological | grounded |

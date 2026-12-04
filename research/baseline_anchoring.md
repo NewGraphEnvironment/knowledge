@@ -116,8 +116,8 @@ running the same check on its tuning: if the pick moves fewer parts from the bes
 Retuned from it, on the published run's evidence (`scripts/0320` `START=register`, DEV) and from each saved table
 (`data-raw/baseline_repick.R`), every row of the table above stands: the same picks, the same distances and the same
 parts from the best. On the minimal network the new start is the pick and inside the region (9.3 behind, SE 10.9). On
-#92's tables it stays outside (10.0, SE 5.5), and the pick is one part from it, the size. The start now sits where the
-picks already were, but it chooses no less: the width floor and the exception the best carries are still set by the
+#92's tables it stays outside (10.0, SE 5.5), and the pick is one part from it, the size. The start now carries the
+one-SE picks' gradient, but it chooses no less: the width floor and the exception the best carries are still set by the
 start (logs `scripts/logs/habitat/20261204_tune_anchor_check-gr-{control,proposed}.*`,
 `20261204_baseline_repick-GR_rear.*`; the write-up is `research/grayling_habitat.md`).
 

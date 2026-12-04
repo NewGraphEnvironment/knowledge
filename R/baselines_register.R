@@ -17,13 +17,13 @@
 # link's `default` thresholds at tag `v<version>` of a link checkout; NULL where the tag is absent
 .knw_link_default_at <- function(link_repo, version) {
   tag <- paste0("v", version)
-  ok <- suppressWarnings(system2("git", c("-C", link_repo, "rev-parse", "--verify", "--quiet",
+  ok <- suppressWarnings(system2("git", c("-C", shQuote(link_repo), "rev-parse", "--verify", "--quiet",
                                           paste0(tag, "^{commit}")), stdout = FALSE, stderr = FALSE))
   if (!identical(ok, 0L)) return(NULL)
   f <- tempfile(fileext = ".csv")
   on.exit(unlink(f))
   path <- "inst/extdata/configs/default/parameters_habitat_thresholds.csv"
-  st <- suppressWarnings(system2("git", c("-C", link_repo, "show", paste0(tag, ":", path)), stdout = f, stderr = FALSE))
+  st <- suppressWarnings(system2("git", c("-C", shQuote(link_repo), "show", paste0(tag, ":", path)), stdout = f, stderr = FALSE))
   if (!identical(st, 0L) || !file.exists(f) || file.size(f) == 0) {
     stop("could not read link's default thresholds at ", tag, " from ", link_repo, call. = FALSE)
   }
