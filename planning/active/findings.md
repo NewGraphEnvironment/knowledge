@@ -80,4 +80,5 @@ species × date against bcfishobs (in the export; in bcfishobs only; new), with 
 | Plan built the visit age table from the passes, which cannot sum to `catch` (review B1) | Each table built from `counts` at its own grain |
 | `0230`'s age check stopped on 209 `catch` rows with no age row | They are on site visits with no `visits.csv` row (not kept); compare `catch` on kept visits, log the rest |
 | `0240`'s age check was a subset test, so an emptied or doubled age table passed (code-check round 1) | `.knw_age_sum_check()` in the package, run by `0230` and by `0240` against `catch.rds` and `pass_catch.rds`; reproduction refused |
+| The sum check passed an age table missing its sentinel-only rows, and `0299` published a codes table read apart from the tables (code-check round 2) | The check also matches sentinel flags and treats an NA group with no sibling as a difference; `0299` refuses an age code the codes table lacks |
 | A stray `git add -A && git commit -o … ; git reset --soft HEAD~1` line staged everything | HEAD checked intact; the index was only staged |

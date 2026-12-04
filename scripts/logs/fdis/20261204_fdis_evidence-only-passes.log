@@ -78,3 +78,7 @@ ed9f261ddf151372a20b7eae41f13af1 data/fdis/build/pass_catch.rds
 ef0edabb72156fe23b784f433cccce1b data/fdis/build/passes.rds
 054fe507e2eb94874f874722b8dddefd data/fdis/build/pca.rds
 39f751b174aea4a14eb0dc0d3e3b126d data/fdis/build/sites.rds
+
+--- round 2 (code-check): 2026-12-04 01:33:27 UTC, the sum check also matches sentinel flags
+ONLY=passes: wrote fdis_passes.csv, fdis_pass_catch.csv, fdis_catch_age.csv, fdis_pass_catch_age.csv; nothing else
+exit=0

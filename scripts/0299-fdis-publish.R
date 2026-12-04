@@ -195,6 +195,18 @@ pkgload::load_all(quiet = TRUE)
 missing_in <- tables$source[!file.exists(tables$source)]
 if (length(missing_in)) stop("missing input: ", paste(missing_in, collapse = ", "), call. = FALSE)
 if (!file.exists(path_readme)) stop("missing ", path_readme, call. = FALSE)
+# the age tables are read through fdis_age_codes (#245), which is hand-maintained apart from them: every code they carry
+# has its row there, or a reader's join leaves the code with no reading
+if ("fdis_age_codes" %in% tables$table) {
+  age_col <- function(f) readr::read_csv(f, col_types = readr::cols(.default = "c"), col_select = "age_code", na = "",
+                                         progress = FALSE)$age_code
+  unread <- setdiff(unlist(lapply(tables$source[tables$table %in% c("fdis_catch_age", "fdis_pass_catch_age")], age_col)),
+                    age_col(tables$source[tables$table == "fdis_age_codes"]))
+  if (length(unread)) {
+    stop("age codes in the age tables that fdis_age_codes lacks: ", paste(sort(unread, na.last = TRUE), collapse = ", "),
+         call. = FALSE)
+  }
+}
 # v3 describes access_check per species and group (#120): a table built before that has no group column
 if ("access_check" %in% tables$table &&
     !"watershed_group_code" %in% names(utils::read.csv(tables$source[tables$table == "access_check"], nrows = 1))) {

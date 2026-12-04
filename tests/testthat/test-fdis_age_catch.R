@@ -143,11 +143,21 @@ test_that("the sum check passes the tables it is given and refuses any whose cou
   extra <- rbind(r$pass_age, r$pass_age[1, ])
   extra$species_code[nrow(extra)] <- "RB"
   extra$KEY[nrow(extra)] <- "1_1_2_1_1"
-  expect_error(.knw_age_sum_check(extra, pc, c("KEY", "species_code"), "pass_catch"), "1 with counted fish")
+  expect_error(.knw_age_sum_check(extra, pc, c("KEY", "species_code"), "pass_catch"), "1 with counted or sentinel fish")
   # a sibling row of 0 counted (fish measured) with its age rows dropped reads 0, not a difference
   zero <- rbind(pc, pc[1, ])
   zero$species_code[nrow(zero)] <- "RB"
   zero$KEY[nrow(zero)] <- "1_1_1_1_1"
   zero$n_counted[nrow(zero)] <- 0
   expect_identical(.knw_age_sum_check(r$pass_age, zero, c("KEY", "species_code"), "pass_catch"), 0L)
+  # a sentinel-only group's age row dropped: its sibling's NA count would still match, but its flag does not
+  so_age <- data.frame(KEY = "k", species_code = "CO", age_code = "2+", n_counted = NA_real_, flag_count_sentinel = TRUE)
+  so_sib <- data.frame(KEY = "k", species_code = "CO", n_counted = NA_real_, flag_count_sentinel = TRUE)
+  expect_identical(.knw_age_sum_check(so_age, so_sib, c("KEY", "species_code"), "pass_catch"), 0L)
+  expect_error(.knw_age_sum_check(so_age[0, ], so_sib, c("KEY", "species_code"), "pass_catch"), "misses its sentinels")
+  # a sentinel-only age group the sibling lacks is a difference, not a 0
+  na_off <- r$pass_age[is.na(r$pass_age$n_counted), ]
+  na_off$KEY <- "1_1_2_1_1"
+  expect_error(.knw_age_sum_check(rbind(r$pass_age, na_off), pc, c("KEY", "species_code"), "pass_catch"),
+               "1 with counted or sentinel fish")
 })
