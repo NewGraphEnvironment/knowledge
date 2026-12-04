@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.8.0
 
 - The baselines register, `inst/method/baselines.csv`
   ([\#139](https://github.com/NewGraphEnvironment/knowledge/issues/139),
