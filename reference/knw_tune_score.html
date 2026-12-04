@@ -170,6 +170,10 @@ is and a runaway is held to a few units. The dense fit takes none.</p></dd>
 <code>raw_rate_in</code>, <code>raw_rate_out</code>, <code>pick</code>, <code>recommended</code>, <code>pick_flow</code>,
 <code>recommended_flow</code> (<code>NA</code> with no flow start), and with <code>extra</code>
 <code>boot_region_share</code>, <code>boot_rec_share</code> and <code>boot_rec_share_flow</code>; <code>folds</code>, the fold of each group;
+<code>group_dev</code>, each group's held-out deviance under each rule on the main seed (a matrix, rows the modelled
+groups in <code>names(folds)</code> order, columns the grid's rules named by <code>rule</code>; its column sums are
+<code>dev_heldout</code>, and the SE against the best is <code>sqrt(groups)</code> times the SD of its columns' differences from
+the best's); <code>group_null</code>, each group's held-out deviance with no rule, in the same order;
 <code>honest</code>, <code>seeds</code>, <code>boot_recs</code> (with <code>extra</code>), and <code>population</code>, counts.</p>
     </div>
     <div class="section level2">

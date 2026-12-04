@@ -109,8 +109,14 @@ A list: `rules`, the grid with `n_visits`, `n_detect`, `n_wsg`,
 `raw_rate_in`, `raw_rate_out`, `pick`, `recommended`, `pick_flow`,
 `recommended_flow` (`NA` with no flow start), and with `extra`
 `boot_region_share`, `boot_rec_share` and `boot_rec_share_flow`;
-`folds`, the fold of each group; `honest`, `seeds`, `boot_recs` (with
-`extra`), and `population`, counts.
+`folds`, the fold of each group; `group_dev`, each group's held-out
+deviance under each rule on the main seed (a matrix, rows the modelled
+groups in `names(folds)` order, columns the grid's rules named by
+`rule`; its column sums are `dev_heldout`, and the SE against the best
+is `sqrt(groups)` times the SD of its columns' differences from the
+best's); `group_null`, each group's held-out deviance with no rule, in
+the same order; `honest`, `seeds`, `boot_recs` (with `extra`), and
+`population`, counts.
 
 ## Details
 
