@@ -284,7 +284,8 @@ for moves 29 to 32). Step 5 writes the file from it, with the owner's answers.
 +#311 (`research/habitat_literature.md`, a single since the 2026-12-03 pass, which said the re-verifies it filed would
 +join it) and #326 (`research/bt_spawning.md`), #327 (`research/habitat_weights.md`) and #328 (`research/ip_models.md`):
 +each re-read against what it cites (`data/literature_evidence.csv` rows by data row, `data/ip_model_registry.csv`, the
-+`0290` to `0293` tables frozen on the published v2 visit tables, and the latest `0280` log), revised where it has moved,
++`0290` BT visit table, written from the current evidence build, the `0291` to `0293` tables frozen on the published v2
++visit tables, and the latest `0280` log), revised where it has moved,
 +saying which build its figures are on, and given a current `**Verified:**` date. `access_bt = 2` stays out of any
 +evidence claim. `research/habitat_literature.md` keeps its heading "Bull trout: what the literature does and does not
 +give", which `research/bull_trout_life_history.md` cites. Each `research/README.md` row says what its file covers today
@@ -334,6 +335,27 @@ for moves 29 to 32). Step 5 writes the file from it, with the owner's answers.
    in a research file or an article
 +- #76: deleted (GitHub answers 410); the sources `inst/NOTICE.md` lists under "Terms not yet settled" stay unsettled
 ```
+
+## Code-check: items `lanes` cannot see, enumerated (round 2, 2026-12-04)
+
+Round 1 found #322 and round 2 #281 unordered against move 32: a track item or a single is no move, so `lanes` never
+pairs it with one, and an edge to it is prose only. The set the mechanism reaches, by construction: every open issue
+the Tracks paragraph or `## Singles` names (36, read 2026-12-04), each body and comments (and an in-flight branch's
+plan, #11 and #281) searched for the files moves 29 to 32 edit, then each hit read for whether it edits the file.
+
+| issue | names | edits a file of moves 29 to 32? | written |
+|---|---|---|---|
+| #281 (in flight) | `0250`, `0310` | yes, `0250` (move 32) | goes first (round 2) |
+| #322 | `research/fdis_export.md` | yes (moves 29, 32) | after or before 29 by its gate; one after the other with 32 (round 1) |
+| #329 | `research/README.md`, `research/fdis_export.md` | yes, its README row and kept citations | after moves 29 to 31 |
+| #33 | `research/bt_spawning.md` | yes, its write-up (Track 3, blocked on a layer) | after move 31 |
+| #228 | `knw_bcfishobs_match()` | reads the matcher move 32 changes | after move 32 |
+| #131 | `0310` (existing behaviour); a new settings key | yes: a key is a row of `research/bayesian_alignment.md`'s settings table | after move 29 |
+| #85 | `inst/method/settings.csv` walk rows | moves rows' code, keys stay | no edge |
+| #51, #186 | read `research/fdis_export.md`, `research/bayesian_alignment.md` | no (cited as sources) | no edge |
+| #162, #301, #303 | `0310` | run it, or a stage that runs it | no edge |
+| #70, #132, #139 | umbrellas citing member work | no | no edge |
+| the other 20 | none | no | no edge |
 
 ## Errors Encountered
 

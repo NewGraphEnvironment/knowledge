@@ -113,13 +113,15 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 30 | #344 | 43: research files folded, the last PR (2 issues) | open | T | 29, 31 | sonnet |
 | - [ ] 31 | #342 | 44: research files re-verified (4 issues) | open | U | — | sonnet |
 | - [ ] 32 | #345 | 45: the workbook second source (1 issue) | open | I | 29 | opus |
-Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 next, then #323, chinook spawning scored against bcfishpass's known
+Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 next (in flight; it goes before move 32, which also edits `0250`), then #323, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under terms not yet settled), then #331, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
 #101; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and habitat-map (#301,
 `track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319 and its two uploads wait on Al's word; #276
-done in PR #325; then #302 and #303, in #301's order), access (#132, `track:access`: #234 first, in move 9, then #238, the records above modelled gradient barriers; #131 a member) and gradient (#70,
+done in PR #325; then #302 and #303, in #301's order), access (#132, `track:access`: #234 first, in move 9, then #238, the records above modelled gradient barriers; #131 a member, after move 29, since its new settings key is a
+row of `research/bayesian_alignment.md`'s settings table, which `data-raw/bayesian_alignment_check.R` holds to
+`inst/method/settings.csv`) and gradient (#70,
 `track:gradient`: #235 done in move 15 and #317 in PR #321; #320 next, on
 `data-raw/sample_site_gradient_check.R` and `research/field_gradient.md`, which no open move holds; then #322, which
 also edits `data-raw/site_gradient_check.R`, `CLAUDE.md` and `research/fdis_export.md` (`research/fdis_export.md` is in
@@ -725,7 +727,8 @@ move 31 (`research/README.md`).
 #311 (`research/habitat_literature.md`, a single since the 2026-12-03 pass, which said the re-verifies it filed would
 join it) and #326 (`research/bt_spawning.md`), #327 (`research/habitat_weights.md`) and #328 (`research/ip_models.md`):
 each re-read against what it cites (`data/literature_evidence.csv` rows by data row, `data/ip_model_registry.csv`, the
-`0290` to `0293` tables frozen on the published v2 visit tables, and the latest `0280` log), revised where it has moved,
+`0290` BT visit table, written from the current evidence build, the `0291` to `0293` tables frozen on the published v2
+visit tables, and the latest `0280` log), revised where it has moved,
 saying which build its figures are on, and given a current `**Verified:**` date. `access_bt = 2` stays out of any
 evidence claim. `research/habitat_literature.md` keeps its heading "Bull trout: what the literature does and does not
 give", which `research/bull_trout_life_history.md` cites. Each `research/README.md` row says what its file covers today
@@ -744,7 +747,8 @@ against bcfishobs (in bcfishobs and the FDIS export, in bcfishobs only, or new),
 distance on `bcfishobs.observations`, since `knw_bcfishobs_match()` matches by the FDIS collection id a workbook record
 lacks. Counts per class by year and species, deduped against FDIS as `0250` does, and the class-3 rate checked against a
 new bcfishobs load. Needs the database's host and the workbooks, which are ignored and held on one machine. The
-baselines track's #281 also edits `0250` (grayling records); link's open work on a table of its own fish observations
+baselines track's #281, in flight, also edits `0250` (grayling records), so it goes first and this move takes `0250` as
+it lands; link's open work on a table of its own fish observations
 could take class-3 records, so the class table names each record's source. `scripts/0310-evidence-build.R` calls
 `knw_bcfishobs_match()`, so a change to its signature reaches it; a new exported matcher goes into `_pkgdown.yml`'s
 reference index. Waits on move 29 (`research/fdis_export.md`); move 18, which edited it, `_pkgdown.yml` and
@@ -759,10 +763,12 @@ tolerances; a tracked table or a research file only; which new bcfishobs load.
 ## Singles
 
 - #51: age-0 length against degree-days, its own analysis of FDIS lengths and station temperatures
-- #33: BT spawning; only Track 3 is left, and it needs the Williston redd layer on the network
+- #33: BT spawning; only Track 3 is left, and it needs the Williston redd layer on the network; its write-up,
+  `research/bt_spawning.md`, is re-verified by move 31 first
 - #11: a one-off read of the North Thompson fish-passage reports
 - #228: salmon records per stream beside NuSEDS (the rest of #108, split from move 5); wet's open Maxan Creek article
-  would read it
+  would read it; it reads the Province's observations through `knw_bcfishobs_match()`, which move 32 changes, so it
+  follows move 32
 - #186: a partially pooled curve for WCT and CH rearing, an experiment of its own (split from move 3); relates to the
   baselines track's priors
 - #199: which bull trout datasets exist and who holds them, a search that feeds #33
@@ -777,7 +783,8 @@ tolerances; a tracked table or a research file only; which new bcfishobs load.
   track, which edits the same table; any edit is a new evidence recipe, so before or after #219's `fdis/v3` upload is
   part of its gate (model: opus)
 - #329: fold `research/field_gradient.md` into one topic statement once the gradient track's #320 and #322, which
-  both add to it, have landed, so the fold is done once (model: sonnet)
+  both add to it, have landed, so the fold is done once, and after moves 29 to 31, which edit `research/README.md` and
+  `research/fdis_export.md`, whose citations of it the fold keeps (model: sonnet)
 - #318: merge the duplicate Site Card Field Guide item through the Web API, a person present, and read the six repeated
   catalogue captures before merging any; no tracked file changes, so it rides any Zotero sitting, move 22's or move 28's
   (model: sonnet)
