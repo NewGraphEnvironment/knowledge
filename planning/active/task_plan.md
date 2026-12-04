@@ -16,7 +16,7 @@ Sweep: 4 moves, 4 batches, 0 closures, 83/84 placed
 
 Parked for the coordinator's plan gate: nobody approved this draft in its pane, and that gate never passes a sweep plan:
 the owner's yes to this report is the go. Each line below is mechanism, decided in the plan (a promoted class). The
-ordering of the new moves against open ones is under `## Open decisions`. The Plan review (`review-plan.md`) changed
+ordering of the new moves against open ones was the one open decision, answered below. The Plan review (`review-plan.md`) changed
 several lines; each says so.
 
 - **The five folds left open in batch 29 are two moves, not one.** #272's plan (2026-11-28) decided three PRs for batch
@@ -55,18 +55,12 @@ several lines; each says so.
   #239 and #290: none done). No new research issue: every file the research-file check flags has an open issue, or is
   carried by #211 and the pages it files (`bull_trout_tuned.md`, `chinook_rearing_tuned.md`, `grayling_rearing_tuned.md`).
 
-## Open decisions
-
-1. **The new research-file moves go ahead of open moves on the files they share.** Moves 29, 30 and 31 edit
-   `research/README.md`, as moves 13, 23, 25 and 26 do. Move 29 shares `research/bayesian_alignment.md` with move 27
-   (batch 39), and its thresholds file describes the `research/chinook_rearing_tuned.md` that move 13 moves. Move 32 shares
-   `_pkgdown.yml` with move 27 (batch 38). Recommended: the new moves first. Moves 13, 23, 25 and 26 each gain `29, 30, 31`
-   in `waits on`, and move 27 gains `29, 32`. Among the new moves the order is 31, then 29 (after move 18), then 30, then
-   32 (after 18 and 29). The cost is small, because moves 13, 23, 25, 26 and 27 already wait on move 22, which is in flight.
-   Say no and the new moves wait on the open ones instead: move 31, now free, would follow moves 13, 23, 25 and 26 (and so
-   move 22). Move 29 would follow move 27, and so its six moves. Move 8 waits on move 27, so under yes it also follows move
-   29. Under no, moves 8 and 29 need an edge of their own: batch 23 edits `R/tune_score.R` and `R/tune_curve.R`, whose line
-   anchors `research/bayesian_alignment.md` cites and its check reads.
+- **The new research-file moves go ahead of open moves on the files they share** (open decision 1; the owner, "a (yes,
+  new moves first)", issue body "Answered at the plan gate, 2026-12-04"). Moves 13, 23, 25 and 26 wait on 29, 30 and 31,
+  move 27 on 29 and 32; among the new moves the order is 31, 29, 30, then 32 after 29.
+- **Moves 18 and 22 merged after the park** (PRs #336 and #340, found at the resume): the `18` the draft added to
+  `waits on` (moves 13, 23, 25 to 29 and 32) is dropped, since a ticked move orders nothing; batch 27 keeps its split note
+  and its corrected Touches as the record of what move 18 edited.
 
 ## The sweep's report
 
@@ -244,31 +238,32 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 1: Write the pass (`/backlog-sweep` steps 0, 5 and 6)
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt`
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt`
   every time, replacing whatever file is there (an earlier run's set must not stand), and refuse when that section is
   missing or empty
-- [ ] Before step 5, read `review-plan.md` once more and confirm each confirmed correction is in `findings.md`'s
+- [x] Before step 5, read `review-plan.md` once more and confirm each confirmed correction is in `findings.md`'s
   `## Draft of the pass` and the umbrella bodies above (the review's corrections are folded in at the park; this checks
   nothing was lost), and apply the owner's answer to `## Open decisions`: under no, flip the waits it names and give
   moves 8 and 29 their own edge
-- [ ] `/backlog-sweep` step 5: re-list, apply each `GO-CLOSED` / `GO-NEW` / `GO-MERGED` as a fact, then write
+- [x] `/backlog-sweep` step 5: re-list, apply each `GO-CLOSED` / `GO-NEW` / `GO-MERGED` as a fact, then write
   `planning/backlog.md` from the draft in `findings.md`; run the coverage check with `SWEEP_ISSUE=332`
-- [ ] `/backlog-sweep` step 6: draft the four umbrella bodies above to `$GD/umbrella_<n>.md` after the go stamp, set
+- [x] `/backlog-sweep` step 6: draft the four umbrella bodies above to `$GD/umbrella_<n>.md` after the go stamp, set
   `UMBRELLAS=4`, and run the public-repo scan over `planning/backlog.md` and every draft; reword any hit and show the owner
   a rewritten body before filing it
 
 ## Phase 2: File the umbrellas (`/backlog-sweep` step 7)
 
-- [ ] File the four umbrellas through `--body-file`, each the title and body above, changed only where the go changed them
-- [ ] Write the umbrella numbers into the Moves table, the Order table and the batch sections in place of the stand-ins
+- [x] File the four umbrellas through `--body-file`, each the title and body above, changed only where the go changed them
+- [x] Write the umbrella numbers into the Moves table, the Order table and the batch sections in place of the stand-ins
   (#9001 to #9004), and in the bodies' "move N" cross-references where they name an umbrella; run the tick check on a
   copy, the lanes check (every `CLASH` but 18 and 22 ordered in `waits on`), and the model check
-- [ ] No closures were proposed, so no closure comment is posted; were the owner to agree one, post its reason as a
+- [x] No closures were proposed, so no closure comment is posted; were the owner to agree one, post its reason as a
   comment on its issue without closing it (the PR body closes it at the merge)
 
 ## Phase 3: Commit on this branch (`/backlog-sweep` step 8)
 
-- [ ] Run step 8's `prwaits` / `unwait` block, then `/code-check` on the staged `planning/backlog.md`
+- [x] Run step 8's `prwaits` / `unwait` block (no move waits on a PR), then `/code-check` (run as `/code-check branch`
+  after this commit, per the resume instruction, so its fixes land as follow-up commits)
 - [ ] Commit `planning/backlog.md` on this branch (never on `main`): `Backlog pass: 4 moves, 4 batches, 0 closures`; the
   pass's scratch under the git dir goes after the commit; push the branch
 

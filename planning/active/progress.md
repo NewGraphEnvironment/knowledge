@@ -55,3 +55,14 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phases 1 and 2, 2026-12-04 (resume)
+
+- Merged origin/main (moves 18 and 22 and #280 merged since the park); the owner's answer to open decision 1 (yes, new
+  moves first) recorded from the issue body; the `18` the draft added to `waits on` dropped, since move 18 is ticked
+- Step 5: nine frozen issues closed since the report (#14, #130, #245, #270, #278, #280, #286, #290, #306), written
+  under `## Closed and transferred`; #334, #337, #338 and #339, filed since, left for the next pass; coverage places
+  all 84 frozen issues
+- Step 6: four umbrella bodies drafted (moves 29 and 32 reworded only where move 18 had merged), scan clean
+- Step 7: filed #342 (move 31), #343 (move 29), #344 (move 30), #345 (move 32); tick check clean on a copy, every
+  `CLASH` ordered in `waits on`, no `UNKNOWN`, model check clean; `free` names #342
