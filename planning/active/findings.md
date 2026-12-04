@@ -1,0 +1,65 @@
+# Findings — Grayling: propose link's default from the evidence, start the baselines register, and retune from it (#280)
+
+## Issue context
+
+**If done:** grayling's `default` in link is a baseline we stand behind, recorded in a register that says what each value rests on, and the tuning's grayling rearing pick is read from it. **If never:** the evidence #140 gathers sits beside a `default` set to get started, and the tuning keeps refining that start.
+
+## Problem
+
+#140 gathers what the literature and grayling capture records say about where grayling rear and spawn (`research/grayling_habitat.md`, `data/literature_evidence.csv`'s GR rows, `data/gr_use.csv`). Turning that into a baseline is a separate decision, split from #140 at its plan gate (Al, 2026-11-26) so the evidence is read before a baseline is proposed.
+
+link's `default` for grayling today:
+
+| stage | gradient max | channel width min | MAD min |
+|---|---|---|---|
+| rearing | 3.49 % | 1.5 m | 0.021 m³/s |
+| spawning | 2.49 % | 4 m | 0.2 m³/s |
+
+## Proposed
+
+Blocked by #140 (the evidence).
+
+- [ ] **1. A proposed `default` for link,** rearing and spawning, from #140's evidence. This creates the baseline register (`inst/method/baselines.csv` and its test, specified in #139) with grayling's values as its first rows: each carries its source and its standing, and the purpose of any width floor (biological or screening) is stated. It is filed in link beside NewGraphEnvironment/link#343, with the evidence.
+- [ ] **2. Retune grayling rearing from the proposed `default`,** and report whether the pick moves, whether the published rule stays in the region, and the anchoring check's three picks (#141) beside those it gave on the current `default`. A candidate run (`DEV=1 0320`, or a candidate `0320`); a promotion waits on Al's word. `0320` reads link's thresholds from `LINK_REPO` at the build's commit, so a run from a proposed start needs a way to hand `knw_tune_grid()` the proposed row, kept to a DEV or candidate run.
+- [ ] **3.** The standing in the thresholds table, and `research/grayling_habitat.md` revised with the proposal and the retune.
+
+The "before", from #141 (`research/baseline_anchoring.md`; logs `scripts/logs/habitat/20261104_tune_anchor_check-*`). `default` (`width>=1.5|g<=0.0349|none`) is outside the region on both readings. Each pick is given as its distance behind the best (deviance / SE) and the parts it differs from the best in:
+
+| reading | best-scoring rule (2 tied) | pick from `default` | pick from the flow start |
+|---|---|---|---|
+| published (#92) | `width>=1\|g<=0.0549\|Q50@D500` | `width>=2\|g<=0.0549\|none`, 5.7 / 10.4, size and exception | `mad>=0.021\|g<=0.0549\|none`, 11.6 / 13.9, size and exception |
+| minimal network (#120) | `width>=2\|g<=0.0549\|Q50@D500` | `width>=1.5\|g<=0.0549\|none`, 9.3 / 10.9, size and exception | `width>=2\|g<=0.0549\|none`, 3.9 / 5.3, exception |
+
+Step 2 reads its retune against this table: `data-raw/tune_anchor_check.R` on the retune's tables gives the "after".
+
+Relates to #139 (the baseline review and the register's specification), #140 (the evidence), #141 (the anchoring check), #64 (the per-species template), NewGraphEnvironment/link#343.
+
+
+## Exploration (2026-12-03, at main 8bb4b42a)
+
+- #140 and #141 are closed; #139 (umbrella, `track:baselines`) holds the register's spec in `## Order` and, under
+  Decisions (2026-12-03), that this tuning's pick sets link's flow numbers.
+- link's GR `default` row is the same at the published build's commit `193cb8aa` and at link `main` (v0.104.0-2):
+  spawn 0.0249 / 4 / 0.2, rear 0.0349 / 1.5 / 0.021.
+- Published GR rearing (`data/tune/GR_rear_summary.csv`): minimal network, run `20261103_0838`, link run
+  `20261102_203300-60ab009d`; recommended `width>=1.5|g<=0.0549|none`, best `width>=2|g<=0.0549|Q50@D500`, flow start
+  `width>=2|g<=0.0549|none`; `default` outside the region (14.35 behind, SE 11.79). `GR_spawn_v1` is `no_response`.
+- `knw_tune_grid()` (`R/tune_grid.R`) adds the species' own default values to fixed ladders (width 1, 1.5, 2, 3, 4;
+  gradient 0.03 … 0.30 with 0.0549; MAD 0.1 … 1) and counts departures from them; `0320` reads link's `default`
+  and `default_tuned` thresholds from `LINK_REPO` at the ledger's `run_link_sha` (lines 328-349). A proposed value on
+  the ladders leaves the grid and the scores as they were; only departures and the pick move.
+- `data-raw/tune_anchor_check.R` reads any `TUNE_DIR`'s `<key>_tune.csv` and `_summary.csv` (no database); the
+  minimal-network "before" is `scripts/logs/habitat/20261104_tune_anchor_check-minimal-20261103_0838.csv`.
+- `data/thresholds.csv` carries `default_value` (link's current `default`) and `default_in_region`; `knowledge/thresholds/v1`
+  is not yet uploaded (NEWS 0.6.0).
+- `tests/testthat/test-settings-register.R` is the model for the register's test; link is not a package dependency.
+- Stale installs here (m4): link 0.78.1 (link `main` 0.104.0), wet 0.4.39 (0.7.3). `0320` reads link's thresholds
+  from the `LINK_REPO` checkout at the ledger's sha, not the installed link, so the DEV runs need no install; `0310`
+  (not run here) would.
+- Evidence rows spot-checked: 1203 (3.0 m constructed channel), 1215 (juveniles 1-8 m), 1223 (spawning flows
+  0.096-33.90), 1224 (0.21 at peak spawn), 1263 (juvenile sites to 6.96 %), 1272 (sites 0.96-43 m wetted).
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
