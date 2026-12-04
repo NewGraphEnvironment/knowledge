@@ -109,15 +109,15 @@ resume. These are mechanism choices made while planning, each with why. The Plan
 
 ## Phase 3: Docs, issues and close-out
 
-- [ ] `CLAUDE.md`: "Ragnar stores live in S3" (the sentence that keying on the parent item is #14's, which now reads
+- [x] `CLAUDE.md`: "Ragnar stores live in S3" (the sentence that keying on the parent item is #14's, which now reads
   that cred records the parent item beside the path); "Read `zotero.sqlite` from a guarded copy" (the guard's
   locations, the caveat that cred reads immutable, the instruction to quit Zotero and build only on a 0-byte `-wal`
   after a Web API write, which becomes "wait for Zotero to sync", and the push sentence about the whole merged
   manifest); "Zotero access is local" (the build's cred reads and `0150`'s `-wal` warning); the cred floors paragraph
   becomes one floor (0.13.0) for every action and names `ACTION=check`.
-- [ ] `scripts/README.md`: the run table's `update` row (`>= 0.8.1`), the `0150` bullets (floor, `check`, the
+- [x] `scripts/README.md`: the run table's `update` row (`>= 0.8.1`), the `0150` bullets (floor, `check`, the
   rebuild), and `0270`'s caveat about cred's reads.
-- [ ] `NEWS.md`: the development heading batch 31 added gains batch 32's bullet.
+- [x] `NEWS.md`: the development heading batch 31 added gains batch 32's bullet.
 - [x] `planning/backlog.md`: drop move 28's wait on move 22 where it rests on `upload()`'s return (Decided at the
   gate); leave its other waits. (Done with batch 31.)
 - [ ] Issue bodies: tick the boxes this branch did in #130, #290 and #14 (#286 and #278 were done with batch 31);

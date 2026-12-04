@@ -23,7 +23,10 @@ What was read while planning, and batch 31's measurements, are in
   state after a checkpoint between tries; stress 653 calls each, cred's snapshot accepted 650 (3 gave up on 3 tries),
   cred's read path 653, `0280` 653, `0270` 653, none of them an uncommitted state; live, every guard read the pair's
   7,552 items. cred's guard passes, so `collection_keys()` drops `0150`'s `snapshot()` (no cred issue needed).
-- `0280`'s switch filed as #337.
+- `0280`'s switch filed as #337; #14's remaining asks (the harvest stores, `peace`, a key map written by script) as #338.
+- The rebuild runs on m1 from a worktree of this branch with its own `data/rag/`, started 2026-12-04T02:01Z:
+  per store, pull (`ACTION=query VERIFY=TRUE`), `ACTION=build OVERWRITE=TRUE`, `ACTION=check`, one query, push dry run;
+  no real push until each dropped list is read.
 
 ## Errors Encountered
 
