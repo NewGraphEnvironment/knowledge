@@ -67,8 +67,9 @@ git_out <- function(args) {
 }
 head_sha <- substr(git_out(c("rev-parse", "HEAD")), 1, 7)
 # untracked files count: a log made by a script never committed names it
-dirty <- git_out(c("status", "--porcelain", "--untracked-files=normal", "--", "data-raw/grayling_workbook_use.R", "R",
-                   "data/thresholds.csv", "data/fiss_evidence.csv", "data/fiss_evidence_reconcile.csv"))
+dirty <- git_out(c("status", "--porcelain", "--untracked-files=normal", "--", "data-raw/grayling_workbook_use.R",
+                   "data-raw/grayling_classes.R", "R", "data/thresholds.csv", "data/fiss_evidence.csv",
+                   "data/fiss_evidence_reconcile.csv", "data/gr_use.csv", "data/*/fiss_step2_fishcoll_*.csv"))
 if (length(dirty)) head_sha <- paste0(head_sha, " with uncommitted changes to ", paste(trimws(dirty), collapse = ", "))
 say("What the FISS workbooks add for grayling, knowledge#281, knowledge %s. Evidence %s (md5 %s); fiss_evidence.csv md5 %s.",
     head_sha, dir_ev, paste(substr(strsplit(md5_here, ";")[[1]], 1, 8), collapse = " "),

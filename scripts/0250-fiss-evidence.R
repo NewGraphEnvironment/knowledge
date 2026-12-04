@@ -176,10 +176,10 @@ fish <- step3 |>
          method = method_of(sampling_method), length_mm = num(length_mm),
          maturity_code = maturity_code_of(maturity)) |>
   left_join(sites |> select(site_key, month), by = "site_key")
-# classed once, on the groups the breaks tile only (knw_size_class refuses a group it has no breaks for, and a
-# presence species has none)
+# classed once, on the focal rows only: a presence species is never classed, and every other group goes to
+# knw_size_class(), which refuses a group it has no breaks for
 fish$size_class <- NA_character_
-focal <- fish$species_group %in% breaks$species_group
+focal <- !is.na(fish$species_group) & !fish$species_group %in% presence_species
 fish$size_class[focal] <- knw_size_class(fish$species_group[focal], fish$length_mm[focal], breaks)
 unmapped <- fish |> filter(is.na(species_code), !is.na(species)) |> count(species, sort = TRUE)
 counts <- step2 |>
@@ -359,8 +359,8 @@ stage_ok <- tribble(
 ) |> mutate(agrees = TRUE)
 template_length_rule <- function(len) cut(len, c(0, 65, 110, 140, Inf), c("fry", "parr", "juvenile", "adult"),
                               right = TRUE) |> as.character()
-# only the groups the breaks tile: a presence species has no length class to compare a label with
-staged <- counts |> filter(species_group %in% breaks$species_group, !is.na(stage_norm))
+# a presence species has no length class to compare a label with
+staged <- counts |> filter(!is.na(species_group), !species_group %in% presence_species, !is.na(stage_norm))
 # fish level: the label of the one staged row set for the fish's site x species x method
 one_stage <- staged |> distinct(site_key, species_code, method, stage_norm) |>
   add_count(site_key, species_code, method, name = "n_stages")

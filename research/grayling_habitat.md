@@ -228,10 +228,10 @@ Submission workbooks, which cover later years and every method, and some are fro
 best studied. Until #281 the workbooks' grayling were not kept.
 
 They hold 388 sites where grayling were caught, 1,100 fish, in 23 reports, nearly all in the Upper Peace (308 sites),
-the Lower Peace, the Pine and the Halfway. Another 1,544 electrofished grayling in them are already in FDIS, the same
-surveys submitted twice, and are not counted again. The rest were caught mostly by boat electrofishing (236 sites),
-rotary screw traps, angling and trap nets, and only 5 sites were electrofished with a recorded effort, the kind of
-record the tuning scores.
+the Lower Peace, the Pine and the Halfway. Another 1,544 measured electrofished grayling in them are already in FDIS,
+the same surveys submitted twice, and are not counted again. The rest were caught mostly by boat electrofishing (236
+sites), angling and methods the workbooks record only by code (`RS`, `TN`), and only 5 sites were electrofished with a
+recorded effort, 4 of them with the fished area the tuning needs to score a visit.
 
 Placed on link's segments, 300 of the 315 sites in grayling's range lie in double-line rivers, 245 of them on rivers
 carrying 5 m³/s or more: the Peace and its large tributaries. Only 10 sites reach the small and mid-sized streams the
