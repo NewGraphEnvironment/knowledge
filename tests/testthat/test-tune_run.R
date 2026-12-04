@@ -58,6 +58,14 @@ test_that("a cached score is read back only for the grid it was scored on", {
   local_mocked_bindings(knw_tune_score = function(...) stop("rescored"))
   expect_equal(run(small)$CH_rear$score$rules$rule, first$CH_rear$score$rules$rule)
   expect_error(run(wider), "rescored")
+  # a cache written before the scorer returned each group's deviance (#276) reads back as it did
+  f <- file.path(dir, "CH_rear_score.rds")
+  sc <- readRDS(f)
+  expect_true(all(c("group_dev", "group_null") %in% names(sc)))
+  sc$group_dev <- NULL
+  sc$group_null <- NULL
+  saveRDS(sc, f)
+  expect_equal(run(small)$CH_rear$score$rules$rule, first$CH_rear$score$rules$rule)
   # the settings the score depends on are compared too (the branch review of 2026-10-25): another prior or seed is
   # another score, and a cache from before the record is read back with a message rather than thrown away
   expect_equal(first$CH_rear$score$spec$prior_sd, 2.5)
