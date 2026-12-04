@@ -411,6 +411,13 @@ Push (`scripts/logs/rag/20261204_push_sockeye_kokanee{_dryrun,}.log`): dry run r
 `e0d366f2`), then `CONFIRM=TRUE`, exit 0, manifest updated. Bucket ETag `95189273...-30` equals the local file's at an
 8 MiB part size; sizes equal (244,854,784).
 
+`habitat_modelling` (decision C(b)): verified pull (local md5 matched the manifest), 465 documents, 0 of 4,746 blocks
+free; `ACTION=update` over its build list plus `RFMHD7P5` (`scripts/logs/rag/20261204_update_habitat_modelling.log`,
+18:13 to 18:26 UTC): 505 documents, 40 added, 0 dropped, 0 of 5,529 blocks free. All 40 added are `RFMHD7P5`
+members, and all 49 of the `sockeye_kokanee` store's documents are now in it (9 were already). Pushed (dry run, then
+`CONFIRM=TRUE`, head `ef005a0e`); bucket ETag `e9afdffc...-173` equals the local file's at an 8 MiB part size,
+1,449,406,464 bytes, md5 `eb826420ba1fb9da60ed739b3c56196f`.
+
 ## Phase 5: what counts as support (written 2026-12-04, before reading for the answers)
 
 Decided before the reading, so the rule is not fitted to whatever was found:
@@ -431,6 +438,43 @@ Decided before the reading, so the rule is not fitted to whatever was found:
   (Holtby & Ciruna 2007's ~50 ha) is reported as that, not transferred to kokanee.
 - **What the rule may use.** Only fields of link's measures file; where the literature supports a criterion the file
   cannot express, the research file says so and counts nothing for it.
+
+### Meaning audit of `research/kokanee_sockeye.md` (2026-12-04; every sentence that says what a source says)
+
+Each read against its passage on the PDF page `0280`'s log gives (PDF pages throughout).
+
+| sentence (short) | source, page | verdict |
+|---|---|---|
+| kokanee, freshwater O. nerka, indigenous to lakes | Nelson 1968, p. 1 | holds |
+| distribution supports independent derivation from sockeye | Nelson 1968, p. 1 | holds (Nelson supports Ricker's hypothesis) |
+| lake-type sockeye and kokanee evolved repeatedly | Wood et al. 2008, p. 1 | holds (stated as the hypothesis's claim, consistent with evidence) |
+| Skeena kokanee evolved independently within many lakes | Gottesfeld & Rabnett 2007, p. 66 | holds ("generally believed") |
+| McCart studied both forms at Babine Lake | McCart 1970, p. 3 | holds |
+| Coquitlam and Alouette O. nerka residualized behind dams | Godbout et al. 2011, p. 1 | holds |
+| they reverted to anadromy after 25 generations | Godbout et al. 2011, p. 1 | holds ("appear capable") |
+| such a fish read as what link maps as kokanee | ours | marked as our reading (fixed in the audit) |
+| field key couplet names both forms; ends at sockeye (kokanee) | field key, p. 23 | holds; the couplet's terminal is one species |
+| second printing adds kokanee in most large Fraser lakes | field key, p. 54 | holds (was "Fraser version", an inference; fixed) |
+| trawling samples juvenile sockeye and kokanee together | RIC 1997, p. 18 | holds |
+| reconnaissance standard does not mention kokanee | RIC 2001 | holds: full-text search finds no "kokanee"; an absence, no quote possible |
+| range layer codes 1, 2, 8 overwritten from the records | link `research/species_presence.md` v0.95.1, line 98 | holds |
+| Cascadero Falls impassable, Thutade Lake kokanee | Williston genetics report, p. 36 | holds (dropped "native", which the sentence did not need) |
+| DFO assumed lake-type sockeye where no falls shown | Holtby & Ciruna 2007, p. 25 | holds (the map step when the catalogue was silent) |
+| juveniles differentiated by electrophoresis or otolith Sr/Ca | Shortreed et al. 2001, p. 9 | holds ("in some lakes"; was "in BC nursery lakes", fixed) |
+| no genetic character separates the forms consistently, 23 populations | Foote et al. 1989, p. 1 | holds |
+| otolith chemistry may not identify all individuals | Rieman et al. 1994, p. 1 | holds |
+| Skaha separation by thermal otolith marks | Hyatt et al. 2021, p. 5 | holds for 2005-2011 (2012-2017 added DNA; scoped in the audit) |
+| sockeye slimmer, longer caudal region, same size | Taylor & Foote 1991, p. 1 | holds |
+| Anderson Lake O. nerka >95 % kokanee, fall 2000 | Shortreed et al. 2001, p. 11 | holds (Gates Creek fry pass through to Seton Lake, p. 10; "spawn above the lake" was wrong, fixed) |
+| Trembleur 48 %, as with Stuart and Takla | Shortreed et al. 2001, p. 21 | holds |
+| Skaha hybridization concern | Veale & Russello 2016, p. 1 | holds |
+| about 50 ha lake-type rule; footnote, personal communication; kokanee not considered | Holtby & Ciruna 2007, p. 25 | holds |
+| native Williston kokanee diverged from Thutade; likely extirpated by Columbia lineage | Wilson 2021, p. 3 | holds |
+| Lake Sutherland landlocked a century above a dam; egg size | Quinn et al. 2015, p. 1 | holds ("can be told only with a study of its own" was an inference; reworded) |
+| "Kokanee have been stocked widely" | none | cut: no passage |
+
+Quantities checked against the script's log: 137, 37, 10, 132, 15, 126, 11, 117, 91, 82, 128, 54, 72, 91/46,
+126/11; the set differences (LHAF, LPCE, TABR against MIDR, OSPK, PARA) recomputed from the file.
 
 ## Errors Encountered
 

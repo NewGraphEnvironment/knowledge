@@ -242,22 +242,22 @@ Review changed: where this phase runs and what it needs; the `zotero:` rows' che
 
 ## Phase 4: build, query and push the store
 
-- [ ] On the machine decision 4 describes: Zotero has synced Phase 3's writes there, and every member's PDF is on disk
+- [x] On the machine decision 4 describes: Zotero has synced Phase 3's writes there, and every member's PDF is on disk
   under Zotero's storage (count them against the members and additions).
-- [ ] `ACTION=build STORE=sockeye_kokanee COLLECTIONS=RFMHD7P5`, logged to `scripts/logs/rag/`. The members it lists
+- [x] `ACTION=build STORE=sockeye_kokanee COLLECTIONS=RFMHD7P5`, logged to `scripts/logs/rag/`. The members it lists
   as left out must be exactly the recorded gap (no PDF, abstract only).
-- [ ] Count the store's distinct `origin` against the PDFs of the keys handed to the build: `0150` prints a dropped
+- [x] Count the store's distinct `origin` against the PDFs of the keys handed to the build: `0150` prints a dropped
   list only when it replaces a store, so on a first build a PDF skipped for having no text shows nowhere else. Each
   one absent is named in `findings.md` as OCR owed.
-- [ ] `ACTION=check STORE=sockeye_kokanee`: every row `ok`.
-- [ ] Four `ACTION=query` checks, one per question of link's, with the documents expected in the top 5 written in the
+- [x] `ACTION=check STORE=sockeye_kokanee`: every row `ok`.
+- [x] Four `ACTION=query` checks, one per question of link's, with the documents expected in the top 5 written in the
   log before each runs. A row whose `method` is `bm25` is a failed search, not a result. Report hits and misses as
   they fall.
-- [ ] Commit the CSVs and the logs before the push (the manifest records the head sha). Then `ACTION=push` as a dry
+- [x] Commit the CSVs and the logs before the push (the manifest records the head sha). Then `ACTION=push` as a dry
   run, read it, then `CONFIRM=TRUE`. Read the push's result before any verified connect, and compare the bucket
   object's ETag with the local file (try each part size that gives its part count).
-- [ ] Record in `findings.md`: documents, chunks, bytes, md5, build minutes.
-- [ ] `habitat_modelling` (decision C(b)), on the same machine:
+- [x] Record in `findings.md`: documents, chunks, bytes, md5, build minutes.
+- [x] `habitat_modelling` (decision C(b)), on the same machine:
       - pull the store with a verified connect (`ACTION=query`), and confirm the embedding service is running;
       - document count and free-page share (`pragma freelist_count` over `page_count`) before and after;
       - `ACTION=update STORE=habitat_modelling` over its whole list (`scripts/README.md`'s build line) plus

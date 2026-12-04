@@ -1,44 +1,28 @@
-duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /tmp/RtmpExUuig/duckdb
-This is removed when the R session ends.
-• Extensions are re-downloaded each session.
-• Secrets are lost.
-ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
-ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
-ℹ See ?duckdb_storage for details and alternatives.
 [dry run] would upload data/rag/habitat_modelling.duckdb -> s3://fresh-bc/rag/habitat_modelling.duckdb
-[dry run] merged manifest would hold: fraser, vca_refs, peace, pine, habitat_modelling, temperature, flow, bull_trout_grayling, sturgeon, statistics, westslope_cutthroat, bull_trout, fish_passage, coho
+[dry run] merged manifest would hold: fraser, vca_refs, peace, pine, habitat_modelling, temperature, flow, bull_trout_grayling, sturgeon, statistics, westslope_cutthroat, bull_trout, fish_passage, coho, sockeye_kokanee
 {
-  "date_updated": "2026-12-04T04:51:14Z",
+  "date_updated": "2026-12-04T18:27:43Z",
   "manifest_note": "Provenance is per store. Push must merge into this file, never replace it.",
   "chunking": "ragnar defaults (ragnar_store_ingest)",
   "generating_script": "cred::crd_store_push()",
   "stores": {
     "habitat_modelling": {
-      "documents": 465,
-      "chunks": 78762,
+      "documents": 505,
+      "chunks": 91869,
       "embedding_size": 768,
       "embedding_model": "nomic-embed-text",
       "ragnar_version": "0.4.0",
       "store_schema": "0.4.0",
       "store_name": "store_001",
-      "bytes": 1244147712,
-      "md5": "01502752bcb7e28e4396ceb918881fc8",
+      "bytes": 1449406464,
+      "md5": "eb826420ba1fb9da60ed739b3c56196f",
       "repo": "NewGraphEnvironment/knowledge",
-      "branch": "306-batch-32-0150-cred-item-record",
-      "head_sha": "a258f8186669978f661a0b648ef07e098b67504f",
+      "branch": "307-backlog-move-23-two-new-literature-store",
+      "head_sha": "ef005a0ebfeaff67dd456d2c83b71ee47142ef51",
       "built_by": "cred::crd_store_push()",
-      "date_completed": "2026-12-04T04:51:14Z"
+      "date_completed": "2026-12-04T18:27:43Z"
     }
   }
 } 
-duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /tmp/RtmpExUuig/duckdb
-This is removed when the R session ends.
-• Extensions are re-downloaded each session.
-• Secrets are lost.
-ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
-ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
-ℹ See ?duckdb_storage for details and alternatives.
-Uploading habitat_modelling.duckdb (1187 MB)
-Manifest updated -- now holds: fraser, vca_refs, peace, pine, habitat_modelling, temperature, flow, bull_trout_grayling, sturgeon, statistics, westslope_cutthroat, bull_trout, fish_passage, coho
+Uploading habitat_modelling.duckdb (1382 MB)
+Manifest updated -- now holds: fraser, vca_refs, peace, pine, habitat_modelling, temperature, flow, bull_trout_grayling, sturgeon, statistics, westslope_cutthroat, bull_trout, fish_passage, coho, sockeye_kokanee
