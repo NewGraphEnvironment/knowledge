@@ -1,11 +1,12 @@
 # What the literature and grayling capture records say about link's grayling `default`
 
-**Verified:** 2026-11-26 (the evidence); 2026-12-04 (the proposed baseline and its retune) · **Issues:** #140 (this
-evidence), #280 (the proposed baseline and its retune) and #139 (the baseline review); the FISS workbook records are
-#281 · **Produced by:** `data/literature_evidence.csv`'s GR rows
+**Verified:** 2026-11-26 (the evidence); 2026-12-04 (the proposed baseline and its retune, and the FISS workbook
+records) · **Issues:** #140 (this evidence), #280 (the proposed baseline and its retune), #139 (the baseline review) and
+#281 (the FISS workbook records) · **Produced by:** `data/literature_evidence.csv`'s GR rows
 (audited for meaning, `planning/archive/2026-11-issue-140-grayling-evidence/`), `research/grayling_life_history.md`, `data-raw/grayling_use.R`
 (`data/gr_use.csv`, log `scripts/logs/habitat/20261126_grayling_use.txt`), `data-raw/grayling_segments.R` (log
-`scripts/logs/habitat/20261126_grayling_segments.txt`); the baseline: `inst/method/baselines.csv`, `data-raw/baseline_repick.R`
+`scripts/logs/habitat/20261126_grayling_segments.txt`), `data-raw/grayling_workbook_use.R` (`data/gr_use_workbook.csv`, log
+`scripts/logs/habitat/20261204_grayling_workbook.txt`); the baseline: `inst/method/baselines.csv`, `data-raw/baseline_repick.R`
 and `scripts/0320-tune-run.R`'s `START=register` (logs `scripts/logs/habitat/20261204_*`) · **Status:** evidence
 gathered; a baseline proposed to link (#280), not yet adopted.
 
@@ -36,8 +37,9 @@ What the evidence says about link's six numbers:
   daily flow, the flow through a sampled pool), from below detection to about 400 m³/s. The catch rate is lowest under
   0.021 m³/s, where few visits caught fish of any kind; among visits that caught some fish it is not lower.
 
-Most visits that caught grayling, and nearly all the length of Hagen et al.'s critical-habitat segments, are in large
-rivers that link's stream rules leave to its river branch. The small-stream thresholds are where the evidence is
+Most visits that caught grayling, nearly all the length of Hagen et al.'s critical-habitat segments, and most of the
+grayling sites the Province's fish data submission workbooks add to FDIS are in large rivers that link's stream rules leave to its
+river branch. The small-stream thresholds are where the evidence is
 thinnest.
 
 ## The baseline we propose, and what the retune says
@@ -217,6 +219,62 @@ grayling records upstream, so it is never used here; access enters only as the t
 electrofishing samples rearing, not spawning: 1,357 of the 1,580 visits were fished in July to September, and the 175
 in May and June caught grayling on 11. The tables say nothing about where grayling spawn.
 
+## What the fish data submission workbooks add
+
+### In plain words
+
+The tables above count the Province's electrofishing export (FDIS). Consultants also submit their catches in Fish Data
+Submission workbooks, which cover later years and every method, and some are from the Upper Peace, where grayling are
+best studied. Until #281 the workbooks' grayling were not kept.
+
+`0250` keeps 388 of the workbook sites that record grayling, 1,100 fish, in 23 reports, nearly all in the Upper Peace
+(308 sites), the Lower Peace, the Pine and the Halfway. Most of the workbooks' other grayling records are surveys FDIS
+already holds: 1,544 measured electrofished grayling were dropped as already in FDIS and are not counted again. The rest were caught mostly by boat electrofishing (236
+sites), angling and methods the workbooks record only by code (`RS`, `TN`). Most electrofished sites record their
+seconds and fished length and width, but the tuning's reader takes effort only from rows coded `EF` (#346), so only 5
+sites carry an effort it reads and 4 the fished area it needs to score a visit.
+
+Placed on link's segments, 300 of the 315 sites on a segment (all in grayling's range) lie in double-line rivers, 245
+of them on rivers carrying 5 m³/s or more: the Peace and its large tributaries. Most of the 71 sites with no segment
+lie on river side channels and connectors too. Only 10 sites reach the small and mid-sized streams the
+tables above describe, and they fall in the classes where FDIS's grayling were
+caught (eight at or under 3.49 % gradient, all but one at or over 0.021 m³/s), and none carries an effort the tuning reads.
+They change nothing in the tables above or in
+the proposed baseline (#280). What they add is more of the picture this file already draws: where grayling are most
+studied, they were caught in large rivers.
+
+`0250` keeps a workbook site only where a species it keeps was caught, and these are only the sites where a grayling
+was, so they are grayling presences without the workbook visits that missed grayling, which the forms do hold. They
+cannot set a catch rate, and they are kept in their own table, `data/gr_use_workbook.csv`, beside `data/gr_use.csv`'s visits, with raw counts and no model.
+
+### How they were counted
+
+`scripts/0250` keeps grayling from the workbooks as a presence species: its counts with no size class, since no length
+classes are defined for grayling (`data/fiss_evidence.csv`, `species_group` `GR`). Its dedupe against FDIS drops a
+workbook site's electrofished fish where the site is an FDIS survey (same date and zone, within 50 m, a fish of the same
+species and length), as it does for every species. `data-raw/grayling_workbook_use.R` counts what is left by method and
+group, and places each site on the published build's link segments at the blue line and measure the workbook site was
+snapped to, taking its edge type, flow and width from its own Freshwater Atlas line as an FDIS visit's are. It then
+follows this file's population: in grayling's range, on a stream-branch edge type, not in a river polygon, a wetland or
+a lake, and no natural barrier downstream.
+
+| step | sites | fish |
+|---|---|---|
+| workbook sites with grayling | 388 | 1,100 |
+| on a Freshwater Atlas stream | 386 | 1,098 |
+| on a link segment | 315 | 986 |
+| in grayling's range | 315 | 986 |
+| on a stream-branch edge type | 13 | 104 |
+| not in a river polygon, wetland or lake | 13 | 104 |
+| no natural barrier downstream | 10 | 28 |
+
+The 71 sites with no link segment lie on side channels and connectors (edge types 1350, 1450 and 1100) where the
+published minimal network holds no segment at the site's measure. Boat electrofishing never scores in the tuning, which
+takes a workbook's effort only from rows coded `EF`. One of the 10 stream sites lies within 50 m of an FDIS
+visit on the same stream in the same month, a visit already counted above. A MAD class on a river polygon need not be the
+river's size, since a connector line carries its tributary's flow, and 51 river-polygon sites read under 0.2 m³/s; the
+log gives the river-polygon sites by MAD class only to show where they sit.
+
 ## Hagen et al.'s critical-habitat segments
 
 Hagen et al. 2026 map 85 critical-habitat segments for grayling in six Williston core areas, each with the life
@@ -305,4 +363,5 @@ The evidence is the proposed baseline's basis, and it is thin where link needs i
 with a review's class and widths fish selected, many of them large Williston rivers and the rest sites and reaches
 across BC, the Northwest Territories, Alaska, Alberta, Saskatchewan and Montana. The capture records are summer
 electrofishing on small and mid-sized streams, with most grayling captures on river polygons outside them, few spring
-visits (175 in May and June) and none aimed at spawning, and no FISS workbook records yet (#281).
+visits (175 in May and June) and none aimed at spawning. The FISS workbook records (#281) add 10 grayling sites on
+those streams, none with an effort the tuning reads.
