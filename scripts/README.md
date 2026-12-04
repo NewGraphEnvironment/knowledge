@@ -530,8 +530,7 @@ workbooks carry every method.
 - **Grayling as presence (#281):** `0250` keeps grayling (`GR`) with its counts and no size class: its rows are
   `size_class` `unmeasured`, carry `n_caught` and the Step 3 lengths, and have `species_group` `GR`, which
   `data/fdis_species_codes.csv` does not give it. That table stays as it is because it is a tracked source of the
-  methodology bundle, and a group there would send grayling through `0240`'s and `0310`'s size classing, which has no
-  grayling breaks. Its electrofished fish at sites that are an FDIS survey drop as every species' do; the reconcile's
+  methodology bundle, and a group there would send grayling through `0240`'s size classing, which has no grayling breaks. Its electrofished fish at sites that are an FDIS survey drop as every species' do; the reconcile's
   `presence_species_in_fdis` counts them by method.
 - **Life stage vs length:** `data/fiss_stage_vs_class.csv` compares the Step 2 label with the length
   class per fish and per Step 2 row.

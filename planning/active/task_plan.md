@@ -18,7 +18,7 @@ section.
 - **`data/fdis_species_codes.csv` stays as it is; 0250 names grayling itself.** The issue proposes giving GR a
   `species_group`. That file is a tracked source of the methodology bundle (`data-raw/vignette_method.R` line 566,
   `f_codes`), so any change to it stales `method.rds` and fails `test-vignette-data.R` until a promotion, and a GR
-  group would also send GR fish through `knw_size_class()` in `0240` and `knw_fdis_species()` (0310), which need GR
+  group would also send GR fish through `knw_size_class()` in `0240` (not `knw_fdis_species()` in 0310, which classes only the groups the breaks tile: corrected by code-check round 4), which needs GR
   length breaks in `data/fdis_size_breaks.csv`, a class definition nobody has made. Instead 0250 gets a script-level
   `presence_species <- "GR"`: those codes are kept with `species_group = "GR"` in its output, are never size-classed,
   and so land as `size_class = "unmeasured"` rows carrying `n_caught` (0250's existing formula: measured fish with no

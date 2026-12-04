@@ -34,8 +34,8 @@
 #     Step 3 fish is presence with unknown abundance (n = NA), as in 0240.
 #   - PRESENCE SPECIES (#281): grayling (GR) is kept with its counts and no size class.
 #     data/fdis_species_codes.csv gives GR no species_group, and stays so: it is a tracked source
-#     of the methodology bundle, and a group there would send GR through 0240's and 0310's size
-#     classing, which has no GR breaks. So this script names GR itself (`presence_species`), gives
+#     of the methodology bundle, and a group there would send GR through 0240's size classing,
+#     which has no GR breaks. So this script names GR itself (`presence_species`), gives
 #     it its code as its group (`species_group = "GR"` here and nowhere in the codes table), and
 #     writes its fish as `unmeasured` rows carrying n_caught; Step 3 lengths still set
 #     min_length_mm and max_length_mm. Its electrofished fish at sites that are an FDIS survey drop
