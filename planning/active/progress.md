@@ -56,3 +56,15 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 0 and Phase 1, 2026-12-03 (resume)
+
+- Merged origin/main (no plan file moved on main in a way that touches a phase); recorded the gate answers (1a, 2a, 3a).
+- cred 0.17.0 on m4 and m1. Batch 31 members check: both FREE.
+- `data-raw/zotero_upload_check.py`: nine red and (g) green on the old code (the API omits trashed children), ten green
+  after `0153`'s `trash()`/`upload()` and `0270`'s `pdf_children()`/`clear_empty()`/`plain()` changes.
+- Measured `numChildren` (counts trashed children): no second parent from `0153`; the stranded-report gap filed as #334.
+- One entity item (PCNQD8KE) patched through `0275`; no empty PDF attachment in the group; `0270` on coho dry and live
+  identical to the run before the edits.
+- Commits: 2d861eaf, a03a7802, and the Phase 3 share below.
+- Next: `/code-check branch`, archive batch 31's record, open its pull request; batch 32 on a second branch.

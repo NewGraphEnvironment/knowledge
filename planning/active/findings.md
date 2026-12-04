@@ -79,8 +79,8 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
   - `0153`'s `existing_report_ids()` reads a report whose only attachment was trashed as filed with attachments, and
     skips it: no second parent item is made (the plan's conditional fix does not apply), but the report stays
     without a file, as it does today with an empty attachment (also counted). The docstring's "items with zero
-    attachments are re-filed" holds only for an item that never had a child. A pre-existing gap: filed as its own
-    issue naming move 22 (Phase 3), not fixed in this batch.
+    attachments are re-filed" holds only for an item that never had a child. A pre-existing gap: filed as #334, naming move 22,
+    not fixed in this batch.
   - The plan's test (g) assumed the API lists trashed children with `deleted`; it does not by default. `0270`'s PDF
     read still skips a `deleted` child (cheap, and right if a caller ever asks with `includeTrashed`), and the fake
     models the API as measured, so (g) is a check that a trashed attachment does not count, green on the current code

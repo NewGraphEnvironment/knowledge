@@ -101,7 +101,7 @@ resume. These are mechanism choices made while planning, each with why. The Plan
   and `file_report()` would create a second parent item; then make `0153` find the existing parent by its report id
   and attach to it, and say so in the step. Record the measured answer in `findings.md`. **Measured: it does count a
   trashed child**, so no second parent is made; the report stays unfiled as it does today with an empty attachment,
-  which is filed as its own issue (Phase 3). The children listing omits trashed children, so test (g) is green on the
+  which is filed as #334. The children listing omits trashed children, so test (g) is green on the
   current code too (findings).
 - [x] `scripts/0270-habitat-collection-build.py`: one GET of the item's children serves `has_pdf()` and the list of
   live (not `deleted`) imported PDF attachments with no `md5`; `has_pdf()` skips trashed children. After `upload()`
@@ -180,6 +180,12 @@ resume. These are mechanism choices made while planning, each with why. The Plan
 - [ ] `/planning-archive`, then `/gh-pr-push` with `Closes #306`, `Closes #286`, `Closes #278`, `Closes #130`,
   `Closes #290`, and `Closes #14` only where decision 2 moved its open asks to the filed issue (per decision 3, the
   batch 31 pull request names only #286 and #278).
+
+Batch 31's share of this phase, done on this branch before its own pull request (decision 3): `scripts/README.md`'s
+`0270` and `0153` sections (Phase 1), the NEWS development heading and its batch 31 bullet, batch 31's sentence in
+`planning/backlog.md` (move 28 still waits on move 22, because it edits `0153`, `0275`, `CLAUDE.md` and
+`scripts/README.md`, which this move edits too), #286's boxes ticked, #278's decision written into its body, and #334
+filed for the gap the `numChildren` measurement found. `CLAUDE.md` holds no sentence batch 31 changes.
 
 ## Owed at the end (reported, done after merge)
 
