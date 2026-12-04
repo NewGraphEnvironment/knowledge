@@ -1,4 +1,4 @@
-PASS (a) 500 at file authorization: auth-fail 500; attachment K0000002 trashed
+PASS (a) 4xx at file authorization: auth-fail 403; attachment K0000002 trashed
 PASS (b) S3 HTTPError: s3-403; attachment K0000002 trashed
 PASS (c) registration refused with a 4xx: register-400; attachment K0000002 trashed
 PASS (d) S3 URLError: error URLError; attachment K0000002 trashed
@@ -6,7 +6,7 @@ PASS (e) registration 412 after a landed try: uploaded
 PASS (f) an earlier empty attachment is cleared: member; pdf uploaded; trashed empty K0000002; member; pdf present; trashed empty K0000006
 PASS (g) a trashed PDF is not present: trashed PDF not counted
 PASS (h) dry run writes nothing, names the trash: member; would upload a.pdf; would trash empty K0000002; member; pdf present; would trash empty K0000005
-PASS (i) a failed trash is TRASH-FAIL: auth-fail 500; TRASH-FAIL K0000002 (patch-500); member; pdf present; TRASH-FAIL K0000003
+PASS (i) a failed trash is TRASH-FAIL: auth-fail 403; TRASH-FAIL K0000002 (patch-500); member; pdf present; TRASH-FAIL K0000003
 PASS (j) CrossRef container-title entity: Computational Statistics & Data Analysis
 PASS (k) an empty attachment of another name is kept: member; pdf present
 PASS (l) a recent empty attachment is kept: member; pdf present
@@ -15,5 +15,8 @@ PASS (n) a failed read-back leaves the attachment: register-500; attachment K000
 PASS (o) the trash refuses an attachment holding the bytes: uploaded
 PASS (p) a 502 at registration leaves the attachment: register-502; attachment K0000002 UNSETTLED, left
 PASS (q) a dropped registration leaves the attachment: error ConnectionResetError; attachment K0000002 UNSETTLED, left
+PASS (r) a 502 at authorization leaves the attachment: auth-fail 502; attachment K0000002 UNSETTLED, left
+PASS (s) a dropped authorization leaves the attachment: error ConnectionResetError; attachment K0000002 UNSETTLED, left
+PASS (t) an empty attachment a file lands on is kept: member; pdf present; kept K0000003: holds a file now
 
-17 of 17 passed
+20 of 20 passed

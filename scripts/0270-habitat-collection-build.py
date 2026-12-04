@@ -314,7 +314,12 @@ def clear_empty(empty, names, dry):
     keys = [k for k, name in empty if name in names]
     if dry:
         return [f"would trash empty {k}" for k in keys]
-    return [f"trashed empty {k}" if z.trash(k) == "trashed" else f"TRASH-FAIL {k}" for k in keys]
+    steps = []
+    for k in keys:
+        t = z.trash(k, empty_only=True)     # refused if a file has landed on it since the listing
+        steps.append(f"trashed empty {k}" if t == "trashed" else
+                     f"kept {k}: holds a file now" if t.startswith("holds ") else f"TRASH-FAIL {k}")
+    return steps
 
 
 def _year(date):

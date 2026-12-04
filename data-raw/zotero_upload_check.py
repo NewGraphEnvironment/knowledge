@@ -14,7 +14,7 @@ the fake and any other URL raises. The fake follows the Web API as measured on
 `md5` only once its file is registered.
 
 Cases:
-  (a) a 500 at the file-authorization step, (b) an S3 HTTPError, (c) a registration
+  (a) a 4xx at the file-authorization step, (b) an S3 HTTPError, (c) a registration
       refused with a 4xx and (d) an S3 URLError (dropped connection) each return a status
       that is not a success and leave the attachment upload() created in the trash;
   (e) a registration that returns 412 while the attachment holds the bytes' md5 (a
@@ -32,7 +32,10 @@ Cases:
   (o) an attachment that comes to hold the bytes' md5 between the read-back and the
       trash's own read is not trashed, and the upload reads `uploaded`;
   (p) a registration answered with a 5xx and (q) one whose connection drops after it was
-      sent leave the attachment, saying UNSETTLED: the server may still commit it.
+      sent leave the attachment, saying UNSETTLED: the server may still commit it;
+  (r) a 502 at authorization and (s) a connection dropped there do the same (authorization
+      attaches a file through the server's md5 dedup);
+  (t) an empty attachment that comes to hold a file after ensure() listed it is kept.
 
 Exit status 1 when any case fails.
 ---------------------------------------------------------------------------
@@ -62,6 +65,7 @@ class Fake:
         self.items, self.n, self.writes, self.fail = {}, 0, [], dict(fail or {})
         self.pending = {}                     # attachment key -> md5 sent at authorization
         self.gets = {}                        # attachment key -> GETs served
+        self.fill = {}                        # key -> md5 that lands on it at its next single-item GET
 
     def add(self, data):
         self.n += 1
@@ -83,6 +87,8 @@ class Fake:
             if not it:
                 return 404, b"Not found"
             n = self.gets[parts[1]] = self.gets.get(parts[1], 0) + 1
+            if parts[1] in self.fill:
+                it["data"]["md5"] = self.fill.pop(parts[1])
             if it["data"].get("itemType") == "attachment" and parts[1] in self.pending:
                 if self.fail.get("readback") == "fail" and n == 1:
                     return 500, b"server error"
@@ -106,6 +112,8 @@ class Fake:
         if method == "POST" and len(parts) == 3 and parts[2] == "file":
             key, body = parts[1], urllib.parse.parse_qs(data.decode())
             if "upload" not in body:                               # authorization
+                if self.fail.get("auth") == "raise":
+                    raise ConnectionResetError("connection reset after the request was sent")
                 if "auth" in self.fail:
                     return self.fail["auth"], b"server error"
                 self.pending[key] = body["md5"][0]
@@ -240,7 +248,7 @@ def case_h():
 
 
 def case_i():
-    fake = Fake({"auth": 500, "patch": 500})
+    fake = Fake({"auth": 403, "patch": 500})
     install(fake)
     par = parent(fake)
     res = z.upload(par, PDF, "a.pdf")
@@ -303,6 +311,19 @@ def unsettled(fail):
     return case
 
 
+def case_t():
+    fake = Fake()
+    install(fake)
+    par = parent(fake)
+    pdf_attachment(fake, par, md5=hashlib.md5(PDF).hexdigest())
+    late = pdf_attachment(fake, par)
+    fake.fill[late] = "f" * 32          # lands between the children listing and the trash's own read
+    steps = m270.ensure(par, "COLL", False, lambda: None)
+    assert not fake.items[late]["data"].get("deleted"), f"trashed an attachment holding a file: {steps}"
+    assert f"kept {late}: holds a file now" in steps, steps
+    return "; ".join(steps)
+
+
 def case_o():
     fake = Fake({"register": 400, "readback": "late"})
     install(fake)
@@ -315,7 +336,7 @@ def case_o():
 
 
 CASES = [
-    ("a", "500 at file authorization", failed_upload({"auth": 500})),
+    ("a", "4xx at file authorization", failed_upload({"auth": 403})),
     ("b", "S3 HTTPError", failed_upload({"s3": "http"})),
     ("c", "registration refused with a 4xx", failed_upload({"register": 400})),
     ("d", "S3 URLError", failed_upload({"s3": "url"})),
@@ -332,6 +353,9 @@ CASES = [
     ("o", "the trash refuses an attachment holding the bytes", case_o),
     ("p", "a 502 at registration leaves the attachment", unsettled({"register": 502})),
     ("q", "a dropped registration leaves the attachment", unsettled({"register": "raise"})),
+    ("r", "a 502 at authorization leaves the attachment", unsettled({"auth": 502})),
+    ("s", "a dropped authorization leaves the attachment", unsettled({"auth": "raise"})),
+    ("t", "an empty attachment a file lands on is kept", case_t),
 ]
 
 if __name__ == "__main__":
