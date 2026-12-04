@@ -15,7 +15,7 @@ Start it with `/planning-init <this issue> park review`.
   #326, #327, #328, #329, #331 and #333, filed since the 2026-12-03 pass. None of the eleven has a comment.
 - In flight (an `in-flight` claim or a pushed branch): move 18 (#270, branch `270-backlog-move-18-…`, whose gate split
   #333 off), move 22 (#306), #280 (baselines track) and #219 (habitat-map track). No open pull request.
-- Soul's research-file check flags 13 files: for length `bayesian_alignment.md` (4,836 words, #263),
+- The research-file check flags 13 files: for length `bayesian_alignment.md` (4,836 words, #263),
   `bull_trout_life_history.md` (8,745, #264), `fdis_export.md` (4,494, six sections, #266), `habitat_thresholds_tuned.md`
   (7,275, eight sections, #267), `grayling_life_history.md` (12,690, #292), `field_gradient.md` (4,903, #329), and
   `bull_trout_tuned.md`, `chinook_rearing_tuned.md` and `grayling_rearing_tuned.md` (carried by #211); for age
@@ -146,7 +146,7 @@ for moves 29 to 32). Step 5 writes the file from it, with the owner's answers.
  
 +**Verified:** 2026-12-04 against 84 open issues · **Produced by:** a read of the 11 open issues the file did not name
 +(#263, #264, #266, #267 and #292, left open in batch 29 when move 20 merged; #326 to #329, #331 and #333) and their
-+comments; each premise checked against `origin/main` 8bb4b42a (soul's research-file check still flags the five folds'
++comments; each premise checked against `origin/main` 8bb4b42a (the research-file check still flags the five folds'
 +files for length, the three re-verifies' for age and `research/field_gradient.md` at 4,903 words; `inst/method/baselines.csv`,
 +which #331 writes chinook's rows into, does not exist until #280 lands; `R/bcfishobs_match.R` matches by the FDIS
 +collection id alone, which a workbook record lacks); link's open work on the threshold table chinook's baselines feed

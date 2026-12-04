@@ -26,7 +26,7 @@ provenance track; no closures, no new move
 `origin/main` f8d4b6e9 (`knw_link_flow()` writes its temporary table with no `ANALYZE`; the score cache's `spec` holds
 neither the stream-size column nor the walk source; `data-raw/chinook_window_tune.R` anchors on `^## Phase 2:`; `pkg/`
 no longer exists); cred's open work on store identity (#14 waits on it) and cred's `crd_store_build()`, which builds
-only from Zotero keys (#16); soul's research-file check, which flagged eleven files for length: seven new issues,
+only from Zotero keys (#16); the research-file check, which flagged eleven files for length: seven new issues,
 #263 to #269, three files covered by #211 and its generated pages, one by #261 · batches 12 and 27, named at move 7's
 gate, get sections; moves 17 to 21; #248 becomes move 17's umbrella; #17's title and body, and #2's body, rewritten
 to name no private repo or project; no closures
@@ -46,14 +46,14 @@ and the item record #14 waited on (cred 0.9.0 already prints only the pushed sto
 is `no_response` in `data/tune/CH_spawn_summary.csv`, and #276's parameter-set tables are not yet on `main`;
 `data-raw/sample_site_gradient_check.R` still classes a surveyed length of 0 m under 50 m; no tracked file cites the
 duplicate Site Card key; the stream-splits article's prose names neither network's cut tokens); link's open work on its
-minimal network and its province-wide parent-gradient build, which batch 41's sentence names; soul's research-file
+minimal network and its province-wide parent-gradient build, which batch 41's sentence names; the research-file
 check, which flagged thirteen files: four new issues (three for age, one for length), five files carried by batch 29,
 three by #211 and the pages it files when it lands, one by #311 · the pass's own issue, #324 · batch 41 joins move 27;
 #311 and #318 are singles; #320 and #322 are named on the gradient track and #323 on the baselines track; no closures
 
 **Verified:** 2026-12-04 against 84 open issues · **Produced by:** a read of the 11 open issues the file did not name
 (#263, #264, #266, #267 and #292, left open in batch 29 when move 20 merged; #326 to #329, #331 and #333) and their
-comments; each premise checked against `origin/main` 8bb4b42a (soul's research-file check still flags the five folds'
+comments; each premise checked against `origin/main` 8bb4b42a (the research-file check still flags the five folds'
 files for length, the three re-verifies' for age and `research/field_gradient.md` at 4,903 words; `inst/method/baselines.csv`,
 which #331 writes chinook's rows into, does not exist until #280 lands; `R/bcfishobs_match.R` matches by the FDIS
 collection id alone, which a workbook record lacks); link's open work on the threshold table chinook's baselines feed
@@ -123,8 +123,8 @@ done in PR #325; then #302 and #303, in #301's order), access (#132, `track:acce
 `track:gradient`: #235 done in move 15 and #317 in PR #321; #320 next, on
 `data-raw/sample_site_gradient_check.R` and `research/field_gradient.md`, which no open move holds; then #322, which
 also edits `data-raw/site_gradient_check.R`, `CLAUDE.md` and `research/fdis_export.md` (`research/fdis_export.md` is in
-moves 29 and 32, `CLAUDE.md` in every open move but 29 to 32), so move 29's gate settles whether
-#322 or #266's fold of `research/fdis_export.md` goes first; #71 a member; its windows and lidar wait on fresh#257). Move 9 split into the
+moves 29 and 32, `CLAUDE.md` in every open move but 29 to 32), so it runs beside no open move: move 29's gate settles
+whether #322 or #266's fold of `research/fdis_export.md` goes first, and #322 and move 32 run one after the other; #71 a member; its windows and lidar wait on fresh#257). Move 9 split into the
 two on 2026-11-18, at its gate. Timing (#243, `track:timing`, 2026-11-19): #240 first, in move 16; then #241 (Skeena
 groups, the BULK and MORR chinook rows among them) and #242 (Fraser and Thompson groups), each after #240.
 
@@ -748,7 +748,8 @@ baselines track's #281 also edits `0250` (grayling records); link's open work on
 could take class-3 records, so the class table names each record's source. `scripts/0310-evidence-build.R` calls
 `knw_bcfishobs_match()`, so a change to its signature reaches it; a new exported matcher goes into `_pkgdown.yml`'s
 reference index. Waits on move 29 (`research/fdis_export.md`); move 18, which edited it, `_pkgdown.yml` and
-`NAMESPACE`, merged in PR #336; move 27, whose batch 38 edits `_pkgdown.yml`, waits on this move. Gate: the match
+`NAMESPACE`, merged in PR #336; the gradient track's #322 also adds to `research/fdis_export.md`, so it and this move
+run one after the other; move 27, whose batch 38 edits `_pkgdown.yml`, waits on this move. Gate: the match
 tolerances; a tracked table or a research file only; which new bcfishobs load.
 
 **Touches:** `R/bcfishobs_match.R`, a new `tests/testthat/test-bcfishobs_match.R`, `scripts/0250-fiss-evidence.R`,
