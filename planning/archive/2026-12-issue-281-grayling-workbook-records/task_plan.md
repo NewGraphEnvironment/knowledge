@@ -138,14 +138,14 @@ section.
 
 - [x] `NEWS.md` bullet (data and evidence change; `Bump: patch` in the PR body).
 - [x] `/code-check branch` (three-round floor), fixes as follow-up commits.
-- [ ] `/planning-archive`, then `/gh-pr-push` (`Closes #281`).
+- [x] `/planning-archive`, then `/gh-pr-push` (`Closes #281`).
 
 ## Validation
 
 - [x] Tests pass
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: 0250's baseline run reproduces the tracked outputs before any edit; after the edit, the
 old rows are byte-identical and only GR rows are added, with the reconcile passing; `gr_use.csv` byte-identical after
