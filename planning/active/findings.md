@@ -219,6 +219,89 @@ Expected (written before the run) against found: the Williston, Endako, Francois
 `peace` and `fraser` as expected; the miss in the expectation was `habitat_modelling`, which held the field key, Ford
 et al. 1995 and Gottesfeld and Rabnett.
 
+### Second confirmation pass (2026-12-04, after the store search)
+
+- Shortreed, Morton, Malange & Hume 2001, CSAS Res. Doc. 2001/098, "Factors limiting juvenile sockeye production and
+  enhancement potential for selected B.C. nursery lakes": catalogue record publications.gc.ca 9.807014; open copy
+  psf.ca `Download-PDF190-1.pdf` fetched as `shortreed2001.pdf` (70 pp., `%PDF`, title page read). It names how lake
+  surveys told juvenile sockeye from kokanee (electrophoresis, otolith Sr/Ca) and reports lakes where >95 % of
+  limnetic fry were kokanee (question 2).
+- Holtby & Ciruna 2007, CSAS Res. Doc. 2007/070, "Conservation units for Pacific salmon under the Wild Salmon Policy":
+  DFO landing page `csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm`; open copy psf.ca
+  `Download-PDF575-1.pdf` fetched as `holtby2007.pdf` (358 pp., title page read). It leaves kokanee out of the units
+  (footnote 19). p. 17: sockeye were classed lake-type where seen at, in or above a lake "larger than approximately
+  50 ha", footnote 20 calling that the minimum area for a self-perpetuating lake-type population, from a personal
+  communication; where the catalogue was silent, sockeye were assumed to reach a lake with no evidence of waterfalls,
+  cataracts or abrupt elevation changes. So a lake-area figure exists for sockeye, not for kokanee, and rests on a
+  personal communication (question 3's lake-area alternative; question 1's barrier).
+- Nelson 1968a: open scan in Montana State's Behnke archive (`robert-behnke/objects/2491-22-02.pdf`), fetched as
+  `nelson1968a.pdf` (8 pp., the journal pages, title read).
+- Rieman, Myers & Nielsen 1994: the Behnke archive's `2491-22-01.pdf`, fetched as `rieman1994.pdf`, is the 40-page
+  typescript manuscript (headed 1993), **not the version of record**: its row says so, and the version of record stays
+  on the hand-download list.
+- Hume, Shortreed & Morton 1996: open copy on NCEAS's monitoring knowledge base, fetched as `hume1996.pdf` (15 pp., the
+  journal pages from p. 719, title and authors read).
+- Wood 1995 (an AFS symposium chapter): no catalogue record, no DOI found in CrossRef or by web search; **dropped**
+  (named here, on no list).
+- The field key is already a group item (`44PTFGQ3`, `mcphail_carveth1993FieldKey`, 2 PDFs): a members row, not an
+  addition; `fieldkey.pdf` is not filed.
+- Owner's sourcing route (2026-12-04): Canadian Science Publishing papers are pay per view; search ResearchGate first,
+  then "<title> pdf". Web searches for the 14 closed titles with "pdf" found the three copies above and nothing for
+  the other 11; ResearchGate needs a person's browser (this session has no browser control), so those 11 are the
+  owner's to try there.
+
+### Candidate table (2026-12-04)
+
+Questions: 1 which records count as kokanee; 2 `KO` in sockeye lakes, kokanee or juvenile sockeye; 3 deciding the
+pending rows (records, sites, lake area); 4 introduced and stocked kokanee; B baselines; L core life history (C(b)).
+
+| work | DOI or URL | held / to add | PDF route | bears on |
+|---|---|---|---|---|
+| the 8 keyed members of `RFMHD7P5` | | held | Zotero | L, B |
+| `K4MCXZR7`, `ZIG4UXLQ` (standalone PDFs) | | parent to add | `zotero:` | L |
+| the 22 group items judged in scope above | | held | Zotero (`UYPBN25D` `zotero:`) | 1, 2, 4, L |
+| McPhail & Carveth 1993, field key | | held `44PTFGQ3` | Zotero | B, 2 |
+| Ford et al. 1995, kokanee literature review | | held `BYBWUKUG` | Zotero | L, 4 |
+| Roberge et al. 2002, life history of BC freshwater fishes | | held `B3TYJ9I9` | Zotero | L, B |
+| Gottesfeld & Rabnett 2008, Skeena fish populations | | held `MK6VKBZX` (`ZVQW88AW` same title) | Zotero | 2, L |
+| Carbon Creek project evaluation | | held `62KQQM5P` | Zotero | 4 |
+| Beacham & Withler 2017 | 10.1371/journal.pone.0183713 | add | fetched | 1, 2 |
+| Elliott, Ward & Russello 2020 | 10.1139/cjfas-2019-0034 | add | fetched (accepted manuscript) | 2, 4 |
+| Foerster 1968, Bulletin 162 | WAVES 9969.pdf | add (no DOI) | fetched | L, B |
+| RIC 2001, reconnaissance inventory standards | gov.bc.ca risc recce2c.pdf | add (no DOI) | fetched | B |
+| RIC 1997, fish collection methods and standards | gov.bc.ca risc fishml04.pdf | add (no DOI) | fetched | B, 2 |
+| Shortreed et al. 2001, CSAS 2001/098 | psf.ca | add (no DOI) | fetched | 2, L |
+| Holtby & Ciruna 2007, CSAS 2007/070 | DFO landing page | add (no DOI) | fetched | 3, B |
+| Nelson 1968a | 10.1139/f68-032 | add | fetched (scan) | 1, B |
+| Rieman, Myers & Nielsen 1994 | 10.1139/f94-009 | add | fetched (manuscript) | 2 |
+| Hume, Shortreed & Morton 1996 | 10.1139/f95-237 | add | fetched | 2, L |
+| Wood et al. 2008 | 10.1111/j.1752-4571.2008.00028.x | add | owner (PMC) | 1 |
+| Veale & Russello 2016 | 10.1111/eva.12430 | add | owner (PMC) | 2, 4 |
+| Hyatt et al. 2021, Skaha reintroduced sockeye and resident kokanee | 10.1002/nafm.10635 | add | owner (Wiley OA) | 2, 4 |
+| Hyatt et al. 2018, Osoyoos sockeye capacity | 10.2174/1874401x01811010001 | add | owner | 2 |
+| McCart 1970, UBC thesis | UBC open collections 1.0101938 | add (no DOI) | owner | 2, L |
+| Wilson 2021, UNBC thesis | 10.24124/2021/59210 | add | owner | 4 |
+| Ricker 1938; Ricker 1959; Foote et al. 1989; Lemay & Russello 2015; Taylor & Foote 1991; Godbout et al. 2011; McGurk 2000; Quinn et al. 2015; Nelson 1968b; Taylor et al. 1996; Wood & Foote 1996 | DOIs above | add | owner (ResearchGate), else `none` with abstract, else gap | 1, 2, 4 |
+
+Not had: Burgner 1991 and McPhail 2007 (books, no open copy), Wood 1995 (dropped, unconfirmed). The provincial range
+layer is a data source, read through link's note, not filed.
+
+### Coverage (2026-12-04)
+
+- **1** (what counts as kokanee): Nelson 1968a, Wood et al. 2008, Taylor et al. 1996 (independent origins); Godbout et
+  al. 2011 and Quinn et al. 2015 (landlocked fish above a dam reverting or keeping sockeye traits) if had.
+- **2** (`KO` in sockeye lakes): Shortreed et al. 2001 (electrophoresis, otolith Sr/Ca, shares by lake), Rieman et al.
+  1994 (Sr/Ca, how well it separates), RIC 1997 (trawls sample both together), the field key (does not separate the
+  forms), Hume et al. 1996, Hyatt et al. 2021.
+- **3** (pending rows): Holtby & Ciruna 2007 gives about 50 ha as the minimum lake for lake-type sockeye (not
+  kokanee; a personal communication); **no source found
+  that sets a count of records or sites for calling a population present**: searched in the five stores and by the
+  candidates above. That absence is a finding for the research file.
+- **4** (introduced): the Williston reports, Wilson 2021, Ricker 1959, McGurk 2000 (natural and introduced
+  populations), Ford et al. 1995, Carbon Creek.
+- **B** (baselines): the field key, RIC 1997 and 2001, Foerster 1968, Roberge et al. 2002; McPhail 2007 not had; the
+  range layer through link's note.
+
 ## Errors Encountered
 
 | Error | Resolution |

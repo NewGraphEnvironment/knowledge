@@ -138,7 +138,7 @@ No owner gate ran in this pane. These are mechanism choices made in the plan (pl
   `source` "#304: in species/sockeye_kokanee before this issue". For the two standalone PDFs (`K4MCXZR7`, `ZIG4UXLQ`)
   plan a parent item (an additions row with `pdf` = `zotero:<attachment key>`; `0270` gives it a parent and leaves the
   standalone a member); for `JQT2A9EM` look for a PDF.
-- [ ] Read each of the group's kokanee and sockeye items outside the collection (title search, then the item's PDF
+- [x] Read each of the group's kokanee and sockeye items outside the collection (title search, then the item's PDF
   title page, never the title match alone) and mark the ones in scope (decision C(b)). Each
   becomes a members row. Where the group holds a work twice, the member is the keyed copy that has a PDF; a trashed
   copy is restored, not recreated. List every duplicate pair or triple, with keys, in `findings.md`; merge none.
@@ -149,15 +149,15 @@ No owner gate ran in this pane. These are mechanism choices made in the plan (pl
   `sturgeon`). A hybrid search row whose `method` is `bm25` is a failed search: restore the embedding service and
   search again. A report found only in a harvest store joins only if the group holds it as an item (check by title,
   then its title page).
-- [ ] Build the candidate table in `findings.md`: citation, DOI or URL, held (group item key) or to add, PDF route,
+- [x] Build the candidate table in `findings.md`: citation, DOI or URL, held (group item key) or to add, PDF route,
   which of link's four questions it bears on. Start from the list under "Starting points" below. **Every starting
   point is unverified**: it is the planner's recollection, with no DOI checked.
-- [ ] Confirm each candidate exists, and copy the confirmation into `findings.md`: for a journal article, its DOI's
+- [x] Confirm each candidate exists, and copy the confirmation into `findings.md`: for a journal article, its DOI's
   CrossRef record (title, creators, year), the DOI taken from a search result or the paper, never typed from memory;
   for grey literature, a library catalogue record or the publisher's page for the document. A candidate with no
   confirmation line is dropped and named. Nothing unconfirmed goes on any later list (the CSVs, the gap list, the
   hand-download list, an issue body).
-- [ ] Check coverage: each of the four questions, and the baselines, has at least one confirmed source that addresses
+- [x] Check coverage: each of the four questions, and the baselines, has at least one confirmed source that addresses
   it directly, or `findings.md` says which has none and what was searched (that absence is a finding for the research
   file).
 
