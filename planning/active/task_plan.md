@@ -189,33 +189,33 @@ title-page check moved to Phase 2, where the PDFs are; the three ways an unconfi
 
 ## Phase 2: PDFs and the two CSVs (no Zotero writes)
 
-- [ ] For each confirmed candidate not held with a PDF, search the open-copy routes before calling it unavailable:
+- [x] For each confirmed candidate not held with a PDF, search the open-copy routes before calling it unavailable:
   the title with "pdf", author and institution pages, OpenAlex and Semantic Scholar open-access locations, DFO's
   WAVES library, UBC's open collections. Check that a copy is the version of record, or note that it is not. Keep
   downloads in the ignored `data/rag/pdf/sockeye_kokanee/`.
-- [ ] Check every PDF URL returns a body starting `%PDF` (through `0153`'s `fetch`), and that each local-path and
+- [x] Check every PDF URL returns a body starting `%PDF` (through `0153`'s `fetch`), and that each local-path and
   `zotero:` source exists and starts `%PDF`: `0270`'s dry run returns at `would create` before it reads any PDF, so a
   bad source otherwise shows only in the live run, as a parent with no PDF.
-- [ ] Read each PDF's title page against its confirmation line (title, creators, year). For a DOI row set `override`
+- [x] Read each PDF's title page against its confirmation line (title, creators, year). For a DOI row set `override`
   where CrossRef is wrong (capitals, a split surname, an institution deposited as an author, markup in the title). A
   row with no DOI takes no `override` and cannot be corrected by a re-run (a changed title files a second item), so
   its fields are right before the live run.
-- [ ] A work that is not a journal article (a book, a chapter, a thesis, a bulletin, a report) is a row with its own
+- [x] A work that is not a journal article (a book, a chapter, a thesis, a bulletin, a report) is a row with its own
   metadata and an empty `DOI`: `0270` files every DOI row as a journal article. A chapter's editors go in the book
   title only.
-- [ ] A work with no PDF anywhere: an additions row with `pdf` = `none` only where it has a DOI whose CrossRef record
+- [x] A work with no PDF anywhere: an additions row with `pdf` = `none` only where it has a DOI whose CrossRef record
   carries an abstract, read and found to be that paper's; otherwise it stays out of the CSV and goes on the gap list
   in `findings.md` with what was tried. A copy only a person can download (a site that asks for a human check) goes on
   the hand-download list.
-- [ ] Dedupe every addition by title and DOI against every library, trash included, from a guarded copy. A live group
+- [x] Dedupe every addition by title and DOI against every library, trash included, from a guarded copy. A live group
   copy becomes a members row, never an addition.
-- [ ] Write `data/sockeye_kokanee_members.csv` (`citation_key,source,pdf`) and `data/sockeye_kokanee_additions.csv`
+- [x] Write `data/sockeye_kokanee_members.csv` (`citation_key,source,pdf`) and `data/sockeye_kokanee_additions.csv`
   (the header of `data/coho_additions.csv`), following the rules those files follow: a member with no PDF has an empty
   `pdf`; an addition is in the CSV only with a PDF or `none`; `source` and `why` name #304 and the question the work
   bears on; URLs percent-encoded; no other library's name or key in either file. Resolve every members key inside the
   group, never across libraries. No row is written without its confirmation line in `findings.md`.
-- [ ] Record in `findings.md`: counts by source, MB to upload, the gap list, the hand-download list.
-- [ ] `inst/NOTICE.md`: confirm the two CSVs need no row (our bibliography, not a source's data), as the coho files
+- [x] Record in `findings.md`: counts by source, MB to upload, the gap list, the hand-download list.
+- [x] `inst/NOTICE.md`: confirm the two CSVs need no row (our bibliography, not a source's data), as the coho files
   did not.
 
 Review changed: the title-page check and the no-DOI rule (an override works only on a DOI row); the item type of a

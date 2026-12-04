@@ -302,6 +302,67 @@ layer is a data source, read through link's note, not filed.
 - **B** (baselines): the field key, RIC 1997 and 2001, Foerster 1968, Roberge et al. 2002; McPhail 2007 not had; the
   range layer through link's note.
 
+### Hand downloads (2026-12-04, owner, 10:31-10:35 Vancouver time)
+
+The owner downloaded ten into `~/Downloads`; each copied into `data/rag/pdf/sockeye_kokanee/` under a stable name,
+`%PDF`, title page read against its confirmation line:
+
+| file | work | note |
+|---|---|---|
+| `wood2008.pdf` | Wood, Bickham, Nelson, Foote & Patton 2008, Evol. Appl. | version of record |
+| `veale2016.pdf` | Veale & Russello 2016, Evol. Appl., 10.1111/eva.12430 | version of record |
+| `hyatt2021.pdf` | Hyatt, McQueen, Ogden & Benson 2021, NAJFM 41:1246-1273 | version of record |
+| `mccart1970.pdf` | McCart 1970, UBC PhD thesis, Babine Lake polymorphic O. nerka | dated October 1970 on its title page |
+| `wilson2021.pdf` | Wilson 2021, UNBC MSc thesis, kokanee in a large impounded watershed | |
+| `foote1989.pdf` | Foote, Wood & Withler 1989, CJFAS 46:149-158 | scan with a text layer; quotes may need `, OCR` |
+| `godbout2011.pdf` | Godbout et al. 2011, CJFAS 68:1590 | publisher stamp "For personal use only": private library and store only |
+| `quinn2015.pdf` | Quinn, Bond & Berge 2015, Ecol. Res. 30:547-554 | |
+| `taylor1991.pdf` | Taylor & Foote 1991, J. Fish Biol. 38:407-419 | |
+| `rieman1994.pdf` | Rieman, Myers & Nielsen 1994, CJFAS 51:68-77 | version of record, an image scan: OCR'd here with ocrmypdf 2026-12-04, so its quotes take `, OCR`; replaces the manuscript |
+
+Fetched by script after the owner's round: `hyatt2018.pdf`, Hyatt, McQueen & Ogden 2018, Open Fish Sci. J. 11:1-26
+(CC BY 4.0; CrossRef's link redirects, the copy is at benthamopen.com `contents/pdf/TOFISHSJ/TOFISHSJ-11-1.pdf`).
+
+Not had (paywalls): with a CrossRef abstract, so `pdf` = `none` is possible (unquotable): Ricker 1938 (586 chars),
+Ricker 1959 (613), Lemay & Russello 2015 (2,241), McGurk 2000 (1,426). With none (32 chars or empty): Nelson 1968b,
+Taylor, Foote & Wood 1996, Wood & Foote 1996: the gap list.
+
+## Phase 2 (2026-12-04)
+
+`data/sockeye_kokanee_members.csv`: 35 rows, 8 in the collection before this issue and 27 added (21 group items judged
+in scope, 5 found by the store search, `CR84INBR` found by the dedupe). Every key resolved inside group 4733734 from a
+guarded copy, none trashed; all but `price_etal2019Geneticscenturyold` hold a PDF.
+
+`data/sockeye_kokanee_additions.csv`: 26 rows: 13 DOI rows with a local PDF, 4 DOI rows `pdf` = `none` (Ricker 1938,
+Ricker 1959, Lemay & Russello 2015, McGurk 2000: each CrossRef abstract read and found to be its paper's), 6 grey rows
+with a local PDF (Foerster 1968 as a book, RIC 2001, Shortreed et al. 2001, Holtby & Ciruna 2007, McCart 1970,
+Wilson 2021), 3 grey rows giving a standalone group PDF a parent (`K4MCXZR7` Nevada Division of Environmental
+Protection 2017, whose text prints no author and speaks as the Division; `ZIG4UXLQ` Baldwin & Polacek 2002, WDFW
+FPA 04-03; `UYPBN25D` Doire & Carr Harris 2017). 88.8 MB of local PDFs to upload.
+
+Pre-checks: each local path and each `zotero:` file starts `%PDF`; each title page read against its confirmation
+line. CrossRef faults set through `override` = `creators`: Wood et al. 2008 (R. John Nelson split as "John Nelson,
+R.") and Hume et al. 1996 (initials run together); Hyatt et al. 2021's five CrossRef authors match the title page.
+`<i>` markup and a line break in CrossRef titles are stripped by `0270`'s `plain()`.
+
+Dedupe (title and DOI over every library, trash included): no addition is held anywhere, except that the fish
+collection standards are group item `CR84INBR` (so a members row, and `fishcol1997.pdf` is not filed), the field key
+is `44PTFGQ3` (members row; `fieldkey.pdf` deleted), and the personal library holds copies of the RIC 2001 standards
+(`JQDQQJDL`, `VAWR5JI7`), which do not count (`3H7AW369` in the group is a different document, a 1999 planning-area
+inventory).
+
+Gap list (confirmed, not in the CSVs): Nelson 1968b 10.1139/f68-033; Taylor, Foote & Wood 1996
+10.1111/j.1558-5646.1996.tb04502.x; Wood & Foote 1996 10.1111/j.1558-5646.1996.tb02367.x (no PDF had, no CrossRef
+abstract). Not had and not confirmable as one record: Burgner 1991 and McPhail 2007 (books).
+
+Hand-download list (owed): Price et al. 2019, Conservation Letters, 10.1111/conl.12669 (CC BY 4.0; Wiley answers a
+script 403), for `JQT2A9EM`; the four abstract-only papers above if a copy turns up.
+
+Duplicates for the follow-up issue (add to the Phase 1 list): Gottesfeld & Rabnett, `ZVQW88AW` (member) and
+`MK6VKBZX`, byte-identical PDFs (md5 `64fd66a6`); Schell 2003 `8B9ZE8HK` (no PDF) and `G47BESSB`.
+
+`inst/NOTICE.md` has no row for the coho CSVs, and the two new files are our bibliography, not a source's data: no row.
+
 ## Errors Encountered
 
 | Error | Resolution |
@@ -309,3 +370,5 @@ layer is a data source, read through link's note, not filed.
 | `0153` exits at import with no API key, even for `fetch` | set `ZOTERO_API_KEY_FILE=~/.config/newgraph/zotero-api-key` |
 | A slice splice on "## Open decisions" matched the intro's inline mention | splice on `\n## Open decisions\n` |
 | Fetch from cdnsciencepub refused by auto mode (unauthorized access) | closed papers go to the owner's hand-download list |
+| The 20-query store log prints tibbles that hide `origin`, `text` and `method` | rerun the queries with one line per hit (`_hits.log`) |
+| Wiley and Bentham's old journal URL refuse or redirect a script | the owner downloads Wiley; Bentham's PDF is at benthamopen.com |
