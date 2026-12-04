@@ -1,4 +1,4 @@
-Repick from the baselines register's proposed start (#280), GR_rear, at knowledge 5a376654; register inst/method/baselines.csv md5 60375cc17f3423dd386868773ddbd66f.
+Repick from the baselines register's proposed start (#280), GR_rear, at knowledge 14bba1bc; register inst/method/baselines.csv md5 c28a3e8cae2bbefb918f4032573e56fc.
 minimal: data/tune/GR_rear_tune.csv (md5 07fc674f0c41b91a3201b26c3c3aaf43), 7740 rules, 843 in the region.
   the table's own start repicks its own picks: width>=1.5|g<=0.0549|none; flow width>=2|g<=0.0549|none.
   from the register (g <= 0.0549, width >= 1.5, MAD >= 0.021): pick width>=1.5|g<=0.0549|none, flow width>=2|g<=0.0549|none.

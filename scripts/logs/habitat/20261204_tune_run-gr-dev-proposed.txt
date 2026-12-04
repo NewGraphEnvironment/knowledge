@@ -6,7 +6,7 @@ DEV=1: outputs under data/tune/dev_gr_baseline (ignored).
   evidence named in grade receipts by version_id c746c5829c605fb7711feba0ec9d4d93;6a2e28f1afb46a02c357ac044f8d09e3;2e0f0f419022da0f5ac51a3869486a80
 Spawner evidence: 1234 BT visits with a coded fish, 226 with evidence.
 link default thresholds at 193cb8aa401376d4278b6c5ee5b24cb57deab8e3 (same at ): 11 species; default_tuned: 11 species (its MAD floors join the grids).
-START=register: link's default replaced by inst/method/baselines.csv (md5 60375cc17f3423dd386868773ddbd66f) for GR:
+START=register: link's default replaced by inst/method/baselines.csv (md5 c28a3e8cae2bbefb918f4032573e56fc, knowledge 14bba1bc+dirty) for GR:
   GR rear_gradient_max: 0.0349 -> 0.0549 (proposed, grounded)
   GR rear_channel_width_min: 1.5 -> 1.5 (0.104.0, placeholder)
   GR rear_mad_min: 0.021 -> 0.021 (0.104.0, placeholder)
@@ -28,7 +28,7 @@ GR_rear smoke: 1355 visits (229 detections) in 27 groups with both outcomes; 4 r
     link_tuned: mad>=0.97|g<=0.0349|none held-out 910.7 (+4.2 against no rule), converged TRUE
     previous: width>=1.5|g<=0.0549|none held-out 892.9 (-13.6 against no rule), converged TRUE
 Smoke run over 1 keys in 0.0 min.
-Scored 2 species x stage in 0.3 min on 12 workers (the main seed only).
+Scored 2 species x stage in 0.0 min on 12 workers (the main seed only).
 GR_rear: fitted. 1580 visits (229 detections) in 45 groups (27 both). Recommended width>=1.5|g<=0.0549|none; default in the region (+9.3, SE 10.9). Curve held-out 806.4 vs grid best 883.5.
 GR_rear: no rule scores 906.4 held-out on the grid's 1355 visits and 822.6 on the curve's 1118; the curve 806.4, so grades are published.
 GR_rear: from the flow start width>=2|g<=0.0549|none (1.96 SE: mad>=0.021|g<=0.0549|none); from the width start at 1.96 SE width>=1.5|g<=0.0549|none; link's default_tuned rule mad>=0.97|g<=0.0349|none outside the region (+27.1, SE 15.8).
@@ -1740,4 +1740,4 @@ Pick report against data/tune: 1 of 1 keys keep the published pick; written to d
                  2 width>=2|g<=0.0549|none          1                  1
  starts_apart                   rule_best best_is_allowed
             1 width>=2|g<=0.0549|Q50@D500            TRUE
-DEV=1: no grades. Done in 0.4 min.
+DEV=1: no grades. Done in 0.1 min.
