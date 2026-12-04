@@ -6,7 +6,7 @@ DEV=1: outputs under data/tune/dev_gr_baseline (ignored).
   evidence named in grade receipts by version_id c746c5829c605fb7711feba0ec9d4d93;6a2e28f1afb46a02c357ac044f8d09e3;2e0f0f419022da0f5ac51a3869486a80
 Spawner evidence: 1234 BT visits with a coded fish, 226 with evidence.
 link default thresholds at 193cb8aa401376d4278b6c5ee5b24cb57deab8e3 (same at ): 11 species; default_tuned: 11 species (its MAD floors join the grids).
-START=register: link's default replaced by inst/method/baselines.csv (md5 c28a3e8cae2bbefb918f4032573e56fc, knowledge 14bba1bc+dirty) for GR:
+START=register: link's default replaced by inst/method/baselines.csv (md5 c28a3e8cae2bbefb918f4032573e56fc, knowledge ee704ec6) for GR:
   GR rear_gradient_max: 0.0349 -> 0.0549 (proposed, grounded)
   GR rear_channel_width_min: 1.5 -> 1.5 (0.104.0, placeholder)
   GR rear_mad_min: 0.021 -> 0.021 (0.104.0, placeholder)
