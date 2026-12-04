@@ -101,7 +101,7 @@ species_codes    <- read_csv("data/fdis_species_codes.csv", col_types = cols(.de
 zero_catch_codes <- species_codes$code[species_codes$catch_class == "zero_catch"]
 # age codes: every code in counts.csv is in data/fdis_age_codes.csv (one empty row for no code), which reads each;
 # knw_fdis_age_catch() refuses a code it lacks
-age_codes        <- read_csv("data/fdis_age_codes.csv", col_types = cols(.default = "c"), na = "")
+age_codes        <- .knw_age_codes_check(read_csv("data/fdis_age_codes.csv", col_types = cols(.default = "c"), na = ""))
 nonfish_codes    <- species_codes$code[species_codes$catch_class == "not_fish"]
 temp_valid       <- c(-1, 35)           # deg C
 easting_valid    <- c(1e5, 9e5)         # UTM, BC

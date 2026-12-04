@@ -122,3 +122,35 @@ knw_fdis_age_catch <- function(counts, passes, keep, codes, ages) {
   }
   sum(!on_sib)
 }
+
+# The age code table's own rules (#245), run wherever it is read for a build or a publish (`0230`, `0299`,
+# `data-raw/fdis_age_codes.R`): each code once, one row for no code (`NA`), `age_status` and `life_stage` from their
+# vocabularies, and `age_min` / `age_max` fitting the status. A second row for a code would double every count on it
+# in a reader's join. Stops on the first rule broken; returns `ages` invisibly.
+.knw_age_codes_check <- function(ages, src = "data/fdis_age_codes.csv") {
+  need <- c("age_code", "age_min", "age_max", "age_status", "life_stage", "note")
+  if (!all(need %in% names(ages))) stop(src, " lacks ", paste(setdiff(need, names(ages)), collapse = ", "), call. = FALSE)
+  if (anyDuplicated(ages$age_code)) {
+    stop(src, " repeats a code: ", paste(unique(ages$age_code[duplicated(ages$age_code)]), collapse = ", "),
+         call. = FALSE)
+  }
+  if (sum(is.na(ages$age_code)) != 1) stop(src, " needs one row for no code (an empty age_code)", call. = FALSE)
+  bad <- c(setdiff(ages$age_status, c("known", "range", "set", "open", "unreadable", "unknown")),
+           setdiff(stats::na.omit(ages$life_stage), c("fry", "parr", "juvenile", "adult")))
+  if (length(bad)) stop(src, " has values outside the vocabularies: ", paste(bad, collapse = ", "), call. = FALSE)
+  lo <- suppressWarnings(as.numeric(ages$age_min))
+  hi <- suppressWarnings(as.numeric(ages$age_max))
+  if (any(is.na(lo) != is.na(ages$age_min)) || any(is.na(hi) != is.na(ages$age_max)) ||
+      any(!is.na(lo) & lo != round(lo)) || any(!is.na(hi) & hi != round(hi))) {
+    stop(src, " has an age_min or age_max that is not a whole number", call. = FALSE)
+  }
+  st <- ages$age_status
+  ok <- ifelse(st == "known", !is.na(lo) & !is.na(hi) & lo == hi,
+               ifelse(st %in% c("range", "set"), !is.na(lo) & !is.na(hi) & lo < hi,
+                      ifelse(st == "open", xor(is.na(lo), is.na(hi)), is.na(lo) & is.na(hi))))
+  if (!all(ok)) {
+    stop(src, ": age_min and age_max do not fit age_status for: ", paste(ages$age_code[!ok], collapse = ", "),
+         call. = FALSE)
+  }
+  invisible(ages)
+}

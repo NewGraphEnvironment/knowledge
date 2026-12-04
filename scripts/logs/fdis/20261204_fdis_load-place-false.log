@@ -48,3 +48,7 @@ exit=0
 Age tables sum to catch (on kept visits) and pass_catch; age groups with no sibling row (0 counted): 0 visit x species, 0 pass x species; catch rows on a site visit with no visits.csv row, in no age table: 885 (2189 fish counted)
 PLACE=FALSE: wrote nothing; kept catch.rds, fish.rds, passes.rds, pass_catch.rds, catch_age.rds, pass_catch_age.rds (contents equal); sites.rds and reconcile.csv untouched in data/fdis/build
 exit=0
+
+--- sixth run, 2026-12-04 01:40:25 UTC, after round 3 added .knw_age_codes_check() to the load (branch 68dc3e64 plus the fix, uncommitted)
+PLACE=FALSE: wrote nothing; kept catch.rds, fish.rds, passes.rds, pass_catch.rds, catch_age.rds, pass_catch_age.rds (contents equal); sites.rds and reconcile.csv untouched in data/fdis/build
+exit=0

@@ -130,9 +130,9 @@ tables_v3 <- rbind(
     source = c(file.path(dir_in, c("fdis_catch_age.csv", "fdis_pass_catch_age.csv")), "data/fdis_age_codes.csv"),
     script = c("scripts/0230-fdis-load.R", "scripts/0230-fdis-load.R", "data-raw/fdis_age_codes.R"),
     description = c(
-      "One row per kept FDIS site visit, fish species code and age code as recorded (no code is its own row): the counted number (the export's counts summed over their length bins; a sentinel count missing, and the row NA where every count in it is), with the smallest minimum and largest maximum length of its rows. Counted fish only: the measured fish carry their own age, and the visit's n_caught, which takes the larger of counted and measured, has no age split. Summed over ages, a visit and species give the counted number the visit tables' catch starts from. Read the codes through fdis_age_codes (#245).",
+      "One row per kept FDIS site visit, fish species code and age code as recorded (no code is its own row, its age_code null): the counted number (the export's counts summed over their length bins; a sentinel count missing, and the row NA where every count in it is), with the smallest minimum and largest maximum length of its rows. Counted fish only: the measured fish carry their own age, and the visit's n_caught, which takes the larger of counted and measured, has no age split. Summed over ages, a visit and species give the counted number the visit tables' catch starts from. Read the codes through fdis_age_codes (#245).",
       "One row per pass of a kept visit, fish species code and age code as recorded, as fdis_catch_age but on the counts of the pass; summed over ages it is fdis_pass_catch's n_counted (#245).",
-      "One row per age code in the FDIS export (an empty code for none): its reading as whole years (age_min, age_max), its status (known, range, set, open, unreadable or unknown), a life stage where the code names one, and a note. Hand-maintained; an ambiguous letter is unknown, never guessed (#245)."),
+      "One row per age code in the FDIS export, with one row whose age_code is null for no code (in Parquet a null: a join in SQL, duckdb or polars must match nulls to read it, as R's joins do): its reading as whole years (age_min, age_max), its status (known, range, set, open, unreadable or unknown), a life stage where the code names one, and a note. Hand-maintained; an ambiguous letter is unknown, never guessed (#245)."),
     stringsAsFactors = FALSE))
 tables_v3$description[tables_v3$table %in% c("bt_use_visits", "ch_mad_visits", "ch_rule_visits", "ch_rule_walks")] <-
   paste(tables_v3$description[tables_v3$table %in% c("bt_use_visits", "ch_mad_visits", "ch_rule_visits", "ch_rule_walks")],
@@ -196,8 +196,11 @@ missing_in <- tables$source[!file.exists(tables$source)]
 if (length(missing_in)) stop("missing input: ", paste(missing_in, collapse = ", "), call. = FALSE)
 if (!file.exists(path_readme)) stop("missing ", path_readme, call. = FALSE)
 # the age tables are read through fdis_age_codes (#245), which is hand-maintained apart from them: every code they carry
-# has its row there, or a reader's join leaves the code with no reading
+# has its row there, or a reader's join leaves the code with no reading; and the table keeps its own rules (one row per
+# code, or a join doubles the counts on it)
 if ("fdis_age_codes" %in% tables$table) {
+  .knw_age_codes_check(readr::read_csv(tables$source[tables$table == "fdis_age_codes"],
+                                       col_types = readr::cols(.default = "c"), na = "", progress = FALSE))
   age_col <- function(f) readr::read_csv(f, col_types = readr::cols(.default = "c"), col_select = "age_code", na = "",
                                          progress = FALSE)$age_code
   unread <- setdiff(unlist(lapply(tables$source[tables$table %in% c("fdis_catch_age", "fdis_pass_catch_age")], age_col)),

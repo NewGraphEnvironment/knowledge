@@ -42,7 +42,9 @@ not list, so start from a version's manifest, for example
   estimate or a model that treats passes as repeat surveys. Which passes form one closed population is the
   caller's choice. And it keeps the age codes the counts are recorded by: `fdis_catch_age` and
   `fdis_pass_catch_age`, the counted number per visit (or pass), species and age code as recorded, and
-  `fdis_age_codes`, how each code reads (whole years, a range, a life stage, unreadable or unknown).
+  `fdis_age_codes`, how each code reads (whole years, a range, a life stage, unreadable or unknown). No age code is a
+  null in all three, and most counted fish carry none, so a join that does not match nulls (SQL, duckdb, polars by
+  default) leaves them with no reading.
 - `v2` is the release before it, and `v1` the one before surveys loaded under several collection ids were kept
   once.
 

@@ -13,7 +13,8 @@
 #
 # This script lists every distinct code 0230's reader returns from counts.csv and the 2022 fish files, weighted by
 # rows and fish counted, so a reviewer of a reading sees how many fish it carries, and stops on a code the table lacks
-# (a new export), a repeated code, or a value outside the vocabularies.
+# (a new export) and on a table that breaks its own rules (.knw_age_codes_check(): a repeated code, a value outside the
+# vocabularies, an age_min or age_max that does not fit its status), the check 0230 and 0299 also run.
 #
 # INPUT:  data/fdis/2020-11-16/counts.csv, data/fdis/2022-03-22-ef-export/*.csv (0230's cache), data/fdis_age_codes.csv,
 #         data/fdis_species_codes.csv
@@ -25,6 +26,7 @@ suppressMessages({
   library(readr)
   library(purrr)
 })
+pkgload::load_all(quiet = TRUE)
 cache <- "data/fdis"
 # 0230's reader: a blank, a written NA and a lone space are one NA code
 rd <- function(f) read_csv(f, col_types = cols(.default = col_character()),
@@ -35,22 +37,7 @@ ages <- read_csv("data/fdis_age_codes.csv", col_types = cols(.default = "c", age
 species_codes <- read_csv("data/fdis_species_codes.csv", col_types = cols(.default = "c"), na = "")
 fish_codes <- species_codes$code[species_codes$catch_class == "fish"]
 
-if (anyDuplicated(ages$age_code)) stop("data/fdis_age_codes.csv repeats a code")
-if (sum(is.na(ages$age_code)) != 1) stop("data/fdis_age_codes.csv needs one row for no code (an empty age_code)")
-bad_status <- setdiff(ages$age_status, c("known", "range", "set", "open", "unreadable", "unknown"))
-bad_stage  <- setdiff(na.omit(ages$life_stage), c("fry", "parr", "juvenile", "adult"))
-if (length(bad_status) || length(bad_stage)) {
-  stop("outside the vocabularies: ", paste(c(bad_status, bad_stage), collapse = ", "))
-}
-read_ok <- with(ages, case_when(
-  age_status == "known" ~ !is.na(age_min) & age_min == age_max,
-  age_status %in% c("range", "set") ~ !is.na(age_min) & !is.na(age_max) & age_min < age_max,
-  age_status == "open" ~ xor(is.na(age_min), is.na(age_max)),
-  TRUE ~ is.na(age_min) & is.na(age_max)
-))
-if (!all(read_ok)) {
-  stop("age_min and age_max do not fit age_status for: ", paste(ages$age_code[!read_ok], collapse = ", "))
-}
+.knw_age_codes_check(ages)
 
 counts <- rd(file.path(cache, "2020-11-16/counts.csv"))
 n <- suppressWarnings(as.numeric(counts$NUMBER_CAUGHT))

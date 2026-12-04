@@ -161,3 +161,30 @@ test_that("the sum check passes the tables it is given and refuses any whose cou
   expect_error(.knw_age_sum_check(rbind(r$pass_age, na_off), pc, c("KEY", "species_code"), "pass_catch"),
                "1 with counted or sentinel fish")
 })
+
+test_that("the age code table's rules are checked", {
+  ok <- data.frame(age_code = c(NA, "1+", "1+-2+", ">2", "REGEN", "J"), age_min = c(NA, 1, 1, 2, NA, NA),
+                   age_max = c(NA, 1, 2, NA, NA, NA),
+                   age_status = c("unknown", "known", "range", "open", "unreadable", "unknown"),
+                   life_stage = c(NA, NA, NA, NA, NA, "juvenile"), note = NA, stringsAsFactors = FALSE)
+  expect_silent(.knw_age_codes_check(ok))
+  expect_error(.knw_age_codes_check(rbind(ok, ok[2, ])), "repeats a code: 1\\+")
+  expect_error(.knw_age_codes_check(ok[-1, ]), "one row for no code")
+  bad <- ok
+  bad$age_status[2] <- "known?"
+  expect_error(.knw_age_codes_check(bad), "outside the vocabularies: known\\?")
+  bad <- ok
+  bad$age_max[3] <- 1
+  expect_error(.knw_age_codes_check(bad), "do not fit age_status for: 1\\+-2\\+")
+  bad <- ok
+  bad$age_min <- as.character(bad$age_min)
+  bad$age_min[2] <- "1.5"
+  expect_error(.knw_age_codes_check(bad), "not a whole number")
+})
+
+test_that("the tracked age code table keeps its rules", {
+  f <- testthat::test_path("..", "..", "data", "fdis_age_codes.csv")
+  skip_if_not(file.exists(f), "data/ is not in the built package")
+  ages <- utils::read.csv(f, colClasses = "character", na.strings = "")
+  expect_silent(.knw_age_codes_check(ages))
+})
