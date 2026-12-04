@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">knowledge</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,7 +44,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="knowledge-development-version">knowledge (development version)<a class="anchor" aria-label="anchor" href="#knowledge-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.9.1" id="knowledge-091">knowledge 0.9.1<a class="anchor" aria-label="anchor" href="#knowledge-091"></a></h2>
 <ul><li>
 <code>scripts/0150-store.R</code> reads Zotero through cred’s guarded copy of the database and its log (<code>crd_zot_snapshot()</code>, cred 0.12.0), so a store build sees what Zotero has synced and not yet checkpointed (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/130" class="external-link">#130</a>); its own copy of the guard and the warning about an unread log are gone. Every action needs cred 0.13.0, which records each document’s Zotero item beside its attachment path (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/14" class="external-link">#14</a>), and a new <code>ACTION=check</code> compares that record with Zotero now (<code>crd_store_check()</code>). The ten stores built from Zotero were rebuilt so the record fills. A push’s log names no other repository (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/290" class="external-link">#290</a>). <code>data-raw/zotero_copy_check.R</code> tests cred’s guard beside the scripts’ own.</li>
 </ul></div>

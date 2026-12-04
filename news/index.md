@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.9.1
 
 - `scripts/0150-store.R` reads Zotero through cred’s guarded copy of the
   database and its log (`crd_zot_snapshot()`, cred 0.12.0), so a store
