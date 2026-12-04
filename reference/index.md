@@ -33,6 +33,9 @@ vocabularies.
 - [`knw_fdis_passes()`](https://newgraphenvironment.github.io/knowledge/reference/knw_fdis_passes.md)
   : FDIS electrofishing passes and the catch on each
 
+- [`knw_fdis_age_catch()`](https://newgraphenvironment.github.io/knowledge/reference/knw_fdis_age_catch.md)
+  : FDIS electrofishing catch by age code, per pass and per visit
+
 - [`knw_fdis_span()`](https://newgraphenvironment.github.io/knowledge/reference/knw_fdis_span.md)
   : The stretch of stream an FDIS site visit fished
 
