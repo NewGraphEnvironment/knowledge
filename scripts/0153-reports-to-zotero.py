@@ -218,24 +218,47 @@ def attach(parent_key, url, fname, exempt_size=False):
     return upload(parent_key, data, fname)
 
 
-def upload(parent_key, data, fname, ctype=None):
-    """Create an imported-file attachment under parent and upload `data` (4-step S3).
+def trash(key, empty_only=False):
+    """Move an item to the trash: read it, then PATCH `deleted: 1` at its version.
 
-    Shared with 0270, which uploads PDFs from the local Zotero storage rather than
-    from a URL, and with 0275 and 0276, which pass `ctype` for a file that is not a PDF
-    (with none, anything not named .pdf is application/octet-stream). Returns a status
-    string and never raises on an HTTP failure.
+    With `empty_only`, an attachment that holds a file at this read is refused, "holds <md5>":
+    a caller clearing an empty attachment acts on an earlier read, and a file can land on it
+    since (a registration that committed late, the desktop client's upload). Returns
+    "trashed" (also for an item already in the trash), "holds <md5>", or the failure, and
+    never raises, so a caller cleaning up after a failed upload still reports that upload.
     """
-    ctype = ctype or ("application/pdf" if fname.lower().endswith(".pdf") else "application/octet-stream")
-    st, bd = api("POST", f"{BASE}/items",
-                 data=[{"itemType": "attachment", "parentItem": parent_key, "linkMode": "imported_file",
-                        "title": fname, "contentType": ctype, "filename": fname}],
-                 headers={"Content-Type": "application/json", "Zotero-Write-Token": tok()})
     try:
-        att = json.loads(bd)["successful"]["0"]["key"]
+        st, bd = api("GET", f"{BASE}/items/{key}")
+        if st != 200:
+            return f"get-{st}"
+        it = json.loads(bd)
+        if it["data"].get("deleted"):
+            return "trashed"
+        if empty_only and it["data"].get("md5"):
+            return f"holds {it['data']['md5']}"
+        st, _ = api("PATCH", f"{BASE}/items/{key}", data={"deleted": 1},
+                    headers={"Content-Type": "application/json",
+                             "If-Unmodified-Since-Version": str(it["version"])})
+        return "trashed" if st == 204 else f"patch-{st}"
+    except Exception as e:
+        return type(e).__name__
+
+
+def _stored_md5(key):
+    """-> (read, md5): whether the attachment could be read, and the md5 the server holds
+    for its file (None when none is stored). A read that fails is not "no file"."""
+    try:
+        st, bd = api("GET", f"{BASE}/items/{key}")
+        if st != 200:
+            return False, None
+        return True, json.loads(bd)["data"].get("md5")
     except Exception:
-        return f"att-fail {st}"
-    md5 = hashlib.md5(data).hexdigest()
+        return False, None
+
+
+def _send(att, data, fname, md5, stage):
+    """Steps 2-4 of an upload into the attachment `att`: authorize, S3, register. -> status.
+    `stage[0]` names the step reached, so a caller knows whether a registration was sent."""
     body = f"md5={md5}&filename={urllib.parse.quote(fname)}&filesize={len(data)}&mtime={int(time.time()*1000)}".encode()
     st, bd = api("POST", f"{BASE}/items/{att}/file", data=body, raw=True,
                  headers={"Content-Type": "application/x-www-form-urlencoded", "If-None-Match": "*"})
@@ -246,13 +269,73 @@ def upload(parent_key, data, fname, ctype=None):
     if a.get("exists") == 1:
         return "exists"
     s3 = a["prefix"].encode() + data + a["suffix"].encode()
+    stage[0] = "s3"
     try:
         urllib.request.urlopen(urllib.request.Request(a["url"], data=s3, headers={"Content-Type": a["contentType"]}, method="POST"), timeout=600)
     except urllib.error.HTTPError as e:
         return f"s3-{e.code}"
+    stage[0] = "register"
     st, _ = api("POST", f"{BASE}/items/{att}/file", data=f"upload={a['uploadKey']}".encode(), raw=True,
                 headers={"Content-Type": "application/x-www-form-urlencoded", "If-None-Match": "*"})
     return "uploaded" if st == 204 else f"register-{st}"
+
+
+def upload(parent_key, data, fname, ctype=None):
+    """Create an imported-file attachment under parent and upload `data` (4-step S3).
+
+    Shared with 0270, which uploads PDFs from the local Zotero storage rather than
+    from a URL, and with 0275 and 0276, which pass `ctype` for a file that is not a PDF
+    (with none, anything not named .pdf is application/octet-stream). Returns a status
+    string, "uploaded" or "exists" on success, and never raises.
+
+    A failure after the attachment is created (an HTTP error, a dropped connection, a
+    timeout) leaves no empty attachment behind (#286): the attachment is read once, and
+    if it holds the bytes' md5 the upload landed and "uploaded" is returned (api()
+    retries a 503 with If-None-Match: *, so a retry of a registration that succeeded
+    reads 412); if it holds none it is trashed (never once a file has landed on it), and the
+    failure is returned with "; attachment <key> trashed", or "; TRASH-FAIL <key>" when the
+    trash failed too. Where whether a file landed is unknown, the attachment is left: when it
+    cannot be read back ("; attachment <key> UNREAD, left"), and when the authorization or the
+    registration was sent and not refused with a 4xx ("UNSETTLED, left"). One that stays empty
+    is cleared by a later 0270 run where it sits beside a stored PDF of its name; elsewhere it
+    waits to be trashed by hand (0275 and 0276 refuse an item holding one).
+    """
+    ctype = ctype or ("application/pdf" if fname.lower().endswith(".pdf") else "application/octet-stream")
+    st = None
+    try:
+        st, bd = api("POST", f"{BASE}/items",
+                     data=[{"itemType": "attachment", "parentItem": parent_key, "linkMode": "imported_file",
+                            "title": fname, "contentType": ctype, "filename": fname}],
+                     headers={"Content-Type": "application/json", "Zotero-Write-Token": tok()})
+        att = json.loads(bd)["successful"]["0"]["key"]
+    except Exception as e:
+        return f"att-fail {st if st is not None else type(e).__name__}"
+    md5 = hashlib.md5(data).hexdigest()
+    stage = ["authorize"]
+    try:
+        res = _send(att, data, fname, md5, stage)
+    except Exception as e:
+        res = f"error {type(e).__name__}"
+    if res in ("uploaded", "exists"):
+        return res
+    read, held = _stored_md5(att)
+    if read and held == md5:
+        return "uploaded"
+    # Whether a file landed is unknown when the read failed (as it may just after a dropped
+    # connection), or when the authorization or the registration was sent and not refused
+    # outright with a 4xx (a 502, a 504, a connection dropped after sending): both can attach a
+    # file (authorization through the server's md5 dedup, "exists"), and the server may commit
+    # it after this read. Only a failure at S3 (registration never sent) or a 4xx is settled.
+    if not read:
+        return f"{res}; attachment {att} UNREAD, left"
+    if stage[0] in ("authorize", "register") and not re.match(r"(auth-fail |register-)4[0-9]{2}$", res):
+        return f"{res}; attachment {att} UNSETTLED, left"
+    t = trash(att, empty_only=True)
+    if t == f"holds {md5}":
+        return "uploaded"
+    if t.startswith("holds "):
+        return f"{res}; attachment {att} holds another file, left"
+    return f"{res}; attachment {att} trashed" if t == "trashed" else f"{res}; TRASH-FAIL {att} ({t})"
 
 
 def file_report(code, rid, coll, all_docs=False):
