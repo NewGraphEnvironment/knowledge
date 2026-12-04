@@ -85,7 +85,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 15 | #236 | 24: PSCIS stream slope against link's gradient, the gradient track's first piece (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/297 | F | — | opus |
 | - [x] 16 | #244 | 25, 26: NuSEDS windows for every group, the timing track's first piece; a publish that runs as documented (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/250 | H | — | opus |
 | - [x] 17 | #248 | 12: layers for report repos (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/296 | I | — | opus |
-| - [ ] 18 | #270 | 27: FDIS counts by age class, the workbook second source (1 issue) | open | I | 17, 20 | opus |
+| - [x] 18 | #270 | 27: FDIS counts by age class, the workbook second source (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/336 | I | 17, 20 | opus |
 | - [x] 19 | #271 | 28: link-helper temp tables, the score cache's reading (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/294 | E | — | sonnet |
 | - [x] 20 | #272 | 29: research files folded into topic statements (9 issues; PR #293 closed four) | done: https://github.com/NewGraphEnvironment/knowledge/pull/293 | K | — | sonnet |
 | - [x] 21 | #273 | 30: dormant Zotero libraries merged, personal library triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/298 | L | — | opus |
@@ -451,7 +451,7 @@ goes outside the repo and is copied in after the run (keeps the check whole), or
 
 ### 27. FDIS counts by age class, the workbook second source
 
-- [ ] Carried by move 18, #270
+- [x] Carried by move 18, #270 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/336)
 
 #245 (split from #23 at move 6's gate, and from move 7 at its gate): keep the export's age split in the visit and pass
 counts, and class each Fish Data Submission workbook site against bcfishobs (in the export, in bcfishobs only, or
