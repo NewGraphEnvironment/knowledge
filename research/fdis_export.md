@@ -68,9 +68,9 @@ which is **one electrofishing pass**. A **site visit** is the first three parts.
   their passes, because a pass's count is short of its measured fish and the larger is taken per pass. The workbook
   passes (`knw_fiss_visits()`) stay summed: they are #333's second source.
 
-## Counts by age code (#245, 2026-12-04)
+## Counts by age code
 
-A row of `counts.csv` is one species on one pass, tallied by an age code and, where the crew split the tally, by a
+Measured 2026-12-04 (#245). A row of `counts.csv` is one species on one pass, tallied by an age code and, where the crew split the tally, by a
 length range too; the visit and pass tables sum over both. `0230` also keeps the age split: `catch_age.rds` (visit ×
 species × age code) and `pass_catch_age.rds` (pass × species × age code), the counted number with the code as recorded
 (`knw_fdis_age_catch()`; `fdis_catch_age` and `fdis_pass_catch_age` in v3). Each is built from the counts at its
