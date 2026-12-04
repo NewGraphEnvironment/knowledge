@@ -1,0 +1,17 @@
+Opening data/rag/fish_passage.duckdb unverified (verify = FALSE).
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpFJf89p/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+# A tibble: 4 × 13
+  citation_key item_key library origin chunk_id start   end  page page_end text 
+  <chr>        <chr>    <chr>   <chr>     <int> <int> <int> <int>    <int> <chr>
+1 mount_etal2… X8CV3233 4733734 /User…     3942 12963 14228     1        4 "Fis…
+2 mount_etal2… X8CV3233 4733734 /User…     3946 16023 19449     1        7 "600…
+3 britishcolu… Z8QAMA2U 4733734 /User…     2950 83081 84765    44       44 "Mos…
+4 woll_etal20… YN95Z6EU 4733734 /User…     1034  8070  9590     3        4 "Tab…
+# ℹ 3 more variables: score <dbl>, metric <chr>, method <chr>

@@ -95,17 +95,19 @@ resume. These are mechanism choices made while planning, each with why. The Plan
   through cred's, the stress figures for cred's guard, that cred has no open-journal or `quick_check` piece (safe
   while Zotero keeps WAL mode), the tries and waits beside `0150`'s old ones, and why `0270` keeps its own. Then
   `research/README.md`'s row for it. File `0280`'s switch to `crd_zot_snapshot()` as its own issue naming move 22.
-- [ ] Commit and push the branch, and run every rebuild from a checkout of this branch on the store build host (the
+- [x] Commit and push the branch, and run every rebuild from a checkout of this branch on the store build host (the
   manifest entry records the branch and head sha read from the store file's directory); Phase 1's live Zotero writes
   must have synced there first, or `ACTION=check` reads those items `changed`.
-- [ ] Rebuild the stores decision 1 chose, each: pull it first (`ACTION=query VERIFY=TRUE`, so the rebuild prints what
+- [x] Rebuild the stores decision 1 chose, each: pull it first (`ACTION=query VERIFY=TRUE`, so the rebuild prints what
   it dropped); `ACTION=build OVERWRITE=TRUE` (or `update`) with its whole build list from `scripts/README.md`; stop
   before the push if the rebuild dropped any document, and report it; `ACTION=check` (pass on no `missing`,
   `trashed`, `attachment_gone` or `not_recorded` row, with any `changed` row explained); one `ACTION=query`;
   `ACTION=push` dry run, then `CONFIRM=TRUE`, reading each push's result before any verified connect. Logs under
   `scripts/logs/rag/` with the date.
-- [ ] The #290 check on the committed push logs: each dry-run log holds exactly one `"repo":` line, reading
-  `NewGraphEnvironment/knowledge`; the `CONFIRM` log holds no manifest entry.
+- [x] The #290 check on the committed push logs: each dry-run log holds exactly one `"repo":` line, reading
+  `NewGraphEnvironment/knowledge`; the `CONFIRM` log holds no manifest entry. (Measured: `0150`'s `CONFIRM` run prints
+  its dry run first, so each `CONFIRM` log holds that one entry, its own store's, and then cred's "Manifest updated --
+  now holds" line of names: every push log, dry or real, holds exactly one `"repo":` line.)
 
 ## Phase 3: Docs, issues and close-out
 

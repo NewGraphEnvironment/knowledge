@@ -1,0 +1,19 @@
+Opening data/rag/coho.duckdb unverified (verify = FALSE).
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmphLyZ7v/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+# A tibble: 6 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 interiorfraserc… ITQXXMWV 4733734 /User…     1745  11347  12710     9        9
+2 interiorfraserc… ITQXXMWV 4733734 /User…     1901 136182 137785    63       64
+3 holtby_scrivene… D5KFRFN5 4733734 /User…     8298  11982  13628     8        8
+4 holtby_scrivene… D5KFRFN5 4733734 /User…     9281 798286 800006   181      182
+5 westworthassoci… 8SVVFUZP 4733734 /User…     3922  71186  72744    31       32
+6 rosenfeld_etal2… 28GANINW 4733734 /User…     2657  13799  15161     3        4
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>

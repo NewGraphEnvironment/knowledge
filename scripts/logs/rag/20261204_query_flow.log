@@ -1,0 +1,19 @@
+Opening data/rag/flow.duckdb unverified (verify = FALSE).
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpE01M5U/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+# A tibble: 6 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 iacarella_etal2… N3I48AN2 4733734 /User…     9820  36795  38430    14       14
+2 roberge_etal200… B3TYJ9I9 4733734 /User…     5118  46424  47952    16       16
+3 roberge_etal200… B3TYJ9I9 4733734 /User…     6088 822417 823955   260      261
+4 hatfield_etal20… Z74UBXFE 4733734 /User…     8704  60543  62378    24       25
+5 ptolemy_lewis20… RV8UJX8S 4733734 /User…     7821  37683  39461    16       16
+6 levy_slaney1993… NTCDJ37E 4733734 /User…      722   5515   7234     4        5
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>

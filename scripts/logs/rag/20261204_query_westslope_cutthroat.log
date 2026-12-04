@@ -1,0 +1,19 @@
+Opening data/rag/westslope_cutthroat.duckdb unverified (verify = FALSE).
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/Rtmp4GM3PS/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+# A tibble: 6 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 faulkner_etal20… ZQKGJB2C 4733734 /User…     4161  68565  70402    33       34
+2 faulkner_etal20… ZQKGJB2C 4733734 /User…     4167  73632  75302    35       35
+3 WESTSLOPECUTTHR… SP3TQYKX 4733734 /User…       66  13614  14978     5        5
+4 WESTSLOPECUTTHR… SP3TQYKX 4733734 /User…       69  15982  17744     6        6
+5 mayhood2019Comm… ZDDDMW35 4733734 /User…     1224  63995  65573    28       29
+6 b_c_ministryofe… YQE6M3TZ 4733734 /User…     2335 292795 294373    98      108
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>

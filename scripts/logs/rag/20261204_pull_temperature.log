@@ -1,0 +1,15 @@
+Downloaded temperature (55 docs, 12491 chunks, embedded with nomic-embed-text).
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/Rtmprtq51H/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+# A tibble: 2 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 iacarella_etal2… <NA>     <NA>    /User…     8565  36795  38430    NA       NA
+2 roberge_etal200… <NA>     <NA>    /User…     6473 822417 823955    NA       NA
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>

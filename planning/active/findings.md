@@ -28,6 +28,30 @@ What was read while planning, and batch 31's measurements, are in
   per store, pull (`ACTION=query VERIFY=TRUE`), `ACTION=build OVERWRITE=TRUE`, `ACTION=check`, one query, push dry run;
   no real push until each dropped list is read.
 
+## The rebuild (2026-12-04, logs `scripts/logs/rag/20261204_*`)
+
+All ten cred-built stores rebuilt from this branch's worktree on the store build host with `ACTION=build
+OVERWRITE=TRUE` (02:01 to 04:46 UTC), then pushed (04:53 UTC done):
+
+| store | documents before = after | dropped | check |
+|---|---|---|---|
+| coho | 53 | 0 | 53 ok |
+| sturgeon | 84 | 0 | 84 ok |
+| westslope_cutthroat | 84 | 0 | 84 ok |
+| bull_trout | 173 | 0 | 173 ok |
+| bull_trout_grayling | 208 | 0 | 208 ok |
+| temperature | 55 | 0 | 55 ok |
+| flow | 43 | 0 | 43 ok |
+| fish_passage | 25 | 0 | 25 ok |
+| statistics | 68 | 0 | 68 ok |
+| habitat_modelling | 465 | 0 | 465 ok |
+
+- The PDFs skipped as having no text (Stanislawski 1997, Donas & Newman 2007, DFO 1996) were absent from the stores
+  before too: the counts match.
+- Queries now return `item_key`, `library` and `page`/`page_end` (the pulled stores returned `NA` for all three).
+- Every push log, dry run or `CONFIRM`, holds one `"repo":` line, its own store's (#290). The bucket's merged manifest
+  names this branch for all ten and its md5 for each equals the local file's.
+
 ## Errors Encountered
 
 | Error | Resolution |

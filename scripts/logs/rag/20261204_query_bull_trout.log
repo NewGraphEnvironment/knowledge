@@ -1,0 +1,18 @@
+Opening data/rag/bull_trout.duckdb unverified (verify = FALSE).
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpiaLJ1G/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+# A tibble: 5 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 cope_morris2001… BD7UVYCW 4733734 /User…     1786  49588  52032    27       28
+2 hagen_etal2015C… NCS2F8F8 4733734 /User…     1097  26647  28010    10       11
+3 hagen_weber2019… YC3EQ8T8 4733734 /User…     3609 138372 139959    47       48
+4 u_s_fishandwild… X5XQUDTX 4733734 /User…     5254 215258 216808    86       87
+5 kang_warnock202… TZ8QH5PG 4733734 /User…    19739  11334  12829     8        8
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
