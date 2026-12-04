@@ -1,17 +1,20 @@
 # What the literature and grayling capture records say about link's grayling `default`
 
-**Verified:** 2026-11-26 · **Issues:** #140 (this evidence), for #280 (the proposed baseline and its retune) and #139
-(the baseline review); the FISS workbook records are #281 · **Produced by:** `data/literature_evidence.csv`'s GR rows
+**Verified:** 2026-11-26 (the evidence); 2026-12-04 (the proposed baseline and its retune) · **Issues:** #140 (this
+evidence), #280 (the proposed baseline and its retune) and #139 (the baseline review); the FISS workbook records are
+#281 · **Produced by:** `data/literature_evidence.csv`'s GR rows
 (audited for meaning, `planning/archive/2026-11-issue-140-grayling-evidence/`), `research/grayling_life_history.md`, `data-raw/grayling_use.R`
 (`data/gr_use.csv`, log `scripts/logs/habitat/20261126_grayling_use.txt`), `data-raw/grayling_segments.R` (log
-`scripts/logs/habitat/20261126_grayling_segments.txt`) · **Status:** evidence gathered; no value proposed (#280).
+`scripts/logs/habitat/20261126_grayling_segments.txt`); the baseline: `inst/method/baselines.csv`, `data-raw/baseline_repick.R`
+and `scripts/0320-tune-run.R`'s `START=register` (logs `scripts/logs/habitat/20261204_*`) · **Status:** evidence
+gathered; a baseline proposed to link (#280), not yet adopted.
 
 ## In plain words
 
 link calls a stream rearing habitat for Arctic grayling when it is no steeper than 3.49 %, at least 1.5 m wide and
 carries a mean annual discharge (MAD) of at least 0.021 m³/s, and spawning habitat at 2.49 %, 4 m and 0.2 m³/s. Those
-numbers were set to get the work started. This file gathers what can stand behind them instead, without proposing
-replacements (#280 does that).
+numbers were set to get the work started. This file gathers what can stand behind them, and its section "The
+baseline we propose" (#280) reads a baseline from it.
 
 What grayling are expected to do, from the life history (`research/grayling_life_history.md`): they spawn in spring,
 in tributaries and in mainstem rivers, and their fry rear first in slow, shallow water at the margins. Where juveniles
@@ -36,6 +39,92 @@ What the evidence says about link's six numbers:
 Most visits that caught grayling, and nearly all the length of Hagen et al.'s critical-habitat segments, are in large
 rivers that link's stream rules leave to its river branch. The small-stream thresholds are where the evidence is
 thinnest.
+
+## The baseline we propose, and what the retune says
+
+### In plain words
+
+We propose two changes to link's grayling `default` and keep its other four values. Rearing streams run to 5.49 %
+rather than 3.49 %, the one change the evidence carries firmly: the catch rate holds to 5.49 % and falls at 5.49-8 %,
+and sites holding grayling sit on segments to 6.96 %. Spawning streams start at 3 m wide rather than 4
+m. That rests on one constructed channel 3 m wide that drew spawners, so it is a placeholder: no source gives a
+minimum. The spawning gradient (2.49 %) stays, grounded in sources that place spawning on low gradients and in Hagen
+et al.'s spawning segments. The rearing width and both MAD floors stay as placeholders, because nothing gives a better
+number. Each value is a row of the baselines register (`inst/method/baselines.csv`), with what it rests on, whether it
+is a biological limit or a screening choice, and its standing.
+
+The tuning keeps every rule whose held-out score is within one standard error (SE) of the best, a set the data cannot
+rank, and picks the one closest to its start, link's `default`. So the start chooses among equals, and a better start
+should choose less. We retuned grayling rearing from the proposed start on the published run's evidence (link's minimal
+network): no score moved and no pick moved. On #92's tables (the full network, published until 2026-11-04) we picked
+again from the saved scores, which a start does not change, and no pick moved there either. What changed is where the
+start sits. On the published tables the proposed `default` is itself the pick, one of the rules the data cannot
+tell from the best, where link's current one is not. On #92's tables it is still outside them.
+
+What the retune cannot show:
+- **Width and the near-river exception.** The best rules on both readings carry a near-river exception (a river of
+  50 m³/s within 500 m). The pick from either start sits two parts from them, the width floor and the exception, as
+  it did before; the pick from the flow start sits one part from them (the exception) on the published tables and two
+  on #92's.
+  The proposed start moves the gradient to where every one-SE pick already was, so it says nothing about the width
+  floor or the exception.
+- **Independence.** The rearing gradient rests partly on the capture records the tuning scores. That use was decided
+  at #280's plan gate, and it means the retune agreeing with that gradient is no independent check of it.
+- **Spawning.** Spawning is not retuned. The tuning's spawning response is spawner evidence read from the maturity of
+  the fish caught, which it reads for bull trout alone, so grayling spawning has no response (`GR_spawn` is
+  `no_response`), and the three spawning values rest on the literature and Hagen et al.'s segments alone.
+
+### The register's rows
+
+| stage | part | link now | proposed | in link | rests on | purpose | standing |
+|---|---|---|---|---|---|---|---|
+| rearing | gradient max | 3.49 % | 5.49 % | proposed | catch rate by gradient class (`gr_use`); sites to 6.96 % (row 1263); reviews call rearing habitat low gradient (rows 1194-1197) and one medium (row 1193), against it | biological | grounded |
+| rearing | channel width min | 1.5 m | 1.5 m | 0.104.0 | juveniles at sites from about 1 m wetted (row 1272) and selecting 1-8 m channels (row 1215); the low catch rate under 2 m goes with few visits catching any fish | screening | placeholder |
+| rearing | MAD min | 0.021 m³/s | 0.021 m³/s | 0.104.0 | no source gives a MAD limit; the low catch rate under 0.021 m³/s goes with few visits catching any fish | screening | placeholder |
+| spawning | gradient max | 2.49 % | 2.49 % | 0.104.0 | spawning streams of medium (row 1190) and low gradient (1191, 1192), less severe gradient (1255); 99.7 % of the km of Hagen et al.'s spawning segments | biological | grounded |
+| spawning | channel width min | 4 m | 3 m | proposed | one constructed channel averaging 3.0 m drew spawners (row 1203) | biological | placeholder |
+| spawning | MAD min | 0.2 m³/s | 0.2 m³/s | 0.104.0 | peak-spawning flows of 0.21 and 0.25 m³/s in that channel (1224, 1225), spawning flows from 0.096 m³/s (1223); none a MAD | biological | placeholder |
+
+Row numbers are data rows of `data/literature_evidence.csv`. "In link" is the link version that already holds a value,
+which `tests/testthat/test-baselines-register.R` holds the register to; a `proposed` value becomes a version once link
+adopts it.
+
+### The retune, before and after
+
+Each distance is behind the best-scoring rule, in held-out deviance, with its SE. The flow start is link's MAD floor
+with `default`'s gradient.
+
+| reading | start | `default` | `default` in the region | pick (behind / SE) | pick from the flow start (behind / SE) | picks at 1.96 SE |
+|---|---|---|---|---|---|---|
+| published (minimal network) | link's | `width>=1.5\|g<=0.0349\|none` | no (14.4 / 11.8) | `width>=1.5\|g<=0.0549\|none` (9.3 / 10.9) | `width>=2\|g<=0.0549\|none` (3.9 / 5.3) | link's two starts |
+| published (minimal network) | proposed | `width>=1.5\|g<=0.0549\|none` | yes (9.3 / 10.9) | the same | the same | the proposed two starts |
+| #92's (full network) | link's | `width>=1.5\|g<=0.0349\|none` | no (19.3 / 6.7) | `width>=2\|g<=0.0549\|none` (5.7 / 10.4) | `mad>=0.021\|g<=0.0549\|none` (11.6 / 13.9) | `width>=1.5\|g<=0.0549\|none`, `mad>=0.021\|g<=0.0549\|none` |
+| #92's (full network) | proposed | `width>=1.5\|g<=0.0549\|none` | no (10.0 / 5.5) | the same | the same | the same |
+
+At 1.96 SE the region is wider. On the published tables it then holds each start itself, so the picks there are the
+starts: link's 3.49 % rules before, the proposed 5.49 % rules after. The best-scoring rules, two tied on each reading,
+are `width>=2|g<=0.0549|Q50@D500` (published) and `width>=1|g<=0.0549|Q50@D500` (#92's). From either start the pick
+sits two parts from the best (size and exception) on both readings. The flow pick sits one part from it (the exception)
+on the published tables and two on #92's (`research/baseline_anchoring.md`).
+
+### How it was run
+
+- `scripts/0320-tune-run.R` with `START=register` replaces link's `default` values with the register's rows for the
+  species it holds. It adds link's current values as extra steps on each replaced key's ladders and refuses a key whose
+  grid's rules are not those of the grid from link's `default`, so the scores are the published start's. It runs only
+  as `DEV=1` into a named `DEV_DIR`, on the published run's evidence (`EVIDENCE_DIR=data/fdis/derived_minimal`), with
+  link's thresholds read at the build's commit. Its log names each replaced value and the register's md5
+  (`20261204_tune_run-gr-dev-proposed.txt`).
+- A control run, the same with no `START`, reproduced the published table: every one of the 7,740 rules' held-out
+  deviance, distance to the best and SE differ by 0, with the same region and picks
+  (`data-raw/tune_table_compare.R`, `20261204_tune_table_compare-gr-control.txt`). The proposed run's scores equal the
+  control's (`…-gr-proposed-vs-control.txt`).
+- Neither the scores nor the region depend on the start, so the after can also be computed from a saved table:
+  `data-raw/baseline_repick.R` recounts each rule's departures from the register's values and picks again
+  (`knw_tune_repick()`, `knw_tune_anchor()`). It first repicks from the table's own start and stops unless that gives
+  back the table's picks. On the published table it gives the DEV run's picks, and it gives #92's reading its after
+  from the table at `5500b94a` (`20261204_baseline_repick-GR_rear.*`). The anchoring logs of both DEV runs are
+  `20261204_tune_anchor_check-gr-{control,proposed}.*`.
 
 ## Where grayling were caught
 
@@ -212,8 +301,7 @@ spawned in Adsett Creek, a second-order stream, and their fry reared there throu
 
 ## What this is not
 
-This is evidence, not a proposal: the next step reads it into a baseline (#280). It is also thin where link needs it
-most. No source sets a gradient, width or flow value as a limit for grayling: the values are where grayling were found,
+The evidence is the proposed baseline's basis, and it is thin where link needs it most. No source sets a gradient, width or flow value as a limit for grayling: the values are where grayling were found,
 with a review's class and widths fish selected, many of them large Williston rivers and the rest sites and reaches
 across BC, the Northwest Territories, Alaska, Alberta, Saskatchewan and Montana. The capture records are summer
 electrofishing on small and mid-sized streams, with most grayling captures on river polygons outside them, few spring

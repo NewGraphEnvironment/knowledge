@@ -62,7 +62,10 @@ knw_tune_run(
 
 \item{grid_args}{\code{list} of arguments passed to \code{\link[=knw_tune_grid]{knw_tune_grid()}} for every
 species × stage (for example \code{list(grid_grad = c(0.03, 0.09, 0.15))}); empty
-for its defaults.}
+for its defaults. An element named for a key (\code{GR_rear = list(grid_grad = ...)})
+holds that key's own arguments, which replace the shared ones of the same name
+for it alone (\code{scripts/0320}'s \code{START=register} keeps each key's grid the
+published one this way, #280).}
 
 \item{cache_dir}{\code{NULL}, or a directory where each species × stage's scored
 grid is saved as \verb{<sp>_<stage>_score.rds} and read back on a rerun when the
