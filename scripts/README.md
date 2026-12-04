@@ -329,8 +329,9 @@ A report is reachable from more than one place; using only one axis misses repor
 - Semantic search is weak on proper nouns — for a specific creek name, grep the PDFs
 - `ACTION=check STORE=<name>` runs cred's `crd_store_check()` on the local store: counts by status, then every document
   that is not `ok` (`changed`: the item was edited since the document was read; `attachment_gone`, `trashed`, `missing`;
-  `not_recorded`: a store built before cred 0.13.0). After a rebuild, a pass is no `missing`, `trashed`,
-  `attachment_gone` or `not_recorded` row, with any `changed` row explained (#306)
+  `no_library`: the recorded library is not in this Zotero, so nothing was compared; `not_recorded`: a store built
+  before cred 0.13.0 and not since updated). After a rebuild, a pass is every row `ok`, with any `changed` row
+  explained (#306)
 - A push's dry run prints only the pushed store's manifest entry and the names of the others, and a real push only the
   names (cred 0.9.0), so a committed push log names no other repository (#290)
 - Replaced `0150`/`0151` (build), `0155` (query) and `0157` (sync) in September 2026; `cred` 0.3.0. Every action needs

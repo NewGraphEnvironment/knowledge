@@ -100,8 +100,8 @@ resume. These are mechanism choices made while planning, each with why. The Plan
   must have synced there first, or `ACTION=check` reads those items `changed`.
 - [x] Rebuild the stores decision 1 chose, each: pull it first (`ACTION=query VERIFY=TRUE`, so the rebuild prints what
   it dropped); `ACTION=build OVERWRITE=TRUE` (or `update`) with its whole build list from `scripts/README.md`; stop
-  before the push if the rebuild dropped any document, and report it; `ACTION=check` (pass on no `missing`,
-  `trashed`, `attachment_gone` or `not_recorded` row, with any `changed` row explained); one `ACTION=query`;
+  before the push if the rebuild dropped any document, and report it; `ACTION=check` (pass on every row `ok`, with
+  any `changed` row explained; amended in review round 1, which found the earlier wording passed `no_library`); one `ACTION=query`;
   `ACTION=push` dry run, then `CONFIRM=TRUE`, reading each push's result before any verified connect. Logs under
   `scripts/logs/rag/` with the date.
 - [x] The #290 check on the committed push logs: each dry-run log holds exactly one `"repo":` line, reading

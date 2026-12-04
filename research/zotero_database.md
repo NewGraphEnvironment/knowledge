@@ -29,8 +29,10 @@ live files in either mode.
 - **cred** (0.12.0 on): `crd_zot_snapshot()` copies the pair, keeps it only when both files' size and mtime (to the
   microsecond) held across the copy, unlinks a refused try's copies, and folds the `-wal` into the copy
   (`wal_checkpoint(TRUNCATE)`, then `journal_mode = DELETE`), so it returns one ordinary file. cred's own reads
-  (`crd_store_build()`, `crd_store_update()`, `crd_store_check()`, the keys `crd_search()` names) take that copy
-  whenever the `-wal` holds anything, and read the live file `immutable=1` when it is 0 bytes. `0150` reads
+  in `crd_store_build()`, `crd_store_update()` and `crd_store_check()` take that copy whenever the `-wal` holds
+  anything (and stop when every try is refused), and read the live file `immutable=1` when it is 0 bytes. The keys
+  `crd_search()` names fall back instead: on a refused copy cred warns (`cred_zot_snapshot_fallback`) and reads the
+  live file `immutable=1`, so during a sync a key added since the last checkpoint reads `NA`. `0150` reads
   through it since #306: `collection_keys()` calls `crd_zot_snapshot(tries = 6)` and retries a refusal
   (`cred_zot_snapshot_unstable`) 6 times 15 s apart, where its own copy tried 6 times 15 s apart; cred's own reads
   in a build take cred's 3 tries 0.5 s apart.

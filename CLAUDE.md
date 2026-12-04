@@ -256,7 +256,7 @@ before its push); `scripts/README.md`'s `ACTION=update` bullet says what a rebui
 names each document by its attachment's path (`storage/<attachment key>/<file>`), which `crd_search()` resolves back to
 a citation key. From cred 0.13.0 it also records each document's parent item, library, attachment and version (#14),
 and `0150 ACTION=check` (`crd_store_check()`) compares that record with Zotero now: a store built before reads
-`not_recorded`, and an update records kept documents' items but reads no page range. The path stays the document's
+`not_recorded` until it is rebuilt or updated, and an update records kept documents' items but reads no page range. The path stays the document's
 identity. That is a different identity from the harvest's `<EXTENT>__<reportId>.pdf`, which
 `0152`–`0156` parse out of `origin` for watershed-group attribution. A key-named store needs
 `data/zotero_key_map.csv` to join the farm. `peace.duckdb` is key-named and never deduped; the
@@ -274,7 +274,8 @@ which keeps them off the live files in either mode): a commit sits in
 alone, like an `immutable=1` read, opens, passes `quick_check` and silently misses it, and a sync
 moves the `-wal`'s mtime while the main file's stays put (#127). cred 0.12.0's `crd_zot_snapshot()`
 copies the main file with its `-wal`, keeps the pair only when both files' size and mtime held across the copy, and
-folds the log into the copy; every cred Zotero read takes it whenever the `-wal` holds anything, and `0150`'s
+folds the log into the copy; a cred build, update or check takes it whenever the `-wal` holds anything (the keys
+`crd_search()` names fall back to the live file, with a warning, when the copy is refused), and `0150`'s
 `collection_keys()` reads through it (#306). `0270`'s `db()` (Python) and `0280`'s `snapshot()` (until #337) keep their
 own guard: the pair copied (not the `-shm`, which SQLite rebuilds), kept only when both files' mtime and size and the
 header's journal mode are unchanged across the copy, no rollback journal is open, and the copy opens and passes

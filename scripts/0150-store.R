@@ -21,7 +21,7 @@
 #   ACTION=check STORE=coho                                               Rscript scripts/0150-store.R
 #   (check compares each document's recorded Zotero item with the local Zotero now, through
 #    cred's crd_store_check(): counts by status, then every row that is not "ok". A store built
-#    before cred 0.13.0 reads not_recorded until it is rebuilt.)
+#    before cred 0.13.0 reads not_recorded until it is rebuilt or updated.)
 #   ACTION=push  STORE=peace                                              Rscript scripts/0150-store.R
 #   (push prints a dry run, then uploads and merges the manifest with CONFIRM=TRUE.)
 #
