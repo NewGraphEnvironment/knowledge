@@ -160,16 +160,16 @@ decided in the plan (mechanism is a promoted class); the two real forks were ans
 
 - [x] `devtools::document()`, `devtools::test()` (with `r$failed > 0 | r$error`), `lintr::lint_package()` per file and
   linter against `origin/main`, `pkgdown::check_pkgdown()`.
-- [ ] `/code-check branch`, three rounds at least.
+- [x] `/code-check branch`, three rounds at least.
 - [ ] `/planning-archive`, with the archive README's Measurement and Evidence sections.
 - [ ] `/gh-pr-push`; the PR body closes #245 and #270 (or #270 alone and names #245's remaining half, if the owner
   keeps one issue), `Bump: minor`.
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: the function by its fixtures; `0230` by its own stops (the full-join and totals checks

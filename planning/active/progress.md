@@ -116,3 +116,9 @@ mandate; the merge stays with me.
   header path lines read as commented code, data-masked columns, `0299`'s long descriptions) and the test's
   installed-package lookup of the new export. Both data-raw logs regenerated with identical numbers; `PLACE=FALSE 0230`
   rerun after the rewrap: "wrote nothing".
+- `/code-check branch`: five rounds, ended on an enumeration (`review-verdict.md`). R1: `0240`'s age check was a
+  subset test (now `.knw_age_sum_check()`, shared with `0230`), and the `0+-8+` note. R2 (inside R1's fix): sentinel
+  rows; `0299` checks the codes cover the tables. R3 (inside R2's fix): Parquet nulls (documented) and the codes
+  table's rules (`.knw_age_codes_check()` at load and publish). R4 (inside R3's): readr's trimming. R5: a code written
+  NA. Each fix re-proved on the proof build (`PLACE=FALSE` wrote nothing, eight runs logged) and by planted tests.
+  Full suite after the last fix: 2,778 passed, 0 failed, 3 skipped.
