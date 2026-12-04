@@ -83,8 +83,8 @@ read_start <- function(tune, reading, start) {
 reg <- .knw_baselines_read(reg_path)
 bad <- .knw_baselines_check(reg, root = ".")
 if (length(bad)) stop(reg_path, " fails its checks: ", paste(bad, collapse = "; "), call. = FALSE)
-dirty <- length(system2("git", c("status", "--porcelain", "--untracked-files=no", "--", "R", "data-raw", "inst"),
-                        stdout = TRUE)) > 0
+# untracked files count: a new script's first run is not the commit's
+dirty <- length(system2("git", c("status", "--porcelain", "--", "R", "data-raw", "inst"), stdout = TRUE)) > 0
 say("Repick from the baselines register's proposed start (#280), %s, at knowledge %s%s; register %s md5 %s.", key,
     system2("git", c("rev-parse", "--short", "HEAD"), stdout = TRUE), if (dirty) " (uncommitted changes)" else "",
     reg_path, unname(tools::md5sum(reg_path)))

@@ -55,21 +55,24 @@ is a biological limit or a screening choice, and its standing.
 
 The tuning keeps every rule whose held-out score is within one standard error (SE) of the best, a set the data cannot
 rank, and picks the one closest to its start, link's `default`. So the start chooses among equals, and a better start
-should choose less. We retuned grayling rearing from the proposed start. No score moved and no pick moved, on the
-published tables (link's minimal network) or on #92's (the full network, published until 2026-11-04). What changed is
-where the start sits. On the published tables the proposed `default` is itself the pick, one of the rules the data cannot
+should choose less. We retuned grayling rearing from the proposed start on the published run's evidence (link's minimal
+network): no score moved and no pick moved. On #92's tables (the full network, published until 2026-11-04) we picked
+again from the saved scores, which a start does not change, and no pick moved there either. What changed is where the
+start sits. On the published tables the proposed `default` is itself the pick, one of the rules the data cannot
 tell from the best, where link's current one is not. On #92's tables it is still outside them.
 
 What the retune cannot show:
 - **Width and the near-river exception.** The best rules on both readings carry a near-river exception (a river of
-  50 m³/s within 500 m) and another width floor than the pick. Each pick sits two parts from them, as it did before.
+  50 m³/s within 500 m). The pick from either start sits two parts from them, the width floor and the exception, as
+  it did before; the pick from the flow start sits one part from them (the exception) on the published tables and two
+  on #92's.
   The proposed start moves the gradient to where every one-SE pick already was, so it says nothing about the width
   floor or the exception.
 - **Independence.** The rearing gradient rests partly on the capture records the tuning scores. That use was decided
   at #280's plan gate, and it means the retune agreeing with that gradient is no independent check of it.
-- **Spawning.** Spawning is not retuned. Summer electrofishing records no spawning, so the tuning has no response for
-  grayling spawning (`GR_spawn` is `no_response`), and the three spawning values rest on the literature and Hagen et
-  al.'s segments alone.
+- **Spawning.** Spawning is not retuned. The tuning's spawning response is spawner evidence read from the maturity of
+  the fish caught, which it reads for bull trout alone, so grayling spawning has no response (`GR_spawn` is
+  `no_response`), and the three spawning values rest on the literature and Hagen et al.'s segments alone.
 
 ### The register's rows
 

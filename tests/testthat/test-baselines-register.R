@@ -49,6 +49,8 @@ test_that("the row checks refuse a bad standing, purpose, unit, part, gradient, 
   hit(mod(r, "value", r$link_parameter == "rear_gradient_max", "5.49"), "a gradient is a fraction")
   hit(mod(r, "link_version", 1, "latest"), "neither a version nor `proposed`")
   hit(mod(r, "source", 1, "the literature"), "none of the register's forms")
+  hit(mod(r, "source", 1, paste0(r$source[1], ";")), "an empty source")
+  hit(mod(r, "source", 1, paste0(";", r$source[1])), "an empty source")
   hit(mod(r, "standing", 1, "borrowed"), "borrowed with no borrowed: source")
   hit(rbind(r, r[1, ]), "duplicate row for GR rear rear_gradient_max")
   hit(r[, rev(names(r))], "columns must be")

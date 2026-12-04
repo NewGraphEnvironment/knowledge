@@ -17,13 +17,13 @@
 # link's `default` thresholds at tag `v<version>` of a link checkout; NULL where the tag is absent
 .knw_link_default_at <- function(link_repo, version) {
   tag <- paste0("v", version)
-  ok <- suppressWarnings(system2("git", c("-C", shQuote(link_repo), "rev-parse", "--verify", "--quiet",
+  ok <- suppressWarnings(system2("git", c("-C", shQuote(path.expand(link_repo)), "rev-parse", "--verify", "--quiet",
                                           paste0(tag, "^{commit}")), stdout = FALSE, stderr = FALSE))
   if (!identical(ok, 0L)) return(NULL)
   f <- tempfile(fileext = ".csv")
   on.exit(unlink(f))
   path <- "inst/extdata/configs/default/parameters_habitat_thresholds.csv"
-  st <- suppressWarnings(system2("git", c("-C", shQuote(link_repo), "show", paste0(tag, ":", path)), stdout = f, stderr = FALSE))
+  st <- suppressWarnings(system2("git", c("-C", shQuote(path.expand(link_repo)), "show", paste0(tag, ":", path)), stdout = f, stderr = FALSE))
   if (!identical(st, 0L) || !file.exists(f) || file.size(f) == 0) {
     stop("could not read link's default thresholds at ", tag, " from ", link_repo, call. = FALSE)
   }
@@ -62,7 +62,8 @@
     if (!reg$purpose[i] %in% c("biological", "screening")) bad(i, "purpose `", reg$purpose[i], "`")
     if (!reg$standing[i] %in% c("grounded", "borrowed", "placeholder")) bad(i, "standing `", reg$standing[i], "`")
     src <- trimws(strsplit(reg$source[i], ";", fixed = TRUE)[[1]])
-    if (!length(src) || any(!nzchar(src))) bad(i, "an empty source")
+    # strsplit() drops a trailing empty field, so an empty source is also read off the text itself
+    if (!length(src) || any(!nzchar(src)) || grepl("(^|;)\\s*(;|$)", reg$source[i])) bad(i, "an empty source")
     ok_form <- grepl("^literature_evidence:[0-9]+$", src) | grepl("^gr_use:[^:]+:[^:]+:[^:]+$", src) |
       src %in% c("hagen_segments", "start") | grepl("^borrowed:.+", src)
     for (s in src[!ok_form]) bad(i, "source `", s, "` is none of the register's forms")

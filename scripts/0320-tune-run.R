@@ -367,8 +367,8 @@ if (nzchar(start)) {
   if (length(bad_reg)) fail("START=register: %s fails its checks: %s", reg_path, paste(bad_reg, collapse = "; "))
   reg <- reg[reg$species_code %in% species, , drop = FALSE]
   if (!nrow(reg)) fail("START=register: %s holds no row for SPECIES=%s", reg_path, paste(species, collapse = ","))
-  say("START=register: link's default replaced by %s (md5 %s) for %s:", reg_path, unname(tools::md5sum(reg_path)),
-      paste(unique(reg$species_code), collapse = ", "))
+  say("START=register: link's default replaced by %s (md5 %s, knowledge %s) for %s:", reg_path,
+      unname(tools::md5sum(reg_path)), knowledge_commit, paste(unique(reg$species_code), collapse = ", "))
   thr_link <- thr
   for (i in seq_len(nrow(reg))) {
     j <- which(thr$species_code == reg$species_code[i])
