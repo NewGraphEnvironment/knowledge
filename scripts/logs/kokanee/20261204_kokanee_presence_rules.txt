@@ -1,0 +1,26 @@
+kokanee presence rules (#304), link v0.95.1, measures.csv md5 234bf7d848428d2fde292946b9cac88d
+run 2026-12-04 17:58 UTC
+
+link's stated counts, reproduced:
+  KO rows: 140; absent_recorded: 137; pending KO rows in the review table: 138
+  records in known sockeye lakes: 37, of which none above a barrier: 10
+  a lake record or two sites: 132 (5 left)
+  above a barrier with no lake above it: 15
+
+the rule, over the 137:
+  a record in a lake not on the sockeye list: 117
+  a record above a barrier with a lake above it: 91
+  both: 82
+  classes: present 126; undecided 11
+  undecided with records in known sockeye lakes: 5
+  undecided with no lake record: 6
+
+variants (present / of 137):
+  rule, also counting SK records above a barrier in the group: 128 (adds 2); groups with SK above a barrier and no KO row: 11
+  rule, only where a KO record carries a historical distribution zone of KO: 54 (drops 72)
+
+link's alternatives (present / of 137):
+  a lake record or two sites: 132
+  a lake above a barrier (a record above a barrier with a lake above it): 91
+  a lake record or two sites, leaving out groups whose only lake records are in known sockeye lakes: 126
+  a minimum lake area: not counted, the file has no lake area column
