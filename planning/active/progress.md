@@ -66,3 +66,14 @@ mandate; the merge stays with me.
 - Step 6: four umbrella bodies drafted (moves 29 and 32 reworded only where move 18 had merged), scan clean
 - Step 7: filed #342 (move 31), #343 (move 29), #344 (move 30), #345 (move 32); tick check clean on a copy, every
   `CLASH` ordered in `waits on`, no `UNKNOWN`, model check clean; `free` names #342
+
+## Phase 3, 2026-12-04
+
+- Committed the pass (11e868de) and reviewed the branch with `/code-check branch`: five rounds, rounds 2 to 5 each
+  finding a defect inside the previous round's fix (work a track item, a single or an in-flight move does on a file
+  moves 29 to 32 edit, which `lanes` cannot see). Ended on round 5's enumeration of 31 pairs, each ordered in the
+  file and in the target issue's body (`review-verdict.md`)
+- The owner decided at round 3 that move 23 (#307), taken in flight before the go, runs beside moves 29 to 31
+- Move 32 is **waiting** on #346's code fix, filed after the go; #334, #337, #338, #339, #346, #348 and #349 are left
+  for the next pass
+- Commits: 11e868de, 78781627, 5af68f7f, e07c9f3e, a7423790, ab015593
