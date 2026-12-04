@@ -269,21 +269,21 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 - [x] Run step 8's `prwaits` / `unwait` block (no move waits on a PR), then `/code-check` (run as `/code-check branch`
   after this commit, per the resume instruction, so its fixes land as follow-up commits)
-- [ ] Commit `planning/backlog.md` on this branch (never on `main`): `Backlog pass: 4 moves, 4 batches, 0 closures`; the
+- [x] Commit `planning/backlog.md` on this branch (never on `main`): `Backlog pass: 4 moves, 4 batches, 0 closures`; the
   pass's scratch under the git dir goes after the commit; push the branch
 
 ## Phase 4: Archive and open the PR
 
-- [ ] `/planning-archive`
+- [x] `/planning-archive`
 - [ ] `/gh-pr-push`, the PR body carrying `Closes #332` outside any code span (and `Closes #<N>` for any closure the owner
   agrees)
 
 ## Validation
 
-- [ ] Tests pass (no code changes: the pass edits only `planning/backlog.md`)
-- [ ] `/code-check` clean (on the staged pass before its commit)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass (no code changes: the pass edits only `planning/backlog.md`)
+- [x] `/code-check` clean (run as `/code-check branch`: five rounds, ended on an enumeration, `review-verdict.md`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: step 5's coverage check places every frozen issue but this one; step 6's scan reads the file
 and the four bodies clean; step 7's tick check ticks every open move cleanly on a copy, and its lanes run prints no
