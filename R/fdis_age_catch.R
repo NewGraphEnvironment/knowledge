@@ -136,6 +136,10 @@ knw_fdis_age_catch <- function(counts, passes, keep, codes, ages) {
          call. = FALSE)
   }
   if (sum(is.na(ages$age_code)) != 1) stop(src, " needs one row for no code (an empty age_code)", call. = FALSE)
+  # the publish reads the file with arrow, which reads "NA" as null too, so an "NA" row would be a second no-code row
+  # there; the load reads a written NA as no code, so the export carries none
+  if (any(ages$age_code %in% "NA")) stop(src, " has an age_code written NA: the empty row is the one for no code",
+                                         call. = FALSE)
   # the load trims each code it reads, and the publish keeps the file's bytes, so a code with surrounding space would be
   # published as no code the tables carry (read the file with trim_ws = FALSE for this to see it)
   padded <- stats::na.omit(ages$age_code[ages$age_code != trimws(ages$age_code)])

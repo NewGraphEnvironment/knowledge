@@ -183,6 +183,7 @@ test_that("the age code table's rules are checked", {
   bad <- ok
   bad$age_code[2] <- "1+ "
   expect_error(.knw_age_codes_check(bad), "leading or trailing space: '1\\+ '")
+  expect_error(.knw_age_codes_check(rbind(ok, transform(ok[2, ], age_code = "NA"))), "written NA")
 })
 
 test_that("the tracked age code table keeps its rules", {
