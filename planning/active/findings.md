@@ -358,6 +358,14 @@ plan, #11 and #281) searched for the files moves 29 to 32 edit, then each hit re
 | #266 | `research/fdis_export.md`, `data-raw/README.md` | it is batch 42's own member, named in the Tracks paragraph | — |
 | the other 19 | none | no | no edge |
 
+Round 3 found that table's population chosen by a word filter; round 4 (`review-round4.md`) rebuilt it by
+construction: per substantive file of moves 29 to 32, every open issue and in-flight plan whose work changes what the
+file states. Its additions, each written into the backlog and the target issue's body: #346 (filed after the go;
+#333's first task, so move 32 is **waiting** on it), #131 and #238 after move 32 (both match records to surveys),
+#186 after move 29 (its result revises the alignment file), #277 one after the other with move 32 and #322, the
+second matcher caller `data-raw/fdis_downstream_end_check.R` in batch 45, and in batch 42 the alignment check's
+15 drifted anchors and the seven `*_tuned.md` files citing the thresholds file's method section.
+
 ## Errors Encountered
 
 | Error | Resolution |
