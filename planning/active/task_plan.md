@@ -126,12 +126,12 @@ decided in the plan (mechanism is a promoted class); the two real forks were ans
 
 ## Phase 3: The age CSVs in 0240
 
-- [ ] `scripts/0240-fdis-evidence.R`: `write_passes()` also writes `fdis_pass_catch_age.csv` and `fdis_catch_age.csv`,
+- [x] `scripts/0240-fdis-evidence.R`: `write_passes()` also writes `fdis_pass_catch_age.csv` and `fdis_catch_age.csv`,
   under the guard decided above; `ONLY=passes` message and header name them.
-- [ ] On the proof build: `ONLY=passes` writes the four CSVs with row counts equal to the RDS; with the age RDS files
+- [x] On the proof build: `ONLY=passes` writes the four CSVs with row counts equal to the RDS; with the age RDS files
   moved aside it writes the pass CSVs, removes the age CSVs and names `PLACE=FALSE 0230`; record both in the log.
-- [ ] `scripts/README.md`: the `0230` and `0240` entries and their section (`ONLY=passes`, the age files).
-- [ ] CLAUDE.md, the FDIS section: the passes paragraph names the age tables, the codes table, and what `ONLY=passes`
+- [x] `scripts/README.md`: the `0230` and `0240` entries and their section (`ONLY=passes`, the age files).
+- [x] CLAUDE.md, the FDIS section: the passes paragraph names the age tables, the codes table, and what `ONLY=passes`
   writes.
 
 ## Phase 4: v3, if the owner says so (open decision 2)

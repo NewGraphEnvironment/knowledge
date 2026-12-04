@@ -79,3 +79,12 @@ mandate; the merge stays with me.
   pkgdown index.
 - `0230` reads `AGE`, builds the age tables after the passes, checks them against `catch` (kept visits) and
   `pass_catch`, and adds them to `PLACE=FALSE` and the full run. Proof log `20261204_fdis_load-place-false.log`.
+
+## Phase 3, 2026-12-04
+
+- `0240`'s `write_passes()` writes `fdis_catch_age.csv` and `fdis_pass_catch_age.csv` beside the pass CSVs; age files
+  absent: pass CSVs written, age CSVs removed, `PLACE=FALSE 0230` named; age files outside the build: age CSVs removed,
+  stop. All three proved on the proof build (`scripts/logs/fdis/20261204_fdis_evidence-only-passes.log`; CSV rows equal
+  the RDS rows: 61,388, 73,567, 66,015, 75,273).
+- `scripts/README.md` (the run-order lines and the 0230/0240 section) and CLAUDE.md's FDIS passes paragraph name the
+  age tables and the code table.

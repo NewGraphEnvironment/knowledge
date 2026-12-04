@@ -1,0 +1,44 @@
+Fri Dec  4 01:07:08 UTC 2026
+branch 41dd5915 plus the 0240 change (uncommitted at run)
+== 1. ONLY=passes with the age tables
+ONLY=passes: wrote fdis_passes.csv, fdis_pass_catch.csv, fdis_catch_age.csv, fdis_pass_catch_age.csv; nothing else
+exit=0
+fdis_passes.csv rows 61388
+fdis_pass_catch.csv rows 73567
+fdis_catch_age.csv rows 66015
+fdis_pass_catch_age.csv rows 75273
+passes.rds rows 61388
+pass_catch.rds rows 73567
+catch_age.rds rows 66015
+pass_catch_age.rds rows 75273
+== 2. the age tables moved aside
+No age tables in data/fdis/build (a build made before #245, or restored from the archive): run PLACE=FALSE scripts/0230, then ONLY=passes scripts/0240, to write fdis_catch_age.csv and fdis_pass_catch_age.csv
+ONLY=passes: wrote fdis_passes.csv, fdis_pass_catch.csv; nothing else
+exit=0
+fdis_passes.csv rows 61388
+fdis_pass_catch.csv rows 73567
+fdis_catch_age.csv absent
+fdis_pass_catch_age.csv absent
+== 3. an age table from another build (a pass KEY outside passes.rds)
+Error in write_passes(sites$site_visit) : 
+  catch_age.rds or pass_catch_age.rds holds visits or passes outside this build (older age CSVs removed, nothing written): remove both, then run PLACE=FALSE scripts/0230 and ONLY=passes scripts/0240
+Execution halted
+exit=1
+fdis_passes.csv rows 61388
+fdis_pass_catch.csv rows 73567
+fdis_catch_age.csv absent
+fdis_pass_catch_age.csv absent
+== 4. restored
+ONLY=passes: wrote fdis_passes.csv, fdis_pass_catch.csv, fdis_catch_age.csv, fdis_pass_catch_age.csv; nothing else
+exit=0
+fdis_passes.csv rows 61388
+fdis_pass_catch.csv rows 73567
+fdis_catch_age.csv rows 66015
+fdis_pass_catch_age.csv rows 75273
+319a173b65024e06bae8b2d902ffa65b data/fdis/build/catch_age.rds
+a31fd7bbe2febbe31d70fc8f4cd3a161 data/fdis/build/catch.rds
+8cf273515ce2b692c3719130eac75b93 data/fdis/build/fish.rds
+054fe507e2eb94874f874722b8dddefd data/fdis/build/pass_catch_age.rds
+ed9f261ddf151372a20b7eae41f13af1 data/fdis/build/pass_catch.rds
+ef0edabb72156fe23b784f433cccce1b data/fdis/build/passes.rds
+39f751b174aea4a14eb0dc0d3e3b126d data/fdis/build/sites.rds
