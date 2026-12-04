@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.9.0
 
 - FDIS counts by age code
   ([\#245](https://github.com/NewGraphEnvironment/knowledge/issues/245)).
