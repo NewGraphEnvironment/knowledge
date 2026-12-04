@@ -62,6 +62,11 @@ several lines; each says so.
   `waits on` (moves 13, 23, 25 to 29 and 32) is dropped, since a ticked move orders nothing; batch 27 keeps its split note
   and its corrected Touches as the record of what move 18 edited.
 
+- **Move 23 runs beside moves 29 to 31** (the owner, 2026-12-04, asked when code-check round 3 found it): move 23
+  (#307) was free on `main`'s table and taken in flight at 14:42 UTC, before this pass's waits reached `main`. Its row
+  drops 29, 30 and 31; it and those moves share only `research/README.md` rows, and whichever merges second merges
+  `main` in. Move 32 waits on it (`CLAUDE.md`, `scripts/README.md`, added to batch 45 by round 3).
+
 ## The sweep's report
 
 ### Proposed closures

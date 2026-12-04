@@ -60,8 +60,9 @@ collection id alone, which a workbook record lacks); link's open work on the thr
 and on a table of its own fish observations, which workbook records the provincial database lacks could feed · the
 pass's own issue, #332 · moves 29 to 32; #311 leaves the singles for batch 44; #329 is a single; #331 is named on the
 baselines track; #276 done in PR #325; #301 now carries `track:habitat-map`; #76 deleted (GitHub answers 410); batch 27 gains the split note and the
-Touches move 18's plan edits; moves 13, 23, 25, 26 and 27 gain waits on the moves this pass adds (the owner's yes at
-the gate, 2026-12-04); no closures · since the report, #14, #130, #245, #270, #278, #280, #286, #290 and #306 closed by
+Touches move 18's plan edits; moves 13, 25, 26, 27 and 28 gain waits on the moves this pass adds (the owner's yes at
+the gate, 2026-12-04); move 23, taken in flight from `main`'s table before the go, runs beside moves 29 to 31,
+whichever merges second merging `main` in, and move 32 waits on it (the owner, 2026-12-04); no closures · since the report, #14, #130, #245, #270, #278, #280, #286, #290 and #306 closed by
 PRs #335, #336, #340 and #341, and #334, #337, #338 and #339 were filed, left for the next pass
 
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
@@ -93,7 +94,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 10 | #179 | 16, 22: library, keys and our own prose; OCR of the scanned PDFs (2 issues; two of batch 16's members and the rest of #13 left unplaced at the gate, recorded in #179's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/252 | C | 9 | opus |
 | - [ ] 11 | #180 | 17: report-priority pipeline for any group (3 issues) | **waiting** on Al's word to resume the report-priority work, parked 2026-09-04 | C | 10 | opus |
 | - [x] 12 | #231 | 19: article wording and one method-bundle rebuild (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/300 | E | — | opus |
-| - [ ] 13 | #232 | 20: one research page per key (3 issues) | open | E | 10, 12, 20, 22, 23, 29, 30, 31 | fable then opus |
+| - [ ] 13 | #232 | 20: one research page per key (3 issues) | open | E | 10, 12, 20, 22, 23, 29, 30, 31, 32 | fable then opus |
 | - [x] 14 | #233 | 21: window flow follow-ups (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/257 | G | — | fable then opus |
 | - [x] 15 | #236 | 24: PSCIS stream slope against link's gradient, the gradient track's first piece (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/297 | F | — | opus |
 | - [x] 16 | #244 | 25, 26: NuSEDS windows for every group, the timing track's first piece; a publish that runs as documented (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/250 | H | — | opus |
@@ -103,16 +104,16 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 20 | #272 | 29: research files folded into topic statements (9 issues; PR #293 closed four) | done: https://github.com/NewGraphEnvironment/knowledge/pull/293 | K | — | sonnet |
 | - [x] 21 | #273 | 30: dormant Zotero libraries merged, personal library triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/298 | L | — | opus |
 | - [x] 22 | #306 | 31, 32: `0270`'s uploads and entities, `0150` on cred's item record and WAL read (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/340 | M | 20, 24 | opus |
-| - [ ] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (2 issues) | open | N | 20, 22, 29, 30, 31 | fable then opus |
+| - [ ] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (2 issues) | open | N | 20, 22 | fable then opus |
 | - [x] 24 | #308 | 34: the evidence gate passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/316 | O | — | sonnet |
-| - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24, 29, 30, 31 | opus |
-| - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 22, 23, 25, 29, 30, 31 | opus |
+| - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24, 29, 30, 31, 32 | opus |
+| - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 22, 23, 25, 29, 30, 31, 32 | opus |
 | - [ ] 27 | #312 | 38, 39, 41: articles as hubs and spokes, the planning-method article, the terms a readability pass finds, where each network cuts (4 issues) | open | R | 13, 20, 22, 23, 25, 26, 29, 32 | fable then opus |
-| - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27 | opus |
+| - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32 | opus |
 | - [ ] 29 | #343 | 42: research files folded, the second PR (3 issues) | open | I | 31 | sonnet |
 | - [ ] 30 | #344 | 43: research files folded, the last PR (2 issues) | open | T | 29, 31 | sonnet |
 | - [ ] 31 | #342 | 44: research files re-verified (4 issues) | open | U | — | sonnet |
-| - [ ] 32 | #345 | 45: the workbook second source (1 issue) | open | I | 29 | opus |
+| - [ ] 32 | #345 | 45: the workbook second source (1 issue) | open | I | 23, 29 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 next (in flight; it goes before move 32, which also edits `0250`), then #323, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under terms not yet settled), then #331, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
@@ -125,9 +126,12 @@ row of `research/bayesian_alignment.md`'s settings table, which `data-raw/bayesi
 `track:gradient`: #235 done in move 15 and #317 in PR #321; #320 next, on
 `data-raw/sample_site_gradient_check.R` and `research/field_gradient.md`, which no open move holds; then #322, which
 also edits `data-raw/site_gradient_check.R`, `CLAUDE.md` and `research/fdis_export.md` (`research/fdis_export.md` is in
-moves 29 and 32, `CLAUDE.md` in every open move but 29 to 32), so it runs beside no open move: move 29's gate settles
+moves 29 and 32, `CLAUDE.md` in every open move but 29 to 31), so it runs beside no open move: move 29's gate settles
 whether #322 or #266's fold of `research/fdis_export.md` goes first, and #322 and move 32 run one after the other; #71 a member; its windows and lidar wait on fresh#257). Move 9 split into the
-two on 2026-11-18, at its gate. Timing (#243, `track:timing`, 2026-11-19): #240 first, in move 16; then #241 (Skeena
+two on 2026-11-18, at its gate. A track item or single that only adds or rewords a row of `research/README.md`
+or a line of `CLAUDE.md` or `scripts/README.md`, files most moves edit, is not ordered against the moves: whichever
+merges second merges `main` in; the orders written here are for files where the order changes the work (a fold, a
+re-verify, a code change). Timing (#243, `track:timing`, 2026-11-19): #240 first, in move 16; then #241 (Skeena
 groups, the BULK and MORR chinook rows among them) and #242 (Fraser and Thompson groups), each after #240.
 
 **Verified:** 2026-11-18, a hand edit at move 9's gate, not a sweep · **Produced by:** the gate's decision to split move
@@ -732,7 +736,7 @@ visit tables, and the latest `0280` log), revised where it has moved,
 saying which build its figures are on, and given a current `**Verified:**` date. `access_bt = 2` stays out of any
 evidence claim. `research/habitat_literature.md` keeps its heading "Bull trout: what the literature does and does not
 give", which `research/bull_trout_life_history.md` cites. Each `research/README.md` row says what its file covers today
-(the habitat literature row still says CH and BT). Waits on nothing; moves 13, 23, 25, 26, 29 and 30, which also edit
+(the habitat literature row still says CH and BT). Waits on nothing; moves 13, 25, 26, 29 and 30, which also edit
 `research/README.md`, wait on it.
 
 **Touches:** `research/habitat_literature.md`, `research/bt_spawning.md`, `research/habitat_weights.md`, `research/ip_models.md`,
@@ -751,14 +755,16 @@ baselines track's #281, in flight, also edits `0250` (grayling records), so it g
 it lands; link's open work on a table of its own fish observations
 could take class-3 records, so the class table names each record's source. `scripts/0310-evidence-build.R` calls
 `knw_bcfishobs_match()`, so a change to its signature reaches it; a new exported matcher goes into `_pkgdown.yml`'s
-reference index. Waits on move 29 (`research/fdis_export.md`); move 18, which edited it, `_pkgdown.yml` and
+reference index. Waits on move 29 (`research/fdis_export.md`) and move 23 (`CLAUDE.md`, `scripts/README.md`); move 18, which edited it, `_pkgdown.yml` and
 `NAMESPACE`, merged in PR #336; the gradient track's #322 also adds to `research/fdis_export.md`, so it and this move
-run one after the other; move 27, whose batch 38 edits `_pkgdown.yml`, waits on this move. Gate: the match
+run one after the other; move 27, whose batch 38 edits `_pkgdown.yml`, waits on this move, and so do moves 13, 25, 26 and 28
+(`CLAUDE.md`, `scripts/README.md`). Gate: the match
 tolerances; a tracked table or a research file only; which new bcfishobs load.
 
 **Touches:** `R/bcfishobs_match.R`, a new `tests/testthat/test-bcfishobs_match.R`, `scripts/0250-fiss-evidence.R`,
 `scripts/0310-evidence-build.R`, `research/fdis_export.md`, a new `data-raw/workbook_bcfishobs_class.R`,
-`data-raw/README.md`, `NAMESPACE`, `_pkgdown.yml`
+`data-raw/README.md`, `NAMESPACE`, `_pkgdown.yml`, `NEWS.md`, `scripts/README.md`, `CLAUDE.md` (move 18's half of #245
+edited the last three)
 
 ## Singles
 
@@ -781,7 +787,8 @@ tolerances; a tracked table or a research file only; which new bcfishobs load.
 - #277: the code table's unidentified-fish codes block brook trout and mountain whitefish absences too; three
   questions are the owner's (whether EB joins group `char`, which would hide BT absences). After #281 on the baselines
   track, which edits the same table; any edit is a new evidence recipe, so before or after #219's `fdis/v3` upload is
-  part of its gate (model: opus)
+  part of its gate; after move 29 too, since `research/fdis_export.md` states the table's blocks and so changes with
+  it, as moves 29 and 32 and #322 change that file (model: opus)
 - #329: fold `research/field_gradient.md` into one topic statement once the gradient track's #320 and #322, which
   both add to it, have landed, so the fold is done once, and after moves 29 to 31, which edit `research/README.md` and
   `research/fdis_export.md`, whose citations of it the fold keeps (model: sonnet)
