@@ -522,7 +522,7 @@ workbooks carry every method.
 - **Site gradient in percent (#34):** `gradient_pct` is `0220`'s `average_gradient_percent`, already in percent, as
   `fdis_evidence.csv`'s is (`0220` converts the workbook's stored fraction and fails a value that is not one).
   `site_gradient_vs_fwa_median_ratio` holds the median ratio of `gradient_pct` to `fwa_gradient_pct` at the same
-  sites within 0.25–4 (0.925 over 16 sites, 2026-11-20); it is taken over all sites together, so one workbook typed
+  sites within 0.25–4 (1.008 over 17 sites, 2026-12-04, with grayling's sites; 0.925 over 16 before #281); it is taken over all sites together, so one workbook typed
   in percent with every value at or below 1 % would pass it.
 - **Only a group whose `0220` passed:** `0250` refuses a group whose `fiss_xls_reconcile.csv` is missing or holds a
   failed check, since `0220` writes its tables before its last check stops it, and one without the
