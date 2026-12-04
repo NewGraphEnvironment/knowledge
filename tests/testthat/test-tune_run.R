@@ -41,6 +41,19 @@ test_that("grid_args reaches knw_tune_grid: the ladder above 9 % gives 559 rules
   expect_error(knw_tune_run(s$v, s$sp, s$walks, s$thr, species = "CH", stages = "rear"), "rules=6149")   # the 30 % ladder (#68)
 })
 
+test_that("a key's own grid_args replace the shared ones for that key alone (#280)", {
+  s <- sim_build()
+  g8 <- c(0.03, 0.04, 0.0549, 0.07, 0.09, 0.11, 0.13, 0.15)
+  local_mocked_bindings(knw_tune_score = function(d, rule_in, grid, ...) stop("rules=", nrow(grid)))
+  expect_error(knw_tune_run(s$v, s$sp, s$walks, s$thr, species = "CH", stages = "rear",
+                            grid_args = list(grid_grad = 0.0549, CH_rear = list(grid_grad = g8))), "rules=4472")
+  # another key's arguments leave this key's grid on the shared ones
+  expect_error(knw_tune_run(s$v, s$sp, s$walks, s$thr, species = "CH", stages = "rear",
+                            grid_args = list(grid_grad = g8, CH_spawn = list(grid_grad = 0.0549))), "rules=4472")
+  expect_error(knw_tune_run(s$v, s$sp, s$walks, s$thr, species = "CH", stages = "rear",
+                            grid_args = list(CH_rear = c(grid_grad = 0.0549))), "rid_args\\$CH_rear must be a list")
+})
+
 test_that("a cached score is read back only for the grid it was scored on", {
   skip_if_not_installed("mgcv")
   s <- sim_build()

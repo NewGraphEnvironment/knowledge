@@ -113,11 +113,11 @@ Not run now: the plan and its review only. The build starts on the coordinator's
 - [x] Restore-the-bug through the checker on modified copies: a wrong value against link at a version, a bad standing,
   a cited row of another species, stage or parameter, and a `gr_use` class that does not exist each fail; record in
   findings
-- [ ] `devtools::test()`, `lintr::lint_package()` and `devtools::check()` (no source tree) clean
+- [x] `devtools::test()`, `lintr::lint_package()` and `devtools::check()` (no source tree) clean
 
 ## Phase 2: Retune grayling rearing from the proposed start
 
-- [ ] Stage the published run's evidence in the worktree: `data/fdis/derived_minimal/` and `data/fdis/build/fish.rds`
+- [x] Stage the published run's evidence in the worktree: `data/fdis/derived_minimal/` and `data/fdis/build/fish.rds`
   from a copy whose md5s are the summary's `evidence_md5` (else `PULL=TRUE scripts/0336-archive.R` for run
   `20261103_0838`); `LINK_REPO` holds `193cb8aa`
 - [ ] `scripts/0320-tune-run.R`: `START=register` (above), DEV only, a named `DEV_DIR` only; header INPUT/RUN lines say

@@ -160,6 +160,12 @@ if (dev && !grepl("^dev(_[A-Za-z0-9][A-Za-z0-9_.]*)?$", basename(dev_dir)) ||
       dev && !identical(.knw_path_key(dirname(dev_dir)), .knw_path_key("data/tune"))) {
   stop("DEV_DIR must be data/tune/dev or data/tune/dev_<name> (ignored): ", dev_dir)
 }
+# START=register (#280): the pick read from the baselines register's proposed start; DEV only, into a named DEV_DIR
+start <- Sys.getenv("START", "")
+if (nzchar(start) && !identical(start, "register")) stop("START must be register (inst/method/baselines.csv): ", start)
+if (nzchar(start) && (!dev || !nzchar(Sys.getenv("DEV_DIR")) || basename(dev_dir) == "dev")) {
+  stop("START=register is a DEV=1 run into a DEV_DIR of its own (data/tune/dev_<name>), never the published start's")
+}
 dev_dir <- .knw_path_rel(dev_dir)   # written into the log: relative, never a home path
 dir_run <- if (dev) dev_dir else file.path("data/tune/candidate", run)
 # the gradient a run's summaries were scored on: a setup and a main run never share a directory (#120), so a setup is not
@@ -348,6 +354,58 @@ link_sha <- shas[1]
 say("link default thresholds at %s (same at %s): %d species; default_tuned: %d species (its MAD floors join the grids).",
     shas[1], paste(shas[-1], collapse = ","), nrow(thr), nrow(thr_tuned))
 
+# START=register (#280): the baselines register's rows (inst/method/baselines.csv) replace link's `default` values for
+# the species it holds, so the pick is read from the proposed start. Each replaced key's grid gets link's current
+# values as extra ladder steps, and is refused unless its rules are those of the grid built from link's `default`, so
+# the scores are the published start's and only the departures and the picks read from the start move. DEV only, into
+# a named DEV_DIR: a proposed start never writes the published start's pick report, nor a candidate
+grid_args <- list()
+if (nzchar(start)) {
+  reg_path <- "inst/method/baselines.csv"
+  reg <- .knw_baselines_read(reg_path)
+  bad_reg <- .knw_baselines_check(reg)
+  if (length(bad_reg)) fail("START=register: %s fails its checks: %s", reg_path, paste(bad_reg, collapse = "; "))
+  reg <- reg[reg$species_code %in% species, , drop = FALSE]
+  if (!nrow(reg)) fail("START=register: %s holds no row for SPECIES=%s", reg_path, paste(species, collapse = ","))
+  say("START=register: link's default replaced by %s (md5 %s) for %s:", reg_path, unname(tools::md5sum(reg_path)),
+      paste(unique(reg$species_code), collapse = ", "))
+  thr_link <- thr
+  for (i in seq_len(nrow(reg))) {
+    j <- which(thr$species_code == reg$species_code[i])
+    if (length(j) != 1L || !reg$link_parameter[i] %in% names(thr)) {
+      fail("START=register: link's default at %s has no %s %s", link_sha, reg$species_code[i], reg$link_parameter[i])
+    }
+    say("  %s %s: %s -> %s (%s, %s)", reg$species_code[i], reg$link_parameter[i], format(thr[[reg$link_parameter[i]]][j]),
+        reg$value[i], reg$link_version[i], reg$standing[i])
+    thr[[reg$link_parameter[i]]][j] <- as.numeric(reg$value[i])
+  }
+  ladder <- function(arg) eval(formals(knw_tune_grid)[[arg]])
+  for (sp in unique(reg$species_code)) for (stage in c("rear", "spawn")) {
+    cur <- thr_link[thr_link$species_code == sp, , drop = FALSE]
+    pro <- thr[thr$species_code == sp, , drop = FALSE]
+    thx <- thr_tuned[thr_tuned$species_code == sp, , drop = FALSE]
+    if (nrow(thx) != 1L) thx <- NULL
+    v <- function(part) as.numeric(cur[[paste0(stage, part)]])
+    key <- paste(sp, stage, sep = "_")
+    grid_args[[key]] <- list(grid_grad = sort(unique(c(ladder("grid_grad"), stats::na.omit(v("_gradient_max"))))),
+                             grid_width = sort(unique(c(ladder("grid_width"), stats::na.omit(v("_channel_width_min"))))),
+                             grid_mad = sort(unique(c(ladder("grid_mad"), stats::na.omit(v("_mad_min"))))))
+    g_pro <- do.call(knw_tune_grid, c(list(pro, stage, extra = thx), grid_args[[key]]))
+    g_cur <- knw_tune_grid(cur, stage, extra = thx)
+    if (!setequal(g_pro$rule, g_cur$rule) || nrow(g_pro) != nrow(g_cur)) {
+      fail("START=register: %s's grid from the register (%d rules) is not the grid from link's default (%d rules)",
+           key, nrow(g_pro), nrow(g_cur))
+    }
+    if (nrow(g_pro)) {
+      say("  %s: the grid's %d rules are those from link's default; default %s (was %s)%s", key, nrow(g_pro),
+          g_pro$rule[g_pro$is_default], g_cur$rule[g_cur$is_default],
+          if (anyNA(g_pro$departures_flow)) "" else sprintf(", flow start %s (was %s)",
+                                                            g_pro$rule[g_pro$departures_flow %in% 0L],
+                                                            g_cur$rule[g_cur$departures_flow %in% 0L]))
+    }
+  }
+}
+
 # ---- the smoke run and its gates on every key, before any grid is scored (#84) ----------------
 # the previous pick is the committed table's recommended rule, read from data/tune whatever dir_out is
 previous <- character()
@@ -379,7 +437,7 @@ old_files <- list.files(dir_out, pat_keys, full.names = TRUE)
 unlink(old_files[grepl("_smoke\\.csv$", old_files)])
 t0 <- Sys.time()
 sm <- knw_tune_run(vl, vs, walks, thr, species = species, spawner = spawner, workers = workers, thresholds_extra = thr_tuned, evidence_id = evidence_md5,
-                   cols = cols_run, min_wsg = min_wsg, folds = folds,
+                   cols = cols_run, min_wsg = min_wsg, folds = folds, grid_args = grid_args,
                    previous = if (length(previous)) previous else NULL, smoke_only = TRUE, modelled = modelled)
 smoke_failed <- character()
 for (k in names(sm)) {
@@ -404,7 +462,7 @@ unlink(old_files[file.exists(old_files) & !grepl(caches, old_files) & !grepl("_s
 t0 <- Sys.time()
 out <- knw_tune_run(vl, vs, walks, thr, species = species, spawner = spawner, workers = workers, cache_dir = dir_out,
                     thresholds_extra = thr_tuned, smoke = FALSE, extra = !main_only, evidence_id = evidence_md5, cols = cols_run,
-                    min_wsg = min_wsg, folds = folds, modelled = modelled)
+                    min_wsg = min_wsg, folds = folds, modelled = modelled, grid_args = grid_args)
 say("Scored %d species x stage in %.1f min on %d workers%s.", length(out), as.numeric(difftime(Sys.time(), t0, units = "mins")), workers,
     if (main_only) " (the main seed only)" else "")
 

@@ -79,3 +79,15 @@ Relates to #139 (the baseline review and the register's specification), #140 (th
   v0.104.0's tag present.
 - lintr flags `.knw_baselines_read` as no visible global in the test file because lintr resolves against the
   installed package (code-check-r.md); it is defined in the source tree.
+- Phase 1 validation: `devtools::test()` 2,755 passed, 0 failed, 4 skipped (05:35-05:37 UTC); `devtools::check()`
+  0 errors, 0 warnings, 1 note (Rd example lines over 100 characters, in files this branch does not touch).
+
+## Phase 2: `START=register` (2026-12-04)
+
+- **Plan corrected:** `grid_args` reached every key alike, so passing rearing's current gradient (0.0349) as an extra
+  step would have put it in the spawning grid too. `knw_tune_run()`'s `grid_args` now takes per-key entries
+  (`GR_rear = list(...)`) that replace the shared arguments for that key alone (test in `test-tune_run.R`), and
+  `0320` refuses a replaced key whose grid's rules are not those of the grid from link's `default`.
+- Evidence staged as a copy (not a symlink, so no run writes into the main checkout): `data/fdis/derived_minimal/`
+  (md5s c746c582, 6a2e28f1, 2e0f0f41 = `GR_rear_summary.csv`'s `evidence_md5`) and `data/fdis/build/fish.rds`
+  from m4's main checkout.
