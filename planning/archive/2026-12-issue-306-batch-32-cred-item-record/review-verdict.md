@@ -2,7 +2,7 @@
 
 mode: branch
 ended: enumeration
-rounds: 4
+rounds: 5
 inside-fix: yes
-reviewed: ef29df91d7cf33ada5b4508a4d78492eef1b660b
-set: the 49 sentences and copies (review-round3.md, re-walked in review-round4.md): every sentence the range 789ea6fd...HEAD wrote or changed, and every copy elsewhere of a fact it changed
+reviewed: befb30c5722524762f85a28bc59cfc52cd14795d
+set: the 49 sentences and copies (review-round3.md, re-walked in review-round4.md): every sentence the range 789ea6fd...HEAD wrote or changed, and every copy elsewhere of a fact it changed; round 5 covered the merge of main and the NEWS heading
