@@ -476,6 +476,20 @@ Each read against its passage on the PDF page `0280`'s log gives (PDF pages thro
 Quantities checked against the script's log: 137, 37, 10, 132, 15, 126, 11, 117, 91, 82, 128, 54, 72, 91/46,
 126/11; the set differences (LHAF, LPCE, TABR against MIDR, OSPK, PARA) recomputed from the file.
 
+### Phase 5 and 6 notes (2026-12-04)
+
+- **Packages for `0280`.** Installed on m4: link 0.78.1 (newest tag v0.105.0), crate 0.23.0 (v0.24.0). m4's
+  `data-raw/pscis_gradient_check.R` needs link 0.78.1 or 0.78.2, and an evidence build reads species ranges from the
+  installed link, so the shared library was left alone: link v0.105.0 (which brought crate 0.24.0 and fresh 0.58.0)
+  went into a scratch library put first on the path for `0280` alone (`R_LIBS=`). The next evidence build on m4 still
+  reads link 0.78.1's ranges.
+- **`data/fdis_species_codes.csv`.** The sources support the `KO` and `SK` note (field key, collection standard,
+  Foote et al. 1989, Rieman et al. 1994, Shortreed et al. 2001): no change, so no species-codes issue.
+- **Follow-up issues filed:** #352 (OCR the seven scans), #353 (merge the duplicates).
+- **Issue bodies:** #304 (premise corrected, outcome, rule, gap list), #307 (#275's row out, dated note), #275 (split
+  from move 23, what exploration found). `members_check.sh --list` on #307's body prints `#304` alone;
+  `backlog_moves.sh unplaced` prints `#275`; `list` still reads move 23.
+
 ## Errors Encountered
 
 | Error | Resolution |
@@ -484,4 +498,5 @@ Quantities checked against the script's log: 137, 37, 10, 132, 15, 126, 11, 117,
 | A slice splice on "## Open decisions" matched the intro's inline mention | splice on `\n## Open decisions\n` |
 | Fetch from cdnsciencepub refused by auto mode (unauthorized access) | closed papers go to the owner's hand-download list |
 | The 20-query store log prints tibbles that hide `origin`, `text` and `method` | rerun the queries with one line per hit (`_hits.log`) |
+| A reflow put `>95%` at a line's start, which Markdown read as a block quote (`0280`: stray quote mark, text outside a quote) | move the break; grep `^\s*>` after any reflow |
 | Wiley and Bentham's old journal URL refuse or redirect a script | the owner downloads Wiley; Bentham's PDF is at benthamopen.com |

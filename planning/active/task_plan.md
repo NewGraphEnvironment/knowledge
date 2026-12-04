@@ -269,14 +269,14 @@ four queries; the build conditions stated here instead of by reference to a note
 
 ## Phase 5: `research/kokanee_sockeye.md` and the counting rule
 
-- [ ] Before reading for the answer, write in `findings.md` what will count as support, per question. At least: a
+- [x] Before reading for the answer, write in `findings.md` what will count as support, per question. At least: a
   source supports a way of telling the forms apart only where it reports how the method was checked or how often it
   errs; a source documents kokanee in a lake only where it reports spawners, age structure, genetics or a stocking
   record, not a catch of juvenile O. nerka; a source documents a barrier to sockeye only where it says so of that
   barrier.
-- [ ] Read `data/fdis_species_codes.csv`'s `KO` and `SK` rows. The research file says whether the sources support
+- [x] Read `data/fdis_species_codes.csv`'s `KO` and `SK` rows. The research file says whether the sources support
   their note; a change to the table is a follow-up issue, not this branch (an edit there is a new evidence recipe).
-- [ ] `data-raw/kokanee_presence_rules.R`. Inputs, read from GitHub at link's tag v0.95.1 (named in the script and in
+- [x] `data-raw/kokanee_presence_rules.R`. Inputs, read from GitHub at link's tag v0.95.1 (named in the script and in
   the research file's header): `data-raw/logs/presence_check_501/measures.csv`, held to md5
   `234bf7d848428d2fde292946b9cac88d`, and `inst/extdata/configs/default/wsg_species_presence_review.csv` for the
   count of pending kokanee rows only. It first asserts the header holds every field it reads and reproduces link's
@@ -285,9 +285,9 @@ four queries; the build conditions stated here instead of by reference to a note
   open, and each of link's alternatives the file can express (a lake record above a barrier; leaving out groups
   whose only lake records are in known sockeye lakes). It asserts that present, absent and undecided partition the
   137 under each. A minimum lake area cannot be counted: the file has no area column, and the research file says so.
-- [ ] The log in `scripts/logs/kokanee/` holds counts only. Group codes go in the research file's prose, as link's
+- [x] The log in `scripts/logs/kokanee/` holds counts only. Group codes go in the research file's prose, as link's
   own issue gives them. `inst/NOTICE.md` gains no row unless something derived per group is tracked.
-- [ ] Write `research/kokanee_sockeye.md`. Order: the header line (**Verified**, **Issues**, **Produced by**, and
+- [x] Write `research/kokanee_sockeye.md`. Order: the header line (**Verified**, **Issues**, **Produced by**, and
   whether pages are the printed ones or the PDF's); "In brief" with the rule and how many groups it marks present;
   the life-history expectation (one species, an anadromous form and a lake-resident form, where each occurs in BC);
   the baselines (McPhail, the field key and standards, and the provincial range layer, which is not independent of
@@ -295,23 +295,23 @@ four queries; the build conditions stated here instead of by reference to a note
   the rule, in link's fields; what the rule and each variant do to the groups, from the script; what the rule is not
   (it does not identify a fish, and it does not decide link's rows); what could not be had. Lower-case common names.
   Every number says what it is of. No sentence rests on a source through a review where the original is held.
-- [ ] Every sentence that says what a source says carries a quoted passage in `0280`'s one form
+- [x] Every sentence that says what a source says carries a quoted passage in `0280`'s one form
   (`"<passage>" (<citekey>, p. N)`, with `, OCR` before the bracket closes for a scan): a straight double quote, no
   emphasis, link or code inside, at least four words. No quotation mark anywhere else in the file (`0280` fails a
   stray one). A work filed with `pdf` = `none` cannot be quoted: cite it only under what could not be had.
-- [ ] Audit meaning sentence by sentence, not quote by quote: list every sentence that states what a source says, the
+- [x] Audit meaning sentence by sentence, not quote by quote: list every sentence that states what a source says, the
   passage it rests on, read on its PDF page, and a verdict. The gate proves the words are there and passes a file
   with one quote; it cannot see a claim with none, or a true quote around a wrong sentence.
-- [ ] Check the packages `0280` loads where it will run (`check_pkg_stale.sh`): install current link and crate if
+- [x] Check the packages `0280` loads where it will run (`check_pkg_stale.sh`): install current link and crate if
   stale, and report the versions before and after. Say in the report that the evidence build reads species ranges
   from the installed link, so the next evidence build on that machine reads the newer one's.
-- [ ] Add the file to `QUOTED_DEFAULT` in `scripts/0280-literature-verify.R`. Run it alone first with
+- [x] Add the file to `QUOTED_DEFAULT` in `scripts/0280-literature-verify.R`. Run it alone first with
   `QUOTED=research/kokanee_sockeye.md` and `LOG=` set to a path outside the tracked logs (both runs otherwise write
   the same file), then the whole gate, whose log under `scripts/logs/habitat/` is the one committed. The gate exits 0.
-- [ ] Run the skills repository's `research_check.sh` on the file (it flags a file grown long or headed by issue
+- [x] Run the skills repository's `research_check.sh` on the file (it flags a file grown long or headed by issue
   numbers).
-- [ ] `inst/NOTICE.md`: add the file to the sentence under "Quotes from published sources".
-- [ ] `research/README.md`: one row for the file.
+- [x] `inst/NOTICE.md`: add the file to the sentence under "Quotes from published sources".
+- [x] `research/README.md`: one row for the file.
 
 Review changed: the script's inputs, tag, md5 and definitions written out, with the extra assertions and link's
 alternatives counted; counts only in the tracked log; the baselines section; the species-codes box; the file-wide
@@ -320,21 +320,21 @@ quote rules and the abstract-only limit; the audit by sentence; `LOG=` for the s
 
 ## Phase 6: docs and issues
 
-- [ ] `scripts/README.md`: the `0270 --collection sockeye_kokanee --parent 9U54XAND` line, the
+- [x] `scripts/README.md`: the `0270 --collection sockeye_kokanee --parent 9U54XAND` line, the
   `0150 ACTION=build STORE=sockeye_kokanee COLLECTIONS=RFMHD7P5` line, `RFMHD7P5` added to the `habitat_modelling`
   build line and its gloss, and a sentence in the `0270 / 0280` section saying what the store holds and that
   `RFMHD7P5` is also in `habitat_modelling`'s list, so a change to the collection is followed by `ACTION=update` on
   both.
-- [ ] `CLAUDE.md`, the `data/` root paragraph: `sockeye_kokanee_{members,additions}.csv` beside the coho files, the
+- [x] `CLAUDE.md`, the `data/` root paragraph: `sockeye_kokanee_{members,additions}.csv` beside the coho files, the
   sole input of the `sockeye_kokanee` store and one of `habitat_modelling`'s, and that the collection is hand-curated.
-- [ ] #304's body: its premise corrected (the collection existed, as `species/sockeye_kokanee`), the outcome, the
+- [x] #304's body: its premise corrected (the collection existed, as `species/sockeye_kokanee`), the outcome, the
   rule in one paragraph, the gap list (confirmed works only).
-- [ ] Under decision A(a): #307's body loses #275's row and gains a dated note that #275 was left unplaced at the
+- [x] Under decision A(a): #307's body loses #275's row and gains a dated note that #275 was left unplaced at the
   gate; #275's body gains "split from move 23" and what exploration found. In `planning/backlog.md`: move 23's row in
   the Moves table, the `## Order` table's row 33 (worded as row 16 is: "#304 (first piece; one member left unplaced
   at the gate)", count 1) and batch 33's prose say one issue was carried and one left unplaced, with #275's number in
   the move's state cell only.
-- [ ] File a follow-up issue for the Zotero duplicates listed in Phase 1, if any, one for OCR owed, if any, and one
+- [x] File a follow-up issue for the Zotero duplicates listed in Phase 1, if any, one for OCR owed, if any, and one
   for the species-codes note, if the sources call for a change.
 
 Review changed: the `## Order` row and batch 33's prose named in the split edit; #304's premise.
