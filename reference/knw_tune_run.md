@@ -101,7 +101,11 @@ knw_tune_run(
   `list` of arguments passed to
   [`knw_tune_grid()`](https://newgraphenvironment.github.io/knowledge/reference/knw_tune_grid.md)
   for every species × stage (for example
-  `list(grid_grad = c(0.03, 0.09, 0.15))`); empty for its defaults.
+  `list(grid_grad = c(0.03, 0.09, 0.15))`); empty for its defaults. An
+  element named for a key (`GR_rear = list(grid_grad = ...)`) holds that
+  key's own arguments, which replace the shared ones of the same name
+  for it alone (`scripts/0320`'s `START=register` keeps each key's grid
+  the published one this way, \#280).
 
 - cache_dir:
 

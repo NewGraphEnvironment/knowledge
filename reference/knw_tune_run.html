@@ -46,7 +46,7 @@ the pick (knw_tune_curve())."><meta property="og:image" content="https://newgrap
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Tune every species and stage the evidence can speak to, in one run</h1>
-      <small class="dont-index">Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/v0.7.1/R/tune_run.R" class="external-link"><code>R/tune_run.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/main/R/tune_run.R" class="external-link"><code>R/tune_run.R</code></a></small>
       <div class="d-none name"><code>knw_tune_run.Rd</code></div>
     </div>
 
@@ -142,7 +142,10 @@ the pick (<code><a href="knw_tune_curve.html">knw_tune_curve()</a></code>).</p>
 <dt id="arg-grid-args">grid_args<a class="anchor" aria-label="anchor" href="#arg-grid-args"></a></dt>
 <dd><p><code>list</code> of arguments passed to <code><a href="knw_tune_grid.html">knw_tune_grid()</a></code> for every
 species × stage (for example <code>list(grid_grad = c(0.03, 0.09, 0.15))</code>); empty
-for its defaults.</p></dd>
+for its defaults. An element named for a key (<code>GR_rear = list(grid_grad = ...)</code>)
+holds that key's own arguments, which replace the shared ones of the same name
+for it alone (<code>scripts/0320</code>'s <code>START=register</code> keeps each key's grid the
+published one this way, #280).</p></dd>
 
 
 <dt id="arg-cache-dir">cache_dir<a class="anchor" aria-label="anchor" href="#arg-cache-dir"></a></dt>

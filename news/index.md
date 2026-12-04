@@ -1,5 +1,30 @@
 # Changelog
 
+## knowledge (development version)
+
+- The baselines register, `inst/method/baselines.csv`
+  ([\#139](https://github.com/NewGraphEnvironment/knowledge/issues/139),
+  [\#280](https://github.com/NewGraphEnvironment/knowledge/issues/280)):
+  one row per species, stage and part of `link`’s `default` rule we
+  stand behind, with the `link` version that holds it or `proposed`,
+  what it rests on, whether it is a biological limit or a screening
+  choice, and its standing. Grayling’s six rows are the first: rearing
+  streams to 5.49 % rather than 3.49 % and spawning streams from 3 m
+  wide rather than 4 m are proposed to `link`, and the other four values
+  are kept. `tests/testthat/test-baselines-register.R` holds every row
+  with a version to `link`’s `default` at that version’s tag and every
+  cited source to the table it names. `scripts/0320-tune-run.R` takes
+  `START=register` (DEV only) to read a key’s start from the register
+  while keeping the published grid, through per-key entries in
+  [`knw_tune_run()`](https://newgraphenvironment.github.io/knowledge/reference/knw_tune_run.md)’s
+  `grid_args`; `data-raw/baseline_repick.R` gives the same picks from a
+  saved table, and `data-raw/tune_table_compare.R` compares two tuning
+  tables. Retuned from the proposed start on the published network, and
+  picked again from
+  [\#92](https://github.com/NewGraphEnvironment/knowledge/issues/92)’s
+  saved full-network table, grayling rearing’s picks do not move
+  (`research/grayling_habitat.md`).
+
 ## knowledge 0.7.1
 
 - A failed Zotero upload no longer leaves an empty attachment
