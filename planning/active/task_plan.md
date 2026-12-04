@@ -136,7 +136,7 @@ decided in the plan (mechanism is a promoted class); the two real forks were ans
 
 ## Phase 4: v3, if the owner says so (open decision 2)
 
-- [ ] If yes: `scripts/0299-fdis-publish.R`'s `tables_v3` gains `fdis_catch_age`, `fdis_pass_catch_age` and
+- [x] If yes: `scripts/0299-fdis-publish.R`'s `tables_v3` gains `fdis_catch_age`, `fdis_pass_catch_age` and
   `fdis_age_codes` with descriptions; its header (INPUT, the v3 notes) and the `knw_publish` note that names the pass
   tables; `inst/receipt/fdis.yaml` declares them (exact, provisional on the pass tables' terms) and its comment's count;
   `tests/testthat/test-receipt.R`'s table count moves from 13 to 16; `data/fdis_README.md` describes them beside the pass

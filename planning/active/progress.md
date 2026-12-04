@@ -88,3 +88,10 @@ mandate; the merge stays with me.
   the RDS rows: 61,388, 73,567, 66,015, 75,273).
 - `scripts/README.md` (the run-order lines and the 0230/0240 section) and CLAUDE.md's FDIS passes paragraph name the
   age tables and the code table.
+
+## Phase 4, 2026-12-04
+
+- v3 gains `fdis_catch_age`, `fdis_pass_catch_age` and `fdis_age_codes` (`0299`'s `tables_v3`, header, note);
+  `inst/receipt/fdis.yaml` declares them exact (provisional); `test-receipt.R` counts 16; `data/fdis_README.md` names
+  them. A dry `knw_publish()` of the three to a temp directory passed its CSV-to-Parquet comparison (66,015, 75,273
+  and 126 rows). #219's owed upload step names them, conditional on this PR's merge.

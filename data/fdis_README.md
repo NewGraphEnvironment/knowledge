@@ -40,7 +40,9 @@ not list, so start from a version's manifest, for example
   It also keeps the passes the visit tables sum: `fdis_passes`, one row per electrofishing pass (one method number
   and haul) of a kept visit, and `fdis_pass_catch`, one row per pass and species code caught, for a removal
   estimate or a model that treats passes as repeat surveys. Which passes form one closed population is the
-  caller's choice.
+  caller's choice. And it keeps the age codes the counts are recorded by: `fdis_catch_age` and
+  `fdis_pass_catch_age`, the counted number per visit (or pass), species and age code as recorded, and
+  `fdis_age_codes`, how each code reads (whole years, a range, a life stage, unreadable or unknown).
 - `v2` is the release before it, and `v1` the one before surveys loaded under several collection ids were kept
   once.
 

@@ -21,7 +21,10 @@
 #     measure, distance and flags are the new placement's. v3 has not been published, so no bump.
 #     fdis_sites also gains each visit's fished span, upstream_route_measure and flag_span_capped (#23, #231).
 #     It also carries the passes (#225): fdis_passes and fdis_pass_catch, one row per pass of a kept visit and one per
-#     pass and species code caught, written by 0240 from 0230's passes.rds and pass_catch.rds.
+#     pass and species code caught, written by 0240 from 0230's passes.rds and pass_catch.rds. And the counts by age
+#     code (#245): fdis_catch_age and fdis_pass_catch_age, the counted number per visit (pass), species and age code as
+#     recorded, written by 0240 from 0230's catch_age.rds and pass_catch_age.rds, and fdis_age_codes, the reading of
+#     each code (data/fdis_age_codes.csv, tracked), kept apart so a revised reading never moves the age tables.
 #   - Republishing to a version that exists refuses when any table's sha256 or row count differs
 #     from the published manifest, unless REPUBLISH=TRUE: a published version is not rewritten by
 #     accident, including by a change of meaning that keeps the schema.
@@ -47,7 +50,8 @@
 #     for 0291-0298. NO_SIGN=TRUE reads without AWS credentials: the prefix is public.
 #
 # INPUT:  data/fdis/derived/{fdis_sites,bt_use_visits,ch_mad_visits,ch_rule_visits,ch_rule_walks}.csv
-#         and for v3 data/fdis/derived/{fdis_passes,fdis_pass_catch}.csv (0240)
+#         and for v3 data/fdis/derived/{fdis_passes,fdis_pass_catch,fdis_catch_age,fdis_pass_catch_age}.csv (0240)
+#         and data/fdis_age_codes.csv (tracked)
 #         (scripts/0240, 0290, 0294, 0296), data/fdis_README.md; for v3 also 0310's tables and its
 #         evidence_receipt.json, and data/fdis/MANIFEST.md5 (0230)
 # OUTPUT: data/fdis/publish/ (ignored): <table>.parquet, manifest.json, and for v3 receipt.json
@@ -119,6 +123,16 @@ tables_v3 <- rbind(
     description = c(
       "One row per electrofishing pass (one method number and haul) of a kept FDIS site visit: its index within the visit (by method, then haul), date, fishing time, fished length, width and area, and whether the pass caught a fish, recorded only no fish caught, or has no catch record, which is unknown, never zero (#225).",
       "One row per pass and species code caught, as recorded (a code that hides a species' absence included): the counted number with age rows summed, the measured fish, and the caught number by the visit table's rule applied per pass, so a visit's passes can sum above its n_caught where a pass's count is short of its measured fish. Which passes form one closed population is the caller's choice (#225)."),
+    stringsAsFactors = FALSE),
+  # the counts by age code (#245), and the reading of each code, apart so a revised reading never moves the age tables
+  data.frame(
+    table = c("fdis_catch_age", "fdis_pass_catch_age", "fdis_age_codes"),
+    source = c(file.path(dir_in, c("fdis_catch_age.csv", "fdis_pass_catch_age.csv")), "data/fdis_age_codes.csv"),
+    script = c("scripts/0230-fdis-load.R", "scripts/0230-fdis-load.R", "data-raw/fdis_age_codes.R"),
+    description = c(
+      "One row per kept FDIS site visit, fish species code and age code as recorded (no code is its own row): the counted number (the export's counts summed over their length bins; a sentinel count missing, and the row NA where every count in it is), with the smallest minimum and largest maximum length of its rows. Counted fish only: the measured fish carry their own age, and the visit's n_caught, which takes the larger of counted and measured, has no age split. Summed over ages, a visit and species give the counted number the visit tables' catch starts from. Read the codes through fdis_age_codes (#245).",
+      "One row per pass of a kept visit, fish species code and age code as recorded, as fdis_catch_age but on the counts of the pass; summed over ages it is fdis_pass_catch's n_counted (#245).",
+      "One row per age code in the FDIS export (an empty code for none): its reading as whole years (age_min, age_max), its status (known, range, set, open, unreadable or unknown), a life stage where the code names one, and a note. Hand-maintained; an ambiguous letter is unknown, never guessed (#245)."),
     stringsAsFactors = FALSE))
 tables_v3$description[tables_v3$table %in% c("bt_use_visits", "ch_mad_visits", "ch_rule_visits", "ch_rule_walks")] <-
   paste(tables_v3$description[tables_v3$table %in% c("bt_use_visits", "ch_mad_visits", "ch_rule_visits", "ch_rule_walks")],
@@ -229,7 +243,8 @@ manifest <- knw_publish(
     paste("v3 is the one evidence build for every species on the province-wide link default run (knowledge#57):",
           "visits_link, visits_species, walks, bcfishobs_fdis_match and access_check are new, and the four",
           "species tables are written from visits_link; fdis_passes and fdis_pass_catch keep the passes the visit",
-          "tables sum (knowledge#225). v2 stays as published for the scripts frozen on it.")
+          "tables sum (knowledge#225); fdis_catch_age and fdis_pass_catch_age keep the age codes they sum, read",
+          "through fdis_age_codes (knowledge#245). v2 stays as published for the scripts frozen on it.")
   },
   provenance = list(
     published_from_commit = commit,
