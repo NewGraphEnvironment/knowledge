@@ -1,0 +1,127 @@
+age_code,age_min,age_max,age_status,life_stage,note
+,,,unknown,,"blank, NA or a lone space in the export: no age recorded"
+!+,,,unknown,,possibly 1+ typed with the shift key; not guessed
+*,,,unknown,,an asterisk: meaning not given
+*1,,,unknown,,an asterisk before 1: meaning not given
+*2,,,unknown,,an asterisk before 2: meaning not given
+-,,,unknown,,a dash: not aged
+-------,,,unknown,,a dash: not aged
+.75,,,unknown,,a fraction of a year: no whole-year reading
+0,0,0,known,,
+0+,0,0,known,,
+0+ - 1+,0,1,range,,
+0+ - 2+,0,2,range,,
+0++,0,0,known,,read as 0+: a doubled plus
+"0+,1+,2",0,2,set,,"ages 0, 1, 2; age_min and age_max are their envelope"
+0+-8+,0,8,range,,three bull trout counts of 11 fish at 60 to 510 mm: a mixed-age count
+0+/1+,0,1,set,,
+0+_,0,0,known,,read as 0+: a trailing underscore
+1,1,1,known,,
+1+,1,1,known,,
+1+ - 2+,1,2,range,,
+1+ - 3+,1,3,range,,
+1+ - 4+,1,4,range,,
+1+ 2+,1,2,set,,
+"1+, 2+",1,2,set,,
+"1+, 3+",1,3,set,,"ages 1, 3; age_min and age_max are their envelope"
+"1+,2+",1,2,set,,
+"1+,2+,3",1,3,set,,"ages 1, 2, 3; age_min and age_max are their envelope"
+1+-2+,1,2,range,,
+1+-3+,1,3,range,,
+1+/2+,1,2,set,,
+1+2+,1,2,set,,
+1+_,1,1,known,,read as 1+: a trailing underscore
+10,10,10,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+11,11,11,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+11+,11,11,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+12,12,12,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+13,13,13,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+13+,13,13,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+14,14,14,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish; its one counts.csv row (14 rainbow trout at 35 mm) carries the count in the age field"
+14+,14,14,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+15,15,15,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+16,16,16,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+17,17,17,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+18,18,18,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+19,19,19,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+2,2,2,known,,
+2+,2,2,known,,
+2+ - 3+,2,3,range,,
+"2+,3+",2,3,set,,
+"2+,4+",2,4,set,,"ages 2, 4; age_min and age_max are their envelope"
+2+-3+,2,3,range,,
+2+-4+,2,4,range,,
+2+/ 3+,2,3,set,,
+2-5,2,5,range,,
+20,20,20,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+21,21,21,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+23,23,23,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+25,25,25,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+27,,,unknown,,"one sculpin (CMC) at 41 to 68 mm in the fish files: not an age, likely a length"
+28,,,unknown,,"one sculpin (CMC) at 41 to 68 mm in the fish files: not an age, likely a length"
+29,,,unknown,,"one sculpin (CMC) at 41 to 68 mm in the fish files: not an age, likely a length"
+3,3,3,known,,
+3 +,3,3,known,,written with a space before the plus
+3+,3,3,known,,
+3+ - 4+,3,4,range,,
+"3+, 4+",3,4,set,,
+3+-4+,3,4,range,,
+3+-5+,3,5,range,,
+3+?,,,unknown,,3+ queried by the reader: not read
+3-4,3,4,range,,
+3-5,3,5,range,,
+30,,,unknown,,one mountain whitefish at 175 mm in the fish files: not a plausible age
+4,4,4,known,,
+4+,4,4,known,,
+4+-5+,4,5,range,,
+5,5,5,known,,
+5+,5,5,known,,
+58,,,unknown,,one rainbow trout at 79 or 149 mm in the fish files: not an age
+59,,,unknown,,one rainbow trout at 79 or 149 mm in the fish files: not an age
+6,6,6,known,,
+6+,6,6,known,,
+7,7,7,known,,"its one counts.csv row is 40 rainbow trout with a 55 mm minimum, too small for age 7"
+7+,7,7,known,,
+8,8,8,known,,
+8+,8,8,known,,
+9,9,9,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+9+,9,9,known,,"ages 9 to 25 in the fish files sit mostly on suckers, char and whitefish, at median lengths of 392 to 552 mm by age"
+>2,2,,open,,older than 2; age_min is the bound as written
+?,,,unknown,,written as unknown
+??,,,unknown,,written as unknown
+A,,,unknown,,A may be adult or an age class; not guessed
+ADULT,,,unknown,adult,
+C/A,,,unknown,,meaning not given; not guessed
+F,,,unknown,,a letter whose meaning the export does not give; not guessed
+F.R.,,,unknown,,meaning not given (a false ring?); not guessed
+F.R.___,,,unknown,,meaning not given (a false ring?); not guessed
+J,,,unknown,juvenile,J for juvenile
+M,,,unknown,,a letter whose meaning the export does not give; not guessed
+N/A,,,unknown,,not applicable
+N/S,,,unknown,,"NS or N/S: not sampled or no scale, the export does not say"
+NO SCA,,,unreadable,,no scale
+NO SCAL,,,unreadable,,no scale
+NP,,,unknown,,meaning not given
+NR,,,unknown,,"not recorded, likely"
+NS,,,unknown,,"NS or N/S: not sampled or no scale, the export does not say"
+O+,0,0,known,,a letter O typed for a zero
+P,,,unknown,,a letter whose meaning the export does not give; not guessed
+PARR,,,unknown,parr,
+POOR,,,unreadable,,a scale too poor to read
+R,,,unknown,,"possibly a regenerated scale (RG, REGEN); not guessed"
+REG,,,unreadable,,"a regenerated scale, which cannot be aged"
+REGEN,,,unreadable,,"a regenerated scale, which cannot be aged"
+REGEN.,,,unreadable,,"a regenerated scale, which cannot be aged"
+RG,,,unreadable,,"a regenerated scale, which cannot be aged"
+SEENOTE,,,unknown,,see note: the note was not exported
+U,,,unknown,,written as unknown
+UK,,,unknown,,written as unknown
+UN,,,unknown,,written as unknown
+UNK,,,unknown,,written as unknown
+UR,,,unknown,,"unreadable or unread, the export does not say"
+Unknown,,,unknown,,written as unknown
+YOY,0,0,known,fry,young of the year
+`,,,unknown,,a stray character
+j,,,unknown,juvenile,J for juvenile
+unknown,,,unknown,,written as unknown
+~1,,,unknown,,"about 1: approximate, not read"

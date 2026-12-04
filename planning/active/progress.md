@@ -70,3 +70,12 @@ mandate; the merge stays with me.
   build files copied; catch/fish/sites md5s equal in the main checkout and knowledge-231, passes and pass_catch from
   knowledge-231). Baseline `PLACE=FALSE 0230`: "wrote nothing; kept catch.rds, fish.rds, passes.rds, pass_catch.rds
   (contents equal)", md5s unchanged (`scripts/logs/fdis/20261204_fdis_load-place-false-baseline.log`).
+
+## Phase 2, 2026-12-04
+
+- `data/fdis_age_codes.csv` (126 codes, one empty row for no code) and `data-raw/fdis_age_codes.R` (count-weighted
+  list to `scripts/logs/fdis/20261204_fdis_age_codes.txt`; refuses a missing or repeated code, both proved by planting).
+- `knw_fdis_age_catch()` with its tests (32 expectations; two planted bugs each turn tests red), roxygen example,
+  pkgdown index.
+- `0230` reads `AGE`, builds the age tables after the passes, checks them against `catch` (kept visits) and
+  `pass_catch`, and adds them to `PLACE=FALSE` and the full run. Proof log `20261204_fdis_load-place-false.log`.

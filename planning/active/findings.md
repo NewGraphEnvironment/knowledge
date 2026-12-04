@@ -56,8 +56,27 @@ species × date against bcfishobs (in the export; in bcfishobs only; new), with 
   workbook class needs a new match by species, date and distance, against the database's `bcfishobs.observations`.
 - The workbooks under `data/<wsg>/fiss_xls/` are ignored and held on one machine (and a worktree copy).
 
+## Phase 2 (2026-12-04, the proof build)
+
+- The planning finding "257 fish-code count rows (2,189 fish) sit on a KEY with no `visits.csv` row, on visits that
+  exist" was wrong on its last clause: every one of the 885 visit × species `catch` rows with no pass row is on a site
+  visit with no `visits.csv` row at all (the 885 `catch` rows whose `site_visit` is not in `sites` are the same 885),
+  2,189 fish counted. They are in `catch.rds` and in neither age table, which cover the kept visits (`sites`). So on
+  the export no count sits on a kept visit's non-pass `KEY`: the function's visit/pass grain difference holds in
+  code and fixtures but moves no row here. `0230`'s check compares `catch_age` to `catch` on kept visits and logs the
+  885.
+- The age reading: ages 9 to 25 in the fish files sit on suckers, char and whitefish (median lengths 392 to 552 mm by
+  age), so they read as ages; 27 to 30, 58 and 59 sit on sculpins, a small whitefish and rainbow trout and do not.
+  `0+-8+` is three bull trout counts of 11 fish at 60 to 510 mm: a real mixed-age range (0 to 8), not the implausible
+  code the plan guessed. 126 distinct codes; `UR` needed a rule the draft lacked.
+- Proof: `PLACE=FALSE 0230` wrote `catch_age.rds` (66,015 rows) and `pass_catch_age.rds` (75,273 rows), kept the four
+  existing files by md5; a second run wrote nothing (`scripts/logs/fdis/20261204_fdis_load-place-false.log`). Fish
+  counted with an age code on kept visits: 245,745 of 978,820.
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
 | Plan built the visit age table from the passes, which cannot sum to `catch` (review B1) | Each table built from `counts` at its own grain |
+| `0230`'s age check stopped on 209 `catch` rows with no age row | They are on site visits with no `visits.csv` row (not kept); compare `catch` on kept visits, log the rest |
+| A stray `git add -A && git commit -o … ; git reset --soft HEAD~1` line staged everything | HEAD checked intact; the index was only staged |

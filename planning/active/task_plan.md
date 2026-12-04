@@ -100,26 +100,26 @@ decided in the plan (mechanism is a promoted class); the two real forks were ans
 
 ## Phase 2: The age split in the FDIS load
 
-- [ ] `data/fdis_age_codes.csv` by the rules above, from a count-weighted list of every distinct code that `0230`'s
+- [x] `data/fdis_age_codes.csv` by the rules above, from a count-weighted list of every distinct code that `0230`'s
   reader returns from `counts.csv` and from the 2022 `Details*` files (`age_code` unique; one `NA` row). A small
   `data-raw/fdis_age_codes.R` writes the count-weighted list beside it to `scripts/logs/fdis/` and refuses a code the
   table lacks, so a re-read finds any new code.
-- [ ] Tests first, `tests/testthat/test-fdis_age_catch.R`: two age codes on one pass and species keep two rows and sum to
+- [x] Tests first, `tests/testthat/test-fdis_age_catch.R`: two age codes on one pass and species keep two rows and sum to
   `knw_fdis_passes()`'s `n_counted`; two rows of one code (length bins) sum to one row with the envelope of their bounds;
   a sentinel row is `NA` with its flag, and a group is `NA` only where every row is a sentinel; a group summing to 0 is
   dropped; a `zero_catch` or `not_fish` code is left out; a count on a `KEY` that is not a kept pass is in the visit
   table and not the pass table; a visit outside `keep` is in neither; a code missing from the codes table is refused; an
   `NA` code is kept as its own row.
-- [ ] `R/fdis_age_catch.R`: `knw_fdis_age_catch(counts, passes, keep, codes, ages)`, returning `pass_age` (`KEY`,
+- [x] `R/fdis_age_catch.R`: `knw_fdis_age_catch(counts, passes, keep, codes, ages)`, returning `pass_age` (`KEY`,
   `site_visit`, `species_code`, `age_code`, `n_counted`, `flag_count_sentinel`, `min_length_mm`, `max_length_mm`) and
   `visit_age` (`site_visit`, `species_code`, `age_code`, the same counts and bounds, length bounds taken as `catch`
   takes them). roxygen with a runnable example; `_pkgdown.yml` reference index beside `knw_fdis_passes`;
   `devtools::document()` writes `man/` and `NAMESPACE`.
-- [ ] `scripts/0230-fdis-load.R`: read `AGE` into `counts` as `age_code`; after the repeat drop and the passes, call
+- [x] `scripts/0230-fdis-load.R`: read `AGE` into `counts` as `age_code`; after the repeat drop and the passes, call
   `knw_fdis_age_catch(counts, pp$passes, keep = sites$site_visit, ...)`; in the checks above the `PLACE=FALSE` gate,
   the sum rule's full-join and totals checks against `pass_catch` and `catch`; add `pass_catch_age.rds` and
   `catch_age.rds` to the `PLACE=FALSE` outputs and to the full run's writes and final message; header OUTPUT and RUN.
-- [ ] Prove it on the proof build: `PLACE=FALSE Rscript scripts/0230-fdis-load.R` prints "wrote pass_catch_age.rds,
+- [x] Prove it on the proof build: `PLACE=FALSE Rscript scripts/0230-fdis-load.R` prints "wrote pass_catch_age.rds,
   catch_age.rds; kept catch.rds, fish.rds, passes.rds, pass_catch.rds (contents equal)", the four keep their md5s, and
   nothing is written outside this worktree. A second run prints "wrote nothing". Log to `scripts/logs/fdis/`, with the
   two tables' row counts.
