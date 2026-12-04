@@ -34,9 +34,10 @@
 # What changed from 0151, and why it matters downstream:
 #   - cred reads the LOCAL ~/Zotero/zotero.sqlite (read-only), not the Web API.
 #     No API key, no `op`. The Zotero data dir must be synced on this machine.
-#     cred reads a consistent copy of the file and its -wal whenever the -wal holds commits
-#     (cred 0.12.0, cred#45, #127), and collection_keys() reads through the same copy, so a
-#     build sees what Zotero has synced and not yet checkpointed.
+#     A cred build, update or check reads a consistent copy of the file and its -wal whenever
+#     the -wal holds commits (cred 0.12.0, cred#45, #127), and collection_keys() reads through
+#     the same copy, so a build sees what Zotero has synced and not yet checkpointed. (The keys a
+#     query names fall back to the live file, with a warning, when the copy is refused.)
 #   - cred takes ONE collection or a vector of citation keys. The old build
 #     unioned several collections, so `build` here resolves each named
 #     collection to its citation keys and passes the union.
