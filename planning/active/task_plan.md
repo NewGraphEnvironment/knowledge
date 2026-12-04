@@ -124,7 +124,7 @@ resume. These are mechanism choices made while planning, each with why. The Plan
   gate); leave its other waits. (Done with batch 31.)
 - [x] Issue bodies: tick the boxes this branch did in #130, #290 and #14 (#286 and #278 were done with batch 31);
   file the pieces the plan split off (`0280`'s switch; #14's remaining asks, per decision 2), each naming move 22.
-- [ ] `/code-check branch` (three-round floor).
+- [x] `/code-check branch` (three-round floor).
 - [ ] `/planning-archive`, then `/gh-pr-push` with `Closes #306`, `Closes #130`, `Closes #290`, and `Closes #14`
   where decision 2 moved its open asks to the filed issue (#286 and #278 close with #335).
 
@@ -134,9 +134,9 @@ resume. These are mechanism choices made while planning, each with why. The Plan
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: `data-raw/zotero_upload_check.py` red then green on (a)-(j); `0275`'s live log shows the
