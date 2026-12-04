@@ -1,0 +1,76 @@
+# FDIS age codes against the size classes (data-raw/fdis_age_size_check.R)
+# run 2026-12-04 01:09:57 UTC; knowledge d7a74dc8
+# kept visits: 51587 (sites.rds md5 39f751b174aea4a14eb0dc0d3e3b126d; fish.rds md5 8cf273515ce2b692c3719130eac75b93)
+# size classes from data/fdis_size_breaks.csv (chinook and the char group only); ages read through
+# data/fdis_age_codes.csv, a single whole year with 3 and above pooled
+
+## 1. measured fish (fish.rds, kept visits): own age code against size class, fish
+ group measured with_single_age
+    CH     4697              54
+  char    23894            3529
+
+ group     size_class age 0 age 1 age 2 age 3+ several ages stage juvenile unreadable unknown no code
+    CH            fry    23     2     0      0            0              0          0       0    3591
+    CH           parr    28     0     0      0            0              0          0       0    1035
+    CH older_juvenile     0     1     0      0            0              0          0       0      17
+  char            fry  1164   124    21      1            0              1          6       8    7105
+  char       juvenile    35   584   509    329            5              0          7       5   10187
+  char       subadult     0     7   110    289            0              0          1       3    1492
+  char          adult     0     0     1    355            0              0          0       0    1545
+
+## 2. count rows (counts.csv through 0230's reader, kept visits): length bounds screened, rows and fish counted
+ group                           screen rows fish_counted
+    CH                        no bounds  670        21700
+    CH      both bounds, one size class  646        13419
+    CH both bounds, two or more classes  300         6457
+    CH                   one bound only   11          186
+    CH            minimum above maximum    1           67
+  char      both bounds, one size class 4667        13087
+  char                        no bounds 3665        15777
+  char both bounds, two or more classes 1682        13651
+  char                   one bound only  219          307
+  char            minimum above maximum    2            5
+
+## 2b. count rows with both bounds in one size class: age code against that class, fish counted (sentinels excluded)
+ group     size_class age 0 age 1 age 2 age 3+ several ages stage juvenile unknown no code
+    CH            fry  1005   324     0      0            0              0     201   11412
+    CH           parr   131    28    17      0            0              0      16     281
+    CH older_juvenile     0     1     0      0            0              0       0       3
+  char            fry  1977   135    11      0            0              0     114    2875
+  char       juvenile    11   481   274    241           32              1     231    5248
+  char       subadult     0     3     6     24            3              0       5     609
+  char          adult     0     0     0      7            2              0       8     789
+
+## 3. fish counted (all fish species, kept visits, sentinel counts excluded) with any age code, and with a read age
+##    (known, range, set or open)
+ fish_counted any_code_pct read_age_pct
+       978820         25.1            7
+
+### by decade
+ decade fish_counted any_code_pct read_age_pct
+  1990s        60892         17.2         11.2
+  2000s       351188         39.4         10.5
+  2010s       566735         17.1          4.3
+  2020s            5          0.0          0.0
+
+### the eight species counted most
+ species_code fish_counted any_code_pct read_age_pct
+           RB       164571         26.8         15.1
+           MW       102558          4.5          0.6
+           CO       102327         37.8         12.0
+          TSB        62925         50.6          1.6
+           CC        48721         54.1          0.4
+           CH        41829          9.5          7.5
+          LNC        40618         29.6          0.5
+          RSC        36661         26.0          0.1
+
+### read age %, the eight species by decade
+ species_code 1990s 2000s 2010s
+           CC   0.0   0.8   0.0
+           CH   3.1  43.9   2.1
+           CO  27.9  23.6   5.2
+          LNC   1.4   0.5   0.4
+           MW   1.2   0.8   0.2
+           RB   6.7  24.4  12.0
+          RSC   0.0   0.2   0.0
+          TSB  49.1   1.4   1.4

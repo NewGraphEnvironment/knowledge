@@ -145,16 +145,16 @@ decided in the plan (mechanism is a promoted class); the two real forks were ans
 
 ## Phase 5: How the age codes sit against the size classes
 
-- [ ] `data-raw/fdis_age_size_check.R`: the measured fish's own `age` (`fish.rds`, read through
+- [x] `data-raw/fdis_age_size_check.R`: the measured fish's own `age` (`fish.rds`, read through
   `data/fdis_age_codes.csv`, refusing a code it lacks) against `knw_size_class()` on `data/fdis_size_breaks.csv` per
   species group; from the raw `counts` rows through `0230`'s reader (not the age tables, which sum bins: review G2), the
   rows whose bounds both fall in one size class against their age, after screening rows with a bound at or above 9999,
   min above max, or one bound only, each counted (review G3); the share of fish counted with a read age by species and
   decade, sentinels excluded, on the kept visits. Log to `scripts/logs/fdis/<date>_age_size_check.txt`.
-- [ ] `research/fdis_export.md`: a section on counts by age class, with the numbers from that log only (the planning
+- [x] `research/fdis_export.md`: a section on counts by age class, with the numbers from that log only (the planning
   numbers in findings.md are on the raw export: review A4); the source table's grain for `counts.csv` corrected to "pass
   × species, by age and often by length range"; the age tables in its list of outputs; header `Verified` line.
-- [ ] NEWS.md bullet under a development heading (new export: `Bump: minor` in the PR body).
+- [x] NEWS.md bullet under a development heading (new export: `Bump: minor` in the PR body).
 
 ## Phase 6: Close out
 

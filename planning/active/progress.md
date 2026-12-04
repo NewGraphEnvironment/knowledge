@@ -95,3 +95,14 @@ mandate; the merge stays with me.
   `inst/receipt/fdis.yaml` declares them exact (provisional); `test-receipt.R` counts 16; `data/fdis_README.md` names
   them. A dry `knw_publish()` of the three to a temp directory passed its CSV-to-Parquet comparison (66,015, 75,273
   and 126 rows). #219's owed upload step names them, conditional on this PR's merge.
+
+## Phase 5, 2026-12-04
+
+- `data-raw/fdis_age_size_check.R` (no database) → `scripts/logs/fdis/20261204_fdis_age_size_check.txt`: measured
+  fish's own age against size class, count rows screened and those in one class against their age, and the share of
+  fish counted with a read age by decade and species, on the kept visits.
+- `research/fdis_export.md`: "Counts by age code" from those logs; `counts.csv`'s grain corrected; the 885 rows with no
+  pass row are on site visits with no `visits.csv` row at all; the workbook half points at #333; header dated.
+  Three claims checked against the data before keeping them (no bound at 9999+ among chinook/char on kept visits; the
+  species behind ages 9 to 25, 226 of 267 fish; the coded-but-unread share).
+- NEWS bullet under a development heading.
