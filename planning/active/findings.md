@@ -382,6 +382,31 @@ key and title read: no key in capitals, no empty creator; Wood et al. 2008 and H
 landed; `UYPBN25D`, `K4MCXZR7` and `ZIG4UXLQ` now have parents `KCVRZ32E`, `X9V34PEW` and `JMBJF7HP`. No `0275`
 patch is needed.
 
+## Phase 4 (2026-12-04, on m4)
+
+`ACTION=build STORE=sockeye_kokanee COLLECTIONS=RFMHD7P5` (`scripts/logs/rag/20261204_build_sockeye_kokanee.log`,
+duckdb's temp-directory notice and uv's download lines stripped): 17:56 to 18:08 UTC, 12 min. Left out: exactly the
+five recorded (four abstract-only items and Price et al. 2019). 56 keys handed over; 49 documents, 17,840 chunks,
+nomic-embed-text; 244,854,784 bytes, md5 `3be4479dcb56b376401d164212741c88`. Smith et al. 1987 read with pdftools
+(markitdown failed on an invalid UTF-8 byte).
+
+**OCR owed** (seven scans with no text layer, skipped by the build; the store's items equal the 56 keys less these):
+`S3U7AMJ9` Francois Lake sockeye production 1970, `RRFVNTDV` Endako flow augmentation 2001, `66P9S2H6` Endako
+kokanee fry migration 2002, `BMQQE8EM` Cluculz kokanee spawning 1998, `DN8J55CI` and `E26IZIB8` the two Fraser
+sockeye rearing-lake maps, `KUZRJC4U` Nadina spawning channel 1970.
+
+`ACTION=check`: 49 rows, all `ok`.
+
+Four queries (`scripts/logs/rag/20261204_query_sockeye_kokanee.log`, expectations written first; all `hybrid`):
+- Q1 (which records count): hits Godbout et al. 2011, Gottesfeld & Rabnett, Quinn et al. 2015, Nelson 1968; miss
+  Wood et al. 2008 (and the Williston genetics report).
+- Q2 (KO in sockeye lakes): miss on all four expected (Shortreed et al. 2001, Rieman et al. 1994, Foote et al. 1989,
+  the field key); came back McCart 1970, Elliott et al. 2020, Taylor & Foote 1991, Gottesfeld & Rabnett.
+- Q3 (pending rows): hit Holtby & Ciruna 2007 at p. 25, the page with the 50 ha rule; also Shortreed et al. 2001 on
+  kokanee shares in Takla (53 %) and Trembleur (48 %) lakes, which bear on question 2.
+- Q4 (introduced): hit Wilson 2021 (four chunks), Carbon Creek; miss the Williston genetics report and Veale &
+  Russello 2016.
+
 ## Phase 5: what counts as support (written 2026-12-04, before reading for the answers)
 
 Decided before the reading, so the rule is not fitted to whatever was found:
