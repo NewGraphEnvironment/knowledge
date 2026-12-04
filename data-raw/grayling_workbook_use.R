@@ -13,11 +13,29 @@
 #   group). The raw Step 2 rows under each grayling label are counted, reconciling the 804 `GR`-coded UPCE rows the
 #   issue counted with every label 0250 reads as grayling.
 #
+# CLASSES (decision 2 (a) at #281's plan gate): the workbook grayling sites placed on the published build's link
+#   segments and classed beside data/gr_use.csv's FDIS visits, raw counts and no model. The workbooks hold a site only
+#   where a kept species was caught, so they add grayling presences without their absences, which a model pooling them
+#   with FDIS would read as a higher detection rate; gr_use.csv is left as published. A site is placed with
+#   knw_link_place() at the blue line and measure 0250's fwa_indexpoint() gave it; its edge type, flow (knw_link_flow())
+#   and width and waterbody tests (knw_link_width()) are its own FWA line's, as an FDIS visit's are; its downstream
+#   natural barrier is knw_link_barrier_dnstr()'s on that line's watershed codes, as in scripts/0310. The population
+#   follows grayling_use.R's, each step logged: placed on a link segment, in GR's range (the groups the published
+#   visits_species.csv marks in_range for GR), on a stream-branch edge type, not in a river polygon, a wetland or a lake,
+#   no natural barrier to GR downstream. "Not blocked" is an absence rule and never applies to a presence. The fished
+#   area range (10 to 10,000 m2) applies to the "with electrofishing effort" column only, the only sites with an area.
+#   Classes come from data-raw/grayling_classes.R on segment_gradient, cw_deploy and mad_pick. A workbook site on the
+#   same blue line within 50 m of an FDIS visit's measure, in the same year and month, is marked: it is likely that
+#   survey sampled by another method, at a place gr_use.csv already counts.
+#
 # INPUT:  data/fiss_evidence.csv, data/fiss_evidence_reconcile.csv (scripts/0250);
 #         data/<wsg>/fiss_step2_fishcoll_<wsg>.csv (scripts/0220);
 #         data/fdis/derived/{visits_link,visits_species,walks}.csv (scripts/0310), held to the md5s data/thresholds.csv
-#         names. No database.
-# OUTPUT: scripts/logs/habitat/<yyyymmdd>_grayling_workbook.txt
+#         names; data/gr_use.csv (data-raw/grayling_use.R). The database holding the published build (the run
+#         data/thresholds.csv names, refused otherwise, with the flow load its evidence ledger names), from PG* or
+#         PGSERVICE; SCHEMA (default fresh_default_minimal).
+# OUTPUT: data/gr_use_workbook.csv   variable x class: workbook grayling sites and fish beside gr_use.csv's FDIS visits
+#         scripts/logs/habitat/<yyyymmdd>_grayling_workbook.txt   counts, placement funnel, build
 # RUN:    Rscript data-raw/grayling_workbook_use.R   (from the repo root)
 # ---------------------------------------------------------------------------
 suppressMessages({ library(dplyr); library(readr); library(stringr) })
@@ -117,5 +135,135 @@ block("FDIS visits (every visit in the evidence; those that caught GR) beside th
 say("Province-wide, FDIS visits that caught GR: %d, in %d groups.", sum(fd$present),
     n_distinct(fd$watershed_group_code[fd$present]))
 
+# ---- placed on the published build -----------------------------------------------------------------------------
+source("data-raw/grayling_classes.R")
+schema <- Sys.getenv("SCHEMA", "fresh_default_minimal")
+same_survey_m <- 50
+thr <- read_csv("data/thresholds.csv", show_col_types = FALSE, col_types = cols(.default = "c"))
+run_pub <- unique(na.omit(thr$link_run_uid))
+ledger <- read_csv(knw_run_ledger("data/tune"), show_col_types = FALSE, col_types = cols(.default = "c"))
+load_pub <- ledger$note[ledger$step == "wet_loaded_build"]
+conn <- tryCatch(DBI::dbConnect(RPostgres::Postgres()),
+                 error = function(e) stop("database unreachable (PG* or PGSERVICE): ", conditionMessage(e), call. = FALSE))
+br <- knw_build_record(conn, schema)
+if (length(run_pub) != 1L || !identical(br$run_uid, run_pub)) {
+  stop(schema, " was built by run ", br$run_uid, ", not the published run data/thresholds.csv names (",
+       paste(run_pub, collapse = ", "), ")", call. = FALSE)
+}
+load_here <- knw_discharge_load(conn)
+if (length(load_pub) != 1L || !identical(load_here, load_pub)) {
+  stop("the database's flow load (", load_here, ") is not the published evidence's (", paste(load_pub, collapse = ", "), ")",
+       call. = FALSE)
+}
+say("")
+say("%s", br$line)
+
+edge_stream <- eval(formals(knw_tune_run)$edge_stream)
+area_range <- eval(formals(knw_tune_run)$area_range)
+# one row per workbook grayling site: fish over its methods, effort from the electrofishing row that scores
+ws <- fw |>
+  group_by(site_visit, watershed_group_code, blue_line_key, downstream_route_measure, year, month) |>
+  summarise(fish = sum(n_caught, na.rm = TRUE), methods = paste(sort(unique(method)), collapse = ";"),
+            ef_effort = any(scores & !is.na(area_m2) & area_m2 >= area_range[1] & area_m2 <= area_range[2]),
+            .groups = "drop")
+if (anyDuplicated(ws$site_visit)) stop("a workbook site has two placements or dates")
+wp <- ws |> filter(!is.na(blue_line_key), !is.na(downstream_route_measure))
+# the site's own FWA line: the line of its blue line whose start is the greatest at or below its measure (1 mm slack,
+# since an Atlas line's upstream measure can miss the next line's start). The key is cast to the table's integer, or the
+# (blue_line_key, measure) index is not used
+tmp <- "gr_workbook_sites_tmp"
+DBI::dbWriteTable(conn, tmp, as.data.frame(wp |> select(site_visit, blue_line_key, downstream_route_measure)),
+                  temporary = TRUE, overwrite = TRUE)
+own <- DBI::dbGetQuery(conn, sprintf("
+  SELECT t.site_visit, s.linear_feature_id, s.edge_type
+    FROM %s t
+    CROSS JOIN LATERAL (
+      SELECT linear_feature_id, edge_type FROM whse_basemapping.fwa_stream_networks_sp s
+       WHERE s.blue_line_key = t.blue_line_key::integer AND s.downstream_route_measure <= t.downstream_route_measure + 0.001
+       ORDER BY s.downstream_route_measure DESC, s.linear_feature_id LIMIT 1) s", DBI::dbQuoteIdentifier(conn, tmp)))
+pl <- knw_link_place(conn, wp |> select(site_visit, watershed_group_code, blue_line_key, downstream_route_measure), schema)
+wp <- wp |>
+  left_join(own |> mutate(linear_feature_id = as.numeric(linear_feature_id), edge_type = as.integer(edge_type)),
+            by = "site_visit") |>
+  left_join(pl$placed |> select(site_visit, id_segment, segment_gradient), by = "site_visit")
+if (anyNA(wp$linear_feature_id)) stop(sum(is.na(wp$linear_feature_id)), " placed sites have no FWA line at their measure")
+wp <- wp |> left_join(knw_link_flow(conn, unique(wp$linear_feature_id)) |>
+                        select(linear_feature_id, wscode, localcode, mad_pick), by = "linear_feature_id")
+wd <- knw_link_width(conn, unique(wp$linear_feature_id), agree_min = 0.9)   # scripts/0310's cw_agree_min
+wp <- wp |> left_join(wd$widths |> select(linear_feature_id, cw_deploy, wb_river, wb_wetland, wb_lake),
+                      by = "linear_feature_id")
+pts <- wp |> filter(!is.na(wscode), !is.na(localcode)) |> distinct(blue_line_key, downstream_route_measure, wscode, localcode)
+bd <- knw_link_barrier_dnstr(conn, pts, "GR", schema)
+DBI::dbDisconnect(conn)
+wp <- wp |> left_join(bd, by = c("blue_line_key", "downstream_route_measure"))
+
+# GR's range: the groups the published visits_species.csv marks in_range for GR
+range_gr <- unique(fd$watershed_group_code[fd$in_range %in% TRUE])
+k <- list(!is.na(wp$id_segment), wp$watershed_group_code %in% range_gr, wp$edge_type %in% edge_stream,
+          !(wp$wb_river %in% TRUE), !(wp$wb_wetland %in% TRUE) & !(wp$wb_lake %in% TRUE),
+          wp$barrier_dnstr_gr %in% FALSE)
+keep <- Reduce(`&`, k, accumulate = TRUE)
+funnel <- tibble(
+  step = c("workbook GR sites", "placed on an FWA stream (fwa_indexpoint within 500 m)", "+ on a link segment",
+           "+ in GR's range", "+ on a stream-branch edge type", "+ not in a river polygon", "+ not in a wetland or lake",
+           "+ no natural barrier to GR downstream"),
+  sites = c(nrow(ws), nrow(wp), vapply(keep, sum, 0L)),
+  fish = c(sum(ws$fish), sum(wp$fish), vapply(keep, function(x) sum(wp$fish[x]), 0)),
+  sites_ef_effort = c(sum(ws$ef_effort), sum(wp$ef_effort), vapply(keep, function(x) sum(x & wp$ef_effort), 0L)))
+block("Workbook grayling sites: placement and population funnel", funnel)
+block("Workbook GR sites placed on an FWA stream by their own line's edge type",
+      wp |> count(edge_type, name = "sites"))
+block("Workbook GR sites placed on an FWA stream with no link segment, by their own line's edge type",
+      wp |> filter(is.na(id_segment)) |> count(edge_type, name = "sites"))
+# where the sites the stream branch leaves out sit: on a river polygon's lines, by the MAD the segment reads
+riv <- wp[keep[[2]] & (wp$edge_type %in% c(1250L, 1350L, 1450L) | wp$wb_river %in% TRUE), ]
+block("Workbook GR sites in GR's range on a river polygon (edge type 1250, 1350 or 1450, or a river waterbody), by MAD class",
+      riv |> mutate(mad_class = factor(vars$mad$f(riv), levels = vars$mad$lab)) |>
+        group_by(mad_class, .drop = FALSE) |>
+        summarise(sites = n(), fish = sum(fish), boat_ef_sites = sum(grepl("boat electrofishing", methods)),
+                  groups = paste(sort(unique(watershed_group_code)), collapse = ";"), .groups = "drop"))
+pop <- wp[keep[[length(keep)]], ]
+if (nrow(pop) != funnel$sites[nrow(funnel)]) stop("the funnel does not end at the population")
+for (v in names(vars)) if (anyNA(vars[[v]]$f(pop))) stop("a workbook site has no ", v, " class")
+
+# FDIS visits at the same place and month (likely the same survey by another method)
+fdv <- vl |> filter(!is.na(blue_line_key), !is.na(downstream_route_measure)) |>
+  select(fdis_visit = site_visit, blue_line_key, fdis_measure = downstream_route_measure, year, month)
+at_fdis <- pop |> select(site_visit, blue_line_key, downstream_route_measure, year, month) |>
+  inner_join(fdv, by = c("blue_line_key", "year", "month"), relationship = "many-to-many") |>
+  filter(abs(downstream_route_measure - fdis_measure) <= same_survey_m)
+pop$at_fdis_visit <- pop$site_visit %in% at_fdis$site_visit
+# the FDIS visits those are, against gr_use.csv's population
+fd_pop <- .tune_population(.tune_base(vl, edge_stream, area_range), vs, "GR", "rear")$d
+say("Population sites on the same blue line within %d m of an FDIS visit in the same year and month: %d; those FDIS visits: %d, %d in gr_use.csv's population (%d caught GR).",
+    same_survey_m, sum(pop$at_fdis_visit), n_distinct(at_fdis$fdis_visit),
+    sum(unique(at_fdis$fdis_visit) %in% fd_pop$site_visit),
+    sum(fd_pop$U[fd_pop$site_visit %in% at_fdis$fdis_visit]))
+block("Population sites by group and method",
+      pop |> count(watershed_group_code, methods, name = "sites") |> arrange(watershed_group_code, desc(sites)))
+
+# ---- classes beside gr_use.csv ---------------------------------------------------------------------------------
+gu <- read_csv("data/gr_use.csv", show_col_types = FALSE, col_types = cols(variable = "c", response = "c", class = "c")) |>
+  filter(response == "gr_caught") |>
+  select(variable, class, fdis_visits = n_visits, fdis_gr_caught = n_detect)
+out <- bind_rows(lapply(names(vars), function(v) {
+  cls <- vars[[v]]$f(pop)
+  tibble(variable = v, class = vars[[v]]$lab) |>
+    left_join(tibble(class = cls, fish = pop$fish, ef = pop$ef_effort, at = pop$at_fdis_visit) |>
+                group_by(class) |>
+                summarise(workbook_sites = n(), workbook_fish = sum(fish), workbook_sites_ef_effort = sum(ef),
+                          workbook_sites_at_fdis_visit = sum(at), .groups = "drop"), by = "class")
+})) |>
+  mutate(across(starts_with("workbook_"), ~ coalesce(.x, 0))) |>
+  left_join(gu, by = c("variable", "class")) |>
+  group_by(variable) |>
+  mutate(workbook_site_share = round(workbook_sites / sum(workbook_sites), 3),
+         fdis_gr_caught_share = round(fdis_gr_caught / sum(fdis_gr_caught), 3)) |>
+  ungroup()
+if (anyNA(out$fdis_visits)) stop("a class is missing from data/gr_use.csv")
+if (any(tapply(out$workbook_sites, out$variable, sum) != nrow(pop))) stop("a variable's classes do not sum to the population")
+block("Workbook GR sites by class, beside gr_use.csv's FDIS visits (also data/gr_use_workbook.csv)", out)
+write_csv(out, "data/gr_use_workbook.csv", na = "")
+
 writeLines(log_lines, path_log)
-say("Wrote %s.", path_log)
+say("Wrote data/gr_use_workbook.csv (%d rows) and %s.", nrow(out), path_log)

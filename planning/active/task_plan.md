@@ -120,14 +120,14 @@ section.
       is seeded; it checks the published evidence's md5s itself). Add the helper to its dirty check (line 82), so the
       log's commit stamp names a changed helper; the rerun's log is not committed (the published log stays the one
       `research/grayling_habitat.md` cites).
-- [ ] New `data-raw/grayling_workbook_use.R`: the grayling workbook sites, placed on the published build's segments
+- [x] New `data-raw/grayling_workbook_use.R`: the grayling workbook sites, placed on the published build's segments
       (the schema and run `data/thresholds.csv` names) with `knw_link_place()`, `knw_link_flow()` and
       `knw_link_width()`, filtered as "Decided at the gate" says (FWA line edge type on the stream branch, not in a
       river polygon, wetland or lake, in GR's range from `visits_species.csv`, no natural barrier to GR downstream by
       `knw_link_barrier_dnstr()`), with the funnel logged, ending at the written totals, and the sites with no link
       segment counted (a `fwa_indexpoint()` placement can sit on a line link's segments lack); classed by the shared helper on `segment_gradient`,
       `cw_deploy` and `mad_pick`. Refuses a schema whose build is not the published run (`knw_build_record()`).
-- [ ] Writes `data/gr_use_workbook.csv`: variable x class, workbook grayling sites and fish (and those with
+- [x] Writes `data/gr_use_workbook.csv`: variable x class, workbook grayling sites and fish (and those with
       electrofishing effort), beside `gr_use.csv`'s `n_visits` and `n_detect` for `gr_caught`; and its log.
 - [ ] `inst/NOTICE.md`: the EcoCat row names `data/gr_use_workbook.csv`.
 - [ ] `research/grayling_habitat.md`: what the workbooks add (Phase 2's counts), whether their sites sit in the classes

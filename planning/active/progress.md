@@ -86,3 +86,9 @@ mandate; the merge stays with me.
 - Class definitions moved to `data-raw/grayling_classes.R`; `grayling_use.R` rerun (10 s): `data/gr_use.csv`
   byte-identical, and its log differs from the published 20261126 one only in its first line (commit stamp); the rerun
   log is not kept.
+- `data-raw/grayling_workbook_use.R` extended (one script, one log, for Phases 2 and 3): placed on
+  `fresh_default_minimal` (run 20261102_203300-60ab009d, flow load 2026-10-24) in m4's database, 2 min. Funnel: 388
+  sites, 386 on an FWA stream, 315 on a link segment (71 without: own edge types 1350 45, 1450 19, 1100 7), 315 in
+  range, 13 on a stream-branch edge type, 10 with no natural barrier downstream; none of the 10 has electrofishing
+  effort. 300 in-range sites lie on river-polygon lines, 245 of them on 5 m3/s or more. The own-line lookup first ran
+  10 min unfinished: the temp table's double `blue_line_key` kept the integer index out; cast, it takes seconds.
