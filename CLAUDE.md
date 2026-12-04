@@ -122,6 +122,9 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   from FDIS visits; `0294`-`0295`, `research/chinook_stream_size.md`),
   `gr_use.csv` (GR detection by gradient, channel width and MAD class on the tuning's own GR rearing population,
   effort-corrected, with stream-bootstrap intervals; `data-raw/grayling_use.R`, `research/grayling_habitat.md`, #140),
+  `gr_use_workbook.csv` (the FISS workbook grayling sites `0250` keeps as a presence species, by the same classes,
+  beside `gr_use.csv`'s FDIS visits: raw counts and no model, since they are presences without absences;
+  `data-raw/grayling_workbook_use.R`, which reads the published build's database, #281),
   `ch_rule_{tune,curves,flips,compare,checks,change}.csv` (the tuned CH rearing rule: every rule's held-out
   score on the main reading, with each other reading's region and picks, the GAM curves, flow-source flips, and the rule beside `default` on link's segments; `0296`-`0298`,
   `research/chinook_rearing_tuned.md`),
