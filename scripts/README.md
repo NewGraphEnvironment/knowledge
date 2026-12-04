@@ -252,8 +252,9 @@ A report is reachable from more than one place; using only one axis misses repor
 - Idempotent: reports already in the collection are skipped; Zotero dedups files by md5
 - A failed upload leaves no empty attachment (#286): `upload()`, which `0270`, `0275` and `0276` share, reads the
   attachment it created back after any failure, returns `uploaded` where the file landed and otherwise trashes it
-  (`; attachment <key> trashed`, or `; TRASH-FAIL <key>`); where that read fails it leaves the attachment
-  (`; attachment <key> UNREAD, left`), since the file may have landed. The Web API's `numChildren` counts a trashed child, so a
+  (`; attachment <key> trashed`, or `; TRASH-FAIL <key>`). Where the file may yet land it leaves the attachment:
+  when that read fails (`UNREAD, left`), and when a registration was sent and not refused with a 4xx (`UNSETTLED,
+  left`); `0270` clears one that stays empty. The Web API's `numChildren` counts a trashed child, so a
   report whose only upload failed still reads as filed and is skipped on a re-run, as it was when the empty
   attachment stayed
 - The Web API key comes from `ZOTERO_API_KEY`, or when that is unset from the first non-blank line of the file

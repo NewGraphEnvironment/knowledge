@@ -254,8 +254,9 @@ def _stored_md5(key):
         return False, None
 
 
-def _send(att, data, fname, md5):
-    """Steps 2-4 of an upload into the attachment `att`: authorize, S3, register. -> status."""
+def _send(att, data, fname, md5, stage):
+    """Steps 2-4 of an upload into the attachment `att`: authorize, S3, register. -> status.
+    `stage[0]` names the step reached, so a caller knows whether a registration was sent."""
     body = f"md5={md5}&filename={urllib.parse.quote(fname)}&filesize={len(data)}&mtime={int(time.time()*1000)}".encode()
     st, bd = api("POST", f"{BASE}/items/{att}/file", data=body, raw=True,
                  headers={"Content-Type": "application/x-www-form-urlencoded", "If-None-Match": "*"})
@@ -266,10 +267,12 @@ def _send(att, data, fname, md5):
     if a.get("exists") == 1:
         return "exists"
     s3 = a["prefix"].encode() + data + a["suffix"].encode()
+    stage[0] = "s3"
     try:
         urllib.request.urlopen(urllib.request.Request(a["url"], data=s3, headers={"Content-Type": a["contentType"]}, method="POST"), timeout=600)
     except urllib.error.HTTPError as e:
         return f"s3-{e.code}"
+    stage[0] = "register"
     st, _ = api("POST", f"{BASE}/items/{att}/file", data=f"upload={a['uploadKey']}".encode(), raw=True,
                 headers={"Content-Type": "application/x-www-form-urlencoded", "If-None-Match": "*"})
     return "uploaded" if st == 204 else f"register-{st}"
@@ -288,9 +291,10 @@ def upload(parent_key, data, fname, ctype=None):
     if it holds the bytes' md5 the upload landed and "uploaded" is returned (api()
     retries a 503 with If-None-Match: *, so a retry of a registration that succeeded
     reads 412); if it holds none it is trashed, and the failure is returned with
-    "; attachment <key> trashed", or "; TRASH-FAIL <key>" when the trash failed too. When
-    the attachment cannot be read back, whether the file landed is unknown, so it is left
-    ("; attachment <key> UNREAD, left"), and 0270 clears it on a later run if it stays empty.
+    "; attachment <key> trashed", or "; TRASH-FAIL <key>" when the trash failed too. Where
+    whether the file landed is unknown, the attachment is left, and 0270 clears it on a later
+    run if it stays empty: when it cannot be read back ("; attachment <key> UNREAD, left"),
+    and when a registration was sent and not refused with a 4xx ("UNSETTLED, left").
     """
     ctype = ctype or ("application/pdf" if fname.lower().endswith(".pdf") else "application/octet-stream")
     st = None
@@ -303,8 +307,9 @@ def upload(parent_key, data, fname, ctype=None):
     except Exception as e:
         return f"att-fail {st if st is not None else type(e).__name__}"
     md5 = hashlib.md5(data).hexdigest()
+    stage = ["authorize"]
     try:
-        res = _send(att, data, fname, md5)
+        res = _send(att, data, fname, md5, stage)
     except Exception as e:
         res = f"error {type(e).__name__}"
     if res in ("uploaded", "exists"):
@@ -312,10 +317,14 @@ def upload(parent_key, data, fname, ctype=None):
     read, held = _stored_md5(att)
     if read and held == md5:
         return "uploaded"
+    # Whether the file landed is unknown when the read failed (as it may just after a dropped
+    # connection), or when a registration was sent and not refused outright with a 4xx (a 502,
+    # a 504, a connection dropped after sending): the server may still commit it after this
+    # read. Either way the attachment is left, and 0270 clears one that stays empty.
     if not read:
-        # Unknown whether the file landed (the read failed, as it may just after a dropped
-        # connection), so the attachment is left: 0270 clears one that stays empty.
         return f"{res}; attachment {att} UNREAD, left"
+    if stage[0] == "register" and not re.match(r"register-4[0-9]{2}$", res):
+        return f"{res}; attachment {att} UNSETTLED, left"
     t = trash(att, unless_md5=md5)
     if t == "holds-md5":
         return "uploaded"

@@ -8,7 +8,7 @@ Group items with an HTML entity in publicationTitle, title, volume, issue or pag
 
 Live imported PDF attachments with no stored file (storageHash null): 0 
 
-Produced by this R, run from the repo root on m4 (cred 0.17.0), #306 Phase 1:
+Produced by this R, run from the repo root (cred 0.17.0), #306 Phase 1:
 
     # #278/#286 measurement: group items whose bibliographic fields hold an HTML entity, and live
     # imported PDF attachments with no stored file, read through cred's guarded copy.

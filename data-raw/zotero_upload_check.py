@@ -14,8 +14,8 @@ the fake and any other URL raises. The fake follows the Web API as measured on
 `md5` only once its file is registered.
 
 Cases:
-  (a) a 500 at the file-authorization step, (b) an S3 HTTPError, (c) a failed
-      registration and (d) an S3 URLError (dropped connection) each return a status
+  (a) a 500 at the file-authorization step, (b) an S3 HTTPError, (c) a registration
+      refused with a 4xx and (d) an S3 URLError (dropped connection) each return a status
       that is not a success and leave the attachment upload() created in the trash;
   (e) a registration that returns 412 while the attachment holds the bytes' md5 (a
       retried call whose first try landed) returns `uploaded` and trashes nothing;
@@ -30,7 +30,9 @@ Cases:
       desktop client's or the Connector's) are kept;
   (n) a read-back that fails leaves the attachment, saying UNREAD, and trashes nothing;
   (o) an attachment that comes to hold the bytes' md5 between the read-back and the
-      trash's own read is not trashed, and the upload reads `uploaded`.
+      trash's own read is not trashed, and the upload reads `uploaded`;
+  (p) a registration answered with a 5xx and (q) one whose connection drops after it was
+      sent leave the attachment, saying UNSETTLED: the server may still commit it.
 
 Exit status 1 when any case fails.
 ---------------------------------------------------------------------------
@@ -110,6 +112,8 @@ class Fake:
                 return 200, json.dumps({"url": S3, "prefix": "", "suffix": "", "contentType": "x",
                                         "uploadKey": "UK-" + key}).encode()
             mode = self.fail.get("register")                      # registration
+            if mode == "raise":
+                raise ConnectionResetError("connection reset after the request was sent")
             if mode == "landed-412":                               # the first try landed, the retry reads 412
                 self.items[key]["data"]["md5"] = self.pending[key]
                 return 412, b"If-None-Match: * set but file exists"
@@ -286,8 +290,21 @@ def case_n():
     return res
 
 
+def unsettled(fail):
+    def case():
+        fake = Fake(fail)
+        install(fake)
+        par = parent(fake)
+        res = z.upload(par, PDF, "a.pdf")
+        made = created_attachments(fake, par)
+        assert "UNSETTLED" in res and res not in ("uploaded", "exists"), f"upload returned {res!r}"
+        assert not made[0].get("deleted"), "a registration that may still land was trashed"
+        return res
+    return case
+
+
 def case_o():
-    fake = Fake({"register": 500, "readback": "late"})
+    fake = Fake({"register": 400, "readback": "late"})
     install(fake)
     par = parent(fake)
     res = z.upload(par, PDF, "a.pdf")
@@ -300,7 +317,7 @@ def case_o():
 CASES = [
     ("a", "500 at file authorization", failed_upload({"auth": 500})),
     ("b", "S3 HTTPError", failed_upload({"s3": "http"})),
-    ("c", "failed registration", failed_upload({"register": 500})),
+    ("c", "registration refused with a 4xx", failed_upload({"register": 400})),
     ("d", "S3 URLError", failed_upload({"s3": "url"})),
     ("e", "registration 412 after a landed try", case_e),
     ("f", "an earlier empty attachment is cleared", case_f),
@@ -313,6 +330,8 @@ CASES = [
     ("m", "an empty attachment titled unlike its file is kept", kept(title="Full Text PDF")),
     ("n", "a failed read-back leaves the attachment", case_n),
     ("o", "the trash refuses an attachment holding the bytes", case_o),
+    ("p", "a 502 at registration leaves the attachment", unsettled({"register": 502})),
+    ("q", "a dropped registration leaves the attachment", unsettled({"register": "raise"})),
 ]
 
 if __name__ == "__main__":
