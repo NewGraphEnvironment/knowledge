@@ -122,7 +122,7 @@ resume. These are mechanism choices made while planning, each with why. The Plan
 - [x] `NEWS.md`: the development heading batch 31 added gains batch 32's bullet.
 - [x] `planning/backlog.md`: drop move 28's wait on move 22 where it rests on `upload()`'s return (Decided at the
   gate); leave its other waits. (Done with batch 31.)
-- [ ] Issue bodies: tick the boxes this branch did in #130, #290 and #14 (#286 and #278 were done with batch 31);
+- [x] Issue bodies: tick the boxes this branch did in #130, #290 and #14 (#286 and #278 were done with batch 31);
   file the pieces the plan split off (`0280`'s switch; #14's remaining asks, per decision 2), each naming move 22.
 - [ ] `/code-check branch` (three-round floor).
 - [ ] `/planning-archive`, then `/gh-pr-push` with `Closes #306`, `Closes #130`, `Closes #290`, and `Closes #14`
