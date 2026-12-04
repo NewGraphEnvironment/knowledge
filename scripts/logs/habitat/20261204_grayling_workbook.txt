@@ -1,4 +1,4 @@
-What the FISS workbooks add for grayling, knowledge#281, knowledge 235d284. Evidence data/fdis/derived (md5 c746c582 6a2e28f1 2e0f0f41); fiss_evidence.csv md5 7314fb64.
+What the FISS workbooks add for grayling, knowledge#281, knowledge 2e1f3c8. Evidence data/fdis/derived (md5 c746c582 6a2e28f1 2e0f0f41); fiss_evidence.csv md5 7314fb64.
 
 ## Step 2 rows under each grayling label, by the group whose workbooks were parsed (a report parsed in two groups counts in both)
  wsg_parsed         species step2_rows
