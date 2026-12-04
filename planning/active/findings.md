@@ -91,3 +91,32 @@ Relates to #139 (the baseline review and the register's specification), #140 (th
 - Evidence staged as a copy (not a symlink, so no run writes into the main checkout): `data/fdis/derived_minimal/`
   (md5s c746c582, 6a2e28f1, 2e0f0f41 = `GR_rear_summary.csv`'s `evidence_md5`) and `data/fdis/build/fish.rds`
   from m4's main checkout.
+- **Control** (`data/tune/dev_gr_control`, 05:42 UTC, 0.4 min on 12 workers): `data-raw/tune_table_compare.R`
+  against the published `data/tune/GR_rear_tune.csv`: all 7,740 rules, `dev_heldout`, `ddev_best`, `se_diff` differ
+  by 0, `in_region` and `converged` on none, `recommended`, `recommended_flow` and `is_default` the same
+  (`scripts/logs/habitat/20261204_tune_table_compare-gr-control.txt`). The scorer commits since the published run
+  changed nothing for GR rearing.
+- **Offline** (`data-raw/baseline_repick.R`, log `20261204_baseline_repick-GR_rear.*`): repicking each table from
+  its own start gives back its picks (the self-check), then from the register:
+  - minimal network: pick `width>=1.5|g<=0.0549|none` (unchanged; 0 departures from the proposed start, so the start
+    is the pick, as the plan note said); flow pick `width>=2|g<=0.0549|none` (unchanged; the proposed flow start
+    `mad>=0.021|g<=0.0549|none` is outside the region); at 1.96 SE the picks become `width>=1.5|g<=0.0549|none` and
+    `mad>=0.021|g<=0.0549|none` (were link's `default` and its flow version, the 3.49 % rules). The proposed default
+    is in the region (9.34 behind, SE 10.94); link's was not (14.35, SE 11.79).
+  - #92's full network: pick `width>=2|g<=0.0549|none` (unchanged, now 1 part from the start, the size, where it was
+    2); flow `mad>=0.021|g<=0.0549|none` (unchanged; it is the proposed flow start); 1.96 SE picks unchanged
+    (`width>=1.5|g<=0.0549|none`, `mad>=0.021|g<=0.0549|none`). The proposed default stays outside the region (10.02
+    behind, SE 5.54; link's 19.26, SE 6.72).
+  - Anchoring unchanged on both: the best rules are tied pairs with a Q50@D500 exception, and each pick sits 2 parts
+    (size and exception) from the best a pick may be on both readings, the flow pick 1 (exception) on the minimal and
+    2 on #92's. The proposed start moves the gradient to where every pick already was; it cannot say whether the
+    width floor or the exception is right.
+- **Proposed** (`data/tune/dev_gr_baseline`, 05:44 UTC): the log names the register's md5 (60375cc1) and each
+  substituted value; the grid's 7,740 rules are the control's; scores the same as the control on every rule
+  (`20261204_tune_table_compare-gr-proposed-vs-control.txt`); its picks (1 and 1.96 SE, both starts) equal the
+  offline ones. Anchor logs `20261204_tune_anchor_check-gr-{control,proposed}.*`, identical to the 2026-11-04 minimal
+  row. DEV logs copied to `scripts/logs/habitat/20261204_tune_run-gr-dev-{control,proposed}.txt`.
+- **Guards proved:** `START=register` with `DEV=1` and no `DEV_DIR`, with no `DEV`, and `START=yes` each stop before
+  any read. The grid guard: removing the current gradient from the extra steps did not fire it, because link's
+  `default_tuned` GR row (`mad>=0.97|g<=0.0349`) puts 0.0349 on the grid anyway; a register with rearing width 1.2 m
+  (off the ladder) read by a copy of `0320` is refused (8,256 rules against 7,740).

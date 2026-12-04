@@ -1,0 +1,10 @@
+Tune tables compared (#280): A data/tune/dev_gr_control/GR_rear_tune.csv (md5 0c9177a39ffc028575bfb4071e73b30e, 7740 rules), B data/tune/dev_gr_baseline/GR_rear_tune.csv (md5 06d0f4e95679267c948ffd854125252c, 7740 rules).
+Columns compared: dev_heldout, ddev_best, se_diff, in_region, converged (numeric within 1e-06, logical exactly); picks compared: recommended, recommended_flow.
+  dev_heldout: largest difference 0 over 7740 rules; 0 past 1e-06.
+  ddev_best: largest difference 0 over 7740 rules; 0 past 1e-06.
+  se_diff: largest difference 0 over 7740 rules; 0 past 1e-06.
+  in_region: 0 of 7740 rules differ.
+  converged: 0 of 7740 rules differ.
+  recommended: A width>=1.5|g<=0.0549|none; B width>=1.5|g<=0.0549|none.
+  recommended_flow: A width>=2|g<=0.0549|none; B width>=2|g<=0.0549|none.
+Verdict: the same.

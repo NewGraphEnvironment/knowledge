@@ -1,0 +1,53 @@
+Repick from the baselines register's proposed start (#280), GR_rear, at knowledge 5a376654; register inst/method/baselines.csv md5 60375cc17f3423dd386868773ddbd66f.
+minimal: data/tune/GR_rear_tune.csv (md5 07fc674f0c41b91a3201b26c3c3aaf43), 7740 rules, 843 in the region.
+  the table's own start repicks its own picks: width>=1.5|g<=0.0549|none; flow width>=2|g<=0.0549|none.
+  from the register (g <= 0.0549, width >= 1.5, MAD >= 0.021): pick width>=1.5|g<=0.0549|none, flow width>=2|g<=0.0549|none.
+published_92: git:5500b94a:data/tune/GR_rear_tune.csv (md5 ebca15d409a56029669f9aba20150565), 7740 rules, 1656 in the region.
+  the table's own start repicks its own picks: width>=2|g<=0.0549|none; flow mad>=0.021|g<=0.0549|none.
+  from the register (g <= 0.0549, width >= 1.5, MAD >= 0.021): pick width>=2|g<=0.0549|none, flow mad>=0.021|g<=0.0549|none.
+
+## the default each start names, and where it scores
+      reading        start                   default                flow_start
+      minimal link default width>=1.5|g<=0.0349|none mad>=0.021|g<=0.0349|none
+      minimal     register width>=1.5|g<=0.0549|none mad>=0.021|g<=0.0549|none
+ published_92 link default width>=1.5|g<=0.0349|none mad>=0.021|g<=0.0349|none
+ published_92     register width>=1.5|g<=0.0549|none mad>=0.021|g<=0.0549|none
+ default_in_region default_ddev default_se dev_default
+             FALSE    14.351442  11.786548    897.8621
+              TRUE     9.342027  10.942872    892.8527
+             FALSE    19.256668   6.716192    904.3007
+             FALSE    10.017714   5.539116    895.0618
+
+## the picks, at 1 and 1.96 SE
+      reading        start          rule_recommended recommended_ddev
+      minimal link default width>=1.5|g<=0.0549|none         9.342027
+      minimal     register width>=1.5|g<=0.0549|none         9.342027
+ published_92 link default   width>=2|g<=0.0549|none         5.663280
+ published_92     register   width>=2|g<=0.0549|none         5.663280
+ recommended_se     rule_recommended_flow recommended_flow_ddev
+       10.94287   width>=2|g<=0.0549|none              3.922344
+       10.94287   width>=2|g<=0.0549|none              3.922344
+       10.37843 mad>=0.021|g<=0.0549|none             11.610189
+       10.37843 mad>=0.021|g<=0.0549|none             11.610189
+ recommended_flow_se      rule_recommended_196 rule_recommended_flow_196
+            5.254916 width>=1.5|g<=0.0349|none mad>=0.021|g<=0.0349|none
+            5.254916 width>=1.5|g<=0.0549|none mad>=0.021|g<=0.0549|none
+           13.903428 width>=1.5|g<=0.0549|none mad>=0.021|g<=0.0549|none
+           13.903428 width>=1.5|g<=0.0549|none mad>=0.021|g<=0.0549|none
+
+## the anchoring: parts each pick sits from the best a pick may be, and between the two starts
+      reading        start                   rule_best best_n
+      minimal link default width>=2|g<=0.0549|Q50@D500      2
+      minimal     register width>=2|g<=0.0549|Q50@D500      2
+ published_92 link default width>=1|g<=0.0549|Q50@D500      2
+ published_92     register width>=1|g<=0.0549|Q50@D500      2
+           rule_best_allowed rec_moved_allowed rec_moved_allowed_parts
+ width>=2|g<=0.0549|Q50@D500                 2          size+exception
+ width>=2|g<=0.0549|Q50@D500                 2          size+exception
+ width>=1|g<=0.0549|Q50@D500                 2          size+exception
+ width>=1|g<=0.0549|Q50@D500                 2          size+exception
+ flow_moved_allowed flow_moved_allowed_parts starts_apart starts_apart_parts
+                  1                exception            1               size
+                  1                exception            1               size
+                  2           size+exception            1               size
+                  2           size+exception            1               size

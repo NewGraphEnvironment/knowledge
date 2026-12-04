@@ -120,20 +120,20 @@ Not run now: the plan and its review only. The build starts on the coordinator's
 - [x] Stage the published run's evidence in the worktree: `data/fdis/derived_minimal/` and `data/fdis/build/fish.rds`
   from a copy whose md5s are the summary's `evidence_md5` (else `PULL=TRUE scripts/0336-archive.R` for run
   `20261103_0838`); `LINK_REPO` holds `193cb8aa`
-- [ ] `scripts/0320-tune-run.R`: `START=register` (above), DEV only, a named `DEV_DIR` only; header INPUT/RUN lines say
+- [x] `scripts/0320-tune-run.R`: `START=register` (above), DEV only, a named `DEV_DIR` only; header INPUT/RUN lines say
   so; the log names each substituted value and the register's md5
-- [ ] Offline after (above): a short `data-raw/` script reading the register and a tune table, writing the repicks and
+- [x] Offline after (above): a short `data-raw/` script reading the register and a tune table, writing the repicks and
   anchoring for the published minimal-network table and #92's (`5500b94a`), its log committed under
   `scripts/logs/habitat/`
-- [ ] Control: `EVIDENCE_DIR=data/fdis/derived_minimal DEV=1 SPECIES=GR DEV_DIR=data/tune/dev_gr_control` reproduces
+- [x] Control: `EVIDENCE_DIR=data/fdis/derived_minimal DEV=1 SPECIES=GR DEV_DIR=data/tune/dev_gr_control` reproduces
   the published scores and pick (see Decided at the gate), checked by a named comparison whose log line says which
   columns it compared; stop and write it under findings if it does not
-- [ ] Proposed: the same with `START=register DEV_DIR=data/tune/dev_gr_baseline`; its `dev_heldout`, `ddev_best` and
+- [x] Proposed: the same with `START=register DEV_DIR=data/tune/dev_gr_baseline`; its `dev_heldout`, `ddev_best` and
   `in_region` equal the control's for every rule (the same named comparison), and its pick equals the offline pick
-- [ ] `TUNE_DIR=data/tune/dev_gr_control LABEL=gr-control` and `TUNE_DIR=data/tune/dev_gr_baseline LABEL=gr-proposed`
+- [x] `TUNE_DIR=data/tune/dev_gr_control LABEL=gr-control` and `TUNE_DIR=data/tune/dev_gr_baseline LABEL=gr-proposed`
   through `data-raw/tune_anchor_check.R`; commit both anchor logs and both `0320` DEV logs (which name the substituted
   values and the register's md5) under `scripts/logs/habitat/`, so the after is tied to the register
-- [ ] Read, beside the "before" (the minimal-network row of
+- [x] Read, beside the "before" (the minimal-network row of
   `scripts/logs/habitat/20261104_tune_anchor_check-minimal-20261103_0838.csv`, and #92's of `-published`): whether
   the pick moves; that the published rule stays in the region (the region does not depend on the start, so by
   construction: say so); the three picks (from the proposed `default`, from its flow version, the best); and the other
