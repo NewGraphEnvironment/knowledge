@@ -120,3 +120,9 @@ Relates to #139 (the baseline review and the register's specification), #140 (th
   any read. The grid guard: removing the current gradient from the extra steps did not fire it, because link's
   `default_tuned` GR row (`mad>=0.97|g<=0.0349`) puts 0.0349 on the grid anyway; a register with rearing width 1.2 m
   (off the ladder) read by a copy of `0320` is refused (8,256 rules against 7,740).
+
+## Phase 3 (2026-12-04)
+
+- Filed the proposal in link: NewGraphEnvironment/link#580, beside link#343, citing the research file and register at
+  branch commit 45009ad3. #280's body names it and moves the thresholds-table standing to #139's "To file when
+  reached"; #139's standing item says grayling's waits there and names link#580.

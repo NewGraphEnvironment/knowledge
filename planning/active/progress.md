@@ -56,3 +56,19 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-04
+- Resumed headless in the knowledge-280 worktree; merged origin/main (NEWS.md only among plan files). Owner's answers
+  1 (a), 2 (a), 3 (a) recorded.
+- The register, its checker and test; full suite and R CMD check clean.
+- Commits: 2b79dbdc
+
+## Phase 2, 2026-12-04
+- `knw_tune_run()` per-key `grid_args` (plan corrected: one list reached every key) and `0320 START=register`;
+  control reproduces the published table exactly; the proposed start moves no score or pick; offline repick agrees.
+- Commits: 5a376654, e7d10f15
+
+## Phase 3, 2026-12-04
+- Research write-up, anchoring after, README, CLAUDE.md, NEWS; link#580 filed; #280 and #139 bodies edited.
+- Commits: 45009ad3 and the commit carrying this entry
+- Next: /code-check branch, /planning-archive, /gh-pr-push

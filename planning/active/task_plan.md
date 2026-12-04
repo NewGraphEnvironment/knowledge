@@ -148,9 +148,9 @@ Not run now: the plan and its review only. The build starts on the coordinator's
   answer leaves); header `**Verified:**` and Status revised. Plain-language walk first, specification below (CLAUDE.md)
 - [x] `research/baseline_anchoring.md`'s grayling "before" section gains the "after"; `research/README.md`'s rows for
   both files and a row note for the register
-- [ ] The standing in the thresholds table, as decision 3 (a) settles it: #280's body and #139's "To file when reached" edited
+- [x] The standing in the thresholds table, as decision 3 (a) settles it: #280's body and #139's "To file when reached" edited
 - [x] CLAUDE.md's Layout gains one sentence on `inst/method/baselines.csv` and its test, beside `settings.csv`
-- [ ] File the proposal in link as an issue beside link's open issue on re-tuning `default_tuned`'s GR, RB and KO MAD minima on wet (link is our repo): the six values,
+- [x] File the proposal in link as an issue beside link's open issue on re-tuning `default_tuned`'s GR, RB and KO MAD minima on wet (link is our repo): the six values,
   the register rows, the evidence (`research/grayling_habitat.md` at the branch's commit), and the retune; name it in
   #280's and #139's bodies
 - [x] NEWS bullet under the development heading; `Bump: minor` in the PR body (a new tracked register and a `0320`
