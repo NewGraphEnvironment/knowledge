@@ -187,11 +187,37 @@ al. 2001 CSAS; Wood 1995; the provincial range layer's catalogue record (a data 
 `research/species_presence.md` at v0.95.1 calls "Provincial Fish Ranges - Watersheds" a Warehouse custom download
 whose codes 1, 2 and 8 were overwritten from the records, so not independent of them).
 
-### Existing-store search: running at the park
+### Existing-store search: results (2026-12-04)
 
-`scripts/logs/rag/20261204_query_kokanee_existing_stores.log` (started 17:09 UTC; ends with a `DONE` line). It pulls
-`fraser`, `peace`, `habitat_modelling`, `bull_trout` and `sturgeon` into this worktree's `data/rag/` (verified). If it
-has no `DONE` line, rerun `/private/tmp`-free: the runner is the loop in the resume note.
+`scripts/logs/rag/20261204_query_kokanee_existing_stores.log`: the 20 runs through `0150 ACTION=query` (verified pull
+of each store on its first query), each `exit=0`, ending `DONE` (duckdb's temp-directory notice stripped). Its
+printed tibbles hide `origin`, `text` and `method`, so the same 20 queries were rerun against the same local stores,
+unverified, with each hit printed in one line: `scripts/logs/rag/20261204_query_kokanee_existing_stores_hits.log`.
+All 20 searches report `method` `hybrid`; none is `bm25`.
+
+What the hits hold (group keys resolved from a guarded copy):
+- **`habitat_modelling`** is the useful one: `gottesfeld_rabnett2008SkeenaFish` p66 (Skeena kokanee beside
+  anadromous sockeye in many lakes; `ZVQW88AW`, `gottesfeld_rabnett2007SkeenaFish`, is a second item with the same
+  title: a duplicate or a second edition, check the title pages), `ford_etal1995LiteratureReviews` (`BYBWUKUG`,
+  kokanee life history and habitat, pp. 25-54), `mcphail_carveth1993FieldKey` p214 (`44PTFGQ3`: the field key is
+  already in the group, so `fieldkey.pdf` is not an addition but a members row), `roberge_etal2002LifeHistory` p83
+  (`B3TYJ9I9`, life-history table citing Burgner 1991), `schell2003BriefOverview` p26 (Nadina early sockeye;
+  `8B9ZE8HK` has no PDF and duplicates `G47BESSB`).
+- **`peace`** (named by attachment key): `GFZA2DW6` is Williston kokanee genetics (`FAG8JCM9`, already in scope; it
+  says Cascadero Falls bars kokanee from Thutade Lake and recommends morphometrics to tell Columbia-origin from native
+  kokanee), `FZNRF5JX` is `SF4JDQ4Q` and `B68FIPUI` is `JW875NXZ` (both in scope), `V43BKVFC` (`62KQQM5P`, Carbon
+  Creek project evaluation: stocked kokanee returns) a candidate for question 4, `6MD4Q2EQ` and `ZZF24ITB` out.
+- **`fraser`** (harvest, named by report): `FRAN__23667` and `FRAN__37269` (the comparative kokanee study; likely
+  `UGGV6DIG`), `FRAN__9311` (Francois Lake spring-spawning kokanee), `FRAN__53961` (Burns Lake kokanee spawning
+  habitat), `FRAN__10218` (Nadina Falls impede fish passage), `COTR__52541` (Cottonwood kokanee, no data). Each joins
+  only if the group holds it as an item: check by title in Phase 2's dedupe.
+- **`bull_trout`** and **`sturgeon`**: Kootenay and Arrow lakes kokanee as prey and their fertilisation (out by the
+  scope rule); `hagenj_spendlowi_2019BullTrout` p35 (kokanee naturalised in a reservoir after stocking) a candidate
+  for question 4; no passage on telling the forms apart.
+
+Expected (written before the run) against found: the Williston, Endako, Francois and Burns lakes reports came back in
+`peace` and `fraser` as expected; the miss in the expectation was `habitat_modelling`, which held the field key, Ford
+et al. 1995 and Gottesfeld and Rabnett.
 
 ## Errors Encountered
 

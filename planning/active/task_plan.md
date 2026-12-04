@@ -144,7 +144,7 @@ No owner gate ran in this pane. These are mechanism choices made in the plan (pl
   copy is restored, not recreated. List every duplicate pair or triple, with keys, in `findings.md`; merge none.
 - [x] Read link's `research/species_presence.md` at the tag Phase 5 pins, for what it says of the provincial range
   layer's dependence on the records, and find the layer's own documentation as a candidate.
-- [ ] Search the existing stores for passages on telling kokanee from juvenile sockeye, with the queries written in
+- [x] Search the existing stores for passages on telling kokanee from juvenile sockeye, with the queries written in
   `findings.md` before any runs (`ACTION=query` on `fraser`, `peace`, `habitat_modelling`, `bull_trout` and
   `sturgeon`). A hybrid search row whose `method` is `bm25` is a failed search: restore the embedding service and
   search again. A report found only in a harvest store joins only if the group holds it as an item (check by title,
