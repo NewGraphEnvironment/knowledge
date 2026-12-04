@@ -102,20 +102,20 @@ section.
 
 ## Phase 2: count what the workbooks add for grayling
 
-- [ ] From the new rows and `knw_fiss_visits()` (with the groups' Step 2 forms): workbook grayling sites, fish,
+- [x] From the new rows and `knw_fiss_visits()` (with the groups' Step 2 forms): workbook grayling sites, fish,
       reports and watershed groups; by method; how many are electrofishing with effort (`scores`); how many fish
       the FDIS dedupe dropped as already in FDIS (the reconcile's `presence_species_in_fdis`); "boat electrofishing"
       counted separately from backpack, saying that it never `scores` (`knw_fiss_visits()` takes effort from
       `sampling_method == "EF"` only and scores `method == "electrofishing"` exactly). Reconcile the issue's 804 UPCE
       rows with findings' 1,080 (804 are `GR`-coded; 276 written-out names).
-- [ ] The same groups' FDIS grayling visits beside them (`visits_species.csv`, `species_code == "GR"`, joined to
+- [x] The same groups' FDIS grayling visits beside them (`visits_species.csv`, `species_code == "GR"`, joined to
       `visits_link.csv` for the group, which `visits_species.csv` lacks), so
       the count says how much the workbooks add over FDIS in UPCE and PINE.
-- [ ] Log to `scripts/logs/habitat/<yyyymmdd>_grayling_workbook.txt` (UTC date), from a committed script.
+- [x] Log to `scripts/logs/habitat/<yyyymmdd>_grayling_workbook.txt` (UTC date), from a committed script.
 
 ## Phase 3: grayling capture classes with the workbook sites (decision 2 (a))
 
-- [ ] Move the gradient, width and MAD class breaks and labels out of `data-raw/grayling_use.R` into a sourced helper
+- [x] Move the gradient, width and MAD class breaks and labels out of `data-raw/grayling_use.R` into a sourced helper
       (`data-raw/grayling_classes.R`), and rerun `grayling_use.R`: `data/gr_use.csv` must come out byte-identical (it
       is seeded; it checks the published evidence's md5s itself). Add the helper to its dirty check (line 82), so the
       log's commit stamp names a changed helper; the rerun's log is not committed (the published log stays the one

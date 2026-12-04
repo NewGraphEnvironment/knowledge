@@ -71,3 +71,18 @@ mandate; the merge stays with me.
   (1,542 electrofishing, 2 boat) + 4 with no owner-group Step 1 site (48996:586) = 2,162 owner-group Step 3 GR fish.
 - `test-vignette-data.R` and `test-settings-register.R`: 532 pass, 2 skips (grade tables and the cut-points stage are
   not in this worktree).
+
+## Phase 2, 2026-12-04
+
+- `data-raw/grayling_workbook_use.R` (commit b8c2528) counts the workbook grayling: 388 sites, 1,100 fish, 23 reports,
+  7 placed groups (UPCE 308 sites); boat electrofishing 236 sites, 375 fish, none scores; backpack electrofishing 25
+  sites, 113 fish, 5 score; 1,544 electrofished GR fish dropped as already in FDIS. Step 2 labels: UPCE 1,080 rows =
+  804 `GR` + 240 `Arctic Grayling` + 34 `Arctic grayling` + 2 `arctic grayling`; PINE 149 = 10 + 139. FDIS visits that
+  caught GR in the same groups: UPCE 553, LPCE 107, LHAF 84, UHAF 27, MURR 17, PINE 10. The log is written by the
+  script's final run, after Phase 3 extends it.
+
+## Phase 3, 2026-12-04
+
+- Class definitions moved to `data-raw/grayling_classes.R`; `grayling_use.R` rerun (10 s): `data/gr_use.csv`
+  byte-identical, and its log differs from the published 20261126 one only in its first line (commit stamp); the rerun
+  log is not kept.
