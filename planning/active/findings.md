@@ -355,7 +355,8 @@ plan, #11 and #281) searched for the files moves 29 to 32 edit, then each hit re
 | #51, #186 | read `research/fdis_export.md`, `research/bayesian_alignment.md` | no (cited as sources) | no edge |
 | #162, #301, #303 | `0310` | run it, or a stage that runs it | no edge |
 | #70, #132, #139 | umbrellas citing member work | no | no edge |
-| the other 20 | none | no | no edge |
+| #266 | `research/fdis_export.md`, `data-raw/README.md` | it is batch 42's own member, named in the Tracks paragraph | — |
+| the other 19 | none | no | no edge |
 
 ## Errors Encountered
 
