@@ -69,6 +69,10 @@ A list: \code{rules}, the grid with \code{n_visits}, \code{n_detect}, \code{n_ws
 \code{raw_rate_in}, \code{raw_rate_out}, \code{pick}, \code{recommended}, \code{pick_flow},
 \code{recommended_flow} (\code{NA} with no flow start), and with \code{extra}
 \code{boot_region_share}, \code{boot_rec_share} and \code{boot_rec_share_flow}; \code{folds}, the fold of each group;
+\code{group_dev}, each group's held-out deviance under each rule on the main seed (a matrix, rows the modelled
+groups in \code{names(folds)} order, columns the grid's rules named by \code{rule}; its column sums are
+\code{dev_heldout}, and the SE against the best is \code{sqrt(groups)} times the SD of its columns' differences from
+the best's); \code{group_null}, each group's held-out deviance with no rule, in the same order;
 \code{honest}, \code{seeds}, \code{boot_recs} (with \code{extra}), and \code{population}, counts.
 }
 \description{

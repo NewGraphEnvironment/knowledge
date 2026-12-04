@@ -540,6 +540,13 @@ Seeds `data/life_history_timing.csv` from the fish-passage reporting template's
   four readings (MAD, the window at the stream, at the river, both) into `data/tune/flow_window/`, with the verdict
   by the rule `research/chinook_window_flow.md` set first. `STAGE=smoke` runs the smoke gates alone. Nothing here is
   graded, compared or published.
+- `data-raw/parameter_sets_read.R`, then `data-raw/parameter_sets_score.R` (#276): bcfishpass's example parameter
+  sets read at one pinned commit and reduced to their chinook rules (`ch_sets.csv`, `ch_set_methods.csv`), then the
+  rearing rules that cover enough of the 45 groups scored on the published chinook rearing population beside the
+  published grid, after a control that
+  must give the published run back, by the verdict rule `research/parameter_sets.md` set first. No
+  database; `EVIDENCE_DIR` must hold the published evidence. Output in `data/tune/parameter_sets/`; nothing here is
+  graded, compared or published.
 - Logs: `scripts/logs/timing/`.
 
 <br>
