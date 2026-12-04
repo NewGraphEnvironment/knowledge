@@ -407,6 +407,10 @@ Four queries (`scripts/logs/rag/20261204_query_sockeye_kokanee.log`, expectation
 - Q4 (introduced): hit Wilson 2021 (four chunks), Carbon Creek; miss the Williston genetics report and Veale &
   Russello 2016.
 
+Push (`scripts/logs/rag/20261204_push_sockeye_kokanee{_dryrun,}.log`): dry run read (this store's entry, head sha
+`e0d366f2`), then `CONFIRM=TRUE`, exit 0, manifest updated. Bucket ETag `95189273...-30` equals the local file's at an
+8 MiB part size; sizes equal (244,854,784).
+
 ## Phase 5: what counts as support (written 2026-12-04, before reading for the answers)
 
 Decided before the reading, so the rule is not fitted to whatever was found:
