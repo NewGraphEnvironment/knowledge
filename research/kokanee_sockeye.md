@@ -17,8 +17,7 @@ Pages are the PDF's page numbers, not the printed ones.
 - **The 11 undecided groups are those the literature cannot settle from records alone.** In five (ADMS, KISP, MORR,
   SUST, UTRE) every lake record is in a known sockeye lake that anadromous fish reach, where a juvenile kokanee and a
   juvenile sockeye look alike. In six (DRIR, LHAF, LPCE, MCGR, STUR, TABR) no record is in a lake or above a barrier.
-- **Two choices are link's, not the literature's:** whether lake-resident sockeye records above a barrier count as
-  kokanee (adds 2 groups) and whether introduced kokanee count beside native ones (the file cannot tell them apart).
+- **Two choices are link's, not the literature's:** whether sockeye records above a barrier count as kokanee (adds 2 groups; the file cannot test those records for a lake) and whether introduced kokanee count beside native ones (the file cannot tell them apart).
   Both are counted below.
 - **No source sets a number of records, sites or a lake area for calling kokanee present.** The one lake-area figure
   found is for lake-type sockeye, and rests on a personal communication.
@@ -29,7 +28,7 @@ Kokanee are the lake-resident form of O. nerka; sockeye are the anadromous form.
 Oncorhynchus nerka (Walbaum), are indigenous to lakes of the Pacific drainages in North America and northeastern Asia"
 (nelson1968DistributionNomenclature, p. 1). The forms are not two lineages: Nelson found that the distribution of
 kokanee supports the hypothesis that "most kokanee populations have been independently derived from sockeye"
-(nelson1968DistributionNomenclature, p. 1), and Wood and colleagues that "highly structured populations of lake-type
+(nelson1968DistributionNomenclature, p. 1), and Wood and colleagues set out the hypothesis that "highly structured populations of lake-type
 sockeye and kokanee have evolved repeatedly in parallel adaptive radiations" (wood_etal2008Recurrentevolution, p. 1). In
 the Skeena, "Kokanee are generally believed to have evolved independently from anadromous populations of sockeye salmon
 within many lake systems" (gottesfeld_rabnett2007SkeenaFish, p. 66).
@@ -71,8 +70,7 @@ catalogue was silent and "there was no evidence of waterfalls, cataracts, or abr
 were assumed lake-type" (holtby_ciruna2007Conservationunits, p. 25).
 
 In link's measures, a barrier is one whose `blocks_species` holds `KO`: a falls, a gradient over link's access limit, or
-a user-defined barrier. link gives kokanee and sockeye the same access gradient (0.15), and a falls blocks every
-species, so a barrier that blocks one blocks the other, except where a user-defined barrier names one species only.
+a user-defined barrier. link gives kokanee and sockeye the same access gradient (0.15), and a falls blocks every species, so a barrier that blocks one blocks the other.
 
 ## Kokanee records in sockeye lakes (link's second question)
 
@@ -103,8 +101,7 @@ sources above support it.
 
 ## Deciding the pending rows (link's third question)
 
-**No source found sets a count of records or sites for calling kokanee present.** The five existing stores and this
-collection were searched for one. The only threshold found is a lake area for the other form: DFO classed sockeye as
+**No source found sets a count of records or sites for calling kokanee present.** None of the sources read states one, and a query of this collection's store for a minimum lake size or number of records returned only the document below. The only threshold found is a lake area for the other form: DFO classed sockeye as
 lake-type where seen at, in or above a lake of more than about 50 ha, "If sockeye were seen either at the lake outlet,
 in the lake or above the lake, and if the lake was larger than approximately 50" (holtby_ciruna2007Conservationunits, p.
 25), a figure its footnote calls "Considered the minimum area to support a self-perpetuating lake-type population"
@@ -118,8 +115,7 @@ it is not by itself a population.
 
 ## Introduced and native kokanee (link's fourth question)
 
-An introduced stock can replace a native one. In the Williston watershed, native kokanee diverged from the Thutade Lake
-population, and "it is likely that this population has been extirpated in the reservoir by the successful
+An introduced stock can replace a native one. In the Williston watershed, the native kokanee of the reservoir diverged from the Thutade Lake population, and "it is likely that this population has been extirpated in the reservoir by the successful
 Columbia-origin lineage" (wilson2021Extirpationnative, p. 3). Telling where a landlocked population came from takes a
 study of its own: in Lake Sutherland, landlocked "for a century above an impassable dam" (quinn_etal2015Useegg, p. 1),
 egg size was used because "Native kokanee have smaller eggs than do the larger-bodied anadromous sockeye salmon"
@@ -153,15 +149,14 @@ sites; 15 with records above a barrier and no lake above it) and stops on any mi
 | over the 137 groups | present | undecided | not supported |
 |---|---|---|---|
 | the rule | 126 | 11 | 0 |
-| the rule, also counting `SK` records above a barrier | 128 | 9 | 0 |
+| the rule, also counting `SK` records above a barrier (with or without a lake above) | 128 | 9 | 0 |
 | the rule, only where a record carries a historical zone of kokanee | 54 | 83 | 0 |
 | link's alternative: a lake record or two sites | 132 | 5 | 0 |
-| link's alternative: a lake above a barrier | 91 | 46 | 0 |
+| nearest the file comes to link's alternative of a lake record above a barrier: a record above a barrier with a lake above it | 91 | 46 | 0 |
 | link's alternative: a lake record or two sites, less groups whose only lake records are in known sockeye lakes | 126 | 11 | 0 |
 
 Of the 126 present under the rule, 117 have a record in a lake not on the sockeye list and 91 a record above a barrier
-with a lake above it; 82 have both. Five of the ten groups whose sockeye-lake records sit below every barrier (BOWR,
-CLAY, FRAN, FRCN, HORS) are present on records in other lakes. Counting `SK` records above a barrier adds ADMS and DRIR,
+with a lake above it; 82 have both. Five of the ten groups with records in known sockeye lakes and none above any barrier (BOWR, CLAY, FRAN, FRCN, HORS) are present on records in other lakes. Counting `SK` records above a barrier adds ADMS and DRIR (DRIR has no `SK` lake record; link computes a lake above a barrier for `KO` only, so the variant cannot ask for one),
 and eleven more groups have such `SK` records and no `KO` row at all, which link's pending list does not reach.
 Requiring a historical zone drops 72 groups; since the zones come from the same database as the records, that variant
 tests the database against itself.
@@ -173,8 +168,7 @@ one site each.
 
 ## What the rule is not
 
-It does not identify any fish: a record in a lake not on the sockeye list may still be a misidentified fish of another
-species, and DFO's list of sockeye lakes may miss a lake sockeye use. It does not decide link's rows; it is offered for
+It does not identify any fish: a record in a lake not on the sockeye list may still be a misidentified fish of another species, DFO's list of sockeye lakes may miss a lake sockeye use, and a lake record whose lake link could not match to a polygon reads as not on the list. link's file cannot express its own alternative of a lake record above a barrier, since it has no count of records both in a lake and above a barrier: 8 of the 91 groups in that row have no lake record. It does not decide link's rows; it is offered for
 link's review, which keeps its own decisions. It does not settle the undecided groups: those need a survey that
 separates the forms (genetics or otolith chemistry) or a source on spawners in that lake.
 

@@ -93,3 +93,8 @@ for st in fraser peace habitat_modelling bull_trout sturgeon; do v=TRUE; for q i
 - Next: `/code-check branch` round 1 spawned 18:33 UTC, findings to `planning/active/review-round1.md`; then
   rounds 2 and 3 (floor), the verdict (4b), `/planning-archive`, `/gh-pr-push`. Owed after merge: link's kokanee
   issue body (rule, counts, pointer), Price et al. 2019's PDF by hand.
+- Code-check round 1 (review-round1.md): 7 claim errors and 1 fragile definition, all accepted and fixed (SK variant has no
+  lake test; the lake-above-barrier row is a stand-in for link's alternative; the search sentence; the user-defined barrier
+  clause removed; Wilson scoped to the reservoir's native kokanee; Wood stated as a hypothesis; the ten groups re-described;
+  unmatched lakes read as not on the list). Script labels updated, log rerun. Next: confirm 0280 single-file passes on the
+  edited file, then round 2 (to review-round2.md), round 3, verdict, archive, PR.
