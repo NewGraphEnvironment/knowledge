@@ -32,6 +32,14 @@
 #   - Unmeasured fish: Step 2 total minus Step 3 measured, per site x species x method,
 #     floored at 0, as 0240 does with FDIS counts. A Step 2 species with no count and no
 #     Step 3 fish is presence with unknown abundance (n = NA), as in 0240.
+#   - PRESENCE SPECIES (#281): grayling (GR) is kept with its counts and no size class.
+#     data/fdis_species_codes.csv gives GR no species_group, and stays so: it is a tracked source
+#     of the methodology bundle, and a group there would send GR through 0240's and 0310's size
+#     classing, which has no GR breaks. So this script names GR itself (`presence_species`), gives
+#     it its code as its group (`species_group = "GR"` here and nowhere in the codes table), and
+#     writes its fish as `unmeasured` rows carrying n_caught; Step 3 lengths still set
+#     min_length_mm and max_length_mm. Its electrofished fish at sites that are an FDIS survey drop
+#     as every species' do (`presence_species_in_fdis` in the reconcile).
 #
 # INPUT:  data/<wsg>/fiss_step3_fish_<wsg>.csv, fiss_step2_fishcoll_<wsg>.csv,
 #         fiss_sites_<wsg>_all.csv (from 0220, every group that has them), each group read only when its
@@ -57,6 +65,7 @@ pkgload::load_all(quiet = TRUE)
 snap_tol_m  <- 500   # fwa_indexpoint search radius, as 0230 before #91 (0230 now snaps with fresh and the 1:50k code)
 snap_flag_m <- 100   # farther snaps are flagged, not dropped, as 0230 before #91
 same_site_m <- 50    # FISS site vs FDIS site visit, same date and zone
+presence_species <- "GR"   # kept with counts and no size class (#281): see the header
 
 na_str <- c("", "NA", "na", "n/a", "N/A", "UN", "-")
 rd <- function(f) read_csv(f, col_types = cols(.default = col_character()), na = na_str,
@@ -114,7 +123,9 @@ to_code <- function(label) {
 }
 group_of <- function(code) {
   g <- species_codes$species_group[match(code, species_codes$code)]
-  if_else(is.na(g) | g == "", NA_character_, g)
+  g <- if_else(is.na(g) | g == "", NA_character_, g)
+  # a presence species is its own group; the codes table gives it none (#281)
+  if_else(!is.na(code) & code %in% presence_species, code, g)
 }
 # Step 3 maturity is free text; FDIS codes it IM / M / MT / SP / ST
 maturity_code_of <- function(x) {
@@ -165,9 +176,10 @@ fish <- step3 |>
          method = method_of(sampling_method), length_mm = num(length_mm),
          maturity_code = maturity_code_of(maturity)) |>
   left_join(sites |> select(site_key, month), by = "site_key")
-# classed once, on the focal rows only (knw_size_class refuses a group it has no breaks for)
+# classed once, on the groups the breaks tile only (knw_size_class refuses a group it has no breaks for, and a
+# presence species has none)
 fish$size_class <- NA_character_
-focal <- !is.na(fish$species_group)
+focal <- fish$species_group %in% breaks$species_group
 fish$size_class[focal] <- knw_size_class(fish$species_group[focal], fish$length_mm[focal], breaks)
 unmapped <- fish |> filter(is.na(species_code), !is.na(species)) |> count(species, sort = TRUE)
 counts <- step2 |>
@@ -260,8 +272,10 @@ catch <- counts |>
 measured <- ff |>
   group_by(across(all_of(key))) |>
   summarise(n_measured = n(), n_nolength = sum(is.na(size_class)),
-            min_len_s3 = suppressWarnings(min(length_mm[!is.na(size_class)])),
-            max_len_s3 = suppressWarnings(max(length_mm[!is.na(size_class)])), .groups = "drop") |>
+            # every fish with a length, so a presence species keeps its Step 3 lengths; for a classed group a fish
+            # has a class exactly when its length is above 0
+            min_len_s3 = suppressWarnings(min(length_mm[!is.na(length_mm) & length_mm > 0])),
+            max_len_s3 = suppressWarnings(max(length_mm[!is.na(length_mm) & length_mm > 0])), .groups = "drop") |>
   mutate(across(c(min_len_s3, max_len_s3), ~ if_else(is.finite(.x), .x, NA_real_)))
 catch_all <- full_join(catch, measured, by = key) |>
   mutate(n_measured = coalesce(n_measured, 0L), n_nolength = coalesce(n_nolength, 0L),
@@ -345,7 +359,8 @@ stage_ok <- tribble(
 ) |> mutate(agrees = TRUE)
 template_length_rule <- function(len) cut(len, c(0, 65, 110, 140, Inf), c("fry", "parr", "juvenile", "adult"),
                               right = TRUE) |> as.character()
-staged <- counts |> filter(!is.na(species_group), !is.na(stage_norm))
+# only the groups the breaks tile: a presence species has no length class to compare a label with
+staged <- counts |> filter(species_group %in% breaks$species_group, !is.na(stage_norm))
 # fish level: the label of the one staged row set for the fish's site x species x method
 one_stage <- staged |> distinct(site_key, species_code, method, stage_norm) |>
   add_count(site_key, species_code, method, name = "n_stages")
@@ -389,6 +404,7 @@ ff_ids <- fish |>
     in_fdis                       ~ "in_fdis",
     is.na(species_code)           ~ "species_unmapped",
     is.na(species_group)          ~ "not_focal",
+    species_group %in% presence_species ~ "presence_only",
     !is.na(size_class)            ~ "classed",
     TRUE                          ~ "focal_no_length"))
 buckets <- count(ff_ids, bucket)
@@ -398,6 +414,9 @@ chk <- function(check, expected, actual, pass = expected == actual, note = "")
 # expected sides come from a different path than the rows they check: the owner-group fish
 # count from step3_all, and n_caught from the Step 2 totals
 # (not through `owner`: a report missing from it would shrink both sides alike)
+# a presence species' electrofished fish the FDIS dedupe dropped, by method (#281)
+pres_fdis <- fish |> filter(in_fdis, species_code %in% presence_species) |>
+  count(species_code, method = coalesce(method, "(blank)"), sort = TRUE)
 owned_fish <- fish_per_group |> arrange(report_id, wsg) |> group_by(report_id) |>
   summarise(n = first(n), .groups = "drop") |> pull(n) |> sum()
 written <- bind_rows(by_class, unmeasured) |> group_by(across(all_of(key))) |>
@@ -432,6 +451,8 @@ reconcile <- bind_rows(
       note = "placeable sites fwa_indexpoint found no stream for within 500 m"),
   chk("evidence_sites_not_placeable", NA, n_distinct(evidence$site_visit[!evidence$site_visit %in% pts$site_key]), pass = TRUE),
   chk("fdis_overlap_sites", NA, length(in_fdis_sites), pass = TRUE),
+  chk("presence_species_in_fdis", NA, sum(pres_fdis$n), pass = TRUE,
+      note = paste(sprintf("%s %s=%d", pres_fdis$species_code, pres_fdis$method, pres_fdis$n), collapse = "; ")),
   chk("stage_fish_groups_ambiguous", NA, n_fish_ambiguous, pass = TRUE,
       note = "site x species x method with more than one staged Step 2 row; its fish are not compared")
 )
@@ -439,6 +460,9 @@ write_csv(reconcile, "data/fiss_evidence_reconcile.csv", na = "")
 print(as.data.frame(reconcile), right = FALSE)
 if (!all(reconcile$pass)) stop("Reconciliation FAILED: ", paste(reconcile$check[!reconcile$pass], collapse = ", "), call. = FALSE)
 
-message(sprintf("fiss_evidence: %d rows over %d sites | focal fish classed %d | CH %d, char %d",
+pres_ev <- evidence |> filter(species_group %in% presence_species)
+message(sprintf("fiss_evidence: %d rows over %d sites | focal fish classed %d | CH %d, char %d | %s %d rows over %d sites, %s fish caught",
                 nrow(evidence), n_distinct(evidence$site_visit), b("classed"),
-                sum(by_class$n[by_class$species_group == "CH"]), sum(by_class$n[by_class$species_group == "char"])))
+                sum(by_class$n[by_class$species_group == "CH"]), sum(by_class$n[by_class$species_group == "char"]),
+                paste(presence_species, collapse = "/"), nrow(pres_ev), n_distinct(pres_ev$site_visit),
+                format(sum(pres_ev$n_caught, na.rm = TRUE), big.mark = ",")))

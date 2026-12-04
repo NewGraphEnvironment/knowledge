@@ -11,8 +11,9 @@ only, while the raw workbook records hold grayling.
 ## Decided at the gate
 
 No plan gate in this pane: a coordinator-dispatched `park review` (GATE=coordinator), parked for the coordinator's
-plan gate. The decisions below are mechanism, decided in the plan; the stored-data and scope forks are under
-`## Open decisions`.
+plan gate. The decisions below are mechanism, decided in the plan; the two stored-data and scope forks were answered
+by the owner in the issue body (`### Answered at the plan gate, 2026-12-04`) and are recorded at the end of this
+section.
 
 - **`data/fdis_species_codes.csv` stays as it is; 0250 names grayling itself.** The issue proposes giving GR a
   `species_group`. That file is a tracked source of the methodology bundle (`data-raw/vignette_method.R` line 566,
@@ -42,45 +43,42 @@ plan gate. The decisions below are mechanism, decided in the plan; the stored-da
 - **Class breaks are not copied.** The new capture script and `data-raw/grayling_use.R` share one definition of the
   gradient, width and MAD classes, moved into a sourced helper; `grayling_use.R`'s output must come out byte-identical
   after the move.
-
-## Open decisions
-
-1. **Where the grayling workbook rows are stored.** (a, recommended) In `data/fiss_evidence.csv`, beside BT, CH and
-   DV: one evidence table for every workbook species, and the next evidence build's `workbook_species.csv` carries
-   grayling with no further change. Consequence: the file's sha256 moves now, so the next `0310` build's recipe moves
-   with it (no published table changes until that build, which is already Al's call). (b) In a file of their own,
-   `data/fiss_evidence_gr.csv`, written by 0250, with `data/fiss_evidence.csv` byte-identical; the evidence build never
-   sees grayling until someone points `0310` at it. Under (a), `fiss_evidence.csv` carries `species_group = "GR"` while
-   `fdis_species_codes.csv` gives GR none, which 0250's header says; link's consumer of the table (named in 0250's
-   header) is mentioned in the PR. Both are covered by `inst/NOTICE.md`'s EcoCat row
-   (`data/fiss_*.csv`). The phases below are written for (a); (b) changes Phase 1's output path and its byte check.
-2. **What "rerun #140's capture tables with the workbook visits as presence" means.** 0250's evidence holds a workbook
-   site only where a kept species was caught, so the workbooks add grayling **presences without their absences**: a
-   workbook site that caught other fish but no grayling is not in the table. Pooled into `gr_use.csv`'s cloglog model
-   they would inflate the detection rate in whatever classes the Upper Peace surveys fall in. (a, recommended)
-   `data/gr_use.csv` stays as published (`inst/method/baselines.csv`'s three GR rows cite its classes, and
-   `test-baselines-register.R` holds those citations); a new `data/gr_use_workbook.csv` gives, per gradient, width and
-   MAD class, the workbook grayling sites and fish beside `gr_use.csv`'s FDIS visits and detections, raw counts and no
-   model. Workbook sites that are the FDIS survey sampled by another method sit at places `gr_use.csv` already counts,
-   and are marked. `research/grayling_habitat.md` says whether they sit where FDIS's grayling sit. `inst/NOTICE.md`'s
-   EcoCat row names it. (b) Widen the population so workbook absences exist too (every workbook site with fish, which
-   0250 does not keep today) and refit `gr_use.csv` on both sources; larger, and it moves the evidence
-   `baselines.csv` cites, so #280's proposal and the register are re-read against it. Phase 3 is written for (a).
+- **Decision 1, answered (a) by the owner, 2026-12-04.** **Where the grayling workbook rows are stored.** (a, recommended) In `data/fiss_evidence.csv`, beside BT, CH and
+  DV: one evidence table for every workbook species, and the next evidence build's `workbook_species.csv` carries
+  grayling with no further change. Consequence: the file's sha256 moves now, so the next `0310` build's recipe moves
+  with it (no published table changes until that build, which is already Al's call). (b) In a file of their own,
+  `data/fiss_evidence_gr.csv`, written by 0250, with `data/fiss_evidence.csv` byte-identical; the evidence build never
+  sees grayling until someone points `0310` at it. Under (a), `fiss_evidence.csv` carries `species_group = "GR"` while
+  `fdis_species_codes.csv` gives GR none, which 0250's header says; link's consumer of the table (named in 0250's
+  header) is mentioned in the PR. Both are covered by `inst/NOTICE.md`'s EcoCat row
+  (`data/fiss_*.csv`). The phases below are written for (a); (b) changes Phase 1's output path and its byte check.
+- **Decision 2, answered (a) by the owner, 2026-12-04.** **What "rerun #140's capture tables with the workbook visits as presence" means.** 0250's evidence holds a workbook
+  site only where a kept species was caught, so the workbooks add grayling **presences without their absences**: a
+  workbook site that caught other fish but no grayling is not in the table. Pooled into `gr_use.csv`'s cloglog model
+  they would inflate the detection rate in whatever classes the Upper Peace surveys fall in. (a, recommended)
+  `data/gr_use.csv` stays as published (`inst/method/baselines.csv`'s three GR rows cite its classes, and
+  `test-baselines-register.R` holds those citations); a new `data/gr_use_workbook.csv` gives, per gradient, width and
+  MAD class, the workbook grayling sites and fish beside `gr_use.csv`'s FDIS visits and detections, raw counts and no
+  model. Workbook sites that are the FDIS survey sampled by another method sit at places `gr_use.csv` already counts,
+  and are marked. `research/grayling_habitat.md` says whether they sit where FDIS's grayling sit. `inst/NOTICE.md`'s
+  EcoCat row names it. (b) Widen the population so workbook absences exist too (every workbook site with fish, which
+  0250 does not keep today) and refit `gr_use.csv` on both sources; larger, and it moves the evidence
+  `baselines.csv` cites, so #280's proposal and the register are re-read against it. Phase 3 is written for (a).
 
 ## Phase 1: 0250 keeps grayling
 
-- [ ] Before building: read the owner's answers in the issue body's last `### Answered at the plan gate` subsection,
+- [x] Before building: read the owner's answers in the issue body's last `### Answered at the plan gate` subsection,
       record them under "Decided at the gate" and move them out of `## Open decisions`.
-- [ ] Inputs on this machine: `data/fdis/build/{sites,fish}.rds` must be the published build's (`md5_fish` in
+- [x] Inputs on this machine: `data/fdis/build/{sites,fish}.rds` must be the published build's (`md5_fish` in
       `knw_run_ledger("data/tune")`); restore with `PULL=TRUE scripts/0336-archive.R` where they differ. The database
       for 0250's `fwa_indexpoint()` placement: `PGSERVICE=fresh_local` on m4, `PGCONNECT_TIMEOUT` set.
-- [ ] Baseline run first, unchanged code (review A2): run `scripts/0250-fiss-evidence.R` on `main`'s code with
+- [x] Baseline run first, unchanged code (review A2): run `scripts/0250-fiss-evidence.R` on `main`'s code with
       `PGSERVICE=fresh_local` (the database #248 reproduced the tracked tables with on m4) and confirm it reproduces the
       tracked `data/fiss_evidence.csv`, `fiss_fdis_overlap.csv`, `fiss_stage_vs_class.csv` and
       `fiss_evidence_reconcile.csv` byte for byte. Keep that run's outputs aside (scratch) as the baseline every later
       comparison is made against. If it does not reproduce, stop: the difference is the machine's, and is written
       under `## Open decisions` before anything else is changed.
-- [ ] Edit `scripts/0250-fiss-evidence.R`: `presence_species <- "GR"`; `group_of()` gives a presence species its code
+- [x] Edit `scripts/0250-fiss-evidence.R`: `presence_species <- "GR"`; `group_of()` gives a presence species its code
       as its group; size classes only for groups `data/fdis_size_breaks.csv` tiles (`focal` becomes "group in
       `breaks$species_group`"); the two evidence filters (lines 242, 253) keep presence species; the spawner rule
       stays char-only; **the stage comparison's `staged` (line 348) keeps only groups `breaks` tiles** (review B1:
@@ -92,7 +90,7 @@ plan gate. The decisions below are mechanism, decided in the plan; the stored-da
       so every Step 3 fish still lands in one bucket; the closing message counts GR. Header comment and
       `scripts/README.md`'s 0250 lines say grayling is kept as presence with counts and no size class, and why
       (`fdis_species_codes.csv` is a bundle source).
-- [ ] Run it. Verify against the baseline run's outputs: the reconcile passes; `fiss_evidence.csv` minus its GR rows
+- [x] Run it. Verify against the baseline run's outputs: the reconcile passes; `fiss_evidence.csv` minus its GR rows
       is byte-identical; `fiss_fdis_overlap.csv` and `fiss_stage_vs_class.csv` byte-identical; GR rows are
       `size_class` `unmeasured` only, with `species_group` `GR`; GR conserved (`presence_only` + GR in FDIS + GR with
       no Step 1 site equals the owner-group GR Step 3 count, taken independently from `step3_all`); GR rows' `n` sums
@@ -100,7 +98,7 @@ plan gate. The decisions below are mechanism, decided in the plan; the stored-da
       lists their before and after (review A1): `buckets` (`not_focal` shrinks, `presence_only` appears),
       `evidence_sites_unplaced`, `evidence_sites_not_placeable` and `site_gradient_vs_fwa_median_ratio` (all over every
       evidence site, now with GR's); every other row byte-identical.
-- [ ] `test-vignette-data.R` and `test-settings-register.R` still pass (no bundle source moved).
+- [x] `test-vignette-data.R` and `test-settings-register.R` still pass (no bundle source moved).
 
 ## Phase 2: count what the workbooks add for grayling
 

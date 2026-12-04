@@ -57,3 +57,17 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-04
+
+- Resumed on m4 from the parked baseline; nothing in the plan's files moved on main. The owner answered both open
+  decisions (a) in the issue body; recorded under "Decided at the gate".
+- Inputs: `data/fdis/build/{fish,sites}.rds` copied from the main checkout, md5s equal to the published ledger's
+  (`20261103_evidence_build_ledger-derived_minimal.csv`). Baseline 0250 on unchanged code with `PGSERVICE=fresh_local`
+  reproduced all four tracked tables byte for byte (14:57 UTC, 7 s).
+- 0250 keeps GR as a presence species: 388 rows over 388 sites, 1,100 fish caught, all `unmeasured`, `n` = `n_caught`
+  on every row, 346 with Step 3 lengths. Non-GR rows of `fiss_evidence.csv`, `fiss_fdis_overlap.csv` and
+  `fiss_stage_vs_class.csv` byte-identical to the baseline. GR conserved: 614 `presence_only` + 1,544 in FDIS
+  (1,542 electrofishing, 2 boat) + 4 with no owner-group Step 1 site (48996:586) = 2,162 owner-group Step 3 GR fish.
+- `test-vignette-data.R` and `test-settings-register.R`: 532 pass, 2 skips (grade tables and the cut-points stage are
+  not in this worktree).
