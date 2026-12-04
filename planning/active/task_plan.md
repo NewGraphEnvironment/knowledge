@@ -223,18 +223,18 @@ DOI row; the source pre-check before the live run; the CSV rules copied from the
 
 ## Phase 3: file the collection through `0270`
 
-- [ ] Run in the worktree that holds Phase 2's `data/rag/pdf/sockeye_kokanee/` (it is ignored, so it does not travel
+- [x] Run in the worktree that holds Phase 2's `data/rag/pdf/sockeye_kokanee/` (it is ignored, so it does not travel
   by git), on a machine whose Zotero storage holds each `zotero:` key's file. The Web API key comes through
   `/zotero-api`. Check all three before the dry run.
-- [ ] `scripts/0270-habitat-collection-build.py --collection sockeye_kokanee --parent 9U54XAND --dry-run`, logged to
+- [x] `scripts/0270-habitat-collection-build.py --collection sockeye_kokanee --parent 9U54XAND --dry-run`, logged to
   `scripts/logs/rag/`. It must report the collection as existing, not offer to create one. Read every `exists` and
   `copy exists` line against the item it names, above all for the two `zotero:` rows: a standalone attachment whose
   title equals a row's title must not be taken for the row's item.
-- [ ] The live run, logged. Then wait for Zotero to sync, and run the dry run again: no `would` line and exit 0 show
+- [x] The live run, logged. Then wait for Zotero to sync, and run the dry run again: no `would` line and exit 0 show
   nothing is left to write.
-- [ ] Re-measure `RFMHD7P5` from a guarded copy: the before and after table (live items, keyed, PDF on disk, MB).
+- [x] Re-measure `RFMHD7P5` from a guarded copy: the before and after table (live items, keyed, PDF on disk, MB).
   Every new item has a Better BibTeX key; no key is set by hand.
-- [ ] Read each new item's key and title for the faults a CrossRef record leaves (a key in capitals, an empty
+- [x] Read each new item's key and title for the faults a CrossRef record leaves (a key in capitals, an empty
   creator). A DOI row is fixed through its `override` and a re-run. A row with no DOI is fixed with a `patch` verdict
   through `0275`, never by a re-run and never by editing the item's key.
 

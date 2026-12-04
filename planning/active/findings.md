@@ -363,6 +363,46 @@ Duplicates for the follow-up issue (add to the Phase 1 list): Gottesfeld & Rabne
 
 `inst/NOTICE.md` has no row for the coho CSVs, and the two new files are our bibliography, not a source's data: no row.
 
+## Phase 3 (2026-12-04)
+
+`0270 --collection sockeye_kokanee --parent 9U54XAND`: dry run (collection `exists`, 27 `would add`, 26 `would
+create`, no `exists` or `copy exists` line), live run (exit 0; 27 added, 26 created; 21 created items with a PDF,
+whether uploaded or matched by md5), Zotero synced by 17:53 UTC, second dry run exit 0 with no `would` line. Logs:
+`scripts/logs/rag/20261204_0270_sockeye_kokanee_{dryrun,live,dryrun2}.log`.
+
+| `RFMHD7P5` | before | after |
+|---|---|---|
+| live items | 10 (8 regular, 2 standalone) | 63 (61 regular, 2 standalone) |
+| with a Better BibTeX key | 8 | 61 |
+| with a PDF on disk | 9 | 58 |
+| MB on disk | 27.2 | 345.9 |
+
+The five with no PDF: `JQT2A9EM` (Price et al. 2019, owed by hand) and the four abstract-only items. Each new item's
+key and title read: no key in capitals, no empty creator; Wood et al. 2008 and Hume et al. 1996's override creators
+landed; `UYPBN25D`, `K4MCXZR7` and `ZIG4UXLQ` now have parents `KCVRZ32E`, `X9V34PEW` and `JMBJF7HP`. No `0275`
+patch is needed.
+
+## Phase 5: what counts as support (written 2026-12-04, before reading for the answers)
+
+Decided before the reading, so the rule is not fitted to whatever was found:
+
+- **Telling the forms apart (questions 1, 2).** A source supports a method only where it reports how the method was
+  checked (fish of known origin) or how often it errs. A source that names a method without either supports only
+  that the method has been used.
+- **Kokanee in a lake (questions 2, 3).** A source documents a kokanee population only where it reports spawners,
+  age structure at maturity, genetics or a stocking record for that lake. A catch of juvenile O. nerka, coded `KO` or
+  not, documents O. nerka, not kokanee.
+- **A barrier to sockeye (question 1).** Only where the source says so of that barrier: a falls, dam or cascade that
+  it states anadromous fish do not pass. A gradient or a map feature alone does not count.
+- **Introduced or native (question 4).** A population is introduced only where a source names its stocking or its
+  donor stock, or its genetics show it; native only where a source says so of that lake. Neither is inferred from
+  the absence of a stocking record.
+- **A threshold for presence (question 3).** A source supports a count of records, sites or a lake area only where it
+  states that number for kokanee, or for lake-resident O. nerka, as a criterion. A number stated for lake-type sockeye
+  (Holtby & Ciruna 2007's ~50 ha) is reported as that, not transferred to kokanee.
+- **What the rule may use.** Only fields of link's measures file; where the literature supports a criterion the file
+  cannot express, the research file says so and counts nothing for it.
+
 ## Errors Encountered
 
 | Error | Resolution |
