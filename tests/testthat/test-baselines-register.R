@@ -1,0 +1,92 @@
+# The baselines register (`inst/method/baselines.csv`, #139, #280) records each part of link's `default` rule we stand
+# behind: its value, the link version it is in (or `proposed`), what it rests on, its purpose and its standing. These
+# tests hold its rows to their vocabularies, each cited source to the table it names, and each value with a link
+# version to link's `default` at that version's tag, read from the link checkout at LINK_REPO (default `../link`
+# from the repo root; link is no dependency of this package).
+
+root <- testthat::test_path("..", "..")
+has_data <- file.exists(file.path(root, "data", "literature_evidence.csv"))
+link_repo <- Sys.getenv("LINK_REPO", "../link")
+if (!grepl("^(/|~)", link_repo)) link_repo <- file.path(root, link_repo)
+has_link <- dir.exists(file.path(link_repo, "inst", "extdata", "configs", "default"))
+
+reg <- function() .knw_baselines_read()
+# a copy of the register with one cell changed
+mod <- function(x, col, i, val) {
+  x[[col]][i] <- val
+  x
+}
+
+test_that("the register ships with the package and its rows are well formed", {
+  expect_true(nzchar(system.file("method", "baselines.csv", package = "knowledge")))
+  expect_identical(.knw_baselines_check(reg()), character())
+})
+
+test_that("every source the register cites resolves to a row of the table it names", {
+  skip_if_not(has_data, "no source-tree data/ (installed package)")
+  expect_identical(.knw_baselines_check(reg(), root = root), character())
+})
+
+test_that("every value with a link version is link's default at that version", {
+  skip_if_not(has_link, paste0("no link checkout at LINK_REPO (", link_repo, ")"))
+  r <- reg()
+  v <- setdiff(unique(r$link_version), "proposed")
+  skip_if(!length(v), "no register row names a link version")
+  # every row whose tag the checkout holds is checked; only the rows of a missing tag are skipped
+  no_tag <- v[vapply(v, function(x) is.null(.knw_link_default_at(link_repo, x)), logical(1))]
+  held <- r[r$link_version %in% setdiff(v, no_tag), , drop = FALSE]
+  skip_if(!nrow(held), paste0("the link checkout lacks tag(s) ", paste0("v", no_tag, collapse = ", ")))
+  expect_identical(.knw_baselines_check(held, link_repo = link_repo), character())
+  if (length(no_tag)) skip(paste0("rows of tag(s) ", paste0("v", no_tag, collapse = ", "), " not checked: not in the checkout"))
+})
+
+# restore the bug: each check fails on a register carrying the defect it guards against
+test_that("the row checks refuse a bad standing, purpose, unit, part, gradient, version, source or duplicate", {
+  r <- reg()
+  hit <- function(x, pattern) expect_match(paste(.knw_baselines_check(x), collapse = "\n"), pattern)
+  hit(mod(r, "standing", 1, "firm"), "standing `firm`")
+  hit(mod(r, "purpose", 1, "habitat"), "purpose `habitat`")
+  hit(mod(r, "unit", r$link_parameter == "rear_mad_min", "m"), "unit `m`")
+  hit(mod(r, "link_parameter", 1, "rear_depth_min"), "not one of link's threshold columns")
+  hit(mod(r, "link_parameter", 1, "spawn_gradient_max"), "not one of link's threshold columns for stage rear")
+  hit(mod(r, "value", r$link_parameter == "rear_gradient_max", "5.49"), "a gradient is a fraction")
+  hit(mod(r, "link_version", 1, "latest"), "neither a version nor `proposed`")
+  hit(mod(r, "source", 1, "the literature"), "none of the register's forms")
+  hit(mod(r, "source", 1, paste0(r$source[1], ";")), "an empty source")
+  hit(mod(r, "source", 1, paste0(";", r$source[1])), "an empty source")
+  hit(mod(r, "standing", 1, "borrowed"), "borrowed with no borrowed: source")
+  hit(rbind(r, r[1, ]), "duplicate row for GR rear rear_gradient_max")
+  hit(r[, rev(names(r))], "columns must be")
+})
+
+test_that("the source checks refuse a cited row of another species, stage or parameter and a missing gr_use class", {
+  skip_if_not(has_data, "no source-tree data/ (installed package)")
+  r <- reg()
+  lit <- utils::read.csv(file.path(root, "data", "literature_evidence.csv"), colClasses = "character")
+  hit <- function(x, pattern) expect_match(paste(.knw_baselines_check(x, root = root), collapse = "\n"), pattern)
+  i <- which(r$link_parameter == "spawn_mad_min")
+  other_sp <- which(lit$species_code == "CH" & lit$life_stage == "spawning" & lit$parameter == "spawn_mad_min")[1]
+  other_st <- which(lit$species_code == "GR" & lit$life_stage == "rearing" & lit$parameter == "rear_mad_min")[1]
+  other_p <- which(lit$species_code == "GR" & lit$life_stage == "spawning" & lit$parameter == "spawn_gradient_max")[1]
+  expect_false(anyNA(c(other_sp, other_st, other_p)))
+  for (row in c(other_sp, other_st, other_p)) {
+    hit(mod(r, "source", i, paste0("literature_evidence:", row)), paste0("literature_evidence:", row, " is "))
+  }
+  hit(mod(r, "source", i, "literature_evidence:999999"), "no data row")
+  hit(mod(r, "source", 1, "gr_use:gr_caught:gradient:5-8 %"), "names no response, variable and class")
+  hit(mod(r, "species_code", 1, "BT"), "is grayling's table")
+})
+
+test_that("the link check refuses a value link's default does not hold at the row's version", {
+  skip_if_not(has_link, paste0("no link checkout at LINK_REPO (", link_repo, ")"))
+  r <- reg()
+  i <- which(r$link_version != "proposed")[1]
+  skip_if(is.na(i), "no register row names a link version")
+  skip_if(is.null(.knw_link_default_at(link_repo, r$link_version[i])), "the link checkout lacks the row's tag")
+  hit <- function(x, pattern) {
+    expect_match(paste(.knw_baselines_check(x, link_repo = link_repo), collapse = "\n"), pattern)
+  }
+  hit(mod(r, "value", i, as.character(as.numeric(r$value[i]) * 2)), "where link's default at v")
+  hit(mod(r, "link_version", i, "0.0.1"), "link has no tag v0.0.1")
+  expect_error(.knw_link_default_at(withr::local_tempdir(), r$link_version[i]), "git could not read")
+})

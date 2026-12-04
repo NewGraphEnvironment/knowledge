@@ -46,7 +46,10 @@
 #'   row joins its grid as the `is_link_tuned` candidate ([knw_tune_grid()]).
 #' @param grid_args `list` of arguments passed to [knw_tune_grid()] for every
 #'   species × stage (for example `list(grid_grad = c(0.03, 0.09, 0.15))`); empty
-#'   for its defaults.
+#'   for its defaults. An element named for a key (`GR_rear = list(grid_grad = ...)`)
+#'   holds that key's own arguments, which replace the shared ones of the same name
+#'   for it alone (`scripts/0320`'s `START=register` keeps each key's grid the
+#'   published one this way, #280).
 #' @param cache_dir `NULL`, or a directory where each species × stage's scored
 #'   grid is saved as `<sp>_<stage>_score.rds` and read back on a rerun when the
 #'   population has the same number of visits and the grid the same rows, in
@@ -119,6 +122,9 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
   chk::chk_subset(c("grad", "width", "mad"), names(cols))
   chk::chk_string(src)
   chk::chk_list(grid_args)
+  is_key_args <- !is.null(names(grid_args)) & grepl("^[A-Z]+_(rear|spawn)$", names(grid_args))
+  for (k in names(grid_args)[is_key_args]) chk::chk_list(grid_args[[k]], x_name = paste0("grid_args$", k))
+  grid_shared <- grid_args[!is_key_args]
   chk::chk_list(smoke_args)
   chk::chk_flag(smoke)
   chk::chk_flag(smoke_only)
@@ -148,7 +154,9 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
     for (stage in stages) {
       key <- paste(sp, stage, sep = "_")
       rec <- list(species_code = sp, stage = stage, response = if (stage == "rear") "U" else "S")
-      tune_grid <- function(t) do.call(knw_tune_grid, c(list(t, stage, extra = thx), grid_args))
+      ga <- grid_shared
+      ga[names(grid_args[[key]])] <- grid_args[[key]]
+      tune_grid <- function(t) do.call(knw_tune_grid, c(list(t, stage, extra = thx), ga))
       grid <- if (nrow(thr) == 1L) tune_grid(thr) else tune_grid(thr[0, ])[0, ]
       if (nrow(thr) != 1L || !nrow(grid)) {
         rec$status <- "no_stream_rule"
