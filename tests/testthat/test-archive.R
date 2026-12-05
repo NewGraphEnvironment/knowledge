@@ -85,9 +85,11 @@ run_fx <- function(root, run = "20261027_0000", tokens = c(cut = NA, acc = NA, g
                               curve_grad = "segment_gradient"), g, row.names = FALSE)
   # the run's evidence ledger records the build's sites.rds, which the plan holds the build directory to
   ledger <- file.path(root, "ledger.csv")
-  utils::write.csv(data.frame(kind = "info", step = c("md5_sites", "md5_fish"), n = 0,
-                              note = unname(tools::md5sum(file.path(db, c("sites.rds", "fish.rds"))))), ledger,
-                   row.names = FALSE)
+  # and the link run and bcfishobs records the two extra tables are held to (#365)
+  utils::write.csv(data.frame(kind = "info", step = c("md5_sites", "md5_fish", "link_run_uid", "bcfishobs_BT_one"),
+                              n = c(0, 0, 0, 1),
+                              note = c(unname(tools::md5sum(file.path(db, c("sites.rds", "fish.rds")))), "lr1", "")),
+                   ledger, row.names = FALSE, na = "")
   knw_grade_record_write(g, tune_run = run, evidence_ledger = ledger, knowledge_commit = "abc",
                          link = c(version = "0.66.0", sha = "def"), tokens = tokens, rows = 2)
   saveRDS(list(curve = run), file.path(tn, "CH_rear_curve.rds"))
@@ -95,7 +97,8 @@ run_fx <- function(root, run = "20261027_0000", tokens = c(cut = NA, acc = NA, g
   list(tune = tn, compare = cm, evidence = dv, build = db, sites = dv)
 }
 plan_of <- function(x, ...) {
-  knw_archive_plan("CH_rear", x$tune, x$compare, x$evidence, x$build, sites_dir = x$sites, ...)
+  # a fixture without the two extra 0310 tables is a build from before #160, which the plan says it archives without
+  suppressMessages(knw_archive_plan("CH_rear", x$tune, x$compare, x$evidence, x$build, sites_dir = x$sites, ...))
 }
 
 test_that("a run's setup is its build's four tokens, or untokened/<run> before link's vocabulary", {
@@ -523,11 +526,16 @@ test_that("a batch named for another key leaves this key's choice to its files",
 })
 
 # the rest of an evidence build beside the fixture's tables, and the receipt 0310 writes for it (#160)
+# the two tables 0310 writes beside the visit tables (#365), as run_fx's ledger describes them
+extras_of <- function(ev, run = "lr1") {
+  writeLines(c("observation_key,species_code,site_visit,match", "k1,BT,s1,one"), file.path(ev, "bcfishobs_fdis_match.csv"))
+  writeLines(c("species_code,km,run_uid", paste0("BT,1.5,", run)), file.path(ev, "access_check.csv"))
+}
 evidence_receipt_of <- function(ev) {
-  for (f in c("bcfishobs_fdis_match", "workbook_sites", "workbook_species")) {
+  for (f in c("workbook_sites", "workbook_species")) {
     writeLines("site_visit", file.path(ev, paste0(f, ".csv")))
   }
-  writeLines(c("species_code,km", "BT,1.5"), file.path(ev, "access_check.csv"))
+  extras_of(ev)
   inputs <- lapply(stats::setNames(nm = knw_receipt_keys("evidence")$inputs), function(i) list(version_id = "v"))
   knw_evidence_receipt_write(ev, list(species = "BT", q_grid = 1, sources = "pick", snap_limit_m = 100,
                                       snap_limit_code_m = 150, parent = "none"),
@@ -540,7 +548,7 @@ test_that("the evidence build's receipt is archived with it and restored, and a 
   id_before <- plan_of(x)$evidence_id[1]
   evidence_receipt_of(x$evidence)
   p <- plan_of(x)
-  expect_identical(sum(p$kind == "evidence"), 8L)
+  expect_identical(sum(p$kind == "evidence"), 10L)   # the seven, the receipt and the two extra tables (#365)
   # stored in the build's folder, outside its MANIFEST: the id is the tables', and a receipt rewritten over the same
   # tables (its write time moves its bytes) keeps it
   expect_false(grepl("evidence_receipt", attr(p, "manifest")))
@@ -564,7 +572,7 @@ test_that("the evidence build's receipt is archived with it and restored, and a 
   idx <- file.path(root, "index.csv")
   b <- mock_bucket()
   rows <- knw_archive_put(plan_of(x), idx)
-  expect_identical(nrow(rows), 13L)   # four tune objects, seven evidence files, the receipt and the MANIFEST
+  expect_identical(nrow(rows), 15L)   # four tune objects, seven evidence files, the receipt, two extras, the MANIFEST
   dest <- withr::local_tempdir()
   dir.create(file.path(dest, "data", "tune"), recursive = TRUE)
   file.copy(file.path(x$tune, "CH_rear_grades_record.csv"), file.path(dest, "data", "tune"))
@@ -574,8 +582,8 @@ test_that("the evidence build's receipt is archived with it and restored, and a 
   # and fish.rds, which 0320 and the methodology bundle read (#214)
   expect_identical(unname(tools::md5sum(file.path(dest, "data", "fdis", "build", "fish.rds"))),
                    unname(tools::md5sum(file.path(x$build, "fish.rds"))))
-  # without its receipt the build is the one archived before, under its id
-  unlink(file.path(x$evidence, "evidence_receipt.json"))
+  # without its receipt (and the extra tables) the build is the one archived before, under its id
+  unlink(file.path(x$evidence, c("evidence_receipt.json", "bcfishobs_fdis_match.csv", "access_check.csv")))
   expect_identical(plan_of(x)$evidence_id[1], id_before)
 })
 
@@ -692,4 +700,91 @@ test_that("a restore refuses an fdis_sites.csv of other bytes before it writes a
   file.copy(file.path(x$sites, "fdis_sites.csv"), file.path(dest, "data", "fdis", "derived"), overwrite = TRUE)
   expect_no_error(knw_archive_pull("CH_rear", dest, index = idx))
   expect_true(file.exists(file.path(dest, "data", "fdis", "derived", "walks.csv")))
+})
+
+test_that("the two extra 0310 tables are stored outside the MANIFEST, held to the ledger, and restored (#365)", {
+  root <- withr::local_tempdir()
+  x <- run_fx(root)
+  id_before <- plan_of(x)$evidence_id[1]
+  extras_of(x$evidence)
+  p <- plan_of(x)
+  ev <- p[p$kind == "evidence", ]
+  expect_identical(nrow(ev), 9L)
+  expect_identical(basename(ev$source[8:9]), c("bcfishobs_fdis_match.csv", "access_check.csv"))
+  expect_identical(ev$target[8:9], c("data/fdis/derived/bcfishobs_fdis_match.csv", "data/fdis/derived/access_check.csv"))
+  expect_false(grepl("bcfishobs|access_check", attr(p, "manifest")))
+  expect_identical(p$evidence_id[1], id_before)
+  # held to the run's ledger: another link run, or one of the two missing, is refused
+  extras_of(x$evidence, run = "lr2")
+  expect_error(plan_of(x), "access_check.csv is of link run lr2, not lr1")
+  extras_of(x$evidence)
+  unlink(file.path(x$evidence, "access_check.csv"))
+  expect_error(plan_of(x), "lacks access_check.csv")
+  # archived, and restored with the build
+  extras_of(x$evidence)
+  idx <- file.path(root, "index.csv")
+  b <- mock_bucket()
+  knw_archive_put(plan_of(x), idx)
+  dest <- withr::local_tempdir()
+  dir.create(file.path(dest, "data", "tune"), recursive = TRUE)
+  file.copy(file.path(x$tune, "CH_rear_grades_record.csv"), file.path(dest, "data", "tune"))
+  knw_archive_pull("CH_rear", dest, index = idx)
+  for (f in c("bcfishobs_fdis_match.csv", "access_check.csv")) {
+    expect_identical(unname(tools::md5sum(file.path(dest, "data", "fdis", "derived", f))),
+                     unname(tools::md5sum(file.path(x$evidence, f))))
+  }
+  # a copy of other bytes already in the target is refused before anything is written
+  dest2 <- withr::local_tempdir()
+  dir.create(file.path(dest2, "data", "fdis", "derived"), recursive = TRUE)
+  dir.create(file.path(dest2, "data", "tune"))
+  file.copy(file.path(x$tune, "CH_rear_grades_record.csv"), file.path(dest2, "data", "tune"))
+  writeLines("other", file.path(dest2, "data", "fdis", "derived", "access_check.csv"))
+  expect_error(knw_archive_pull("CH_rear", dest2, index = idx), "access_check.csv is here with another md5")
+  expect_false(file.exists(file.path(dest2, "data", "fdis", "derived", "walks.csv")))
+})
+
+test_that("a build whose ledger names a receipt is refused without the extra tables; an older one archives without (#365)", {
+  root <- withr::local_tempdir()
+  x <- run_fx(root)
+  expect_message(p <- knw_archive_plan("CH_rear", x$tune, x$compare, x$evidence, x$build, sites_dir = x$sites),
+                 "archived without bcfishobs_fdis_match.csv and access_check.csv")
+  expect_identical(sum(p$kind == "evidence"), 7L)
+  led <- knw_grade_record_read(file.path(x$tune, "CH_rear_grades_record.csv"))$evidence_ledger
+  cat("info,evidence_receipt,0,evidence_receipt.json recipe abc\n", file = led, append = TRUE)
+  expect_error(plan_of(x), "lacks bcfishobs_fdis_match.csv, access_check.csv")
+})
+
+test_that("an archive of the evidence alone needs no grade table, and adds only to a build already archived (#365)", {
+  root <- withr::local_tempdir()
+  x <- run_fx(root)
+  idx <- file.path(root, "index.csv")
+  b <- mock_bucket()
+  extras_of(x$evidence)
+  # a build no run in the index was archived on is not started by its evidence alone
+  expect_error(knw_archive_put(plan_of(x, evidence_only = TRUE), idx), "holds no run archived on evidence build")
+  expect_identical(b$puts, 0L)
+  unlink(file.path(x$evidence, c("bcfishobs_fdis_match.csv", "access_check.csv")))
+  knw_archive_put(plan_of(x), idx)
+  puts <- b$puts
+  # the grade table, curve and segments are neither read nor listed; the record and its ledger still are
+  unlink(file.path(x$tune, c("CH_rear_grades.csv", "CH_rear_curve.rds")))
+  unlink(file.path(x$compare, "CH_rear_segments.rds"))
+  extras_of(x$evidence)
+  p <- plan_of(x, evidence_only = TRUE)
+  expect_identical(unique(p$kind), "evidence")
+  expect_identical(p$run_uid[1], "u1")
+  rows <- knw_archive_put(p, idx)
+  # the two new files are sent; the build's others are recorded at the versions they hold
+  expect_identical(b$puts, puts + 2L)
+  expect_identical(nrow(rows), 10L)
+  expect_error(knw_archive_put(p, idx, promoted = TRUE), "promotes nothing")
+  writeLines("another build", file.path(x$evidence, "walks.csv"))
+  expect_error(plan_of(x, evidence_only = TRUE), "CH_rear: graded on evidence")
+  # and a restore of the key's run brings the two back
+  writeLines("walks.csv", file.path(x$evidence, "walks.csv"))
+  dest <- withr::local_tempdir()
+  dir.create(file.path(dest, "data", "tune"), recursive = TRUE)
+  file.copy(file.path(x$tune, "CH_rear_grades_record.csv"), file.path(dest, "data", "tune"))
+  got <- knw_archive_pull("CH_rear", dest, index = idx)
+  expect_true(all(file.exists(file.path(dest, "data", "fdis", "derived", c("bcfishobs_fdis_match.csv", "access_check.csv")))))
 })

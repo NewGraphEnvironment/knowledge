@@ -40,9 +40,9 @@ For the owner's yes with this plan:
 - [x] `.knw_evidence_extras_check()` in `R/archive.R` (or `R/evidence_receipt.R`), reading the CSVs as text.
 
 ## Phase 2: 0336 archives and restores the two tables
-- [ ] Tests in `tests/testthat/test-archive.R` (the existing `.knw_aws`/`.knw_zstd` mocks): the plan lists both tables outside the MANIFEST and the `evidence_id` is unchanged; a restore brings them back and refuses a present copy of other bytes; a post-#160 build without them is refused, a pre-#160 one archives without them; `evidence_only = TRUE` plans no tune rows, needs no grade table, and refuses an `evidence_id` the index lacks.
-- [ ] `knw_archive_plan()`: the two tables as optional evidence objects (`R/archive.R`), the extras check, `evidence_only`; roxygen and `man/` regenerated.
-- [ ] `scripts/0336-archive.R`: `EVIDENCE_ONLY=TRUE`, its header's INPUT/OUTPUT/RUN lines.
+- [x] Tests in `tests/testthat/test-archive.R` (the existing `.knw_aws`/`.knw_zstd` mocks): the plan lists both tables outside the MANIFEST and the `evidence_id` is unchanged; a restore brings them back and refuses a present copy of other bytes; a post-#160 build without them is refused, a pre-#160 one archives without them; `evidence_only = TRUE` plans no tune rows, needs no grade table, and refuses an `evidence_id` the index lacks.
+- [x] `knw_archive_plan()`: the two tables as optional evidence objects (`R/archive.R`), the extras check, `evidence_only`; roxygen and `man/` regenerated.
+- [x] `scripts/0336-archive.R`: `EVIDENCE_ONLY=TRUE`, its header's INPUT/OUTPUT/RUN lines.
 
 ## Phase 3: Upload the published build's two tables (the database's host)
 - [ ] In this worktree: `PULL=TRUE Rscript scripts/0336-archive.R` restores the published build; check the main checkout's `data/fdis/derived/visits_link.csv` md5 is `c746c582…` and equal to the restored one; copy its `bcfishobs_fdis_match.csv` and `access_check.csv` in (`cp -p`).

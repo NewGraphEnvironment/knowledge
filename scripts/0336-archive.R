@@ -18,20 +18,29 @@
 #     current version already has the same md5 is not sent again. Refused: a bucket whose versioning is off, and an
 #     unpromoted run over the folder of a promoted one.
 #   - 0335 RUNS THIS on the promoted keys (PROMOTED=TRUE), and stops when it fails.
+#   - THE BUILD'S TWO OTHER 0310 TABLES (#365): bcfishobs_fdis_match.csv and access_check.csv travel with the evidence,
+#     outside its MANIFEST (the build keeps its id), held to the run's ledger; a build whose ledger names a receipt is
+#     refused without them. EVIDENCE_ONLY=TRUE adds them to a build already archived, with no grade table here: every
+#     check of the evidence and the records runs, only the evidence is listed, and a build no archived run names is
+#     refused. A restore brings them back with the rest of the build.
 #
 # INPUT:  archive: a run's TUNE_DIR and COMPARE_DIR (default data/tune and data/compare; RUN=<run> takes the
 #         candidate's), EVIDENCE_DIR (data/fdis/derived, or a tagged build's) and BUILD_DIR (data/fdis/build);
 #         fdis_sites.csv from SITES_DIR (data/fdis/derived, where 0240 writes it, whatever EVIDENCE_DIR: #136), held
-#         to BUILD_DIR's sites.rds; link's vocabulary from LINK_REPO (../link) where it has one; AWS credentials for
-#         the bucket. PULL: the checkout's records and data/archive_index.csv.
+#         to BUILD_DIR's sites.rds; bcfishobs_fdis_match.csv and access_check.csv from EVIDENCE_DIR where 0310 wrote
+#         them; link's vocabulary from LINK_REPO (../link) where it has one; AWS credentials for the bucket. PULL: the checkout's records and data/archive_index.csv.
 # OUTPUT: archive: the objects under s3://fresh-bc/archive/knowledge/, rows appended to data/archive_index.csv.
-#         PULL: data/tune/<key>_{curve.rds,grades.csv}, data/compare/<key>_segments.rds, data/fdis/derived/*.csv and
+#         PULL: data/tune/<key>_{curve.rds,grades.csv}, data/compare/<key>_segments.rds, data/fdis/derived/*.csv (the
+#         two extra 0310 tables where the build was archived with them, #365) and
 #         data/fdis/build/{reconcile.csv,sites.rds,fish.rds}, each md5-checked (fish.rds only for a build archived
 #         from #214 on: an earlier one lacks it, and PLACE=FALSE 0230 rebuilds it, leaving sites.rds alone, #246). BUILD_DIR's sites.rds and fish.rds are held to
 #         the run's evidence ledger (md5_sites, md5_fish).
 # RUN:    Rscript scripts/0336-archive.R                  (from the repo root: the published tables, every key with a
 #                                                          record; KEYS=CH_rear,BT_rear for some; DRY=1 lists)
 #         RUN=<run> Rscript scripts/0336-archive.R        (a candidate under data/{tune,compare}/candidate/<run>/)
+#         EVIDENCE_ONLY=TRUE [DRY=1] Rscript scripts/0336-archive.R
+#                                                         (the evidence build alone, to add the two extra tables to a
+#                                                          build already archived; needs the records, not the grades)
 #         TUNE_DIR=… COMPARE_DIR=… EVIDENCE_DIR=… BUILD_DIR=… SITES_DIR=… Rscript scripts/0336-archive.R
 #                                                         (a staged copy: a BUILD_DIR other than data/fdis/build
 #                                                          refuses without SITES_DIR)
@@ -99,7 +108,9 @@ if (pull) {
 link_repo <- Sys.getenv("LINK_REPO", "../link")
 f_voc <- file.path(link_repo, "inst/extdata/vocabulary.csv")
 voc <- if (file.exists(f_voc)) utils::read.csv(f_voc, colClasses = "character") else NULL
-plan <- knw_archive_plan(keys, tune_dir, compare_dir, evidence_dir, build_dir, vocabulary = voc, sites_dir = sites_dir)
+plan <- knw_archive_plan(keys, tune_dir, compare_dir, evidence_dir, build_dir, vocabulary = voc, sites_dir = sites_dir,
+                         evidence_only = flag("EVIDENCE_ONLY"))
+if (flag("EVIDENCE_ONLY") && flag("PROMOTED")) stop("EVIDENCE_ONLY archives no run, so it promotes nothing")
 message(sprintf("%s %d objects (%s; evidence build %s):\n  %s", if (dry) "Would archive" else "Archiving", nrow(plan) + 1,
                 paste(unique(paste(plan$key, plan$setup)[plan$kind == "tune"]), collapse = ", "), plan$evidence_id[1],
                 paste(plan$object, collapse = "\n  ")))

@@ -11,7 +11,8 @@ knw_archive_plan(
   evidence_dir,
   build_dir,
   vocabulary = NULL,
-  sites_dir = "data/fdis/derived"
+  sites_dir = "data/fdis/derived",
+  evidence_only = FALSE
 )
 }
 \arguments{
@@ -29,6 +30,12 @@ tracked \code{data/tune} and \code{data/compare}, or a staged copy).}
 \item{sites_dir}{where \code{0240} writes \code{fdis_sites.csv}, which is read from
 here whatever \code{evidence_dir} is, and held to \code{build_dir}'s \code{sites.rds}
 (#136).}
+
+\item{evidence_only}{\code{TRUE} lists the evidence build alone, to add a file to
+a build already archived (#365): each key's record, its \code{evidence_md5} and
+its ledger are checked as for a whole archive, but its grade table, curve
+and segments are neither needed nor listed. \code{\link[=knw_archive_put]{knw_archive_put()}} refuses
+such a plan for a build the index holds no archive of.}
 }
 \value{
 A data frame, one row per object: \code{kind} (\code{tune}, \code{evidence}),
@@ -45,7 +52,12 @@ receipt (#154), under \verb{tune/<key>/<setup>/}; and the evidence build
 the grades name, under \verb{evidence/<id>/} with a \code{MANIFEST} (one line per
 file, its md5 and name), \verb{<id>} being the MANIFEST's md5, and the build's
 receipt where \code{0310} wrote one (#160), stored in the folder but outside the
-MANIFEST, so a rebuild with the same tables keeps its id. Each grade table
+MANIFEST, so a rebuild with the same tables keeps its id. The two tables
+\code{0310} writes beside the visit tables, \code{bcfishobs_fdis_match.csv} and
+\code{access_check.csv}, are stored there too, outside the MANIFEST (#365), held
+to the build's ledger (and its receipt's bytes where it has one); a build
+whose ledger names a receipt is refused without them, and an older one is
+archived without them. Each grade table
 is checked against its record and the evidence against the grades'
 \code{evidence_md5} before anything is listed, so an archive never stores a
 table its record does not describe.
