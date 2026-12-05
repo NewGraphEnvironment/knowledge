@@ -91,12 +91,12 @@ the edition banner line of the Province's Fish Data Submission spreadsheet templ
 tested on the label rows it reads. Every value in them is made up, and nothing else of the template (instructions,
 pick lists, formatting) is copied. The template itself is downloaded from the Province's
 [fish data submission](https://www2.gov.bc.ca/gov/content/environment/plants-animals-ecosystems/fish/fish-and-fish-habitat-data-information/fish-data-submission/submit-fish-data)
-page, which carries no licence of its own; whether its labels need one is open in [#76](https://github.com/NewGraphEnvironment/knowledge/issues/76).
+page, which carries no licence of its own; whether its labels need one is open in [#361](https://github.com/NewGraphEnvironment/knowledge/issues/361).
 
 ## Terms not yet settled
 
 The terms for redistributing these files are open in
-[#76](https://github.com/NewGraphEnvironment/knowledge/issues/76), and this notice does not cover them:
+[#361](https://github.com/NewGraphEnvironment/knowledge/issues/361), and this notice does not cover them:
 
 - **EcoCat fish data submissions**: `data/<wsg>/fiss_*` and the tables built from them, `data/fiss_*.csv`,
   `data/gr_use_workbook.csv`, `data/nfc.gpkg` and the counts in `data/nfc_coverage.gpkg`.
@@ -106,7 +106,10 @@ The terms for redistributing these files are open in
   parameter sets' chinook thresholds and per-group methods in `data/tune/parameter_sets/`, which
   `data-raw/parameter_sets_read.R` copies from bcfishpass's `parameters/` and the tables scored from them (#276).
   bcfishpass's `LICENSE` puts its software under Apache 2.0 and its database under the ODbL, and does not say which
-  covers the parameter files.
+  covers the parameter files. And the aggregates of bcfishpass's known-habitat file
+  (`data/user_habitat_classification.csv`) in `data/tune/parameter_sets/ch_spawn_*.csv`: chinook spawning km and
+  counts by group and source, never the reaches (#323). The file is bcfishpass database content, and most of its
+  chinook length is the Pacific Salmon Foundation's spawning lines, whose own terms were not found.
 - **Modelled flows** (PCIC's, through wet) carried on the segments in `inst/vignette-data/bulk_segments.rds`.
 - **EcoCat spatial data**: Hagen et al. 2026's Arctic grayling critical-habitat segments (EcoCat report 65150), read by
   `data-raw/grayling_segments.R` into the aggregates in `scripts/logs/habitat/*_grayling_segments.txt` and

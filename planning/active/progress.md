@@ -77,3 +77,11 @@ mandate; the merge stays with me.
 - Phase 4: `data-raw/parameter_sets_spawn_score.R` run on the published minimal build: `ch_spawn_{scores,by_group,
   nested,run}.csv`. Every check held.
 - Next: Phase 5's write-up, NOTICE, the terms issue, NEWS.
+
+## Phase 5, 2026-12-05
+
+- `research/parameter_sets.md`: "What came back for spawning", its caveats, header, status and specification.
+- Filed #361 for the unsettled terms (#76 was deleted); `inst/NOTICE.md`, `CLAUDE.md` and #139's member row point at
+  it, and NOTICE lists the known-habitat aggregates.
+- NEWS bullet under a development heading.
+- Next: tests, lint, `/code-check branch`.

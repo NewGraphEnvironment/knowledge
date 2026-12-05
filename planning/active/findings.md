@@ -103,8 +103,10 @@ missing waterbody row (the plan's other two reasons occur on no disagreeing segm
 - **Stream lines, all line sources, common groups:** `default` captures 0.935 of the known spawning on 0.184 of the
   accessible stream km (score +0.752, SE 0.020); `example_fptwg` +0.747 (worse than `default` by 0.005, SE 0.005);
   `example_cwf` +0.711 (worse by 0.041, SE 0.017); `example_newgraph` is `default` but for the 159 width-4 segments.
-- The ladder's frontier on stream lines runs from +0.473 to +0.775; its top scores are MAD floors of 0.46 to 0.5 with
-  gradients of 20 to 30 %, 0.022 ahead of `default` (SE 0.018): level with it by the rule.
+- The ladder's frontier on stream lines runs from +0.473 to +0.775; its top score, `mad>=0.46|g<=0.3`, is 0.023 ahead
+  of `default` (SE 0.018): better by the rule. 17 ladder rules score better than `default`, 62 level, 89 worse; the
+  better ones are all MAD floors of 0.35 to 0.5 m³/s. On FISS points the MAD rules pull further ahead (up to 0.160,
+  SE 0.029).
 - **River polygons:** every rule draws 0.90 to 0.95 of the accessible river-polygon km and 0.98 to 0.995 of the
   known spawning there; scores +0.03 to +0.08. The ladder has 12 distinct river readings (one per gradient).
 - FISS points on stream lines: `default` +0.586 (capture 0.770); `example_cwf` worse (by 0.065, SE 0.025).

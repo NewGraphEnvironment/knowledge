@@ -124,13 +124,13 @@ decisions (mechanism, promoted), for the coordinator's plan gate to read. A Plan
 
 ## Phase 5: Report
 
-- [ ] `research/parameter_sets.md`: a plain-language walk (what the rules do, what was asked, how it was judged,
+- [x] `research/parameter_sets.md`: a plain-language walk (what the rules do, what was asked, how it was judged,
   what came back), the table and the ladder's frontier, the caveats (for spawning the segment predicate is the
   whole model in both bcfishpass and link, stage 2 aside; a presence-mostly response; provenance by source; survey
   effort clusters where people looked; link's access gates every set; long minimal-network segments); header and
   status updated
-- [ ] `inst/NOTICE.md`, `CLAUDE.md`'s `data/tune/parameter_sets/` bullet and #139's member row per open decision 3
-- [ ] `NEWS.md` bullet under the development heading
+- [x] `inst/NOTICE.md`, `CLAUDE.md`'s `data/tune/parameter_sets/` bullet and #139's member row per open decision 3
+- [x] `NEWS.md` bullet under the development heading
 
 ## Validation
 
