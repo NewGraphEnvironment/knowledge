@@ -83,8 +83,8 @@ whitefish and char (226 of 267 fish) at lengths that fit; 27 to 30, 58 and 59 si
 
 **Little of the catch carries an age** (kept visits, sentinel counts excluded). Of 978,820 fish counted, 25.1 % carry an
 age code and 7.0 % one that reads as an age; 74.9 % carry none. The share read falls from 11.2 % in the 1990s to 4.3 %
-in the 2010s. By species it is 15.1 % of rainbow trout, 12.0 % of coho and 7.5 % of chinook, and under 2 % of the
-common non-salmonids.
+in the 2010s. By species it is 15.1 % of rainbow trout, 12.0 % of coho and 7.5 % of chinook, and under 2 % of
+mountain whitefish, sculpins, longnose dace, threespine stickleback and redside shiner.
 
 **A size class is an age class only at the bottom.** Among measured char with a single-year age (classes from
 `data/fdis_size_breaks.csv`):
@@ -281,8 +281,8 @@ stream branch (16,279 visits with a measured gradient):
   fails a gradient below 0, while the curve and the grade clamp it to 0 (`R/tune_curve.R`, `R/grade.R`).
 
 No rule's gradient changes because of this. The same check at road crossings and at the stream inventory's other site
-cards is `field_gradient.md`. **Specification:** `data-raw/site_gradient_check.R` on evidence `1bd35829 009698d7
-99f499bb` (the build `data/thresholds.csv` names); stream branch as `knw_tune_run()` (29,335 placed visits); each rearing
+cards is `field_gradient.md`. **Specification:** `data-raw/site_gradient_check.R` on #92's evidence build (`1bd35829 009698d7
+99f499bb`); stream branch as `knw_tune_run()` (29,335 placed visits); each rearing
 key's population held to its tracked `n_visits`; log and ratio statistics on pairs both above 0; a reading on a limit
 counts as in (`<=`).
 

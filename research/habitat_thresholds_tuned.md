@@ -6,8 +6,8 @@ one-species tunings #28 (`habitat_weights.md`), #33 (`bt_spawning.md`), #52 (`ch
 (`chinook_rearing_tuned.md`); link reads the result through NewGraphEnvironment/link#346 · **Produced by:**
 
 - the published run (`20261103_0838`, link's minimal network, promoted 2026-11-13): in `scripts/logs/habitat/`,
-  `20261103_evidence_build_ledger-derived_minimal.csv`, `20261103_tune_run-20261103_0838-*.txt` and its `-grad_fwa`
-  sensitivity, `20261103_compare-20261103_0838.txt` and `20261113_promote-20261103_0838.txt`; the tables in
+  `20261103_evidence_build_ledger-derived_minimal.csv`, `20261103_tune_run-20261103_0838-*.txt`, its sensitivity
+  `20261113_tune_run-20261103_0838-*-grad_fwa.txt`, `20261103_compare-20261103_0838.txt` and `20261113_promote-20261103_0838.txt`; the tables in
   `data/tune/` and `data/compare/` are its own;
 - the earlier runs, whose tables are in git history and the bucket's archive: #145's (`20261104_*-20261104_0543*`),
   #92's (`20261027_tune_run*.txt`, `20261027_compare.txt`) and #73's, #65's and #57's (`2026101*` and `2026102[2-4]`);
@@ -61,8 +61,8 @@ of stream-branch visits with fish start a segment against 3.0 % of empty ones; `
   is not. On the Atlas line's gradient (`data/tune/grad_fwa/`, never graded) all seven keys pick #145's sensitivity
   picks again.
 - **Readings across the table.** Most keys size streams by flow (a MAD floor) rather than `default`'s 1.5 m width. Where
-  a region runs to the ladder's top (30 %), the data say a limit near `default`'s costs and not where the limit is; no
-  such row is a claim that the species rears on 30 % slopes. Where a region holds rules with and without the near-river
+  a region runs from well above `default`'s limit to the ladder's top (BT spawning 11–30 %, CH 7–30 %), the data say a
+  limit near `default`'s costs and not where the limit is; no row is a claim that a species uses 30 % slopes. Where a region holds rules with and without the near-river
   exception, the exception is a tie-break, not a finding. ST and BT spawning are thin rows, WCT (6 groups) is
   underpowered.
 - **Nested selection** (pick on four folds, score the fifth; lower is better):
@@ -166,8 +166,8 @@ outside a cut deserve?
 
 FDIS electrofishing site visits (`fdis_export.md`), placed on link's segments: 51,587 visits, 45,529 kept on a segment,
 one row per visit and species. `fdis_export.md`, "Placement", gives each drop. bcfishobs plays no part in placement, but
-link's full network breaks streams at bcfishobs observations, 29 % of them FDIS's own for the species link models
-(64,735 of 225,153). The row carries catch, size classes, presence and whether an absence is blocked by a code that
+link's full network breaks streams at bcfishobs observations, 29 % of them FDIS's own for the twelve species codes
+link modelled on #92's build (64,735 of 225,153). The row carries catch, size classes, presence and whether an absence is blocked by a code that
 could hide the species (`knw_fdis_species()`). Each visit carries link's access code and habitat flags per species
 (re-gated on `streams_access`), wet's annual flow by source (`modelled_discharge.md`; the default, `pick`, is PCIC's
 routed runoff on 86.7 % of kept visits and wet's water balance on 13.3 %), the width link reads on an unmeasured
@@ -222,7 +222,7 @@ Each run scored the same visits from #92 on; what moved between them is what the
 - **The published run** (the minimal network) is the section above. Its accessible km match #145's within 2 km per key:
   the two networks hold the same streams, cut in different places.
 
-**Where the km move** (#92's run; `change.csv`). The loss is the size floor: segments that pass `default`'s width test
+**Where the km move** (#92's run; its `change.csv`, in git history). The loss is the size floor: segments that pass `default`'s width test
 and fail the tuned floor with no exception (BT rearing 61,172 of 69,699 km lost, CH 24,250 of 30,477, ST 21,562 of
 24,556), then through-wetland lines. The gains are the exception (most on order-1 streams), the raised limits and the
 flow floors; connectivity and the overlay move under 1,400 km for every key. The tuned chinook rule trades small
@@ -230,7 +230,8 @@ low-grade streams for the near-river exception: its graded km rose though its km
 `default` and `door` alone unless `STRUCTURES=all`, so the `free` and `door_wetland` figures in the species files are
 #92's.
 
-**Floodplain** (`data/compare/floodplain.csv`, #65's run of 2026-10-19, on picks no row now holds): hectares of 30 m
+**Floodplain** (#65's run of 2026-10-19, on picks no row now holds; `data/compare/floodplain.csv` keeps its rows
+but RB's, which #145's promotion removed and git history keeps): hectares of 30 m
 floodplain beside each rule's habitat, each cell owned by its nearest segment (`knw_floodplain_ha()`), on the groups the
 floodplain catalog covers. The floodplain fell less than the km for BT rearing, CO, RB, ST and WCT, so the streams those
 rules dropped carried less floodplain per km than the habitat `default` draws.
@@ -264,11 +265,11 @@ rules dropped carried less floodplain per km than the habitat `default` draws.
   segment river polygons would make up 66–89 % of the top 5 % for CH, CO, ST and WCT and raise it 1.4 to 4 times.
 - **Distance is to the river's bank.** The walk (`inst/sql/ch_dist_profile.sql`) ends where a tributary meets a
   double-line river, by fresh 0.42.0's rule; checked against fresh's own walk on BULK (`data-raw/walk_bank_check.R`,
-  2,460 starts), 0 differ by the bank rule. Against #65's centreline walk the correction is a median 31.8 m (largest
-  599 m). A distance of 0 still occurs on river-polygon lines and at the bank (BT rearing 53,897 km, CH 51,257 on
-  #73's grades), where the curve is read past its data.
+  2,460 starts), 0 differ by the bank rule. Against #65's centreline walk the correction is positive on 67 % of found
+  starts, by a median 31.8 m (largest 599 m). A distance of 0 still occurs on river-polygon lines and at the bank,
+  where the curve is read past its data (within 1 m of it on an earlier run's grades: BT rearing 53,897 km, CH 51,257).
 - **Width rules leave unmeasured first-order streams ungraded**: fwapg models width only where `stream_order > 1`, so
-  graded km under a width rule (GR, BT spawning) sum measured first-order streams only.
+  graded km under a width rule (GR, BT spawning) leave out every first-order stream with no measured width.
 - **One link run, one flow load.** Every grade table records the link run and flow load it was read on, and `0325`
   refuses to publish when the live table's comment names another load.
 - **The access gate.** Grades and the comparison are gated on `streams_access`, not the habitat tables' `accessible`
