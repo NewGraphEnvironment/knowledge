@@ -12,13 +12,14 @@
   a database and overwrites its table, so it was not rerun; this reading checked `data/bt_spawn_evidence.csv` and the log
   against this file's figures;
 - literature rows 490–510 of `data/literature_evidence.csv` (data row N is file line N + 1), and rows 70–71, 73, 78,
-  79, 86 and 189, gated by `scripts/logs/habitat/20261201_literature_verify.csv`. Since 2026-10-02 only notes, units (two velocity rows rescaled from m/s to cm/s), the spelling of
+  79, 80–85, 86–88 and 188–189, gated by `scripts/logs/habitat/20261201_literature_verify.csv`. Since 2026-10-02 only notes, units (two velocity rows rescaled from m/s to cm/s), the spelling of
   a citation key and two rows' `region` text moved in them (data rows 78, 493, 497–499, 501–503 and 505), and none of
   those moves changes a statement below; rows 70 and 71 are `none` rows and did not move;
 - groundwater rows 675–686 (#36), same gate. `0280` gates these rows, not this file's prose.
 
-**Status:** Tracks 1 and 2 done. Track 3 (the Williston critical spawning segments) is pending: the redd layer is not
-yet on the network, and nothing here depends on it. **#57** and **#73** tuned a BT spawning rule on the province-wide
+**Status:** Tracks 1 and 2 done. Track 3 (the Williston critical spawning segments) is pending: the Williston critical spawning
+segments are not yet in hand. The question Track 3 answers waits on them; the conclusion here, from electrofishing
+and the literature, does not. **#57** and **#73** tuned a BT spawning rule on the province-wide
 run (`bull_trout_tuned.md`, read 2026-12-05): the rule it recommends (width ≥ 2 m, gradient ≤ 13 %) is read there as a
 weak row, behind no rule at all in nested selection, and the rise of spawner evidence with gradient stays between
 groups, so this file's conclusion stands. Nothing is proposed for link.

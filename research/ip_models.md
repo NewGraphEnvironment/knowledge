@@ -7,7 +7,7 @@ gated by `scripts/0280-literature-verify.R`: the 2026-12-01 run (`scripts/logs/h
 found all 117 registry quotes in their PDFs and passed all 1,304 evidence rows. It was not rerun for this reading:
 no quote, value, page or citation key in either table has changed since it ran. Since 2026-10-01 the registry has not
 changed, and 17 of the tagged rows were recoded without a new quote (temperature rows to `air_temperature`; three
-`sloat2017` widths to `m bankfull`). Sources are in the group library's `Fisheries/habitat_modelling` collection
+`sloat2017` depths to `m bankfull`). Sources are in the group library's `Fisheries/habitat_modelling` collection
 (`scripts/0270`) and the `habitat_modelling` store. The drafting notes, with page references per model, are in the
 #29 archive (`draft-{ow,ca,nb}-notes.md`).
 
