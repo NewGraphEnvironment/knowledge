@@ -47,57 +47,42 @@ decisions (mechanism, promoted), for the coordinator's plan gate to read. A Plan
   `0330` and `knw_thresholds_table()` never read, so no settings-register row is needed (#276 added none).
 - **Not a member re-check**: #323 is an umbrella member (#139, `track:baselines`), not a move with batches.
 
-## Open decisions
+### Answered at the plan gate (issue body, 2026-12-05)
 
-1. **The test a presence-mostly response can support** (the issue's step 1; written into the research file and
-   committed before any score). Measured while drafting: by length the spawning reaches are about 6,444 km of
-   Pacific Salmon Foundation (PSF) lines against 100 km of FISS spawning points (999 short stubs), so a length
-   reading is a reading of the PSF lines. The example sets nest inside each other (3 % inside 4 % inside 4.49 % on the
-   same size tests), so a test must not simply reward the stricter rule.
-   - **(a) Recommended (revised by the review): capture minus footprint.** For each rule, group by group and summed:
-     the share of known spawning it draws (km of lines and count of points, by source) minus the share of the
-     accessible stream km it draws in the same groups. 0 is no better than drawing the same km at random; higher is
-     better. Two rules are compared by their paired difference, said to differ only where it passes one SE from a
-     bootstrap over groups. For a looser rule against a stricter one inside it, the known km per km in the km the
-     looser rule adds, against the background rate, says whether the extra km is better than random. The ratio of
-     the two shares is reported beside it, not used to rank. The 22 reaches marked not spawning are reported, not
-     scored. The headline is on all sources unless Phase 1 finds the PSF lines drawn on a habitat model's output or
-     cannot tell, in which case the FISS points alone are the headline and the PSF lines the second reading.
-   - **(b) Capture alone, at a fixed footprint:** each rule's share of known spawning drawn, compared only among
-     rules drawing within a band of km around `default`'s. Simpler, but it drops most of the ladder.
-   - **(c) Find absences first:** read NuSEDS streams with zero counts and the Province's fish observations for
-     spawner absences, and score as the tuning scores (held-out deviance), in a separate issue; #323 would report
-     only Phase 1's readings.
-2. **The ladder's exception rules** (review): (a) recommended, score the 168 rules without an exception and say why
-   the near-river exception, designed for rearing, is left out; (b) score all 7,224, where the walk cache holds the
-   segments' walks on the current walk md5 and flow load, and walk the rest.
-3. **What may be tracked, and what replaces #76** (review): #76, which held the terms of bcfishpass-derived and
-   other unsettled sources, is deleted (GitHub answers 410), while `inst/NOTICE.md`, `CLAUDE.md` and #139's member
-   row still cite it, and the known-habitat file is bcfishpass database content (ODbL) carrying PSF's own terms.
-   (a) Recommended: track per-group aggregates by source under NOTICE's "Terms not yet settled", open a new issue
-   for those terms and point NOTICE, `CLAUDE.md` and #139 at it; (b) track only totals over all groups; (c) track
-   nothing derived from the file and report the numbers in the research file alone. Phase 2 writes no tracked
-   table until this is answered.
+- **D1, the test: (a) capture minus footprint.** For each rule, group by group and summed: the share of known
+  spawning it draws (km of lines and count of points, by source) minus the share of the accessible stream km it
+  draws in the same groups; 0 is no better than random, higher is better. Rules are compared by their paired
+  difference, said to differ only where it passes one SE from a bootstrap over groups; a looser rule against a
+  stricter one inside it reads the known km per km in the km the looser rule adds against the background rate; the
+  ratio of the two shares is reported, not ranked; the 22 not-spawning reaches are reported, not scored; the headline
+  is on all sources unless Phase 1 finds the PSF lines drawn on a habitat model's output or cannot tell, when the
+  FISS points are the headline and the PSF lines the second reading. The test considered and set aside: capture at a
+  fixed footprint (drops most of the ladder) and absences first from NuSEDS (a separate issue).
+- **D2, the ladder's exception rules: (a) score the 168 rules without an exception**, and say why the near-river
+  exception, designed for rearing, is left out.
+- **D3, what may be tracked: (a) per-group aggregates by source**, under NOTICE's "Terms not yet settled", with a new
+  issue for those terms that `inst/NOTICE.md`, `CLAUDE.md` and #139's member row point at in place of the deleted #76.
 
 ## Phase 1: The known reaches, where they come from, and where they fall
 
-- [ ] `data-raw/known_spawning_read.R`: read bcfishpass's `data/user_habitat_classification.csv` and
+- [x] `data-raw/known_spawning_read.R`: read bcfishpass's `data/user_habitat_classification.csv` and
   `data/wsg_species_presence.csv` over HTTPS at `7bafb952` (as `data-raw/parameter_sets_read.R` reads
   `parameters/`), keep chinook, and stop unless the spawning × rearing cross-tab is 1,892 (1, NA), 1 (1, 1),
   19 (-1, -1), 3 (-1, NA), 23 (NA, 1), 11 (NA, -1), with spawning in 125 groups; record link's copy as identical or
   not
-- [ ] Read each source's provenance from bcfishpass's docs and history and PSF's Pacific Salmon Explorer metadata:
+- [x] Read each source's provenance from bcfishpass's docs and history and PSF's Pacific Salmon Explorer metadata:
   how FISS points became reaches, how PSF drew its lines; record one of three outcomes per source (drawn on a
   habitat model, not drawn on one, unknown) in `findings.md`, and PSE's data terms from its own catalogue record
-- [ ] (review) Lay the reaches alone on the minimal network (no rule): merge overlapping reaches within and across
+- [x] (review) Lay the reaches alone on the minimal network (no rule): merge overlapping reaches within and across
   sources, take overlap km per segment, count a FISS stub at its midpoint, and count known km and points by branch
   (stream line in no waterbody, river polygon, connector 1400/1410/1450, lake, wetland, other), by access, on no
   segment, and in groups each presence table marks absent; record the two presence tables' disagreements
-- [ ] Hold the counts in `findings.md` until open decision 3 says what may be tracked
+- [x] Hold the counts in `findings.md` until open decision 3 says what may be tracked
 
 ## Phase 2: The test, committed before any score
 
-- [ ] Write the tracked aggregates open decision 3 allows (`ch_spawn_known.csv`, `ch_spawn_presence.csv`), or none
+- [x] Write the tracked aggregates open decision 3 allows (`ch_spawn_known.csv`, `ch_spawn_presence.csv`), or none
+  (written by `data-raw/known_spawning_read.R`, D3 having been answered before Phase 1)
 - [ ] (review) `research/parameter_sets.md`'s "## Spawning" becomes `### The spawning readings` and
   `### The spawning verdict rule` (headings no other block carries), per the owner's answer to open decision 1:
   the common-group reading and each set's own groups, a coverage floor (as #276's 29 of 45) and whether

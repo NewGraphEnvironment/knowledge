@@ -58,3 +58,13 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-05
+
+- Resumed from the park; nothing moved on main. Recorded the three plan-gate answers from the issue body (D1 a,
+  D2 a, D3 a) under the decisions.
+- `R/known_spawning.R` (source classes, interval union and overlap, point placement, branch) with tests;
+  `data-raw/known_spawning_read.R` writes `ch_spawn_known.csv` and `ch_spawn_presence.csv` (D3 allowed them, so the
+  Phase 2 table box is done here); provenance read: neither the FISS points nor the PSF lines were drawn on a habitat
+  model, so the headline is on all sources.
+- Next: Phase 2's verdict rule, committed alone.

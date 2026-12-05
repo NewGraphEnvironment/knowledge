@@ -1,0 +1,17 @@
+database round trip 1.0 ms (median of 20 SELECT 1; limit 20 ms)
+build: schema fresh_default_minimal, run 20261102_203300-60ab009d; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.57.1; tokens cut-min.acc-v5.grad-seg.q-fwapg
+bcfishpass 7bafb952c2602efc51bf86b5176ee063e3f14054; link 193cb8aa401376d4278b6c5ee5b24cb57deab8e3 (the build's); known-habitat file md5 b58398a3700df66cc240ccef7baa0201, link's copy identical
+chinook rows 1949 in 126 groups; spawning in 125 groups; cross-tab as planned
+presence: bcfishpass marks chinook in 126 groups, link in 136; they disagree in 14 (CHIR bcfishpass FALSE link TRUE; HOLB bcfishpass FALSE link TRUE; KUMR bcfishpass FALSE link TRUE; LRDO bcfishpass FALSE link TRUE; MORI bcfishpass FALSE link TRUE; MUSK bcfishpass FALSE link TRUE; NASC bcfishpass FALSE link TRUE; NECL bcfishpass FALSE link TRUE; PORI bcfishpass FALSE link TRUE; TAHR bcfishpass FALSE link TRUE; TUYR bcfishpass FALSE link TRUE; UDEN bcfishpass TRUE link FALSE; UNUR bcfishpass FALSE link TRUE; UTRE bcfishpass TRUE link FALSE)
+spawning groups bcfishpass marks absent: BIGC, CHIR, HOLB, KUMR, KUSR, SAJR, TAHR, UNUR
+spawning groups link marks absent: BIGC, KUSR, SAJR, UTRE
+segments on the reaches' 857 lines: 103699
+spawning fiss points: 999 rows; connector/accessible 30, lake/accessible 50, other/accessible 1, river_polygon/accessible 605, stream/accessible 271, wetland/accessible 16, connector/inaccessible 1, river_polygon/inaccessible 3, stream/inaccessible 22
+spawning psf lines: 852 rows (6553.8 km as filed, before merging); connector/accessible 12.8, lake/accessible 174.8, other/accessible 3.8, river_polygon/accessible 4395.4, stream/accessible 1530.6, wetland/accessible 333.0, connector/inaccessible 0.0, river_polygon/inaccessible 5.8, stream/inaccessible 20.1, no_segment/none 15.3
+spawning psf points: 32 rows; lake/accessible 2, river_polygon/accessible 20, stream/accessible 5, stream/inaccessible 5
+spawning other lines: 5 rows (16.7 km as filed, before merging); connector/accessible 0.1, stream/accessible 14.5, wetland/accessible 2.1, no_segment/none 0.0
+spawning other points: 5 rows; river_polygon/accessible 1, stream/accessible 3, stream/inaccessible 1
+spawning all lines: 857 rows (6570.5 km as filed, before merging); connector/accessible 12.9, lake/accessible 174.8, other/accessible 3.8, river_polygon/accessible 4395.4, stream/accessible 1545.1, wetland/accessible 335.1, connector/inaccessible 0.0, river_polygon/inaccessible 5.8, stream/inaccessible 20.1, no_segment/none 15.3
+not_spawning other lines: 22 rows (60.8 km as filed, before merging); connector/accessible 0.0, lake/accessible 2.5, river_polygon/accessible 21.3, stream/accessible 29.5, wetland/accessible 7.4, stream/inaccessible 0.1, no_segment/none 0.0
+not_spawning all lines: 22 rows (60.8 km as filed, before merging); connector/accessible 0.0, lake/accessible 2.5, river_polygon/accessible 21.3, stream/accessible 29.5, wetland/accessible 7.4, stream/inaccessible 0.1, no_segment/none 0.0
+wrote data/tune/parameter_sets/ch_spawn_known.csv (1349 rows) and data/tune/parameter_sets/ch_spawn_presence.csv (141 rows)

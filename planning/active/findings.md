@@ -47,7 +47,50 @@ Relates to #276, #139, #301
   11 (NA, -1); spawning in 125 groups.
 - link's `wsg_species_presence.csv` marks CH absent in BIGC, KUSR, SAJR and UTRE, which hold known spawning.
 
+## Phase 1: the known reaches (2026-12-05)
+
+`data-raw/known_spawning_read.R`, log `scripts/logs/habitat/20261205_known_spawning_read.txt`, on the database holding the published minimal build
+(`fresh_default_minimal` run `20261102_203300-60ab009d`, link `193cb8aa`, round trip 1 ms).
+
+- The cross-tab is as planned (1,949 rows, 126 groups, spawning in 125). link's copy of the file at the build's
+  commit is byte-identical to bcfishpass's at `7bafb952` (md5 `b58398a3`).
+- **Where the spawning lines fall** (merged across sources, 6,508 km after merging against 6,570 km as filed):
+  river polygons 4,401 km (4,395 accessible), stream lines in no waterbody 1,565 km (1,545 accessible), wetlands
+  335 km, lakes 175 km, connectors 13 km, other 4 km, on no segment 15 km. **Two thirds of the known spawning length
+  is on river polygons**, so the stream-line and river-polygon readings must be read apart, as the plan says.
+- **FISS points** (999): river polygons 608, stream lines 293, lakes 50, connectors 31, wetlands 16, other 1;
+  inaccessible 26 in all.
+- PSF lines 852 rows (6,554 km as filed); PSF points 32 (the 30 "expert" points and 2 PSE points); other lines 5
+  (16.7 km), other points 5. Not spawning: 22 reaches (60.8 km), all "other" sources, 29.5 km on stream lines and
+  21.3 km on river polygons.
+- **Presence.** bcfishpass marks chinook in 126 groups, link in 136; they disagree in 14. Spawning groups bcfishpass
+  marks absent: BIGC, CHIR, HOLB, KUMR, KUSR, SAJR, TAHR, UNUR (8, as the review counted); link: BIGC, KUSR, SAJR,
+  UTRE.
+
+### Provenance, by source
+
+- **FISS spawning points: not drawn on a habitat model.** bcfishpass#380 (closed 2023-08-23): "load FISS spawning
+  points directly from bcfishobs" and "translate points into 100m segments (along a single blkey)"; bcfishpass#567
+  notes they are observations "with salmon spawning activity", some of poor quality.
+- **PSF lines (Pacific Salmon Foundation, PSE Skeena lines, `spawning_lines_fraser`): not drawn on a habitat model,
+  by PSF's stated method.** Added by bcfishpass `9890f49` (2023-08-11, "add CH/CO/ST spawning data from PSF"); the
+  commit says nothing of method. PSF's technical report, section 4.2.3 "Mapping salmon spawning locations"
+  (<https://bookdown.org/salmonwatersheds/tech-report/analytical-approach.html>), names its sources: "The Fisheries
+  Information Summary System (FISS) database, technical reports, maps, additional databases when available, and
+  local knowledge derived through expert elicitation", reviewed in day-long regional workshops and digitized from
+  paper maps. It names no habitat model; it has no chinook-specific sentence on the lines. So by D1 the headline is
+  on all sources, with the FISS points alone as a second reading.
+- **PSF expert points** (30): bcfishpass#380, "match additional (expert) points based on distance from stream and QA
+  manually", made 100 m stubs.
+- **Other** (CWF, WCRP planning teams, local knowledge, a workshop; 16.7 km and 5 points): planning teams' knowledge;
+  method not recorded.
+- **PSE's data terms:** not found. The data library (`data.salmonwatersheds.ca`) returned an empty page to a fetch,
+  and the technical report states no licence for the spawning data. Goes under NOTICE's "Terms not yet settled" and
+  the new terms issue (D3).
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| A blobless clone's `git log -S` fetched blob by blob and passed 2 min | Commit messages and bcfishpass issues instead |
+| `stats::aggregate()` drops groups whose key is NA (points on no segment) | Access as a character column, `none` off the network |
