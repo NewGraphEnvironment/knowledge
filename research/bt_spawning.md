@@ -1,15 +1,28 @@
 # BT spawning: what the evidence says about gradient and channel size
 
-**Verified:** 2026-10-02; groundwater rows 2026-10-07 (#36); fish-record figures rerun 2026-10-17 without repeated surveys (#35) · **Issues:** #33 (this); follows #28 (`habitat_weights.md`); spawned #34, #35, #36 ·
+**Verified:** 2026-12-05 (#326); the figures were last computed 2026-10-17 without repeated surveys (#35) ·
+**Issues:** #33 (this); follows #28 (`habitat_weights.md`); spawned #34, #35, #36 ·
 **Produced by:**
 - `scripts/0293-bt-spawn-evidence.R`: `data/bt_spawn_evidence.csv`, log `scripts/logs/habitat/20261017_bt_spawn_evidence.txt`
-  (its steep-patch table carried from `20261002_bt_spawn_evidence.txt`, see that log);
-- literature rows 490–510 of `data/literature_evidence.csv`, gate `scripts/logs/habitat/20261002_literature_verify.csv`;
-- groundwater rows 675–686 (#36), gate `scripts/logs/habitat/20261007_literature_verify.csv`.
+  (its steep-patch table carried from `20261002_bt_spawn_evidence.txt`, see that log). Every figure from it below is
+  on the visit table of 2026-10-17 (md5 `1ba8a2b9…`): `0290`'s build of 2026-10-02 on link 0.55.0 (55 `fresh_default`
+  groups and 8 held-out ones, `20261002_bt_use_build_ledger.csv`) less the repeated-survey copies of #35. It is not on the published minimal network (since 2026-11-13) nor on the
+  evidence build `0290` now writes from (ledger `20261022_bt_use_build_ledger.csv`). `0291`–`0293` are frozen on the
+  pre-#57 tables (`0299 PULL=TRUE VERSION=v2` restores them): `0293` reads `data/fdis/derived/bt_use_visits.csv`, needs
+  a database and overwrites its table, so it was not rerun; this reading checked `data/bt_spawn_evidence.csv` and the log
+  against this file's figures;
+- literature rows 490–510 of `data/literature_evidence.csv` (data row N is file line N + 1), and rows 70–71, 73, 78,
+  79, 80–85, 86–88 and 188–189, gated by `scripts/logs/habitat/20261201_literature_verify.csv`. Since 2026-10-02 only notes, units (two velocity rows rescaled from m/s to cm/s), the spelling of
+  a citation key and two rows' `region` text moved in them (data rows 78, 493, 497–499, 501–503 and 505), and none of
+  those moves changes a statement below; rows 70 and 71 are `none` rows and did not move;
+- groundwater rows 675–686 (#36), same gate. `0280` gates these rows, not this file's prose.
 
-**Status:** Tracks 1 and 2 done. Track 3 (the Williston critical spawning segments) is pending: the layer **#57** rescored a BT spawning rule on the province-wide run (`bull_trout_tuned.md`): the recommended rule
-separates nothing in raw terms and nested selection puts it behind `default`, so this file's conclusion stands.
-was on a machine that could not be reached when this ran. Nothing is proposed for link yet.
+**Status:** Tracks 1 and 2 done. Track 3 (the Williston critical spawning segments) is pending: the Williston critical spawning
+segments are not yet in hand. The question Track 3 answers waits on them; the conclusion here, from electrofishing
+and the literature, does not. **#57** and **#73** tuned a BT spawning rule on the province-wide
+run (`bull_trout_tuned.md`, read 2026-12-05): the rule it recommends (width ≥ 2 m, gradient ≤ 13 %) is read there as a
+weak row, behind no rule at all in nested selection, and the rise of spawner evidence with gradient stays between
+groups, so this file's conclusion stands. Nothing is proposed for link.
 
 link rears BT only where stream connects to spawning, and spawning is gated at `spawn_gradient_max` 0.0549
 and `spawn_channel_width_min` 2 m. This file says what fish records and the literature can and cannot say
