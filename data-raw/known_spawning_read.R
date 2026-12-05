@@ -42,11 +42,17 @@ out_dir <- "data/tune/parameter_sets"
 log_path <- file.path("scripts/logs/habitat", paste0(format(Sys.time(), "%Y%m%d", tz = "UTC"),
                                                      "_known_spawning_read.txt"))
 fs::dir_create(dirname(log_path))
-log_con <- file(log_path, open = "wt")
+# the log is held in memory and written only when the run finishes, so a refused or failed rerun never empties the
+# day's tracked log; a run that stops writes what it had under a `_refused` name instead, which nothing reads
+log_lines <- character()
+options(error = function() {
+  writeLines(log_lines, sub("[.]txt$", "_refused.txt", log_path))
+  if (!interactive()) quit(save = "no", status = 1)
+})
 say <- function(...) {
   l <- sprintf(...)
   cat(l, "\n", sep = "")
-  writeLines(l, log_con)
+  log_lines <<- c(log_lines, l)
 }
 
 fetch <- function(path) {
@@ -224,4 +230,4 @@ utils::write.csv(known, file.path(out_dir, "ch_spawn_known.csv"), row.names = FA
 utils::write.csv(presence, file.path(out_dir, "ch_spawn_presence.csv"), row.names = FALSE, na = "")
 say("wrote %s (%d rows) and %s (%d rows)", file.path(out_dir, "ch_spawn_known.csv"), nrow(known),
     file.path(out_dir, "ch_spawn_presence.csv"), nrow(presence))
-close(log_con)
+writeLines(log_lines, log_path)

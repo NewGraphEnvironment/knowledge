@@ -52,11 +52,17 @@ sets_own <- "example_psf_fraser"
 stamp <- function() format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
 log_path <- file.path("scripts/logs/habitat", paste0(format(Sys.time(), "%Y%m%d", tz = "UTC"),
                                                      "_parameter_sets_spawn_score.txt"))
-log_con <- file(log_path, open = "wt")
+# the log is held in memory and written only when the run finishes, so a refused or failed rerun never empties the
+# day's tracked log; a run that stops writes what it had under a `_refused` name instead, which nothing reads
+log_lines <- character()
+options(error = function() {
+  writeLines(log_lines, sub("[.]txt$", "_refused.txt", log_path))
+  if (!interactive()) quit(save = "no", status = 1)
+})
 say <- function(...) {
   l <- sprintf(...)
   cat(l, "\n", sep = "")
-  writeLines(l, log_con)
+  log_lines <<- c(log_lines, l)
 }
 git <- function(...) {
   out <- suppressWarnings(system2("git", c(...), stdout = TRUE))
@@ -65,7 +71,7 @@ git <- function(...) {
 }
 
 # ---- refusals: a dirty tree, a rule not as first committed ----
-dirty <- git("status", "--porcelain", "--", "R", "DESCRIPTION", rule_file, "data-raw/parameter_sets_spawn_score.R",
+dirty <- git("status", "--porcelain", "--", "R", "DESCRIPTION", "NAMESPACE", rule_file, "data-raw/parameter_sets_spawn_score.R",
              file.path(out_dir, c("ch_sets.csv", "ch_set_methods.csv", "ch_spawn_presence.csv")))
 if (length(dirty)) {
   stop("commit first, so the run record's HEAD reproduces the run: ", paste(dirty, collapse = "; "), call. = FALSE)
@@ -249,10 +255,17 @@ dis <- which(a != b)
 reason <- rep(NA_character_, length(dis))
 m_ng <- meth_of("example_newgraph")
 grp_out <- !(seg$watershed_group_code %in% names(m_ng) & seg$watershed_group_code %in% pres_bcfp)
-reason[is.na(reason) & grp_out[dis]] <- "group_presence_or_method"
-reason[is.na(reason) & !is.na(w[dis]) & w[dis] == 4] <- "width_exactly_4"
-reason[is.na(reason) & !is.na(seg$gradient[dis]) & seg$gradient[dis] < 0] <- "negative_gradient"
-reason[is.na(reason) & !is.na(seg$waterbody_key[dis]) & is.na(seg$waterbody_type[dis])] <- "no_atlas_waterbody_row"
+# each reason explains a disagreement only in the direction it works: bcfishpass leaves out a group link models
+# (both are gated by link's access, so the reverse cannot draw), and a width of exactly 4 m, where fresh's inclusive
+# test draws and bcfishpass's strict one does not; bcfishpass draws a negative gradient, which fresh floors at 0, and
+# a segment on a waterbody key with no Atlas waterbody row, which fresh's `waterbody_key IS NULL` refuses
+ng_only <- a[dis] & !b[dis]
+def_only <- b[dis] & !a[dis]
+reason[is.na(reason) & def_only & grp_out[dis]] <- "group_presence_or_method"
+reason[is.na(reason) & def_only & !is.na(w[dis]) & w[dis] == 4] <- "width_exactly_4"
+reason[is.na(reason) & ng_only & !is.na(seg$gradient[dis]) & seg$gradient[dis] < 0] <- "negative_gradient"
+reason[is.na(reason) & ng_only & !is.na(seg$waterbody_key[dis]) & is.na(seg$waterbody_type[dis])] <-
+  "no_atlas_waterbody_row"
 if (anyNA(reason)) {
   u <- dis[is.na(reason)]
   print(utils::head(as.data.frame(seg[u, c("watershed_group_code", "id_segment", "edge_type", "waterbody_key",
@@ -449,4 +462,4 @@ for (gs in unique(scores$group_set)) for (br in branches) for (rd in c("lines_al
 }
 say("\nwrote ch_spawn_scores.csv (%d rows), ch_spawn_by_group.csv (%d), ch_spawn_nested.csv (%d), ch_spawn_run.csv; %s",
     nrow(scores), nrow(by_group_df), nrow(nested), stamp())
-close(log_con)
+writeLines(log_lines, log_path)

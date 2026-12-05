@@ -16,8 +16,8 @@ No plan gate in this pane: this park was dispatched by the coordinator, so these
 decisions (mechanism, promoted), for the coordinator's plan gate to read. A Plan review ran before the baseline
 (`review-plan.md`); what it changed is folded in below and marked "(review)".
 
-- **Network: link's minimal network** (`fresh_default_minimal`, run `20261102_203300-60ab009d`, on this Mac's
-  database through `PGSERVICE=fresh_local`), the network the published tables are tuned on since 2026-11-13. The
+- **Network: link's minimal network** (`fresh_default_minimal`, run `20261102_203300-60ab009d`, on the
+  database through `PGSERVICE=<entry>`), the network the published tables are tuned on since 2026-11-13. The
   full network is not scored.
 - **link's `default` is regenerated, never read from its stored flags.** link's second stage overlays this same
   known-habitat file (link's copy matches bcfishpass's at `7bafb952` row for row, the review measured), so stored
@@ -107,7 +107,7 @@ decisions (mechanism, promoted), for the coordinator's plan gate to read. A Plan
 
 ## Phase 4: Score
 
-- [x] `data-raw/parameter_sets_spawn_score.R` (database on this Mac, `PGSERVICE=fresh_local`): refuses a dirty tree,
+- [x] `data-raw/parameter_sets_spawn_score.R` (the database holding the build, `PGSERVICE=<entry>`): refuses a dirty tree,
   a spawning verdict rule not committed (pickaxe on its own heading), a schema built by another run
   (`knw_build_record()`), a remote database (`knw_db_latency_check()`) and a database without
   `fwa_stream_networks_discharge`; re-reads the reaches over HTTPS; reads the segments of the scored groups

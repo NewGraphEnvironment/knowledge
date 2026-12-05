@@ -125,11 +125,16 @@
 .ks_default_spawn_md5 <- "30a9525300b894268db4762d3d877441"
 
 # bcfishpass's known-habitat file (a path to its CSV), its chinook rows with the measures numeric, the source class
-# and kind, and `value` spawning or not_spawning (rows marked neither are dropped). Stops unless the chinook
-# spawning-by-rearing cross-tab and the 125 spawning groups are those of bcfishpass `7bafb952` (#323), so a moved file
-# or a wrong read never reaches a score.
+# and kind, and `value` spawning or not_spawning (rows marked neither are dropped). Stops unless the file is
+# bcfishpass `7bafb952`'s, byte for byte (`.ks_uhc_md5`), so a moved file never reaches a score, and unless the
+# chinook spawning-by-rearing cross-tab and the 125 spawning groups are those measured when #323 was planned, so a
+# wrong read does not either.
 .ks_uhc_read <- function(path) {
   chk::chk_file(path)
+  m <- unname(tools::md5sum(path))
+  if (!identical(m, .ks_uhc_md5)) {
+    stop("the known-habitat file is not bcfishpass 7bafb952's (md5 ", m, ", not ", .ks_uhc_md5, ")", call. = FALSE)
+  }
   u <- utils::read.csv(path, stringsAsFactors = FALSE, na.strings = "", colClasses = "character")
   chk::check_names(u, c("blue_line_key", "downstream_route_measure", "upstream_route_measure", "watershed_group_code",
                         "species_code", "spawning", "rearing", "source"))
@@ -151,3 +156,6 @@
   u$value <- ifelse(u$spawning %in% 1L, "spawning", ifelse(u$spawning %in% -1L, "not_spawning", "neither"))
   u[u$value != "neither", , drop = FALSE]
 }
+
+# the md5 of bcfishpass's `data/user_habitat_classification.csv` at `7bafb952` (link `193cb8aa`'s copy is the same file)
+.ks_uhc_md5 <- "b58398a3700df66cc240ccef7baa0201"

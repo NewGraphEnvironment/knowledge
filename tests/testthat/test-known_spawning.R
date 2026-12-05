@@ -63,11 +63,11 @@ test_that("link's default spawning predicate compiles under the installed fresh 
   expect_match(x$cw, "fwa_rivers_poly", fixed = TRUE)
 })
 
-test_that("a known-habitat file whose chinook rows are not bcfishpass 7bafb952's is refused", {
+test_that("a known-habitat file that is not bcfishpass 7bafb952's is refused", {
   f <- withr::local_tempfile(fileext = ".csv")
   utils::write.csv(data.frame(blue_line_key = 1, downstream_route_measure = 0, upstream_route_measure = 100,
                               watershed_group_code = "AAAA", species_code = c("CH", "CO"), spawning = 1,
                               rearing = NA, reviewer_name = "x", review_date = "2021-01-01", source = "Workshop",
                               notes = NA), f, row.names = FALSE, na = "")
-  expect_error(.ks_uhc_read(f), "not bcfishpass 7bafb952's")
+  expect_error(.ks_uhc_read(f), "not bcfishpass 7bafb952's (md5", fixed = TRUE)
 })
