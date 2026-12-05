@@ -101,7 +101,7 @@ sources above support it.
 
 ## Deciding the pending rows (link's third question)
 
-**No source found sets a count of records or sites for calling kokanee present.** None of the sources read states one, and a query of this collection's store for a minimum lake size or number of records returned only the document below. The only threshold found is a lake area for the other form: DFO classed sockeye as
+**No source found sets a count of records or sites for calling kokanee present.** None of the sources read states one, and of the ten passages a query of this collection's store returned for a minimum lake size or number of records, only the document below states a threshold for a population. The only threshold found is a lake area for the other form: DFO classed sockeye as
 lake-type where seen at, in or above a lake of more than about 50 ha, "If sockeye were seen either at the lake outlet,
 in the lake or above the lake, and if the lake was larger than approximately 50" (holtby_ciruna2007Conservationunits, p.
 25), a figure its footnote calls "Considered the minimum area to support a self-perpetuating lake-type population"
