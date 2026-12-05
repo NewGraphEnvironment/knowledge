@@ -238,6 +238,8 @@ if (version == "v3") {
   # ones every grade record names (evidence_md5), with a receipt or without one, and the link run the build records
   # (access_check.csv) is the records' too; its schema is the one its ledger names (review of #365, rounds 2 and 3)
   recs <- lapply(list.files("data/tune", "_grades_record[.]csv$", full.names = TRUE), knw_grade_record_read)
+  if (!length(recs)) stop("data/tune holds no grade record to say which evidence the published tables were graded on",
+                          call. = FALSE)
   md5_rec <- unique(vapply(recs, function(r) as.character(r$evidence_md5), character(1)))
   md5_here <- paste(unname(tools::md5sum(file.path(dir_in, c("visits_link.csv", "visits_species.csv", "walks.csv")))),
                     collapse = ";")

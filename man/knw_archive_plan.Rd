@@ -40,7 +40,11 @@ through \code{index} as \code{\link[=knw_archive_pull]{knw_archive_pull()}} reso
 the one a restore takes is refused: a file added to another would never be
 restored.}
 
-\item{index}{the index path, read when \code{evidence_only}.}
+\item{index}{the index path. Read when \code{evidence_only}, and where the
+build has no \code{bcfishobs_fdis_match.csv} and \code{access_check.csv}: a build
+(its three visit tables) the index holds with those two tables is not
+archived again without them, since a restore takes the newest folder and
+would lose them.}
 }
 \value{
 A data frame, one row per object: \code{kind} (\code{tune}, \code{evidence}),
