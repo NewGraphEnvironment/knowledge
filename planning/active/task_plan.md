@@ -189,11 +189,11 @@ Expected before the runs (the review's offline forecast, under the option chosen
   that bcfishpass's values in link are `default`'s and the tuning's `default` carries no exception, what the proposal
   is not), then the rows checked and their verdicts; header `**Verified:**` revised; `research/README.md` row
 - [x] `research/baseline_anchoring.md`: chinook rearing's after
-- [ ] #331's body: the fourth bullet marked decided on #139 (2026-12-03), with open decision 4's answer; #139's member
+- [x] #331's body: the fourth bullet marked decided on #139 (2026-12-03), with open decision 4's answer; #139's member
   row for #331 and its "To file when reached" chinook line updated
-- [ ] If any value is `proposed`: file the proposal in link as an issue beside link's grayling adoption issue (link is
+- [x] If any value is `proposed`: file the proposal in link as an issue beside link's grayling adoption issue (link is
   our repo): the values, the register rows, the evidence (the research section at the branch's commit) and the
-  retune; name it in #331's and #139's bodies
+  retune; name it in #331's and #139's bodies (filed: NewGraphEnvironment/link#588, links at f58e8d3c)
 - [x] CLAUDE.md's Layout sentence on `inst/method/baselines.csv` names chinook's rows
 - [x] NEWS bullet under the development heading; `Bump: patch` in the PR body (register rows, tests and logs; no new
   option)

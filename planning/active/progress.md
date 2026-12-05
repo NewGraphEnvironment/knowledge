@@ -80,3 +80,5 @@ mandate; the merge stays with me.
 - `research/habitat_literature.md` "Chinook's baselines" (walk, then the rows checked); `research/baseline_anchoring.md`
   chinook rearing's after; README rows; CLAUDE.md register sentence; NEWS bullet
 - Next: `/code-check branch`, then the link issue and the #331/#139 bodies, archive, PR
+- Round 1 (6 findings, all real): fixed in f58e8d3c and the next commit; filed NewGraphEnvironment/link#588; #331 and
+  #139 bodies edited; `devtools::check()` 0 errors, 0 warnings, 1 note (Rd line widths in files this branch does not touch)

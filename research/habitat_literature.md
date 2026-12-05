@@ -125,7 +125,7 @@ the known reaches are mapped reaches, not redds, so they do not show chinook spa
 gives. No spawning number changes.
 
 **What this is not.** It is not a change to link or to the published table: link decides the 0.5 m³/s floor (the
-proposal is filed in link), and a promotion of the tuning waits on its own decision. It does not settle the near-river
+proposal is NewGraphEnvironment/link#588), and a promotion of the tuning waits on its own decision. It does not settle the near-river
 exception's own discharge (3 m³/s within 1000 m in link's `default`), which a later piece of #139 takes. And it reports
 no size-matched use rate beside the pick: #139 decided (2026-12-03) that the tuning's pick sets link's flow numbers, with
 link's use rate as a check, and link's use rates cover bull trout, grayling, kokanee and rainbow, not chinook.
