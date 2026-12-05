@@ -78,12 +78,12 @@ rests on):
 
 | stage | number | link now | proposed | standing | the evidence, for and against |
 |---|---|---|---|---|---|
-| rearing | gradient max | 5.49 % | 5.49 % | grounded | for: 5 % in the Interior Columbia (row 12) and the Mat-Su (row 40); against: 6.5 % to 10 % elsewhere (rows 45, 37, 401, 57, 50) |
+| rearing | gradient max | 5.49 % | 5.49 % | grounded | for: 5 % in the Interior Columbia (row 12) and the Mat-Su (row 40); against: 6.5 % to 10 % in other tables and surveys (rows 45, 37, 401, 57, 50) |
 | rearing | channel width min | 1.5 m | 1.5 m | placeholder | no source gives it, so it is a screen (rows 5, 69); against any floor: the smallest interior streams rate highest (row 43) |
 | rearing | MAD min | 0.28 m³/s | **0.5 m³/s** | grounded | Woll 2015's stream-type Mat-Su chinook (row 412); 0.28 is an ocean-type California model (rows 118, 120) |
 | spawning | gradient max | 4.49 % | 4.49 % | grounded | 1 % to 4 % in Bartz et al.'s capacity model (row 239); 5 % in the Interior Columbia (row 11) |
 | spawning | channel width min | 4 m | 4 m | grounded | 4 m in Busch et al. (row 24) and Woll et al. 2017 (row 36); 3.6 m wetted in the Interior Columbia (row 16) |
-| spawning | MAD min | 0.46 m³/s | 0.46 m³/s | borrowed | bcfishpass's value, printed uncited in Rebellato's Table 1 (row 117); no source gives a spawning MAD minimum |
+| spawning | MAD min | 0.46 m³/s | 0.46 m³/s | borrowed | bcfishpass's value, printed in Rebellato's Table 1 (row 117), where none of the five sources it cites gives it; no source gives a spawning MAD minimum |
 
 Only the rearing MAD changes. Link writes a limit at the upper edge of its class, so 5 % is held as 5.49 % and 4 % as
 4.49 %. The 0.5 m³/s floor is Woll's juvenile summer table: mean annual flow under 0.5 m³/s rates no rearing potential

@@ -217,6 +217,14 @@ No value the owner confirmed moved. The other rows of the 60 (18, 30, 60, 64, 68
   spawning MAD minimum"; "six numbers" left out link's largest rearing MAD and the exception; the proposals table's
   "what it rests on" held the evidence against; link#588 credited `default_tuned`'s CH row to link#343. Each fixed.
 
+- Round 5 (round 4's fixes and link#588's edits, enumerated; 3 fail, two inside round 4's rewrites): the spawning MAD
+  cell said Rebellato prints 0.46 "uncited" (it cites five sources, none giving it); the rearing gradient cell put row
+  401, Cooney & Holzer's own Table C-1, "elsewhere"; link#588 called `default_tuned`'s GR, RB and KO minima link#343's,
+  whose premise link#346 retired. Each fixed with the reviewer's evidence re-read: row 117's `cited_source` lists five,
+  row 401 is p. C-16's table where row 12 is p. C-8's text, and the clause is dropped from link#588. The loop ends here
+  on the two enumerations (round 4: every sentence the branch wrote in public text; round 5: every line round 4's fixes
+  changed), each failure fixed and re-read; the last fixes touch `research/` and link#588 only.
+
 ## Errors Encountered
 
 | Error | Resolution |
