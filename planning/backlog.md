@@ -78,8 +78,7 @@ parent-gradient build), wet's on batch 46's (an issue on mean annual discharge o
 republish of its balance, in flight), and cred's on the new batches' subjects (none open); the research-file check, which
 flagged fourteen files: one new issue, for `research/grayling_habitat.md`, at 3,985 words since #280 and #281 added to it,
 filed for the next pass to place, and the other thirteen carried as before · the pass's own issue, #354 · moves 33 and 34; #346 joins batch
-45, which opens move 32; #348 and #349 join move 8 as batch 46; #318 leaves the singles for batch 47; #339 is named on
-the habitat-map track and #351 on the access track; #281 done in PR #347; no closures; move 8 opens on the owner's
+45, which opens move 32; #348 and #349 join move 8 as batch 46; #318 leaves the singles for batch 47; #351 named on the access track; #281 done in PR #347; one closure, #339, agreed after the code check (2026-12-05); move 8 opens on the owner's
 word at this pass's gate (2026-12-05), after moves 13 and 27
 
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
@@ -138,9 +137,7 @@ spawning reaches, extending the parameter-set tables the habitat-map track's #27
 so under terms not yet settled), then #331, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
 #101; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and habitat-map (#301,
-`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and its `knowledge/fdis/v3` upload waits on Al's word, one of its two routes being move 8's evidence rebuild; #339, whose asks look met: the archive's batch of
-2026-11-29 holds the `fdis_sites.csv` the methodology bundle pins, and #219 records a fresh `PULL=TRUE` restore that gave
-it (2026-12-04); open on the owner's word to close it; #276
+`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and its `knowledge/fdis/v3` upload waits on Al's word, one of its two routes being move 8's evidence rebuild; #276
 done in PR #325; then #302 and #303, in #301's order), access (#132, `track:access`: #234 first, in move 9; #351, swim speeds quoted from Katopodis and Gervais (2016)'s database
 into `data/literature_evidence.csv` and set against Bell's in `research/access_gradients.md`, appended rows only, so it
 is ordered against nothing; then #238, the records above modelled gradient barriers, after move 32, whose match of records to the surveys behind
@@ -826,7 +823,7 @@ batches 13 and 23 ride: one regrade and one promotion carry all three. A full re
 word: the owner gave it for this retune at the 2026-12-04 pass's gate (option (a), 2026-12-05), so the move opens,
 after moves 13 and 27, and the promotion still waits on the owner's word after the candidates. #346's workbook-effort fix (move 32)
 changes the evidence recipe, so this batch's evidence build waits on it and carries it (an order, not a shared file).
-A promotion appends to `data/archive_index.csv`, which the habitat-map track's #339 only reads. link's open work: its own retune
+A promotion appends to `data/archive_index.csv`. link's open work: its own retune
 of the GR, RB and KO MAD minima on wet's discharge, and its province-wide parent-gradient build. wet's open work: an issue
 asking for mean annual discharge on link's minimal network, so that thresholds are tuned on the discharge link classifies
 on (it takes this repo's tuning to read fwapg's discharge, which the evidence build does not), and its republish of its
@@ -943,3 +940,6 @@ a new `data-raw/store_key_map.R`
 - #306: closed since the report, move 22's umbrella, done in PR #340
 - #280: closed since the report, done in PR #341 (baselines track)
 - #281: closed 2026-12-04, done in PR #347 (baselines track)
+- #339: closed by this pass's PR on the owner's word (2026-12-05): every ask met, since the archive's batch of 2026-11-29
+  holds the `fdis_sites.csv` the methodology bundle pins and #219 records a fresh `PULL=TRUE` restore that gave it
+  (2026-12-04)

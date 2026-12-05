@@ -53,6 +53,8 @@ gate is the go. These mechanism choices were made while drafting, each with why.
   reads `open`, naming that #349's run waits on link's re-model of its full build and that the promotion still waits on
   the owner's word after the candidates. Its `waits on` stays 12, 13, 19, 27, 32. Batch 46's gate loses its first
   question, and #177's state paragraph and batch 46 section say the same.
+- **#339 closes with this pass's PR (the owner, 2026-12-05, asked after code-check round 4 found its restore check
+  already run per #219).** Its comment states the reason; the PR body closes it beside #354.
 - **Batch 48's cred floor is `0150`'s, 0.13.0.** #337 asked for 0.12.0, which is what `crd_zot_snapshot()` needs. One
   floor across the repo's cred readers is simpler.
 
@@ -338,7 +340,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
   #349 under batch 46 and #346 under batch 45
 - [x] Tick check on a copy, then `lanes` again: each new row's `lane` and `waits on` match this report's lanes
 - [x] Model check
-- [x] No agreed closures, so no closing comments
+- [x] One agreed closure after the code check, #339: its reason commented, the PR body closes it
 
 ## Phase 4: Commit (`/backlog-sweep` step 8)
 
