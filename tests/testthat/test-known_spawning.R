@@ -48,3 +48,17 @@ test_that("a segment's branch: connector first, then river polygon, stream line,
   expect_identical(b, c("connector", "river_polygon", "stream", "lake", "wetland", "other", "other", "connector",
                         "stream"))
 })
+
+test_that("link's default spawning predicate compiles under the installed fresh to the text #323 scored", {
+  skip_if_not_installed("fresh")
+  cfg <- system.file("extdata/configs/default", package = "link")
+  skip_if(!nzchar(cfg), "link is not installed")
+  # link 193cb8aa's configs/default, by its two files' md5s
+  skip_if(!identical(unname(tools::md5sum(file.path(cfg, c("rules.yaml", "parameters_habitat_thresholds.csv")))),
+                     c("81641320559ed644f6539e4bbd456113", "a4fd259a4194b9752474a9738dc069e9")),
+          "the installed link's configs/default is not 193cb8aa's")
+  x <- .ks_default_spawn_sql(cfg)
+  expect_identical(x$md5, .ks_default_spawn_md5)
+  expect_match(x$cw, "s.channel_width BETWEEN 4 AND 9999", fixed = TRUE)
+  expect_match(x$cw, "fwa_rivers_poly", fixed = TRUE)
+})

@@ -91,3 +91,32 @@
   ifelse(w %in% "L", "lake",
   ifelse(w %in% "W", "wetland", "other")))))
 }
+
+# link's `default` chinook spawning predicate, compiled with fresh from link's `configs/default` (`cfg_dir`), for
+# both methods: list(cw, mad, fresh, md5), `md5` over the cw text, which is the method link's file gives every group.
+# Spawning carries no near-river pair, but fresh compiles rearing in the same call and rearing does, so a placeholder
+# table is named and the spawning text is refused if it reads it.
+.ks_default_spawn_sql <- function(cfg_dir) {
+  chk::chk_dir(cfg_dir)
+  params <- fresh::frs_params(csv = file.path(cfg_dir, "parameters_habitat_thresholds.csv"),
+                              rules_yaml = file.path(cfg_dir, "rules.yaml"))
+  ps <- params[["CH"]]
+  if (is.null(ps)) stop("no chinook parameters in ", cfg_dir, call. = FALSE)
+  if (!is.null(ps$near_river$spawn)) stop("chinook spawning carries a near-river pair", call. = FALSE)
+  one <- function(model) {
+    p <- fresh::frs_habitat_predicates(list(species_code = "CH", params_sp = ps, spawn_gradient_min = 0,
+                                            spawn_gradient_max = ps$ranges$spawn$gradient[2]), model,
+                                       near_river_table = "knw_unused.near_river", near_river_lfid = TRUE)$spawn
+    if (grepl("knw_unused", p, fixed = TRUE)) stop("the spawning predicate reads a near-river table", call. = FALSE)
+    p
+  }
+  cw <- one("cw")
+  tf <- tempfile()
+  on.exit(unlink(tf), add = TRUE)
+  writeLines(cw, tf, useBytes = TRUE)
+  list(cw = cw, mad = one("mad"), fresh = as.character(utils::packageVersion("fresh")),
+       md5 = unname(tools::md5sum(tf)))
+}
+
+# the md5 of .ks_default_spawn_sql()$cw for link `193cb8aa`'s `configs/default` under fresh 0.57.1 (#323)
+.ks_default_spawn_md5 <- "30a9525300b894268db4762d3d877441"

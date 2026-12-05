@@ -92,17 +92,17 @@ decisions (mechanism, promoted), for the coordinator's plan gate to read. A Plan
 
 ## Phase 3: The rules on link's segments
 
-- [ ] `.set_rule_in()` gains `stage = "spawn"`, read clause by clause against the SQL at `7bafb952` first: gradient
+- [x] `.set_rule_in()` gains `stage = "spawn"`, read clause by clause against the SQL at `7bafb952` first: gradient
   at most `spawn_gradient_max`; in a `cw` group a width over `spawn_channel_width_min` (strict) and at most the max,
   or a river polygon; in a `mad` group a MAD over `spawn_mad_min` or stream order 8 or more; stream lines in no
   waterbody and river polygons; only in groups bcfishpass's presence marks chinook and its method file lists; the
   columns it needs (river-polygon and no-waterbody flags, stream order, access) named in `cols`
-- [ ] Tests in `tests/testthat/test-set_rule_in.R`: each clause, river-polygon segments of any edge passing, a NULL
+- [x] Tests in `tests/testthat/test-set_rule_in.R`: each clause, river-polygon segments of any edge passing, a NULL
   width failing even on a polygon, a width of exactly 4 failing, an unlisted group drawing nothing; each restored
   bug turns a test red
-- [ ] The compiled `default` predicate (fresh, no near-river table) with its md5 pinned in a test that compiles it
+- [x] The compiled `default` predicate (fresh, no near-river table) with its md5 pinned in a test that compiles it
   under the installed fresh
-- [ ] `data-raw/parameter_sets_read.R` recomputes `spawn_rule_id` on the spawning groups and rewrites `ch_sets.csv`'s
+- [x] `data-raw/parameter_sets_read.R` recomputes `spawn_rule_id` on the spawning groups and rewrites `ch_sets.csv`'s
   `spawn_scored` and `spawn_why_not_scored`; its rerun leaves every other byte of #276's tables unchanged (checked)
 
 ## Phase 4: Score

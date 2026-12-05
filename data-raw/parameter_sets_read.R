@@ -14,15 +14,21 @@
 #   - THE DISCHARGE SOURCE. No README names one; `example_cwf`'s says discharge is used "where available". The CH
 #     SQL joins fwapg's `whse_basemapping.fwa_stream_networks_discharge`, so each set was designed against fwapg's
 #     MAD: recorded with the SQL line.
-#   - SPAWNING IS LISTED, NOT SCORED. The evidence carries no chinook spawner records, so `CH_spawn` is
-#     `no_response` in the published run. The spawning floors are strict as the SQL reads them (width > min, MAD >
-#     min), and the SQL passes two more: a river polygon in a cw group, a stream of order 8 or more in a mad group.
+#   - SPAWNING IS SCORED BY #323, NOT BY THE TUNING. The evidence carries no chinook spawner records, so `CH_spawn`
+#     is `no_response` in the published run; #323 scores the spawning rules against bcfishpass's known spawning
+#     reaches (`data-raw/parameter_sets_spawn_score.R`). Two folders share a spawning rule when they share the spawning
+#     thresholds and the method in each of the 125 groups holding known spawning (`ch_spawn_presence.csv`, written by
+#     `data-raw/known_spawning_read.R`), and a set is scored where it can draw (listed, and marked as holding chinook
+#     by bcfishpass's presence table) in at least 84 of them, or on its own groups from 20, as
+#     `research/parameter_sets.md` ("The spawning readings") sets. The spawning floors are strict as the SQL reads
+#     them (width > min, MAD > min), and the SQL passes two more: a river polygon in a cw group, a stream of order 8
+#     or more in a mad group.
 #     link's `default` CH row and method file are listed beside them, read at the link commit the published
 #     evidence was built on (the ledger's `run_link_sha`), from the link repository at LINK_REPO.
 #
 # INPUT:  bcfishpass at `bfp_sha` over HTTPS (each example folder's two CSVs, its README where it has
 #         one, and the CH SQL);
-#         data/tune/CH_rear_{groups,summary}.csv; the evidence ledger the summary names; the link repository at
+#         data/tune/CH_rear_{groups,summary}.csv; data/tune/parameter_sets/ch_spawn_presence.csv; the evidence ledger the summary names; the link repository at
 #         LINK_REPO (default ../link). No database.
 # OUTPUT: data/tune/parameter_sets/ch_sets.csv          one row per example folder, and link's `default`
 #         data/tune/parameter_sets/ch_set_methods.csv   folder x group x method, for the groups each file lists
@@ -152,9 +158,20 @@ rownames(sets) <- NULL
 sig_rear <- ifelse(sets$ch_thresholds,
                    paste(sets$rear_gradient_max, sets$rear_channel_width_min, sets$rear_channel_width_max,
                          sets$rear_mad_min, sets$rear_mad_max, sets$method45), NA)
+# spawning: the method in each of the 125 groups holding known spawning (#323)
+pres <- utils::read.csv(file.path(out_dir, "ch_spawn_presence.csv"), stringsAsFactors = FALSE)
+wsg_spawn <- sort(pres$watershed_group_code[pres$known_spawning_rows > 0])
+if (length(wsg_spawn) != 125L) stop("expected the 125 groups holding known chinook spawning", call. = FALSE)
+pres_bcfp <- pres$watershed_group_code[pres$bcfishpass_ch]
+method_spawn <- vapply(rows, function(r) {
+  m <- r$me$model[match(wsg_spawn, r$me$watershed_group_code)]
+  paste(ifelse(is.na(m), "-", m), collapse = "")
+}, character(1))
+draws_spawn <- vapply(rows, function(r) sum(wsg_spawn %in% r$me$watershed_group_code & wsg_spawn %in% pres_bcfp),
+                      integer(1))
 sig_spawn <- ifelse(sets$ch_thresholds,
                     paste(sets$spawn_gradient_max, sets$spawn_channel_width_min, sets$spawn_channel_width_max,
-                          sets$spawn_mad_min, sets$spawn_mad_max, sets$method45), NA)
+                          sets$spawn_mad_min, sets$spawn_mad_max, method_spawn[sets$set]), NA)
 ids <- function(s, p) ifelse(is.na(s), NA, paste0(p, match(s, unique(s[!is.na(s)]))))
 sets$rear_rule_id <- ids(sig_rear, "R")
 sets$spawn_rule_id <- ids(sig_spawn, "S")
@@ -166,9 +183,16 @@ sets$why_not_scored[covered < 29L] <- sprintf("lists %d of the 45 groups chinook
                                               covered[covered < 29L])
 sets$why_not_scored[!sets$ch_thresholds] <- "no CH thresholds (access model only)"
 sets$why_not_scored[sets$set == "link_default"] <- "link's default, scored in the published run"
-sets$spawn_scored <- FALSE
-sets$spawn_why_not_scored <- paste("no chinook spawner evidence among the visits: CH_spawn is no_response in the",
-                                   "published run")
+d_sp <- draws_spawn[sets$set]
+sets$spawn_scored <- sets$ch_thresholds & (d_sp >= 20L | sets$set == "link_default")
+sets$spawn_why_not_scored <- ""
+own <- sets$spawn_scored & d_sp < 84L & sets$set != "link_default"
+sets$spawn_why_not_scored[own] <- sprintf("draws in %d of the 125 spawning groups: scored on its own groups",
+                                          d_sp[own])
+low <- sets$ch_thresholds & !sets$spawn_scored
+sets$spawn_why_not_scored[low] <- sprintf("draws in %d of the 125 spawning groups: too few to bootstrap over",
+                                          d_sp[low])
+sets$spawn_why_not_scored[!sets$ch_thresholds] <- "no CH thresholds (access model only)"
 spawn_sql <- paste("gradient <= spawn_gradient_max and accessible, and: in a cw group, (channel width >",
                    "spawn_channel_width_min or a river polygon) and channel width <= spawn_channel_width_max; in a",
                    "mad group, MAD > spawn_mad_min or stream order >= 8; streams and rivers only; in a group",
