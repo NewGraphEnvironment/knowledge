@@ -138,7 +138,7 @@ from each saved table (`data-raw/baseline_repick.R`):
 At 1.96 SE the width start's picks are unchanged, and the flow start's become `mad>=0.5|g<=0.0549|Q10@D1000` (minimal;
 was `mad>=0.28|g<=0.0549|Q3@D1000`) and `mad>=0.5|g<=0.0549|Q3@D1000` (#92's; was 0.28). Every start stays far outside
 the region (minimal: `default` 238.3 behind, SE 95.0; the proposed flow start 213.4, SE 84.2), because every region rule
-carries a near-river exception and no start does. The literature's floor brings the flow start's pick nearer the best,
+carries a near-river exception and a gradient of 7 % or more, and no start does. The literature's floor brings the flow start's pick nearer the best,
 and the parts the start sets are the same: the size floor, between 0.5 and 0.75 (logs
 `scripts/logs/habitat/20261205_tune_anchor_check-ch-{control,proposed}.*`, `20261205_baseline_repick-CH_rear.*`).
 

@@ -21,7 +21,7 @@ habitat, so they set no expectation for either threshold.
 
 The intrinsic-potential registry (`data/ip_model_registry.csv`) holds no cutthroat model. Its nearest relative is
 Porter et al. (2008), a Thompson-region model of juvenile bull trout and rainbow trout capacity fitted to electrofishing
-catch (rows 79 and 80): it sizes streams by modelled bankfull width, tested confinement and dropped it, and has no
+catch across BC's Interior Freshwater Ecoregion (rows 79 and 80): it sizes streams by modelled bankfull width, tested confinement and dropped it, and has no
 gradient barrier. That says how a trout model in interior British Columbia has been built; it does not say what
 westslope cutthroat need. So the only expectation here is the weak one the species allows: a size floor and gradient
 limit the data can place, tested against link's `default` (width ≥ 1.5 m, gradient ≤ 8.49 %).
