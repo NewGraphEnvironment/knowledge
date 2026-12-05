@@ -83,7 +83,7 @@ decisions (mechanism, promoted), for the coordinator's plan gate to read. A Plan
 
 - [x] Write the tracked aggregates open decision 3 allows (`ch_spawn_known.csv`, `ch_spawn_presence.csv`), or none
   (written by `data-raw/known_spawning_read.R`, D3 having been answered before Phase 1)
-- [ ] (review) `research/parameter_sets.md`'s "## Spawning" becomes `### The spawning readings` and
+- [x] (review) `research/parameter_sets.md`'s "## Spawning" becomes `### The spawning readings` and
   `### The spawning verdict rule` (headings no other block carries), per the owner's answer to open decision 1:
   the common-group reading and each set's own groups, a coverage floor (as #276's 29 of 45) and whether
   `example_testing` is scored, branch-matched denominators (stream lines and river polygons read apart, connectors
