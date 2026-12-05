@@ -344,7 +344,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 - [x] `prwaits`/`unwait` on the branch's file, then commit `planning/backlog.md` on this branch, never `main`:
   "Backlog pass: 2 moves, 4 batches, 0 closures"
-- [ ] `/code-check` after the last edit to `planning/backlog.md`
+- [x] `/code-check` after the last edit to `planning/backlog.md`
 
 ## Phase 5: Archive and PR
 
@@ -359,6 +359,6 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] `lanes` on the committed file prints no `CLASH` this report did not name, and no `UNKNOWN`
 - [x] `members_check.sh --list` on #177, #345 and both new umbrellas lists each batch's members as the file does
 - [x] Public scan clean on the file and every body filed or edited
-- [ ] `/code-check` clean
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

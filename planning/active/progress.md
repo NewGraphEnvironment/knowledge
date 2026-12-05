@@ -77,3 +77,16 @@ mandate; the merge stays with me.
 - `#9001`/`#9002` replaced by #357/#358 (8 places); tick check clean on a copy; `lanes` against `main`'s file prints
   exactly the report's seven new `CLASH` lines (six new pairs; 8 and 27
   already clashed on `main`, and the pass adds paths to it) and no `UNKNOWN`; model check clean; `prwaits` empty
+
+## Code check, 2026-12-05 (UTC)
+
+- `/code-check branch`, five rounds (`review-round1.md` to `review-round5.md`); round 2 found a defect inside round 1's
+  fix and round 4 one inside round 1's #339 edit, so the loop ended on an enumeration: round 3 checked all 96 claims
+  the pass wrote, round 5 the 58 state claims (56 held; the 2 that failed were fixed and their facts checked)
+- Fixed in the file: batch 48's `CLAUDE.md` wait clause (cut after a second wrong rewording), wet's open work on batch
+  46, #219's upload state, batch 49's key-map direction, #339's restore check (already run, per #219), move 34's wait
+  on move 23 (its branch edits `0280`, not `0150`), #219's `fdis/v3` route in batch 46's gate; a home path and a
+  machine fact out of the planning files
+- Edited on GitHub: #348 (the evidence already reads wet), #339 (title and status), #177 (title, batch 46), #301 (the
+  #339 row), #358 (the wait reason)
+- Verdict: `review-verdict.md`, ended by enumeration at 9551dae9
