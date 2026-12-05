@@ -36,8 +36,8 @@ For the owner's yes with this plan:
 - **The once-only upload of the published build's two tables to the bucket's private archive** (`s3://fresh-bc/archive/knowledge/evidence/<id>/`, two new objects and their index rows, `data/archive_index.csv` committed) runs in Phase 3 of this build, as the issue's second box says. The `knowledge/fdis/v3` upload stays in #219, on Al's word.
 
 ## Phase 1: The extras check
-- [ ] Test first (`tests/testthat/test-evidence_receipt.R` or `test-archive.R`, fixtures in tempdirs): a matching pair passes; a count off by one species × class, a class missing either side, two `run_uid` values, a `run_uid` not the ledger's, and a table whose sha256 is not its receipt part each refuse with a message naming the table.
-- [ ] `.knw_evidence_extras_check()` in `R/archive.R` (or `R/evidence_receipt.R`), reading the CSVs as text.
+- [x] Test first (`tests/testthat/test-evidence_receipt.R` or `test-archive.R`, fixtures in tempdirs): a matching pair passes; a count off by one species × class, a class missing either side, two `run_uid` values, a `run_uid` not the ledger's, and a table whose sha256 is not its receipt part each refuse with a message naming the table.
+- [x] `.knw_evidence_extras_check()` in `R/archive.R` (or `R/evidence_receipt.R`), reading the CSVs as text.
 
 ## Phase 2: 0336 archives and restores the two tables
 - [ ] Tests in `tests/testthat/test-archive.R` (the existing `.knw_aws`/`.knw_zstd` mocks): the plan lists both tables outside the MANIFEST and the `evidence_id` is unchanged; a restore brings them back and refuses a present copy of other bytes; a post-#160 build without them is refused, a pre-#160 one archives without them; `evidence_only = TRUE` plans no tune rows, needs no grade table, and refuses an `evidence_id` the index lacks.

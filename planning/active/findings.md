@@ -24,6 +24,33 @@ On 2026-12-04, #219's recipe ran on a clean checkout of `main` at `15a08d58`. `0
 
 - Rebuilding the evidence with `0310`, for the reason above.
 
+## The published build's ledger is the minimal network's (2026-12-05)
+
+Every `data/tune/*_grades_record.csv` (7) names one evidence, `c746c582…;6a2e28f1…;2e0f0f41…`, and one ledger,
+`scripts/logs/habitat/20261103_evidence_build_ledger-derived_minimal.csv` (schema `fresh_default_minimal`, link run
+`20261102_203300-60ab009d`), not `20261103_evidence_build_ledger.csv` (#145's full build, `fresh_default`, run
+`20261103_163715-269b585a`) as the issue body says. The main checkout's `data/fdis/derived` and `derived_minimal` hold
+the same five 0310 tables (md5s equal; `bcfishobs_fdis_match` `e39563a1…`, `access_check` `29371f22…`), and
+`access_check.csv`'s `run_uid` is `20261102_203300-60ab009d`, the minimal ledger's `link_run_uid`. The checks read the
+ledger the records name, so the plan holds; the issue body's ledger name is corrected in Phase 5.
+
+So `0294`, which reads `fresh_default` hard-coded for its natural-barrier column, would read #145's full build, not
+the published one. Decided (mechanism, consistency with the evidence): `0294` takes `SCHEMA` (default `fresh_default`,
+its behaviour today), and #219's recipe runs it with the published ledger's `settle_schema` after checking that
+schema's build run is the ledger's `link_run_uid`.
+
+## The bcfishobs counts do not tell builds apart (2026-12-05)
+
+Distinct `observation_key` per species × match in `bcfishobs_fdis_match.csv` equals the minimal ledger's 50
+`bcfishobs_<sp>_<match>` rows exactly, but it equals every one of the 12 evidence ledgers since 2026-10-17 too:
+`knw_bcfishobs_match()` reads 0230's sites and catch and the database's bcfishobs, none of which link moves. (212,680
+rows, 212,059 distinct keys: a `many` record has one row per matched visit.) So the count check catches a truncated
+or wrong-kind table, not another build's copy. What does discriminate: `access_check`'s `run_uid` (the link run), and
+for a build from #160 on the receipt's sha256 per table. For the published build, the two tables are tied to it by
+being written in the same run as its `visits_link`: in both directories the five tables' mtimes run
+2026-11-03T08:32:26.48Z to 08:32:27.10Z, in 0310's write order (`visits_link`, `visits_species`, `walks`,
+`bcfishobs_fdis_match`, `access_check`). Phase 3 rests the upload on that; the code says what its check covers and no more.
+
 ## Errors Encountered
 
 | Error | Resolution |
