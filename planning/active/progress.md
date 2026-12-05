@@ -90,3 +90,5 @@ mandate; the merge stays with me.
 - Edited on GitHub: #348 (the evidence already reads wet), #339 (title and status), #177 (title, batch 46), #301 (the
   #339 row), #358 (the wait reason)
 - Verdict: `review-verdict.md`, ended by enumeration at 9551dae9
+- The owner agreed to close #339 (asked after round 4); round 6 reviewed that change (d0b08814) and found only GitHub
+  text to fix: #301's `waits on` cell for #339, and #339's status and ticks, both edited. Verdict rewritten at six rounds
