@@ -66,7 +66,9 @@ None. Each of the ten new issues has an ask still open against `origin/main`:
 - `scripts/0280-literature-verify.R:148` keeps its own `snapshot()` (#337).
 - `scripts/0153-reports-to-zotero.py:189` reads `numChildren` (#334).
 - `data/zotero_key_map.csv` holds 49 rows, and 11 documents join nothing (#338).
-- #339's restore check has not run. Its other two asks look done in the archive's batch of 2026-11-29.
+- #339's restore check has not run. Its other two asks look done in the archive's batch of 2026-11-29. (Code-check round
+  4: #219's body records that check as run and passed on 2026-12-04, so every ask looks met. #339 was filed from the
+  owner's account, so it closes only on the owner's word, asked at the PR.)
 - #348, #349, #351, #352 and #353 ask for work not started.
 
 None of the older issues was re-read for closure on this pass.

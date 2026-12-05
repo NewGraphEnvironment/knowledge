@@ -138,8 +138,9 @@ spawning reaches, extending the parameter-set tables the habitat-map track's #27
 so under terms not yet settled), then #331, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
 #101; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and habitat-map (#301,
-`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and its `knowledge/fdis/v3` upload waits on Al's word; #339, now a check that a fresh `PULL=TRUE`
-restore gives the `fdis_sites.csv` the methodology bundle pins, which the archive's batch of 2026-11-29 already holds; #276
+`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and its `knowledge/fdis/v3` upload waits on Al's word; #339, whose asks look met: the archive's batch of
+2026-11-29 holds the `fdis_sites.csv` the methodology bundle pins, and #219 records a fresh `PULL=TRUE` restore that gave
+it (2026-12-04); open on the owner's word to close it; #276
 done in PR #325; then #302 and #303, in #301's order), access (#132, `track:access`: #234 first, in move 9; #351, swim speeds quoted from Katopodis and Gervais (2016)'s database
 into `data/literature_evidence.csv` and set against Bell's in `research/access_gradients.md`, appended rows only, so it
 is ordered against nothing; then #238, the records above modelled gradient barriers, after move 32, whose match of records to the surveys behind
