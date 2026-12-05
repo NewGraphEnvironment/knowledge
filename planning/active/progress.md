@@ -68,3 +68,12 @@ mandate; the merge stays with me.
   Phase 2 table box is done here); provenance read: neither the FISS points nor the PSF lines were drawn on a habitat
   model, so the headline is on all sources.
 - Next: Phase 2's verdict rule, committed alone.
+
+## Phases 2 to 4, 2026-12-05
+
+- Phase 2: the spawning readings and verdict rule committed alone at `43cec8f2`.
+- Phase 3: `.set_rule_in(stage = "spawn")` with a test per clause (each restored bug red); link's `default`
+  predicate compiled by fresh and pinned by md5; `ch_sets.csv`'s spawning columns on the 125 spawning groups.
+- Phase 4: `data-raw/parameter_sets_spawn_score.R` run on the published minimal build: `ch_spawn_{scores,by_group,
+  nested,run}.csv`. Every check held.
+- Next: Phase 5's write-up, NOTICE, the terms issue, NEWS.

@@ -107,16 +107,17 @@ decisions (mechanism, promoted), for the coordinator's plan gate to read. A Plan
 
 ## Phase 4: Score
 
-- [ ] `data-raw/parameter_sets_spawn_score.R` (database on this Mac, `PGSERVICE=fresh_local`): refuses a dirty tree,
+- [x] `data-raw/parameter_sets_spawn_score.R` (database on this Mac, `PGSERVICE=fresh_local`): refuses a dirty tree,
   a spawning verdict rule not committed (pickaxe on its own heading), a schema built by another run
   (`knw_build_record()`), a remote database (`knw_db_latency_check()`) and a database without
   `fwa_stream_networks_discharge`; re-reads the reaches over HTTPS; reads the segments of the scored groups
   (`knw_link_segments(gradient = "segment")`, fwapg's MAD on `linear_feature_id`); renders each set (each MAD
   source), link's regenerated `default` and the ladder (per open decision 2); and computes the verdict rule's
   readings by group and summed, with the bootstrap over groups
-- [ ] The rendering check classes every segment where `example_newgraph` and `default` disagree by B1's reasons and
+- [x] The rendering check classes every segment where `example_newgraph` and `default` disagree by B1's reasons and
   stops only on an unexplained one
-- [ ] Outputs: `data/tune/parameter_sets/ch_spawn_{scores,by_group,run}.csv`, log
+- [x] Outputs: `data/tune/parameter_sets/ch_spawn_{scores,by_group,run}.csv` (and `ch_spawn_nested.csv`, the
+  verdict rule's item 3), log
   `scripts/logs/habitat/<yyyymmdd>_parameter_sets_spawn_score.txt`; the run record carries the bcfishpass, link,
   fresh and knowledge versions or commits, the predicate md5, the schema's run, the flow load, the presence source
   per group, the rendering differences by reason, and every count the caveats quote

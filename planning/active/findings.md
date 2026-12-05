@@ -88,9 +88,34 @@ Relates to #276, #139, #301
   and the technical report states no licence for the spawning data. Goes under NOTICE's "Terms not yet settled" and
   the new terms issue (D3).
 
+## Phase 4: the scores (2026-12-05)
+
+`data-raw/parameter_sets_spawn_score.R` at `bb3e5691`, log `scripts/logs/habitat/20261205_parameter_sets_spawn_score.txt`,
+2.2 min. 2,441,211 segments in the 125 spawning groups, 680,327 accessible. Common groups 116; `example_psf_fraser`'s
+own 53. Rendering check: 3,999 segments where `example_newgraph` and `default` disagree, 3,840 in groups bcfishpass's
+presence or method leaves out and link includes, 159 at a width of exactly 4 m; none for a negative gradient or a
+missing waterbody row (the plan's other two reasons occur on no disagreeing segment).
+
+- Corrections to the plan made while building: the sets read fwapg's MAD only (the committed verdict rule; the plan's
+  "each MAD source" was #276's rearing practice); link's method file omits KUSR, which neither presence table marks,
+  so the cw check covers the groups link models; fresh compiles rearing with spawning and rearing carries a near-river
+  pair, so a placeholder table is named and the spawning text is refused if it reads it.
+- **Stream lines, all line sources, common groups:** `default` captures 0.935 of the known spawning on 0.184 of the
+  accessible stream km (score +0.752, SE 0.020); `example_fptwg` +0.747 (worse than `default` by 0.005, SE 0.005);
+  `example_cwf` +0.711 (worse by 0.041, SE 0.017); `example_newgraph` is `default` but for the 159 width-4 segments.
+- The ladder's frontier on stream lines runs from +0.473 to +0.775; its top scores are MAD floors of 0.46 to 0.5 with
+  gradients of 20 to 30 %, 0.022 ahead of `default` (SE 0.018): level with it by the rule.
+- **River polygons:** every rule draws 0.90 to 0.95 of the accessible river-polygon km and 0.98 to 0.995 of the
+  known spawning there; scores +0.03 to +0.08. The ladder has 12 distinct river readings (one per gradient).
+- FISS points on stream lines: `default` +0.586 (capture 0.770); `example_cwf` worse (by 0.065, SE 0.025).
+- Nested, stream lines: the km `default` adds over `example_fptwg` (1,357 km between 4 % and 4.49 %) hold known
+  spawning at 1.48 times the background rate (SE 0.44). The 87 km of width-4 segments hold 0.27 km of it; with no
+  FISS point in them the bootstrap has no spread.
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
 | A blobless clone's `git log -S` fetched blob by blob and passed 2 min | Commit messages and bcfishpass issues instead |
+| link's method file omits KUSR, which no presence table marks | The cw check reads only groups link models |
 | `stats::aggregate()` drops groups whose key is NA (points on no segment) | Access as a character column, `none` off the network |
