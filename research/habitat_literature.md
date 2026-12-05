@@ -1,16 +1,27 @@
 # Habitat literature: what the sources say about CH and BT thresholds
 
-**Verified:** 2026-09-30 · **Issues:** #19 (this); input to NewGraphEnvironment/link#284 · **Produced by:**
-`data/literature_evidence.csv`, gated by `scripts/0280-literature-verify.R`
-(log `scripts/logs/habitat/*_literature_verify.csv`); sources in the group library's `Fisheries/habitat_modelling`
-collection (`scripts/0270`) and the `habitat_modelling` store.
+**Verified:** 2026-12-05, re-read against the 1,304 rows of `data/literature_evidence.csv` (#311; first written
+2026-09-30) · **Issues:** #19 (this); input to NewGraphEnvironment/link#284 · **Produced by:**
+`data/literature_evidence.csv`, gated by `scripts/0280-literature-verify.R`: the 2026-12-01 run
+(`scripts/logs/habitat/20261201_literature_verify.csv`) found a quote in its PDF for every row that has one (1,244
+rows) and passed the other 60 `none` rows. It was not rerun for this reading: no quote, value, page or key has
+changed since it ran. Sources are in the group library's `Fisheries/habitat_modelling` collection (`scripts/0270`)
+and the `habitat_modelling` store.
+
+**Scope.** This file's conclusions are about CH and BT, the two species link's parameters first needed sources for.
+The evidence table itself has since grown to 17 species codes (CH 296 rows, BT 183, CO 171, ST 163, GR 145, RB 88, WCT 64
+and fewer for the rest) and to temperature, flow, depth, velocity, fish length, groundwater, timing and passage
+variables. What each of those says is in its own file: `thermal_requirements.md`, `flow_requirements.md`,
+`access_gradients.md`, `bull_trout_life_history.md`, `grayling_life_history.md`, `coho_upper_fraser.md` and the
+species' `*_tuned.md` files (`README.md` lists them).
 
 The intrinsic-potential models behind several of these sources (Rebellato, Cooney & Holzer, Busch, Agrawal, Woll),
 and how each sized streams, are in `ip_models.md` (#29). Their threshold rows here carry a `model_id`.
 
 The table is the record; this file keeps the conclusions someone would otherwise re-derive from it. Every
 statement below has a gated row (a verbatim quote found in the cited PDF) or a `none` row saying what was
-searched.
+searched. The gate checks those rows, not this prose: `0280` quote-checks this file's own text only for the files in
+its `QUOTED_DEFAULT` list, which does not include it, so a sentence here is as right as its row's note.
 
 ## What these thresholds are
 
@@ -38,7 +49,10 @@ Table 1 (p. 6). Tracing each value back through it:
 | `rear_lake_ha_min`, `rear_wetland_ha_min` | — | No source for CH or BT. Rebellato's ≥ 200 ha lake rule is for sockeye; its wetland rule is for coho. |
 
 BT has no cited source anywhere in bcfishpass. Its access value, 25 %, is the provincial default (Norris &
-Mount 2016 p. 6), which Porter et al. 2014 say rests on bull trout swimming ability.
+Mount 2016 p. 6), which Porter et al. 2014 say rests on bull trout swimming ability. The sources that put bull trout
+in steeper reaches than that (Cannings & Ptolemy 1998 up to 30 %, the provincial guidebook and Washington's manual
+at 20 %) were added with #234 and are read in `access_gradients.md`; they are observations of where bull trout are,
+not tests of passage.
 
 ## Bull trout: what the literature does and does not give
 
@@ -56,7 +70,9 @@ holds the habitat thresholds.
   trimmed natal habitat at 15 %, with < 1 % of occurrences above it. Porter 2008 found BT CPUE highest in steeper
   streams.
 - **Width.** "< 2 m wetted" is the lower limit in two independent lines: Hagen et al. 2015 p. 23 (expert, migratory
-  spawners) and Dunham & Chandler 2001 (juvenile occurrence).
+  spawners) and Dunham & Chandler 2001 (juvenile occurrence). Hagen et al. 2020 p. 49 add that large-bodied
+  migratory spawners have built redds in stream sections as small as 2 m wetted, a small share of a population's redds. Isaak 2015
+  trimmed streams at about 1 m wetted, a summer-flow threshold applied to bull trout and cutthroat together.
 - **Stream order.** Sources disagree by life history. Williston adfluvial spawning is in 5th- to 6th-order
   streams (Hagen & Weber 2019); the BC management plan says 3rd order and smaller.
 

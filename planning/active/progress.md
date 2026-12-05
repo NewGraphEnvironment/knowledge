@@ -6,7 +6,14 @@
 - Created branch `342-backlog-move-31-research-files-re-verifi` off origin/main
 - Scaffolded PWF baseline from issue #342 with the drafted phases
 - Plan review ran (review-plan.md); its findings are folded into the phases
-- Next: parked 2026-12-04; paste the block under ### Resume into a fresh session
+- Next: parked 2026-12-04; paste the block under ## Session 2026-12-05 (resume)
+
+- Phase 1: `members_check` printed FREE for #311, #326, #327 and #328. Decided not to rerun `0280`: no gated column (quote, value, page, key, unit, variable) of the evidence CSV, and nothing in the registry, has changed since the passing 2026-12-01 run, so the headers cite its three logs.
+- Phases 2-5: each file re-read against its rows, tables and logs; headers now name the build every figure is on. Corrections: ip_models (MAD paragraph overtaken by wet's flow; width-model count 5 to 7), habitat_literature (scope paragraph, BT access pointer, two width lines), bt_spawning (repaired the orphan Status fragment; the #57/#73 sentence now says what the tuning found; build named as link 0.55.0's 2026-10-02 build), habitat_weights (build and the evidence-build ledger named).
+- Phase 6: README rows updated; `research_check.sh` OK on all four; no test reads the files; cross-citations read (`access_gradients.md:107`, `bull_trout_life_history.md:305`, `bull_trout_tuned.md:81,365`) and still hold.
+- Next: /code-check branch, archive, PR.
+
+### Resume into a fresh session
 
 ### Resume
 
