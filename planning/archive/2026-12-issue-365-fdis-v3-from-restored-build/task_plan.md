@@ -80,7 +80,7 @@ For the owner's yes with this plan:
 - [x] `lintr` per file, linter and line against `origin/main` in a worktree: no new lint
 - [x] `/code-check branch` clean (three-round floor)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 
 How each change is proved: the guards by tests that restore each defect (Phases 1, 2, 4); the archive by a restore into an empty tree at the same md5s (Phase 3); the whole by #219's recipe reaching `0299`'s local write on a restored checkout (Phase 5).
