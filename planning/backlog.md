@@ -138,7 +138,7 @@ spawning reaches, extending the parameter-set tables the habitat-map track's #27
 so under terms not yet settled), then #331, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
 #101; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and habitat-map (#301,
-`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and its `knowledge/fdis/v3` upload waits on Al's word; #339, whose asks look met: the archive's batch of
+`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and its `knowledge/fdis/v3` upload waits on Al's word, one of its two routes being move 8's evidence rebuild; #339, whose asks look met: the archive's batch of
 2026-11-29 holds the `fdis_sites.csv` the methodology bundle pins, and #219 records a fresh `PULL=TRUE` restore that gave
 it (2026-12-04); open on the owner's word to close it; #276
 done in PR #325; then #302 and #303, in #301's order), access (#132, `track:access`: #234 first, in move 9; #351, swim speeds quoted from Katopodis and Gervais (2016)'s database
@@ -219,7 +219,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 43 | #344 | research files folded, the last PR: #264, #292 | 2 | — | likely | the last of #272's three PRs; both are quoted literature reviews, so one `0280` quote check covers both |
 | 44 | #342 | research files re-verified: #311, #326, #327, #328 | 4 | — | likely | four files past the research-file check's age limit, each re-read against the rows, tables and `0280` logs it cites; one `0280` run, now that the gate passes (PR #316) |
 | 45 | #345 | the workbook second source, its effort read: #346, #333 | 2 | the date and distance tolerances of the match; whether the classes are a tracked table or a research file only; which new bcfishobs load the class-3 rate is read against; whether boat electrofishing's effort is comparable | — | split from #245 at move 18's gate; reads the workbooks and the database's bcfishobs snapshot in one sitting on the database's host; #346's effort read is #333's first task |
-| 46 | #177 | retunes on wet's discharge and link's full network: #348, #349 | 2 | one candidate run or two, and whether #349's full-network run also reads wet's discharge; whether the published table moves to the full network | — | each is a full regrade and a promotion, which batches 13 and 23 ride: one regrade and one promotion carry all three |
+| 46 | #177 | retunes on wet's discharge and link's full network: #348, #349 | 2 | one candidate run or two, and whether #349's full-network run also reads wet's discharge; whether the published table moves to the full network; whether #219's `knowledge/fdis/v3` upload waits for this batch's evidence rebuild, one of #219's two routes, or goes up first from the published build | — | each is a full regrade and a promotion, which batches 13 and 23 ride: one regrade and one promotion carry all three |
 | 47 | #357 | kokanee and sockeye items: duplicates merged, scans OCRed: #353, #352, #318 | 3 | which item each merge keeps; whether the two Fraser sockeye maps are worth a document each; which of #318's six catalogue captures is kept | — | one sitting with Zotero and the Web API key, one sync, one update and push of each store that held a dropped copy or a scan |
 | 48 | #358 | Zotero tooling after move 22: #337, #334 | 2 | — | likely | one review of the repo's Zotero read and write code; #334's re-file is the filing batch 49 may run |
 | 49 | #358 | every store document joined to its Zotero item: #338 | 1 | whether the unfiled harvest reports go into Zotero first; whether `peace` is rebuilt, renaming every document | — | after batch 48's re-file fix, through which the harvest reports would be filed |
@@ -833,7 +833,7 @@ on (it takes this repo's tuning to read fwapg's discharge, which the evidence bu
 balance, in flight, which changes the segment flows the evidence build reads. #349's run waits on link's re-model of
 its full build, which the move's state names. Gate: one candidate run or two, and whether #349's full-network run also reads wet's discharge, which would make
 #348's minimal-network run a comparison rather than the published table; whether the published table moves to the full
-network once #349's picks are in.
+network once #349's picks are in; whether #219's `knowledge/fdis/v3` upload waits for this batch's evidence rebuild, one of #219's two routes, or goes up first from the published build: every published threshold row names `knowledge/fdis/v3` as its evidence.
 
 **Touches:** `R/link_flow.R`, `tests/testthat/test-link_flow.R`, `scripts/0320-tune-run.R`, `data/archive_index.csv`, `data/thresholds.csv`, `data/thresholds_groups.csv`,
 `data/tune/`, `data/compare/`, `inst/vignette-data/`, `inst/method/settings.csv`
@@ -888,7 +888,7 @@ key-named files to report ids, and `peace` is key-named. A map covering every st
 (harvest-named, key-named and filename-named), written by a script and read by `0154` and `0156` without changing
 `origin_kind`, and `peace` rebuilt with Stuart & Chislett 1979's OCRed PDF. Eleven documents are named by filename
 and join nothing today. If the harvest reports go into Zotero first, `0150`'s comments on the key map and on the
-harvest stores change too, so this move waits on move 23, in flight, which edits `0150`. After batch 48, whose re-file fix is the
+harvest stores change too. The move waits on move 23, in flight, whose branch edits `scripts/0280-literature-verify.R`, which batch 48's #337 rewrites, and the instructions file. After batch 48, whose re-file fix is the
 filing this batch runs if the harvest reports go into Zotero first. `0154` is also in move 11, waiting on the owner's
 word to resume the report-priority work, whose #3 records the farm decision in `0154`'s columns. Gate: whether the
 harvest reports not yet filed go into Zotero first (`0153`), so `fraser` and `pine` are rebuilt from Zotero and carry

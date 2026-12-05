@@ -126,7 +126,7 @@ New moves:
   - Batch 49: #338 (one scripted map over every store document; `peace` rebuilt with the OCRed scan). Gate: whether the
     unfiled harvest reports go into Zotero first, through batch 48's fix; whether `peace` is rebuilt, renaming every
     document.
-  - Waits on move 23, in flight, which edits `scripts/0150-store.R`. Batch 49 changes that file's comments on the key
+  - Waits on move 23, in flight, whose branch edits `scripts/0280-literature-verify.R`, which batch 48's #337 rewrites, and the instructions file (code-check round 5: move 23's branch leaves `scripts/0150-store.R` alone). Batch 49 changes that file's comments on the key
     map and the harvest stores.
   - cred and wet have no open work on these subjects.
   - Model `opus`, by "multi-file code with real design choices": #338's gate decides a store's identity.
