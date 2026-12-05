@@ -56,3 +56,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-05
+
+- Resumed: main moved only `planning/backlog.md` since the park, merged; D1 answered in #343's body (keep per-key tables)
+- Completed: `research/fdis_export.md` folded to 2,975 words, 0 issue-headed sections; one stale claim fixed (fresh#266 closed)
+- Commits: this phase's commit
+- Next: Phase 2, `research/habitat_thresholds_tuned.md`
