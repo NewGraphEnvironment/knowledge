@@ -75,4 +75,5 @@ mandate; the merge stays with me.
   #346's fix. `members_check.sh --list`: #177 lists #348 and #349 under 46, #345 lists #346 and #333 under 45, #357
   lists #353, #352, #318 under 47, #358 lists #337, #334 under 48 and #338 under 49
 - `#9001`/`#9002` replaced by #357/#358 (8 places); tick check clean on a copy; `lanes` against `main`'s file prints
-  exactly the report's seven new `CLASH` lines and no `UNKNOWN`; model check clean; `prwaits` empty
+  exactly the report's seven new `CLASH` lines (six new pairs; 8 and 27
+  already clashed on `main`, and the pass adds paths to it) and no `UNKNOWN`; model check clean; `prwaits` empty

@@ -19,7 +19,8 @@ Start it with `/planning-init <this issue> park review`.
   move that reads this repo's thresholds (where the owner asked for #348 and #349), and its province-wide
   parent-gradient build; cred and wet have nothing open on a snapshot, a store's item record or the annual discharge.
 - Moves 23 (#307) and 31 (#342) were in flight (branches on origin); no PR was open.
-- The draft's `lanes`, its seven new `CLASH` lines and how each is settled are in `task_plan.md`; `backlog_moves.sh
+- The draft's `lanes`, its seven new `CLASH` lines (six new pairs: 8 and 27 already clashed on
+  `main`) and how each is settled are in `task_plan.md`; `backlog_moves.sh
   list` and `next` parse the draft; `unplaced` over it names only #354.
 - `origin/main` moved to 3f725956 during the read (the baselines track's `#281 done` edit, which this pass also made);
   the branch was fast-forwarded and the draft rebuilt on that file before the baseline.

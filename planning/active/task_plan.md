@@ -47,15 +47,14 @@ gate is the go. These mechanism choices were made while drafting, each with why.
   - Its home comes after move 32, whose batch 45 edits the same file.
 - **Batch 48 names the instructions file's guarded-copy paragraph in words, not as a backticked path.** The backlog's
   track paragraph leaves a line edit of that file unordered, but for a track item or single only. Applying it to a
-  move's batch extends that rule, and the batch says so. A backticked path would make move 34 wait on the seven open
-  moves whose Touches name it (13, 23, 25 to 28 and 32).
+  move's batch extends that rule, and the batch says so.
 - **Move 8 opens now, and stays after moves 13 and 27 (option a; the owner, in #354's body, "Answered at the plan
   gate, 2026-12-05").** The owner's ask at link's plan gate is also the word for the next full retune. Move 8's state
   reads `open`, naming that #349's run waits on link's re-model of its full build and that the promotion still waits on
   the owner's word after the candidates. Its `waits on` stays 12, 13, 19, 27, 32. Batch 46's gate loses its first
   question, and #177's state paragraph and batch 46 section say the same.
 - **Batch 48's cred floor is `0150`'s, 0.13.0.** #337 asked for 0.12.0, which is what `crd_zot_snapshot()` needs. One
-  floor across the repo's cred readers is simpler, and both Macs run cred 0.17.0.
+  floor across the repo's cred readers is simpler.
 
 ## The report
 
@@ -155,10 +154,11 @@ only moves 23 and 31, both in flight.
 
 ### The lanes this pass makes
 
-`backlog_moves.sh lanes` over the draft prints seven `CLASH` lines that `main`'s file does not:
+`backlog_moves.sh lanes` over the draft prints seven `CLASH` lines that `main`'s file does not, six new pairs (8 and 27 already clashed on `main`; this pass
+adds paths to that line):
 
 - **8 and 13** (`inst/method/settings.csv`) and **8 and 27** (the method register, the methodology article,
-  `inst/vignette-data/`): move 8 waits on 13 (added) and already waits on 27. Option (b) below reverses both.
+  `inst/vignette-data/`): move 8 waits on 13 (added) and already waits on 27, as the owner chose (option a, "Decided at the gate").
 - **11 and 34** (`scripts/0154-corpus-tag.R`): this changes a row the owner already has. Move 11 waits on move 34,
   because move 11 has been parked on the owner's word since 2026-09-04, and a new move waiting on a parked one would
   never start.
