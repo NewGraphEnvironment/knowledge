@@ -75,3 +75,9 @@ mandate; the merge stays with me.
 - Completed: `research/bayesian_alignment.md` folded to 2,886 words; anchors current; quotes 23 → 17; the check passes
   on the file and the article
 - Next: Phase 4, README rows and the citation sweep
+
+## Phase 4, 2026-12-05
+
+- Completed: README rows; citation sweep (no citer needed rewording); `research_check.sh` OK on all four files;
+  measurement recorded in `findings.md`
+- Next: Validation (tests, `/code-check branch`), archive, PR

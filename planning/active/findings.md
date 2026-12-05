@@ -86,6 +86,31 @@ Result: 7,275 → 2,449 prose words, 8 → 0 issue-headed sections: `research_ch
 
 Result: 4,836 → 2,886 prose words, 0 issue-headed sections: `research_check.sh` OK.
 
+## Phase 4: README, citers and the sweep (2026-12-05)
+
+- `research/README.md`: the three rows rewritten to what each folded file now covers.
+- Citation sweep (`CLAUDE.md`, `scripts/`, `R/`, `tests/`, `vignettes/`, `research/`, `data-raw/`, `inst/`,
+  `_pkgdown.yml`, `NEWS.md`, `data/*.md`): every heading a citer quotes resolves ("Placement", "The site span", "At
+  1.96 SE"; "Limits" and "Method" unquoted), the facts `scripts/0230`'s and `0240`'s design notes send readers to are
+  in the folded `fdis_export.md`, the floodplain `data-raw/vignette_chinook.R:24` points to is in the thresholds file,
+  and `minimal_network_tuning.md`'s "first results section" is the published run's. `fdis_export` in `0299`, `0310`,
+  `inst/receipt/*.yaml` and `test-publish.R` is the receipt input's name, not the file. `NEWS.md` entries are history
+  and stay. No citer needed rewording, so `minimal_network_tuning.md` (2,997 words) is untouched.
+- `research_check.sh` over the four files: all OK; `--added origin/main` prints no new issue-headed heading.
+
+## Measurement
+
+| file | prose words, before → after | issue-headed sections | verified |
+|---|---|---|---|
+| `research/fdis_export.md` | 5,287 → 2,975 | 6 → 0 | 2026-09-26 → 2026-12-05 |
+| `research/habitat_thresholds_tuned.md` | 7,275 → 2,447 | 8 → 0 | 2026-11-13 → 2026-12-05 |
+| `research/bayesian_alignment.md` | 4,836 → 2,886 | 0 → 0 | 2026-11-12 → 2026-12-05 |
+| `research/minimal_network_tuning.md` | 2,997 → 2,997 | 0 | unchanged |
+
+The plan forecast cuts of 43 %, 59 % and 38 %; the folds cut 44 %, 66 % and 40 %. The floor was set by the facts the
+citers send readers to (fdis) and by the quotes and argument each verdict rests on (alignment); the thresholds file went
+furthest because its per-run tables repeated each key and tables cost no prose words.
+
 ## Errors Encountered
 
 | Error | Resolution |

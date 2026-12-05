@@ -76,10 +76,10 @@ Pass condition: `research_check.sh` reads `OK` for all four files.
 
 ## Phase 4: README, citers and the sweep
 
-- [ ] `research/README.md`: each of the three rows says what its folded file now covers
-- [ ] Citation sweep: `grep -rn` each folded file's name and each pinned heading across `CLAUDE.md`, `scripts/`, `R/`, `tests/`, `vignettes/`, `research/`, `NEWS.md`, `data-raw/`, `inst/`, `_pkgdown.yml`, `vignettes/` (`tuning-method.Rmd`, `tuning-bayesian-practice.Rmd` and its `.bib`); every citer still resolves
-- [ ] `research_check.sh` over the three files and `research/minimal_network_tuning.md` (stays OK)
-- [ ] Measurement: prose words and issue-headed sections before and after, for the archive README
+- [x] `research/README.md`: each of the three rows says what its folded file now covers
+- [x] Citation sweep: `grep -rn` each folded file's name and each pinned heading across `CLAUDE.md`, `scripts/`, `R/`, `tests/`, `vignettes/`, `research/`, `NEWS.md`, `data-raw/`, `inst/`, `_pkgdown.yml`, `vignettes/` (`tuning-method.Rmd`, `tuning-bayesian-practice.Rmd` and its `.bib`); every citer still resolves
+- [x] `research_check.sh` over the three files and `research/minimal_network_tuning.md` (stays OK)
+- [x] Measurement: prose words and issue-headed sections before and after, for the archive README
 
 ## Validation
 
