@@ -144,8 +144,11 @@ if (!identical(sort(sets$set[sets$spawn_scored & sets$set != "link_default"]), s
 g_common <- Reduce(intersect, lapply(sets_common, draws))
 g_common <- sort(g_common[g_common %in% pres_link])
 g_own <- sort(draws(sets_own)[draws(sets_own) %in% pres_link])
-lm_spawn <- link_method$model[match(wsg_spawn, link_method$watershed_group_code)]
-if (!all(lm_spawn %in% "cw")) stop("link's method file reads MAD or nothing in a spawning group", call. = FALSE)
+# link's compiled predicate is its cw one, so link's method file must read cw in every spawning group link models
+lm_spawn <- link_method$model[match(intersect(wsg_spawn, pres_link), link_method$watershed_group_code)]
+if (!all(lm_spawn %in% "cw")) {
+  stop("link's method file reads MAD or nothing in a spawning group link models", call. = FALSE)
+}
 say("groups: %d holding known spawning; common %d; %s's own %d", length(wsg_spawn), length(g_common), sets_own,
     length(g_own))
 wsg_read <- sort(unique(c(g_common, g_own, wsg_spawn)))
