@@ -65,12 +65,12 @@ For the owner's yes with this plan:
 - [x] `inst/receipt/fdis.yaml`'s comment: `evidence` is the receipt's `recipe_id`, or the visit tables' md5s as a version id for the build from before receipts that the grades name; `test-receipt.R`'s pins still hold.
 
 ## Phase 5: #219's recipe and the dry run
-- [ ] Edit #219's body: after the restore and `PLACE=FALSE 0230` / `ONLY=passes 0240`, run `0290`, `SCHEMA=fresh_default_minimal 0294` (on the host holding the published build; check that schema's run is the ledger's `link_run_uid` first) and `SCHEMA=fresh_default_minimal 0296`, then `0299`; the restore now brings the two 0310 tables; drop the `fdis_sites` copy-in sentence if the restore gives `081ef5be…`. Update its "Blocked" line to point at this work's outcome, correct the ledger it names to `-derived_minimal`, and say the recipe needs `main` after this PR (review finding 13). Correct #365's own body the same way.
-- [ ] Run that recipe in this worktree through `0299` without `PUBLISH`; read `data/fdis/publish/manifest.json` (16 tables, rows, schemas) and `receipt.json` (`inputs.evidence.version_id` = the three md5s). Record the numbers in `findings.md` and in #219's body.
+- [x] Edit #219's body: after the restore and `PLACE=FALSE 0230` / `ONLY=passes 0240`, run `0290`, `SCHEMA=fresh_default_minimal 0294` (on the host holding the published build; check that schema's run is the ledger's `link_run_uid` first) and `SCHEMA=fresh_default_minimal 0296`, then `0299`; the restore now brings the two 0310 tables; drop the `fdis_sites` copy-in sentence if the restore gives `081ef5be…`. Update its "Blocked" line to point at this work's outcome, correct the ledger it names to `-derived_minimal`, and say the recipe needs `main` after this PR (review finding 13). Correct #365's own body the same way.
+- [x] Run that recipe in this worktree through `0299` without `PUBLISH`; read `data/fdis/publish/manifest.json` (16 tables, rows, schemas) and `receipt.json` (`inputs.evidence.version_id` = the three md5s). Record the numbers in `findings.md` and in #219's body.
 
 ## Phase 6: Docs and close
-- [ ] `CLAUDE.md` (the FDIS and archive paragraphs: the archive now keeps the two tables, under the build a default restore takes only, review finding 6; v3 names a pre-receipt build by md5s), `scripts/README.md` where it lists the recipe, `NEWS.md` bullet; `research/run_archive.md` if it lists the archived files.
-- [ ] Update the memory note `published-evidence-extra-tables` once the tables are in the archive.
+- [x] `CLAUDE.md` (the FDIS and archive paragraphs: the archive now keeps the two tables, under the build a default restore takes only, review finding 6; v3 names a pre-receipt build by md5s), `scripts/README.md` where it lists the recipe, `NEWS.md` bullet; `research/run_archive.md` if it lists the archived files.
+- [x] Update the memory note `published-evidence-extra-tables` once the tables are in the archive.
 
 ## Owed at the end (reported, done after merge)
 - [ ] The `knowledge/fdis/v3` upload, `PUBLISH=TRUE 0299`, stays #219's box, on Al's word.

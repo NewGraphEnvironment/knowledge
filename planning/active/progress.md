@@ -21,3 +21,10 @@
 - Completed 2b: evidence-only plans resolve the records through the index as a restore does; an extra table archived once is never overwritten; a restore of a build without the two tables refuses copies in the target; `0336`'s listing marks what is already archived. 28 tests in `test-archive.R`; each new guard's mutation turns it red.
 - Restored the published run into this worktree (`0336 PULL=TRUE`, 20:08Z): `visits_link` `c746c582…`, `fdis_sites` `081ef5be…`.
 - Next: Phase 4
+
+## Phases 3-6, 2026-12-05
+- Phase 4 tail: the recipe on the restored worktree reached `0299`'s local write with 16 tables (findings.md).
+- Phase 3: `EVIDENCE_ONLY=TRUE 0336` stored the two tables under `cf4f0020…` (2 new, 7 held); a restore into a scratch tree holding only the 7 records brought both back at their md5s. `0336`'s closing line now counts what was new and sent.
+- Phase 5: with the two tables restored instead of copied, `0299` wrote 16 tables byte-identical to the copy-in run; the receipts differ only in the knowledge commit. #219's recipe rewritten (four numbered steps, `SCHEMA=fresh_default_minimal` for 0294 and 0296, needs `main` after this PR) and its stale archive note corrected; #365's body corrected (the ledger, the schema).
+- Phase 6: NEWS, CLAUDE.md, `scripts/README.md`, `research/run_archive.md`; the memory note updated outside the repo.
+- Next: Validation (tests, lintr, `/code-check branch`)
