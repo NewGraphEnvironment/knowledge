@@ -64,3 +64,15 @@ mandate; the merge stays with me.
 - Step 5's re-list: no `GO-CLOSED`, no `GO-MERGED`; one `GO-NEW`, #355 (`knw_compare_rules()` and fresh 0.54.0),
   left for the next pass
 - `planning/backlog.md` written from the draft; coverage check: all 88 frozen issues placed (#354 exempt)
+
+## Phases 2 to 4, 2026-12-05 (UTC)
+
+- Scan: `public_leak_scan` clean on `planning/backlog.md`, both umbrella drafts, the research issue's body and #177's
+  and #345's edited bodies
+- Filed move 33 as #357, move 34 as #358, and the research issue (the `grayling_habitat.md` fold) as #359; #356 was
+  taken by someone else meanwhile
+- #177 gains batch 46 and its state paragraph reads open (the owner's answer a); #345 gains #346 and drops its wait on
+  #346's fix. `members_check.sh --list`: #177 lists #348 and #349 under 46, #345 lists #346 and #333 under 45, #357
+  lists #353, #352, #318 under 47, #358 lists #337, #334 under 48 and #338 under 49
+- `#9001`/`#9002` replaced by #357/#358 (8 places); tick check clean on a copy; `lanes` against `main`'s file prints
+  exactly the report's seven new `CLASH` lines and no `UNKNOWN`; model check clean; `prwaits` empty

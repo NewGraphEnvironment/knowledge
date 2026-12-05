@@ -320,26 +320,26 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 2: Scan (`/backlog-sweep` step 6)
 
-- [ ] Draft the two new umbrella bodies to `$GD/umbrella_33.md` and `$GD/umbrella_34.md` after the go stamp, with
+- [x] Draft the two new umbrella bodies to `$GD/umbrella_33.md` and `$GD/umbrella_34.md` after the go stamp, with
   `UMBRELLAS=2`. Scan the research issue's body and #177's and #345's edited bodies beside them, through
   `public_leak_scan`
-- [ ] Scan `planning/backlog.md` and the drafts. Any body the scan makes you rewrite is shown to the owner again
+- [x] Scan `planning/backlog.md` and the drafts. Any body the scan makes you rewrite is shown to the owner again
   before it is filed
 
 ## Phase 3: File (`/backlog-sweep` step 7)
 
-- [ ] File the two new umbrellas and the research issue through `--body-file`. Write the umbrella numbers in place of
+- [x] File the two new umbrellas and the research issue through `--body-file`. Write the umbrella numbers in place of
   `#9001` and `#9002` in the Moves table, the Order table and batch sections 47 to 49
-- [ ] Edit #177's and #345's bodies as "Umbrella bodies this pass edits" says (`gh issue view --json body` into a
+- [x] Edit #177's and #345's bodies as "Umbrella bodies this pass edits" says (`gh issue view --json body` into a
   file, revise, `gh issue edit --body-file`). Then run `members_check.sh --list` on each, which must list #348 and
   #349 under batch 46 and #346 under batch 45
-- [ ] Tick check on a copy, then `lanes` again: each new row's `lane` and `waits on` match this report's lanes
-- [ ] Model check
-- [ ] No agreed closures, so no closing comments
+- [x] Tick check on a copy, then `lanes` again: each new row's `lane` and `waits on` match this report's lanes
+- [x] Model check
+- [x] No agreed closures, so no closing comments
 
 ## Phase 4: Commit (`/backlog-sweep` step 8)
 
-- [ ] `prwaits`/`unwait` on the branch's file, then commit `planning/backlog.md` on this branch, never `main`:
+- [x] `prwaits`/`unwait` on the branch's file, then commit `planning/backlog.md` on this branch, never `main`:
   "Backlog pass: 2 moves, 4 batches, 0 closures"
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 
@@ -351,11 +351,11 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Validation
 
-- [ ] Coverage check names nothing but #354
-- [ ] Tick check: every open move ticks cleanly on a copy
-- [ ] `lanes` on the committed file prints no `CLASH` this report did not name, and no `UNKNOWN`
-- [ ] `members_check.sh --list` on #177, #345 and both new umbrellas lists each batch's members as the file does
-- [ ] Public scan clean on the file and every body filed or edited
+- [x] Coverage check names nothing but #354
+- [x] Tick check: every open move ticks cleanly on a copy
+- [x] `lanes` on the committed file prints no `CLASH` this report did not name, and no `UNKNOWN`
+- [x] `members_check.sh --list` on #177, #345 and both new umbrellas lists each batch's members as the file does
+- [x] Public scan clean on the file and every body filed or edited
 - [ ] `/code-check` clean
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
