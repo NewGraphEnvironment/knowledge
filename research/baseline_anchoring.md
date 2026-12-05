@@ -121,7 +121,7 @@ one-SE picks' gradient, but it chooses no less: the width floor and the exceptio
 start (logs `scripts/logs/habitat/20261204_tune_anchor_check-gr-{control,proposed}.*`,
 `20261204_baseline_repick-GR_rear.*`; the write-up is `research/grayling_habitat.md`).
 
-## Chinook rearing: the baseline from the literature (#331)
+## Chinook rearing: a baseline from the literature
 
 On both readings the pick from `default` is the best rule (minimal network `mad>=0.75|g<=0.09|Q3@D1000`, #92's
 `mad>=0.75|g<=0.11|Q3@D1000`), so the width start chooses nothing; the flow start's pick sits one part from it, the size
