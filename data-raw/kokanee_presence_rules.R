@@ -95,11 +95,11 @@ classify <- function(present) {
 rule <- lake_other | above_lake
 cls <- classify(rule)
 
-# ---- the variants D leaves open, and link's alternatives the file can express ----
+# ---- the variants left to link's choice (SK above a barrier; introduced kokanee, by a stand-in), and link's alternatives ----
 sk_above <- p$watershed_group_code %in% sk$watershed_group_code[sk$n_above_barrier > 0]
 v_sk <- rule | sk_above                                      # also any SK record above a barrier (no lake test: the file has none for SK)
 v_native <- rule & p$n_hist_zone > 0                         # only where a record carries a historical zone of KO
-alt_lake_above <- above_lake                                  # link's "a lake record above a barrier", as the file has it
+alt_lake_above <- above_lake                                  # nearest to link's "a lake record above a barrier": KO above a barrier with a lake above it
 alt_no_sk_only <- a1 & !(p$n_lake_records > 0 & p$n_lake_records == p$n_known_sockeye_lake)
 sk_new <- setdiff(sk$watershed_group_code[sk$n_above_barrier > 0], ko$watershed_group_code)
 

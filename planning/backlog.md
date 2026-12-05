@@ -601,9 +601,9 @@ in one sitting, after move 22 fixed the item writes, the push log and the store 
 floodplain stores, was left unplaced at move 23's gate (2026-12-04, recorded in #307's body), for the next sweep.
 Gate: the collection's name and parent, its scope and build list, the counting rule offered to link.
 
-**Touches** (#304, corrected on #307's branch, 2026-12-04): a new `data/sockeye_kokanee_members.csv`, a new
+**Touches:** (#304, corrected on #307's branch, 2026-12-04) a new `data/sockeye_kokanee_members.csv`, a new
 `data/sockeye_kokanee_additions.csv`, a new `research/kokanee_sockeye.md`, a new `data-raw/kokanee_presence_rules.R`,
-`scripts/0280-literature-verify.R` (one line of `QUOTED_DEFAULT`; open #337 edits the same script), `inst/NOTICE.md`,
+`scripts/0280-literature-verify.R` (one line of its quoted-files list; open #337 edits the same script), `inst/NOTICE.md`,
 `research/README.md`, `scripts/README.md`, `CLAUDE.md`.
 
 ### 34. The evidence gate passes again

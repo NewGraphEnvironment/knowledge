@@ -17,8 +17,8 @@ Pages are the PDF's page numbers, not the printed ones.
 - **The 11 undecided groups are those the literature cannot settle from records alone.** In five (ADMS, KISP, MORR,
   SUST, UTRE) every lake record is in a known sockeye lake that anadromous fish reach, where a juvenile kokanee and a
   juvenile sockeye look alike. In six (DRIR, LHAF, LPCE, MCGR, STUR, TABR) no record is in a lake or above a barrier.
-- **Two choices are link's, not the literature's:** whether sockeye records above a barrier count as kokanee (adds 2 groups; the file cannot test those records for a lake) and whether introduced kokanee count beside native ones (the file cannot tell them apart).
-  Both are counted below.
+- **Two choices are link's, not the literature's:** whether sockeye records above a barrier count as kokanee (adds 2 groups; the file cannot test those records for a lake) and whether introduced kokanee count beside native ones (the file cannot tell them apart, so only a
+  stand-in, a record with a historical zone of kokanee, is counted below).
 - **No source sets a number of records, sites or a lake area for calling kokanee present.** The one lake-area figure
   found is for lake-type sockeye, and rests on a personal communication.
 
@@ -35,7 +35,7 @@ within many lake systems" (gottesfeld_rabnett2007SkeenaFish, p. 66).
 
 The two forms often share a lake. McCart studied the two forms where both "types inhabit Babine Lake, British Columbia,
 a tributary of the Skeena River system" (mccart1970polymorphicpopulation, p. 3). A population can also move between the
-forms: O. nerka landlocked behind the Coquitlam and Alouette dams "originated from relatively few anadromous individuals
+forms: the low genetic diversity of O. nerka landlocked behind the Coquitlam and Alouette dams suggests they "originated from relatively few anadromous individuals
 that residualized after downstream migration was largely prevented by the construction of dams"
 (godbout_etal2011Sockeyesalmon, p. 1), and once they could migrate again "both populations appear capable of reverting
 to a successful anadromous form, even after 25 generations" (godbout_etal2011Sockeyesalmon, p. 1). So a lake-resident O.
@@ -58,12 +58,13 @@ v0.95.1). McPhail's *Freshwater Fishes of British Columbia* (2007) could not be 
 
 ## Which records count as kokanee (link's first question)
 
-A record coded kokanee (`KO`) above a barrier that sockeye cannot pass is a lake-resident O. nerka, whatever its
-descent, and is what link maps as kokanee. A sockeye (`SK`) record above such a barrier is the same fish under the other
-code: the forms are one species, and above the barrier no fish can be anadromous. Whether those records count is link's
+A record coded kokanee (`KO`) above a barrier that sockeye cannot pass cannot be an anadromous fish, whatever its
+descent; where a lake lies above the barrier it is a lake-resident O. nerka, what link maps as kokanee. A sockeye (`SK`)
+record above such a barrier is no anadromous fish either, since the forms are one species, but link's file cannot say
+whether a lake lies above it. Whether those records count is link's
 choice, and the variant is counted below.
 
-A barrier needs a source that names it. Kokanee live in Thutade Lake, and "Cascadero Falls located downstream of the
+In the literature a barrier is one a source names. Kokanee live in Thutade Lake, and "Cascadero Falls located downstream of the
 outlet from Thutade Lake is impassable" (paigen_wilsonj_markshrimpton2021GeneticPopulation, p. 36). The DFO method that
 classed sockeye conservation units treated a lake as reachable by sockeye unless a map showed a barrier: where the
 catalogue was silent and "there was no evidence of waterfalls, cataracts, or abrupt elevation changes, then the sockeye
@@ -71,6 +72,9 @@ were assumed lake-type" (holtby_ciruna2007Conservationunits, p. 25).
 
 In link's measures, a barrier is one whose `blocks_species` holds `KO`: a falls, a gradient over link's access limit, or
 a user-defined barrier. link gives kokanee and sockeye the same access gradient (0.15), and a falls blocks every species, so a barrier that blocks one blocks the other.
+Most are modelled gradient barriers that no source names: of the 91 groups with a record above a barrier with a lake
+above it, 50 have gradient barriers alone above their records, as do all nine that the rule marks present on that ground
+alone (CANO, FINL, INGR, KHOR, LOMI, MIDR, OSPK, PARA, TOOD).
 
 ## Kokanee records in sockeye lakes (link's second question)
 
@@ -124,7 +128,8 @@ egg size was used because "Native kokanee have smaller eggs than do the larger-b
 Whether introduced kokanee count beside native ones is a decision about what link's map is for, not a question the
 literature answers. link's counting records already leave out releases. The measures file carries nothing that marks a
 record as from an introduced population; its one related column, a record on a stream with a historical distribution
-zone of kokanee, comes from the same pre-2001 provincial database as the records, so it is not independent of them.
+zone of kokanee, comes from the same pre-2001 provincial database as bcfishobs's FISS records, so it is not independent
+of those records, a share of the counting records the file cannot measure.
 
 ## The rule, in link's fields
 
@@ -158,12 +163,12 @@ sites; 15 with records above a barrier and no lake above it) and stops on any mi
 Of the 126 present under the rule, 117 have a record in a lake not on the sockeye list and 91 a record above a barrier
 with a lake above it; 82 have both. Five of the ten groups with records in known sockeye lakes and none above any barrier (BOWR, CLAY, FRAN, FRCN, HORS) are present on records in other lakes. Counting `SK` records above a barrier adds ADMS and DRIR (DRIR has no `SK` lake record; link computes a lake above a barrier for `KO` only, so the variant cannot ask for one),
 and eleven more groups have such `SK` records and no `KO` row at all, which link's pending list does not reach.
-Requiring a historical zone drops 72 groups; since the zones come from the same database as the records, that variant
-tests the database against itself.
+Requiring a historical zone drops 72 groups; since the zones come from the same database as the FISS records among the
+counting records, that variant partly tests the database against itself.
 
 link's third alternative marks 126 groups present too, but not the same 126. It alone marks LHAF, LPCE and TABR, whose
 records are all in streams below any barrier, at two or more sites. The rule alone marks MIDR, OSPK and PARA, which have
-records above a barrier with a lake above it: MIDR's lake records are all in known sockeye lakes, and OSPK and PARA have
+records above a modelled gradient barrier with a lake above it: MIDR's lake records are all in known sockeye lakes, and OSPK and PARA have
 one site each.
 
 ## What the rule is not
