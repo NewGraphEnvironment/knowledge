@@ -158,6 +158,34 @@ No value the owner confirmed moved. The other rows of the 60 (18, 30, 60, 64, 68
 275, 276, 278, 3) are cited by no register row; they carry the audits made when they were drafted and #311's re-read
 (`research/habitat_literature.md`, "Where the modelled values come from").
 
+## Phase 2: the retune from the proposed start (2026-12-05)
+
+- **Offline** (`data-raw/baseline_repick.R`, `KEY=CH_rear`, knowledge 1ce28254, register md5 19337670; log
+  `scripts/logs/habitat/20261205_baseline_repick-CH_rear.*`): each table's own start repicks its own picks first.
+  From the register (`width>=1.5|g<=0.0549|none`, flow start `mad>=0.5|g<=0.0549|none`):
+  - minimal network: pick `mad>=0.75|g<=0.09|Q3@D1000` (unchanged, the best); flow pick `mad>=0.5|g<=0.09|Q3@D1000`,
+    7.6 behind (SE 17.7), where link's start gave `mad>=0.28|...`, 25.7 behind (SE 27.4); one part (the size) from the
+    best either way. 1.96 SE: width start `mad>=1|g<=0.0549|Q3@D1000` (unchanged); flow start
+    `mad>=0.5|g<=0.0549|Q10@D1000`, where it was `mad>=0.28|g<=0.0549|Q3@D1000` (the size and the exception's river
+    size move).
+  - #92's full network (`5500b94a`): pick `mad>=0.75|g<=0.11|Q3@D1000` (unchanged); flow pick
+    `mad>=0.5|g<=0.11|Q3@D1000`, 6.5 behind (SE 17.5), where it was 0.28, 24.8 behind (SE 26.9). 1.96 SE: width start
+    `mad>=0.75|g<=0.0549|Q3@D1000` (unchanged), flow start `mad>=0.5|g<=0.0549|Q3@D1000` (was 0.28).
+  - The forecast in the plan held on every number it gave.
+- **Proposed DEV run** (`START=register DEV_DIR=data/tune/dev_ch_baseline`, 1.0 min): the log names the register's
+  md5 and the substituted start; the grid's 6,149 rules are the control's; scores equal the control's on every rule
+  (`20261205_tune_table_compare-ch-proposed-vs-control.txt`); its picks at 1 and 1.96 SE from both starts equal the
+  offline repick's. DEV logs `scripts/logs/habitat/20261205_tune_run-ch-dev-{control,proposed}.txt`.
+- **Anchoring** (`20261205_tune_anchor_check-ch-{control,proposed}.*`): the control's row equals the 2026-11-04 minimal
+  row; the proposed row differs only in the flow pick (0.5 for 0.28; 0.43 SE behind for 0.94). The width start's pick is
+  the best on both, so the start chooses nothing there; the flow start's pick stays one part (the size) from the best.
+- **Where the starts score** (minimal network): every start is far outside the region, link's width `default`
+  238.3 behind (SE 95.0), link's flow start (0.28) 199.3 (SE 84.8), the proposed flow start (0.5) 213.4 (SE 84.2). The
+  region (102 rules) holds MAD floors from 0.1 to 1 m³/s (16 at 0.5) and gradients 7 % to 30 %, every rule with a
+  near-river exception. So a MAD floor of 0.5 is one the data admits, and no start without the exception is.
+- **bcfishpass's values are `default`'s** (link's `configs/bcfishpass` CH row holds the same six values and no
+  exception), so the pick from them is the pick from `default` on every reading; no third start was run.
+
 ## Errors Encountered
 
 | Error | Resolution |

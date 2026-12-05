@@ -152,32 +152,32 @@ The options as they were put, kept for the record:
 
 Expected before the runs (the review's offline forecast, under the option chosen): see open decision 1.
 
-- [ ] Stage the published run's evidence in the worktree as #280 did: `data/fdis/derived_minimal/` and
+- [x] Stage the published run's evidence in the worktree as #280 did: `data/fdis/derived_minimal/` and
   `data/fdis/build/fish.rds` from a copy whose md5s are the summary's `evidence_md5`
   (`c746c582;6a2e28f1;2e0f0f41`; else `PULL=TRUE scripts/0336-archive.R` for run `20261103_0838`); `LINK_REPO`
   holds `193cb8aa`
-- [ ] `KEY=CH_rear Rscript data-raw/baseline_repick.R`: the offline after on both readings, both starts, 1 and 1.96 SE
+- [x] `KEY=CH_rear Rscript data-raw/baseline_repick.R`: the offline after on both readings, both starts, 1 and 1.96 SE
   (its own check that the table's start reproduces the table's picks runs first); log committed under
   `scripts/logs/habitat/`; compare with the forecast
-- [ ] Control: `EVIDENCE_DIR=data/fdis/derived_minimal DEV=1 SPECIES=CH DEV_DIR=data/tune/dev_ch_control`
+- [x] Control: `EVIDENCE_DIR=data/fdis/derived_minimal DEV=1 SPECIES=CH DEV_DIR=data/tune/dev_ch_control`
   reproduces the published `data/tune/CH_rear_tune.csv`'s `dev_heldout`, `ddev_best` and `in_region` for every rule
   (within 1e-6) and its picks, through `data-raw/tune_table_compare.R` with `PICKS=recommended,recommended_flow`; a
   break goes to findings and stops the phase
-- [ ] Proposed (only where a rearing value is `proposed`): the same with `START=register
+- [x] Proposed (only where a rearing value is `proposed`): the same with `START=register
   DEV_DIR=data/tune/dev_ch_baseline`; scores equal the control's for every rule (`tune_table_compare.R`,
   `PICKS=recommended`, since the flow pick is expected to move), and its flow and 1.96-SE picks equal the offline
   repick's
-- [ ] `data-raw/tune_anchor_check.R` with `TUNE_DIR=data/tune/dev_ch_control LABEL=ch-control` and
+- [x] `data-raw/tune_anchor_check.R` with `TUNE_DIR=data/tune/dev_ch_control LABEL=ch-control` and
   `TUNE_DIR=data/tune/dev_ch_baseline LABEL=ch-proposed`; commit both anchor logs and both `0320` DEV logs (which name
   the substituted values and the register's md5) under `scripts/logs/habitat/`
-- [ ] Read, beside the "before" (the minimal-network and #92 rows of the 20261104 anchor logs): whether each start's
+- [x] Read, beside the "before" (the minimal-network and #92 rows of the 20261104 anchor logs): whether each start's
   pick moves; that the published rule stays in the region (by construction, said so); the picks from link's `default`
   (= bcfishpass's values) and from the proposed start, and the best; `default_in_region`, `default_ddev` and the 1.96
   picks
 
 ## Phase 3: Read the spawning rows against the known spawning reaches
 
-- [ ] From `data/tune/parameter_sets/ch_spawn_scores.csv` (group set `common`, branch `stream`, reading `lines_all`):
+- [x] From `data/tune/parameter_sets/ch_spawn_scores.csv` (group set `common`, branch `stream`, reading `lines_all`):
   `link_default` (width-based), `ladder:width>=4|g<=0.0449|none`, `ladder:mad>=0.46|g<=0.0449|none`, the best rule,
   and the ladder rule of any changed spawning value; no run. A changed value off the ladder goes under
   `## Open decisions` (scoring it rewrites #323's tables)

@@ -69,3 +69,9 @@ mandate; the merge stays with me.
 - Chinook's six register rows; the test pins grayling's spawning-MAD block and adds three chinook blocks, each shown to
   fail on its restored defect
 - `devtools::test()` 0 failed (LINK_REPO=../link at v0.106.0)
+
+## Phases 2 and 3, 2026-12-05
+- Evidence staged; control DEV run reproduces the published chinook table exactly; offline repick and proposed DEV run
+  agree: the pick stays `mad>=0.75|g<=0.09|Q3@D1000`, the flow start's pick moves 0.28 → 0.5 (7.6 behind, SE 17.7)
+- Spawning read from #323's scores: the 0.46 MAD at 4.49 % is level with `default`, the best rule better
+- Logs: `scripts/logs/habitat/20261205_{baseline_repick-CH_rear,tune_table_compare-ch-*,tune_anchor_check-ch-*,tune_run-ch-dev-*}*`
