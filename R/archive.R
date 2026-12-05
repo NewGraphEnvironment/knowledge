@@ -179,10 +179,10 @@ knw_archive_setup <- function(record, vocabulary = NULL) {
 #'   the one a restore takes is refused: a file added to another would never be
 #'   restored.
 #' @param index the index path. Read when `evidence_only`, and where the
-#'   build has no `bcfishobs_fdis_match.csv` and `access_check.csv`: a build the
-#'   index holds the keys' records on with those two tables is not archived
-#'   again without them, since a restore takes the newest build and would lose
-#'   them.
+#'   build has no `bcfishobs_fdis_match.csv` and `access_check.csv`: a build
+#'   (its three visit tables) the index holds with those two tables is not
+#'   archived again without them, since a restore takes the newest folder and
+#'   would lose them.
 #' @return A data frame, one row per object: `kind` (`tune`, `evidence`),
 #'   `key`, `setup`, `tune_run`, `run_uid`, `evidence_id`, `source` (the local
 #'   file), `target` (where a restore puts it: its path in a checkout's
@@ -301,17 +301,20 @@ knw_archive_plan <- function(keys, tune_dir, compare_dir, evidence_dir, build_di
                                source_md5 = unname(tools::md5sum(ex)),
                                stringsAsFactors = FALSE))
   } else {
-    # the keys' records archived on a build that carried the two tables: archived again without them, the newer build is
-    # the one a restore takes, and the tables leave every restore (review of #365, round 1). Restore them first
+    # the same build (its three visit tables) archived before with the two tables: archived again without them, for
+    # these records or any others graded on it, a restore takes the newer folder and loses them (review of #365, rounds
+    # 1 and 2). Restore them first
     idx <- knw_archive_index_read(index)
-    md5_rec <- unname(tools::md5sum(file.path(tune_dir, paste0(keys, "_grades_record.csv"))))
-    had <- unique(idx$evidence_id[idx$event == "archived" & idx$key %in% keys & idx$source_md5 %in% md5_rec])
+    arc <- idx[idx$event == "archived" & is.na(idx$key), ]
+    vis <- c("visits_link.csv", "visits_species.csv", "walks.csv")
+    same <- lapply(vis, function(f) arc$evidence_id[basename(arc$source) == f & arc$source_md5 == ev$source_md5[ev$file == f]])
+    had <- Reduce(intersect, same)
     with_ex <- unique(idx$evidence_id[idx$event == "archived" & idx$evidence_id %in% had &
                                          basename(idx$source) %in% .knw_evidence_extra_files])
     if (length(with_ex)) {
-      stop("the records were archived on evidence build ", paste(with_ex, collapse = ", "), " with ",
+      stop("this evidence build was archived as ", paste(with_ex, collapse = ", "), " with ",
            paste(.knw_evidence_extra_files, collapse = " and "), ", which ", evidence_dir, " lacks: restore them ",
-           "(PULL=TRUE) before archiving, or a restore of the records would lose them", call. = FALSE)
+           "(PULL=TRUE) before archiving, or a restore of its runs would lose them", call. = FALSE)
     }
     message("the evidence build in ", evidence_dir, " is archived without ",
             paste(.knw_evidence_extra_files, collapse = " and "), ", which a build from before #160 may lack")

@@ -97,3 +97,17 @@ test_that("an evidence build's schema is the one its ledgers name for the link r
   writeLines(c("species_code,km,run_uid", "BT,1.5,r1", "CH,1,r0"), file.path(ev, "access_check.csv"))
   expect_error(.knw_evidence_schema(ev, logs), "names 2 link runs")
 })
+
+test_that("the schema is the one the ledger's build record names, where it differs from the settle log's (#365)", {
+  ev <- withr::local_tempdir()
+  logs <- withr::local_tempdir()
+  writeLines(c("species_code,km,run_uid", "BT,1.5,r1"), file.path(ev, "access_check.csv"))
+  utils::write.csv(data.frame(kind = "info", step = c("link_run_uid", "settle_schema", "build_record"), n = 0,
+                              note = c("r1", "fresh_default",
+                                       "build: schema fresh_default_20261017, run r1; flows f; walk w")),
+                   file.path(logs, "20261027_evidence_build_ledger.csv"), row.names = FALSE)
+  expect_identical(as.character(.knw_evidence_schema(ev, logs)), "fresh_default_20261017")
+  # a build record of another run is not this build, whatever link_run_uid says
+  writeLines(c("species_code,km,run_uid", "BT,1.5,r2"), file.path(ev, "access_check.csv"))
+  expect_error(.knw_evidence_schema(ev, logs), "name 0 schemas for link run r2")
+})

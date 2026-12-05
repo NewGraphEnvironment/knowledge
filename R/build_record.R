@@ -153,6 +153,9 @@ knw_build_record <- function(conn, schema, run_uid = NULL) {
   has <- DBI::dbGetQuery(conn, "SELECT to_regclass($1) IS NOT NULL AS ok",
                          params = list(paste0(schema, ".log_recompute")))$ok
   if (!isTRUE(has)) stop("schema ", schema, " has no log_recompute table: not a link persist schema", call. = FALSE)
-  DBI::dbGetQuery(conn, sprintf("SELECT string_agg(DISTINCT run_uid, ';' ORDER BY run_uid) AS u FROM %s.log_recompute",
-                                schema))$u
+  run <- DBI::dbGetQuery(conn, sprintf("SELECT string_agg(DISTINCT run_uid, ';' ORDER BY run_uid) AS u FROM %s.log_recompute",
+                                       schema))$u
+  # and refused where another run wrote to the schema after its build, as knw_build_record() refuses it (#145)
+  .knw_build_log_runs(conn, schema)
+  run
 }

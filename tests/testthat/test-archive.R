@@ -859,10 +859,25 @@ test_that("records archived on a build with the extra tables are not archived ag
   # would be the one a restore takes, and they would leave every restore
   unlink(file.path(x$evidence, c("bcfishobs_fdis_match.csv", "access_check.csv")))
   writeLines("reconcile, rerun", file.path(x$build, "reconcile.csv"))
-  expect_error(plan_of(x, index = idx), "the records were archived on evidence build .* restore them")
+  expect_error(plan_of(x, index = idx), "this evidence build was archived as .* restore them")
   # with the tables back the build is archived, and records never archived with them are archived without
   extras_of(x$evidence)
   expect_no_error(plan_of(x, index = idx))
   unlink(file.path(x$evidence, c("bcfishobs_fdis_match.csv", "access_check.csv")))
   expect_no_error(plan_of(x, index = file.path(root, "empty_index.csv")))
+})
+
+test_that("a build archived with the extra tables keeps them for runs graded on it later (#365, round 2)", {
+  root <- withr::local_tempdir()
+  x <- run_fx(root)
+  idx <- file.path(root, "index.csv")
+  b <- mock_bucket()
+  extras_of(x$evidence)
+  knw_archive_put(plan_of(x, index = idx), idx)
+  # a later run on the same visit tables (a new record), archived from a checkout without the two tables and with
+  # another reconcile.csv: a new folder whose runs would restore neither
+  x2 <- run_fx(root, run = "20261201_0000", grade = 0.2)
+  unlink(file.path(x2$evidence, c("bcfishobs_fdis_match.csv", "access_check.csv")))
+  writeLines("reconcile, rerun", file.path(x2$build, "reconcile.csv"))
+  expect_error(plan_of(x2, index = idx), "this evidence build was archived as .* restore them")
 })

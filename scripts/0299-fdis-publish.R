@@ -102,7 +102,7 @@ tables_v2 <- data.frame(
     "Every other member of a group of FDIS visits that match as one survey loaded under several collection ids, with the copy kept: `dropped` (absent from the other tables from v2), or kept because the copies share one collection or differ in site number without identical measured fish (#35). The crosswalk from a v1 site_visit."),
   stringsAsFactors = FALSE)
 # v3 (#57): the one evidence build's tables, and the species tables rebuilt from it on the
-# province-wide minimal network the published tuning reads, fresh_default_minimal (#120, #365; the step-5 and score284
+# province-wide minimal network the published tuning reads, named from the build itself below (#120, #365; the step-5 and score284
 # columns of v2's bt_use_visits are gone)
 tables_v3 <- rbind(
   tables_v2[tables_v2$table %in% c("fdis_sites", "fdis_repeat_surveys"), ],
@@ -112,7 +112,7 @@ tables_v3 <- rbind(
                                         "access_check"), ".csv")),
     script = "scripts/0310-evidence-build.R",
     description = c(
-      "One row per quality-passed FDIS site visit placed on a segment of link's `default` bundle on its province-wide minimal network (`fresh_default_minimal`, link run 20261102_203300-60ab009d, the build the published tuning reads): the visit's effort, measured habitat and catch, the segment's attributes and elevation, link's access code per species and its habitat flags per species (re-gated on access, with the stored flag beside), wet's annual flow by source with the parent fallback, the width link reads on an unmeasured stream, regulated reach, natural barrier downstream per species, and hydrologic zone (#57).",
+      "One row per quality-passed FDIS site visit placed on a segment of link's `default` bundle on its province-wide minimal network (`{schema}`, link run {run}, the build the published tuning reads): the visit's effort, measured habitat and catch, the segment's attributes and elevation, link's access code per species and its habitat flags per species (re-gated on access, with the stored flag beside), wet's annual flow by source with the parent fallback, the width link reads on an unmeasured stream, regulated reach, natural barrier downstream per species, and hydrologic zone (#57).",
       "One row per placed visit and species: fish caught, measured per size class, presence, whether an absence is blocked by a code that could hide the species, DV pooling for BT, and whether the group is in link's range for the species (#57).",
       "Downstream walks from every placed visit to the first river of 1-50 m3/s on each flow source, with the target's lake and regulated flags (#57); since #73 the distance ends at the river's bank with every hop's gap counted (fresh's convention), beside the centreline distance (dist_centre_m) and what the bank rule took off (bank_m).",
       "bcfishobs records matched to the FDIS visit they came from by collection, species and date, with the match class (#57, #23).",
@@ -234,6 +234,20 @@ commit <- substr(knowledge_git$commit, 1, 7)
 # extract as received. Every table fingerprinted as written but access_check's km, rounded as the evidence build's
 receipt <- NULL
 if (version == "v3") {
+  # the build v3 describes is the one the published tuning read: the link run the build records (access_check.csv)
+  # is every grade record's, and its schema is the one its ledger names; the text says both (review of #365, round 2)
+  ev_s <- .knw_evidence_schema(dir_in)
+  runs_rec <- unique(vapply(list.files("data/tune", "_grades_record[.]csv$", full.names = TRUE),
+                            function(f) as.character(knw_grade_record_read(f)$run_uid), character(1)))
+  if (!identical(runs_rec, attr(ev_s, "run_uid"))) {
+    stop(dir_in, " is of link run ", attr(ev_s, "run_uid"), ", but the published grade records name ",
+         paste(runs_rec, collapse = ", "), ": v3 is the evidence the published tables were graded on", call. = FALSE)
+  }
+  # the text calls it link's minimal network
+  if (!grepl("_minimal$", ev_s)) stop("v3's text calls its build link's minimal network, but it is ", ev_s, call. = FALSE)
+  fill <- function(x) gsub("{run}", attr(ev_s, "run_uid"), gsub("{schema}", as.character(ev_s), x, fixed = TRUE),
+                           fixed = TRUE)
+  tables$description <- fill(tables$description)
   # the build's receipt's recipe_id, held to every table of 0310's this set publishes, not only the three a grade reads;
   # or, for the build from before receipts the published grade records name, its visit tables' md5s (#365)
   ev_in <- .knw_fdis_evidence_input(dir_in, tables = intersect(tables$table, knw_receipt_keys("evidence")$tables),
@@ -258,12 +272,12 @@ manifest <- knw_publish(
     paste("v2 keeps one copy of an FDIS survey loaded under several collection ids (knowledge#35);",
           "fdis_repeat_surveys maps each v1 site_visit that left to the copy kept.")
   } else {
-    paste("v3 is the one evidence build for every species on link's province-wide minimal network, the build the",
-          "published tuning reads (fresh_default_minimal, link run 20261102_203300-60ab009d; knowledge#57, #120):",
-          "visits_link, visits_species, walks, bcfishobs_fdis_match and access_check are new, and the four",
-          "species tables are written from visits_link; fdis_passes and fdis_pass_catch keep the passes the visit",
-          "tables sum (knowledge#225); fdis_catch_age and fdis_pass_catch_age keep the age codes they sum, read",
-          "through fdis_age_codes (knowledge#245). v2 stays as published for the scripts frozen on it.")
+    fill(paste("v3 is the one evidence build for every species on link's province-wide minimal network, the build the",
+               "published tuning reads ({schema}, link run {run}; knowledge#57, #120):",
+               "visits_link, visits_species, walks, bcfishobs_fdis_match and access_check are new, and the four",
+               "species tables are written from visits_link; fdis_passes and fdis_pass_catch keep the passes the visit",
+               "tables sum (knowledge#225); fdis_catch_age and fdis_pass_catch_age keep the age codes they sum, read",
+               "through fdis_age_codes (knowledge#245). v2 stays as published for the scripts frozen on it."))
   },
   provenance = list(
     published_from_commit = commit,

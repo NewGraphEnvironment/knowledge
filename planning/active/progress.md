@@ -31,3 +31,6 @@
 
 ## Code-check round 1, 2026-12-05
 - Three fragile findings, all fixed (review-round1.md): re-archiving records without the two tables is refused; 0294/0296 derive the barrier schema from the evidence build instead of `SCHEMA` (`.knw_evidence_schema()`), 0294 holding the database schema to the build's run with a flow-free lookup (`.knw_schema_run()`). #219's recipe and #365's body no longer pass `SCHEMA`.
+
+## Code-check round 2, 2026-12-05
+- Four fragile findings, three inside round 1's fixes; all fixed (review-round2.md). 0294, 0296 and 0299 rerun on the restored build: same tables, v3's text filled from the build.
