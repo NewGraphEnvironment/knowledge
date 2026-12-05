@@ -107,3 +107,12 @@ for st in fraser peace habitat_modelling bull_trout sturgeon; do v=TRUE; for q i
   446 research quotes, every coverage cell filled. Against the 2026-12-04 run the evidence and registry logs are
   byte-identical and the research log differs only in `research/kokanee_sockeye.md`'s line numbers, so the
   2026-12-04 logs this branch added are replaced by `scripts/logs/habitat/20261205_literature_verify*.csv`.
+- `/code-check branch` rounds 2 to 5 (`review-round2.md` to `review-round5.md`): round 2 found 2 defects inside round
+  1's fixes (48ee50d5); round 3 named the mechanism (a sentence held true because its quote or count is true, the
+  source's qualifier dropped, each fix reaching only the copy pointed at) and enumerated 164 claims, 11 failing, 9
+  findings, fixed with decision D written into #307's body and batch 33's Touches label corrected (cab522cc; the body's
+  "Before the merge" task ticked); round 4 re-enumerated 89 rows over those fixes, 2 failing inside them (6da50aab);
+  round 5 enumerated 34 rows, 2 failing in one sentence, which was cut (330e5d73). Both cut passages are recorded for the
+  owner in `findings.md`. Full `0280` gate rerun after the cuts, exit 0 (cbb60f04). Verdict: enumeration, 5 rounds.
+- Downloads checked: the owner's ten PDFs of 2026-12-04 were already taken in; Price et al. 2019 is not there, so it
+  stays owed by hand.

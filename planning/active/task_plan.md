@@ -349,9 +349,9 @@ Review changed: the `## Order` row and batch 33's prose named in the split edit;
 ## Validation
 
 - [x] Tests pass (`devtools::test()`; no `R/` change is expected): 2,806 passed, 0 failed, 4 skipped, on the tree merged with main (e1185416)
-- [ ] `/code-check branch`, ending on an enumeration: every CSV row against its title page, and every sentence of the
+- [x] `/code-check branch`, ending on an enumeration: every CSV row against its title page, and every sentence of the
   research file that states what a source says against the passage it cites
-- [ ] PWF checkboxes match landed work
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved:
