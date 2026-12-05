@@ -1,6 +1,6 @@
 # Kokanee and sockeye: which kokanee records mark a population
 
-**Verified:** 2026-12-04 · **Issues:** #304 (this; the `sockeye_kokanee` store it built), #307 (batch 33) ·
+**Verified:** 2026-12-05 · **Issues:** #304 (this; the `sockeye_kokanee` store it built), #307 (batch 33) ·
 **Produced by:** the sources of the Zotero collection `species/sockeye_kokanee`, read in the `sockeye_kokanee` store
 and on their PDFs; `data-raw/kokanee_presence_rules.R` (log `scripts/logs/kokanee/20261204_kokanee_presence_rules.txt`),
 which reads link's `data-raw/logs/presence_check_501/measures.csv` at link's tag v0.95.1; every quote checked by
