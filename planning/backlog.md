@@ -128,7 +128,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34 | opus |
 | - [ ] 29 | #343 | 42: research files folded, the second PR (3 issues) | open | I | 31 | sonnet |
 | - [ ] 30 | #344 | 43: research files folded, the last PR (2 issues) | open | T | 29, 31 | sonnet |
-| - [ ] 31 | #342 | 44: research files re-verified (4 issues) | open | U | — | sonnet |
+| - [x] 31 | #342 | 44: research files re-verified (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/356 | U | — | sonnet |
 | - [ ] 32 | #345 | 45: the workbook second source, its effort read (2 issues) | open | I | 23, 29 | opus |
 | - [ ] 33 | #357 | 47: kokanee and sockeye items: duplicates merged, scans OCRed (3 issues) | open | V | 23 | sonnet |
 | - [ ] 34 | #358 | 48, 49: Zotero tooling after move 22, every store document joined to its Zotero item (3 issues) | open | W | 23 | opus |
@@ -757,7 +757,7 @@ move 31 (`research/README.md`).
 
 ### 44. Research files re-verified
 
-- [ ] Carried by move 31, #342
+- [x] Carried by move 31, #342 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/356)
 
 #311 (`research/habitat_literature.md`, a single since the 2026-12-03 pass, which said the re-verifies it filed would
 join it) and #326 (`research/bt_spawning.md`), #327 (`research/habitat_weights.md`) and #328 (`research/ip_models.md`):

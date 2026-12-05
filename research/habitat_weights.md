@@ -1,13 +1,21 @@
 # Habitat weights for BT rearing: what use by gradient, elevation, size and effort means
 
-**Verified:** 2026-10-02; figures rerun 2026-10-17 without repeated surveys (#35) · **Issues:** #28 (this); from NewGraphEnvironment/link#284 step 5; uses #18
-(FDIS export), #19 (literature) and #35 · **Produced by:**
-- `scripts/0290-bt-use-build.R`: visits on link segments; ledger `scripts/logs/habitat/20261002_bt_use_build_ledger.csv`.
-  Since #35 the table is that build less the repeated-survey copies 0230 drops
-  (`scripts/logs/habitat/20261017_fdis_repeat_filter.txt`; a rebuild on the current `fresh_default` is part of #57);
+**Verified:** 2026-12-05 (#327); the figures were last computed 2026-10-17 without repeated surveys (#35) · **Issues:**
+#28 (this); from NewGraphEnvironment/link#284 step 5; uses #18 (FDIS export), #19 (literature) and #35 · **Produced
+by:**
+- `scripts/0290-bt-use-build.R`: visits on link segments. The figures below are on its build of 2026-10-02 on link
+  0.55.0 (55 `fresh_default` groups and 8 held-out ones, ledger `scripts/logs/habitat/20261002_bt_use_build_ledger.csv`),
+  less the repeated-survey copies 0230 drops (#35, `scripts/logs/habitat/20261017_fdis_repeat_filter.txt`). Since #57
+  `0290` writes from the evidence build (`0310`): its ledgers of 2026-10-17 and 2026-10-22
+  (`20261017_bt_use_build_ledger.csv`, `20261022_bt_use_build_ledger.csv`, identical) keep 25,447 of 40,552 placed
+  visits, and no figure here was recomputed on it;
 - `scripts/0291-bt-use-curve.R`: `data/bt_rear_use_curve.csv`, with log `scripts/logs/habitat/20261017_bt_use_curve.txt`;
-- `scripts/0292-bt-weight-candidate.R`: `data/habitat_weight_bt_rear.csv`;
-- literature rows 482–489 of `data/literature_evidence.csv`.
+- `scripts/0292-bt-weight-candidate.R`: `data/habitat_weight_bt_rear.csv`. `0291`–`0292` are frozen on the pre-#57
+  tables (`0299 PULL=TRUE VERSION=v2` restores them) and were not rerun: this reading checked both tables and the `0291`
+  log against the figures below, which are all on the 2026-10-02 build and so are not the published network's;
+- literature rows 482–489 of `data/literature_evidence.csv` (data row N is file line N + 1), gated by
+  `scripts/logs/habitat/20261201_literature_verify.csv`; none of them has changed since 2026-10-02. `0280` gates the
+  rows, not this file's prose.
 
 **Status:** candidate weight drafted; nothing applied in link. **Superseded for the weight by #57**
 (`bull_trout_tuned.md`, `habitat_thresholds_tuned.md`): the BT rearing grade is one surface over size, gradient
@@ -91,7 +99,7 @@ or on a fishless stream, but the analysis does not show which.
 | **step 5's per-km elevation taper** | **Real in the held-out WSGs, per visit as well as per km.** On held-out core, BT per visit falls by elevation third: 0.41, 0.28, 0.11, on 895, 789 and 901 visits, so sampling is even. The calibration WSGs go the other way: 0.10, 0.17, 0.15. So step 5's taper is detection, not sampling density, and it is regional. | raw core rates by role and elevation third (0291 inputs) |
 | **channel size** (width, MAD) | **Bias to correct; a candidate second axis.** Larger streams have more BT: log(width) +0.230, SE 0.029. Steep streams are small, so adding width lifts the steep weights by 0.10–0.16 (width subset), and MAD lifts them by 0.15–0.43 (MAD subset). Segment width is null on 12.6 % of visits and MAD on 25.0 %. A width term in link waits for the null share to fall. | width and MAD sensitivities |
 | **sampling effort** | **Corrected in the weight** (area covariate, data set, era). | effort sensitivities |
-| **access, modelled barriers** | **Handled by link's access model.** The population is `access_bt` 1 or 2. Code 2 ("BT observed upstream") is defined from bcfishobs records, mostly these same FDIS visits. A visit's own BT catch therefore tends to put its segment in code 2, so the code is circular and is neither a covariate nor evidence here. 28 BT catches sat on code-0 segments (0290's ledger, before #35 dropped repeated surveys): barrier-model evidence for link. | 0290 ledger |
+| **access, modelled barriers** | **Handled by link's access model.** The population is `access_bt` 1 or 2. Code 2 ("BT observed upstream") is defined from bcfishobs records, mostly these same FDIS visits. A visit's own BT catch therefore tends to put its segment in code 2, so the code is circular and is neither a covariate nor evidence here. 28 BT catches sat on code-0 segments (0290's ledger of 2026-10-02, before #35 dropped repeated surveys; 36 on the evidence build's, 2026-10-22): barrier-model evidence for link. | 0290 ledger |
 | **spawning connection** (step 5's 101 km of non-steep band-1 stream) | **Not a gradient question.** Accessible low-gradient stream that link does not rear has a BT-caught weight of 0.50 and a BT-given-fish weight of 1.07. Its visits are often fishless (any-fish weight 0.36). Its weight belongs to the clustering and bridge rule, so it is reported and not given a gradient weight. | class `not rearing <= 10.49` |
 
 ## The candidate weight
@@ -151,7 +159,8 @@ How it should be read in link:
   - The pooled weight mixes two sampling designs.
 - **Coverage.** link has modelled 63 WSGs (fresh_default's 55 plus the 8 step-5 held-out). After the
   area trim and the both-outcomes rule, the BT-caught fit uses 53 of them (12,764 visits). 19,691 placed
-  visits outside link's WSGs were not used (0290's ledger, before #35).
+  visits outside link's WSGs were not used (0290's ledger of 2026-10-02, before #35). The published build
+  is provincial, so none of this coverage is the published network's.
 
 ## Dead ends, kept because they are evidence
 
