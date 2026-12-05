@@ -1,4 +1,4 @@
-database round trip 1.0 ms (median of 20 SELECT 1; limit 20 ms)
+database round trip 0.9 ms (median of 20 SELECT 1; limit 20 ms)
 build: schema fresh_default_minimal, run 20261102_203300-60ab009d; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.57.1; tokens cut-min.acc-v5.grad-seg.q-fwapg
 bcfishpass 7bafb952c2602efc51bf86b5176ee063e3f14054; link 193cb8aa401376d4278b6c5ee5b24cb57deab8e3 (the build's); known-habitat file md5 b58398a3700df66cc240ccef7baa0201, link's copy identical
 chinook rows 1949 in 126 groups; spawning in 125 groups; cross-tab as planned

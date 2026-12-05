@@ -120,3 +120,31 @@
 
 # the md5 of .ks_default_spawn_sql()$cw for link `193cb8aa`'s `configs/default` under fresh 0.57.1 (#323)
 .ks_default_spawn_md5 <- "30a9525300b894268db4762d3d877441"
+
+# bcfishpass's known-habitat file (a path to its CSV), its chinook rows with the measures numeric, the source class
+# and kind, and `value` spawning or not_spawning (rows marked neither are dropped). Stops unless the chinook
+# spawning-by-rearing cross-tab and the 125 spawning groups are those of bcfishpass `7bafb952` (#323), so a moved file
+# or a wrong read never reaches a score.
+.ks_uhc_read <- function(path) {
+  chk::chk_file(path)
+  u <- utils::read.csv(path, stringsAsFactors = FALSE, na.strings = "", colClasses = "character")
+  chk::check_names(u, c("blue_line_key", "downstream_route_measure", "upstream_route_measure", "watershed_group_code",
+                        "species_code", "spawning", "rearing", "source"))
+  u <- u[u$species_code %in% "CH", , drop = FALSE]
+  for (k in c("blue_line_key", "downstream_route_measure", "upstream_route_measure")) u[[k]] <- as.numeric(u[[k]])
+  for (k in c("spawning", "rearing")) u[[k]] <- as.integer(u[[k]])
+  want <- c("1|NA" = 1892, "1|1" = 1, "-1|-1" = 19, "-1|NA" = 3, "NA|1" = 23, "NA|-1" = 11)
+  got <- vapply(names(want), function(n) {
+    p <- suppressWarnings(as.integer(strsplit(n, "|", fixed = TRUE)[[1]]))
+    sum(u$spawning %in% p[1] & u$rearing %in% p[2])
+  }, numeric(1))
+  n_spawn_grp <- length(unique(u$watershed_group_code[u$spawning %in% 1L]))
+  if (!identical(unname(got), unname(want)) || sum(got) != nrow(u) || n_spawn_grp != 125L) {
+    stop("the chinook rows are not bcfishpass 7bafb952's (spawning by rearing: ",
+         paste(sprintf("%s %g", names(got), got), collapse = ", "), "; spawning in ", n_spawn_grp, " groups)",
+         call. = FALSE)
+  }
+  u <- cbind(u, .ks_source_class(u$source))
+  u$value <- ifelse(u$spawning %in% 1L, "spawning", ifelse(u$spawning %in% -1L, "not_spawning", "neither"))
+  u[u$value != "neither", , drop = FALSE]
+}

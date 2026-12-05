@@ -83,26 +83,11 @@ uhc_same <- identical(md5(f_uhc), md5(f_uhc_link))
 say("bcfishpass %s; link %s (the build's); known-habitat file md5 %s, link's copy %s", bfp_sha, link_sha, md5(f_uhc),
     if (uhc_same) "identical" else paste("differs:", md5(f_uhc_link)))
 
-uhc <- read_csv0(f_uhc)
-uhc <- uhc[uhc$species_code == "CH", , drop = FALSE]
-for (k in c("blue_line_key", "downstream_route_measure", "upstream_route_measure")) uhc[[k]] <- as.numeric(uhc[[k]])
-for (k in c("spawning", "rearing")) uhc[[k]] <- as.integer(uhc[[k]])
-xt <- table(spawning = addNA(factor(uhc$spawning, c(-1, 1))), rearing = addNA(factor(uhc$rearing, c(-1, 1))))
-want <- c("1|NA" = 1892, "1|1" = 1, "-1|-1" = 19, "-1|NA" = 3, "NA|1" = 23, "NA|-1" = 11)
-got <- vapply(names(want), function(n) {
-  p <- suppressWarnings(as.integer(strsplit(n, "|", fixed = TRUE)[[1]]))
-  sum(uhc$spawning %in% p[1] & uhc$rearing %in% p[2])
-}, numeric(1))
-spawn_groups <- sort(unique(uhc$watershed_group_code[uhc$spawning %in% 1L]))
-if (!identical(unname(got), unname(want)) || sum(got) != nrow(uhc) || length(spawn_groups) != 125L) {
-  print(xt)
-  stop("the chinook rows are not the ones the plan was drawn on (cross-tab or 125 spawning groups)", call. = FALSE)
-}
-say("chinook rows %d in %d groups; spawning in %d groups; cross-tab as planned", nrow(uhc),
-    length(unique(uhc$watershed_group_code)), length(spawn_groups))
-uhc <- cbind(uhc, .ks_source_class(uhc$source))
-uhc$value <- ifelse(uhc$spawning %in% 1L, "spawning", ifelse(uhc$spawning %in% -1L, "not_spawning", "neither"))
-uhc <- uhc[uhc$value != "neither", , drop = FALSE]
+uhc_all <- read_csv0(f_uhc)
+uhc_all <- uhc_all[uhc_all$species_code == "CH", , drop = FALSE]
+uhc <- .ks_uhc_read(f_uhc)   # stops unless the cross-tab and the 125 spawning groups are as planned
+say("chinook rows %d in %d groups; spawning in %d groups; cross-tab as planned", nrow(uhc_all),
+    length(unique(uhc_all$watershed_group_code)), length(unique(uhc$watershed_group_code[uhc$value == "spawning"])))
 
 # ---- presence: bcfishpass's table and link's, side by side ----
 pres <- read_csv0(f_pres)
