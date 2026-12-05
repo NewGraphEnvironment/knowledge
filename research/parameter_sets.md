@@ -15,9 +15,9 @@ link's minimal build `20261102_203300-60ab009d`. A chinook promotion stales the 
 the spawning ones.
 
 **Status:** done. For rearing every scored set trails the tuned rules by the rule set beforehand. For spawning, scored
-against bcfishpass's known spawning reaches, link's `default` draws known spawning far better than random and the
-sets trail it a little; every grid rule that scores better than `default` sizes streams by MAD, though most MAD rules
-do not (#139 decides any change).
+against bcfishpass's known spawning reaches, link's `default` draws known spawning on stream lines far better than
+random; there `example_fptwg` and `example_cwf` score worse than it, and some rules of the spawning grid score better
+(#139 decides any change).
 
 ## Short answer
 
@@ -319,12 +319,12 @@ stops.
 ### What came back for spawning
 
 **link's `default` spawning rule draws almost all the known chinook spawning on stream lines while drawing under a
-fifth of the stream length chinook can reach, and the bcfishpass sets trail it a little.** In the 116 groups every
+fifth of the stream length chinook can reach.** In the 116 groups every
 scored set can draw in, `default` (a stream at least 4 m wide and no steeper than 4.49 %) draws 1,432 of the 1,531 km
 of known spawning on accessible stream lines (0.935) on 23,644 of their 128,778 km (0.184), a score of +0.752 (SE
-0.020): far better than drawing the same length at random. The grid rules that score better than `default` by the
-rule set beforehand all size streams by wet's MAD: a few, by a little, on the spawning lines, and most MAD rules, by
-more, on the FISS spawning points.
+0.020): far better than drawing the same length at random. On stream lines `example_fptwg` and `example_cwf` score
+worse than `default`, and some rules of the spawning grid score better: 17 of the 168 on the spawning lines and 99 on
+the FISS spawning points.
 
 What the score means: the score is the share of the known spawning a rule draws less the share of the reachable
 stream length it draws. A rule that drew stream length at random would draw known spawning in proportion and score
@@ -351,14 +351,21 @@ spawn, only whether its length holds more known spawning than random length does
   hold known spawning at 1.56 times the rate of reachable stream length as a whole (SE 0.47; `ch_spawn_nested.csv`).
   `example_cwf` is worse still; it differs from `default` in two ways at once, a 3 % gradient everywhere and fwapg's
   MAD in place of width in 55 of the groups, and this scoring does not part the two.
-- **The ladder.** Of the 168 rules, 17 score better than `default` on the spawning lines, 62 level with it and 89
-  worse. All 17 size streams by MAD, at 0.35 to 0.5 m³/s, but they are 17 of the 108 MAD rules (54 are level, 37
-  worse). On the FISS points 83 of the 108 MAD rules score better than `default`: `mad>=0.46` at gradients of 20 % or
-  more draws 0.909 of the points against `default`'s 0.770, on less length. Raising `mad>=0.46`'s gradient limit from
+- **The ladder** against `default`, by the rule set beforehand (common groups; each row counts the 168 rules):
+
+  | branch, reading | better | of them MAD, width | level | worse |
+  |---|---|---|---|---|
+  | stream lines, spawning lines | 17 | 17, 0 | 62 | 89 |
+  | stream lines, FISS points | 99 | 83, 16 | 21 | 48 |
+  | river polygons, spawning lines | 28 | 18, 10 | 14 | 126 |
+  | river polygons, FISS points | 0 | | 168 | 0 |
+
+  On stream lines `mad>=0.46` at gradients of 20 % or more draws 0.909 of the FISS points against `default`'s 0.770,
+  on less length. Raising `mad>=0.46`'s gradient limit from
   4.49 to 30 % adds 0.032 of the reachable length and 0.045 of the known spawning, so known spawning lies on segments
   steeper than 4.49 %. The frontier of capture against length (65 rules on the lines, `frontier` in the table) holds
   no single best rule: the best of 168 rules scored on the same groups
-  flatters itself, so these differences point #139 at MAD-sized spawning rules to test, not at a rule to adopt.
+  flatters itself, so these differences point #139 at rules to test, not at a rule to adopt.
 - **River polygons.** Every rule draws 0.90 to 0.97 of the reachable river-polygon length and 0.98 to 0.999 of the
   4,352 km of known spawning there, so each scores only +0.03 to +0.08: on river polygons the rules hardly
   discriminate. `example_cwf`, whose 3 % gradient leaves out more river length, is ahead of `default` there (+0.036,
