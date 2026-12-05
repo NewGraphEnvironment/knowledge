@@ -10,11 +10,11 @@
 ### Resume
 
 ```
-Continue knowledge#331 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `331-chinook-baseline-gradient-width-and-disc`,
+Continue knowledge#331 from its parked PWF baseline. Repo knowledge, branch `331-chinook-baseline-gradient-width-and-disc`,
 parked 2026-12-05 by `/planning-init knowledge#331 park review`, branched from origin/main at 2dfe4d7.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd <repo root> && git fetch -q origin
 git worktree list | grep -F '[331-chinook-baseline-gradient-width-and-disc]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-331 331-chinook-baseline-gradient-width-and-disc and cd there
 git checkout 331-chinook-baseline-gradient-width-and-disc   # fails: the branch is not on origin
@@ -64,7 +64,7 @@ mandate; the merge stays with me.
 ## Phase 1, 2026-12-05
 - Gate answers read from #331's body (1a, 2a, 3a, 4a) and recorded
 - 42 cited or named rows read against their PDFs by three reviewers (`planning/active/audit331_{A,B,C}.md`), each
-  claimed error probed and fixed in place (38 rows of `data/literature_evidence.csv`, 3 of `data/ip_model_registry.csv`);
+  claimed error probed and fixed in place (38 rows of `data/literature_evidence.csv`, 3 of `data/ip_model_registry.csv`; 42 and 12 after round 1's fixes);
   no confirmed value moved; `0280` passes (`scripts/logs/habitat/20261205_literature_verify*`)
 - Chinook's six register rows; the test pins grayling's spawning-MAD block and adds three chinook blocks, each shown to
   fail on its restored defect

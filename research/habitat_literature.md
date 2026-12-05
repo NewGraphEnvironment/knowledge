@@ -96,7 +96,10 @@ times the average size class's rate (`chinook_stream_size.md`, #52).
 not fitted to (the score; lower is better). The rules the records cannot rank against the best, within one standard
 error, are the region, and among them the tuning picks the one fewest parts from its starting rule. So a start never
 moves a score or the region: it chooses only among rules the records cannot tell apart. The tuning reads two starts,
-link's width rule and the same rule with a MAD floor in place of the width (the flow start).
+link's width rule and the same rule with a MAD floor in place of the width (the flow start), both without the near-river
+exception link's `default` carries (a small stream counts as rearing within 1000 m of a large river, its `rear_river_*`
+columns): the
+tuning's grid counts parts from link's size and gradient alone (`R/tune_grid.R`).
 
 **What it shows.** Retuned from the proposed start (a development run, and the same picks read offline from the saved
 table on link's minimal network and on #92's full network), every rule scores as before, and:
@@ -108,11 +111,10 @@ table on link's minimal network and on #92's full network), every rule scores as
 
 The published pick does not move: it is the best rule, so no start can move it. The flow start's pick moves its MAD floor
 from 0.28 to 0.5 m³/s and sits nearer the best, still one part (the size) from it. Every start, link's or ours, sits far
-outside the region: link's width rule 238 behind (SE 95), its flow start 199 (SE 85), ours 213 (SE 84). The 102 rules in
+outside the region: link's width start 238 behind (SE 95), its flow start 199 (SE 85), ours 213 (SE 84). The 102 rules in
 the region carry MAD floors from 0.1 to 1 m³/s (16 of them at 0.5) and gradients from 7 % to 30 %, and every one of them
-carries the near-river exception (a small stream counts as rearing within a set distance of a large river) that no start
-holds. So the literature's floor is one the records admit, and while link's start keeps a width floor and no exception
-the baseline cannot steer the published rule. A pick from bcfishpass's values is the pick from link's `default`, since
+carries a near-river exception, which no start holds. So the literature's floor is one the records admit, and while the
+tuning's starts carry no exception and a gradient under 7 %, a baseline for size alone cannot steer the published rule. A pick from bcfishpass's values is the pick from link's `default`, since
 they are the same numbers; bcfishpass's example parameter sets, which are different rules, are scored in
 `parameter_sets.md`.
 
@@ -126,14 +128,15 @@ gives. No spawning number changes.
 
 **What this is not.** It is not a change to link or to the published table: link decides the 0.5 m³/s floor (the
 proposal is NewGraphEnvironment/link#588), and a promotion of the tuning waits on its own decision. It does not settle the near-river
-exception's own discharge (3 m³/s within 1000 m in link's `default`), which a later piece of #139 takes. And it reports
+exception's own size (`rear_river_discharge_min` 3 m³/s and `rear_river_channel_width_min` 15 m, within 1000 m, in link's
+`default`), which a later piece of #139 takes. And it reports
 no size-matched use rate beside the pick: #139 decided (2026-12-03) that the tuning's pick sets link's flow numbers, with
 link's use rate as a check, and link's use rates cover bull trout, grayling, kokanee and rainbow, not chinook.
 
 **The rows checked.** Each of the 42 rows a register row cites or names was read against its PDF (#331). Every quote is
 verbatim on its page; the fields were corrected in place where they said more or less than the source:
-- Woll 2015's chinook rows say stream-type (p. 35), as do its three model-registry rows; row 412's note places the flow
-  regression in Appendix B.
+- Woll 2015's chinook rows say stream-type (p. 35), as do its three chinook model-registry rows; its notes place the flow
+  regression and the habitat mapping in Appendix B, as the PDF labels it (the main text calls it Appendix A).
 - Porter et al. 2008's p. 67 rules (rows 42-44, 468-478) were fitted on the Interior Freshwater Ecoregion's FDIS data,
   not the Thompson's alone (pp. 15-16).
 - Partridge & Platts' widths (rows 52, 53) are an average and a share, not limits; Gregersen's 2 % (row 47) is Tabor and

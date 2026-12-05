@@ -186,6 +186,24 @@ No value the owner confirmed moved. The other rows of the 60 (18, 30, 60, 64, 68
 - **bcfishpass's values are `default`'s** (link's `configs/bcfishpass` CH row holds the same six values and no
   exception), so the pick from them is the pick from `default` on every reading; no third start was run.
 
+## Review rounds (2026-12-05)
+
+- Round 1 (6, all real): row 52's and 120's notes said more than their sources; the anchoring "because" named the
+  exception alone; the prose said the link proposal was filed before it was; untouched research files and the other
+  Woll 2015 and Porter 2008 rows (both data files) still said what the check corrected; a log named a commit the
+  rewrite orphaned. After its fixes the branch changes 42 evidence rows and 12 registry rows (it was 38 and 3).
+- Round 2 (5, all real; two inside round 1's fixes): NEWS kept the 38/3 counts; link#588 kept the exception-alone
+  wording; both research files and link#588 said the tuning's starts lack an exception because link's `default` does,
+  when `default` carries one (`rear_river_*`: 3 m³/s, 15 m, 1000 m) and the tuning's grid leaves it out
+  (`R/tune_grid.R`); `ip_models.md` said the registry had not changed and called Porter's model the Thompson's alone;
+  the resume prompt in progress.md held a home-relative path.
+- **Mechanism** (from round 2 on): a corrected fact has copies elsewhere (other research files, the other rows of the
+  same source, NEWS, the link issue), and each fix reached only the copy it was found in. Enumeration: every fact the
+  branch changed, grepped across `research/`, `vignettes/`, `inst/method/`, `R/`, `data-raw/`, `README.md`, NEWS and
+  link#588 (Gregersen, Partridge, Appendix A, Tabor, SONCC, Raleigh, adult capacity, 3.7 m bankfull, chinook zone, 7 %,
+  Thompson, Mat-Su, the exception, the row counts); the hits left are other sources' (Hatfield's Appendix A, the Raleigh
+  HSI reports) or restate the corrected fact truly.
+
 ## Errors Encountered
 
 | Error | Resolution |
