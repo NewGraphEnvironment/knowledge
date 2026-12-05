@@ -1,4 +1,4 @@
-spawning readings and verdict rule first committed at 43cec8f2feff15830f5e97ea7f6ff87a1d6f4a2a, unchanged since; HEAD a50635a243d0d5d53fe91f87dba651a4711696d8; started 2026-12-05T08:35:21Z
+spawning readings and verdict rule first committed at 43cec8f2feff15830f5e97ea7f6ff87a1d6f4a2a, unchanged since; HEAD 43791f9f0ab6a851679b9458fd837048c13cc398; started 2026-12-05T08:46:30Z
 database round trip 1.0 ms (median of 20 SELECT 1; limit 20 ms)
 build: schema fresh_default_minimal, run 20261102_203300-60ab009d; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.57.1; tokens cut-min.acc-v5.grad-seg.q-fwapg
 link 193cb8aa401376d4278b6c5ee5b24cb57deab8e3; default predicate (cw) md5 30a9525300b894268db4762d3d877441 under fresh 0.57.1
@@ -55,4 +55,4 @@ example_psf_fraser_own, river_polygon, points_fiss (53 groups)
   link_default         capture 0.991 footprint 0.968 score +0.023 (SE 0.008, better than random) vs default +0.000 (SE 0.000) 
   ladder frontier: no rule (every rule ties or is matched by another)
 
-wrote ch_spawn_scores.csv (2736 rows), ch_spawn_by_group.csv (41160), ch_spawn_nested.csv (20), ch_spawn_run.csv; 2026-12-05T08:36:33Z
+wrote ch_spawn_scores.csv (2736 rows), ch_spawn_by_group.csv (41160), ch_spawn_nested.csv (20), ch_spawn_run.csv; 2026-12-05T08:47:40Z
