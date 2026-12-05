@@ -206,9 +206,9 @@ Expected before the runs (the review's offline forecast, under the option chosen
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (once over the branch: 5 rounds, ended on enumeration; `review-verdict.md`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: each cited or named literature row by its PDF passage, with `0280` passing; the register by
