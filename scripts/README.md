@@ -172,6 +172,7 @@ wf_farm_priority.js                          farm priority/crossing tables out o
       (--collection westslope_cutthroat --parent 9U54XAND: species/westslope_cutthroat, from data/westslope_cutthroat_*.csv)
       (--collection bull_trout --parent 9U54XAND: species/bull_trout, from data/bull_trout_*.csv, #194)
       (--collection coho --parent 9U54XAND: species/coho, from data/coho_*.csv, #284)
+      (--collection sockeye_kokanee --parent 9U54XAND: species/sockeye_kokanee, from data/sockeye_kokanee_*.csv, #304)
       (--collection statistics --parent top: the top-level statistics collection, from data/statistics_*.csv, #95)
       (--collection detection --parent LP4R4VYR: statistics/detection, from data/detection_*.csv, #216)
       (--collection passage_limits --parent ESNB4BQB: Fisheries/Fish Passage/passage_limits, from
@@ -184,14 +185,15 @@ wf_farm_priority.js                          farm priority/crossing tables out o
 0276  carry data/zotero_library_merges.csv out of the satellite libraries into the group   --dry-run first, then live
       (copy each `merge` item, upload the files a `present` item's central copy lacks, #251; run where Zotero holds
        every satellite group, then data-raw/zotero_library_triage.py once Zotero has synced)
-0150  ACTION=build STORE=habitat_modelling COLLECTIONS="U9ZCZ6RN,RXNFPBPH,VHWEK6RE,GELFSUTU,9U54XAND,SW2RXUJC,DQP29KU7,X29BX4U8,W4425VK5,545K8HP4,ZPUIT73I"
+0150  ACTION=build STORE=habitat_modelling COLLECTIONS="U9ZCZ6RN,RXNFPBPH,VHWEK6RE,GELFSUTU,9U54XAND,SW2RXUJC,DQP29KU7,X29BX4U8,W4425VK5,545K8HP4,ZPUIT73I,RFMHD7P5"
       (habitat_modelling, chinook, bull_trout, grayling, species, temperature, wedzin_kwa_chinook, hydrology, the
-      two salmon collections and coho (#284), by key)                                     then ACTION=push
+      two salmon collections, coho (#284) and sockeye_kokanee (#304), by key)            then ACTION=push
 0150  ACTION=build STORE=bull_trout_grayling COLLECTIONS="VHWEK6RE,GELFSUTU"               then ACTION=push
 0150  ACTION=build STORE=bull_trout COLLECTIONS=VHWEK6RE                                   then ACTION=push
 0150  ACTION=build STORE=sturgeon COLLECTIONS=WEUFTSDC                                     then ACTION=push
 0150  ACTION=build STORE=westslope_cutthroat COLLECTIONS=TIDR3PNN                          then ACTION=push
 0150  ACTION=build STORE=coho COLLECTIONS=ZPUIT73I                                         then ACTION=push
+0150  ACTION=build STORE=sockeye_kokanee COLLECTIONS=RFMHD7P5                              then ACTION=push
 0150  ACTION=build STORE=temperature COLLECTIONS=SW2RXUJC                                  then ACTION=push
 0150  ACTION=build STORE=flow COLLECTIONS=FWTJDD8Z                                         then ACTION=push
 0150  ACTION=build STORE=fish_passage COLLECTIONS=HJZKI75D                                then ACTION=push
@@ -638,6 +640,12 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   Fraser coho assessments from 2000 to 2021, COSEWIC 2002 and 2016, and the reports behind upper Fraser coho records.
   `ZPUIT73I` is also in `habitat_modelling`'s list, so a change to the collection is followed by `ACTION=update` on
   both.
+  The `sockeye_kokanee` store is built from `species/sockeye_kokanee` alone (`COLLECTIONS=RFMHD7P5`, #304): telling
+  kokanee from juvenile sockeye (genetics, otolith chemistry, body form), kokanee above barriers and in sockeye nursery
+  lakes, introduced and native kokanee, the field key and provincial standards, and the core life history of both forms
+  (Foerster 1968, BC kokanee and nursery-lake reports); `research/kokanee_sockeye.md` is written from it. Seven of
+  its scans have no text layer and are not in the store until OCR'd. `RFMHD7P5` is also in `habitat_modelling`'s
+  list, so a change to the collection is followed by `ACTION=update` on both.
   The `statistics` store is built from the whole `statistics` tree (#216): the top-level collection (`LP4R4VYR`,
   `--parent top`, #95), the texts the tuning method is read against (#185), and its subcollections `detection`
   (`73PNRGJF`, the methods literature for detection, occupancy, removal, eDNA, camera surveys and diversity, from
