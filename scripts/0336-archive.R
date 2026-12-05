@@ -121,5 +121,7 @@ message(sprintf("%s %d objects (%s; evidence build %s; %d already archived with 
 rows <- knw_archive_put(plan, index = index, promoted = flag("PROMOTED"), dry_run = dry)
 if (dry) quit(save = "no", status = 0)
 sent <- rows[rows$event == "archived", ]
-message(sprintf("Archived %d objects (%.0f MB stored); %s appended to %s. Commit it with the run.", nrow(sent),
-                sum(as.numeric(sent$bytes)) / 1e6, nrow(rows), index))
+# the bytes sent are the objects the index did not already hold with them; the rest are recorded at their versions
+new <- !paste(sent$object, sent$source_md5) %in% paste(idx_now$object, idx_now$source_md5)[idx_now$event == "archived"]
+message(sprintf("Archived %d objects, %d of them new (%.0f MB sent); %s appended to %s. Commit it with the run.",
+                nrow(sent), sum(new), sum(as.numeric(sent$bytes[new])) / 1e6, nrow(rows), index))

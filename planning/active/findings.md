@@ -65,7 +65,15 @@ check: fdis_sites 51,587; fdis_repeat_surveys 1,517; visits_link 45,529 (229 col
 75,273; fdis_age_codes 126. The receipt's `inputs.evidence` is `version_id`
 `c746c582…;6a2e28f1…;2e0f0f41…`, its `recipe_id` `857e6150…`. Ledgers: `scripts/logs/habitat/20261205_*`.
 
-## Errors Encountered
+## The two tables are in the run archive (2026-12-05, 20:20Z)
+
+`EVIDENCE_ONLY=TRUE 0336` (dry run first: 7 of the build's objects marked held, 2 new) stored `bcfishobs_fdis_match.csv`
+(`e39563a1…`) and `access_check.csv` (`29371f22…`) under `archive/knowledge/evidence/cf4f0020…/`, batch
+`20261205T202007Z-67dff62b`, 10 index rows. They came from the main checkout's `data/fdis/derived`, identical to its
+`derived_minimal` (the ledger's `evidence_dir`), written 0.6 s after the published `visits_link` in 0310's order. A
+`0336 PULL=TRUE` into a scratch tree holding only the 7 grade records restored both at those md5s, beside `visits_link`
+`c746c582…` (20:20-20:23Z).
+
 
 | Error | Resolution |
 |-------|------------|

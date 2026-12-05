@@ -52,9 +52,9 @@ For the owner's yes with this plan:
 - [x] Tests for each, each mutation-checked
 
 ## Phase 3: Upload the published build's two tables (the database's host; after Phase 4 and its local 0299 run, review finding 10)
-- [ ] In this worktree: `PULL=TRUE Rscript scripts/0336-archive.R` restores the published build; check the main checkout's `data/fdis/derived/visits_link.csv` md5 is `c746c582…` and equal to the restored one; copy its `bcfishobs_fdis_match.csv` and `access_check.csv` in (`cp -p`).
-- [ ] `EVIDENCE_ONLY=TRUE DRY=1 0336`, read that the `evidence_id` is the published batch's and only the two tables are new; then `EVIDENCE_ONLY=TRUE 0336`; commit the index rows.
-- [ ] Prove the restore: a fresh `0336 PULL=TRUE` into a scratch `DEST=` holding only the 7 grade records (review finding 8) brings both back at the same md5s.
+- [x] In this worktree: `PULL=TRUE Rscript scripts/0336-archive.R` restores the published build; check the main checkout's `data/fdis/derived/visits_link.csv` md5 is `c746c582…` and equal to the restored one; copy its `bcfishobs_fdis_match.csv` and `access_check.csv` in (`cp -p`).
+- [x] `EVIDENCE_ONLY=TRUE DRY=1 0336`, read that the `evidence_id` is the published batch's and only the two tables are new; then `EVIDENCE_ONLY=TRUE 0336`; commit the index rows.
+- [x] Prove the restore: a fresh `0336 PULL=TRUE` into a scratch `DEST=` holding only the 7 grade records (review finding 8) brings both back at the same md5s.
 
 ## Phase 4: 0299 names a pre-receipt build by its md5s
 - [x] Tests in `tests/testthat/test-receipt.R`: receipt → `recipe_id`; no receipt, records' md5s match, ledger names none → `version_id`; md5s differ from the records → refused; records disagreeing → refused; ledger names a receipt → refused; ledger absent → refused; extras failing the ledger → refused.
