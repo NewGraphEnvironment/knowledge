@@ -71,7 +71,8 @@ git <- function(...) {
 }
 
 # ---- refusals: a dirty tree, a rule not as first committed ----
-dirty <- git("status", "--porcelain", "--", "R", "DESCRIPTION", "NAMESPACE", rule_file, "data-raw/parameter_sets_spawn_score.R",
+dirty <- git("status", "--porcelain", "--", "R", "DESCRIPTION", "NAMESPACE", rule_file,
+             "data-raw/parameter_sets_spawn_score.R",
              file.path(out_dir, c("ch_sets.csv", "ch_set_methods.csv", "ch_spawn_presence.csv")))
 if (length(dirty)) {
   stop("commit first, so the run record's HEAD reproduces the run: ", paste(dirty, collapse = "; "), call. = FALSE)
