@@ -318,9 +318,9 @@ stops.
 
 ### What came back for spawning
 
-**link's `default` spawning rule draws almost all the known chinook spawning on stream lines while drawing under a
-fifth of the stream length chinook can reach.** In the 116 groups every
-scored set can draw in, `default` (a stream at least 4 m wide and no steeper than 4.49 %) draws 1,432 of the 1,531 km
+**link's `default` spawning rule draws almost all the known chinook spawning lines on stream lines while drawing
+under a fifth of the stream length chinook can reach.** In the 116 common groups, where `example_cwf`,
+`example_fptwg`, `example_newgraph` and `default` can all draw, `default` (a stream at least 4 m wide and no steeper than 4.49 %) draws 1,432 of the 1,531 km
 of known spawning on accessible stream lines (0.935) on 23,644 of their 128,778 km (0.184), a score of +0.752 (SE
 0.020): far better than drawing the same length at random. On stream lines `example_fptwg` and `example_cwf` score
 worse than `default`, and some rules of the spawning grid score better: 17 of the 168 on the spawning lines and 99 on

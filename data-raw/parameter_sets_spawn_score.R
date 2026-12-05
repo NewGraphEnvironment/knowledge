@@ -341,12 +341,12 @@ score_set <- function(gs_name, gs, rule_set) {
       out$vs_default[out$diff_default > out$se_diff_default] <- "better"
       out$vs_default[out$diff_default < -out$se_diff_default] <- "worse"
       out$vs_default[out$rule == "link_default"] <- ""
-      # the ladder's frontier: no other ladder rule matches or beats it on both, and beats it on one
+      # the ladder's frontier, as the verdict rule defines it: the rules no other ladder rule matches or beats on both
+      # capture and footprint, so two rules that tie exclude each other
       lad <- grepl("^ladder:", out$rule)
       cl <- out$capture[lad]
       fl <- out$footprint[lad]
-      dom <- vapply(seq_along(cl), function(j) any(cl >= cl[j] & fl <= fl[j] & (cl > cl[j] | fl < fl[j])),
-                    logical(1))
+      dom <- vapply(seq_along(cl), function(j) any(cl[-j] >= cl[j] & fl[-j] <= fl[j]), logical(1))
       out$frontier <- NA
       out$frontier[lad] <- !dom
       score_rows[[paste(gs_name, br, rd)]] <<- out
@@ -459,7 +459,11 @@ for (gs in unique(scores$group_set)) for (br in branches) for (rd in c("lines_al
         s$se_diff_default[j], s$vs_default[j])
   }
   f <- scores[scores$group_set == gs & scores$branch == br & scores$reading == rd & scores$frontier %in% TRUE, ]
-  say("  ladder frontier: %d rules; scores %+.3f to %+.3f", nrow(f), min(f$score), max(f$score))
+  if (nrow(f)) {
+    say("  ladder frontier: %d rules; scores %+.3f to %+.3f", nrow(f), min(f$score), max(f$score))
+  } else {
+    say("  ladder frontier: no rule (every rule ties or is matched by another)")
+  }
 }
 say("\nwrote ch_spawn_scores.csv (%d rows), ch_spawn_by_group.csv (%d), ch_spawn_nested.csv (%d), ch_spawn_run.csv; %s",
     nrow(scores), nrow(by_group_df), nrow(nested), stamp())
