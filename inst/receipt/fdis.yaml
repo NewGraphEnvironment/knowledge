@@ -13,8 +13,9 @@ output: fdis
 recipe:
   # the dataset version published
   settings: [version]
-  # the evidence build the tables are (its receipt's recipe_id), and the FDIS extract as received (its MANIFEST.md5),
-  # which fdis_sites is built from
+  # the evidence build the tables are, and the FDIS extract as received (its MANIFEST.md5), which fdis_sites is built
+  # from. The evidence is its receipt's recipe_id, or, for the build from before receipts that the published grade
+  # records name, the visit tables' md5s as a version id, as a grade receipt names it (#365)
   inputs: [evidence, fdis_export]
   seed: false
 result:

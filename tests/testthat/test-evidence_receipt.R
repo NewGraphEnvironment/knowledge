@@ -118,3 +118,72 @@ test_that("files hashed under a root give the same value wherever the root sits"
                          .knw_sha256_files(file.path(two, "rules.yaml"))))
   expect_error(.knw_sha256_files(file.path(one, "rules.yaml"), root = two), "not under")
 })
+
+# the two tables 0310 writes beside the visit tables that no grade reads (#365), and the ledger rows that describe them
+extras_fixture <- function(dir = NULL, run = "20261102_203300-60ab009d") {
+  if (is.null(dir)) dir <- withr::local_tempdir(.local_envir = parent.frame())
+  utils::write.csv(data.frame(observation_key = c("k1", "k2", "k2", "k3", "k4"),
+                              species_code = c("BT", "BT", "BT", "CH", "CH"),
+                              site_visit = c("1_1", "2_1", "2_2", NA, NA),
+                              match = c("one", "many", "many", "not_fdis", "unmatched")),
+                   file.path(dir, "bcfishobs_fdis_match.csv"), row.names = FALSE, na = "")
+  utils::write.csv(data.frame(species_code = c("BT", "CH"), km = c(1.5, 2.5), run_uid = run),
+                   file.path(dir, "access_check.csv"), row.names = FALSE)
+  dir
+}
+counts_ok <- c(BT_one = 1, BT_many = 1, CH_not_fdis = 1, CH_unmatched = 1)
+ledger_fixture <- function(run = "20261102_203300-60ab009d", counts = counts_ok, receipt = NULL) {
+  led <- data.frame(kind = "info", step = c("link_run_uid", paste0("bcfishobs_", names(counts))),
+                    n = c(0, counts), note = c(run, rep("", length(counts))))
+  if (!is.null(receipt)) led <- rbind(led, data.frame(kind = "info", step = "evidence_receipt", n = 0, note = receipt))
+  path <- withr::local_tempfile(fileext = ".csv", .local_envir = parent.frame())
+  utils::write.csv(led, path, row.names = FALSE, na = "")
+  path
+}
+
+test_that("the two extra tables are held to their build's ledger: records per class and the link run (#365)", {
+  ev <- extras_fixture()
+  led <- ledger_fixture()
+  expect_true(.knw_evidence_extras_check(ev, led))
+  # a class whose count is off, missing from the table, or missing from the ledger
+  expect_error(.knw_evidence_extras_check(ev, ledger_fixture(counts = replace(counts_ok, "BT_one", 2))),
+               "bcfishobs_fdis_match.csv.*bcfishobs_BT_one")
+  expect_error(.knw_evidence_extras_check(ev, ledger_fixture(counts = c(counts_ok, GR_one = 3))),
+               "bcfishobs_fdis_match.csv.*bcfishobs_GR_one")
+  expect_error(.knw_evidence_extras_check(ev, ledger_fixture(counts = c(BT_one = 1, BT_many = 1, CH_not_fdis = 1))),
+               "bcfishobs_fdis_match.csv.*bcfishobs_CH_unmatched")
+  # a record in two match classes
+  m <- utils::read.csv(file.path(ev, "bcfishobs_fdis_match.csv"), colClasses = "character")
+  m$match[3] <- "one"
+  utils::write.csv(m, file.path(ev, "bcfishobs_fdis_match.csv"), row.names = FALSE)
+  expect_error(.knw_evidence_extras_check(ev, ledger_fixture()), "bcfishobs_fdis_match.csv.*more than one")
+})
+
+test_that("access_check is the ledger's link run, one run, and a table missing is refused (#365)", {
+  led <- ledger_fixture()
+  ev <- extras_fixture(run = "20261103_163715-269b585a")
+  expect_error(.knw_evidence_extras_check(ev, led),
+               "access_check.csv.*20261103_163715-269b585a.*20261102_203300-60ab009d")
+  ev <- extras_fixture()
+  a <- utils::read.csv(file.path(ev, "access_check.csv"), colClasses = "character")
+  a$run_uid[2] <- "other"
+  utils::write.csv(a, file.path(ev, "access_check.csv"), row.names = FALSE)
+  expect_error(.knw_evidence_extras_check(ev, ledger_fixture()), "access_check.csv")
+  ev <- extras_fixture()
+  file.remove(file.path(ev, "access_check.csv"))
+  expect_error(.knw_evidence_extras_check(ev, led), "lacks access_check.csv")
+  ev <- extras_fixture()
+  expect_error(.knw_evidence_extras_check(ev, file.path(tempdir(), "no_ledger.csv")), "no_ledger.csv")
+})
+
+test_that("where the build has a receipt, the extra tables are its bytes (#365)", {
+  ev <- evidence_fixture()
+  extras_fixture(ev)
+  r <- write_ev(ev)
+  led <- ledger_fixture(receipt = paste("evidence_receipt.json recipe", r$recipe$recipe_id))
+  expect_true(.knw_evidence_extras_check(ev, led))
+  a <- utils::read.csv(file.path(ev, "access_check.csv"), colClasses = "character")
+  a$km[1] <- "1.6"
+  utils::write.csv(a, file.path(ev, "access_check.csv"), row.names = FALSE)
+  expect_error(.knw_evidence_extras_check(ev, led), "does not describe .*access_check.csv")
+})

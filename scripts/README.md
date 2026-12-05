@@ -80,8 +80,10 @@ wf_farm_priority.js                          farm priority/crossing tables out o
       segment lies on (fwa_gradient is the visit's own line's); access_check.csv is per species x group; needs link
       >= 0.78.1 (#120)
 0290  bt_use_visits.csv written from 0310 (BT's rows and the columns 0291-0293 read; no held-out columns)
-0294  ch_mad_visits.csv written from 0310 (+ two database reads: ambiguous placement, barriers without USER_DEFINITE)
-0296  ch_rule_visits.csv and ch_rule_walks.csv written from 0294 and 0310
+0294  ch_mad_visits.csv written from 0310 (+ two database reads: ambiguous placement, barriers without USER_DEFINITE,
+      on the evidence build's own schema, which its ledger names for the run in access_check.csv, #365; SCHEMA= where
+      that schema was renamed, held to the run)
+0296  ch_rule_visits.csv and ch_rule_walks.csv written from 0294 and 0310 (barrier_schema: the same schema)
 0320  a smoke run on four gates first, for every key (#84; a failure scores nothing), then score every rule of each
       species x stage on held-out groups (the shared gradient ladder to 30 %, #68; link's default_tuned row as a
       candidate; the fit absorbs the group intercepts and holds the data-set and era terms under a normal prior,
@@ -143,7 +145,9 @@ wf_farm_priority.js                          farm priority/crossing tables out o
       fdis_sites.csv comes from SITES_DIR (data/fdis/derived, where 0240 writes it) for a tagged EVIDENCE_DIR too,
       held to BUILD_DIR's sites.rds (#136); a staged BUILD_DIR refuses without SITES_DIR
       PULL=TRUE restores into a checkout's ignored data/ the run its records name, by version id, md5-checked
-      (evidence with 0230's fish.rds from #214, curves, segments; GRADES=TRUE adds the grade tables)
+      (evidence with 0230's fish.rds from #214, curves, segments; GRADES=TRUE adds the grade tables), and the
+      build's bcfishobs_fdis_match.csv and access_check.csv where it was archived with them (#365)
+      EVIDENCE_ONLY=TRUE adds those two to a build already archived, with no grade table here (DRY=1 marks what is held)
 0340  DFO's NuSEDS escapement records (#108): knw_nuseds_fetch() keeps each release of the All Areas zip in
       data/nuseds/<release>/ (ignored), knw_nuseds_records() reads it through crate (dfo/nuseds_all_areas) and adds
       evidence_kind -> nuseds_records.csv there, a row of data/nuseds_release.csv (tracked; a recorded release that
@@ -158,7 +162,8 @@ wf_farm_priority.js                          farm priority/crossing tables out o
 
 --- Publish the FDIS visit tables (after any of 0240, 0290, 0294, 0296 changes its table) ---
 0299  data/fdis/derived/*.csv -> Parquet + manifest.json (+ receipt.json for v3, naming the evidence build by its
-      evidence_receipt.json, #160) in data/fdis/publish/ through knw_publish(); with PUBLISH=TRUE (clean
+      evidence_receipt.json, #160, or, for the published build from before receipts, by the visit tables' md5s the
+      grade records name, #365) in data/fdis/publish/ through knw_publish(); with PUBLISH=TRUE (clean
       tree) uploads them to s3://fresh-bc/knowledge/fdis/<VERSION>/ (default v3; v2 is the pre-#57 set) and
       data/fdis_README.md to s3://fresh-bc/fdis/README.md
       PULL=TRUE [VERSION=v2] restores data/fdis/derived/*.csv from the published Parquet (NO_SIGN=TRUE: no credentials)

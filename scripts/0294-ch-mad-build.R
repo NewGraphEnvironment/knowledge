@@ -14,10 +14,12 @@
 # (the barrier test without USER_DEFINITE), each one database read.
 #
 # INPUT:  data/fdis/derived/{visits_link,visits_species,walks}.csv (scripts/0310), fdis_sites.csv (0240: n_ch, present_CH);
-#         fwapg database (PG* env vars)
+#         fwapg database (PG* env vars). The natural-barrier column reads the evidence build's own schema, which the
+#         build's ledger names for the link run in its access_check.csv (#365: fresh_default_minimal for the published
+#         build); SCHEMA names it where it was renamed since, and is held to that run either way
 # OUTPUT: data/fdis/derived/ch_mad_visits.csv  one row per kept visit (ignored; published by 0299)
 #         scripts/logs/habitat/<date>_ch_mad_build_ledger.csv
-# RUN:    Rscript scripts/0294-ch-mad-build.R   (after 0310, from the repo root)
+# RUN:    [SCHEMA=<schema>] Rscript scripts/0294-ch-mad-build.R   (after 0310, from the repo root)
 # ---------------------------------------------------------------------------
 suppressMessages({ library(dplyr); library(readr); library(DBI); library(RPostgres) })
 pkgload::load_all(quiet = TRUE)
@@ -25,6 +27,8 @@ pkgload::load_all(quiet = TRUE)
 small_max <- 0.5
 large_min <- 10
 ambig_pad_m <- 20
+ev_schema <- .knw_evidence_schema("data/fdis/derived")
+schema <- Sys.getenv("SCHEMA", ev_schema)
 path_out <- "data/fdis/derived/ch_mad_visits.csv"
 path_ledger <- file.path("scripts/logs/habitat", paste0(format(Sys.Date(), "%Y%m%d"), "_ch_mad_build_ledger.csv"))
 ledger <- tibble(kind = character(), step = character(), n = integer(), note = character())
@@ -55,7 +59,14 @@ v <- drop(v, !is.na(v$wscode) & !is.na(v$localcode), "no_watershed_code")
 conn <- tryCatch(DBI::dbConnect(RPostgres::Postgres(), bigint = "numeric"),
                  error = function(e) stop("database unreachable (PG* environment variables): ", conditionMessage(e)))
 pts <- v |> distinct(blue_line_key, downstream_route_measure, wscode, localcode)
-nu <- knw_link_barrier_dnstr(conn, pts, "CH", "fresh_default", natural = c("GRADIENT", "FALLS", "SUBSURFACE_FLOW")) |>
+# the build the barrier column reads is the evidence build's: the schema's run is the one in access_check.csv (#365)
+run_db <- .knw_schema_run(conn, schema)
+if (!identical(run_db, attr(ev_schema, "run_uid"))) {
+  stop("schema ", schema, " was built by link run ", run_db, ", not the evidence build's ", attr(ev_schema, "run_uid"),
+       ": set SCHEMA to the schema holding that run")
+}
+add("info", "barrier_schema", 0, paste(schema, "run", run_db))
+nu <- knw_link_barrier_dnstr(conn, pts, "CH", schema, natural = c("GRADIENT", "FALLS", "SUBSURFACE_FLOW")) |>
   rename(ch_barrier_dnstr_no_user = barrier_dnstr_ch)
 v <- v |> left_join(nu, by = c("blue_line_key", "downstream_route_measure"))
 sm <- v |> filter(mad_pick < small_max) |> distinct(site_visit, blue_line_key, utm_zone, utm_easting, utm_northing, distance_to_stream)

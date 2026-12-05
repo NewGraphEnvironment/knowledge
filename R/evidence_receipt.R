@@ -126,3 +126,57 @@ knw_evidence_receipt_write <- function(evidence_dir, settings, inputs, knowledge
   }
   r$recipe$recipe_id
 }
+
+# The two tables 0310 writes beside the visit tables that no grade reads (#365): the bcfishobs records matched to the
+# visits, and link's access cross-tabulation. The archive stores them with their build and 0299 publishes them
+.knw_evidence_extra_files <- c("bcfishobs_fdis_match.csv", "access_check.csv")
+
+# Hold the two tables to their build's ledger: the distinct bcfishobs records per species and match class are the
+# ledger's `bcfishobs_<sp>_<match>` rows, both ways, and access_check carries one run, the ledger's `link_run_uid`;
+# where the build has a receipt, each table is the bytes it fingerprints. What this covers: the counts catch a
+# truncated or wrong-kind table, but not another build's copy, since they depend on 0230's sites and catch and the database's
+# bcfishobs, which link never moves (#365 found them equal in every ledger since 2026-10-17); the link run tells builds
+# apart, and the receipt's bytes do for a build from #160 on. Returns TRUE, or stops naming the table
+.knw_evidence_extras_check <- function(evidence_dir, ledger) {
+  f <- file.path(evidence_dir, .knw_evidence_extra_files)
+  if (!all(file.exists(f))) {
+    stop(evidence_dir, " lacks ", paste(basename(f[!file.exists(f)]), collapse = ", "), call. = FALSE)
+  }
+  if (length(ledger) != 1L || is.na(ledger) || !file.exists(ledger)) {
+    stop("the build's ledger ", ledger, " is not here to hold ", paste(.knw_evidence_extra_files, collapse = " and "),
+         " to", call. = FALSE)
+  }
+  led <- utils::read.csv(ledger, colClasses = "character", na.strings = "")
+  # bcfishobs_fdis_match: one row per record and matched visit, so a record counts once
+  m <- readr::read_csv(f[1], col_types = readr::cols(.default = "c"),
+                       col_select = c("observation_key", "species_code", "match"), na = "", progress = FALSE)
+  u <- unique(m)
+  if (anyDuplicated(u$observation_key)) {
+    stop(f[1], ": a record sits in more than one species or match class (",
+         u$observation_key[anyDuplicated(u$observation_key)], ")", call. = FALSE)
+  }
+  got <- table(paste0("bcfishobs_", u$species_code, "_", u$match))
+  got <- stats::setNames(as.numeric(got), names(got))
+  b <- led[grepl("^bcfishobs_", led$step), ]
+  want <- stats::setNames(as.numeric(b$n), b$step)
+  steps <- sort(union(names(got), names(want)), method = "radix")
+  off <- steps[!steps %in% names(got) | !steps %in% names(want) | got[steps] != want[steps]]
+  if (length(off)) {
+    stop(f[1], " does not hold the records ", ledger, " counts: ",
+         paste(sprintf("%s %s against %s", off, ifelse(is.na(got[off]), "none", got[off]),
+                       ifelse(is.na(want[off]), "none", want[off])), collapse = "; "), call. = FALSE)
+  }
+  # access_check: the build's link run on every row
+  run <- led$note[led$step %in% "link_run_uid"]
+  if (length(run) != 1L || is.na(run)) stop(ledger, " names no single link_run_uid", call. = FALSE)
+  a <- readr::read_csv(f[2], col_types = readr::cols(.default = "c"), na = "", progress = FALSE)
+  runs <- unique(a$run_uid)
+  if (!identical(runs, run)) {
+    stop(f[2], " is of link run ", paste(if (length(runs)) runs else "none", collapse = ", "), ", not ", run,
+         ", the run ", ledger, " built", call. = FALSE)
+  }
+  if (file.exists(file.path(evidence_dir, .knw_evidence_receipt_file))) {
+    .knw_evidence_recipe_id(evidence_dir, tables = sub("[.]csv$", "", .knw_evidence_extra_files))
+  }
+  TRUE
+}

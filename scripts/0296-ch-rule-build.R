@@ -7,14 +7,18 @@
 # columns 0297/0298 read. Those two are frozen on the published v2 tables (0299 PULL=TRUE
 # VERSION=v2); scripts/0320 and 0330 are their successors.
 #
-# INPUT:  data/fdis/derived/{ch_mad_visits,visits_link,walks}.csv (scripts/0294, 0310)
+# INPUT:  data/fdis/derived/{ch_mad_visits,visits_link,walks,access_check}.csv (scripts/0294, 0310); barrier_schema
+#         says the schema visits_link's barrier column was read from, the one the evidence build's ledger names for the
+#         link run in access_check.csv (#365: fresh_default_minimal for the published build)
 # OUTPUT: data/fdis/derived/ch_rule_visits.csv  one row per 0294 visit (ignored; published by 0299)
 #         data/fdis/derived/ch_rule_walks.csv   one row per start x source x river size (same)
 #         scripts/logs/habitat/<date>_ch_rule_build_ledger.csv
 # RUN:    Rscript scripts/0296-ch-rule-build.R   (after 0294, from the repo root)
 # ---------------------------------------------------------------------------
 suppressMessages({ library(dplyr); library(readr) })
+pkgload::load_all(quiet = TRUE)
 
+schema <- as.character(.knw_evidence_schema("data/fdis/derived"))
 path_out <- "data/fdis/derived/ch_rule_visits.csv"
 path_walks <- "data/fdis/derived/ch_rule_walks.csv"
 path_ledger <- file.path("scripts/logs/habitat", paste0(format(Sys.Date(), "%Y%m%d"), "_ch_rule_build_ledger.csv"))
@@ -40,13 +44,13 @@ v <- v |>
                              link_accessible = ch_accessible_stored, link_spawning = ch_spawning_stored,
                              link_rearing = ch_rearing_stored, link_lake_rearing = ch_lake_rearing_stored,
                              link_wetland_rearing = ch_wetland_rearing_stored,
-                             natural_barrier_dnstr = barrier_dnstr_ch, barrier_schema = "fresh_default", hydro_zone),
+                             natural_barrier_dnstr = barrier_dnstr_ch, barrier_schema = schema, hydro_zone),
              by = "site_visit")
 w <- walks |> semi_join(v, by = c("blue_line_key", "downstream_route_measure")) |>
   select(blue_line_key, downstream_route_measure, src, qmin, status, dist_m, large_mad, large_lfid, large_edge,
          target_lake, target_regulated, n_hops, max_entry_gap_m)
 add("info", "walk_rows", nrow(w))
-add("info", "link_ch_visits", sum(v$link_ch_classified), "in a group where fresh_default classified CH")
+add("info", "link_ch_visits", sum(v$link_ch_classified), paste("in a group where", schema, "classified CH"))
 add("info", "barrier_dnstr", sum(v$natural_barrier_dnstr %in% TRUE),
     sprintf("CH caught on %d", sum(v$present_CH & v$natural_barrier_dnstr %in% TRUE)))
 add("info", "zone_unmatched", sum(is.na(v$hydro_zone)))

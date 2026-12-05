@@ -631,10 +631,16 @@ earlier receipt before its first table, and on a refused receipt writes its ledg
 receipt names the evidence as one input, `evidence`: the build's receipt's `recipe_id`, so an equivalent evidence rebuild
 is the same input, or the visit tables' md5s for a build from before receipts; a receipt that does not describe the
 tables, or a ledger naming a receipt that is gone, is refused. `0299` publishes through `knw_publish()`, and v3 carries
-a receipt (`inst/receipt/fdis.yaml`) naming the evidence by that `recipe_id`; v2 carries none. The archive stores the
+a receipt (`inst/receipt/fdis.yaml`) naming the evidence by that `recipe_id`, or, for the published build, which
+predates receipts, by its visit tables' md5s, only where every grade record names that build and its ledger names no
+receipt (#365); v2 carries none. The archive stores the
 evidence receipt in its build's folder, outside the MANIFEST, so the `evidence_id` stays the tables' (a receipt's bytes
 carry its write time); a restore refuses an `evidence_receipt.json` present with other bytes, as it does any file, and
-one present where the archived build has none. crate rounds a table's values to its tolerance's
+one present where the archived build has none. `0310`'s `bcfishobs_fdis_match.csv` and `access_check.csv` are stored
+the same way (#365), held to the build's ledger (records per class, which no build moves, and the link run), and
+added to an archived build with `0336 EVIDENCE_ONLY=TRUE`, which refuses any build but the one a restore of the records
+takes (the newest batch holding them, `cf4f0020…` for the published run, not the promoted batch's): a restore with
+`BATCH=` naming another build gets neither table. crate rounds a table's values to its tolerance's
 decimals (a total it compares as a band), so judge an evidence or fdis rebuild with the tables re-read (`crt_receipt_compare(tables =)`): receipts alone
 can read a value either side of a rounding edge as different.
 
