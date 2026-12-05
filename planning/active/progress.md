@@ -75,3 +75,8 @@ mandate; the merge stays with me.
   agree: the pick stays `mad>=0.75|g<=0.09|Q3@D1000`, the flow start's pick moves 0.28 → 0.5 (7.6 behind, SE 17.7)
 - Spawning read from #323's scores: the 0.46 MAD at 4.49 % is level with `default`, the best rule better
 - Logs: `scripts/logs/habitat/20261205_{baseline_repick-CH_rear,tune_table_compare-ch-*,tune_anchor_check-ch-*,tune_run-ch-dev-*}*`
+
+## Phase 4 (write-up), 2026-12-05
+- `research/habitat_literature.md` "Chinook's baselines" (walk, then the rows checked); `research/baseline_anchoring.md`
+  chinook rearing's after; README rows; CLAUDE.md register sentence; NEWS bullet
+- Next: `/code-check branch`, then the link issue and the #331/#139 bodies, archive, PR

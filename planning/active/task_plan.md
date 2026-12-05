@@ -184,18 +184,18 @@ Expected before the runs (the review's offline forecast, under the option chosen
 
 ## Phase 4: Report and file
 
-- [ ] `research/habitat_literature.md`: a section on chinook's baselines, plain-language walk first (what link holds,
+- [x] `research/habitat_literature.md`: a section on chinook's baselines, plain-language walk first (what link holds,
   what the literature says for each value, what we propose and why, what the retune and the known-reach check show,
   that bcfishpass's values in link are `default`'s and the tuning's `default` carries no exception, what the proposal
   is not), then the rows checked and their verdicts; header `**Verified:**` revised; `research/README.md` row
-- [ ] `research/baseline_anchoring.md`: chinook rearing's after
+- [x] `research/baseline_anchoring.md`: chinook rearing's after
 - [ ] #331's body: the fourth bullet marked decided on #139 (2026-12-03), with open decision 4's answer; #139's member
   row for #331 and its "To file when reached" chinook line updated
 - [ ] If any value is `proposed`: file the proposal in link as an issue beside link's grayling adoption issue (link is
   our repo): the values, the register rows, the evidence (the research section at the branch's commit) and the
   retune; name it in #331's and #139's bodies
-- [ ] CLAUDE.md's Layout sentence on `inst/method/baselines.csv` names chinook's rows
-- [ ] NEWS bullet under the development heading; `Bump: patch` in the PR body (register rows, tests and logs; no new
+- [x] CLAUDE.md's Layout sentence on `inst/method/baselines.csv` names chinook's rows
+- [x] NEWS bullet under the development heading; `Bump: patch` in the PR body (register rows, tests and logs; no new
   option)
 
 ## Owed at the end (reported, done after merge)
