@@ -17,7 +17,9 @@ Start it with `/planning-init <this issue> park review`.
   the pass's own).
 - Peer searches (open issues and PRs): link has its own retune of the GR, RB and KO MAD minima on wet's discharge, its
   move that reads this repo's thresholds (where the owner asked for #348 and #349), and its province-wide
-  parent-gradient build; cred and wet have nothing open on a snapshot, a store's item record or the annual discharge.
+  parent-gradient build; cred has nothing open on a snapshot or a store's item record; wet has an open issue on mean annual discharge on link's
+  minimal network (it takes this repo's tuning to read fwapg's discharge) and its balance republish in flight, both on
+  batch 46's subject (found by code-check round 3; the report first said none).
 - Moves 23 (#307) and 31 (#342) were in flight (branches on origin); no PR was open.
 - The draft's `lanes`, its seven new `CLASH` lines (six new pairs: 8 and 27 already clashed on
   `main`) and how each is settled are in `task_plan.md`; `backlog_moves.sh

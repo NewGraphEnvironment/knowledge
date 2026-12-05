@@ -95,6 +95,7 @@ Changes to existing moves:
   - Touches: `R/link_flow.R`, `tests/testthat/test-link_flow.R`, `scripts/0320-tune-run.R`, `data/archive_index.csv`,
     `data/thresholds.csv`, `data/thresholds_groups.csv`, `data/tune/`, `data/compare/`, `inst/vignette-data/`,
     `inst/method/settings.csv`.
+  - wet's open work: an issue asking for mean annual discharge on link's minimal network, so that thresholds are tuned on the discharge link classifies on (it takes this repo's tuning to read fwapg's discharge, which the evidence build does not), and its republish of its balance, in flight, which changes the segment flows the evidence build reads.
   - link's open work on this subject: its own retune of the GR, RB and KO MAD minima on wet's discharge, and its
     province-wide parent-gradient build.
 - **Move 32 (#345): batch 45 gains #346, and the move opens.**

@@ -74,7 +74,8 @@ against `origin/main` 09fd5291 (`knw_fiss_visits()` keeps only rows coded `EF` a
 the methodology bundle pins, and the seven before it `2de46c60…`; the evidence build already reads wet's discharge, and
 `v0.7.0`'s fwapg reading is link's build token); link's open work on the
 thresholds its tuned bundle reads (its own retune of the GR, RB and KO MAD minima on wet's discharge, its province-wide
-parent-gradient build), and cred's and wet's on the new batches' subjects (none open); the research-file check, which
+parent-gradient build), wet's on batch 46's (an issue on mean annual discharge on link's minimal network, and its
+republish of its balance, in flight), and cred's on the new batches' subjects (none open); the research-file check, which
 flagged fourteen files: one new issue, for `research/grayling_habitat.md`, at 3,985 words since #280 and #281 added to it,
 filed for the next pass to place, and the other thirteen carried as before · the pass's own issue, #354 · moves 33 and 34; #346 joins batch
 45, which opens move 32; #348 and #349 join move 8 as batch 46; #318 leaves the singles for batch 47; #339 is named on
@@ -137,7 +138,7 @@ spawning reaches, extending the parameter-set tables the habitat-map track's #27
 so under terms not yet settled), then #331, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
 #101; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and habitat-map (#301,
-`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319 and its two uploads wait on Al's word; #339, now a check that a fresh `PULL=TRUE`
+`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and its `knowledge/fdis/v3` upload waits on Al's word; #339, now a check that a fresh `PULL=TRUE`
 restore gives the `fdis_sites.csv` the methodology bundle pins, which the archive's batch of 2026-11-29 already holds; #276
 done in PR #325; then #302 and #303, in #301's order), access (#132, `track:access`: #234 first, in move 9; #351, swim speeds quoted from Katopodis and Gervais (2016)'s database
 into `data/literature_evidence.csv` and set against Bell's in `research/access_gradients.md`, appended rows only, so it
@@ -825,7 +826,10 @@ word: the owner gave it for this retune at the 2026-12-04 pass's gate (option (a
 after moves 13 and 27, and the promotion still waits on the owner's word after the candidates. #346's workbook-effort fix (move 32)
 changes the evidence recipe, so this batch's evidence build waits on it and carries it (an order, not a shared file).
 A promotion appends to `data/archive_index.csv`, which the habitat-map track's #339 only reads. link's open work: its own retune
-of the GR, RB and KO MAD minima on wet's discharge, and its province-wide parent-gradient build. #349's run waits on link's re-model of
+of the GR, RB and KO MAD minima on wet's discharge, and its province-wide parent-gradient build. wet's open work: an issue
+asking for mean annual discharge on link's minimal network, so that thresholds are tuned on the discharge link classifies
+on (it takes this repo's tuning to read fwapg's discharge, which the evidence build does not), and its republish of its
+balance, in flight, which changes the segment flows the evidence build reads. #349's run waits on link's re-model of
 its full build, which the move's state names. Gate: one candidate run or two, and whether #349's full-network run also reads wet's discharge, which would make
 #348's minimal-network run a comparison rather than the published table; whether the published table moves to the full
 network once #349's picks are in.
@@ -878,7 +882,8 @@ whichever copy is on `main` when they run.
 - [ ] Carried by move 34, #358
 
 #338, split from #14 by move 22: the three stores cred did not build (`fraser`, `pine` and `peace`) carry no item
-record, and their documents join their Zotero items only through a 49-row hand map. A map covering every store document
+record: `fraser`'s and `pine`'s harvest-named documents join their Zotero items only through a 49-row hand map of
+key-named files to report ids, and `peace` is key-named. A map covering every store document
 (harvest-named, key-named and filename-named), written by a script and read by `0154` and `0156` without changing
 `origin_kind`, and `peace` rebuilt with Stuart & Chislett 1979's OCRed PDF. Eleven documents are named by filename
 and join nothing today. If the harvest reports go into Zotero first, `0150`'s comments on the key map and on the
