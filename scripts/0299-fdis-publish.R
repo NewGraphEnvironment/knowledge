@@ -234,11 +234,19 @@ commit <- substr(knowledge_git$commit, 1, 7)
 # extract as received. Every table fingerprinted as written but access_check's km, rounded as the evidence build's
 receipt <- NULL
 if (version == "v3") {
-  # the build v3 describes is the one the published tuning read: the link run the build records (access_check.csv)
-  # is every grade record's, and its schema is the one its ledger names; the text says both (review of #365, round 2)
+  # the build v3 describes is the one the published tuning read, which its text says: its three visit tables are the
+  # ones every grade record names (evidence_md5), with a receipt or without one, and the link run the build records
+  # (access_check.csv) is the records' too; its schema is the one its ledger names (review of #365, rounds 2 and 3)
+  recs <- lapply(list.files("data/tune", "_grades_record[.]csv$", full.names = TRUE), knw_grade_record_read)
+  md5_rec <- unique(vapply(recs, function(r) as.character(r$evidence_md5), character(1)))
+  md5_here <- paste(unname(tools::md5sum(file.path(dir_in, c("visits_link.csv", "visits_species.csv", "walks.csv")))),
+                    collapse = ";")
+  if (!identical(md5_rec, md5_here)) {
+    stop("the visit tables in ", dir_in, " (", md5_here, ") are not the evidence the published grade records name (",
+         paste(md5_rec, collapse = ", "), "): v3 is the evidence the published tables were graded on", call. = FALSE)
+  }
   ev_s <- .knw_evidence_schema(dir_in)
-  runs_rec <- unique(vapply(list.files("data/tune", "_grades_record[.]csv$", full.names = TRUE),
-                            function(f) as.character(knw_grade_record_read(f)$run_uid), character(1)))
+  runs_rec <- unique(vapply(recs, function(r) as.character(r$run_uid), character(1)))
   if (!identical(runs_rec, attr(ev_s, "run_uid"))) {
     stop(dir_in, " is of link run ", attr(ev_s, "run_uid"), ", but the published grade records name ",
          paste(runs_rec, collapse = ", "), ": v3 is the evidence the published tables were graded on", call. = FALSE)
