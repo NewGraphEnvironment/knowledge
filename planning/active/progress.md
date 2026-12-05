@@ -99,3 +99,11 @@ for st in fraser peace habitat_modelling bull_trout sturgeon; do v=TRUE; for q i
   unmatched lakes read as not on the list). Script labels updated, log rerun. Next: confirm 0280 single-file passes on the
   edited file, then round 2 (to review-round2.md), round 3, verdict, archive, PR.
 - After round 1's fixes: 0280 single-file 26/26 verified_text. The committed full-gate log (scripts/logs/habitat/20261204_literature_verify*.csv) predates those fixes: rerun the full gate (R_LIBS=<scratch lib with link v0.105.0>) and commit its log before the PR. Commit 4381bdd0.
+
+## Session 2026-12-05 (m4, resume to PR)
+
+- Merged origin/main (#354, #342 landed), clean. Full `0280` gate rerun after round 1's fixes on the merged tree
+  (`R_LIBS=` scratch library with link 0.105.0 and crate 0.24.0): exit 0; 1,304 evidence rows, 117 registry quotes,
+  446 research quotes, every coverage cell filled. Against the 2026-12-04 run the evidence and registry logs are
+  byte-identical and the research log differs only in `research/kokanee_sockeye.md`'s line numbers, so the
+  2026-12-04 logs this branch added are replaced by `scripts/logs/habitat/20261205_literature_verify*.csv`.
