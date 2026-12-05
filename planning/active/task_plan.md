@@ -76,10 +76,10 @@ For the owner's yes with this plan:
 - [ ] The `knowledge/fdis/v3` upload, `PUBLISH=TRUE 0299`, stays #219's box, on Al's word.
 
 ## Validation
-- [ ] Tests pass (`devtools::test()`, with `NOT_CRAN=true` on single-file reruns)
-- [ ] `lintr` per file, linter and line against `origin/main` in a worktree: no new lint
-- [ ] `/code-check branch` clean (three-round floor)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (`devtools::test()`, with `NOT_CRAN=true` on single-file reruns)
+- [x] `lintr` per file, linter and line against `origin/main` in a worktree: no new lint
+- [x] `/code-check branch` clean (three-round floor)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 

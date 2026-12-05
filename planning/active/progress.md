@@ -34,3 +34,6 @@
 
 ## Code-check round 2, 2026-12-05
 - Four fragile findings, three inside round 1's fixes; all fixed (review-round2.md). 0294, 0296 and 0299 rerun on the restored build: same tables, v3's text filled from the build.
+
+## Code-check rounds 3-5, 2026-12-05
+- Round 3 named the mechanism (a property of the evidence build read from something beside it) and enumerated 19 places; one not held (v3's text held only to the link run), fixed: 0299 holds the visit tables to the records' evidence_md5 on both paths. Round 4 re-walked 20 places, all held; its Rd finding fixed with a zero-records refusal. Round 5 (that commit) Clean. Verdict: ended on the enumeration, 5 rounds, defects inside fixes in rounds 2 and 3; reviewed sha 7bedcd45.
