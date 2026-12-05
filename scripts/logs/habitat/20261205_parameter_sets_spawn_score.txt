@@ -1,5 +1,5 @@
-spawning readings and verdict rule first committed at 43cec8f2feff15830f5e97ea7f6ff87a1d6f4a2a, unchanged since; HEAD bbf6a925baf2073104df6a61cfcf5587a10f3cf0; started 2026-12-05T08:16:28Z
-database round trip 1.1 ms (median of 20 SELECT 1; limit 20 ms)
+spawning readings and verdict rule first committed at 43cec8f2feff15830f5e97ea7f6ff87a1d6f4a2a, unchanged since; HEAD a50635a243d0d5d53fe91f87dba651a4711696d8; started 2026-12-05T08:35:21Z
+database round trip 1.0 ms (median of 20 SELECT 1; limit 20 ms)
 build: schema fresh_default_minimal, run 20261102_203300-60ab009d; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.57.1; tokens cut-min.acc-v5.grad-seg.q-fwapg
 link 193cb8aa401376d4278b6c5ee5b24cb57deab8e3; default predicate (cw) md5 30a9525300b894268db4762d3d877441 under fresh 0.57.1
 groups: 125 holding known spawning; common 116; example_psf_fraser's own 53
@@ -26,14 +26,14 @@ common, river_polygon, lines_all (116 groups)
   example_fptwg        capture 0.994 footprint 0.943 score +0.051 (SE 0.008, better than random) vs default +0.005 (SE 0.001) better
   example_newgraph     capture 0.995 footprint 0.949 score +0.047 (SE 0.007, better than random) vs default +0.000 (SE 0.000) level with
   link_default         capture 0.995 footprint 0.949 score +0.047 (SE 0.007, better than random) vs default +0.000 (SE 0.000) 
-  ladder frontier: 168 rules; scores +0.031 to +0.068
+  ladder frontier: no rule (every rule ties or is matched by another)
 
 common, river_polygon, points_fiss (116 groups)
   example_cwf          capture 0.909 footprint 0.897 score +0.012 (SE 0.013, no better than random) vs default -0.000 (SE 0.011) level with
   example_fptwg        capture 0.956 footprint 0.943 score +0.014 (SE 0.009, better than random) vs default +0.001 (SE 0.004) level with
   example_newgraph     capture 0.961 footprint 0.949 score +0.013 (SE 0.008, better than random) vs default +0.000 (SE 0.000) level with
   link_default         capture 0.961 footprint 0.949 score +0.013 (SE 0.008, better than random) vs default +0.000 (SE 0.000) 
-  ladder frontier: 98 rules; scores +0.013 to +0.018
+  ladder frontier: no rule (every rule ties or is matched by another)
 
 example_psf_fraser_own, stream, lines_all (53 groups)
   example_psf_fraser   capture 0.848 footprint 0.075 score +0.773 (SE 0.029, better than random) vs default -0.037 (SE 0.019) worse
@@ -48,11 +48,11 @@ example_psf_fraser_own, stream, points_fiss (53 groups)
 example_psf_fraser_own, river_polygon, lines_all (53 groups)
   example_psf_fraser   capture 0.987 footprint 0.932 score +0.055 (SE 0.014, better than random) vs default +0.026 (SE 0.012) better
   link_default         capture 0.997 footprint 0.968 score +0.029 (SE 0.006, better than random) vs default +0.000 (SE 0.000) 
-  ladder frontier: 168 rules; scores +0.025 to +0.034
+  ladder frontier: no rule (every rule ties or is matched by another)
 
 example_psf_fraser_own, river_polygon, points_fiss (53 groups)
   example_psf_fraser   capture 0.959 footprint 0.932 score +0.027 (SE 0.012, better than random) vs default +0.005 (SE 0.012) level with
   link_default         capture 0.991 footprint 0.968 score +0.023 (SE 0.008, better than random) vs default +0.000 (SE 0.000) 
-  ladder frontier: 28 rules; scores +0.022 to +0.025
+  ladder frontier: no rule (every rule ties or is matched by another)
 
-wrote ch_spawn_scores.csv (2736 rows), ch_spawn_by_group.csv (41160), ch_spawn_nested.csv (20), ch_spawn_run.csv; 2026-12-05T08:17:41Z
+wrote ch_spawn_scores.csv (2736 rows), ch_spawn_by_group.csv (41160), ch_spawn_nested.csv (20), ch_spawn_run.csv; 2026-12-05T08:36:33Z
