@@ -209,7 +209,7 @@ Expected before the runs (the review's offline forecast, under the option chosen
 - [x] Tests pass
 - [x] `/code-check` clean (once over the branch: 5 rounds, ended on enumeration; `review-verdict.md`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: each cited or named literature row by its PDF passage, with `0280` passing; the register by
 its test and the restored-bug runs; `START=register` for chinook by the control reproducing the published scores and
