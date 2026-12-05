@@ -350,7 +350,7 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 5: Archive and PR
 
-- [ ] `/planning-archive`
+- [x] `/planning-archive`
 - [ ] `/gh-pr-push`; the PR body carries `Closes #354` outside any code span, and no other close, since the pass
   agreed no closures
 
@@ -363,4 +363,4 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] Public scan clean on the file and every body filed or edited
 - [x] `/code-check` clean
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
