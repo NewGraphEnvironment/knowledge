@@ -49,10 +49,10 @@ Table 1 (p. 6). Tracing each value back through it:
 | `rear_lake_ha_min`, `rear_wetland_ha_min` | — | No source for CH or BT. Rebellato's ≥ 200 ha lake rule is for sockeye; its wetland rule is for coho. |
 
 BT has no cited source anywhere in bcfishpass. Its access value, 25 %, is the provincial default (Norris &
-Mount 2016 p. 6), which Porter et al. 2014 say rests on bull trout swimming ability. The sources that put bull trout
-in steeper reaches than that (Cannings & Ptolemy 1998 up to 30 %, the provincial guidebook and Washington's manual
-at 20 %) were added with #234 and are read in `access_gradients.md`; they are observations of where bull trout are,
-not tests of passage.
+Mount 2016 p. 6), which Porter et al. 2014 say rests on bull trout swimming ability. Sources on where bull trout are
+found in steep reaches (Cannings & Ptolemy 1998, up to 30 %; the provincial guidebook, fish seen well above its 20 %
+default; Washington's manual, use expected up to 20 %) were added with #234 and are read in `access_gradients.md`;
+they are observations of where bull trout are, not tests of passage.
 
 ## Bull trout: what the literature does and does not give
 

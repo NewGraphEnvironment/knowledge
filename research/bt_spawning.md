@@ -12,9 +12,9 @@
   a database and overwrites its table, so it was not rerun; this reading checked `data/bt_spawn_evidence.csv` and the log
   against this file's figures;
 - literature rows 490–510 of `data/literature_evidence.csv` (data row N is file line N + 1), and rows 70–71, 73, 78,
-  79, 86 and 189, gated by `scripts/logs/habitat/20261201_literature_verify.csv`. Since 2026-10-02 only notes, units and the spelling of
-  a citation key moved in them (data rows 70, 71, 78, 493, 497–499, 501–503 and 505), and none of those moves changes
-  a statement below; rows 70 and 71 are `none` rows;
+  79, 86 and 189, gated by `scripts/logs/habitat/20261201_literature_verify.csv`. Since 2026-10-02 only notes, units, the spelling of
+  a citation key and two rows' `region` text moved in them (data rows 78, 493, 497–499, 501–503 and 505), and none of
+  those moves changes a statement below; rows 70 and 71 are `none` rows and did not move;
 - groundwater rows 675–686 (#36), same gate. `0280` gates these rows, not this file's prose.
 
 **Status:** Tracks 1 and 2 done. Track 3 (the Williston critical spawning segments) is pending: the redd layer is not

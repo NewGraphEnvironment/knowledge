@@ -75,8 +75,9 @@ intrinsic variable because mean annual flow shifts with climate (p. 36).
 
 That question was asked when the only modelled MAD was fwapg's annual table, which covers the Fraser, Columbia and
 Peace (104 of 246 watershed groups, counted 2026-10-01 and not recounted) and none of the Skeena, Nass, Stikine or
-coast. wet's published flow has since given every FWA segment a flow from one of two sources
-(`modelled_discharge.md`), so the gap is closed for the tuning, which reads wet's. The literature says three things
+coast. wet's published flow has since given nearly every FWA segment a flow from one of two sources (all but 374,598,
+almost all with no watershed-lookup row; `modelled_discharge.md`), so the gap is closed for the tuning, which reads
+wet's. The literature says three things
 about the choice between the two currencies:
 - **The field did not need gauged discharge.** Its MAD was a regression on drainage area and precipitation.
   Building one for the Skeena and coast would repeat the inputs our width model already uses, and add no new
