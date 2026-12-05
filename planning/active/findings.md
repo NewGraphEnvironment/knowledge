@@ -71,7 +71,95 @@ N + 1), from 16 sources:
 - `spawn_channel_width_min` (10): 3, 15, 16, 24, 25, 36, 58, 217, 219, 237
 - `spawn_mad_min` (2): 117, 278
 
+## Phase 1 (2026-12-05)
+
+- Gate answers read from #331's body (author OWNER): 1(a), 2(a), 3(a), 4(a); recorded in task_plan.md.
+- #139's `## Members`, `## To file when reached` and `## Decisions` agree with the plan; #331's one comment is the
+  dispatch claim.
+- link's chinook `default` (spawning 0.0449, 4, 0.46; rearing 0.0549, 1.5, 0.28) is the same at `193cb8aa`, v0.104.0,
+  v0.105.0, v0.106.0 and origin's `main` (`a3b6bb62`, 3 commits past v0.106.0). The unchanged rows carry 0.106.0, the
+  newest tag; the test ran against `LINK_REPO=../link` (a sibling link checkout, tags fetched from origin).
+- The spawning width's purpose: the draft's "biological (or screening, by that reading)" is written `biological`, the
+  note naming `habitat_literature.md`'s screening reading (mechanism; reported).
+- The spawning MAD cites `borrowed:bcfishpass` and row 117 (Rebellato's Table 1, which prints 0.46 with none of its
+  sources giving it), so the register names where the value is printed.
+- **Restore-the-bug** (functions patched in memory from the source text, no file edited;
+  `scratchpad/rtb.R`): the link comparison's tolerance raised to 1e9 fails "the link check refuses each chinook
+  value..." (and #280's own link block); the cited row's stage taken from the register instead of the row fails "the
+  source check refuses a chinook winter-rearing row..."; dropping chinook's `spawn_mad_min` row fails "chinook holds
+  one row for each stage and part...". Restored: none fail. The `spawn_mad_min` block's pin to grayling is held by
+  its own `expect_length(i, 1L)`, which two rows (GR and CH) would fail.
+
+## Phase 2 control (2026-12-05)
+
+- Evidence staged as copies from the main checkout: `data/fdis/derived_minimal/` (md5s c746c582, 6a2e28f1, 2e0f0f41 =
+  `CH_rear_summary.csv`'s `evidence_md5`) and `data/fdis/build/fish.rds`.
+- Control (`EVIDENCE_DIR=data/fdis/derived_minimal DEV=1 SPECIES=CH
+  DEV_DIR=data/tune/dev_ch_control LINK_REPO=../link`, 1.0 min on 14 workers): `tune_table_compare.R` against the
+  published `data/tune/CH_rear_tune.csv`: 6,149 rules, `dev_heldout`, `ddev_best`, `se_diff` differ by 0,
+  `in_region` and `converged` on none, `recommended` and `recommended_flow` the same
+  (`scripts/logs/habitat/20261205_tune_table_compare-ch-control.txt`).
+
+## Phase 3: spawning against the known spawning reaches (2026-12-05)
+
+From `data/tune/parameter_sets/ch_spawn_scores.csv` (common groups, 116; stream lines; `lines_all`), no run. No
+spawning value changes, so no off-ladder rule arises.
+
+| rule | capture | footprint | score | against `default` |
+|---|---|---|---|---|
+| `link_default` (width-based) | 0.935 | 0.184 | 0.752 | — |
+| `ladder:width>=4|g<=0.0449|none` | 0.935 | 0.184 | 0.752 | identical |
+| `ladder:mad>=0.46|g<=0.0449|none` | 0.892 | 0.131 | 0.761 | level (+0.009, SE 0.012) |
+| best, `ladder:mad>=0.46|g<=0.3|none` | 0.938 | 0.163 | 0.775 | better (+0.023, SE 0.018) |
+
+- At 4.49 %, MAD floors from 0.2 to 0.75 m³/s score level with `default` (0.35 alone better); 0.1 and 0.15 and 1
+  m³/s worse, and every width floor under 4 m worse.
+- At 0.46 m³/s, gradients to 11 % are level and 13 % to 30 % better: the score rises with a gradient past any the
+  literature gives (7 % at most), because some known-reach lines are steeper than that. The known reaches are
+  mapped reaches, not redds, so this says where the mapping draws spawning, not that chinook spawn above 7 %.
+- 17 of the 168 ladder rules score better than `default`; of the three example sets, `example_newgraph` better,
+  `example_fptwg` and `example_cwf` worse.
+
+## Phase 1: the rows checked against their PDFs (2026-12-05)
+
+Every row cited in a register `source` or named in a register `note` (42 rows; 67 and 69 are search rows with no
+quote) was read whole against its PDF by three reviewers (general-purpose, read-only on the repo), each claimed error
+then probed here in the PDF text before it was fixed. Their reports: `audit331_A.md` (Rebellato, Cooney & Holzer,
+rows 67 and 69), `audit331_B.md` (Woll 2015 and 2017, Porter, Partridge & Platts, Beamer, Gregersen),
+`audit331_C.md` (Busch, Montgomery, Roberge, Sheer 2009, Sheer & Steel), beside this file.
+
+Every quote is verbatim on its page. Verdicts, and the fixes made in place (no row inserted or moved):
+
+| row | verdict | fix |
+|---|---|---|
+| 1, 4, 5, 11, 13, 15, 16, 17, 67, 69, 118, 401, 403 | correct | — |
+| 12 | note: "a cited primary source" meant one Rebellato cites | note says so, and that Woll 2015 also gives 5 % (rows 40, 416) |
+| 117 | note named "Raleigh et al. 1986" | "Raleigh and Miller 1986", as `cited_source` |
+| 21, 24, 25, 29, 31, 61 | correct | — |
+| 23 | Busch's 7 % sentence is about chinook generally, citing studies from western Washington to the Interior Columbia | `life_history_form` blank, region Pacific Northwest, note says so |
+| 28 | note read as 100 % under 1 %; the 100 % is under 3 % | note: almost all under 1 %, 100 % under 3 % (Table 2) |
+| 57 | region narrower than row 120's for the same model | region as row 120 |
+| 58 | note gave Cooney & Holzer a 3.7 m bankfull lower limit (their 3.8 m bankfull is steelhead's) | note corrected |
+| 120 | note's "SONCC ESU" is Sheer's wording; Agrawal's chinook ESU is California Coastal | note gives both |
+| 237, 239 | note said reaches outside the three classes have no capacity; Sheer only gives equations for three classes | note corrected |
+| 36, 37, 45, 50, 416, 417 | correct | — |
+| 40, 412, 416, 417 (and 41, 413-415, 418, 419, 436, registry rows 55-57) | Woll 2015 says Mat-Su chinook are nearly all stream-type (p. 35), left blank | `stream_type` on every Woll 2015 chinook row and its three registry rows, which `0280` links on life history |
+| 412 | note put the flow regression in Appendix A; it is Appendix B p. 8 (the main text mislabels it) | note corrected |
+| 42, 43 | region "Thompson EDU": the CART rules were fitted on the Interior Freshwater Ecoregion's FDIS data (pp. 15-16) | region corrected on all 14 p. 67 rule rows (42-44, 468-478, every species: one dataset) |
+| 42 | note's "higher capacity at >=3.25 %" is equal at 2.6-15 m bankfull | note corrected |
+| 52, 53 | `bound = min` on an average and a share | bound blank, note says why |
+| 46 | 3.5 % is the steepest reach sampled | note says so |
+| 47 | `cited_source` Tabor et al. 2018 is Tabor and Moore 2018 (Lake Washington), and "tend to be" is no limit | cited_source, region, bound blank, note |
+
+Left as found: rows 50, 52, 53 code `stream_type` though Partridge & Platts never say it (true of the South Fork
+Salmon's summer chinook, not stated in the source); row 57 `scale = reach` against row 120's `segment`; rows 1, 4, 5
+`region = BC` against 117, 118's `British Columbia`. None changes a value or what a row says; noted for a later audit.
+No value the owner confirmed moved. The other rows of the 60 (18, 30, 60, 64, 68, 215, 219, 221, 225, 230, 232, 244,
+275, 276, 278, 3) are cited by no register row; they carry the audits made when they were drafted and #311's re-read
+(`research/habitat_literature.md`, "Where the modelled values come from").
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| A text replacement on `literature_evidence.csv` added commas to unquoted notes and split their fields | Restored; edits go through Python's csv parser, rewriting only the edited lines (QUOTE_MINIMAL reproduces every untouched line, checked first) |

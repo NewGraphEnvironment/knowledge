@@ -78,7 +78,16 @@ corrections (`review-plan.md`) are folded in and marked "(review)":
 - **The write-up is a section of `research/habitat_literature.md`**, beside its "Where the modelled values come from",
   which already traces each chinook value through Rebellato's Table 1, not a new file (review).
 
-## Open decisions
+### Answered at the plan gate, 2026-12-05 (from #331's body, author OWNER)
+
+- **1. The six values: (a), the draft as written.** Rearing gradient 5.49 %, width 1.5 m, MAD **0.5 m³/s**
+  (proposed); spawning gradient 4.49 %, width 4 m, MAD 0.46 m³/s (`borrowed:bcfishpass`).
+- **2. Chinook capture records: (a)**, named in the notes and the write-up (`data/ch_mad_use.csv`,
+  `research/chinook_stream_size.md`), not cited; no new source form.
+- **3. The near-river exception's discharge: (a), out**; a later member takes it.
+- **4. No chinook size-matched use rate: (a)**, said so in the write-up and #331's body; nothing filed.
+
+The options as they were put, kept for the record:
 
 1. **The six values to propose.** The draft below, from the rows' notes (which #29's audits checked; Phase 1 rechecks
    the rows it rests on against the PDFs). Options: **(a)** the draft as written; **(b)** the draft with rearing
@@ -119,23 +128,24 @@ corrections (`review-plan.md`) are folded in and marked "(review)":
 
 ## Phase 1: Check the rows and write the register rows
 
-- [ ] Read the owner's answers first: the last `### Answered at the plan gate` subsection of #331's body. Record each
+- [x] Read the owner's answers first: the last `### Answered at the plan gate` subsection of #331's body. Record each
   under "Decided at the gate" and take it out of `## Open decisions` (the last one out takes the heading with it); ask
   what the heading still lists before the phase that needs it
-- [ ] Re-read #139's `## Order` and `## Decisions` and #331's body and comments against this plan
-- [ ] Check every row the confirmed values cite or name (above) against its PDF: the quote verbatim and on its page,
+- [x] Re-read #139's `## Order` and `## Decisions` and #331's body and comments against this plan
+- [x] Check every row the confirmed values cite or name (above) against its PDF: the quote verbatim and on its page,
   and the row's species, stage, life history, bound, value, unit, metric, kind and region saying what the source says
   (row 412's life history included). Record each row's verdict in findings.md, and for the other rows of the 60 the
   earlier audit that covers them; fix a wrong field in place and rerun `scripts/0280` until it passes
-- [ ] Where the check moves a value the owner confirmed, write it under `## Open decisions` and stop before that row
-- [ ] `inst/method/baselines.csv`: chinook's six rows with the confirmed values, sources, purpose, standing and a note
+- [x] Where the check moves a value the owner confirmed, write it under `## Open decisions` and stop before that row
+  (none moved)
+- [x] `inst/method/baselines.csv`: chinook's six rows with the confirmed values, sources, purpose, standing and a note
   naming the rows for and against; an unchanged value carries the newest link tag holding it (checked equal at
   `193cb8aa`), a changed one `proposed`
-- [ ] `tests/testthat/test-baselines-register.R`: pin the existing `spawn_mad_min` block to grayling's row
+- [x] `tests/testthat/test-baselines-register.R`: pin the existing `spawn_mad_min` block to grayling's row
   (`r$species_code == "GR" &`), since chinook's row would otherwise satisfy it; add permanent blocks that fail on a
   chinook value differing from link at its version and on an `overwintering` row (417) cited on a rearing row (review)
-- [ ] Restore-the-bug: each new block fails against the code or data it guards; record in findings
-- [ ] `devtools::test()` (with `LINK_REPO` pointing at a link checkout holding the tags; record which tag and path),
+- [x] Restore-the-bug: each new block fails against the code or data it guards; record in findings
+- [x] `devtools::test()` (with `LINK_REPO` pointing at a link checkout holding the tags; record which tag and path),
   `lintr::lint_package()` and `devtools::check()` clean
 
 ## Phase 2: Retune chinook rearing from the proposed start
