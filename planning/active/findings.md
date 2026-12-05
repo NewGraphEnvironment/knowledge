@@ -116,3 +116,11 @@ furthest because its per-run tables repeated each key and tables cost no prose w
 | Error | Resolution |
 |-------|------------|
 | `task_plan.md` cut short by a heading match: `index("## Open decisions")` found the phrase inside Phase 1's text | restored from the baseline, cut at the last match (`rindex` on the line start) |
+
+## Code-check, rounds 1 and 2 (2026-12-05)
+
+Round 1: nine claims short of their sources, fixed. Round 2: nine more, two of them inside round 1's fixes (the
+ladder-top reading, rescoped and still wrong against the 1.96 table; and "the tables are its own" contradicting the
+floodplain fix). The ladder-top sentence ("where a region runs to the ladder's top, a limit near `default`'s costs") was
+found wrong twice, so it is cut, not reworded a third time; the reading stays in the species files it came from. Shared
+mechanism: shortening a sentence dropped the qualifier (run, population, unit or denominator) that made it true.

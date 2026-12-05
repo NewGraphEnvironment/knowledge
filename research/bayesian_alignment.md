@@ -65,8 +65,8 @@ and picking the single lowest throws away what the differences say:
 > "This kind of selection procedure discards the information about relative model accuracy contained in the differences among the CV/PSIS/WAIC values." (mcelreath2020StatisticalRethinking, p. 225)
 
 The SE of each rule's difference from the best is √(groups) × the sd of the per-group differences, the book's
-`sqrt(n*var(diff))` (p. 228) with the group as the unit: **aligned**, though the book warns such SEs understate
-uncertainty in small samples (p. 227), and the thinnest keys have 6 and 11 groups. The one-SE width is a parsimony
+`sqrt(n*var(diff))` (p. 228) with the group as the unit: **aligned**, though the book warns that each score's SE
+understates uncertainty in small samples (p. 227), and the thinnest keys have 6 and 11 groups. The one-SE width is a parsimony
 convention neither book sets (`R/tune_repick.R`), and the pick inside the region is a preference for link's rule the
 scores do not make, whose pull `research/baseline_anchoring.md` measures (#141). Choosing among thousands of rules also
 flatters the winner:

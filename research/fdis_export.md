@@ -15,9 +15,8 @@ by `data-raw/site_gradient_check.R` (`scripts/logs/habitat/20261030_site_gradien
 The export is the Province's electrofishing record: 62,892 passes on 53,018 site visits, with fish lengths, weights and
 maturity. Once surveys loaded under several collection ids are kept once, 51,587 visits remain, and 45,529 of them are
 placed on link's segments. What it adds over the public FISS layers is fish size and maturity at the pass where
-channel width and gradient were measured, with effort and zero catch. It is electrofishing only, so it under-represents
-large rivers, lakes and adult chinook. Little of its catch carries an age (7.0 % of fish counted carry a code that reads
-as one), and a crew's measured gradient agrees with link's segment gradient at rank 0.69, against 0.90 between two
+channel width and gradient were measured, with effort and zero catch. Little of its catch carries an age (7.0 % of fish counted carry a code that reads
+as one), and a crew's measured gradient agrees with link's published segment gradient at rank 0.678 (`minimal_network_tuning.md`), against 0.90 between two
 readings at one site.
 
 ## Provenance
@@ -39,7 +38,7 @@ Checked 2026-11-01.
   table's rows, checksum, producing script, source CSV and commit. `scripts/0299` writes them and with `PULL=TRUE`
   restores `data/fdis/derived/`. `v1/` predates #35 and counts repeated surveys once per copy; `fdis_repeat_surveys`
   maps its ids to v2's. `v3` (the passes and age tables below among its additions) is built and not yet uploaded.
-- Both prefixes read without credentials. The bucket does not list, so start from the manifest.
+- Both prefixes read without credentials; the bucket does not list, so start from the manifest.
 
 ## Contents and join structure
 
@@ -96,7 +95,7 @@ mountain whitefish, sculpins, longnose dace, threespine stickleback and redside 
 | subadult | 406 | 289 age 3 or older |
 | adult (350 mm and over) | 356 | 355 age 3 or older |
 
-Count rows within one class agree (1,977 of 2,123 fry-class char are age 0). Chinook carry too few ages to say more
+Count rows within one class agree (1,977 of the 2,123 fry-class char with a single-year age are age 0). Chinook carry too few ages to say more
 (51 of 54 measured with a single-year age are age 0). 646 chinook and 4,667 char count rows have both length bounds in
 one class. No age is assigned from a length, nor a size class from an age code: the reading is a lookup a reader
 joins.
@@ -158,7 +157,7 @@ Built 2026-10-27 (#91). **How a visit reaches its stream.** `scripts/0230` snaps
 code names (the code's `blue_line_key`s in `fwa_streams_20k_50k`, passed as a hint). `knw_fdis_place()` then picks:
 
 - **Confirmed:** the code names a stream within reach, and the visit goes on the nearest such stream, even past a
-  nearer one ("moved"). That is *some* stream the code names: of the 10,889 codes the crosswalk knows, 4,045 name one
+  nearer one ("moved"). That is *some* stream the code names: of the 10,889 visits whose code the crosswalk knows, 4,045 name one
   20k key and the rest two or more (388 name more than twenty), so a confirmed pick can be a tributary other than the
   one the surveyor meant.
 - **Unconfirmed:** no code the crosswalk knows; the visit goes on the nearest stream.
@@ -231,7 +230,7 @@ published build's visits (`knw_bcfishobs_match()`, a bcfishobs snapshot of 375,9
 - **A record's point is the visit's point.** 14,056 of the one-to-one records (58.2 %) carry the visit's own UTM, and
   the 13,218 of them on the visit's blue line all lie within 5 m of its placed point. The rest sit a median 13 m from
   the visit's UTM (90th percentile 80 m); of those on the visit's blue line, 81 % lie within 5 m of its point, 9 % below
-  it, 6 % inside its span and 4 % above it.
+  it, 6 % inside its span, 2 % above it and 2 % above a point with no fished length.
 - **What that cannot show.** Both points come from the crew's UTM, so they say nothing about where along the site a
   fish was caught. The fished span bounds that: over the 19,349 visits of the placed one-to-one
   records, a median 100 m (quartiles 38 and 200 m, 90th percentile 800 m; 1,799 record no length), with 338 running
@@ -300,7 +299,7 @@ counts as in (`<=`).
 | zero catch | no | no | inferable (pass with effort, no fish rows) |
 
 The value over the sample-sites layer is fish size and maturity **at the pass where width and gradient were
-measured**, plus effort: what separates spawning-size from rearing-size evidence on the same channel. Electrofishing only: minnow traps, angling, seines, snorkel and gill nets are
+measured**, plus effort. Electrofishing only: minnow traps, angling, seines, snorkel and gill nets are
 absent, which biases against large-river and lake use and adult chinook in mainstems.
 
 ## The submission workbooks

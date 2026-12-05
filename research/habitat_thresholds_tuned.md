@@ -7,8 +7,8 @@ one-species tunings #28 (`habitat_weights.md`), #33 (`bt_spawning.md`), #52 (`ch
 
 - the published run (`20261103_0838`, link's minimal network, promoted 2026-11-13): in `scripts/logs/habitat/`,
   `20261103_evidence_build_ledger-derived_minimal.csv`, `20261103_tune_run-20261103_0838-*.txt`, its sensitivity
-  `20261113_tune_run-20261103_0838-*-grad_fwa.txt`, `20261103_compare-20261103_0838.txt` and `20261113_promote-20261103_0838.txt`; the tables in
-  `data/tune/` and `data/compare/` are its own;
+  `20261113_tune_run-20261103_0838-*-grad_fwa.txt`, `20261103_compare-20261103_0838.txt` and `20261113_promote-20261103_0838.txt`; the key tables in
+  `data/tune/` and `data/compare/` are its own (not `floodplain.csv` or the subdirectories, which hold other analyses);
 - the earlier runs, whose tables are in git history and the bucket's archive: #145's (`20261104_*-20261104_0543*`),
   #92's (`20261027_tune_run*.txt`, `20261027_compare.txt`) and #73's, #65's and #57's (`2026101*` and `2026102[2-4]`);
 - `scripts/0325`: `data/thresholds.csv` and `data/thresholds_groups.csv`, the machine copy of the picks; the Parquet
@@ -60,10 +60,8 @@ of stream-branch visits with fish start a segment against 3.0 % of empty ones; `
   steelhead) are to rules #145's region also holds, so the two networks cannot tell them apart; bull trout rearing's
   is not. On the Atlas line's gradient (`data/tune/grad_fwa/`, never graded) all seven keys pick #145's sensitivity
   picks again.
-- **Readings across the table.** Most keys size streams by flow (a MAD floor) rather than `default`'s 1.5 m width. Where
-  a region runs from well above `default`'s limit to the ladder's top (BT spawning 11–30 %, CH 7–30 %), the data say a
-  limit near `default`'s costs and not where the limit is; no row is a claim that a species uses 30 % slopes. Where a region holds rules with and without the near-river
-  exception, the exception is a tie-break, not a finding. ST and BT spawning are thin rows, WCT (6 groups) is
+- **Readings across the table.** Most keys size streams by flow (a MAD floor) rather than `default`'s 1.5 m width. Where a
+  region holds rules with and without the near-river exception, the exception is a tie-break, not a finding. ST and BT spawning are thin rows, WCT (6 groups) is
   underpowered.
 - **Nested selection** (pick on four folds, score the fifth; lower is better):
 
@@ -101,9 +99,9 @@ as `rule_recommended_196`, and from link's flow start, `default`'s width floor w
 | WCT rearing | 1.41 | MAD ≥ 0.03, ≤ 25 % | `default` | MAD ≥ 0.03, ≤ 8.49 % | 104 → 7,215, of 7,224 |
 
 Four of seven keep `default` at 1.96, each with a 1.96 region holding most of the grid, so the stricter bar cannot
-separate the rules there; it does not say the records support `default`. The three that move off it move toward it:
-chinook to `default`'s 5.49 % limit with a 1 m³/s floor and the same exception, bull trout rearing to `default`'s limit
-with a lower floor, and coho to `default`'s width and limit with a nearer exception. `data/thresholds.csv` carries each
+separate the rules there; it does not say the records support `default`. Of the other three,
+chinook moves to `default`'s 5.49 % limit with a 1 m³/s floor and the same exception, bull trout rearing keeps
+`default`'s limit with a lower floor, and coho goes to `default`'s width and limit with a nearer exception. `data/thresholds.csv` carries each
 rule's 1.96 pick as `rule_196` and per component whether it keeps the value as `holds_196`.
 
 ### Grades
@@ -213,7 +211,8 @@ Each run scored the same visits from #92 on; what moved between them is what the
 | ST rearing | MAD ≥ 1, ≤ 8.49 %, Q1 within 250 m | −27.0 % | the same | −24.6 % | MAD ≥ 0.5 | −17.5 % |
 | WCT rearing | MAD ≥ 0.03, ≤ 25 % | +18.0 % | the same | +19.1 % | the same | +18.4 % |
 
-- **#92's run** (link 0.68.3's full network, `fresh_default_20261017`, wet's 2026-10-19 flows) first scored the segment
+- **#92's run** (link 0.66.0's full network, `fresh_default_20261017`, wet's 2026-10-19 flows; compared against link
+  0.68.3's `default` config) first scored the segment
   gradient on #91's placement. Six keys passed the grade gate; coho and westslope cutthroat did not, as on every run
   since.
 - **#145's run** (link 0.78.2's full network, wet's 2026-10-24 flows) moved three picks outside #92's region (bull
