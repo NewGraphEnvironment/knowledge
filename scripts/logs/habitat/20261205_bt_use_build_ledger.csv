@@ -1,0 +1,7 @@
+kind,step,n,note
+in,visits_in,45529,0310's placed visits
+drop,bt_absent_from_wsg,7508,
+drop,bt_absence_blocked,630,
+info,bt_present_on_access_bt_0,59,BT caught on a segment link models as blocked
+drop,not_bt_accessible,7992,
+kept,visits_kept,29399,

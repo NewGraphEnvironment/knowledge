@@ -61,7 +61,7 @@ For the owner's yes with this plan:
 - [x] `.knw_fdis_evidence_input()` and `scripts/0299-fdis-publish.R` calling it; the WHY note and INPUT line say what names the evidence now.
 - [x] `0294` and `0296` take `SCHEMA` (default `fresh_default`, today's behaviour) for the barrier lookup and the `barrier_schema` column (review findings 1, 3)
 - [x] v3's descriptions and note in `0299` name the minimal network and its run, not "province-wide `fresh_default`" (review finding 4)
-- [ ] Before the upload: the recipe's species tables on the restored worktree and a local `0299` with the two tables copied in from the main checkout (review finding 10)
+- [x] Before the upload: the recipe's species tables on the restored worktree and a local `0299` with the two tables copied in from the main checkout (review finding 10)
 - [x] `inst/receipt/fdis.yaml`'s comment: `evidence` is the receipt's `recipe_id`, or the visit tables' md5s as a version id for the build from before receipts that the grades name; `test-receipt.R`'s pins still hold.
 
 ## Phase 5: #219's recipe and the dry run

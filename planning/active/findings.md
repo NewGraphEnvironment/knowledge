@@ -51,6 +51,20 @@ being written in the same run as its `visits_link`: in both directories the five
 2026-11-03T08:32:26.48Z to 08:32:27.10Z, in 0310's write order (`visits_link`, `visits_species`, `walks`,
 `bcfishobs_fdis_match`, `access_check`). Phase 3 rests the upload on that; the code says what its check covers and no more.
 
+## The recipe reaches 0299's local write (2026-12-05, 20:16-20:19Z, at `c68894b`)
+
+In this worktree, from `0336 PULL=TRUE` (evidence build `cf4f0020…`, the one a restore of the records takes):
+`PLACE=FALSE 0230` wrote the pass, age and catch tables and kept `fish.rds` and `sites.rds` (`catch.rds` `a31fd7bb…`,
+the ledger's `md5_catch`); `ONLY=passes 0240`; `0290` (29,399 visits, 4,389 with BT); `SCHEMA=fresh_default_minimal
+0294` (ledger: `barrier_schema fresh_default_minimal run 20261102_203300-60ab009d`; 24,908 visits kept, 1,244 with CH);
+`SCHEMA=fresh_default_minimal 0296` (24,908); the two extra tables copied in from the main checkout (its `visits_link`
+the restored `c746c582…`). `0299` without `PUBLISH` wrote all 16 tables, each through `knw_publish()`'s column-by-column
+check: fdis_sites 51,587; fdis_repeat_surveys 1,517; visits_link 45,529 (229 cols); visits_species 500,819; walks
+775,488; bcfishobs_fdis_match 212,680; access_check 2,193; bt_use_visits 29,399; ch_mad_visits 24,908; ch_rule_visits
+24,908; ch_rule_walks 439,509; fdis_passes 61,388; fdis_pass_catch 73,567; fdis_catch_age 66,015; fdis_pass_catch_age
+75,273; fdis_age_codes 126. The receipt's `inputs.evidence` is `version_id`
+`c746c582…;6a2e28f1…;2e0f0f41…`, its `recipe_id` `857e6150…`. Ledgers: `scripts/logs/habitat/20261205_*`.
+
 ## Errors Encountered
 
 | Error | Resolution |
