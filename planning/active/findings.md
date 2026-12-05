@@ -124,3 +124,8 @@ ladder-top reading, rescoped and still wrong against the 1.96 table; and "the ta
 floodplain fix). The ladder-top sentence ("where a region runs to the ladder's top, a limit near `default`'s costs") was
 found wrong twice, so it is cut, not reworded a third time; the reading stays in the species files it came from. Shared
 mechanism: shortening a sentence dropped the qualifier (run, population, unit or denominator) that made it true.
+
+Round 3 was the enumeration the mechanism implies: 195 entries (every number-bearing prose sentence of the three folds
+and every table the fold built), 187 holding and 8 wrong, all fixed. Round 4 read round 3's fixes alone: 9 of 10 hunks
+hold; the tenth ("1 species measured only there") was ambiguous and now carries the pre-fold wording verbatim ("1
+species measured only on a dropped copy").

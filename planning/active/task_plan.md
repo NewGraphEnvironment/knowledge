@@ -84,8 +84,8 @@ Pass condition: `research_check.sh` reads `OK` for all four files.
 ## Validation
 
 - [x] Tests pass (`NOT_CRAN=true Rscript -e 'devtools::test()'`; `test-tune_repick.R` first) — 505 blocks, 0 failed or errored, 4 skipped (2026-12-05)
-- [ ] `/code-check branch` clean (the quantified sentences of each folded file listed with a measured verdict)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check branch` clean (the quantified sentences of each folded file listed with a measured verdict)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive`, then `/gh-pr-push`; the PR body carries `Closes #263`, `Closes #266`, `Closes #267` and says it carries move 29's second batch (#343 closes by hand once batches complete)
 
 ## Owed at the end (reported, done after merge)

@@ -147,7 +147,7 @@ collection ids, thousands apart, with the same UTM, date, per-pass effort and ca
   and `0230` stops if any would be lost.
 - **The count:** 1,308 groups; 1,431 visits dropped (623 with fish, 623 zero catch, 185 unknown), with 3,591 measured
   fish rows and 9,597 of 990,606 counted fish; 51,587 visits remain. One copy gives up 78 measured fish rows (mostly
-  the same fish with another weight or code), 3 maturity-coded fish and 1 species measured only there; merging copies would count the
+  the same fish with another weight or code), 3 maturity-coded fish and 1 species measured only on a dropped copy; merging copies would count the
   identical fish twice. No other visit column holds a value only on a dropped copy.
 
 ## Placement
