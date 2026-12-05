@@ -90,7 +90,7 @@ Relates to #276, #139, #301
 
 ## Phase 4: the scores (2026-12-05)
 
-`data-raw/parameter_sets_spawn_score.R` at `bb3e5691`, log `scripts/logs/habitat/20261205_parameter_sets_spawn_score.txt`,
+`data-raw/parameter_sets_spawn_score.R` at `bb3e5691` (rerun at `5863b923` after the lint pass: every table identical but the run record's head, round trip and time), log `scripts/logs/habitat/20261205_parameter_sets_spawn_score.txt`,
 2.2 min. 2,441,211 segments in the 125 spawning groups, 680,327 accessible. Common groups 116; `example_psf_fraser`'s
 own 53. Rendering check: 3,999 segments where `example_newgraph` and `default` disagree, 3,840 in groups bcfishpass's
 presence or method leaves out and link includes, 159 at a width of exactly 4 m; none for a negative gradient or a

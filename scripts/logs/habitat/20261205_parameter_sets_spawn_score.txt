@@ -1,9 +1,9 @@
-spawning readings and verdict rule first committed at 43cec8f2feff15830f5e97ea7f6ff87a1d6f4a2a, unchanged since; HEAD bb3e5691705b365b9e1d5da9b901339b872f7559; started 2026-12-05T07:46:16Z
+spawning readings and verdict rule first committed at 43cec8f2feff15830f5e97ea7f6ff87a1d6f4a2a, unchanged since; HEAD 5863b923d52837844aa7a49d13157b0534247557; started 2026-12-05T08:02:02Z
 database round trip 0.9 ms (median of 20 SELECT 1; limit 20 ms)
 build: schema fresh_default_minimal, run 20261102_203300-60ab009d; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.57.1; tokens cut-min.acc-v5.grad-seg.q-fwapg
 link 193cb8aa401376d4278b6c5ee5b24cb57deab8e3; default predicate (cw) md5 30a9525300b894268db4762d3d877441 under fresh 0.57.1
 groups: 125 holding known spawning; common 116; example_psf_fraser's own 53
-segments: 2441211 in 125 groups (1.5 min); accessible 680327
+segments: 2441211 in 125 groups (0.7 min); accessible 680327
 rules: 4 sets, link's default, 168 ladder rules; the ladder's ladder:width>=4|g<=0.0449|none draws link's default exactly
 rendering check: example_newgraph and link's default disagree on 3999 segments, all for listed reasons (group_presence_or_method 3840, width_exactly_4 159, negative_gradient 0, no_atlas_waterbody_row 0)
 
@@ -55,4 +55,4 @@ example_psf_fraser_own, river_polygon, points_fiss (53 groups)
   link_default         capture 0.991 footprint 0.968 score +0.023 (SE 0.008, better than random) vs default +0.000 (SE 0.000) 
   ladder frontier: 28 rules; scores +0.022 to +0.025
 
-wrote ch_spawn_scores.csv (2736 rows), ch_spawn_by_group.csv (41160), ch_spawn_nested.csv (20), ch_spawn_run.csv; 2026-12-05T07:48:26Z
+wrote ch_spawn_scores.csv (2736 rows), ch_spawn_by_group.csv (41160), ch_spawn_nested.csv (20), ch_spawn_run.csv; 2026-12-05T08:03:19Z
