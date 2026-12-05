@@ -69,6 +69,23 @@ Members re-checked: `FREE` #263, #266, #267 (the Phase 1 call, same session).
 
 Result: 7,275 → 2,449 prose words, 8 → 0 issue-headed sections: `research_check.sh` OK.
 
+## Phase 3: `research/bayesian_alignment.md` (2026-12-05)
+
+- PRs #325 and #341 (the merges behind the drift) added `knw_tune_score()`'s per-group deviance and `0320
+  START=register`; the anchored code text is unchanged, only its lines moved (the check found each anchor once).
+- The 15 `file:line` anchors in "Choices with no settings key" brought current (6 to 8 lines down each); the three pinned
+  tables are otherwise byte-identical. Prose line numbers into `R/tune_*.R` (unchecked, and drifting with every edit)
+  were replaced by function names; `R/tune_repick.R`, `R/tune_curve.R` and `R/grade.R` were re-read for the claims kept.
+- Quotes 23 → 17 (`n_quotes`): dropped the six that decide no row (Rethinking pp. 210, 214, 413, 428 inline, 429; BDA3
+  p. 311); their pages stay cited where a row cites them.
+- The meaning audit's three rounds collapsed to one paragraph naming the pages re-read; the rounds are in the #185
+  planning archive.
+- `Rscript data-raw/bayesian_alignment_check.R`: PASS (17 quotes, 11 steps, 70 settings, 19 choices); with
+  `MD=vignettes/tuning-bayesian-practice.Rmd`: PASS (5 quotes). Both logs committed; the earlier failing run's log was
+  deleted first, so the day has one of each.
+
+Result: 4,836 → 2,886 prose words, 0 issue-headed sections: `research_check.sh` OK.
+
 ## Errors Encountered
 
 | Error | Resolution |

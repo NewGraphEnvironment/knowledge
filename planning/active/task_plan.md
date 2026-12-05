@@ -67,12 +67,12 @@ Pass condition: `research_check.sh` reads `OK` for all four files.
 
 ## Phase 3: `research/bayesian_alignment.md` (#263) and the check script
 
-- [ ] Before building: the member re-check as Phase 1, `--batch 42`
-- [ ] Fold to under 3,000 prose words: each question's answer first, quotes kept only where a passage decides a row; keep "The steps", "The settings" and "Choices with no settings key" verbatim in heading and table rows
-- [ ] `data-raw/bayesian_alignment_check.R`: change `n_quotes` to the quotes the fold leaves, and bring its 15 `file:line` anchors in `R/tune_run.R` and `R/tune_score.R` current
-- [ ] Run last, after every other edit to `R/`-citing text: `Rscript data-raw/bayesian_alignment_check.R` (needs `pdftotext`); `FAILED` must be gone; commit its one log under `scripts/logs/habitat/` (an untracked `20261205_` log of the failing run sits there: delete it first, so one day has one log); add no `##` heading inside the three pinned tables' sections
-- [ ] Re-date the header (record that the code lines were re-read at this commit); `research_check.sh` reads OK
-- [ ] The article `vignettes/tuning-bayesian-practice.Rmd` states these findings and has its own quote check: run `MD=vignettes/tuning-bayesian-practice.Rmd Rscript data-raw/bayesian_alignment_check.R` and confirm the article's five quotes still verify
+- [x] Before building: the member re-check as Phase 1, `--batch 42`
+- [x] Fold to under 3,000 prose words: each question's answer first, quotes kept only where a passage decides a row; keep "The steps", "The settings" and "Choices with no settings key" verbatim in heading and table rows
+- [x] `data-raw/bayesian_alignment_check.R`: change `n_quotes` to the quotes the fold leaves, and bring its 15 `file:line` anchors in `R/tune_run.R` and `R/tune_score.R` current
+- [x] Run last, after every other edit to `R/`-citing text: `Rscript data-raw/bayesian_alignment_check.R` (needs `pdftotext`); `FAILED` must be gone; commit its one log under `scripts/logs/habitat/` (an untracked `20261205_` log of the failing run sits there: delete it first, so one day has one log); add no `##` heading inside the three pinned tables' sections
+- [x] Re-date the header (record that the code lines were re-read at this commit); `research_check.sh` reads OK
+- [x] The article `vignettes/tuning-bayesian-practice.Rmd` states these findings and has its own quote check: run `MD=vignettes/tuning-bayesian-practice.Rmd Rscript data-raw/bayesian_alignment_check.R` and confirm the article's five quotes still verify
 
 ## Phase 4: README, citers and the sweep
 

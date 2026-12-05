@@ -69,3 +69,9 @@ mandate; the merge stays with me.
 - Completed: `research/habitat_thresholds_tuned.md` folded to 2,449 words, 0 issue-headed sections; the published run's
   checks added from `data/compare/checks.csv`; `test-tune_repick.R` passes
 - Next: Phase 3, `research/bayesian_alignment.md` and its check script
+
+## Phase 3, 2026-12-05
+
+- Completed: `research/bayesian_alignment.md` folded to 2,886 words; anchors current; quotes 23 → 17; the check passes
+  on the file and the article
+- Next: Phase 4, README rows and the citation sweep
