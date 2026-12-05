@@ -184,7 +184,8 @@ fdis_ev_fixture <- function(env = parent.frame(), receipt_row = FALSE) {
   dir.create(ev)
   dir.create(tn)
   for (f in c("visits_link", "visits_species", "walks")) writeLines(paste(f, "a"), file.path(ev, paste0(f, ".csv")))
-  writeLines(c("observation_key,species_code,site_visit,match", "k1,BT,s1,one"), file.path(ev, "bcfishobs_fdis_match.csv"))
+  writeLines(c("observation_key,species_code,site_visit,match", "k1,BT,s1,one"),
+             file.path(ev, "bcfishobs_fdis_match.csv"))
   writeLines(c("species_code,km,run_uid", "BT,1.5,lr1"), file.path(ev, "access_check.csv"))
   ledger <- file.path(root, "ledger.csv")
   led <- data.frame(kind = "info", step = c("link_run_uid", "bcfishobs_BT_one"), n = c(0, 1), note = c("lr1", ""))
@@ -201,8 +202,8 @@ fdis_ev_fixture <- function(env = parent.frame(), receipt_row = FALSE) {
                                 grade_withheld = "FALSE", null_heldout_curve = "100.1", evidence_md5 = md5,
                                 curve_grad = "segment_gradient"), g, row.names = FALSE)
     knw_grade_record_write(g, tune_run = "r", evidence_ledger = ledger, knowledge_commit = "abc",
-                           link = c(version = "0.66.0", sha = "def"), tokens = c(cut = NA, acc = NA, grad = NA, flow = NA),
-                           rows = 2)
+                           link = c(version = "0.66.0", sha = "def"),
+                           tokens = c(cut = NA, acc = NA, grad = NA, flow = NA), rows = 2)
   }
   list(ev = ev, tune = tn, md5 = md5, ledger = ledger)
 }

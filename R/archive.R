@@ -293,7 +293,8 @@ knw_archive_plan <- function(keys, tune_dir, compare_dir, evidence_dir, build_di
     if (any(file.exists(ex)) || any(led$step %in% "evidence_receipt")) .knw_evidence_extras_check(evidence_dir, l)
   }
   if (all(file.exists(ex))) {
-    ev <- rbind(ev, data.frame(file = basename(ex), dir = "derived", source = ex, source_md5 = unname(tools::md5sum(ex)),
+    ev <- rbind(ev, data.frame(file = basename(ex), dir = "derived", source = ex,
+                               source_md5 = unname(tools::md5sum(ex)),
                                stringsAsFactors = FALSE))
   } else {
     message("the evidence build in ", evidence_dir, " is archived without ",

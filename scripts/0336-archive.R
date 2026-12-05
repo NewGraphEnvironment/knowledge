@@ -28,7 +28,8 @@
 #         candidate's), EVIDENCE_DIR (data/fdis/derived, or a tagged build's) and BUILD_DIR (data/fdis/build);
 #         fdis_sites.csv from SITES_DIR (data/fdis/derived, where 0240 writes it, whatever EVIDENCE_DIR: #136), held
 #         to BUILD_DIR's sites.rds; bcfishobs_fdis_match.csv and access_check.csv from EVIDENCE_DIR where 0310 wrote
-#         them; link's vocabulary from LINK_REPO (../link) where it has one; AWS credentials for the bucket. PULL: the checkout's records and data/archive_index.csv.
+#         them; link's vocabulary from LINK_REPO (../link) where it has one; AWS credentials for the bucket.
+#         PULL: the checkout's records and data/archive_index.csv.
 # OUTPUT: archive: the objects under s3://fresh-bc/archive/knowledge/, rows appended to data/archive_index.csv.
 #         PULL: data/tune/<key>_{curve.rds,grades.csv}, data/compare/<key>_segments.rds, data/fdis/derived/*.csv (the
 #         two extra 0310 tables where the build was archived with them, #365) and

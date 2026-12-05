@@ -528,7 +528,8 @@ test_that("a batch named for another key leaves this key's choice to its files",
 # the rest of an evidence build beside the fixture's tables, and the receipt 0310 writes for it (#160)
 # the two tables 0310 writes beside the visit tables (#365), as run_fx's ledger describes them
 extras_of <- function(ev, run = "lr1") {
-  writeLines(c("observation_key,species_code,site_visit,match", "k1,BT,s1,one"), file.path(ev, "bcfishobs_fdis_match.csv"))
+  writeLines(c("observation_key,species_code,site_visit,match", "k1,BT,s1,one"),
+             file.path(ev, "bcfishobs_fdis_match.csv"))
   writeLines(c("species_code,km,run_uid", paste0("BT,1.5,", run)), file.path(ev, "access_check.csv"))
 }
 evidence_receipt_of <- function(ev) {
@@ -711,7 +712,8 @@ test_that("the two extra 0310 tables are stored outside the MANIFEST, held to th
   ev <- p[p$kind == "evidence", ]
   expect_identical(nrow(ev), 9L)
   expect_identical(basename(ev$source[8:9]), c("bcfishobs_fdis_match.csv", "access_check.csv"))
-  expect_identical(ev$target[8:9], c("data/fdis/derived/bcfishobs_fdis_match.csv", "data/fdis/derived/access_check.csv"))
+  expect_identical(ev$target[8:9],
+                   c("data/fdis/derived/bcfishobs_fdis_match.csv", "data/fdis/derived/access_check.csv"))
   expect_false(grepl("bcfishobs|access_check", attr(p, "manifest")))
   expect_identical(p$evidence_id[1], id_before)
   # held to the run's ledger: another link run, or one of the two missing, is refused
@@ -743,7 +745,7 @@ test_that("the two extra 0310 tables are stored outside the MANIFEST, held to th
   expect_false(file.exists(file.path(dest2, "data", "fdis", "derived", "walks.csv")))
 })
 
-test_that("a build whose ledger names a receipt is refused without the extra tables; an older one archives without (#365)", {
+test_that("a ledger naming a receipt needs the two tables; an older build archives without them (#365)", {
   root <- withr::local_tempdir()
   x <- run_fx(root)
   expect_message(p <- knw_archive_plan("CH_rear", x$tune, x$compare, x$evidence, x$build, sites_dir = x$sites),
@@ -788,7 +790,8 @@ test_that("an archive of the evidence alone needs no grade table, and adds only 
   dir.create(file.path(dest, "data", "tune"), recursive = TRUE)
   file.copy(file.path(x$tune, "CH_rear_grades_record.csv"), file.path(dest, "data", "tune"))
   got <- knw_archive_pull("CH_rear", dest, index = idx)
-  expect_true(all(file.exists(file.path(dest, "data", "fdis", "derived", c("bcfishobs_fdis_match.csv", "access_check.csv")))))
+  expect_true(all(file.exists(file.path(dest, "data", "fdis", "derived",
+                                        c("bcfishobs_fdis_match.csv", "access_check.csv")))))
 })
 
 test_that("an archive of the evidence alone refuses a build a restore of the records would not take (#365)", {

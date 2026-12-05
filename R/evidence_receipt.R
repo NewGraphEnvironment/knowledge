@@ -132,9 +132,9 @@ knw_evidence_receipt_write <- function(evidence_dir, settings, inputs, knowledge
 .knw_evidence_extra_files <- c("bcfishobs_fdis_match.csv", "access_check.csv")
 
 # Hold the two tables to their build's ledger: the distinct bcfishobs records per species and match class are the
-# ledger's `bcfishobs_<sp>_<match>` rows, both ways, and access_check carries one run, the ledger's `link_run_uid`; where
-# the build has a receipt, each table is the bytes it fingerprints. What this covers: the counts catch a truncated or
-# wrong-kind table, but not another build's copy, since they depend on 0230's sites and catch and the database's
+# ledger's `bcfishobs_<sp>_<match>` rows, both ways, and access_check carries one run, the ledger's `link_run_uid`;
+# where the build has a receipt, each table is the bytes it fingerprints. What this covers: the counts catch a
+# truncated or wrong-kind table, but not another build's copy, since they depend on 0230's sites and catch and the database's
 # bcfishobs, which link never moves (#365 found them equal in every ledger since 2026-10-17); the link run tells builds
 # apart, and the receipt's bytes do for a build from #160 on. Returns TRUE, or stops naming the table
 .knw_evidence_extras_check <- function(evidence_dir, ledger) {

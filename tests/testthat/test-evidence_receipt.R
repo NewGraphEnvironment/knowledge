@@ -131,8 +131,8 @@ extras_fixture <- function(dir = NULL, run = "20261102_203300-60ab009d") {
                    file.path(dir, "access_check.csv"), row.names = FALSE)
   dir
 }
-ledger_fixture <- function(run = "20261102_203300-60ab009d", counts = c(BT_one = 1, BT_many = 1, CH_not_fdis = 1,
-                                                                          CH_unmatched = 1), receipt = NULL) {
+counts_ok <- c(BT_one = 1, BT_many = 1, CH_not_fdis = 1, CH_unmatched = 1)
+ledger_fixture <- function(run = "20261102_203300-60ab009d", counts = counts_ok, receipt = NULL) {
   led <- data.frame(kind = "info", step = c("link_run_uid", paste0("bcfishobs_", names(counts))),
                     n = c(0, counts), note = c(run, rep("", length(counts))))
   if (!is.null(receipt)) led <- rbind(led, data.frame(kind = "info", step = "evidence_receipt", n = 0, note = receipt))
@@ -146,11 +146,9 @@ test_that("the two extra tables are held to their build's ledger: records per cl
   led <- ledger_fixture()
   expect_true(.knw_evidence_extras_check(ev, led))
   # a class whose count is off, missing from the table, or missing from the ledger
-  expect_error(.knw_evidence_extras_check(ev, ledger_fixture(counts = c(BT_one = 2, BT_many = 1, CH_not_fdis = 1,
-                                                                         CH_unmatched = 1))),
+  expect_error(.knw_evidence_extras_check(ev, ledger_fixture(counts = replace(counts_ok, "BT_one", 2))),
                "bcfishobs_fdis_match.csv.*bcfishobs_BT_one")
-  expect_error(.knw_evidence_extras_check(ev, ledger_fixture(counts = c(BT_one = 1, BT_many = 1, CH_not_fdis = 1,
-                                                                         CH_unmatched = 1, GR_one = 3))),
+  expect_error(.knw_evidence_extras_check(ev, ledger_fixture(counts = c(counts_ok, GR_one = 3))),
                "bcfishobs_fdis_match.csv.*bcfishobs_GR_one")
   expect_error(.knw_evidence_extras_check(ev, ledger_fixture(counts = c(BT_one = 1, BT_many = 1, CH_not_fdis = 1))),
                "bcfishobs_fdis_match.csv.*bcfishobs_CH_unmatched")
@@ -164,7 +162,8 @@ test_that("the two extra tables are held to their build's ledger: records per cl
 test_that("access_check is the ledger's link run, one run, and a table missing is refused (#365)", {
   led <- ledger_fixture()
   ev <- extras_fixture(run = "20261103_163715-269b585a")
-  expect_error(.knw_evidence_extras_check(ev, led), "access_check.csv.*20261103_163715-269b585a.*20261102_203300-60ab009d")
+  expect_error(.knw_evidence_extras_check(ev, led),
+               "access_check.csv.*20261103_163715-269b585a.*20261102_203300-60ab009d")
   ev <- extras_fixture()
   a <- utils::read.csv(file.path(ev, "access_check.csv"), colClasses = "character")
   a$run_uid[2] <- "other"
