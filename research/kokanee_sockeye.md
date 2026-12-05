@@ -64,7 +64,7 @@ record above such a barrier is no anadromous fish either, since the forms are on
 whether a lake lies above it. Whether those records count is link's
 choice, and the variant is counted below.
 
-In the literature a barrier is one a source names. Kokanee live in Thutade Lake, and "Cascadero Falls located downstream of the
+Kokanee live in Thutade Lake, and "Cascadero Falls located downstream of the
 outlet from Thutade Lake is impassable" (paigen_wilsonj_markshrimpton2021GeneticPopulation, p. 36). The DFO method that
 classed sockeye conservation units treated a lake as reachable by sockeye unless a map showed a barrier: where the
 catalogue was silent and "there was no evidence of waterfalls, cataracts, or abrupt elevation changes, then the sockeye
@@ -72,9 +72,10 @@ were assumed lake-type" (holtby_ciruna2007Conservationunits, p. 25).
 
 In link's measures, a barrier is one whose `blocks_species` holds `KO`: a falls, a gradient over link's access limit, or
 a user-defined barrier. link gives kokanee and sockeye the same access gradient (0.15), and a falls blocks every species, so a barrier that blocks one blocks the other.
-Most are modelled gradient barriers that no source names: of the 91 groups with a record above a barrier with a lake
-above it, 50 have gradient barriers alone above their records, as do all nine that the rule marks present on that ground
-alone (CANO, FINL, INGR, KHOR, LOMI, MIDR, OSPK, PARA, TOOD).
+For a record above a barrier, the file gives only the kind of the nearest barrier below it. Of the 91 groups with a
+record above a barrier with a lake above it, 50 have a modelled gradient barrier as that nearest barrier for every such
+record, among them all nine that the rule marks present on that ground alone (CANO, FINL, INGR, KHOR, LOMI, MIDR, OSPK,
+PARA, TOOD).
 
 ## Kokanee records in sockeye lakes (link's second question)
 
