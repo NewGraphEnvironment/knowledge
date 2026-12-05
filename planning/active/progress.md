@@ -63,3 +63,9 @@ mandate; the merge stays with me.
 - Completed: `research/fdis_export.md` folded to 2,975 words, 0 issue-headed sections; one stale claim fixed (fresh#266 closed)
 - Commits: this phase's commit
 - Next: Phase 2, `research/habitat_thresholds_tuned.md`
+
+## Phase 2, 2026-12-05
+
+- Completed: `research/habitat_thresholds_tuned.md` folded to 2,449 words, 0 issue-headed sections; the published run's
+  checks added from `data/compare/checks.csv`; `test-tune_repick.R` passes
+- Next: Phase 3, `research/bayesian_alignment.md` and its check script

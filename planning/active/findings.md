@@ -47,6 +47,28 @@ per-class detail of the size-class counts, and the order the work was done in.
 Result: 5,287 → 2,975 prose words, 6 → 0 issue-headed sections, verified 2026-12-05: `research_check.sh` OK. The two
 pinned headings are plain "Placement" and "The site span"; every cited path and `#N` resolves.
 
+## Phase 2: `research/habitat_thresholds_tuned.md` (2026-12-05)
+
+Members re-checked: `FREE` #263, #266, #267 (the Phase 1 call, same session).
+
+- The published picks match each `data/tune/<key>_summary.csv` (`rule_recommended`, `rule_recommended_196`, run
+  `20261102_203300-60ab009d`); `test-tune_repick.R` passes (7 expectations, 0 failed, 0 skipped).
+- New in the file: the published run's checks table, read from `data/compare/checks.csv` (the file had carried only
+  #145's and #92's checks). Every other number is carried from the earlier text.
+- Folded: #145's and #92's per-run tables (picks, 1.96, grades, km) into one "How the picks moved across runs" table
+  holding each run's pick and km change; #92's "what each rule changes" into one paragraph; the floodplain table kept
+  (`data-raw/vignette_chinook.R:24` says the floodplain is in this file) with its km comparison as a column.
+- Dropped as superseded: #92's grade spread table, #73-vs-#92 pick changes, #92's Atlas-gradient region table, the
+  "BT spawning should not be applied" caveat (set on #92's run, where its nested selection trailed no rule; on the
+  published run it beats no rule, 420.1 against 424.6) and the per-group RB and GR access lists (RB is retired).
+- One claim corrected while folding: "as on #145's and #92's" for GR, ST and WCT's nested selection; #92's WCT beat both
+  references, so the sentence names #145's run only.
+- Kept headings for citers: "Method", "Which gradient is scored", "At 1.96 SE" (`chinook_rearing_tuned.md:376`),
+  "Limits" (`bull_trout_tuned.md:209`, `chinook_rearing_tuned.md:168`); the cross-species table opens the results, so
+  `minimal_network_tuning.md:11`'s "first results section" still holds and that file is not edited.
+
+Result: 7,275 → 2,449 prose words, 8 → 0 issue-headed sections: `research_check.sh` OK.
+
 ## Errors Encountered
 
 | Error | Resolution |

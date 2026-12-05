@@ -57,13 +57,13 @@ Pass condition: `research_check.sh` reads `OK` for all four files.
 
 ## Phase 2: `research/habitat_thresholds_tuned.md` (#267)
 
-- [ ] Before building: the member re-check as Phase 1, `--batch 42`
-- [ ] Put the answer first: the published run's picks and grades (the 2026-11-13 run on link's minimal network), then the question, the evidence and the method; keep "Limits" and the 1.96-SE table
-- [ ] Fold the two earlier runs' sections (2026-11-04 full network, #92's run) into a "How the picks moved across runs" section that carries each number a reader needs once, with the run named, and drop the repeated per-run tables; keep the sections every citer names, or reword the citers' sentences in the same PR
-- [ ] Keep each key's numbers in the file, as tables (D1); the thresholds table `data/thresholds.csv` is the machine copy
-- [ ] Keep a "Method" section and "Which gradient is scored" (cited in the file's own prose); reword or keep, in the same PR, `CLAUDE.md`'s "Method and tie-break" quotation, `habitat_weights.md:21`, `field_gradient.md:24`, the seven `*_tuned.md` sentences that say "the method and the cross-species table are `habitat_thresholds_tuned.md`" and `minimal_network_tuning.md`'s pointer to "first results section" (now the opening results section by name)
-- [ ] `tests/testthat/test-tune_repick.R` only names the file in a test title and pins no heading; run it (`NOT_CRAN=true`) to check that the 1.96-SE table the file prints still matches the replay
-- [ ] Re-date the header; `research_check.sh` reads OK
+- [x] Before building: the member re-check as Phase 1, `--batch 42`
+- [x] Put the answer first: the published run's picks and grades (the 2026-11-13 run on link's minimal network), then the question, the evidence and the method; keep "Limits" and the 1.96-SE table
+- [x] Fold the two earlier runs' sections (2026-11-04 full network, #92's run) into a "How the picks moved across runs" section that carries each number a reader needs once, with the run named, and drop the repeated per-run tables; keep the sections every citer names, or reword the citers' sentences in the same PR
+- [x] Keep each key's numbers in the file, as tables (D1); the thresholds table `data/thresholds.csv` is the machine copy
+- [x] Keep a "Method" section and "Which gradient is scored" (cited in the file's own prose); reword or keep, in the same PR, `CLAUDE.md`'s "Method and tie-break" quotation, `habitat_weights.md:21`, `field_gradient.md:24`, the seven `*_tuned.md` sentences that say "the method and the cross-species table are `habitat_thresholds_tuned.md`" and `minimal_network_tuning.md`'s pointer to "first results section" (now the opening results section by name)
+- [x] `tests/testthat/test-tune_repick.R` only names the file in a test title and pins no heading; run it (`NOT_CRAN=true`) to check that the 1.96-SE table the file prints still matches the replay
+- [x] Re-date the header; `research_check.sh` reads OK
 
 ## Phase 3: `research/bayesian_alignment.md` (#263) and the check script
 
