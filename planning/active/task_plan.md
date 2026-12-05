@@ -57,12 +57,12 @@ For the owner's yes with this plan:
 - [ ] Prove the restore: a fresh `0336 PULL=TRUE` into a scratch `DEST=` holding only the 7 grade records (review finding 8) brings both back at the same md5s.
 
 ## Phase 4: 0299 names a pre-receipt build by its md5s
-- [ ] Tests in `tests/testthat/test-receipt.R`: receipt → `recipe_id`; no receipt, records' md5s match, ledger names none → `version_id`; md5s differ from the records → refused; records disagreeing → refused; ledger names a receipt → refused; ledger absent → refused; extras failing the ledger → refused.
-- [ ] `.knw_fdis_evidence_input()` and `scripts/0299-fdis-publish.R` calling it; the WHY note and INPUT line say what names the evidence now.
-- [ ] `0294` and `0296` take `SCHEMA` (default `fresh_default`, today's behaviour) for the barrier lookup and the `barrier_schema` column (review findings 1, 3)
-- [ ] v3's descriptions and note in `0299` name the minimal network and its run, not "province-wide `fresh_default`" (review finding 4)
+- [x] Tests in `tests/testthat/test-receipt.R`: receipt → `recipe_id`; no receipt, records' md5s match, ledger names none → `version_id`; md5s differ from the records → refused; records disagreeing → refused; ledger names a receipt → refused; ledger absent → refused; extras failing the ledger → refused.
+- [x] `.knw_fdis_evidence_input()` and `scripts/0299-fdis-publish.R` calling it; the WHY note and INPUT line say what names the evidence now.
+- [x] `0294` and `0296` take `SCHEMA` (default `fresh_default`, today's behaviour) for the barrier lookup and the `barrier_schema` column (review findings 1, 3)
+- [x] v3's descriptions and note in `0299` name the minimal network and its run, not "province-wide `fresh_default`" (review finding 4)
 - [ ] Before the upload: the recipe's species tables on the restored worktree and a local `0299` with the two tables copied in from the main checkout (review finding 10)
-- [ ] `inst/receipt/fdis.yaml`'s comment: `evidence` is the receipt's `recipe_id`, or the visit tables' md5s as a version id for the build from before receipts that the grades name; `test-receipt.R`'s pins still hold.
+- [x] `inst/receipt/fdis.yaml`'s comment: `evidence` is the receipt's `recipe_id`, or the visit tables' md5s as a version id for the build from before receipts that the grades name; `test-receipt.R`'s pins still hold.
 
 ## Phase 5: #219's recipe and the dry run
 - [ ] Edit #219's body: after the restore and `PLACE=FALSE 0230` / `ONLY=passes 0240`, run `0290`, `SCHEMA=fresh_default_minimal 0294` (on the host holding the published build; check that schema's run is the ledger's `link_run_uid` first) and `SCHEMA=fresh_default_minimal 0296`, then `0299`; the restore now brings the two 0310 tables; drop the `fdis_sites` copy-in sentence if the restore gives `081ef5be…`. Update its "Blocked" line to point at this work's outcome, correct the ledger it names to `-derived_minimal`, and say the recipe needs `main` after this PR (review finding 13). Correct #365's own body the same way.

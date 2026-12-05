@@ -125,6 +125,33 @@ knw_receipt_keys <- function(output) {
   list(evidence = if (is.null(id)) list(version_id = evidence_md5) else list(recipe_id = id))
 }
 
+# The evidence a published visit set names (0299's v3, #160): the build's receipt's recipe_id where 0310 wrote one, held
+# to every evidence table the set publishes; else, for a build from before receipts (#365), the visit tables' md5s as a
+# version id, as a grade receipt names it, and only where they are the build every grade record in `tune_dir` names:
+# one evidence_md5 and one ledger, the ledger present and naming no receipt (a build from #160 on whose receipt is gone
+# is refused, by .knw_receipt_evidence()), and the two extra 0310 tables, where the set publishes them, held to it
+.knw_fdis_evidence_input <- function(evidence_dir, tables, tune_dir = "data/tune") {
+  id <- .knw_evidence_recipe_id(evidence_dir, tables = tables)
+  if (!is.null(id)) return(list(recipe_id = id))
+  f <- list.files(tune_dir, "_grades_record[.]csv$", full.names = TRUE)
+  if (!length(f)) {
+    stop(evidence_dir, " has no ", .knw_evidence_receipt_file, ", and ", tune_dir, " holds no grade record to name a ",
+         "build from before receipts by: rebuild the evidence with scripts/0310", call. = FALSE)
+  }
+  recs <- lapply(f, knw_grade_record_read)
+  md5 <- unique(vapply(recs, function(r) as.character(r$evidence_md5), character(1)))
+  led <- unique(vapply(recs, function(r) as.character(r$evidence_ledger), character(1)))
+  if (length(md5) != 1L || length(led) != 1L) {
+    stop("the grade records in ", tune_dir, " name ", length(md5), " evidence builds and ", length(led), " ledgers, ",
+         "so none is the published one", call. = FALSE)
+  }
+  if (is.na(led) || !file.exists(led)) {
+    stop("the build's ledger ", led, " is not here to say the build is from before receipts", call. = FALSE)
+  }
+  if (any(sub("[.]csv$", "", .knw_evidence_extra_files) %in% tables)) .knw_evidence_extras_check(evidence_dir, led)
+  .knw_receipt_evidence(evidence_dir, md5, ledger = led)$evidence
+}
+
 # The tables a receipt fingerprints, read from their CSVs as text, so each value is held as written: a column the
 # declaration gives a tolerance is read as a number, which is how crate rounds it (#160: access_check's km). An empty
 # cell is NA either way, and "NA" in a tolerance column too; a cell there that is not a number is refused rather than

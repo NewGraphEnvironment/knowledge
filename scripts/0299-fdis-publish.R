@@ -36,7 +36,9 @@
 #     (an id losing leading zeros, a misread date) stops the run.
 #   - v3 carries a receipt.json beside its manifest (#160), crate's provenance receipt held to
 #     inst/receipt/fdis.yaml: this commit, the evidence build by the recipe_id of the receipt 0310
-#     wrote beside the tables (refused where there is none, or one describing other tables), and the
+#     wrote beside the tables (refused where it describes other tables), or, where there is none, by the
+#     visit tables' md5s, only for the build from before receipts that every grade record names, its
+#     ledger naming no receipt and holding bcfishobs_fdis_match and access_check (#365), and the
 #     FDIS extract by its MANIFEST.md5; every table fingerprinted as written, exact but access_check's
 #     km, rounded as the evidence build's. v2 is published and frozen, and carries none. The receipt
 #     holds the evidence recipe to 0310's tables only: nothing here ties the species tables (0290,
@@ -51,6 +53,7 @@
 #
 # INPUT:  data/fdis/derived/{fdis_sites,bt_use_visits,ch_mad_visits,ch_rule_visits,ch_rule_walks}.csv
 #         and for v3 data/fdis/derived/{fdis_passes,fdis_pass_catch,fdis_catch_age,fdis_pass_catch_age}.csv (0240)
+#         and, for a build from before receipts, data/tune/*_grades_record.csv and the ledger they name (#365)
 #         and data/fdis_age_codes.csv (tracked)
 #         (scripts/0240, 0290, 0294, 0296), data/fdis_README.md; for v3 also 0310's tables and its
 #         evidence_receipt.json, and data/fdis/MANIFEST.md5 (0230)
@@ -99,7 +102,8 @@ tables_v2 <- data.frame(
     "Every other member of a group of FDIS visits that match as one survey loaded under several collection ids, with the copy kept: `dropped` (absent from the other tables from v2), or kept because the copies share one collection or differ in site number without identical measured fish (#35). The crosswalk from a v1 site_visit."),
   stringsAsFactors = FALSE)
 # v3 (#57): the one evidence build's tables, and the species tables rebuilt from it on the
-# province-wide fresh_default (the step-5 and score284 columns of v2's bt_use_visits are gone)
+# province-wide minimal network the published tuning reads, fresh_default_minimal (#120, #365; the step-5 and score284
+# columns of v2's bt_use_visits are gone)
 tables_v3 <- rbind(
   tables_v2[tables_v2$table %in% c("fdis_sites", "fdis_repeat_surveys"), ],
   data.frame(
@@ -108,7 +112,7 @@ tables_v3 <- rbind(
                                         "access_check"), ".csv")),
     script = "scripts/0310-evidence-build.R",
     description = c(
-      "One row per quality-passed FDIS site visit placed on a link `default` segment (province-wide `fresh_default`): the visit's effort, measured habitat and catch, the segment's attributes and elevation, link's access code per species and its habitat flags per species (re-gated on access, with the stored flag beside), wet's annual flow by source with the parent fallback, the width link reads on an unmeasured stream, regulated reach, natural barrier downstream per species, and hydrologic zone (#57).",
+      "One row per quality-passed FDIS site visit placed on a segment of link's `default` bundle on its province-wide minimal network (`fresh_default_minimal`, link run 20261102_203300-60ab009d, the build the published tuning reads): the visit's effort, measured habitat and catch, the segment's attributes and elevation, link's access code per species and its habitat flags per species (re-gated on access, with the stored flag beside), wet's annual flow by source with the parent fallback, the width link reads on an unmeasured stream, regulated reach, natural barrier downstream per species, and hydrologic zone (#57).",
       "One row per placed visit and species: fish caught, measured per size class, presence, whether an absence is blocked by a code that could hide the species, DV pooling for BT, and whether the group is in link's range for the species (#57).",
       "Downstream walks from every placed visit to the first river of 1-50 m3/s on each flow source, with the target's lake and regulated flags (#57); since #73 the distance ends at the river's bank with every hop's gap counted (fresh's convention), beside the centreline distance (dist_centre_m) and what the bank rule took off (bank_m).",
       "bcfishobs records matched to the FDIS visit they came from by collection, species and date, with the match class (#57, #23).",
@@ -136,7 +140,7 @@ tables_v3 <- rbind(
     stringsAsFactors = FALSE))
 tables_v3$description[tables_v3$table %in% c("bt_use_visits", "ch_mad_visits", "ch_rule_visits", "ch_rule_walks")] <-
   paste(tables_v3$description[tables_v3$table %in% c("bt_use_visits", "ch_mad_visits", "ch_rule_visits", "ch_rule_walks")],
-        "From v3 written from visits_link by its script, on the province-wide link run; bt_use_visits no longer carries the held-out role, step-5 class or score284 columns (#57).")
+        "From v3 written from visits_link by its script, on the evidence build's link run (the minimal network), the barrier columns of ch_mad_visits and ch_rule_visits read from that build's schema; bt_use_visits no longer carries the held-out role, step-5 class or score284 columns (#57).")
 tables_v3$description[tables_v3$table == "fdis_sites"] <-
   paste(tables_v3$description[tables_v3$table == "fdis_sites"],
         paste("From v3 it also carries the stretch each visit fished: upstream_route_measure, from the visit's measure",
@@ -230,15 +234,13 @@ commit <- substr(knowledge_git$commit, 1, 7)
 # extract as received. Every table fingerprinted as written but access_check's km, rounded as the evidence build's
 receipt <- NULL
 if (version == "v3") {
-  # held to every table of 0310's this set publishes, not only the three a grade reads
-  ev_id <- .knw_evidence_recipe_id(dir_in, tables = intersect(tables$table, knw_receipt_keys("evidence")$tables))
-  if (is.null(ev_id)) {
-    stop(dir_in, " has no ", .knw_evidence_receipt_file, ": v3 names the evidence build by its receipt, so rebuild ",
-         "the evidence with scripts/0310 before publishing it", call. = FALSE)
-  }
+  # the build's receipt's recipe_id, held to every table of 0310's this set publishes, not only the three a grade reads;
+  # or, for the build from before receipts the published grade records name, its visit tables' md5s (#365)
+  ev_in <- .knw_fdis_evidence_input(dir_in, tables = intersect(tables$table, knw_receipt_keys("evidence")$tables),
+                                    tune_dir = "data/tune")
   fdis_manifest <- "data/fdis/MANIFEST.md5"
   if (!file.exists(fdis_manifest)) stop("no ", fdis_manifest, ": it names the FDIS extract (rerun 0230)", call. = FALSE)
-  inputs <- list(evidence = list(recipe_id = ev_id), fdis_export = list(sha256 = .knw_sha256(fdis_manifest)))
+  inputs <- list(evidence = ev_in, fdis_export = list(sha256 = .knw_sha256(fdis_manifest)))
   visits <- arrow::read_csv_arrow(file.path(dir_in, "visits_link.csv"), as_data_frame = FALSE)$num_rows
   receipt <- list(output = "fdis",
                   recipe = list(code = .knw_receipt_code(knowledge_git),
@@ -256,7 +258,8 @@ manifest <- knw_publish(
     paste("v2 keeps one copy of an FDIS survey loaded under several collection ids (knowledge#35);",
           "fdis_repeat_surveys maps each v1 site_visit that left to the copy kept.")
   } else {
-    paste("v3 is the one evidence build for every species on the province-wide link default run (knowledge#57):",
+    paste("v3 is the one evidence build for every species on link's province-wide minimal network, the build the",
+          "published tuning reads (fresh_default_minimal, link run 20261102_203300-60ab009d; knowledge#57, #120):",
           "visits_link, visits_species, walks, bcfishobs_fdis_match and access_check are new, and the four",
           "species tables are written from visits_link; fdis_passes and fdis_pass_catch keep the passes the visit",
           "tables sum (knowledge#225); fdis_catch_age and fdis_pass_catch_age keep the age codes they sum, read",

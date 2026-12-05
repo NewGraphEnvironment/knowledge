@@ -174,3 +174,80 @@ test_that("whether a record's table owes a receipt is asked of the commit that g
   expect_true(is.na(.knw_receipt_due(list(knowledge_commit = "0000000"), root)))
   expect_true(is.na(.knw_receipt_due(list(knowledge_commit = NA_character_), root)))
 })
+
+# v3's evidence input (#365): a build with a receipt is named by its recipe_id, one from before receipts by the visit
+# tables' md5s, held to the build the published grade records name and to their ledger
+fdis_ev_fixture <- function(env = parent.frame(), receipt_row = FALSE) {
+  root <- withr::local_tempdir(.local_envir = env)
+  ev <- file.path(root, "derived")
+  tn <- file.path(root, "tune")
+  dir.create(ev)
+  dir.create(tn)
+  for (f in c("visits_link", "visits_species", "walks")) writeLines(paste(f, "a"), file.path(ev, paste0(f, ".csv")))
+  writeLines(c("observation_key,species_code,site_visit,match", "k1,BT,s1,one"), file.path(ev, "bcfishobs_fdis_match.csv"))
+  writeLines(c("species_code,km,run_uid", "BT,1.5,lr1"), file.path(ev, "access_check.csv"))
+  ledger <- file.path(root, "ledger.csv")
+  led <- data.frame(kind = "info", step = c("link_run_uid", "bcfishobs_BT_one"), n = c(0, 1), note = c("lr1", ""))
+  if (receipt_row) led <- rbind(led, data.frame(kind = "info", step = "evidence_receipt", n = 0,
+                                                note = paste("evidence_receipt.json recipe", strrep("b", 64))))
+  utils::write.csv(led, ledger, row.names = FALSE, na = "")
+  md5 <- paste(unname(tools::md5sum(file.path(ev, c("visits_link.csv", "visits_species.csv", "walks.csv")))),
+               collapse = ";")
+  for (k in c("CH_rear", "BT_rear")) {
+    g <- file.path(tn, paste0(k, "_grades.csv"))
+    utils::write.csv(data.frame(id_segment = 1:2, grade = 0.1, species_code = "CH", stage = "rear", rule = "r1",
+                                run_uid = "u1", ref_population = "stream_branch", ref_edge = "1000", q_walk = "0.75",
+                                walk = "bank", walk_md5 = "w", discharge_load = "wet load", curve_prior_sd = "2.5",
+                                grade_withheld = "FALSE", null_heldout_curve = "100.1", evidence_md5 = md5,
+                                curve_grad = "segment_gradient"), g, row.names = FALSE)
+    knw_grade_record_write(g, tune_run = "r", evidence_ledger = ledger, knowledge_commit = "abc",
+                           link = c(version = "0.66.0", sha = "def"), tokens = c(cut = NA, acc = NA, grad = NA, flow = NA),
+                           rows = 2)
+  }
+  list(ev = ev, tune = tn, md5 = md5, ledger = ledger)
+}
+v3_tables <- c("visits_link", "visits_species", "walks", "bcfishobs_fdis_match", "access_check")
+
+test_that("v3 names a build from before receipts by the visit tables' md5s the grade records name (#365)", {
+  x <- fdis_ev_fixture()
+  expect_identical(.knw_fdis_evidence_input(x$ev, v3_tables, x$tune), list(version_id = x$md5))
+  # the visit tables are not the build the records name
+  writeLines("walks b", file.path(x$ev, "walks.csv"))
+  expect_error(.knw_fdis_evidence_input(x$ev, v3_tables, x$tune), "is not the build the run read")
+  # the records name two builds
+  x <- fdis_ev_fixture()
+  r <- utils::read.csv(file.path(x$tune, "BT_rear_grades_record.csv"), colClasses = "character")
+  r$evidence_md5 <- "a;b;c"
+  utils::write.csv(r, file.path(x$tune, "BT_rear_grades_record.csv"), row.names = FALSE)
+  expect_error(.knw_fdis_evidence_input(x$ev, v3_tables, x$tune), "the grade records .* name 2 evidence builds")
+  # no records to name it by
+  x <- fdis_ev_fixture()
+  unlink(list.files(x$tune, full.names = TRUE))
+  expect_error(.knw_fdis_evidence_input(x$ev, v3_tables, x$tune), "has no evidence_receipt.json.*no grade record")
+})
+
+test_that("the md5 fallback holds the ledger: present, naming no receipt, and describing the extra tables (#365)", {
+  # a build from #160 on whose receipt is gone is refused, never read as one from before receipts
+  x <- fdis_ev_fixture(receipt_row = TRUE)
+  expect_error(.knw_fdis_evidence_input(x$ev, v3_tables, x$tune), "names the evidence receipt")
+  x <- fdis_ev_fixture()
+  unlink(x$ledger)
+  expect_error(.knw_fdis_evidence_input(x$ev, v3_tables, x$tune), "ledger .* is not here")
+  x <- fdis_ev_fixture()
+  writeLines(c("species_code,km,run_uid", "BT,1.5,lr2"), file.path(x$ev, "access_check.csv"))
+  expect_error(.knw_fdis_evidence_input(x$ev, v3_tables, x$tune), "access_check.csv is of link run lr2")
+  # without the two tables in the set, they are not read
+  unlink(file.path(x$ev, "access_check.csv"))
+  expect_identical(.knw_fdis_evidence_input(x$ev, v3_tables[1:3], x$tune), list(version_id = x$md5))
+})
+
+test_that("a build with a receipt is named by its recipe_id, whatever the grade records say (#365)", {
+  x <- fdis_ev_fixture()
+  for (f in c("workbook_sites", "workbook_species")) writeLines("site_visit", file.path(x$ev, paste0(f, ".csv")))
+  inputs <- lapply(stats::setNames(nm = knw_receipt_keys("evidence")$inputs), function(i) list(version_id = "v"))
+  r <- knw_evidence_receipt_write(x$ev, list(species = "BT", q_grid = 1, sources = "pick", snap_limit_m = 100,
+                                             snap_limit_code_m = 150, parent = "none"),
+                                  inputs, knowledge = list(commit = strrep("a", 40), dirty = FALSE))
+  expect_identical(.knw_fdis_evidence_input(x$ev, v3_tables, file.path(tempdir(), "none")),
+                   list(recipe_id = r$recipe$recipe_id))
+})
