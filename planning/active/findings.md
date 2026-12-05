@@ -204,6 +204,12 @@ No value the owner confirmed moved. The other rows of the 60 (18, 30, 60, 64, 68
   Thompson, Mat-Su, the exception, the row counts); the hits left are other sources' (Hatfield's Appendix A, the Raleigh
   HSI reports) or restate the corrected fact truly.
 
+- Round 3 (2, both real; one inside round 2's fix): "it is the best rule, so no start can move it" and round 2's "a
+  baseline for size alone cannot steer the published rule" were false reasons: every one of the 102 region rules is
+  three parts from the width start, so the tie goes to the best score, and a size change to the flow start did move its
+  pick; the copies in NEWS and link#588 carried it. Round 2's findings file restated the path it flagged, and round 3's
+  file ended with an absolute path (its delivery line). Fixed in all copies.
+
 ## Errors Encountered
 
 | Error | Resolution |

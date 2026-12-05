@@ -109,12 +109,14 @@ table on link's minimal network and on #92's full network), every rule scores as
 | minimal network (published) | `mad>=0.75\|g<=0.09\|Q3@D1000`, the best | MAD 0.28: 25.7 behind (SE 27.4) | MAD 0.5: 7.6 behind (SE 17.7) |
 | #92's full network | `mad>=0.75\|g<=0.11\|Q3@D1000`, the best | MAD 0.28: 24.8 behind (SE 26.9) | MAD 0.5: 6.5 behind (SE 17.5) |
 
-The published pick does not move: it is the best rule, so no start can move it. The flow start's pick moves its MAD floor
-from 0.28 to 0.5 m³/s and sits nearer the best, still one part (the size) from it. Every start, link's or ours, sits far
+The published pick does not move. The width start is three parts (size, gradient, exception) from every one of the 102
+rules in the region, so none is nearer it than another and the tie goes to the best score. The flow start's pick moves
+its MAD floor from 0.28 to 0.5 m³/s and sits nearer the best, still one part (the size) from it. Every start, link's or ours, sits far
 outside the region: link's width start 238 behind (SE 95), its flow start 199 (SE 85), ours 213 (SE 84). The 102 rules in
 the region carry MAD floors from 0.1 to 1 m³/s (16 of them at 0.5) and gradients from 7 % to 30 %, and every one of them
-carries a near-river exception, which no start holds. So the literature's floor is one the records admit, and while the
-tuning's starts carry no exception and a gradient under 7 %, a baseline for size alone cannot steer the published rule. A pick from bcfishpass's values is the pick from link's `default`, since
+carries a near-river exception, which no start holds. So the literature's floor is one the records admit. It steers the flow start's pick and not the width start's, because
+link's `default` sizes rearing by width; a `default` sized by MAD, as link's plan for discharge in every group (NewGraphEnvironment/link#389) would
+make it, takes the flow start's place, and its MAD floor would then choose among the region's rules. A pick from bcfishpass's values is the pick from link's `default`, since
 they are the same numbers; bcfishpass's example parameter sets, which are different rules, are scored in
 `parameter_sets.md`.
 
