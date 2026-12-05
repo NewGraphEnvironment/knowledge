@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.10.0
 
 - Chinook spawning rules scored against bcfishpass’s known spawning
   reaches

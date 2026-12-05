@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">knowledge</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,7 +44,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="knowledge-development-version">knowledge (development version)<a class="anchor" aria-label="anchor" href="#knowledge-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.10.0" id="knowledge-0100">knowledge 0.10.0<a class="anchor" aria-label="anchor" href="#knowledge-0100"></a></h2>
 <ul><li>Chinook spawning rules scored against bcfishpass’s known spawning reaches (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/323" class="external-link">#323</a>). <code>data-raw/known_spawning_read.R</code> lays the known chinook reaches (<code>data/user_habitat_classification.csv</code> at bcfishpass <code>7bafb952</code>, re-read over HTTPS, never tracked) on link’s minimal network and writes per-group aggregates by source; <code>.set_rule_in()</code> renders bcfishpass’s spawning SQL (<code>stage = "spawn"</code>); and <code>data-raw/parameter_sets_spawn_score.R</code> scores the example sets, link’s <code>default</code> (regenerated with fresh, its predicate held to a pinned md5) and the 168 exception-free rules of the spawning grid by the share of known spawning each draws less the share of reachable stream length it draws, set in <code>research/parameter_sets.md</code> before any score. In the 116 groups holding known spawning where <code>example_cwf</code>, <code>example_fptwg</code>, <code>example_newgraph</code> and <code>default</code> can all draw, <code>default</code> draws 0.935 of the known spawning lines on the stream lines chinook can reach, on 0.184 of their length, far better than random; there <code>example_fptwg</code> and <code>example_cwf</code> score worse than it, and 17 of the grid’s 168 rules score better on the spawning lines (99 on the FISS points). Their aggregates fall under NOTICE’s unsettled terms, now held by <a href="https://github.com/NewGraphEnvironment/knowledge/issues/361" class="external-link">#361</a> (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/76" class="external-link">#76</a> was deleted).</li>
 </ul></div>
     <div class="section level2">
