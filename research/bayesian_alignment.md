@@ -52,7 +52,7 @@ the summed binomial deviance at that estimate. Holding out whole groups is the s
 clusters (p. 428), but the book then predicts the left-out cluster from the population, which the scorer does not. The
 score is a plug-in deviance where lppd averages over the posterior (BDA3 p. 174), and since the held-out intercept is
 fitted on the outcomes scored, it measures how well a rule ranks visits within a group, optimistic by about one
-parameter per group for every rule alike (derived here), so comparisons between rules hold. **Differs, defensibly**: a group's base rate is not the rule's to predict.
+parameter per group, about alike for every rule (derived here), so comparisons between rules hold. **Differs, defensibly**: a group's base rate is not the rule's to predict.
 
 ### Is the region a comparison or a selection? (Rethinking ch. 7; BDA3 ch. 7)
 
@@ -343,8 +343,8 @@ Each item is an issue, planned and reviewed on its own.
 
 ## The meaning audit
 
-A second reader audited every row for meaning against the code and the pages over three rounds (2026-11-12 to
-2026-11-14), each reading the previous round's fixes, ending on an enumeration of the should-change verdicts. Pages re-read, quoted or not. Rethinking: 56,
+A second reader audited every row for meaning against the code and the pages over three rounds on
+2026-11-12, each reading the previous round's fixes, ending on an enumeration of the should-change verdicts. Pages re-read, quoted or not. Rethinking: 56,
 118, 119, 161, 162, 183, 185, 210, 214, 216, 225, 227, 228, 249, 328, 357, 376, 377, 399, 413, 426–430, 491, 495,
 499–503, 517, 521. BDA3: 174, 175, 182, 198, 224, 225, 311, 383, 407, 412, 415, 416, 490. The rounds' findings are in
 the #185 planning archive.

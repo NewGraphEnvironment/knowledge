@@ -229,7 +229,8 @@ low-grade streams for the near-river exception: its graded km rose though its km
 `default` and `door` alone unless `STRUCTURES=all`, so the `free` and `door_wetland` figures in the species files are
 #92's.
 
-**Floodplain** (#65's run of 2026-10-19, on picks no row now holds; `data/compare/floodplain.csv` keeps its rows
+**Floodplain** (#65's run of 2026-10-19, on that day's picks, of which BT rearing's and chinook's are the
+published rules, read on an earlier build; `data/compare/floodplain.csv` keeps its rows
 but RB's, which #145's promotion removed and git history keeps): hectares of 30 m
 floodplain beside each rule's habitat, each cell owned by its nearest segment (`knw_floodplain_ha()`), on the groups the
 floodplain catalog covers. The floodplain fell less than the km for BT rearing, CO, RB, ST and WCT, so the streams those

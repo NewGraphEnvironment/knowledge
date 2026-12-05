@@ -12,8 +12,8 @@ by `data-raw/site_gradient_check.R` (`scripts/logs/habitat/20261030_site_gradien
 
 ## In brief
 
-The export is the Province's electrofishing record: 62,892 passes on 53,018 site visits, with fish lengths, weights and
-maturity. Once surveys loaded under several collection ids are kept once, 51,587 visits remain, and 45,529 of them are
+The export is the Province's electrofishing record: 62,892 passes on 53,018 site visits, with fish measured one by
+one. Once surveys loaded under several collection ids are kept once, 51,587 visits remain, and 45,529 of them are
 placed on link's segments. What it adds over the public FISS layers is fish size and maturity at the pass where
 channel width and gradient were measured, with effort and zero catch. Little of its catch carries an age (7.0 % of fish counted carry a code that reads
 as one), and a crew's measured gradient agrees with link's published segment gradient at rank 0.678 (`minimal_network_tuning.md`), against 0.90 between two
@@ -37,7 +37,7 @@ Checked 2026-11-01.
 - `s3://fresh-bc/knowledge/fdis/v2/`: the visit tables built here, as Parquet, with a `manifest.json` naming each
   table's rows, checksum, producing script, source CSV and commit. `scripts/0299` writes them and with `PULL=TRUE`
   restores `data/fdis/derived/`. `v1/` predates #35 and counts repeated surveys once per copy; `fdis_repeat_surveys`
-  maps its ids to v2's. `v3` (the passes and age tables below among its additions) is built and not yet uploaded.
+  maps its ids to v2's.
 - Both prefixes read without credentials; the bucket does not list, so start from the manifest.
 
 ## Contents and join structure
@@ -62,7 +62,7 @@ electrofishing pass**. A **site visit** is the first three parts.
   from `0240`). On the published build (2026-11-20, `scripts/logs/fdis/20261119_fdis_load-place-false.log`): 61,388
   passes and 73,567 pass × species rows; 35,642 passes caught a fish, 25,279 recorded only "no fish caught" and 467
   have no catch record (unknown, never zero). Each kept visit's passes number its `n_pass` and sum to its fishing time
-  and area. 885 visit × species catches have no pass row because their `KEY` has no `visits.csv` row, so they are in
+  and area. 885 visit × species catches have no pass row because none of their site visits has a `visits.csv` row, so they are in
   no visit table either (2026-12-04); 161 sum above the visit's `n_caught` over their passes, because the larger of
   counted and measured fish is taken per pass. The workbook passes (`knw_fiss_visits()`) stay summed (#333).
 
@@ -78,7 +78,7 @@ larger of counted and measured, which no age split reproduces, and a measured fi
 from the tables, so a revised reading never moves them: whole years (`2` and `2+` both read 2), a range, a set (read by its
 envelope), an open bound, a life stage (`YOY` reads age 0), an unreadable scale, or unknown. A letter whose meaning the
 export does not give (`A`, `F`, `M`, `P`, `R`) is unknown, never guessed. Ages 9 to 25 sit mostly on suckers, mountain
-whitefish and char (226 of 267 fish) at lengths that fit; 27 to 30, 58 and 59 sit on small fish.
+whitefish and char (226 of 267 measured fish) at lengths that fit; 27 to 30, 58 and 59 sit on small fish.
 
 **Little of the catch carries an age** (kept visits, sentinel counts excluded). Of 978,820 fish counted, 25.1 % carry an
 age code and 7.0 % one that reads as an age; 74.9 % carry none. The share read falls from 11.2 % in the 1990s to 4.3 %
@@ -147,7 +147,7 @@ collection ids, thousands apart, with the same UTM, date, per-pass effort and ca
   and `0230` stops if any would be lost.
 - **The count:** 1,308 groups; 1,431 visits dropped (623 with fish, 623 zero catch, 185 unknown), with 3,591 measured
   fish rows and 9,597 of 990,606 counted fish; 51,587 visits remain. One copy gives up 78 measured fish rows (mostly
-  the same fish with another weight or code), 3 maturity-coded fish and 1 species; merging copies would count the
+  the same fish with another weight or code), 3 maturity-coded fish and 1 species measured only there; merging copies would count the
   identical fish twice. No other visit column holds a value only on a dropped copy.
 
 ## Placement
@@ -267,10 +267,12 @@ stream branch (16,279 visits with a measured gradient):
 
 - The segment gradient follows the site better than the whole line does (p90 error 9.3 against 13.0 points), which is
   why #92 moved the tuning to it, and well short of a second reading. Agreement is best on segments 50 to 250 m long
-  and orders 2 to 4 (rank r 0.70 to 0.73), worst on segments of 10 m or less (0.53).
-- **At the limits**, the share of each species' scored visits on the other side on the ground: CH rearing at 11 %,
-  6.4 % of 2,453; BT rearing at 30 %, 0.8 % of 4,427; WCT rearing at 25 %, 0.7 % of 461; CO and GR at 5.49 %, 25.8 %
-  and 11.7 %; BT spawning at 13 %, 8.5 % (of 5,660 BT visits passing every filter but the spawner and group ones).
+  and orders 2 to 4 (rank r 0.70 to 0.73), worst on segments of 10 m or less (0.53) and on orders 5
+  and 6 (0.50 and 0.47).
+- **At the limits**, the share of each species' scored visits with a measured gradient on the other side on the
+  ground: CH rearing at 11 %, 6.4 % of 2,453; BT rearing at 30 %, 0.8 % of 4,427; WCT rearing at 25 %, 0.7 % of 461; CO and GR at 5.49 %, 25.8 %
+  and 11.7 %; BT spawning at 13 %, 8.5 % (of the 5,660 measured among 11,805 BT visits passing every filter but the
+  spawner and group ones).
   Within one ladder step of a limit 33 to 42 % flip, so a limit sorts sites in bulk but is a slope on the ground only
   to within a few points.
 - Visits where a species was caught flip at its limit less often than those where it was not (CH 4.1 against 6.5 %,
@@ -281,8 +283,7 @@ stream branch (16,279 visits with a measured gradient):
 
 No rule's gradient changes because of this. The same check at road crossings and at the stream inventory's other site
 cards is `field_gradient.md`. **Specification:** `data-raw/site_gradient_check.R` on #92's evidence build (`1bd35829 009698d7
-99f499bb`); stream branch as `knw_tune_run()` (29,335 placed visits); each rearing
-key's population held to its tracked `n_visits`; log and ratio statistics on pairs both above 0; a reading on a limit
+99f499bb`); stream branch as `knw_tune_run()` (29,335 placed visits); log and ratio statistics on pairs both above 0; a reading on a limit
 counts as in (`<=`).
 
 ## What this adds over the public layers
