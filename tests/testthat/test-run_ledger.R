@@ -74,3 +74,26 @@ test_that("a path written into a tracked file is the repo's relative one, or und
   # the default written as relative and given as absolute is one directory
   expect_identical(.knw_evidence_tag(.knw_path_rel(file.path(getwd(), "data/fdis/derived"))), "")
 })
+
+test_that("an evidence build's schema is the one its ledgers name for the link run in access_check.csv (#365)", {
+  ev <- withr::local_tempdir()
+  logs <- withr::local_tempdir()
+  writeLines(c("species_code,km,run_uid", "BT,1.5,r1", "CH,2.5,r1"), file.path(ev, "access_check.csv"))
+  led <- function(name, run, schema) {
+    utils::write.csv(data.frame(kind = "info", step = c("link_run_uid", "settle_schema"), n = 0, note = c(run, schema)),
+                     file.path(logs, name), row.names = FALSE)
+  }
+  led("20261101_evidence_build_ledger.csv", "r0", "fresh_default")
+  led("20261102_evidence_build_ledger-derived_minimal.csv", "r1", "fresh_default_minimal")
+  led("20261103_evidence_build_ledger-derived_second.csv", "r1", "fresh_default_minimal")
+  s <- .knw_evidence_schema(ev, logs)
+  expect_identical(as.character(s), "fresh_default_minimal")
+  expect_identical(attr(s, "run_uid"), "r1")
+  # two schemas named for the run, none, or a table naming two runs
+  led("20261104_evidence_build_ledger-derived_other.csv", "r1", "fresh_default")
+  expect_error(.knw_evidence_schema(ev, logs), "name 2 schemas for link run r1")
+  writeLines(c("species_code,km,run_uid", "BT,1.5,r9"), file.path(ev, "access_check.csv"))
+  expect_error(.knw_evidence_schema(ev, logs), "name 0 schemas for link run r9")
+  writeLines(c("species_code,km,run_uid", "BT,1.5,r1", "CH,1,r0"), file.path(ev, "access_check.csv"))
+  expect_error(.knw_evidence_schema(ev, logs), "names 2 link runs")
+})

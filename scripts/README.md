@@ -80,9 +80,10 @@ wf_farm_priority.js                          farm priority/crossing tables out o
       segment lies on (fwa_gradient is the visit's own line's); access_check.csv is per species x group; needs link
       >= 0.78.1 (#120)
 0290  bt_use_visits.csv written from 0310 (BT's rows and the columns 0291-0293 read; no held-out columns)
-0294  ch_mad_visits.csv written from 0310 (+ two database reads: ambiguous placement, barriers without USER_DEFINITE;
-      SCHEMA names the evidence build's schema, fresh_default_minimal for the published build, #365)
-0296  ch_rule_visits.csv and ch_rule_walks.csv written from 0294 and 0310 (SCHEMA as 0294's, for barrier_schema)
+0294  ch_mad_visits.csv written from 0310 (+ two database reads: ambiguous placement, barriers without USER_DEFINITE,
+      on the evidence build's own schema, which its ledger names for the run in access_check.csv, #365; SCHEMA= where
+      that schema was renamed, held to the run)
+0296  ch_rule_visits.csv and ch_rule_walks.csv written from 0294 and 0310 (barrier_schema: the same schema)
 0320  a smoke run on four gates first, for every key (#84; a failure scores nothing), then score every rule of each
       species x stage on held-out groups (the shared gradient ladder to 30 %, #68; link's default_tuned row as a
       candidate; the fit absorbs the group intercepts and holds the data-set and era terms under a normal prior,

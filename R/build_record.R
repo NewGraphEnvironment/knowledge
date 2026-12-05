@@ -145,3 +145,14 @@ knw_build_record <- function(conn, schema, run_uid = NULL) {
   m <- regmatches(line, regexec("; tokens ([^;]+)", line))[[1]]
   if (length(m) < 2L) NA_character_ else m[2]
 }
+
+# The link run that built a schema, as knw_build_record() reads it, without the flow load it also reads: a reader that
+# takes nothing of the flows is not stopped by a load that no longer names the historical scenario (review of #365)
+.knw_schema_run <- function(conn, schema) {
+  if (!grepl("^[a-z_][a-z0-9_]*$", schema)) stop("schema must be a lower-case identifier", call. = FALSE)
+  has <- DBI::dbGetQuery(conn, "SELECT to_regclass($1) IS NOT NULL AS ok",
+                         params = list(paste0(schema, ".log_recompute")))$ok
+  if (!isTRUE(has)) stop("schema ", schema, " has no log_recompute table: not a link persist schema", call. = FALSE)
+  DBI::dbGetQuery(conn, sprintf("SELECT string_agg(DISTINCT run_uid, ';' ORDER BY run_uid) AS u FROM %s.log_recompute",
+                                schema))$u
+}

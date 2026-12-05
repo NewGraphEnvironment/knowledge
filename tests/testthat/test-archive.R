@@ -847,3 +847,22 @@ test_that("a restore of a build archived without the extra tables refuses copies
   unlink(file.path(dest, "data", "fdis", "derived", "access_check.csv"))
   expect_no_error(knw_archive_pull("CH_rear", dest, index = idx))
 })
+
+test_that("records archived on a build with the extra tables are not archived again without them (#365)", {
+  root <- withr::local_tempdir()
+  x <- run_fx(root)
+  idx <- file.path(root, "index.csv")
+  b <- mock_bucket()
+  extras_of(x$evidence)
+  knw_archive_put(plan_of(x, index = idx), idx)
+  # another build of the same records (reconcile.csv is held to nothing else), with the two tables gone: the newer build
+  # would be the one a restore takes, and they would leave every restore
+  unlink(file.path(x$evidence, c("bcfishobs_fdis_match.csv", "access_check.csv")))
+  writeLines("reconcile, rerun", file.path(x$build, "reconcile.csv"))
+  expect_error(plan_of(x, index = idx), "the records were archived on evidence build .* restore them")
+  # with the tables back the build is archived, and records never archived with them are archived without
+  extras_of(x$evidence)
+  expect_no_error(plan_of(x, index = idx))
+  unlink(file.path(x$evidence, c("bcfishobs_fdis_match.csv", "access_check.csv")))
+  expect_no_error(plan_of(x, index = file.path(root, "empty_index.csv")))
+})

@@ -105,3 +105,26 @@ knw_run_ledger <- function(tune_dir, log_dir = "scripts/logs/habitat") {
   }
   f
 }
+
+# The link schema an evidence build was built on, read from the build itself (review of #365, round 1): 0310 writes
+# the build's link run on every row of access_check.csv, and each ledger since #120 names its run (`link_run_uid`) and
+# the schema it settled on (`settle_schema`). Exactly one schema must be named for the run, or it stops. The name is the
+# one at the build; a schema renamed since keeps its run, which a reader holds a database schema to
+.knw_evidence_schema <- function(evidence_dir = .knw_evidence_dir_default, log_dir = "scripts/logs/habitat") {
+  f <- file.path(evidence_dir, "access_check.csv")
+  if (!file.exists(f)) stop(evidence_dir, " lacks access_check.csv, which names the build's link run", call. = FALSE)
+  run <- unique(readr::read_csv(f, col_types = readr::cols(.default = "c"), col_select = "run_uid", na = "",
+                                progress = FALSE)$run_uid)
+  if (length(run) != 1L || is.na(run)) stop(f, " names ", length(run), " link runs, not one", call. = FALSE)
+  schemas <- character()
+  for (l in list.files(log_dir, "_evidence_build_ledger.*[.]csv$", full.names = TRUE)) {
+    led <- utils::read.csv(l, colClasses = "character", na.strings = "")
+    if (identical(led$note[led$step %in% "link_run_uid"], run)) schemas <- c(schemas, led$note[led$step %in% "settle_schema"])
+  }
+  schemas <- unique(stats::na.omit(schemas))
+  if (length(schemas) != 1L) {
+    stop("the evidence ledgers in ", log_dir, " name ", length(schemas), " schemas for link run ", run, " (",
+         paste(schemas, collapse = ", "), "), not one", call. = FALSE)
+  }
+  structure(schemas, run_uid = run)
+}

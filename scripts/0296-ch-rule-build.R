@@ -7,17 +7,18 @@
 # columns 0297/0298 read. Those two are frozen on the published v2 tables (0299 PULL=TRUE
 # VERSION=v2); scripts/0320 and 0330 are their successors.
 #
-# INPUT:  data/fdis/derived/{ch_mad_visits,visits_link,walks}.csv (scripts/0294, 0310); SCHEMA (default fresh_default)
-#         names the evidence build's schema, which visits_link's barrier column was read from and barrier_schema says
-#         (#365: the published build is fresh_default_minimal)
+# INPUT:  data/fdis/derived/{ch_mad_visits,visits_link,walks,access_check}.csv (scripts/0294, 0310); barrier_schema
+#         says the schema visits_link's barrier column was read from, the one the evidence build's ledger names for the
+#         link run in access_check.csv (#365: fresh_default_minimal for the published build)
 # OUTPUT: data/fdis/derived/ch_rule_visits.csv  one row per 0294 visit (ignored; published by 0299)
 #         data/fdis/derived/ch_rule_walks.csv   one row per start x source x river size (same)
 #         scripts/logs/habitat/<date>_ch_rule_build_ledger.csv
-# RUN:    [SCHEMA=<schema>] Rscript scripts/0296-ch-rule-build.R   (after 0294, from the repo root)
+# RUN:    Rscript scripts/0296-ch-rule-build.R   (after 0294, from the repo root)
 # ---------------------------------------------------------------------------
 suppressMessages({ library(dplyr); library(readr) })
+pkgload::load_all(quiet = TRUE)
 
-schema <- Sys.getenv("SCHEMA", "fresh_default")
+schema <- as.character(.knw_evidence_schema("data/fdis/derived"))
 path_out <- "data/fdis/derived/ch_rule_visits.csv"
 path_walks <- "data/fdis/derived/ch_rule_walks.csv"
 path_ledger <- file.path("scripts/logs/habitat", paste0(format(Sys.Date(), "%Y%m%d"), "_ch_rule_build_ledger.csv"))

@@ -28,3 +28,6 @@
 - Phase 5: with the two tables restored instead of copied, `0299` wrote 16 tables byte-identical to the copy-in run; the receipts differ only in the knowledge commit. #219's recipe rewritten (four numbered steps, `SCHEMA=fresh_default_minimal` for 0294 and 0296, needs `main` after this PR) and its stale archive note corrected; #365's body corrected (the ledger, the schema).
 - Phase 6: NEWS, CLAUDE.md, `scripts/README.md`, `research/run_archive.md`; the memory note updated outside the repo.
 - Next: Validation (tests, lintr, `/code-check branch`)
+
+## Code-check round 1, 2026-12-05
+- Three fragile findings, all fixed (review-round1.md): re-archiving records without the two tables is refused; 0294/0296 derive the barrier schema from the evidence build instead of `SCHEMA` (`.knw_evidence_schema()`), 0294 holding the database schema to the build's run with a flow-free lookup (`.knw_schema_run()`). #219's recipe and #365's body no longer pass `SCHEMA`.
