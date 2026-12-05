@@ -114,6 +114,25 @@ missing waterbody row (the plan's other two reasons occur on no disagreeing segm
   spawning at 1.48 times the background rate (SE 0.44). The 87 km of width-4 segments hold 0.27 km of it; with no
   FISS point in them the bootstrap has no spread.
 
+## Branch review (2026-12-05)
+
+Five `/code-check branch` rounds (`review-round1.md` to `review-round5.md`). Rounds 2 to 5 each found a claim inside
+the previous round's fix: a sentence stating one cell of the results (branch × reading × group set × rule family)
+with a qualifier dropped, each fix narrowing only to the cell it was checked against. Rounds 3 to 5 enumerated every
+claim of the spawning results, header, specification, NEWS, CLAUDE.md and NOTICE against the tracked tables; round 5's
+table holds 54 claims, 50 holding and 4 wrong. Those four were cut back rather than reworded and re-measured here:
+
+- the score paragraph now says only "0 is random; higher is better" (definitional, the verdict rule's own);
+- NEWS's 0.935 and 0.184 name the reachable stream lines: 1,432.4 of 1,531.3 km of accessible known spawning lines
+  and 23,644 of 128,778 accessible stream km in the common groups (`ch_spawn_scores.csv`);
+- `example_cwf`'s sentence no longer counts its differences; its 55 MAD groups among the 116 hold (`ch_set_methods.csv`);
+- NOTICE names bcfishpass's `wsg_species_presence.csv`, which `known_spawning_read.R` reads at the pin.
+
+Code findings fixed along the way: the day's log emptied by a refused rerun, rendering reasons applied in either
+direction, the known-habitat file unpinned, `NAMESPACE` outside the dirty check, frontier ties against the committed
+definition, verdicts on the reported-only PSF readings. Each scorer change was rerun; every table moved only where the
+fix said.
+
 ## Errors Encountered
 
 | Error | Resolution |

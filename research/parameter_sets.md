@@ -327,7 +327,7 @@ the FISS spawning points.
 
 What the score means: the score is the share of the known spawning a rule draws less the share of the reachable
 stream length it draws. A rule that drew stream length at random would draw known spawning in proportion and score
-about 0, and the closer a rule comes to drawing only the segments that hold known spawning, the higher it scores. Because the response says where
+about 0; higher is better. Because the response says where
 chinook spawn and almost never where they do not, a rule's score cannot say it draws habitat where chinook never
 spawn, only whether its length holds more known spawning than random length does.
 
@@ -348,8 +348,8 @@ spawn, only whether its length holds more known spawning than random length does
   a sliver the rule still calls better. `example_fptwg` (4 %) is worse than `default`: its stricter gradient gives up
   more known spawning than length. The 1,270 km `example_newgraph` draws beyond it (gradients between 4 and 4.49 %)
   hold known spawning at 1.56 times the rate of reachable stream length as a whole (SE 0.47; `ch_spawn_nested.csv`).
-  `example_cwf` is worse still; it differs from `default` in two ways at once, a 3 % gradient everywhere and fwapg's
-  MAD in place of width in 55 of the groups, and this scoring does not part the two.
+  `example_cwf` is worse still; it differs from `default` in more than its 3 % gradient (it reads fwapg's MAD in
+  place of width in 55 of the groups), and this scoring does not part its differences.
 - **The ladder** against `default`, by the rule set beforehand (common groups; each row counts the 168 rules):
 
   | branch, reading | better | of them MAD, width | level | worse |

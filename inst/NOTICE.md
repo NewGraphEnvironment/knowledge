@@ -108,7 +108,8 @@ The terms for redistributing these files are open in
   bcfishpass's `LICENSE` puts its software under Apache 2.0 and its database under the ODbL, and does not say which
   covers the parameter files. And the aggregates of bcfishpass's known-habitat file
   (`data/user_habitat_classification.csv`) in `data/tune/parameter_sets/ch_spawn_*.csv`: chinook spawning km and
-  counts by group and source, never the reaches (#323). The file is bcfishpass database content, and most of its
+  counts by group and source, never the reaches, beside each group's chinook presence from bcfishpass's
+  `data/wsg_species_presence.csv` (#323). The file is bcfishpass database content, and most of its
   chinook length is the Pacific Salmon Foundation's spawning lines, whose own terms were not found.
 - **Modelled flows** (PCIC's, through wet) carried on the segments in `inst/vignette-data/bulk_segments.rds`.
 - **EcoCat spatial data**: Hagen et al. 2026's Arctic grayling critical-habitat segments (EcoCat report 65150), read by
