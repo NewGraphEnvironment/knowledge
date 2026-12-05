@@ -500,3 +500,16 @@ Quantities checked against the script's log: 137, 37, 10, 132, 15, 126, 11, 117,
 | The 20-query store log prints tibbles that hide `origin`, `text` and `method` | rerun the queries with one line per hit (`_hits.log`) |
 | A reflow put `>95%` at a line's start, which Markdown read as a block quote (`0280`: stray quote mark, text outside a quote) | move the break; grep `^\s*>` after any reflow |
 | Wiley and Bentham's old journal URL refuse or redirect a script | the owner downloads Wiley; Bentham's PDF is at benthamopen.com |
+
+### Cut after two rewordings (code-check rounds 3 to 5, 2026-12-05), for the owner
+
+Two sentences of `research/kokanee_sockeye.md` were found short of their source twice and cut rather than reworded a
+third time:
+- "A barrier needs a source that names it" (then "In the literature a barrier is one a source names"): Holtby and
+  Ciruna 2007's own method (p. 25) also infers barriers from "abrupt elevation changes" on a map, as link's gradient
+  barriers are inferred.
+- A count of groups whose records rest on modelled gradient barriers: link's `above_kinds` (from `barrier_below`) is the
+  kind of the nearest barrier below each record, pooled per group over records with and without a lake above, so it
+  gives only bounds (50 to 59 of the 91 groups; all nine groups present on that arm alone, CANO, FINL, INGR, KHOR, LOMI,
+  MIDR, OSPK, PARA, TOOD, have gradient barriers alone). Whether link's review should weigh a modelled gradient barrier
+  below kokanee records differently from a named falls is a question for link's kokanee issue, not settled here.

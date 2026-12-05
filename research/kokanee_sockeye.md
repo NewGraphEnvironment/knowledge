@@ -72,10 +72,6 @@ were assumed lake-type" (holtby_ciruna2007Conservationunits, p. 25).
 
 In link's measures, a barrier is one whose `blocks_species` holds `KO`: a falls, a gradient over link's access limit, or
 a user-defined barrier. link gives kokanee and sockeye the same access gradient (0.15), and a falls blocks every species, so a barrier that blocks one blocks the other.
-For a record above a barrier, the file gives only the kind of the nearest barrier below it. Of the 91 groups with a
-record above a barrier with a lake above it, 50 have a modelled gradient barrier as that nearest barrier for every such
-record, among them all nine that the rule marks present on that ground alone (CANO, FINL, INGR, KHOR, LOMI, MIDR, OSPK,
-PARA, TOOD).
 
 ## Kokanee records in sockeye lakes (link's second question)
 
