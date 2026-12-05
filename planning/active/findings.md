@@ -191,7 +191,7 @@ No value the owner confirmed moved. The other rows of the 60 (18, 30, 60, 64, 68
 - Round 1 (6, all real): row 52's and 120's notes said more than their sources; the anchoring "because" named the
   exception alone; the prose said the link proposal was filed before it was; untouched research files and the other
   Woll 2015 and Porter 2008 rows (both data files) still said what the check corrected; a log named a commit the
-  rewrite orphaned. After its fixes the branch changes 42 evidence rows and 12 registry rows (it was 38 and 3).
+  rewrite orphaned. After its fixes the branch changes 42 evidence rows and 12 registry rows (it was 38 and 3; 44 after round 4).
 - Round 2 (5, all real; two inside round 1's fixes): NEWS kept the 38/3 counts; link#588 kept the exception-alone
   wording; both research files and link#588 said the tuning's starts lack an exception because link's `default` does,
   when `default` carries one (`rear_river_*`: 3 m³/s, 15 m, 1000 m) and the tuning's grid leaves it out
@@ -209,6 +209,13 @@ No value the owner confirmed moved. The other rows of the 60 (18, 30, 60, 64, 68
   three parts from the width start, so the tie goes to the best score, and a size change to the flow start did move its
   pick; the copies in NEWS and link#588 carried it. Round 2's findings file restated the path it flagged, and round 3's
   file ended with an absolute path (its delivery line). Fixed in all copies.
+
+- Round 4 (the enumeration: about 90 sentences the branch wrote in public text, each with its evidence, in
+  `review-round4.md`; 6 fail): rows 101 and 108, two more branches of Porter's p. 67 bull trout tree, kept the Thompson
+  region (the p. 67 set is 16 rows, so 44 evidence rows changed); the spawning-gradient note called row 28's chinook zone
+  "redds"; "no row gives a spawning MAD" (row 117 prints 0.46, row 301 gives an upper breakpoint) is "no source gives a
+  spawning MAD minimum"; "six numbers" left out link's largest rearing MAD and the exception; the proposals table's
+  "what it rests on" held the evidence against; link#588 credited `default_tuned`'s CH row to link#343. Each fixed.
 
 ## Errors Encountered
 

@@ -64,7 +64,7 @@ mandate; the merge stays with me.
 ## Phase 1, 2026-12-05
 - Gate answers read from #331's body (1a, 2a, 3a, 4a) and recorded
 - 42 cited or named rows read against their PDFs by three reviewers (`planning/active/audit331_{A,B,C}.md`), each
-  claimed error probed and fixed in place (38 rows of `data/literature_evidence.csv`, 3 of `data/ip_model_registry.csv`; 42 and 12 after round 1's fixes);
+  claimed error probed and fixed in place (38 rows of `data/literature_evidence.csv`, 3 of `data/ip_model_registry.csv`; 42 and 12 after round 1's fixes, 44 and 12 after round 4's);
   no confirmed value moved; `0280` passes (`scripts/logs/habitat/20261205_literature_verify*`)
 - Chinook's six register rows; the test pins grayling's spawning-MAD block and adds three chinook blocks, each shown to
   fail on its restored defect

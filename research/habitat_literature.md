@@ -61,8 +61,9 @@ of passage.
 
 *Checked 2026-12-05 (#331), on link v0.106.0 and the published tuning run (`20261103_0838`, link's minimal network).*
 
-**What link holds.** link's `default` gives chinook six numbers for where it rears and spawns: a steepest gradient, a
-narrowest channel and a smallest mean annual discharge (MAD) for each stage. bcfishpass's own configuration in link holds
+**What link holds.** Among its limits for chinook, link's `default` holds six numbers for where it rears and spawns: a
+steepest gradient, a narrowest channel and a smallest mean annual discharge (MAD) for each stage. (It also holds a
+largest rearing MAD and the near-river exception below, which this check leaves alone.) bcfishpass's own configuration in link holds
 the same six. Most of them trace to Rebellato et al.'s Table 1 (the table above), which cites sources that do not give
 them.
 
@@ -75,14 +76,14 @@ meant as a limit on where chinook live (`biological`) or as a screen that keeps 
 **What we propose** (each a row of `inst/method/baselines.csv`, with every row of `data/literature_evidence.csv` it
 rests on):
 
-| stage | number | link now | proposed | standing | what it rests on |
+| stage | number | link now | proposed | standing | the evidence, for and against |
 |---|---|---|---|---|---|
-| rearing | gradient max | 5.49 % | 5.49 % | grounded | 5 % in the Interior Columbia (row 12) and the Mat-Su (row 40); 6.5 % to 10 % elsewhere (rows 45, 37, 401, 57, 50) |
-| rearing | channel width min | 1.5 m | 1.5 m | placeholder | no source; a screen (rows 5, 69), and the smallest interior streams rate highest (row 43) |
+| rearing | gradient max | 5.49 % | 5.49 % | grounded | for: 5 % in the Interior Columbia (row 12) and the Mat-Su (row 40); against: 6.5 % to 10 % elsewhere (rows 45, 37, 401, 57, 50) |
+| rearing | channel width min | 1.5 m | 1.5 m | placeholder | no source gives it, so it is a screen (rows 5, 69); against any floor: the smallest interior streams rate highest (row 43) |
 | rearing | MAD min | 0.28 m³/s | **0.5 m³/s** | grounded | Woll 2015's stream-type Mat-Su chinook (row 412); 0.28 is an ocean-type California model (rows 118, 120) |
 | spawning | gradient max | 4.49 % | 4.49 % | grounded | 1 % to 4 % in Bartz et al.'s capacity model (row 239); 5 % in the Interior Columbia (row 11) |
 | spawning | channel width min | 4 m | 4 m | grounded | 4 m in Busch et al. (row 24) and Woll et al. 2017 (row 36); 3.6 m wetted in the Interior Columbia (row 16) |
-| spawning | MAD min | 0.46 m³/s | 0.46 m³/s | borrowed | bcfishpass's value; no row gives a spawning MAD (row 117) |
+| spawning | MAD min | 0.46 m³/s | 0.46 m³/s | borrowed | bcfishpass's value, printed uncited in Rebellato's Table 1 (row 117); no source gives a spawning MAD minimum |
 
 Only the rearing MAD changes. Link writes a limit at the upper edge of its class, so 5 % is held as 5.49 % and 4 % as
 4.49 %. The 0.5 m³/s floor is Woll's juvenile summer table: mean annual flow under 0.5 m³/s rates no rearing potential
@@ -139,7 +140,7 @@ link's use rate as a check, and link's use rates cover bull trout, grayling, kok
 verbatim on its page; the fields were corrected in place where they said more or less than the source:
 - Woll 2015's chinook rows say stream-type (p. 35), as do its three chinook model-registry rows; its notes place the flow
   regression and the habitat mapping in Appendix B, as the PDF labels it (the main text calls it Appendix A).
-- Porter et al. 2008's p. 67 rules (rows 42-44, 468-478) were fitted on the Interior Freshwater Ecoregion's FDIS data,
+- Porter et al. 2008's p. 67 rules (rows 42-44, 101, 108, 468-478) were fitted on the Interior Freshwater Ecoregion's FDIS data,
   not the Thompson's alone (pp. 15-16).
 - Partridge & Platts' widths (rows 52, 53) are an average and a share, not limits; Gregersen's 2 % (row 47) is Tabor and
   Moore's central tendency in Lake Washington tributaries; Gregersen's 3.5 % (row 46) is the steepest reach sampled.
