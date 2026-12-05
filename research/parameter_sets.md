@@ -1,15 +1,23 @@
 # Chinook habitat: bcfishpass's example parameter sets, scored by the tuning's tests
 
-**Verified:** 2026-12-02, against the tracked tables in `data/tune/parameter_sets/` and the scripts below; the
-readings and verdict rule were committed at `6464baa6` before any score was made · **Issues:** #276, #301, #139,
-#323 · **Produced by:** `data-raw/parameter_sets_read.R` (tables `data/tune/parameter_sets/ch_sets.csv` and
+**Verified:** rearing 2026-12-02, against the tracked tables in `data/tune/parameter_sets/` and the scripts below; the
+readings and verdict rule were committed at `6464baa6` before any score was made. Spawning 2026-12-05, its readings
+and verdict rule committed at `43cec8f2` before any score · **Issues:** #276, #301, #139, #323, #361 ·
+**Produced by:** `data-raw/parameter_sets_read.R` (tables `data/tune/parameter_sets/ch_sets.csv` and
 `ch_set_methods.csv`, bcfishpass at `7bafb952c2602efc51bf86b5176ee063e3f14054`) and
 `data-raw/parameter_sets_score.R` (tables `data/tune/parameter_sets/ch_rear_{scores,by_group,agree,cw_mad,run}.csv`,
 log `scripts/logs/habitat/20261202_parameter_sets_score.txt`), scored beside the published chinook rearing run
-`20261103_0838` on its evidence (md5s `c746c582…`, `6a2e28f1…`, `2e0f0f41…`). A chinook promotion stales it.
+`20261103_0838` on its evidence (md5s `c746c582…`, `6a2e28f1…`, `2e0f0f41…`); for spawning,
+`data-raw/known_spawning_read.R` (`ch_spawn_{known,presence}.csv`, log
+`scripts/logs/habitat/20261205_known_spawning_read.txt`) and `data-raw/parameter_sets_spawn_score.R`
+(`ch_spawn_{scores,by_group,nested,run}.csv`, log `scripts/logs/habitat/20261205_parameter_sets_spawn_score.txt`) on
+link's minimal build `20261102_203300-60ab009d`. A chinook promotion stales the rearing tables; a new minimal build
+the spawning ones.
 
-**Status:** done for rearing. Every scored set trails the tuned rules by the rule set beforehand. Spawning cannot be
-scored by these tests and is #323.
+**Status:** done. For rearing every scored set trails the tuned rules by the rule set beforehand. For spawning, scored
+against bcfishpass's known spawning reaches, link's `default` draws known spawning on stream lines far better than
+random; there `example_fptwg` and `example_cwf` score worse than it, and some rules of the spawning grid score better
+(#139 decides any change).
 
 ## Short answer
 
@@ -223,8 +231,169 @@ tuned rules face cannot score the spawning sets. `ch_sets.csv` lists each set's 
 SQL applies, in the groups its species-presence table marks as holding chinook: gradient at most 3 % (`example_cwf`, `example_psf_fraser`), 4 % (`example_fptwg`, `example_testing`) or
 4.49 % (`example_newgraph`, and link's `default`); in a channel-width group a width over 4 m or a river polygon; in a
 MAD group a MAD over 0.46 m³/s or a stream of order 8 or more. #323 scores them against bcfishpass's known spawning
-reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked spawning in 125 groups at bcfishpass
-`7bafb952`, 22 marked not spawning), once a test that a response with so few absences can support is set.
+reaches instead (`data/user_habitat_classification.csv` at bcfishpass `7bafb952`: 1,893 chinook reaches marked
+spawning in 125 groups, 22 marked not spawning), by the readings and rule below, set before any score was made.
+
+### The spawning readings
+
+**The response.** The known spawning reaches, read over HTTPS at bcfishpass `7bafb952` and laid on link's minimal
+network (`fresh_default_minimal`, run `20261102_203300-60ab009d`) by `data-raw/known_spawning_read.R`
+(`ch_spawn_known.csv`). A line source counts as length, with overlapping reaches merged so each metre counts once; a
+point source (a FISS spawning point or an expert point, which bcfishpass made a 100 m stub) counts once, in the
+segment holding its stub's midpoint. It says where chinook spawn and almost never where they do not, so no reading
+here can say a rule draws habitat where chinook do not spawn; each says only whether a rule draws more of the known
+spawning than the same length drawn at random would.
+
+**The rules.** Each bcfishpass set that gives chinook spawning thresholds, rendered from its SQL at `7bafb952`
+(`.set_rule_in(stage = "spawn")`): gradient at most the set's maximum; in a channel-width group a width over the
+minimum (strictly), or a river polygon, and a width at most the maximum (so a river polygon with no width fails, as
+in the SQL); in a MAD group fwapg's MAD over the minimum or a stream of order 8 or more; stream lines in no waterbody and river polygons only; only in groups the
+set's method file lists and bcfishpass's species-presence table marks as holding chinook. link's `default`, its
+predicate regenerated with fresh on link's `configs/default` at `193cb8aa` (never its stored flags, which overlay
+this same file); link's method file reads channel width in every group. The 168 rules of the grid the tuning would
+score for chinook spawning without an exception (`knw_tune_grid()` on link's `default` row: 9 MAD floors from 0.1 to
+1 m³/s, among them `default`'s 0.46, and 5 width floors from 1 to 4 m, each crossed with 12 gradient maxima from 3 to
+30 %, among them `default`'s 4.49 %), each applied in every group: on stream lines its size test (at least the floor,
+on link's segment width or wet's MAD with the parent fallback) and its gradient (0 to the maximum, as fresh reads
+it); on river polygons `default`'s river rule with the ladder's gradient (a river polygon with a width passes
+whatever the size test). The exception rules are left out: the near-river exception was designed for rearing.
+Every rule reads link's segment gradient and width; the sets read fwapg's MAD, the source their SQL joins. Every rule
+is gated by link's chinook access (`accessible` and `access_ch > 0`), so a set's own access model is not what is
+scored.
+
+**Two branches, read apart.** Stream lines in no waterbody (edges 1000, 1100, 2000 and 2300) and river-polygon
+segments (waterbody type R, connectors left out) are read separately, each against its own denominator: two thirds of
+the known spawning length lies on river polygons, where the rules apply their river test rather than their size test,
+and pooling the two would let the river polygons decide. Known spawning on inaccessible segments, connectors (1400, 1410, 1450), lakes,
+wetlands, other segments and on no segment is out of both, and reported.
+
+**The groups.** The common-group reading takes the spawning groups (any known spawning reach) where every rule it
+scores can draw: listed by each scored set's method file and marked as holding chinook by bcfishpass's presence
+table and by link's. A set is scored on the common groups when it can draw in at least two thirds of the 125
+spawning groups (84); that reads `example_cwf`, `example_fptwg` and `example_newgraph`. A set below the floor but
+drawing in at least 20 is read on its own groups beside link's `default` and the ladder on those same groups:
+`example_psf_fraser`. `example_testing` (7 groups) is listed, not scored: too few groups to bootstrap over.
+
+**For each rule and branch, group by group and summed over the groups:**
+
+- **capture**: the share of the known spawning (accessible, in the branch) the rule draws, as length of lines and, a
+  second reading, as a count of FISS points;
+- **footprint**: the share of the accessible length in the branch the rule draws, in the same groups;
+- **score**: capture minus footprint (summed over groups, each share is the groups' total over the groups' total).
+  0 is no better than drawing the same length at random; higher is better;
+- **ratio**: capture over footprint, reported beside the score and never used to rank.
+
+**The headline is the line reading on all sources** (merged), because neither the FISS points nor the PSF lines were
+drawn on a habitat model's output (read before this rule was set: the FISS points are bcfishobs observations of
+spawning made 100 m stubs, bcfishpass#380; PSF's technical report names FISS, reports, maps and expert workshops for
+its spawning locations, and no habitat model). The FISS points alone are the second reading; the PSF expert and PSE points (32 together) are reported, not scored.
+
+### The spawning verdict rule
+
+Each comparison below is made per branch and per reading, on the common groups (and, for `example_psf_fraser`, on its
+own groups), from a bootstrap over the groups: 2,000 resamples of the groups with replacement, seed 323, every rule's
+summed score recomputed in each. A difference's SE is the standard deviation of its 2,000 bootstrap values.
+
+1. **Against random.** A rule is said to draw known spawning **better than random** where its score is above 0 by more
+   than one SE, **worse than random** where below 0 by more than one SE, and **no better than random** otherwise.
+2. **Against link's `default`.** A rule's paired difference in score from `default`: it is said to score **better** or
+   **worse** than `default` only where the difference passes one SE; otherwise **level with** it.
+3. **A looser rule against a stricter rule inside it** (each pair of scored sets and `default` where one draws every
+   segment the other does, on the branch): the known spawning per km in the km the looser rule adds, over the known spawning per km of the branch
+   (the background rate). Above 1 by more than one SE, the added km hold more known spawning than random km do;
+   below 1 by more than one SE, less; otherwise neither. Reported, not a verdict on either rule.
+4. **The ladder.** Its 168 rules are reported as a frontier of capture against footprint: the rules no other rule
+   matches or beats on both. **No ladder rule is called the best**: the best of 168 rules scored on the same groups
+   flatters itself, and the response cannot hold a rule out on groups it never saw as the tuning does.
+5. **The reaches marked not spawning** (22): the length each rule draws of them, reported, not scored.
+
+**Every reading is reported whatever the verdicts:** for each rule, branch and reading, capture, footprint, score,
+ratio and its SE, over the groups summed and group by group (`ch_spawn_by_group.csv`), and the differences from
+`default` with their SEs (`ch_spawn_scores.csv`). The rendering check runs first: where `example_newgraph` and link's
+`default` disagree on a segment, the disagreement must be one of the differences by design (a width of exactly 4 m,
+which bcfishpass's strict test fails and fresh's passes; a negative gradient, which fresh floors at 0; a segment on a
+waterbody with no Atlas waterbody row, read by bcfishpass as no waterbody; a group bcfishpass's presence table or
+method file leaves out and link's includes, or the reverse), each counted in `ch_spawn_run.csv`, or the scoring
+stops.
+
+### What came back for spawning
+
+**link's `default` spawning rule draws almost all the known chinook spawning lines on stream lines while drawing
+under a fifth of the stream length chinook can reach.** In the 116 common groups (defined under "The spawning readings"), `default` (a stream at least 4 m wide and no steeper than 4.49 %) draws 1,432 of the 1,531 km
+of known spawning on accessible stream lines (0.935) on 23,644 of their 128,778 km (0.184), a score of +0.752 (SE
+0.020): far better than drawing the same length at random. On stream lines `example_fptwg` and `example_cwf` score
+worse than `default`, and some rules of the spawning grid score better: 17 of the 168 on the spawning lines and 99 on
+the FISS spawning points.
+
+What the score means: the score is the share of the known spawning a rule draws less the share of the reachable
+stream length it draws. A rule that drew stream length at random would draw known spawning in proportion and score
+about 0; higher is better. Because the response says where
+chinook spawn and almost never where they do not, a rule's score cannot say it draws habitat where chinook never
+spawn, only whether its length holds more known spawning than random length does.
+
+**Stream lines in no waterbody, the 116 common groups** (`ch_spawn_scores.csv`; a negative difference is worse than
+`default`):
+
+| rule | known spawning drawn (lines) | reachable length drawn | score | SE | against `default` | SE | FISS points drawn | against `default` | SE |
+|---|---|---|---|---|---|---|---|---|---|
+| link's `default` | 0.935 | 0.184 | +0.752 | 0.020 | | | 0.770 | | |
+| `example_newgraph` | 0.935 | 0.183 | +0.752 | 0.020 | +0.0005 | 0.0002 | 0.770 | +0.0007 | 0.0001 |
+| `example_fptwg` (4 %) | 0.920 | 0.173 | +0.747 | 0.021 | −0.005 | 0.005 | 0.732 | −0.027 | 0.014 |
+| `example_cwf` (3 %, MAD in 55 groups) | 0.824 | 0.112 | +0.711 | 0.027 | −0.041 | 0.017 | 0.634 | −0.065 | 0.025 |
+| `mad>=0.46\|g<=0.0449` (ladder) | 0.892 | 0.131 | +0.761 | 0.021 | +0.009 | 0.012 | | | |
+| `mad>=0.46\|g<=0.3` (ladder) | 0.938 | 0.163 | +0.775 | 0.017 | +0.023 | 0.018 | 0.909 | +0.160 | 0.029 |
+
+- **The sets.** `example_newgraph` is `default` but for the stream segments exactly 4 m wide (87 km in these groups),
+  which bcfishpass's strict width test leaves out; they hold 0.27 km of known spawning and no FISS point, so it is ahead of `default` by
+  a sliver the rule still calls better. `example_fptwg` (4 %) is worse than `default`: its stricter gradient gives up
+  more known spawning than length. The 1,270 km `example_newgraph` draws beyond it (gradients between 4 and 4.49 %)
+  hold known spawning at 1.56 times the rate of reachable stream length as a whole (SE 0.47; `ch_spawn_nested.csv`).
+  `example_cwf` is worse still; it differs from `default` in more than its 3 % gradient (it reads fwapg's MAD in
+  place of width in 55 of the groups), and this scoring does not part its differences.
+- **The ladder** against `default`, by the rule set beforehand (common groups; each row counts the 168 rules):
+
+  | branch, reading | better | of them MAD, width | level | worse |
+  |---|---|---|---|---|
+  | stream lines, spawning lines | 17 | 17, 0 | 62 | 89 |
+  | stream lines, FISS points | 99 | 83, 16 | 21 | 48 |
+  | river polygons, spawning lines | 28 | 18, 10 | 14 | 126 |
+  | river polygons, FISS points | 0 | | 168 | 0 |
+
+  On stream lines `mad>=0.46` at gradients of 20 % or more draws 0.909 of the FISS points against `default`'s 0.770,
+  on less length. Raising `mad>=0.46`'s gradient limit from
+  4.49 to 30 % adds 0.032 of the reachable length and 0.045 of the known spawning, so known spawning lies on segments
+  steeper than 4.49 %. The frontier of capture against length (65 rules on the lines, `frontier` in the table) holds
+  no single best rule: the best of 168 rules scored on the same groups
+  flatters itself, so these differences point #139 at rules to test, not at a rule to adopt.
+- **River polygons.** Every rule draws 0.90 to 0.97 of the reachable river-polygon length and 0.98 to 0.999 of the
+  4,352 km of known spawning there, so each scores only +0.03 to +0.08: on river polygons the rules hardly
+  discriminate. On river polygons `example_cwf` is ahead of `default` on the spawning lines (+0.036, SE 0.009) and level
+  with it on the FISS points. The ladder's rules read river polygons by gradient alone, so they make 12 distinct readings there.
+- **`example_psf_fraser` on its own 53 groups** (MAD on fwapg's flows, 3 %): on stream lines it draws 0.848 of the
+  known spawning lines on 0.075 of the length (+0.773, SE 0.029), against `default`'s 0.959 on 0.149 (+0.810): worse
+  than `default` by 0.037 (SE 0.019). On river polygons it is ahead of `default` on the spawning lines (+0.026, SE
+  0.012).
+- **The reaches marked not spawning.** Of their 29.5 km on accessible stream lines, `default` draws 3.4 km and
+  `example_cwf` 1.0 km; all 21.3 km on river polygons are drawn by every rule.
+
+**Caveats for spawning.**
+
+- **The segment predicate alone is scored.** Both bcfishpass and link overlay this same known-habitat file on their
+  modelled spawning, so their published spawning flags would score the response against itself; the overlay is left
+  out of every rule here.
+- **A presence-mostly response.** 22 reaches are marked not spawning; nothing marks where people looked and found
+  none, so known spawning gathers where surveys and planning teams worked.
+- **Two thirds of the known length is on river polygons** (4,401 of 6,508 km after merging), where the rules hardly
+  differ; the stream-line reading carries the comparison.
+- **Provenance by source.** The FISS points are bcfishobs observations of spawning made 100 m stubs; PSF's lines
+  come from FISS, reports, maps and expert workshops by its own account. Neither was drawn on a habitat model, but the
+  PSF lines' own record for chinook was not read.
+- **link's access gates every rule**, so a set is scored on link's reachable network, not its own access model.
+- **Whole segments.** A rule draws or leaves out a whole segment of the minimal network (the median accessible stream
+  segment in the 125 groups read is 278 m), so a known reach that covers part of a segment counts only where the rule
+  draws that segment.
+- **Width-based rules read link's segment width**, which fwapg models only on streams of order 2 or more, so a width
+  rule draws a first-order stream only where a width was measured.
 
 ## Caveats
 
@@ -267,3 +436,17 @@ reaches (`data/user_habitat_classification.csv`: 1,893 chinook reaches marked sp
   `knw_tune_score()`'s `group_dev` and `group_null`. `ch_rear_run.csv` records the bcfishpass and knowledge
   commits, the run, the evidence, the population, the settings and the counts the caveats quote (visits with a
   field-measured width, first-order visits, MAD over 100 m³/s and missing on each source, waterbody visits).
+- `data-raw/known_spawning_read.R` re-reads bcfishpass's known-habitat file and species-presence table over HTTPS at
+  `7bafb952` (and link's copies, recording them identical or not), stops unless the chinook rows are as planned
+  (`.ks_uhc_read()`), lays the reaches on link's minimal network by branch and access (`R/known_spawning.R`), and
+  writes `ch_spawn_known.csv` (km and counts by group, source, branch and access, never the reaches) and
+  `ch_spawn_presence.csv`.
+- `.set_rule_in(stage = "spawn")` is a set's spawning predicate; `.ks_default_spawn_sql()` compiles link's `default`
+  with fresh, held to a pinned md5.
+- `data-raw/parameter_sets_spawn_score.R` refuses unless the spawning readings and verdict rule are as first committed
+  and its inputs are committed, the schema is the minimal build's run and the connection is on the database's host;
+  scores the sets, `default` and the ladder with the group bootstrap; and writes `ch_spawn_scores.csv` (every rule,
+  group set, branch and reading), `ch_spawn_by_group.csv` (rows with anything drawn, and each group's totals under
+  rule `total`), `ch_spawn_nested.csv` and `ch_spawn_run.csv` (versions, the predicate's md5, the build, the flow
+  load, the groups, the rendering differences by reason, and counts of segments, length and known spawning by
+  branch).
