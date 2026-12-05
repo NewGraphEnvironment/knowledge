@@ -133,8 +133,9 @@ meth_of <- function(s) {
 }
 draws <- function(s) wsg_spawn[wsg_spawn %in% names(meth_of(s)) & wsg_spawn %in% pres_bcfp]
 n_draws <- vapply(c(sets_common, sets_own, "example_testing"), function(s) length(draws(s)), integer(1))
-if (any(n_draws[sets_common] < floor_common) || n_draws[sets_own] >= floor_common || n_draws[sets_own] < floor_own ||
-    n_draws["example_testing"] >= floor_own) {
+split_ok <- all(n_draws[sets_common] >= floor_common) && n_draws[sets_own] < floor_common &&
+  n_draws[sets_own] >= floor_own && n_draws["example_testing"] < floor_own
+if (!split_ok) {
   stop("the sets' coverage of the spawning groups no longer splits as the verdict rule names them: ",
        paste(sprintf("%s %d", names(n_draws), n_draws), collapse = ", "), call. = FALSE)
 }
@@ -156,15 +157,15 @@ wsg_read <- sort(unique(c(g_common, g_own, wsg_spawn)))
 # ---- the segments ----
 t0 <- Sys.time()
 seg <- knw_link_segments(conn, schema, "CH", wsg_read, gradient = "segment")
-x <- DBI::dbGetQuery(conn, sprintf("
+sql_x <- sprintf("
   SELECT s.id_segment, s.watershed_group_code, wb.waterbody_type, d.mad_m3s AS mad_fwapg,
          (s.waterbody_key IN (SELECT waterbody_key FROM whse_basemapping.fwa_rivers_poly)) AS in_rivers,
          coalesce((%s), FALSE) AS in_default_raw
   FROM %s.streams s
   LEFT JOIN whse_basemapping.fwa_waterbodies wb ON wb.waterbody_key = s.waterbody_key
   LEFT JOIN whse_basemapping.fwa_stream_networks_discharge d ON d.linear_feature_id = s.linear_feature_id
-  WHERE s.watershed_group_code = ANY($1::text[])", pred$cw, schema),
-  params = list(paste0("{", paste(wsg_read, collapse = ","), "}")))
+  WHERE s.watershed_group_code = ANY($1::text[])", pred$cw, schema)
+x <- DBI::dbGetQuery(conn, sql_x, params = list(paste0("{", paste(wsg_read, collapse = ","), "}")))
 x$id_segment <- as.numeric(x$id_segment)
 k_seg <- paste(seg$watershed_group_code, seg$id_segment)
 i <- match(k_seg, paste(x$watershed_group_code, x$id_segment))
@@ -220,7 +221,9 @@ for (s in c(sets_common, sets_own)) {
 rules[["link_default"]] <- seg$in_default
 grid <- knw_tune_grid(link_thr, "spawn")
 grid <- grid[is.na(grid$exc_q), , drop = FALSE]
-if (nrow(grid) != 168L) stop("the spawning grid without exceptions holds ", nrow(grid), " rules, not 168", call. = FALSE)
+if (nrow(grid) != 168L) {
+  stop("the spawning grid without exceptions holds ", nrow(grid), " rules, not 168", call. = FALSE)
+}
 g_ok <- function(gmax) !is.na(seg$gradient) & seg$gradient >= 0 & seg$gradient <= gmax
 w <- seg$channel_width
 stream_fresh <- seg$edge_type %in% edge_stream & is.na(seg$waterbody_key)
@@ -290,24 +293,24 @@ boot_w <- function(n) t(vapply(seq_len(n_boot), function(b) tabulate(sample.int(
 score_rows <- list()
 nested_rows <- list()
 score_set <- function(gs_name, gs, rule_set) {
-  W <- boot_w(length(gs))
+  w_boot <- boot_w(length(gs))
   for (br in branches) {
-    Tt <- tot[[br]][gs, , drop = FALSE]
+    tt <- tot[[br]][gs, , drop = FALSE]
     for (rd in readings) {
       cap_b <- foot_b <- matrix(NA_real_, n_boot, length(rule_set), dimnames = list(NULL, rule_set))
-      kt_b <- as.numeric(W %*% Tt[, rd])
-      ft_b <- as.numeric(W %*% Tt[, "km"])
+      kt_b <- as.numeric(w_boot %*% tt[, rd])
+      ft_b <- as.numeric(w_boot %*% tt[, "km"])
       rows <- lapply(rule_set, function(rn) {
-        M <- by_group[[br]][[rn]][gs, , drop = FALSE]
-        cap_b[, rn] <<- as.numeric(W %*% M[, rd]) / kt_b
-        foot_b[, rn] <<- as.numeric(W %*% M[, "km"]) / ft_b
-        cap <- sum(M[, rd]) / sum(Tt[, rd])
-        foot <- sum(M[, "km"]) / sum(Tt[, "km"])
+        m_in <- by_group[[br]][[rn]][gs, , drop = FALSE]
+        cap_b[, rn] <<- as.numeric(w_boot %*% m_in[, rd]) / kt_b
+        foot_b[, rn] <<- as.numeric(w_boot %*% m_in[, "km"]) / ft_b
+        cap <- sum(m_in[, rd]) / sum(tt[, rd])
+        foot <- sum(m_in[, "km"]) / sum(tt[, "km"])
         data.frame(rule = rn, group_set = gs_name, groups = length(gs), branch = br, reading = rd,
-                   known_in = sum(M[, rd]), known_total = sum(Tt[, rd]), km_in = sum(M[, "km"]),
-                   km_total = sum(Tt[, "km"]), capture = cap, footprint = foot, score = cap - foot,
-                   ratio = cap / foot, not_spawning_km_in = sum(M[, "not_spawning"]),
-                   not_spawning_km_total = sum(Tt[, "not_spawning"]), stringsAsFactors = FALSE)
+                   known_in = sum(m_in[, rd]), known_total = sum(tt[, rd]), km_in = sum(m_in[, "km"]),
+                   km_total = sum(tt[, "km"]), capture = cap, footprint = foot, score = cap - foot,
+                   ratio = cap / foot, not_spawning_km_in = sum(m_in[, "not_spawning"]),
+                   not_spawning_km_total = sum(tt[, "not_spawning"]), stringsAsFactors = FALSE)
       })
       out <- do.call(rbind, rows)
       sc_b <- cap_b - foot_b
@@ -317,11 +320,13 @@ score_set <- function(gs_name, gs, rule_set) {
       d_b <- sc_b - sc_b[, "link_default"]
       out$diff_default <- out$score - out$score[out$rule == "link_default"]
       out$se_diff_default <- apply(d_b, 2, stats::sd, na.rm = TRUE)
-      out$vs_random <- ifelse(out$score > out$se_score, "better than random",
-                       ifelse(out$score < -out$se_score, "worse than random", "no better than random"))
-      out$vs_default <- ifelse(out$rule == "link_default", "",
-                        ifelse(out$diff_default > out$se_diff_default, "better",
-                        ifelse(out$diff_default < -out$se_diff_default, "worse", "level with")))
+      out$vs_random <- "no better than random"
+      out$vs_random[out$score > out$se_score] <- "better than random"
+      out$vs_random[out$score < -out$se_score] <- "worse than random"
+      out$vs_default <- "level with"
+      out$vs_default[out$diff_default > out$se_diff_default] <- "better"
+      out$vs_default[out$diff_default < -out$se_diff_default] <- "worse"
+      out$vs_default[out$rule == "link_default"] <- ""
       # the ladder's frontier: no other ladder rule matches or beats it on both, and beats it on one
       lad <- grepl("^ladder:", out$rule)
       cl <- out$capture[lad]
@@ -337,20 +342,21 @@ score_set <- function(gs_name, gs, rule_set) {
       for (A in named) for (B in named) {
         if (A == B) next
         if (!all(rules[[A]][inb] >= rules[[B]][inb])) next
-        MA <- by_group[[br]][[A]][gs, , drop = FALSE]
-        MB <- by_group[[br]][[B]][gs, , drop = FALSE]
-        dk <- MA[, rd] - MB[, rd]
-        dkm <- MA[, "km"] - MB[, "km"]
+        m_a <- by_group[[br]][[A]][gs, , drop = FALSE]
+        m_b <- by_group[[br]][[B]][gs, , drop = FALSE]
+        dk <- m_a[, rd] - m_b[, rd]
+        dkm <- m_a[, "km"] - m_b[, "km"]
         if (sum(dkm) <= 0) next
-        dens <- (sum(dk) / sum(dkm)) / (sum(Tt[, rd]) / sum(Tt[, "km"]))
-        dens_b <- (as.numeric(W %*% dk) / as.numeric(W %*% dkm)) / (kt_b / ft_b)
+        dens <- (sum(dk) / sum(dkm)) / (sum(tt[, rd]) / sum(tt[, "km"]))
+        dens_b <- (as.numeric(w_boot %*% dk) / as.numeric(w_boot %*% dkm)) / (kt_b / ft_b)
         se <- stats::sd(dens_b, na.rm = TRUE)
-        nested_rows[[paste(gs_name, br, rd, A, B)]] <<- data.frame(
-          group_set = gs_name, branch = br, reading = rd, looser = A, stricter = B, km_added = sum(dkm),
-          known_added = sum(dk), density_ratio = dens, se = se,
-          reading_of_added = ifelse(dens - 1 > se, "more known spawning than random km",
-                             ifelse(1 - dens > se, "less known spawning than random km", "neither")),
-          stringsAsFactors = FALSE)
+        added <- "neither"
+        if (dens - 1 > se) added <- "more known spawning than random km"
+        if (1 - dens > se) added <- "less known spawning than random km"
+        row <- data.frame(group_set = gs_name, branch = br, reading = rd, looser = A, stricter = B,
+                          km_added = sum(dkm), known_added = sum(dk), density_ratio = dens, se = se,
+                          reading_of_added = added, stringsAsFactors = FALSE)
+        nested_rows[[paste(gs_name, br, rd, A, B)]] <<- row
       }
     }
   }
@@ -369,11 +375,11 @@ for (br in branches) {
   bg[[paste(br, "total")]] <- data.frame(rule = "total", branch = br, watershed_group_code = wsg_read,
                                          tot[[br]], row.names = NULL, check.names = FALSE)
   for (rn in rule_names) {
-    M <- by_group[[br]][[rn]]
-    keep <- rowSums(M) > 0
+    m_in <- by_group[[br]][[rn]]
+    keep <- rowSums(m_in) > 0
     if (any(keep)) {
       bg[[paste(br, rn)]] <- data.frame(rule = rn, branch = br, watershed_group_code = wsg_read[keep],
-                                        M[keep, , drop = FALSE], row.names = NULL, check.names = FALSE)
+                                        m_in[keep, , drop = FALSE], row.names = NULL, check.names = FALSE)
     }
   }
 }

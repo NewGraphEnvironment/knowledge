@@ -13,9 +13,9 @@
   psf_lines <- c("Pacific Salmon Foundation", "Pacific Salmon Explorer - Skeena Spawning Lines",
                  "spawning_lines_fraser(PSF)")
   kind <- ifelse(source %in% points, "point", "line")
-  cls <- ifelse(source == "FISS spawning points", "fiss",
-         ifelse(source %in% c(psf_lines, "pse_spawning_points_Chinook(PSF)", "Pacific Salmon Foundation; expert"),
-                "psf", "other"))
+  cls <- rep("other", length(source))
+  cls[source %in% c(psf_lines, "pse_spawning_points_Chinook(PSF)", "Pacific Salmon Foundation; expert")] <- "psf"
+  cls[source %in% "FISS spawning points"] <- "fiss"
   data.frame(kind = kind, source_class = cls, stringsAsFactors = FALSE)
 }
 
@@ -85,11 +85,14 @@
                        edge_connector = c(1400L, 1410L, 1450L)) {
   if (length(edge_type) != length(waterbody_type)) stop("lengths differ", call. = FALSE)
   w <- as.character(waterbody_type)
-  ifelse(edge_type %in% edge_connector, "connector",
-  ifelse(w %in% "R", "river_polygon",
-  ifelse(is.na(w) & edge_type %in% edge_stream, "stream",
-  ifelse(w %in% "L", "lake",
-  ifelse(w %in% "W", "wetland", "other")))))
+  out <- rep("other", length(w))
+  # assigned from the last rule to the first, so the first that holds wins
+  out[w %in% "W"] <- "wetland"
+  out[w %in% "L"] <- "lake"
+  out[is.na(w) & edge_type %in% edge_stream] <- "stream"
+  out[w %in% "R"] <- "river_polygon"
+  out[edge_type %in% edge_connector] <- "connector"
+  out
 }
 
 # link's `default` chinook spawning predicate, compiled with fresh from link's `configs/default` (`cfg_dir`), for

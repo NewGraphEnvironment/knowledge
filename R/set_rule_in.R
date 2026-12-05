@@ -27,10 +27,10 @@
                          stage = c("rear", "spawn"), present = NULL) {
   stage <- match.arg(stage)
   if (is.null(cols)) {
-    cols <- switch(stage,
-      rear = c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick", wsg = "wsg"),
-      spawn = c(grad = "gradient", width = "channel_width", mad = "mad_fwapg", wsg = "watershed_group_code",
-                river = "river", nowb = "nowb", order = "stream_order"))
+    cols_rear <- c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick", wsg = "wsg")
+    cols_spawn <- c(grad = "gradient", width = "channel_width", mad = "mad_fwapg", wsg = "watershed_group_code",
+                    river = "river", nowb = "nowb", order = "stream_order")
+    cols <- if (stage == "rear") cols_rear else cols_spawn
   }
   cols_thr <- paste0(stage, c("_gradient_max", "_channel_width_min", "_channel_width_max", "_mad_min", "_mad_max"))
   chk::chk_data(set)

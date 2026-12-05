@@ -116,7 +116,7 @@ say("spawning groups link marks absent: %s", toString(sp$watershed_group_code[!s
 
 # ---- the segments on the reaches' lines ----
 blk <- unique(uhc$blue_line_key)
-seg <- DBI::dbGetQuery(conn, sprintf("
+sql_seg <- sprintf("
   SELECT s.id_segment, s.watershed_group_code, s.blue_line_key, s.downstream_route_measure,
          s.upstream_route_measure, s.edge_type, wb.waterbody_type,
          (h.accessible IS TRUE AND a.access_ch > 0) AS accessible
@@ -125,8 +125,10 @@ seg <- DBI::dbGetQuery(conn, sprintf("
   LEFT JOIN %1$s.streams_habitat_ch h ON h.id_segment = s.id_segment AND h.watershed_group_code = s.watershed_group_code
   LEFT JOIN whse_basemapping.fwa_waterbodies wb ON wb.waterbody_key = s.waterbody_key
   WHERE s.blue_line_key = ANY($1::bigint[])
-  ORDER BY s.blue_line_key, s.downstream_route_measure, s.id_segment", schema),
-  params = list(paste0("{", paste(format(blk, scientific = FALSE, trim = TRUE), collapse = ","), "}")))
+  ORDER BY s.blue_line_key, s.downstream_route_measure, s.id_segment", schema)
+seg <- DBI::dbGetQuery(conn, sql_seg,
+                       params = list(paste0("{", paste(format(blk, scientific = FALSE, trim = TRUE), collapse = ","),
+                                            "}")))
 for (k in c("blue_line_key", "downstream_route_measure", "upstream_route_measure")) seg[[k]] <- as.numeric(seg[[k]])
 seg$edge_type <- as.integer(seg$edge_type)
 seg$branch <- .ks_branch(seg$edge_type, seg$waterbody_type)
@@ -150,9 +152,8 @@ lay <- function(src, value, kind, r) {
     iv$grp <- r$watershed_group_code[match(paste(iv$blue_line_key, iv$from),
                                            paste(r$blue_line_key, r$downstream_route_measure))]
     keep <- off > 0.001
-    b <- if (any(keep)) {
-      stats::aggregate(list(km = off[keep] / 1000), list(watershed_group_code = iv$grp[keep]), sum)
-    } else NULL
+    b <- NULL
+    if (any(keep)) b <- stats::aggregate(list(km = off[keep] / 1000), list(watershed_group_code = iv$grp[keep]), sum)
     if (!is.null(b)) {
       b$branch <- "no_segment"
       b$access <- "none"
@@ -207,12 +208,14 @@ for (v in c("spawning", "not_spawning")) {
       r <- uhc[uhc$value == v & (sc == "all" | uhc$source_class == sc) & uhc$kind == kd, , drop = FALSE]
       tab <- stats::aggregate(list(x = if (kd == "line") k$km else k$n),
                               list(branch = k$branch, access = k$access), sum)
-      say("%s %s %ss: %d rows%s; %s", v, sc, kd, nrow(r),
-          if (kd == "line") {
-            sprintf(" (%.1f km as filed, before merging)", sum(r$upstream_route_measure - r$downstream_route_measure) / 1000)
-          } else "",
-          paste(sprintf("%s/%s %s", tab$branch, tab$access,
-                                 if (kd == "line") sprintf("%.1f", tab$x) else tab$x), collapse = ", "))
+      filed <- ""
+      if (kd == "line") {
+        filed <- sprintf(" (%.1f km as filed, before merging)",
+                         sum(r$upstream_route_measure - r$downstream_route_measure) / 1000)
+      }
+      val <- if (kd == "line") sprintf("%.1f", tab$x) else tab$x
+      say("%s %s %ss: %d rows%s; %s", v, sc, kd, nrow(r), filed,
+          paste(sprintf("%s/%s %s", tab$branch, tab$access, val), collapse = ", "))
     }
   }
 }

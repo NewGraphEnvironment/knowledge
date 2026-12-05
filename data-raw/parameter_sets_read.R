@@ -28,8 +28,8 @@
 #
 # INPUT:  bcfishpass at `bfp_sha` over HTTPS (each example folder's two CSVs, its README where it has
 #         one, and the CH SQL);
-#         data/tune/CH_rear_{groups,summary}.csv; data/tune/parameter_sets/ch_spawn_presence.csv; the evidence ledger the summary names; the link repository at
-#         LINK_REPO (default ../link). No database.
+#         data/tune/CH_rear_{groups,summary}.csv; data/tune/parameter_sets/ch_spawn_presence.csv; the evidence
+#         ledger the summary names; the link repository at LINK_REPO (default ../link). No database.
 # OUTPUT: data/tune/parameter_sets/ch_sets.csv          one row per example folder, and link's `default`
 #         data/tune/parameter_sets/ch_set_methods.csv   folder x group x method, for the groups each file lists
 # RUN:    Rscript data-raw/parameter_sets_read.R   (repo root)
