@@ -54,3 +54,13 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-05 (UTC)
+
+- Resumed in the `knowledge-354` worktree; nothing on main moved since the park (3f725956)
+- The owner's answer in #354's body ("Answered at the plan gate, 2026-12-05"): move 8 opens now, after moves 13 and 27
+  (option a). Recorded under "Decided at the gate"; `## Open decisions` removed; the draft's move 8 row, batch 46's
+  Order row and section, and the `**Verified:**` paragraph carry it
+- Step 5's re-list: no `GO-CLOSED`, no `GO-MERGED`; one `GO-NEW`, #355 (`knw_compare_rules()` and fresh 0.54.0),
+  left for the next pass
+- `planning/backlog.md` written from the draft; coverage check: all 88 frozen issues placed (#354 exempt)

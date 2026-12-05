@@ -26,7 +26,7 @@ gate is the go. These mechanism choices were made while drafting, each with why.
   - Each is a full regrade and a promotion, which is what move 8's cargo (batches 13 and 23) waits to ride. One regrade
     and one promotion carry all three.
   - Move 8 also waits on move 32, so one evidence build carries #346's fix. That is an order, not a shared file.
-  - Whether move 8 opens now is the owner's call, under Open decisions.
+  - Whether move 8 opens now was the owner's call: open, after moves 13 and 27 (below).
 - **#353, #352 and #318 make one new move (33), not part of move 23 or move 28.**
   - #353 and #352 were split from #304 (move 23), so by the backlog's rule they join a move other than 23.
   - Move 28's batch 40 shares their cost (a Zotero sitting with a person present) and their file (the verdicts table),
@@ -49,6 +49,11 @@ gate is the go. These mechanism choices were made while drafting, each with why.
   track paragraph leaves a line edit of that file unordered, but for a track item or single only. Applying it to a
   move's batch extends that rule, and the batch says so. A backticked path would make move 34 wait on every open move
   but 29 to 31.
+- **Move 8 opens now, and stays after moves 13 and 27 (option a; the owner, in #354's body, "Answered at the plan
+  gate, 2026-12-05").** The owner's ask at link's plan gate is also the word for the next full retune. Move 8's state
+  reads `open`, naming that #349's run waits on link's re-model of its full build and that the promotion still waits on
+  the owner's word after the candidates. Its `waits on` stays 12, 13, 19, 27, 32. Batch 46's gate loses its first
+  question, and #177's state paragraph and batch 46 section say the same.
 - **Batch 48's cred floor is `0150`'s, 0.13.0.** #337 asked for 0.12.0, which is what `crd_zot_snapshot()` needs. One
   floor across the repo's cred readers is simpler, and both Macs run cred 0.17.0.
 
@@ -79,7 +84,7 @@ Changes to existing moves:
     (`q-fwapg`). So `knw_link_flow()` changes only if the evidence must apply link's main-stem fill itself.
   - #349 tunes every key on link's full build, once link has re-modelled it.
   - Each publishes a new tag if any pick moves.
-  - State: `**waiting** on Al's word for the next full retune`, unchanged unless the owner answers (a) or (b) below.
+  - State: `open` (the owner answered (a), 2026-12-05), naming link's re-model, which #349 waits on, and the promotion's wait on the owner's word.
   - Waits on 12, 13, 19, 27, 32. Moves 13 and 32 are added: 13 by the lanes below, 32 by hand, so one evidence build
     carries #346.
   - Model, a change to an existing row's cell: `opus` → `fable then opus`, by "a plan for ambiguous or high-stakes
@@ -188,7 +193,7 @@ with the file.
 | #349 | Tune the published rules on link's full network |
 ```
 
-The state paragraph keeps "**Waiting** on Al's word for the next full retune" unless the owner answers (a) or (b).
+The state paragraph's "**Waiting** on Al's word for the next full retune" becomes open, by the owner's answer (a), and the batch 46 section's gate loses its first question.
 
 **#345 (move 32)**: the second paragraph's first sentence becomes "Backlog move 32 in `planning/backlog.md`. It waits
 on move 29, which folds `research/fdis_export.md`, and on move 23 (#307), which edits `CLAUDE.md` and
@@ -301,29 +306,17 @@ open in a ticked batch, and none was closed or transferred. `backlog_moves.sh un
 
 public repo: the file and the umbrella bodies will be scanned before writing.
 
-## Open decisions
-
-- **You asked link's plan gate (2026-12-04) to file #348 and #349. Is that also your word for the next full retune,
-  which opens move 8?**
-  - (a) Open move 8 now, and keep it after moves 13 and 27. Its state names link's re-model of the full build, which
-    #349 waits on. The retune then runs after the research pages and the article moves, whose figures it would move
-    afterwards.
-  - (b) Open move 8 now, and put moves 13 and 27 after it, so the pages and articles carry the retuned numbers once.
-    This also holds moves 25, 26 and 28, which wait on 13 or 27, behind move 8. Move 8 still waits on move 32, and its
-    promotion still waits on your word after the candidates.
-  - (c) No: move 8 stays `**waiting** on Al's word for the next full retune`, after 13 and 27, as the draft has it.
-
 ## Phase 1: Write the pass (`/backlog-sweep` step 0 again, then step 5)
 
-- [ ] Step 0 again (`NWO`, `VIS`, `T`). Write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every
+- [x] Step 0 again (`NWO`, `VIS`, `T`). Write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every
   time, replacing whatever file is there, and refuse when that section is missing or empty
-- [ ] Read the owner's answers first, in the issue body's last `### Answered at the plan gate` subsection. Record them
+- [x] Read the owner's answers first, in the issue body's last `### Answered at the plan gate` subsection. Record them
   under "Decided at the gate", move them out of `## Open decisions` (the last one out takes the heading with it), and
   apply the move-8 answer to the draft's move 8, 13 and 27 rows, and to #177's body draft
-- [ ] Step 5's re-list (the go stamp), applying each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` as step 5 says
-- [ ] `git merge origin/main`, then copy `planning/active/backlog_draft.md` to `planning/backlog.md`, re-reading it
+- [x] Step 5's re-list (the go stamp), applying each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` as step 5 says
+- [x] `git merge origin/main`, then copy `planning/active/backlog_draft.md` to `planning/backlog.md`, re-reading it
   against what step 5's re-list moved and anything merged since 3f725956
-- [ ] Coverage check, `SWEEP_ISSUE=354`
+- [x] Coverage check, `SWEEP_ISSUE=354`
 
 ## Phase 2: Scan (`/backlog-sweep` step 6)
 
