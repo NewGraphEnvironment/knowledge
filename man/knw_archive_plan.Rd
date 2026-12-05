@@ -12,7 +12,8 @@ knw_archive_plan(
   build_dir,
   vocabulary = NULL,
   sites_dir = "data/fdis/derived",
-  evidence_only = FALSE
+  evidence_only = FALSE,
+  index = "data/archive_index.csv"
 )
 }
 \arguments{
@@ -34,8 +35,12 @@ here whatever \code{evidence_dir} is, and held to \code{build_dir}'s \code{sites
 \item{evidence_only}{\code{TRUE} lists the evidence build alone, to add a file to
 a build already archived (#365): each key's record, its \code{evidence_md5} and
 its ledger are checked as for a whole archive, but its grade table, curve
-and segments are neither needed nor listed. \code{\link[=knw_archive_put]{knw_archive_put()}} refuses
-such a plan for a build the index holds no archive of.}
+and segments are neither needed nor listed. Each key's record is resolved
+through \code{index} as \code{\link[=knw_archive_pull]{knw_archive_pull()}} resolves it, and a build other than
+the one a restore takes is refused: a file added to another would never be
+restored.}
+
+\item{index}{the index path, read when \code{evidence_only}.}
 }
 \value{
 A data frame, one row per object: \code{kind} (\code{tune}, \code{evidence}),

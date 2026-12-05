@@ -15,3 +15,9 @@
 ## Phase 2, 2026-12-05
 - Completed: `knw_archive_plan()` stores `bcfishobs_fdis_match.csv` and `access_check.csv` in the evidence folder outside the MANIFEST (the id unchanged), held to every ledger the keys name; refused without them where the ledger names a receipt; `evidence_only = TRUE` lists the evidence alone; `knw_archive_put()` refuses an evidence-only plan for a build no archived run names, and a promotion of one. `0336 EVIDENCE_ONLY=TRUE`. Three new tests in `test-archive.R` (25 in the file, all green); three mutations (no index guard, no receipt-ledger refusal, extras unchecked) each turn it red.
 - Next: Phase 3, the upload of the published build's two tables
+
+## Plan review and Phase 2b, 2026-12-05
+- The background Plan review returned 14 findings (`review-plan.md`, verdict per finding). Plan corrected: the published ledger is `-derived_minimal`; a restore takes evidence build `cf4f0020…` (the newest of four batches holding the records), not the promoted batch's; `0294`/`0296` take `SCHEMA`; v3's text names the minimal network; the upload moves after the 0299 fallback and a local 0299 run. Finding 2 (the schema gone) disproved on the database.
+- Completed 2b: evidence-only plans resolve the records through the index as a restore does; an extra table archived once is never overwritten; a restore of a build without the two tables refuses copies in the target; `0336`'s listing marks what is already archived. 28 tests in `test-archive.R`; each new guard's mutation turns it red.
+- Restored the published run into this worktree (`0336 PULL=TRUE`, 20:08Z): `visits_link` `c746c582…`, `fdis_sites` `081ef5be…`.
+- Next: Phase 4

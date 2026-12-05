@@ -761,7 +761,7 @@ test_that("an archive of the evidence alone needs no grade table, and adds only 
   b <- mock_bucket()
   extras_of(x$evidence)
   # a build no run in the index was archived on is not started by its evidence alone
-  expect_error(knw_archive_put(plan_of(x, evidence_only = TRUE), idx), "holds no run archived on evidence build")
+  expect_error(plan_of(x, evidence_only = TRUE, index = idx), "the index holds no archive whose record is this one")
   expect_identical(b$puts, 0L)
   unlink(file.path(x$evidence, c("bcfishobs_fdis_match.csv", "access_check.csv")))
   knw_archive_put(plan_of(x), idx)
@@ -770,7 +770,7 @@ test_that("an archive of the evidence alone needs no grade table, and adds only 
   unlink(file.path(x$tune, c("CH_rear_grades.csv", "CH_rear_curve.rds")))
   unlink(file.path(x$compare, "CH_rear_segments.rds"))
   extras_of(x$evidence)
-  p <- plan_of(x, evidence_only = TRUE)
+  p <- plan_of(x, evidence_only = TRUE, index = idx)
   expect_identical(unique(p$kind), "evidence")
   expect_identical(p$run_uid[1], "u1")
   rows <- knw_archive_put(p, idx)
@@ -778,8 +778,10 @@ test_that("an archive of the evidence alone needs no grade table, and adds only 
   expect_identical(b$puts, puts + 2L)
   expect_identical(nrow(rows), 10L)
   expect_error(knw_archive_put(p, idx, promoted = TRUE), "promotes nothing")
+  # put holds the same line on its own: a plan of the evidence alone is not sent to an index that lacks its build
+  expect_error(knw_archive_put(p, file.path(root, "other_index.csv")), "holds no run archived on evidence build")
   writeLines("another build", file.path(x$evidence, "walks.csv"))
-  expect_error(plan_of(x, evidence_only = TRUE), "CH_rear: graded on evidence")
+  expect_error(plan_of(x, evidence_only = TRUE, index = idx), "CH_rear: graded on evidence")
   # and a restore of the key's run brings the two back
   writeLines("walks.csv", file.path(x$evidence, "walks.csv"))
   dest <- withr::local_tempdir()
@@ -787,4 +789,58 @@ test_that("an archive of the evidence alone needs no grade table, and adds only 
   file.copy(file.path(x$tune, "CH_rear_grades_record.csv"), file.path(dest, "data", "tune"))
   got <- knw_archive_pull("CH_rear", dest, index = idx)
   expect_true(all(file.exists(file.path(dest, "data", "fdis", "derived", c("bcfishobs_fdis_match.csv", "access_check.csv")))))
+})
+
+test_that("an archive of the evidence alone refuses a build a restore of the records would not take (#365)", {
+  root <- withr::local_tempdir()
+  x <- run_fx(root)
+  idx <- file.path(root, "index.csv")
+  b <- mock_bucket()
+  knw_archive_put(plan_of(x), idx)
+  # the same record archived again on another build (reconcile.csv is in the MANIFEST and held to nothing else), which a
+  # restore now takes, being the newest batch holding the record
+  old <- readLines(file.path(x$build, "reconcile.csv"))
+  writeLines("reconcile, rerun", file.path(x$build, "reconcile.csv"))
+  id_new <- plan_of(x)$evidence_id[1]
+  knw_archive_put(plan_of(x), idx)
+  writeLines(old, file.path(x$build, "reconcile.csv"))
+  extras_of(x$evidence)
+  expect_error(plan_of(x, evidence_only = TRUE, index = idx),
+               paste0("CH_rear: a restore of its record takes evidence build ", id_new, ", not the build in"))
+  writeLines("reconcile, rerun", file.path(x$build, "reconcile.csv"))
+  expect_identical(plan_of(x, evidence_only = TRUE, index = idx)$evidence_id[1], id_new)
+})
+
+test_that("an extra table archived once is never overwritten with other bytes (#365)", {
+  root <- withr::local_tempdir()
+  x <- run_fx(root)
+  idx <- file.path(root, "index.csv")
+  b <- mock_bucket()
+  extras_of(x$evidence)
+  knw_archive_put(plan_of(x), idx)
+  puts <- b$puts
+  # the same link run, so the ledger check passes; the bytes differ
+  writeLines(c("species_code,km,run_uid", "BT,1.5000001,lr1"), file.path(x$evidence, "access_check.csv"))
+  expect_error(knw_archive_put(plan_of(x), idx), "evidence/.*/access_check.csv is archived with other bytes")
+  expect_error(knw_archive_put(plan_of(x, evidence_only = TRUE, index = idx), idx, dry_run = TRUE),
+               "archived with other bytes")
+  expect_identical(b$puts, puts)
+})
+
+test_that("a restore of a build archived without the extra tables refuses copies of them in the target (#365)", {
+  root <- withr::local_tempdir()
+  x <- run_fx(root)
+  idx <- file.path(root, "index.csv")
+  b <- mock_bucket()
+  knw_archive_put(plan_of(x), idx)
+  dest <- withr::local_tempdir()
+  dir.create(file.path(dest, "data", "tune"), recursive = TRUE)
+  file.copy(file.path(x$tune, "CH_rear_grades_record.csv"), file.path(dest, "data", "tune"))
+  dir.create(file.path(dest, "data", "fdis", "derived"), recursive = TRUE)
+  writeLines("another build", file.path(dest, "data", "fdis", "derived", "access_check.csv"))
+  expect_error(knw_archive_pull("CH_rear", dest, index = idx),
+               "access_check.csv is here, and the archived evidence build has none")
+  expect_false(file.exists(file.path(dest, "data", "fdis", "derived", "walks.csv")))
+  unlink(file.path(dest, "data", "fdis", "derived", "access_check.csv"))
+  expect_no_error(knw_archive_pull("CH_rear", dest, index = idx))
 })

@@ -174,8 +174,11 @@ knw_archive_setup <- function(record, vocabulary = NULL) {
 #' @param evidence_only `TRUE` lists the evidence build alone, to add a file to
 #'   a build already archived (#365): each key's record, its `evidence_md5` and
 #'   its ledger are checked as for a whole archive, but its grade table, curve
-#'   and segments are neither needed nor listed. [knw_archive_put()] refuses
-#'   such a plan for a build the index holds no archive of.
+#'   and segments are neither needed nor listed. Each key's record is resolved
+#'   through `index` as [knw_archive_pull()] resolves it, and a build other than
+#'   the one a restore takes is refused: a file added to another would never be
+#'   restored.
+#' @param index the index path, read when `evidence_only`.
 #' @return A data frame, one row per object: `kind` (`tune`, `evidence`),
 #'   `key`, `setup`, `tune_run`, `run_uid`, `evidence_id`, `source` (the local
 #'   file), `target` (where a restore puts it: its path in a checkout's
@@ -183,7 +186,8 @@ knw_archive_setup <- function(record, vocabulary = NULL) {
 #'   `manifest`, the MANIFEST's text.
 #' @export
 knw_archive_plan <- function(keys, tune_dir, compare_dir, evidence_dir, build_dir, vocabulary = NULL,
-                             sites_dir = "data/fdis/derived", evidence_only = FALSE) {
+                             sites_dir = "data/fdis/derived", evidence_only = FALSE,
+                             index = "data/archive_index.csv") {
   chk::chk_character(keys)
   chk::chk_flag(evidence_only)
   if (!length(keys)) stop("no keys to archive", call. = FALSE)
@@ -222,6 +226,15 @@ knw_archive_plan <- function(keys, tune_dir, compare_dir, evidence_dir, build_di
       .knw_archive_ledger_check(k, rec, ev, build_dir)
       if (!identical(rec$evidence_md5, ev_md5)) {
         stop(k, ": graded on evidence ", rec$evidence_md5, ", not the build in ", evidence_dir, " (", ev_md5, ")",
+             call. = FALSE)
+      }
+      # the build a restore of this record takes (review of #365, finding 5: four batches hold the published records,
+      # and a restore takes the newest, not the promoted one)
+      a <- .knw_archive_batch_rows(knw_archive_index_read(index), k, unname(tools::md5sum(f$source[2])),
+                                   local = .knw_archive_local(k, tune_dir, compare_dir))
+      if (!identical(unique(a$evidence_id), ev_id)) {
+        stop(k, ": a restore of its record takes evidence build ", paste(unique(a$evidence_id), collapse = ", "),
+             ", not the build in ", evidence_dir, " (", ev_id, "), so a file added to it would never be restored",
              call. = FALSE)
       }
       ledgers <- c(ledgers, rec$evidence_ledger)
@@ -467,6 +480,15 @@ knw_archive_put <- function(plan, index = "data/archive_index.csv", promoted = F
   tune <- plan[plan$kind == "tune", ]
   # a plan of the evidence alone (#365) adds files to a build already archived, never starts one: a restore finds a
   # build through the keys' archived runs, which a new build would have none of
+  # an extra 0310 table sits outside the MANIFEST, so the build's id does not hold its bytes: one the index holds with
+  # other bytes is refused, never overwritten (review of #365, finding 7)
+  ex <- plan[plan$kind == "evidence" & basename(plan$source) %in% .knw_evidence_extra_files, ]
+  held <- idx[idx$event == "archived" & idx$object %in% ex$object, ]
+  off <- unique(held$object[held$source_md5 != ex$source_md5[match(held$object, ex$object)]])
+  if (length(off)) {
+    stop(paste(off, collapse = ", "), " is archived with other bytes than the copy here: the build's tables are ",
+         "written once", call. = FALSE)
+  }
   if (!nrow(tune)) {
     ev_id <- unique(plan$evidence_id)
     if (promoted) stop("a plan of the evidence alone promotes nothing", call. = FALSE)
@@ -658,6 +680,14 @@ knw_archive_pull <- function(keys, dest = ".", grades = FALSE, index = "data/arc
   if (!any(basename(e$source) == .knw_evidence_receipt_file) && file.exists(rcp_t)) {
     stop(rcp_t, " is here, and the archived evidence build has no receipt: it is another build's, so move it aside ",
          "to restore", call. = FALSE)
+  }
+  # likewise the two extra 0310 tables (#365): a build archived without them leaves any copy here another build's, which
+  # the next archive here would refuse against this build's ledger (review of #365, finding 11)
+  ex_t <- file.path(dest, "data", "fdis", "derived", .knw_evidence_extra_files)
+  ex_t <- ex_t[!.knw_evidence_extra_files %in% basename(e$source) & file.exists(ex_t)]
+  if (length(ex_t)) {
+    stop(paste(ex_t, collapse = ", "), " is here, and the archived evidence build has none: it is another build's, ",
+         "so move it aside to restore", call. = FALSE)
   }
   todo <- rbind(e, do.call(rbind, rows))
   # a file here with another md5 is never written over, and is refused before anything is written (#136: an

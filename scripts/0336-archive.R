@@ -105,15 +105,19 @@ if (pull) {
   quit(save = "no", status = 0)
 }
 
+if (flag("EVIDENCE_ONLY") && flag("PROMOTED")) stop("EVIDENCE_ONLY archives no run, so it promotes nothing")
 link_repo <- Sys.getenv("LINK_REPO", "../link")
 f_voc <- file.path(link_repo, "inst/extdata/vocabulary.csv")
 voc <- if (file.exists(f_voc)) utils::read.csv(f_voc, colClasses = "character") else NULL
 plan <- knw_archive_plan(keys, tune_dir, compare_dir, evidence_dir, build_dir, vocabulary = voc, sites_dir = sites_dir,
-                         evidence_only = flag("EVIDENCE_ONLY"))
-if (flag("EVIDENCE_ONLY") && flag("PROMOTED")) stop("EVIDENCE_ONLY archives no run, so it promotes nothing")
-message(sprintf("%s %d objects (%s; evidence build %s):\n  %s", if (dry) "Would archive" else "Archiving", nrow(plan) + 1,
+                         evidence_only = flag("EVIDENCE_ONLY"), index = index)
+# each object the index already holds with these bytes is marked, so a dry run shows what is new (review of #365)
+idx_now <- knw_archive_index_read(index)
+held <- paste(plan$object, plan$source_md5) %in% paste(idx_now$object, idx_now$source_md5)[idx_now$event == "archived"]
+message(sprintf("%s %d objects (%s; evidence build %s; %d already archived with these bytes, marked =):\n  %s",
+                if (dry) "Would archive" else "Archiving", nrow(plan) + 1,
                 paste(unique(paste(plan$key, plan$setup)[plan$kind == "tune"]), collapse = ", "), plan$evidence_id[1],
-                paste(plan$object, collapse = "\n  ")))
+                sum(held), paste(ifelse(held, "= ", "+ "), plan$object, collapse = "\n  ", sep = "")))
 rows <- knw_archive_put(plan, index = index, promoted = flag("PROMOTED"), dry_run = dry)
 if (dry) quit(save = "no", status = 0)
 sent <- rows[rows$event == "archived", ]

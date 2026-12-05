@@ -5,7 +5,7 @@
 On 2026-12-04, #219's recipe ran on a clean checkout of `main` at `15a08d58`. `0336 PULL=TRUE`, `PLACE=FALSE 0230` and `ONLY=passes 0240` all ran clean. Then `0299` (no `PUBLISH`) stopped on two gaps:
 
 - **Six inputs are missing.** `bcfishobs_fdis_match` and `access_check` are `0310` outputs the run archive does not store. `bt_use_visits`, `ch_mad_visits`, `ch_rule_visits` and `ch_rule_walks` are written by `0290`, `0294` and `0296`, and no step of the recipe runs them. The archive restores only `visits_link`, `visits_species`, `walks` and `fdis_sites`.
-- **There is no evidence receipt.** v3 names its evidence by the `recipe_id` of the `evidence_receipt.json` that `0310` writes, and refuses a directory without one. The published build (ledger `scripts/logs/habitat/20261103_evidence_build_ledger.csv`) predates #160 and has none. A receipt records the run that wrote the tables, so one cannot be written for this build after the fact. The two receipt test builds from #165 match the published `visits_species` and `walks`, but their `visits_link` differs (`84256108…` against `c746c582…`), so `0299` would refuse their receipts too.
+- **There is no evidence receipt.** v3 names its evidence by the `recipe_id` of the `evidence_receipt.json` that `0310` writes, and refuses a directory without one. The published build (ledger `scripts/logs/habitat/20261103_evidence_build_ledger-derived_minimal.csv`; the issue named the full build's ledger, findings.md) predates #160 and has none. A receipt records the run that wrote the tables, so one cannot be written for this build after the fact. The two receipt test builds from #165 match the published `visits_species` and `walks`, but their `visits_link` differs (`84256108…` against `c746c582…`), so `0299` would refuse their receipts too.
 
 Plan approved at the plan gate by Al, 2026-12-05.
 
@@ -14,7 +14,7 @@ Branch `365-0299-publishes-knowledge-fdis-v3-from-th` off `origin/main` (`2dfe4d
 
 ## Context
 
-#219's recipe for the `knowledge/fdis/v3` upload stopped at `0299` on 2026-12-04: six inputs missing (`bcfishobs_fdis_match`, `access_check` from 0310, which the run archive never stored; `bt_use_visits`, `ch_mad_visits`, `ch_rule_visits`, `ch_rule_walks`, which no recipe step writes), and no `evidence_receipt.json`, which the published build (ledger `scripts/logs/habitat/20261103_evidence_build_ledger.csv`) predates. Rebuilding the evidence with `0310` would move every grade record's `evidence_md5` and `knowledge/thresholds/v1`, so it is not this.
+#219's recipe for the `knowledge/fdis/v3` upload stopped at `0299` on 2026-12-04: six inputs missing (`bcfishobs_fdis_match`, `access_check` from 0310, which the run archive never stored; `bt_use_visits`, `ch_mad_visits`, `ch_rule_visits`, `ch_rule_walks`, which no recipe step writes), and no `evidence_receipt.json`, which the published build (ledger `scripts/logs/habitat/20261103_evidence_build_ledger-derived_minimal.csv`; the issue named the full build's ledger, findings.md) predates. Rebuilding the evidence with `0310` would move every grade record's `evidence_md5` and `knowledge/thresholds/v1`, so it is not this.
 
 What I found in the code:
 - `R/receipt.R:105` `.knw_receipt_evidence()` already names a pre-receipt build by its visit tables' md5s (`list(version_id = evidence_md5)`) for the grade receipts, and refuses where the build's ledger names a receipt (a post-#160 build whose receipt went missing). `0299` (lines ~200-215) calls only `.knw_evidence_recipe_id()` and stops on `NULL`.
@@ -44,22 +44,32 @@ For the owner's yes with this plan:
 - [x] `knw_archive_plan()`: the two tables as optional evidence objects (`R/archive.R`), the extras check, `evidence_only`; roxygen and `man/` regenerated.
 - [x] `scripts/0336-archive.R`: `EVIDENCE_ONLY=TRUE`, its header's INPUT/OUTPUT/RUN lines.
 
-## Phase 3: Upload the published build's two tables (the database's host)
+## Phase 2b: Review fixes to the archive (review-plan.md findings 5, 7, 9, 11)
+- [x] `knw_archive_plan(evidence_only = TRUE)` resolves each key's record through the index as a restore does (`.knw_archive_batch_rows`) and refuses an evidence build other than the one a restore takes (5)
+- [x] `knw_archive_put()` refuses an extra table whose object the index holds with other bytes (7)
+- [x] `knw_archive_pull()` of a build archived without the two tables refuses copies of them already in the target (11)
+- [x] `0336`'s listing marks the objects the index already holds with the same bytes (9)
+- [x] Tests for each, each mutation-checked
+
+## Phase 3: Upload the published build's two tables (the database's host; after Phase 4 and its local 0299 run, review finding 10)
 - [ ] In this worktree: `PULL=TRUE Rscript scripts/0336-archive.R` restores the published build; check the main checkout's `data/fdis/derived/visits_link.csv` md5 is `c746c582…` and equal to the restored one; copy its `bcfishobs_fdis_match.csv` and `access_check.csv` in (`cp -p`).
 - [ ] `EVIDENCE_ONLY=TRUE DRY=1 0336`, read that the `evidence_id` is the published batch's and only the two tables are new; then `EVIDENCE_ONLY=TRUE 0336`; commit the index rows.
-- [ ] Prove the restore: a fresh `0336 PULL=TRUE` into an empty `DEST=` scratch tree brings both back at the same md5s.
+- [ ] Prove the restore: a fresh `0336 PULL=TRUE` into a scratch `DEST=` holding only the 7 grade records (review finding 8) brings both back at the same md5s.
 
 ## Phase 4: 0299 names a pre-receipt build by its md5s
 - [ ] Tests in `tests/testthat/test-receipt.R`: receipt → `recipe_id`; no receipt, records' md5s match, ledger names none → `version_id`; md5s differ from the records → refused; records disagreeing → refused; ledger names a receipt → refused; ledger absent → refused; extras failing the ledger → refused.
 - [ ] `.knw_fdis_evidence_input()` and `scripts/0299-fdis-publish.R` calling it; the WHY note and INPUT line say what names the evidence now.
+- [ ] `0294` and `0296` take `SCHEMA` (default `fresh_default`, today's behaviour) for the barrier lookup and the `barrier_schema` column (review findings 1, 3)
+- [ ] v3's descriptions and note in `0299` name the minimal network and its run, not "province-wide `fresh_default`" (review finding 4)
+- [ ] Before the upload: the recipe's species tables on the restored worktree and a local `0299` with the two tables copied in from the main checkout (review finding 10)
 - [ ] `inst/receipt/fdis.yaml`'s comment: `evidence` is the receipt's `recipe_id`, or the visit tables' md5s as a version id for the build from before receipts that the grades name; `test-receipt.R`'s pins still hold.
 
 ## Phase 5: #219's recipe and the dry run
-- [ ] Edit #219's body: after the restore and `PLACE=FALSE 0230` / `ONLY=passes 0240`, run `0290`, `0294` (on the host holding the published build; check `fresh_default`'s run is the ledger's `link_run_uid` first) and `0296`, then `0299`; the restore now brings the two 0310 tables; drop the `fdis_sites` copy-in sentence if the restore gives `081ef5be…`. Update its "Blocked" line to point at this work's outcome.
+- [ ] Edit #219's body: after the restore and `PLACE=FALSE 0230` / `ONLY=passes 0240`, run `0290`, `SCHEMA=fresh_default_minimal 0294` (on the host holding the published build; check that schema's run is the ledger's `link_run_uid` first) and `SCHEMA=fresh_default_minimal 0296`, then `0299`; the restore now brings the two 0310 tables; drop the `fdis_sites` copy-in sentence if the restore gives `081ef5be…`. Update its "Blocked" line to point at this work's outcome, correct the ledger it names to `-derived_minimal`, and say the recipe needs `main` after this PR (review finding 13). Correct #365's own body the same way.
 - [ ] Run that recipe in this worktree through `0299` without `PUBLISH`; read `data/fdis/publish/manifest.json` (16 tables, rows, schemas) and `receipt.json` (`inputs.evidence.version_id` = the three md5s). Record the numbers in `findings.md` and in #219's body.
 
 ## Phase 6: Docs and close
-- [ ] `CLAUDE.md` (the FDIS and archive paragraphs: the archive now keeps the two tables; v3 names a pre-receipt build by md5s), `scripts/README.md` where it lists the recipe, `NEWS.md` bullet; `research/run_archive.md` if it lists the archived files.
+- [ ] `CLAUDE.md` (the FDIS and archive paragraphs: the archive now keeps the two tables, under the build a default restore takes only, review finding 6; v3 names a pre-receipt build by md5s), `scripts/README.md` where it lists the recipe, `NEWS.md` bullet; `research/run_archive.md` if it lists the archived files.
 - [ ] Update the memory note `published-evidence-extra-tables` once the tables are in the archive.
 
 ## Owed at the end (reported, done after merge)
