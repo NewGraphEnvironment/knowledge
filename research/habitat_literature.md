@@ -3,8 +3,8 @@
 **Verified:** 2026-12-05, re-read against the 1,304 rows of `data/literature_evidence.csv` (#311; first written
 2026-09-30) · **Issues:** #19 (this); input to NewGraphEnvironment/link#284 · **Produced by:**
 `data/literature_evidence.csv`, gated by `scripts/0280-literature-verify.R`: the 2026-12-01 run
-(`scripts/logs/habitat/20261201_literature_verify.csv`) found a quote in its PDF for every row that has one (1,244
-rows) and passed the other 60 `none` rows. It was not rerun for this reading: no quote, value, page or key has
+(`scripts/logs/habitat/20261201_literature_verify.csv`) found each of the 1,244 quotes in its PDF (1,237 rows) or, for 7
+abstract-only rows, in the Zotero item's abstract and passed the other 60 `none` rows. It was not rerun for this reading: no quote, value, page or key has
 changed since it ran. Sources are in the group library's `Fisheries/habitat_modelling` collection (`scripts/0270`)
 and the `habitat_modelling` store.
 
