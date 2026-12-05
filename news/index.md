@@ -1,5 +1,32 @@
 # Changelog
 
+## knowledge (development version)
+
+- Chinook spawning rules scored against bcfishpass’s known spawning
+  reaches
+  ([\#323](https://github.com/NewGraphEnvironment/knowledge/issues/323)).
+  `data-raw/known_spawning_read.R` lays the known chinook reaches
+  (`data/user_habitat_classification.csv` at bcfishpass `7bafb952`,
+  re-read over HTTPS, never tracked) on link’s minimal network and
+  writes per-group aggregates by source; `.set_rule_in()` renders
+  bcfishpass’s spawning SQL (`stage = "spawn"`); and
+  `data-raw/parameter_sets_spawn_score.R` scores the example sets,
+  link’s `default` (regenerated with fresh, its predicate held to a
+  pinned md5) and the 168 exception-free rules of the spawning grid by
+  the share of known spawning each draws less the share of reachable
+  stream length it draws, set in `research/parameter_sets.md` before any
+  score. In the 116 groups holding known spawning where `example_cwf`,
+  `example_fptwg`, `example_newgraph` and `default` can all draw,
+  `default` draws 0.935 of the known spawning lines on the stream lines
+  chinook can reach, on 0.184 of their length, far better than random;
+  there `example_fptwg` and `example_cwf` score worse than it, and 17 of
+  the grid’s 168 rules score better on the spawning lines (99 on the
+  FISS points). Their aggregates fall under NOTICE’s unsettled terms,
+  now held by
+  [\#361](https://github.com/NewGraphEnvironment/knowledge/issues/361)
+  ([\#76](https://github.com/NewGraphEnvironment/knowledge/issues/76)
+  was deleted).
+
 ## knowledge 0.9.2
 
 - Grayling from the Fish Data Submission workbooks
