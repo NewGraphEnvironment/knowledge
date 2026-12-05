@@ -319,8 +319,7 @@ stops.
 ### What came back for spawning
 
 **link's `default` spawning rule draws almost all the known chinook spawning lines on stream lines while drawing
-under a fifth of the stream length chinook can reach.** In the 116 common groups, where `example_cwf`,
-`example_fptwg`, `example_newgraph` and `default` can all draw, `default` (a stream at least 4 m wide and no steeper than 4.49 %) draws 1,432 of the 1,531 km
+under a fifth of the stream length chinook can reach.** In the 116 common groups (defined under "The spawning readings"), `default` (a stream at least 4 m wide and no steeper than 4.49 %) draws 1,432 of the 1,531 km
 of known spawning on accessible stream lines (0.935) on 23,644 of their 128,778 km (0.184), a score of +0.752 (SE
 0.020): far better than drawing the same length at random. On stream lines `example_fptwg` and `example_cwf` score
 worse than `default`, and some rules of the spawning grid score better: 17 of the 168 on the spawning lines and 99 on
@@ -328,7 +327,7 @@ the FISS spawning points.
 
 What the score means: the score is the share of the known spawning a rule draws less the share of the reachable
 stream length it draws. A rule that drew stream length at random would draw known spawning in proportion and score
-about 0; a rule that drew every known reach and nothing else would score close to 1. Because the response says where
+about 0, and the closer a rule comes to drawing only the segments that hold known spawning, the higher it scores. Because the response says where
 chinook spawn and almost never where they do not, a rule's score cannot say it draws habitat where chinook never
 spawn, only whether its length holds more known spawning than random length does.
 
@@ -368,19 +367,20 @@ spawn, only whether its length holds more known spawning than random length does
   flatters itself, so these differences point #139 at rules to test, not at a rule to adopt.
 - **River polygons.** Every rule draws 0.90 to 0.97 of the reachable river-polygon length and 0.98 to 0.999 of the
   4,352 km of known spawning there, so each scores only +0.03 to +0.08: on river polygons the rules hardly
-  discriminate. `example_cwf`, whose 3 % gradient leaves out more river length, is ahead of `default` there (+0.036,
-  SE 0.009). The ladder's rules read river polygons by gradient alone, so they make 12 distinct readings there.
-- **`example_psf_fraser` on its own 53 groups** (MAD on fwapg's flows, 3 %): it draws 0.848 of the known spawning
-  lines on 0.075 of the length (+0.773, SE 0.029), against `default`'s 0.959 on 0.149 (+0.810): worse than `default`
-  by 0.037 (SE 0.019).
+  discriminate. On river polygons `example_cwf` is ahead of `default` on the spawning lines (+0.036, SE 0.009) and level
+  with it on the FISS points. The ladder's rules read river polygons by gradient alone, so they make 12 distinct readings there.
+- **`example_psf_fraser` on its own 53 groups** (MAD on fwapg's flows, 3 %): on stream lines it draws 0.848 of the
+  known spawning lines on 0.075 of the length (+0.773, SE 0.029), against `default`'s 0.959 on 0.149 (+0.810): worse
+  than `default` by 0.037 (SE 0.019). On river polygons it is ahead of `default` on the spawning lines (+0.026, SE
+  0.012).
 - **The reaches marked not spawning.** Of their 29.5 km on accessible stream lines, `default` draws 3.4 km and
   `example_cwf` 1.0 km; all 21.3 km on river polygons are drawn by every rule.
 
 **Caveats for spawning.**
 
-- **The segment predicate is the whole spawning model** in both bcfishpass and link, but for link's second stage,
-  which overlays this same known-habitat file and so is left out: the stored flags would score the response against
-  itself.
+- **The segment predicate alone is scored.** Both bcfishpass and link overlay this same known-habitat file on their
+  modelled spawning, so their published spawning flags would score the response against itself; the overlay is left
+  out of every rule here.
 - **A presence-mostly response.** 22 reaches are marked not spawning; nothing marks where people looked and found
   none, so known spawning gathers where surveys and planning teams worked.
 - **Two thirds of the known length is on river polygons** (4,401 of 6,508 km after merging), where the rules hardly
@@ -448,4 +448,5 @@ spawn, only whether its length holds more known spawning than random length does
   scores the sets, `default` and the ladder with the group bootstrap; and writes `ch_spawn_scores.csv` (every rule,
   group set, branch and reading), `ch_spawn_by_group.csv` (rows with anything drawn, and each group's totals under
   rule `total`), `ch_spawn_nested.csv` and `ch_spawn_run.csv` (versions, the predicate's md5, the build, the flow
-  load, the groups, the rendering differences by reason and the counts the caveats quote).
+  load, the groups, the rendering differences by reason, and counts of segments, length and known spawning by
+  branch).

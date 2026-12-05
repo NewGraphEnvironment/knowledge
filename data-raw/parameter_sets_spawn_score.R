@@ -341,6 +341,9 @@ score_set <- function(gs_name, gs, rule_set) {
       out$vs_default[out$diff_default > out$se_diff_default] <- "better"
       out$vs_default[out$diff_default < -out$se_diff_default] <- "worse"
       out$vs_default[out$rule == "link_default"] <- ""
+      # the PSF lines and points are reported, not scored (the verdict rule): their rows carry no verdict
+      scored <- rd %in% c("lines_all", "points_fiss")
+      if (!scored) out$vs_random <- out$vs_default <- ""
       # the ladder's frontier, as the verdict rule defines it: the rules no other ladder rule matches or beats on both
       # capture and footprint, so two rules that tie exclude each other
       lad <- grepl("^ladder:", out$rule)
@@ -349,6 +352,7 @@ score_set <- function(gs_name, gs, rule_set) {
       dom <- vapply(seq_along(cl), function(j) any(cl[-j] >= cl[j] & fl[-j] <= fl[j]), logical(1))
       out$frontier <- NA
       out$frontier[lad] <- !dom
+      if (!scored) out$frontier <- NA
       score_rows[[paste(gs_name, br, rd)]] <<- out
       # nested pairs among the sets and default: A draws every segment B draws in these groups and this branch
       named <- rule_set[!grepl("^ladder:", rule_set)]
@@ -367,6 +371,7 @@ score_set <- function(gs_name, gs, rule_set) {
         added <- "neither"
         if (dens - 1 > se) added <- "more known spawning than random km"
         if (1 - dens > se) added <- "less known spawning than random km"
+        if (!scored) added <- ""
         row <- data.frame(group_set = gs_name, branch = br, reading = rd, looser = A, stricter = B,
                           km_added = sum(dkm), known_added = sum(dk), density_ratio = dens, se = se,
                           reading_of_added = added, stringsAsFactors = FALSE)
