@@ -10,11 +10,11 @@
 ### Resume
 
 ```
-Continue knowledge#354 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `354-backlog-sweep-2026-12-04`,
+Continue knowledge#354 from its parked PWF baseline. Repo: the knowledge checkout, branch `354-backlog-sweep-2026-12-04`,
 parked 2026-12-04 by `/planning-init knowledge#354 park review`, branched from origin/main at 3f72595.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd <the knowledge checkout> && git fetch -q origin
 git worktree list | grep -F '[354-backlog-sweep-2026-12-04]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-354 354-backlog-sweep-2026-12-04 and cd there
 git checkout 354-backlog-sweep-2026-12-04   # fails: the branch is not on origin

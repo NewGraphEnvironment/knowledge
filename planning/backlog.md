@@ -867,8 +867,8 @@ attachments holding a stored file instead of `numChildren`, which counts trashed
 collection, and attaches a re-filed report's documents to the parent item already filed, found by its report id;
 checked on a fake of the group library beside `data-raw/zotero_upload_check.py`. One review of the repo's Zotero read
 and write code. The guarded-copy paragraph is a line edit, named here in words: this extends the rule above,
-written for a track item or single, to a move's batch, since a backticked path would make move 34 wait on every open
-move but 29 to 31. Every later `0280` run reads through the new path, so the quote checks of moves 29, 30 and 31 run on
+written for a track item or single, to a move's batch, since a backticked path would make move 34 wait on the seven
+open moves whose Touches name it (13, 23, 25 to 28 and 32). Every later `0280` run reads through the new path, so the quote checks of moves 29, 30 and 31 run on
 whichever copy is on `main` when they run.
 
 **Touches:** `scripts/0280-literature-verify.R`, `data-raw/zotero_copy_check.R`, `research/zotero_database.md`,

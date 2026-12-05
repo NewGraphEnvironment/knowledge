@@ -47,8 +47,8 @@ gate is the go. These mechanism choices were made while drafting, each with why.
   - Its home comes after move 32, whose batch 45 edits the same file.
 - **Batch 48 names the instructions file's guarded-copy paragraph in words, not as a backticked path.** The backlog's
   track paragraph leaves a line edit of that file unordered, but for a track item or single only. Applying it to a
-  move's batch extends that rule, and the batch says so. A backticked path would make move 34 wait on every open move
-  but 29 to 31.
+  move's batch extends that rule, and the batch says so. A backticked path would make move 34 wait on the seven open
+  moves whose Touches name it (13, 23, 25 to 28 and 32).
 - **Move 8 opens now, and stays after moves 13 and 27 (option a; the owner, in #354's body, "Answered at the plan
   gate, 2026-12-05").** The owner's ask at link's plan gate is also the word for the next full retune. Move 8's state
   reads `open`, naming that #349's run waits on link's re-model of its full build and that the promotion still waits on
