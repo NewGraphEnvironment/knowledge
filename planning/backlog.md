@@ -113,7 +113,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32 | opus |
 | - [ ] 29 | #343 | 42: research files folded, the second PR (3 issues) | open | I | 31 | sonnet |
 | - [ ] 30 | #344 | 43: research files folded, the last PR (2 issues) | open | T | 29, 31 | sonnet |
-| - [ ] 31 | #342 | 44: research files re-verified (4 issues) | open | U | — | sonnet |
+| - [x] 31 | #342 | 44: research files re-verified (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/356 | U | — | sonnet |
 | - [ ] 32 | #345 | 45: the workbook second source (1 issue) | **waiting** on #346's code fix (not the evidence rebuild it leads to), which #333's body now names as its first task (filed after this pass's go; the next pass places it) | I | 23, 29 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 next, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
@@ -734,7 +734,7 @@ move 31 (`research/README.md`).
 
 ### 44. Research files re-verified
 
-- [ ] Carried by move 31, #342
+- [x] Carried by move 31, #342 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/356)
 
 #311 (`research/habitat_literature.md`, a single since the 2026-12-03 pass, which said the re-verifies it filed would
 join it) and #326 (`research/bt_spawning.md`), #327 (`research/habitat_weights.md`) and #328 (`research/ip_models.md`):

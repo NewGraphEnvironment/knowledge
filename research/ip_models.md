@@ -1,14 +1,20 @@
 # Intrinsic-potential models: what they threshold on, and how they sized streams
 
-**Verified:** 2026-10-01 · **Issues:** #29 (this); input to NewGraphEnvironment/link#286; follows #19 ·
+**Verified:** 2026-12-05, re-read against the 81 registry rows and the 324 `model_id`-tagged evidence rows (#328;
+first written 2026-10-01) · **Issues:** #29 (this); input to NewGraphEnvironment/link#286; follows #19 ·
 **Produced by:** `data/ip_model_registry.csv` and the `model_id`-tagged rows of `data/literature_evidence.csv`,
-gated by `scripts/0280-literature-verify.R` (logs `scripts/logs/habitat/*_literature_verify*.csv`). Sources are
-in the group library's `Fisheries/habitat_modelling` collection (`scripts/0270`) and the `habitat_modelling`
-store. The drafting notes, with page references per model, are in the #29 archive (`draft-{ow,ca,nb}-notes.md`).
+gated by `scripts/0280-literature-verify.R`: the 2026-12-01 run (`scripts/logs/habitat/20261201_literature_verify*.csv`)
+found all 117 registry quotes in their PDFs and passed all 1,304 evidence rows. It was not rerun for this reading:
+no quote, value, page or citation key in either table has changed since it ran. Since 2026-10-01 the registry has not
+changed, and 17 of the tagged rows were recoded without a new quote (temperature rows to `air_temperature`; three
+`sloat2017` depths to `m bankfull`). Sources are in the group library's `Fisheries/habitat_modelling` collection
+(`scripts/0270`) and the `habitat_modelling` store. The drafting notes, with page references per model, are in the
+#29 archive (`draft-{ow,ca,nb}-notes.md`).
 
 The registry is the record. This file keeps the conclusions someone would otherwise re-derive from it. Every
-value and model attribution below is a registry or evidence row. Quoted claims were found in their PDFs; the
-remaining statements come from the rows' notes and validation results, or from the #29 findings.
+value and model attribution below is a registry or evidence row. The gate checks the rows' quotes, not this
+prose: quoted claims were found in their PDFs, and the remaining statements come from the rows' notes and
+validation results, or from the #29 findings.
 
 ## What is registered
 
@@ -67,20 +73,25 @@ intrinsic variable because mean annual flow shifts with climate (p. 36).
 
 ## What this means for width vs MAD in BC (link#286)
 
-Modelled MAD covers the Fraser, Columbia and Peace (104 of 246 watershed groups), and none of the Skeena,
-Nass, Stikine or coast. The literature says three things about that gap:
+That question was asked when the only modelled MAD was fwapg's annual table, which covers the Fraser, Columbia and
+Peace (104 of 246 watershed groups, counted 2026-10-01 and not recounted) and none of the Skeena, Nass, Stikine or
+coast. wet's published flow has since given nearly every FWA segment a flow from one of two sources (all but 374,598,
+almost all with no watershed-lookup row; `modelled_discharge.md`), so the gap is closed for the tuning, which reads
+wet's. The literature says three things
+about the choice between the two currencies:
 - **The field did not need gauged discharge.** Its MAD was a regression on drainage area and precipitation.
   Building one for the Skeena and coast would repeat the inputs our width model already uses, and add no new
   information.
-- **Width thresholds are an established currency, not a stopgap.** Five models threshold directly on modelled
-  width. Rebellato's BC model already uses width as the discharge surrogate outside the Fraser and the Bulkley.
-- **BC's MAD is different in kind.** It comes from a process-based hydrologic model, not a regression, so in
-  snowmelt- and glacier-fed basins it may carry information that width does not. Whether it does is a
-  measurement, not a literature question. Compare `cw` and `mad` classification where both exist (the
-  Fraser, Columbia and Peace groups) before building MAD elsewhere.
+- **Width thresholds are an established currency, not a stopgap.** Seven models threshold directly on channel
+  width (five on a modelled width, two whose source is `unstated`) besides Rebellato's. Rebellato's BC model already uses width as the discharge surrogate outside the Fraser and the Bulkley.
+- **BC's MAD is different in kind.** It comes from a process-based hydrologic model (or, for `wet_balance`, a
+  gauge-fitted water balance), not a regression on area and precipitation, so in snowmelt- and glacier-fed basins
+  it may carry information that width does not. Whether it does is a measurement, not a literature question;
+  `chinook_stream_size.md` and `chinook_rearing_tuned.md` make it for chinook rearing, and this file does not
+  restate their results.
 
-How fwapg builds that MAD from PCIC's gridded runoff, and PCIC's routed channel-scale alternative, is
-`modelled_discharge.md`.
+How fwapg builds its MAD from PCIC's gridded runoff, what wet publishes, and PCIC's routed channel-scale
+alternative, is `modelled_discharge.md`.
 
 ## Validation
 
