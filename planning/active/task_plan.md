@@ -19,37 +19,40 @@ No plan gate was held in the pane: this baseline was drafted by a session `/back
 - **Stores affected** are found without pulling every store: Phase 1's item read gives each item's collections, which are intersected with the build lists in `scripts/README.md` (`habitat_modelling`, `bull_trout_grayling`, `bull_trout`, `sturgeon`, `westslope_cutthroat`, `coho`, `sockeye_kokanee`, `temperature`, `flow`, `fish_passage`, `statistics`). A store needs `ACTION=update` if its list holds either copy's collection, or a collection the kept item newly joins. The harvest stores (`fraser`, `peace`, `pine`) are never updated by `0150`; a dropped copy there is noted in `findings.md` and waits for their next `0152` build.
 - **The work is one sitting** with Zotero running and synced, the Web API key read from its file, and a person present, as the issue's "Why here" says. Phases 1 and 2 are reads and local files; Phase 3 on are the writes.
 
+- **Answered 2026-12-06 (owner, in the pane): both keys cited elsewhere.** Gottesfeld and Rabnett's and Pearce et al.'s pairs have both keys cited by other repos' committed bibliographies; the owner chose *merge, keep the newer key* (`gottesfeld_rabnett2007SkeenaFish`, `pearce_etal2019FirstNations`). Phase 6 files an issue in each repo citing a dropped key, naming the swap for its next bibliography rebuild. The same grep reversed two of the plan's expectations, settled by its rule 1 (the cited key is kept): COSEWIC keeps BSV85PJ2 (`cosewic2017COSEWICassessment`, cited by the Fraser reports) and its member row's key changes; Ericksen keeps BCBNSQ7B (cited 19 times by one report). Decision table in `findings.md`.
+- **#318's captures:** 9ST67T5H and PBJ87XTR merge into JXYDYBQF by `patch`; RM99UAKK (cited in text) and TISWFWZ2 (a different 2024 snapshot) stay, so `Closes #318` is dropped and its body is edited to the remainder.
+
 ## Phase 1: Read each pair and decide the kept item (reads only)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 357 357-backlog-move-33-kokanee-and-sockeye-item --batch 47` (`T` from `soul_published_tree`); on any line but `FREE`, build nothing and write the line under `## Open decisions`
-- [ ] Read every item of #353's six works and #318's pair and six captures through the Web API (item type, title, creators, date, DOI or URL, collections, and each child's key, filename, content type, md5 and trash state, notes and tags included), into `findings.md` as one table per issue
-- [ ] Read the seven scan items' children (the attachment key, filename, md5, trash state of each live PDF) into `findings.md`
-- [ ] For each pair, record both items' citation keys, then grep the item keys and the citation keys: this repository's tracked files (`git grep -I`, outside `planning/archive/`, `scripts/logs/` and `planning/active/`), the other local checkouts, and GitHub code search (`gh api -X GET search/code`, default branches only; confirm a negative that matters by clone and grep); record which key is cited where
-- [ ] Apply the kept-item rule and the two-PDFs rule (Decided at the gate), and list each store to update from the collections the kept item will hold
-- [ ] Read #318's six captures and decide which merge (Decided at the gate)
-- [ ] Write the decision table (work, kept item and key, dropped item and key, route: `merge-items` or `patch`, why) at the top of `findings.md`; file an issue naming move 33 for any piece the reading shows is its own work (a missing PDF worth sourcing, captures left unmerged)
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 357 357-backlog-move-33-kokanee-and-sockeye-item --batch 47` (`T` from `soul_published_tree`); on any line but `FREE`, build nothing and write the line under `## Open decisions`
+- [x] Read every item of #353's six works and #318's pair and six captures through the Web API (item type, title, creators, date, DOI or URL, collections, and each child's key, filename, content type, md5 and trash state, notes and tags included), into `findings.md` as one table per issue
+- [x] Read the seven scan items' children (the attachment key, filename, md5, trash state of each live PDF) into `findings.md`
+- [x] For each pair, record both items' citation keys, then grep the item keys and the citation keys: this repository's tracked files (`git grep -I`, outside `planning/archive/`, `scripts/logs/` and `planning/active/`), the other local checkouts, and GitHub code search (`gh api -X GET search/code`, default branches only; confirm a negative that matters by clone and grep); record which key is cited where
+- [x] Apply the kept-item rule and the two-PDFs rule (Decided at the gate), and list each store to update from the collections the kept item will hold
+- [x] Read #318's six captures and decide which merge (Decided at the gate)
+- [x] Write the decision table (work, kept item and key, dropped item and key, route: `merge-items` or `patch`, why) at the top of `findings.md`; file an issue naming move 33 for any piece the reading shows is its own work (a missing PDF worth sourcing, captures left unmerged)
 
 ## Phase 2: OCR the seven scans (local files only)
 
-- [ ] Fetch each scan attachment (from Phase 1's table) from Zotero, checking each download's md5 against the server's
-- [ ] `ocrmypdf --deskew` each into `data/rag/pdf/ocr352/<item key>_ocr.pdf` (ignored, as #217's `ocr217/`; named by item key, since one citation key holds a semicolon and `0275` splits `attachments` on it); read each result's first page for its title and report its word count (`pdftotext`)
-- [ ] Apply the maps rule (Decided at the gate) and record each file's word count and verdict in `findings.md`
-- [ ] Confirm no row of `data/literature_evidence.csv` or `data/ip_model_registry.csv` quotes any of the seven (the repository holds none today), so no `0280` run follows
+- [x] Fetch each scan attachment (from Phase 1's table) from Zotero, checking each download's md5 against the server's
+- [x] `ocrmypdf --deskew` each into `data/rag/pdf/ocr352/<item key>_ocr.pdf` (ignored, as #217's `ocr217/`; named by item key, since one citation key holds a semicolon and `0275` splits `attachments` on it); read each result's first page for its title and report its word count (`pdftotext`)
+- [x] Apply the maps rule (Decided at the gate) and record each file's word count and verdict in `findings.md`
+- [x] Confirm no row of `data/literature_evidence.csv` or `data/ip_model_registry.csv` quotes any of the seven (the repository holds none today), so no `0280` run follows
 
 ## Phase 3: The Zotero writes
 
-- [ ] Before building: the member re-check of Phase 1, run again
-- [ ] Add one row per merge (`merge-items`, or the two `patch` rows of the no-PDF route) and one `replace` row per OCRed scan to `data/zotero_attachment_verdicts.csv`, each `why` starting with the issue number and carrying the measured word count or the md5 comparison, in the form the #217 rows use
-- [ ] `0275 --dry-run`, then live, then a no-op dry run (every row reads `done`); keep the three outputs under `scripts/logs/` and note the attachment keys it printed as added and trashed. A rebuilt OCR file is other bytes and `0275` refuses it, so no OCR is rerun after the live run
-- [ ] Read through the Web API that each dropped item and its children are in the trash (`merge-items` patches the item only, so a child's `deleted` is read, not assumed), and that each kept item holds the collections and `dc:replaces` the decision table says
-- [ ] Wait for Zotero to sync the writes before anything reads the library: a build before the sync takes the old attachment again and gives no sign. The sync is proved by a read of the local database that shows the trashed items and the seven replacement files under `~/Zotero/storage`, not by elapsed time
+- [x] Before building: the member re-check of Phase 1, run again
+- [x] Add one row per merge (`merge-items`, or the two `patch` rows of the no-PDF route) and one `replace` row per OCRed scan to `data/zotero_attachment_verdicts.csv`, each `why` starting with the issue number and carrying the measured word count or the md5 comparison, in the form the #217 rows use
+- [x] `0275 --dry-run`, then live, then a no-op dry run (every row reads `done`); keep the three outputs under `scripts/logs/` and note the attachment keys it printed as added and trashed. A rebuilt OCR file is other bytes and `0275` refuses it, so no OCR is rerun after the live run
+- [x] Read through the Web API that each dropped item and its children are in the trash (`merge-items` patches the item only, so a child's `deleted` is read, not assumed), and that each kept item holds the collections and `dc:replaces` the decision table says
+- [x] Wait for Zotero to sync the writes before anything reads the library: a build before the sync takes the old attachment again and gives no sign. The sync is proved by a read of the local database that shows the trashed items and the seven replacement files under `~/Zotero/storage`, not by elapsed time
 
 ## Phase 4: Member files, evidence and the collections
 
-- [ ] Where a merge dropped a key a member file names (`data/sockeye_kokanee_members.csv` names A56NJA3Z and MK6VKBZX in its notes; read the rest from Phase 1), change the note, or the key where the kept key differs; `data/habitat_modelling_members.csv` and `data/flow_members.csv` only where they name a dropped key (they name the kept Gottesfeld key today)
-- [ ] Where a kept key differs from a key cited elsewhere (`data/literature_evidence.csv`, `data/life_history_timing.csv`, `research/kokanee_sockeye.md` cite `gottesfeld_rabnett2007SkeenaFish`), change the citing rows and run `0280`; where the kept key is the cited one nothing changes
-- [ ] `0270 --dry-run` only for a collection whose member file changed a key (`sockeye_kokanee` with `--parent 9U54XAND`; `flow` and `habitat_modelling` with their default parent), then live where the dry run says anything would change. `0270` never removes a member, so a note-only change needs no run
-- [ ] Confirm the kept item is a member of every collection the dropped one was in
+- [x] Where a merge dropped a key a member file names (`data/sockeye_kokanee_members.csv` names A56NJA3Z and MK6VKBZX in its notes; read the rest from Phase 1), change the note, or the key where the kept key differs; `data/habitat_modelling_members.csv` and `data/flow_members.csv` only where they name a dropped key (they name the kept Gottesfeld key today)
+- [x] Where a kept key differs from a key cited elsewhere (`data/literature_evidence.csv`, `data/life_history_timing.csv`, `research/kokanee_sockeye.md` cite `gottesfeld_rabnett2007SkeenaFish`), change the citing rows and run `0280`; where the kept key is the cited one nothing changes
+- [x] `0270 --dry-run` only for a collection whose member file changed a key (`sockeye_kokanee` with `--parent 9U54XAND`; `flow` and `habitat_modelling` with their default parent), then live where the dry run says anything would change. `0270` never removes a member, so a note-only change needs no run
+- [x] Confirm the kept item is a member of every collection the dropped one was in
 
 ## Phase 5: Update the stores and push
 
