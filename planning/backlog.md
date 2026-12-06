@@ -165,8 +165,8 @@ row of `research/bayesian_alignment.md`'s settings table, which `data-raw/bayesi
 `track:gradient`: #235 done in move 15 and #317 in PR #321; #320 next, on
 `data-raw/sample_site_gradient_check.R` and `research/field_gradient.md`, which no open move holds; then #322, which
 also edits `data-raw/site_gradient_check.R`, `CLAUDE.md` and `research/fdis_export.md` (`research/fdis_export.md` is in
-moves 29 and 32, `CLAUDE.md` in every open move but 29 to 31), so it runs beside no open move: move 29's gate settles
-whether #322 or #266's fold of `research/fdis_export.md` goes first, and #322 and move 32 run one after the other; #71 a member; its windows and lidar wait on fresh#257). Move 9 split into the
+move 32, `CLAUDE.md` in moves 13, 25 to 28 and 32), so it runs beside none of those moves: move 29 folded
+`research/fdis_export.md` first (#266, PR #364), so #322 adds to the folded file, and #322 and move 32 run one after the other; #71 a member; its windows and lidar wait on fresh#257). Move 9 split into the
 two on 2026-11-18, at its gate. A track item or single that only adds or rewords a row of `research/README.md`
 or a line of `CLAUDE.md` or `scripts/README.md`, files most moves edit, is not ordered against the moves: whichever
 merges second merges `main` in; the orders written here are for files where the order changes the work (a fold, a
