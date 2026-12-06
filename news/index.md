@@ -1,5 +1,17 @@
 # Changelog
 
+## knowledge 0.10.3
+
+- Bull trout and grayling life history split by topic
+  ([\#344](https://github.com/NewGraphEnvironment/knowledge/issues/344),
+  [\#264](https://github.com/NewGraphEnvironment/knowledge/issues/264),
+  [\#292](https://github.com/NewGraphEnvironment/knowledge/issues/292)).
+  `research/bull_trout_life_history.md` becomes four files and
+  `research/grayling_life_history.md` six, each under the research-file
+  check’s limits with every quote whole;
+  `scripts/0280-literature-verify.R` checks the ten files, and
+  `research/README.md` and `inst/NOTICE.md` point to them.
+
 ## knowledge 0.10.2
 
 - Kokanee and sockeye literature store

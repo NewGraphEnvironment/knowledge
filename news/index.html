@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">knowledge</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,9 +40,13 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/v0.10.3/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.10.3" id="knowledge-0103">knowledge 0.10.3<a class="anchor" aria-label="anchor" href="#knowledge-0103"></a></h2>
+<ul><li>Bull trout and grayling life history split by topic (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/344" class="external-link">#344</a>, <a href="https://github.com/NewGraphEnvironment/knowledge/issues/264" class="external-link">#264</a>, <a href="https://github.com/NewGraphEnvironment/knowledge/issues/292" class="external-link">#292</a>). <code>research/bull_trout_life_history.md</code> becomes four files and <code>research/grayling_life_history.md</code> six, each under the research-file check’s limits with every quote whole; <code>scripts/0280-literature-verify.R</code> checks the ten files, and <code>research/README.md</code> and <code>inst/NOTICE.md</code> point to them.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.10.2" id="knowledge-0102">knowledge 0.10.2<a class="anchor" aria-label="anchor" href="#knowledge-0102"></a></h2>
 <ul><li>Kokanee and sockeye literature store (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/304" class="external-link">#304</a>). The group’s <code>species/sockeye_kokanee</code> collection grows from 10 to 63 items (<code>data/sockeye_kokanee_{members,additions}.csv</code>, <code>0270</code>) and is built into a new <code>sockeye_kokanee</code> store, which also joins <code>habitat_modelling</code>’s build list (465 to 505 documents). <code>research/kokanee_sockeye.md</code> sets out how the two forms of O. nerka are told apart, its 26 quotes checked by <code>0280</code>, and offers <code>link</code> a counting rule for kokanee presence in <code>link</code>’s own fields: over the 137 groups <code>link</code>’s presence review left pending at v0.95.1, it marks 126 present and leaves 11 undecided (<code>data-raw/kokanee_presence_rules.R</code>, which first reproduces the five counts <code>link</code> states).</li>
