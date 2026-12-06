@@ -189,7 +189,7 @@ and Poulin 1975, Stuart and Chislett 1979, Butcher et al. 1981, Northcote 1993 a
 
 ## What the documents read here do not settle
 
-This file adds no gap of its own to those in `grayling_movements.md` and `grayling_forms.md`.
+This file adds no gap of its own to those in `grayling_movements.md` and `grayling_forms.md`, where the studies cited only through reviews are listed.
 
 ## How the quotes are checked
 

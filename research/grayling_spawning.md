@@ -29,8 +29,8 @@ depth, velocity and substrate values are the evidence table's grayling rows, and
   watched it: in the Sukunka it was estimated, from fry development, at mid-May to early June; in the Parsnip, from
   water temperature and fry emergence, at late May to late June, an estimate the tagged fish suggest may run a week
   late; in Adsett Creek (Liard) at mid to late May. The run starts as
-  the ice goes and spawning as the water nears 4 °C. No redd is built: eggs go into small, loose gravel. Spawning
-  sites in the Williston watershed are known only as suspected areas, inferred from tagged fish and fry.
+  the ice goes and spawning as the water nears 4 °C. No redd is built: eggs go into small, loose gravel (the
+  quotes are in `grayling_spawning_sites.md`). Spawning sites in the Williston watershed are known only as suspected areas, inferred from tagged fish and fry.
 
 ## When and where do they spawn?
 
@@ -203,6 +203,7 @@ natal habitat:
   evidence table's grayling rows.
 - **Spawning dates seen, not inferred, in BC.** The Sukunka dates come from fry development, the Parsnip dates from
   water temperature and fry emergence, and the Adsett Creek dates are given as apparent.
+- **Primary studies cited only through reviews.** They are listed in `grayling_forms.md`.
 
 ## How the quotes are checked
 

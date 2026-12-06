@@ -31,6 +31,8 @@ depth, velocity and substrate values are the evidence table's grayling rows, and
 - **Eggs hatch in weeks.** Incubation takes from about a week in warm water to about a month in cold, and fry leave
   the gravel a few days after hatching, in June or early July in the Williston and Liard streams studied.
 
+## What do spawning sites look like, and do fish return to them?
+
 **Why spawning and summer streams can differ.** Across the range, Hagen et al. 2026, citing Tack 1980, Butcher et al.
 1981, Ridder 1994 and 1998 and Stewart et al. 2007:
 
@@ -151,7 +153,7 @@ In the Nation (BC), Cowie and Blackman give June as the usual emergence:
 
 ## What the documents read here do not settle
 
-This file adds no gap of its own to those in `grayling_spawning.md`.
+This file adds no gap of its own to those in `grayling_spawning.md`. Studies cited only through reviews are listed in `grayling_forms.md`.
 
 ## How the quotes are checked
 

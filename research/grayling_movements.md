@@ -32,6 +32,7 @@ depth, velocity and substrate values are the evidence table's grayling rows, and
 - **Winter in big water.** Grayling overwinter in larger rivers, lakes, deep pools or spring-fed water. In the
   Parsnip, tagged fish wintered spread along the mainstem, many in shallow, faster water. The flooding of the Peace,
   Finlay and Parsnip mainstems under Williston Reservoir took much of this habitat and is the likeliest reason grayling
+  were lost from the reservoir's direct tributaries (the Williston and Upper Peace core areas).
 
 ## When do they migrate?
 
@@ -227,6 +228,7 @@ numbers:
   follows fry or juveniles through a winter. The Williston syntheses assume, not show, that juvenile and winter habitats
   overlap. Adult winter habitat in the Williston watershed rests on one winter of Parsnip radio telemetry and the later
   acoustic telemetry.
+- **Primary studies cited only through reviews.** They are listed in `grayling_forms.md`.
 
 ## How the quotes are checked
 

@@ -177,6 +177,7 @@ tributary (its discussion):
 - **Rearing in the Parsnip's other tributaries.** Fry were found in 6 of 13 Parsnip tributaries sampled in 2005 (the
   Table and Anzac not sampled), and none were caught or seen in the Table's tributaries; what these tributaries
   contribute is not measured.
+- **Primary studies cited only through reviews.** They are listed in `grayling_forms.md`.
 
 ## How the quotes are checked
 
