@@ -55,3 +55,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-06 (resume to PR)
+
+- Phases 1 to 6 done: ten duplicate items merged into eight, seven scans replaced by OCR, `sockeye_kokanee` (49 to 56 documents) and `habitat_modelling` (505 to 511) updated and pushed, NEWS, README and CLAUDE.md updated; `devtools::test()` 2847 passes, 0 failures.
+- Owner answer in the pane: Gottesfeld and Pearce pairs merged on the newer key; six swap issues filed in citing repositories; #385 filed for three more scans; #318's body rewritten to its remainder.
+- `/code-check branch`: five rounds, ended by enumeration (97 claims); round 2 and round 4 each found defects inside the previous round's fix. Verdict in `review-verdict.md`.
+- Commits: c6c8933f, f5e58790, the Phase 5 and 6 commit, review-round fixes; see `git log`.
+- Next: `/planning-archive`, `/gh-pr-push`; the backlog tick after the merge.

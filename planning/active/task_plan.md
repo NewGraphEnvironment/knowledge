@@ -71,10 +71,10 @@ No plan gate was held in the pane: this baseline was drafted by a session `/back
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()` from the root); no code file changes in this plan, so no new test is owed
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion, then `/gh-pr-push` with `Closes #357`, `Closes #353` and `Closes #352`, and `Closes #318` only if every capture was settled
+- [x] Tests pass (`devtools::test()` from the root); no code file changes in this plan, so no new test is owed
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [ ] `/planning-archive` on completion, then `/gh-pr-push` with `Closes #357`, `Closes #353` and `Closes #352` (not #318: three captures remain, its body is edited to them)
 
 Each change is proved by its own evidence: a merge by the no-op dry run reading `done`, the dropped item and its children read as deleted through the Web API, and `dc:replaces` on the kept one; an OCR by its word count and first page; a store update by its before-and-after document counts and `ACTION=check`.
 
