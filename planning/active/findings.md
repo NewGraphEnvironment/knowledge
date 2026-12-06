@@ -121,7 +121,7 @@ Probed before folding, through `crd_zot_snapshot()` and the committed tables:
   `log.json`'s. By naming kind: `fraser` 283 (255 harvest, 27 key-named, 1 filename: `0.pdf`), `pine` 5 (all
   filename; two of them, Stuart & Chislett 1979 and Tredger & Wightman 1977, hold no text), `peace` 117 (113
   key-named, 4 `MACK__*.pdf` harvest). 405 documents: 140 key-named, 259 harvest-named, 6 by filename.
-- Filename-named, each read and found in the group: `fraser/0.pdf` is FINS Consulting's 2016 Batnuni assessment
+- Filename-named, each read and found in the group: `fraser/0.pdf` is a 2016 fish presence and habitat assessment of the Batnuni area
   (`XTMQHJGT`, whose PDF `W8CW5WQ6` is stored as `WILL__52388.pdf`; text 1.00 of the store's first 400 words);
   `guppy_2006_peace_crossing_inventory.pdf` is Guppy's *Peace River Stream Crossing Structure Inventory 2006* (one
   item, `JVN2N7DW`; text 1.00); `culling_1999` `4C2MRQJ5` (0.99); `fwcp_2017` fits two items holding the same text,
