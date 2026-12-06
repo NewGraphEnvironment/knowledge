@@ -141,13 +141,13 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
   each unit (1, 2, 3, `unmatchable`), a record matched to two units flagged as `knw_bcfishobs_match()` flags `many`;
   `tests/testthat/test-bcfishobs_match_workbook.R` on the internal core, with fixtures for each class, an undated unit,
   an unplaced unit, a two-method unit and a pooled char code.
-- [ ] `data-raw/workbook_bcfishobs_class.R` (new; `data-raw/README.md` row): counts per class by year and species
+- [x] `data-raw/workbook_bcfishobs_class.R` (new; `data-raw/README.md` row): counts per class by year and species
   (per method, labelled not additive), the `in_fdis` cross-tab, the sensitivity table and the snapshot's count and newest
   date; it stops unless units and `n_caught` over the classes and `unmatchable` equal those of `fiss_site_species.csv`,
   every class-1 record's collection is in the export, and the `in_fdis` agreement falls inside a band stated in the
   script before the run. Log `scripts/logs/fdis/<yyyymmdd>_workbook_bcfishobs_class.txt`; the table gate answer 2
   names.
-- [ ] The class-3 rate against the current snapshot (gate answer 3), stated with that snapshot's count and newest date.
+- [x] The class-3 rate against the current snapshot (gate answer 3), stated with that snapshot's count and newest date.
 - [ ] `research/fdis_export.md`, "The submission workbooks": the classes and counts, the effort read, the "no workbook
   postdates 2020" sentence re-verified; header `**Verified:**`, `**Issues:**` (#345, #346, #333) and `**Produced by:**`
   (the new scripts and logs).
