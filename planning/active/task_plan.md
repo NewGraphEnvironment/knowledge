@@ -178,9 +178,9 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 - [x] `lintr` per file, linter and line against a worktree of `origin/main`: no new lint
 - [x] `devtools::document()` and `pkgdown::check_pkgdown()` clean
 - [x] `/code-check branch` clean (three-round floor): Phases 1 and 2, five rounds, ended by enumeration; Phase 3 needs its own round
-- [ ] The public sweep over the branch's tracked files and commit messages: no host, machine or service names in the new
+- [x] The public sweep over the branch's tracked files and commit messages: no host, machine or service names in the new
   logs, research files, NEWS or the PR body
-- [ ] PWF checkboxes match landed work
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive`, then `/gh-pr-push` (`Closes #346`, `Closes #333`, `Closes #359`, `Closes #345`)
 
 How each change is proved: the method move by a pinned label table and `0250`'s byte-identical reruns; the effort fix

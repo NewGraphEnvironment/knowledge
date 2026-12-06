@@ -62,7 +62,7 @@ mandate; the merge stays with me.
 
 ## Phase 0 and Phase 1, 2026-12-06
 
-- Resumed in the `knowledge-345` worktree on m4; `main` merged in (#368's backlog pass); the owner's gate answers read
+- Resumed in a worktree; `main` merged in (#368's backlog pass); the owner's gate answers read
   from #345's body and recorded; #344 not merged, so the owner's word: Phases 1 and 2 now, Phase 3 and the PR after it
   (written into #345's body).
 - Phase 1: `knw_fiss_method()` (0250's reading, moved; 0250 reruns byte-identical); `knw_fiss_visits()` reads effort
