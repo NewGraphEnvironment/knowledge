@@ -157,17 +157,17 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 4: Commit, review, PR
 
-- [ ] `/code-check` after the last edit to `planning/backlog.md`, before its commit
-- [ ] Step 8 on this branch, never `main`: open any row whose PR has merged (`prwaits`), commit
+- [x] `/code-check` after the last edit to `planning/backlog.md`, before its commit
+- [x] Step 8 on this branch, never `main`: open any row whose PR has merged (`prwaits`), commit
   `planning/backlog.md` ("Backlog pass: 0 moves, 2 batches, 0 closures"), push the branch
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #368` outside any code span (no agreed
   closures)
 
 ## Validation
 
-- [ ] Tests pass (no code changes: `planning/backlog.md` only)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (no code changes: `planning/backlog.md` only)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification: `backlog_moves.sh unplaced` over the frozen set prints nothing but #368; `lanes` exits 0 or 4 and leaves no new

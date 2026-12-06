@@ -53,3 +53,14 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Build, 2026-12-06
+
+- Resumed in the existing worktree; merged `origin/main` (moves 23 and 29 merged, #331 done); the owner's gate answers
+  (2026-12-06, both option a) read from #368's body and recorded under the decisions.
+- Phases 1 to 3: frozen set restored; re-list at the go (7 closed since the report, #275 made a single); pass applied
+  to `planning/backlog.md`; coverage, public scan, tick check, lanes and model read pass; #369 filed, #361 labelled,
+  #177, #345 and #358 edited.
+- Phase 4: `/code-check branch`, five rounds, ended clean with no defect inside a fix (rounds 1 to 4 each found one
+  instance of drafted state not re-measured at the go). Commits 4ca194e2, 4a581777, 8ea6c9b8, 32a58a40, ebe48a89.
+- Tests: no code changed (`planning/` only).
