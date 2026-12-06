@@ -83,3 +83,17 @@ mandate; the merge stays with me.
   lint clean but the scripts' header lines.
 - Commits: 5c68ef05 to 4f01151b.
 - Next: `/code-check branch` over Phases 1 and 2; Phase 3 once #344 merges.
+
+## Code-check over Phases 1-2, the merge and Phase 3, 2026-12-06
+
+- `/code-check branch`: rounds 1-5 over Phases 1-2 (findings fixed in b6a87912, 6841a11e, eded98b7, 38b74296,
+  8a97a495); round 4 found a defect inside round 3's fix, so round 5 enumerated 47 restatements and 13 stops, and
+  `review-enumeration.md` re-measures its five failures; verdict at 8872bf6f. Issues filed from the rounds: #386 (area
+  from one pass), #387 (two species labels).
+- #344 merged (PR #378); origin/main merged in (ae92aa5e, NEWS and the grayling header resolved by hand).
+- Phase 3: `research/grayling_habitat.md` folded, 4,040 to 2,615 words, tables byte-identical (66622a19); README row;
+  NEWS line. Full suite after the merge: 2,906 pass, 3 skipped.
+- In flight at this entry: code-check round 6 over the merge and Phase 3 (findings to `planning/active/review-round6.md`).
+- Next: fix round 6's findings (a round 7 if any is inside a fix), re-record the verdict with ROUNDS=6+, tick
+  Validation, the public sweep, `/planning-archive`, `/gh-pr-push` (Closes #346, #333, #359, #345; name #381, #384, #386,
+  #387 as filed). Owed after merge: mark the evidence rebuild in #177's body.
