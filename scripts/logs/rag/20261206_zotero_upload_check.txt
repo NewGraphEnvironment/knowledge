@@ -27,5 +27,6 @@ PASS (z) a child carrying reportId text is not a parent: FRAN 105: K0000004 | 2/
 PASS (aa) a file that landed since the listing is not attached again: FRAN 107: K0000001 (re-filed, 1 already held) | 1/1 attached, 0 skipped [uploaded] | Report 107
 PASS (ab) a listing over 100 items is read to its last page: no writes; === FRAN (JVPHQ8KK): 1 targeted | 1 filed | 0 new | 0 to re-file | 0 ambiguous ===
 PASS (ac) a dry run prints the sets with parent keys and writes nothing: === FRAN (JVPHQ8KK): 3 targeted | 0 filed | 1 new | 1 to re-file | 1 ambiguous === | ambiguous 111: parents K0000003,K0000004 (skipped) | new: 112 | re-file 110 onto K0000001
+PASS (ad) a '#' in a document's name is percent-encoded: A report: Progress%20Report%20Final%233_1666.pdf
 
-29 of 29 passed
+30 of 30 passed

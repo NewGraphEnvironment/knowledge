@@ -64,5 +64,6 @@ FAIL (ac) a dry run prints the sets with parent keys and writes nothing: no re-f
 
 filed 0 report(s)
 
+FAIL (ad) a '#' in a document's name is percent-encoded: document URLs: ['https://a100.gov.bc.ca/pub/acat/documents/r59949/Progress Report%20Final#3_1666.pdf']
 
-23 of 29 passed
+23 of 30 passed

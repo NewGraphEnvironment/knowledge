@@ -167,7 +167,11 @@ def report_page(rid):
     """
     import html as _h
     raw = fetch(f"{ACAT}/pub/acat/public/viewReport.do?reportId={rid}", timeout=60).decode("utf8", "ignore")
-    docs = sorted(set(ACAT + m for m in DOC_RE.findall(raw)))
+    # A document's href is percent-encoded here, where its URL is built: EcoCat serves names
+    # holding `#` (report 59949's "...ProgressReport#3_..."), which a fetch of the raw href reads
+    # as a fragment and asks for a truncated path (404). `%` stays safe, so an escape EcoCat
+    # already wrote is not encoded twice, and doc_name() unquotes back to the same name.
+    docs = sorted(set(ACAT + urllib.parse.quote(m, safe="/%") for m in DOC_RE.findall(raw)))
 
     def field(label):
         m = re.search(label + r"\s*:\s*</B>\s*(?:&nbsp;)*\s*([^<]{2,300})", raw, re.I)

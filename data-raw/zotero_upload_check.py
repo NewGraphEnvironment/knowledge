@@ -51,7 +51,10 @@ Cases:
       "reportId" is not read as a parent; (aa) a re-file onto a parent that gained one chosen
       file since the listing attaches only the other; (ab) a listing over 100 items is read
       to its last page; (ac) a dry run prints the new, re-file and ambiguous sets with the
-      parent keys and writes nothing.
+      parent keys and writes nothing;
+  (ad) report_page() percent-encodes a `#` in a document's name (EcoCat report 59949's,
+      whose raw href a fetch reads as a fragment), keeps an escape already written, and
+      doc_name() gives the name back.
 
 Exit status 1 when any case fails.
 ---------------------------------------------------------------------------
@@ -66,6 +69,7 @@ m270 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(m270)
 z = m270.z
 BASE = z.BASE
+REAL_REPORT_PAGE = z.report_page          # install() stubs it; (ad) runs the real one
 S3 = "https://s3.fake.invalid/upload"
 PDF = b"%PDF-1.4 fake bytes " + b"x" * 600
 NOW = datetime.datetime.now(datetime.timezone.utc)
@@ -537,6 +541,26 @@ def case_ac():
     return " | ".join(ln.strip() for ln in out.splitlines() if ln.strip() and not ln.startswith("filed"))
 
 
+def case_ad():
+    fake = Fake()
+    install(fake)
+    page = ('<H2>Report: A report</H2><B>Author:</B>&nbsp; Someone<BR>'
+            '<a href="/pub/acat/documents/r59949/Progress Report%20Final#3_1666.pdf">a</a>')
+    real_fetch, real_page = z.fetch, z.report_page
+    z.report_page = REAL_REPORT_PAGE
+    z.fetch = lambda url, timeout=90: page.encode() if "viewReport.do" in url else real_fetch(url, timeout)
+    try:
+        title, _, _, docs = z.report_page("59949")
+    finally:
+        z.fetch, z.report_page = real_fetch, real_page
+    want = z.ACAT + "/pub/acat/documents/r59949/Progress%20Report%20Final%233_1666.pdf"
+    assert docs == [want], f"document URLs: {docs}"
+    assert urllib.parse.urlsplit(docs[0]).fragment == "", f"a fragment in {docs[0]}"
+    name = urllib.parse.unquote(docs[0].rsplit("/", 1)[-1])[:120]
+    assert name == "Progress Report Final#3_1666.pdf", f"name: {name!r}"
+    return f"{title}: {docs[0].rsplit('/', 1)[-1]}"
+
+
 CASES = [
     ("a", "4xx at file authorization", failed_upload({"auth": 403})),
     ("b", "S3 HTTPError", failed_upload({"s3": "http"})),
@@ -567,6 +591,7 @@ CASES = [
     ("aa", "a file that landed since the listing is not attached again", case_aa),
     ("ab", "a listing over 100 items is read to its last page", case_ab),
     ("ac", "a dry run prints the sets with parent keys and writes nothing", case_ac),
+    ("ad", "a '#' in a document's name is percent-encoded", case_ad),
 ]
 
 if __name__ == "__main__":
