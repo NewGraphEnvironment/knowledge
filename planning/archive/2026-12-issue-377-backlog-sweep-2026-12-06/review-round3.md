@@ -26,7 +26,7 @@ Index, diff and changed files read from file.
 - #371's closed line: #177, #180, #232 carry no labels; the move umbrellas filed since (#345, #357, #358, #382) carry no
   `umbrella` label.
 - Public text: no host, machine name, port, credential path or home path in the diff's added lines; the one mention of
-  soul (review-round1.md) matches how origin/main's CLAUDE.md already names it.
+  the skills repository (review-round1.md) matches how origin/main's CLAUDE.md already names it.
 
 ## Findings
 

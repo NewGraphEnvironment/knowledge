@@ -12,7 +12,7 @@ Index, diff and changed files read from file.
 
 ## What was checked
 
-- Parser (`backlog_moves.sh` at the published soul tree): `list`, `lanes`, `free` and `next` exit 0 on
+- Parser (`backlog_moves.sh` in the skills repository's published tree): `list`, `lanes`, `free` and `next` exit 0 on
   `planning/backlog.md`. `list` reads moves 35 (#382: 33, 34), 36 (#374: 35) and 37 (#369: none), and the new
   waits-on cells of moves 11 (`10, 34, 36`) and 28 (`..., 33, 34, 35, 36`). `lanes` prints exactly the seven new CLASH
   pairs the report names (11-36, 28-35, 28-36, 33-35, 34-35, 34-36, 35-36). Move 37 is FREE against every move, and no
