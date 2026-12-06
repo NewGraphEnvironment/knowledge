@@ -133,7 +133,7 @@ and files the rest (#358's rule for a batch that is more than one PR).
 
 - [x] `devtools::test()` passes (the package tests do not read these scripts; the batch checks above carry the weight).
 - [x] `/code-check branch` over the whole branch, three-round floor.
-- [ ] `/planning-archive`, then `/gh-pr-push` with `Bump: patch` and `Closes #337`, `Closes #334`, `Closes #338` and
+- [x] `/planning-archive`, then `/gh-pr-push` with `Bump: patch` and `Closes #337`, `Closes #334`, `Closes #338` and
   `Closes #358` in the body.
 
 ## Validation
@@ -141,7 +141,7 @@ and files the rest (#358's rule for a batch that is more than one PR).
 - [x] Tests pass
 - [x] `/code-check` clean (each batch, then once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved:
 
