@@ -87,7 +87,7 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 - [x] At the resume (2026-12-06) #344 (move 30) was a parked plan, unmerged; the owner's word then: build Phases 1 and 2
   now (they edit neither `research/README.md` nor the pointer lines move 30 rewrites), push them, and hold Phase 3 and
   the PR until #344 has merged.
-- [ ] Before Phase 3: #344 merged; `git fetch -q origin && git merge origin/main`; otherwise build nothing of Phase 3.
+- [x] Before Phase 3: #344 merged (PR #378, 2026-12-06); `git fetch -q origin && git merge origin/main`; otherwise build nothing of Phase 3.
 - [x] Re-read #345's body against this plan, and read the owner's answers in its last `### Answered at the plan gate`
   subsection; record each under "Decided at the gate" and take it out of `## Open decisions` (the heading goes with the
   last one).
@@ -159,13 +159,13 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 
 ## Phase 3: `research/grayling_habitat.md` folded (batch 51, #359)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 345 <branch> --batch 51`; the same stop rule.
-- [ ] Fold the file into one topic statement under the research-file check's limits (3,000 prose words; 4,793 words
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 345 <branch> --batch 51`; the same stop rule.
+- [x] Fold the file into one topic statement under the research-file check's limits (3,000 prose words; 4,793 words
   today with Phase 1's edits still to come), leading with what is now known, keeping its path and every heading
   `research/README.md`, `research/baseline_anchoring.md`, `CLAUDE.md`, `data-raw/README.md`, `inst/NOTICE.md` and
   `NEWS.md` cite (grep each before and after); header `**Produced by:**` carries the reruns.
-- [ ] `research/README.md`'s row says what the file now covers.
-- [ ] `research_check.sh` passes on `research/grayling_habitat.md` and `research/fdis_export.md`.
+- [x] `research/README.md`'s row says what the file now covers.
+- [x] `research_check.sh` passes on `research/grayling_habitat.md` and `research/fdis_export.md`.
 
 ## Owed at the end (reported, done after merge)
 
