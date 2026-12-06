@@ -83,7 +83,7 @@ record's EcoCat report (`acat_report_url`'s `reportId`):
   electrofishing-only export lacks, so class 2 is mostly other methods.
 - Of the 23,512 records with a same-report, same-species, same-date unit, the nearest sits at 0 m for 61.9 %, within
   10 m for 75.1 %, 50 m 93.1 %, 100 m 96.6 %, 250 m 97.7 % (99th percentile 5.1 km).
-- Units matched (rows of the table, before collapsing methods): same day 50 m 22,155; ±1 day 50 m 22,287; same day
+- Rows matched (site × species × method, before collapsing methods into units): same day 50 m 22,155; ±1 day 50 m 22,287; same day
   100 m 22,988; ±1 day 100 m 23,136; same day 250 m 23,404; ±1 day 250 m 23,559. Char pooled (BT, DV and hybrids)
   gives the same counts at every setting. The owner chose the same day and 100 m.
 - At the default, the unmatched rows' nearest same-report, same-species, same-date record sits a median 746 m away

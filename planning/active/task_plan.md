@@ -77,8 +77,9 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 ### Decided in Phase 2 (the owner, 2026-12-06)
 
 4. **The match tolerance:** the same day and 100 m, exact species (asked because the class-3 count moved across the
-   sensitivity table: 4,338 units at 50 m, 3,505 at 100 m, 2,934 at ±1 day and 250 m, of 26,493 placeable dated
-   units). The full table goes in the log and `research/fdis_export.md`, so the spread is stated beside the rate.
+   sensitivity table: 4,338 rows at 50 m, 3,505 at 100 m, 2,934 at ±1 day and 250 m, of 26,493 placeable dated
+   rows; these were site × species × method rows, though the question said units: on units, the script's table, class 3
+   is 3,755, 2,953 and 2,423 of 25,579 matchable, 15 %, 11.5 % and 9.5 %). The full table goes in the log and `research/fdis_export.md`, so the spread is stated beside the rate.
 
 ## Phase 0: start conditions
 
@@ -148,7 +149,7 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
   script before the run. Log `scripts/logs/fdis/<yyyymmdd>_workbook_bcfishobs_class.txt`; the table gate answer 2
   names.
 - [x] The class-3 rate against the current snapshot (gate answer 3), stated with that snapshot's count and newest date.
-- [ ] `research/fdis_export.md`, "The submission workbooks": the classes and counts, the effort read, the "no workbook
+- [x] `research/fdis_export.md`, "The submission workbooks": the classes and counts, the effort read, the "no workbook
   postdates 2020" sentence re-verified; header `**Verified:**`, `**Issues:**` (#345, #346, #333) and `**Produced by:**`
   (the new scripts and logs).
 - [ ] `NAMESPACE`, `_pkgdown.yml` (`knw_bcfishobs_match_workbook`), `scripts/README.md` (`0250`'s new output),
