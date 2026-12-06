@@ -1,11 +1,13 @@
 # Habitat literature: what the sources say about CH and BT thresholds
 
 **Verified:** 2026-12-05, re-read against the 1,304 rows of `data/literature_evidence.csv` (#311; first written
-2026-09-30) · **Issues:** #19 (this); input to NewGraphEnvironment/link#284 · **Produced by:**
+2026-09-30); "Chinook's baselines" 2026-12-05 (#331) · **Issues:** #19 (this); input to NewGraphEnvironment/link#284;
+#331 (chinook's baselines) · **Produced by:**
 `data/literature_evidence.csv`, gated by `scripts/0280-literature-verify.R`: the 2026-12-01 run
 (`scripts/logs/habitat/20261201_literature_verify.csv`) found each of the 1,244 quotes in its PDF (1,237 rows) or, for 7
-abstract-only rows, in the Zotero item's abstract and passed the other 60 `none` rows. It was not rerun for this reading: no quote, value, page or key has
-changed since it ran. Sources are in the group library's `Fisheries/habitat_modelling` collection (`scripts/0270`)
+abstract-only rows, in the Zotero item's abstract and passed the other 60 `none` rows; the 2026-12-05 run
+(`20261205_literature_verify.csv`), after #331's corrections, found the same. The chinook section's retune is
+`scripts/logs/habitat/20261205_baseline_repick-CH_rear.*` and `20261205_tune_*-ch-*`. Sources are in the group library's `Fisheries/habitat_modelling` collection (`scripts/0270`)
 and the `habitat_modelling` store.
 
 **Scope.** This file's conclusions are about CH and BT, the two species link's parameters first needed sources for.
@@ -43,7 +45,7 @@ Table 1 (p. 6). Tracing each value back through it:
 | `spawn_channel_width_min` | 4 m | Uncited in Rebellato. There, modelled channel width (Thorley et al. 2021, our model) is "a surrogate for discharge" wherever modelled MAD was unavailable, i.e. outside the Fraser and the Bulkley: a screening device, not a habitat limit. The field measurements that bound it are Woll 2017 Table 16, "Channel size < 4m" = Not Suitable, and Cooney & Holzer, BF < 3.7 m = None. |
 | `spawn_mad_min` | 0.46 m³/s | **No source.** Rebellato cites five works; none of them gives a discharge threshold. Bjornn & Reiser and Neuman & Newcombe were read through OCR. |
 | `rear_gradient_max` | 0.0549 | Rebellato gives 0–5 %, citing Woll 2017 and Porter 2008. **Neither states 5 %.** Woll 2015 (Mat-Su) rates juvenile CH "No potential" above 5 %. Beamer 2013 found no non-natal juveniles above 6.5 %. |
-| `rear_mad_min` | 0.28 m³/s | Agrawal et al. 2005, through Sheer et al. 2009 p. 13. |
+| `rear_mad_min` | 0.28 m³/s | Agrawal et al. 2005, through Sheer et al. 2009 p. 13: ocean-type fall-run chinook on the northern California coast. Woll 2015 gives 0.5 m³/s for stream-type chinook in the Mat-Su (row 412), which we propose (below). |
 | `rear_channel_width_min` | 1.5 m | **No source.** Uncited in Rebellato; like the spawning width, it is a discharge surrogate there. |
 | `cluster_bridge_*` | 10 km, 5 % | Rebellato p. 7, rearing criterion 4, for CH, coho and steelhead: a design rule with no literature behind it. **Nothing for BT.** |
 | `rear_lake_ha_min`, `rear_wetland_ha_min` | — | No source for CH or BT. Rebellato's ≥ 200 ha lake rule is for sockeye; its wetland rule is for coho. |
@@ -54,6 +56,97 @@ found in steep reaches (Cannings & Ptolemy 1998, up to 30 %; the provincial guid
 default) were added with #234 and are read in `access_gradients.md`, with Washington's manual, whose 20 % is its
 own limit on where bull trout are expected to use. The first two are observations of where bull trout are, not tests
 of passage.
+
+## Chinook's baselines: what we propose, and what the retune shows
+
+*Checked 2026-12-05 (#331), on link v0.106.0 and the published tuning run (`20261103_0838`, link's minimal network).*
+
+**What link holds.** Among its limits for chinook, link's `default` holds six numbers for where it rears and spawns: a
+steepest gradient, a narrowest channel and a smallest mean annual discharge (MAD) for each stage. (It also holds a
+largest rearing MAD and the near-river exception below, which this check leaves alone.) bcfishpass's own configuration in link holds
+the same six. Most of them trace to Rebellato et al.'s Table 1 (the table above), which cites sources that do not give
+them.
+
+**What we asked.** Can each number rest on the literature we hold, and does starting the tuning from those numbers change
+what it picks? A number's **standing** says what it rests on: `grounded` (a source gives it), `borrowed` (another model
+uses it and no source we hold gives it) or `placeholder` (nothing better is known). Its **purpose** says whether it is
+meant as a limit on where chinook live (`biological`) or as a screen that keeps the model to likely streams
+(`screening`).
+
+**What we propose** (each a row of `inst/method/baselines.csv`, with every row of `data/literature_evidence.csv` it
+rests on):
+
+| stage | number | link now | proposed | standing | the evidence, for and against |
+|---|---|---|---|---|---|
+| rearing | gradient max | 5.49 % | 5.49 % | grounded | for: 5 % in the Interior Columbia (row 12) and the Mat-Su (row 40); against: 6.5 % to 10 % in other tables and surveys (rows 45, 37, 401, 57, 50) |
+| rearing | channel width min | 1.5 m | 1.5 m | placeholder | no source gives it, so it is a screen (rows 5, 69); against any floor: the smallest interior streams rate highest (row 43) |
+| rearing | MAD min | 0.28 m³/s | **0.5 m³/s** | grounded | Woll 2015's stream-type Mat-Su chinook (row 412); 0.28 is an ocean-type California model (rows 118, 120) |
+| spawning | gradient max | 4.49 % | 4.49 % | grounded | 1 % to 4 % in Bartz et al.'s capacity model (row 239); 5 % in the Interior Columbia (row 11) |
+| spawning | channel width min | 4 m | 4 m | grounded | 4 m in Busch et al. (row 24) and Woll et al. 2017 (row 36); 3.6 m wetted in the Interior Columbia (row 16) |
+| spawning | MAD min | 0.46 m³/s | 0.46 m³/s | borrowed | bcfishpass's value, printed in Rebellato's Table 1 (row 117), where none of the five sources it cites gives it; no source gives a spawning MAD minimum |
+
+Only the rearing MAD changes. Link writes a limit at the upper edge of its class, so 5 % is held as 5.49 % and 4 % as
+4.49 %. The 0.5 m³/s floor is Woll's juvenile summer table: mean annual flow under 0.5 m³/s rates no rearing potential
+(row 412; the winter table the same, row 417). Woll's chinook are nearly all stream-type, spending a year in fresh water;
+0.28 m³/s comes from a model of ocean-type fall-run chinook on the northern California coast. Woll's flows come from a regional regression on drainage area and precipitation, not from wet's
+model, so the floor is a value carried from one flow model to another (#137). Where chinook were caught bears on it
+too, though no register row cites it: on FDIS visits, after effort, chinook were caught under 0.5 m³/s at 0.14 to 0.61
+times the average size class's rate (`chinook_stream_size.md`, #52).
+
+**How the retune judged it.** The tuning scores every rule on a grid by how well it predicts chinook in groups it was
+not fitted to (the score; lower is better). The rules the records cannot rank against the best, within one standard
+error, are the region, and among them the tuning picks the one fewest parts from its starting rule. So a start never
+moves a score or the region: it chooses only among rules the records cannot tell apart. The tuning reads two starts,
+link's width rule and the same rule with a MAD floor in place of the width (the flow start), both without the near-river
+exception link's `default` carries (a small stream counts as rearing within 1000 m of a large river, its `rear_river_*`
+columns): the
+tuning's grid counts parts from link's size and gradient alone (`R/tune_grid.R`).
+
+**What it shows.** Retuned from the proposed start (a development run, and the same picks read offline from the saved
+table on link's minimal network and on #92's full network), every rule scores as before, and:
+
+| reading | pick from the width start | pick from the flow start, now | pick from the flow start, proposed |
+|---|---|---|---|
+| minimal network (published) | `mad>=0.75\|g<=0.09\|Q3@D1000`, the best | MAD 0.28: 25.7 behind (SE 27.4) | MAD 0.5: 7.6 behind (SE 17.7) |
+| #92's full network | `mad>=0.75\|g<=0.11\|Q3@D1000`, the best | MAD 0.28: 24.8 behind (SE 26.9) | MAD 0.5: 6.5 behind (SE 17.5) |
+
+The published pick does not move. The width start is three parts (size, gradient, exception) from every one of the 102
+rules in the region, so none is nearer it than another and the tie goes to the best score. The flow start's pick moves
+its MAD floor from 0.28 to 0.5 m³/s and sits nearer the best, still one part (the size) from it. Every start, link's or ours, sits far
+outside the region: link's width start 238 behind (SE 95), its flow start 199 (SE 85), ours 213 (SE 84). The 102 rules in
+the region carry MAD floors from 0.1 to 1 m³/s (16 of them at 0.5) and gradients from 7 % to 30 %, and every one of them
+carries a near-river exception, which no start holds. So the literature's floor is one the records admit. It steers the flow start's pick and not the width start's, because
+link's `default` sizes rearing by width; a `default` sized by MAD, as link's plan for discharge in every group (NewGraphEnvironment/link#389) would
+make it, takes the flow start's place, and its MAD floor would then choose among the region's rules. A pick from bcfishpass's values is the pick from link's `default`, since
+they are the same numbers; bcfishpass's example parameter sets, which are different rules, are scored in
+`parameter_sets.md`.
+
+**Spawning, against bcfishpass's known spawning reaches.** The tuning has no spawning response for chinook, so the
+spawning numbers are read against #323's scores (`parameter_sets.md`, "Spawning"; the 116 groups all four rule sets can
+draw, stream lines). link's `default` spawns on its 4 m width floor, which captures 0.935 of the known spawning lines on
+0.184 of the reachable length (score 0.752). The same rule on the 0.46 m³/s MAD scores 0.761, level with it. The best
+rule keeps 0.46 m³/s and lifts the gradient to 30 % (0.775, better), but the score is level with `default` up to 11 % and
+the known reaches are mapped reaches, not redds, so they do not show chinook spawning above the 7 % the literature
+gives. No spawning number changes.
+
+**What this is not.** It is not a change to link or to the published table: link decides the 0.5 m³/s floor (the
+proposal is NewGraphEnvironment/link#588), and a promotion of the tuning waits on its own decision. It does not settle the near-river
+exception's own size (`rear_river_discharge_min` 3 m³/s and `rear_river_channel_width_min` 15 m, within 1000 m, in link's
+`default`), which a later piece of #139 takes. And it reports
+no size-matched use rate beside the pick: #139 decided (2026-12-03) that the tuning's pick sets link's flow numbers, with
+link's use rate as a check, and link's use rates cover bull trout, grayling, kokanee and rainbow, not chinook.
+
+**The rows checked.** Each of the 42 rows a register row cites or names was read against its PDF (#331). Every quote is
+verbatim on its page; the fields were corrected in place where they said more or less than the source:
+- Woll 2015's chinook rows say stream-type (p. 35), as do its three chinook model-registry rows; its notes place the flow
+  regression and the habitat mapping in Appendix B, as the PDF labels it (the main text calls it Appendix A).
+- Porter et al. 2008's p. 67 rules (rows 42-44, 101, 108, 468-478) were fitted on the Interior Freshwater Ecoregion's FDIS data,
+  not the Thompson's alone (pp. 15-16).
+- Partridge & Platts' widths (rows 52, 53) are an average and a share, not limits; Gregersen's 2 % (row 47) is Tabor and
+  Moore's central tendency in Lake Washington tributaries; Gregersen's 3.5 % (row 46) is the steepest reach sampled.
+- Busch et al.'s 7 % (row 23) is about chinook generally; Montgomery's chinook zone (row 28) is almost all under 1 % and
+  wholly under 3 %; Sheer's Bartz table (rows 237, 239) gives equations for three classes only; Cooney & Holzer's 3.8 m
+  bankfull is steelhead's (row 58); and smaller fixes on rows 12, 57, 117 and 120.
 
 ## Bull trout: what the literature does and does not give
 

@@ -1,7 +1,7 @@
 # How much the starting point chooses the published rule
 
-**Verified:** 2026-11-04; grayling rearing's "after" 2026-12-04 · **Issues:** #141 (this measure), for #139 (the
-baseline review) and #280 (grayling's baseline from #140's evidence, read against the "before" below); the second start is #80, where the anchoring showed is #120 ·
+**Verified:** 2026-11-04; grayling rearing's "after" 2026-12-04; chinook rearing's 2026-12-05 · **Issues:** #141 (this measure), for #139 (the
+baseline review), #280 (grayling's baseline from #140's evidence, read against the "before" below) and #331 (chinook's); the second start is #80, where the anchoring showed is #120 ·
 **Produced by:** `data-raw/tune_anchor_check.R` over the saved tuning tables, through `knw_tune_anchor()`; logs
 `scripts/logs/habitat/20261104_tune_anchor_check-*` · **Status:** measured on #92's published tables (published until #145's promotion of 2026-11-04) and on the
 minimal-network candidate; every later run of `scripts/0320` writes the same columns into each summary and its pick
@@ -120,6 +120,28 @@ parts from the best. On the minimal network the new start is the pick and inside
 one-SE picks' gradient, but it chooses no less: the width floor and the exception the best carries are still set by the
 start (logs `scripts/logs/habitat/20261204_tune_anchor_check-gr-{control,proposed}.*`,
 `20261204_baseline_repick-GR_rear.*`; the write-up is `research/grayling_habitat.md`).
+
+## Chinook rearing: a baseline from the literature
+
+On both readings the pick from `default` is the best rule (minimal network `mad>=0.75|g<=0.09|Q3@D1000`, #92's
+`mad>=0.75|g<=0.11|Q3@D1000`), so the width start chooses nothing; the flow start's pick sits one part from it, the size
+(MAD 0.28 against 0.75). The proposed baseline (`inst/method/baselines.csv`, from the literature:
+`research/habitat_literature.md`, "Chinook's baselines") changes only the rearing MAD, 0.28 to 0.5 m³/s, so it moves
+only the flow start. Retuned from it (`scripts/0320` `START=register`, DEV, every score the control's) and picked again
+from each saved table (`data-raw/baseline_repick.R`):
+
+| reading | flow start's pick before | after | parts from the best |
+|---|---|---|---|
+| minimal network | `mad>=0.28\|g<=0.09\|Q3@D1000`, 25.7 behind (SE 27.4) | `mad>=0.5\|g<=0.09\|Q3@D1000`, 7.6 behind (SE 17.7) | size, both |
+| #92's tables | `mad>=0.28\|g<=0.11\|Q3@D1000`, 24.8 behind (SE 26.9) | `mad>=0.5\|g<=0.11\|Q3@D1000`, 6.5 behind (SE 17.5) | size, both |
+
+At 1.96 SE the width start's picks are unchanged, and the flow start's become `mad>=0.5|g<=0.0549|Q10@D1000` (minimal;
+was `mad>=0.28|g<=0.0549|Q3@D1000`) and `mad>=0.5|g<=0.0549|Q3@D1000` (#92's; was 0.28). Every start stays far outside
+the region (minimal: `default` 238.3 behind, SE 95.0; the proposed flow start 213.4, SE 84.2), because every region rule
+carries a near-river exception and a gradient of 7 % or more, and no start does (the tuning reads link's `default` without
+its own exception). The literature's floor brings the flow start's pick nearer the best,
+and the parts the start sets are the same: the size floor, between 0.5 and 0.75 (logs
+`scripts/logs/habitat/20261205_tune_anchor_check-ch-{control,proposed}.*`, `20261205_baseline_repick-CH_rear.*`).
 
 ## What this is not
 

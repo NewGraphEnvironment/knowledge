@@ -21,12 +21,13 @@ Chinook fry and parr rear in larger streams than coho do, and in small streams m
 river that holds chinook. The intrinsic-potential models set the floor well above zero: Agrawal's juvenile model, as
 Sheer et al. (2009) summarise it, at a mean annual discharge of 0.28 m³/s (`data/literature_evidence.csv` row 120), Woll
 (2015) at 0.5 m³/s, below which a stream has no potential (row 412), Cooney and Holzer (2006) at a bankfull width of
-3.7 m (row 403); Partridge and Platts (1978) found the Salmon River's juveniles in tributaries averaging over 5.5 m
-wide, 71 % of them in reaches over 9.1 m (rows 52–53), while Porter et al. (2008), from FDIS catch in the Thompson, put
+3.7 m (row 403); Partridge and Platts (1978) found the Salmon River's juveniles more than 1.6 km up only in three
+tributaries averaging over 5.5 m wide, and 71 % of them in reaches over 9.1 m (rows 52–53), while Porter et al. (2008),
+from FDIS catch across BC's Interior Freshwater Ecoregion, put
 the smallest streams above 3.25 % in the top class and so imply no minimum (rows 43, 470). The small streams that do
 count are the lower reaches of non-natal tributaries to large rivers: Kirsch et al. (2014) and Buckwalter and Kirsch
-(2012) look for rearing there at 0.5–1.5 % (rows 48–49), Gregersen (2019) finds it on non-natal streams under 2 %, to
-3.5 % (rows 46–47), and Beamer et al. (2013) found none in small non-natal channels steeper than 6.5 % (row 45). The
+(2012) look for rearing there at 0.5–1.5 % (rows 48–49), Gregersen (2019) finds it on non-natal streams to 3.5 %, the
+steepest reach sampled, and cites Lake Washington's non-natal streams as tending to be under 2 % (rows 46–47), and Beamer et al. (2013) found none in small non-natal channels steeper than 6.5 % (row 45). The
 gradient limits the models carry run from Agrawal's 8 % with very low potential above 3.5 % (row 57) through Woll et
 al.'s (2017) 7 % (row 37) to Partridge and Platts' 10 % (row 50). The expectation is therefore a size floor near 0.3–0.5
 m³/s or several metres of width, an allowance for the small streams close to a river, and a gradient limit somewhere

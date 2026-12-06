@@ -58,11 +58,13 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   reads the ledger the published tables name (`knw_run_ledger()`), and refuses on a machine whose `data/fdis/derived`
   is not that build's evidence. `tests/testthat/test-settings-register.R` fails when a register value and the code
   disagree: change both together, and add a row for any new number that shapes a result (the test cannot see one with
-  no row). Beside it, `inst/method/baselines.csv` (#139, #280) is the baselines register: one row per species × stage × part
-  of link's `default` rule we stand behind, with the link version that holds it (or `proposed`), its sources
+  no row). Beside it, `inst/method/baselines.csv` (#139, #280, #331) is the baselines register: one row per species × stage × part
+  of link's `default` rule we stand behind (grayling's and chinook's six each), with the link version that holds it (or `proposed`), its sources
   (`literature_evidence:<row>`, `gr_use:<response>:<variable>:<class>`, `hagen_segments`, `borrowed:`, `start`), purpose
   and standing; `test-baselines-register.R` holds each row with a version to link's `default` at tag `v<version>` in the
-  checkout `LINK_REPO` names (default `../link`), and `0320 START=register` (DEV only) reads the tuning's start from it. `test-vignette-data.R` holds `settings.csv` to the copy in `method.rds` on every column the article prints
+  checkout `LINK_REPO` names (default `../link`), and `0320 START=register` (DEV only) reads the tuning's start from it. A cited literature row must match its register row's species, stage (an
+  `overwintering` row is not rearing) and parameter, and every row it cites or names is read against its PDF first (#331).
+  `test-vignette-data.R` holds `settings.csv` to the copy in `method.rds` on every column the article prints
   (all but `where` and `note`), so a changed value, label, unit, step, source, tested or issue, or a row added or
   removed, stales the bundle and a moved `where` path does not (#118). `method.rds` pins each grade table's tracked record (`data/tune/<key>_grades_record.csv`), not the table
   (#119), and the md5s of the ignored evidence it was built from, which `test-vignette-data.R` checks wherever they
