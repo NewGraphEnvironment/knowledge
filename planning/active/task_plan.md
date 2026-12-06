@@ -117,9 +117,9 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
   `scripts/logs/habitat/`): copy the published evidence (`visits_link`, `visits_species`, `walks`) into
   `data/fdis/derived/` first, md5s held to `thresholds.csv`'s `evidence_md5`, on the database holding the published run
   and flow load; fix the script header's #346 sentences; revise the numbers `research/grayling_habitat.md` quotes.
-- [ ] `research/fdis_export.md`: the passes paragraph's "the workbook passes stay summed (#333)" replaced by the fixed
+- [x] `research/fdis_export.md`: the passes paragraph's "the workbook passes stay summed (#333)" replaced by the fixed
   read, and that the published evidence predates it (rebuilt with move 8's retune).
-- [ ] `NEWS.md` bullet.
+- [x] `NEWS.md` bullet.
 
 ## Phase 2: workbook records classed against bcfishobs (batch 45, #333)
 

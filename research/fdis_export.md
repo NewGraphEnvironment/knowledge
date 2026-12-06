@@ -1,13 +1,14 @@
 # FDIS electrofishing export: contents, defects, and what it adds
 
 **Verified:** 2026-12-05 (the code and tracked tables re-read for the fold, #266; each measurement keeps the date it
-was taken) · **Issues:** #18 (built from), #56 (published), #35, #91, #121, #225, #23, #231, #214, #245, #266 (fold),
+was taken); 2026-12-06 (the workbook effort read, #346) · **Issues:** #18 (built from), #56 (published), #35, #91, #121, #225, #23, #231, #214, #245, #266 (fold), #346,
 NewGraphEnvironment/link#284 (consumer) · **Produced by:** direct reads of `s3://fresh-bc/fdis/` and the public BCGW
 layers; `scripts/0230`, `scripts/0240` and their logs (`scripts/logs/fdis/`); placement by
 `data-raw/snap_candidate_check.R` and `data-raw/snap_limit_sensitivity.R` (`scripts/logs/fdis/20261027_snap_*`); gradient
 by `data-raw/site_gradient_check.R` (`scripts/logs/habitat/20261030_site_gradient_check.txt`); where a record sits by
 `data-raw/fdis_downstream_end_check.R` (`scripts/logs/fdis/20261119_fdis_downstream_end_check.txt`); age codes by
-`data-raw/fdis_age_codes.R` and `data-raw/fdis_age_size_check.R` (`scripts/logs/fdis/20261204_fdis_age_*`) ·
+`data-raw/fdis_age_codes.R` and `data-raw/fdis_age_size_check.R` (`scripts/logs/fdis/20261204_fdis_age_*`); the workbook
+effort read by `data-raw/fiss_visits_effort_check.R` (`scripts/logs/fdis/20261206_fiss_visits_effort.txt`) ·
 **Status:** evidence built and published (`knowledge/fdis/v2`; v3 built, not yet uploaded).
 
 ## In brief
@@ -64,7 +65,10 @@ electrofishing pass**. A **site visit** is the first three parts.
   have no catch record (unknown, never zero). Each kept visit's passes number its `n_pass` and sum to its fishing time
   and area. 885 visit × species catches have no pass row because none of their site visits has a `visits.csv` row, so they are in
   no visit table either (2026-12-04); 161 sum above the visit's `n_caught` over their passes, because the larger of
-  counted and measured fish is taken per pass. The workbook passes (`knw_fiss_visits()`) stay summed (#333).
+  counted and measured fish is taken per pass. The workbooks' passes are read by `knw_fiss_visits()`, which takes
+  each pass's seconds once from every backpack electrofishing row and sums them over the passes (#346,
+  `scripts/logs/fdis/20261206_fiss_visits_effort.txt`); the published evidence predates that read, and its
+  `workbook_sites.csv` carries seconds summed over species rows until its next build (#177).
 
 ## Counts by age code
 
