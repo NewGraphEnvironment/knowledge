@@ -113,7 +113,7 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
   site × pass sum taken straight from the CSVs. Log `scripts/logs/fdis/<yyyymmdd>_fiss_visits_effort.txt`. Tracked
   inputs only, no database.
 - [x] File the `knw_fiss_nfc()` sibling as its own issue naming move 32: #381.
-- [ ] Rerun `data-raw/grayling_workbook_use.R` for `data/gr_use_workbook.csv` (and its log under
+- [x] Rerun `data-raw/grayling_workbook_use.R` for `data/gr_use_workbook.csv` (and its log under
   `scripts/logs/habitat/`): copy the published evidence (`visits_link`, `visits_species`, `walks`) into
   `data/fdis/derived/` first, md5s held to `thresholds.csv`'s `evidence_md5`, on the database holding the published run
   and flow load; fix the script header's #346 sentences; revise the numbers `research/grayling_habitat.md` quotes.
