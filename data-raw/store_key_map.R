@@ -11,7 +11,8 @@
 #               One parent: that one. Several: the one in the extent's collection (0153's COLLECTIONS) holding a
 #               stored file, when exactly one does; else `ambiguous`, with every parent's key in `item_key`.
 #   zotero-key  `<attachment key>.pdf` (an earlier build downloaded PDFs by attachment key): the attachment's parent
-#               item, and that item's report id (either form).
+#               item, when that item is live, and its report id (either form). A trashed attachment still names its
+#               work: peace's XDKIU3UA is Stuart & Chislett 1979's textless scan, trashed when an OCR'd PDF replaced it.
 #   filename    any other name: LISTED below, by store and file name, each entry a citation key checked against the
 #               group library (exactly one live item, holding a PDF; its title is printed). An entry is added only
 #               once the document has been identified from its text, or, for a store document with no text, from a
@@ -163,7 +164,7 @@ join_one <- function(store, file, kind, name_rid, extent) {
       out[c("item_key", "join")] <- list(paste(sort(p$key, method = "radix"), collapse = ";"), "ambiguous")
     }
   } else if (kind == "zotero-key") {
-    a <- atts[atts$att_key == sub("[.]pdf$", "", file) & !atts$deleted, ]
+    a <- atts[atts$att_key == sub("[.]pdf$", "", file), ]
     p <- parents[parents$itemID %in% a$itemID, ]
     if (nrow(p) == 1) {
       out[c("item_key", "citation_key", "report_id", "join")] <-
