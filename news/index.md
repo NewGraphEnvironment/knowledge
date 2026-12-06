@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.11.0
 
 - The workbook effort read
   ([\#346](https://github.com/NewGraphEnvironment/knowledge/issues/346)).
