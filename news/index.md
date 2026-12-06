@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.10.1
 
 - Chinook’s baselines from the literature
   ([\#331](https://github.com/NewGraphEnvironment/knowledge/issues/331)).
