@@ -1,5 +1,21 @@
 # Changelog
 
+## knowledge 0.10.2
+
+- Kokanee and sockeye literature store
+  ([\#304](https://github.com/NewGraphEnvironment/knowledge/issues/304)).
+  The group’s `species/sockeye_kokanee` collection grows from 10 to 63
+  items (`data/sockeye_kokanee_{members,additions}.csv`, `0270`) and is
+  built into a new `sockeye_kokanee` store, which also joins
+  `habitat_modelling`’s build list (465 to 505 documents).
+  `research/kokanee_sockeye.md` sets out how the two forms of O. nerka
+  are told apart, its 26 quotes checked by `0280`, and offers `link` a
+  counting rule for kokanee presence in `link`’s own fields: over the
+  137 groups `link`’s presence review left pending at v0.95.1, it marks
+  126 present and leaves 11 undecided
+  (`data-raw/kokanee_presence_rules.R`, which first reproduces the five
+  counts `link` states).
+
 ## knowledge 0.10.1
 
 - Chinook’s baselines from the literature

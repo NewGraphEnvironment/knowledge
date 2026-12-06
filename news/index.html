@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">knowledge</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,6 +43,10 @@
       <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.10.2" id="knowledge-0102">knowledge 0.10.2<a class="anchor" aria-label="anchor" href="#knowledge-0102"></a></h2>
+<ul><li>Kokanee and sockeye literature store (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/304" class="external-link">#304</a>). The group’s <code>species/sockeye_kokanee</code> collection grows from 10 to 63 items (<code>data/sockeye_kokanee_{members,additions}.csv</code>, <code>0270</code>) and is built into a new <code>sockeye_kokanee</code> store, which also joins <code>habitat_modelling</code>’s build list (465 to 505 documents). <code>research/kokanee_sockeye.md</code> sets out how the two forms of O. nerka are told apart, its 26 quotes checked by <code>0280</code>, and offers <code>link</code> a counting rule for kokanee presence in <code>link</code>’s own fields: over the 137 groups <code>link</code>’s presence review left pending at v0.95.1, it marks 126 present and leaves 11 undecided (<code>data-raw/kokanee_presence_rules.R</code>, which first reproduces the five counts <code>link</code> states).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.10.1" id="knowledge-0101">knowledge 0.10.1<a class="anchor" aria-label="anchor" href="#knowledge-0101"></a></h2>
 <ul><li>Chinook’s baselines from the literature (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/331" class="external-link">#331</a>). Chinook’s six rows join <code>inst/method/baselines.csv</code>: rearing streams with a mean annual discharge from 0.5 m³/s, the floor Woll (2015) gives for stream-type juvenile chinook, are proposed to <code>link</code> (NewGraphEnvironment/link#588) in place of 0.28 m³/s, an ocean-type California model’s; the other five values are kept, with their sources and standing (the spawning MAD, 0.46 m³/s, as borrowed: no source gives it). Every literature row the rows cite or name was read against its PDF, and 44 rows of <code>data/literature_evidence.csv</code> and 12 of <code>data/ip_model_registry.csv</code> were corrected in place (Woll’s chinook are stream-type and its habitat mapping is its Appendix B; Porter et al.’s rules were fitted on the Interior Freshwater Ecoregion; several bounds, regions and notes), with the research files that restated them. Retuned from the proposed start, the published chinook rearing rule does not move (<code>link</code>’s width start is equally far from every rule the records cannot rank, so the best-scoring one is picked), and the pick from the flow start moves from MAD 0.28 to 0.5 m³/s, nearer the best; spawning, read against bcfishpass’s known spawning reaches, changes nothing. <code>research/habitat_literature.md</code>, “Chinook’s baselines”, has the walk.</li>
