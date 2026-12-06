@@ -153,7 +153,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 30 | #344 | 43: research files folded, the last PR (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/378 | T | 29, 31 | sonnet |
 | - [x] 31 | #342 | 44: research files re-verified (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/356 | U | — | sonnet |
 | - [x] 32 | #345 | 45, 51: the workbook second source, its effort read, `research/grayling_habitat.md` folded after it (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/389 | I | 23, 29, 30 | opus |
-| - [ ] 33 | #357 | 47: kokanee and sockeye items: duplicates merged, scans OCRed (3 issues) | open | V | 23 | sonnet |
+| - [x] 33 | #357 | 47: kokanee and sockeye items: duplicates merged, scans OCRed (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/390 | V | 23 | sonnet |
 | - [x] 34 | #358 | 48, 49: Zotero tooling after move 22, every store document joined to its Zotero item (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/379 | W | 23 | opus |
 | - [ ] 35 | #382 | 52, 53: `fraser`'s twice-filed reports merged and copies dropped; `pine` and `peace` rebuilt through cred (4 issues) | open | W | 33, 34 | opus |
 | - [ ] 36 | #374 | 54: `fraser` rebuilt through cred (1 issue) | open | W | 35 | opus |
@@ -874,7 +874,10 @@ network once #349's picks are in; whether #219's `knowledge/fdis/v3` upload wait
 
 ### 47. Kokanee and sockeye items: duplicates merged, scans OCRed
 
-- [ ] Carried by move 33, #357
+- [x] Carried by move 33, #357 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/390)
+- [x] #353 done: the duplicate kokanee and sockeye works merged (closed by PR #390)
+- [x] #352 done: the seven scans OCRed (closed by PR #390)
+- #318 stays open: PR #390 merged the Site Card pair and two catalogue captures; three captures remain, for the next pass to place
 
 #353 and #352, split from #304 in move 23 (2026-12-04), and #318, a single since the 2026-12-03 pass, which said it
 rides any Zotero sitting: one sitting with Zotero and the Web API key, a person present. #353 merges the six kokanee and
