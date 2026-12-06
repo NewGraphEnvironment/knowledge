@@ -1,0 +1,51 @@
+# 0153 --dry-run --from-store <main checkout>/data/rag/fraser.duckdb, 2026-12-06T10:51:00Z
+
+=== BOWR (KVAZMDU9): 32 targeted | 27 filed | 0 new | 0 to re-file | 5 ambiguous ===
+    ambiguous 23005: parents JFH5SDMT,Q6F3MATP (skipped)
+    ambiguous 23056: parents JJWKXC6Q,ZNBK9JPW (skipped)
+    ambiguous 34087: parents 837T9JWW,IGD2QX28 (skipped)
+    ambiguous 52264: parents F5WWNW8K,ZXGI8AHK (skipped)
+    ambiguous 52313: parents AJTTPI8P,HQIRST3X (skipped)
+    new: -
+
+=== COTR (TD384BBA): 48 targeted | 48 filed | 0 new | 0 to re-file | 0 ambiguous ===
+    new: -
+
+=== FRAN (JVPHQ8KK): 80 targeted | 79 filed | 0 new | 1 to re-file | 0 ambiguous ===
+    new: -
+    re-file 59949 onto B69BRMZQ
+
+=== LCHL (UKKDUN7W): 18 targeted | 18 filed | 0 new | 0 to re-file | 0 ambiguous ===
+    new: -
+
+=== MCGR (8PE924W9): 19 targeted | 17 filed | 0 new | 0 to re-file | 2 ambiguous ===
+    ambiguous 10632: parents CPG5ADIF,N5VWQAJJ (skipped)
+    ambiguous 19694: parents 4BPAPKZJ,V9RDT5JS (skipped)
+    new: -
+
+=== NECR (977GE58E): 18 targeted | 18 filed | 0 new | 0 to re-file | 0 ambiguous ===
+    new: -
+
+=== TABR (E8SC2MAW): 3 targeted | 3 filed | 0 new | 0 to re-file | 0 ambiguous ===
+    new: -
+
+=== UFRA (9GE8WK2K): 5 targeted | 5 filed | 0 new | 0 to re-file | 0 ambiguous ===
+    new: -
+
+=== WILL (6MAEDJJK): 11 targeted | 10 filed | 0 new | 0 to re-file | 1 ambiguous ===
+    ambiguous 214: parents H8M4MGP5,HGLU4WNZ (skipped)
+    new: -
+
+filed 0 report(s)
+
+# 0153 --reports FRAN:59949, 2026-12-06T10:51:00Z
+
+=== FRAN (JVPHQ8KK): 1 targeted | 0 filed | 0 new | 1 to re-file | 0 ambiguous ===
+  FRAN 59949: B69BRMZQ (re-filed, 0 already held) | 1/1 attached, 0 skipped [uploaded] | Nadina Moose Migration Study Progress Report #
+
+filed 1 report(s)
+exit=0
+B69BRMZQ children: [('AN256B6I', 'NadinaMooseMigrationStudyProgressReport#3_1666384509062_705412FABF.pdf', '41b404170653dff6c93e5e0f91f16585', None)]
+collection parents for 59949: [('B69BRMZQ', True)]
+library items matching 59949: [('3RNBP7TV', 'attachment', '2KH9WBZV'), ('T4S54PZH', 'attachment', 'ZT4N25SM'), ('UYPBN25D', 'attachment', None)]
+# the three 'library items matching 59949' are full-text hits inside other attachments (two children of other parents, one standalone), not report parents; the re-file sent no item POST

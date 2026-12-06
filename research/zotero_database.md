@@ -1,9 +1,11 @@
 # Reading Zotero's local database while Zotero runs
 
-**Verified:** 2026-10-31; cred's guard 2026-12-03 · **Issues:** #127 (built here), #122 (where WAL mode was met),
-NewGraphEnvironment/cred#45 (cred's reads), #306 (`0150` moved to cred's guard; `0280`'s move is #337)
-· **Produced by:** `data-raw/zotero_copy_check.R` (fixtures, interference, stress, live reads), on SQLite 3.53.3
-through RSQLite and Python's `sqlite3`; cred 0.17.0 (`scripts/logs/rag/20261203_zotero_copy_check.txt`)
+**Verified:** 2026-10-31; cred's guard 2026-12-03; where the guard lives 2026-12-06 · **Issues:** #127 (built here),
+#122 (where WAL mode was met), NewGraphEnvironment/cred#45 (cred's reads), #306 (`0150` moved to cred's guard), #337
+(`0280` moved to cred's guard) · **Produced by:** `data-raw/zotero_copy_check.R` (fixtures, interference, stress, live
+reads), on SQLite 3.53.3 through RSQLite and Python's `sqlite3`; cred 0.17.0
+(`scripts/logs/rag/20261203_zotero_copy_check.txt`; since #337 the check runs cred's guards and `0270`'s,
+`scripts/logs/rag/20261206_zotero_copy_check.txt`)
 
 ## What is known
 
@@ -36,7 +38,8 @@ live files in either mode.
   through it since #306: `collection_keys()` calls `crd_zot_snapshot(tries = 6)` up to 6 times, 15 s apart, while it is
   refused (`cred_zot_snapshot_unstable`), where its own copy tried 6 times, waiting 15 s after each refusal; cred's own reads
   in a build take cred's 3 tries 0.5 s apart.
-- **`0280`'s `snapshot()`**, until its move to `crd_zot_snapshot()` (#337).
+  `0280` reads through it the same way since #337, and its three logs came out byte-identical to its own guard's on
+  one Zotero state (2026-12-06).
 - **`0270`'s `db()`**, which stays: `0270` is Python, and cred is an R package.
 
 cred's guard has no `quick_check` and no check for an open rollback journal. Neither piece was found to matter in WAL
@@ -52,7 +55,8 @@ what a pair read taken at the same moment read.
 
 ## What a guarded copy needs
 
-Each piece below was measured by removing it from the scripts' guards; cred's guard has all three:
+Each piece below was measured by removing it from the three scripts' guards as they stood on 2026-10-31 (`0270`'s
+`db()`, `0280`'s `snapshot()` and `0150`'s copy), of which only `0270`'s remains; cred's guard has all three:
 
 - **Copy the `-wal` with the main file.** Without it, the copy reads 5 rows of 8.
 - **Check stability.** Compare both files' mtime and size before and after the copy, and refuse the try if they
