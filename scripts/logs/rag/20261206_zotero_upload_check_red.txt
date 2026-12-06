@@ -56,7 +56,7 @@ FAIL (aa) a file that landed since the listing is not attached again: report ite
 filed 1 report(s)
 
 PASS (ab) a listing over 100 items is read to its last page: no writes; === FRAN (JVPHQ8KK): 1 in store | 1 already filed | 0 to file ===
-FAIL (ac) a dry run prints the sets with parent keys and writes nothing: no re-file line for 110:
+FAIL (ac) a dry run prints the new, re-file and ambiguous sets with parent keys and writes nothing: no re-file line for 110:
     note: 1 filed item(s) have NO attachments (will re-file): 111
 
 === FRAN (JVPHQ8KK): 3 in store | 1 already filed | 2 to file ===

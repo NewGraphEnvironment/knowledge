@@ -605,7 +605,7 @@ CASES = [
     ("z", "a child carrying reportId text is not a parent", case_z),
     ("aa", "a file that landed since the listing is not attached again", case_aa),
     ("ab", "a listing over 100 items is read to its last page", case_ab),
-    ("ac", "a dry run prints the sets with parent keys and writes nothing", case_ac),
+    ("ac", "a dry run prints the new, re-file and ambiguous sets with parent keys and writes nothing", case_ac),
     ("ad", "a '#' in a document's name is percent-encoded", case_ad),
     ("ae", "a parent one listing misses gets no second parent", case_ae),
 ]

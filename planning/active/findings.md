@@ -188,6 +188,8 @@ with New Graph's own reports filed as items), each naming move 34 and placed now
 - Set A, every sentence the branch added or changed in prose and comments plus 5 copies elsewhere of changed facts:
   97 claims checked, 2 wrong (case (ad)'s docstring said it shows `doc_name()` gives the name back while the case
   rebuilt the name itself; `0153`'s docstring and the README said `--dry-run` prints four sets, where the filed set is
-  only a count), 21 sentences with no claim. Set B, 24 joins between two artifacts: none unguarded. Fixed: case (ad)
+  only a count), 21 sentences with no claim. Set B, 24 joins between two artifacts: one unguarded (B5, `report_page()`'s quoting to `doc_name()`'s unquoting,
+  the same defect as case (ad)'s), the rest guarded or harmless. Fixed: case (ad)
   calls `z.doc_name()` (a `doc_name()` that returns the quoted name now fails (ad)); the two sentences say what the dry
   run prints. Upload check 31 of 31; against `main`'s `0153` 23 of 31.
+- Round 5 (the fix commit): both fixes right; one more copy of the dry-run claim, case (ac)'s printed label, fixed.
