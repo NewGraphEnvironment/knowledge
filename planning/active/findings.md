@@ -1,5 +1,59 @@
 # Findings — Backlog move 33: kokanee and sockeye items, duplicates merged and scans OCRed (#357)
 
+## Decision table (Phase 1, read 2026-12-06 through the Web API and a guarded copy of the local database)
+
+Keys cited elsewhere were searched by `git grep -I` in this repository (outside `planning/archive/`, `scripts/logs/`, `planning/active/`), in every local checkout under the repos folder, and by GitHub code search over the organisation (default branches). A dropped key a committed `.bib` or document still cites keeps building from that committed `.bib`; it fails only when the citing repo next rebuilds its bibliography from Zotero (`update_bib`), so each such repo is told (issues filed after the merge, Phase 6).
+
+| work | kept (key) | dropped (key) | route | why |
+|---|---|---|---|---|
+| COSEWIC 2017 Fraser sockeye | BSV85PJ2 (`cosewic2017COSEWICassessment`) | 6GXE6L6W (`canada_etal2017COSEWICassessment`) | `merge-items` | same PDF (md5 9465ed5e...); the kept key is cited by the Fraser 2023 and 2025 reports and the reporting template; the dropped key only by `data/sockeye_kokanee_members.csv` row 3, changed to the kept key. The kept item joins `species/sockeye_kokanee` (RFMHD7P5) |
+| Coxson et al. 2020, Williston | JSDILMU2 (`coxson_etal2020Ecosystemimpact`) | A56NJA3Z (`darwyns_coxson...`) | `merge-items` | same PDF (md5 01b2a69a...); the dropped key is cited nowhere; its collection is the PINE harvest's |
+| First Nations information gathering 2019 | 42PRL6XM (`pearce_etal2019FirstNations`) | B4XUZZ6P (`pearce2019FirstNations`) | `patch` | no PDF on either, so `merge-items` refuses; both keys cited by other repos (the Peace 2022 to 2025 reports cite the kept key; older proposals and the Parsnip 2021 report the dropped one), the owner chose to merge and keep the newer key (2026-12-06) |
+| Ericksen et al. 2009 Kootenai kokanee | BCBNSQ7B (`ericksen_etal2009Statuskokaneeb`) | WZJXVVJL (`...StatusKokaneea`), XBVCXFAG (`...StatusKokanee`) | `patch` | no PDF on any; the kept key is the one a report cites (`nrp-nutrient-loading-2025`, 19 times); the kept item's lower-case title is set back to the title the other two carry; takes the dropped items' three collections |
+| Gottesfeld and Rabnett, Skeena fish populations | ZVQW88AW (`gottesfeld_rabnett2007SkeenaFish`) | MK6VKBZX (`gottesfeld_rabnett2008SkeenaFish`) | `merge-items` | same PDF (md5 64fd66a6...); both keys cited elsewhere; the owner chose to keep the newer key, the one this repository's evidence rows cite (2026-12-06); `wedzin_kwa_chinook` and `neexdzii_kwa_benthic_2025` cite the dropped key |
+| Schell 2003, Morice TSA overview | G47BESSB (`schell2003BriefOverview`) | 8B9ZE8HK (`schell2003BriefOverviewa`) | `merge-items` | the kept item holds the PDF and is the key every report cites; the dropped one holds no file and is cited nowhere |
+| Site Card Field Guide (#318) | AXSUBBYH (`ministryofenvironment2008Reconnaissance1`) | XRGIV3UI (`...Reconnaissance1a`) | `merge-items` | same PDF (md5 4acf9edf...); the dropped key is cited nowhere |
+| Stream Inventory Sample Sites (#318) | JXYDYBQF (`moe2020StreamInventory`, holds the 2020 snapshot) | 9ST67T5H (`moe2020StreamInventorya`), PBJ87XTR (`moe2019StreamInventory`) | `patch` | same URL and abstract, no child, note or tag on either dropped item; no PDF on the kept, so `merge-items` refuses |
+
+**Left separate (#318):** RM99UAKK (`moe2024StreamInventory`, no snapshot, cited in text by the Skeena 2023 report) and TISWFWZ2 (`moe2024StreamInventorya`, holds a 2024 snapshot, md5 58ac61fe...) beside JXYDYBQF (2020 snapshot, md5 caac50a4...): the two snapshots are different captures and the cited key is not the one holding a snapshot, so a merge would trash a capture or a cited key. The issue's "two titled ... Data Catalogue" are one item (TISWFWZ2) and its snapshot attachment (ZDMAEWK7): five catalogue items, not six. #318 stays open for this remainder (its body edited, Phase 6).
+
+## What each pair holds (Web API, 2026-12-06)
+
+| item | type | collections | children (live) |
+|---|---|---|---|
+| 6GXE6L6W | book | RFMHD7P5 | CZJQVBTD pdf 9465ed5e |
+| BSV85PJ2 | report | 977GE58E (Nechako, harvest) | 9Z6EGR6J pdf 9465ed5e |
+| JSDILMU2 | journalArticle | 7UFY2AG3, RFMHD7P5 | RBDH3LCK pdf 01b2a69a |
+| A56NJA3Z | report | B5XW948R (pine, harvest) | FK5CABQ2 pdf 01b2a69a |
+| 42PRL6XM, B4XUZZ6P | report | JPYFPKLT (references/Fish Passage) | none |
+| WZJXVVJL, XBVCXFAG, BCBNSQ7B | report | INXRDEWG (kootenay_lake/nutrient_restoration_program), ME6UMT46 (arrow_lake/...), YA578PAX (kootenays/kootenay_lake) | none |
+| ZVQW88AW | document | D44TM44X, FWTJDD8Z (flow), RFMHD7P5, U9ZCZ6RN (habitat_modelling) | IQ89I7BK pdf 64fd66a6 |
+| MK6VKBZX | report | DQP29KU7 (wedzin_kwa_chinook, in `habitat_modelling`'s list) | 75GQ6DVS pdf 64fd66a6 |
+| G47BESSB | report | DQP29KU7 | 6ZUC5LL6 pdf d180a33d |
+| 8B9ZE8HK | document | YCF9ICYP (bulkley) | none |
+| AXSUBBYH | journalArticle | TP39CLFG (methods) | MPCCFG2S pdf 4acf9edf |
+| XRGIV3UI | journalArticle | none | Y7X65TSR pdf 4acf9edf (its note is the PDF's contents list) |
+
+The dropped copies' collections that sit in a cred-built store's list: only MK6VKBZX's DQP29KU7 (`habitat_modelling`); the COSEWIC drop (6GXE6L6W) leaves `species/sockeye_kokanee` and `habitat_modelling`, whose documents change by one attachment (CZJQVBTD out, 9Z6EGR6J in). So `sockeye_kokanee` and `habitat_modelling` are the stores to update; the Nechako, pine, Kootenay and bulkley collections are in no cred-built list, and the harvest stores (`fraser`, `peace`, `pine`) are not updated by `0150` (a dropped copy there waits for their next `0152` build).
+
+## The seven scans (Phase 2)
+
+Each item's one live PDF, downloaded and checked against the server's md5, then `ocrmypdf --deskew --language eng` into `data/rag/pdf/ocr352/<item>_ocr.pdf` (ignored). Words by `pdftotext`.
+
+| item | attachment replaced | pages | words after OCR | first page |
+|---|---|---|---|---|
+| S3U7AMJ9 | 32SIU2QP | 7 | 1,727 | handwritten heading noisy; typed body readable (Horsefly River spawning channel text) |
+| RRFVNTDV | 3SDA29ZB | 31 | 9,269 | "Endako River Flow Augmentation", contents list |
+| 66P9S2H6 | B2CEUVQF | 12 | 2,859 | "Kokanee Fry Migration in the Endako River" |
+| BMQQE8EM | G4GEK3ZT | 86 | 19,294 | BC Ministry disclaimer page, then the report; the item's other three children are a Word file, a zip and an OLE file typed `application/octet-stream`, which no store reads, so they stay |
+| DN8J55CI | RTD3VFSZ | 4 | 125 | title block "SALMONID ENHANCEMENT PROGRAM, SOCKEYE REARING LAKES, FRASER RIVER WATERSHED, Sheet 2, FRANCOIS, FRASER & NADINA" and the lake names |
+| E26IZIB8 | PQH43NNJ | 1 | 175 | title block "INTERNATIONAL PACIFIC SALMON FISHERIES COMMISSION, SOCKEYE REARING LAKES, FRASER RIVER WATERSHED, Sheet 3" and the lake names (Quesnel, Bowron, McKinley, Horsefly) |
+| KUZRJC4U | HME6NJ2Z | 55 | 14,806 | "INTERNATIONAL PACIFIC SALMON FISHERIES COMMISSION, PROPOSED ARTIFICIAL SPAWNING CHANNEL" |
+
+Both maps read a title block and the lake names a search can use, so each is replaced by its OCR (the maps rule). Their sheet numbers in Zotero's titles are 2 and 3 (the issue's table said sheets 1 and 2).
+
+No row of `data/literature_evidence.csv` or `data/ip_model_registry.csv` quotes any of the seven, so no `0280` run follows.
+
 ## Issue context
 
 <issue body as of 2026-12-05>
