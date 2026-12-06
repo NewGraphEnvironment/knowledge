@@ -3,7 +3,7 @@
 **Verified:** rearing 2026-12-02, spawning 2026-12-05, against the tracked tables in `data/tune/parameter_sets/`; each
 set of readings and its verdict rule was committed (rearing `6464baa6`, spawning `43cec8f2`) before any score was made ·
 **Issues:** #276, #301, #139, #323, #361 · **Produced by:** `data-raw/parameter_sets_read.R` and
-`data-raw/parameter_sets_score.R` (rearing, beside the published chinook rearing run `20261103_0838`; log
+`data-raw/parameter_sets_score.R` (rearing, beside the published chinook rearing run `20261103_0838` on link's minimal network; log
 `scripts/logs/habitat/20261202_parameter_sets_score.txt`); `data-raw/known_spawning_read.R` and
 `data-raw/parameter_sets_spawn_score.R` (spawning, on link's minimal build `20261102_203300-60ab009d`; logs
 `scripts/logs/habitat/20261205_*`). A chinook promotion stales the rearing tables; a new minimal build the spawning ones.
@@ -23,8 +23,8 @@ a rule draws less the share of reachable stream it draws (0 is no better than ra
 On 4,858 electrofishing visits in 45 watershed groups, each rearing set row is 210 to 262 units behind the best rule
 (2.4 to 2.9 times its SE), outside the one-SE region on all five fold seeds and inside it in none of 200 bootstrap
 resamples; all but `example_cwf` and the all-MAD rule, both on wet's MAD, are within one SE of `default`. Every set row reading mean annual discharge (MAD) scores worse on
-fwapg's MAD, the source bcfishpass reads, than on wet's. On wet's MAD, MAD beats channel width (29.1, SE 25.1); on
-fwapg's, neither does.
+fwapg's MAD, the source bcfishpass reads, than on wet's. On wet's MAD, MAD beats channel width over the 45 groups by the rule set beforehand (29.1, SE 25.1); on
+fwapg's, in the 29 groups with a value, neither does.
 
 | rule | held-out deviance | behind the best | its SE | verdict |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ FISS points (stream lines): rules for #139 to test, not one to adopt.
 
 ## The sets
 
-bcfishpass's six example sets (read at `7bafb952`) give per-species thresholds and, per group, whether habitat is drawn
+Five of bcfishpass's six example sets (read at `7bafb952`) give chinook thresholds and, per group, whether habitat is drawn
 on channel width or MAD. They reduce to five chinook rearing rules (`ch_sets.csv`), four scorable on the 45 groups, all
 at a width of at least 1.5 m or a MAD above 0.28 and at most 100 m³/s. bcfishpass's SQL reads fwapg's MAD, so the sets were drawn on it, and it has no
 value in 16 of the 45 groups: `example_cwf`'s width groups and `example_psf_fraser`'s unlisted ones.
@@ -65,9 +65,9 @@ value in 16 of the 45 groups: `example_cwf`'s width groups and `example_psf_fras
 ### What is scored
 
 Each rearing rule is read at each visit of the published population (4,858 visits, 234 with chinook), as bcfishpass's
-chinook SQL reads a segment: link's segment gradient, the tuned rules' modelled width (`cw_deploy`), and MAD from wet
+chinook SQL reads a segment: link's segment gradient (bcfishpass reads its own segments'), the tuned rules' modelled width (`cw_deploy`), and MAD from wet
 and from fwapg; an all-MAD row is scored beside the sets. Each row joins the published grid of 6,149 rules as a
-candidate the pick passes over while any published rule is in the region, scored on the published five folds (seed 54), with the bootstrap, the nested selection and four more seeds.
+candidate the pick passes over while any published rule is in the region, scored on the published five folds (seed 54).
 
 ### The verdict rule
 
@@ -136,9 +136,16 @@ total (1432.6 to 1484.6) is above the nested selection's 1322.7, and behind it o
 | 4 | 297.0 | 279.8 to 286.6 | 276.2 | 283.4 |
 | 5 | 342.4 | 373.9 to 389.7 | 395.9 | 400.5 |
 
-`example_psf_fraser` draws nothing in its 16 unlisted groups, scoring within 3 units of the no-rule score in each. On its own 29 groups it
-scores 1050.0 on wet's MAD and 1090.8 on fwapg's, against 820.4 for the pick (229.5 behind, SE 78.4, on wet's), 1081.1
-for `default` and 1112.3 for no rule; the pick was chosen on those groups.
+`example_psf_fraser` draws nothing in its 16 unlisted groups, scoring within 3 units of the no-rule score in each. On its own 29 groups
+(the pick was chosen on those groups):
+
+| on the 29 groups | held-out deviance | behind the pick | SE |
+|---|---|---|---|
+| `example_psf_fraser`, wet's MAD | 1050.0 | 229.5 | 78.4 |
+| `example_psf_fraser`, fwapg's MAD | 1090.8 | 270.4 | 82.2 |
+| tuned pick | 820.4 | | |
+| link's `default` | 1081.1 | | |
+| no rule | 1112.3 | | |
 
 `example_fptwg` (width) against the all-MAD rule (`ch_rear_cw_mad.csv`; positive favours MAD):
 
@@ -148,20 +155,20 @@ for `default` and 1112.3 for no rule; the pick was chosen on those groups.
 | fwapg | 29 | 15 | 14 | −12.4 | 29.1 | neither |
 
 On wet's MAD nearly all of the difference sits in the 29 groups `example_cwf` reads on MAD (+28.3); in its 16 width
-groups the two are level (+0.8). `ch_rear_agree.csv` counts where a set and the pick agree, here for two:
+groups the two are level (+0.8). `ch_rear_agree.csv` (set against pick), for two:
 
 | | both in | set only | tuned pick only | neither |
 |---|---|---|---|---|
 | `example_fptwg` | 936 (158 chinook) | 1,562 (24) | 464 (39) | 1,896 (13) |
 | `example_cwf`, wet | 749 (113) | 576 (14) | 651 (84) | 2,882 (23) |
 
-`example_fptwg` puts in 1,562 visits the pick leaves out, where chinook were caught at 1.5 %; the visits each leaves
+`example_fptwg` puts in 1,562 visits the pick leaves out, where chinook were caught at 1.5 %; the visits `example_fptwg` and `example_cwf` (wet's MAD) leave
 out and the pick puts in hold chinook at 8.4 % and 12.9 %.
 
 ## Spawning
 
-The visits carry no chinook spawner evidence, so the tuning's tests cannot score spawning. #323 scores each set's
-spawning predicate (`ch_sets.csv`) and link's `default` (link `193cb8aa`) against bcfishpass's known spawning reaches at
+The visits carry no chinook spawner evidence, so the tuning's tests cannot score spawning. #323 scores the sets'
+spawning predicates (`ch_sets.csv`; `example_testing` and `example_ccira` are not scored) and link's `default` (link `193cb8aa`) against bcfishpass's known spawning reaches at
 `7bafb952` (1,893 chinook reaches marked spawning in 125 groups, 22 marked not), by the readings and rule below.
 
 ### The spawning readings
@@ -275,7 +282,7 @@ The ladder against `default` (each row counts the 168 rules):
 | river polygons, FISS points | 0 | | 168 | 0 |
 
 Raising `mad>=0.46`'s gradient limit from 4.49 to 30 % adds 0.032 of the reachable length and 0.045 of the known
-spawning, so known spawning lies on segments steeper than 4.49 %. No ladder rule is called best.
+spawning, so on stream lines known spawning lies on segments steeper than 4.49 %. No ladder rule is called best.
 
 On river polygons every rule draws 0.90 to 0.97 of the length and 0.98 to 0.999 of the 4,352 km of known spawning, so
 each scores +0.03 to +0.08, and the ladder's 168 rules make 12 distinct readings there. `example_psf_fraser` on its own 53 groups scores +0.773 (SE 0.029) on stream lines, worse than
@@ -290,7 +297,7 @@ each scores +0.03 to +0.08, and the ladder's 168 rules make 12 distinct readings
   measurements at 48 % of visits, which would credit a rule with what the visit measured. It has no value at the 1,082
   first-order visits, so the first-order exception is not read, and the waterbody filter is not tested (2 visits, none with chinook). fwapg has no MAD at 1,539 visits, wet at none.
 - **A presence-mostly response.** Known spawning gathers where surveys worked, and nothing marks where
-  people looked and found none. The PSF lines' own chinook record was not read. Two thirds of its length (4,401 of 6,508 km) is on river polygons, where the
+  people looked and found none. The PSF lines' own chinook record was not read, so "not drawn on a habitat model" rests on PSF's report. Two thirds of the known length (4,401 of 6,508 km) is on river polygons, where the
   rules hardly differ. A rule draws whole segments (median accessible stream segment 278 m), and width rules draw a first-order stream only where a width was measured.
 
 ## Specification
@@ -298,4 +305,3 @@ each scores +0.03 to +0.08, and the ladder's 168 rules make 12 distinct readings
 Each script's header states what it refuses. `parameter_sets_read.R` writes `ch_sets.csv` and `ch_set_methods.csv`;
 `parameter_sets_score.R`, `ch_rear_{scores,by_group,agree,cw_mad,run}.csv`; `known_spawning_read.R`,
 `ch_spawn_known.csv` and `ch_spawn_presence.csv`; `parameter_sets_spawn_score.R`, `ch_spawn_{scores,by_group,nested,run}.csv`.
-`.set_rule_in()` (`R/set_rule_in.R`) is a set's predicate.
