@@ -26,8 +26,8 @@
 #   also answers "which table-dense reports were never farmed?" (the 53762 class).
 #
 # INPUT: data/rag/<STORE>.duckdb (STORE env, default fraser; RAG_DIR= to read it elsewhere)
-#        data/zotero_key_map.csv (the store's rows: every store document joined to its Zotero item and report id,
-#          written by data-raw/store_key_map.R; rerun that after an ingest, before this)
+#        data/zotero_key_map.csv (the store's rows: each store document joined to its Zotero item and report id
+#          where found, written by data-raw/store_key_map.R; rerun that after an ingest, before this)
 #        data/priority_farmed_all.csv (optional, for the farmed flag)
 # ---------------------------------------------------------------------------
 suppressMessages({library(DBI); library(dplyr); library(stringr); library(readr); library(purrr)})

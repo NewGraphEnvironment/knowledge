@@ -105,8 +105,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   the root) and `cred`. Legacy literals in scripts are fixed forward as they are touched.
 - `data/<wsg>/` — per-group snapshots (csv/md) and small spatial deliverables (gpkg/kml). Tracked.
 - `data/` root — cross-group tier: `corpus_tags.csv`, `priority_farmed_all.csv`,
-  `zotero_key_map.csv` (`data-raw/store_key_map.R`: every document of `fraser`, `pine` and `peace` joined to its
-  Zotero item, #338), `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
+  `zotero_key_map.csv` (`data-raw/store_key_map.R`: one row per document of `fraser`, `pine` and `peace`, joined to
+  its Zotero item where one is found, #338), `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
   no-fish sites of every group `0220` parsed, and one polygon per group with its counts, each row stamped with the
   commit that built them; report repos read them from the raw URL at a commit, #248), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35), `life_history_timing.csv` (seeded by `0260`,
   then hand-edited; read with `knw_timing_read()`), `literature_evidence.csv` (cited habitat-threshold
@@ -277,9 +277,10 @@ and `0150 ACTION=check` (`crd_store_check()`) compares that record with Zotero n
 `not_recorded` until it is rebuilt or updated, and an update records kept documents' items but reads no page range. The path stays the document's
 identity. That is a different identity from the harvest's `<EXTENT>__<reportId>.pdf`, which
 `0152`–`0156` parse out of `origin` for watershed-group attribution. The three stores cred did not build (`fraser`,
-`pine`, `peace`) carry no item record: `data/zotero_key_map.csv`, which `data-raw/store_key_map.R` writes, joins every
-one of their documents to its Zotero item and report id, and says which key-named copy is the same text as its
-harvest-named twin (`twin_same`, the only copies `0156` drops, #338). `peace.duckdb` is key-named and never deduped;
+`pine`, `peace`) carry no item record: `data/zotero_key_map.csv`, which `data-raw/store_key_map.R` writes, joins each of
+their documents to its Zotero item and report id where one is found (`ambiguous` and `none` rows say where not), and
+says which copy that is not harvest-named holds the same text as its harvest-named twin (`twin_same`, the only copies
+`0156` drops, #338). `peace.duckdb` is key-named and never deduped;
 the manifest entry says so.
 
 ### Read `zotero.sqlite` from a guarded copy while Zotero runs

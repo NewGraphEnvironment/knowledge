@@ -1,9 +1,9 @@
 # data-raw/store_key_map.R
 # ---------------------------------------------------------------------------
-# Join every document of the three stores cred did not build (fraser, pine, peace) to its Zotero item, and write
-# data/zotero_key_map.csv, one row per store document (#338). cred records each document's item in the stores it builds
-# (0150, #14); these three were built from a harvest and from PDFs downloaded by name, so they carry no such record,
-# and the map is the join. 0154 reads its report ids and 0156 its twin verdicts.
+# Join each document of the three stores cred did not build (fraser, pine, peace) to its Zotero item where one is
+# found, and write data/zotero_key_map.csv, one row per store document (#338). cred records each document's item in
+# the stores it builds (0150, #14); these three were built from a harvest and from PDFs downloaded by name, so they
+# carry no such record, and the map is the join. 0154 reads its report ids and 0156 its twin verdicts.
 #
 # A document is joined by what its name carries:
 #   harvest     `<EXTENT>__<reportId>.pdf`: the group's parent items carrying that report id, in either form the

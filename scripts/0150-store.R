@@ -46,8 +46,8 @@
 #     `<EXTENT>__<reportId>.pdf`; cred records the parent item, library and version beside
 #     it (#14), which ACTION=check reads. It has no watershed-group attribution. The three
 #     stores cred did not build (fraser, pine, peace) carry no such record; for them
-#     data/zotero_key_map.csv, written by data-raw/store_key_map.R, joins every document to
-#     its Zotero item and report id, which 0154 and 0156 read (#338). Items with
+#     data/zotero_key_map.csv, written by data-raw/store_key_map.R, joins each document to
+#     its Zotero item and report id where one is found, which 0154 and 0156 read (#338). Items with
 #     no citation key or no PDF attachment are absent; build names each one
 #     (a standalone PDF a keyed item of the build also holds is not listed, #122). Prefer the
 #     harvest path (wf_report_harvest.js -> 0152) for anything group-scoped.
