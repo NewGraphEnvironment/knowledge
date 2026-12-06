@@ -106,7 +106,7 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 - [x] `tests/testthat/test-fiss_visits.R`: spelled-out `electrofishing` reads effort; species rows repeating one pass's
   seconds count once; two passes sum; a missing pass number; a boat row that stays presence-only (gate answer 1); two `method_number`s; one report bound from two groups; the existing 550 s fixture holds. Restore each
   defect and watch its test fail.
-- [ ] `data-raw/fiss_visits_effort_check.R` (new; `data-raw/README.md` row): sites and species rows that score under the
+- [x] `data-raw/fiss_visits_effort_check.R` (new; `data-raw/README.md` row): sites and species rows that score under the
   old read (the function at the branch point, by `git show`) and the new, by group and method, seconds before and after;
   it stops unless site 58721:179 reads 1,936 s, site 17042:72 reads 327 s (from 1,962), every newly scoring row is
   `electrofishing`, no site's seconds rise except sites read for the first time, and the total equals a distinct
