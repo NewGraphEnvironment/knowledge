@@ -152,7 +152,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 29 | #343 | 42: research files folded, the second PR (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/364 | I | 31 | sonnet |
 | - [x] 30 | #344 | 43: research files folded, the last PR (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/378 | T | 29, 31 | sonnet |
 | - [x] 31 | #342 | 44: research files re-verified (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/356 | U | — | sonnet |
-| - [ ] 32 | #345 | 45, 51: the workbook second source, its effort read, `research/grayling_habitat.md` folded after it (3 issues) | open | I | 23, 29, 30 | opus |
+| - [x] 32 | #345 | 45, 51: the workbook second source, its effort read, `research/grayling_habitat.md` folded after it (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/389 | I | 23, 29, 30 | opus |
 | - [ ] 33 | #357 | 47: kokanee and sockeye items: duplicates merged, scans OCRed (3 issues) | open | V | 23 | sonnet |
 | - [x] 34 | #358 | 48, 49: Zotero tooling after move 22, every store document joined to its Zotero item (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/379 | W | 23 | opus |
 | - [ ] 35 | #382 | 52, 53: `fraser`'s twice-filed reports merged and copies dropped; `pine` and `peace` rebuilt through cred (4 issues) | open | W | 33, 34 | opus |
@@ -812,7 +812,7 @@ give", which `research/bull_trout_life_history.md` cites. Each `research/README.
 
 ### 45. The workbook second source
 
-- [ ] Carried by move 32, #345
+- [x] Carried by move 32, #345 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/389)
 
 #346 (filed 2026-12-04 from #281's code review; #333's body names it as its first task): `knw_fiss_visits()` reads
 effort from every Step 2 row that `0250`'s own reading calls electrofishing, through one shared function rather than
@@ -951,7 +951,7 @@ against fresh as it stands when the move runs (0.57.1 installed here, 0.60.1 rel
 
 ### 51. `research/grayling_habitat.md` folded
 
-- [ ] Carried by move 32, #345
+- [x] Carried by move 32, #345 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/389)
 
 #359 (filed by the 2026-12-04 second pass): `research/grayling_habitat.md` is 3,985 prose words against the
 research-file check's 3,000, since #280's baseline and retune (PR #341) and #281's workbook records (PR #347). The fold
