@@ -14,8 +14,8 @@ and the `habitat_modelling` store.
 The evidence table itself has since grown to 17 species codes (CH 296 rows, BT 183, CO 171, ST 163, GR 145, RB 88, WCT 64
 and fewer for the rest) and to temperature, flow, depth, velocity, fish length, groundwater, timing and passage
 variables. What each of those says is in its own file: `thermal_requirements.md`, `flow_requirements.md`,
-`access_gradients.md`, `bull_trout_life_history.md`, `grayling_life_history.md`, `coho_upper_fraser.md` and the
-species' `*_tuned.md` files (`README.md` lists them).
+`access_gradients.md`, the bull trout and grayling life history files (`bull_trout_forms.md` and `grayling_forms.md`
+with their siblings), `coho_upper_fraser.md` and the species' `*_tuned.md` files (`README.md` lists them).
 
 The intrinsic-potential models behind several of these sources (Rebellato, Cooney & Holzer, Busch, Agrawal, Woll),
 and how each sized streams, are in `ip_models.md` (#29). Their threshold rows here carry a `model_id`.
@@ -150,8 +150,9 @@ verbatim on its page; the fields were corrected in place where they said more or
 
 ## Bull trout: what the literature does and does not give
 
-Bull trout's life history, quoted from the `bull_trout` store, is `bull_trout_life_history.md` (#198); this section
-holds the habitat thresholds.
+Bull trout's life history, quoted from the `bull_trout` store, is in `bull_trout_forms.md` (forms and listed units),
+`bull_trout_migration.md` (spawning runs and temperature), `bull_trout_redds.md` (redd sites and eggs) and
+`bull_trout_juveniles.md` (fry and juveniles); this section holds the habitat thresholds.
 
 - **Spawning gradient.** No review gives a numeric reach-scale maximum; they say "relatively low gradients"
   (McPhail & Baxter 1996). Reach-scale BC data does exist:
