@@ -55,8 +55,8 @@ by the collection of the records it matches:
 \item \code{in_export}: a matched record's collection is in the FDIS export (its
 kept or repeat copies), which already carries the catch;
 \item \code{bcfishobs_only}: matched, but no matched record's collection is in the
-export, so the workbook adds the count, effort and span to presence-only
-records;
+export, so the workbook adds its count to presence-only records (and,
+where it was fished by backpack electrofishing, its effort);
 \item \code{not_in_bcfishobs}: no record matches, a new observation (on the bcfishobs
 table read);
 \item \code{unmatchable}: the unit cannot be matched, with its \code{reason}: \verb{no Step 1 site}, \verb{no date}, \verb{no placeable UTM}, or \verb{species not in bcfishobs} (a label

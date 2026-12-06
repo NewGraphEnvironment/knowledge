@@ -33,7 +33,7 @@ Backlog move 32 in `planning/backlog.md`. It waits on move 29, which folds `rese
 ## Measured while planning (2026-12-06)
 
 - The database's `bcfishobs.observations`: 375,959 records (375,962 on 2026-11-20 in `research/fdis_export.md`, "The
-  site span", so the table has changed since), newest `observation_date` 9999-11-01 (a placeholder date; the log must
+  site span", on a database neither record names, so possibly another copy rather than a change), newest `observation_date` 9999-11-01 (a placeholder date; the log must
   read the newest real date), no table comment naming a load. Columns include `acat_report_url`, `source`, `source_ref`,
   UTM and `geom`.
 - Every one of the 84 workbook report ids in `data/fiss_evidence.csv` appears as `reportId=` in `acat_report_url`, on

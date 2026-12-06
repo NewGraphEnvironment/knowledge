@@ -3,7 +3,8 @@
 # The Fish Data Submission workbooks as a second source beside bcfishobs (#333): each workbook site x species, on the
 # site's date, classed against the bcfishobs records of its own EcoCat report by knw_bcfishobs_match_workbook():
 #   in_export         a matched record's FDIS collection is in the export, which already carries the catch;
-#   bcfishobs_only    matched, no matched record's collection in the export: the workbook adds count, effort and span;
+#   bcfishobs_only    matched, no matched record's collection in the export: the workbook adds its count (and its
+#                     effort, where fished by backpack electrofishing);
 #   not_in_bcfishobs  no record matches: a new observation, on the bcfishobs table read;
 #   unmatchable       no Step 1 site, no date, no placeable UTM, or a species bcfishobs does not code.
 # The match is the same species, the same day and within 100 m (the owner, #345, 2026-12-06), chosen from the
@@ -16,8 +17,8 @@
 # knw_fiss_visits() for units fished that way.
 #
 # Stops unless: the fish caught over the four classes equal those of data/fiss_site_species.csv, and the units
-# number its distinct site x species (nothing lost or doubled in collapsing methods and joining records; the unit key
-# is the function's own, so this cannot catch a wrong key); every in_export unit has a matched record whose collection
+# number its distinct site x species (no unit lost; the unit key is the function's own, so this cannot catch a wrong
+# key), and no unit and record pair appears twice in the table; every in_export unit has a matched record whose collection
 # is in the export, and no record counted in the export has another collection (both hold by the function's
 # construction and guard only the table as written); and at least `agree_min` of the units 0250 judged an FDIS survey
 # (`in_fdis`) are in_export, a band set before the first run (2026-12-06), the one check on the classes that the
@@ -104,6 +105,8 @@ stopifnot("the core read again differs from the exported function's" =
             identical(knowledge:::.knw_workbook_class(units, obs, export_coll, codes, distance_m, days), res))
 
 cl <- res$classes
+if (anyDuplicated(cl[c("site_key", "species_code", "observation_key")]))
+  stop("a unit and record pair appears twice in the class table", call. = FALSE)
 un <- cl |>
   distinct(site_key, species_code, .keep_all = TRUE) |>
   select(site_key, species_code, report_id, wsg, date, methods, n_caught, in_fdis, class, reason)
