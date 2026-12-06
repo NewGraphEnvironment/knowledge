@@ -10,19 +10,19 @@ set of readings and its verdict rule was committed (rearing `6464baa6`, spawning
 
 ## Short answer
 
-**For rearing, bcfishpass's example rules predict where chinook were caught about as well as link's `default` does and
+**For rearing, bcfishpass's scored example rules predict where chinook were caught about as well as link's `default` does and
 well short of the tuned rule. For spawning, `default` draws the known spawning on stream lines far better than random, and some rules
 of the spawning grid draw it better than `default` does.**
 
 link's `default` draws rearing on streams no steeper than 5.49 % and at least 1.5 m wide, and spawning on streams no
-steeper than 4.49 % and at least 4 m wide. We asked whether bcfishpass's variants do better.
+steeper than 4.49 % and at least 4 m wide.
 Rearing was judged by held-out deviance: how well a rule predicts whether chinook were caught at a visit, on groups the
 fit never saw (lower is better). Spawning has no such response, so it was judged by score: the share of known spawning
 a rule draws less the share of reachable stream it draws (0 is no better than random).
 
 On 4,858 electrofishing visits in 45 watershed groups, each rearing set row is 210 to 262 units behind the best rule
 (2.4 to 2.9 times its SE), outside the one-SE region on all five fold seeds and inside it in none of 200 bootstrap
-resamples; all but `example_cwf` and the all-MAD rule, both on wet's MAD, are within one SE of `default`. Every set row reading mean annual discharge (MAD) scores worse on
+resamples; `example_cwf` and the all-MAD rule, both on wet's MAD, score better than `default` by just over one SE and the rest within one. Every set row reading mean annual discharge (MAD) scores worse on
 fwapg's MAD, the source bcfishpass reads, than on wet's. On wet's MAD, MAD beats channel width over the 45 groups by the rule set beforehand (29.1, SE 25.1); on
 fwapg's, in the 29 groups with a value, neither does.
 
@@ -46,9 +46,9 @@ FISS points (stream lines): rules for #139 to test, not one to adopt.
 
 ## The sets
 
-Five of bcfishpass's six example sets (read at `7bafb952`) give chinook thresholds and, per group, whether habitat is drawn
+Five of bcfishpass's six example sets (`7bafb952`) give chinook thresholds and, per group, whether habitat is drawn
 on channel width or MAD. They reduce to five chinook rearing rules (`ch_sets.csv`), four scorable on the 45 groups, all
-at a width of at least 1.5 m or a MAD above 0.28 and at most 100 m³/s. bcfishpass's SQL reads fwapg's MAD, so the sets were drawn on it, and it has no
+at a width of at least 1.5 m or a MAD above 0.28 and at most 100 m³/s. bcfishpass's SQL reads fwapg's MAD, so the sets were drawn on it, which has no
 value in 16 of the 45 groups: `example_cwf`'s width groups and `example_psf_fraser`'s unlisted ones.
 
 | set | rearing gradient at most | method in the 45 groups | scored |
@@ -272,7 +272,7 @@ On stream lines in no waterbody, the 116 common groups (`ch_spawn_scores.csv`; a
 times the rate of reachable stream as a whole (SE 0.47). `example_cwf` also reads fwapg's MAD in 55 groups, which
 this scoring does not part from its 3 % limit.
 
-The ladder against `default` (each row counts the 168 rules):
+The ladder against `default` in the 116 common groups (each row counts the 168 rules):
 
 | branch, reading | better | of them MAD, width | level | worse |
 |---|---|---|---|---|
@@ -284,7 +284,7 @@ The ladder against `default` (each row counts the 168 rules):
 Raising `mad>=0.46`'s gradient limit from 4.49 to 30 % adds 0.032 of the reachable length and 0.045 of the known
 spawning, so on stream lines known spawning lies on segments steeper than 4.49 %. No ladder rule is called best.
 
-On river polygons every rule draws 0.90 to 0.97 of the length and 0.98 to 0.999 of the 4,352 km of known spawning, so
+On river polygons every rule draws 0.90 to 0.97 of the reachable length and 0.98 to 0.999 of the 4,352 km of accessible known spawning, so
 each scores +0.03 to +0.08, and the ladder's 168 rules make 12 distinct readings there. `example_psf_fraser` on its own 53 groups scores +0.773 (SE 0.029) on stream lines, worse than
 `default` by 0.037 (SE 0.019).
 
@@ -297,7 +297,7 @@ each scores +0.03 to +0.08, and the ladder's 168 rules make 12 distinct readings
   measurements at 48 % of visits, which would credit a rule with what the visit measured. It has no value at the 1,082
   first-order visits, so the first-order exception is not read, and the waterbody filter is not tested (2 visits, none with chinook). fwapg has no MAD at 1,539 visits, wet at none.
 - **A presence-mostly response.** Known spawning gathers where surveys worked, and nothing marks where
-  people looked and found none. The PSF lines' own chinook record was not read, so "not drawn on a habitat model" rests on PSF's report. Two thirds of the known length (4,401 of 6,508 km) is on river polygons, where the
+  people looked and found none. The PSF lines' own chinook record was not read, so their not being drawn on a habitat model rests on PSF's report. Two thirds of the known length (4,401 of 6,508 km, all 125 groups) is on river polygons, where the
   rules hardly differ. A rule draws whole segments (median accessible stream segment 278 m), and width rules draw a first-order stream only where a width was measured.
 
 ## Specification
