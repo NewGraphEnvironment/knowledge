@@ -58,11 +58,13 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   reads the ledger the published tables name (`knw_run_ledger()`), and refuses on a machine whose `data/fdis/derived`
   is not that build's evidence. `tests/testthat/test-settings-register.R` fails when a register value and the code
   disagree: change both together, and add a row for any new number that shapes a result (the test cannot see one with
-  no row). Beside it, `inst/method/baselines.csv` (#139, #280) is the baselines register: one row per species × stage × part
-  of link's `default` rule we stand behind, with the link version that holds it (or `proposed`), its sources
+  no row). Beside it, `inst/method/baselines.csv` (#139, #280, #331) is the baselines register: one row per species × stage × part
+  of link's `default` rule we stand behind (grayling's and chinook's six each), with the link version that holds it (or `proposed`), its sources
   (`literature_evidence:<row>`, `gr_use:<response>:<variable>:<class>`, `hagen_segments`, `borrowed:`, `start`), purpose
   and standing; `test-baselines-register.R` holds each row with a version to link's `default` at tag `v<version>` in the
-  checkout `LINK_REPO` names (default `../link`), and `0320 START=register` (DEV only) reads the tuning's start from it. `test-vignette-data.R` holds `settings.csv` to the copy in `method.rds` on every column the article prints
+  checkout `LINK_REPO` names (default `../link`), and `0320 START=register` (DEV only) reads the tuning's start from it. A cited literature row must match its register row's species, stage (an
+  `overwintering` row is not rearing) and parameter, and every row it cites or names is read against its PDF first (#331).
+  `test-vignette-data.R` holds `settings.csv` to the copy in `method.rds` on every column the article prints
   (all but `where` and `note`), so a changed value, label, unit, step, source, tested or issue, or a row added or
   removed, stales the bundle and a moved `where` path does not (#118). `method.rds` pins each grade table's tracked record (`data/tune/<key>_grades_record.csv`), not the table
   (#119), and the md5s of the ignored evidence it was built from, which `test-vignette-data.R` checks wherever they
@@ -144,6 +146,10 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `coho_{members,additions}.csv` (the same for `species/coho`, the sole input of the `coho` store and one of
   `habitat_modelling`'s: the core coho freshwater habitat and life-history literature, the DFO Interior Fraser coho
   assessments, COSEWIC 2002 and 2016, and the reports behind upper Fraser coho records; #284), and
+  `sockeye_kokanee_{members,additions}.csv` (the same for `species/sockeye_kokanee`, the sole input of the
+  `sockeye_kokanee` store and one of `habitat_modelling`'s: telling kokanee from juvenile sockeye, kokanee above
+  barriers and in sockeye lakes, introduced kokanee, and the core life history of both forms; hand-curated, so the
+  files list what the build ensured, and 0270 never removes a member; #304), and
   `passage_limits_{members,additions}.csv` (what `0270 --collection passage_limits --parent ESNB4BQB` puts in
   `Fisheries/Fish Passage/passage_limits`, the sole input of the `fish_passage` store: the sources of link's access
   gradients and the leap and speed behind them; the rest of `Fisheries/Fish Passage` stays out; #234), and

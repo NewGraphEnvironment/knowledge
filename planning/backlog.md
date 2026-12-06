@@ -120,13 +120,13 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 20 | #272 | 29: research files folded into topic statements (9 issues; PR #293 closed four) | done: https://github.com/NewGraphEnvironment/knowledge/pull/293 | K | — | sonnet |
 | - [x] 21 | #273 | 30: dormant Zotero libraries merged, personal library triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/298 | L | — | opus |
 | - [x] 22 | #306 | 31, 32: `0270`'s uploads and entities, `0150` on cred's item record and WAL read (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/340 | M | 20, 24 | opus |
-| - [ ] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (2 issues) | open | N | 20, 22 | fable then opus |
+| - [x] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (1 issue; one member left unplaced at the gate, recorded in #307's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/363 | N | 20, 22 | fable then opus |
 | - [x] 24 | #308 | 34: the evidence gate passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/316 | O | — | sonnet |
 | - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24, 29, 30, 31, 32, 34 | opus |
 | - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 22, 23, 25, 29, 30, 31, 32 | opus |
 | - [ ] 27 | #312 | 38, 39, 41: articles as hubs and spokes, the planning-method article, the terms a readability pass finds, where each network cuts (4 issues) | open | R | 13, 20, 22, 23, 25, 26, 29, 32 | fable then opus |
 | - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34 | opus |
-| - [ ] 29 | #343 | 42: research files folded, the second PR (3 issues) | open | I | 31 | sonnet |
+| - [x] 29 | #343 | 42: research files folded, the second PR (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/364 | I | 31 | sonnet |
 | - [ ] 30 | #344 | 43: research files folded, the last PR (2 issues) | open | T | 29, 31 | sonnet |
 | - [x] 31 | #342 | 44: research files re-verified (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/356 | U | — | sonnet |
 | - [ ] 32 | #345 | 45: the workbook second source, its effort read (2 issues) | open | I | 23, 29 | opus |
@@ -203,7 +203,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 30 | #273 | dormant Zotero libraries merged, personal library triaged: #251 | 1 | the personal library's disposition; Al reviews the discards and deletes the groups | — | one sitting with Zotero and the Web API key |
 | 31 | #306 | `0270`'s failed uploads and CrossRef entities: #286, #278 | 2 | how the held `&amp;` item is corrected: a re-run's patch or a one-off | — | both edit `0270`'s item and attachment writes; one dry run and one live run test both |
 | 32 | #306 | `0150` on cred's item record and WAL read: #130, #290, #14 | 3 | which stores are rebuilt, and whether the harvest documents in `fraser`, `peace` and `pine` go into Zotero first; whether `0280` and `0270` follow cred's guarded copy (filed as its own piece) | — | one cred floor (0.13.0) on every action, the push's included, one change to `0150`'s build, one rebuild of each cred-built store, whose push logs commit as printed |
-| 33 | #307 | two new literature stores: #304, #275 | 2 | collection names and parents; one store per collection; scope and build list; the counting rule offered to link | — | `0270`, `0150` build and push in one sitting, on the tooling batches 31 and 32 fix |
+| 33 | #307 | two new literature stores: #304 (first piece; one member left unplaced at the gate) | 1 | collection names and parents; one store per collection; scope and build list; the counting rule offered to link | — | `0270`, `0150` build and push in one sitting, on the tooling batches 31 and 32 fix |
 | 34 | #308 | the evidence gate passes again: #282 | 1 | — | likely | every later `0280` run needs a gate that exits 0: move 20's quoted folds and batch 35 among them, so it waits on nothing |
 | 35 | #309 | coho life history: #287 | 1 | the topics, BC first | — | quoted from the `coho` store and checked by `0280`, which batch 34 makes pass |
 | 36 | #309 | upper Fraser coho records: #289, #285 | 2 | the Foundation's flags as a `v2` column, a separate table or `research/` only; whether to track the CU-DU decoder; the eDNA verdicts | — | both revise `research/coho_upper_fraser.md` and its records; batch 35 shares their NOTICE and index lines |
@@ -593,18 +593,18 @@ which edits that file too.
 
 ### 33. Two new literature stores
 
-- [ ] Carried by move 23, #307
+- [x] Carried by move 23, #307 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/363)
 
 #304 (telling kokanee from sockeye in BC presence records: a collection, a store and `research/kokanee_sockeye.md`
-with a counting rule link's open kokanee issue can adopt) and #275 (`beaver` and `floodplain` stores, one per
-collection). Both run `0270`, `0150` build and push in one sitting, after move 22 fixes the item writes, the push log
-and the store keys. #275's search across both stores is `/lit-search`'s or `0150 ACTION=query`'s, decided at the gate.
-Gate: collection names and parents, one store per collection, each scope and build list.
+with a counting rule link's open kokanee issue can adopt), carried on its own: it runs `0270`, `0150` build and push
+in one sitting, after move 22 fixed the item writes, the push log and the store keys. The other member, the beaver and
+floodplain stores, was left unplaced at move 23's gate (2026-12-04, recorded in #307's body), for the next sweep.
+Gate: the collection's name and parent, its scope and build list, the counting rule offered to link.
 
-**Touches:** `scripts/0150-store.R`, a new `data/kokanee_sockeye_members.csv`, a new `data/kokanee_sockeye_additions.csv`, a new
-`data/beaver_members.csv`, a new `data/beaver_additions.csv`, a new `data/floodplain_members.csv`, a new
-`data/floodplain_additions.csv`, a new `research/kokanee_sockeye.md`, `research/README.md`, `scripts/README.md`,
-`CLAUDE.md`
+**Touches:** (#304, corrected on #307's branch, 2026-12-04) a new `data/sockeye_kokanee_members.csv`, a new
+`data/sockeye_kokanee_additions.csv`, a new `research/kokanee_sockeye.md`, a new `data-raw/kokanee_presence_rules.R`,
+`scripts/0280-literature-verify.R` (one line of its quoted-files list; open #337 edits the same script), `inst/NOTICE.md`,
+`research/README.md`, `scripts/README.md`, `CLAUDE.md`.
 
 ### 34. The evidence gate passes again
 
@@ -716,7 +716,7 @@ token links point at; how the parent-gradient sentence reads while `link`'s prov
 
 ### 42. Research files folded, the second PR
 
-- [ ] Carried by move 29, #343
+- [x] Carried by move 29, #343 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/364)
 
 #263 (`research/bayesian_alignment.md`), #266 (`research/fdis_export.md`) and #267
 (`research/habitat_thresholds_tuned.md`), left open in batch 29 when move 20 merged its first PR: the second of the three
