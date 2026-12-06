@@ -27,8 +27,23 @@ the site × species × size-class grain, keyed by \code{site_key}
 (\code{report_id:reference_number}). This turns those rows into one row per site,
 species and method (a site records each method's catch on its own), and takes
 the site's electrofishing effort from the step-2 collection form where
-the group's \verb{fiss_step2_fishcoll_<wsg>.csv} holds it: electrofishing seconds
-summed over passes, and the fished area as the first pass's length × width.
+the group's \verb{fiss_step2_fishcoll_<wsg>.csv} holds it.
+}
+\details{
+Effort is read from every step-2 row whose method \code{\link[=knw_fiss_method]{knw_fiss_method()}} reads
+as \code{"electrofishing"} (\code{EF} and the spelled-out label alike), keyed by site
+and method, so it joins only that method's rows. Boat electrofishing is a
+method of its own and stays presence-only: its seconds over a large-river
+reach do not compare with a wadeable site's. A form writes one row per
+species per pass, each repeating the pass's seconds, so a pass (site ×
+\code{method_number} × \code{haul_pass}, a missing number being a value of its own)
+counts its seconds once, and the site's seconds are the sum over its passes.
+A pass whose rows record two different seconds is ambiguous, and its site
+reads no seconds. The fished area is the first pass's length × width (the
+electrofished length and width where recorded), one pass's while the seconds
+cover them all; the FDIS visits sum area over passes (issue #386). A report parsed in two groups
+repeats its rows, which change neither reading.
+
 A site enters the scoring only with an effort (\code{scores}); the rest are
 presence-only, which choose groups and feed the outside check but never score
 a rule.

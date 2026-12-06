@@ -6,8 +6,9 @@
 #
 # COUNTS: the GR rows of data/fiss_evidence.csv, turned into site x species x method rows by knw_fiss_visits() with the
 #   groups' Step 2 forms, exactly as scripts/0310 does: sites, fish caught, reports and watershed groups; by method;
-#   how many score (electrofishing with an effort). knw_fiss_visits() takes effort only from Step 2 rows whose method
-#   is `EF` and scores only the method "electrofishing", so boat electrofishing never scores; it is counted on its own.
+#   how many score (electrofishing with an effort). knw_fiss_visits() takes effort from every Step 2 row
+#   knw_fiss_method() reads as electrofishing, each pass's seconds once (#346), and scores only the method
+#   "electrofishing": boat electrofishing stays presence-only (#345's plan gate), so it is counted on its own.
 #   The fish 0250's FDIS dedupe dropped are its reconcile's `presence_species_in_fdis` row. Beside them, the FDIS
 #   visits that caught grayling in the same watershed groups (visits_species.csv joined to visits_link.csv for the
 #   group). The raw Step 2 rows under each grayling label are counted, reconciling the 804 `GR`-coded UPCE rows the
@@ -24,7 +25,7 @@
 #   visits_species.csv marks in_range for GR), on a stream-branch edge type, not in a river polygon, a wetland or a lake,
 #   no natural barrier to GR downstream. "Not blocked" is an absence rule and never applies to a presence. The fished
 #   area range (10 to 10,000 m2) applies to the "with electrofishing effort" column only, the only sites
-#   knw_fiss_visits() reads an area for (it reads effort only from Step 2 rows coded `EF`, #346).
+#   knw_fiss_visits() reads an area for (electrofishing sites with an effort).
 #   Classes come from data-raw/grayling_classes.R on segment_gradient, cw_deploy and mad_pick. A workbook site on the
 #   same blue line within 50 m of an FDIS visit's measure, in the same year and month, is marked: it is likely that
 #   survey sampled by another method, at a place gr_use.csv already counts.

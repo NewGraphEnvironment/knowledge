@@ -39,6 +39,20 @@ intervals; it needs no database and refuses evidence that is not the published b
 2026's critical-habitat segments (an EcoCat layer kept in the ignored `data/hagen_segments/`) against the Freshwater
 Atlas on the database and logs, by life stage, the gradient, MAD and width those segments span, aggregates only.
 
+`fiss_visits_effort_check.R` sets the workbook effort read beside the read before #346's fix to `knw_fiss_visits()`
+(taken from git): the sites and species rows that score by group and method, and their seconds. It stops unless
+#346's two example sites read as the issue measured them, every row that newly scores is electrofishing, no site read before reads
+more seconds, and the total equals a site × pass sum written out without the package. Tracked inputs only, no
+database; it logs to `scripts/logs/fdis/`.
+
+`workbook_bcfishobs_class.R` classes each workbook site × species of `data/fiss_site_species.csv` against the
+bcfishobs records of its EcoCat report through `knw_bcfishobs_match_workbook()` (#333): matched to a record from an
+export collection, matched only to records from other collections, matched to no record, or unmatchable. It logs the
+classes by year, species and method, against `0250`'s FDIS judgement, and under each tolerance it was chosen from, and
+writes `data/fiss_bcfishobs_class.csv`. It needs the published build's `sites.rds` and the database's bcfishobs
+(`TABLE` names another snapshot). It stops unless the classes hold every unit and fish of its input and agree with
+`0250`'s FDIS judgement within a band set before the first run.
+
 `minimal_network_check.R` sets two evidence builds of the same groups beside each other, one on link's full network and
 one on its minimal network (#120; `research/minimal_network_tuning.md`): the visits placed,
 the walks and outcomes, access per group, each visit's minimal parent, and with `STORED=TRUE` link's stored habitat km
