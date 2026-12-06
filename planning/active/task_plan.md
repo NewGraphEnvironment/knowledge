@@ -15,8 +15,8 @@ No plan gate in this pane: this park was drafted for the coordinator's plan gate
 was reviewed before the baseline (`review-plan.md`). Mechanism decisions made while planning, each with its reason
 (mechanism is the plan's to decide):
 
-- **Start after move 30.** Phase 0 waits until #344 has merged and `main` is merged in. A park builds nothing, so the
-  park itself does not wait.
+- **Phase 3 after move 30.** Phases 1 and 2 build at once; Phase 3 and the PR wait until #344 has merged and `main` is
+  merged in (the owner, at the resume, 2026-12-06).
 - **One shared method reading.** `0250`'s script-local `method_of()` moves into the package as `knw_fiss_method()`
   (its own file, exported, in `_pkgdown.yml` in Phase 1), and `0250` and `knw_fiss_visits()` both call it, as #346 asks
   ("one shared function, not a second list"). `0250`'s `is_ef()` (its FDIS-dedupe test, which counts boat
@@ -76,7 +76,10 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 
 ## Phase 0: start conditions
 
-- [ ] #344 (move 30) merged; `git fetch -q origin && git merge origin/main`; otherwise build nothing and stop.
+- [x] At the resume (2026-12-06) #344 (move 30) was a parked plan, unmerged; the owner's word then: build Phases 1 and 2
+  now (they edit neither `research/README.md` nor the pointer lines move 30 rewrites), push them, and hold Phase 3 and
+  the PR until #344 has merged.
+- [ ] Before Phase 3: #344 merged; `git fetch -q origin && git merge origin/main`; otherwise build nothing of Phase 3.
 - [x] Re-read #345's body against this plan, and read the owner's answers in its last `### Answered at the plan gate`
   subsection; record each under "Decided at the gate" and take it out of `## Open decisions` (the heading goes with the
   last one).
