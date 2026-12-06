@@ -262,16 +262,16 @@ still holds as a ticked wait.
 
 - [x] Step 8 on this branch, never `main`: `prwaits` and `unwait` for any merged PR, then commit `planning/backlog.md`
   ("Backlog pass: 3 moves, 4 batches, 1 closure")
-- [ ] `/code-check` after the last edit to `planning/backlog.md`
+- [x] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #377` and `Closes #371` (the latter only if
   the build did #371), outside any code span. The archive commits `progress.md`, whose branch name the public scan
   flags as a project slug: this repo's own branch, a false positive
 
 ## Validation
 
-- [ ] Coverage: `backlog_moves.sh unplaced` over the written file against the frozen set prints nothing but #377
-- [ ] `backlog_moves.sh list`, `tick` (on a copy) and `lanes` accept the written file
-- [ ] The public scan reads the file and the umbrella draft clean
-- [ ] `/code-check` clean (once over the branch)
+- [x] Coverage: `backlog_moves.sh unplaced` over the written file against the frozen set prints nothing but #377
+- [x] `backlog_moves.sh list`, `tick` (on a copy) and `lanes` accept the written file
+- [x] The public scan reads the file and the umbrella draft clean
+- [x] `/code-check` clean (once over the branch)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

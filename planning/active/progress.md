@@ -83,3 +83,5 @@ mandate; the merge stays with me.
   was resolved by keeping main's ticked row 34 and this pass's rows 35 to 37. Recorded #334, #337, #338 and #358 under
   `## Closed and transferred`; `unplaced` against the frozen set prints only #377, and `lanes`, `free` and `tick` (on
   a copy) accept the file.
+- Code-check round 5 (the merge resolution and move 34's closures): clean. The loop ended clean after five rounds, with no
+  defect found inside an earlier fix (rounds 3 and 4 each found one in text the pass wrote first or left stale).
