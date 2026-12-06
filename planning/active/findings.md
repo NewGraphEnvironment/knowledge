@@ -170,3 +170,15 @@ Probed before folding, through `crd_zot_snapshot()` and the committed tables:
 #372 (the 29 report ids on two or more parents, and the FWCP synthesis's two items), #373 (the `fraser` dedup run and
 push, decision 1), #374 (`fraser` rebuild, blocked by #372 and #373), #375 (`pine` rebuild), #376 (`peace` rebuild,
 with New Graph's own reports filed as items), each naming move 34 and placed nowhere in `planning/backlog.md`.
+
+## `/code-check` rounds 2 and 3 (branch)
+
+- Round 2 (no code bug; it reran the map, `0154` and the upload check, all byte-identical or passing): prose said the
+  map joins every document to an item (15 of 405 rows are `ambiguous` or `none`) and that `0156` drops key-named
+  copies (`fraser/0.pdf` is filename-named). Six sentences narrowed.
+- Round 3: one sentence of round 2's class it missed (`0154`'s comment, "each"), so a defect inside a fix; `0156`
+  deleted on verdicts measured on whichever store copy `RAG_DIR` named, linked by file name alone: the map now carries
+  `store_md5`, and `0154` and `0156` refuse a store whose md5 differs (checked: a copy of `pine` named `fraser` is
+  refused by both, the true copy reads 11 drops and `corpus_tags.csv` reproduces); CLAUDE.md called `peace` wholly
+  key-named. The mechanism round 3 named: agreement on an identifier or a typical member taken as agreement on the
+  whole it names (a page for the collection, "key-named" or "every" for a store, a file name for the text).
