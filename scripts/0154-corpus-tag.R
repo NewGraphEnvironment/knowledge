@@ -19,17 +19,21 @@
 #   no LLM pass.
 #
 # OUTPUT: data/corpus_tags.csv — one row per document:
-#   report_id, watershed_group_code, tags, n_table_captions, farmed, n_priority_rows
+#   file, watershed_group_code, report_id, n_table_captions, tags, origin_kind, n_priority_rows, farmed
+#   origin_kind is read from the file name (harvest `EXTENT__reportId.pdf`, zotero-key `<attachment key>.pdf`,
+#   filename otherwise); report_id is the name's, else the key map's.
 #   `farmed`/`n_priority_rows` come from priority_farmed_all.csv, so the manifest
 #   also answers "which table-dense reports were never farmed?" (the 53762 class).
 #
-# INPUT: data/rag/<STORE>.duckdb (STORE env, default fraser)
+# INPUT: data/rag/<STORE>.duckdb (STORE env, default fraser; RAG_DIR= to read it elsewhere)
+#        data/zotero_key_map.csv (the store's rows: each store document joined to its Zotero item and report id
+#          where found, written by data-raw/store_key_map.R; rerun that after an ingest, before this)
 #        data/priority_farmed_all.csv (optional, for the farmed flag)
 # ---------------------------------------------------------------------------
 suppressMessages({library(DBI); library(dplyr); library(stringr); library(readr); library(purrr)})
 
 store_name <- if (nzchar(Sys.getenv("STORE"))) Sys.getenv("STORE") else "fraser"
-store_path <- file.path("data", "rag", paste0(store_name, ".duckdb"))
+store_path <- file.path(Sys.getenv("RAG_DIR", file.path("data", "rag")), paste0(store_name, ".duckdb"))
 # The store comes from s3://fresh-bc/rag/ (cred); pull it once rather than rebuilding:
 #   Rscript -e 'cred::crd_store_connect("<store>", dir = "data/rag")'
 if (!file.exists(store_path)) stop("Store not found locally: ", store_path,
@@ -79,26 +83,30 @@ out <- tibble(
   tags = map_chr(res, "tags")
 )
 
-# ---- resolve legacy Zotero-key origins ------------------------------------
-# Not every document is named EXTENT__reportId.pdf: an earlier store build
-# downloaded PDFs from Zotero by ATTACHMENT KEY (e.g. T4S54PZH.pdf). Those carry
-# no reportId in the filename, so without this join they look un-farmed even when
-# they were farmed under their EXTENT__id twin — which is exactly how the first
-# run mislabelled the Masse/Triton McGregor reports as "never farmed".
-# data/zotero_key_map.csv maps file -> reportId via attachment->parent
-# (blank reportId = a genuine non-EcoCat reference, not a duplicate).
+# ---- origin kind and report id ----------------------------------------------
+# Not every document is named EXTENT__reportId.pdf: an earlier store build downloaded PDFs from Zotero by ATTACHMENT
+# KEY (e.g. T4S54PZH.pdf), and some were ingested under their own file name. Those carry no reportId in the name, so
+# without the map they look un-farmed even when they were farmed under their EXTENT__id twin (the first run mislabelled
+# the Masse/Triton McGregor reports as "never farmed"). data/zotero_key_map.csv gives each of the store's documents a
+# reportId: a harvest name's own, else the reportId of the Zotero item the document joins (blank where the item has
+# none, or where no single item was joined: its `join` reads ambiguous or none). Its rows describe one copy of the
+# store, named by store_md5, so a store whose md5 differs is refused: rerun data-raw/store_key_map.R on it.
+out <- out %>%
+  mutate(origin_kind = case_when(str_detect(file, "^[A-Za-z]+__[0-9]+\\.pdf$") ~ "harvest",
+                                 str_detect(file, "^[A-Z0-9]{8}\\.pdf$") ~ "zotero-key",
+                                 TRUE ~ "filename"))
 kmf <- file.path("data", "zotero_key_map.csv")
-if (file.exists(kmf)) {
-  km <- read_csv(kmf, show_col_types = FALSE) %>%
-    filter(!is.na(report_id) & report_id != "") %>%
-    transmute(file, mapped_id = as.character(report_id))
-  out <- out %>% left_join(km, by = "file") %>%
-    mutate(report_id = coalesce(report_id, mapped_id),
-           origin_kind = if_else(is.na(mapped_id), "harvest", "zotero-key")) %>%
-    select(-mapped_id)
-} else {
-  out <- out %>% mutate(origin_kind = "harvest")
+if (!file.exists(kmf)) stop(kmf, " not found; write it with data-raw/store_key_map.R")
+km <- read_csv(kmf, col_types = cols(.default = "c")) %>% filter(store == store_name)
+if (!nrow(km)) stop(kmf, " has no row for store ", store_name, "; rerun data-raw/store_key_map.R")
+if (!identical(unique(km$store_md5), unname(tools::md5sum(store_path)))) {
+  stop(kmf, " was written from another copy of ", store_name, " (store_md5 ", paste(unique(km$store_md5), collapse = ","),
+       "); rerun data-raw/store_key_map.R on this one")
 }
+km <- km %>% filter(!is.na(report_id)) %>% transmute(file, mapped_id = report_id)
+out <- out %>% left_join(km, by = "file") %>%
+  mutate(report_id = coalesce(report_id, mapped_id)) %>%
+  select(-mapped_id)
 
 # ---- join the farm outcome so "table-dense but never farmed" is visible ----
 pf <- file.path("data", "priority_farmed_all.csv")
@@ -127,10 +135,12 @@ message("(", nrow(cand), " documents with a known reportId; ",
         sum(out$n_table_captions >= 5 & !out$farmed & is.na(out$report_id)),
         " more are dense+unfarmed but have no reportId — non-EcoCat references)")
 
-# ---- duplication: same report ingested under both naming schemes -----------
+# ---- duplication: one report id carried by several documents ---------------
+# A shared report id is not a duplicate by itself: an EcoCat report is several documents, so a key-named copy can be
+# another document of the report. data/zotero_key_map.csv's twin_same says which are the same text; 0156 drops those.
 dup <- out %>% filter(!is.na(report_id)) %>% count(report_id, name = "n_copies") %>% filter(n_copies > 1)
-message("\nDUPLICATES — same EcoCat report ingested more than once: ", nrow(dup), " report(s), ",
-        sum(dup$n_copies) - nrow(dup), " redundant document(s)")
+message("\nSHARED REPORT IDS — one EcoCat report id on more than one document: ", nrow(dup), " report(s), ",
+        sum(dup$n_copies) - nrow(dup), " extra document(s) (0156 drops those the key map marks twin_same)")
 if (nrow(dup)) {
   d <- out %>% filter(report_id %in% dup$report_id) %>%
     arrange(report_id) %>% select(report_id, file, origin_kind, watershed_group_code)

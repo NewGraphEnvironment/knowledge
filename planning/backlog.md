@@ -154,7 +154,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 31 | #342 | 44: research files re-verified (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/356 | U | — | sonnet |
 | - [ ] 32 | #345 | 45, 51: the workbook second source, its effort read, `research/grayling_habitat.md` folded after it (3 issues) | open | I | 23, 29, 30 | opus |
 | - [ ] 33 | #357 | 47: kokanee and sockeye items: duplicates merged, scans OCRed (3 issues) | open | V | 23 | sonnet |
-| - [ ] 34 | #358 | 48, 49: Zotero tooling after move 22, every store document joined to its Zotero item (3 issues) | open | W | 23 | opus |
+| - [x] 34 | #358 | 48, 49: Zotero tooling after move 22, every store document joined to its Zotero item (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/379 | W | 23 | opus |
 | - [ ] 35 | #382 | 52, 53: `fraser`'s twice-filed reports merged and copies dropped; `pine` and `peace` rebuilt through cred (4 issues) | open | W | 33, 34 | opus |
 | - [ ] 36 | #374 | 54: `fraser` rebuilt through cred (1 issue) | open | W | 35 | opus |
 | - [ ] 37 | #369 | 55: `research/parameter_sets.md` folded (1 issue) | open | X | — | sonnet |
@@ -895,7 +895,7 @@ catalogue captures is kept.
 
 ### 48. Zotero tooling after move 22
 
-- [ ] Carried by move 34, #358
+- [x] Carried by move 34, #358 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/379)
 
 #337 and #334, both split from move 22 (#306, PR #340). #337: `0280` reads `zotero.sqlite` through cred's
 `crd_zot_snapshot()`, with `0150`'s retry and `0150`'s cred floor, 0.13.0 (#337 asked 0.12.0, what the function needs; one
@@ -914,7 +914,7 @@ whichever copy is on `main` when they run.
 
 ### 49. Every store document joined to its Zotero item
 
-- [ ] Carried by move 34, #358
+- [x] Carried by move 34, #358 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/379)
 
 #338, split from #14 by move 22: the three stores cred did not build (`fraser`, `pine` and `peace`) carry no item
 record: `fraser`'s and `pine`'s harvest-named documents join their Zotero items only through a 49-row hand map of
@@ -1098,6 +1098,7 @@ numbers, not the fold.
 - #304, #307: closed since the report, done in PR #363 (move 23)
 - #331: closed since the report, done in PR #367 (baselines track)
 - #264, #292, #344: closed since the report, done in PR #378 (move 30)
+- #334, #337, #338, #358: closed since the report, done in PR #379 (move 34)
 - #371: closed by this pass's PR: #301's waits-on cell for #219 reads `#365 merged`, its note moved into the row's piece cell; #177, #180 and
   #232 lose the `umbrella` label (they are backlog moves, which this file orders; move umbrellas filed since carry none),
   and `members_check.sh` already reads their batch headings

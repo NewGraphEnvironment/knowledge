@@ -79,3 +79,7 @@ mandate; the merge stays with me.
 - Code-check round 4 (the mechanism: one fact, what a move waits on, held in several copies): its enumeration found
   every copy the pass wrote in agreement, and one older copy stale: batch 47 counted move 28's waits as ten, which
   this pass made twelve. Fixed.
+- PR #379 (move 34) merged at 18:07 UTC and main ticked it. Merged origin/main: the one conflict, the Moves table,
+  was resolved by keeping main's ticked row 34 and this pass's rows 35 to 37. Recorded #334, #337, #338 and #358 under
+  `## Closed and transferred`; `unplaced` against the frozen set prints only #377, and `lanes`, `free` and `tick` (on
+  a copy) accept the file.

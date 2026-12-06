@@ -1,0 +1,77 @@
+PASS (a) 4xx at file authorization: auth-fail 403; attachment K0000002 trashed
+PASS (b) S3 HTTPError: s3-403; attachment K0000002 trashed
+PASS (c) registration refused with a 4xx: register-400; attachment K0000002 trashed
+PASS (d) S3 URLError: error URLError; attachment K0000002 trashed
+PASS (e) registration 412 after a landed try: uploaded
+PASS (f) an earlier empty attachment is cleared: member; pdf uploaded; trashed empty K0000002; member; pdf present; trashed empty K0000006
+PASS (g) a trashed PDF is not present: trashed PDF not counted
+PASS (h) dry run writes nothing, names the trash: member; would upload a.pdf; would trash empty K0000002; member; pdf present; would trash empty K0000005
+PASS (i) a failed trash is TRASH-FAIL: auth-fail 403; TRASH-FAIL K0000002 (patch-500); member; pdf present; TRASH-FAIL K0000003
+PASS (j) CrossRef container-title entity: Computational Statistics & Data Analysis
+PASS (k) an empty attachment of another name is kept: member; pdf present
+PASS (l) a recent empty attachment is kept: member; pdf present
+PASS (m) an empty attachment titled unlike its file is kept: member; pdf present
+PASS (n) a failed read-back leaves the attachment: register-500; attachment K0000002 UNREAD, left
+PASS (o) the trash refuses an attachment holding the bytes: uploaded
+PASS (p) a 502 at registration leaves the attachment: register-502; attachment K0000002 UNSETTLED, left
+PASS (q) a dropped registration leaves the attachment: error ConnectionResetError; attachment K0000002 UNSETTLED, left
+PASS (r) a 502 at authorization leaves the attachment: auth-fail 502; attachment K0000002 UNSETTLED, left
+PASS (s) a dropped authorization leaves the attachment: error ConnectionResetError; attachment K0000002 UNSETTLED, left
+PASS (t) an empty attachment a file lands on is kept: member; pdf present; kept K0000003: holds a file now
+FAIL (u) a parent whose only child is trashed is re-filed onto itself: live documents: {}
+
+=== FRAN (JVPHQ8KK): 1 in store | 1 already filed | 0 to file ===
+
+filed 0 report(s)
+
+PASS (v) a parent holding a file is skipped: no writes; === FRAN (JVPHQ8KK): 1 in store | 1 already filed | 0 to file ===
+FAIL (w) a parent holding only an empty attachment is re-filed, the empty one trashed: the empty attachment is live
+
+=== FRAN (JVPHQ8KK): 1 in store | 1 already filed | 0 to file ===
+
+filed 0 report(s)
+
+FAIL (x) a report id on two parents writes nothing and is printed: wrote [('POST', '/items'), ('POST', '/items'), ('POST', '/items/K0000004/file'), ('POST', '/items/K0000004/file'), ('POST', '/items'), ('POST', '/items/K0000005/file'), ('POST', '/items/K0000005/file')]
+    note: 1 filed item(s) have NO attachments (will re-file): 103
+
+=== FRAN (JVPHQ8KK): 1 in store | 0 already filed | 1 to file ===
+  FRAN 103: K0000003 | 2/2 attached, 0 skipped [uploaded] | Report 103
+
+filed 1 report(s)
+
+FAIL (y) 'EcoCat reportId NNNN; extent X' reads as filed: wrote [('POST', '/items'), ('POST', '/items'), ('POST', '/items/K0000004/file'), ('POST', '/items/K0000004/file'), ('POST', '/items'), ('POST', '/items/K0000005/file'), ('POST', '/items/K0000005/file')]
+
+=== FRAN (JVPHQ8KK): 1 in store | 0 already filed | 1 to file ===
+  FRAN 104: K0000003 | 2/2 attached, 0 skipped [uploaded] | Report 104
+
+filed 1 report(s)
+
+PASS (z) a child carrying reportId text is not a parent: FRAN 105: K0000004 | 2/2 attached, 0 skipped [uploaded] | Report 105
+FAIL (aa) a file that landed since the listing is not attached again: report items for 107: ['K0000001', 'K0000003']
+    note: 1 filed item(s) have NO attachments (will re-file): 107
+
+=== FRAN (JVPHQ8KK): 1 in store | 0 already filed | 1 to file ===
+  FRAN 107: K0000003 | 2/2 attached, 0 skipped [uploaded] | Report 107
+
+filed 1 report(s)
+
+PASS (ab) a listing over 100 items is read to its last page: no writes; === FRAN (JVPHQ8KK): 1 in store | 1 already filed | 0 to file ===
+FAIL (ac) a dry run prints the new, re-file and ambiguous sets with parent keys and writes nothing: no re-file line for 110:
+    note: 1 filed item(s) have NO attachments (will re-file): 111
+
+=== FRAN (JVPHQ8KK): 3 in store | 1 already filed | 2 to file ===
+    111,112
+
+filed 0 report(s)
+
+FAIL (ad) a '#' in a document's name is percent-encoded: document URLs: ['https://a100.gov.bc.ca/pub/acat/documents/r59949/Progress Report%20Final#3_1666.pdf']
+FAIL (ae) a parent one listing misses gets no second parent: report items for 113: ['K0000001', 'K0000002']
+    note: 1 filed item(s) have NO attachments (will re-file): 113
+
+=== FRAN (JVPHQ8KK): 1 in store | 0 already filed | 1 to file ===
+  FRAN 113: K0000002 | 2/2 attached, 0 skipped [uploaded] | Report 113
+
+filed 1 report(s)
+
+
+23 of 31 passed
