@@ -1,5 +1,29 @@
 # Changelog
 
+## knowledge (development version)
+
+- Chinook’s baselines from the literature
+  ([\#331](https://github.com/NewGraphEnvironment/knowledge/issues/331)).
+  Chinook’s six rows join `inst/method/baselines.csv`: rearing streams
+  with a mean annual discharge from 0.5 m³/s, the floor Woll (2015)
+  gives for stream-type juvenile chinook, are proposed to `link`
+  (NewGraphEnvironment/link#588) in place of 0.28 m³/s, an ocean-type
+  California model’s; the other five values are kept, with their sources
+  and standing (the spawning MAD, 0.46 m³/s, as borrowed: no source
+  gives it). Every literature row the rows cite or name was read against
+  its PDF, and 44 rows of `data/literature_evidence.csv` and 12 of
+  `data/ip_model_registry.csv` were corrected in place (Woll’s chinook
+  are stream-type and its habitat mapping is its Appendix B; Porter et
+  al.’s rules were fitted on the Interior Freshwater Ecoregion; several
+  bounds, regions and notes), with the research files that restated
+  them. Retuned from the proposed start, the published chinook rearing
+  rule does not move (`link`’s width start is equally far from every
+  rule the records cannot rank, so the best-scoring one is picked), and
+  the pick from the flow start moves from MAD 0.28 to 0.5 m³/s, nearer
+  the best; spawning, read against bcfishpass’s known spawning reaches,
+  changes nothing. `research/habitat_literature.md`, “Chinook’s
+  baselines”, has the walk.
+
 ## knowledge 0.10.0
 
 - Chinook spawning rules scored against bcfishpass’s known spawning
