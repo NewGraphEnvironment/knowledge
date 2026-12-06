@@ -12,7 +12,7 @@
 - index, diff and changed files read from file.
 
 Measured 2026-12-06 06:00–06:15 UTC against `origin/main` 366c9b8d (the branch's merge base with main; HEAD's
-non-planning tree equals it) and GitHub at that time. Research-file counts from soul's `research_check.sh` run in a
+non-planning tree equals it) and GitHub at that time. Research-file counts from the skills repository's `research_check.sh` run in a
 detached worktree of 366c9b8d (removed after).
 
 ## Findings
