@@ -3,7 +3,7 @@
 **Verified:** 2026-11-26 (the evidence); 2026-12-04 (the proposed baseline and its retune, and the FISS workbook
 records); 2026-12-06 (the workbook records' effort) · **Issues:** #140 (this evidence), #280 (the proposed baseline and
 its retune), #139 (the baseline review), #281 (the FISS workbook records) and #346 (their effort) · **Produced by:** `data/literature_evidence.csv`'s GR rows
-(audited for meaning, `planning/archive/2026-11-issue-140-grayling-evidence/`), `research/grayling_life_history.md`, `data-raw/grayling_use.R`
+(audited for meaning, `planning/archive/2026-11-issue-140-grayling-evidence/`), the six life history files from `research/grayling_forms.md` (`research/README.md` lists them), `data-raw/grayling_use.R`
 (`data/gr_use.csv`, log `scripts/logs/habitat/20261126_grayling_use.txt`), `data-raw/grayling_segments.R` (log
 `scripts/logs/habitat/20261126_grayling_segments.txt`), `data-raw/grayling_workbook_use.R` (`data/gr_use_workbook.csv`, log
 `scripts/logs/habitat/20261206_grayling_workbook.txt`); the baseline: `inst/method/baselines.csv`, `data-raw/baseline_repick.R`
@@ -17,9 +17,10 @@ carries a mean annual discharge (MAD) of at least 0.021 m³/s, and spawning habi
 numbers were set to get the work started. This file gathers what can stand behind them, and its section "The
 baseline we propose" (#280) reads a baseline from it.
 
-What grayling are expected to do, from the life history (`research/grayling_life_history.md`): they spawn in spring,
-in tributaries and in mainstem rivers, and their fry rear first in slow, shallow water at the margins. Where juveniles
-and adults spend the summer, and where they winter, differs from study to study; that file sets the studies out.
+What grayling are expected to do, from the life history: they spawn in spring, in tributaries and in mainstem rivers
+(`research/grayling_spawning.md`), and their fry rear first in slow, shallow water at the margins
+(`research/grayling_fry.md`). Where juveniles and adults spend the summer, and where they winter, differs from study
+to study; `research/grayling_summer.md` and `research/grayling_movements.md` set the studies out.
 
 What the evidence says about link's six numbers:
 - **Gradient.** No source gives a gradient value as a limit, though some tie steeper reaches to less use or less
@@ -306,13 +307,13 @@ on segments up to 6.96 % (1263).
 Some sources tie steeper reaches to less use or less spawning. In Adsett Creek, habitat for yearlings and older became
 marginal upstream with rapidly increasing gradient and the loss of riparian cover after a fire (1266). Steeper boulder
 and cobble reaches limit spawning in the Table and Anzac (Cowie and Blackman 2003, p. 9, citing Blackman et al. 2001;
-`research/grayling_life_history.md`). In the Atigun most spawning lay in lakes, side channels and tributaries where
+`research/grayling_spawning.md`). In the Atigun most spawning lay in lakes, side channels and tributaries where
 gradient and scour are less severe (1255). Hawkshaw and Shrimpton relay the suggestion that steep canyons are why
 grayling are absent from the watersheds east of the Williston Reservoir (Hawkshaw and Shrimpton 2014, p. 25). Others
 point the other way: in Adsett Creek yearlings and older were densest, per unit of habitat, in the steep sections, which the
 authors suggest grayling preferred (1267); Stamford et al. judge that pools in clear reaches of moderate gradient appear to be a key need of Williston adults, and Hagen and
 Stamford observe fewer adults in Parsnip streams with long low-gradient meanders (both in
-`research/grayling_life_history.md`).
+`research/grayling_summer.md`).
 
 The values are of rivers and reaches where fry and juveniles were caught in the Williston watershed: 0.1 % on the
 Osilinka (1258), 0.2 % on the Omineca (1259), 0.3 % on the Parsnip (1262), under 0.5 % and 1-2 % on the Table (1260,

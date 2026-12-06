@@ -105,7 +105,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   the root) and `cred`. Legacy literals in scripts are fixed forward as they are touched.
 - `data/<wsg>/` — per-group snapshots (csv/md) and small spatial deliverables (gpkg/kml). Tracked.
 - `data/` root — cross-group tier: `corpus_tags.csv`, `priority_farmed_all.csv`,
-  `zotero_key_map.csv`, `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
+  `zotero_key_map.csv` (`data-raw/store_key_map.R`: one row per document of `fraser`, `pine` and `peace`, joined to
+  its Zotero item where one is found, #338), `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
   no-fish sites of every group `0220` parsed, and one polygon per group with its counts, each row stamped with the
   commit that built them; report repos read them from the raw URL at a commit, #248), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35),
   `fiss_site_species.csv` (every workbook site × species × method `0250` reads, all species, with its dates, UTM and
@@ -278,9 +279,13 @@ a citation key. From cred 0.13.0 it also records each document's parent item, li
 and `0150 ACTION=check` (`crd_store_check()`) compares that record with Zotero now: a store built before reads
 `not_recorded` until it is rebuilt or updated, and an update records kept documents' items but reads no page range. The path stays the document's
 identity. That is a different identity from the harvest's `<EXTENT>__<reportId>.pdf`, which
-`0152`–`0156` parse out of `origin` for watershed-group attribution. A key-named store needs
-`data/zotero_key_map.csv` to join the farm. `peace.duckdb` is key-named and never deduped; the
-manifest entry says so.
+`0152`–`0156` parse out of `origin` for watershed-group attribution. The three stores cred did not build (`fraser`,
+`pine`, `peace`) carry no item record: `data/zotero_key_map.csv`, which `data-raw/store_key_map.R` writes, joins each of
+their documents to its Zotero item and report id where one is found (`ambiguous` and `none` rows say where not), and
+says which copy that is not harvest-named holds the same text as its harvest-named twin (`twin_same`, the only copies
+`0156` drops, #338; each row names the store copy it was read from, `store_md5`, and `0154` and `0156` refuse
+another). `peace.duckdb` is key-named but for 4 harvest-named `MACK` documents, and never deduped; the manifest entry
+says so.
 
 ### Read `zotero.sqlite` from a guarded copy while Zotero runs
 
@@ -296,13 +301,13 @@ moves the `-wal`'s mtime while the main file's stays put (#127). cred 0.12.0's `
 copies the main file with its `-wal`, keeps the pair only when both files' size and mtime held across the copy, and
 folds the log into the copy; a cred build, update or check takes it whenever the `-wal` holds anything (the keys
 `crd_search()` names fall back to the live file, with a warning, when the copy is refused), and `0150`'s
-`collection_keys()` reads through it (#306). `0270`'s `db()` (Python) and `0280`'s `snapshot()` (until #337) keep their
+`collection_keys()` and `0280` read through it (#306, #337). `0270`'s `db()` (Python) alone keeps its
 own guard: the pair copied (not the `-shm`, which SQLite rebuilds), kept only when both files' mtime and size and the
 header's journal mode are unchanged across the copy, no rollback journal is open, and the copy opens and passes
 `quick_check`. The header change counter is no guard: SQLite did not bump it per commit in Zotero's exclusive mode,
-and need not in WAL mode. `data-raw/zotero_copy_check.R` runs cred's snapshot and read path and the two scripts' guards
+and need not in WAL mode. `data-raw/zotero_copy_check.R` runs cred's snapshot and read path and `0270`'s guard
 on fixtures whose `-wal` holds rows the main file lacks; what each piece of the guard is for, measured by removing it
-from the scripts' guards, and cred's guard measured on the same fixtures, interference and stress, are
+from the three scripts' guards as they stood on 2026-10-31, and cred's guard measured on the same fixtures, interference and stress, are
 `research/zotero_database.md`. After a Web API write (`0275`, `0270`),
 build only once Zotero has synced it: a `replace` keeps the citation key, so a build before the sync takes the old
 attachment again and gives no sign (#217, 2026-11-21). From cred 0.9.0 a push's dry run prints only the pushed store's

@@ -24,6 +24,9 @@ wf_farm_priority.js                          farm priority/crossing tables out o
 0150  update a store in place     ACTION=update STORE=sturgeon COLLECTIONS=WEUFTSDC  (its whole build list; every action needs cred >= 0.13.0)
 0150  check a store's items       ACTION=check STORE=sturgeon  (each document's recorded Zotero item against Zotero now)
 
+data-raw/store_key_map.R  join fraser, pine and peace's documents to their Zotero items -> data/zotero_key_map.csv
+                          (after any ingest into those stores or 0156 run on one, before 0154 and 0156:
+                          both refuse a store whose md5 is not the map's store_md5)
 0154  content-tag the corpus (any time after 0152)
 0156  dedup the store        (before pushing it)
 0150  push the store         ACTION=push STORE=fraser CONFIRM=TRUE  <- after ANY local write
@@ -255,15 +258,22 @@ A report is reachable from more than one place; using only one axis misses repor
 - Files each harvested report into its watershed-group Zotero collection, **with every document
   EcoCat serves for it attached** — main report + appendices + map sheets + data files
 - `python3 0153-reports-to-zotero.py --from-store data/rag/fraser.duckdb` (or `--reports COTR:137,157`)
-- Idempotent: reports already in the collection are skipped; Zotero dedups files by md5
+- Idempotent (#334): one listing of the collection (live children only, each with its `md5`) sorts each report, by
+  its report id in either form the library uses (`EcoCat reportId: N`, `EcoCat reportId N; extent X`, `reportId=N`,
+  read from parent items only), into four sets, printed per collection. **Filed** (one parent holding a live
+  attachment with a stored file): skipped, partial reports included. **Re-file** (one parent holding no stored file):
+  the documents are attached to that parent, no new item; its children are read again just before, so a document of a
+  name already held is not attached twice, and a live empty attachment of a document's name is trashed once that
+  document's file lands. **Ambiguous** (two or more parents): printed with their keys and skipped. **New** (no
+  parent in two listings, so a parent a paged read missed gets no twin): a new item. `--dry-run` prints each set's count, the new report ids, and each re-file and ambiguous report with its parent keys,
+  and writes nothing. Zotero dedups files by md5
 - A failed upload leaves no empty attachment (#286): `upload()`, which `0270`, `0275` and `0276` share, reads the
   attachment it created back after any failure, returns `uploaded` where the file landed and otherwise trashes it
   (`; attachment <key> trashed`, or `; TRASH-FAIL <key>`), never once a file has landed on it. Where a file may yet
   land it leaves the attachment: when that read fails (`UNREAD, left`), and when the authorization or the registration
   was sent and not refused with a 4xx (`UNSETTLED, left`). A later `0270` run clears one that stays empty beside a
-  stored PDF of its name; any other waits to be trashed by hand (`0275` and `0276` refuse an item holding one) The Web API's `numChildren` counts a trashed child, so a
-  report whose only upload failed still reads as filed and is skipped on a re-run, as it was when the empty
-  attachment stayed
+  stored PDF of its name, and a later `0153` re-file of the report clears one of a document's name once that file lands;
+  any other waits to be trashed by hand (`0275` and `0276` refuse an item holding one)
 - The Web API key comes from `ZOTERO_API_KEY`, or when that is unset from the first non-blank line of the file
   `ZOTERO_API_KEY_FILE` names (#168); `0270` reads it through the same `api_key()`. Neither set: exits at once.
 - **Never skip this step.** The rag store holds only extracted text and the harvest dir is in `/tmp`;
@@ -276,21 +286,24 @@ A report is reachable from more than one place; using only one axis misses repor
 ## 0154-corpus-tag.R
 - Content-tags every document in the store from **table captions, headings and opening text** —
   not the title — and writes `data/corpus_tags.csv`
-  (`report_id, watershed_group_code, tags, n_table_captions, farmed, n_priority_rows`)
+  (`file, watershed_group_code, report_id, n_table_captions, tags, origin_kind, n_priority_rows, farmed`;
+  `origin_kind` is read from the file name: `harvest`, `zotero-key` or `filename`)
 - Regex over stored text, no LLM pass; runs in seconds
 - Answers "what do we actually have?" without farming. Farming is expensive (~4M subagent tokens per
   ~120 reports) and most reports yield no priority rows, so tag first and farm deliberately
 - Joins the farm outcome, which is what surfaces **table-dense reports that were never farmed** —
   the class of miss that a title-keyword triage produces (EcoCat `53762` ranks 28 salmon streams by
   10 sensitivity indices and was skipped as "narrative")
-- Uses `data/zotero_key_map.csv` to resolve legacy Zotero-attachment-key origins to
-  reportIds; without it those documents look un-farmed even when they were farmed
+- Takes a document's reportId from its name, else from its row of `data/zotero_key_map.csv`, so a key-named or
+  filename-named document is not read as un-farmed when it was farmed under its `EXTENT__id` twin
 
 ## 0156-rag-dedup.R
 - Removes duplicate documents before a store is published or synced. The same report can enter under
   two names — `EXTENT__<reportId>.pdf` (harvest) and `<ATTACHMENT_KEY>.pdf` (a Zotero build) —
   and a duplicated report gets **two chances at every retrieval**, biasing search
-- Keeps the harvest-named copy (it carries the watershed group)
+- Drops only a document `data/zotero_key_map.csv` marks `twin_same` (its text is its harvest-named twin's) and keeps
+  the harvest-named copy, which carries the watershed group. A shared reportId alone is not a duplicate: an EcoCat
+  report is several documents, so a key-named copy can be another of them (#358)
 - Two store internals it has to work around, both recorded in the script: `embeddings` has an **HNSW
   index** so a connection must `INSTALL/LOAD vss` before `DELETE`, and **`chunks` is a VIEW** so
   deletes must target `documents` + `embeddings`
@@ -325,7 +338,7 @@ A report is reachable from more than one place; using only one axis misses repor
   cred and `collection_keys()` read a consistent copy of the database with its `-wal`, so a build sees what Zotero has
   synced and not yet checkpointed, cred#45). It names every member it leaves out (no citation key, no live PDF, a
   standalone PDF no keyed item of the build holds), because cred is handed keys and never sees those members (#122). That naming carries no watershed group and no
-  reportId; it needs `data/zotero_key_map.csv` to join the farm. Group-scoped work goes through the
+  reportId; cred records each document's item instead. Group-scoped work goes through the
   harvest (`wf_report_harvest.js` → `0152`), which names documents `<EXTENT>__<reportId>.pdf`
 - The manifest records document/chunk counts, **embedding model + size**, bytes, md5 and the
   `head_sha` that produced it. A store built with a different embedding model is not comparable, so

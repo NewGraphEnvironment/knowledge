@@ -21,16 +21,34 @@ WHY ALL DOCUMENTS (not just the first PDF):
   for the report, so the record is complete even where the rag only has one
   document's text.
 
-IDEMPOTENT: a report already present in the target collection (matched on
-`EcoCat reportId:` in Extra / reportId= in url) is skipped. Zotero's S3 layer
-dedups attachments by md5, so re-runs are cheap.
+IDEMPOTENT: a report is matched to the parent items of its target collection by
+its report id, read from a parent's Extra or url in either form the library uses
+(`EcoCat reportId: N`, `EcoCat reportId N; extent X`, `reportId=N`). Each report
+falls in one of four sets, printed per collection:
+  filed      one parent holding at least one live attachment with a stored file:
+             skipped. A report with SOME of its chosen documents attached reads as
+             filed too: telling partial from whole would need each report's EcoCat
+             page, a read per report this does not make.
+  re-file    one parent holding no live attachment with a stored file (a run that
+             stopped mid-upload, or an upload that failed and was trashed): the
+             report's documents are attached to that parent, no new item (#334).
+  ambiguous  two or more parents carry the report id: printed with their keys and
+             skipped, never guessed.
+  new        no parent in two listings of the collection: a new item is filed.
+Trashed attachments are not counted: one listing of the collection
+(/collections/<key>/items) returns live children only, with their md5, where the
+parent's meta.numChildren counts trashed children too. Zotero's S3 layer dedups
+attachments by md5, so re-runs are cheap.
 
-INPUT   REPORTS=COTR:48,FRAN:80,...  -- or --  --from-store data/rag/fraser.duckdb
+INPUT   --reports COTR:48,80;FRAN:80,...  -- or --  --from-store data/rag/fraser.duckdb
         (--from-store reads `EXTENT__reportId.pdf` origins straight out of a
          ragnar store, which is how we recover ids after a harvest dir is gone)
         ZOTERO_API_KEY environment variable (write access to the group), or when it is
         unset the first non-blank line of the file ZOTERO_API_KEY_FILE names ; group 4733734
 OUTPUT  items + attachments in Zotero; a per-report status line; nothing local.
+        --dry-run prints, per collection, each set's count, the new report ids, each
+        re-file with its parent key and each ambiguous report with its parents' keys
+        (the filed set only as a count), and writes nothing.
 ---------------------------------------------------------------------------
 """
 import argparse, hashlib, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -150,7 +168,11 @@ def report_page(rid):
     """
     import html as _h
     raw = fetch(f"{ACAT}/pub/acat/public/viewReport.do?reportId={rid}", timeout=60).decode("utf8", "ignore")
-    docs = sorted(set(ACAT + m for m in DOC_RE.findall(raw)))
+    # A document's href is percent-encoded here, where its URL is built: EcoCat serves names
+    # holding `#` (report 59949's "...ProgressReport#3_..."), which a fetch of the raw href reads
+    # as a fragment and asks for a truncated path (404). `%` stays safe, so an escape EcoCat
+    # already wrote is not encoded twice, and doc_name() unquotes back to the same name.
+    docs = sorted(set(ACAT + urllib.parse.quote(m, safe="/%") for m in DOC_RE.findall(raw)))
 
     def field(label):
         m = re.search(label + r"\s*:\s*</B>\s*(?:&nbsp;)*\s*([^<]{2,300})", raw, re.I)
@@ -168,32 +190,63 @@ def report_page(rid):
     return title[:400], field("Author")[:300], (y.group(0) if y else ""), docs
 
 
-def existing_report_ids(coll_key):
-    """reportIds already filed in this collection WITH at least one attachment.
+RID_RE = re.compile(r"reportId[=:]?\s*(\d+)")
 
-    Presence alone is not enough: a run interrupted mid-upload leaves an item with
-    no (or partial) files, and skipping on presence would strand it incomplete
-    forever. Items with zero attachments are reported so they can be re-filed.
+
+def collection_reports(coll_key):
+    """-> {reportId: [(parent key, holds a file)]} for the parent items of a collection.
+
+    One paged listing of /collections/<key>/items, which returns the collection's
+    parent items and their live children (trashed children are omitted; each
+    attachment carries its `md5`, None when no file is stored). A parent "holds a
+    file" when at least one live attachment under it has an md5. Report ids are read
+    from parent items only (no `parentItem`), in Extra and url, in every form the
+    library uses (RID_RE), so a child whose title carries "reportId" is never read
+    as a report.
+
+    The listing is read by offset, so a write to the collection between two pages (a child
+    trashed by 0270, 0275 or 0276, a sync) can shift an item past the page boundary unread;
+    sorting by dateAdded keeps an item added meanwhile from doing so, and the caller lists
+    again before creating a parent (see the main loop).
     """
-    ids, empty, start = set(), set(), 0
+    parents, held, start = {}, set(), 0
     while True:
-        st, bd = api("GET", f"{BASE}/collections/{coll_key}/items/top?limit=100&start={start}")
+        st, bd = api("GET", f"{BASE}/collections/{coll_key}/items?sort=dateAdded&direction=asc"
+                            f"&limit=100&start={start}")
+        if st != 200:
+            sys.exit(f"listing collection {coll_key} failed: HTTP {st} {bd[:200]}")
         items = json.loads(bd)
-        if not items:
-            break
         for it in items:
-            blob = " ".join(str(it["data"].get(k, "")) for k in ("url", "extra", "title"))
-            found = re.findall(r"reportId[=:]\s*(\d+)", blob)
-            if not found:
+            d = it["data"]
+            if d.get("deleted"):
                 continue
-            n = it.get("meta", {}).get("numChildren", 0)
-            (ids if n else empty).update(found)
+            if d.get("parentItem"):
+                if d.get("itemType") == "attachment" and d.get("md5"):
+                    held.add(d["parentItem"])
+                continue
+            blob = " ".join(str(d.get(k, "")) for k in ("url", "extra"))
+            for rid in set(RID_RE.findall(blob)):
+                parents.setdefault(rid, []).append(it["key"])
         start += 100
         if len(items) < 100:
             break
-    if empty:
-        print(f"    note: {len(empty)} filed item(s) have NO attachments (will re-file): {','.join(sorted(empty))}")
-    return ids - empty
+    return {rid: [(k, k in held) for k in sorted(set(ks))] for rid, ks in parents.items()}
+
+
+def sort_reports(ids, reports):
+    """-> (new, filed, refile {rid: parent}, ambiguous {rid: [parents]}) for target report ids."""
+    new, filed, refile, ambiguous = [], [], {}, {}
+    for rid in sorted(ids, key=int):
+        ps = reports.get(rid, [])
+        if not ps:
+            new.append(rid)
+        elif len(ps) > 1:
+            ambiguous[rid] = [k for k, _ in ps]
+        elif ps[0][1]:
+            filed.append(rid)
+        else:
+            refile[rid] = ps[0][0]
+    return new, filed, refile, ambiguous
 
 
 def attach(parent_key, url, fname, exempt_size=False):
@@ -297,8 +350,9 @@ def upload(parent_key, data, fname, ctype=None):
     trash failed too. Where whether a file landed is unknown, the attachment is left: when it
     cannot be read back ("; attachment <key> UNREAD, left"), and when the authorization or the
     registration was sent and not refused with a 4xx ("UNSETTLED, left"). One that stays empty
-    is cleared by a later 0270 run where it sits beside a stored PDF of its name; elsewhere it
-    waits to be trashed by hand (0275 and 0276 refuse an item holding one).
+    is cleared by a later 0270 run where it sits beside a stored PDF of its name, or by a later
+    0153 re-file of its report once a file of its name lands; elsewhere it waits to be trashed by
+    hand (0275 and 0276 refuse an item holding one).
     """
     ctype = ctype or ("application/pdf" if fname.lower().endswith(".pdf") else "application/octet-stream")
     st = None
@@ -338,7 +392,37 @@ def upload(parent_key, data, fname, ctype=None):
     return f"{res}; attachment {att} trashed" if t == "trashed" else f"{res}; TRASH-FAIL {att} ({t})"
 
 
-def file_report(code, rid, coll, all_docs=False):
+def doc_name(url):
+    """The attachment name 0153 gives a document: its unquoted file name, cut to 120 characters."""
+    return urllib.parse.unquote(url.rsplit("/", 1)[-1])[:120]
+
+
+def live_children(parent):
+    """-> (held names, {name: [empty attachment keys]}) under `parent`, read now, or None when the
+    read fails. A name is held when a live attachment carrying it (filename or title) has a stored
+    file; an empty one has none."""
+    st, bd = api("GET", f"{BASE}/items/{parent}/children?limit=100")
+    if st != 200:
+        return None
+    held, empty = set(), {}
+    for c in json.loads(bd):
+        d = c["data"]
+        if d.get("itemType") != "attachment" or d.get("deleted"):
+            continue
+        names = {n for n in (d.get("filename"), d.get("title")) if n}
+        if d.get("md5"):
+            held |= names
+        else:
+            for n in names:
+                empty.setdefault(n, []).append(c["key"])
+    return held, empty
+
+
+def file_report(code, rid, coll, all_docs=False, parent=None):
+    """File one report. With `parent` (a re-file, #334) no item is created: the parent's children
+    are read again just before attaching, a chosen document whose name a live attachment holding a
+    file already carries is not attached again (a file that landed since the listing), and a live
+    empty attachment of a document's name is trashed (empty_only) once that document's file lands."""
     try:
         title, author, year, docs = report_page(rid)
     except Exception as e:
@@ -346,30 +430,46 @@ def file_report(code, rid, coll, all_docs=False):
     if not docs:
         return f"{code} {rid}: no documents (record-only)"
     chosen, skipped = select_docs(docs, all_docs)
-    view = f"{ACAT}/pub/acat/public/viewReport.do?reportId={rid}"
-    extra = f"EcoCat reportId: {rid}\nacat_report_url: {view}"
-    if skipped:
-        extra += ("\nNot attached (%d of %d docs — fetch from the EcoCat link above): %s"
-                  % (len(skipped), len(docs), ", ".join(s.rsplit("/", 1)[-1][:40] for s in skipped)))
-    item = {"itemType": "report", "title": title, "date": year, "url": view,
-            "institution": author, "extra": extra, "collections": [coll],
-            "tags": [{"tag": code}, {"tag": "ecocat-harvest"}, {"tag": "fish-passage"}]}
-    if author:
-        item["creators"] = [{"creatorType": "author", "name": author}]
-    st, bd = api("POST", f"{BASE}/items", data=[item],
-                 headers={"Content-Type": "application/json", "Zotero-Write-Token": tok()})
-    try:
-        key = json.loads(bd)["successful"]["0"]["key"]
-    except Exception:
-        return f"{code} {rid}: create-fail {st} {bd[:100]}"
-    res = []
-    for i, u in enumerate(chosen):
+    if parent:
+        kids = live_children(parent)
+        if kids is None:
+            return f"{code} {rid}: re-file onto {parent}: children-read-fail"
+        held, empty = kids
+        todo = [u for u in chosen if doc_name(u) not in held]
+        key = parent
+    else:
+        view = f"{ACAT}/pub/acat/public/viewReport.do?reportId={rid}"
+        extra = f"EcoCat reportId: {rid}\nacat_report_url: {view}"
+        if skipped:
+            extra += ("\nNot attached (%d of %d docs — fetch from the EcoCat link above): %s"
+                      % (len(skipped), len(docs), ", ".join(s.rsplit("/", 1)[-1][:40] for s in skipped)))
+        item = {"itemType": "report", "title": title, "date": year, "url": view,
+                "institution": author, "extra": extra, "collections": [coll],
+                "tags": [{"tag": code}, {"tag": "ecocat-harvest"}, {"tag": "fish-passage"}]}
+        if author:
+            item["creators"] = [{"creatorType": "author", "name": author}]
+        st, bd = api("POST", f"{BASE}/items", data=[item],
+                     headers={"Content-Type": "application/json", "Zotero-Write-Token": tok()})
+        try:
+            key = json.loads(bd)["successful"]["0"]["key"]
+        except Exception:
+            return f"{code} {rid}: create-fail {st} {bd[:100]}"
+        empty, todo = {}, chosen
+    res, cleared = [], []
+    for u in todo:
         # chosen[0] is the main report when a PDF was picked -> never size-capped
-        main_pdf = (i == 0 and u.lower().endswith(".pdf"))
-        res.append(attach(key, u, urllib.parse.unquote(u.rsplit("/", 1)[-1])[:120], exempt_size=main_pdf))
+        main_pdf = (u == chosen[0] and u.lower().endswith(".pdf"))
+        r = attach(key, u, doc_name(u), exempt_size=main_pdf)
+        res.append(r)
+        if r in ("uploaded", "exists"):
+            for k in empty.get(doc_name(u), []):
+                t = trash(k, empty_only=True)
+                cleared.append(f"trashed empty {k}" if t == "trashed" else f"kept {k}: {t}")
     ok = sum(1 for r in res if r in ("uploaded", "exists"))
-    return (f"{code} {rid}: {key} | {ok}/{len(chosen)} attached, {len(skipped)} skipped "
-            f"[{','.join(sorted(set(res))) or '-'}] | {title[:46]}")
+    head = f"{code} {rid}: {key}" + (f" (re-filed, {len(chosen) - len(todo)} already held)" if parent else "")
+    return (f"{head} | {ok}/{len(todo)} attached, {len(skipped)} skipped "
+            f"[{','.join(sorted(set(res))) or '-'}]" + (f" [{'; '.join(cleared)}]" if cleared else "")
+            + f" | {title[:46]}")
 
 
 def _store_origins(path):
@@ -422,15 +522,31 @@ if __name__ == "__main__":
 
     grand = 0
     for code, ids in sorted(targets.items()):
+        if code not in COLLECTIONS:
+            print(f"\n=== {code}: no collection for this code; skipped ===", flush=True)
+            continue
         coll = COLLECTIONS[code]
-        have = existing_report_ids(coll)
-        todo = sorted(ids - have, key=int)
-        print(f"\n=== {code} ({coll}): {len(ids)} in store | {len(ids & have)} already filed | {len(todo)} to file ===", flush=True)
+        new, filed, refile, ambiguous = sort_reports(ids, collection_reports(coll))
+        print(f"\n=== {code} ({coll}): {len(ids)} targeted | {len(filed)} filed | {len(new)} new | "
+              f"{len(refile)} to re-file | {len(ambiguous)} ambiguous ===", flush=True)
+        for rid, ks in ambiguous.items():
+            print(f"    ambiguous {rid}: parents {','.join(ks)} (skipped)", flush=True)
+        if new and not a.dry_run:
+            # A parent missed by one paged read (a write between pages) must not get a second
+            # parent that every later run would then skip as ambiguous: create only a report
+            # missing from a second listing too.
+            again = sort_reports(new, collection_reports(coll))
+            if again[0] != new:
+                print(f"    listed on a second read, not filed this run: {','.join(sorted(set(new) - set(again[0]), key=int))}", flush=True)
+            new = again[0]
         if a.dry_run:
-            print("   ", ",".join(todo)); continue
-        for rid in todo:
+            print("    new:", ",".join(new) or "-")
+            for rid, k in refile.items():
+                print(f"    re-file {rid} onto {k}")
+            continue
+        for rid, k in [(r, None) for r in new] + list(refile.items()):
             try:
-                print("  " + file_report(code, rid, coll, a.all_docs), flush=True)
+                print("  " + file_report(code, rid, coll, a.all_docs, parent=k), flush=True)
             except Exception as e:                      # never abort the batch
                 print(f"  {code} {rid}: ERROR {type(e).__name__} {e}", flush=True)
             grand += 1
