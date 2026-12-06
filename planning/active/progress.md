@@ -55,3 +55,18 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phases 1 to 3 (step 8), 2026-12-06
+
+- Resumed with nothing moved on `origin/main` since the park. Decision 1 was answered in #377's body (the build does
+  #371) and is recorded in the plan.
+- Step 5: re-listed 89 open issues against the 87 frozen. None closed; #380 and #381 were filed since the report
+  (`GO-NEW`, left for the next pass); no move waited on a merged PR. Wrote `planning/backlog.md` from the parked
+  draft, which matches findings' diff applied to `main`. Coverage: all 87 frozen issues placed.
+- Step 6: the public scan read the file, the umbrella draft and the research body clean. A sentence repeated in the
+  umbrella body ("Move 36 ... waits on this move") was dropped; nothing else differs from the body the report showed.
+- Step 7: filed #382 (move 35's umbrella) and #383 (re-verify `research/stream_temperature.md`); every `#9001`
+  became #382. The tick check passed on a copy, `lanes` printed the seven new pairs and no other, and the model check passed.
+- #371: in #301, #219's waits-on cell now reads `#365 merged`, with the note in the piece cell (`umbrella.sh next`:
+  rc 0, ends RUNNING #365). `umbrella` was dropped from #177, #180 and #232 (`umbrella.sh list` no longer names
+  them). The closure reason was commented on #371, which is left open for the PR to close.

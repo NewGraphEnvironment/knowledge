@@ -33,16 +33,9 @@ here as mechanism (one line of why each):
 - **#374 stays its own move**, not a third batch of move 35 (the Plan review's alternative): it is blocked by batch 52,
   and its gate is a design question across five scripts, which would hold move 35's library work for it. The cost, the
   harvest-store lines in the instructions file and `scripts/README.md` edited twice, is two line edits.
+- **The build does #371** (decision 1, answered by the owner in #377's body, "Answered at the plan gate, 2026-12-06": "a (the sweep build does #371)"): its four issue-body and label edits run in Phase 2, and the PR closes #371.
 - **The Plan review was run before this park and folded in** (`review-plan.md`): Touches gaps in batches 52 to 55, move
   35's wait on move 33, move 28's waits, the parameter-set blocks two scripts guard, and the acceptance checks of #371.
-
-## Open decisions
-
-1. **Does this sweep's build do #371, or is #371 placed as a single?** Recommended: the build does it. It is four
-   issue-body edits about the backlog's own umbrellas, no repo file, and the PR still changes only `planning/`. The
-   sweep procedure would place it instead, since all of its asks are open at report time: then #371 becomes a single
-   (model `sonnet`, "body edits only"), the `## Closed and transferred` line moves to `## Singles`, and Phase 2's #371
-   items and `Closes #371` drop out.
 
 ## The report
 
@@ -231,13 +224,13 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ### Phase 1: The pass written
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
   `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or
   empty
-- [ ] `/backlog-sweep` step 5: re-list against the frozen set and apply each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` as a
+- [x] `/backlog-sweep` step 5: re-list against the frozen set and apply each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` as a
   fact; write `planning/backlog.md` as the draft below (`SWEEP_ISSUE=377` in the coverage check), with the owner's
   changes at the go
-- [ ] `/backlog-sweep` step 6: draft the one umbrella body (move 35) to `$GD/umbrella_35.md` after the go stamp,
+- [x] `/backlog-sweep` step 6: draft the one umbrella body (move 35) to `$GD/umbrella_35.md` after the go stamp,
   `UMBRELLAS=1`, then the public scan over `planning/backlog.md` and the draft; draft the research issue body to a file
   outside `$GD`'s `umbrella_*.md` pattern and run the same `public_leak_scan` over it before filing
 
@@ -252,22 +245,22 @@ still holds as a ticked wait.
 
 ### Phase 2: Issues filed and edited
 
-- [ ] Step 7: the Plan review ran before this park and is folded into the draft (`review-plan.md`), so nothing waits;
+- [x] Step 7: the Plan review ran before this park and is folded into the draft (`review-plan.md`), so nothing waits;
   file move 35's umbrella and the research issue through `--body-file`, each as the report shows it; replace every
   `#9001` in `planning/backlog.md` (the Moves row, `## Order` rows 52 and 53, batch sections 52 and 53) with the
   umbrella's number, and `grep -c '#9001' planning/backlog.md` prints 0
-- [ ] Step 7's tick check on a copy, `lanes` re-run (the seven pairs above, no other), and the model check
-- [ ] #371, if the owner's answer keeps it in this build: read #301's body, change only #219's waits-on cell to
+- [x] Step 7's tick check on a copy, `lanes` re-run (the seven pairs above, no other), and the model check
+- [x] #371, if the owner's answer keeps it in this build: read #301's body, change only #219's waits-on cell to
   `#365 merged` with "(for `knowledge/fdis/v3`)" moved into its piece cell, and re-read it (#365 is in flight); drop
   `umbrella` from #177, #180 and #232, editing no body; then `umbrella.sh next NewGraphEnvironment/knowledge#301`
   exits 0 with no `umbrella:` error and ends on a RUNNING, NEXT, TOFILE or NONE line, and `umbrella.sh list` no longer
   names the three
-- [ ] Comment #371's closure reason on #371 without closing it: "done by the 2026-12-06 sweep's build, closed by its
+- [x] Comment #371's closure reason on #371 without closing it: "done by the 2026-12-06 sweep's build, closed by its
   PR: ..."
 
 ### Phase 3: Committed and opened
 
-- [ ] Step 8 on this branch, never `main`: `prwaits` and `unwait` for any merged PR, then commit `planning/backlog.md`
+- [x] Step 8 on this branch, never `main`: `prwaits` and `unwait` for any merged PR, then commit `planning/backlog.md`
   ("Backlog pass: 3 moves, 4 batches, 1 closure")
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #377` and `Closes #371` (the latter only if
