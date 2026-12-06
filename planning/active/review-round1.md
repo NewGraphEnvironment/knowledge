@@ -15,7 +15,7 @@ Probes made: every verdict row parsed (73 rows, 7 columns, JSON valid); each of 
 - 10 dropped into 8 kept: confirmed (6GXE6L6W, A56NJA3Z, MK6VKBZX, 8B9ZE8HK, XRGIV3UI, B4XUZZ6P, WZJXVVJL, XBVCXFAG, 9ST67T5H, PBJ87XTR; all `deleted` now). Kept items hold the unions of collections and the `dc:replaces` relations the table says.
 - Word counts (1,727; 9,269; 2,859; 19,294; 125; 175; 14,806) and page counts reproduce from the local OCR files. Store counts 49 to 56 and 505 to 511 (8 added; 1 and 2 dropped) match the update logs, and each push log ends "Manifest updated".
 - No tracked file outside `planning/archive/`, `scripts/logs/` and `planning/active/` names a dropped key or item key except the three notes in `data/sockeye_kokanee_members.csv` and the verdict rows. The key `cosewic2017COSEWICassessment` exists on BSV85PJ2 and `0270 --dry-run` finds all 35 members.
-- "Cited nowhere" claims for `schell2003BriefOverviewa`, `ministryofenvironment2008Reconnaissance1a`, `moe2019StreamInventory` and the Coxson dropped key hold under GitHub code search; the Ericksen kept key is the one `nrp-nutrient-loading-2025` cites (search hits for the dropped spellings were the kept key matched loosely: the file text shows only `ericksen_etal2009Statuskokaneeb`).
+- "Cited nowhere" claims for `schell2003BriefOverviewa`, `ministryofenvironment2008Reconnaissance1a`, `moe2019StreamInventory` and the Coxson dropped key hold under GitHub code search; the Ericksen kept key is the one a nutrient-loading report cites (search hits for the dropped spellings were the kept key matched loosely: the file text shows only `ericksen_etal2009Statuskokaneeb`).
 
 ## Findings
 

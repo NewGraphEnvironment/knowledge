@@ -18,7 +18,7 @@ A read-only Plan review of the drafted `task_plan.md` against #357, #353, #352, 
 9. **Gap, folded in.** `Closes #318` only if every capture was settled; the remainder is filed naming move 33.
 10. **Ordering, folded in.** The verdict rows come before the first `0275` dry run.
 11. **Ordering, folded in.** `0270` runs only for a collection whose member file changed a key, with `flow` and `habitat_modelling` on their default parent.
-12. **Assumption, noted.** The member re-check line names soul's published tree, as earlier plans in this repository do; it stays out of the PR body and NEWS.
+12. **Assumption, noted.** The member re-check line names the shared skills repository's published tree, as earlier plans in this repository do; it stays out of the PR body and NEWS.
 13. **Assumption, folded in.** `NEWS.md` needs a development heading added; the PR body carries `Bump: patch`.
 14. **Assumption, noted.** The issue's three Gate questions are settled by stated rules under "Decided at the gate", for the owner to overrule at the resume; none is an owner fork (nothing there is stored data that cannot be undone: trashed items stay in the Zotero trash).
 15. **Scope, folded in.** The backlog tick is its own commit after the merge, listed under "Owed at the end"; the closing keywords sit in Validation only.
