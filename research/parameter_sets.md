@@ -66,7 +66,7 @@ value in 16 of the 45 groups: `example_cwf`'s width groups and `example_psf_fras
 
 Each rearing rule is read at each visit of the published population (4,858 visits, 234 with chinook), as bcfishpass's
 chinook SQL reads a segment: link's segment gradient (bcfishpass reads its own segments'), the tuned rules' modelled width (`cw_deploy`), and MAD from wet
-and from fwapg; an all-MAD row is scored beside the sets. Each row joins the published grid of 6,149 rules as a
+and from fwapg; an all-MAD row (gradient 5 %, MAD in all 45 groups) is scored beside the sets. Each row joins the published grid of 6,149 rules as a
 candidate the pick passes over while any published rule is in the region, scored on the published five folds (seed 54).
 
 ### The verdict rule
@@ -147,7 +147,7 @@ total (1432.6 to 1484.6) is above the nested selection's 1322.7, and behind it o
 | link's `default` | 1081.1 | | |
 | no rule | 1112.3 | | |
 
-`example_fptwg` (width) against the all-MAD rule (`ch_rear_cw_mad.csv`; positive favours MAD):
+`example_fptwg` (width) against the all-MAD rule, both at 5 % (`ch_rear_cw_mad.csv`; positive favours MAD):
 
 | MAD source | groups | MAD lower | width lower | summed difference | SE | reading |
 |---|---|---|---|---|---|---|
@@ -155,15 +155,14 @@ total (1432.6 to 1484.6) is above the nested selection's 1322.7, and behind it o
 | fwapg | 29 | 15 | 14 | −12.4 | 29.1 | neither |
 
 On wet's MAD nearly all of the difference sits in the 29 groups `example_cwf` reads on MAD (+28.3); in its 16 width
-groups the two are level (+0.8). `ch_rear_agree.csv` (set against pick), for two:
+groups the two are level (+0.8). `ch_rear_agree.csv` (set against pick), for two; each cell is visits, then chinook caught and their share:
 
 | | both in | set only | tuned pick only | neither |
 |---|---|---|---|---|
-| `example_fptwg` | 936 (158 chinook) | 1,562 (24) | 464 (39) | 1,896 (13) |
-| `example_cwf`, wet | 749 (113) | 576 (14) | 651 (84) | 2,882 (23) |
+| `example_fptwg` | 936 (158; 16.9 %) | 1,562 (24; 1.5 %) | 464 (39; 8.4 %) | 1,896 (13; 0.7 %) |
+| `example_cwf`, wet | 749 (113; 15.1 %) | 576 (14; 2.4 %) | 651 (84; 12.9 %) | 2,882 (23; 0.8 %) |
 
-`example_fptwg` puts in 1,562 visits the pick leaves out, where chinook were caught at 1.5 %; the visits `example_fptwg` and `example_cwf` (wet's MAD) leave
-out and the pick puts in hold chinook at 8.4 % and 12.9 %.
+Both put in visits the pick leaves out where chinook were seldom caught, and leave out visits it puts in where they were caught more often.
 
 ## Spawning
 
@@ -285,8 +284,14 @@ Raising `mad>=0.46`'s gradient limit from 4.49 to 30 % adds 0.032 of the reachab
 spawning, so on stream lines known spawning lies on segments steeper than 4.49 %.
 
 On river polygons every rule draws 0.90 to 0.97 of the reachable length and 0.98 to 0.999 of the 4,352 km of accessible known spawning in the 116 common groups, so
-each scores +0.03 to +0.08, and the ladder's rules make 12 distinct readings there; `example_cwf` (+0.036, SE 0.009) and, on its own groups, `example_psf_fraser` (+0.026, SE 0.012) score better than `default`. `example_psf_fraser` on its own 53 groups scores +0.773 (SE 0.029) on stream lines, worse than
-`default` by 0.037 (SE 0.019).
+each scores +0.03 to +0.08, and the ladder's rules make 12 distinct readings there. Beyond the table above, against `default` on the spawning lines
+(on river polygons' FISS points every set is level with it):
+
+| set, groups | branch | score | SE | against `default` | SE | reading |
+|---|---|---|---|---|---|---|
+| `example_cwf`, 116 common | river polygons | +0.083 | 0.011 | +0.036 | 0.009 | better |
+| `example_psf_fraser`, its own 53 | river polygons | +0.055 | 0.014 | +0.026 | 0.012 | better |
+| `example_psf_fraser`, its own 53 | stream lines | +0.773 | 0.029 | −0.037 | 0.019 | worse |
 
 ## Caveats
 
@@ -298,7 +303,7 @@ each scores +0.03 to +0.08, and the ladder's rules make 12 distinct readings the
   first-order visits, so the first-order exception is not read, and the waterbody filter is not tested (2 visits, none with chinook). fwapg has no MAD at 1,539 visits, wet at none.
 - **A presence-mostly response.** Known spawning gathers where surveys worked, and nothing marks where
   people looked and found none. The PSF lines' own chinook record was not read, so their not being drawn on a habitat model rests on PSF's report. Two thirds of the known length (4,401 of 6,508 km, all 125 groups) is on river polygons, where the
-  rules hardly differ. A rule draws whole segments (median accessible stream segment 278 m), and width rules draw a first-order stream only where a width was measured.
+  rules hardly differ. A rule draws whole segments (median accessible stream segment 278 m in the 125 groups read), and width rules draw a first-order stream only where a width was measured.
 
 ## Specification
 
