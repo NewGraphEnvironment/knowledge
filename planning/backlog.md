@@ -903,7 +903,7 @@ key-named files to report ids, and `peace` is key-named. A map covering every st
 (harvest-named, key-named and filename-named), written by a script and read by `0154` and `0156` without changing
 `origin_kind`, and `peace` rebuilt with Stuart & Chislett 1979's OCRed PDF. Eleven documents are named by filename
 and join nothing today. If the harvest reports go into Zotero first, `0150`'s comments on the key map and on the
-harvest stores change too. The move waits on move 23, in flight, whose branch edits `scripts/0280-literature-verify.R`, which batch 48's #337 rewrites, and the instructions file. After batch 48, whose re-file fix is the
+harvest stores change too. The move came after move 23, which edited `scripts/0280-literature-verify.R`, which batch 48's #337 rewrites, and the instructions file (merged in PR #363, 2026-12-06). After batch 48, whose re-file fix is the
 filing this batch runs if the harvest reports go into Zotero first. `0154` is also in move 11, waiting on the owner's
 word to resume the report-priority work, whose #3 records the farm decision in `0154`'s columns. Gate: whether the
 harvest reports not yet filed go into Zotero first (`0153`), so `fraser` and `pine` are rebuilt from Zotero and carry
