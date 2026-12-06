@@ -133,7 +133,7 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 - [x] Measure first, on report-keyed matches: workbook-site-to-record distances; how many units each date and species
   rule takes; the sensitivity table; settle the default in `findings.md` (ask the owner only if the counts move
   materially).
-- [ ] `0250` writes `data/fiss_site_species.csv` (decided above); rerun `0250`: the four existing outputs byte-identical,
+- [x] `0250` writes `data/fiss_site_species.csv` (decided above); rerun `0250`: the four existing outputs byte-identical,
   the new one written.
 - [ ] `R/bcfishobs_match.R`: the `fshclctn_id` parsing to an internal helper, `knw_bcfishobs_match()` unchanged in
   signature and result.

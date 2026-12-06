@@ -53,6 +53,9 @@
 #         data/fiss_stage_vs_class.csv      submitter life-stage label vs length class, per fish
 #                                           and per Step 2 row, with the disagreement rate
 #         data/fiss_evidence_reconcile.csv  every Step 3 fish accounted for; stop() on failure
+#         data/fiss_site_species.csv        every site x species x method, all species, with the Step 1 date, the
+#                                           Step 2 dates in and out, UTM, fish caught and the FDIS judgement:
+#                                           data-raw/workbook_bcfishobs_class.R's input (#333)
 # RUN:    Rscript scripts/0250-fiss-evidence.R   (after 0220 for each group and 0230, repo root)
 # ---------------------------------------------------------------------------
 suppressMessages({
@@ -238,6 +241,44 @@ drop_fdis <- function(d) d |> mutate(in_fdis = site_key %in% in_fdis_sites & (is
 fish <- drop_fdis(fish); counts <- drop_fdis(counts)
 message(sprintf("FDIS overlap: %d sites, %d electrofished fish dropped (%d matched by length)",
                 length(in_fdis_sites), sum(fish$in_fdis), sum(matched$n_matched)))
+
+# ---- every workbook site x species x method, the bcfishobs classes' input (#333) ----
+# every species, not only those with a size-class group, with the site's dates and UTM and 0250's FDIS judgement;
+# a species is its code where data/fdis_species_codes.csv reads the label, else the label as written (`species`).
+# No-fish entries go, as knw_fiss_nfc() reads them, and so does a species recorded with 0 caught and nothing measured
+zero_codes <- species_codes$code[species_codes$catch_class %in% "zero_catch"]
+no_fish <- function(label) {
+  l <- str_squish(label)
+  coalesce(str_detect(tolower(l), "no fish") | toupper(l) %in% zero_codes, FALSE)
+}
+key_ss <- c("site_key", "species_code", "species", "method")
+ss_rows <- function(d) d |>
+  filter(!is.na(species), !no_fish(species)) |>
+  mutate(species = if_else(is.na(species_code), str_squish(species), NA_character_))
+ss_counts <- ss_rows(counts) |>
+  group_by(across(all_of(key_ss))) |>
+  summarise(report_id = first(report_id), wsg = first(wsg), in_fdis = any(in_fdis),
+            n_counted = if (all(is.na(total_number))) NA_real_ else sum(total_number, na.rm = TRUE),
+            date_in = suppressWarnings(min(parse_date(date_in), na.rm = TRUE)),
+            date_out = suppressWarnings(max(parse_date(date_out), na.rm = TRUE)), .groups = "drop")
+ss_fish <- ss_rows(fish) |>
+  group_by(across(all_of(key_ss))) |>
+  summarise(report_id = first(report_id), wsg = first(wsg), in_fdis = any(in_fdis), n_measured = n(),
+            .groups = "drop")
+site_species <- full_join(ss_counts, ss_fish, by = key_ss, suffix = c("", "_s3")) |>
+  mutate(report_id = coalesce(report_id, report_id_s3), wsg = coalesce(wsg, wsg_s3),
+         in_fdis = coalesce(in_fdis, FALSE) | coalesce(in_fdis_s3, FALSE),
+         n_measured = coalesce(n_measured, 0L),
+         n_caught = if_else(is.na(n_counted) & n_measured == 0, NA_real_, pmax(coalesce(n_counted, 0), n_measured)),
+         across(c(date_in, date_out), ~ if_else(is.finite(.x), .x, as.Date(NA)))) |>
+  filter(is.na(n_caught) | n_caught > 0) |>
+  left_join(sites |> select(site_key, date, utm_zone, utm_easting, utm_northing, placeable), by = "site_key") |>
+  transmute(site_key, report_id, wsg, date, date_in, date_out, utm_zone, utm_easting, utm_northing,
+            placeable = coalesce(placeable, FALSE), species_code, species, method, n_caught, in_fdis)
+site_species <- site_species[order(site_species$site_key, site_species$species_code, site_species$species,
+                                   site_species$method, method = "radix"), ]
+stopifnot("a workbook site x species x method appears twice" = !anyDuplicated(site_species[key_ss]))
+write_csv(site_species, "data/fiss_site_species.csv", na = "")
 
 # ---- evidence ---------------------------------------------------------------
 ff <- fish |>
