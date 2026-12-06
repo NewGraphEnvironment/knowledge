@@ -152,7 +152,7 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 - [x] `research/fdis_export.md`, "The submission workbooks": the classes and counts, the effort read, the "no workbook
   postdates 2020" sentence re-verified; header `**Verified:**`, `**Issues:**` (#345, #346, #333) and `**Produced by:**`
   (the new scripts and logs).
-- [ ] `NAMESPACE`, `_pkgdown.yml` (`knw_bcfishobs_match_workbook`), `scripts/README.md` (`0250`'s new output),
+- [x] `NAMESPACE`, `_pkgdown.yml` (`knw_bcfishobs_match_workbook`), `scripts/README.md` (`0250`'s new output),
   `CLAUDE.md` (the new tracked table(s) in the `data/` root list), `inst/NOTICE.md` (gate answer 2's table),
   `NEWS.md`.
 

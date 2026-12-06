@@ -45,6 +45,13 @@ Atlas on the database and logs, by life stage, the gradient, MAD and width those
 more seconds, and the total equals a site × pass sum written out without the package. Tracked inputs only, no
 database; it logs to `scripts/logs/fdis/`.
 
+`workbook_bcfishobs_class.R` classes each workbook site × species of `data/fiss_site_species.csv` against the
+bcfishobs records of its EcoCat report through `knw_bcfishobs_match_workbook()` (#333): in the export, in bcfishobs
+only, in neither, or unmatchable. It logs the classes by year, species and method, against `0250`'s FDIS judgement, and
+under each tolerance it was chosen from, and writes `data/fiss_bcfishobs_class.csv`. It needs the published build's
+`sites.rds` and the database's bcfishobs (`TABLE` names another snapshot), and stops unless the classes hold every unit
+and fish of its input.
+
 `minimal_network_check.R` sets two evidence builds of the same groups beside each other, one on link's full network and
 one on its minimal network (#120; `research/minimal_network_tuning.md`): the visits placed,
 the walks and outcomes, access per group, each visit's minimal parent, and with `STORED=TRUE` link's stored habitat km
