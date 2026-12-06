@@ -290,6 +290,7 @@ each scores +0.03 to +0.08, and the ladder's rules make 12 distinct readings the
 | set, groups | branch | score | SE | against `default` | SE | reading |
 |---|---|---|---|---|---|---|
 | `example_cwf`, 116 common | river polygons | +0.083 | 0.011 | +0.036 | 0.009 | better |
+| `example_fptwg`, 116 common | river polygons | +0.051 | 0.008 | +0.0046 | 0.0008 | better |
 | `example_psf_fraser`, its own 53 | river polygons | +0.055 | 0.014 | +0.026 | 0.012 | better |
 | `example_psf_fraser`, its own 53 | stream lines | +0.773 | 0.029 | −0.037 | 0.019 | worse |
 
