@@ -126,7 +126,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 22, 23, 25, 29, 30, 31, 32 | opus |
 | - [ ] 27 | #312 | 38, 39, 41: articles as hubs and spokes, the planning-method article, the terms a readability pass finds, where each network cuts (4 issues) | open | R | 13, 20, 22, 23, 25, 26, 29, 32 | fable then opus |
 | - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34 | opus |
-| - [ ] 29 | #343 | 42: research files folded, the second PR (3 issues) | open | I | 31 | sonnet |
+| - [x] 29 | #343 | 42: research files folded, the second PR (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/364 | I | 31 | sonnet |
 | - [ ] 30 | #344 | 43: research files folded, the last PR (2 issues) | open | T | 29, 31 | sonnet |
 | - [x] 31 | #342 | 44: research files re-verified (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/356 | U | — | sonnet |
 | - [ ] 32 | #345 | 45: the workbook second source, its effort read (2 issues) | open | I | 23, 29 | opus |
@@ -716,7 +716,7 @@ token links point at; how the parent-gradient sentence reads while `link`'s prov
 
 ### 42. Research files folded, the second PR
 
-- [ ] Carried by move 29, #343
+- [x] Carried by move 29, #343 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/364)
 
 #263 (`research/bayesian_alignment.md`), #266 (`research/fdis_export.md`) and #267
 (`research/habitat_thresholds_tuned.md`), left open in batch 29 when move 20 merged its first PR: the second of the three
