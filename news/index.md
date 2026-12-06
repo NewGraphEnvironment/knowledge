@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.11.1
 
 - Kokanee and sockeye items in the group library
   ([\#357](https://github.com/NewGraphEnvironment/knowledge/issues/357)):
