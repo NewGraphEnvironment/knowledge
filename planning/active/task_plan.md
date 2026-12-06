@@ -53,17 +53,17 @@ missed (`scripts/README.md`'s `0153` section, `research/README.md`, the copy che
 - [x] CLAUDE.md, "Read `zotero.sqlite` from a guarded copy" (a line edit): `0280` reads through cred's snapshot with
   `0150` (#337); `0270`'s `db()` alone keeps its own guard; lines 302-303's "measured by removing it from the scripts'
   guards" gets the 2026-10-31 qualifier. Grep CLAUDE.md and `scripts/README.md` for `snapshot()` and fix each copy.
-- [ ] #334 probe (read-only, through `0153`'s `api()`): find a collection holding an item whose `meta.numChildren`
+- [x] #334 probe (read-only, through `0153`'s `api()`): find a collection holding an item whose `meta.numChildren`
   exceeds its `/children` count; `GET /collections/<key>/items` on it; record in `findings.md` whether child
   attachments are listed (with `parentItem`, `md5`) and trashed children omitted; choose the listing per the decision
   above.
-- [ ] #334: `existing_report_ids()` (renamed for what it now returns) reads report ids in both forms from parent items
+- [x] #334: `existing_report_ids()` (renamed for what it now returns) reads report ids in both forms from parent items
   only, and returns per report id the parent keys and whether each holds a live attachment with an `md5`. The main loop
   builds the three sets; the dry run prints them with parent keys. `file_report()` takes an optional parent: given one,
   it creates no item, re-reads the parent's children, attaches only the chosen documents not already held, and trashes
   a same-named live empty attachment once the new file lands. The header's `IDEMPOTENT` paragraph and the docstrings
   say what "filed" means, partial reports included.
-- [ ] #334: `data-raw/zotero_upload_check.py`: the fake gains a collection route honouring `start`/`limit` (paged,
+- [x] #334: `data-raw/zotero_upload_check.py`: the fake gains a collection route honouring `start`/`limit` (paged,
   trashed children omitted), and `z.report_page` and EcoCat document fetches are stubbed. Cases: a parent whose only
   child is trashed is re-filed onto itself, no new parent; one holding a live attachment with a file is skipped; one
   holding only a live empty attachment is re-filed and the empty one trashed once the file lands; a report id on two
@@ -72,7 +72,7 @@ missed (`scripts/README.md`'s `0153` section, `research/README.md`, the copy che
   listing attaches only the others; a listing over 100 items reads every page. The docstring's case list updated.
   Every case passes, old and new; the new cases fail against `main`'s whole `0153` (a scratch copy), logged as
   `scripts/logs/rag/<yyyymmdd>_zotero_upload_check{,_red}.txt`.
-- [ ] `scripts/README.md`'s `0153` section (lines 257-265: the `numChildren` bug, "reports already in the collection
+- [x] `scripts/README.md`'s `0153` section (lines 257-265: the `numChildren` bug, "reports already in the collection
   are skipped") says what a re-run now does.
 - [ ] #334, live: `0153 --dry-run --from-store <main checkout>/data/rag/fraser.duckdb` (reads only). Expected from
   the local database (2026-12-06): no new report; FRAN 59949 to be re-filed onto `B69BRMZQ`; `fraser`'s 20 report ids

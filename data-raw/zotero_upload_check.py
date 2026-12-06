@@ -2,16 +2,22 @@
 """
 data-raw/zotero_upload_check.py
 ---------------------------------------------------------------------------
-Checks 0153's upload() and 0270's PDF handling against an in-memory fake of the
-group library, with no network (#286, #278). Run from the repo root:
+Checks 0153's upload() and re-filing and 0270's PDF handling against an in-memory fake
+of the group library, with no network (#286, #278, #334). Run from the repo root:
 
     python3 data-raw/zotero_upload_check.py
 
 It loads 0270 as a module (which loads 0153 as `m270.z`), replaces `m270.z.api` and
 `m270.z.fetch` with the fake, and stubs `urllib.request.urlopen` so the S3 step reaches
 the fake and any other URL raises. The fake follows the Web API as measured on
-2026-12-03: `/items/<key>/children` omits trashed children, and an attachment holds an
-`md5` only once its file is registered.
+2026-12-03 and 2026-12-06: `/items/<key>/children` and `/collections/<key>/items` omit
+trashed children (the latter lists each parent of the collection followed by its live
+children, paged by `start` and `limit`), `/collections/<key>/items/top`'s
+`meta.numChildren` counts trashed children too, and an attachment holds an `md5` only once
+its file is registered. 0153's EcoCat reads are stubbed: `report_page()` returns a report
+of two chosen documents (`report_<id>.pdf`, `data_<id>.xls`) and `fetch()` serves their bytes.
+The re-filing cases (u)-(ac) run 0153's own `__main__` block (taken from its source by
+`ast`, so the same cases run against any copy of 0153) on the fake, with `--reports`.
 
 Cases:
   (a) a 4xx at the file-authorization step, (b) an S3 HTTPError, (c) a registration
@@ -35,12 +41,22 @@ Cases:
       sent leave the attachment, saying UNSETTLED: the server may still commit it;
   (r) a 502 at authorization and (s) a connection dropped there do the same (authorization
       attaches a file through the server's md5 dedup);
-  (t) an empty attachment that comes to hold a file after ensure() listed it is kept.
+  (t) an empty attachment that comes to hold a file after ensure() listed it is kept;
+  (u) a report whose parent's only child is trashed is re-filed onto that parent, with no
+      new parent; (v) one whose parent holds a live attachment with a file is skipped,
+      writing nothing; (w) one whose parent holds only a live empty attachment is re-filed
+      and the empty one trashed once the file of its name lands; (x) a report id on two
+      parents writes nothing and is printed with both keys; (y) a report id written
+      `EcoCat reportId NNNN; extent X` reads as filed; (z) a child whose title carries
+      "reportId" is not read as a parent; (aa) a re-file onto a parent that gained one chosen
+      file since the listing attaches only the other; (ab) a listing over 100 items is read
+      to its last page; (ac) a dry run prints the new, re-file and ambiguous sets with the
+      parent keys and writes nothing.
 
 Exit status 1 when any case fails.
 ---------------------------------------------------------------------------
 """
-import datetime, hashlib, importlib.util, io, json, os, sys, traceback, urllib.error, urllib.parse, urllib.request
+import ast, contextlib, datetime, hashlib, importlib.util, io, json, os, sys, traceback, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 os.environ["ZOTERO_API_KEY"] = "dummy-key-for-the-fake"     # 0153 reads a key at load; no call leaves this process
@@ -66,6 +82,7 @@ class Fake:
         self.pending = {}                     # attachment key -> md5 sent at authorization
         self.gets = {}                        # attachment key -> GETs served
         self.fill = {}                        # key -> md5 that lands on it at its next single-item GET
+        self.after_listing = None             # called once, after a collection listing is served
 
     def add(self, data):
         self.n += 1
@@ -77,11 +94,31 @@ class Fake:
         return [it for it in self.items.values()
                 if it["data"].get("parentItem") == parent and not it["data"].get("deleted")]
 
+    def in_collection(self, coll):
+        return [it for it in self.items.values() if coll in it["data"].get("collections", [])
+                and not it["data"].get("parentItem") and not it["data"].get("deleted")]
+
     def api(self, method, url, data=None, headers=None, raw=False, tries=6):
         path = url[len(BASE):].split("?")[0]
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
         parts = path.strip("/").split("/")
         if method != "GET":
             self.writes.append((method, path))
+        if method == "GET" and parts[0] == "collections" and parts[2:3] == ["items"]:
+            start, limit = int(query.get("start", ["0"])[0]), int(query.get("limit", ["25"])[0])
+            if parts[3:] == ["top"]:                              # numChildren counts trashed children
+                rows = [dict(it, meta={"numChildren": sum(1 for c in self.items.values()
+                                                          if c["data"].get("parentItem") == it["key"])})
+                        for it in self.in_collection(parts[1])]
+            else:
+                rows = []
+                for it in self.in_collection(parts[1]):
+                    rows += [it] + self.children(it["key"])
+            page = rows[start:start + limit]
+            if self.after_listing and start + limit >= len(rows):
+                cb, self.after_listing = self.after_listing, None
+                cb()
+            return 200, json.dumps(page).encode()
         if method == "GET" and len(parts) == 2:
             it = self.items.get(parts[1])
             if not it:
@@ -145,11 +182,68 @@ class Fake:
     def fetch(self, url, timeout=90):
         if url.startswith("https://api.crossref.org/works/"):
             return json.dumps(self.crossref).encode()
+        if url.startswith(z.ACAT + "/pub/acat/documents/"):
+            return doc_bytes(url)
         raise AssertionError(f"fetch outside the fake: {url}")
 
 
 def install(fake):
     z.api, z.fetch, urllib.request.urlopen = fake.api, fake.fetch, fake.urlopen
+    z.report_page = report_page
+
+
+# --- 0153's re-filing (#334) -------------------------------------------------
+CODE = "FRAN"
+COLL = z.COLLECTIONS[CODE]
+
+
+def docs_for(rid):
+    return [f"{z.ACAT}/pub/acat/documents/r{rid}/report_{rid}.pdf", f"{z.ACAT}/pub/acat/documents/r{rid}/data_{rid}.xls"]
+
+
+def doc_bytes(url):
+    return b"%PDF-1.4 " + url.encode() + b" " + b"x" * 600
+
+
+def report_page(rid):
+    return f"Report {rid}", "An author", "2001", docs_for(rid)
+
+
+def report(fake, rid, extra=None, url=None):
+    view = f"{z.ACAT}/pub/acat/public/viewReport.do?reportId={rid}"
+    return fake.add({"itemType": "report", "title": f"Report {rid}", "collections": [COLL],
+                     "extra": f"EcoCat reportId: {rid}\nacat_report_url: {view}" if extra is None else extra,
+                     "url": view if url is None else url})
+
+
+def doc_attachment(fake, par, name, md5=None, deleted=False):
+    return pdf_attachment(fake, par, md5=md5, deleted=deleted, filename=name)
+
+
+def run_main(args):
+    """Run 0153's own __main__ block on the fake with `args`, -> its stdout."""
+    tree = ast.parse(open(z.__file__, encoding="utf-8").read())
+    block = [n for n in tree.body if isinstance(n, ast.If) and "__main__" in ast.unparse(n.test)]
+    assert len(block) == 1, "0153 has no single __main__ block"
+    code = compile(ast.Module(body=block[0].body, type_ignores=[]), z.__file__, "exec")
+    out, argv = io.StringIO(), sys.argv
+    sys.argv = ["0153"] + list(args)
+    try:
+        with contextlib.redirect_stdout(out):
+            exec(code, z.__dict__)
+    finally:
+        sys.argv = argv
+    return out.getvalue()
+
+
+def reports_filed(fake, rid):
+    return [it["key"] for it in fake.items.values() if it["data"].get("itemType") == "report"
+            and not it["data"].get("deleted") and f"reportId: {rid}" in it["data"].get("extra", "")]
+
+
+def live_docs(fake, par):
+    return {it["data"]["filename"]: it["data"].get("md5") for it in fake.children(par)
+            if it["data"].get("itemType") == "attachment"}
 
 
 def parent(fake):
@@ -335,6 +429,114 @@ def case_o():
     return res
 
 
+def case_u():
+    fake = Fake()
+    install(fake)
+    par = report(fake, "100")
+    doc_attachment(fake, par, "report_100.pdf", md5="0" * 32, deleted=True)
+    out = run_main(["--reports", f"{CODE}:100"])
+    assert reports_filed(fake, "100") == [par], f"report items for 100: {reports_filed(fake, '100')}\n{out}"
+    docs = live_docs(fake, par)
+    assert set(docs) == {"report_100.pdf", "data_100.xls"} and all(docs.values()), f"live documents: {docs}\n{out}"
+    return [ln.strip() for ln in out.splitlines() if ln.strip().startswith(CODE + " 100")][0]
+
+
+def case_v():
+    fake = Fake()
+    install(fake)
+    par = report(fake, "101")
+    doc_attachment(fake, par, "report_101.pdf", md5="1" * 32)
+    out = run_main(["--reports", f"{CODE}:101"])
+    assert not fake.writes, f"wrote {fake.writes}\n{out}"
+    return "no writes; " + [ln.strip() for ln in out.splitlines() if ln.startswith("===")][0]
+
+
+def case_w():
+    fake = Fake()
+    install(fake)
+    par = report(fake, "102")
+    empty = doc_attachment(fake, par, "report_102.pdf")
+    out = run_main(["--reports", f"{CODE}:102"])
+    assert reports_filed(fake, "102") == [par], f"report items for 102: {reports_filed(fake, '102')}\n{out}"
+    assert fake.items[empty]["data"].get("deleted"), f"the empty attachment is live\n{out}"
+    docs = live_docs(fake, par)
+    assert set(docs) == {"report_102.pdf", "data_102.xls"} and all(docs.values()), f"live documents: {docs}\n{out}"
+    return [ln.strip() for ln in out.splitlines() if ln.strip().startswith(CODE + " 102")][0]
+
+
+def case_x():
+    fake = Fake()
+    install(fake)
+    a, b = report(fake, "103"), report(fake, "103")
+    out = run_main(["--reports", f"{CODE}:103"])
+    assert not fake.writes, f"wrote {fake.writes}\n{out}"
+    line = [ln.strip() for ln in out.splitlines() if "103" in ln and a in ln and b in ln]
+    assert line, f"no line names both parents of 103:\n{out}"
+    return line[0]
+
+
+def case_y():
+    fake = Fake()
+    install(fake)
+    view = f"{z.ACAT}/pub/acat/public/viewReport.do"
+    par = report(fake, "104", extra="EcoCat reportId 104; extent FRAN", url=view)
+    doc_attachment(fake, par, "report_104.pdf", md5="4" * 32)
+    out = run_main(["--reports", f"{CODE}:104"])
+    assert not fake.writes, f"wrote {fake.writes}\n{out}"
+    return "no writes; " + [ln.strip() for ln in out.splitlines() if ln.startswith("===")][0]
+
+
+def case_z():
+    fake = Fake()
+    install(fake)
+    other = report(fake, "106")
+    doc_attachment(fake, other, "report_106.pdf", md5="6" * 32)
+    child = pdf_attachment(fake, other, md5="7" * 32, filename="notes.pdf", title="EcoCat reportId: 105")
+    fake.items[child]["data"]["extra"] = "EcoCat reportId: 105"
+    out = run_main(["--reports", f"{CODE}:105"])
+    made = reports_filed(fake, "105")
+    assert len(made) == 1 and made[0] != other, f"report items for 105: {made}\n{out}"
+    return [ln.strip() for ln in out.splitlines() if ln.strip().startswith(CODE + " 105")][0]
+
+
+def case_aa():
+    fake = Fake()
+    install(fake)
+    par = report(fake, "107")
+    fake.after_listing = lambda: doc_attachment(fake, par, "report_107.pdf", md5="8" * 32)
+    out = run_main(["--reports", f"{CODE}:107"])
+    assert reports_filed(fake, "107") == [par], f"report items for 107: {reports_filed(fake, '107')}\n{out}"
+    made = [it["data"]["filename"] for it in fake.items.values()
+            if it["data"].get("parentItem") == par and it["data"].get("md5") != "8" * 32]
+    assert made == ["data_107.xls"], f"attachments created on re-file: {made}\n{out}"
+    return [ln.strip() for ln in out.splitlines() if ln.strip().startswith(CODE + " 107")][0]
+
+
+def case_ab():
+    fake = Fake()
+    install(fake)
+    for i in range(150):
+        par = report(fake, str(1000 + i))
+        doc_attachment(fake, par, f"report_{1000 + i}.pdf", md5="%032x" % i)
+    out = run_main(["--reports", f"{CODE}:1149"])
+    assert not fake.writes, f"wrote {fake.writes}\n{out}"
+    return "no writes; " + [ln.strip() for ln in out.splitlines() if ln.startswith("===")][0]
+
+
+def case_ac():
+    fake = Fake()
+    install(fake)
+    trashed = report(fake, "110")
+    doc_attachment(fake, trashed, "report_110.pdf", md5="a" * 32, deleted=True)
+    a, b = report(fake, "111"), report(fake, "111")
+    out = run_main(["--dry-run", "--reports", f"{CODE}:110,111,112"])
+    assert not fake.writes, f"a dry run wrote: {fake.writes}\n{out}"
+    assert f"re-file 110 onto {trashed}" in out, f"no re-file line for 110:\n{out}"
+    assert any(a in ln and b in ln and "111" in ln for ln in out.splitlines()), f"no ambiguous line for 111:\n{out}"
+    assert any("new" in ln and "112" in ln for ln in out.splitlines()), f"112 not listed as new:\n{out}"
+    return " | ".join(ln.strip() for ln in out.splitlines() if ln.strip() and not ln.startswith("filed"))
+
+
 CASES = [
     ("a", "4xx at file authorization", failed_upload({"auth": 403})),
     ("b", "S3 HTTPError", failed_upload({"s3": "http"})),
@@ -356,6 +558,15 @@ CASES = [
     ("r", "a 502 at authorization leaves the attachment", unsettled({"auth": 502})),
     ("s", "a dropped authorization leaves the attachment", unsettled({"auth": "raise"})),
     ("t", "an empty attachment a file lands on is kept", case_t),
+    ("u", "a parent whose only child is trashed is re-filed onto itself", case_u),
+    ("v", "a parent holding a file is skipped", case_v),
+    ("w", "a parent holding only an empty attachment is re-filed, the empty one trashed", case_w),
+    ("x", "a report id on two parents writes nothing and is printed", case_x),
+    ("y", "'EcoCat reportId NNNN; extent X' reads as filed", case_y),
+    ("z", "a child carrying reportId text is not a parent", case_z),
+    ("aa", "a file that landed since the listing is not attached again", case_aa),
+    ("ab", "a listing over 100 items is read to its last page", case_ab),
+    ("ac", "a dry run prints the sets with parent keys and writes nothing", case_ac),
 ]
 
 if __name__ == "__main__":

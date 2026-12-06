@@ -254,15 +254,21 @@ A report is reachable from more than one place; using only one axis misses repor
 - Files each harvested report into its watershed-group Zotero collection, **with every document
   EcoCat serves for it attached** — main report + appendices + map sheets + data files
 - `python3 0153-reports-to-zotero.py --from-store data/rag/fraser.duckdb` (or `--reports COTR:137,157`)
-- Idempotent: reports already in the collection are skipped; Zotero dedups files by md5
+- Idempotent (#334): one listing of the collection (live children only, each with its `md5`) sorts each report, by
+  its report id in either form the library uses (`EcoCat reportId: N`, `EcoCat reportId N; extent X`, `reportId=N`,
+  read from parent items only), into four sets, printed per collection. **Filed** (one parent holding a live
+  attachment with a stored file): skipped, partial reports included. **Re-file** (one parent holding no stored file):
+  the documents are attached to that parent, no new item; its children are read again just before, so a document of a
+  name already held is not attached twice, and a live empty attachment of a document's name is trashed once that
+  document's file lands. **Ambiguous** (two or more parents): printed with their keys and skipped. **New**: a new
+  item. `--dry-run` prints the sets with the parent keys and writes nothing. Zotero dedups files by md5
 - A failed upload leaves no empty attachment (#286): `upload()`, which `0270`, `0275` and `0276` share, reads the
   attachment it created back after any failure, returns `uploaded` where the file landed and otherwise trashes it
   (`; attachment <key> trashed`, or `; TRASH-FAIL <key>`), never once a file has landed on it. Where a file may yet
   land it leaves the attachment: when that read fails (`UNREAD, left`), and when the authorization or the registration
   was sent and not refused with a 4xx (`UNSETTLED, left`). A later `0270` run clears one that stays empty beside a
-  stored PDF of its name; any other waits to be trashed by hand (`0275` and `0276` refuse an item holding one) The Web API's `numChildren` counts a trashed child, so a
-  report whose only upload failed still reads as filed and is skipped on a re-run, as it was when the empty
-  attachment stayed
+  stored PDF of its name, and a later `0153` re-file of the report clears one of a document's name once that file lands;
+  any other waits to be trashed by hand (`0275` and `0276` refuse an item holding one)
 - The Web API key comes from `ZOTERO_API_KEY`, or when that is unset from the first non-blank line of the file
   `ZOTERO_API_KEY_FILE` names (#168); `0270` reads it through the same `api_key()`. Neither set: exits at once.
 - **Never skip this step.** The rag store holds only extracted text and the harvest dir is in `/tmp`;

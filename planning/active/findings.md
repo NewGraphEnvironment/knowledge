@@ -85,3 +85,17 @@ Probed before folding, through `crd_zot_snapshot()` and the committed tables:
 - Both: exit 0; `1304 rows | none_row 60 | verified_abstract 7 | verified_ocr 117 | verified_table 337 | verified_text 783`;
   registry 81 rows, 117 quotes, all `verified_text`; research 4 files, 446 quotes (29 OCR, 417 text). The three logs
   (`.csv`, `_ip_registry`, `_research`) are byte-identical (`cmp`), and stdout differs only in the log paths. Runtime 68 s.
+
+## Batch 48, #334: the collection listing and the re-file (2026-12-06)
+
+- Local snapshot: three parents in an extent collection hold a trashed attachment (`TEEK5HKA` in `6MAEDJJK` and
+  `E8SC2MAW`, `AHE9BFQQ` in `977GE58E`). Web API, read-only, on `AHE9BFQQ`: `meta.numChildren` 2;
+  `/items/AHE9BFQQ/children` 1 (`5B62CMEX`, with md5); `?includeTrashed=1` adds `XETIXEM2` (`deleted: 1`, with md5).
+  `GET /collections/977GE58E/items` (paged, 118 items, 55 top-level) lists `5B62CMEX` with `parentItem` and `md5`,
+  omits `XETIXEM2`, and holds no deleted item. So the listing is `/collections/<key>/items`, one per collection; no
+  per-parent read is needed until a re-file.
+- `data-raw/zotero_upload_check.py`: 29 of 29 pass (`scripts/logs/rag/20261206_zotero_upload_check.txt`). Against
+  `main`'s whole `0153` in a scratch copy, 23 of 29 (`..._red.txt`): (u), (w), (x), (y), (aa) and (ac) fail; (v), (z)
+  and (ab) pass there, because `main` reads only `/items/top` and pages it, so they guard what the new listing could
+  break. Each bites on the branch: dropping the child skip fails (z), reading one page fails (ab), and counting an
+  attachment without an md5 as a file fails (w).
