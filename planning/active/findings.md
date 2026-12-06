@@ -99,3 +99,18 @@ Probed before folding, through `crd_zot_snapshot()` and the committed tables:
   and (ab) pass there, because `main` reads only `/items/top` and pages it, so they guard what the new listing could
   break. Each bites on the branch: dropping the child skip fails (z), reading one page fails (ab), and counting an
   attachment without an md5 as a file fails (w).
+
+## Batch 48, #334 live (2026-12-06, `scripts/logs/rag/20261206_reports_to_zotero_fran_59949.txt`)
+
+- Dry run on `fraser` (234 harvest reports in the nine extent collections; `FRAS` 1 and `fraser` 20 have none): no
+  new report, FRAN 59949 to re-file onto `B69BRMZQ`, as predicted; **8 ambiguous, not the 20 predicted**. The 20 were
+  `fraser` report ids on two or more live parents library-wide; the local snapshot gives 8 of them with both parents
+  in their own extent's collection (BOWR 23005, 23056, 34087, 52264, 52313; MCGR 10632, 19694; WILL 214), which is
+  all `0153` reads, 2 in the `fraser` extent (no collection: 14397, 19665) and 10 with the other parent outside the
+  collection. The dry run's 8 are exactly the snapshot's.
+- Report 59949 (Marshall 1981, *Nadina Moose Migration Study Progress Report #3*) has one document,
+  `NadinaMooseMigrationStudyProgressReport#3_1666384509062_705412FABF.pdf`. Fetched by its raw href it is a 404: the
+  `#` starts a fragment. Encoded (`%23`) it is a 643,439-byte PDF. That is why the report was filed with no file:
+  `report_page()` now percent-encodes each href where the URL is built (case (ad)).
+- Filed with `--reports FRAN:59949`: `B69BRMZQ (re-filed, 0 already held) | 1/1 attached`; its one live child
+  `AN256B6I` holds md5 `41b404170653dff6c93e5e0f91f16585`, and the collection listing gives one parent for 59949.

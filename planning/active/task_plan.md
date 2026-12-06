@@ -74,7 +74,7 @@ missed (`scripts/README.md`'s `0153` section, `research/README.md`, the copy che
   `scripts/logs/rag/<yyyymmdd>_zotero_upload_check{,_red}.txt`.
 - [x] `scripts/README.md`'s `0153` section (lines 257-265: the `numChildren` bug, "reports already in the collection
   are skipped") says what a re-run now does.
-- [ ] #334, live: `0153 --dry-run --from-store <main checkout>/data/rag/fraser.duckdb` (reads only). Expected from
+- [x] #334, live: `0153 --dry-run --from-store <main checkout>/data/rag/fraser.duckdb` (reads only). Expected from
   the local database (2026-12-06): no new report; FRAN 59949 to be re-filed onto `B69BRMZQ`; `fraser`'s 20 report ids
   on two or more parents printed as ambiguous; record any difference before going on. (`main` already re-files
   `B69BRMZQ`, which has no child at all, so only the landing tests new behaviour; the trashed-child case is the fake's.)
