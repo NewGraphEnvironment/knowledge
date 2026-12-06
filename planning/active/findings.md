@@ -154,3 +154,13 @@ Probed before folding, through `crd_zot_snapshot()` and the committed tables:
   ambiguous. Fixed: the listing is sorted by `dateAdded`, and a new parent is created only for a report missing from a
   second listing too; case (ae). The upload check then reads 31 of 31; against `main`'s `0153`, 23 of 31 (the eight
   new-behaviour cases (u), (w), (x), (y), (aa), (ac), (ad) and (ae) fail); dropping the second listing fails (ae).
+
+## Batch 49: the readers (2026-12-06)
+
+- `STORE=fraser 0154` (the main checkout's store via `RAG_DIR`): `data/corpus_tags.csv` against `main`'s, same files,
+  columns and row order; 27 rows change, all predicted: `origin_kind` on 27 (26 key-named rows `harvest` to
+  `zotero-key`, `0.pdf` to `filename`), `report_id` on the 20 that gain one, `n_priority_rows` and `farmed` on 14 of
+  those 20 (6RF3BQIE 59, CTQBWWZF 8, 0.pdf 19, P69J24RE 24, IJ8AJDWV 2, KAW3R6X7 58, VP34CQIK 24, 5BIEZP77 1,
+  5B4FTHGM 9, DTXP7D8B 4, FWBET8JJ 94, KB8IS939 2, MEIE2K79 20, PF66XB2S 43).
+- `STORE=fraser DRY_RUN=1 0156`, on a copy of the store in this worktree (md5 `642d874e…` before and after): 283
+  documents, 11 to drop, exactly the 11 `twin_same` TRUE rows; the 2 FALSE and 5 NA twins stay.

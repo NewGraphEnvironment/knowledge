@@ -12,8 +12,12 @@
 #   whichever reports happen to be doubled (the McGregor inventories among them).
 #   Fix before syncing to S3, so no machine that pulls the store inherits the skew.
 #
-# WHICH COPY WINS: the EXTENT__<reportId> one — it carries the watershed group,
-#   which is what 0154 attribution and the farm join depend on.
+# WHICH COPY GOES: a document data/zotero_key_map.csv marks `twin_same` TRUE — not harvest-named, its report id
+#   carried by a harvest-named document of the same store (its `twin`), and the two texts the same document
+#   (data-raw/store_key_map.R compares them, #358). The harvest-named copy stays: it carries the watershed group,
+#   which is what 0154 attribution and the farm join depend on. A report id alone is not enough: an EcoCat report is
+#   3 to 19 documents and the harvest took only the first PDF, so a key-named copy can be another document of the
+#   same report (`twin_same` FALSE), and one whose copies hold no text cannot be told (NA). Neither is dropped.
 #
 # HOW: delete the losing doc_ids from documents/chunks/embeddings, then rebuild
 #   the vss + fts indexes (the fts side lives in dict/docs/fields/stats/terms and
@@ -21,7 +25,7 @@
 #   delete, so we compact by copying the database into a fresh file.
 #
 # INPUT   STORE (env, default fraser) -> data/rag/<STORE>.duckdb
-#         data/zotero_key_map.csv (maps legacy key filenames -> reportId)
+#         data/zotero_key_map.csv (the store's rows; written by data-raw/store_key_map.R, rerun after an ingest)
 # OUTPUT  the store, deduped + reindexed + compacted. Backup written alongside.
 # ---------------------------------------------------------------------------
 suppressMessages({library(DBI); library(ragnar); library(dplyr); library(stringr); library(readr)})
@@ -41,25 +45,22 @@ n0 <- nrow(d); nch0 <- dbGetQuery(ro, "SELECT count(*) n FROM chunks")$n
 dbDisconnect(ro, shutdown = TRUE)
 
 d$base <- basename(d$origin)
-d$rid  <- ifelse(str_detect(d$base, "__[0-9]+\\.pdf$"),
-                 str_replace(d$base, "^[A-Za-z]+__([0-9]+)\\.pdf$", "\\1"), NA_character_)
-d$harvest <- str_detect(d$base, "__")
-
 kmf <- file.path("data", "zotero_key_map.csv")
-if (file.exists(kmf)) {
-  km <- read_csv(kmf, show_col_types = FALSE) %>% filter(!is.na(report_id) & report_id != "")
-  i <- match(d$base, km$file)
-  d$rid[is.na(d$rid)] <- as.character(km$report_id)[i][is.na(d$rid)]
-}
-
-dupe_ids <- d %>% filter(!is.na(rid)) %>% count(rid) %>% filter(n > 1) %>% pull(rid)
-# keep the harvest-named copy, drop the other(s)
-drop <- d %>% filter(rid %in% dupe_ids) %>% group_by(rid) %>%
-  arrange(desc(harvest), doc_id, .by_group = TRUE) %>% slice(-1) %>% ungroup()
+if (!file.exists(kmf)) stop(kmf, " not found; write it with data-raw/store_key_map.R")
+km <- read_csv(kmf, col_types = cols(.default = "c")) %>% filter(store == store_name)
+if (!nrow(km)) stop(kmf, " has no row for store ", store_name, "; rerun data-raw/store_key_map.R")
+missing <- setdiff(d$base, km$file)
+if (length(missing)) stop(length(missing), " document(s) of ", store_name, " are not in ", kmf,
+                          " (rerun data-raw/store_key_map.R): ", paste(head(missing, 5), collapse = ", "))
+same <- km %>% filter(twin_same == "TRUE")
+if (any(!same$twin %in% d$base)) stop("a twin the map names is not in the store: ",
+                                      paste(setdiff(same$twin, d$base), collapse = ", "))
+drop <- d %>% inner_join(same %>% select(base = file, rid = report_id, twin), by = "base")
+dupe_ids <- unique(drop$rid)
 
 message(sprintf("store %s: %d documents, %d duplicate reportId(s), %d document(s) to drop",
                 store_name, n0, length(dupe_ids), nrow(drop)))
-if (nrow(drop)) print(as.data.frame(drop %>% select(doc_id, base, rid) %>% head(25)), row.names = FALSE)
+if (nrow(drop)) print(as.data.frame(drop %>% select(doc_id, base, rid, twin)), row.names = FALSE)
 if (!nrow(drop)) { message("nothing to do"); quit(save = "no") }
 if (dry) { message("DRY_RUN set — no changes written"); quit(save = "no") }
 

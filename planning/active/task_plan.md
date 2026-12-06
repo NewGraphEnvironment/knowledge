@@ -89,39 +89,39 @@ and dedup checks expect the rows the key join moves instead of "nothing changes"
 reading before they are listed; the hand map's 20 storeless rows are named; the batch carries the map and its readers,
 and files the rest (#358's rule for a batch that is more than one PR).
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 358 358-backlog-move-34-zotero-tooling-after-mov --batch 49`.
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 358 358-backlog-move-34-zotero-tooling-after-mov --batch 49`.
   On a non-zero exit, or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and
   stop.
-- [ ] Read the owner's answers in the issue body's last `### Answered at the plan gate` subsection; record them under
+- [x] Read the owner's answers in the issue body's last `### Answered at the plan gate` subsection; record them under
   "Decided at the gate" and remove them from `## Open decisions` (the last one out takes the heading). Ask what is left
   before the box that needs it.
-- [ ] Measure every document of `fraser`, `pine` and `peace` by naming kind, from the main checkout's copies opened
+- [x] Measure every document of `fraser`, `pine` and `peace` by naming kind, from the main checkout's copies opened
   `read_only` (check each md5 against the bucket's `log.json` entry first), into `findings.md`. Read 2026-12-05:
   `fraser` 283 (255 harvest-named, 27 key-named, `0.pdf`), `pine` 5 (all filename-named; the issue's "fraser and pine
   hold harvest documents" is false for `pine`), `peace` 117 (113 key-named, 4 `MACK__*.pdf`). #14 (2026-09-12) counted
   the same 405 documents as 139 key-named, 255 harvest-named and 11 by filename; today's split is 140 / 259 / 6, most
   likely #14's filename count taking `peace`'s 4 `MACK` files and one key-named file. Write prose counts from today's.
-- [ ] Read `0.pdf`'s text and `guppy_2006_peace_crossing_inventory.pdf`'s, and find each one's group item (or none).
-- [ ] `data-raw/store_key_map.R` (new): reads each store's origins and the group library through
+- [x] Read `0.pdf`'s text and `guppy_2006_peace_crossing_inventory.pdf`'s, and find each one's group item (or none).
+- [x] `data-raw/store_key_map.R` (new): reads each store's origins and the group library through
   `cred::crd_zot_snapshot()` (the retry above) and writes `data/zotero_key_map.csv` in the shape decided above: a
   harvest-named document joins by its report id (both forms, parent items only, the duplicate rule above), a key-named
   one by its attachment key to the parent item and that item's report id (both forms), a filename-named one through
   the script's checked list; a document that joins nothing is a `none` row, listed on stdout. Refuses with its own code
   uncommitted.
-- [ ] Name, in `findings.md`, each of the 49 hand rows against the script's output: reproduced, changed (the 19 key
+- [x] Name, in `findings.md`, each of the 49 hand rows against the script's output: reproduced, changed (the 19 key
   rows that gain a report id, each with its parent), or dropped (the 20 rows naming no store document, the twins `0156`
   removed).
-- [ ] Per the answer to decision 1: compare the 17 key-named documents with their harvest twins (by `0156`'s
+- [x] Per the answer to decision 1: compare the 17 key-named documents with their harvest twins (by `0156`'s
   report id) and record which are the same document; and per that answer, the map gains the column `0156` reads, or
   `0156` reads only harvest-name report ids.
-- [ ] `scripts/0154-corpus-tag.R`: `origin_kind` from the file name's pattern (`harvest`, `zotero-key`, `filename`), not
+- [x] `scripts/0154-corpus-tag.R`: `origin_kind` from the file name's pattern (`harvest`, `zotero-key`, `filename`), not
   from whether the map matched; `report_id` from the map. `scripts/0156-rag-dedup.R`: reads its store's map rows, per
   decision 1. Both headers say what the map is and which script writes it.
-- [ ] Regenerate `data/corpus_tags.csv` (`STORE=fraser 0154`, the store read from the main checkout's copy): the diff
+- [x] Regenerate `data/corpus_tags.csv` (`STORE=fraser 0154`, the store read from the main checkout's copy): the diff
   against `main`'s must be only the 26 key-named rows and `0.pdf` changing `origin_kind`, and the rows the key join gives
   a report id changing `report_id`, `n_priority_rows` and `farmed`; list them in `findings.md`. `0156 DRY_RUN=1` on
   `fraser` drops exactly what decision 1's answer says, listed.
-- [ ] `scripts/0150-store.R`'s comment on the key map (line 48), `scripts/README.md` (`0154`, `0156`, the store section,
+- [x] `scripts/0150-store.R`'s comment on the key map (line 48), `scripts/README.md` (`0154`, `0156`, the store section,
   and the run order: rerun `data-raw/store_key_map.R` after any ingest, before `0156`) and CLAUDE.md's two mentions of
   `data/zotero_key_map.csv` say the map covers every store document and which script writes it.
 - [ ] File, each naming move 34 (#358) and placed nowhere in `planning/backlog.md`: the duplicate parents in the group
