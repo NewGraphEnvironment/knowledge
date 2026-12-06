@@ -293,13 +293,13 @@ moves the `-wal`'s mtime while the main file's stays put (#127). cred 0.12.0's `
 copies the main file with its `-wal`, keeps the pair only when both files' size and mtime held across the copy, and
 folds the log into the copy; a cred build, update or check takes it whenever the `-wal` holds anything (the keys
 `crd_search()` names fall back to the live file, with a warning, when the copy is refused), and `0150`'s
-`collection_keys()` reads through it (#306). `0270`'s `db()` (Python) and `0280`'s `snapshot()` (until #337) keep their
+`collection_keys()` and `0280` read through it (#306, #337). `0270`'s `db()` (Python) alone keeps its
 own guard: the pair copied (not the `-shm`, which SQLite rebuilds), kept only when both files' mtime and size and the
 header's journal mode are unchanged across the copy, no rollback journal is open, and the copy opens and passes
 `quick_check`. The header change counter is no guard: SQLite did not bump it per commit in Zotero's exclusive mode,
-and need not in WAL mode. `data-raw/zotero_copy_check.R` runs cred's snapshot and read path and the two scripts' guards
+and need not in WAL mode. `data-raw/zotero_copy_check.R` runs cred's snapshot and read path and `0270`'s guard
 on fixtures whose `-wal` holds rows the main file lacks; what each piece of the guard is for, measured by removing it
-from the scripts' guards, and cred's guard measured on the same fixtures, interference and stress, are
+from the three scripts' guards as they stood on 2026-10-31, and cred's guard measured on the same fixtures, interference and stress, are
 `research/zotero_database.md`. After a Web API write (`0275`, `0270`),
 build only once Zotero has synced it: a `replace` keeps the citation key, so a build before the sync takes the old
 attachment again and gives no sign (#217, 2026-11-21). From cred 0.9.0 a push's dry run prints only the pushed store's

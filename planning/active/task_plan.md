@@ -42,15 +42,15 @@ missed (`scripts/README.md`'s `0153` section, `research/README.md`, the copy che
 - [x] Rerun `0280` on the branch with `LOG=<scratchpad>/branch.csv`; mtimes unchanged across both runs (else rerun the
   baseline); diff the three logs (`.csv`, `_ip_registry`, `_research`): no difference. Record both summaries in
   `findings.md`; `git worktree remove` the baseline.
-- [ ] `data-raw/zotero_copy_check.R`: drop `r_guard()` and `fn_from()` (only `r_guard()` uses it; `interfere()` stays,
+- [x] `data-raw/zotero_copy_check.R`: drop `r_guard()` and `fn_from()` (only `r_guard()` uses it; `interfere()` stays,
   cred's guard uses it) and the `0280 snapshot()` entry; fix the stale text: header lines 29-31 and 41-42 (the
   scripts' 500 tries become `0270`'s), line 128 ("taken from its script by parse()"), line 230 ("as r_guard() counts
   file.copy() calls"). Run it: `PASS`, log to `scripts/logs/rag/<yyyymmdd>_zotero_copy_check.txt`.
-- [ ] `research/zotero_database.md`: "Where the guard lives" says `0280` reads through `crd_zot_snapshot()` (#337);
+- [x] `research/zotero_database.md`: "Where the guard lives" says `0280` reads through `crd_zot_snapshot()` (#337);
   "What a guarded copy needs" says its measurements were taken on the three scripts' guards as they stood on
   2026-10-31 (`0270`'s `db()`, `0280`'s `snapshot()`, `0150`'s copy), of which only `0270`'s remains; header
   `**Verified:**`, `**Issues:**` and the producing log updated. `research/README.md` line 12 likewise.
-- [ ] CLAUDE.md, "Read `zotero.sqlite` from a guarded copy" (a line edit): `0280` reads through cred's snapshot with
+- [x] CLAUDE.md, "Read `zotero.sqlite` from a guarded copy" (a line edit): `0280` reads through cred's snapshot with
   `0150` (#337); `0270`'s `db()` alone keeps its own guard; lines 302-303's "measured by removing it from the scripts'
   guards" gets the 2026-10-31 qualifier. Grep CLAUDE.md and `scripts/README.md` for `snapshot()` and fix each copy.
 - [ ] #334 probe (read-only, through `0153`'s `api()`): find a collection holding an item whose `meta.numChildren`
