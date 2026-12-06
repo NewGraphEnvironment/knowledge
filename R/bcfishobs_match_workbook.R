@@ -44,8 +44,8 @@
 #' @examples
 #' \dontrun{
 #' conn <- DBI::dbConnect(RPostgres::Postgres())
-#' units <- utils::read.csv("data/fiss_site_species.csv", colClasses = c(site_key = "character",
-#'                          report_id = "character", date = "Date"))
+#' units <- utils::read.csv("data/fiss_site_species.csv", na.strings = c("", "NA"),
+#'                          colClasses = c(site_key = "character", report_id = "character", date = "Date"))
 #' coll <- as.integer(sub("_.*", "", readRDS("data/fdis/build/sites.rds")$site_visit))
 #' knw_bcfishobs_match_workbook(conn, units, coll)$summary
 #' }
@@ -83,6 +83,8 @@ knw_bcfishobs_match_workbook <- function(conn, units, export_collections, distan
   num <- function(x) suppressWarnings(as.numeric(x))
   # ---- one unit per site and species: its methods' rows together
   u <- units
+  # a blank cell is missing, however the table was read (utils::read.csv() keeps "")
+  for (col in c("species_code", "species", "method")) u[[col]][u[[col]] %in% ""] <- NA
   u$species_key <- ifelse(is.na(u$species_code), u$species, u$species_code)
   if (anyNA(u$species_key)) stop("a units row carries neither species_code nor species", call. = FALSE)
   grp <- paste(u$site_key, u$species_key, sep = "\r")

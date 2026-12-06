@@ -85,6 +85,17 @@ test_that("a unit matching several records has a row for each, and any record in
   expect_equal(out$summary$units, c(1, 0, 0, 0))
 })
 
+test_that("blank cells read as missing, as a table read with utils::read.csv() carries them", {
+  units <- rbind(unit_row("100:1", species_code = "", species = "WSC"),
+                 unit_row("100:1", species_code = "", species = "PMC"),
+                 unit_row("100:2", method = ""), unit_row("100:2", method = "angling"))
+  out <- knowledge:::.knw_workbook_class(units, obs_row("a")[0, ], 1L, codes)
+  cl <- out$classes
+  expect_equal(nrow(cl), 3)
+  expect_setequal(cl$species_code[cl$site_key == "100:1"], c("WSC", "PMC"))
+  expect_equal(cl$methods[cl$site_key == "100:2"], "angling")
+})
+
 test_that("no records at all leaves every matchable unit new", {
   out <- knowledge:::.knw_workbook_class(unit_row("100:1"), obs_row("a")[0, ], 1L, codes)
   expect_equal(out$classes$class, "not_in_bcfishobs")

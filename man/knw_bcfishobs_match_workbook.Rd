@@ -70,8 +70,8 @@ catch sums them). A record that matches two units is kept with each, and
 \examples{
 \dontrun{
 conn <- DBI::dbConnect(RPostgres::Postgres())
-units <- utils::read.csv("data/fiss_site_species.csv", colClasses = c(site_key = "character",
-                         report_id = "character", date = "Date"))
+units <- utils::read.csv("data/fiss_site_species.csv", na.strings = c("", "NA"),
+                         colClasses = c(site_key = "character", report_id = "character", date = "Date"))
 coll <- as.integer(sub("_.*", "", readRDS("data/fdis/build/sites.rds")$site_visit))
 knw_bcfishobs_match_workbook(conn, units, coll)$summary
 }

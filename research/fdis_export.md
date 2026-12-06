@@ -312,11 +312,11 @@ export (45 of 68 reports match ≥ 90 % by date, place, species and length). Eac
 its EcoCat report's bcfishobs records (same species and day, within 100 m) on 2026-12-06's snapshot (375,959 records,
 newest 2026-10-10; `data/fiss_bcfishobs_class.csv`):
 
-| class | units | fish caught |
+| class | units | fish recorded (23,801 of them one report's fractional estimates, 17042) |
 |---|---|---|
 | a matched record's collection is in the export | 12,422 | 154,088 |
 | matched, collection not in the export (mostly boat electrofishing and other methods) | 10,204 | 160,682 |
-| no record matches | 2,953 | 25,784 |
+| no record matches | 2,953 | 25,783 |
 | unmatchable (no site, date or UTM; a label read as no bcfishobs code, #387) | 684 | 3,702 |
 
 Within 50 to 250 m and ±1 day, the unmatched share of matchable units runs 9.5 to 15 % (11.5 % here); #384 rereads it on a fresh load. No workbook

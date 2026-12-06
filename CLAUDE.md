@@ -110,7 +110,7 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   commit that built them; report repos read them from the raw URL at a commit, #248), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35),
   `fiss_site_species.csv` (every workbook site × species × method `0250` reads, all species, with its dates, UTM and
   FDIS judgement) and `fiss_bcfishobs_class.csv` (each workbook site × species classed against bcfishobs by
-  `knw_bcfishobs_match_workbook()`, one row per matched record; `data-raw/workbook_bcfishobs_class.R`, #333), `life_history_timing.csv` (seeded by `0260`,
+  `knw_bcfishobs_match_workbook()`, one row per unit and matched record; `data-raw/workbook_bcfishobs_class.R`, #333), `life_history_timing.csv` (seeded by `0260`,
   then hand-edited; read with `knw_timing_read()`), `literature_evidence.csv` (cited habitat-threshold
   values with verbatim quotes, read with `knw_literature_read()`, gated by `0280`; a row stating an
   intrinsic-potential model's threshold carries that model's `model_id`; a temperature, air-temperature or
