@@ -76,3 +76,12 @@ Probed before folding, through `crd_zot_snapshot()` and the committed tables:
 - `git check-ignore -v data/rag` exits 1 on a symlink: `.gitignore`'s `data/rag/` matches directories only.
 - The issue's 11 filename-named documents: #14 (2026-09-12) split the same 405 documents as 139 key-named, 255
   harvest-named and 11 by filename; today 140 / 259 / 6 (the review's reading).
+
+## Batch 48, #337: `0280` through `crd_zot_snapshot()` (2026-12-06)
+
+- Baseline `0280` from a worktree of `origin/main` (`78bbd2ab`) and the branch, each with `LOG=` in the scratchpad,
+  cred 0.17.0. `~/Zotero/zotero.sqlite` (mtime 1796521488, 28,491,776 B) and `-wal` (1796521489, 24,752 B) unchanged
+  before and after both runs.
+- Both: exit 0; `1304 rows | none_row 60 | verified_abstract 7 | verified_ocr 117 | verified_table 337 | verified_text 783`;
+  registry 81 rows, 117 quotes, all `verified_text`; research 4 files, 446 quotes (29 OCR, 417 text). The three logs
+  (`.csv`, `_ip_registry`, `_research`) are byte-identical (`cmp`), and stdout differs only in the log paths. Runtime 68 s.

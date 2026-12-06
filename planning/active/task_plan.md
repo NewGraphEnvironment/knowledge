@@ -13,82 +13,13 @@ the move waited on, merged in PR #363 on 2026-12-06. The Plan review ran before 
 ## Decided at the gate
 
 No plan gate in this pane: dispatched by the coordinator, so the coordinator's plan gate decides this plan, and the
-owner answers what is under `## Open decisions`. Decided while planning (mechanism, one line of why each):
+owner answers what is under `### Answered at the plan gate, 2026-12-06 (issue body)
 
-- **`0280`'s cred floor is 0.13.0**, the floor `0150` checks (the backlog's batch 48 text: one floor across the repo's
-  cred readers), not the 0.12.0 #337 asked for, which is only what `crd_zot_snapshot()` needs.
-- **`0280`'s retry is `0150`'s**: `crd_zot_snapshot(tries = 6)` called up to 6 times, 15 s apart, while it raises
-  `cred_zot_snapshot_unstable`. The snapshot's directory is unlinked explicitly after `dbDisconnect()`: `on.exit()` does
-  nothing at a script's top level. One retry rule for both readers.
-- **Behaviour is held by comparing `0280`'s logs before and after**, on one Zotero state: a run from a worktree of
-  `origin/main` and one from the branch, each with `LOG=` in the scratchpad, the three logs diffed, and the live
-  `zotero.sqlite` and `-wal` mtimes recorded around each run (rerun the baseline if they moved; other sessions write
-  the library).
-- **The worktree gets a real `data/rag/`**, with the main checkout's `ocr/` (3.4 MB) copied in, never a symlink: a
-  symlink is not matched by `.gitignore`'s `data/rag/` (review finding 5, `git check-ignore` exits 1, probed
-  2026-12-06), and `0280` writes OCR sidecars and a verified store connect replaces files, which through a symlink would
-  land in the main checkout. The baseline worktree gets its own copy, by absolute path. Stores are read in place from
-  the main checkout, read-only (`duckdb` `read_only = TRUE`, `0153 --from-store <absolute path>`).
-- **A report id is read in either form `0153` and the library use**: `reportId[=:]?\s*(\d+)` over `extra` and `url`, on
-  parent items only (no `parentItem`). The `EcoCat reportId:` form alone missed 172 items written
-  `EcoCat reportId NNNN; extent X` (review finding 1); counted both ways all 255 of `fraser`'s harvest reports are filed
-  (probed 2026-12-06).
-- **A filed report means a parent item holding at least one live attachment with a stored file (`md5`)** (#334's plan).
-  A report with some of its documents attached still reads as filed: telling partial from whole needs each report's
-  EcoCat page, a read per report this fix does not add. The docstring says so instead of promising it.
-- **`0153` sorts each target report into one of three sets**: new (no parent), re-file onto `<key>` (one parent with no
-  stored file), ambiguous (two or more parents: printed with their keys, skipped, never guessed). The dry run prints
-  each set and each re-file's parent key.
-- **A re-file reads `/items/<parent>/children` just before attaching** and attaches only chosen documents whose name
-  (`0153`'s own `unquote(...)[:120]`) no live attachment holding a file carries, so a file that landed since the listing
-  is never duplicated; a live empty attachment of the same name is trashed with `trash(key, empty_only=True)` once the
-  new file lands.
-- **The collection listing is probed, read-only, before it is relied on**: `/collections/<key>/items` on a collection
-  holding one of the items measured on 2026-12-03 whose `numChildren` (2, 3) exceeds its live children (1 each), found
-  by listing; record whether child attachments are listed and trashed ones omitted. If children are not listed, the
-  fallback is `/items/<parent>/children` per parent with no stored file in `/items/top`'s `meta` (still no read for a
-  parent already holding files). `/items?itemKey=` is no fallback: it returns the named items, not their children.
-- **The map is mechanism, decided here** (review finding 24: only `0154` and `0156` read it): `data/zotero_key_map.csv`
-  is rewritten in place by `data-raw/store_key_map.R`, one row per store document, columns
-  `store, file, origin_kind, item_key, citation_key, report_id, join`; `file` and `report_id` keep their names, so the
-  readers' joins do not move; `join` says how the row was joined (`report_id`, `attachment_key`, `listed`, `ambiguous`,
-  `none`). The hand columns `title` and `note` go; the hand map's 20 rows that name no store document (the twins
-  `0156` removed) are named in `findings.md` and drop out.
-- **A report id on two parents gets a deterministic rule in the map**: prefer the one parent in the extent's
-  `COLLECTIONS` collection holding a stored file; with none or several, an `ambiguous` row listing the keys. The
-  script never refuses on it. The duplicates themselves (29 report ids on more than one live parent, 20 of them
-  `fraser`'s, probed 2026-12-06) are filed as their own issue (Phase 2).
-- **Filename-named documents join through a list in `data-raw/store_key_map.R`** (file name to citation key), each
-  checked against the group library (one live item with a PDF, its title printed), and an entry added only once the
-  document's text is read: `0.pdf` (`harvest_ufra/0.pdf`) has no identity yet, and `guppy_2006_peace_crossing_inventory.pdf`
-  fits two group items. A document not yet identified is a `none` row.
-- **`data-raw/store_key_map.R` refuses to run with its own code uncommitted**, not its output (as `data-raw/vignette_method.R`'s
-  lines 81-83 do), so a rerun before a commit still works.
-- **No `NEWS.md` bullet in the PR**: `/gh-pr-merge` writes NEWS from the PR's summary (PR #363 did not touch it). Backlog
-  ticks land as "Tick move" commits on `main` after the merge (`366c9b8d`), so the branch does not tick move 34.
-
-## Open decisions
-
-The owner's, for the coordinator's plan gate to put to them. Batch 48 needs neither; batch 49's core (the map, the
-readers) needs neither.
-
-1. **What happens to `fraser`'s 17 key-named documents that the map joins to a report `fraser` also holds as a harvest
-   document?** The key join gives 19 of the 26 key-named hand-map files marked "no reportId" (probed 2026-12-06; the review counted 20) the report id their parent item carries (for
-   example `5B4FTHGM`, parent `HMR5NEN5`, `EcoCat reportId 10110; extent MCGR`); 17 of those report ids are harvest
-   documents in `fraser` too (`WILL__10110`, `MCGR__10632`, `BOWR__11418`, ...). `0156` as written would drop the 17
-   key-named copies, but an EcoCat report is 3 to 19 documents and the harvest took only the first PDF, so a key-named
-   copy may be another document's text. (a) **Recommended:** in this PR, compare each of the 17 with its harvest twin's
-   text and list which are the same document; `0156` drops only a document the map marks the same (a column the script
-   writes from that comparison), and the dedup run, with the store's push, is its own issue naming move 34. (b) `0156`
-   drops all 17 now, by its rule as written, and `fraser` is pushed in this PR. (c) Keep all 17: `0156` dedups only by
-   report ids read from a harvest name.
-2. **Are the three stores rebuilt so they carry cred's record?** Every `fraser` harvest report is already filed (254
-   of 255 with a file); all 5 `pine` documents are group items with PDFs; `peace` still holds Stuart & Chislett 1979's
-   textless scan, and a rebuild renames all 117 documents, and its 4 `MACK__*.pdf` are NGE's own reports, which reach
-   Zotero from the report repos, not from EcoCat (CLAUDE.md). (a) **Recommended:** not in this PR; one issue per store
-   rebuild, each naming move 34, filed now (`fraser` after the duplicate parents are merged; `pine` from its 5 keys;
-   `peace` with the OCRed PDF and the `MACK` reports' items), the map script rerun after each. (b) Rebuild in this PR
-   and push. (c) No rebuilds: the map is the join for these three stores.
+- **Decision 1, `fraser`'s 17 key-named documents with a harvest twin: (a).** Compare each with its harvest twin's
+  text in this PR; `0156` drops only a document the map marks the same (a column the script writes from that
+  comparison); the dedup run and the store's push are their own issue naming move 34.
+- **Decision 2, store rebuilds: (a).** Not in this PR; one rebuild issue per store (`fraser`, `pine`, `peace`), each
+  naming move 34, filed now; the map script rerun after each.
 
 ## Phase 1: Batch 48: Zotero tooling after move 22 (#337, #334)
 
@@ -96,19 +27,19 @@ The review changed: the real `data/rag/` (not a symlink), both report-id forms, 
 re-read, the probe's target, the fake's routes, the red check against `main`'s whole `0153`, and the docs the batch
 missed (`scripts/README.md`'s `0153` section, `research/README.md`, the copy check's stale comments).
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 358 358-backlog-move-34-zotero-tooling-after-mov --batch 48`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 358 358-backlog-move-34-zotero-tooling-after-mov --batch 48`
   (T from `soul_published_tree`). On a non-zero exit, or any line but `FREE`, build nothing of this batch: write the
   line under `## Open decisions` and stop.
-- [ ] `mkdir -p data/rag` and copy the main checkout's `data/rag/ocr/` into it; `git check-ignore -v data/rag/ocr`
+- [x] `mkdir -p data/rag` and copy the main checkout's `data/rag/ocr/` into it; `git check-ignore -v data/rag/ocr`
   matches `.gitignore`'s `data/rag/`.
-- [ ] Baseline: `git worktree add --detach <scratchpad>/main origin/main`, its own `data/rag/ocr` copied in; record
+- [x] Baseline: `git worktree add --detach <scratchpad>/main origin/main`, its own `data/rag/ocr` copied in; record
   `~/Zotero/zotero.sqlite` and `-wal` mtimes; run `0280` there with `LOG=<scratchpad>/main.csv`; record its summary
   line and exit status.
-- [ ] #337: `scripts/0280-literature-verify.R` checks `packageVersion("cred") >= "0.13.0"` (`0150`'s message shape),
+- [x] #337: `scripts/0280-literature-verify.R` checks `packageVersion("cred") >= "0.13.0"` (`0150`'s message shape),
   reads through `cred::crd_zot_snapshot()` with `0150`'s retry, opens the folded copy `SQLITE_RO`, and after
   `dbDisconnect()` unlinks the snapshot's directory; drops `snapshot()` and its comment block (keeping the WAL reason in
   one line pointing to `research/zotero_database.md`); header `INPUT` and `NEEDS` name cred 0.13.0.
-- [ ] Rerun `0280` on the branch with `LOG=<scratchpad>/branch.csv`; mtimes unchanged across both runs (else rerun the
+- [x] Rerun `0280` on the branch with `LOG=<scratchpad>/branch.csv`; mtimes unchanged across both runs (else rerun the
   baseline); diff the three logs (`.csv`, `_ip_registry`, `_research`): no difference. Record both summaries in
   `findings.md`; `git worktree remove` the baseline.
 - [ ] `data-raw/zotero_copy_check.R`: drop `r_guard()` and `fn_from()` (only `r_guard()` uses it; `interfere()` stays,

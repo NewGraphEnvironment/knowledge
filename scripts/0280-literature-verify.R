@@ -50,11 +50,12 @@
 # tagged evidence row (a model whose thresholds were never written is not
 # registered, it is unread).
 #
-# NEEDS   pdftotext; ocrmypdf for an OCR row; commonmark, xml2 and stringi for the research files
+# NEEDS   cred >= 0.13.0 (crd_zot_snapshot()); pdftotext; ocrmypdf for an OCR row; commonmark, xml2
+#         and stringi for the research files
 # INPUT   data/literature_evidence.csv, data/ip_model_registry.csv,
 #         data/life_history_timing.csv,
 #         link::lnk_config("default") (the modelled and paused species the access grid asks about),
-#         ~/Zotero/zotero.sqlite (a checked copy of the file and its -wal)
+#         ~/Zotero/zotero.sqlite (cred 0.13.0's crd_zot_snapshot(): the file and its -wal, folded)
 # OUTPUT  scripts/logs/habitat/<yyyymmdd>_literature_verify.csv, one row per
 #         evidence row (status, PDF file, every PDF page the quote matches), and
 #         <yyyymmdd>_literature_verify_ip_registry.csv, one row per registry quote;
@@ -131,49 +132,26 @@ FLOW <- list(
 ev <- knw_literature_read(evidence_path)
 reg <- knw_ip_read(registry_path)
 
-# --- Zotero: a whole copy of the database -----------------------------------
-# Reads go to a copy, never the live file: under its old rollback journal Zotero held the file
-# in exclusive locking mode, so a read-only connection blocked and an immutable one could see a
-# sync half-written. Zotero 10 runs the database in WAL mode (a plain read-only connection did
-# not block on 2026-10-31), where a commit sits in zotero.sqlite-wal until a checkpoint folds it
-# into the main file, so the copy takes the -wal with the main file: the main file alone opens,
-# passes quick_check and silently misses those commits (#127, data-raw/zotero_copy_check.R).
-# The -shm is not copied; SQLite rebuilds it. Each try clears the copy's -wal first, so one
-# left by an earlier try never sits beside a newer main file. Keep a copy only when nothing
-# wrote meanwhile: both files' mtime and size and the header's journal mode are unchanged across
-# the copy, no rollback-journal transaction is open (journal absent or its header zeroed, before
-# and after), and the copy opens and passes quick_check. The header change counter is no guard:
-# SQLite did not bump it per commit in Zotero's exclusive mode, and need not in WAL mode (same
-# rule as 0270's db()).
-snapshot <- function(live = path.expand("~/Zotero/zotero.sqlite"), tries = 6, wait = 15) {
-  wal <- paste0(live, "-wal")
-  journal <- paste0(live, "-journal")
-  snap <- tempfile(fileext = ".sqlite")
-  state <- function() {
-    info <- file.info(c(live, wal))
-    open_txn <- file.exists(journal) && file.size(journal) >= 8 &&
-      any(readBin(journal, "raw", 8) != as.raw(0))
-    list(mtime = as.numeric(info$mtime), size = info$size,
-         mode = readBin(live, "raw", 20)[19:20], open_txn = open_txn)
-  }
-  for (i in seq_len(tries)) {
-    before <- state()
-    unlink(paste0(snap, c("", "-wal", "-shm")))
-    copied <- file.copy(live, snap) && (!file.exists(wal) || file.copy(wal, paste0(snap, "-wal")))
-    if (!copied || !identical(state(), before) || before$open_txn) {
-      Sys.sleep(wait)
-      next
-    }
-    con <- tryCatch(DBI::dbConnect(RSQLite::SQLite(), snap), error = function(e) NULL)
-    ok <- !is.null(con) && tryCatch(DBI::dbGetQuery(con, "PRAGMA quick_check")[[1]][1] == "ok",
-                                    error = function(e) FALSE)
-    if (ok) return(con)
-    if (!is.null(con)) DBI::dbDisconnect(con)
-    Sys.sleep(wait)
-  }
-  stop("no consistent copy of zotero.sqlite after ", tries, " tries; is Zotero mid-sync?")
+# --- Zotero: cred's consistent copy of the database ------------------------
+# Reads go to a copy, never the live file: Zotero runs the database in WAL mode, so a commit can
+# sit in zotero.sqlite-wal, and a copy of the main file alone silently misses it
+# (research/zotero_database.md, #127). cred's crd_zot_snapshot() copies the file with its -wal,
+# keeps the pair only when neither moved across the copy, and folds the log into one file (#337).
+# It refuses a try during which Zotero wrote; a sync can write for longer than its own tries, so
+# it is called up to 6 times, 15 s apart, as 0150's collection_keys() does.
+if (utils::packageVersion("cred") < "0.13.0") {
+  stop("0280 needs cred >= 0.13.0, the floor 0150 holds, which reads zotero.sqlite with its -wal ",
+       "(0.12.0), not ", utils::packageVersion("cred"), ": pak::pak(\"NewGraphEnvironment/cred\")")
 }
-con <- snapshot()
+snap <- NULL
+for (i in 1:6) {
+  snap <- tryCatch(cred::crd_zot_snapshot("~/Zotero", tries = 6),
+                   cred_zot_snapshot_unstable = function(e) e)
+  if (!inherits(snap, "cred_zot_snapshot_unstable")) break
+  if (i == 6) stop(conditionMessage(snap), call. = FALSE)
+  Sys.sleep(15)
+}
+con <- DBI::dbConnect(RSQLite::SQLite(), snap, flags = RSQLite::SQLITE_RO)
 lib <- DBI::dbGetQuery(con, "SELECT libraryID FROM groups WHERE groupID = ?",
                        params = list(as.integer(group_id)))$libraryID
 stopifnot("group not in this Zotero database" = length(lib) == 1)
@@ -204,6 +182,7 @@ group_abstracts <- DBI::dbGetQuery(con, "
   JOIN fields f ON f.fieldID = id.fieldID JOIN items i ON i.itemID = id.itemID
   WHERE f.fieldName = 'abstractNote' AND i.libraryID = ?", params = list(lib))
 DBI::dbDisconnect(con)
+unlink(dirname(snap), recursive = TRUE)   # on.exit() does nothing at a script's top level
 
 resolve <- function(key, abstract = FALSE) {
   ids <- group_items$itemID[group_items$citation_key == key]
