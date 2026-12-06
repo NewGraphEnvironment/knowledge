@@ -5,8 +5,10 @@ first written 2026-10-01) · **Issues:** #29 (this); input to NewGraphEnvironmen
 **Produced by:** `data/ip_model_registry.csv` and the `model_id`-tagged rows of `data/literature_evidence.csv`,
 gated by `scripts/0280-literature-verify.R`: the 2026-12-01 run (`scripts/logs/habitat/20261201_literature_verify*.csv`)
 found all 117 registry quotes in their PDFs and passed all 1,304 evidence rows. It was not rerun for this reading:
-no quote, value, page or citation key in either table has changed since it ran. Since 2026-10-01 the registry has not
-changed, and 17 of the tagged rows were recoded without a new quote (temperature rows to `air_temperature`; three
+no quote, value, page or citation key in either table has changed since it ran. Since 2026-10-01 the registry has
+changed only by #331 (2026-12-05, `0280` rerun: `20261205_literature_verify*.csv`): `woll2015`'s chinook rows and their
+evidence rows say stream-type, as Woll's p. 35 does, `woll2015`'s notes name its habitat-mapping appendix B, as the PDF
+labels it, and `porter2008`'s region is the Interior Freshwater Ecoregion its trees were fitted on. Besides, 17 of the tagged rows were recoded without a new quote (temperature rows to `air_temperature`; three
 `sloat2017` depths to `m bankfull`). Sources are in the group library's `Fisheries/habitat_modelling` collection
 (`scripts/0270`) and the `habitat_modelling` store. The drafting notes, with page references per model, are in the
 #29 archive (`draft-{ow,ca,nb}-notes.md`).
@@ -27,7 +29,7 @@ source gives a value or variable for (CO, ST, CH, SK, CM, PK, plus BT and RB in 
 | Oregon and Washington (coast, Puget Sound, Columbia) | `burnett2007` (CLAMS), `blm2008`, `dent2005` (ODFW coastal coho), `busch2011`, `busch_nwfsc`, `bartz2006`, `herger2003`, `cooney_holzer2006` (ICTRT) |
 | California | `agrawal2005` (with Bjorkstedt 2005 applying it to coho and steelhead), `bjorkstedt2005` (fall Chinook spawning), `lindley2006`, `boughton_goslin2006` |
 | Alaska | `woll2015` (Mat-Su), `woll2017` (Nushagak-Kvichak), `sloat2017` (Tongass) |
-| BC | `rebellato2024` (CWF), `porter2008` (Thompson) |
+| BC | `rebellato2024` (CWF), `porter2008` (Thompson; fitted on the Interior Freshwater Ecoregion) |
 
 Not registered, and why (details in the #29 archive `findings.md`):
 - Burnett 2003: no PDF obtainable; Burnett 2007 is the same model.
@@ -121,7 +123,7 @@ IP models are hypotheses about where habitat can be. Their thresholds are screen
 
 ## Species with no IP model
 
-**WCT and GR have no IP model.** RB appears only in Porter 2008, as juvenile O. mykiss in the Thompson
+**WCT and GR have no IP model.** RB appears only in Porter 2008, as juvenile O. mykiss mapped in the Thompson
 (steelhead not separated). Searched the text of all 13 model documents and Sheer's Table A1:
 - cutthroat has no thresholds in any model document. It appears in reference lists, species lists and
   passing mentions: Porter citing Rosenfeld 2000, Boughton & Goslin's barrier parameter, and Sheer's WDFW

@@ -19,7 +19,7 @@ under 0.06 m³/s, the Oregon "small stream" class, and let it decline only above
 0.01 m³/s (row 287); Woll et al. (2017) give stream orders 1–4 the top class (row 456). On gradient the same models
 agree on a low optimum and a limit near 5–7 %: Burnett's curve is highest at 0 % and falls linearly to no use above
 7 % (rows 201–202), Agrawal's ends at 7 % with "very low" potential above 5 % (rows 285–286), Woll (2015) rates streams
-over 5 % no potential (row 426), and Porter et al. (2008), from FDIS catch in the Thompson, put the top class at
+over 5 % no potential (row 426), and Porter et al. (2008), from FDIS catch across BC's Interior Freshwater Ecoregion, put the top class at
 2.45–3.25 % (row 472). The expectation, then, is a rule with the smallest size floor the data can carry and a gradient
 limit at or below link's `default` (width ≥ 1.5 m, gradient ≤ 5.49 %).
 
