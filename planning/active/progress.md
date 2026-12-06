@@ -61,3 +61,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-06 (resume), Phases 1 to 3
+
+- Merged origin/main (0.11.1; NEWS, CLAUDE.md and scripts/README.md moved, none of the folded files' content); no plan correction needed. The issue has no "Answered at the plan gate" subsection and the plan lists no open decisions.
+- Rewrote `research/parameter_sets.md` by splicing the three frozen blocks from their first commits: 5,125 to 2,992 prose words, `research_check.sh` OK. Pointers: `research/README.md` row, `NEWS.md` development heading.
+- Verified: blocks identical by the scripts' own functions (and a flipped byte detected), every number against its table, quantifiers in `findings.md`. The agree sentence's 8.4 % and 12.9 % were first written as shares of visits and corrected against `ch_rear_agree.csv`.
+- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`.
