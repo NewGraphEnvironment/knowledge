@@ -76,3 +76,6 @@ mandate; the merge stays with me.
 - Code-check round 2: clean. Round 3 found that #382's start line said "once move 34 has merged" while its own
   waits-on, its Moves row and batch 52 name moves 33 and 34. Fixed in #382's body ("once moves 33 and 34 have
   merged") and in the report's copy of it and its ranked line in `task_plan.md`.
+- Code-check round 4 (the mechanism: one fact, what a move waits on, held in several copies): its enumeration found
+  every copy the pass wrote in agreement, and one older copy stale: batch 47 counted move 28's waits as ten, which
+  this pass made twelve. Fixed.

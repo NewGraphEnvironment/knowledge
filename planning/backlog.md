@@ -886,7 +886,7 @@ Then one sync and one `0150 ACTION=update` with the whole build list of each sto
 scan, `sockeye_kokanee` and `habitat_modelling` at least, each pushed and its push read before any verified connect.
 Split from move 23, so not folded back into it; it waits on move 23, which builds and pushes `sockeye_kokanee` (#318
 needs nothing of move 23, and waits with the sitting). Move 28's batch 40 is also a Zotero sitting with a person present
-and also writes the verdicts table, but move 28 waits on ten moves, so these wait on one and move 28 on this move. A
+and also writes the verdicts table, but move 28 waits on twelve moves, so these wait on one and move 28 on this move. A
 merge that changes a kept key changes that key's row in each `data/<store>_members.csv` holding it. Gate: which item
 each merge keeps; whether the two Fraser sockeye maps are worth a document each; for #318, which of the six repeated
 catalogue captures is kept.
