@@ -1,0 +1,53 @@
+Four query checks on the sockeye_kokanee store (#304), one per question of link's. Each runs cred::crd_search() with
+top_k = 5, the call 0150 ACTION=query makes, printed one line per hit so origin, page and method are readable.
+Expected in the top 5, written before any query ran (2026-12-04):
+Q1 which records count as kokanee: nelson1968DistributionNomenclature, wood_etal2008Recurrentevolution,
+   godbout_etal2011Sockeyesalmon or paigen_wilsonj_markshrimpton2021GeneticPopulation
+Q2 KO records in sockeye lakes: shortreed_etal2001Factorslimiting, rieman_etal1994UseOtolith,
+   foote_etal1989BiochemicalGenetic, mcphail_carveth1993FieldKey
+Q3 deciding the pending rows: holtby_ciruna2007Conservationunits (expected to be the only one)
+Q4 introduced kokanee: wilson2021Extirpationnative, paigen_wilsonj_markshrimpton2021GeneticPopulation,
+   veale_russello2016Sockeyesalmon, j_markshrimptonpaigen_wilsonluca_turcotte2021Spawningsite
+
+### Q1: kokanee derived from sockeye above a barrier or landlocked lake, residual sockeye | rows=6 methods=hybrid
+- mccart1970polymorphicpopulation p152 hybrid 6.613 | Pritchard,. A.;L. 1939. Homing tendency and age at maturity of pink salmon Oncorhynchus gorbuscha in British Columbia. J. Fish. Res. Bd. Canada, 4_:233-251. Raleigh, R. F. 1968. Genetic control in the
+- godbout_etal2011Sockeyesalmon p9 hybrid 6.232 | | ---------- | ------------ | --- | --------------- | --- | ----------------- | --- | ------------ | ----------- | -------------- | ----------- | -------- | | | | | 
+- gottesfeld_rabnett2007SkeenaFish p66 hybrid 0.175 | kokanee distribution (Foote et al. 1989), and kokanee may be found in other Skeena lakes. Kokanee usually mature at smaller sizes than sockeye, and where the two forms occur together, they exhibit oth
+- quinn_etal2015Useegg p3 hybrid 6.200 | to New Zealand the landlocked freshwater residents body mass, gonad included. Fecundity data were com- maturedatasmallsize,butproducedlargeeggs,roughly pared to 25 kokanee populations (McGurk 2000) to
+- nelson1968DistributionNomenclature p1 hybrid 0.152 | Distribution.— Locality records for kokanee are given by Suckley (1861), Dawson (1879), Bendire (1878), Bean (1891), Green (1893), Jordan (1893), Evermann (1896), Evermann and M
+- foerster1968sockeyesalmon p305 hybrid 7.001 | May 18-31 440 369 6.05 0.01 June 1-17 859 792 2.64 0.10 To what extent this unequal sex representation may be characteristic of the Owikeno Lake area in other years remains to be determined by further
+
+### Q2: telling juvenile kokanee from juvenile sockeye: otolith strontium, genetics, morphology | rows=8 methods=hybrid
+- mccart1970polymorphicpopulation p53 hybrid 0.198 | tory characteristics of sockeye and kokanee from the early streams. Though the life histories of the two forms differ quite markedly in some respects, none of the differences is, in itself, indicativ
+- j_markshrimptonpaigen_wilsonluca_turcotte2021Spawningsite p2 hybrid 8.848 | Kokanee spawn in the Williston Reservoir watershed; a finding that may be due to continued straying or insufficient time to establish unique genetic signatures. Consequently, alternative approaches we
+- godbout_etal2011Sockeyesalmon p2 hybrid 8.300 | marked and planted back into Wenatchee Lake as 12-month- in the same year. old juveniles and into Icicle Creek (a tributary of the We- Our second objective is to assess, using genetic and iso- natchee
+- ford_etal1995LiteratureReviews p30 hybrid 0.187 | ea dot 2.3 Life History and Habitat Requirements 2.3.1 General Various aspects of kokanee life history have been well studied but the details of other aspects of their biology have not yet been establ
+- elliott_etal2020Kokaneesockeye p10 hybrid 8.966 | Canadian Journal of Fisheries and Aquatic Sciences Page 10 of 37 206 prioritizing hybrids and individuals with high-confidence assignments. While the focus of this 207 analysis was to determine the mi
+- elliott_etal2020Kokaneesockeye p33 hybrid 8.925 | | 2017 | Sockeye | 20 | 1.00 (n = 20) | 0.95 (n = 19) | | 2016 | Kokanee | 16 | 0.00 (n = 0) | 0.00 (n = 0) | | 2016 | Hybrid | 18 | 0.11 (n = 2) | 0.2
+- gottesfeld_rabnett2007SkeenaFish p66 hybrid 0.198 | kokanee distribution (Foote et al. 1989), and kokanee may be found in other Skeena lakes. Kokanee usually mature at smaller sizes than sockeye, and where the two forms occur together, they exhibit oth
+- taylor_foote1991Criticalswimming p11 hybrid 0.207 | Finally, sockeye x kokanee hybrids differ genetically from pure sockeye and kokanee in developmental rate and in the ontogeny of salinity toler- ance (Foote et al., 19896; Wood & Foote, 1990). Perhaps
+
+### Q3: minimum lake size or number of records to establish a kokanee or lake-type sockeye population | rows=10 methods=hybrid
+- bcfisheriesinformationservicesbranch2001Reconnaissance1 p40 hybrid 6.699 | | | ≤4 | | | | | wandering type reaches | | | | | --- | ----------- | --- | ------ | ------- | ----- | ---------------------------------
+- bcfisheriesinformationservicesbranch2001Reconnaissance1 p72 hybrid 6.671 | All fish sampling must be conducted with minimum impact to the fish population. Gear selection and monitoring must be considered with respect to harmful effects. The rare-and- endangered species list 
+- bcfisheriesinformationservicesbranch2001Reconnaissance1 p73 hybrid 6.910 | All variations from the standard must be justified. Where reduced effort is deemed appropriate, primary lake netting effort may be reduced to a minimum of one overnight net. For secondary lakes, where
+- shortreed_etal2001Factorslimiting p14 hybrid 0.184 | (Table 4). Macrozooplankton biomass averaged 307 mg dry wt/m² and Daphnia made up 55% of this total. Difficult fish passage in the Barriere River reportedly prevents upstream passage by adult sockeye 
+- shortreed_etal2001Factorslimiting p19 hybrid 0.191 | During our study, Takla Lake O. nerka densities were low (mean=252/ha) and kokanee averaged about 53% of the population (protein electrophoretic separation, J. Hume unpublished data) (Table 5). After 
+- shortreed_etal2001Factorslimiting p21 hybrid 0.183 | As with Stuart and Takla lakes, Trembleur Lake has a substantial kokanee population which averaged 48% of total O. nerka numbers in 1996 and 1997. O. nerka fall densities averaged 390/ha while sockeye
+- shortreed_etal2001Factorslimiting p37 hybrid 0.163 | average was based on only four fish which possibly were kokanee. More recent data indicate that Kitwanga smolts are very large (ca. 18 g) (M. Cleveland, Gitanyow Fisheries Authority, personal communic
+- holtby_ciruna2007Conservationunits p25 hybrid 6.864 | broader third order watershed unit in the Terrain Resource Information Management (TRIM) watershed layer at a map scale of 1:20,000. There are a small number of sites that we were unable to locate pre
+- mccart1970polymorphicpopulation p19 hybrid 7.136 | in catch between the two major regions of the lake are of the same order of magnitude. Main Lake catches exceed North Arm - Nilkitkwa catches by 8.7 times in 1946 and 10.1 times in 1958. The ages of t
+- nelson1968DistributionNomenclature p1 hybrid 0.180 | Distribution.— Locality records for kokanee are given by Suckley (1861), Dawson (1879), Bendire (1878), Bean (1891), Green (1893), Jordan (1893), Evermann (1896), Evermann and M
+
+### Q4: introduced or stocked kokanee replacing or mixing with a native population | rows=9 methods=hybrid
+- wilson2021Extirpationnative p69 hybrid 8.871 | Figure 2.10. A subsection of the DAPC for the comprehensive dataset across fourteen microsatellite loci. Identifying the individuals by sample group reveals that the Rsvr. 2000 group (▲) contains indi
+- wilson2021Extirpationnative p83 hybrid 9.342 | Williston reservoir was in the process of genetically diverging from its source population in Thutade Lake. According to my analyses, none of the 1,600+ fish collected after the sampling performed by 
+- wilson2021Extirpationnative p91 hybrid 8.616 | 2004), the widespread expansion of Columbia-origin Kokanee throughout the Williston watershed may constitute a substantial threat to the lasting survival of native genetic signatures in the region. In
+- wilson2021Extirpationnative p96 hybrid 9.355 | where pelagic mixing of genetic populations occurs, and timed to duplicate surveys conducted in August of 2000 (Pillipow and Langston 2002), is imperative to assess whether native Kokanee are still fo
+- wilson2021Extirpationnative p110 hybrid 0.235 | distinct native populations of kokanee, Oncorhynchus nerka, persist in the Lake Sammamish Basin, Washington. Environmental Biology of Fishes 69:63-79. 98 APPENDIX A A2.1. Total number (n) of Willisto
+- ford_etal1995LiteratureReviews p46 hybrid 0.249 | As discussed above, kokanee live the greatest proportion of their lives in lakes and use tributary streams and lake beaches for spawning. Many potential impacts can be mitigated through relocation of 
+- hyatt_etal2018HaveInvasive p2 hybrid 0.218 | kokanee populations decline. Lake Tahoe was stocked with Mysis during the mid-1960s and the result was the loss of Daphnia pulicaria, Daphnia rosea, and Bosmina longirostris [23, 33]. This loss was as
+- tritonenvironmentalconsultantsltd_2012CarbonCreek p9 hybrid 0.223 | Carbon Creek Project Evaluation Triton Environmental Consultants Ltd. - kokanee fry releases using cheaper southern stock where large numbers of eggs are immediately available was recommended with con
+- nelson1968DistributionNomenclature p1 hybrid 0.235 | Distribution.— Locality records for kokanee are given by Suckley (1861), Dawson (1879), Bendire (1878), Bean (1891), Green (1893), Jordan (1893), Evermann (1896), Evermann and M
+
+DONE

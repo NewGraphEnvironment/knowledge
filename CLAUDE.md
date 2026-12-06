@@ -146,6 +146,10 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `coho_{members,additions}.csv` (the same for `species/coho`, the sole input of the `coho` store and one of
   `habitat_modelling`'s: the core coho freshwater habitat and life-history literature, the DFO Interior Fraser coho
   assessments, COSEWIC 2002 and 2016, and the reports behind upper Fraser coho records; #284), and
+  `sockeye_kokanee_{members,additions}.csv` (the same for `species/sockeye_kokanee`, the sole input of the
+  `sockeye_kokanee` store and one of `habitat_modelling`'s: telling kokanee from juvenile sockeye, kokanee above
+  barriers and in sockeye lakes, introduced kokanee, and the core life history of both forms; hand-curated, so the
+  files list what the build ensured, and 0270 never removes a member; #304), and
   `passage_limits_{members,additions}.csv` (what `0270 --collection passage_limits --parent ESNB4BQB` puts in
   `Fisheries/Fish Passage/passage_limits`, the sole input of the `fish_passage` store: the sources of link's access
   gradients and the leap and speed behind them; the rest of `Fisheries/Fish Passage` stays out; #234), and
