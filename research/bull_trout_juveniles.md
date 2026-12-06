@@ -186,6 +186,8 @@ juveniles occurred:
 - **Read and not quoted:**
   - prince2009SubadultBull, subadults after the natal stream;
   - the 2016–2018 Kinbasket interim reports, superseded by kang_warnock2020KinbasketReservoir.
+- **What the store cannot see.** The scans with no text and the reports missing from the collection are listed in
+  `bull_trout_forms.md`.
 
 ## How the quotes are checked
 

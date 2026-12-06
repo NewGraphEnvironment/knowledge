@@ -29,7 +29,7 @@ depth, velocity and substrate values are the evidence table's grayling rows, and
 - **Small, loose gravel, and no redd.** Across the range, fluvial grayling spawn mostly over small,
   loose gravel in shallow riffles and runs, and the Northwest Territories review says no redd is built.
 - **Eggs hatch in weeks.** Incubation takes from about a week in warm water to about a month in cold, and fry leave
-  the gravel a few days after hatching, in June or early July in the Williston and Liard streams studied.
+  the gravel a few days after hatching, in June in the Williston and Liard streams studied.
 
 ## What do spawning sites look like, and do fish return to them?
 

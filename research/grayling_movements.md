@@ -32,7 +32,8 @@ depth, velocity and substrate values are the evidence table's grayling rows, and
 - **Winter in big water.** Grayling overwinter in larger rivers, lakes, deep pools or spring-fed water. In the
   Parsnip, tagged fish wintered spread along the mainstem, many in shallow, faster water. The flooding of the Peace,
   Finlay and Parsnip mainstems under Williston Reservoir took much of this habitat and is the likeliest reason grayling
-  were lost from the reservoir's direct tributaries (the Williston and Upper Peace core areas).
+  were lost from the reservoir's direct tributaries (the Williston and Upper Peace core areas; the passages are in
+  `grayling_forms.md`).
 
 ## When do they migrate?
 

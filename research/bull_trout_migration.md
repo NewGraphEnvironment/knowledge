@@ -196,6 +196,8 @@ restate them.
   adfluvial rates in one system. The BC rates come from small tagged samples that count different things.
 - **Resident spawning dates.** No source read dates resident spawning apart from the migrants'.
 - **Read and not quoted:** mochnacz2021Thermalecology, beyond row 1117.
+- **What the store cannot see.** The scans with no text and the reports missing from the collection are listed in
+  `bull_trout_forms.md`.
 
 ## How the quotes are checked
 

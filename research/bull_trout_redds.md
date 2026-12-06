@@ -173,6 +173,8 @@ temperatures are rows 150 and 510. The Swan basin authors tie groundwater to the
   - baxterBullTrout, the Chowade egg-to-fry report. The thesis is quoted, and the two differ on how long the alevins
     had left before absorbing the yolk;
   - baxterChowadeRiver.
+- **What the store cannot see.** The scans with no text and the reports missing from the collection are listed in
+  `bull_trout_forms.md`.
 
 ## How the quotes are checked
 
