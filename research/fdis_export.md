@@ -317,7 +317,7 @@ newest 2026-10-10; `data/fiss_bcfishobs_class.csv`):
 | a matched record's collection is in the export | 12,422 | 154,088 |
 | matched, collection not in the export (mostly boat electrofishing and other methods) | 10,204 | 160,682 |
 | no record matches | 2,953 | 25,784 |
-| unmatchable (no site, date or UTM; species bcfishobs never codes) | 684 | 3,702 |
+| unmatchable (no site, date or UTM; a label read as no bcfishobs code, #387) | 684 | 3,702 |
 
-Within 50 to 250 m and ±1 day, the unmatched share of matchable units runs 10 to 15 % (11.5 % here); #384 rereads it on a fresh load. No workbook
+Within 50 to 250 m and ±1 day, the unmatched share of matchable units runs 9.5 to 15 % (11.5 % here); #384 rereads it on a fresh load. No workbook
 postdates 2021.

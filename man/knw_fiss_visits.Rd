@@ -40,7 +40,8 @@ species per pass, each repeating the pass's seconds, so a pass (site ×
 counts its seconds once, and the site's seconds are the sum over its passes.
 A pass whose rows record two different seconds is ambiguous, and its site
 reads no seconds. The fished area is the first pass's length × width (the
-electrofished length and width where recorded). A report parsed in two groups
+electrofished length and width where recorded), one pass's while the seconds
+cover them all; the FDIS visits sum area over passes (issue #386). A report parsed in two groups
 repeats its rows, which change neither reading.
 
 A site enters the scoring only with an effort (\code{scores}); the rest are
