@@ -124,7 +124,7 @@ and files the rest (#358's rule for a batch that is more than one PR).
 - [x] `scripts/0150-store.R`'s comment on the key map (line 48), `scripts/README.md` (`0154`, `0156`, the store section,
   and the run order: rerun `data-raw/store_key_map.R` after any ingest, before `0156`) and CLAUDE.md's two mentions of
   `data/zotero_key_map.csv` say the map covers every store document and which script writes it.
-- [ ] File, each naming move 34 (#358) and placed nowhere in `planning/backlog.md`: the duplicate parents in the group
+- [x] File, each naming move 34 (#358) and placed nowhere in `planning/backlog.md`: the duplicate parents in the group
   library (29 report ids on more than one live parent, 20 of them `fraser`'s, with the keys); and per the owner's
   answers, the `fraser` dedup run and push (decision 1) and each store rebuild (decision 2). Name them in the PR body.
 - [ ] `/code-check` on the batch's diff.

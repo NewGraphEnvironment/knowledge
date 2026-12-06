@@ -164,3 +164,9 @@ Probed before folding, through `crd_zot_snapshot()` and the committed tables:
   5B4FTHGM 9, DTXP7D8B 4, FWBET8JJ 94, KB8IS939 2, MEIE2K79 20, PF66XB2S 43).
 - `STORE=fraser DRY_RUN=1 0156`, on a copy of the store in this worktree (md5 `642d874e…` before and after): 283
   documents, 11 to drop, exactly the 11 `twin_same` TRUE rows; the 2 FALSE and 5 NA twins stay.
+
+## Follow-up issues filed (2026-12-06)
+
+#372 (the 29 report ids on two or more parents, and the FWCP synthesis's two items), #373 (the `fraser` dedup run and
+push, decision 1), #374 (`fraser` rebuild, blocked by #372 and #373), #375 (`pine` rebuild), #376 (`peace` rebuild,
+with New Graph's own reports filed as items), each naming move 34 and placed nowhere in `planning/backlog.md`.
