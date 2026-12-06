@@ -94,6 +94,16 @@ and 29 merged, and #331 on the baselines track), and #275, which move 23's gate 
 claimed during the go (2026-12-06, 05:53 to 05:55 UTC); move 32 parked its plan after #345's body gained batch 51, so
 it carries batch 51 and builds after move 30
 
+**Verified:** 2026-12-06 against 87 open issues · **Produced by:** a read of the 7 open issues the file did not name
+(#369 and #371 to #376) and their comments; each premise checked against `origin/main` 78bbd2ab (`research/parameter_sets.md`
+at 5,125 prose words; `umbrella.sh next` refuses #301's waits-on cell for #219 and finds no `## Members` table in #177,
+#180 or #232; `data-raw/store_key_map.R` and the key map's `twin_same` column, which #372 to #376 read, are on move 34's
+branch, not yet on `main`); cred's open work on store builds (none open) · the research-file check, which flagged nine
+files: one new issue, to re-verify `research/stream_temperature.md` (verified 2026-10-06, flagged for age), filed for the
+next pass to place, and the other eight carried as before · the pass's own issue, #377 · moves 35 to 37; #372 to #376,
+split from move 34 at its gate, join moves 35 and 36; #369 is move 37, its own umbrella; #371 done by this pass's PR;
+moves 11 and 28 wait on move 36, and move 28 on move 35, which waits on move 33
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and
@@ -121,7 +131,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 8 | #177 | 13, 23, 46, 50: promotion cargo, tuning-code fixes, retunes on wet's discharge and link's full network, the comparison on current fresh (7 issues) | open: the owner's word for the next full retune came at the 2026-12-04 pass's gate; #349's run waits on link's re-model of its full build, and the promotion on the owner's word after the candidates | E | 12, 13, 19, 27, 32 | fable then opus |
 | - [x] 9 | #178 | 14: fish-passage literature, the access track's first piece (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/237 | C | — | fable then opus |
 | - [x] 10 | #179 | 16, 22: library, keys and our own prose; OCR of the scanned PDFs (2 issues; two of batch 16's members and the rest of #13 left unplaced at the gate, recorded in #179's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/252 | C | 9 | opus |
-| - [ ] 11 | #180 | 17: report-priority pipeline for any group (3 issues) | **waiting** on Al's word to resume the report-priority work, parked 2026-09-04 | C | 10, 34 | opus |
+| - [ ] 11 | #180 | 17: report-priority pipeline for any group (3 issues) | **waiting** on Al's word to resume the report-priority work, parked 2026-09-04 | C | 10, 34, 36 | opus |
 | - [x] 12 | #231 | 19: article wording and one method-bundle rebuild (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/300 | E | — | opus |
 | - [ ] 13 | #232 | 20: one research page per key (3 issues) | open | E | 10, 12, 20, 22, 23, 29, 30, 31, 32 | fable then opus |
 | - [x] 14 | #233 | 21: window flow follow-ups (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/257 | G | — | fable then opus |
@@ -138,13 +148,16 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24, 29, 30, 31, 32, 34 | opus |
 | - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 22, 23, 25, 29, 30, 31, 32 | opus |
 | - [ ] 27 | #312 | 38, 39, 41: articles as hubs and spokes, the planning-method article, the terms a readability pass finds, where each network cuts (4 issues) | open | R | 13, 20, 22, 23, 25, 26, 29, 32 | fable then opus |
-| - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34 | opus |
+| - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34, 35, 36 | opus |
 | - [x] 29 | #343 | 42: research files folded, the second PR (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/364 | I | 31 | sonnet |
 | - [x] 30 | #344 | 43: research files folded, the last PR (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/378 | T | 29, 31 | sonnet |
 | - [x] 31 | #342 | 44: research files re-verified (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/356 | U | — | sonnet |
-| - [ ] 32 | #345 | 45, 51: the workbook second source, its effort read, `research/grayling_habitat.md` folded after it (3 issues) | open | I | 23, 29, 30 | opus |
+| - [x] 32 | #345 | 45, 51: the workbook second source, its effort read, `research/grayling_habitat.md` folded after it (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/389 | I | 23, 29, 30 | opus |
 | - [ ] 33 | #357 | 47: kokanee and sockeye items: duplicates merged, scans OCRed (3 issues) | open | V | 23 | sonnet |
 | - [x] 34 | #358 | 48, 49: Zotero tooling after move 22, every store document joined to its Zotero item (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/379 | W | 23 | opus |
+| - [ ] 35 | #382 | 52, 53: `fraser`'s twice-filed reports merged and copies dropped; `pine` and `peace` rebuilt through cred (4 issues) | open | W | 33, 34 | opus |
+| - [ ] 36 | #374 | 54: `fraser` rebuilt through cred (1 issue) | open | W | 35 | opus |
+| - [ ] 37 | #369 | 55: `research/parameter_sets.md` folded (1 issue) | open | X | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
@@ -240,6 +253,10 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 49 | #358 | every store document joined to its Zotero item: #338 | 1 | whether the unfiled harvest reports go into Zotero first; whether `peace` is rebuilt, renaming every document | — | after batch 48's re-file fix, through which the harvest reports would be filed |
 | 50 | #177 | the comparison on current fresh: #355 | 1 | — | likely | the move's candidate comparison (`0330`) is the first run that needs it; a unit test checks the fix |
 | 51 | #345 | `research/grayling_habitat.md` folded: #359 | 1 | — | likely | batch 45's #346 rewrites the file's workbook-effort sentences first; one read of the file serves both |
+| 52 | #382 | `fraser`'s twice-filed reports merged, copies dropped: #372, #373 | 2 | a report id whose parents are both cited by a committed document: which key stays; whether the merges are recorded as `merge-items` rows | — | one sitting with Zotero synced: the merges through the Web API, the dedup run and push, then one rerun of the key map; #374 is blocked by both |
+| 53 | #382 | `pine` and `peace` rebuilt through cred: #375, #376 | 2 | how New Graph's own five reports enter the group library from their report repos; whether Tredger & Wightman 1977 is OCRed before the build; whether `pine` is built from a new collection or from keys | — | after batch 52, whose FWCP merge changes one of `pine`'s keys; the same build-check-push chain, and the key map rerun once after the stores move |
+| 54 | #374 | `fraser` rebuilt through cred: #374 | 1 | how a cred-built `fraser` carries each document's watershed group, which `0152` to `0156` and `0161` read from harvest names now | — | blocked by batch 52; it changes what moves 11's and 28's scripts read, so both wait on it |
+| 55 | #369 | `research/parameter_sets.md` folded: #369 | 1 | — | likely | no open move edits the file; a chinook promotion later rescores its tables, which revises numbers, not the fold |
 
 ### 1. Evidence-build and test fixes
 
@@ -795,7 +812,7 @@ give", which `research/bull_trout_life_history.md` cites. Each `research/README.
 
 ### 45. The workbook second source
 
-- [ ] Carried by move 32, #345
+- [x] Carried by move 32, #345 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/389)
 
 #346 (filed 2026-12-04 from #281's code review; #333's body names it as its first task): `knw_fiss_visits()` reads
 effort from every Step 2 row that `0250`'s own reading calls electrofishing, through one shared function rather than
@@ -869,7 +886,7 @@ Then one sync and one `0150 ACTION=update` with the whole build list of each sto
 scan, `sockeye_kokanee` and `habitat_modelling` at least, each pushed and its push read before any verified connect.
 Split from move 23, so not folded back into it; it waits on move 23, which builds and pushes `sockeye_kokanee` (#318
 needs nothing of move 23, and waits with the sitting). Move 28's batch 40 is also a Zotero sitting with a person present
-and also writes the verdicts table, but move 28 waits on ten moves, so these wait on one and move 28 on this move. A
+and also writes the verdicts table, but move 28 waits on twelve moves, so these wait on one and move 28 on this move. A
 merge that changes a kept key changes that key's row in each `data/<store>_members.csv` holding it. Gate: which item
 each merge keeps; whether the two Fraser sockeye maps are worth a document each; for #318, which of the six repeated
 catalogue captures is kept.
@@ -934,7 +951,7 @@ against fresh as it stands when the move runs (0.57.1 installed here, 0.60.1 rel
 
 ### 51. `research/grayling_habitat.md` folded
 
-- [ ] Carried by move 32, #345
+- [x] Carried by move 32, #345 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/389)
 
 #359 (filed by the 2026-12-04 second pass): `research/grayling_habitat.md` is 3,985 prose words against the
 research-file check's 3,000, since #280's baseline and retune (PR #341) and #281's workbook records (PR #347). The fold
@@ -945,6 +962,84 @@ batch 45 in the same move, because #346 rewrites the file's workbook-effort sent
 brings `research/README.md` into the move, which move 30's folds also edit, so move 32 now waits on move 30 as well.
 
 **Touches:** `research/grayling_habitat.md`, `research/README.md`
+
+### 52. `fraser`'s twice-filed reports merged, copies dropped
+
+- [ ] Carried by move 35, #382
+
+#372 and #373, split from move 34 (#358) at its gate (2026-12-06) and found by its batch 49. #372: 29 report ids sit on
+more than one live parent item in the group library, 20 of them `fraser`'s (8 skipped by `0153` as ambiguous), and one
+work outside the list holds two items (the FWCP 2017 grayling synthesis, whose cited key is the one kept, so the key map
+script's hand-joined entry for `pine`'s copy is repointed to it, and #375's key list follows); each duplicate is merged into the item kept through the Web API, by the
+instructions file's merge recipe, the kept item being the one a committed document cites, and the key map's rerun leaves
+no `fraser` row `ambiguous`. #373: `0156` drops the 11 key-named `fraser` documents the map marks `twin_same`, and the
+store is checked (283 documents to 272, no orphaned embeddings, a query returns), tagged again (`0154`) and pushed,
+reading the push's result before any verified connect. Both read `data-raw/store_key_map.R` and the map's `twin_same`
+column, which move 34 writes, so the move waits on it. A merge recorded as a `0275` `merge-items` row writes the
+attachment verdicts table, which move 33 (in flight) and move 28 also write, so move 35 waits on move 33 and move 28 on
+move 35. Gate: a report id whose parents are both cited by a committed document; whether the merges are recorded as
+`merge-items` rows.
+
+**Touches:** `data/zotero_key_map.csv`, `data/corpus_tags.csv`, `data-raw/store_key_map.R`,
+`data/zotero_attachment_verdicts.csv`, `data/grayling_members.csv`
+
+### 53. `pine` and `peace` rebuilt through cred
+
+- [ ] Carried by move 35, #382
+
+#375 and #376, split from move 34 at its gate (one rebuild issue per store). #375: `pine` built by `0150 ACTION=build`
+from its five citation keys, each document checked for text (Tredger & Wightman 1977 OCRed first where its PDF has none),
+pushed, and its rows dropped from the key map script's checked list once cred records them. #376: New Graph's own five
+reports that join nothing in `peace` filed as group items from their report repos, then `peace` built from its items'
+keys (all 117 documents renamed), counts and texts checked against the current store, pushed, and the map rerun. Once
+both stores are cred-built, the instructions file's lines on stores outside Zotero storage and on `peace` being
+key-named change, and `scripts/README.md`'s store build lines gain `pine` and `peace`, line edits named here in words.
+An OCR goes through a `replace` row in the attachment verdicts table and `0275`, as Stuart & Chislett 1979's did.
+After batch 52, in the same sitting: its FWCP merge changes one of `pine`'s five keys. Gate: how New Graph's own
+reports enter the group library (the reference convention keys one of our reports by its repository name, so the plan
+settles which key a group item carries); whether Tredger & Wightman 1977 is OCRed before the build; whether `pine` is
+built from a new collection (`0150 ACTION=build` takes collections) or from a keys input to `0150`.
+
+**Touches:** `data-raw/store_key_map.R`, `data/zotero_key_map.csv`, `scripts/0150-store.R`,
+`data/zotero_attachment_verdicts.csv`
+
+### 54. `fraser` rebuilt through cred
+
+- [ ] Carried by move 36, #374
+
+#374, split from move 34 at its gate (one rebuild issue per store). Every `fraser` harvest report is filed in the group
+library, so a cred build from the nine extent collections and the other members `fraser` holds can replace the harvest
+store. A rebuild names each document by its attachment path, so `0154`, `0156` and `0161`, which read the watershed
+group from harvest names, read it another way first, and so do `0152` (which dedups an ingest by its harvest name) and
+`0153` (whose `--from-store` reads harvest names out of a store); the instructions file's and `scripts/README.md`'s
+lines on `fraser` as a harvest store change, line edits named here in words; then the build, a comparison of document counts and texts with the
+harvest store, the push, and a rerun of the key map. Blocked by #372 and #373 (batch 52), so the move waits on move 35.
+It changes what move 11's report-priority scripts read (`0154`, `0161`), so move 11, parked on the owner's word, waits
+on it, and what move 28's `0153` reads, so move 28 waits on it too. The move is its own umbrella: one issue, no umbrella filed. Gate: how a cred-built `fraser` carries each
+document's watershed group.
+
+**Touches:** `scripts/0154-corpus-tag.R`, `scripts/0156-rag-dedup.R`, `scripts/0161-priority-farm-reconcile.R`,
+`scripts/0152-rag-add-harvest.R`, `scripts/0153-reports-to-zotero.py`, `scripts/0150-store.R`, `data-raw/store_key_map.R`, `data/zotero_key_map.csv`, `data/corpus_tags.csv`
+
+### 55. `research/parameter_sets.md` folded
+
+- [ ] Carried by move 37, #369
+
+#369 (filed by the 2026-12-05 pass): `research/parameter_sets.md` is 5,125 prose words against the research-file check's
+3,000, since #323's chinook spawning sections (PR #362). The fold keeps the path and every heading another file cites
+(`research/habitat_literature.md` cites its "Spawning" heading; `CLAUDE.md`, `NEWS.md`, `research/README.md`,
+`scripts/README.md` and the three `data-raw/parameter_sets_*.R` scripts name the file), leads with what is now known for
+rearing and spawning together, and drops the sections stacked by the issue that added them; `research/README.md`'s row
+says what the file now covers, a line edit named here in words, extending the rule above to a move's batch as batch 48
+did, which keeps the move free of the moves that edit that file. Three blocks stay word for word, at `###`, each ending
+where it ends now: `### The verdict rule`, which `data-raw/parameter_sets_score.R` refuses to run without, and `### The
+spawning readings` and `### The spawning verdict rule`, which `data-raw/parameter_sets_spawn_score.R` holds the same
+way; the check is each block read by the scripts' own extractors before and after the fold. No open move edits the
+file. The move is its own umbrella: one issue, no
+umbrella filed. A chinook promotion (move 8) stales the rearing tables the file reports: a rescore that revises
+numbers, not the fold.
+
+**Touches:** `research/parameter_sets.md`
 
 ## Singles
 
@@ -1002,3 +1097,8 @@ brings `research/README.md` into the move, which move 30's folds also edit, so m
 - #263, #266, #267, #343: closed since the report, done in PR #364 (move 29)
 - #304, #307: closed since the report, done in PR #363 (move 23)
 - #331: closed since the report, done in PR #367 (baselines track)
+- #264, #292, #344: closed since the report, done in PR #378 (move 30)
+- #334, #337, #338, #358: closed since the report, done in PR #379 (move 34)
+- #371: closed by this pass's PR: #301's waits-on cell for #219 reads `#365 merged`, its note moved into the row's piece cell; #177, #180 and
+  #232 lose the `umbrella` label (they are backlog moves, which this file orders; move umbrellas filed since carry none),
+  and `members_check.sh` already reads their batch headings

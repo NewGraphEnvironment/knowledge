@@ -1,83 +1,48 @@
 # What the literature and grayling capture records say about link's grayling `default`
 
-**Verified:** 2026-11-26 (the evidence); 2026-12-04 (the proposed baseline and its retune, and the FISS workbook
-records) · **Issues:** #140 (this evidence), #280 (the proposed baseline and its retune), #139 (the baseline review) and
-#281 (the FISS workbook records) · **Produced by:** `data/literature_evidence.csv`'s GR rows
-(audited for meaning, `planning/archive/2026-11-issue-140-grayling-evidence/`), the six life history files from `research/grayling_forms.md` (`research/README.md` lists them), `data-raw/grayling_use.R`
+**Verified:** 2026-11-26 (the evidence); 2026-12-04 (the proposed baseline and its retune); 2026-12-06 (the workbook
+records, read again on the fixed effort read) · **Issues:** #140, #280, #139, #281, #346, #359 (fold) · **Produced by:**
+`data/literature_evidence.csv`'s GR rows (audited for meaning, `planning/archive/2026-11-issue-140-grayling-evidence/`),
+the six life history files from `research/grayling_forms.md` (`research/README.md` lists them), `data-raw/grayling_use.R`
 (`data/gr_use.csv`, log `scripts/logs/habitat/20261126_grayling_use.txt`), `data-raw/grayling_segments.R` (log
-`scripts/logs/habitat/20261126_grayling_segments.txt`), `data-raw/grayling_workbook_use.R` (`data/gr_use_workbook.csv`, log
-`scripts/logs/habitat/20261204_grayling_workbook.txt`); the baseline: `inst/method/baselines.csv`, `data-raw/baseline_repick.R`
-and `scripts/0320-tune-run.R`'s `START=register` (logs `scripts/logs/habitat/20261204_*`) · **Status:** evidence
-gathered; a baseline proposed to link (#280), not yet adopted.
+`scripts/logs/habitat/20261126_grayling_segments.txt`), `data-raw/grayling_workbook_use.R` (`data/gr_use_workbook.csv`,
+log `scripts/logs/habitat/20261206_grayling_workbook.txt`); the baseline: `inst/method/baselines.csv`,
+`data-raw/baseline_repick.R` and `scripts/0320-tune-run.R`'s `START=register` (logs `scripts/logs/habitat/20261204_*`)
+· **Status:** evidence gathered; a baseline proposed to link (#280), not yet adopted.
 
-## In plain words
+## In brief
 
 link calls a stream rearing habitat for Arctic grayling when it is no steeper than 3.49 %, at least 1.5 m wide and
 carries a mean annual discharge (MAD) of at least 0.021 m³/s, and spawning habitat at 2.49 %, 4 m and 0.2 m³/s. Those
-numbers were set to get the work started. This file gathers what can stand behind them, and its section "The
-baseline we propose" (#280) reads a baseline from it.
+numbers were set to get the work started. Grayling spawn in spring, in tributaries and mainstem rivers
+(`research/grayling_spawning.md`), and their fry rear first in slow, shallow margins (`research/grayling_fry.md`);
+where juveniles and adults summer and winter differs from study to study (`research/grayling_summer.md`,
+`research/grayling_movements.md`).
 
-What grayling are expected to do, from the life history: they spawn in spring, in tributaries and in mainstem rivers
-(`research/grayling_spawning.md`), and their fry rear first in slow, shallow water at the margins
-(`research/grayling_fry.md`). Where juveniles and adults spend the summer, and where they winter, differs from study
-to study; `research/grayling_summer.md` and `research/grayling_movements.md` set the studies out.
-
-What the evidence says about link's six numbers:
-- **Gradient.** No source gives a gradient value as a limit, though some tie steeper reaches to less use or less
-  spawning. The gradients given are of rivers, reaches and map segments where grayling were found, mostly under 2 %,
-  with sites scored as holding juveniles on segments up to 6.96 %. The catch rate in the capture records does not fall at 2.49 % or
-  3.49 %: up to 5.49 % no class was caught detectably less often than 1-2 % (though with river-polygon visits kept
-  the classes from 2 to 5.49 % read somewhat lower), and at 5.49–8 % grayling were caught on 2 of 152 visits; too few
-  steeper streams were fished to say more.
-- **Channel width.** No source gives a minimum. Grayling were found at sites from about 1 m wide (sites a Williston
-  study scored as holding juveniles, by one grayling of any size), and juveniles in Alaska appeared to select
-  channels 1-8 m wide. Sources call spawning streams small, name large rivers, or both, and a 3 m
-  constructed channel drew spawners. The catch rate is low under 2 m, and as low on streams with no modelled width, where few
-  visits caught fish of any kind.
-- **MAD.** No source gives a MAD limit. The flows given are of other kinds (on the day of spawning, a river's mean
-  daily flow, the flow through a sampled pool), from below detection to about 400 m³/s. The catch rate is lowest under
-  0.021 m³/s, where few visits caught fish of any kind; among visits that caught some fish it is not lower.
+- **Gradient.** No source gives a gradient limit, though some tie steeper reaches to less use or less spawning. The
+  gradients given are of rivers, reaches and map segments where grayling were found, mostly under 2 %, with sites
+  scored as holding juveniles on segments up to 6.96 %. In the capture records the catch rate does not fall at 2.49 % or
+  3.49 %: up to 5.49 % no class was caught detectably less often than 1-2 %, and at 5.49–8 % grayling were caught on 2
+  of 152 visits.
+- **Channel width.** No source gives a minimum. Grayling were found at sites from about 1 m wide, and juveniles in
+  Alaska appeared to select channels 1-8 m wide; a 3 m constructed channel drew spawners. The catch rate is low under
+  2 m, where few visits caught fish of any kind.
+- **MAD.** No source gives a MAD limit; the flows given are of other kinds, from below detection to about 400 m³/s. The
+  catch rate is lowest under 0.021 m³/s, where few visits caught fish of any kind; among visits that caught some fish
+  it is not lower.
 
 Most visits that caught grayling, nearly all the length of Hagen et al.'s critical-habitat segments, and most of the
-grayling sites the Province's fish data submission workbooks add to FDIS are in large rivers that link's stream rules leave to its
-river branch. The small-stream thresholds are where the evidence is
-thinnest.
+grayling sites the fish data submission workbooks add are in large rivers that link's stream rules leave to its river
+branch. The small-stream thresholds are where the evidence is thinnest.
 
-## The baseline we propose, and what the retune says
+## The baseline we propose
 
-### In plain words
-
-We propose two changes to link's grayling `default` and keep its other four values. Rearing streams run to 5.49 %
-rather than 3.49 %, the one change the evidence carries firmly: the catch rate holds to 5.49 % and falls at 5.49-8 %,
-and sites holding grayling sit on segments to 6.96 %. Spawning streams start at 3 m wide rather than 4
-m. That rests on one constructed channel 3 m wide that drew spawners, so it is a placeholder: no source gives a
-minimum. The spawning gradient (2.49 %) stays, grounded in sources that place spawning on low gradients and in Hagen
-et al.'s spawning segments. The rearing width and both MAD floors stay as placeholders, because nothing gives a better
-number. Each value is a row of the baselines register (`inst/method/baselines.csv`), with what it rests on, whether it
-is a biological limit or a screening choice, and its standing.
-
-The tuning keeps every rule whose held-out score is within one standard error (SE) of the best, a set the data cannot
-rank, and picks the one closest to its start, link's `default`. So the start chooses among equals, and a better start
-should choose less. We retuned grayling rearing from the proposed start on the published run's evidence (link's minimal
-network): no score moved and no pick moved. On #92's tables (the full network, published until 2026-11-04) we picked
-again from the saved scores, which a start does not change, and no pick moved there either. What changed is where the
-start sits. On the published tables the proposed `default` is itself the pick, one of the rules the data cannot
-tell from the best, where link's current one is not. On #92's tables it is still outside them.
-
-What the retune cannot show:
-- **Width and the near-river exception.** The best rules on both readings carry a near-river exception (a river of
-  50 m³/s within 500 m). The pick from either start sits two parts from them, the width floor and the exception, as
-  it did before; the pick from the flow start sits one part from them (the exception) on the published tables and two
-  on #92's.
-  The proposed start moves the gradient to where every one-SE pick already was, so it says nothing about the width
-  floor or the exception.
-- **Independence.** The rearing gradient rests partly on the capture records the tuning scores. That use was decided
-  at #280's plan gate, and it means the retune agreeing with that gradient is no independent check of it.
-- **Spawning.** Spawning is not retuned. The tuning's spawning response is spawner evidence read from the maturity of
-  the fish caught, which it reads for bull trout alone, so grayling spawning has no response (`GR_spawn` is
-  `no_response`), and the three spawning values rest on the literature and Hagen et al.'s segments alone.
-
-### The register's rows
+We propose two changes and keep link's other four values. Rearing streams run to 5.49 % rather than 3.49 %, the one
+change the evidence carries firmly: the catch rate holds to 5.49 % and falls at 5.49-8 %, and sites holding grayling
+sit on segments to 6.96 %. Spawning streams start at 3 m wide rather than 4 m, a placeholder resting on one
+constructed channel. The spawning gradient stays, grounded in sources that place spawning on low gradients and in
+Hagen et al.'s spawning segments; the rearing width and both MAD floors stay as placeholders, because nothing gives a
+better number. Each value is a row of the baselines register (`inst/method/baselines.csv`):
 
 | stage | part | link now | proposed | in link | rests on | purpose | standing |
 |---|---|---|---|---|---|---|---|
@@ -89,13 +54,17 @@ What the retune cannot show:
 | spawning | MAD min | 0.2 m³/s | 0.2 m³/s | 0.104.0 | peak-spawning flows of 0.21 and 0.25 m³/s in that channel (1224, 1225), spawning flows from 0.096 m³/s (1223); none a MAD | biological | placeholder |
 
 Row numbers are data rows of `data/literature_evidence.csv`. "In link" is the link version that already holds a value,
-which `tests/testthat/test-baselines-register.R` holds the register to; a `proposed` value becomes a version once link
-adopts it.
+which `tests/testthat/test-baselines-register.R` holds the register to.
 
-### The retune, before and after
+### What the retune says
 
-Each distance is behind the best-scoring rule, in held-out deviance, with its SE. The flow start is link's MAD floor
-with `default`'s gradient.
+The tuning keeps every rule whose held-out score is within one standard error (SE) of the best, a set the data cannot
+rank, and picks the one closest to its start, link's `default`; so the start chooses among equals. Retuned from the
+proposed start on the published run's evidence (link's minimal network), no score or pick moved, and picked again from
+#92's saved full-network table, none moved there either. What changed is where the start sits: on the published tables
+the proposed `default` is itself the pick, where link's current one is outside the region; on #92's it is still
+outside. Each distance below is behind the best-scoring rule, in held-out deviance, with its SE; the flow start is
+link's MAD floor with `default`'s gradient.
 
 | reading | start | `default` | `default` in the region | pick (behind / SE) | pick from the flow start (behind / SE) | picks at 1.96 SE |
 |---|---|---|---|---|---|---|
@@ -104,57 +73,34 @@ with `default`'s gradient.
 | #92's (full network) | link's | `width>=1.5\|g<=0.0349\|none` | no (19.3 / 6.7) | `width>=2\|g<=0.0549\|none` (5.7 / 10.4) | `mad>=0.021\|g<=0.0549\|none` (11.6 / 13.9) | `width>=1.5\|g<=0.0549\|none`, `mad>=0.021\|g<=0.0549\|none` |
 | #92's (full network) | proposed | `width>=1.5\|g<=0.0549\|none` | no (10.0 / 5.5) | the same | the same | the same |
 
-At 1.96 SE the region is wider. On the published tables it then holds each start itself, so the picks there are the
-starts: link's 3.49 % rules before, the proposed 5.49 % rules after. The best-scoring rules, two tied on each reading,
-are `width>=2|g<=0.0549|Q50@D500` (published) and `width>=1|g<=0.0549|Q50@D500` (#92's). From either start the pick
-sits two parts from the best (size and exception) on both readings. The flow pick sits one part from it (the exception)
-on the published tables and two on #92's (`research/baseline_anchoring.md`).
+At 1.96 SE the region holds each start on the published tables, so the picks there are the starts. The best-scoring
+rules, two tied on each reading, are `width>=2|g<=0.0549|Q50@D500` (published) and `width>=1|g<=0.0549|Q50@D500`
+(#92's): from either start the pick sits two parts from them (size and the near-river exception), and the flow pick one
+part on the published tables and two on #92's (`research/baseline_anchoring.md`). The proposed start moves the gradient to where every one-SE pick
+already was, so the retune says nothing about the width floor or the exception. Nor is it an independent check of the rearing gradient, which rests partly on the
+capture records the tuning scores (decided at #280's plan gate). Spawning is not retuned: the tuning reads spawner
+evidence for bull trout alone, so `GR_spawn` is `no_response`.
 
-### How it was run
-
-- `scripts/0320-tune-run.R` with `START=register` replaces link's `default` values with the register's rows for the
-  species it holds. It adds link's current values as extra steps on each replaced key's ladders and refuses a key whose
-  grid's rules are not those of the grid from link's `default`, so the scores are the published start's. It runs only
-  as `DEV=1` into a named `DEV_DIR`, on the published run's evidence (`EVIDENCE_DIR=data/fdis/derived_minimal`), with
-  link's thresholds read at the build's commit. Its log names each replaced value and the register's md5
-  (`20261204_tune_run-gr-dev-proposed.txt`).
-- A control run, the same with no `START`, reproduced the published table: every one of the 7,740 rules' held-out
-  deviance, distance to the best and SE differ by 0, with the same region and picks
-  (`data-raw/tune_table_compare.R`, `20261204_tune_table_compare-gr-control.txt`). The proposed run's scores equal the
-  control's (`…-gr-proposed-vs-control.txt`).
-- Neither the scores nor the region depend on the start, so the after can also be computed from a saved table:
-  `data-raw/baseline_repick.R` recounts each rule's departures from the register's values and picks again
-  (`knw_tune_repick()`, `knw_tune_anchor()`). It first repicks from the table's own start and stops unless that gives
-  back the table's picks. On the published table it gives the DEV run's picks, and it gives #92's reading its after
-  from the table at `5500b94a` (`20261204_baseline_repick-GR_rear.*`). The anchoring logs of both DEV runs are
-  `20261204_tune_anchor_check-gr-{control,proposed}.*`.
+`0320 START=register` (DEV only) replaces `default`'s values with the register's, keeps the published grid and logs the
+register's md5 (`20261204_tune_run-gr-dev-proposed.txt`). A control run with no `START` reproduced all 7,740 rules'
+scores exactly (`20261204_tune_table_compare-gr-control.txt`), and the proposed run's scores equal it.
+`data-raw/baseline_repick.R` gives the same picks from a saved table, first checking that it gives back the table's own
+(`20261204_baseline_repick-GR_rear.*`).
 
 ## Where grayling were caught
 
-### What was counted
+The tables count the tuning's own grayling rearing population (`.tune_population()`): 1,580 FDIS electrofishing visits
+in 45 watershed groups, 229 with grayling, by segment gradient, channel width (`cw_deploy`, the width link reads where
+nobody measured) and MAD (`mad_pick`, wet's flow). A rate ratio compares how often grayling were caught in a class with
+a reference class, after allowing for the area fished, the data set, the era and the watershed group: 0.5 means half
+as often. It comes from the bull trout use curve's model (`scripts/0291`), whose complementary log-log link makes a
+class multiply the catch rate whatever the effort; the interval is the middle 95 % of 200 refits on streams drawn with
+replacement. A class with fewer than 30 visits or 10 catches is underpowered.
 
-The tuning scores a rule by how well it separates electrofishing visits that caught grayling from those that did
-not. These tables count the same visits: the tuning's own grayling rearing population (`.tune_population()`), 1,580
-FDIS visits in 45 watershed groups, 229 of them with grayling. Each table holds one of the three things link's rule
-tests: the segment's gradient, its channel width (`cw_deploy`, the width link reads where nobody measured) and its
-mean annual discharge (`mad_pick`, wet's flow).
-
-A rate ratio compares how often grayling were caught in a class with a reference class, after allowing for the area
-fished, the data set, the era and the watershed group: 0.5 means half as often. It comes from the same model the
-bull trout use curve used (`scripts/0291`): a complementary log-log link, under which a class multiplies the catch
-rate whatever the effort. The interval is the middle 95 % of 200 refits on streams drawn with replacement, because
-repeat visits to one stream are not independent. A class with fewer than 30 visits or 10 catches is marked
-underpowered.
-
-### Most grayling were caught where the tuning does not look
-
-Of the 1,231 visits in grayling's range that caught grayling, 882 sit in a double-line river by the tuning's own
-river-polygon test (by edge type: 711 on main flow inside the river, 56 on its side channels and 117 on connectors, two
-of which lie outside any river polygon). The tuning's population leaves river polygons
-out, as link's stream rules do, so only 229 of the 1,231 are scored. The tables below describe small and mid-sized
-streams; the river polygons where most grayling were caught are not in them.
-
-### Gradient
+Of the 1,231 visits in grayling's range that caught grayling, 882 sit in double-line rivers by the tuning's
+river-polygon test (711 on main flow, 56 on side channels, 117 on connectors, two of those outside any polygon). The
+tuning leaves river polygons out, as link's stream rules do, so only 229 are scored, and the tables describe small and
+mid-sized streams.
 
 | gradient | visits | with grayling | rate ratio (95 % interval) |
 |---|---|---|---|
@@ -169,12 +115,7 @@ streams; the river polygons where most grayling were caught are not in them.
 | > 12 % | 5 | 0 | none caught |
 
 The catch rate does not fall across link's spawning limit (2.49 %) or its rearing limit (3.49 %): every class up to
-5.49 % has an interval that holds 1. At 5.49–8 % grayling were caught on 2 of 152 visits; the 54 steeper visits caught
-5, too few to read. The tuning's picks
-move `default`'s gradient limit to 5.49 % on both networks (`research/baseline_anchoring.md`), and these counts are
-the same visits seen class by class.
-
-### Channel width
+5.49 % has an interval that holds 1. The 54 visits over 8 % caught 5, too few to read.
 
 | width (m) | visits | with grayling | rate ratio (95 % interval) |
 |---|---|---|---|
@@ -187,13 +128,10 @@ the same visits seen class by class.
 | >= 30 | 4 | 0 | none caught |
 | no width | 217 | 10 | 0.253 (0.093–0.495) |
 
-Grayling were caught about a quarter to a third as often in channels under 2 m as in channels of 4–8 m, and about
-0.6 times as often at 2–4 m. Fewer visits caught any fish at all in those small channels (any-fish ratios 0.15–0.47
-against 4–8 m); among visits that caught some fish, no width class caught grayling less often than 4–8 m by more than its interval
-allows (`data/gr_use.csv`, response `gr_caught_given_fish`). The small channels' low rate goes with their low catch of
-any fish.
-
-### Mean annual discharge
+Grayling were caught about a quarter to a third as often under 2 m as at 4–8 m, and about 0.6 times as often at
+2–4 m. Fewer visits caught any fish at all in those channels (any-fish ratios 0.15–0.47); among visits that caught some
+fish, no width class caught grayling less often than 4–8 m by more than its interval allows (`data/gr_use.csv`,
+`gr_caught_given_fish`).
 
 | MAD (m³/s) | visits | with grayling | rate ratio (95 % interval) |
 |---|---|---|---|
@@ -206,58 +144,27 @@ any fish.
 | 5-20 | 2 | 0 | none caught |
 | >= 20 | 2 | 0 | none caught |
 
-Below link's rearing floor (0.021 m³/s) grayling were caught about a third as often as at 0.2–0.5 m³/s. Few visits
-there caught fish of any kind (any-fish ratio 0.143), and among visits that caught some fish, grayling were caught
-about as often as at 0.2–0.5 m³/s (0.939, 0.333–2.085). From 0.021 to 5 m³/s every class's interval holds 1; the four
-visits over 5 m³/s caught none, because larger rivers are river polygons, which the scored population leaves out.
+Below 0.021 m³/s grayling were caught about a third as often as at 0.2–0.5 m³/s, but few visits there caught any fish
+(any-fish ratio 0.143), and among those that did, grayling were caught about as often (0.939, 0.333–2.085). From 0.021
+to 5 m³/s every interval holds 1; the four visits over 5 m³/s caught none, since larger rivers are river polygons, which the population leaves out.
 
-### How firm these are
-
-The pattern holds under a logit link and with river-polygon visits added back (the log's sensitivity table): channels
-under 2 m, MAD under 0.021 m³/s and gradients of 5.49–8 % stay low. With river polygons added, the classes from 2 to
-5.49 % read somewhat lower (0.62–0.78 against 1–2 %). Two limits apply to all of them. Code 2 of link's grayling access is set by
-grayling records upstream, so it is never used here; access enters only as the tuning's barrier test. And summer
-electrofishing samples rearing, not spawning: 1,357 of the 1,580 visits were fished in July to September, and the 175
-in May and June caught grayling on 11. The tables say nothing about where grayling spawn.
+Channels under 2 m, MAD under 0.021 m³/s and gradients of 5.49–8 % stay low under a logit link and with river-polygon
+visits added back, though with river polygons the classes from 2 to 5.49 % read somewhat lower (0.62–0.78). Code 2 of link's grayling access is set by grayling records upstream, so it is never
+used; access enters only as the tuning's barrier test. Summer electrofishing samples rearing, not spawning: 1,357 of
+the 1,580 visits were fished in July to September, and the 175 in May and June caught grayling on 11.
 
 ## What the fish data submission workbooks add
 
-### In plain words
+`0250` keeps 388 workbook sites that record grayling, 1,100 fish in 23 reports, nearly all in the Upper Peace (308),
+the Lower Peace, the Pine and the Halfway, as a presence species with no size class; 1,544 measured electrofished
+grayling were dropped as already in FDIS. The rest were caught mostly by boat electrofishing (236 sites), angling and
+methods recorded only by code (`RS`, `TN`). The tuning's reader takes effort from every backpack electrofishing row
+(#346): 24 of the 25 backpack sites carry an effort and 17 the fished area it needs to score a visit. Boat
+electrofishing never scores: its seconds over a large-river reach do not compare with a wadeable site's (#345's plan
+gate).
 
-The tables above count the Province's electrofishing export (FDIS). Consultants also submit their catches in Fish Data
-Submission workbooks, which cover later years and every method, and some are from the Upper Peace, where grayling are
-best studied. Until #281 the workbooks' grayling were not kept.
-
-`0250` keeps 388 of the workbook sites that record grayling, 1,100 fish, in 23 reports, nearly all in the Upper Peace
-(308 sites), the Lower Peace, the Pine and the Halfway. Most of the workbooks' other grayling records are surveys FDIS
-already holds: 1,544 measured electrofished grayling were dropped as already in FDIS and are not counted again. The rest were caught mostly by boat electrofishing (236
-sites), angling and methods the workbooks record only by code (`RS`, `TN`). Most electrofished sites record their
-seconds and fished length and width, but the tuning's reader takes effort only from rows coded `EF` (#346), so only 5
-sites carry an effort it reads and 4 the fished area it needs to score a visit.
-
-Placed on link's segments, 300 of the 315 sites on a segment (all in grayling's range) lie in double-line rivers, 245
-of them on rivers carrying 5 m³/s or more: the Peace and its large tributaries. Most of the 71 sites with no segment
-lie on river side channels and connectors too. Only 10 sites reach the small and mid-sized streams the
-tables above describe, and they fall in the classes where FDIS's grayling were
-caught (eight at or under 3.49 % gradient, all but one at or over 0.021 m³/s), and none carries an effort the tuning reads.
-They change nothing in the tables above or in
-the proposed baseline (#280). What they add is more of the picture this file already draws: where grayling are most
-studied, they were caught in large rivers.
-
-`0250` keeps a workbook site only where a species it keeps was caught, and these are only the sites where a grayling
-was, so they are grayling presences without the workbook visits that missed grayling, which the forms do hold. They
-cannot set a catch rate, and they are kept in their own table, `data/gr_use_workbook.csv`, beside `data/gr_use.csv`'s visits, with raw counts and no model.
-
-### How they were counted
-
-`scripts/0250` keeps grayling from the workbooks as a presence species: its counts with no size class, since no length
-classes are defined for grayling (`data/fiss_evidence.csv`, `species_group` `GR`). Its dedupe against FDIS drops a
-workbook site's electrofished fish where the site is an FDIS survey (same date and zone, within 50 m, a fish of the same
-species and length), as it does for every species. `data-raw/grayling_workbook_use.R` counts what is left by method and
-group, and places each site on the published build's link segments at the blue line and measure the workbook site was
-snapped to, taking its edge type, flow and width from its own Freshwater Atlas line as an FDIS visit's are. It then
-follows this file's population: in grayling's range, on a stream-branch edge type, not in a river polygon, a wetland or
-a lake, and no natural barrier downstream.
+`data-raw/grayling_workbook_use.R` places each site on the published build's link segments, with its own Freshwater
+Atlas line's edge type, flow and width, and follows this file's population:
 
 | step | sites | fish |
 |---|---|---|
@@ -269,100 +176,86 @@ a lake, and no natural barrier downstream.
 | not in a river polygon, wetland or lake | 13 | 104 |
 | no natural barrier downstream | 10 | 28 |
 
-The 71 sites with no link segment lie on side channels and connectors (edge types 1350, 1450 and 1100) where the
-published minimal network holds no segment at the site's measure. Boat electrofishing never scores in the tuning, which
-takes a workbook's effort only from rows coded `EF`. One of the 10 stream sites lies within 50 m of an FDIS
-visit on the same stream in the same month, a visit already counted above. A MAD class on a river polygon need not be the
-river's size, since a connector line carries its tributary's flow, and 51 river-polygon sites read under 0.2 m³/s; the
-log gives the river-polygon sites by MAD class only to show where they sit.
+300 of the 315 sites on a segment lie in double-line rivers, 245 on rivers of 5 m³/s or more; the 71 with no segment
+lie on side channels and connectors. The 10 stream sites fall in the classes where FDIS's grayling were caught (eight
+at or under 3.49 %, all but one at or over 0.021 m³/s), and 5 carry the fished area the reader needs, though no tuning
+reads the workbook tables yet; one lies within 50 m of an FDIS visit on the same stream in the same month. They change nothing above or in
+the proposed baseline. `0250` keeps a site only where a kept species was caught, and these are only the sites where a grayling was, so
+they are presences without the workbook visits that missed grayling, so they sit in their own table, `data/gr_use_workbook.csv`, with raw counts and no model.
 
 ## Hagen et al.'s critical-habitat segments
 
-Hagen et al. 2026 map 85 critical-habitat segments for grayling in six Williston core areas, each with the life
-stages seen there; some segments redraw reaches others already hold, so each Atlas line is counted once, and the
-connector lines that carry a tributary's flow across a river are left out. Read against the Freshwater Atlas lines
-they follow (1,726 km, outside lakes and the reservoir), they are large rivers: 93 % of their
-length lies in river polygons, the median MAD is 30 m³/s and the median width about 57 m, and over 99 % of the length
-is under 2.49 % gradient (the Atlas line's own gradient, which the tuning uses as its gradient sensitivity). The
-segments where fry were recorded look the same (median MAD 37 m³/s, over 99 % under 2.49 %), as do those named as
-spawning habitat (24 m³/s). They show where the
-Williston's grayling live and are protected, mostly in rivers link's stream rules leave to the river branch; they do
-not show where small-stream rearing stops.
+Hagen et al. 2026 map 85 critical-habitat segments for grayling in six Williston core areas, each with the life stages
+seen there (each Atlas line counted once, connectors left out). Read against the 1,726 km of Freshwater Atlas lines
+they follow, outside lakes and the reservoir, they are large rivers: 93 % of their length lies in river polygons, the
+median MAD is 30 m³/s and the median width about 57 m, and over 99 % is under 2.49 % on the Atlas line's own gradient.
+The fry segments look the same (median MAD 37 m³/s), as do the spawning ones (24 m³/s). They show where the
+Williston's grayling live and are protected, not where small-stream rearing stops.
 
-## What the literature says about each of link's values
+## What the literature says about each value
 
-The evidence table (`data/literature_evidence.csv`) holds 115 grayling rows from #140, data rows 1190-1304, each a
-verbatim quote checked by `scripts/0280-literature-verify.R` and audited for meaning against its page. Rows are cited
-below by data row. Most say where grayling were found, not where they could not live; each row's `kind` says which.
+`data/literature_evidence.csv` holds 115 grayling rows from #140 (data rows 1190-1304), each a verbatim quote checked by
+`scripts/0280-literature-verify.R` and audited for meaning against its page, cited below by data row. Most say where
+grayling were found, not where they could not live.
 
 ### Gradient (rearing 3.49 %, spawning 2.49 %)
 
-No source gives a gradient limit. The reviews describe grayling habitat as "medium", "low" or "relatively low"
-gradient (1190, 1193-1195, 1197), one sentence passed from Hagen et al. 2015 to Stamford et al. 2017 to Hagen et al. 2026 (1194, 1195,
+No source gives a gradient limit. The reviews call grayling habitat "medium", "low" or "relatively low" gradient (1190,
+1193-1195, 1197), one sentence passed from Hagen et al. 2015 to Stamford et al. 2017 to Hagen et al. 2026 (1194, 1195,
 1197), and Stamford et al. relay a Williston study as placing fry rearing in low-gradient middle reaches (1196), though
-at the watershed scale that study's report found gradient a poor predictor (1264), and its sites with juveniles lay
-on segments up to 6.96 % (1263).
+that study's report found gradient a poor predictor at the watershed scale (1264) and its juvenile sites lay on
+segments up to 6.96 % (1263).
 
-Some sources tie steeper reaches to less use or less spawning. In Adsett Creek, habitat for yearlings and older became
-marginal upstream with rapidly increasing gradient and the loss of riparian cover after a fire (1266). Steeper boulder
-and cobble reaches limit spawning in the Table and Anzac (Cowie and Blackman 2003, p. 9, citing Blackman et al. 2001;
-`research/grayling_spawning.md`). In the Atigun most spawning lay in lakes, side channels and tributaries where
-gradient and scour are less severe (1255). Hawkshaw and Shrimpton relay the suggestion that steep canyons are why
-grayling are absent from the watersheds east of the Williston Reservoir (Hawkshaw and Shrimpton 2014, p. 25). Others
-point the other way: in Adsett Creek yearlings and older were densest, per unit of habitat, in the steep sections, which the
-authors suggest grayling preferred (1267); Stamford et al. judge that pools in clear reaches of moderate gradient appear to be a key need of Williston adults, and Hagen and
-Stamford observe fewer adults in Parsnip streams with long low-gradient meanders (both in
-`research/grayling_summer.md`).
+Some sources tie steeper reaches to less use: in Adsett Creek habitat for yearlings and older became marginal upstream
+with rapidly increasing gradient and the loss of riparian cover after a fire (1266); steeper boulder and cobble reaches
+limit spawning in the Table and Anzac (Cowie and Blackman 2003, p. 9, citing Blackman et al. 2001); in the Atigun most
+spawning lay where gradient and scour are less severe (1255); and steep canyons are suggested as why grayling are
+absent east of the Williston Reservoir (Hawkshaw and Shrimpton 2014, p. 25). Others point the other way: in Adsett
+Creek yearlings and older were densest, per unit of habitat, in the steep sections (1267), and Stamford et al. judge
+pools in clear reaches of moderate gradient a key need of Williston adults (`research/grayling_summer.md`).
 
-The values are of rivers and reaches where fry and juveniles were caught in the Williston watershed: 0.1 % on the
-Osilinka (1258), 0.2 % on the Omineca (1259), 0.3 % on the Parsnip (1262), under 0.5 % and 1-2 % on the Table (1260,
-1261). The one rearing set given site by site is Hawkshaw and Shrimpton's: the map segments holding the 27 sites they
-scored as holding juveniles (one grayling of any size) run from 0 to 6.96 % (mean 1.22 %), against 0 to 12.55 % at the 30 without (1263). A watershed's gradient did
-not predict whether juveniles were there, but most of the watersheds had maximum gradients under 2.6 %, which the
-authors offer as one possible reason the test found nothing (1264). For spawning, the only value is the Osilinka reach the authors call a
-spawning and rearing area, inferred from fry (1257). Overwintering fish in Alberta's Little Smoky held reaches of
-0.08-0.33 % (1201, 1268, 1269).
+The values are of Williston rivers and reaches where fry and juveniles were caught: 0.1 % on the Osilinka (1258),
+0.2 % on the Omineca (1259), 0.3 % on the Parsnip (1262), under 0.5 % and 1-2 % on the Table (1260, 1261). Site by site,
+Hawkshaw and Shrimpton's 27 sites scored as holding juveniles (one grayling of any size) lie on segments of 0 to 6.96 %
+(mean 1.22 %), against 0 to 12.55 % at the 30 without (1263); most of their watersheds had maximum gradients under
+2.6 %, one possible reason a watershed's gradient predicted nothing (1264). For spawning, the only value is the
+Osilinka reach inferred from fry (1257). Overwintering fish in Alberta's Little Smoky held reaches of 0.08-0.33 % (1201,
+1268, 1269).
 
 ### Channel width (rearing 1.5 m, spawning 4 m)
 
-No source gives a minimum. In Alaska juveniles appeared to select channels 1-8 m wide and to select against channels
-wider than 14 m (1215, 1216), and adults in the same streams used channels averaging 10 m and selected against those
-under 6 m (1216's note): preferences, not limits. The Northwest Territories review's habitat class for spawning and
-rearing is about 10 m wide (1202, 1214). In the Williston watershed the sites scored as holding juveniles (one grayling of any size) were 0.96 to 43 m
-wetted (1272),
-fry and yearlings were seined in the 60-70 m Parsnip (1271), and yearlings favoured the larger, turbid Parsnip over its
-clear tributaries (1273); other sources place juveniles and fry in small tributaries, or possibly along mainstem
-margins, with no width (1217, 1218, 1274). For spawning, a constructed 3.0 m channel drew spawners (1203), and apart
-from the review's class every other source calls spawning streams small, names rivers, or both, with no width
-(1204-1213, 1270).
+No source gives a minimum. In Alaska juveniles appeared to select channels 1-8 m wide and against those wider than
+14 m (1215, 1216), and adults used channels averaging 10 m (1216's note): preferences, not limits. The Northwest
+Territories review's class for spawning and rearing is about 10 m wide (1202, 1214). In the Williston the sites scored
+as holding juveniles were 0.96 to 43 m wetted (1272), fry and yearlings were seined in the 60-70 m Parsnip (1271), and
+yearlings favoured the turbid Parsnip over its clear tributaries (1273); other sources place juveniles and fry in small
+tributaries or possibly mainstem margins, with no width (1217, 1218, 1274). For spawning, a constructed 3.0 m channel drew
+spawners (1203), and apart from the review's class every other source calls spawning streams small, names rivers, or both, with no width (1204-1213,
+1270).
 
 ### MAD (rearing 0.021 m³/s, spawning 0.2 m³/s)
 
-No source gives a MAD limit. Two give a river's mean daily flow where fry were caught: the Table's 12.9 m³/s, an
-estimate its author suggested could be low, and the Parsnip's 142 m³/s over 1985-1995 (1278, 1279), beside
-partial-year means of the Ingenika and Nation, 75.5 and 104.4 m³/s (1280, 1281). Among the other flows given: on the
-day of peak spawning in a constructed channel, 0.21 and 0.25 m³/s (1224, 1225); Adsett Creek's mean through peak
-spawning, 1.5 m³/s (1276); spawning streams' flows across 34 location-years, 0.096 to 33.90 m³/s (1223); and about
-400 m³/s in the Fond du Lac River, where eggs were found (1226). In Interior Alaska even many bog streams that go dry
-in late summer are used for spawning (1228). Adsett Creek, where fry reared through the summer, measured from below
-detection to about 2.2 m³/s (1277), and the Sukunka pools that held two-year-old juveniles carried 1-15 and 21-65 m³/s
-at sampling (1229, 1230).
+No source gives a MAD limit. Where fry were caught, two give a river's mean daily flow: the Table's 12.9 m³/s, an
+estimate its author suggested could be low, and the Parsnip's 142 m³/s over 1985-1995 (1278, 1279), beside partial-year
+means of the Ingenika and Nation, 75.5 and 104.4 m³/s (1280, 1281). Other flows: 0.21 and 0.25 m³/s on the day of peak
+spawning in the constructed channel (1224, 1225); Adsett Creek's 1.5 m³/s mean through peak spawning (1276); 0.096 to
+33.90 m³/s across 34 spawning location-years (1223); and about 400 m³/s in the Fond du Lac River, where eggs were found
+(1226). In Interior Alaska many bog streams that go dry in late summer are used for spawning (1228). Adsett Creek, where
+fry reared through the summer, measured from below detection to about 2.2 m³/s (1277), and Sukunka pools holding
+two-year-olds carried 1-15 and 21-65 m³/s at sampling (1229, 1230).
 
 ### Stream order (no link value; a size proxy)
 
-At the watershed scale, Hawkshaw and Shrimpton found juveniles absent from study streams below fourth order and both
-present and absent at fourth order and above; order alone predicted presence poorly (1231). Stamford et al. relay the
-study as placing the fry rearing areas, around which they say populations appear centred, in "e.g. 4th order and
-larger" tributaries (1232) and, elsewhere, as
-grayling that "appear more limited to cooler fifth order streams" (1233, citing Hawkshaw and Shrimpton 2014 and
-Ballard and Shrimpton 2009); neither original has a fifth-order statement. Outside the Williston, grayling apparently
-spawned in Adsett Creek, a second-order stream, and their fry reared there through the summer (1283, 1284).
+Hawkshaw and Shrimpton found juveniles absent below fourth order and both present and absent at fourth order and above;
+order alone predicted presence poorly (1231). Stamford et al. relay the study as placing fry rearing in "e.g. 4th order
+and larger" tributaries (1232) and grayling that "appear more limited to cooler fifth order streams" (1233, citing Hawkshaw and Shrimpton 2014 and Ballard and
+Shrimpton 2009), though neither original has a fifth-order statement. Outside the Williston, grayling apparently spawned in Adsett Creek, a
+second-order stream, and their fry reared there (1283, 1284).
 
 ## What this is not
 
-The evidence is the proposed baseline's basis, and it is thin where link needs it most. No source sets a gradient, width or flow value as a limit for grayling: the values are where grayling were found,
-with a review's class and widths fish selected, many of them large Williston rivers and the rest sites and reaches
-across BC, the Northwest Territories, Alaska, Alberta, Saskatchewan and Montana. The capture records are summer
-electrofishing on small and mid-sized streams, with most grayling captures on river polygons outside them, few spring
-visits (175 in May and June) and none aimed at spawning. The FISS workbook records (#281) add 10 grayling sites on
-those streams, none with an effort the tuning reads.
+No source sets a gradient, width or flow value as a limit for grayling: the values are where grayling were found, with
+a review's class and widths fish selected, many of them large Williston rivers. The capture records are summer
+electrofishing on small and mid-sized streams, with most grayling captures on river polygons outside them and none
+aimed at spawning, and the workbooks add 10 sites on those streams. The proposed baseline rests on that, and it is
+thinnest where link needs it most.

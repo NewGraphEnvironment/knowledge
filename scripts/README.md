@@ -50,7 +50,8 @@ data-raw/store_key_map.R  join fraser, pine and peace's documents to their Zoter
       (data/fdis/derived, for 0299); ONLY=passes writes the pass and age CSVs alone
 
 --- FISS individual fish -> size-class evidence (after 0220 on each group, and 0230) ---
-0250  Step 3 fish + Step 2 counts, deduped against FDIS -> data/fiss_evidence.csv (fwapg database (PG* env vars))
+0250  Step 3 fish + Step 2 counts, deduped against FDIS -> data/fiss_evidence.csv, and every site x species x method
+      -> data/fiss_site_species.csv (data-raw/workbook_bcfishobs_class.R's input) (fwapg database (PG* env vars))
 
 --- Life-history timing (independent; re-run only when the template's Gantt CSV changes) ---
 0260  reshape the template's Gantt CSV -> data/life_history_timing.csv   (read with knw_timing_read())

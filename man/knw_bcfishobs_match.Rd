@@ -4,7 +4,13 @@
 \alias{knw_bcfishobs_match}
 \title{Match bcfishobs records to the FDIS site visits they came from}
 \usage{
-knw_bcfishobs_match(conn, visits, species, species_codes = knw_species())
+knw_bcfishobs_match(
+  conn,
+  visits,
+  species,
+  species_codes = knw_species(),
+  table = "bcfishobs.observations"
+)
 }
 \arguments{
 \item{conn}{a \code{DBI} connection to a database holding \code{bcfishobs.observations}.}
@@ -16,6 +22,10 @@ visit, and the per-visit species table \code{species} below.}
 visit and species caught (any code), as \code{0230}'s \code{catch.rds} has them.}
 
 \item{species_codes}{\code{character} the bcfishobs species to read.}
+
+\item{table}{\code{character(1)}, the bcfishobs table read, \code{schema.table}: the
+database's \code{bcfishobs.observations} by default, or a snapshot loaded beside
+it.}
 }
 \value{
 A list: \code{matched}, a \code{tibble} with one row per bcfishobs record and

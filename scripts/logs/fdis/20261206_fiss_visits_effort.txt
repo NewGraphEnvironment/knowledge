@@ -1,0 +1,40 @@
+Workbook effort read before and after #346, 2026-12-06 17:29 UTC
+Inputs: data/fiss_evidence.csv (1736 rows, md5 7314fb642c653374371d9fa1fe284f88); 5 Step 2 forms, 39581 rows (32641 distinct ignoring the group: 6940 repeated by 16 reports parsed in two groups)
+Read before the fix: R/fiss_visits.R at 366c9b8d
+
+1. The evidence: 1553 species rows over 1391 sites
+ watershed_group_code              method sites rows rows_score_before rows_score_after sites_score_before sites_score_after
+                 BOWR      electrofishing     1    1                 0                1                  0                 1
+                 CARR      electrofishing     2    2                 0                2                  0                 2
+                 COTR      electrofishing     3    3                 1                3                  1                 3
+                 LHAF      electrofishing     3    4                 1                4                  1                 3
+                 LNTH      electrofishing   115  115                77              115                 77               115
+                 LPCE boat electrofishing   172  190                 0                0                  0                 0
+                 MIDR      electrofishing     6    6                 0                0                  0                 0
+                 MORK      electrofishing     1    1                 0                1                  0                 1
+                 MURR      electrofishing     8    9                 0                6                  0                 6
+                 PARS      electrofishing     7    7                 0                7                  0                 7
+                 PINE boat electrofishing     7    7                 0                0                  0                 0
+                 PINE      electrofishing    24   25                10               22                  9                21
+                 TABR      electrofishing     1    1                 1                1                  1                 1
+                 TAKL      electrofishing     9    9                 0                0                  0                 0
+                 UHAF boat electrofishing    29   30                 0                0                  0                 0
+                 UHAF      electrofishing    61   62                 0               62                  0                61
+                 UNTH      electrofishing    24   24                 2               24                  2                24
+                 UOMI      electrofishing     2    2                 0                2                  0                 2
+                 UPCE boat electrofishing   636  749                 0                0                  0                 0
+                 UPCE      electrofishing    30   36                 5               36                  5                30
+                 WILL      electrofishing     1    1                 0                1                  0                 1
+                 <NA> boat electrofishing    17   18                 0                0                  0                 0
+Electrofishing sites with seconds: 96 before, 268 after; seconds summed over sites: 161,061 before, 322,030 after
+Rows that newly score: 190 over 182 sites; rows that stop scoring: 0
+
+2. Every Step 2 site with electrofishing rows: 4759; with seconds before 3316, after 4386
+Sites read for the first time: 1249; seconds withheld (a pass recording two seconds): 179; seconds lowered: 2277
+Site 58721:179: NA s before, 1936 s after; site 17042:72: 1962 s before, 327 s after
+Direct site x method_number x pass sum: 4386 sites, 3,194,871 s; the fixed read: 4386 sites, 3,194,871 s
+
+Boat electrofishing, presence-only: 1771 sites, 1770 with seconds (a report parsed in two groups counted under the first)
+  wsg sites
+ PINE  1013
+ UPCE   758
