@@ -15,3 +15,22 @@ not, each fixed and measured again here:
 
 The cut leaves no sentence that was found short twice. No member was added by these fixes beyond the five rewritten
 sentences above.
+
+## Round 6 (the merge and the Phase 3 fold), 2026-12-06
+
+Round 6 (`review-round6.md`) listed every prose sentence of the folded `research/grayling_habitat.md` against the
+pre-fold file and its sources, and checked the merge, the NEWS line and the README row. Eight sentences of the fold did
+not hold; none was inside an earlier review fix. Each fix restores the pre-fold wording, measured here:
+
+| sentence | fix | measured against | verdict |
+|---|---|---|---|
+| "The 54 steeper visits caught 5" | "The 54 visits over 8 % caught 5" | the gradient table: 8-12 % 49 visits, 5 caught; > 12 % 5 visits, 0 | holds |
+| "115 grayling rows (data rows 1190-1304)" | "115 grayling rows from #140" | `data/literature_evidence.csv`: 145 GR rows (903-1304), 115 from row 1190 on | holds |
+| "every other source calls spawning streams small" | "apart from the review's class" restored | row 1202, the review's ~10 m class | holds |
+| "small tributaries or mainstem margins" | "possibly" restored | row 1274's "may" | holds |
+| grayling as "more limited to cooler fifth order streams" | "appear" restored | row 1233's hedge | holds |
+| workbook presences' cause | the pre-fold sentence: only the sites where a grayling was | `data-raw/grayling_workbook_use.R` takes the GR rows | holds |
+| "The pattern holds under a logit link…" | names the three low classes, as before the fold | the grayling-use log's sensitivity table | holds |
+| "So the retune says nothing about the width floor" | the pre-fold reason restored: the start moves only the gradient | the retune table: every one-SE pick at 5.49 % | holds |
+
+The merge (both sides kept), the NEWS line and the README row held in round 6.

@@ -76,8 +76,8 @@ link's MAD floor with `default`'s gradient.
 At 1.96 SE the region holds each start on the published tables, so the picks there are the starts. The best-scoring
 rules, two tied on each reading, are `width>=2|g<=0.0549|Q50@D500` (published) and `width>=1|g<=0.0549|Q50@D500`
 (#92's): from either start the pick sits two parts from them (size and the near-river exception), and the flow pick one
-part on the published tables and two on #92's (`research/baseline_anchoring.md`). So the retune says nothing about the
-width floor or the exception. Nor is it an independent check of the rearing gradient, which rests partly on the
+part on the published tables and two on #92's (`research/baseline_anchoring.md`). The proposed start moves the gradient to where every one-SE pick
+already was, so the retune says nothing about the width floor or the exception. Nor is it an independent check of the rearing gradient, which rests partly on the
 capture records the tuning scores (decided at #280's plan gate). Spawning is not retuned: the tuning reads spawner
 evidence for bull trout alone, so `GR_spawn` is `no_response`.
 
@@ -115,7 +115,7 @@ mid-sized streams.
 | > 12 % | 5 | 0 | none caught |
 
 The catch rate does not fall across link's spawning limit (2.49 %) or its rearing limit (3.49 %): every class up to
-5.49 % has an interval that holds 1. The 54 steeper visits caught 5, too few to read.
+5.49 % has an interval that holds 1. The 54 visits over 8 % caught 5, too few to read.
 
 | width (m) | visits | with grayling | rate ratio (95 % interval) |
 |---|---|---|---|
@@ -148,8 +148,8 @@ Below 0.021 m³/s grayling were caught about a third as often as at 0.2–0.5 m�
 (any-fish ratio 0.143), and among those that did, grayling were caught about as often (0.939, 0.333–2.085). From 0.021
 to 5 m³/s every interval holds 1; the four visits over 5 m³/s caught none, since larger rivers are river polygons, which the population leaves out.
 
-The pattern holds under a logit link and with river-polygon visits added back, though the classes from 2 to 5.49 % then
-read somewhat lower (0.62–0.78). Code 2 of link's grayling access is set by grayling records upstream, so it is never
+Channels under 2 m, MAD under 0.021 m³/s and gradients of 5.49–8 % stay low under a logit link and with river-polygon
+visits added back, though with river polygons the classes from 2 to 5.49 % read somewhat lower (0.62–0.78). Code 2 of link's grayling access is set by grayling records upstream, so it is never
 used; access enters only as the tuning's barrier test. Summer electrofishing samples rearing, not spawning: 1,357 of
 the 1,580 visits were fished in July to September, and the 175 in May and June caught grayling on 11.
 
@@ -180,8 +180,8 @@ Atlas line's edge type, flow and width, and follows this file's population:
 lie on side channels and connectors. The 10 stream sites fall in the classes where FDIS's grayling were caught (eight
 at or under 3.49 %, all but one at or over 0.021 m³/s), and 5 carry the fished area the reader needs, though no tuning
 reads the workbook tables yet; one lies within 50 m of an FDIS visit on the same stream in the same month. They change nothing above or in
-the proposed baseline. Since `0250` keeps a site only where a kept species was caught, these are presences without the
-visits that missed grayling, so they sit in their own table, `data/gr_use_workbook.csv`, with raw counts and no model.
+the proposed baseline. `0250` keeps a site only where a kept species was caught, and these are only the sites where a grayling was, so
+they are presences without the workbook visits that missed grayling, so they sit in their own table, `data/gr_use_workbook.csv`, with raw counts and no model.
 
 ## Hagen et al.'s critical-habitat segments
 
@@ -194,7 +194,7 @@ Williston's grayling live and are protected, not where small-stream rearing stop
 
 ## What the literature says about each value
 
-`data/literature_evidence.csv` holds 115 grayling rows (data rows 1190-1304), each a verbatim quote checked by
+`data/literature_evidence.csv` holds 115 grayling rows from #140 (data rows 1190-1304), each a verbatim quote checked by
 `scripts/0280-literature-verify.R` and audited for meaning against its page, cited below by data row. Most say where
 grayling were found, not where they could not live.
 
@@ -229,8 +229,8 @@ No source gives a minimum. In Alaska juveniles appeared to select channels 1-8 m
 Territories review's class for spawning and rearing is about 10 m wide (1202, 1214). In the Williston the sites scored
 as holding juveniles were 0.96 to 43 m wetted (1272), fry and yearlings were seined in the 60-70 m Parsnip (1271), and
 yearlings favoured the turbid Parsnip over its clear tributaries (1273); other sources place juveniles and fry in small
-tributaries or mainstem margins, with no width (1217, 1218, 1274). For spawning, a constructed 3.0 m channel drew
-spawners (1203); every other source calls spawning streams small, names rivers, or both, with no width (1204-1213,
+tributaries or possibly mainstem margins, with no width (1217, 1218, 1274). For spawning, a constructed 3.0 m channel drew
+spawners (1203), and apart from the review's class every other source calls spawning streams small, names rivers, or both, with no width (1204-1213,
 1270).
 
 ### MAD (rearing 0.021 m³/s, spawning 0.2 m³/s)
@@ -248,7 +248,7 @@ two-year-olds carried 1-15 and 21-65 m³/s at sampling (1229, 1230).
 
 Hawkshaw and Shrimpton found juveniles absent below fourth order and both present and absent at fourth order and above;
 order alone predicted presence poorly (1231). Stamford et al. relay the study as placing fry rearing in "e.g. 4th order
-and larger" tributaries (1232) and grayling as "more limited to cooler fifth order streams" (1233, citing Hawkshaw and Shrimpton 2014 and Ballard and
+and larger" tributaries (1232) and grayling that "appear more limited to cooler fifth order streams" (1233, citing Hawkshaw and Shrimpton 2014 and Ballard and
 Shrimpton 2009), though neither original has a fifth-order statement. Outside the Williston, grayling apparently spawned in Adsett Creek, a
 second-order stream, and their fry reared there (1283, 1284).
 
