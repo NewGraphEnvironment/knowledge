@@ -74,6 +74,12 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
    current snapshot, stated with its count and newest real date; the filed issue loads the fresh schema and rereads
    class 3 through that argument.
 
+### Decided in Phase 2 (the owner, 2026-12-06)
+
+4. **The match tolerance:** the same day and 100 m, exact species (asked because the class-3 count moved across the
+   sensitivity table: 4,338 units at 50 m, 3,505 at 100 m, 2,934 at ±1 day and 250 m, of 26,493 placeable dated
+   units). The full table goes in the log and `research/fdis_export.md`, so the spread is stated beside the rate.
+
 ## Phase 0: start conditions
 
 - [x] At the resume (2026-12-06) #344 (move 30) was a parked plan, unmerged; the owner's word then: build Phases 1 and 2
@@ -124,7 +130,7 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 ## Phase 2: workbook records classed against bcfishobs (batch 45, #333)
 
 - [ ] Before building: the same member re-check as Phase 1 (`--batch 45`).
-- [ ] Measure first, on report-keyed matches: workbook-site-to-record distances; how many units each date and species
+- [x] Measure first, on report-keyed matches: workbook-site-to-record distances; how many units each date and species
   rule takes; the sensitivity table; settle the default in `findings.md` (ask the owner only if the counts move
   materially).
 - [ ] `0250` writes `data/fiss_site_species.csv` (decided above); rerun `0250`: the four existing outputs byte-identical,

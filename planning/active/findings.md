@@ -71,3 +71,23 @@ Over the five groups' tracked `fiss_step2_fishcoll_<wsg>.csv`, bound as `0310` b
   So a site with a conflicting pass reads no seconds (its area still reads), and a missing pass or method number is a
   key value of its own (its rows repeat one seconds in 1,986 of the 2,251 such keys, 88 record none).
 - Boat electrofishing: 7,978 rows on 1,771 sites (1,770 with seconds); presence-only by gate answer 1.
+
+## Workbook units against bcfishobs, measured before the classes (2026-12-06, Phase 2)
+
+On the database's `bcfishobs.observations` (375,959 records, newest real `observation_date` 2026-10-10), keyed by the
+record's EcoCat report (`acat_report_url`'s `reportId`):
+
+- `data/fiss_site_species.csv` (0250's new table): 26,703 site × species × method rows over 213 reports; 26,493
+  placeable and dated. All 213 reports carry bcfishobs records, 25,005 of them, every one FDIS-keyed; 13,539 from a
+  collection in the export (14 only through `data/fdis_repeat_surveys.csv`). The rest are FDIS collections the
+  electrofishing-only export lacks, so class 2 is mostly other methods.
+- Of the 23,512 records with a same-report, same-species, same-date unit, the nearest sits at 0 m for 61.9 %, within
+  10 m for 75.1 %, 50 m 93.1 %, 100 m 96.6 %, 250 m 97.7 % (99th percentile 5.1 km).
+- Units matched (rows of the table, before collapsing methods): same day 50 m 22,155; ±1 day 50 m 22,287; same day
+  100 m 22,988; ±1 day 100 m 23,136; same day 250 m 23,404; ±1 day 250 m 23,559. Char pooled (BT, DV and hybrids)
+  gives the same counts at every setting. The owner chose the same day and 100 m.
+- At the default, the unmatched rows' nearest same-report, same-species, same-date record sits a median 746 m away
+  (10th percentile 128 m): other sites, not a tolerance edge. 1,333 unmatched rows have no record of their report and
+  species at all. 483 carry a species label the codes table does not read; of those labels only `ACT` and `TP` are
+  bcfishobs codes (`WSC`, `PMC`, `YSU`, `NFP` are not), so a unit whose species bcfishobs never codes is set apart as
+  unmatchable, not counted as new.
