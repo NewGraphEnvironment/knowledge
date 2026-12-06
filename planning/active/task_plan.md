@@ -131,7 +131,7 @@ and files the rest (#358's rule for a batch that is more than one PR).
 
 ## Phase 3: Wrap-up
 
-- [ ] `devtools::test()` passes (the package tests do not read these scripts; the batch checks above carry the weight).
+- [x] `devtools::test()` passes (the package tests do not read these scripts; the batch checks above carry the weight).
 - [ ] `/code-check branch` over the whole branch, three-round floor.
 - [ ] `/planning-archive`, then `/gh-pr-push` with `Bump: patch` and `Closes #337`, `Closes #334`, `Closes #338` and
   `Closes #358` in the body.
