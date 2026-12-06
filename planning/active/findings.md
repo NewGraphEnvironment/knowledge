@@ -217,3 +217,7 @@ Applied to `origin/main`'s file at 2dfe4d75 (`patch -p0` style hunks, no context
   cited also by `research/habitat_literature.md` ("Spawning", added by PR #367), now in #369's body;
   `R/compare_rules.R:167` still passes no `near_river_lfid`, `R/known_spawning.R:112` does; `DESCRIPTION` has no
   `fresh` floor. Stale move-status prose fixed in the gradient track line, batch 49 and #358's body.
+- Round 4: moves 30, 32, 33 and 34 were claimed during the go (in-flight labels 05:53 to 05:55 UTC, 2026-12-06). Move
+  32's parked plan (`0e40df6f`, after #345's body gained batch 51 at 05:55:57) carries batch 51 and waits on move 30
+  in its Phase 0, so the drafted order holds; the file's `**Verified:**` line now records the claims, and #345's body
+  says its plan is parked and builds once move 30 has merged.

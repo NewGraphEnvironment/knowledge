@@ -90,7 +90,9 @@ words since #323 added to it (2,750 before PR #362), filed for the next pass to 
 before · the pass's own issue, #368 · #355 joins move 8 as batch 50; #359 joins move 32 as batch 51; #365 named on the
 habitat-map track; #361, named only in passing since #76 was deleted, named on the habitat-map track in #76's place; no
 closures, no new move; at the go (re-listed 2026-12-06, 80 open), seven of the 87 had closed since the report (moves 23
-and 29 merged, and #331 on the baselines track), and #275, which move 23's gate left for this pass, became a single
+and 29 merged, and #331 on the baselines track), and #275, which move 23's gate left for this pass, became a single; moves 30, 32, 33 and 34 were
+claimed during the go (2026-12-06, 05:53 to 05:55 UTC); move 32 parked its plan after #345's body gained batch 51, so
+it carries batch 51 and builds after move 30
 
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
