@@ -56,3 +56,19 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1 (batch 48), 2026-12-06
+- Completed: #337 (`0280` through `crd_zot_snapshot()`, logs byte-identical to main's), the copy check and docs; #334
+  (`0153`'s collection listing, the four sets, re-file onto the existing parent, URL encoding), the upload check;
+  FRAN 59949 re-filed live onto `B69BRMZQ`.
+- Commits: aea71b46, d54931f4, 273c2425, (0153 URL encoding), 664b59c1.
+
+## Phase 2 (batch 49), 2026-12-06
+- Completed: `data-raw/store_key_map.R` and the 405-row map, `0154` and `0156` on it, `corpus_tags.csv` (27 predicted
+  rows), docs; follow-up issues #372-#376.
+- Commits: 7aec25c1 and the WIP and log commits before and after it, 2b3ad296.
+
+## Phase 3, 2026-12-06
+- `devtools::test()`: 2847 passed, 0 failed, 4 skipped. `/code-check`: 7 rounds, ended on an enumeration
+  (`review-verdict.md`, reviewed d4043598).
+- Next: `/planning-archive`, `/gh-pr-push`.

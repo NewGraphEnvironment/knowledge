@@ -80,7 +80,7 @@ missed (`scripts/README.md`'s `0153` section, `research/README.md`, the copy che
   `B69BRMZQ`, which has no child at all, so only the landing tests new behaviour; the trashed-child case is the fake's.)
   Read report 59949's EcoCat page (documents, sizes) first; then file it (`--reports FRAN:59949`) and confirm in the
   Web API that its documents landed on `B69BRMZQ` and no second parent exists. Log under `scripts/logs/rag/`.
-- [ ] `/code-check` on the batch's diff.
+- [x] `/code-check` on the batch's diff (batch 48: round 1; batch 49: rounds 2-7, over the whole branch).
 
 ## Phase 2: Batch 49: Every store document joined to its Zotero item (#338)
 
@@ -127,20 +127,20 @@ and files the rest (#358's rule for a batch that is more than one PR).
 - [x] File, each naming move 34 (#358) and placed nowhere in `planning/backlog.md`: the duplicate parents in the group
   library (29 report ids on more than one live parent, 20 of them `fraser`'s, with the keys); and per the owner's
   answers, the `fraser` dedup run and push (decision 1) and each store rebuild (decision 2). Name them in the PR body.
-- [ ] `/code-check` on the batch's diff.
+- [x] `/code-check` on the batch's diff (batch 48: round 1; batch 49: rounds 2-7, over the whole branch).
 
 ## Phase 3: Wrap-up
 
 - [x] `devtools::test()` passes (the package tests do not read these scripts; the batch checks above carry the weight).
-- [ ] `/code-check branch` over the whole branch, three-round floor.
+- [x] `/code-check branch` over the whole branch, three-round floor.
 - [ ] `/planning-archive`, then `/gh-pr-push` with `Bump: patch` and `Closes #337`, `Closes #334`, `Closes #338` and
   `Closes #358` in the body.
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each batch, then once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each batch, then once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved:
