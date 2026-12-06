@@ -29,8 +29,9 @@ depth, velocity and substrate values are the evidence table's grayling rows, and
   In the Williston Reservoir watershed they complete their lives in rivers, often below headwater lakes; only the
   Toodoggone (upper Finlay) is known to hold a lake-inlet spawning population. They do not live in the reservoir,
   though eDNA and stray captures suggest some move through it.
-- **What limits them.** Hagen et al. 2026 name the loss of large-river habitat under
-  Williston Reservoir, warm water, sediment and turbidity, flow, and barriers.
+- **What limits them.** Hagen et al. 2026 name the loss of large-river habitat under Williston Reservoir, water
+  temperature, and sediment and turbidity. In the Sukunka a missing year class was put down to high flows, and the Northwest
+  Territories review names unimpeded passage as a key requirement.
 
 ## What are the forms, and do they mix?
 
