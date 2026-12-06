@@ -177,7 +177,7 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 - [x] Tests pass (`devtools::test()`, `NOT_CRAN=true` for single-file reruns)
 - [x] `lintr` per file, linter and line against a worktree of `origin/main`: no new lint
 - [x] `devtools::document()` and `pkgdown::check_pkgdown()` clean
-- [ ] `/code-check branch` clean (three-round floor)
+- [x] `/code-check branch` clean (three-round floor): Phases 1 and 2, five rounds, ended by enumeration; Phase 3 needs its own round
 - [ ] The public sweep over the branch's tracked files and commit messages: no host, machine or service names in the new
   logs, research files, NEWS or the PR body
 - [ ] PWF checkboxes match landed work
