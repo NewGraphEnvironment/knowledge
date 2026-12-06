@@ -200,3 +200,14 @@ Applied to `origin/main`'s file at 2dfe4d75 (`patch -p0` style hunks, no context
 | Error | Resolution |
 |-------|------------|
 | The shell's `diff` is git's, coloured, so a diff of the draft carried escape codes | `/usr/bin/diff` |
+
+## The build, 2026-12-06
+
+- Re-list at the go: 80 open against 87 frozen; `GO-CLOSED` #263, #266, #267, #343 (PR #364), #304, #307 (PR #363),
+  #331 (PR #367); no `GO-NEW`; no row waits on a PR. Coverage: all 87 placed once #275 became a single.
+- Filed #369 (`research/parameter_sets.md` fold), for the next pass to place; labelled #361 `track:habitat-map`; edited
+  #177 (batch 50) and #345 (batch 51, and its waits sentence: move 30, and moves 23 and 29 merged).
+  `members_check.sh --list` reads #355 in batch 50 and #359 in batch 51.
+- Public scan (`public_leak_scan`) of `planning/backlog.md`, both umbrella bodies and #369's body: clean.
+- Tick check: every open move ticks cleanly on a copy. `lanes`: new pairs 30/32 (32 waits on 30), and 13, 25, 26
+  against 32, each already ordered by `waits on`. Model read: every open move in the rubric.

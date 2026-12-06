@@ -81,6 +81,17 @@ filed for the next pass to place, and the other thirteen carried as before · th
 45, which opens move 32; #348 and #349 join move 8 as batch 46; #318 leaves the singles for batch 47; #351 named on the access track; #281 done in PR #347; one closure, #339, agreed after the code check (2026-12-05); move 8 opens on the owner's
 word at this pass's gate (2026-12-05), after moves 13 and 27
 
+**Verified:** 2026-12-05 against 87 open issues · **Produced by:** a read of the 3 open issues the file did not name
+(#355, #359, #365) and their comments; each premise checked against `origin/main` 2dfe4d75 (`knw_compare_rules()` passes
+`near_river_table` to `fresh::frs_habitat_predicates()` with no `near_river_lfid` and `DESCRIPTION` sets no `fresh`
+floor, while fresh 0.57.1 is installed; `research/grayling_habitat.md` still holds the workbook-effort sentences #346
+rewrites); the research-file check, which flagged eleven files: one new issue (#369), for `research/parameter_sets.md`, at 5,125
+words since #323 added to it (2,750 before PR #362), filed for the next pass to place, and the other ten carried as
+before · the pass's own issue, #368 · #355 joins move 8 as batch 50; #359 joins move 32 as batch 51; #365 named on the
+habitat-map track; #361, named only in passing since #76 was deleted, named on the habitat-map track in #76's place; no
+closures, no new move; at the go (re-listed 2026-12-06, 80 open), seven of the 87 had closed since the report (moves 23
+and 29 merged, and #331 on the baselines track), and #275, which move 23's gate left for this pass, became a single
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and
@@ -105,7 +116,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 5 | #174 | 8, 9: timing table and NuSEDS, flow in windows (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/229 | — | — | — |
 | - [x] 6 | #175 | 10, 18: location error against flow resolution, the FDIS load's outputs (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/247 | A | — | opus |
 | - [x] 7 | #176 | 11: FISS parser, gradient and PINE (3 issues; batches 12 and 27 left unplaced at the gate, recorded in #176's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/249 | B | — | opus |
-| - [ ] 8 | #177 | 13, 23, 46: promotion cargo, tuning-code fixes, retunes on wet's discharge and link's full network (6 issues) | open: the owner's word for the next full retune came at the 2026-12-04 pass's gate; #349's run waits on link's re-model of its full build, and the promotion on the owner's word after the candidates | E | 12, 13, 19, 27, 32 | fable then opus |
+| - [ ] 8 | #177 | 13, 23, 46, 50: promotion cargo, tuning-code fixes, retunes on wet's discharge and link's full network, the comparison on current fresh (7 issues) | open: the owner's word for the next full retune came at the 2026-12-04 pass's gate; #349's run waits on link's re-model of its full build, and the promotion on the owner's word after the candidates | E | 12, 13, 19, 27, 32 | fable then opus |
 | - [x] 9 | #178 | 14: fish-passage literature, the access track's first piece (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/237 | C | — | fable then opus |
 | - [x] 10 | #179 | 16, 22: library, keys and our own prose; OCR of the scanned PDFs (2 issues; two of batch 16's members and the rest of #13 left unplaced at the gate, recorded in #179's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/252 | C | 9 | opus |
 | - [ ] 11 | #180 | 17: report-priority pipeline for any group (3 issues) | **waiting** on Al's word to resume the report-priority work, parked 2026-09-04 | C | 10, 34 | opus |
@@ -129,15 +140,20 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 29 | #343 | 42: research files folded, the second PR (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/364 | I | 31 | sonnet |
 | - [ ] 30 | #344 | 43: research files folded, the last PR (2 issues) | open | T | 29, 31 | sonnet |
 | - [x] 31 | #342 | 44: research files re-verified (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/356 | U | — | sonnet |
-| - [ ] 32 | #345 | 45: the workbook second source, its effort read (2 issues) | open | I | 23, 29 | opus |
+| - [ ] 32 | #345 | 45, 51: the workbook second source, its effort read, `research/grayling_habitat.md` folded after it (3 issues) | open | I | 23, 29, 30 | opus |
 | - [ ] 33 | #357 | 47: kokanee and sockeye items: duplicates merged, scans OCRed (3 issues) | open | V | 23 | sonnet |
 | - [ ] 34 | #358 | 48, 49: Zotero tooling after move 22, every store document joined to its Zotero item (3 issues) | open | W | 23 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
-so under #361's open terms); #331 next, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
-#101; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
+so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
+#101, which when un-parked comes after move 8's batch 50, since both edit `R/compare_rules.R`; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and habitat-map (#301,
-`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and its `knowledge/fdis/v3` upload waits on Al's word, one of its two routes being move 8's evidence rebuild; #276
+`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and its `knowledge/fdis/v3` upload waits on Al's word, one of its two routes being move 8's evidence rebuild; #365, in
+flight, makes `0299` publish v3 from the restored published build, the route batch 46's gate names as going up
+first, so it comes before that upload; #361, the terms of
+the sources `inst/NOTICE.md` lists as unsettled, in deleted #76's place, ordered against nothing but the moves that edit
+`inst/NOTICE.md` (moves 25 and 26), whichever merges second merging `main` in; a removal of any file it lists is a
+stored-data decision of its own, which becomes a batch at the next pass; #276
 done in PR #325; then #302 and #303, in #301's order), access (#132, `track:access`: #234 first, in move 9; #351, swim speeds quoted from Katopodis and Gervais (2016)'s database
 into `data/literature_evidence.csv` and set against Bell's in `research/access_gradients.md`, appended rows only, so it
 is ordered against nothing; then #238, the records above modelled gradient barriers, after move 32, whose match of records to the surveys behind
@@ -220,6 +236,8 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 47 | #357 | kokanee and sockeye items: duplicates merged, scans OCRed: #353, #352, #318 | 3 | which item each merge keeps; whether the two Fraser sockeye maps are worth a document each; which of #318's six catalogue captures is kept | — | one sitting with Zotero and the Web API key, one sync, one update and push of each store that held a dropped copy or a scan |
 | 48 | #358 | Zotero tooling after move 22: #337, #334 | 2 | — | likely | one review of the repo's Zotero read and write code; #334's re-file is the filing batch 49 may run |
 | 49 | #358 | every store document joined to its Zotero item: #338 | 1 | whether the unfiled harvest reports go into Zotero first; whether `peace` is rebuilt, renaming every document | — | after batch 48's re-file fix, through which the harvest reports would be filed |
+| 50 | #177 | the comparison on current fresh: #355 | 1 | — | likely | the move's candidate comparison (`0330`) is the first run that needs it; a unit test checks the fix |
+| 51 | #345 | `research/grayling_habitat.md` folded: #359 | 1 | — | likely | batch 45's #346 rewrites the file's workbook-effort sentences first; one read of the file serves both |
 
 ### 1. Evidence-build and test fixes
 
@@ -894,6 +912,38 @@ cred's record, or stay harvest stores with a map; whether `peace` is rebuilt, re
 **Touches:** `data/zotero_key_map.csv`, `scripts/0150-store.R`, `scripts/0154-corpus-tag.R`, `scripts/0156-rag-dedup.R`, `data/corpus_tags.csv`,
 a new `data-raw/store_key_map.R`
 
+### 50. The comparison on current fresh
+
+- [ ] Carried by move 8, #177
+
+#355 (found by the Plan review of #323's plan, 2026-12-04): `knw_compare_rules()` builds each predicate through
+`fresh::frs_habitat_predicates(near_river_table = )` and passes no `near_river_lfid`, which fresh 0.54.0 and later
+require, so `0330` stops for chinook, and any species whose `default` resolves a near-river pair, before it compares
+anything. The fix passes `near_river_lfid` as `frs_habitat_classify()` does, raises `DESCRIPTION`'s `fresh` floor to
+match, and adds a test that compiles the predicates for a species with a near-river pair under the installed fresh:
+the compile is a closure inside `knw_compare_rules()`, so it moves into a helper in `R/compare_rules.R`, and the test
+builds its own near-river parameter list, so it runs without link's configs or the database. `R/known_spawning.R`
+(#323) already passes it. It joins this move because the move's candidate comparison is the first run that needs it;
+the unit test checks the fix. fresh's open work: a backlog move on its connectivity step and
+parameter reads edits `R/frs_habitat_predicates.R` and the connectivity step this function calls, so the fix is read
+against fresh as it stands when the move runs (0.57.1 installed here, 0.60.1 released).
+
+**Touches:** `R/compare_rules.R`, `tests/testthat/test-compare_rules.R`, `DESCRIPTION`
+
+### 51. `research/grayling_habitat.md` folded
+
+- [ ] Carried by move 32, #345
+
+#359 (filed by the 2026-12-04 second pass): `research/grayling_habitat.md` is 3,985 prose words against the
+research-file check's 3,000, since #280's baseline and retune (PR #341) and #281's workbook records (PR #347). The fold
+keeps the path and every heading another file cites (`research/README.md`, `research/baseline_anchoring.md`,
+`CLAUDE.md`, `data-raw/README.md`, `inst/NOTICE.md` and `NEWS.md` name it), leads with what is now known, and drops the
+sections stacked by the issue that added them; `research/README.md`'s row says what the file now covers. It comes after
+batch 45 in the same move, because #346 rewrites the file's workbook-effort sentences: one read of the file serves both. It
+brings `research/README.md` into the move, which move 30's folds also edit, so move 32 now waits on move 30 as well.
+
+**Touches:** `research/grayling_habitat.md`, `research/README.md`
+
 ## Singles
 
 - #51: age-0 length against degree-days, its own analysis of FDIS lengths and station temperatures
@@ -921,6 +971,10 @@ a new `data-raw/store_key_map.R`
 - #329: fold `research/field_gradient.md` into one topic statement once the gradient track's #320 and #322, which
   both add to it, have landed, so the fold is done once, and after moves 29 to 31, which edit `research/README.md` and
   `research/fdis_export.md`, whose citations of it the fold keeps (model: sonnet)
+- #275: the `beaver` and `floodplain` literature stores, split from move 23 at its gate (2026-12-04) and left for this
+  pass; no open move shares its build (`0270`, then `0150` build and push, in one sitting), so it stands alone. Its
+  gate settles the collections (none is yet named for either store), each scope and build list, and how a search reads
+  both stores (model: opus)
 
 ## Closed and transferred
 
@@ -943,3 +997,6 @@ a new `data-raw/store_key_map.R`
 - #339: closed by this pass's PR on the owner's word (2026-12-05): every ask met, since the archive's batch of 2026-11-29
   holds the `fdis_sites.csv` the methodology bundle pins and #219 records a fresh `PULL=TRUE` restore that gave it
   (2026-12-04)
+- #263, #266, #267, #343: closed since the report, done in PR #364 (move 29)
+- #304, #307: closed since the report, done in PR #363 (move 23)
+- #331: closed since the report, done in PR #367 (baselines track)
