@@ -66,7 +66,7 @@ No plan gate was held in the pane: this baseline was drafted by a session `/back
 
 - [x] `scripts/README.md`: the sentence "Seven of its scans have no text layer and are not in the store until OCR'd" (under the `sockeye_kokanee` store) says what holds now, naming any map left as a scan; the `0275` bullet notes the `patch` route for a pair with no stored PDF
 - [x] `CLAUDE.md` and `research/kokanee_sockeye.md` only where they name a dropped key or a changed fact (grep each key and each sentence; neither names the scans today)
-- [x] `NEWS.md`: add a development-version heading above 0.10.2 with one entry, the counts measured from the verdicts file (merges, OCRed scans, documents added to each store); the PR body carries `Bump: patch`, since no `R/` file changes
+- [x] `NEWS.md`: add a development-version heading above the newest release (0.10.2 when planned, 0.10.3 after main moved) with one entry, the counts measured from the verdicts file (merges, OCRed scans, documents added to each store); the PR body carries `Bump: patch`, since no `R/` file changes
 - [x] File each piece that proved to be its own work as an issue naming move 33 (placed nowhere in the backlog file)
 
 ## Validation
