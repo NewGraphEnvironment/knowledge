@@ -16,7 +16,7 @@ children, paged by `start` and `limit`), `/collections/<key>/items/top`'s
 `meta.numChildren` counts trashed children too, and an attachment holds an `md5` only once
 its file is registered. 0153's EcoCat reads are stubbed: `report_page()` returns a report
 of two chosen documents (`report_<id>.pdf`, `data_<id>.xls`) and `fetch()` serves their bytes.
-The re-filing cases (u)-(ac) run 0153's own `__main__` block (taken from its source by
+The re-filing cases (u)-(ac) and (ae) run 0153's own `__main__` block (taken from its source by
 `ast`, so the same cases run against any copy of 0153) on the fake, with `--reports`.
 
 Cases:
@@ -470,6 +470,13 @@ def case_w():
     assert fake.items[empty]["data"].get("deleted"), f"the empty attachment is live\n{out}"
     docs = live_docs(fake, par)
     assert set(docs) == {"report_102.pdf", "data_102.xls"} and all(docs.values()), f"live documents: {docs}\n{out}"
+    # an upload that fails leaves the empty attachment of its name live
+    fake2 = Fake({"s3": "http"})
+    install(fake2)
+    par2 = report(fake2, "102")
+    empty2 = doc_attachment(fake2, par2, "report_102.pdf")
+    out2 = run_main(["--reports", f"{CODE}:102"])
+    assert not fake2.items[empty2]["data"].get("deleted"), f"trashed the empty attachment after a failed upload\n{out2}"
     return [ln.strip() for ln in out.splitlines() if ln.strip().startswith(CODE + " 102")][0]
 
 

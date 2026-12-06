@@ -193,3 +193,7 @@ with New Graph's own reports filed as items), each naming move 34 and placed now
   calls `z.doc_name()` (a `doc_name()` that returns the quoted name now fails (ad)); the two sentences say what the dry
   run prints. Upload check 31 of 31; against `main`'s `0153` 23 of 31.
 - Round 5 (the fix commit): both fixes right; one more copy of the dry-run claim, case (ac)'s printed label, fixed.
+- Round 6 (the enumeration of the upload check's 31 labels, its (a)-(ae) case list and its description of the fake):
+  two overclaims, fixed. (w) said the empty attachment is trashed once its file lands, but no case failed the upload:
+  (w) now also fails it (`s3` refused) and asserts the empty one stays live, and trashing before the upload fails (w);
+  the `__main__` note named (u)-(ac) and left out (ae). The rest hold.
