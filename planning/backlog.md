@@ -120,7 +120,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 20 | #272 | 29: research files folded into topic statements (9 issues; PR #293 closed four) | done: https://github.com/NewGraphEnvironment/knowledge/pull/293 | K | — | sonnet |
 | - [x] 21 | #273 | 30: dormant Zotero libraries merged, personal library triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/298 | L | — | opus |
 | - [x] 22 | #306 | 31, 32: `0270`'s uploads and entities, `0150` on cred's item record and WAL read (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/340 | M | 20, 24 | opus |
-| - [ ] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (1 issue; one member left unplaced at the gate, recorded in #307's body) | open: #275 left unplaced at the gate, 2026-12-04 | N | 20, 22 | fable then opus |
+| - [x] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (1 issue; one member left unplaced at the gate, recorded in #307's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/363 | N | 20, 22 | fable then opus |
 | - [x] 24 | #308 | 34: the evidence gate passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/316 | O | — | sonnet |
 | - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24, 29, 30, 31, 32, 34 | opus |
 | - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 22, 23, 25, 29, 30, 31, 32 | opus |
@@ -593,7 +593,7 @@ which edits that file too.
 
 ### 33. Two new literature stores
 
-- [ ] Carried by move 23, #307
+- [x] Carried by move 23, #307 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/363)
 
 #304 (telling kokanee from sockeye in BC presence records: a collection, a store and `research/kokanee_sockeye.md`
 with a counting rule link's open kokanee issue can adopt), carried on its own: it runs `0270`, `0150` build and push
