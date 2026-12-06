@@ -2,7 +2,7 @@
 
 mode: branch
 ended: enumeration
-rounds: 5
+rounds: 6
 inside-fix: yes
-reviewed: 8872bf6fb6f19c96f1d173572cbac89213359e82
-set: the 47 restatements and 13 stops round 5 enumerated, the 5 that failed fixed and measured again (review-enumeration.md)
+reviewed: c9a1e8ae2810cc9db76e16a0416b3c85ab726ff4
+set: the 47 restatements and 13 stops of round 5 and every prose sentence of the folded grayling file in round 6, their 13 failures fixed and measured again (review-enumeration.md)
