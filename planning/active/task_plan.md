@@ -21,7 +21,7 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
   (its own file, exported, in `_pkgdown.yml` in Phase 1), and `0250` and `knw_fiss_visits()` both call it, as #346 asks
   ("one shared function, not a second list"). `0250`'s `is_ef()` (its FDIS-dedupe test, which counts boat
   electrofishing as electrofishing) stays in `0250`: it is a test on the reading, not a second list of labels.
-  `knw_fiss_visits()` reads effort from rows whose reading is exactly `"electrofishing"` (boat by Open decision 1), and
+  `knw_fiss_visits()` reads effort from rows whose reading is exactly `"electrofishing"` (boat by gate answer 1: presence-only), and
   keys effort by site × method, so boat seconds can never sum with backpack seconds at one site. The new export runs over
   five groups' workbooks, which meets "code that has run on two regions".
 - **A pass's seconds once.** The seconds key is site × `method_number` × pass, summed over passes; a pass whose rows
@@ -63,34 +63,21 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
   (`R/fiss_nfc.R:67-68`) sum every Step 2 row too, into the tracked site tables; fixing it reruns `0220` on the
   workbooks, so it goes to its own issue naming move 32 (#345's split rule).
 
-## Open decisions
+### Answered at the plan gate (the owner, #345's body, 2026-12-06)
 
-1. **Boat electrofishing's effort** (#346, #345's "to decide"). 1,770 workbook sites record seconds under
-   `boat electrofishing`. Recommended: keep them presence-only (`scores = FALSE`), since boat seconds over a large-river
-   reach are not comparable with backpack seconds over a wadeable site, and report their count by group. Alternative:
-   read their effort (keyed by site × method) and score them. Stored data: it decides which rows of the evidence's
-   `workbook_sites.csv` carry an effort.
-2. **What the class table holds** (#345). Recommended: a tracked row-level table, `data/fiss_bcfishobs_class.csv`, one
-   row per unit × matched record (unit key, class, `observation_key`, `fish_observation_point_id`, the record's
-   `source`, `n_caught`, and effort and fished length from `knw_fiss_visits()`), which delivers #333's class-2 join and
-   names each record's source for link's planned table of its own observations; the counts per class by year and species
-   go in `research/fdis_export.md` and the log. It carries bcfishobs fields, so `inst/NOTICE.md` adds it under OGL-BC
-   beside the EcoCat line. Alternatives: a tracked aggregate only (counts per class × year × species); or the counts in
-   the research file and log only.
-3. **Which bcfishobs the class-3 rate is read against** (#345). The database's `bcfishobs.observations` holds 375,959
-   records today against the 375,962 "The site span" recorded on 2026-11-20, so it has changed since; the log records the
-   count and newest date as its identity. link reads that schema to break streams, so reloading it in place would move
-   link's builds. Recommended: load a fresh bcfishobs into a schema of its own (`bcfishobs_<yyyymmdd>`), read the class-3
-   rate against both, and leave `bcfishobs` as it is. Alternatives: check only the class-3 units against the live
-   catalogue layer (`WHSE_FISH.FISS_FISH_OBSRVTN_PNT_SP`), no database change; or the current snapshot only, said so.
-   No workbook in the five groups postdates 2021, so class 3 reads as records never loaded rather than a loading lag. A
-   fresh load is more than this PR's work, so if chosen it is filed as its own piece naming move 32 and lands before
-   the class-3 step.
+1. **Boat electrofishing's effort:** presence-only (`scores = FALSE`), its count reported by group.
+2. **What the class table holds:** the tracked row-level table `data/fiss_bcfishobs_class.csv`, as recommended (with
+   its `inst/NOTICE.md` row under OGL-BC).
+3. **Which bcfishobs the class-3 rate is read against:** a fresh load into a schema of its own (`bcfishobs_<yyyymmdd>`),
+   filed as its own issue naming move 32, with a table argument on `knw_bcfishobs_match()`; no crate entry needed. So
+   this PR gives the matchers a `table` argument (default `bcfishobs.observations`) and reads the class-3 rate on the
+   current snapshot, stated with its count and newest real date; the filed issue loads the fresh schema and rereads
+   class 3 through that argument.
 
 ## Phase 0: start conditions
 
 - [ ] #344 (move 30) merged; `git fetch -q origin && git merge origin/main`; otherwise build nothing and stop.
-- [ ] Re-read #345's body against this plan, and read the owner's answers in its last `### Answered at the plan gate`
+- [x] Re-read #345's body against this plan, and read the owner's answers in its last `### Answered at the plan gate`
   subsection; record each under "Decided at the gate" and take it out of `## Open decisions` (the heading goes with the
   last one).
 
@@ -110,12 +97,11 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 - [ ] `scripts/0250-fiss-evidence.R` calls `knw_fiss_method()`; rerun `0250`: byte-identical again.
 - [ ] Measure before the seconds fix: Step 2 electrofishing rows per site × `method_number` × pass; site × pass with two
   different seconds; rows with no pass number; reports parsed in two groups; write to `findings.md`.
-- [ ] `knw_fiss_visits()`: effort from every row whose reading is `"electrofishing"` (boat by Open decision 1), keyed by
+- [ ] `knw_fiss_visits()`: effort from every row whose reading is `"electrofishing"` (boat stays presence-only, gate answer 1), keyed by
   site × method; each pass's seconds once, summed over passes; conflicting passes read no seconds; area stays the first
   pass's length × width; roxygen updated (`man/` by `devtools::document()`).
 - [ ] `tests/testthat/test-fiss_visits.R`: spelled-out `electrofishing` reads effort; species rows repeating one pass's
-  seconds count once; two passes sum; a missing pass number; a boat row that stays presence-only (or scores, per Open
-  decision 1); two `method_number`s; one report bound from two groups; the existing 550 s fixture holds. Restore each
+  seconds count once; two passes sum; a missing pass number; a boat row that stays presence-only (gate answer 1); two `method_number`s; one report bound from two groups; the existing 550 s fixture holds. Restore each
   defect and watch its test fail.
 - [ ] `data-raw/fiss_visits_effort_check.R` (new; `data-raw/README.md` row): sites and species rows that score under the
   old read (the function at the branch point, by `git show`) and the new, by group and method, seconds before and after;
@@ -150,14 +136,14 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
   (per method, labelled not additive), the `in_fdis` cross-tab, the sensitivity table and the snapshot's count and newest
   date; it stops unless units and `n_caught` over the classes and `unmatchable` equal those of `fiss_site_species.csv`,
   every class-1 record's collection is in the export, and the `in_fdis` agreement falls inside a band stated in the
-  script before the run. Log `scripts/logs/fdis/<yyyymmdd>_workbook_bcfishobs_class.txt`; the table Open decision 2
+  script before the run. Log `scripts/logs/fdis/<yyyymmdd>_workbook_bcfishobs_class.txt`; the table gate answer 2
   names.
-- [ ] The class-3 rate against what Open decision 3 names, stated with that snapshot's count and newest date.
+- [ ] The class-3 rate against the current snapshot (gate answer 3), stated with that snapshot's count and newest date.
 - [ ] `research/fdis_export.md`, "The submission workbooks": the classes and counts, the effort read, the "no workbook
   postdates 2020" sentence re-verified; header `**Verified:**`, `**Issues:**` (#345, #346, #333) and `**Produced by:**`
   (the new scripts and logs).
 - [ ] `NAMESPACE`, `_pkgdown.yml` (`knw_bcfishobs_match_workbook`), `scripts/README.md` (`0250`'s new output),
-  `CLAUDE.md` (the new tracked table(s) in the `data/` root list), `inst/NOTICE.md` (Open decision 2's table),
+  `CLAUDE.md` (the new tracked table(s) in the `data/` root list), `inst/NOTICE.md` (gate answer 2's table),
   `NEWS.md`.
 
 ## Phase 3: `research/grayling_habitat.md` folded (batch 51, #359)
