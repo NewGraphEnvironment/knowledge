@@ -6,7 +6,14 @@
 - Created branch `344-backlog-move-30-research-files-folded-th` off origin/main
 - Scaffolded PWF baseline from issue #344 with the drafted phases
 - Measured: the quotes alone are 4,072 and 5,962 words, over the 3,000 limit (`findings.md`); an open decision for the owner
-- Next: parked 2026-12-05; paste the block under ### Resume into a fresh session
+- Next: parked 2026-12-05; paste the block under ## Session 2026-12-06
+
+- Resumed; owner's answer (a) recorded; split bull trout into four files and grayling into six, every quote whole (170 and 245 quote lines identical to the originals'); citers, README rows, NOTICE and `QUOTED_DEFAULT` follow
+- `0280` run three times (the last on the round-2 fixes): exit 0, 446 quotes, 415 bull trout and grayling passages as verified as in the 2026-12-05 log; logs `scripts/logs/habitat/20261206_literature_verify*.csv`
+- `/code-check branch`: three rounds; round 2 found a defect inside round 1's fix, so a scripted enumeration of 40 bullets and 126 cross-reference lines ended it (`review-verdict.md`)
+- Commits: bc5c8bae, the round fixes, and the verdict; PR to follow
+
+### Resume into a fresh session
 
 ### Resume
 

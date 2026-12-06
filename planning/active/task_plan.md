@@ -52,10 +52,10 @@ it cites ("Bull trout: what the literature does and does not give", which move 3
 
 ## Phase 5: Quote check and review
 
-- [ ] `scripts/0280-literature-verify.R` over the folded files: every quote `ok`, none with a fragment, quotation mark or markup failure; compare its passage count with Phase 1's and account for each passage dropped (the log, and `findings.md`)
-- [ ] `research_check.sh` over every touched file: no `FLAG`
-- [ ] `/code-check branch` over the diff; one citation sweep over both files' kept quotes against their PDF pages for the claim each carries (the gate proves words, not meaning)
-- [ ] `/planning-archive`, then `/gh-pr-push` with `Closes #264`, `Closes #292` and `Closes #344` outside any code span
+- [x] `scripts/0280-literature-verify.R` over the folded files: every quote `ok`, none with a fragment, quotation mark or markup failure; compare its passage count with Phase 1's and account for each passage dropped (the log, and `findings.md`)
+- [x] `research_check.sh` over every touched file: no `FLAG`
+- [x] `/code-check branch` over the diff; one citation sweep over both files' kept quotes against their PDF pages for the claim each carries (the gate proves words, not meaning)
+- [x] `/planning-archive`, then `/gh-pr-push` with `Closes #264`, `Closes #292` and `Closes #344` outside any code span
 
 ## Owed at the end (reported, done after merge)
 
@@ -63,8 +63,8 @@ it cites ("Bull trout: what the literature does and does not give", which move 3
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()` for `test-literature.R`; no test reads these two files)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
-- [ ] `research_check.sh` and `scripts/0280-literature-verify.R` agree with the sections above
+- [x] Tests pass (`devtools::test()` for `test-literature.R`; no test reads these two files)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
+- [x] `research_check.sh` and `scripts/0280-literature-verify.R` agree with the sections above
