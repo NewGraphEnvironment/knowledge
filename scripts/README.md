@@ -25,7 +25,8 @@ wf_farm_priority.js                          farm priority/crossing tables out o
 0150  check a store's items       ACTION=check STORE=sturgeon  (each document's recorded Zotero item against Zotero now)
 
 data-raw/store_key_map.R  join fraser, pine and peace's documents to their Zotero items -> data/zotero_key_map.csv
-                          (after any ingest into those stores, before 0154 and 0156)
+                          (after any ingest into those stores or 0156 run on one, before 0154 and 0156:
+                          both refuse a store whose md5 is not the map's store_md5)
 0154  content-tag the corpus (any time after 0152)
 0156  dedup the store        (before pushing it)
 0150  push the store         ACTION=push STORE=fraser CONFIRM=TRUE  <- after ANY local write

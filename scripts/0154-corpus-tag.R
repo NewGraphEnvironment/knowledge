@@ -87,18 +87,23 @@ out <- tibble(
 # Not every document is named EXTENT__reportId.pdf: an earlier store build downloaded PDFs from Zotero by ATTACHMENT
 # KEY (e.g. T4S54PZH.pdf), and some were ingested under their own file name. Those carry no reportId in the name, so
 # without the map they look un-farmed even when they were farmed under their EXTENT__id twin (the first run mislabelled
-# the Masse/Triton McGregor reports as "never farmed"). data/zotero_key_map.csv joins each of the store's documents to
-# its Zotero item and that item's reportId (blank: a reference with none, not a duplicate).
+# the Masse/Triton McGregor reports as "never farmed"). data/zotero_key_map.csv gives each of the store's documents a
+# reportId: a harvest name's own, else the reportId of the Zotero item the document joins (blank where the item has
+# none, or where no single item was joined: its `join` reads ambiguous or none). Its rows describe one copy of the
+# store, named by store_md5, so a store whose md5 differs is refused: rerun data-raw/store_key_map.R on it.
 out <- out %>%
   mutate(origin_kind = case_when(str_detect(file, "^[A-Za-z]+__[0-9]+\\.pdf$") ~ "harvest",
                                  str_detect(file, "^[A-Z0-9]{8}\\.pdf$") ~ "zotero-key",
                                  TRUE ~ "filename"))
 kmf <- file.path("data", "zotero_key_map.csv")
 if (!file.exists(kmf)) stop(kmf, " not found; write it with data-raw/store_key_map.R")
-km <- read_csv(kmf, col_types = cols(.default = "c")) %>%
-  filter(store == store_name, !is.na(report_id)) %>%
-  transmute(file, mapped_id = report_id)
-if (!nrow(km)) message("no row of ", kmf, " names store ", store_name, " with a report id")
+km <- read_csv(kmf, col_types = cols(.default = "c")) %>% filter(store == store_name)
+if (!nrow(km)) stop(kmf, " has no row for store ", store_name, "; rerun data-raw/store_key_map.R")
+if (!identical(unique(km$store_md5), unname(tools::md5sum(store_path)))) {
+  stop(kmf, " was written from another copy of ", store_name, " (store_md5 ", paste(unique(km$store_md5), collapse = ","),
+       "); rerun data-raw/store_key_map.R on this one")
+}
+km <- km %>% filter(!is.na(report_id)) %>% transmute(file, mapped_id = report_id)
 out <- out %>% left_join(km, by = "file") %>%
   mutate(report_id = coalesce(report_id, mapped_id)) %>%
   select(-mapped_id)

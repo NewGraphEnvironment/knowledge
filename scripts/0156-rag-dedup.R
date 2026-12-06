@@ -49,6 +49,12 @@ kmf <- file.path("data", "zotero_key_map.csv")
 if (!file.exists(kmf)) stop(kmf, " not found; write it with data-raw/store_key_map.R")
 km <- read_csv(kmf, col_types = cols(.default = "c")) %>% filter(store == store_name)
 if (!nrow(km)) stop(kmf, " has no row for store ", store_name, "; rerun data-raw/store_key_map.R")
+# the twin verdicts were measured on one copy of the store, named by store_md5; on any other copy a document of the
+# same name may hold other text, and would be deleted without ever being compared
+if (!identical(unique(km$store_md5), unname(tools::md5sum(path)))) {
+  stop(kmf, " was written from another copy of ", store_name, " (store_md5 ", paste(unique(km$store_md5), collapse = ","),
+       "); rerun data-raw/store_key_map.R on this one before deduping it")
+}
 missing <- setdiff(d$base, km$file)
 if (length(missing)) stop(length(missing), " document(s) of ", store_name, " are not in ", kmf,
                           " (rerun data-raw/store_key_map.R): ", paste(head(missing, 5), collapse = ", "))

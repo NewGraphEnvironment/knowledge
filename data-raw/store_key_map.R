@@ -24,12 +24,14 @@
 # (decision 1 of #358): `twin_same` is TRUE when at least 95 % of each document's 5-word shingles occur in the other,
 # FALSE when both hold text and do not, and NA when either holds none, so text cannot tell. 0156 drops only a TRUE row.
 #
-# COLUMNS store, file (the document's base name), origin_kind (harvest, zotero-key, filename), item_key, citation_key,
-#         report_id, join (report_id, attachment_key, listed, ambiguous, none), twin, twin_same
+# COLUMNS store, store_md5 (the md5 of the store file the row was read from: 0154 and 0156 refuse a store whose md5
+#         differs, since the map's file names and twin verdicts describe that copy only), file (the document's base
+#         name), origin_kind (harvest, zotero-key, filename), item_key, citation_key, report_id, join (report_id,
+#         attachment_key, listed, ambiguous, none), twin, twin_same
 # INPUT   data/rag/{fraser,pine,peace}.duckdb (RAG_DIR= to read them elsewhere, opened read-only),
 #         ~/Zotero/zotero.sqlite through cred's crd_zot_snapshot() (cred >= 0.13.0), scripts/0153-reports-to-zotero.py
 #         (its COLLECTIONS)
-# OUTPUT  data/zotero_key_map.csv (rewritten); each store's md5 and the none and ambiguous rows on stdout
+# OUTPUT  data/zotero_key_map.csv (rewritten); the none, ambiguous and twin rows on stdout
 # RUN     Rscript data-raw/store_key_map.R   (from the repo root, with this script committed; rerun after any ingest
 #         into these stores, before 0154 and 0156)
 # ---------------------------------------------------------------------------
@@ -77,11 +79,12 @@ stopifnot("no collections read from 0153" = length(COLLECTIONS) > 0)
 docs <- bind_rows(lapply(stores, function(s) {
   f <- file.path(rag_dir, paste0(s, ".duckdb"))
   if (!file.exists(f)) stop("store not found: ", f, "; pull it with cred::crd_store_connect(\"", s, "\") or set RAG_DIR")
-  cat(s, "md5", unname(tools::md5sum(f)), "\n")
+  md5 <- unname(tools::md5sum(f))
+  cat(s, "md5", md5, "\n")
   con <- dbConnect(duckdb::duckdb(), f, read_only = TRUE)
   on.exit(dbDisconnect(con, shutdown = TRUE))
   d <- dbGetQuery(con, "SELECT origin, text FROM documents")
-  tibble(store = s, file = basename(d$origin), text = d$text)
+  tibble(store = s, store_md5 = md5, file = basename(d$origin), text = d$text)
 }))
 if (anyDuplicated(docs[c("store", "file")])) stop("a store holds two documents of one base name")
 docs <- docs |>
@@ -212,7 +215,7 @@ for (i in which(map$origin_kind != "harvest" & !is.na(map$report_id))) {
 }
 
 out <- map |>
-  select(store, file, origin_kind, item_key, citation_key, report_id, join, twin, twin_same)
+  select(store, store_md5, file, origin_kind, item_key, citation_key, report_id, join, twin, twin_same)
 out <- out[order(match(out$store, stores), out$file, method = "radix"), ]
 write_csv(out, file.path("data", "zotero_key_map.csv"), na = "")
 

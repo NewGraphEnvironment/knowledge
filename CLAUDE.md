@@ -280,8 +280,9 @@ identity. That is a different identity from the harvest's `<EXTENT>__<reportId>.
 `pine`, `peace`) carry no item record: `data/zotero_key_map.csv`, which `data-raw/store_key_map.R` writes, joins each of
 their documents to its Zotero item and report id where one is found (`ambiguous` and `none` rows say where not), and
 says which copy that is not harvest-named holds the same text as its harvest-named twin (`twin_same`, the only copies
-`0156` drops, #338). `peace.duckdb` is key-named and never deduped;
-the manifest entry says so.
+`0156` drops, #338; each row names the store copy it was read from, `store_md5`, and `0154` and `0156` refuse
+another). `peace.duckdb` is key-named but for 4 harvest-named `MACK` documents, and never deduped; the manifest entry
+says so.
 
 ### Read `zotero.sqlite` from a guarded copy while Zotero runs
 
