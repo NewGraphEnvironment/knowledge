@@ -73,7 +73,8 @@ registry_path <- Sys.getenv("REGISTRY", "data/ip_model_registry.csv")
 ocr_dir <- file.path("data", "rag", "ocr")
 # Research files whose quotes are checked (see "quotes in research files"); QUOTED= replaces the
 # list (space-separated), and QUOTED= with nothing checks none.
-QUOTED_DEFAULT <- c("research/bull_trout_life_history.md", "research/grayling_life_history.md",
+QUOTED_DEFAULT <- c(paste0("research/bull_trout_", c("forms", "migration", "redds", "juveniles"), ".md"),
+                    paste0("research/grayling_", c("forms", "movements", "spawning", "spawning_sites", "fry", "summer"), ".md"),
                     "research/coho_upper_fraser.md", "research/kokanee_sockeye.md")
 COVERAGE <- list(
   species = c("CH", "BT", "CO", "ST"),
