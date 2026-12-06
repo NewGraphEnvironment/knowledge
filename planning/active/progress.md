@@ -71,3 +71,15 @@ mandate; the merge stays with me.
   workbook rerun; `research/fdis_export.md`, `research/grayling_habitat.md`, NEWS.
 - Commits: 9549d103, a7220242, ad84406d, a65933ed, d364a28d, the grayling header and rerun commits, 9d73ee90.
 - Next: Phase 2.
+
+## Phase 2, 2026-12-06
+
+- Measured the workbook units against bcfishobs (findings); the owner chose the same day and 100 m (decision 4).
+- `0250` writes `data/fiss_site_species.csv` (with `step1`); its four outputs rerun byte-identical.
+- `knw_bcfishobs_match()` gains `table` (identical result on the database) and shares `.knw_fshclctn_id()`;
+  `knw_bcfishobs_match_workbook()` with its core `.knw_workbook_class()`, fixture tests, six mutations caught.
+- `data-raw/workbook_bcfishobs_class.R`, `data/fiss_bcfishobs_class.csv`, its log; #384 filed for the fresh load.
+- `research/fdis_export.md` (2,994 words), READMEs, `CLAUDE.md`, `inst/NOTICE.md`, NEWS; full suite 2,903 pass;
+  lint clean but the scripts' header lines.
+- Commits: 5c68ef05 to 4f01151b.
+- Next: `/code-check branch` over Phases 1 and 2; Phase 3 once #344 merges.
