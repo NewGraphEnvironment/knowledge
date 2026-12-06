@@ -81,6 +81,7 @@ reference:
       - knw_fiss_utm_zone
       - knw_fiss_nfc
       - knw_bcfishobs_match
+      - knw_bcfishobs_match_workbook
       - knw_nuseds_fetch
       - knw_nuseds_records
       - knw_nuseds_kinds

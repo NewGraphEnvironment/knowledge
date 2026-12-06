@@ -135,9 +135,9 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
   materially).
 - [x] `0250` writes `data/fiss_site_species.csv` (decided above); rerun `0250`: the four existing outputs byte-identical,
   the new one written.
-- [ ] `R/bcfishobs_match.R`: the `fshclctn_id` parsing to an internal helper, `knw_bcfishobs_match()` unchanged in
+- [x] `R/bcfishobs_match.R`: the `fshclctn_id` parsing to an internal helper, `knw_bcfishobs_match()` unchanged in
   signature and result.
-- [ ] `R/bcfishobs_match_workbook.R`: `knw_bcfishobs_match_workbook()`, reading `bcfishobs.observations` and classing
+- [x] `R/bcfishobs_match_workbook.R`: `knw_bcfishobs_match_workbook()`, reading `bcfishobs.observations` and classing
   each unit (1, 2, 3, `unmatchable`), a record matched to two units flagged as `knw_bcfishobs_match()` flags `many`;
   `tests/testthat/test-bcfishobs_match_workbook.R` on the internal core, with fixtures for each class, an undated unit,
   an unplaced unit, a two-method unit and a pooled char code.

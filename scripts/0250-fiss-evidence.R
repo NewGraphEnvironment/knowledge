@@ -53,7 +53,8 @@
 #         data/fiss_stage_vs_class.csv      submitter life-stage label vs length class, per fish
 #                                           and per Step 2 row, with the disagreement rate
 #         data/fiss_evidence_reconcile.csv  every Step 3 fish accounted for; stop() on failure
-#         data/fiss_site_species.csv        every site x species x method, all species, with the Step 1 date, the
+#         data/fiss_site_species.csv        every site x species x method, all species, whether its Step 1 site
+#                                           exists (`step1`), the Step 1 date, the
 #                                           Step 2 dates in and out, UTM, fish caught and the FDIS judgement:
 #                                           data-raw/workbook_bcfishobs_class.R's input (#333)
 # RUN:    Rscript scripts/0250-fiss-evidence.R   (after 0220 for each group and 0230, repo root)
@@ -273,8 +274,9 @@ site_species <- full_join(ss_counts, ss_fish, by = key_ss, suffix = c("", "_s3")
          across(c(date_in, date_out), ~ if_else(is.finite(.x), .x, as.Date(NA)))) |>
   filter(is.na(n_caught) | n_caught > 0) |>
   left_join(sites |> select(site_key, date, utm_zone, utm_easting, utm_northing, placeable), by = "site_key") |>
-  transmute(site_key, report_id, wsg, date, date_in, date_out, utm_zone, utm_easting, utm_northing,
-            placeable = coalesce(placeable, FALSE), species_code, species, method, n_caught, in_fdis)
+  transmute(site_key, report_id, wsg, step1 = site_key %in% sites$site_key, date, date_in, date_out, utm_zone,
+            utm_easting, utm_northing, placeable = coalesce(placeable, FALSE), species_code, species, method, n_caught,
+            in_fdis)
 site_species <- site_species[order(site_species$site_key, site_species$species_code, site_species$species,
                                    site_species$method, method = "radix"), ]
 stopifnot("a workbook site x species x method appears twice" = !anyDuplicated(site_species[key_ss]))

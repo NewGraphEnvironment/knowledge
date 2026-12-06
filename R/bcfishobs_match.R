@@ -19,6 +19,9 @@
 #' @param species `data.frame` with `site_visit` and `species_code`, one row per
 #'   visit and species caught (any code), as `0230`'s `catch.rds` has them.
 #' @param species_codes `character` the bcfishobs species to read.
+#' @param table `character(1)`, the bcfishobs table read, `schema.table`: the
+#'   database's `bcfishobs.observations` by default, or a snapshot loaded beside
+#'   it.
 #' @return A list: `matched`, a `tibble` with one row per bcfishobs record and
 #'   matched visit (`observation_key`, `fish_observation_point_id`,
 #'   `species_code`, `observation_date`, `fshclctn_id`, `site_visit`,
@@ -31,20 +34,21 @@
 #' catch <- readRDS("data/fdis/build/catch.rds")
 #' knw_bcfishobs_match(conn, sites, catch, c("BT", "CH"))$summary
 #' }
-knw_bcfishobs_match <- function(conn, visits, species, species_codes = knw_species()) {
+knw_bcfishobs_match <- function(conn, visits, species, species_codes = knw_species(),
+                                table = "bcfishobs.observations") {
   chk::chk_data(visits)
   chk::check_names(visits, c("site_visit", "date"))
   chk::chk_data(species)
   chk::check_names(species, c("site_visit", "species_code"))
   chk::chk_character(species_codes)
   if (anyDuplicated(visits$site_visit)) stop("a site_visit appears twice in visits", call. = FALSE)
-  obs <- DBI::dbGetQuery(conn, "
+  tbl <- .knw_bcfishobs_table(conn, table)
+  obs <- DBI::dbGetQuery(conn, paste0("
     SELECT observation_key, fish_observation_point_id, species_code, observation_date, source,
            watershed_group_code, blue_line_key, downstream_route_measure, match_type
-    FROM bcfishobs.observations WHERE species_code = ANY($1::text[])",
+    FROM ", tbl, " WHERE species_code = ANY($1::text[])"),
     params = list(paste0("{", paste(species_codes, collapse = ","), "}")))
-  obs$fshclctn_id <- suppressWarnings(as.integer(sub("^.*fshclctn_id[^0-9]*([0-9]+).*$", "\\1",
-                                                     ifelse(grepl("fshclctn_id", obs$source), obs$source, NA))))
+  obs$fshclctn_id <- .knw_fshclctn_id(obs$source)
   visits$coll <- suppressWarnings(as.integer(sub("_.*$", "", visits$site_visit)))
   visits$date <- as.Date(visits$date)
   sp <- merge(species[, c("site_visit", "species_code")], visits[, c("site_visit", "coll", "date")],
@@ -81,4 +85,18 @@ knw_bcfishobs_match <- function(conn, visits, species, species_codes = knw_speci
   summary <- summary[summary$n_records > 0, , drop = FALSE]
   rownames(summary) <- NULL
   list(matched = matched, summary = tibble::as_tibble(summary))
+}
+
+# the FDIS collection id a bcfishobs record's `source` carries (`FDIS Database: fshclctn_id <n>`), else NA
+.knw_fshclctn_id <- function(source) {
+  suppressWarnings(as.integer(sub("^.*fshclctn_id[^0-9]*([0-9]+).*$", "\\1",
+                                  ifelse(grepl("fshclctn_id", source), source, NA))))
+}
+
+# a bcfishobs table named `schema.table`, quoted for SQL
+.knw_bcfishobs_table <- function(conn, table) {
+  chk::chk_string(table)
+  parts <- strsplit(table, ".", fixed = TRUE)[[1]]
+  if (length(parts) != 2L || !all(nzchar(parts))) stop("table must be `schema.table`, not ", table, call. = FALSE)
+  DBI::dbQuoteIdentifier(conn, DBI::Id(schema = parts[1], table = parts[2]))
 }
