@@ -1097,6 +1097,7 @@ numbers, not the fold.
 - #263, #266, #267, #343: closed since the report, done in PR #364 (move 29)
 - #304, #307: closed since the report, done in PR #363 (move 23)
 - #331: closed since the report, done in PR #367 (baselines track)
+- #264, #292, #344: closed since the report, done in PR #378 (move 30)
 - #371: closed by this pass's PR: #301's waits-on cell for #219 reads `#365 merged`, its note moved into the row's piece cell; #177, #180 and
   #232 lose the `umbrella` label (they are backlog moves, which this file orders; move umbrellas filed since carry none),
   and `members_check.sh` already reads their batch headings

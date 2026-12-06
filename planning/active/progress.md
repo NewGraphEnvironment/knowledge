@@ -70,3 +70,6 @@ mandate; the merge stays with me.
 - #371: in #301, #219's waits-on cell now reads `#365 merged`, with the note in the piece cell (`umbrella.sh next`:
   rc 0, ends RUNNING #365). `umbrella` was dropped from #177, #180 and #232 (`umbrella.sh list` no longer names
   them). The closure reason was commented on #371, which is left open for the PR to close.
+- Code-check round 1 (branch): clean. Meanwhile PR #378 (move 30) merged and main ticked it. Merged origin/main, and
+  recorded #264, #292 and #344 (closed at 17:49 UTC by PR #378) under `## Closed and transferred` as step 5 applies a
+  `GO-CLOSED`; `unplaced` against the frozen set again prints only #377.
