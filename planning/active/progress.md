@@ -59,3 +59,15 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 0 and Phase 1, 2026-12-06
+
+- Resumed in the `knowledge-345` worktree on m4; `main` merged in (#368's backlog pass); the owner's gate answers read
+  from #345's body and recorded; #344 not merged, so the owner's word: Phases 1 and 2 now, Phase 3 and the PR after it
+  (written into #345's body).
+- Phase 1: `knw_fiss_method()` (0250's reading, moved; 0250 reruns byte-identical); `knw_fiss_visits()` reads effort
+  from every electrofishing row, each pass once, conflicting passes withheld, boat presence-only; tests with every
+  restored defect failing; `data-raw/fiss_visits_effort_check.R` and its log; #381 filed for `knw_fiss_nfc()`; grayling
+  workbook rerun; `research/fdis_export.md`, `research/grayling_habitat.md`, NEWS.
+- Commits: 9549d103, a7220242, ad84406d, a65933ed, d364a28d, the grayling header and rerun commits, 9d73ee90.
+- Next: Phase 2.
