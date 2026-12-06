@@ -130,7 +130,7 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 
 ## Phase 2: workbook records classed against bcfishobs (batch 45, #333)
 
-- [ ] Before building: the same member re-check as Phase 1 (`--batch 45`).
+- [x] Before building: the same member re-check as Phase 1 (`--batch 45`).
 - [x] Measure first, on report-keyed matches: workbook-site-to-record distances; how many units each date and species
   rule takes; the sensitivity table; settle the default in `findings.md` (ask the owner only if the counts move
   materially).
@@ -173,9 +173,9 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`, `NOT_CRAN=true` for single-file reruns)
-- [ ] `lintr` per file, linter and line against a worktree of `origin/main`: no new lint
-- [ ] `devtools::document()` and `pkgdown::check_pkgdown()` clean
+- [x] Tests pass (`devtools::test()`, `NOT_CRAN=true` for single-file reruns)
+- [x] `lintr` per file, linter and line against a worktree of `origin/main`: no new lint
+- [x] `devtools::document()` and `pkgdown::check_pkgdown()` clean
 - [ ] `/code-check branch` clean (three-round floor)
 - [ ] The public sweep over the branch's tracked files and commit messages: no host, machine or service names in the new
   logs, research files, NEWS or the PR body

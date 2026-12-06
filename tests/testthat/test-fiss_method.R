@@ -1,4 +1,4 @@
-# every distinct sampling_method label in the five groups' tracked Step 2 and Step 3 forms (2026-12-06), with its reading
+# every distinct sampling_method label in the five groups' Step 2 and Step 3 forms (2026-12-06), and its reading
 labels <- c(
   "EF" = "electrofishing",
   "electrofishing" = "electrofishing",

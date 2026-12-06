@@ -54,10 +54,14 @@ visits_old <- old_env$knw_fiss_visits
 ev <- read_csv("data/fiss_evidence.csv", show_col_types = FALSE, col_types = cols(site_visit = "c"), guess_max = 1e5)
 s2_files <- sort(list.files("data", "^fiss_step2_fishcoll_.*\\.csv$", recursive = TRUE, full.names = TRUE))
 # bound as 0310 binds them: every group's forms, a report parsed in two groups twice
-s2 <- bind_rows(lapply(s2_files, \(f) read_csv(f, show_col_types = FALSE, col_types = cols(.default = "c")) |>
-                         mutate(wsg = toupper(basename(dirname(f))))))
+read_form <- function(f) {
+  read_csv(f, show_col_types = FALSE, col_types = cols(.default = "c")) |>
+    mutate(wsg = toupper(basename(dirname(f))))
+}
+s2 <- bind_rows(lapply(s2_files, read_form))
 say("Workbook effort read before and after #346, %s", format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"))
-say("Inputs: data/fiss_evidence.csv (%d rows, md5 %s); %d Step 2 forms, %d rows (%d distinct ignoring the group: %d repeated by %d reports parsed in two groups)",
+say(paste("Inputs: data/fiss_evidence.csv (%d rows, md5 %s); %d Step 2 forms, %d rows (%d distinct ignoring the group:",
+          "%d repeated by %d reports parsed in two groups)"),
     nrow(ev), unname(tools::md5sum("data/fiss_evidence.csv")), length(s2_files), nrow(s2),
     nrow(distinct(select(s2, -wsg))), nrow(s2) - nrow(distinct(select(s2, -wsg))),
     sum(table(unique(s2[, c("report_id", "wsg")])$report_id) > 1))
@@ -137,7 +141,8 @@ direct <- s2_in |>
   filter(all(n_sec == 1)) |>
   summarise(sec = sum(sec), .groups = "drop")
 say("Direct site x method_number x pass sum: %d sites, %s s; the fixed read: %d sites, %s s", nrow(direct),
-    format(sum(direct$sec), big.mark = ","), sum(!is.na(per_site$new)), format(sum(per_site$new, na.rm = TRUE), big.mark = ","))
+    format(sum(direct$sec), big.mark = ","), sum(!is.na(per_site$new)),
+    format(sum(per_site$new, na.rm = TRUE), big.mark = ","))
 if (nrow(direct) != sum(!is.na(per_site$new)) || !isTRUE(all.equal(sum(direct$sec), sum(per_site$new, na.rm = TRUE))))
   stop("the fixed read's total is not the direct site x pass sum", call. = FALSE)
 
@@ -148,7 +153,8 @@ boat <- s2 |>
   group_by(site_key) |>
   summarise(wsg = min(wsg), with_seconds = any(!is.na(sec) & sec > 0), .groups = "drop")
 say("")
-say("Boat electrofishing, presence-only: %d sites, %d with seconds (a report parsed in two groups counted under the first)",
+say(paste("Boat electrofishing, presence-only: %d sites, %d with seconds",
+          "(a report parsed in two groups counted under the first)"),
     nrow(boat), sum(boat$with_seconds))
 tbl(boat |> count(wsg, name = "sites"))
 

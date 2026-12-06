@@ -18,11 +18,12 @@
 knw_fiss_method <- function(x) {
   chk::chk_character_or_factor(x)
   m <- stringr::str_squish(as.character(x))
-  dplyr::case_when(is.na(m) ~ NA_character_,
-                   toupper(m) == "EF" ~ "electrofishing",
-                   toupper(m) == "MT" ~ "minnow trapping",
-                   toupper(m) == "GN" ~ "gill netting",
-                   toupper(m) == "AG" ~ "angling",
-                   stringr::str_detect(m, "[a-z]") ~ tolower(m),
-                   TRUE ~ toupper(m))
+  # the codes whose meaning is certain; a label with a lower-case letter folds to lower case, any other code stays
+  spelled <- c(EF = "electrofishing", MT = "minnow trapping", GN = "gill netting", AG = "angling")
+  out <- toupper(m)
+  low <- stringr::str_detect(m, "[a-z]") %in% TRUE
+  out[low] <- tolower(m[low])
+  hit <- !is.na(m) & toupper(m) %in% names(spelled)
+  out[hit] <- spelled[toupper(m[hit])]
+  unname(out)
 }

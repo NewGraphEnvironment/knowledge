@@ -69,31 +69,30 @@ if (!identical(led$note[led$step == "md5_sites"], md5_sites)) {
 units <- read_csv(f_units, show_col_types = FALSE,
                   col_types = cols(site_key = "c", report_id = "c", species_code = "c", species = "c", method = "c",
                                    date = "D", date_in = "D", date_out = "D"))
-export_coll <- sort(unique(c(
-  as.integer(sub("_.*$", "", readRDS(f_sites)$site_visit)),
-  as.integer(sub("_.*$", "", read_csv("data/fdis_repeat_surveys.csv", show_col_types = FALSE,
-                                      col_types = cols(.default = "c"))$site_visit)))))
+repeats <- read_csv("data/fdis_repeat_surveys.csv", show_col_types = FALSE, col_types = cols(.default = "c"))
+coll_of <- function(site_visit) as.integer(sub("_.*$", "", site_visit))
+export_coll <- sort(unique(c(coll_of(readRDS(f_sites)$site_visit), coll_of(repeats$site_visit))))
 say("Workbook records against bcfishobs (#333), %s; knowledge %s", format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"),
     substr(system2("git", c("rev-parse", "HEAD"), stdout = TRUE), 1, 8))
 say("Inputs: %s (%d rows, md5 %s); the export's collections from %s (md5 %s, the ledger %s) and its repeat copies: %d",
     f_units, nrow(units), substr(unname(tools::md5sum(f_units)), 1, 8), f_sites, substr(md5_sites, 1, 8),
     rec$evidence_ledger[1], length(export_coll))
 
-conn <- tryCatch(DBI::dbConnect(RPostgres::Postgres()),
-                 error = function(e) stop("database unreachable (PG* or PGSERVICE): ", conditionMessage(e), call. = FALSE))
+unreachable <- function(e) stop("database unreachable (PG* or PGSERVICE): ", conditionMessage(e), call. = FALSE)
+conn <- tryCatch(DBI::dbConnect(RPostgres::Postgres()), error = unreachable)
 tbl <- knowledge:::.knw_bcfishobs_table(conn, table_read)
-snap <- DBI::dbGetQuery(conn, paste0("SELECT count(*)::integer AS n, max(observation_date) FILTER (WHERE observation_date <= ",
-                                     "current_date) AS newest FROM ", tbl))
+snap <- DBI::dbGetQuery(conn, paste0("SELECT count(*)::integer AS n, max(observation_date) FILTER ",
+                                     "(WHERE observation_date <= current_date) AS newest FROM ", tbl))
 say("bcfishobs: %s, %s records, newest real observation_date %s", table_read, format(snap$n, big.mark = ","),
     format(snap$newest))
 res <- knw_bcfishobs_match_workbook(conn, units, export_coll, distance_m = distance_m, days = days, table = table_read)
 # the sensitivity table reads the same records once, through the same core
 reports <- unique(stats::na.omit(units$report_id))
-obs <- DBI::dbGetQuery(conn, paste0("
+sql <- paste0("
   SELECT observation_key, fish_observation_point_id, species_code, observation_date, source,
          utm_zone, utm_easting, utm_northing, substring(acat_report_url from 'reportId=([0-9]+)') AS report_id
-  FROM ", tbl, " WHERE substring(acat_report_url from 'reportId=([0-9]+)') = ANY($1::text[])"),
-  params = list(paste0("{", paste(reports, collapse = ","), "}")))
+  FROM ", tbl, " WHERE substring(acat_report_url from 'reportId=([0-9]+)') = ANY($1::text[])")
+obs <- DBI::dbGetQuery(conn, sql, params = list(paste0("{", paste(reports, collapse = ","), "}")))
 codes <- DBI::dbGetQuery(conn, paste0("SELECT DISTINCT species_code FROM ", tbl))$species_code
 DBI::dbDisconnect(conn)
 say("Records of the workbooks' %d EcoCat reports: %s (%d reports carry any)", length(reports),
@@ -102,7 +101,8 @@ stopifnot("the core read again differs from the exported function's" =
             identical(knowledge:::.knw_workbook_class(units, obs, export_coll, codes, distance_m, days), res))
 
 cl <- res$classes
-un <- cl |> distinct(site_key, species_code, .keep_all = TRUE) |>
+un <- cl |>
+  distinct(site_key, species_code, .keep_all = TRUE) |>
   select(site_key, species_code, report_id, wsg, date, methods, n_caught, in_fdis, class, reason)
 cls <- c("in_export", "bcfishobs_only", "not_in_bcfishobs", "unmatchable")
 
@@ -112,7 +112,10 @@ if (nrow(un) != n_units_in || !isTRUE(all.equal(sum(un$n_caught, na.rm = TRUE), 
   stop("the classes do not hold every unit and fish of ", f_units, call. = FALSE)
 if (!all(cl$fshclctn_id[cl$record_in_export %in% TRUE] %in% export_coll))
   stop("a record counted in the export has a collection the export lacks", call. = FALSE)
-ie <- cl |> filter(class == "in_export") |> group_by(site_key, species_code) |> summarise(ok = any(record_in_export), .groups = "drop")
+ie <- cl |>
+  filter(class == "in_export") |>
+  group_by(site_key, species_code) |>
+  summarise(ok = any(record_in_export), .groups = "drop")
 if (!all(ie$ok)) stop("an in_export unit has no matched record in the export", call. = FALSE)
 agree <- mean(un$class[un$in_fdis] == "in_export")
 say("0250's in_fdis units that are in_export: %.3f (band: at least %.2f)", agree, agree_min)
@@ -126,18 +129,25 @@ say("Of the %d matchable units, %d (%.1f %%) match no record on %s (%s records, 
     sum(un$class == "not_in_bcfishobs"), 100 * mean(un$class[un$class != "unmatchable"] == "not_in_bcfishobs"),
     table_read, format(snap$n, big.mark = ","), format(snap$newest))
 block("Unmatchable units by reason", un |> filter(class == "unmatchable") |> count(reason, name = "units"))
-wide <- function(d, by) d |> count(across(all_of(by)), class) |>
-  tidyr::pivot_wider(names_from = class, values_from = n, values_fill = 0) |>
-  select(all_of(by), any_of(cls)) |> mutate(units = rowSums(across(any_of(cls))))
+wide <- function(d, by) {
+  d |>
+    count(across(all_of(by)), class) |>
+    tidyr::pivot_wider(names_from = class, values_from = n, values_fill = 0) |>
+    select(all_of(by), any_of(cls)) |>
+    mutate(units = rowSums(across(any_of(cls))))
+}
 block("By year (the site's date)", wide(un |> mutate(year = format(date, "%Y")), "year"))
-block("By species (a code, or the label where the codes table reads none)", wide(un, "species_code") |> arrange(desc(units)))
+block("By species (a code, or the label where the codes table reads none)",
+      arrange(wide(un, "species_code"), desc(units)))
 by_method <- un |> tidyr::separate_rows(methods, sep = "; ") |> rename(method = methods)
 block("By method: a unit counted under each of its methods, so the rows are not additive", wide(by_method, "method") |>
         arrange(desc(units)))
-non_ef <- units |> mutate(species_code = coalesce(species_code, species)) |>
-  semi_join(un |> filter(class == "in_export"), by = c("site_key", "species_code")) |>
+non_ef <- units |>
+  mutate(species_code = coalesce(species_code, species)) |>
+  semi_join(filter(un, class == "in_export"), by = c("site_key", "species_code")) |>
   filter(!coalesce(method, "") %in% "electrofishing")
-say("At in_export units, rows of another method than electrofishing (catch the electrofishing export lacks): %d rows, %s fish",
+say(paste("At in_export units, rows of another method than electrofishing (catch the electrofishing export lacks):",
+          "%d rows, %s fish"),
     nrow(non_ef), format(sum(non_ef$n_caught, na.rm = TRUE), big.mark = ","))
 block("The classes against 0250's FDIS judgement (in_fdis: the site is an FDIS survey, for its electrofishing rows)",
       wide(un, "in_fdis"))
@@ -146,10 +156,19 @@ say("In the export by 0250's judgement but matching no bcfishobs record: %d unit
 
 # ---- the sensitivity table ---------------------------------------------------------------
 sens <- expand.grid(days = c(0, 1), distance_m = c(50, 100, 250), pool_char = c(FALSE, TRUE))
-pool <- function(d, col) { d[[col]] <- ifelse(d[[col]] %in% char, "CHAR", d[[col]]); d }
+pool <- function(d, col) {
+  d[[col]] <- ifelse(d[[col]] %in% char, "CHAR", d[[col]])
+  d
+}
 counts <- lapply(seq_len(nrow(sens)), function(i) {
-  u <- units; o <- obs; cd <- codes
-  if (sens$pool_char[i]) { u <- pool(u, "species_code"); o <- pool(o, "species_code"); cd <- unique(c(cd, "CHAR")) }
+  u <- units
+  o <- obs
+  cd <- codes
+  if (sens$pool_char[i]) {
+    u <- pool(u, "species_code")
+    o <- pool(o, "species_code")
+    cd <- unique(c(cd, "CHAR"))
+  }
   s <- knowledge:::.knw_workbook_class(u, o, export_coll, cd, sens$distance_m[i], sens$days[i])$summary
   setNames(s$units, s$class)
 })
@@ -157,13 +176,16 @@ sens <- cbind(sens, do.call(rbind, counts))
 block("Sensitivity: units by class under each tolerance (the default: 0 days, 100 m, exact species)", sens)
 
 # ---- the table ------------------------------------------------------------------------------
-probe <- units |> filter(method %in% "electrofishing") |> distinct(site_key) |>
+probe <- units |>
+  filter(method %in% "electrofishing") |>
+  distinct(site_key) |>
   transmute(site_visit = site_key, species_code = "XX", n_caught = 1, watershed_group_code = NA, blue_line_key = NA,
             downstream_route_measure = NA, month = NA, year = NA, method = "electrofishing")
 s2_files <- sort(list.files("data", "^fiss_step2_fishcoll_.*\\.csv$", recursive = TRUE, full.names = TRUE))
 s2 <- bind_rows(lapply(s2_files, read_csv, show_col_types = FALSE, col_types = cols(.default = "c")))
 eff <- knw_fiss_visits(probe, s2) |>
-  transmute(site_key = site_visit, ef_seconds = fishing_time_s, ef_area_m2 = area_m2, ef_fished_length_m = fished_length_m)
+  transmute(site_key = site_visit, ef_seconds = fishing_time_s, ef_area_m2 = area_m2,
+            ef_fished_length_m = fished_length_m)
 out <- cl |>
   left_join(eff, by = "site_key") |>
   mutate(across(c(ef_seconds, ef_area_m2, ef_fished_length_m),

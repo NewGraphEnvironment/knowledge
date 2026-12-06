@@ -54,11 +54,11 @@ knw_bcfishobs_match_workbook <- function(conn, units, export_collections, distan
   .knw_workbook_units_check(units)
   tbl <- .knw_bcfishobs_table(conn, table)
   reports <- unique(stats::na.omit(as.character(units$report_id)))
-  obs <- DBI::dbGetQuery(conn, paste0("
+  sql <- paste0("
     SELECT observation_key, fish_observation_point_id, species_code, observation_date, source,
            utm_zone, utm_easting, utm_northing, substring(acat_report_url from 'reportId=([0-9]+)') AS report_id
-    FROM ", tbl, " WHERE substring(acat_report_url from 'reportId=([0-9]+)') = ANY($1::text[])"),
-    params = list(paste0("{", paste(reports, collapse = ","), "}")))
+    FROM ", tbl, " WHERE substring(acat_report_url from 'reportId=([0-9]+)') = ANY($1::text[])")
+  obs <- DBI::dbGetQuery(conn, sql, params = list(paste0("{", paste(reports, collapse = ","), "}")))
   codes <- DBI::dbGetQuery(conn, paste0("SELECT DISTINCT species_code FROM ", tbl))$species_code
   .knw_workbook_class(units, obs, export_collections, codes, distance_m, days)
 }
@@ -89,13 +89,13 @@ knw_bcfishobs_match_workbook <- function(conn, units, export_collections, distan
   first <- !duplicated(grp)
   idx <- unname(split(seq_len(nrow(u)), factor(grp, levels = unique(grp))))
   sum_na <- function(x) if (all(is.na(x))) NA_real_ else sum(x, na.rm = TRUE)
+  methods_of <- function(i) paste(sort(unique(stats::na.omit(u$method[i])), method = "radix"), collapse = "; ")
   un <- tibble::tibble(
     site_key = u$site_key[first], species_code = u$species_key[first],
     report_id = as.character(u$report_id[first]), wsg = u$wsg[first], step1 = as.logical(u$step1[first]),
     date = as.Date(u$date[first]), utm_zone = num(u$utm_zone[first]), utm_easting = num(u$utm_easting[first]),
     utm_northing = num(u$utm_northing[first]), placeable = as.logical(u$placeable[first]),
-    methods = vapply(idx, function(i) paste(sort(unique(stats::na.omit(u$method[i])), method = "radix"),
-                                           collapse = "; "), character(1)),
+    methods = vapply(idx, methods_of, character(1)),
     n_caught = vapply(idx, function(i) sum_na(num(u$n_caught[i])), numeric(1)),
     in_fdis = vapply(idx, function(i) any(as.logical(u$in_fdis[i]), na.rm = TRUE), logical(1))
   )

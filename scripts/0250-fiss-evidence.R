@@ -253,9 +253,11 @@ no_fish <- function(label) {
   coalesce(str_detect(tolower(l), "no fish") | toupper(l) %in% zero_codes, FALSE)
 }
 key_ss <- c("site_key", "species_code", "species", "method")
-ss_rows <- function(d) d |>
-  filter(!is.na(species), !no_fish(species)) |>
-  mutate(species = if_else(is.na(species_code), str_squish(species), NA_character_))
+ss_rows <- function(d) {
+  d |>
+    filter(!is.na(.data$species), !no_fish(.data$species)) |>
+    mutate(species = if_else(is.na(.data$species_code), str_squish(.data$species), NA_character_))
+}
 ss_counts <- ss_rows(counts) |>
   group_by(across(all_of(key_ss))) |>
   summarise(report_id = first(report_id), wsg = first(wsg), in_fdis = any(in_fdis),
@@ -273,7 +275,7 @@ site_species <- full_join(ss_counts, ss_fish, by = key_ss, suffix = c("", "_s3")
          n_caught = if_else(is.na(n_counted) & n_measured == 0, NA_real_, pmax(coalesce(n_counted, 0), n_measured)),
          across(c(date_in, date_out), ~ if_else(is.finite(.x), .x, as.Date(NA)))) |>
   filter(is.na(n_caught) | n_caught > 0) |>
-  left_join(sites |> select(site_key, date, utm_zone, utm_easting, utm_northing, placeable), by = "site_key") |>
+  left_join(select(sites, site_key, date, utm_zone, utm_easting, utm_northing, placeable), by = "site_key") |>
   transmute(site_key, report_id, wsg, step1 = site_key %in% sites$site_key, date, date_in, date_out, utm_zone,
             utm_easting, utm_northing, placeable = coalesce(placeable, FALSE), species_code, species, method, n_caught,
             in_fdis)
