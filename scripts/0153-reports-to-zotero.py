@@ -34,7 +34,7 @@ falls in one of four sets, printed per collection:
              report's documents are attached to that parent, no new item (#334).
   ambiguous  two or more parents carry the report id: printed with their keys and
              skipped, never guessed.
-  new        no parent: a new item is filed.
+  new        no parent in two listings of the collection: a new item is filed.
 Trashed attachments are not counted: one listing of the collection
 (/collections/<key>/items) returns live children only, with their md5, where the
 parent's meta.numChildren counts trashed children too. Zotero's S3 layer dedups
@@ -202,10 +202,16 @@ def collection_reports(coll_key):
     from parent items only (no `parentItem`), in Extra and url, in every form the
     library uses (RID_RE), so a child whose title carries "reportId" is never read
     as a report.
+
+    The listing is read by offset, so a write to the collection between two pages (a child
+    trashed by 0270, 0275 or 0276, a sync) can shift an item past the page boundary unread;
+    sorting by dateAdded keeps an item added meanwhile from doing so, and the caller lists
+    again before creating a parent (see the main loop).
     """
     parents, held, start = {}, set(), 0
     while True:
-        st, bd = api("GET", f"{BASE}/collections/{coll_key}/items?limit=100&start={start}")
+        st, bd = api("GET", f"{BASE}/collections/{coll_key}/items?sort=dateAdded&direction=asc"
+                            f"&limit=100&start={start}")
         if st != 200:
             sys.exit(f"listing collection {coll_key} failed: HTTP {st} {bd[:200]}")
         items = json.loads(bd)
@@ -524,6 +530,14 @@ if __name__ == "__main__":
               f"{len(refile)} to re-file | {len(ambiguous)} ambiguous ===", flush=True)
         for rid, ks in ambiguous.items():
             print(f"    ambiguous {rid}: parents {','.join(ks)} (skipped)", flush=True)
+        if new and not a.dry_run:
+            # A parent missed by one paged read (a write between pages) must not get a second
+            # parent that every later run would then skip as ambiguous: create only a report
+            # missing from a second listing too.
+            again = sort_reports(new, collection_reports(coll))
+            if again[0] != new:
+                print(f"    listed on a second read, not filed this run: {','.join(sorted(set(new) - set(again[0]), key=int))}", flush=True)
+            new = again[0]
         if a.dry_run:
             print("    new:", ",".join(new) or "-")
             for rid, k in refile.items():

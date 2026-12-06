@@ -65,5 +65,13 @@ FAIL (ac) a dry run prints the sets with parent keys and writes nothing: no re-f
 filed 0 report(s)
 
 FAIL (ad) a '#' in a document's name is percent-encoded: document URLs: ['https://a100.gov.bc.ca/pub/acat/documents/r59949/Progress Report%20Final#3_1666.pdf']
+FAIL (ae) a parent one listing misses gets no second parent: report items for 113: ['K0000001', 'K0000002']
+    note: 1 filed item(s) have NO attachments (will re-file): 113
 
-23 of 30 passed
+=== FRAN (JVPHQ8KK): 1 in store | 0 already filed | 1 to file ===
+  FRAN 113: K0000002 | 2/2 attached, 0 skipped [uploaded] | Report 113
+
+filed 1 report(s)
+
+
+23 of 31 passed

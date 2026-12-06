@@ -51,7 +51,8 @@ Cases:
       "reportId" is not read as a parent; (aa) a re-file onto a parent that gained one chosen
       file since the listing attaches only the other; (ab) a listing over 100 items is read
       to its last page; (ac) a dry run prints the new, re-file and ambiguous sets with the
-      parent keys and writes nothing;
+      parent keys and writes nothing; (ae) a parent one listing misses (an item shifted past a
+      page by a write between pages) gets no second parent;
   (ad) report_page() percent-encodes a `#` in a document's name (EcoCat report 59949's,
       whose raw href a fetch reads as a fragment), keeps an escape already written, and
       doc_name() gives the name back.
@@ -87,6 +88,7 @@ class Fake:
         self.gets = {}                        # attachment key -> GETs served
         self.fill = {}                        # key -> md5 that lands on it at its next single-item GET
         self.after_listing = None             # called once, after a collection listing is served
+        self.hide_once = set()                # parent keys one full collection listing omits (a shifted page)
 
     def add(self, data):
         self.n += 1
@@ -117,8 +119,11 @@ class Fake:
             else:
                 rows = []
                 for it in self.in_collection(parts[1]):
-                    rows += [it] + self.children(it["key"])
+                    if it["key"] not in self.hide_once:
+                        rows += [it] + self.children(it["key"])
             page = rows[start:start + limit]
+            if parts[3:] != ["top"] and start + limit >= len(rows):
+                self.hide_once = set()
             if self.after_listing and start + limit >= len(rows):
                 cb, self.after_listing = self.after_listing, None
                 cb()
@@ -561,6 +566,16 @@ def case_ad():
     return f"{title}: {docs[0].rsplit('/', 1)[-1]}"
 
 
+def case_ae():
+    fake = Fake()
+    install(fake)
+    par = report(fake, "113")
+    fake.hide_once = {par}
+    out = run_main(["--reports", f"{CODE}:113"])
+    assert reports_filed(fake, "113") == [par], f"report items for 113: {reports_filed(fake, '113')}\n{out}"
+    return [ln.strip() for ln in out.splitlines() if "113" in ln][-1]
+
+
 CASES = [
     ("a", "4xx at file authorization", failed_upload({"auth": 403})),
     ("b", "S3 HTTPError", failed_upload({"s3": "http"})),
@@ -592,6 +607,7 @@ CASES = [
     ("ab", "a listing over 100 items is read to its last page", case_ab),
     ("ac", "a dry run prints the sets with parent keys and writes nothing", case_ac),
     ("ad", "a '#' in a document's name is percent-encoded", case_ad),
+    ("ae", "a parent one listing misses gets no second parent", case_ae),
 ]
 
 if __name__ == "__main__":

@@ -114,3 +114,43 @@ Probed before folding, through `crd_zot_snapshot()` and the committed tables:
   `report_page()` now percent-encodes each href where the URL is built (case (ad)).
 - Filed with `--reports FRAN:59949`: `B69BRMZQ (re-filed, 0 already held) | 1/1 attached`; its one live child
   `AN256B6I` holds md5 `41b404170653dff6c93e5e0f91f16585`, and the collection listing gives one parent for 59949.
+
+## Batch 49: the stores and the map (2026-12-06)
+
+- The main checkout's `fraser`, `pine` and `peace` md5s (`642d874e…`, `f8356685…`, `970dc5ca…`) are the bucket
+  `log.json`'s. By naming kind: `fraser` 283 (255 harvest, 27 key-named, 1 filename: `0.pdf`), `pine` 5 (all
+  filename; two of them, Stuart & Chislett 1979 and Tredger & Wightman 1977, hold no text), `peace` 117 (113
+  key-named, 4 `MACK__*.pdf` harvest). 405 documents: 140 key-named, 259 harvest-named, 6 by filename.
+- Filename-named, each read and found in the group: `fraser/0.pdf` is FINS Consulting's 2016 Batnuni assessment
+  (`XTMQHJGT`, whose PDF `W8CW5WQ6` is stored as `WILL__52388.pdf`; text 1.00 of the store's first 400 words);
+  `guppy_2006_peace_crossing_inventory.pdf` is Guppy's *Peace River Stream Crossing Structure Inventory 2006* (one
+  item, `JVN2N7DW`; text 1.00); `culling_1999` `4C2MRQJ5` (0.99); `fwcp_2017` fits two items holding the same text,
+  `DWW6U2TF` and `WVTFGPUT` (0.99 each), listed as `WVTFGPUT`, whose PDF carries the file name, and named in the
+  duplicates issue; `stuart_chislett_1979` (no text; the one such item, `6JK88BUF`) and `tredger_wightman_1977` (no
+  text; `BJBQ92HP`, whose PDF carries the file name).
+- `data-raw/store_key_map.R`'s map, 405 rows: `fraser` 245 harvest by report id, 10 ambiguous (the 8 report ids
+  with two parents in their extent's collection, and `fraser__14397`, `fraser__19665`, whose extent has no
+  collection), 27 by attachment key, 1 listed; `peace` 112 by attachment key (one through `XDKIU3UA`, the trashed
+  textless scan of Stuart & Chislett 1979 on a live item), 1 none (`KH425PGQ`, newgraph's own Parsnip report, not in
+  the group library), 4 none (`MACK`, newgraph's own reports, not filed from EcoCat); `pine` 5 listed. Of the 20
+  library-wide duplicate report ids, the collection-and-file rule settles 10.
+- The 49 hand rows: 20 gain a report id (the 19 key-named rows the review counted, and `0.pdf`), 9 are reproduced
+  (7 with no report id, `7ZIV2AZF` and `TUDPII2U` with the same one), 20 drop out naming no store document (the
+  twins `0156` removed: `M2U5J9H2` 51909, `T4S54PZH` 52620, `6CKCDCRX` 24178, `JS3W3HSP` 24141, `3RNBP7TV` 24184,
+  `UVWD4BUQ` 50797, `DH5I8C9K` 51911, `5Q4CUQ3E` 24181, `S6DUB8DW` 51883, `GJU6N9B9` 156, `8P32GFZJ` 24085,
+  `9R6CWJCI` 11423, `7G2M7PEH` 52425, `9T4Q7TDZ` 11425, `AUDEPXK7` 11422, `4SSAWDVG` 18310, `DEN7IVDF` 35014,
+  `MQMUQSR5` 8314, `PQH43NNJ` 43999, `TK5WZXSB` 8323). The hand map's `zotero_key` was the attachment key (the file
+  stem); the new `item_key` is the parent item.
+- Decision 1's comparison, 18 twins (the 17 key-named documents and `0.pdf`), by 5-word shingles: 11 the same
+  document (≥ 0.999 of each in the other: `0.pdf`, `5B4FTHGM`, `5BIEZP77`, `6RF3BQIE`, `A3V9DXWS`, `CTQBWWZF`,
+  `DTXP7D8B`, `FWBET8JJ`, `IJ8AJDWV`, `NTF6DDGF`, `VP34CQIK`), 2 different documents of one report (`P69J24RE` /
+  `BOWR__52264` 0.003, `KAW3R6X7` / `BOWR__52313` 0.005), and 5 where both copies hold no text, so text cannot tell
+  (`739GVVR4`, `BBV9ASC8`, `KB8IS939`, `MEIE2K79`, `PF66XB2S`). The gap between 0.005 and 0.999 sets the 0.95 rule.
+
+## `/code-check` round 1 (batch 48)
+
+- One finding (fragile): the paged listing can skip an item when another writer changes the collection between
+  pages, and a report whose only parent was skipped would get a second parent that every later run skips as
+  ambiguous. Fixed: the listing is sorted by `dateAdded`, and a new parent is created only for a report missing from a
+  second listing too; case (ae). The upload check then reads 31 of 31; against `main`'s `0153`, 23 of 31 (the eight
+  new-behaviour cases (u), (w), (x), (y), (aa), (ac), (ad) and (ae) fail); dropping the second listing fails (ae).
