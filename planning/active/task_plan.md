@@ -78,7 +78,8 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 
 4. **The match tolerance:** the same day and 100 m, exact species (asked because the class-3 count moved across the
    sensitivity table: 4,338 rows at 50 m, 3,505 at 100 m, 2,934 at ±1 day and 250 m, of 26,493 placeable dated
-   rows; these were site × species × method rows, though the question said units: on units, the script's table, class 3
+   rows, counting rows with a label read as no code as unmatched; these were site × species × method rows, though the
+   question said units: on units, the script's table, class 3
    is 3,755, 2,953 and 2,423 of 25,579 matchable, 15 %, 11.5 % and 9.5 %). The full table goes in the log and `research/fdis_export.md`, so the spread is stated beside the rate.
 
 ## Phase 0: start conditions

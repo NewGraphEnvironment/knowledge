@@ -9,10 +9,9 @@
 #' by the collection of the records it matches:
 #'
 #' * `in_export`: a matched record's collection is in the FDIS export (its
-#'   kept or repeat copies), which already carries the catch;
+#'   kept or repeat copies), which already carries its electrofishing catch;
 #' * `bcfishobs_only`: matched, but no matched record's collection is in the
-#'   export, so the workbook adds its count to presence-only records (and,
-#'   where it was fished by backpack electrofishing, its effort);
+#'   export, so the workbook adds its count to presence-only records;
 #' * `not_in_bcfishobs`: no record matches, a new observation (on the bcfishobs
 #'   table read);
 #' * `unmatchable`: the unit cannot be matched, with its `reason`: `no Step 1

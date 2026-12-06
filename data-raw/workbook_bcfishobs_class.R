@@ -2,11 +2,12 @@
 # ---------------------------------------------------------------------------
 # The Fish Data Submission workbooks as a second source beside bcfishobs (#333): each workbook site x species, on the
 # site's date, classed against the bcfishobs records of its own EcoCat report by knw_bcfishobs_match_workbook():
-#   in_export         a matched record's FDIS collection is in the export, which already carries the catch;
-#   bcfishobs_only    matched, no matched record's collection in the export: the workbook adds its count (and its
-#                     effort, where fished by backpack electrofishing);
+#   in_export         a matched record's FDIS collection is in the export, which already carries its electrofishing
+#                     catch;
+#   bcfishobs_only    matched, no matched record's collection in the export: the workbook adds its count;
 #   not_in_bcfishobs  no record matches: a new observation, on the bcfishobs table read;
-#   unmatchable       no Step 1 site, no date, no placeable UTM, or a species bcfishobs does not code.
+#   unmatchable       no Step 1 site, no date, no placeable UTM, or a label the codes table does not read and
+#                     bcfishobs does not use as a code.
 # The match is the same species, the same day and within 100 m (the owner, #345, 2026-12-06), chosen from the
 # sensitivity table this logs (0 and 1 day, 50, 100 and 250 m, exact species and char pooled).
 #
@@ -18,8 +19,8 @@
 #
 # Stops unless: the fish caught over the four classes equal those of data/fiss_site_species.csv, and the units
 # number its distinct site x species (no unit lost; the unit key is the function's own, so this cannot catch a wrong
-# key), and no unit and record pair appears twice in the table; every in_export unit has a matched record whose collection
-# is in the export, and no record counted in the export has another collection (both hold by the function's
+# key), and no unit and record pair appears twice in the table; every in_export unit has a matched record whose
+# collection is in the export, and no record counted in the export has another collection (both hold by the function's
 # construction and guard only the table as written); and at least `agree_min` of the units 0250 judged an FDIS survey
 # (`in_fdis`) are in_export, a band set before the first run (2026-12-06), the one check on the classes that the
 # function does not itself decide.
