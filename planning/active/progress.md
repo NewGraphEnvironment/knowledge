@@ -73,3 +73,6 @@ mandate; the merge stays with me.
 - Code-check round 1 (branch): clean. Meanwhile PR #378 (move 30) merged and main ticked it. Merged origin/main, and
   recorded #264, #292 and #344 (closed at 17:49 UTC by PR #378) under `## Closed and transferred` as step 5 applies a
   `GO-CLOSED`; `unplaced` against the frozen set again prints only #377.
+- Code-check round 2: clean. Round 3 found that #382's start line said "once move 34 has merged" while its own
+  waits-on, its Moves row and batch 52 name moves 33 and 34. Fixed in #382's body ("once moves 33 and 34 have
+  merged") and in the report's copy of it and its ranked line in `task_plan.md`.

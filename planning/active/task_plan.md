@@ -106,7 +106,7 @@ all, on a vignette; read 2026-12-06).
 1. **Move 34 (#358), already in flight**: it unblocks moves 35 and 36, and moves 11, 25 and 28 wait on it.
 2. **Move 37 (#369)**: the only new move free now, a `sonnet` fold with nothing for the owner to decide, which runs
    beside every open move.
-3. **Move 35** once move 34 merges: its merges stop `0153` skipping eight `fraser` reports as ambiguous on every run.
+3. **Move 35** once moves 33 and 34 merge: its merges stop `0153` skipping eight `fraser` reports as ambiguous on every run.
 
 No recurrence among the unplaced issues: #371's refusal recurs at every `/compact-prep` by its nature, and this PR ends
 it.
@@ -166,7 +166,7 @@ Body:
 > Backlog move 35 in `planning/backlog.md`. It waits on move 34 (#358), which writes `data-raw/store_key_map.R` and the
 > key map's `twin_same` column that both batches read, and on move 33 (#357), which writes the attachment verdicts table
 > this move's OCR and recorded merges write too; moves 28 and 36 (#374, the `fraser` rebuild) wait on this move. Move 36 (#374, the `fraser` rebuild) waits on this move. Run
-> `/planning-init <this issue>` once move 34 has merged: one phase per batch, one PR. When the plan finds that a batch,
+> `/planning-init <this issue>` once moves 33 and 34 have merged: one phase per batch, one PR. When the plan finds that a batch,
 > or one of its members, is more than one PR's work, it carries the first piece and files each other piece as its own
 > issue naming move 35, and places it nowhere in the backlog file.
 >
