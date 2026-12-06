@@ -228,7 +228,7 @@ numbers:
   among them) along the Alaska Highway gas pipeline found them used only by underyearlings and yearlings; no BC study
   follows fry or juveniles through a winter. The Williston syntheses assume, not show, that juvenile and winter habitats
   overlap. Adult winter habitat in the Williston watershed rests on one winter of Parsnip radio telemetry and the later
-  acoustic telemetry.
+  acoustic telemetry. The Sukunka passages are in `grayling_fry.md`.
 - **Primary studies cited only through reviews.** They are listed in `grayling_forms.md`.
 
 ## How the quotes are checked
