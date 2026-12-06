@@ -375,7 +375,9 @@ the group by DOI before chasing the paper; the Web API's `/items` omits trashed 
 copy shows only as a parent key. Merge through the Web API (PATCH the attachment's `parentItem`, the
 kept item's `collections` and `relations: {"dc:replaces": [...]}`, then `deleted: 1` on the duplicate
 and the empty attachment). The document joins a store at its next `0150 ACTION=update` with the store's whole
-build list (cred 0.7.0, NewGraphEnvironment/cred#44).
+build list (cred 0.7.0, NewGraphEnvironment/cred#44). Before trashing either copy of a pair, search the organisation's repositories for
+both citation keys (a local grep of every checkout, and GitHub code search): a key a report's committed `.bib` cites
+keeps building from that file, and fails only when the report next rebuilds its bibliography from Zotero (#357).
 
 ### The FDIS electrofishing export: public as received, and richer than the public layers
 

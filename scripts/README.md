@@ -657,8 +657,10 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   The `sockeye_kokanee` store is built from `species/sockeye_kokanee` alone (`COLLECTIONS=RFMHD7P5`, #304): telling
   kokanee from juvenile sockeye (genetics, otolith chemistry, body form), kokanee above barriers and in sockeye nursery
   lakes, introduced and native kokanee, the field key and provincial standards, and the core life history of both forms
-  (Foerster 1968, BC kokanee and nursery-lake reports); `research/kokanee_sockeye.md` is written from it. Seven of
-  its scans have no text layer and are not in the store until OCR'd. `RFMHD7P5` is also in `habitat_modelling`'s
+  (Foerster 1968, BC kokanee and nursery-lake reports); `research/kokanee_sockeye.md` is written from it. Its seven
+  scans that had no text layer (five reports and two Fraser sockeye rearing-lake map sheets, whose title blocks and lake
+  names read) were OCR'd with `ocrmypdf --deskew` and replaced in the group library (#357, `0275` `replace` rows), so
+  the store holds them as text. `RFMHD7P5` is also in `habitat_modelling`'s
   list, so a change to the collection is followed by `ACTION=update` on both.
   The `statistics` store is built from the whole `statistics` tree (#216): the top-level collection (`LP4R4VYR`,
   `--parent top`, #95), the texts the tuning method is read against (#185), and its subcollections `detection`
@@ -671,7 +673,9 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   md5, joined with `qpdf --deterministic-id`) and trashes the parts; `keep` keeps one copy and trashes the rest;
   `split` moves a separate document to a new item in the parent's collections; `relabel`, `patch` and `replace` fix
   an attachment's type, an item's fields or its file; `merge-items` is the duplicate recipe under "Zotero access is
-  local, except for filing" in CLAUDE.md. A row is done when its end state holds, so a re-run after a crash finishes
+  local, except for filing" in CLAUDE.md, for a pair whose kept item holds a stored PDF (it refuses otherwise, since the
+  trashed copy could be the only one); a pair with no PDF on either item is merged by `patch` rows (the kept item's
+  `collections` and `relations`, then `{"deleted": 1}` on each duplicate, #357). A row is done when its end state holds, so a re-run after a crash finishes
   the row. It prints the attachments it added and trashed: a cred-built store that holds one is brought up to date
   with `0150 ACTION=update`; a harvest store waits for its next `0152` build.
   A `replace` of a scan that an evidence row quotes is followed by a `0280` run, because the replacement is other

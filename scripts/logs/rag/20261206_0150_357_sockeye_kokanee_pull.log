@@ -1,0 +1,18 @@
+Downloaded sockeye_kokanee (49 docs, 17840 chunks, embedded with nomic-embed-text).
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ $TMPDIR/RtmpPZRzD8/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+# A tibble: 5 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 aquaticresource… UGGV6DIG 4733734 /User…     5374   3176   4805     4        4
+2 aquaticresource… U8EU23NN 4733734 /User…     3956   4038   5611     3        4
+3 ford_etal1995Li… BYBWUKUG 4733734 /User…      132 104812 106384    44       45
+4 amecearthandenv… JWTMA6QG 4733734 /User…     3943   1631   4533     1       18
+5 tritonenvironme… 62KQQM5P 4733734 /User…     4073  40591  42515    17       17
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
