@@ -15,10 +15,13 @@
 # data/fiss_bcfishobs_class.csv: one row per unit and matched record, with the site's electrofishing effort read by
 # knw_fiss_visits() for units fished that way.
 #
-# Stops unless: the units and fish caught over the four classes equal those of data/fiss_site_species.csv; every
-# in_export unit has a matched record whose collection is in the export (the export's collections read here from
-# sites.rds and data/fdis_repeat_surveys.csv); and at least `agree_min` of the units 0250 judged an FDIS survey
-# (`in_fdis`) are in_export, a band set before the first run (2026-12-06).
+# Stops unless: the fish caught over the four classes equal those of data/fiss_site_species.csv, and the units
+# number its distinct site x species (nothing lost or doubled in collapsing methods and joining records; the unit key
+# is the function's own, so this cannot catch a wrong key); every in_export unit has a matched record whose collection
+# is in the export, and no record counted in the export has another collection (both hold by the function's
+# construction and guard only the table as written); and at least `agree_min` of the units 0250 judged an FDIS survey
+# (`in_fdis`) are in_export, a band set before the first run (2026-12-06), the one check on the classes that the
+# function does not itself decide.
 #
 # INPUT:  data/fiss_site_species.csv (scripts/0250); data/<wsg>/fiss_step2_fishcoll_<wsg>.csv (scripts/0220);
 #         data/fdis/build/sites.rds, held to the published run's evidence ledger (the one

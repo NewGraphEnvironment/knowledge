@@ -46,11 +46,12 @@ more seconds, and the total equals a site × pass sum written out without the pa
 database; it logs to `scripts/logs/fdis/`.
 
 `workbook_bcfishobs_class.R` classes each workbook site × species of `data/fiss_site_species.csv` against the
-bcfishobs records of its EcoCat report through `knw_bcfishobs_match_workbook()` (#333): in the export, in bcfishobs
-only, in neither, or unmatchable. It logs the classes by year, species and method, against `0250`'s FDIS judgement, and
-under each tolerance it was chosen from, and writes `data/fiss_bcfishobs_class.csv`. It needs the published build's
-`sites.rds` and the database's bcfishobs (`TABLE` names another snapshot), and stops unless the classes hold every unit
-and fish of its input.
+bcfishobs records of its EcoCat report through `knw_bcfishobs_match_workbook()` (#333): matched to a record from an
+export collection, matched only to records from other collections, matched to no record, or unmatchable. It logs the
+classes by year, species and method, against `0250`'s FDIS judgement, and under each tolerance it was chosen from, and
+writes `data/fiss_bcfishobs_class.csv`. It needs the published build's `sites.rds` and the database's bcfishobs
+(`TABLE` names another snapshot). It stops unless the classes hold every unit and fish of its input and agree with
+`0250`'s FDIS judgement within a band set before the first run.
 
 `minimal_network_check.R` sets two evidence builds of the same groups beside each other, one on link's full network and
 one on its minimal network (#120; `research/minimal_network_tuning.md`): the visits placed,
