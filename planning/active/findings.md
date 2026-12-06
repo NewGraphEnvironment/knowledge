@@ -211,3 +211,9 @@ Applied to `origin/main`'s file at 2dfe4d75 (`patch -p0` style hunks, no context
 - Public scan (`public_leak_scan`) of `planning/backlog.md`, both umbrella bodies and #369's body: clean.
 - Tick check: every open move ticks cleanly on a copy. `lanes`: new pairs 30/32 (32 waits on 30), and 13, 25, 26
   against 32, each already ordered by `waits on`. Model read: every open move in the rubric.
+- Code-check rounds 1 to 3 found one mechanism: facts drafted against the report's snapshot (2dfe4d75) applied at the
+  go without re-measuring, while PRs #367, #363 and #364 merged between. Re-measured on the merged tree, 2026-12-06:
+  `research/grayling_habitat.md` 3,985 words and cited by the same six files; `research/parameter_sets.md` 5,125 words,
+  cited also by `research/habitat_literature.md` ("Spawning", added by PR #367), now in #369's body;
+  `R/compare_rules.R:167` still passes no `near_river_lfid`, `R/known_spawning.R:112` does; `DESCRIPTION` has no
+  `fresh` floor. Stale move-status prose fixed in the gradient track line, batch 49 and #358's body.
