@@ -150,7 +150,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 27 | #312 | 38, 39, 41: articles as hubs and spokes, the planning-method article, the terms a readability pass finds, where each network cuts (4 issues) | open | R | 13, 20, 22, 23, 25, 26, 29, 32 | fable then opus |
 | - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34, 35, 36 | opus |
 | - [x] 29 | #343 | 42: research files folded, the second PR (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/364 | I | 31 | sonnet |
-| - [ ] 30 | #344 | 43: research files folded, the last PR (2 issues) | open | T | 29, 31 | sonnet |
+| - [x] 30 | #344 | 43: research files folded, the last PR (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/378 | T | 29, 31 | sonnet |
 | - [x] 31 | #342 | 44: research files re-verified (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/356 | U | — | sonnet |
 | - [ ] 32 | #345 | 45, 51: the workbook second source, its effort read, `research/grayling_habitat.md` folded after it (3 issues) | open | I | 23, 29, 30 | opus |
 | - [ ] 33 | #357 | 47: kokanee and sockeye items: duplicates merged, scans OCRed (3 issues) | open | V | 23 | sonnet |
@@ -781,7 +781,7 @@ carry them; whether #266's fold goes before or after the gradient track's #322, 
 
 ### 43. Research files folded, the last PR
 
-- [ ] Carried by move 30, #344
+- [x] Carried by move 30, #344 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/378)
 
 #264 (`research/bull_trout_life_history.md`) and #292 (`research/grayling_life_history.md`): the last of #272's three PRs.
 Both are literature reviews whose quotes `0280` checks through `QUOTED`, so every quote that stays stays verbatim, the
