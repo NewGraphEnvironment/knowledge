@@ -98,12 +98,12 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
   and Step 3 CSVs (`EF`, `electrofishing`, `Electrofishing`, `boat electrofishing`, `MT`, `Minnow trapping`, `SN`,
   `TN`, `trap net`, `RS`, `VO`, `method unknown`, blank, `NA`, …), written out in the test so it runs in CI.
 - [x] `scripts/0250-fiss-evidence.R` calls `knw_fiss_method()`; rerun `0250`: byte-identical again.
-- [ ] Measure before the seconds fix: Step 2 electrofishing rows per site × `method_number` × pass; site × pass with two
+- [x] Measure before the seconds fix: Step 2 electrofishing rows per site × `method_number` × pass; site × pass with two
   different seconds; rows with no pass number; reports parsed in two groups; write to `findings.md`.
-- [ ] `knw_fiss_visits()`: effort from every row whose reading is `"electrofishing"` (boat stays presence-only, gate answer 1), keyed by
+- [x] `knw_fiss_visits()`: effort from every row whose reading is `"electrofishing"` (boat stays presence-only, gate answer 1), keyed by
   site × method; each pass's seconds once, summed over passes; conflicting passes read no seconds; area stays the first
   pass's length × width; roxygen updated (`man/` by `devtools::document()`).
-- [ ] `tests/testthat/test-fiss_visits.R`: spelled-out `electrofishing` reads effort; species rows repeating one pass's
+- [x] `tests/testthat/test-fiss_visits.R`: spelled-out `electrofishing` reads effort; species rows repeating one pass's
   seconds count once; two passes sum; a missing pass number; a boat row that stays presence-only (gate answer 1); two `method_number`s; one report bound from two groups; the existing 550 s fixture holds. Restore each
   defect and watch its test fail.
 - [ ] `data-raw/fiss_visits_effort_check.R` (new; `data-raw/README.md` row): sites and species rows that score under the

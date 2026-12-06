@@ -55,3 +55,19 @@ confirmed and folded, with the gaps, ordering and acceptance findings.
 
 | Error | Resolution |
 |-------|------------|
+
+## Step 2 effort rows, measured before the seconds fix (2026-12-06, Phase 1)
+
+Over the five groups' tracked `fiss_step2_fishcoll_<wsg>.csv`, bound as `0310` binds them (no owner group):
+
+- 39,581 rows; 16 reports parsed in two groups repeat 6,940 rows (32,641 distinct ignoring the group); every repeated
+  report parses to the same row count in each group.
+- Electrofishing by `knw_fiss_method()` (`EF` 12,767 rows, `electrofishing` 3,435, `Electrofishing` 3; distinct rows):
+  16,205 rows on 4,759 sites, 4,586 with seconds above 0. 9,193 rows on 2,251 sites carry no pass number and 11,387 no
+  `method_number`. 5,956 site × `method_number` × pass keys; 222 record two different seconds (177 of them with no pass
+  number), on 200 sites. 54 sites carry two `method_number`s.
+- The conflicts look like separate efforts written under one key, not typos: site 19729:10 records 1,242 s over
+  1,000 m and 445 s over 1,092 m with no pass number; 17042:55's pass 3 records 151 s over 16.1 m and 195 s over 13.1 m.
+  So a site with a conflicting pass reads no seconds (its area still reads), and a missing pass or method number is a
+  key value of its own (its rows repeat one seconds in 1,986 of the 2,251 such keys, 88 record none).
+- Boat electrofishing: 7,978 rows on 1,771 sites (1,770 with seconds); presence-only by gate answer 1.

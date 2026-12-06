@@ -7,8 +7,21 @@
 #' (`report_id:reference_number`). This turns those rows into one row per site,
 #' species and method (a site records each method's catch on its own), and takes
 #' the site's electrofishing effort from the step-2 collection form where
-#' the group's `fiss_step2_fishcoll_<wsg>.csv` holds it: electrofishing seconds
-#' summed over passes, and the fished area as the first pass's length × width.
+#' the group's `fiss_step2_fishcoll_<wsg>.csv` holds it.
+#'
+#' Effort is read from every step-2 row whose method [knw_fiss_method()] reads
+#' as `"electrofishing"` (`EF` and the spelled-out label alike), keyed by site
+#' and method, so it joins only that method's rows. Boat electrofishing is a
+#' method of its own and stays presence-only: its seconds over a large-river
+#' reach do not compare with a wadeable site's. A form writes one row per
+#' species per pass, each repeating the pass's seconds, so a pass (site ×
+#' `method_number` × `haul_pass`, a missing number being a value of its own)
+#' counts its seconds once, and the site's seconds are the sum over its passes.
+#' A pass whose rows record two different seconds is ambiguous, and its site
+#' reads no seconds. The fished area is the first pass's length × width (the
+#' electrofished length and width where recorded). A report parsed in two groups
+#' repeats its rows, which change neither reading.
+#'
 #' A site enters the scoring only with an effort (`scores`); the rest are
 #' presence-only, which choose groups and feed the outside check but never score
 #' a rule.
@@ -46,24 +59,35 @@ knw_fiss_visits <- function(evidence, step2 = NULL) {
   eff <- NULL
   if (!is.null(step2) && nrow(step2)) {
     chk::check_names(step2, c("site_key", "sampling_method", "haul_pass", "ef_seconds", "length_m", "width_m"))
-    s2 <- step2[step2$sampling_method %in% "EF", , drop = FALSE]
+    s2 <- step2[knw_fiss_method(step2$sampling_method) %in% "electrofishing", , drop = FALSE]
+  }
+  if (!is.null(step2) && nrow(step2) && nrow(s2)) {
     num <- function(x) suppressWarnings(as.numeric(x))
-    s2$ef_seconds <- num(s2$ef_seconds)
     pick_measure <- function(ef, plain) {
       if (is.null(ef)) return(num(plain))
       ifelse(is.na(num(ef)), num(plain), num(ef))
     }
-    len <- pick_measure(s2[["ef_length_m"]], s2$length_m)
-    wid <- pick_measure(s2[["ef_width_m"]], s2$width_m)
-    s2$len <- len
-    s2$wid <- wid
+    s2$len <- pick_measure(s2[["ef_length_m"]], s2$length_m)
+    s2$wid <- pick_measure(s2[["ef_width_m"]], s2$width_m)
     s2$pass <- num(s2$haul_pass)
+    s2$sec <- num(s2$ef_seconds)
+    mn <- if (is.null(s2[["method_number"]])) rep(NA_character_, nrow(s2)) else as.character(s2$method_number)
+    s2$pass_key <- paste(s2$site_key, ifelse(is.na(mn), "NA", mn), ifelse(is.na(s2$pass), "NA", s2$pass), sep = "\r")
+    # each pass's seconds once: the distinct seconds its rows record
+    by_pass <- split(s2$sec, s2$pass_key)
+    pass_site <- s2$site_key[match(names(by_pass), s2$pass_key)]
+    pass_n <- vapply(by_pass, function(x) length(unique(x[!is.na(x)])), integer(1))
+    pass_sec <- vapply(by_pass, function(x) if (all(is.na(x))) NA_real_ else x[!is.na(x)][1], numeric(1))
+    site_sec <- tapply(seq_along(pass_sec), pass_site, function(i) {
+      if (any(pass_n[i] > 1)) return(NA_real_)   # a pass recording two seconds: ambiguous
+      if (all(is.na(pass_sec[i]))) NA_real_ else sum(pass_sec[i], na.rm = TRUE)
+    })
     first <- s2[order(s2$site_key, s2$pass), ]
     first <- first[!duplicated(first$site_key), ]
-    secs <- tapply(s2$ef_seconds, s2$site_key, function(x) if (all(is.na(x))) NA_real_ else sum(x, na.rm = TRUE))
-    eff <- data.frame(site_visit = names(secs), fishing_time_s = as.numeric(secs),
-                      fished_length_m = first$len[match(names(secs), first$site_key)],
-                      area_m2 = (first$len * first$wid)[match(names(secs), first$site_key)],
+    eff <- data.frame(site_visit = names(site_sec), method = "electrofishing",
+                      fishing_time_s = as.numeric(site_sec),
+                      fished_length_m = first$len[match(names(site_sec), first$site_key)],
+                      area_m2 = (first$len * first$wid)[match(names(site_sec), first$site_key)],
                       stringsAsFactors = FALSE)
   }
   out <- tibble::tibble(
@@ -72,7 +96,8 @@ knw_fiss_visits <- function(evidence, step2 = NULL) {
     year = as.integer(ev$year), month = as.integer(ev$month), method = ev$method, species_code = ev$species_code,
     n_caught = as.numeric(ev$n_caught)
   )
-  i <- if (is.null(eff)) rep(NA_integer_, nrow(out)) else match(out$site_visit, eff$site_visit)
+  i <- if (is.null(eff)) rep(NA_integer_, nrow(out)) else
+    match(paste(out$site_visit, out$method, sep = "\r"), paste(eff$site_visit, eff$method, sep = "\r"))
   out$fishing_time_s <- if (is.null(eff)) NA_real_ else eff$fishing_time_s[i]
   out$area_m2 <- if (is.null(eff)) NA_real_ else eff$area_m2[i]
   out$fished_length_m <- if (is.null(eff)) NA_real_ else eff$fished_length_m[i]
