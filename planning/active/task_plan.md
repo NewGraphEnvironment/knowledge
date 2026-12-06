@@ -44,13 +44,13 @@ No plan gate in this pane: parked for the coordinator's plan gate, drafted 2026-
 - [x] Every quantifier ("every", "each", "none", "all") and every causal clause ("because", "so", "known spawning lies on segments steeper than 4.49 %") the new text keeps is listed in `findings.md` with the table that holds it and a verdict
 - [x] What the frozen blocks promise ("every reading is reported", each set's score, the region on each seed, per-fold sums, the cross-tabs) still points at a table in the file or at a CSV that exists
 - [x] `grep` each cited heading and the file's path in the files above
-- [ ] `/code-check branch`, then `/planning-archive` and `/gh-pr-push` (`Bump: patch`)
+- [x] `/code-check branch` (six rounds, ended by enumeration), then `/planning-archive` and `/gh-pr-push` (`Bump: patch`)
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (no test covers the file; the three measurements of Phase 3 stand in)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 The change is prose and a README row: no test covers it, so the proof is Phase 3's three measurements (the word count, the blocks' identity, the numbers against the tables).

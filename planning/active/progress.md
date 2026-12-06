@@ -68,3 +68,9 @@ mandate; the merge stays with me.
 - Rewrote `research/parameter_sets.md` by splicing the three frozen blocks from their first commits: 5,125 to 2,992 prose words, `research_check.sh` OK. Pointers: `research/README.md` row, `NEWS.md` development heading.
 - Verified: blocks identical by the scripts' own functions (and a flipped byte detected), every number against its table, quantifiers in `findings.md`. The agree sentence's 8.4 % and 12.9 % were first written as shares of visits and corrected against `ch_rear_agree.csv`.
 - Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`.
+
+## Code-check, 2026-12-06
+
+- Six rounds (`review-round1.md` to `review-round6.md`), 5 reviewer agents past the usual bound counted at six: each round found lost or drifted qualifiers (a branch, population, source, base or direction a sentence refers to), several inside the previous round's fix, so the loop ended on enumeration (round 5 walked every sentence, table row and README/NEWS clause; round 6 re-derived round 5's delta) and `review-verdict.md` records it. Findings per round: 5, 6, 4, 5, 4, 1; all fixed. No wrong number was found in any round; the frozen blocks stayed byte-identical in each.
+- Fixes cost words: the file went from 2,985 to 3,000 and back under by moving file lists and figures into tables.
+- Commits: 066b75dd, 837c62d0, 3753765a, 7e273ef3, 2185c3d2 and the round-6 fix.
