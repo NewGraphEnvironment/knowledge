@@ -561,7 +561,7 @@ def case_ad():
     want = z.ACAT + "/pub/acat/documents/r59949/Progress%20Report%20Final%233_1666.pdf"
     assert docs == [want], f"document URLs: {docs}"
     assert urllib.parse.urlsplit(docs[0]).fragment == "", f"a fragment in {docs[0]}"
-    name = urllib.parse.unquote(docs[0].rsplit("/", 1)[-1])[:120]
+    name = z.doc_name(docs[0])
     assert name == "Progress Report Final#3_1666.pdf", f"name: {name!r}"
     return f"{title}: {docs[0].rsplit('/', 1)[-1]}"
 

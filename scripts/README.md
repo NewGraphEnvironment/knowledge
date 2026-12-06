@@ -264,7 +264,8 @@ A report is reachable from more than one place; using only one axis misses repor
   the documents are attached to that parent, no new item; its children are read again just before, so a document of a
   name already held is not attached twice, and a live empty attachment of a document's name is trashed once that
   document's file lands. **Ambiguous** (two or more parents): printed with their keys and skipped. **New** (no
-  parent in two listings, so a parent a paged read missed gets no twin): a new item. `--dry-run` prints the sets with the parent keys and writes nothing. Zotero dedups files by md5
+  parent in two listings, so a parent a paged read missed gets no twin): a new item. `--dry-run` prints each set's count, the new report ids, and each re-file and ambiguous report with its parent keys,
+  and writes nothing. Zotero dedups files by md5
 - A failed upload leaves no empty attachment (#286): `upload()`, which `0270`, `0275` and `0276` share, reads the
   attachment it created back after any failure, returns `uploaded` where the file landed and otherwise trashes it
   (`; attachment <key> trashed`, or `; TRASH-FAIL <key>`), never once a file has landed on it. Where a file may yet

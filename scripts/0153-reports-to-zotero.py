@@ -46,8 +46,9 @@ INPUT   --reports COTR:48,80;FRAN:80,...  -- or --  --from-store data/rag/fraser
         ZOTERO_API_KEY environment variable (write access to the group), or when it is
         unset the first non-blank line of the file ZOTERO_API_KEY_FILE names ; group 4733734
 OUTPUT  items + attachments in Zotero; a per-report status line; nothing local.
-        --dry-run prints the four sets per collection, with each re-file's and each
-        ambiguous report's parent keys, and writes nothing.
+        --dry-run prints, per collection, each set's count, the new report ids, each
+        re-file with its parent key and each ambiguous report with its parents' keys
+        (the filed set only as a count), and writes nothing.
 ---------------------------------------------------------------------------
 """
 import argparse, hashlib, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
