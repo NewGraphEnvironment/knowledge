@@ -72,6 +72,7 @@ reference:
       - knw_fdis_species
       - knw_spawner_evidence
       - knw_fiss_visits
+      - knw_fiss_method
       - knw_fiss_parse_step
       - knw_fiss_read_step
       - knw_fiss_match_sheet

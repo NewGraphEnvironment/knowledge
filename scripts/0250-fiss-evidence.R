@@ -133,18 +133,8 @@ maturity_code_of <- function(x) {
   case_when(m == "immature" ~ "IM", m == "mature" ~ "M", m == "maturing" ~ "MT",
             m == "spawning" ~ "SP", m == "spent" ~ "ST", TRUE ~ NA_character_)
 }
-# methods: long labels folded to lower case; only the codes whose meaning is certain are
-# spelled out, the rest (SN, TN, RS, VO) stay as recorded
-method_of <- function(x) {
-  m <- str_squish(x)
-  case_when(is.na(m) ~ NA_character_,
-            toupper(m) == "EF" ~ "electrofishing",
-            toupper(m) == "MT" ~ "minnow trapping",
-            toupper(m) == "GN" ~ "gill netting",
-            toupper(m) == "AG" ~ "angling",
-            str_detect(m, "[a-z]") ~ tolower(m),
-            TRUE ~ toupper(m))
-}
+# methods: read by knw_fiss_method(), the one reading knw_fiss_visits() shares (#346)
+method_of <- knw_fiss_method
 is_ef <- function(method) coalesce(str_detect(method, "electrofishing"), FALSE)
 
 # ---- sites: date, placement inputs ------------------------------------------

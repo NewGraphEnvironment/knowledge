@@ -86,18 +86,18 @@ was reviewed before the baseline (`review-plan.md`). Mechanism decisions made wh
 
 ## Phase 1: the workbook effort read (batch 45, #346)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 345 <branch> --batch 45` (T from
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 345 <branch> --batch 45` (T from
   `soul_published_tree`); on a non-zero exit or any line but `FREE`, build nothing of this batch, write the line under
   `## Open decisions` and stop.
-- [ ] Copy `data/fdis/build/{sites,fish}.rds` from the main checkout and hold their md5s to the published run's
+- [x] Copy `data/fdis/build/{sites,fish}.rds` from the main checkout and hold their md5s to the published run's
   evidence ledger or receipt (as `data-raw/fdis_downstream_end_check.R:16-17` does); rerun `0250` unchanged
   (`PGSERVICE` pointing at the database's host) as the baseline: its four outputs must be byte-identical (#281 did so).
   If only placement columns differ, the database differs, not the code.
-- [ ] `R/fiss_method.R`: `knw_fiss_method()`, roxygen with a runnable example, `_pkgdown.yml` entry;
+- [x] `R/fiss_method.R`: `knw_fiss_method()`, roxygen with a runnable example, `_pkgdown.yml` entry;
   `tests/testthat/test-fiss_method.R` pins a fixed label → reading table over every distinct label in the tracked Step 2
   and Step 3 CSVs (`EF`, `electrofishing`, `Electrofishing`, `boat electrofishing`, `MT`, `Minnow trapping`, `SN`,
   `TN`, `trap net`, `RS`, `VO`, `method unknown`, blank, `NA`, …), written out in the test so it runs in CI.
-- [ ] `scripts/0250-fiss-evidence.R` calls `knw_fiss_method()`; rerun `0250`: byte-identical again.
+- [x] `scripts/0250-fiss-evidence.R` calls `knw_fiss_method()`; rerun `0250`: byte-identical again.
 - [ ] Measure before the seconds fix: Step 2 electrofishing rows per site × `method_number` × pass; site × pass with two
   different seconds; rows with no pass number; reports parsed in two groups; write to `findings.md`.
 - [ ] `knw_fiss_visits()`: effort from every row whose reading is `"electrofishing"` (boat stays presence-only, gate answer 1), keyed by
