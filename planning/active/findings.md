@@ -85,6 +85,33 @@ quote-line words and its 2,845 prose words would have to fall to about 1,000 to 
 - `NEWS.md:73` mentions #140's grayling evidence (not this file's path as a citation)
 - `research/bull_trout_life_history.md:305` cites the habitat-literature heading, which exists in `research/habitat_literature.md`
 
+## What was built (2026-12-06, owner's answer (a): every quote whole)
+
+The check counts the whole `> "…"` line; the quotes alone are 4,754 and 6,969 words, so one file each is impossible.
+Sections were assigned whole where they fit and the grayling spawning section was cut where its sites and homing begin.
+No passage was trimmed or dropped: the 170 and 245 quote lines of the originals are the quote lines of the new files
+(a multiset comparison of the lines, none missing, none added). Prose around the quotes is the original's, with a short
+`In brief` per file drawn from the original's bullets, the `Not settled` bullets assigned to the file that holds their
+topic, and one cross-section pointer (an "above" that now points to a sibling file) reworded.
+
+| new file | sections of the original | words by `research_check.sh` |
+|---|---|---|
+| `bull_trout_forms.md` (the old file, `git mv`) | forms; units | 2,919 |
+| `bull_trout_migration.md` | migrate and spawn; cold | 2,436 |
+| `bull_trout_redds.md` | redds; eggs | 2,073 |
+| `bull_trout_juveniles.md` | juveniles | 2,134 |
+| `grayling_forms.md` (the old file, `git mv`) | forms; limits | 2,809 |
+| `grayling_movements.md` | migrate; winter | 2,760 |
+| `grayling_spawning.md` | spawning, from timing to the other rivers' fry | 2,593 |
+| `grayling_spawning_sites.md` | spawning, from why streams differ to age at spawning; eggs | 1,773 |
+| `grayling_fry.md` | fry | 2,362 |
+| `grayling_summer.md` | summer | 2,574 |
+
+Before: `words=8745 sections=0 verified=2026-11-16` and `words=12690 sections=0 verified=2026-11-26`, both `FLAG words`.
+After: every file `OK`, `sections=0`. Citers changed: `research/habitat_literature.md` (two places), `research/bt_spawning.md`,
+`research/grayling_habitat.md` (four places), `research/README.md` and `QUOTED_DEFAULT` in `scripts/0280-literature-verify.R`.
+`bull_trout_redds.md` carries the sentence naming `research/habitat_literature.md`'s heading.
+
 ## Errors Encountered
 
 | Error | Resolution |
