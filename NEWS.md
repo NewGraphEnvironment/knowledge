@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.11.1
 
 * Kokanee and sockeye items in the group library (#357): ten duplicate items are merged into eight (`data/zotero_attachment_verdicts.csv`: five dropped by `merge-items` rows, five by `patch` rows where no copy holds a PDF), and the seven scanned kokanee and sockeye documents (five reports and two map sheets) are replaced by their OCR (125 to 19,294 words each). The `sockeye_kokanee` store goes from 49 to 56 documents and `habitat_modelling` from 505 to 511, each pushed. Where a dropped key is cited in a report's text, that report has an issue naming the swap. Of #318's five catalogue captures, two are merged and three stay.
 
