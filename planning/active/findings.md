@@ -131,8 +131,8 @@ Probed before folding, through `crd_zot_snapshot()` and the committed tables:
 - `data-raw/store_key_map.R`'s map, 405 rows: `fraser` 245 harvest by report id, 10 ambiguous (the 8 report ids
   with two parents in their extent's collection, and `fraser__14397`, `fraser__19665`, whose extent has no
   collection), 27 by attachment key, 1 listed; `peace` 112 by attachment key (one through `XDKIU3UA`, the trashed
-  textless scan of Stuart & Chislett 1979 on a live item), 1 none (`KH425PGQ`, newgraph's own Parsnip report, not in
-  the group library), 4 none (`MACK`, newgraph's own reports, not filed from EcoCat); `pine` 5 listed. Of the 20
+  textless scan of Stuart & Chislett 1979 on a live item), 1 none (`KH425PGQ`, New Graph's own Parsnip report, not in
+  the group library), 4 none (`MACK`, New Graph's own reports, not filed from EcoCat); `pine` 5 listed. Of the 20
   library-wide duplicate report ids, the collection-and-file rule settles 10.
 - The 49 hand rows: 20 gain a report id (the 19 key-named rows the review counted, and `0.pdf`), 9 are reproduced
   (7 with no report id, `7ZIV2AZF` and `TUDPII2U` with the same one), 20 drop out naming no store document (the
