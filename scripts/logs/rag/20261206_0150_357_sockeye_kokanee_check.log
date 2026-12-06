@@ -1,0 +1,19 @@
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ $TMPDIR/RtmpLPO7Sx/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+data/rag/sockeye_kokanee.duckdb: 56 document-item rows
+  status rows
+ changed    2
+      ok   54
+2 not ok:
+ origin                                                                                                                                    
+ ~/Zotero/storage/IQ89I7BK/gottesfeld_rabnett_2007_skeena_fish_populations_and_their_habitat.pdf                              
+ ~/Zotero/storage/RBDH3LCK/coxson_et_al_2020_ecosystem_impact_of_nutrient_enrichment_by_kokanee_in_the_williston_reservoir.pdf
+ citation_key                     item_key status 
+ gottesfeld_rabnett2007SkeenaFish ZVQW88AW changed
+ coxson_etal2020Ecosystemimpact   JSDILMU2 changed

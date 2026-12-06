@@ -117,3 +117,14 @@ Same file (md5 `4acf9edf47d5dfdeea1d6ef85ba88460`). Keep `AXSUBBYH` (#317's rese
 
 | Error | Resolution |
 |-------|------------|
+
+## Phases 3 to 5, as run (2026-12-06)
+
+- `0275` live: 20 rows done, 0 failed; attachments added `TPUSDF4A PK33GB55 76VMN5XV PBZ7QAJ2 I8WIVQZZ 37FTNK9B WBT8FCTZ` (the seven OCR files), trashed the ten dropped items and the seven scans. The no-op dry run first read two rows not done: Zotero returns a single `dc:replaces` as a string and reorders a list of two, so the `patch` rows for 42PRL6XM and BCBNSQ7B hold the server's form; then 73 rows, 0 not done. (`merge-items` trashes the item, not its children: a child of a trashed item reads `deleted = 0` through the Web API and is hidden by its parent.)
+- Zotero's local database showed the ten items in `deletedItems` and the seven files under `~/Zotero/storage` before any store read it.
+- `0270 --collection sockeye_kokanee --parent 9U54XAND --dry-run`: 35 members all found, nothing to create; no live run owed. `flow` and `habitat_modelling` member files name the kept Gottesfeld key, so no run.
+- `sockeye_kokanee`: 49 documents before, 56 after (8 added: the seven OCR files and BSV85PJ2's PDF; 1 dropped: 6GXE6L6W's). `habitat_modelling`: 505 before, 511 after (8 added; 2 dropped: 6GXE6L6W's and MK6VKBZX's). Each pushed, its push read (`Manifest updated`). `ACTION=check`: every row `ok` or `changed` (an item version moved since the store recorded it; `habitat_modelling` has 138 such rows from library edits before this move, `sockeye_kokanee` the two kept items this move patched), none missing or trashed.
+- Retrieval from the OCR text: "Endako River kokanee fry migration counts" returns 66P9S2H6 first; "Nadina River spawning channel sockeye" returns KUZRJC4U and S3U7AMJ9; "kokanee spawning in the Nechako lakes" returns the Cluculz (BMQQE8EM) and Endako reports.
+- `habitat_modelling`'s update also skipped three other scans (`departmentoffisheriesandoceans1996Fraserriver`, `donas_newman2007BulkleyRiver`, `stanislawski1997FallWinter`): filed as knowledge#385, naming move 33.
+- The harvest stores (`fraser`, `pine`) are not updated by `0150`: a dropped copy there (A56NJA3Z in the PINE collection, BSV85PJ2's own harvest copy) waits for their next `0152` build.
+- Issues filed in the repositories whose committed documents cite a dropped key (their `.bib` keeps building; an `update_bib` rebuild stops on the missing key): wedzin_kwa_chinook#25 and neexdzii_kwa_benthic_2025#27 (`gottesfeld_rabnett2008SkeenaFish`), 2021-033-fwcp-fish-passage-211115-progress-update#3, fish_passage_peace_2023_proposal#1 and fish_passage_parsnip_2021_reporting#6 (`pearce2019FirstNations`). Repositories holding the key only as a stale `.bib` entry (bfn 2024, Peace 2022 reporting, Peace 2024 and 2025 proposals) were not filed.

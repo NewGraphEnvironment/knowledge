@@ -56,18 +56,18 @@ No plan gate was held in the pane: this baseline was drafted by a session `/back
 
 ## Phase 5: Update the stores and push
 
-- [ ] For each store Phase 1 listed (at least `sockeye_kokanee` and `habitat_modelling`): pull it local (`ACTION=query VERIFY=TRUE`), confirm the embedder answers, and confirm each kept item's PDF and the seven OCR PDFs are on disk
-- [ ] `0150 ACTION=update` with the store's whole build list (`sockeye_kokanee` `COLLECTIONS=RFMHD7P5`; `habitat_modelling` its list in `scripts/README.md`); check each prints the documents it dropped (the trashed copies) and the documents it added (the OCRed scans)
-- [ ] `0150 ACTION=push CONFIRM=TRUE` for each, and read each push's result before any verified connect (a push that failed partway leaves the local file to be replaced by the bucket copy)
-- [ ] `0150 ACTION=check` on each updated store; every document resolves to a live item, and a search of `sockeye_kokanee` for kokanee spawning in the Nechako lakes returns the Endako and Cluculz reports
-- [ ] Save the update, push and query logs under `scripts/logs/rag/`
+- [x] For each store Phase 1 listed (at least `sockeye_kokanee` and `habitat_modelling`): pull it local (`ACTION=query VERIFY=TRUE`), confirm the embedder answers, and confirm each kept item's PDF and the seven OCR PDFs are on disk
+- [x] `0150 ACTION=update` with the store's whole build list (`sockeye_kokanee` `COLLECTIONS=RFMHD7P5`; `habitat_modelling` its list in `scripts/README.md`); check each prints the documents it dropped (the trashed copies) and the documents it added (the OCRed scans)
+- [x] `0150 ACTION=push CONFIRM=TRUE` for each, and read each push's result before any verified connect (a push that failed partway leaves the local file to be replaced by the bucket copy)
+- [x] `0150 ACTION=check` on each updated store; every document resolves to a live item, and a search of `sockeye_kokanee` for kokanee spawning in the Nechako lakes returns the Endako and Cluculz reports
+- [x] Save the update, push and query logs under `scripts/logs/rag/`
 
 ## Phase 6: Documents and the record
 
-- [ ] `scripts/README.md`: the sentence "Seven of its scans have no text layer and are not in the store until OCR'd" (under the `sockeye_kokanee` store) says what holds now, naming any map left as a scan; the `0275` bullet notes the `patch` route for a pair with no stored PDF
-- [ ] `CLAUDE.md` and `research/kokanee_sockeye.md` only where they name a dropped key or a changed fact (grep each key and each sentence; neither names the scans today)
-- [ ] `NEWS.md`: add a development-version heading above 0.10.2 with one entry, the counts measured from the verdicts file (merges, OCRed scans, documents added to each store); the PR body carries `Bump: patch`, since no `R/` file changes
-- [ ] File each piece that proved to be its own work as an issue naming move 33 (placed nowhere in the backlog file)
+- [x] `scripts/README.md`: the sentence "Seven of its scans have no text layer and are not in the store until OCR'd" (under the `sockeye_kokanee` store) says what holds now, naming any map left as a scan; the `0275` bullet notes the `patch` route for a pair with no stored PDF
+- [x] `CLAUDE.md` and `research/kokanee_sockeye.md` only where they name a dropped key or a changed fact (grep each key and each sentence; neither names the scans today)
+- [x] `NEWS.md`: add a development-version heading above 0.10.2 with one entry, the counts measured from the verdicts file (merges, OCRed scans, documents added to each store); the PR body carries `Bump: patch`, since no `R/` file changes
+- [x] File each piece that proved to be its own work as an issue naming move 33 (placed nowhere in the backlog file)
 
 ## Validation
 

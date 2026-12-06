@@ -1,0 +1,44 @@
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ $TMPDIR/RtmpJUMrvg/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+[dry run] would upload data/rag/sockeye_kokanee.duckdb -> s3://fresh-bc/rag/sockeye_kokanee.duckdb
+[dry run] merged manifest would hold: fraser, vca_refs, peace, pine, habitat_modelling, temperature, flow, bull_trout_grayling, sturgeon, statistics, westslope_cutthroat, bull_trout, fish_passage, coho, sockeye_kokanee
+{
+  "date_updated": "2026-12-06T17:46:58Z",
+  "manifest_note": "Provenance is per store. Push must merge into this file, never replace it.",
+  "chunking": "ragnar defaults (ragnar_store_ingest)",
+  "generating_script": "cred::crd_store_push()",
+  "stores": {
+    "sockeye_kokanee": {
+      "documents": 56,
+      "chunks": 18356,
+      "embedding_size": 768,
+      "embedding_model": "nomic-embed-text",
+      "ragnar_version": "0.4.0",
+      "store_schema": "0.4.0",
+      "store_name": "store_001",
+      "bytes": 251670528,
+      "md5": "83817f39c8fcae8bd1b20218cd2031e5",
+      "repo": "NewGraphEnvironment/knowledge",
+      "branch": "357-backlog-move-33-kokanee-and-sockeye-item",
+      "head_sha": "f5e58790e5a2c772378d595d93fa240d484bc59c",
+      "built_by": "cred::crd_store_push()",
+      "date_completed": "2026-12-06T17:46:58Z"
+    }
+  }
+} 
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ $TMPDIR/RtmpJUMrvg/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+Uploading sockeye_kokanee.duckdb (240 MB)
+Manifest updated -- now holds: fraser, vca_refs, peace, pine, habitat_modelling, temperature, flow, bull_trout_grayling, sturgeon, statistics, westslope_cutthroat, bull_trout, fish_passage, coho, sockeye_kokanee
