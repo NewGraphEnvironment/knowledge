@@ -1,0 +1,18 @@
+Downloaded habitat_modelling (505 docs, 91869 chunks, embedded with nomic-embed-text).
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ $TMPDIR/Rtmp6drwub/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+# A tibble: 5 × 13
+  citation_key item_key library origin chunk_id start   end  page page_end text 
+  <chr>        <chr>    <chr>   <chr>     <int> <int> <int> <int>    <int> <chr>
+1 manson2005A… JBPSB4GC 4733734 /User…    62082 92921 94594    54       55 "Unl…
+2 aquaticreso… UGGV6DIG 4733734 /User…    84505  3176  4805     4        4 "pre…
+3 aquaticreso… U8EU23NN 4733734 /User…    84214  4038  5611     3        4 "7\n…
+4 ford_etal19… BYBWUKUG 4733734 /User…     7878 76049 77576    44       45 "197…
+5 amecearthan… JWTMA6QG 4733734 /User…    79828  1631  4533     1       18 "fro…
+# ℹ 3 more variables: score <dbl>, metric <chr>, method <chr>

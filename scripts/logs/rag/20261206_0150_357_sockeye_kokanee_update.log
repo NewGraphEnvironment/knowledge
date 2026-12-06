@@ -1,0 +1,72 @@
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ $TMPDIR/Rtmp9M6yap/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+5 of 63 members left out:
+  59AIUJNH  ricker1938Residualkokanee  (no live PDF)
+  JQT2A9EM  price_etal2019Geneticscenturyold  (no live PDF)
+  KARRJXF8  lemay_russello2015Geneticevidence  (no live PDF)
+  QEBKSBC6  ricker1959AdditionalObservations  (no live PDF)
+  ZZNX5AR8  mcgurk2000Comparisonfecunditylengthlatitude  (no live PDF)
+56 keys across 1 collections
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ $TMPDIR/Rtmp9M6yap/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ $TMPDIR/Rtmp9M6yap/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ $TMPDIR/Rtmp9M6yap/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+Ingesting 8 PDF(s) into data/rag/sockeye_kokanee.duckdb
+Installed 48 packages in 292ms
+Installed 48 packages in 292ms
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ $TMPDIR/Rtmp9M6yap/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ $TMPDIR/Rtmp9M6yap/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+Store updated: data/rag/sockeye_kokanee.duckdb | added: 8 | replaced: 0 | removed: 1 | kept: 48 | docs: 56 | chunks: 18356
+  Its md5 has changed: push it with crd_store_push(), or open it with crd_store_connect(verify = FALSE) until then, which would otherwise replace it with the copy the manifest describes. Reconnect any session that had it open.
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ $TMPDIR/Rtmp9M6yap/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+49 documents before, 56 after: 8 added, 1 dropped
+dropped:
+  ~/Zotero/storage/CZJQVBTD/canada_et_al_2017_cosewic_assessment_and_status_report_on_the_sockeye_salmon,_oncorhynchus_nerka,.pdf
+Updated data/rag/sockeye_kokanee.duckdb. It is not in the bucket until ACTION=push.

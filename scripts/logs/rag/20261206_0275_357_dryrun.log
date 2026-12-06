@@ -1,0 +1,75 @@
+AHE9BFQQ tredger_etal1984NechakoRiver                       replace     done
+B2UZ32FE fraserbasincouncil2016healthyNechako               merge-items done
+KSCZP9JS lheidlitennehfirstnation20092008assessment         patch       done
+QPIC5D8X carriersekanitribalcouncil2006Workingharm          patch       done
+QSU68BDU lewis_etal1998TritonEnvironmental                  merge       done
+TNJNPP2L finsconsultingltd_2001Reconnaissance1              merge       done
+KAEUK5BX bottoms_etal2023Criticalhabitats                   merge       done
+ENVRJ3DM mackay_etal1998MidBulkleyDetailed                  merge       done
+TEEK5HKA hooft2015Fishpassage                               merge       done
+N4PYW33L lloyd2005Fishpassage                               merge       done
+TPHPJQN7 davidbustardandassociatesltd_1997StreamInventory   merge       done
+I2VNABDE ministryofenvironment2001SiteCard                  merge       done
+3BQLPCSA banner_etal1993fieldguide                          merge-items done
+3BQLPCSA banner_etal1993fieldguide                          merge       done
+N7VUH7YS perrin_korman1997PhosphorusBudget                  keep        done
+EMX8DUDZ thompson2013AssessingFish                          keep        done
+K7B7B8RF sloat_etal2017Streamnetwork                        keep        done
+Z7CMN8ME rapp_abbe2003FrameworkDelineating                  keep        done
+F2C4WFD7 tran_etal2020reviewsuccesses                       keep        done
+7HZ7IN8T garnett_etal2018spatialoverview                    keep        done
+5UCJXKZZ rahr_etal2025StrongholdsPacific                    keep        done
+9X6AAV93 ban_frid2018Indigenouspeoples                      keep        done
+8AX9ENPR zhang_west2023GovernanceConservation               keep        done
+JUAV8SMV polfus_etal2016Leghagotsenetelearning              keep        done
+JTB6AQTC abbott_etal2021Guidanceuse                         split       done
+SHYYI78S SkeenaWatershedEcosystemValuationProjectPlan       split       done
+ZFDF4HXC hall_stednick2008AlseaWatershed                    split       done
+ZFDF4HXC hall_stednick2008AlseaWatershed                    split       done
+ZFDF4HXC hall_stednick2008AlseaWatershed                    split       done
+QNEFJHF3 mccarthy2000ComeauCreek                            split       done
+XYITAWFC viveiros2010FishPassage                            relabel     done
+KE758PAG ministryofforests2022Environmentalflow             patch       done
+BHHDYTJI DistributionlifehistoryabundanceharvesthabitatlimitingfactorsbulltroutMetoliusRiverLakeBillyChinookOregon198394 replace     done
+RVFQ4NDZ cannings_ptolemy1998RareFreshwater                 replace     done
+VDT8YQJT washingtondepartmentoffishwildlife2009FishPassage  merge-items done
+TK4PDDE2 norris_mount2016Fishpassage                        merge-items done
+YDHYE9V9 bjornn_reiser1991HabitatRequirements               replace     done
+BYBWUKUG ford_etal1995LiteratureReviews                     replace     done
+I44TTT4S neuman_newcombe1977MinimumAcceptable               replace     done
+87BDWWBH hartman_etal1987SayingThat                         replace     done
+4WQQM6L3 ryman_etal1995Protectionintraspecific              replace     done
+FEUDAE4P rabnett2005MoriceNanikaSockeye                     replace     done
+XXDAGXIK oneill1988TobogganCreek                            replace     done
+EJAFBIK5 skrconsultants2002Reconnaissance1                  replace     done
+44PTFGQ3 mcphail_carveth1993FieldKey                        replace     done
+6JK88BUF stuart_chislett1979AspectsLife                     replace     done
+KKURZK5S mcmahon1983Habitatsuitability                      replace     done
+PDABPCUG hubert_etal1985Habitatsuitability                  replace     done
+DTIN22SC evans_etal2017Fishcommunity                        replace     done
+4DD7RSW2 bell1991FisheriesHandbook                          replace     done
+5EWXSR9X irvine2021FishPassage                              replace     done
+2XWNH9QF ordeix_etalCatalanrivers                           patch       done
+PCNQD8KE william_dugo2023traditionalecological              patch       done
+BSV85PJ2 cosewic2017COSEWICassessment                       merge-items would add BSV85PJ2 to ['RFMHD7P5'], record dc:replaces 6GXE6L6W and trash it
+JSDILMU2 coxson_etal2020Ecosystemimpact                     merge-items would add JSDILMU2 to ['B5XW948R'], record dc:replaces A56NJA3Z and trash it
+ZVQW88AW gottesfeld_rabnett2007SkeenaFish                   merge-items would add ZVQW88AW to ['DQP29KU7'], record dc:replaces MK6VKBZX and trash it
+G47BESSB schell2003BriefOverview                            merge-items would add G47BESSB to ['YCF9ICYP'], record dc:replaces 8B9ZE8HK and trash it
+AXSUBBYH ministryofenvironment2008Reconnaissance1           merge-items would add AXSUBBYH to [], record dc:replaces XRGIV3UI and trash it
+42PRL6XM pearce_etal2019FirstNations                        patch       would set relations: {} -> {'dc:replaces': ['http://zotero.org/groups/4733734/items/B4XUZZ6P']}
+B4XUZZ6P pearce2019FirstNations                             patch       would set deleted: None -> 1
+BCBNSQ7B ericksen_etal2009Statuskokaneeb                    patch       would set title: 'Status of kokanee populations in the kootenai river in idaho and montana and south arm kootenay lake, british columbia' -> 'Status of Kokanee Populations in the Kootenai River in Idaho and Montana and South Arm Kootenay Lake, British Columbia'; collections: ['YA578PAX'] -> ['INXRDEWG', 'ME6UMT46', 'YA578PAX']; relations: {} -> {'dc:replaces': ['http://zotero.org/groups/4733734/items/WZJXVVJL', 'http://zotero.org/groups/4733734/items/XBVCXFAG']}
+WZJXVVJL ericksen_etal2009StatusKokaneea                    patch       would set deleted: None -> 1
+XBVCXFAG ericksen_etal2009StatusKokanee                     patch       would set deleted: None -> 1
+JXYDYBQF moe2020StreamInventory                             patch       would set collections: ['PDDHJYKU'] -> ['JPYFPKLT', 'PDDHJYKU']; relations: {} -> {'dc:replaces': ['http://zotero.org/groups/4733734/items/9ST67T5H', 'http://zotero.org/groups/4733734/items/PBJ87XTR']}
+9ST67T5H moe2020StreamInventorya                            patch       would set deleted: None -> 1
+PBJ87XTR moe2019StreamInventory                             patch       would set deleted: None -> 1
+S3U7AMJ9 anonymous1970ExcerptSockeye                        replace     would upload data/rag/pdf/ocr352/S3U7AMJ9_ocr.pdf and trash 32SIU2QP
+RRFVNTDV aquaticeresourcesltd_2001FlowAugmentation          replace     would upload data/rag/pdf/ocr352/RRFVNTDV_ocr.pdf and trash 3SDA29ZB
+66P9S2H6 aquaticresourcesltd_2002KokaneeFry                 replace     would upload data/rag/pdf/ocr352/66P9S2H6_ocr.pdf and trash B2CEUVQF
+BMQQE8EM t_c_white1998KokaneeSpawning                       replace     would upload data/rag/pdf/ocr352/BMQQE8EM_ocr.pdf and trash G4GEK3ZT
+DN8J55CI departmentoffisheriesandoceans;lwj1977MapSockeye   replace     would upload data/rag/pdf/ocr352/DN8J55CI_ocr.pdf and trash RTD3VFSZ
+E26IZIB8 internationalpasificsalmonfisheriescommission1977MapSockeye replace     would upload data/rag/pdf/ocr352/E26IZIB8_ocr.pdf and trash PQH43NNJ
+KUZRJC4U internationalpacificsalmonfisheriescommission1970ProposedArtificial replace     would upload data/rag/pdf/ocr352/KUZRJC4U_ocr.pdf and trash HME6NJ2Z
+
+73 rows; 20 not done (dry run); 0 failed
