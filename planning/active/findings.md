@@ -1,0 +1,78 @@
+# Findings — Backlog move 34: Zotero tooling after move 22, every store document joined to its Zotero item (#358)
+
+## Issue context
+
+**If we do it:** `0280` reads Zotero through cred's guarded copy, as `0150` does, a report whose upload failed is filed again onto the item already filed, and every document in every ragnar store joins its Zotero item, the harvest stores' included. **If we never do:** the repo keeps two copies of the Zotero guard, a failed upload stays filed with no file, the harvest-named documents in `fraser` and `pine` join only through a 49-row hand map, and 11 documents named by filename join nothing.
+
+Backlog move 34 in `planning/backlog.md`. It waits on move 23 (#307), whose branch edits `scripts/0280-literature-verify.R`, which batch 48's #337 rewrites, and the instructions file; moves 11, 25 and 28 wait on it. Run `/planning-init <this issue>` once move 23 has merged: one phase per batch, one PR. When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and files each other piece as its own issue naming move 34, and places it nowhere in the backlog file.
+
+### Batch 48: Zotero tooling after move 22
+
+**Why here:** both split from move 22 (#306, PR #340); one review of the repo's Zotero read and write code. #334's re-file is the filing batch 49 runs if the harvest reports go into Zotero first, so this batch goes first. `0280` takes `0150`'s cred floor, 0.13.0, so the repo's cred readers hold one floor.
+
+**Touches:** `scripts/0280-literature-verify.R`, `data-raw/zotero_copy_check.R`, `research/zotero_database.md`, `scripts/0153-reports-to-zotero.py`, `data-raw/zotero_upload_check.py`, and the instructions file's guarded-copy paragraph (a line edit).
+
+**Gate:** none.
+
+| issue | title |
+|---|---|
+| #337 | 0280: read Zotero through cred's crd_zot_snapshot(), as 0150 does |
+| #334 | 0153: a report whose only upload failed reads as filed and is never re-filed |
+
+### Batch 49: Every store document joined to its Zotero item
+
+**Why here:** split from #14 by move 22; the three stores cred did not build carry no item record. After batch 48.
+
+**Touches:** `data/zotero_key_map.csv`, `scripts/0150-store.R` (its comments on the key map and the harvest stores, if the harvest reports go into Zotero first), `scripts/0154-corpus-tag.R`, `scripts/0156-rag-dedup.R`, `data/corpus_tags.csv`, a new `data-raw/store_key_map.R`. `0154` is also in move 11 (#180), which waits on this move: move 11 has waited on the owner's word to resume the report-priority work since 2026-09-04.
+
+**Gate:** whether the harvest reports not yet filed go into Zotero first (`0153`), so `fraser` and `pine` are rebuilt from Zotero and carry cred's record, or stay harvest stores with a map; whether `peace` is rebuilt, renaming every document.
+
+| issue | title |
+|---|---|
+| #338 | Join every store document to its Zotero item: the harvest stores, peace and the key map |
+
+## Planning reads (2026-12-05)
+
+- Move 23 (#307) closed; its PR #363 merged 2026-12-06 05:35 UTC. Members #337, #334, #338 read `FREE`.
+- `0280` reads Zotero through its own `snapshot()` (`scripts/0280-literature-verify.R` lines 135-176); `0150`'s
+  `collection_keys()` reads through `crd_zot_snapshot(tries = 6)`, retried 6 times 15 s apart on
+  `cred_zot_snapshot_unstable`, and checks cred >= 0.13.0. Installed cred: 0.17.0.
+- `data-raw/zotero_copy_check.R` takes `0280`'s guard by `parse()` (`r_guard()`, `fn_from()`), in the guards list
+  beside cred's two and `0270`'s `db()`; the stress section gives "the scripts" 500 tries 5 ms apart.
+- `0153`'s `existing_report_ids()` lists `/collections/<key>/items/top` and reads `meta.numChildren`, which counts
+  trashed children; `file_report()` always creates a new parent.
+- Local Zotero database through `crd_zot_snapshot()` (scratch script, not committed): 195 group items carry an
+  `EcoCat reportId:`, 195 distinct ids, none on two items, 1 with no stored file (the colon form only: superseded under "Plan review" below).
+- Store documents by naming kind, local copies in the main checkout (bucket mtimes match the local files):
+  - `fraser` 283: 255 harvest-named, 27 key-named (all 27 in the map), 1 filename-named (`0.pdf`). Of the 255, 195
+    are filed in the group, 194 with a stored file. Extents: BOWR 32, COTR 48, FRAN 80, FRAS 1, `fraser` 20, LCHL 18,
+    MCGR 19, NECR 18, TABR 3, UFRA 5, WILL 11; `0153`'s `COLLECTIONS` lacks `FRAS` and `fraser`.
+  - `pine` 5, all filename-named (`culling_1999_burnt_river_grayling.pdf`, `fwcp_2017_grayling_synthesis_peace.pdf`,
+    `stuart_chislett_1979_grayling_sukunka.pdf`, `tredger_wightman_1977_ne_coal_barriers.pdf`,
+    `guppy_2006_peace_crossing_inventory.pdf`).
+  - `peace` 117: 113 key-named (1 in the map), 4 harvest-named (`MACK`, not in `COLLECTIONS`, none filed).
+  - Filename-named total 6, against the issue's 11: unexplained.
+- `data/zotero_key_map.csv`: 49 rows, 22 with a report id; 28 of its files are in a store (27 `fraser`, 1 `peace`).
+- `0154` sets `origin_kind` to `zotero-key` where the map matched, else `harvest`; `0156` fills a missing report id from
+  the map and keeps the harvest-named copy of a duplicate. `data/corpus_tags.csv` is `fraser`'s 283 documents.
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
+| `Rscript -e` with `"\\."` inside single quotes: `'\.' is an unrecognized escape` | Wrote the probe to a scratchpad file, `[.]` for a literal dot |
+
+## Plan review (2026-12-06, `review-plan.md`)
+
+Probed before folding, through `crd_zot_snapshot()` and the committed tables:
+
+- Report ids in either form (`reportId[=:]?\s*(\d+)` over parent items' `extra` and `url`): 516 parents, 480 distinct
+  ids; all 255 `fraser` harvest reports filed, 254 with a stored file (FRAN 59949, `B69BRMZQ`, holds none). The
+  colon-only count above (195) missed 172 items written `EcoCat reportId NNNN; extent X`.
+- 29 report ids on more than one live parent, 20 of them `fraser` harvest reports.
+- `data/corpus_tags.csv`: `origin_kind` 282 `harvest`, 1 `zotero-key`.
+- Of the 27 key-named `fraser` rows in the hand map, 26 have a blank `report_id`; 19 of those gain one from their
+  parent item, and 17 of the 19 are report ids `fraser` also holds as harvest documents.
+- `git check-ignore -v data/rag` exits 1 on a symlink: `.gitignore`'s `data/rag/` matches directories only.
+- The issue's 11 filename-named documents: #14 (2026-09-12) split the same 405 documents as 139 key-named, 255
+  harvest-named and 11 by filename; today 140 / 259 / 6 (the review's reading).
