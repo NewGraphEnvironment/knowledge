@@ -6,22 +6,14 @@ the site × species × size-class grain, keyed by site_key
 (report_id:reference_number). This turns those rows into one row per site,
 species and method (a site records each method's catch on its own), and takes
 the site's electrofishing effort from the step-2 collection form where
-the group's fiss_step2_fishcoll_&amp;lt;wsg&amp;gt;.csv holds it: electrofishing seconds
-summed over passes, and the fished area as the first pass's length × width.
-A site enters the scoring only with an effort (scores); the rest are
-presence-only, which choose groups and feed the outside check but never score
-a rule."><meta property="og:description" content="The FDIS export covers electrofishing to about 2022; the workbooks 0220
+the group's fiss_step2_fishcoll_&amp;lt;wsg&amp;gt;.csv holds it."><meta property="og:description" content="The FDIS export covers electrofishing to about 2022; the workbooks 0220
 parses cover later years and other methods (issue #23). 0250 already
 dedupes their fish against the export and writes data/fiss_evidence.csv at
 the site × species × size-class grain, keyed by site_key
 (report_id:reference_number). This turns those rows into one row per site,
 species and method (a site records each method's catch on its own), and takes
 the site's electrofishing effort from the step-2 collection form where
-the group's fiss_step2_fishcoll_&amp;lt;wsg&amp;gt;.csv holds it: electrofishing seconds
-summed over passes, and the fished area as the first pass's length × width.
-A site enters the scoring only with an effort (scores); the rest are
-presence-only, which choose groups and feed the outside check but never score
-a rule."><meta property="og:image" content="https://newgraphenvironment.github.io/knowledge/logo.png"></head><body>
+the group's fiss_step2_fishcoll_&amp;lt;wsg&amp;gt;.csv holds it."><meta property="og:image" content="https://newgraphenvironment.github.io/knowledge/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -74,11 +66,7 @@ the site × species × size-class grain, keyed by <code>site_key</code>
 (<code>report_id:reference_number</code>). This turns those rows into one row per site,
 species and method (a site records each method's catch on its own), and takes
 the site's electrofishing effort from the step-2 collection form where
-the group's <code>fiss_step2_fishcoll_&lt;wsg&gt;.csv</code> holds it: electrofishing seconds
-summed over passes, and the fished area as the first pass's length × width.
-A site enters the scoring only with an effort (<code>scores</code>); the rest are
-presence-only, which choose groups and feed the outside check but never score
-a rule.</p>
+the group's <code>fiss_step2_fishcoll_&lt;wsg&gt;.csv</code> holds it.</p>
     </div>
 
     <div class="section level2">
@@ -106,6 +94,25 @@ together; <code>NULL</code> when none are held.</p></dd>
 <code>downstream_route_measure</code>, <code>year</code>, <code>month</code>, <code>method</code>, <code>species_code</code>,
 <code>n_caught</code>, <code>fishing_time_s</code>, <code>area_m2</code>, <code>fished_length_m</code>, <code>scores</code>,
 <code>data_set = "FISS_WORKBOOK"</code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Effort is read from every step-2 row whose method <code><a href="knw_fiss_method.html">knw_fiss_method()</a></code> reads
+as <code>"electrofishing"</code> (<code>EF</code> and the spelled-out label alike), keyed by site
+and method, so it joins only that method's rows. Boat electrofishing is a
+method of its own and stays presence-only: its seconds over a large-river
+reach do not compare with a wadeable site's. A form writes one row per
+species per pass, each repeating the pass's seconds, so a pass (site ×
+<code>method_number</code> × <code>haul_pass</code>, a missing number being a value of its own)
+counts its seconds once, and the site's seconds are the sum over its passes.
+A pass whose rows record two different seconds is ambiguous, and its site
+reads no seconds. The fished area is the first pass's length × width (the
+electrofished length and width where recorded), one pass's while the seconds
+cover them all; the FDIS visits sum area over passes (issue #386). A report parsed in two groups
+repeats its rows, which change neither reading.</p>
+<p>A site enters the scoring only with an effort (<code>scores</code>); the rest are
+presence-only, which choose groups and feed the outside check but never score
+a rule.</p>
     </div>
 
     <div class="section level2">

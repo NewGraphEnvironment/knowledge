@@ -8,10 +8,7 @@ by `site_key` (`report_id:reference_number`). This turns those rows into
 one row per site, species and method (a site records each method's catch
 on its own), and takes the site's electrofishing effort from the step-2
 collection form where the group's `fiss_step2_fishcoll_<wsg>.csv` holds
-it: electrofishing seconds summed over passes, and the fished area as
-the first pass's length × width. A site enters the scoring only with an
-effort (`scores`); the rest are presence-only, which choose groups and
-feed the outside check but never score a rule.
+it.
 
 ## Usage
 
@@ -37,6 +34,28 @@ A `tibble`, one row per site, species and method: `site_visit` (the
 `downstream_route_measure`, `year`, `month`, `method`, `species_code`,
 `n_caught`, `fishing_time_s`, `area_m2`, `fished_length_m`, `scores`,
 `data_set = "FISS_WORKBOOK"`.
+
+## Details
+
+Effort is read from every step-2 row whose method
+[`knw_fiss_method()`](https://newgraphenvironment.github.io/knowledge/reference/knw_fiss_method.md)
+reads as `"electrofishing"` (`EF` and the spelled-out label alike),
+keyed by site and method, so it joins only that method's rows. Boat
+electrofishing is a method of its own and stays presence-only: its
+seconds over a large-river reach do not compare with a wadeable site's.
+A form writes one row per species per pass, each repeating the pass's
+seconds, so a pass (site × `method_number` × `haul_pass`, a missing
+number being a value of its own) counts its seconds once, and the site's
+seconds are the sum over its passes. A pass whose rows record two
+different seconds is ambiguous, and its site reads no seconds. The
+fished area is the first pass's length × width (the electrofished length
+and width where recorded), one pass's while the seconds cover them all;
+the FDIS visits sum area over passes (issue \#386). A report parsed in
+two groups repeats its rows, which change neither reading.
+
+A site enters the scoring only with an effort (`scores`); the rest are
+presence-only, which choose groups and feed the outside check but never
+score a rule.
 
 ## Examples
 

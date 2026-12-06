@@ -14,7 +14,13 @@ the export but whose species and date match no visit is
 ## Usage
 
 ``` r
-knw_bcfishobs_match(conn, visits, species, species_codes = knw_species())
+knw_bcfishobs_match(
+  conn,
+  visits,
+  species,
+  species_codes = knw_species(),
+  table = "bcfishobs.observations"
+)
 ```
 
 ## Arguments
@@ -36,6 +42,12 @@ knw_bcfishobs_match(conn, visits, species, species_codes = knw_species())
 - species_codes:
 
   `character` the bcfishobs species to read.
+
+- table:
+
+  `character(1)`, the bcfishobs table read, `schema.table`: the
+  database's `bcfishobs.observations` by default, or a snapshot loaded
+  beside it.
 
 ## Value
 
