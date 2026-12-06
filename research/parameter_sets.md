@@ -1,4 +1,4 @@
-# Chinook habitat: bcfishpass's example parameter sets, scored by the tuning's tests
+# Chinook habitat: bcfishpass's example parameter sets, scored by the tuning's tests and known spawning
 
 **Verified:** rearing 2026-12-02, spawning 2026-12-05, against the tracked tables in `data/tune/parameter_sets/`; each
 set of readings and its verdict rule was committed (rearing `6464baa6`, spawning `43cec8f2`) before any score was made ·
@@ -20,8 +20,8 @@ Rearing was judged by held-out deviance: how well a rule predicts whether chinoo
 fit never saw (lower is better). Spawning has no such response, so it was judged by score: the share of known spawning
 a rule draws less the share of reachable stream it draws (0 is no better than random).
 
-On 4,858 electrofishing visits in 45 watershed groups, each rearing set row is 210 to 262 units behind the best rule
-(2.4 to 2.9 times its SE), outside the one-SE region on all five fold seeds and inside it in none of 200 bootstrap
+On 4,858 electrofishing visits in 45 watershed groups, each rearing set row is 210 to 262 units behind the best rule,
+outside the one-SE region on all five fold seeds and inside it in none of 200 bootstrap
 resamples; `example_cwf` and the all-MAD rule, both on wet's MAD, score better than `default` by just over one SE and the rest within one. Every set row reading mean annual discharge (MAD) scores worse on
 fwapg's MAD, the source bcfishpass reads, than on wet's. On wet's MAD, MAD beats channel width over the 45 groups by the rule set beforehand (29.1, SE 25.1); on
 fwapg's, in the 29 groups with a value, neither does.
@@ -282,10 +282,10 @@ The ladder against `default` in the 116 common groups (each row counts the 168 r
 | river polygons, FISS points | 0 | | 168 | 0 |
 
 Raising `mad>=0.46`'s gradient limit from 4.49 to 30 % adds 0.032 of the reachable length and 0.045 of the known
-spawning, so on stream lines known spawning lies on segments steeper than 4.49 %. No ladder rule is called best.
+spawning, so on stream lines known spawning lies on segments steeper than 4.49 %.
 
-On river polygons every rule draws 0.90 to 0.97 of the reachable length and 0.98 to 0.999 of the 4,352 km of accessible known spawning, so
-each scores +0.03 to +0.08, and the ladder's 168 rules make 12 distinct readings there. `example_psf_fraser` on its own 53 groups scores +0.773 (SE 0.029) on stream lines, worse than
+On river polygons every rule draws 0.90 to 0.97 of the reachable length and 0.98 to 0.999 of the 4,352 km of accessible known spawning in the 116 common groups, so
+each scores +0.03 to +0.08, and the ladder's rules make 12 distinct readings there; `example_cwf` (+0.036, SE 0.009) and, on its own groups, `example_psf_fraser` (+0.026, SE 0.012) score better than `default`. `example_psf_fraser` on its own 53 groups scores +0.773 (SE 0.029) on stream lines, worse than
 `default` by 0.037 (SE 0.019).
 
 ## Caveats
@@ -294,7 +294,7 @@ each scores +0.03 to +0.08, and the ladder's 168 rules make 12 distinct readings
   spawning streams or where it connects to spawning, nor link's third stage, which drops rearing with no spawning
   within 10 km, so this is not a score of bcfishpass's full model. For spawning the known-habitat overlay is left out, which would score the response against itself.
 - **Rearing inputs differ from bcfishpass's.** Width is the modelled `cw_deploy`: fwapg's table holds field
-  measurements at 48 % of visits, which would credit a rule with what the visit measured. It has no value at the 1,082
+  measurements at 48 % of visits, which would credit a rule with what the visit measured. `cw_deploy` has no value at the 1,082
   first-order visits, so the first-order exception is not read, and the waterbody filter is not tested (2 visits, none with chinook). fwapg has no MAD at 1,539 visits, wet at none.
 - **A presence-mostly response.** Known spawning gathers where surveys worked, and nothing marks where
   people looked and found none. The PSF lines' own chinook record was not read, so their not being drawn on a habitat model rests on PSF's report. Two thirds of the known length (4,401 of 6,508 km, all 125 groups) is on river polygons, where the
@@ -302,6 +302,11 @@ each scores +0.03 to +0.08, and the ladder's 168 rules make 12 distinct readings
 
 ## Specification
 
-Each script's header states what it refuses. `parameter_sets_read.R` writes `ch_sets.csv` and `ch_set_methods.csv`;
-`parameter_sets_score.R`, `ch_rear_{scores,by_group,agree,cw_mad,run}.csv`; `known_spawning_read.R`,
-`ch_spawn_known.csv` and `ch_spawn_presence.csv`; `parameter_sets_spawn_score.R`, `ch_spawn_{scores,by_group,nested,run}.csv`.
+What each script writes into `data/tune/parameter_sets/`:
+
+| script | writes |
+|---|---|
+| `data-raw/parameter_sets_read.R` | `ch_sets.csv`, `ch_set_methods.csv` |
+| `data-raw/parameter_sets_score.R` | `ch_rear_{scores,by_group,agree,cw_mad,run}.csv` |
+| `data-raw/known_spawning_read.R` | `ch_spawn_known.csv`, `ch_spawn_presence.csv` |
+| `data-raw/parameter_sets_spawn_score.R` | `ch_spawn_{scores,by_group,nested,run}.csv` |
