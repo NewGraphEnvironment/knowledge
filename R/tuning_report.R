@@ -1,8 +1,9 @@
 # One generated research page per tuned key (#211, #232): `research/tuning/<species>_<stage>.md`, written by
 # `data-raw/tuning_reports.R` from the tracked tables and a hand-written block (`research/tuning/blocks/<page>.yml`),
-# and `research/tuning/README.md`, the table across every key. Every number on a page is read from a table; the block
-# holds the prose, with placeholders for its numbers and expectations (predicates over the facts) that stop the
-# generator when a claim no longer holds. Nothing here touches a database or an ignored file.
+# and `research/tuning/README.md`, the table across every key. The block holds the prose, with no typed digit outside a
+# placeholder (`.knw_report_digits()`), and expectations (predicates over the facts) that stop the generator when a
+# claim they test no longer holds; a claim with no expectation is not tested. The generator's own sentences and the
+# register's questions are its own text. Nothing here touches a database, and a declared source must be tracked.
 
 # the page stem of each key that can have a page
 .knw_report_pages <- c(BT_rear = "bull_trout_rearing", BT_spawn = "bull_trout_spawning", CH_rear = "chinook_rearing",
@@ -48,7 +49,8 @@
 
 # ---- formatting ------------------------------------------------------------------------------------------------
 
-# every number on a page passes through here: whole numbers with thousands separators, others to `digits` decimals
+# a page's computed numbers: whole numbers with thousands separators, others to `digits` decimals (a percentage goes
+# through `.knw_pct()`, and numbers inside a table's strings, such as a rule, are printed as the table holds them)
 # or three significant figures
 .knw_fmt <- function(x, digits = NULL) {
   if (is.null(x) || !length(x)) stop("nothing to format", call. = FALSE)
@@ -153,10 +155,11 @@
       if (length(lit)) out <- c(out, paste0(k, ": a typed number inside a placeholder (", x, ")"))
     }
     t <- gsub("\\{[^{}]*\\}", "", txt)
-    t <- gsub("(^|[^A-Za-z0-9])([A-Za-z]+)?#[0-9]+", "\\1", t, perl = TRUE)
+    t <- gsub("(^|[^A-Za-z0-9])([A-Za-z]+)?#[0-9]+(?![0-9]|\\s*%)", "\\1", t, perl = TRUE)
     t <- gsub("\\bmd5\\b", "", t, perl = TRUE)
     for (a in b$allow) t <- gsub(a$text, "", t, fixed = TRUE)
-    hit <- regmatches(t, gregexpr("[^ ]*[0-9][^ ]*", t))[[1]]
+    # any digit, ASCII or not, bar the superscripts of a unit (cubic metres per second)
+    hit <- regmatches(t, gregexpr("[^ ]*(?![\u00b2\u00b3])\\p{N}[^ ]*", t, perl = TRUE))[[1]]
     if (length(hit)) out <- c(out, paste0(k, ": a typed number (", paste(unique(hit), collapse = " "), ")"))
   }
   out
@@ -172,7 +175,7 @@
   walk <- function(x, ok = FALSE) {
     if (is.numeric(x) && !ok) out <<- c(out, format(x))
     # a digit inside a string constant (`{"0.75"}`, `{rule("mad>=0.5|g<=0.07|none")}`) is typed too
-    if (is.character(x) && !ok && any(grepl("[0-9]", x))) out <<- c(out, x)
+    if (is.character(x) && !ok && any(grepl("(?![\u00b2\u00b3])\\p{N}", x, perl = TRUE))) out <<- c(out, x)
     if (!is.call(x)) return(invisible())
     fn <- if (is.name(x[[1]])) as.character(x[[1]]) else ""
     args <- as.list(x)[-1]
@@ -296,7 +299,7 @@
                     row.names = NULL)
   chg <- chg[order(chg$direction, -chg$km, chg$reason, method = "radix"), , drop = FALSE]
   fp <- p("data", "compare", "floodplain.csv")
-  # floodplain hectares are printed only from rows that name this tuning run; none do until a promotion writes them
+  # whether every floodplain row of the key names this tuning run; no code prints their hectares either way
   fp_named <- FALSE
   if (file.exists(fp)) {
     fpd <- utils::read.csv(fp, colClasses = "character", check.names = FALSE)
@@ -339,15 +342,24 @@
     }
     for (s in block$sources) {
       path <- p(s$path)
+      if (grepl("^(/|~)|(^|/)\\.\\.(/|$)", s$path)) {
+        stop("declared source ", s$path, " is outside the tree", call. = FALSE)
+      }
       if (!file.exists(path)) stop("declared source ", s$path, " is not in the tree", call. = FALSE)
+      if (dir.exists(file.path(root, ".git")) || file.exists(file.path(root, ".git"))) {
+        tracked <- suppressWarnings(system2("git", c("-C", shQuote(root), "ls-files", "--error-unmatch", "--",
+                                                     shQuote(s$path)), stdout = FALSE, stderr = FALSE))
+        if (!identical(tracked, 0L)) stop("declared source ", s$path, " is not tracked", call. = FALSE)
+      }
       facts$src[[s$name]] <- if (grepl("\\.rds$", path)) readRDS(path) else .knw_report_csv(path)
     }
   }
   facts
 }
 
-# what a page is pinned to: the md5 of every file the generator reads for it (whole file, or its rows), the
-# generator's own code and whether the key's article exists; `block_rel` is the block's path from the root
+# what a page is pinned to: the md5 of the files the generator reads for it (whole file, or its rows), the check
+# register's tables taken from its `tables` column, the generator's code and whether the key's article exists;
+# `block_rel` is the block's path from the root
 .knw_report_pins <- function(facts, root, block = NULL, block_rel = NULL) {
   p <- function(...) file.path(root, ...)
   k <- facts$key
@@ -357,6 +369,9 @@
              paste0("data/compare/", k, "_", c("compare", "change", "checks"), ".csv"),
              "inst/method/checks.csv", "inst/method/settings.csv", "R/tuning_report.R", "R/checks_register.R",
              "R/rows_md5.R")
+  reg <- .knw_checks_read(p("inst", "method", "checks.csv"))
+  regt <- unique(unlist(lapply(reg$tables, function(x) gsub("<key>", k, .knw_checks_tables(x), fixed = TRUE))))
+  files <- c(files, sort(setdiff(regt, files), method = "radix"))
   out <- data.frame(source = files, rows = "all", md5 = vapply(p(files), .knw_md5, character(1)))
   add <- function(source, rows, md5) out <<- rbind(out, data.frame(source = source, rows = rows, md5 = md5))
   add("data/thresholds.csv", paste(sp, st), .knw_rows_md5(p("data", "thresholds.csv"), sp, st))
@@ -605,7 +620,9 @@
   add(.knw_md_table(data.frame(direction = ch$direction, reason = ch$reason, km = vapply(ch$km, km, ""),
                                `of it, first-order streams` = vapply(ch$km_order1, km, ""), check.names = FALSE)), "")
   para("The table counts each changed segment once, under one reason, with through-wetland lines and connectivity ",
-       "taken first, so its near-a-river row is less than the allowance's whole gain above.")
+       "taken first",
+       if (!is.na(facts$pick$exc_q)) ", so its near-a-river row is less than the allowance's whole gain above" else "",
+       ".")
   if (!is.null(block$draws)) para(fill("draws"))
   if (facts$floodplain_named) {
     para("The rows of `data/compare/floodplain.csv` for this key name this tuning run; this page does not yet print ",
@@ -713,6 +730,9 @@
         stop("data/compare/compare.csv's ", key, " ALL row is not the summary's rule on the grade record's link commit",
              call. = FALSE)
       }
+      if (nrow(c1) != 1L) {
+        stop("data/compare/compare.csv holds ", nrow(c1), " ALL rows of ", key, "'s tuned structure", call. = FALSE)
+      }
       if (nrow(c1) == 1L) {
         km <- paste0(.knw_fmt(round(c1$tuned_km - c1$default_km)), " (", .knw_fmt(c1$change_pct, 1), " %)")
       }
@@ -736,6 +756,10 @@
 .knw_report_readme_lines <- function(root, pages) {
   tab <- .knw_report_readme(root, pages)
   opening <- readLines(file.path(root, "research", "tuning", "blocks", "_opening.md"), encoding = "UTF-8")
+  # the opening is never filled, so a placeholder in it would print as typed
+  if (any(grepl("{", opening, fixed = TRUE))) {
+    stop("_opening.md holds a placeholder, which it never fills", call. = FALSE)
+  }
   dg <- .knw_report_digits(list(issues = paste(opening, collapse = "\n"), allow = list()))
   if (length(dg)) stop("_opening.md: ", paste(dg, collapse = "; "), call. = FALSE)
   st <- table(factor(tab$status, levels = sort(unique(tab$status), method = "radix")))
@@ -744,7 +768,7 @@
            paste0(as.integer(st), " ", names(st), collapse = ", "), ". \"km changed\" is the tuned rule's stream km ",
            "less `default`'s under the comparison's tuned structure, its `ALL` row; \"checks away or ",
            "not run\" names the checks of `inst/method/checks.csv` that point away from their rule or were not run ",
-           "for the stage, the two reported checks aside."), "",
+           "for the stage, the reported checks aside."), "",
     .knw_md_table(tab))
 }
 

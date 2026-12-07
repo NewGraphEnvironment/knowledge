@@ -110,14 +110,16 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
 - `research/tuning/` — one generated research page per tuned key, `<species>_<stage>.md` (chinook rearing first; the
   other tuned keys follow, #211, #232), and `README.md`, the table across every key with a summary. `data-raw/tuning_reports.R`
   (`KEYS=`) writes them through `R/tuning_report.R` from the tracked tables and a hand-written block per page,
-  `research/tuning/blocks/<page>.yml` (`_opening.md` is the README's opening). A block's prose holds a number only as a
-  placeholder, `{expression}` over the facts (a digit outside one stops the generator, bar an issue reference or a
-  literal the block allows with its reason); its expectations must each return one `TRUE`; a literature row it cites
+  `research/tuning/blocks/<page>.yml` (`_opening.md` is the README's opening). A block's prose types no digit outside a
+  placeholder, `{expression}` over the facts, nor inside one bar a cited row's number or a formatter's digits (a typed
+  digit stops the generator, bar an issue reference or a literal the block allows with its reason; a number word or a
+  base R value is not caught); its expectations must each return one `TRUE`, and test only the claims written for; a literature row it cites
   is held to its eight fields and its line's md5, and read against its PDF before it is cited. The generator refuses a
-  summary, grade record, comparison or thresholds rows of another run or rule, writes nothing on a refusal, takes the
+  summary, grade record or thresholds rows of another run or rule and a comparison of another rule or link commit (the
+  key's `_checks.csv` is not refused), refuses a declared source that is untracked or outside the tree, writes nothing on a refusal, takes the
   comparison's totals from its `ALL` row, and prints no floodplain hectares: it says they are withheld unless every row
-  of `data/compare/floodplain.csv` for the key names this tuning run, and that it does not yet print them when they do. A page carries no wall-clock date (its `Verified` date is its tuning run's) and pins the md5 of every file it reads,
-  its generator's code among them, and whether its article exists; the README carries no pins;
+  of `data/compare/floodplain.csv` for the key names this tuning run, and that it does not yet print them when they do. A page carries no wall-clock date (its `Verified` date is its tuning run's) and pins the md5 of the files it reads,
+  the register's tables (from `checks.csv`'s `tables`) and its generator's code among them, and whether its article exists; the README carries no pins;
   `test-tuning-report.R` holds every committed page and the README to a fresh run, byte for byte, where `research/` and
   `data/` exist. A page names its figures in #398 and, until then, the article's. Edit the block, never the page.
 - `scripts/` — the run order (`scripts/README.md`), calling the package (`pkgload::load_all()` from

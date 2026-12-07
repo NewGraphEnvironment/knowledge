@@ -61,5 +61,5 @@ evidence; what the data supports; the recommended rule and why; what it draws on
 then the specification (the checks of `inst/method/checks.csv` in their order, the nested selection by fold, the grade,
 what the rule is not, and the provenance). The species files still here (`bull_trout_tuned.md`, `coho_rearing_tuned.md`,
 `grayling_rearing_tuned.md`, `rainbow_rearing_tuned.md`, `steelhead_rearing_tuned.md`,
-`westslope_cutthroat_rearing_tuned.md`) are hand-written and read #73's run; each becomes a pointer when its page is
-generated.
+`westslope_cutthroat_rearing_tuned.md`) are hand-written and read #73's run; each becomes a pointer once its key's pages are generated (both of
+bull trout's; rainbow rearing is not modelled, so its file has no page to point to).

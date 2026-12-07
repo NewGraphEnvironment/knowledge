@@ -201,6 +201,18 @@ expect:
   - name: "the tuned rule draws less on through-wetland lines than default"
     test: |-
       all(facts$src$bundle$wetland$km_tuned[facts$src$bundle$wetland$as_tuned] < facts$src$bundle$wetland$km_default[facts$src$bundle$wetland$as_tuned])
+  - name: "the timing table sets no chinook rearing window"
+    test: |-
+      !any(grepl("rear", facts$timing$life_stage, fixed = TRUE))
+  - name: "default reads width and carries no near-a-river allowance"
+    test: |-
+      facts$default$size_var == "width" && is.na(facts$default$exc_q)
+  - name: "the MAD floor in the baselines register is proposed"
+    test: |-
+      facts$baselines$link_version[facts$baselines$link_parameter == "rear_mad_min"] == "proposed"
+  - name: "the comparison's tuned structure is the door"
+    test: |-
+      facts$draws$structure == "door"
   - name: "the proposed MAD floor is below the tuned one"
     test: |-
       facts$baselines$value[facts$baselines$link_parameter == "rear_mad_min"] < facts$pick$size_min

@@ -167,11 +167,35 @@ test_that("a number typed inside a placeholder or into the title stops; a row nu
   expect_error(gen(fixture_root(fixture_block(walk = "It is {0.75} m (#211)."))), "inside a placeholder \\(\\{0.75\\}")
   expect_error(gen(fixture_root(fixture_block(walk = "It is {num(0.75, 1)} m."))), "inside a placeholder")
   expect_error(gen(fixture_root(fixture_block(walk = "It is {\"0.75\"} m."))), "inside a placeholder")
-  expect_error(gen(fixture_root(fixture_block(walk = "It is {rule(\"mad>=0.5|g<=0.07|none\")}."))), "inside a placeholder")
+  b <- fixture_block(walk = "It is {rule(\"mad>=0.5|g<=0.07|none\")}.")
+  expect_error(gen(fixture_root(b)), "inside a placeholder")
   b <- fixture_block(walk = "It is {num(facts$pick$size_min, 2)} ({lrow(1)}, {yr(1)}).")
   expect_no_error(gen(fixture_root(b)))
   b[which(b == "  Chinook rearing")] <- "  Chinook rearing in 2026"
   expect_error(gen(fixture_root(b)), "title: a typed number")
+})
+
+test_that("a non-ASCII digit, an issue reference with a percent, a placeholder in the opening stop", {
+  expect_error(gen(fixture_root(fixture_block(walk = "It is \uff17 m."))), "a typed number")
+  expect_error(gen(fixture_root(fixture_block(walk = "It is #7 % steep."))), "a typed number")
+  expect_no_error(gen(fixture_root(fixture_block(walk = "It reads m\u00b3/s (#211)."))))
+  dir <- fixture_root()
+  cat("{7 %}\n", file = file.path(dir, "research", "tuning", "blocks", "_opening.md"), append = TRUE)
+  expect_error(gen(dir), "_opening.md holds a placeholder")
+})
+
+test_that("a declared source outside the tree stops", {
+  src <- function(path) fixture_block(extra = c("sources:", "  - name: \"x\"", paste0("    path: \"", path, "\"")))
+  expect_error(gen(fixture_root(src("../x.csv"))), "outside the tree")
+  expect_error(gen(fixture_root(src("/etc/x.csv"))), "outside the tree")
+})
+
+test_that("the README stops on a tuned key with no ALL row", {
+  dir <- fixture_root()
+  cmp <- utils::read.csv(file.path(dir, "data", "compare", "compare.csv"), check.names = FALSE)
+  utils::write.csv(cmp[cmp$watershed_group_code != "ALL", ], file.path(dir, "data", "compare", "compare.csv"),
+                   row.names = FALSE, na = "")
+  expect_error(gen(dir), "holds 0 ALL rows")
 })
 
 test_that("an expectation over a fact that is NULL stops, rather than passing on NULL", {

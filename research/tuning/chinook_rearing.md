@@ -167,7 +167,7 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `data/compare/CH_rear_checks.csv` | all | `dcf78338fc1285c38df188b7fd93c305` |
 | `inst/method/checks.csv` | all | `bcb8aa192ae420cfa65bd24d1da819db` |
 | `inst/method/settings.csv` | all | `7cc8de811ca4b8dd0e4b480f0b656833` |
-| `R/tuning_report.R` | all | `d80d9e8f6e6e8528accd38de265054ef` |
+| `R/tuning_report.R` | all | `b14d3de55e2a491bf235358bed8f6238` |
 | `R/checks_register.R` | all | `40000c532d0c2b9c2fd66112458fd739` |
 | `R/rows_md5.R` | all | `6b6f03af4705a945a7e14ae305cd8ee8` |
 | `data/thresholds.csv` | CH rear | `9713d24bf73b19160f7bfa5f600b116f` |
@@ -178,4 +178,4 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `data/literature_evidence.csv` | rows 12, 37, 40, 45, 50, 57, 120, 403, 412 | `312613d177deecf743e43228bf4fe389` |
 | `data/tune/flow_window/ch_rear_verdict.csv` | all | `ff942ad2008dd214488a6fdffa1916ec` |
 | `inst/vignette-data/chinook_rearing.rds` | all | `0d55d3afe8a76fa685f111564ad76ea3` |
-| `research/tuning/blocks/chinook_rearing.yml` | all | `a7ee871022723b72efd5c8c13f6be146` |
+| `research/tuning/blocks/chinook_rearing.yml` | all | `0b01a1d9091c2b38b2c00c4cb6f78157` |

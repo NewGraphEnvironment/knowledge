@@ -11,14 +11,14 @@ page gives one key's result.
 Every page has the same sections in the same order. A plain-language walk with a before/after table comes first; then
 the life history and prior, the evidence, what the data supports, the recommended rule and why, what it draws on
 link's segments, and what is left open; then the specification: the checks in the order of `inst/method/checks.csv`,
-the nested selection by fold, the grade, what the rule is not, and the provenance, with the md5 of every file the
+the nested selection by fold, the grade, what the rule is not, and the provenance, with the md5 of the files the
 page is generated from. A page's
-prose is its block, `blocks/<page>.yml`, with a placeholder for every number and expectations that stop the generator
-when a claim no longer holds; the tables fill the rest. A key with no block has a row below and no page yet. A page is
+prose is its block, `blocks/<page>.yml`, which types no digit outside a placeholder, and whose expectations stop the
+generator when a claim they test no longer holds; the tables fill the rest. A key with no block has a row below and no page yet. A page is
 held to a fresh regeneration by `tests/testthat/test-tuning-report.R`, so a promotion that moves the tables stales it
 until `data-raw/tuning_reports.R` is run again.
 
-22 keys have a summary in `data/tune/`: 6 fitted, 8 no_response, 4 no_stream_rule, 3 not_modelled, 1 underpowered. "km changed" is the tuned rule's stream km less `default`'s under the comparison's tuned structure, its `ALL` row; "checks away or not run" names the checks of `inst/method/checks.csv` that point away from their rule or were not run for the stage, the two reported checks aside.
+22 keys have a summary in `data/tune/`: 6 fitted, 8 no_response, 4 no_stream_rule, 3 not_modelled, 1 underpowered. "km changed" is the tuned rule's stream km less `default`'s under the comparison's tuned structure, its `ALL` row; "checks away or not run" names the checks of `inst/method/checks.csv` that point away from their rule or were not run for the stage, the reported checks aside.
 
 | key | status | rule | km changed | grade | checks away or not run | page |
 |---|---|---|---|---|---|---|

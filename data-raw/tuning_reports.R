@@ -4,7 +4,8 @@
 #   checks}.csv, data/compare/compare.csv, data/thresholds.csv, data/life_history_timing.csv,
 #   data/literature_evidence.csv, data/compare/floodplain.csv, whether vignettes/tuning-<page>.Rmd exists,
 #   inst/method/{checks,settings,baselines}.csv, and research/tuning/blocks/ (a block
-#   per page, <page>.yml, and _opening.md); a block may declare further tracked sources. No database, no ignored file.
+#   per page, <page>.yml, and _opening.md); the pins also hash R/tuning_report.R, R/checks_register.R and
+#   R/rows_md5.R; a block may declare further sources, refused unless tracked. No database.
 # OUTPUT: research/tuning/<species>_<stage>.md for each key asked, and research/tuning/README.md always. Nothing is
 #   written unless every page renders and every block's expectations hold; a refusal names what failed.
 # RUN: from the repo root, `Rscript data-raw/tuning_reports.R` (every key with a block) or
