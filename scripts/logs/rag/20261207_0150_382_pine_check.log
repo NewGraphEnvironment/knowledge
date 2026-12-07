@@ -1,0 +1,17 @@
+data/rag/pine.duckdb: 5 document-item rows
+ status rows
+     ok    5
+new store: 5 documents, 2285 chunks, 0 without text
+                                                          file   chars  words
+                                              BJBQ92HP_ocr.pdf   66265  10358
+                         culling_1999_burnt_river_grayling.pdf   14219   2328
+                       guppy_2006_peace_crossing_inventory.pdf 1048815 183643
+ stamford_et_al_2017_fwcp_arctic_grayling_synthesis_report.pdf  381944  54991
+                        stuart_chislett1979AspectsLife_ocr.pdf  318856  55272
+old store: 5 documents, 1795 chunks, 2 without text
+                                       file   chars  words
+      culling_1999_burnt_river_grayling.pdf   14219   2328
+     fwcp_2017_grayling_synthesis_peace.pdf  372600  53272
+    guppy_2006_peace_crossing_inventory.pdf 1048815 183643
+  stuart_chislett_1979_grayling_sukunka.pdf       0      0
+ tredger_wightman_1977_ne_coal_barriers.pdf       0      0

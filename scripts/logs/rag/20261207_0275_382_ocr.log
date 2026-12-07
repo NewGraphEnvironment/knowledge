@@ -1,0 +1,15 @@
+# dry run
+BJBQ92HP tredger_wightman1977ReconnaissanceFish             replace     would upload data/rag/pdf/ocr382/BJBQ92HP_ocr.pdf and trash 5QHVCWSE
+
+1 rows; 1 not done (dry run); 0 failed
+# live
+BJBQ92HP tredger_wightman1977ReconnaissanceFish             replace     replaced 5QHVCWSE with BJBQ92HP_ocr.pdf
+
+1 rows; 1 not done; 0 failed
+attachments added:   ZGBHIQ7F
+attachments trashed: 5QHVCWSE
+attachments moved:   
+# again
+BJBQ92HP tredger_wightman1977ReconnaissanceFish             replace     done
+
+1 rows; 0 not done; 0 failed
