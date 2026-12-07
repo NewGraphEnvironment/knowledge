@@ -58,8 +58,9 @@ LISTED <- c(
   "fraser/0.pdf" = "finsconsultingandc0162016FINSConsulting",
   # the item's PDF carries this file name, and its text matches
   "pine/culling_1999_burnt_river_grayling.pdf" = "culling1999BurntRiver",
-  # two items hold this report's text (DWW6U2TF and WVTFGPUT); this one's PDF carries the file name
-  "pine/fwcp_2017_grayling_synthesis_peace.pdf" = "fishandwildlifecompensationprogram2017ArcticGrayling",
+  # the FWCP 2017 grayling synthesis: WVTFGPUT, whose PDF carried this file name, was merged into DWW6U2TF, which
+  # holds the same text (#372)
+  "pine/fwcp_2017_grayling_synthesis_peace.pdf" = "stamford_etal2017FWCPArctic",
   # Guppy's Peace River Stream Crossing Structure Inventory 2006 (title page); the item's PDF carries the file name
   "pine/guppy_2006_peace_crossing_inventory.pdf" = "guppy2007PeaceRiver",
   # no text in the store; the only Stuart & Chislett 1979 Sukunka grayling item
