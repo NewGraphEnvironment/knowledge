@@ -161,7 +161,7 @@ if (stage == "rerun") {
     hold(f, "check", c("expected", "actual"), old = rd(at_base(f)) |> filter(!check %in% db_rows),
          new = rd(f) |> filter(!check %in% db_rows))
     g <- file.path("data", w, paste0("fiss_sites_", w, ".gpkg"))
-    hold(g, "site_key", c(site_cols, "geom_wkb"[0]), site_new, old = gpkg_tab(at_base(g)), new = gpkg_tab(g))
+    hold(g, "site_key", site_cols, site_new, old = gpkg_tab(at_base(g)), new = gpkg_tab(g))
   }
   hold("data/nfc.gpkg", c("site_key", "watershed_group_code"), c(site_cols, "knowledge_commit"), site_new,
        old = gpkg_tab(at_base("data/nfc.gpkg")), new = gpkg_tab("data/nfc.gpkg"))
@@ -172,8 +172,14 @@ if (stage == "rerun") {
   # a site x species x method keyed on the species as a code where the codes table reads it, so a label the fold now
   # reads lines up with its code
   codes <- read_csv("data/fdis_species_codes.csv", col_types = cols(.default = "c"), na = "")
-  ss_key <- function(d) mutate(d, species_key = coalesce(na_if(species_code, ""), knw_fiss_species_code(species, codes),
-                                                         species))
+  fold <- function(x) gsub("[^a-z0-9]", "", tolower(x))
+  fold_code <- function(label) {
+    l <- fold(label)
+    coalesce(codes$code[match(l, fold(codes$code), incomparables = c(NA, ""))],
+             codes$code[match(l, fold(codes$name), incomparables = c(NA, ""))],
+             c(peamouth = "PCC", lamprey = "L")[l])
+  }
+  ss_key <- function(d) mutate(d, species_key = coalesce(na_if(species_code, ""), fold_code(species), species))
   hold("data/fiss_site_species.csv", c("site_key", "species_key", "method"),
        c("species_code", "species", "n_caught"), "n_estimated", rows_move = TRUE,
        old = ss_key(rd(at_base("data/fiss_site_species.csv"))), new = ss_key(rd("data/fiss_site_species.csv")))
@@ -183,6 +189,140 @@ if (stage == "rerun") {
          "in_fdis"), "n_estimated", rows_move = TRUE)
   hold("data/gr_use_workbook.csv", c("variable", "class"), setdiff(names(rd("data/gr_use_workbook.csv")),
                                                                  c("variable", "class")))
+
+  # ---- 2. the site tables' effort against the forms, read without the package ----
+  say("")
+  say("2. The site tables' effort against a distinct-pass reading of the forms, written here without the package")
+  forms <- bind_rows(lapply(wsgs, function(w) rd(group_csv(w)[3]))) |> distinct()
+  n <- function(x) suppressWarnings(as.numeric(x))
+  na_cell <- function(x) ifelse(x %in% c("", "NA"), NA, x)
+  forms[] <- lapply(forms, na_cell)
+  m <- tolower(gsub("\\s+", " ", trimws(forms$sampling_method)))
+  forms$read_as <- ifelse(m %in% c("ef", "electrofishing"), "ef", ifelse(m %in% "boat electrofishing", "boat_ef", NA))
+  len <- ifelse(is.na(n(forms$ef_length_m)), n(forms$length_m), n(forms$ef_length_m))
+  wid <- ifelse(is.na(n(forms$ef_width_m)), n(forms$width_m), n(forms$ef_width_m))
+  passes <- forms |>
+    mutate(sec = n(ef_seconds), len = len, area = len * wid,
+           pass = paste(coalesce(method_number, "NA"), coalesce(as.character(n(haul_pass)), "NA"))) |>
+    filter(!is.na(read_as)) |>
+    group_by(read_as, site_key, pass) |>
+    summarise(amb = n_distinct(na.omit(sec)) > 1 | n_distinct(na.omit(len)) > 1 | n_distinct(na.omit(area)) > 1,
+              sec = first(na.omit(sec)), len = first(na.omit(len)), area = first(na.omit(area)), .groups = "drop")
+  from_forms <- passes |>
+    group_by(read_as, site_key) |>
+    summarise(secs = if (any(amb) || all(is.na(sec))) NA_real_ else sum(sec, na.rm = TRUE),
+              len_m = if (any(amb) || all(is.na(len))) NA_real_ else max(len, na.rm = TRUE),
+              area_m2 = if (any(amb) || all(is.na(area))) NA_real_ else sum(area, na.rm = TRUE),
+              ambiguous = any(amb), .groups = "drop")
+  site_tab <- bind_rows(lapply(wsgs, function(w) rd(group_csv(w)[1]))) |>
+    distinct(site_key, total_ef_secs, total_ef_len_m, total_boat_ef_secs, total_boat_ef_len_m)
+  check(!anyDuplicated(site_tab$site_key), "a site parsed in two groups carries one effort")
+  for (k in c("ef", "boat_ef")) {
+    f <- filter(from_forms, read_as == k)
+    i <- match(site_tab$site_key, f$site_key)
+    for (v in c("secs", "len_m")) {
+      tab <- n(site_tab[[paste0("total_", k, "_", v)]])
+      frm <- f[[v]][i]
+      check(identical(is.na(tab), is.na(frm)) && isTRUE(all.equal(tab[!is.na(tab)], frm[!is.na(frm)])),
+            sprintf("total_%s_%s equals the forms' reading at every site (%d sites with a value, sum %s)", k, v,
+                    sum(!is.na(tab)), format(sum(tab, na.rm = TRUE), big.mark = ",")))
+    }
+    say("    %s: %d sites with seconds, %d with a length; %d sites left without by an ambiguous pass", k,
+        sum(!is.na(f$secs)), sum(!is.na(f$len_m)), sum(f$ambiguous))
+  }
+  s72 <- n(site_tab$total_ef_secs[site_tab$site_key == "17042:72"])
+  old72 <- n(rd(at_base("data/upce/fiss_sites_upce_all.csv")) |> filter(site_key == "17042:72") |> pull(total_ef_secs))
+  check(identical(s72, 327) && identical(old72, 1962), sprintf("site 17042:72 reads %s s (%s at BASE)", s72, old72))
+  site_old <- bind_rows(lapply(wsgs, function(w) rd(at_base(group_csv(w)[1])))) |>
+    distinct(site_key, total_ef_secs, total_ef_len_m)
+  mv <- inner_join(site_old, site_tab, by = "site_key", suffix = c("_old", "_new"))
+  tbl(tibble::tibble(
+    column = c("total_ef_secs", "total_ef_len_m"),
+    sites_moved = c(sum(n(mv$total_ef_secs_old) != n(mv$total_ef_secs_new), na.rm = TRUE),
+                    sum(n(mv$total_ef_len_m_old) != n(mv$total_ef_len_m_new), na.rm = TRUE)),
+    zero_to_blank = c(sum(n(mv$total_ef_secs_old) %in% 0 & is.na(n(mv$total_ef_secs_new))),
+                      sum(n(mv$total_ef_len_m_old) %in% 0 & is.na(n(mv$total_ef_len_m_new)))),
+    value_to_blank = c(sum(n(mv$total_ef_secs_old) > 0 & is.na(n(mv$total_ef_secs_new)), na.rm = TRUE),
+                       sum(n(mv$total_ef_len_m_old) > 0 & is.na(n(mv$total_ef_len_m_new)), na.rm = TRUE)),
+    fell = c(sum(n(mv$total_ef_secs_new) < n(mv$total_ef_secs_old), na.rm = TRUE),
+             sum(n(mv$total_ef_len_m_new) < n(mv$total_ef_len_m_old), na.rm = TRUE)),
+    rose = c(sum(n(mv$total_ef_secs_new) > n(mv$total_ef_secs_old), na.rm = TRUE),
+             sum(n(mv$total_ef_len_m_new) > n(mv$total_ef_len_m_old), na.rm = TRUE))))
+
+  # ---- 3. knw_fiss_visits() before and after, on the evidence 0310 places ----
+  say("")
+  say("3. knw_fiss_visits() at BASE and now, on data/fiss_evidence.csv and every group's forms")
+  old_src <- git_out(c("show", paste0(base, ":R/fiss_visits.R")))
+  old_env <- new.env(parent = asNamespace("knowledge"))
+  eval(parse(text = old_src), envir = old_env)
+  ev <- read_csv("data/fiss_evidence.csv", show_col_types = FALSE, col_types = cols(site_visit = "c"), guess_max = 1e5)
+  s2_all <- bind_rows(lapply(wsgs, function(w) read_csv(group_csv(w)[3], show_col_types = FALSE,
+                                                        col_types = cols(.default = "c"))))
+  fw_old <- old_env$knw_fiss_visits(ev, s2_all)
+  fw_new <- knw_fiss_visits(ev, s2_all)
+  key <- c("site_visit", "species_code", "method")
+  check(identical(fw_old[key], fw_new[key]), "the same site x species x method rows")
+  ar <- eval(formals(knw_tune_run)$area_range)
+  in_ar <- function(a) !is.na(a) & a >= ar[1] & a <= ar[2]
+  d <- tibble::tibble(site_visit = fw_new$site_visit, ef = fw_new$method %in% "electrofishing",
+                      sec_o = fw_old$fishing_time_s, sec_n = fw_new$fishing_time_s,
+                      area_o = fw_old$area_m2, area_n = fw_new$area_m2,
+                      len_o = fw_old$fished_length_m, len_n = fw_new$fished_length_m,
+                      sc_o = fw_old$scores, sc_n = fw_new$scores)
+  diff_n <- function(a, b) sum(xor(is.na(a), is.na(b)) | (!is.na(a) & !is.na(b) & a != b))
+  tbl(tibble::tibble(
+    measure = c("fishing_time_s", "area_m2", "fished_length_m"),
+    rows_moved = c(diff_n(d$sec_o, d$sec_n), diff_n(d$area_o, d$area_n), diff_n(d$len_o, d$len_n)),
+    sites_moved = c(n_distinct(d$site_visit[xor(is.na(d$sec_o), is.na(d$sec_n)) |
+                                              (!is.na(d$sec_o) & !is.na(d$sec_n) & d$sec_o != d$sec_n)]),
+                    n_distinct(d$site_visit[xor(is.na(d$area_o), is.na(d$area_n)) |
+                                              (!is.na(d$area_o) & !is.na(d$area_n) & d$area_o != d$area_n)]),
+                    n_distinct(d$site_visit[xor(is.na(d$len_o), is.na(d$len_n)) |
+                                              (!is.na(d$len_o) & !is.na(d$len_n) & d$len_o != d$len_n)]))))
+  say("  rows that score: %d at BASE, %d now (%d stop, %d start)", sum(d$sc_o), sum(d$sc_n), sum(d$sc_o & !d$sc_n),
+      sum(!d$sc_o & d$sc_n))
+  say("  scoring rows inside the tuning's area range (%g to %g m2): %d at BASE, %d now; %d leave it, %d enter it",
+      ar[1], ar[2], sum(d$sc_o & in_ar(d$area_o)), sum(d$sc_n & in_ar(d$area_n)),
+      sum(d$sc_o & in_ar(d$area_o) & !(d$sc_n & in_ar(d$area_n))),
+      sum(!(d$sc_o & in_ar(d$area_o)) & d$sc_n & in_ar(d$area_n)))
+  ar_sites <- d |> filter(xor(sc_o & in_ar(area_o), sc_n & in_ar(area_n))) |> distinct(site_visit, area_o, area_n)
+  if (nrow(ar_sites)) tbl(ar_sites)
+  fv <- filter(from_forms, read_as == "ef")
+  i <- match(d$site_visit, fv$site_key)
+  check(identical(is.na(d$area_n[d$ef]), is.na(fv$area_m2[i][d$ef])) &&
+          isTRUE(all.equal(d$area_n[d$ef & !is.na(d$area_n)], fv$area_m2[i][d$ef & !is.na(d$area_n)])) &&
+          isTRUE(all.equal(d$sec_n[d$ef & !is.na(d$sec_n)], fv$secs[i][d$ef & !is.na(d$sec_n)])) &&
+          isTRUE(all.equal(d$len_n[d$ef & !is.na(d$len_n)], fv$len_m[i][d$ef & !is.na(d$len_n)])),
+        "knw_fiss_visits()'s seconds, area and length equal the forms' reading at every electrofishing row")
+
+  # ---- 4. report 17042's estimates (#391) and the labels left unread (#387) ----
+  say("")
+  say("4. Estimates and labels")
+  tot <- n(forms$total_number)
+  frac_sites <- unique(forms$site_key[!is.na(tot) & tot %% 1 != 0])
+  est <- !is.na(tot) & forms$site_key %in% frac_sites
+  say("  estimated totals in the forms: %d rows at %d sites of report(s) %s, %s fish", sum(est), length(frac_sites),
+      paste(unique(forms$report_id[est]), collapse = ", "), format(round(sum(tot[est]), 2), nsmall = 2))
+  check(sum(est) == 144 && isTRUE(all.equal(sum(tot[est]), 24109.42)) && length(frac_sites) == 34,
+        "144 estimated rows at report 17042's 34 sites, 24,109.42 fish (the plan's count)")
+  ss <- read_csv("data/fiss_site_species.csv", show_col_types = FALSE, col_types = cols(.default = "c"))
+  check(isTRUE(all.equal(sum(n(ss$n_estimated), na.rm = TRUE), 24109.42)) &&
+          all(is.na(n(ss$n_caught[!is.na(n(ss$n_estimated))]))),
+        "data/fiss_site_species.csv keeps 24,109.42 fish as n_estimated, n_caught blank on those rows")
+  cl <- read_csv("data/fiss_bcfishobs_class.csv", show_col_types = FALSE, col_types = cols(.default = "c"))
+  check(isTRUE(all.equal(sum(n(distinct(cl, site_key, species_code, n_estimated)$n_estimated), na.rm = TRUE),
+                         24109.42)), "data/fiss_bcfishobs_class.csv keeps the same 24,109.42 fish as n_estimated")
+  s3 <- bind_rows(lapply(wsgs, function(w) rd(group_csv(w)[4]))) |> distinct()
+  s3[] <- lapply(s3, na_cell)
+  lab <- c(forms$species, s3$species)
+  lab <- trimws(gsub("\\s+", " ", lab[!is.na(lab)]))
+  nf <- grepl("no fish", tolower(lab)) | toupper(lab) %in% codes$code[codes$catch_class %in% "zero_catch"]
+  unread <- sort(table(lab[!nf & is.na(fold_code(lab))]), decreasing = TRUE)
+  say("  labels no code reads, every one (rows of both forms, distinct across groups): %s",
+      paste(sprintf("%s=%d", names(unread), unread), collapse = "; "))
+  rc <- rd("data/fiss_evidence_reconcile.csv")
+  check(identical(rc$actual[rc$check == "labels_fold_unread"], "0"), "0250's labels_fold_unread row reads 0")
+  check(identical(rc$pass[rc$check == "step2_estimates_withheld"], "TRUE"), "0250's step2_estimates_withheld row passes")
 }
 
 if (length(fail)) {

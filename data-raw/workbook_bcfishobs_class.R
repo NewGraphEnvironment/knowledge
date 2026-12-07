@@ -15,7 +15,8 @@
 # non-electrofishing catch at in_export units (which the export lacks), the classes against 0250's FDIS judgement
 # (`in_fdis`), and the bcfishobs table's identity (its record count and newest real date). Writes the row-level table
 # data/fiss_bcfishobs_class.csv: one row per unit and matched record, with the site's electrofishing effort read by
-# knw_fiss_visits() for units fished that way.
+# knw_fiss_visits() for units fished that way, and the unit's estimated totals (n_estimated, #391: withheld from
+# n_caught by scripts/0250), joined here on the unit key.
 #
 # Stops unless: the fish caught over the four classes equal those of data/fiss_site_species.csv, and the units
 # number its distinct site x species (no unit lost; the unit key is the function's own, so this cannot catch a wrong
@@ -193,12 +194,22 @@ s2 <- bind_rows(lapply(s2_files, read_csv, show_col_types = FALSE, col_types = c
 eff <- knw_fiss_visits(probe, s2) |>
   transmute(site_key = site_visit, ef_seconds = fishing_time_s, ef_area_m2 = area_m2,
             ef_fished_length_m = fished_length_m)
+# a unit's estimated totals (#391), on the unit key the matcher builds: the code, else the label
+est <- units |>
+  mutate(species_code = coalesce(species_code, species)) |>
+  group_by(site_key, species_code) |>
+  summarise(n_estimated = if (all(is.na(n_estimated))) NA_real_ else sum(n_estimated, na.rm = TRUE), .groups = "drop")
 out <- cl |>
+  left_join(est, by = c("site_key", "species_code")) |>
+  relocate(n_estimated, .after = n_caught) |>
   left_join(eff, by = "site_key") |>
   mutate(across(c(ef_seconds, ef_area_m2, ef_fished_length_m),
                 ~ if_else(grepl("(^|; )electrofishing(;|$)", methods), .x, NA_real_)),
          distance_m = round(distance_m, 1))
-stopifnot(nrow(out) == nrow(cl))
+stopifnot(nrow(out) == nrow(cl),
+          "the class table's estimated totals differ from those of data/fiss_site_species.csv" =
+            isTRUE(all.equal(sum(distinct(out, site_key, species_code, n_estimated)$n_estimated, na.rm = TRUE),
+                             sum(units$n_estimated, na.rm = TRUE))))
 say("Units fished by electrofishing with an effort read (knw_fiss_visits()): %d of %d",
     n_distinct(paste(out$site_key, out$species_code)[!is.na(out$ef_seconds) | !is.na(out$ef_area_m2)]),
     n_distinct(paste(out$site_key, out$species_code)[grepl("(^|; )electrofishing(;|$)", out$methods)]))
