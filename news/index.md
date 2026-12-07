@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.11.2
 
 - `research/parameter_sets.md` reads as one topic statement under the
   research-file check’s limits
