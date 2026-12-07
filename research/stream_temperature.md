@@ -83,7 +83,7 @@ mean GSDD by year runs 1,815 (2020) to 2,233 (2023). By site it runs from 1,029 
 **Validation.**
 - The memos report convergence (R̂ 1.013 and 1.014, ESS 543 and 482) and prior sensitivity, with posterior
   predictive checks named in the Skeena memo's methods. They report no holdout, cross-validation, RMSE or NSE.
-- wet 0.11.0's research compares a GSDD computed under the Skeena memo's rule and held at weekly means with the Skeena model's at the 17 sites: the
+- wet 0.11.0's research compares a GSDD computed under the Skeena model's GSDD rule and held at weekly means with the Skeena model's at the 17 sites: the
   site means correlate at 0.997 and all 17 lie in the memo's 95 % intervals. By year the two differ by up to
   191 °C-days (2024). The comparison was made before wet's edge screen, and its rerun waits on wet#276.
 - `fish-passage-22` issue #18 (open) says the logistic model tends to overestimate water temperature in the warming phase, which could lead to
@@ -155,9 +155,9 @@ distance script, and logger-cleaning literals.
 - **Evidence.** `data/literature_evidence.csv` holds 270 rows on temperature (217 temperature, 39 degree-day and
   14 air-temperature) of 1,304 (at `770dfe4`): BT, WCT, CH, CO, ST and RB, a standard that names no species, and CRCT and CT
   degree-days, by life stage, each value with its `metric`. What they say, and what has no source, is
-  `thermal_requirements.md`. The two thresholds earlier fish-passage reports compared against are rows: WCT
-  emergence at 575–600 thermal units (Thorley et al. 2022), and the 800–900 degree-day recruitment threshold, a
-  cutthroat value from greenback and Colorado River cutthroat (Coleman & Fausch 2007a).
+  `thermal_requirements.md`. Among them are WCT emergence at 575–600 thermal units (Thorley et al. 2022) and
+  the 800–900 degree-day recruitment threshold, a cutthroat value from greenback and Colorado River cutthroat
+  (Coleman & Fausch 2007a).
 - **Zotero.** Both memos (`QYU2YFFZ`, `F4Y3AQZH`) have PDFs. They were printed from the rendered analytic
   appendices, because the `/f/` links the items carried served an empty page (the Skeena one re-checked
   2026-12-07: 200, no appendix text); both items' URLs point at the appendices. `Fisheries/temperature` holds 64 items, 55 with a PDF
@@ -169,6 +169,6 @@ distance script, and logger-cleaning literals.
   rows and left the per-reach layers to the Province's transfer), and PCIC's channel-scale water temperature,
   which wet piloted at six outlets (wet#9, report of 2026-11-23): at Hope, the one outlet where water-temp-bc has daily means on the same days as PCIC's series, PCIC
   runs 0.50 °C warm with an RMSE of 3.06 °C over 409 days.
-- **link.** No code in link 0.107.1 reads temperature; its `default` configs list temperature and thermal
+- **link.** No code in link 0.107.1 reads temperature; its `default` config and two of its variants list temperature and thermal
   refugia as a separate follow-up. link#21 (GSDD and upper limits as IP variables) is open, last updated
   2026-04-09, and its implementation path depends on a per-segment temperature product.
