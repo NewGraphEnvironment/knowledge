@@ -230,14 +230,20 @@ Changed by the review: the mutations are named; the window-flow sentence has a d
 
 ## Phase 4: The move and the references
 
+Built 2026-12-07: the move is `f1bc0db2` alone; `git log --follow` on the archived file reaches #54's commits and its
+four image links resolve in `fig/`. The closing grep's hits outside `planning/` are the pointer, `research/README.md`'s
+row, the page and its block (the archived path), `CLAUDE.md` (the archived path) and the two frozen scripts' code
+(their headers say where the figures went); `NEWS.md` joins in Phase 5. Open issue bodies naming the old path: #211
+(closed by this PR) and #90 (its history and item 4; edited in Phase 5 with what landed).
+
 Changed by the review: the move and the pointer are two commits; `inst/NOTICE.md` and the thresholds file's own
 cross-species table joined the list; the closing grep's expected hits are listed file by file.
 
-- [ ] Commit 1, alone: `git mv research/chinook_rearing_tuned.md planning/archive/2026-10-issue-54-chinook-rearing-tuned/chinook_rearing_tuned.md`
+- [x] Commit 1, alone: `git mv research/chinook_rearing_tuned.md planning/archive/2026-10-issue-54-chinook-rearing-tuned/chinook_rearing_tuned.md`
       and its four figures (`research/fig/chinook_rearing_tuned_{curves,salr,twac,lfra}.png`) into that directory's
       `fig/`. `research/fig/setups_ch_rear_mork.png` stays. Commit 2 onward: the one-line pointer at
       `research/chinook_rearing_tuned.md` naming the new page and the archived record, and the references.
-- [ ] Every reference, each re-read in its sentence and not only replaced: `research/README.md` (the file's row
+- [x] Every reference, each re-read in its sentence and not only replaced: `research/README.md` (the file's row
       becomes the pointer's; a row for `tuning/README.md`; the template and the order the files are read in, #64's
       last task), `research/habitat_thresholds_tuned.md` (lines 6 and 19, and one sentence at its cross-species
       table, line 36, naming `research/tuning/README.md` as the table held to the tracked tables),
@@ -249,7 +255,7 @@ cross-species table joined the list; the closing grep's expected hits are listed
       the files were first written; the code is frozen and unchanged), and the open issue bodies that hold the old
       path (#211 and #90 today; list them again with `gh issue list --state open --json number,body`). `planning/`
       keeps its paths: it is a record.
-- [ ] Enumerate: `grep -rn "chinook_rearing_tuned" .` outside `planning/archive/`, `planning/active/`,
+- [x] Enumerate: `grep -rn "chinook_rearing_tuned" .` outside `planning/archive/`, `planning/active/`,
       `planning/backlog.md` and `scripts/logs/`. Expected, file by file: the pointer file; `research/README.md`
       (the pointer's row); the generated page and `research/tuning/README.md` where they name the archived record;
       `CLAUDE.md` and `inst/NOTICE.md` (the archived path only); `NEWS.md`; the two frozen scripts. Every hit is the

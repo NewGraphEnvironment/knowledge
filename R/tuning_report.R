@@ -446,7 +446,8 @@
   add(paste0("# ", block$title), "")
   # the run's own date, so the page carries no wall-clock date and a regeneration of the same tables is the same page
   run_date <- sub("^([0-9]{4})([0-9]{2})([0-9]{2})_.*$", "\\1-\\2-\\3", s$tune_run)
-  para("**Verified:** ", run_date, ", the date of tuning run `", s$tune_run, "`, on link build `", s$run_uid, "` (link ",
+  para("**Verified:** ", run_date, ", the date of tuning run `", s$tune_run, "`, on link build `", s$run_uid,
+       "` (link ",
        facts$record$link_version,
        ", `", substr(facts$record$link_sha, 1, 8), "`) · **Issues:** ", fill("issues"),
        " · **Produced by:** `data-raw/tuning_reports.R` from the tables under \"Provenance\" · **Status:** generated ",
@@ -650,7 +651,9 @@
     if (tuned) {
       c1 <- cmp[cmp$species_code == s$species_code & cmp$stage == s$stage & cmp$structure == cmp$tuned_structure &
                   cmp$watershed_group_code == "ALL", , drop = FALSE]
-      if (nrow(c1) == 1L) km <- paste0(.knw_fmt(round(c1$tuned_km - c1$default_km)), " (", .knw_fmt(c1$change_pct, 1), " %)")
+      if (nrow(c1) == 1L) {
+        km <- paste0(.knw_fmt(round(c1$tuned_km - c1$default_km)), " (", .knw_fmt(c1$change_pct, 1), " %)")
+      }
       grade <- if (isTRUE(s$grade_withheld)) "withheld" else "published"
       e <- .knw_checks_eval(key, root, reg = .knw_checks_read(p("inst", "method", "checks.csv")),
                             settings = .knw_settings_read(p("inst", "method", "settings.csv")))

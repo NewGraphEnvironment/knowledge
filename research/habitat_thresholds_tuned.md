@@ -3,7 +3,7 @@
 **Verified:** 2026-12-05 (folded, #267; the published run's numbers re-read from `data/tune/` and `data/compare/`, as
 promoted 2026-11-13) · **Issues:** #57 (this), #65, #73, #79, #91, #92, #112, #145, #120, #267 (fold); it supersedes the
 one-species tunings #28 (`habitat_weights.md`), #33 (`bt_spawning.md`), #52 (`chinook_stream_size.md`) and #54
-(`chinook_rearing_tuned.md`); link reads the result through NewGraphEnvironment/link#346 · **Produced by:**
+(its record archived with #54's planning, #232; the page is `tuning/chinook_rearing.md`); link reads the result through NewGraphEnvironment/link#346 · **Produced by:**
 
 - the published run (`20261103_0838`, link's minimal network, promoted 2026-11-13): in `scripts/logs/habitat/`,
   `20261103_evidence_build_ledger-derived_minimal.csv`, `20261103_tune_run-20261103_0838-*.txt`, its sensitivity
@@ -16,8 +16,8 @@ one-species tunings #28 (`habitat_weights.md`), #33 (`bt_spawning.md`), #52 (`ch
   promoted tables are published;
 - #65's off-branch and connector measurements, `check_{off_branch,connector_share}.R` in its planning archive.
 
-**Status:** measured; nothing applied in link. The species files (`bull_trout_tuned.md`, `chinook_rearing_tuned.md`,
-`coho_rearing_tuned.md`, `grayling_rearing_tuned.md`, `rainbow_rearing_tuned.md`, `steelhead_rearing_tuned.md`,
+**Status:** measured; nothing applied in link. Chinook rearing's page, `tuning/chinook_rearing.md`, is generated
+from the published tables (#232). The species files (`bull_trout_tuned.md`, `coho_rearing_tuned.md`, `grayling_rearing_tuned.md`, `rainbow_rearing_tuned.md`, `steelhead_rearing_tuned.md`,
 `westslope_cutthroat_rearing_tuned.md`) hold each species' reading of #73's run; where a pick or grade differs, this
 file is the current one.
 
@@ -41,6 +41,8 @@ crossings or hand-mapped habitat, with wet's 2026-10-24 flows (run `20261103_083
 `data/fdis/derived_minimal`), and promoted on Al's word on 2026-11-13. On the full network a site that caught fish
 often starts a short segment of its own, so the slope a rule is scored on depends on the catch; here it does not (3.4 %
 of stream-branch visits with fish start a segment against 3.0 % of empty ones; `minimal_network_tuning.md`).
+The table across keys that the tracked tables generate, and a test holds to them, is `tuning/README.md` (#232); the
+table below is this file's reading of the same run.
 
 | species × stage | visits (detections), groups | recommended rule | region | `default` | in the region on other seeds | #145's pick | in #145's region |
 |---|---|---|---|---|---|---|---|

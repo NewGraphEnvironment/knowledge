@@ -89,7 +89,7 @@ about the choice between the two currencies:
 - **BC's MAD is different in kind.** It comes from a process-based hydrologic model (or, for `wet_balance`, a
   gauge-fitted water balance), not a regression on area and precipitation, so in snowmelt- and glacier-fed basins
   it may carry information that width does not. Whether it does is a measurement, not a literature question;
-  `chinook_stream_size.md` and `chinook_rearing_tuned.md` make it for chinook rearing, and this file does not
+  `chinook_stream_size.md` and `tuning/chinook_rearing.md` make it for chinook rearing, and this file does not
   restate their results.
 
 How fwapg builds its MAD from PCIC's gridded runoff, what wet publishes, and PCIC's routed channel-scale

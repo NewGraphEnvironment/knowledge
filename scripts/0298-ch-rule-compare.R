@@ -52,7 +52,8 @@
 #         data/ch_rule_checks.csv    FDIS detection and the outside check, by rule
 #         data/ch_rule_change.csv    km and segments gained and lost (tuned against default), by
 #                                    reason and stream order
-#         research/fig/chinook_rearing_tuned_<wsg>.png
+#         research/fig/chinook_rearing_tuned_<wsg>.png (where #54 first wrote them; since #232 the figures are in
+#           planning/archive/2026-10-issue-54-chinook-rearing-tuned/fig/, and this frozen script is unchanged)
 #         scripts/logs/habitat/<date>_ch_rule_compare.txt
 # RUN:    Rscript scripts/0298-ch-rule-compare.R   (after 0297, from the repo root)
 # ---------------------------------------------------------------------------
