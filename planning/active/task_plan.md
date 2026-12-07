@@ -113,12 +113,12 @@ added the grayling inputs, the exclude line and the expected-moves list.
 - [x] Baseline: rerun `0220` (each group, `WSG_TARGET` in upper case) and `0250` on the unchanged branch; hold it to
   "the baseline holds" above with a script (`data-raw/fiss_effort_area_check.R`'s first part), then `git checkout` the
   outputs
-- [ ] Pass helper in `R/fiss_visits.R`; `knw_fiss_visits()` reads its seconds through it with no change in output
+- [x] Pass helper in `R/fiss_visits.R`; `knw_fiss_visits()` reads its seconds through it with no change in output
   (`test-fiss_visits.R` green before and after)
-- [ ] #381: `knw_fiss_nfc()` reads effort through the helper per decision 2; `haul_pass` in its `chk` names, `@param`,
+- [x] #381: `knw_fiss_nfc()` reads effort through the helper per decision 2; `haul_pass` in its `chk` names, `@param`,
   example and `test-fiss_nfc.R`'s `s2_row`; `man/knw_fiss_nfc.Rd`; tests: a six-species pass of 327 s reads 327, not
   1,962; boat seconds and blank-not-0 per decision 2; `nfc`, `nfc_source`, `any_caught` unchanged on the fixtures
-- [ ] #386: area summed over distinct passes, `fished_length_m` per decision 3, the ambiguity rule per decision 3;
+- [x] #386: area summed over distinct passes, `fished_length_m` per decision 3, the ambiguity rule per decision 3;
   roxygen and `man/knw_fiss_visits.Rd`; `test-fiss_visits.R:88-89` (today's "the area still reads") rewritten to the
   decided rule, and a multi-pass area test
 - [ ] #387: `0250`'s `to_code()` folds case, punctuation and spacing, plus the written-out list; a reconcile row
