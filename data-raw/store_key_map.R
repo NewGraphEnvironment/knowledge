@@ -1,9 +1,10 @@
 # data-raw/store_key_map.R
 # ---------------------------------------------------------------------------
-# Join each document of the three stores cred did not build (fraser, pine, peace) to its Zotero item where one is
-# found, and write data/zotero_key_map.csv, one row per store document (#338). cred records each document's item in
-# the stores it builds (0150, #14); these three were built from a harvest and from PDFs downloaded by name, so they
-# carry no such record, and the map is the join. 0154 reads its report ids and 0156 its twin verdicts.
+# Join each document of fraser, the one store cred did not build, to its Zotero item where one is found, and write
+# data/zotero_key_map.csv, one row per store document (#338). cred records each document's item in the stores it
+# builds (0150, #14); fraser was built from a harvest and from PDFs downloaded by name, so it carries no such record,
+# and the map is the join. 0154 reads its report ids and 0156 its twin verdicts. pine and peace were rebuilt through
+# cred (#375, #376) and left the map; fraser leaves it when it is (#374).
 #
 # A document is joined by what its name carries:
 #   harvest     `<EXTENT>__<reportId>.pdf`: the group's parent items carrying that report id, in either form the
@@ -11,8 +12,7 @@
 #               One parent: that one. Several: the one in the extent's collection (0153's COLLECTIONS) holding a
 #               stored file, when exactly one does; else `ambiguous`, with every parent's key in `item_key`.
 #   zotero-key  `<attachment key>.pdf` (an earlier build downloaded PDFs by attachment key): the attachment's parent
-#               item, when that item is live, and its report id (either form). A trashed attachment still names its
-#               work: peace's XDKIU3UA is Stuart & Chislett 1979's textless scan, trashed when an OCR'd PDF replaced it.
+#               item, when that item is live, and its report id (either form).
 #   filename    any other name: LISTED below, by store and file name, each entry a citation key checked against the
 #               group library (exactly one live item, holding a PDF; its title is printed). An entry is added only
 #               once the document has been identified from its text, or, for a store document with no text, from a
@@ -28,12 +28,12 @@
 #         differs, since the map's file names and twin verdicts describe that copy only), file (the document's base
 #         name), origin_kind (harvest, zotero-key, filename), item_key, citation_key, report_id, join (report_id,
 #         attachment_key, listed, ambiguous, none), twin, twin_same
-# INPUT   data/rag/{fraser,peace}.duckdb (RAG_DIR= to read them elsewhere, opened read-only),
+# INPUT   data/rag/fraser.duckdb (RAG_DIR= to read it elsewhere, opened read-only),
 #         ~/Zotero/zotero.sqlite through cred's crd_zot_snapshot() (cred >= 0.13.0), scripts/0153-reports-to-zotero.py
 #         (its COLLECTIONS)
 # OUTPUT  data/zotero_key_map.csv (rewritten); the none, ambiguous and twin rows on stdout
 # RUN     Rscript data-raw/store_key_map.R   (from the repo root, with this script committed; rerun after any ingest
-#         into these stores, before 0154 and 0156)
+#         into fraser, before 0154 and 0156)
 # ---------------------------------------------------------------------------
 suppressMessages({library(DBI); library(dplyr); library(readr)})
 
@@ -47,7 +47,7 @@ if (utils::packageVersion("cred") < "0.13.0") {
 
 rag_dir <- Sys.getenv("RAG_DIR", file.path("data", "rag"))
 group_id <- as.integer(Sys.getenv("GROUP_ID", "4733734"))
-stores <- c("fraser", "peace")   # pine is cred-built from #375
+stores <- "fraser"   # pine and peace are cred-built from #375 and #376
 RE_HARVEST <- "^([A-Za-z]+)__([0-9]+)[.]pdf$"
 RE_KEY <- "^[A-Z0-9]{8}[.]pdf$"
 RE_RID <- "reportId[=:]?\\s*([0-9]+)"
