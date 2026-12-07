@@ -54,8 +54,6 @@ RE_RID <- "reportId[=:]?\\s*([0-9]+)"
 
 # store/file -> citation key, for documents named by file name; how each was identified is in the comment
 LISTED <- c(
-  # a 2016 fish presence and habitat assessment of the Batnuni area (title page, read 2026-12-06): WILL__52388.pdf's text
-  "fraser/0.pdf" = "finsconsultingandc0162016FINSConsulting",
   # the item's PDF carries this file name, and its text matches
   "pine/culling_1999_burnt_river_grayling.pdf" = "culling1999BurntRiver",
   # the FWCP 2017 grayling synthesis: WVTFGPUT, whose PDF carried this file name, was merged into DWW6U2TF, which
