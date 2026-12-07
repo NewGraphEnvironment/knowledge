@@ -1,0 +1,53 @@
+# main's 0275 on report 51630's row (F9V4WDAD), --dry-run:
+F9V4WDAD beaudry2013Assessmentassignmenta                   merge-items FAILED: F9V4WDAD holds no stored PDF: trashing I2JGLSKW could leave the work with none
+F9V4WDAD beaudry2013Assessmentassignmenta                   merge-items FAILED: F9V4WDAD holds no stored PDF: trashing CJA8M5QM could leave the work with none
+
+1 rows; 2 not done (dry run); 2 failed
+# exit 1
+
+# this branch's 0275, --dry-run on every #372 row:
+ENVRJ3DM mackay_etal1998MidBulkleyDetailed                  merge       done
+TEEK5HKA hooft2015Fishpassage                               merge       done
+AQQGPKSX tritonenvironmentalconsultantsltd_1999Reconnaissance1a merge-items would add AQQGPKSX to ['7UFY2AG3'], record dc:replaces J4UGZDJH and trash it
+H8M4MGP5 agraearthenvironmentalltd_1998120a                 merge-items would add H8M4MGP5 to ['KVAZMDU9'], record dc:replaces RM52JQPV and trash it
+H8M4MGP5 agraearthenvironmentalltd_1998120a                 merge-items would move 1 attachment(s) (QLBT5RLP), add H8M4MGP5 to [], record dc:replaces HGLU4WNZ and trash it
+HBJPTW37 bchydro_morganm_r_1995CarbonCreek                  merge-items would add HBJPTW37 to [], record dc:replaces 652MPRPR and trash it
+ENVRJ3DM mackay_etal1998MidBulkleyDetailed                  merge-items would add ENVRJ3DM to [], record dc:replaces UJHD8ZSB and trash it
+ENVRJ3DM mackay_etal1998MidBulkleyDetailed                  merge-items would add ENVRJ3DM to [], record dc:replaces VVLITEIM and trash it
+NB9NF8EJ r_m_vanschubertandt_j_newmanedienvironmentaldynamicsinc_2000FISHPRODUCTIONa merge-items would add NB9NF8EJ to ['8PE924W9'], record dc:replaces HMR5NEN5 and trash it
+N5VWQAJJ lheidlitennehband20001997Reconnaissance            merge-items would add N5VWQAJJ to [], record dc:replaces CPG5ADIF and trash it
+CDS995B7 r_e_grahamengineeringltd_1997AccessManagement      merge-items would add CDS995B7 to ['KVAZMDU9'], record dc:replaces 7CDK9MQX and trash it
+DQWT52C2 cezaryslugockieraforforestryltd_2002WorkCompletion merge-items would add DQWT52C2 to ['KVAZMDU9'], record dc:replaces HTXHSZMQ and trash it
+V7QECUR2 r_j_drummondd_g_hickey1997FishPassage              merge-items would add V7QECUR2 to ['KVAZMDU9'], record dc:replaces BEINHUPD and trash it
+34TR7EQE tritonenvironmentalservices1999BowronWatershed     merge-items would add 34TR7EQE to ['KVAZMDU9'], record dc:replaces WKEHAHP7 and trash it
+KFQLVT3X gaboury_etal1999Willowriver                        merge-items would add KFQLVT3X to ['XC9H2B6Q'], record dc:replaces I6U4ZSDF and trash it
+BG2EU9CJ dwbforestryservicesltd__hooftt_aitkenb_2007FishPassagea merge-items would add BG2EU9CJ to ['KVAZMDU9'], record dc:replaces MN9BA98H and trash it
+BG2EU9CJ dwbforestryservicesltd__hooftt_aitkenb_2007FishPassagea merge-items would add BG2EU9CJ to ['KVAZMDU9'], record dc:replaces XQP2PC2G and trash it
+UUQZPCQJ waberskidarrowsurveygroup1998FishHabitat           merge-items would add UUQZPCQJ to [], record dc:replaces 4IUEQFBC and trash it
+4BPAPKZJ dwbforestryservicesltd__hoekstrak_2009ScientificFish merge-items would add 4BPAPKZJ to [], record dc:replaces V9RDT5JS and trash it
+JFH5SDMT guppycrispins2009FishSalvage                       merge-items would add JFH5SDMT to [], record dc:replaces Q6F3MATP and trash it
+ZNBK9JPW davisenvironmentalltd_2011MemoFile                 merge-items would add ZNBK9JPW to [], record dc:replaces JJWKXC6Q and trash it
+2ZK7KDZI universityofnorthernbritishcolumbia_rankinl_1992PhlogeneticEcological merge-items would add 2ZK7KDZI to ['6MAEDJJK'], record dc:replaces 82GFWH8M and trash it
+IGD2QX28 davisenvironmental2012WL1280720fish                merge-items would add IGD2QX28 to [], record dc:replaces 837T9JWW and trash it
+TEEK5HKA hooft2015Fishpassage                               merge-items would add TEEK5HKA to ['KVAZMDU9'], record dc:replaces H5MI67K4 and trash it
+F9V4WDAD beaudry2013Assessmentassignmenta                   merge-items would move 1 attachment(s) (64UB6N3T), add F9V4WDAD to ['5USQ8DRG', '7UFY2AG3'], record dc:replaces I2JGLSKW and trash it
+F9V4WDAD beaudry2013Assessmentassignmenta                   merge-items would add F9V4WDAD to [], record dc:replaces CJA8M5QM and trash it
+IWJYZFS6 beaudry2014Assessmentassignment                    merge-items would add IWJYZFS6 to ['JPYFPKLT'], record dc:replaces TUPPMGTM and trash it
+IWJYZFS6 beaudry2014Assessmentassignment                    merge-items would add IWJYZFS6 to [], record dc:replaces YQVI79FL and trash it
+IWJYZFS6 beaudry2014Assessmentassignment                    patch       would set extra: '' -> 'EcoCat reportId 51634'
+CP4ZESKQ carmanahresearchltd_1998SiteLevela                 merge-items would add CP4ZESKQ to ['XC9H2B6Q'], record dc:replaces 7MA9CHXI and trash it
+F5WWNW8K cascadiabiologicalservicesltd_2002Reconnaissance1  merge-items would move 1 attachment(s) (TFC86SZC), add F5WWNW8K to [], record dc:replaces ZXGI8AHK and trash it
+AJTTPI8P cascadiabiologicalservicesltd_20021999Reconnaissance merge-items would move 1 attachment(s) (MM6WPM8K), add AJTTPI8P to [], record dc:replaces HQIRST3X and trash it
+68NCXWR3 jasonhooftrpbiorpfnorthriverconsulting2014FISHPASSAGE merge-items would add 68NCXWR3 to ['7UFY2AG3'], record dc:replaces FXXN4G5W and trash it
+5QI2M4EG macjedrzejczyk2020FishPresencea                    merge-items would add 5QI2M4EG to ['KVAZMDU9'], record dc:replaces 979SCA42 and trash it
+5QI2M4EG macjedrzejczyk2020FishPresencea                    merge-items would add 5QI2M4EG to ['KVAZMDU9'], record dc:replaces ZD3SN6XP and trash it
+DWW6U2TF stamford_etal2017FWCPArctic                        merge-items would add DWW6U2TF to ['B5XW948R'], record dc:replaces WVTFGPUT and trash it
+DWW6U2TF stamford_etal2017FWCPArctic                        merge-items would add DWW6U2TF to ['JPYFPKLT'], record dc:replaces 5DJNPC7Y and trash it
+DWW6U2TF stamford_etal2017FWCPArctic                        patch       would set extra: '' -> 'EcoCat reportId 52757'
+A3VR5X2P beaudry2013Assessmentassignmentc                   patch       would set collections: ['7UFY2AG3'] -> ['7UFY2AG3', 'JPYFPKLT']; relations: {} -> {'dc:replaces': 'http://zotero.org/groups/4733734/items/A7735EQR'}
+A7735EQR beaudry2013Assessmentassignmentd                   patch       would set deleted: None -> 1
+THRY4WL3 beaudry2014Assessmentassignmenta                   patch       would set collections: ['7UFY2AG3'] -> ['7UFY2AG3', 'JPYFPKLT']; relations: {} -> {'dc:replaces': 'http://zotero.org/groups/4733734/items/SXKLBW47'}
+SXKLBW47 beaudry2014Assessmentassignmentb                   patch       would set deleted: None -> 1
+
+31 rows; 40 not done (dry run); 0 failed
+# exit 0

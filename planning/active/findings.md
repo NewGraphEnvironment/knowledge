@@ -108,6 +108,60 @@ GitHub code search re-checks it in Phase 1.
 - `stamford_etal2017FWCPArctic` is cited by five `research/` files (grayling forms, fry, movements, spawning sites,
   summer), not seven.
 
+## Phase 2 read, 2026-12-07 (UTC)
+
+Read through a `crd_zot_snapshot()` copy (each copy's fields, collections, attachments, PDF md5 and `pdftotext` words,
+and 5-word shingle overlap between copies' PDFs), every local main checkout grepped (`git grep -w -F`, tracked files,
+archives and logs left out), and every key to be trashed searched with GitHub code search (2026-12-07). Citations are
+split into a `.bib` entry and a citation in text: two whole-library exports and one 1,067-entry bibliography hold
+nearly every key and cite none, so a `.bib` entry alone counts as uncited.
+
+- **Copies with no report id**, found by title: `IWJYZFS6` (Beaudry 2014, Table watershed, report 51634, its url
+  `…/r51634/…`, holding the PDF) and `5DJNPC7Y` (`stamford_etal2017FWCPArctica`, a third FWCP copy with no PDF, in
+  `references`). Both join their merges. No other title within Jaccard 0.7 of a copy is the same work.
+- **Report 7296 is four works, not three**: `DRKN3NIU` is the Pine River sample collection report and `S3WI5MTG` the
+  Murray River one (titles differ; 1 % shared shingles). Nothing in 7296 is merged.
+- **Different documents of one report**: 214 (`HGLU4WNZ`'s 25,663-word complete report against the 1,432-word
+  harvest PDF), 52264 and 52313 (0.3 to 0.5 % shared shingles). The other copy's PDF moves onto the kept item.
+- **Same text, different md5**: 50797 and the FWCP pair (shingles 1.0 both ways). Nothing moves.
+- **Keys cited in text** (all others are cited nowhere, or only in whole-library bibliographies):
+  `hooft2015Fishpassage`, `stamford_etal2017FWCPArctic`, `beaudry2014Assessmentassignment` (and this repository's
+  `data/grayling_members.csv`), `beaudry2013Assessmentassignmenta` (2021 to 2025 Peace reports and proposals),
+  `beaudry2013Assessmentassignmentc` (the 2025 Peace report), `beaudry2014Assessmentassignmenta` (a 2021 progress
+  update and the 2025 Peace report), `beaudry2014Assessmentassignmentb` (the 2023 Peace report),
+  `mackay_etal1998MidBulkleyDetailed` (a 2024 restoration report, cited there 2026-01 to 2026-03),
+  `ncfdc1998MidBulkleyDetailed` (a 2020 Bulkley report and a chinook report, cited there 2026-02).
+  `hooft2014PrinceGeorge` (58639) is in three bibliographies and cited in no text, so 58639 has no cited copy: its
+  kept item is the one holding the PDF `peace` names.
+- **Decision 1 applied**: 8931 keeps `mackay_etal1998MidBulkleyDetailed` (the newest text citation, and the PDF);
+  51630 keeps `beaudry2013Assessmentassignmenta`, with `I2JGLSKW`'s PDF moved onto it; 51633 keeps
+  `beaudry2014Assessmentassignmenta`. Swap issues go to the two repositories citing `ncfdc1998MidBulkleyDetailed`
+  and the one citing `beaudry2014Assessmentassignmentb` in text.
+- **Kept items** (report → kept, trashed): 154 `AQQGPKSX` ← `J4UGZDJH`; 214 `H8M4MGP5` ← `RM52JQPV`, `HGLU4WNZ`
+  (`QLBT5RLP` moved); 8088 `HBJPTW37` ← `652MPRPR`; 8931 `ENVRJ3DM` ← `UJHD8ZSB`, `VVLITEIM`; 10110 `NB9NF8EJ` ←
+  `HMR5NEN5`; 10632 `N5VWQAJJ` ← `CPG5ADIF`; 11418 `CDS995B7` ← `7CDK9MQX`; 11430 `DQWT52C2` ← `HTXHSZMQ`; 11639
+  `V7QECUR2` ← `BEINHUPD`; 11657 `34TR7EQE` ← `WKEHAHP7`; 14397 `KFQLVT3X` ← `I6U4ZSDF`; 14725 `BG2EU9CJ` ←
+  `MN9BA98H`, `XQP2PC2G`; 19665 `UUQZPCQJ` ← `4IUEQFBC`; 19694 `4BPAPKZJ` ← `V9RDT5JS`; 23005 `JFH5SDMT` ←
+  `Q6F3MATP`; 23056 `ZNBK9JPW` ← `JJWKXC6Q`; 23772 `2ZK7KDZI` ← `82GFWH8M`; 34087 `IGD2QX28` ← `837T9JWW`; 50797
+  `TEEK5HKA` ← `H5MI67K4`; 51630 `F9V4WDAD` ← `I2JGLSKW` (`64UB6N3T` moved), `CJA8M5QM`; 51631 `A3VR5X2P` ←
+  `A7735EQR` (patch pair); 51633 `THRY4WL3` ← `SXKLBW47` (patch pair); 51634 `IWJYZFS6` ← `TUPPMGTM`, `YQVI79FL`;
+  51910 `CP4ZESKQ` ← `7MA9CHXI`; 52264 `F5WWNW8K` ← `ZXGI8AHK` (`TFC86SZC` moved); 52313 `AJTTPI8P` ← `HQIRST3X`
+  (`MM6WPM8K` moved); 58639 `68NCXWR3` ← `FXXN4G5W`; 59227 `5QI2M4EG` ← `979SCA42`, `ZD3SN6XP`; FWCP `DWW6U2TF` ←
+  `WVTFGPUT`, `5DJNPC7Y`. 36 copies trashed into 29 kept items; 7296's four stay. `IWJYZFS6` and `DWW6U2TF` gain
+  `EcoCat reportId 51634` and `52757` in Extra, since no copy left carries them.
+- **Where the uncited rule lands differently from the plan's guess**: Phase 1's dedup already dropped the key-named
+  `fraser` documents on 214, 10110, 10632, 14725, 19694, 23005, 23056, 34087, 51910 and 59227, so for those the next
+  test (the extent's collection holding a file, then the un-suffixed key) chose. 23772 keeps `2ZK7KDZI` and 154 keeps
+  `AQQGPKSX`, whose PDFs `peace` names, so `AG4ZUSRD` and `9U26CVS5` keep their joins.
+- **Store documents expected to read `none` after the merges**: `peace/BX22PVXS.pdf` (8088's `652MPRPR`) and
+  `peace/ZBQMA24R.pdf` (`WVTFGPUT`), besides the five already `none`. `pine`'s FWCP document is repointed to
+  `stamford_etal2017FWCPArctic`. `peace/64UB6N3T.pdf` keeps its join: the attachment moves to `F9V4WDAD`.
+- **Cred-built stores holding a copy**: only `IWJYZFS6` and `DWW6U2TF` (in `grayling`) and 7296's four (in
+  `bull_trout`, not merged). So `bull_trout_grayling` and `habitat_modelling` are updated; no kept item in a store
+  changes its PDF, so `0280` has nothing to re-verify.
+- `0275`'s attachment move: `main`'s `0275` refuses 51630's row (`F9V4WDAD holds no stored PDF`); this branch's dry
+  run moves `64UB6N3T` and trashes nothing it should not (`scripts/logs/rag/20261207_0275_382_dryrun.log`).
+
 ## Errors Encountered
 
 | Error | Resolution |

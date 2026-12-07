@@ -29,9 +29,12 @@ ACTIONS (data/zotero_attachment_verdicts.csv, applied in file order)
                then trash the one attachment in `attachments`. A replaced scan that
                an evidence row quotes needs a `0280` run next: the new file has other
                bytes, and an `ocr` row's text is the OCR of its PDF, keyed to the md5
-  merge-items  `item` takes the place of `attachments` (an item or a standalone
-               attachment): it joins that one's collections, records
-               dc:replaces, and the other is trashed
+  merge-items  `item` takes the place of the first of `attachments` (an item or a
+               standalone attachment): any further keys are that item's attachments,
+               moved onto `item` first (another document of the same EcoCat report,
+               #372); then `item` joins the other's collections, records
+               dc:replaces, and the other is trashed, only while `item` holds a
+               stored PDF. Done when each named attachment's parent is `item`
 
 DONE means the end state holds, not that the row ran: a merge is done when every
 part is trashed and `item` has one live attachment named `file`, so a re-run
@@ -57,7 +60,8 @@ _spec.loader.exec_module(z)          # 0153 has a __main__ guard; this only defi
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 ACTIONS = {"merge", "keep", "split", "relabel", "patch", "replace", "merge-items"}
 URI = f"http://zotero.org/groups/{z.GROUP}/items/"
-added, trashed = [], []
+added, trashed, moved = [], [], []
+pending = set()   # dry run: items an earlier merge-items row would move a stored PDF onto
 
 
 def get(key):
@@ -304,27 +308,52 @@ def do_replace(row, atts, dry):
     return f"replaced {atts[0]} with {fname}"
 
 
+def is_stored_pdf(a):
+    return bool(a.get("md5")) and a.get("contentType") == "application/pdf" and not a.get("deleted")
+
+
 def do_merge_items(row, atts, dry):
-    keep, other = get(row["item"]), get(atts[0])
+    """`atts` is the other copy, then any of its attachments to move onto `item` first (another document of
+    the same EcoCat report, #372): each is re-parented, then the PDF check runs, then the other is trashed."""
+    other_key, moves = atts[0], atts[1:]
+    keep, other = get(row["item"]), get(other_key)
+    if other.get("parentItem"):   # a standalone attachment has no parentItem; a child attachment is not a copy
+        raise RuntimeError(f"{other_key} is an attachment of {other['parentItem']}, not a copy of the work")
+    to_move = []
+    for m in moves:
+        parent = get(m).get("parentItem")
+        if parent == other_key:
+            to_move.append(m)
+        elif parent != row["item"]:
+            raise RuntimeError(f"{m} is not an attachment of {other_key} or {row['item']}")
     rel = keep.get("relations", {}) or {}
     replaces = rel.get("dc:replaces", [])
     replaces = [replaces] if isinstance(replaces, str) else list(replaces)
     colls = sorted(set(keep.get("collections", [])) | set(other.get("collections", [])))
-    need_rel, need_coll = URI + atts[0] not in replaces, colls != sorted(keep.get("collections", []))
-    if not need_rel and not need_coll and other.get("deleted"):
+    need_rel, need_coll = URI + other_key not in replaces, colls != sorted(keep.get("collections", []))
+    if not need_rel and not need_coll and other.get("deleted") and not to_move:
         return "done"
-    # The duplicate goes to the trash only into an item that holds a stored PDF of its own.
-    if not any(c.get("md5") and c.get("contentType") == "application/pdf" and not c.get("deleted")
-               for c in children(row["item"])):
-        raise RuntimeError(f"{row['item']} holds no stored PDF: trashing {atts[0]} could leave the work with none")
+    # The duplicate goes to the trash only into an item that holds a stored PDF of its own, counting in a
+    # dry run the PDFs this row, or an earlier row of the run, would move onto it.
+    moving_pdf = [m for m in to_move if is_stored_pdf(get(m))]
+    if not (any(is_stored_pdf(c) for c in children(row["item"])) or (dry and (moving_pdf or row["item"] in pending))):
+        raise RuntimeError(f"{row['item']} holds no stored PDF: trashing {other_key} could leave the work with none")
     if dry:
-        return (f"would add {row['item']} to {sorted(set(colls) - set(keep.get('collections', [])))}, record "
-                f"dc:replaces {atts[0]} and trash it")
+        if moving_pdf:
+            pending.add(row["item"])
+        return ((f"would move {len(to_move)} attachment(s) ({', '.join(to_move)}), " if to_move else "would ") +
+                f"add {row['item']} to {sorted(set(colls) - set(keep.get('collections', [])))}, record "
+                f"dc:replaces {other_key} and trash it")
+    for m in to_move:
+        patch(m, {"parentItem": row["item"]})
+        moved.append(m)
+    if to_move and not any(is_stored_pdf(c) for c in children(row["item"])):
+        raise RuntimeError(f"{row['item']} holds no stored PDF after the move: {other_key} is not trashed")
     if need_rel or need_coll:
         patch(row["item"], {"collections": colls,
-                            "relations": {**rel, "dc:replaces": sorted(set(replaces) | {URI + atts[0]})}})
-    trash(atts[0])
-    return f"{row['item']} replaces {atts[0]}"
+                            "relations": {**rel, "dc:replaces": sorted(set(replaces) | {URI + other_key})}})
+    trash(other_key)
+    return f"{row['item']} replaces {other_key}" + (f", moved {', '.join(to_move)}" if to_move else "")
 
 
 def main():
@@ -360,9 +389,10 @@ def main():
         print(f"{r['item']} {r['citation_key']:<50} {r['action']:<11} {st}", flush=True)
     print(f"\n{len(rows) if not only else len(only)} rows; {todo} not done{' (dry run)' if a.dry_run else ''}; "
           f"{failed} failed")
-    if added or trashed:
+    if added or trashed or moved:
         print("attachments added:   " + " ".join(added))
         print("attachments trashed: " + " ".join(trashed))
+        print("attachments moved:   " + " ".join(moved))
     sys.exit(1 if failed else 0)
 
 
