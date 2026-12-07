@@ -260,8 +260,8 @@ public repo: the file and the umbrella body will be scanned before writing.
 - [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
   `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
 - [ ] `/backlog-sweep` step 5 (the re-list against the frozen set; each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` applied as
-  the step says), then write `planning/backlog.md` as the draft above (regenerated from `main` as it stands, with a
-  stand-in umbrella for move 43), and run the coverage check with `SWEEP_ISSUE=404`
+  the step says), then write `planning/backlog.md` as the draft above (`planning/active/backlog_draft.diff`, the draft's
+  edits against 0fffcb4c, applied to `main` as it stands, with a stand-in umbrella `#90043` for move 43), and run the coverage check with `SWEEP_ISSUE=404`
 - [ ] `/backlog-sweep` step 6: draft move 43's umbrella body to `$GD/umbrella_43.md` after the go stamp, `UMBRELLAS=1`,
   then the public scan over `planning/backlog.md` and the draft
 
