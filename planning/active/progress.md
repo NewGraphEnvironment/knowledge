@@ -71,3 +71,15 @@ mandate; the merge stays with me.
 - Pushed: the bucket holds `1ea95f22…` (313,012,224 bytes); the push log names `fraser`'s entry alone, and a verified
   reconnect kept the local file.
 - Logs: `scripts/logs/rag/20261207_0156_382_*`, `20261207_0150_382_fraser_push.log`.
+
+## Phase 2, 2026-12-07 (UTC; m4)
+
+- Read every copy of the 29 report ids and the FWCP pair (snapshot, PDF text, local and GitHub citation search):
+  36 copies merged into 29 kept items, 7296 left as four works; `findings.md` has each choice.
+- `0275` `merge-items` moves named attachments; dry run proved against `main`'s refusal; live run (one fix to the
+  pre-move check), second run `done` throughout, whole verdicts file 0 not done; synced and checked locally.
+- Three swap issues filed (two public report repositories, one private).
+- `bull_trout_grayling` and `habitat_modelling` updated: unchanged bytes, nothing to push.
+- Key map rerun (no `ambiguous`), `0154` rerun (11 rows dropped), `0153` dry run 0 ambiguous.
+- Logs: `scripts/logs/rag/20261207_0275_382_*`, `20261207_0150_382_*`, `20261207_store_key_map.txt`,
+  `20261207_0154_382_fraser.log`, `20261207_0153_382_fraser_dryrun.log`.

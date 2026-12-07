@@ -122,16 +122,16 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
 - [x] `0275 --dry-run --only <the new rows' items>`, then the live run, then a second run reading `done` throughout.
   Wait for Zotero to sync before any read, since a build before the sync gives no sign it read the old state.
 - [x] After the sync: every kept citation key unchanged, report id 52757 on `DWW6U2TF`, each trashed copy deleted.
-- [ ] Per decision 1: for each trashed key a committed document cites in its text, file an issue in the citing
+- [x] Per decision 1: for each trashed key a committed document cites in its text, file an issue in the citing
   repository naming the swap (our own repositories, so no approval needed). Name them in #372's closing note in words.
-- [ ] `0150 ACTION=update` on each cred-built store the read listed (`bull_trout_grayling` and `habitat_modelling`
+- [x] `0150 ACTION=update` on each cred-built store the read listed (`bull_trout_grayling` and `habitat_modelling`
   at least), each with its whole build list, then `ACTION=check` all `ok` and a push, reading each push's result.
   `0280` where a kept item's PDF changed.
-- [ ] `data-raw/store_key_map.R`: `pine`'s FWCP listed entry names `stamford_etal2017FWCPArctic`. Commit, rerun the
+- [x] `data-raw/store_key_map.R`: `pine`'s FWCP listed entry names `stamford_etal2017FWCPArctic`. Commit, rerun the
   map on the deduped `fraser`: no `fraser` row `ambiguous`, and the `none` rows exactly the ones listed.
-- [ ] `STORE=fraser Rscript scripts/0154-corpus-tag.R`: `data/corpus_tags.csv` loses the 11 dropped rows, and the
+- [x] `STORE=fraser Rscript scripts/0154-corpus-tag.R`: `data/corpus_tags.csv` loses the 11 dropped rows, and the
   report ids of the listed `none` rows, nothing else.
-- [ ] `python3 scripts/0153-reports-to-zotero.py --from-store data/rag/fraser.duckdb --dry-run`: no report ambiguous
+- [x] `python3 scripts/0153-reports-to-zotero.py --from-store data/rag/fraser.duckdb --dry-run`: no report ambiguous
   in BOWR, MCGR or WILL.
 
 ## Phase 3: Batch 53, pine rebuilt through cred (#375)

@@ -162,7 +162,31 @@ nearly every key and cite none, so a `.bib` entry alone counts as uncited.
 - `0275`'s attachment move: `main`'s `0275` refuses 51630's row (`F9V4WDAD holds no stored PDF`); this branch's dry
   run moves `64UB6N3T` and trashes nothing it should not (`scripts/logs/rag/20261207_0275_382_dryrun.log`).
 
+## Phase 2 after the merges, 2026-12-07 (UTC)
+
+- **Swap issues** (decision 1): one each in the public 2020 Bulkley report repository and the public 2023 Peace report
+  repository, and one in a private chinook report repository, each naming the dropped key, the kept key and the files
+  citing it.
+- **`bull_trout_grayling` and `habitat_modelling`**: `ACTION=update` with each whole build list kept every document
+  (208 and 511, 0 added, 0 dropped) and left both files byte-identical to the bucket (`23594d79`, `5f0e1741`), so there
+  was nothing to push. `ACTION=check` reads every row `ok` or `changed`, none missing or trashed: 109 of 208 and 140 of
+  511 `changed`, two of them (`IWJYZFS6`, `DWW6U2TF`) this move's kept items and the rest library edits made before it.
+  An update records no new item version for a document whose file is unchanged, so `changed` stays until a rebuild, as
+  move 33 found (135 of its 138). No kept item in a store changed its PDF, so `0280` had nothing to check.
+- **The key map's rerun** (`scripts/logs/rag/20261207_store_key_map.txt`): no `ambiguous` row. Against the committed
+  map: the 11 dropped documents gone, fraser's 272 rows on the new `store_md5`, the 10 ambiguous harvest rows joined
+  to the kept item, six harvest rows' joins moved to the kept item, `peace/64UB6N3T.pdf` following its moved
+  attachment to `F9V4WDAD`, and `pine`'s FWCP document on `stamford_etal2017FWCPArctic`. `none` gained the two rows
+  predicted (`BX22PVXS`, `ZBQMA24R`) and one not: `peace/FK5CABQ2.pdf`, whose item `A56NJA3Z` move 33 merged into
+  `JSDILMU2` (`coxson_etal2020Ecosystemimpact`) after the committed map was written. Phase 4 translates it through
+  move 33's verdict row. `fraser/0.pdf`'s listed entry went with the document (the unused-entry check refused it).
+- **`0154`**: `data/corpus_tags.csv` 283 to 272 rows, the 11 dropped files and no other change.
+- **`0153 --from-store data/rag/fraser.duckdb --dry-run`**: 0 ambiguous in every extent (BOWR 32, MCGR 19, WILL 11
+  targeted, all filed).
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| `0275` live run: `F9V4WDAD holds no stored PDF` on 51630's row, which moves the PDF itself (the dry run passed) | The pre-move check counted the row's own PDF only in a dry run; it now counts it in both, and checks again after the move. Nothing had been written; re-run after the fix |
+| `store_key_map.R`: `listed but in no store: fraser/0.pdf` | The document was one of the 11 dropped twins: its listed entry removed |

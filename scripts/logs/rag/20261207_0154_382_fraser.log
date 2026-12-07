@@ -1,0 +1,74 @@
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmpKZTxuQ/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+tagged 272 documents -> data/corpus_tags.csv
+
+tag frequency:
+.
+           habitat-recon       crossing-inventory                 riparian 
+                      83                       57                       55 
+            nfc-evidence            fish-sampling restoration-prescription 
+                      47                       38                       30 
+       planning-priority            water-quality                hydrology 
+                      28                       23                       20 
+        terrain-sediment      sensitivity-ranking               floodplain 
+                      15                       14                        9 
+            water-demand 
+                       2 
+
+table-dense (>=5 captions) but NEVER farmed — the 53762 class:
+ watershed_group_code report_id origin_kind n_table_captions
+                 FRAN     16181     harvest               54
+               fraser     51891     harvest               33
+               fraser     56560     harvest               33
+                 FRAN     48688     harvest               30
+                 FRAN      3225     harvest               23
+               fraser     59199     harvest               17
+                 FRAN     58552     harvest               17
+                 NECR     58168     harvest               17
+               fraser     24152     harvest               16
+                 COTR     53762     harvest               13
+                 FRAN      2564     harvest                8
+                 FRAN     11420     harvest                7
+                 NECR      6918     harvest                7
+                 COTR      8109     harvest                6
+                 MCGR     63324     harvest                5
+                                                                  tags
+                                   habitat-recon;riparian;nfc-evidence
+                                                              riparian
+                             restoration-prescription;terrain-sediment
+                  habitat-recon;riparian;hydrology;sensitivity-ranking
+                                            habitat-recon;nfc-evidence
+                                                    riparian;hydrology
+                                                    riparian;hydrology
+          habitat-recon;hydrology;sensitivity-ranking;terrain-sediment
+ crossing-inventory;sensitivity-ranking;nfc-evidence;planning-priority
+                     water-demand;sensitivity-ranking;terrain-sediment
+                                                                      
+                                                                      
+                                               hydrology;water-quality
+                                                          nfc-evidence
+ crossing-inventory;riparian;hydrology;water-quality;planning-priority
+(15 documents with a known reportId; 3 more are dense+unfarmed but have no reportId — non-EcoCat references)
+
+SHARED REPORT IDS — one EcoCat report id on more than one document: 7 report(s), 7 extra document(s) (0156 drops those the key map marks twin_same)
+ report_id              file origin_kind watershed_group_code
+     11418      BBV9ASC8.pdf  zotero-key                 <NA>
+     11418   BOWR__11418.pdf     harvest                 BOWR
+     11430      KB8IS939.pdf  zotero-key                 <NA>
+     11430   BOWR__11430.pdf     harvest                 BOWR
+     11639      MEIE2K79.pdf  zotero-key                 <NA>
+     11639   BOWR__11639.pdf     harvest                 BOWR
+     11657      PF66XB2S.pdf  zotero-key                 <NA>
+     11657   BOWR__11657.pdf     harvest                 BOWR
+     19665      739GVVR4.pdf  zotero-key                 <NA>
+     19665 fraser__19665.pdf     harvest               fraser
+     52264      P69J24RE.pdf  zotero-key                 <NA>
+     52264   BOWR__52264.pdf     harvest                 BOWR
+     52313      KAW3R6X7.pdf  zotero-key                 <NA>
+     52313   BOWR__52313.pdf     harvest                 BOWR

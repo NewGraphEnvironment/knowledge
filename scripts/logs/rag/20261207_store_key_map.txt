@@ -1,0 +1,66 @@
+fraser md5 1ea95f228cde3f865bb1ce00e6dd3f71 
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//Rtmp4OIwr9/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+pine md5 f8356685bc0104f952353cd52daf9e26 
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//Rtmp4OIwr9/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+peace md5 970dc5caa87d3681728099fc93375d23 
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//Rtmp4OIwr9/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+listed pine / culling_1999_burnt_river_grayling.pdf -> culling1999BurntRiver 4C2MRQJ5 : Burnt River Grayling Assessment Summary, 1999 
+listed pine / fwcp_2017_grayling_synthesis_peace.pdf -> stamford_etal2017FWCPArctic DWW6U2TF : FWCP Arctic Grayling Synthesis Report 
+listed pine / stuart_chislett_1979_grayling_sukunka.pdf -> stuart_chislett1979AspectsLife 6JK88BUF : Aspects of the Life History of Arctic Grayling in the Sukunka Drainage 
+listed pine / tredger_wightman_1977_ne_coal_barriers.pdf -> tredger_wightman1977ReconnaissanceFish BJBQ92HP : Reconnaissance of Fish Passage Barriers in the Northeast Coal Block 
+listed pine / guppy_2006_peace_crossing_inventory.pdf -> guppy2007PeaceRiver JVN2N7DW : Peace River Stream Crossing Structure Inventory 2006 
+
+wrote data/zotero_key_map.csv: 394 rows
+  store origin_kind           join   n
+ fraser     harvest      report_id 255
+ fraser  zotero-key attachment_key  17
+  peace     harvest           none   4
+  peace  zotero-key attachment_key 109
+  peace  zotero-key           none   4
+   pine    filename         listed   5
+
+ambiguous:
+[1] store     file      report_id item_key 
+<0 rows> (or 0-length row.names)
+
+none (joined to no item):
+ store            file origin_kind report_id
+ peace    BX22PVXS.pdf  zotero-key      <NA>
+ peace    FK5CABQ2.pdf  zotero-key      <NA>
+ peace    KH425PGQ.pdf  zotero-key      <NA>
+ peace MACK__60017.pdf     harvest     60017
+ peace MACK__62435.pdf     harvest     62435
+ peace MACK__63072.pdf     harvest     63072
+ peace MACK__63248.pdf     harvest     63248
+ peace    ZBQMA24R.pdf  zotero-key      <NA>
+
+twins:
+  store         file report_id              twin twin_same
+ fraser 739GVVR4.pdf     19665 fraser__19665.pdf        NA
+ fraser BBV9ASC8.pdf     11418   BOWR__11418.pdf        NA
+ fraser KAW3R6X7.pdf     52313   BOWR__52313.pdf     FALSE
+ fraser KB8IS939.pdf     11430   BOWR__11430.pdf        NA
+ fraser MEIE2K79.pdf     11639   BOWR__11639.pdf        NA
+ fraser P69J24RE.pdf     52264   BOWR__52264.pdf     FALSE
+ fraser PF66XB2S.pdf     11657   BOWR__11657.pdf        NA
