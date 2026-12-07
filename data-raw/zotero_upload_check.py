@@ -14,9 +14,11 @@ the fake and any other URL raises. The fake follows the Web API as measured on
 trashed children (the latter lists each parent of the collection followed by its live
 children, paged by `start` and `limit`), `/collections/<key>/items/top`'s
 `meta.numChildren` counts trashed children too, and an attachment holds an `md5` only once
-its file is registered. 0153's EcoCat reads are stubbed: `report_page()` returns a report
+its file is registered. The switch `serve_trashed` (off by default) makes the `/children`
+read serve trashed children as well: it stands in for the API changing, a guard on 0270's
+`deleted` skip, and is not a model of today's behaviour. 0153's EcoCat reads are stubbed: `report_page()` returns a report
 of two chosen documents (`report_<id>.pdf`, `data_<id>.xls`) and `fetch()` serves their bytes.
-The re-filing cases (u)-(ac) and (ae) run 0153's own `__main__` block (taken from its source by
+The re-filing cases (u)-(ac), (ae) and (af) run 0153's own `__main__` block (taken from its source by
 `ast`, so the same cases run against any copy of 0153) on the fake, with `--reports`.
 
 Cases:
@@ -27,7 +29,9 @@ Cases:
       retried call whose first try landed) returns `uploaded` and trashes nothing;
   (f) an item holding an empty PDF attachment from an earlier failure ends ensure()
       with exactly one live PDF attachment, holding an md5;
-  (g) a trashed child PDF with an md5 does not count as a PDF present;
+  (g) a trashed child PDF with an md5 does not count as a PDF present, with the `/children`
+      read made to serve it (`serve_trashed`), so 0270's `deleted` skip is reached; a live
+      stored PDF beside it does count;
   (h) a dry run writes nothing and names the attachment it would trash;
   (i) a trash that fails gives an upper-case TRASH-FAIL step, in upload() and ensure();
   (j) crossref_item() decodes an entity in a deposited container-title;
@@ -45,7 +49,8 @@ Cases:
   (u) a report whose parent's only child is trashed is re-filed onto that parent, with no
       new parent; (v) one whose parent holds a live attachment with a file is skipped,
       writing nothing; (w) one whose parent holds only a live empty attachment is re-filed
-      and the empty one trashed once the file of its name lands; (x) a report id on two
+      and the empty one trashed once the file of its name lands, and, when the upload fails
+      (`s3-403`, `0/2 attached`), the empty one is left live; (x) a report id on two
       parents writes nothing and is printed with both keys; (y) a report id written
       `EcoCat reportId NNNN; extent X` reads as filed; (z) a child whose title carries
       "reportId" is not read as a parent; (aa) a re-file onto a parent that gained one chosen
@@ -55,7 +60,12 @@ Cases:
       page by a write between pages) gets no second parent;
   (ad) report_page() percent-encodes a `#` in a document's name (EcoCat report 59949's,
       whose raw href a fetch reads as a fragment), keeps an escape already written, and
-      doc_name() gives the name back.
+      doc_name() gives the name back;
+  (af) a standalone attachment in the collection carrying a report id is not a parent: a report
+      whose only such item it is is filed as a new item with nothing attached under the attachment,
+      and beside a real parent holding a stored file it makes no second parent (`1 filed`,
+      `0 ambiguous`, no writes); a standalone note is skipped by the same filter and is not tested,
+      since a real note carries neither a `url` nor an `extra` for the reader to match.
 
 Exit status 1 when any case fails.
 ---------------------------------------------------------------------------
@@ -89,6 +99,7 @@ class Fake:
         self.fill = {}                        # key -> md5 that lands on it at its next single-item GET
         self.after_listing = None             # called once, after a collection listing is served
         self.hide_once = set()                # parent keys one full collection listing omits (a shifted page)
+        self.serve_trashed = False            # True: the /items/<key>/children read also serves trashed children
 
     def add(self, data):
         self.n += 1
@@ -142,7 +153,9 @@ class Fake:
                     it["data"]["md5"] = self.pending[parts[1]]
             return 200, json.dumps(it).encode()
         if method == "GET" and len(parts) == 3 and parts[2] == "children":
-            return 200, json.dumps(self.children(parts[1])).encode()
+            kids = [it for it in self.items.values() if it["data"].get("parentItem") == parts[1]] \
+                if self.serve_trashed else self.children(parts[1])
+            return 200, json.dumps(kids).encode()
         if method == "POST" and parts == ["items"]:
             key = self.add(dict(data[0], dateAdded=NOW.strftime("%Y-%m-%dT%H:%M:%SZ")))
             return 200, json.dumps({"successful": {"0": {"key": key}}}).encode()
@@ -327,11 +340,18 @@ def case_f():
 
 def case_g():
     fake = Fake()
+    fake.serve_trashed = True             # the read serves the trashed child, so has_pdf() must skip it itself
     install(fake)
     par = parent(fake)
-    pdf_attachment(fake, par, md5=hashlib.md5(PDF).hexdigest(), deleted=True)
+    md5 = hashlib.md5(PDF).hexdigest()
+    trashed = pdf_attachment(fake, par, md5=md5, deleted=True)
+    st, bd = fake.api("GET", f"{BASE}/items/{par}/children?limit=100")
+    served = [(it["key"], it["data"].get("deleted")) for it in json.loads(bd)]
+    assert served == [(trashed, 1)], f"the children read does not serve the trashed PDF: {served}"
     assert not m270.has_pdf(par), "a trashed PDF counts as present"
-    return "trashed PDF not counted"
+    pdf_attachment(fake, par, md5=md5, filename="b.pdf")
+    assert m270.has_pdf(par), "a live stored PDF beside a trashed one does not count as present"
+    return "trashed PDF served and not counted; a live one counts"
 
 
 def case_h():
@@ -476,6 +496,7 @@ def case_w():
     par2 = report(fake2, "102")
     empty2 = doc_attachment(fake2, par2, "report_102.pdf")
     out2 = run_main(["--reports", f"{CODE}:102"])
+    assert "s3-403" in out2 and "0/2 attached" in out2, f"the upload did not fail as the fake makes it fail\n{out2}"
     assert not fake2.items[empty2]["data"].get("deleted"), f"trashed the empty attachment after a failed upload\n{out2}"
     return [ln.strip() for ln in out.splitlines() if ln.strip().startswith(CODE + " 102")][0]
 
@@ -583,6 +604,37 @@ def case_ae():
     return [ln.strip() for ln in out.splitlines() if "113" in ln][-1]
 
 
+def standalone(fake, rid, kind="attachment"):
+    """A top-level item of the collection that is not a report: an attachment whose url carries the id."""
+    return fake.add({"itemType": kind, "title": f"Report {rid} as a link", "collections": [COLL], "linkMode": "linked_url",
+                     "contentType": "application/pdf",
+                     "url": f"{z.ACAT}/pub/acat/public/viewReport.do?reportId={rid}"})
+
+
+def case_af():
+    # (A) the only item carrying the id is a standalone attachment: not a parent, so the report is filed new
+    fake = Fake()
+    install(fake)
+    lone = standalone(fake, "120")
+    out = run_main(["--reports", f"{CODE}:120"])
+    made = reports_filed(fake, "120")
+    assert len(made) == 1 and made[0] != lone, f"report items for 120: {made}\n{out}"
+    under = [it["data"].get("filename") for it in fake.items.values() if it["data"].get("parentItem") == lone]
+    assert not under, f"documents attached under the standalone attachment: {under}\n{out}"
+    assert set(live_docs(fake, made[0])) == {"report_120.pdf", "data_120.xls"}, f"{live_docs(fake, made[0])}\n{out}"
+    # (B) beside a real parent holding a stored file it makes no second parent
+    fake2 = Fake()
+    install(fake2)
+    par = report(fake2, "121")
+    doc_attachment(fake2, par, "report_121.pdf", md5="9" * 32)
+    standalone(fake2, "121")
+    out2 = run_main(["--reports", f"{CODE}:121"])
+    assert not fake2.writes, f"wrote {fake2.writes}\n{out2}"
+    head = [ln.strip() for ln in out2.splitlines() if ln.startswith("===")][0]
+    assert "1 filed" in head and "0 ambiguous" in head, head
+    return f"{[ln.strip() for ln in out.splitlines() if ln.strip().startswith(CODE + ' 120')][0]} | {head}"
+
+
 CASES = [
     ("a", "4xx at file authorization", failed_upload({"auth": 403})),
     ("b", "S3 HTTPError", failed_upload({"s3": "http"})),
@@ -615,6 +667,7 @@ CASES = [
     ("ac", "a dry run prints the new, re-file and ambiguous sets with parent keys and writes nothing", case_ac),
     ("ad", "a '#' in a document's name is percent-encoded", case_ad),
     ("ae", "a parent one listing misses gets no second parent", case_ae),
+    ("af", "a standalone attachment carrying a report id is not a parent", case_af),
 ]
 
 if __name__ == "__main__":

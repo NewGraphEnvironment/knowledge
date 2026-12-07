@@ -2,8 +2,8 @@
 """
 scripts/0153-reports-to-zotero.py
 ---------------------------------------------------------------------------
-File harvested EcoCat reports into their watershed-group Zotero collection,
-with ALL of the report's documents attached.
+File harvested EcoCat reports into their watershed-group Zotero collection, with
+the report's main PDF and its data files attached (every document with --all-docs).
 
 WHY THIS EXISTS (pipeline step, not a one-off):
   The rag store holds extracted TEXT; the PDFs live in an ephemeral harvest dir.
@@ -12,14 +12,25 @@ WHY THIS EXISTS (pipeline step, not a one-off):
   ingested but never filed cannot be rebuilt -- it silently disappears on the
   next rebuild or on another machine. Run this after 0152 (ingest), always.
 
-WHY ALL DOCUMENTS (not just the first PDF):
+WHY MORE THAN THE FIRST PDF:
   An EcoCat report is usually several documents: main report + appendices +
   maps + data files (3-19 seen; report 163 has 19). The harvest grabs only the
-  first PDF, so appendices/maps/XLS were being dropped -- including the FPCI
-  form spreadsheets that carry per-site "no fish captured" comments
-  and the 1:20k inventory map sheets. This files every document EcoCat serves
-  for the report, so the record is complete even where the rag only has one
-  document's text.
+  first PDF, so the data files were being dropped -- including the FPCI
+  form spreadsheets that carry per-site "no fish captured" comments -- and the
+  first PDF is not always the main report.
+WHAT THE DEFAULT ATTACHES (select_docs(), policy below), of the documents DOC_RE
+  finds on the report page (pdf zip xls xlsx doc docx csv txt; it reads an .xlsx or
+  .docx href as .xls or .doc, knowledge#399): every data file (xls xlsx zip csv doc
+  docx) and one PDF chosen as the main report (none when the page lists no PDF).
+  Every other document DOC_RE found is left out: the other PDFs (appendices, the
+  1:20k inventory map sheets, plates, figures, photos) and any .txt file. The left-out documents are listed in the new item's Extra with the
+  EcoCat link; a re-file onto an existing parent writes no Extra, so there the
+  EcoCat report page is the list. A chosen file over MAX_MB (25 by default) is
+  skipped at upload, the main report excepted, and shows only as `skip-<n>MB` in
+  the report's status line. --all-docs attaches every document DOC_RE found; the
+  MAX_MB cap still applies, except to a leading PDF. In either mode a
+  document EcoCat does not serve, or one under 512 bytes, is not attached
+  (`fetch-fail`, `tiny/failed` in the status line).
 
 IDEMPOTENT: a report is matched to the parent items of its target collection by
 its report id, read from a parent's Extra or url in either form the library uses
@@ -94,14 +105,17 @@ API = api_key()
 # An EcoCat report is 3-19 documents (main report + appendices + scanned 1:20k map
 # sheets + data files). Attaching everything is several GB across a corpus this size
 # and the scanned appendix parts (23-43 MB each) dominate that, so by default we take:
-#   * ALL data files  (.xls/.xlsx/.zip/.csv/.doc/.docx) -- small, and the highest-value
+#   * ALL data files  (.xls/.xlsx/.zip/.csv/.doc/.docx; DOC_RE reads an .xlsx or .docx href
+#     as .xls or .doc, knowledge#399) -- small, and the highest-value
 #     material: FPCI form spreadsheets carry per-site "no fish captured" comments,
 #     .zip are shapefiles
-#   * the MAIN report PDF only -- prefer a filename saying report/final, else the first
-#     non-appendix PDF; appendix/attachment/map/plate PDFs are skipped
-#   * hard size guard: skip any single file over MAX_MB
-# Skipped documents are listed in the item's Extra with the EcoCat link, so nothing is
-# lost silently -- they can always be pulled from the report page.
+#   * ONE PDF as the MAIN report -- prefer a filename saying report/final and not
+#     appendix/attach/map/plate/figure/photo/overview, else the first PDF not so named, else the
+#     first PDF; no other PDF is taken
+#   * hard size guard: skip any single file over MAX_MB, the main report excepted
+# Documents the selection leaves out are listed in a NEW item's Extra with the EcoCat link;
+# a re-file writes no Extra, and a file skipped for size shows only as `skip-<n>MB` in the
+# status line. Either way they can be pulled from the EcoCat report page.
 DATA_EXT = re.compile(r"\.(xls|xlsx|zip|csv|doc|docx)$", re.I)
 SUPPORTING = re.compile(r"(appendix|attach|map|plate|figure|photo|overview)", re.I)
 MAX_MB = float(os.environ.get("MAX_MB", "25"))
@@ -200,9 +214,16 @@ def collection_reports(coll_key):
     parent items and their live children (trashed children are omitted; each
     attachment carries its `md5`, None when no file is stored). A parent "holds a
     file" when at least one live attachment under it has an md5. Report ids are read
-    from parent items only (no `parentItem`), in Extra and url, in every form the
-    library uses (RID_RE), so a child whose title carries "reportId" is never read
-    as a report.
+    from parent items only, in Extra and url, in every form the library uses (RID_RE),
+    so a child whose title carries "reportId" is never read as a report.
+
+    A parent is a top-level item (no `parentItem`) that is not trashed, an attachment or
+    a note: a standalone attachment or note carrying a report id is no report. That
+    matches data-raw/store_key_map.R, which holds the same definition in SQL (the whole
+    library, attachments and notes left out); the two are tied by this note, not by
+    shared code, so a change to one is made to the other. A standalone attachment is skipped silently
+    (data-raw/zotero_upload_check.py case (af)); a note is skipped by the same test and
+    not tested, since a real note carries neither a url nor an Extra to match.
 
     The listing is read by offset, so a write to the collection between two pages (a child
     trashed by 0270, 0275 or 0276, a sync) can shift an item past the page boundary unread;
@@ -223,6 +244,8 @@ def collection_reports(coll_key):
             if d.get("parentItem"):
                 if d.get("itemType") == "attachment" and d.get("md5"):
                     held.add(d["parentItem"])
+                continue
+            if d.get("itemType") in ("attachment", "note"):
                 continue
             blob = " ".join(str(d.get(k, "")) for k in ("url", "extra"))
             for rid in set(RID_RE.findall(blob)):
