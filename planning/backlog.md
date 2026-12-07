@@ -177,7 +177,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 38 | #394 | 56, 57: workbook catch and effort read again, the class-3 rate on a fresh bcfishobs load (5 issues) | open | Y | — | opus |
 | - [ ] 39 | #395 | 58: `habitat_modelling` scans OCRed, the catalogue captures merged (2 issues) | open | W | 35 | sonnet |
 | - [x] 40 | #380 | 59: follow-ups from move 34's review (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/400 | W | — | sonnet |
-| - [ ] 41 | #383 | 60: `research/stream_temperature.md` re-verified (1 issue) | open | Z | — | sonnet |
+| - [x] 41 | #383 | 60: `research/stream_temperature.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/401 | Z | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
@@ -1166,7 +1166,7 @@ move, and so does move 28, whose batch 40 edits `0153`. The move is its own umbr
 
 ### 60. `research/stream_temperature.md` re-verified
 
-- [ ] Carried by move 41, #383
+- [x] Carried by move 41, #383 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/401)
 
 #383 (filed by the first 2026-12-06 pass): 1,079 prose words, verified 2026-10-06 and flagged for age. Re-read against
 the model memos and code its header names, the other repositories' issues it cites, and the group library's temperature
