@@ -1,5 +1,13 @@
 # Changelog
 
+## knowledge (development version)
+
+- `research/parameter_sets.md` reads as one topic statement under the
+  research-file check’s limits
+  ([\#369](https://github.com/NewGraphEnvironment/knowledge/issues/369)):
+  the rearing and spawning results lead, the three pre-registered rule
+  blocks are unchanged, and no value is re-measured.
+
 ## knowledge 0.11.1
 
 - Kokanee and sockeye items in the group library
