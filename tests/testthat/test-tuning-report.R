@@ -163,6 +163,51 @@ test_that("a typed number in block prose stops; a placeholder, an issue referenc
   expect_no_error(gen(dir))
 })
 
+test_that("a number typed inside a placeholder or into the title stops; a row number or digits argument does not", {
+  expect_error(gen(fixture_root(fixture_block(walk = "It is {0.75} m (#211)."))), "inside a placeholder \\(\\{0.75\\}")
+  expect_error(gen(fixture_root(fixture_block(walk = "It is {num(0.75, 1)} m."))), "inside a placeholder")
+  b <- fixture_block(walk = "It is {num(facts$pick$size_min, 2)} ({lrow(1)}, {yr(1)}).")
+  expect_no_error(gen(fixture_root(b)))
+  b[which(b == "  Chinook rearing")] <- "  Chinook rearing in 2026"
+  expect_error(gen(fixture_root(b)), "title: a typed number")
+})
+
+test_that("an expectation over a fact that is NULL stops, rather than passing on NULL", {
+  dir <- fixture_root(fixture_block(test = "all(facts$link_tuned$grad_max > 99)"),
+                      edit = list(tab = "summary", col = "rule_link_tuned", row = 1, val = NA))
+  expect_error(gen(dir), "element `link_tuned` is NULL")
+})
+
+test_that("a key with no baselines rows is generated, and says so", {
+  dir <- fixture_root()
+  b <- utils::read.csv(file.path(dir, "inst", "method", "baselines.csv"), check.names = FALSE)
+  utils::write.csv(b[0, ], file.path(dir, "inst", "method", "baselines.csv"), row.names = FALSE)
+  gen(dir)
+  page <- readLines(file.path(dir, "out", "chinook_rearing.md"), encoding = "UTF-8")
+  expect_true(any(grepl("holds no row for chinook rearing", page, fixed = TRUE)))
+  expect_true(any(grepl("`inst/method/baselines.csv` | header (no rows) |", page, fixed = TRUE)))
+})
+
+test_that("floodplain hectares are withheld unless the key's rows name this tuning run", {
+  fp <- function(run) {
+    dir <- fixture_root()
+    utils::write.csv(data.frame(species_code = "CH", stage = "rear", tune_run = run, ha = 1),
+                     file.path(dir, "data", "compare", "floodplain.csv"), row.names = FALSE)
+    gen(dir)
+    readLines(file.path(dir, "out", "chinook_rearing.md"), encoding = "UTF-8")
+  }
+  expect_true(any(grepl("Floodplain hectares are withheld", fp("20980101_0000"), fixed = TRUE)))
+  expect_true(any(grepl("name this tuning run; this page does not yet print", fp("20990101_0000"), fixed = TRUE)))
+})
+
+test_that("the README refuses a comparison of another rule", {
+  dir <- fixture_root()
+  cmp <- utils::read.csv(file.path(dir, "data", "compare", "compare.csv"), check.names = FALSE)
+  cmp$tuned_rule[cmp$watershed_group_code == "ALL"] <- dflt
+  utils::write.csv(cmp, file.path(dir, "data", "compare", "compare.csv"), row.names = FALSE, na = "")
+  expect_error(gen(dir), "compare.csv's CH_rear ALL row is not the summary's rule")
+})
+
 test_that("a cited literature row swapped for its twin stops", {
   # row 2 has row 1's eight fields; the block's md5 is row 1's line
   expect_error(gen(fixture_root(fixture_block(row = "2"))), "literature row 2's line has md5")
@@ -208,16 +253,16 @@ test_that("every committed page and the README equal a fresh regeneration, byte 
 test_that("every page's pins are the tracked sources' md5s", {
   skip_if_not(has_tree, "no source-tree research/ and data/ (installed package)")
   for (k in names(.knw_report_pages)) {
-    bp <- file.path(root, "research", "tuning", "blocks", paste0(.knw_report_pages[[k]], ".yml"))
-    if (!file.exists(bp)) next
-    b <- .knw_report_block(bp)
-    pins <- .knw_report_pins(.knw_report_facts(k, root, b), root, b, bp)
+    rel <- file.path("research", "tuning", "blocks", paste0(.knw_report_pages[[k]], ".yml"))
+    if (!file.exists(file.path(root, rel))) next
+    b <- .knw_report_block(file.path(root, rel))
+    pins <- .knw_report_pins(.knw_report_facts(k, root, b), root, b, rel)
     page <- readLines(file.path(root, "research", "tuning", paste0(.knw_report_pages[[k]], ".md")), encoding = "UTF-8")
     for (i in seq_len(nrow(pins))) {
       expect_true(any(grepl(paste0("`", pins$source[i], "` | ", pins$rows[i], " | `", pins$md5[i], "`"), page,
                             fixed = TRUE)), info = paste(k, pins$source[i]))
       # the pin is the file's own md5 where the page pins the whole file
-      if (pins$rows[i] == "all") {
+      if (pins$rows[i] == "all" && pins$md5[i] != "absent") {
         expect_identical(pins$md5[i], unname(tools::md5sum(file.path(root, pins$source[i]))), info = pins$source[i])
       }
     }

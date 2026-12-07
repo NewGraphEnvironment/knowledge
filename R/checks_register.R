@@ -114,14 +114,17 @@
 
 # an environment for evaluating register and block expressions: base R only, with a strict `$` and `[[` for objects
 # of class `knw_strict`, so a column or element the object lacks is an error and never NULL (S3 dispatch from an
-# expression finds the methods here, where the expression is evaluated)
+# expression finds the methods here, where the expression is evaluated); an element that is NULL stops too
 .knw_strict_env <- function() {
   env <- new.env(parent = baseenv())
   strict <- function(x, name, ...) {
     if (!is.character(name) || length(name) != 1L || !name %in% names(x)) {
       stop("no element `", paste(name, collapse = ""), "` here", call. = FALSE)
     }
-    .subset2(x, name)
+    v <- .subset2(x, name)
+    # an element that is NULL (a key with no flow pick) would read on as NULL, past this method: stop here instead
+    if (is.null(v)) stop("element `", name, "` is NULL here", call. = FALSE)
+    v
   }
   assign("$.knw_strict", strict, envir = env)
   assign("[[.knw_strict", strict, envir = env)

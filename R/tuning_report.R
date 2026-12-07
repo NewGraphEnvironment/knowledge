@@ -136,7 +136,7 @@
 
 # the prose fields a block holds, by name
 .knw_report_prose <- function(b) {
-  k <- c("issues", "walk", "prior", "draws", "left_open", "not")
+  k <- c("title", "issues", "walk", "prior", "draws", "left_open", "not")
   k <- k[vapply(k, function(x) !is.null(b[[x]]), logical(1))]
   stats::setNames(lapply(k, function(x) b[[x]]), k)
 }
@@ -146,13 +146,40 @@
 .knw_report_digits <- function(b) {
   out <- character()
   for (k in names(.knw_report_prose(b))) {
-    t <- gsub("\\{[^{}]*\\}", "", .knw_report_prose(b)[[k]])
+    txt <- .knw_report_prose(b)[[k]]
+    ph <- regmatches(txt, gregexpr("\\{[^{}]+\\}", txt))[[1]]
+    for (x in ph) {
+      lit <- .knw_report_literals(substr(x, 2L, nchar(x) - 1L))
+      if (length(lit)) out <- c(out, paste0(k, ": a typed number inside a placeholder (", x, ")"))
+    }
+    t <- gsub("\\{[^{}]*\\}", "", txt)
     t <- gsub("(^|[^A-Za-z0-9])([A-Za-z]+)?#[0-9]+", "\\1", t, perl = TRUE)
     t <- gsub("\\bmd5\\b", "", t, perl = TRUE)
     for (a in b$allow) t <- gsub(a$text, "", t, fixed = TRUE)
     hit <- regmatches(t, gregexpr("[^ ]*[0-9][^ ]*", t))[[1]]
     if (length(hit)) out <- c(out, paste0(k, ": a typed number (", paste(unique(hit), collapse = " "), ")"))
   }
+  out
+}
+
+# the numeric literals of a placeholder that are not a cited row's number (`lrow()`, `yr()`) or a formatter's digits
+# (the second argument of `num()` or `pct()`); an expression that does not parse is left to the fill, which stops
+.knw_report_literals <- function(code) {
+  e <- tryCatch(parse(text = code, keep.source = FALSE), error = function(x) NULL)
+  if (is.null(e)) return(character())
+  out <- character()
+  walk <- function(x, ok = FALSE) {
+    if (is.numeric(x) && !ok) out <<- c(out, format(x))
+    if (!is.call(x)) return(invisible())
+    fn <- if (is.name(x[[1]])) as.character(x[[1]]) else ""
+    args <- as.list(x)[-1]
+    for (j in seq_along(args)) {
+      if (is.name(args[[j]]) && !nzchar(as.character(args[[j]]))) next
+      walk(args[[j]], ok = fn %in% c("lrow", "yr") || (fn %in% c("num", "pct") && j == 2L))
+    }
+    if (!is.name(x[[1]])) walk(x[[1]])
+  }
+  for (x in as.list(e)) walk(x)
   out
 }
 
@@ -266,7 +293,13 @@
                     row.names = NULL)
   chg <- chg[order(chg$direction, -chg$km, chg$reason, method = "radix"), , drop = FALSE]
   fp <- p("data", "compare", "floodplain.csv")
-  fp_named <- file.exists(fp) && "tune_run" %in% names(utils::read.csv(fp, nrows = 1L, check.names = FALSE))
+  # floodplain hectares are printed only from rows that name this tuning run; none do until a promotion writes them
+  fp_named <- FALSE
+  if (file.exists(fp)) {
+    fpd <- utils::read.csv(fp, colClasses = "character", check.names = FALSE)
+    fpd <- fpd[fpd$species_code == sp & fpd$stage == st, , drop = FALSE]
+    fp_named <- "tune_run" %in% names(fpd) && nrow(fpd) > 0 && all(fpd$tune_run == summ$tune_run)
+  }
 
   base <- .knw_report_csv(p("inst", "method", "baselines.csv"))
   base <- base[base$species_code == sp & base$stage == st, , drop = FALSE]
@@ -310,19 +343,28 @@
   facts
 }
 
-# what a page is pinned to: the run, the comparison's link commit and every source's md5 (whole file, or its rows)
-.knw_report_pins <- function(facts, root, block = NULL, block_path = NULL) {
+# what a page is pinned to: the md5 of every file the generator reads for it (whole file, or its rows), the
+# generator's own code and whether the key's article exists; `block_rel` is the block's path from the root
+.knw_report_pins <- function(facts, root, block = NULL, block_rel = NULL) {
   p <- function(...) file.path(root, ...)
   k <- facts$key
   sp <- facts$species_code
   st <- facts$stage
   files <- c(paste0("data/tune/", k, "_", c("summary", "tune", "honest", "seeds", "smoke", "grades_record"), ".csv"),
              paste0("data/compare/", k, "_", c("compare", "change", "checks"), ".csv"),
-             "inst/method/checks.csv", "inst/method/settings.csv")
+             "inst/method/checks.csv", "inst/method/settings.csv", "R/tuning_report.R", "R/checks_register.R")
   out <- data.frame(source = files, rows = "all", md5 = vapply(p(files), .knw_md5, character(1)))
   add <- function(source, rows, md5) out <<- rbind(out, data.frame(source = source, rows = rows, md5 = md5))
   add("data/thresholds.csv", paste(sp, st), .knw_rows_md5(p("data", "thresholds.csv"), sp, st))
-  add("inst/method/baselines.csv", paste(sp, st), .knw_rows_md5(p("inst", "method", "baselines.csv"), sp, st))
+  # a key may have no baselines rows: the header alone is pinned then
+  bl <- utils::read.csv(p("inst", "method", "baselines.csv"), colClasses = "character", check.names = FALSE)
+  br <- which(bl$species_code == sp & bl$stage == st)
+  add("inst/method/baselines.csv", if (length(br)) paste(sp, st) else "header (no rows)",
+      .knw_lines_md5(p("inst", "method", "baselines.csv"), br))
+  fp <- p("data", "compare", "floodplain.csv")
+  add("data/compare/floodplain.csv", "all", if (file.exists(fp)) .knw_md5(fp) else "absent")
+  art <- paste0("vignettes/tuning-", gsub("_", "-", facts$page), ".Rmd")
+  add(art, "exists", if (file.exists(p(art))) "yes" else "no")
   tl <- utils::read.csv(p("data", "life_history_timing.csv"), colClasses = "character", check.names = FALSE)
   tr <- which(tl$species_code == sp)
   add("data/life_history_timing.csv", if (length(tr)) paste(sp, "rows") else "header (no rows)",
@@ -335,8 +377,7 @@
           .knw_lines_md5(p("data", "literature_evidence.csv"), lr))
     }
     for (s in block$sources) add(s$path, "all", .knw_md5(p(s$path)))
-    add(sub(paste0("^", normalizePath(root, mustWork = FALSE), "/"), "", normalizePath(block_path, mustWork = FALSE)),
-        "all", .knw_md5(block_path))
+    add(block_rel, "all", .knw_md5(p(block_rel)))
   }
   rownames(out) <- NULL
   out
@@ -443,7 +484,7 @@
   para <- function(...) add(paste0(...), "")
 
   # 1. the header
-  add(paste0("# ", block$title), "")
+  add(paste0("# ", fill("title")), "")
   # the run's own date, so the page carries no wall-clock date and a regeneration of the same tables is the same page
   run_date <- sub("^([0-9]{4})([0-9]{2})([0-9]{2})_.*$", "\\1-\\2-\\3", s$tune_run)
   para("**Verified:** ", run_date, ", the date of tuning run `", s$tune_run, "`, on link build `", s$run_uid,
@@ -561,9 +602,12 @@
   para("The table counts each changed segment once, under one reason, with through-wetland lines and connectivity ",
        "taken first, so its near-a-river row is less than the allowance's whole gain above.")
   if (!is.null(block$draws)) para(fill("draws"))
-  if (!facts$floodplain_named) {
-    para("Floodplain hectares are withheld: the rows of `data/compare/floodplain.csv` name no tuning run, so they ",
-         "cannot be told to be this rule's; new rows need a comparison and a promotion.")
+  if (facts$floodplain_named) {
+    para("The rows of `data/compare/floodplain.csv` for this key name this tuning run; this page does not yet print ",
+         "their hectares.")
+  } else {
+    para("Floodplain hectares are withheld: no rows of `data/compare/floodplain.csv` for this key name this tuning run, ",
+         "so they cannot be told to be this rule's; new rows need a comparison and a promotion.")
   }
   fig <- if (has_article) paste0("; until then they are the article's, <", .knw_site, article, ".html>") else ""
   para("The figures follow in #398", fig, ".")
@@ -651,6 +695,15 @@
     if (tuned) {
       c1 <- cmp[cmp$species_code == s$species_code & cmp$stage == s$stage & cmp$structure == cmp$tuned_structure &
                   cmp$watershed_group_code == "ALL", , drop = FALSE]
+      # the page's refusals, for the table's rows: the comparison is of this summary's rule, on its record's commit
+      rec <- as.list(.knw_report_csv(p("data", "tune", paste0(key, "_grades_record.csv"))))
+      if (!identical(rec$tune_run, s$tune_run) || !identical(rec$rule, s$rule_recommended)) {
+        stop(key, "'s grade record is not its summary's run and rule", call. = FALSE)
+      }
+      if (nrow(c1) == 1L && (!identical(c1$tuned_rule, s$rule_recommended) || !identical(c1$config_sha, rec$link_sha))) {
+        stop("data/compare/compare.csv's ", key, " ALL row is not the summary's rule on the grade record's link commit",
+             call. = FALSE)
+      }
       if (nrow(c1) == 1L) {
         km <- paste0(.knw_fmt(round(c1$tuned_km - c1$default_km)), " (", .knw_fmt(c1$change_pct, 1), " %)")
       }
@@ -699,12 +752,13 @@
   if (length(miss)) stop("no block for ", paste(miss, collapse = ", "), call. = FALSE)
   docs <- list()
   for (k in sort(keys, method = "radix")) {
-    bp <- file.path(root, "research", "tuning", "blocks", paste0(pages[[k]], ".yml"))
+    rel <- file.path("research", "tuning", "blocks", paste0(pages[[k]], ".yml"))
+    bp <- file.path(root, rel)
     b <- .knw_report_block(bp)
     dg <- .knw_report_digits(b)
     if (length(dg)) stop(basename(bp), ": ", paste(dg, collapse = "; "), call. = FALSE)
     f <- .knw_report_facts(k, root, b)
-    pins <- .knw_report_pins(f, root, b, bp)
+    pins <- .knw_report_pins(f, root, b, rel)
     docs[[paste0(pages[[k]], ".md")]] <- .knw_report_render(f, b, pins, root)
   }
   docs[["README.md"]] <- .knw_report_readme_lines(root, pages)

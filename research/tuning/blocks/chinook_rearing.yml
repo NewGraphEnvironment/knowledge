@@ -1,6 +1,7 @@
 # The hand-written block of research/tuning/chinook_rearing.md. Every prose field is a block scalar; a number in it
 # is a placeholder, {expression}, over the facts (R, evaluated by R/tuning_report.R); every expectation must return
-# one TRUE or the generator stops. Each literature row cited was read against its PDF on 2026-12-07 (#232).
+# one TRUE or the generator stops. Each literature row cited was read against its PDF on 2026-12-07 (#232; rows 12
+# and 40 were read for #331's baselines and again here).
 key: |-
   CH_rear
 title: |-
@@ -22,14 +23,16 @@ prior: |-
   model, as Sheer et al. ({yr(120)}) summarise it, at a mean annual discharge of {facts$lit$r120$value_min} m³/s
   (`data/literature_evidence.csv` {lrow(120)}); Woll ({yr(412)}) at {facts$lit$r412$value_min} m³/s, below which a
   stream has no summer potential ({lrow(412)}); and Cooney and Holzer ({yr(403)}) at a bankfull width of
-  {facts$lit$r403$value_min} m for spawning and initial rearing ({lrow(403)}). The gradient limits run from Agrawal's
-  {facts$lit$r57$value_max} %, with very low potential on much gentler slopes ({lrow(57)}), through Woll et al.'s
-  ({yr(37)}) {facts$lit$r37$value_max} % ({lrow(37)}) and the {facts$lit$r45$value_max} % above which Beamer et al.
-  ({yr(45)}) found no juvenile chinook in small non-natal streams ({lrow(45)}), to Partridge and Platts' ({yr(50)})
-  {facts$lit$r50$value_max} %, above which they found none ({lrow(50)}). So the expectation is a size floor near
-  {facts$lit$r120$value_min} to {facts$lit$r412$value_min} m³/s or a few metres of width, an allowance for small
-  streams close to a river, and a gradient limit between {facts$lit$r37$value_max} and {facts$lit$r50$value_max} %,
-  against link's `default` of {facts$default$words}.
+  {facts$lit$r403$value_min} m for spawning and initial rearing ({lrow(403)}). The gradient limits run from the
+  {facts$lit$r40$value_max} % above which Woll's summer model gives no potential ({lrow(40)}) and Cooney and Holzer
+  exclude rearing by expert opinion ({lrow(12)}), through the {facts$lit$r45$value_max} % above which Beamer et al.
+  ({yr(45)}) found no juvenile chinook in small non-natal streams ({lrow(45)}), Woll et al.'s ({yr(37)})
+  {facts$lit$r37$value_max} % ({lrow(37)}) and Agrawal's {facts$lit$r57$value_max} %, with very low potential on much
+  gentler slopes ({lrow(57)}), to Partridge and Platts' ({yr(50)}) {facts$lit$r50$value_max} %, above which they found
+  none ({lrow(50)}). So the expectation is a size floor near {facts$lit$r120$value_min} to
+  {facts$lit$r412$value_min} m³/s or a few metres of width, an allowance for small streams close to a river, and a
+  gradient limit between {facts$lit$r40$value_max} and {facts$lit$r50$value_max} %, against link's `default` of
+  {facts$default$words}.
 draws: |-
   On lines drawn through wetlands, link's `default` keeps
   {num(round(facts$src$bundle$wetland$km_default[facts$src$bundle$wetland$as_tuned]))} km of chinook rearing and the
@@ -47,7 +50,7 @@ left_open: |-
   `research/chinook_window_flow.md`), so the rule stays on MAD. The baselines register proposes a MAD floor of
   {num(facts$baselines$value[facts$baselines$link_parameter == "rear_mad_min"])} m³/s for link's `default` (#139),
   below the tuned {num(facts$pick$size_min)}; moving `default` to MAD is link's decision, taken deliberately. The
-  figures this page lacks are #398, and the other six fitted keys' pages follow this one.
+  figures this page lacks are #398, and the other tuned keys' pages follow this one.
 not: |-
   - **Not a gradient limit on where chinook rear.** The close calls run from {pct(min(facts$region$grad_max))} to
     {pct(max(facts$region$grad_max))}: the records put the limit above link's {pct(facts$default$grad_max)} but cannot
@@ -93,6 +96,26 @@ literature:
     value_max: ""
     unit: "m bankfull"
     md5: "6ff2e7a57e40f1707f98fbdf9f6e8c0f"
+  - row: "12"
+    citation_key: "cooney_holzer2006AppendixInterior"
+    page: "C-8"
+    variable: "gradient"
+    parameter: "rear_gradient_max"
+    bound: "max"
+    value_min: ""
+    value_max: "5"
+    unit: "percent"
+    md5: "38844709e84e7a3fb9f87afcf4fdf9b1"
+  - row: "40"
+    citation_key: "woll2015Landscapescalemapping"
+    page: "39"
+    variable: "gradient"
+    parameter: "rear_gradient_max"
+    bound: "max"
+    value_min: ""
+    value_max: "5"
+    unit: "percent"
+    md5: "5e72b73bb839bf03173639304a8c6f37"
   - row: "57"
     citation_key: "sheer_etal2009DevelopmentManagement"
     page: "13"

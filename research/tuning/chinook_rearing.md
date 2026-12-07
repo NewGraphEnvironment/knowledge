@@ -18,7 +18,7 @@ link draws chinook rearing where a stream is at least 1.5 m wide and no steeper 
 
 ## Life history and prior
 
-Chinook fry and parr rear in larger streams than coho do, and in small streams mostly where those are tributaries of a river that holds chinook. The intrinsic-potential models set a size floor well above zero: Agrawal's juvenile model, as Sheer et al. (2009) summarise it, at a mean annual discharge of 0.28 m³/s (`data/literature_evidence.csv` row 120); Woll (2015) at 0.5 m³/s, below which a stream has no summer potential (row 412); and Cooney and Holzer (2006) at a bankfull width of 3.7 m for spawning and initial rearing (row 403). The gradient limits run from Agrawal's 8 %, with very low potential on much gentler slopes (row 57), through Woll et al.'s (2017) 7 % (row 37) and the 6.5 % above which Beamer et al. (2013) found no juvenile chinook in small non-natal streams (row 45), to Partridge and Platts' (1978) 10 %, above which they found none (row 50). So the expectation is a size floor near 0.28 to 0.5 m³/s or a few metres of width, an allowance for small streams close to a river, and a gradient limit between 7 and 10 %, against link's `default` of channel width ≥ 1.5 m, gradient ≤ 5.49 %, no near-a-river allowance.
+Chinook fry and parr rear in larger streams than coho do, and in small streams mostly where those are tributaries of a river that holds chinook. The intrinsic-potential models set a size floor well above zero: Agrawal's juvenile model, as Sheer et al. (2009) summarise it, at a mean annual discharge of 0.28 m³/s (`data/literature_evidence.csv` row 120); Woll (2015) at 0.5 m³/s, below which a stream has no summer potential (row 412); and Cooney and Holzer (2006) at a bankfull width of 3.7 m for spawning and initial rearing (row 403). The gradient limits run from the 5 % above which Woll's summer model gives no potential (row 40) and Cooney and Holzer exclude rearing by expert opinion (row 12), through the 6.5 % above which Beamer et al. (2013) found no juvenile chinook in small non-natal streams (row 45), Woll et al.'s (2017) 7 % (row 37) and Agrawal's 8 %, with very low potential on much gentler slopes (row 57), to Partridge and Platts' (1978) 10 %, above which they found none (row 50). So the expectation is a size floor near 0.28 to 0.5 m³/s or a few metres of width, an allowance for small streams close to a river, and a gradient limit between 5 and 10 %, against link's `default` of channel width ≥ 1.5 m, gradient ≤ 5.49 %, no near-a-river allowance.
 
 The baselines register (`inst/method/baselines.csv`) holds 3 rows for chinook rearing, each the value we stand behind for a part of link's `default`:
 
@@ -77,7 +77,7 @@ The table counts each changed segment once, under one reason, with through-wetla
 
 On lines drawn through wetlands, link's `default` keeps 8,389 km of chinook rearing and the tuned rule, which puts them through the same test as a stream line, 2,521 km, with a median grade of 0.31 against 0.05 (the chinook article's bundle, `inst/vignette-data/chinook_rearing.rds`). The grade itself covers 761,552 accessible segments of 136 groups, 757,996 of them graded, against a reference rate of 0.16.
 
-Floodplain hectares are withheld: the rows of `data/compare/floodplain.csv` name no tuning run, so they cannot be told to be this rule's; new rows need a comparison and a promotion.
+Floodplain hectares are withheld: no rows of `data/compare/floodplain.csv` for this key name this tuning run, so they cannot be told to be this rule's; new rows need a comparison and a promotion.
 
 The figures follow in #398; until then they are the article's, <https://newgraphenvironment.github.io/knowledge/articles/tuning-chinook-rearing.html>.
 
@@ -104,7 +104,7 @@ The timing table (`data/life_history_timing.csv`) holds 14 chinook rows, none of
 | UFRA | migration | 04-01 | 08-10 | bradford_taylor2023Diversityfreshwater; cosewic2018COSEWICAssessment; fisheriesandoceanscanadaNuSEDSNewSalmon |
 | UFRA | spawning | 08-11 | 09-05 | fisheriesandoceanscanadaNuSEDSNewSalmon; candy_etal2002discussionpaper |
 
-Which season of flow a rearing rule should read: the timing table sets no rearing window, and the late-summer windows tried beside MAD on chinook rearing did not beat it (#226; `data/tune/flow_window/ch_rear_verdict.csv` and `research/chinook_window_flow.md`), so the rule stays on MAD. The baselines register proposes a MAD floor of 0.5 m³/s for link's `default` (#139), below the tuned 0.75; moving `default` to MAD is link's decision, taken deliberately. The figures this page lacks are #398, and the other six fitted keys' pages follow this one.
+Which season of flow a rearing rule should read: the timing table sets no rearing window, and the late-summer windows tried beside MAD on chinook rearing did not beat it (#226; `data/tune/flow_window/ch_rear_verdict.csv` and `research/chinook_window_flow.md`), so the rule stays on MAD. The baselines register proposes a MAD floor of 0.5 m³/s for link's `default` (#139), below the tuned 0.75; moving `default` to MAD is link's decision, taken deliberately. The figures this page lacks are #398, and the other tuned keys' pages follow this one.
 
 ## Specification
 
@@ -167,10 +167,14 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `data/compare/CH_rear_checks.csv` | all | `dcf78338fc1285c38df188b7fd93c305` |
 | `inst/method/checks.csv` | all | `bcb8aa192ae420cfa65bd24d1da819db` |
 | `inst/method/settings.csv` | all | `7cc8de811ca4b8dd0e4b480f0b656833` |
+| `R/tuning_report.R` | all | `9faf026dc19c14850c9eec99e281eb61` |
+| `R/checks_register.R` | all | `40000c532d0c2b9c2fd66112458fd739` |
 | `data/thresholds.csv` | CH rear | `9713d24bf73b19160f7bfa5f600b116f` |
 | `inst/method/baselines.csv` | CH rear | `8d82bc94b803bb2334739d6061f99ae8` |
+| `data/compare/floodplain.csv` | all | `2633d66add63f3e145dd1d622f15e72b` |
+| `vignettes/tuning-chinook-rearing.Rmd` | exists | `yes` |
 | `data/life_history_timing.csv` | CH rows | `ee903be759e4cab67aaca35daad9f73f` |
-| `data/literature_evidence.csv` | rows 37, 45, 50, 57, 120, 403, 412 | `dead14e391514242146aa925811273d1` |
+| `data/literature_evidence.csv` | rows 12, 37, 40, 45, 50, 57, 120, 403, 412 | `312613d177deecf743e43228bf4fe389` |
 | `data/tune/flow_window/ch_rear_verdict.csv` | all | `ff942ad2008dd214488a6fdffa1916ec` |
 | `inst/vignette-data/chinook_rearing.rds` | all | `0d55d3afe8a76fa685f111564ad76ea3` |
-| `research/tuning/blocks/chinook_rearing.yml` | all | `29dc706def9d38dfe1841d4bf9b0330e` |
+| `research/tuning/blocks/chinook_rearing.yml` | all | `a7ee871022723b72efd5c8c13f6be146` |
