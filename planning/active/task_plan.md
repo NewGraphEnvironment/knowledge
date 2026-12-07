@@ -9,7 +9,7 @@ Found by #358's `/code-check` rounds (archive `planning/archive/2026-12-issue-35
 No plan gate in this pane (a reviewed park for a plan gate at the resume). Each decision below is a mechanism choice, decided in the plan and reported; none is a stored-data fork. The Plan review's findings are in `review-plan.md`; what it changed is marked (review).
 
 - **The stale claim has more copies than the issue names.** Tracked files outside `planning/archive/` carry the "every document is filed" claim in `0153`'s line-6 summary, its `WHY ALL DOCUMENTS` docstring (including "so the record is complete"), `scripts/README.md` (the step-list line 19, the `0153` section, the "several documents" bullet near line 768) and `CLAUDE.md` line 329. All are made to say what the default attaches. `0156`'s `HOW:` paragraph says "so we compact by copying" beside the `OUTPUT` line: the same defect, fixed with it. The PR body names these extra locations.
-- **What the default attaches (review, G1), read from `select_docs()`:** the data files (`xls xlsx zip csv doc docx`; a `.txt` document is not one) and exactly one PDF, the main report (a name saying report or final and not appendix, attach, map, plate, figure, photo or overview; else the first such non-supporting PDF; else the first PDF). Every other PDF is skipped. `MAX_MB` (default 25) caps every file but the main report. The skipped documents are listed in the item's Extra only where `0153` creates the item; a re-file onto an existing parent writes no Extra. `--all-docs` attaches every document and skips nothing. The prose says exactly that, not "skips appendix PDFs".
+- **What the default attaches (review, G1), read from `select_docs()`:** the data files (`xls xlsx zip csv doc docx`; a `.txt` document is not one) and one PDF, the main report (none when the page lists no PDF) (a name saying report or final and not appendix, attach, map, plate, figure, photo or overview; else the first such non-supporting PDF; else the first PDF). Every other PDF is skipped. `MAX_MB` (default 25) caps every file but the main report. The skipped documents are listed in the item's Extra only where `0153` creates the item; a re-file onto an existing parent writes no Extra. `--all-docs` attaches every document and skips nothing. The prose says exactly that, not "skips appendix PDFs".
 - **"Parent" is matched, not defined once (review, G2).** `0153` holds it in Python (`collection_reports()` reads one collection and skips `deleted`, `parentItem`, now `attachment` and `note`) and `data-raw/store_key_map.R` in SQL (the whole library, attachments and notes left out). Two implementations tied by a docstring cross-reference in each; the docstring says "matches", not "defines". The map is not edited.
 - **A standalone attachment is skipped silently** (review, G3). No new "ignored" print: none exists today (measured 2026-12-06 on the nine region collections), and a new output line is beyond the issue.
 - **The `deleted` guard at `collection_reports()` (`0153` line 72) has the same unreached-skip weakness as (g)** (review, Probe 2). Covering it needs the fake's collection listing to serve trashed children as well, which changes case (u)'s and others' meaning. Declined as beyond the issue; named in the PR body as a candidate for a later issue.
@@ -32,14 +32,14 @@ No plan gate in this pane (a reviewed park for a plan gate at the resume). Each 
 - [x] `scripts/0156-rag-dedup.R`: the `OUTPUT` line and the `HOW:` paragraph say the store is deduped and reindexed and is not compacted, and point at the "NOT COMPACTED" note
 
 ## Phase 3: verify
-- [ ] `python3 data-raw/zotero_upload_check.py` passes 32 of 32, run from the repo root
-- [ ] `Rscript -e 'invisible(parse("scripts/0156-rag-dedup.R"))'` and `python3 -B -c 'import ast,sys; ast.parse(open("scripts/0153-reports-to-zotero.py").read())'` pass (no `__pycache__`)
-- [ ] An enumerated grep, tracked files outside `planning/archive/` and `scripts/logs/`, for `all documents|every document|files all of them|all of the report|record is complete|compact` (case-insensitive): each hit is either rewritten or on the expected list of survivors (`0156`'s "NOT COMPACTED" note and its `message`, `0150-store.R`'s and `CLAUDE.md`'s cred 0.8.1 compacting update, `scripts/README.md`'s harvest line 771 and its 0150 line, the `--all-docs` help string, `planning/backlog.md`'s history), each named in `findings.md`
-- [ ] `/code-check branch`, three rounds as the floor
+- [x] `python3 data-raw/zotero_upload_check.py` passes 32 of 32, run from the repo root
+- [x] `Rscript -e 'invisible(parse("scripts/0156-rag-dedup.R"))'` and `python3 -B -c 'import ast,sys; ast.parse(open("scripts/0153-reports-to-zotero.py").read())'` pass (no `__pycache__`)
+- [x] An enumerated grep, tracked files outside `planning/archive/` and `scripts/logs/`, for `all documents|every document|files all of them|all of the report|record is complete|compact` (case-insensitive): each hit is either rewritten or on the expected list of survivors (`0156`'s "NOT COMPACTED" note and its `message`, `0150-store.R`'s and `CLAUDE.md`'s cred 0.8.1 compacting update, `scripts/README.md`'s harvest line 771 and its 0150 line, the `--all-docs` help string, `planning/backlog.md`'s history), each named in `findings.md`
+- [x] `/code-check branch`, three rounds as the floor (four ran; `planning/active/review-round1.md` to `review-round4.md`)
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion; the PR body carries `Closes #380`, then tick move 40 in `planning/backlog.md`

@@ -6,7 +6,15 @@
 - Created branch `380-follow-ups-from-358-s-review-two-stale-h` off origin/main
 - Scaffolded PWF baseline from issue #380 with the drafted phases
 - Plan review (Plan agent, 2 Blockers, 0 owner forks) folded into task_plan.md; see review-plan.md
-- Next: parked 2026-12-07; paste the block under ### Resume into a fresh session
+- Next: parked 2026-12-07; paste the block under ## Session 2026-12-07
+
+- Phase 1: upload check (serve_trashed, case (g), case (w) assertions, case (af)), red proofs in findings.md (105c3552)
+- Phase 2: `collection_reports()` skips attachments and notes; 0153, README, CLAUDE.md and 0156 say what they do (c50fa866)
+- Phase 3: 32 of 32, parses, enumerated grep; `/code-check branch` four rounds (3d9c946d, dffae6d8, 31da5107; round 4 clean by enumeration)
+- Filed knowledge#399 (DOC_RE reads .xlsx/.docx as .xls/.doc), found by round 2
+- Next: `/planning-archive`, `/gh-pr-push`; the merge stays with the owner
+
+### Resume into a fresh session
 
 ### Resume
 

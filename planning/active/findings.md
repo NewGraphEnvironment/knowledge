@@ -27,7 +27,7 @@ Plan in the issue body (all unticked):
 
 | Case | Defect restored | Result |
 |---|---|---|
-| (g) | `deleted` skip removed from `pdf_children` (0270) | FAIL (g) "a trashed PDF counts as present"; 31 of 32 other than (af) (30 of 32 with (af) red on the unmodified 0153) |
+| (g) | `deleted` skip removed from `pdf_children` (0270) | FAIL (g) "a trashed PDF counts as present"; 30 of 32 passed ((af) was still red on the unmodified 0153 in that worktree) |
 | (w) | `{"s3": "url"}` in place of the 403 (empty attachment left live, no `s3-403`) | FAIL (w) "the upload did not fail as the fake makes it fail" |
 | (af) A | unmodified 0153 | FAIL: `report items for 120: []` (the lone standalone attachment read as a parent, documents filed under it) |
 | (af) B | unmodified 0153 | `1 targeted \| 0 filed \| 0 new \| 0 to re-file \| 1 ambiguous`, parents K0000001,K0000003 |
@@ -51,6 +51,10 @@ The `deleted` guard at `collection_reports()` (0153) is an unreached skip too: t
 ## Found by the review
 
 - Round 2: `DOC_RE` (0153) reads an `.xlsx` or `.docx` href as `.xls` or `.doc` (alternatives not longest first, no terminator); pre-existing, outside #380's text-and-test remit, filed as [knowledge#399](https://github.com/NewGraphEnvironment/knowledge/issues/399). #380's prose names it rather than claiming every data file is attached.
+
+## The review (`/code-check branch`, 4 rounds)
+
+Rounds 1 to 3 each found a prose claim about what `0153` attaches that was short of the pipeline (DOC_RE -> select_docs -> file_report -> attach): "exactly one PDF" and "every other PDF" (round 1); the .xlsx/.docx read, the policy comment's Extra sentence, the tiny and fetch-fail branches (round 2, #399 filed); select_docs()'s third branch and "every document" against the extensions DOC_RE finds (round 3). Rounds 2 and 3 each found a defect in prose an earlier round had reworded, so round 4 was the enumeration: 31 prose members built from the diff, each walked against the code, every quantifier tested; Clean. No code or test defect in any round; the new assertions were proved red by restoring each defect (Red proofs, above).
 
 ## Errors Encountered
 
