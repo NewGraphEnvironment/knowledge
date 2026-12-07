@@ -12,7 +12,7 @@ waits on this move, and move 28 waits on it.
 ## Decided at the gate
 
 No plan gate ran in this pane. A running coordinator dispatched the move after the owner's yes, so the coordinator's
-plan gate reads this plan, and the owner answers what is left under `## Open decisions`. The decisions below are
+plan gate reads this plan; the owner answered both open decisions in #382's body (below). The decisions below are
 mechanism, decided in the plan (2026-12-06, the planning session; the Plan review's corrections folded in, see
 `review-plan.md`):
 
@@ -82,47 +82,27 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
 - **How "every document holds text" is checked:** `ACTION=check` reads item status, not text, so each build's text
   is read from the store's `documents` table (characters per document; none empty), beside `ACTION=check`'s all `ok`.
 
-## Open decisions
+### Answered at the plan gate, 2026-12-06 (the owner, in #382's body)
 
-1. **A report id whose copies are all cited by committed documents** (measured 2026-12-06 in every local checkout;
-   Phase 1 re-checks with GitHub code search and splits each count into a `.bib` entry and a citation in text, which
-   move 33's reviews kept apart). Report 8931, the 1998 Mid-Bulkley detailed fish habitat assessment, has three items
-   whose keys are all in committed repositories: `mackay_etal1998MidBulkleyDetailed`, which holds the PDF, in one
-   report repository; `ncfdc1998MidBulkleyDetailed` in six; `ncfdc1998MidBulkleyDetaileda` in one. Report 51630 has
-   `beaudry2013Assessmentassignmenta` (nine repositories) and `beaudry2013Assessmentassignmentb` (two). Report 51633
-   has `beaudry2014Assessmentassignmenta` (seven) and `beaudry2014Assessmentassignmentb` (five), and the copy holding
-   Beaudry 2014's PDF may be `IWJYZFS6`, which this repository cites. None of the three is a `fraser` report, and
-   `0153` reads none of their collections. Options:
-   (a) merge them, keep the key current work cites in its text (the newest committed documents), move the PDF onto
-   it, and file an issue in each repository whose text cites a trashed key, naming the swap. This is what the owner
-   chose for move 33's two cited pairs ("merge, keep the newer key"). A citing repository keeps building from its
-   committed `.bib` until it next rebuilds its bibliography from Zotero. **Recommended.**
-   (b) leave the three report ids unmerged, and record why in #372's closing note.
-   (c) merge them and keep the key whose item holds the PDF.
-2. **How New Graph's own five reports enter the group library** (#376). `peace` holds the four `MACK` reports and
-   the Parsnip fish habitat confirmations report as the EcoCat copies, which are the stale submitted versions. None
-   joins a group item. The reference convention cites one of our reports by its repository name, from that
-   repository's `CITATION.cff`, and never through Zotero. A Better BibTeX key is never set by hand. Options:
-   (a) file each as a group item from its report repository's published PDF (copied into the ignored `data/rag/pdf/`)
-   and the metadata in its `CITATION.cff`, through a `data/peace_additions.csv` row for `0270`, with the key Better
-   BibTeX derives. The item exists so stores can read it, and documents keep citing our reports by repository name.
-   The row carries a published site's URL only where that report repository is public, and names no repository
-   otherwise. This delivers #376's Plan. **Recommended.**
-   (b) leave our own reports out of `peace`: the rebuild drops the five, which are read from their repositories.
-   #376's first task is then declined, and the PR closes #376 with that reason.
-   (c) rebuild `peace` now without them, and leave #376 open for the filing alone, which the PR does not close.
+- **Decision 1, a report id whose copies are all cited by committed documents:** (a) merge them, keep the key current
+  work cites in its text, move the PDF onto it, and file an issue in each repository whose text cites a trashed key,
+  naming the swap.
+- **Decision 2, how New Graph's own five reports enter the group library:** (a) file each as a group item from its
+  report repository's published PDF (copied into the ignored `data/rag/pdf/`) and its `CITATION.cff` metadata, through
+  a `data/peace_additions.csv` row for `0270`, with the key Better BibTeX derives; a URL only where that report
+  repository is public.
 
 ## Phase 1: Batch 52, fraser's copies dropped and the store pushed (#373)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 382 <branch> --batch 52`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 382 <branch> --batch 52`
   (T from `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the
   line under `## Open decisions` and stop.
-- [ ] Pull `fraser` verified (`cred::crd_store_connect("fraser")`). Its md5 is the committed map's `store_md5` for
+- [x] Pull `fraser` verified (`cred::crd_store_connect("fraser")`). Its md5 is the committed map's `store_md5` for
   `fraser` (`642d874e…`). If it is not, stop: the map no longer describes the store, and a rerun after any merge
   loses the twins.
-- [ ] `STORE=fraser DRY_RUN=1 Rscript scripts/0156-rag-dedup.R` drops exactly the 11 `twin_same` rows, then the run
+- [x] `STORE=fraser DRY_RUN=1 Rscript scripts/0156-rag-dedup.R` drops exactly the 11 `twin_same` rows, then the run
   itself, on the committed map.
-- [ ] Check the store: 283 documents to 272, no orphaned embeddings, a query returns. Push
+- [x] Check the store: 283 documents to 272, no orphaned embeddings, a query returns. Push
   (`ACTION=push STORE=fraser CONFIRM=TRUE`), reading the push's result before any verified connect.
 
 ## Phase 2: Batch 52, the twice-filed reports merged (#372)

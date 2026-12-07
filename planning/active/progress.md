@@ -58,3 +58,16 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-07 (UTC; m4)
+
+- Resumed from the park: nothing the plan names moved on main; the owner's answers to decisions 1 and 2 (both (a))
+  read from #382's body and recorded.
+- `members_check.sh`: batches 52 and 53 all `FREE`.
+- `fraser` copied from the main checkout and verified against the bucket (`642d874e…`, the map's `store_md5`).
+- `0156` dry run, then live: exactly the 11 `twin_same` rows dropped, 283 → 272 documents, 22,883 → 22,132 chunks,
+  0 orphaned embeddings, a query returns. 75 documents hold an empty `documents.text` before and after (fraser's own,
+  rebuilt by move 36).
+- Pushed: the bucket holds `1ea95f22…` (313,012,224 bytes); the push log names `fraser`'s entry alone, and a verified
+  reconnect kept the local file.
+- Logs: `scripts/logs/rag/20261207_0156_382_*`, `20261207_0150_382_fraser_push.log`.

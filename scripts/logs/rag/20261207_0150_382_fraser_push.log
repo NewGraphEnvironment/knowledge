@@ -1,0 +1,47 @@
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmphSBlx1/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+[dry run] would upload data/rag/fraser.duckdb -> s3://fresh-bc/rag/fraser.duckdb
+[dry run] merged manifest would hold: fraser, vca_refs, peace, pine, habitat_modelling, temperature, flow, bull_trout_grayling, sturgeon, statistics, westslope_cutthroat, bull_trout, fish_passage, coho, sockeye_kokanee
+{
+  "date_updated": "2026-12-07T00:30:08Z",
+  "manifest_note": "Provenance is per store. Push must merge into this file, never replace it.",
+  "chunking": "ragnar defaults (ragnar_store_ingest)",
+  "generating_script": "cred::crd_store_push()",
+  "stores": {
+    "fraser": {
+      "documents": 272,
+      "chunks": 22132,
+      "embedding_size": 768,
+      "embedding_model": "nomic-embed-text",
+      "ragnar_version": "0.4.0",
+      "store_schema": "0.4.0",
+      "store_name": "store_001",
+      "bytes": 313012224,
+      "md5": "1ea95f228cde3f865bb1ce00e6dd3f71",
+      "repo": "NewGraphEnvironment/knowledge",
+      "branch": "382-backlog-move-35-fraser-s-twice-filed-rep",
+      "head_sha": "813e25d9ac72a82a3519bdacbeb07b54ccacebb3",
+      "built_by": "cred::crd_store_push()",
+      "date_completed": "2026-12-07T00:30:08Z"
+    }
+  }
+} 
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmphSBlx1/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+Uploading fraser.duckdb (299 MB)
+Manifest updated -- now holds: fraser, vca_refs, peace, pine, habitat_modelling, temperature, flow, bull_trout_grayling, sturgeon, statistics, westslope_cutthroat, bull_trout, fish_passage, coho, sockeye_kokanee
+Warning messages:
+1: fraser.duckdb records no ragnar version (built before cred stamped one) -- recording this session's ragnar 0.4.0, which may not be the one that built it. A rebuild with crd_store_build(), or a crd_store_update() that changes the store, stamps it. 
+2: fraser.duckdb records no ragnar version (built before cred stamped one) -- recording this session's ragnar 0.4.0, which may not be the one that built it. A rebuild with crd_store_build(), or a crd_store_update() that changes the store, stamps it. 

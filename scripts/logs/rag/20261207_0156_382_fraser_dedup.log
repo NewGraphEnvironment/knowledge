@@ -1,0 +1,40 @@
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmpT8JI5K/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+store fraser: 283 documents, 11 duplicate reportId(s), 11 document(s) to drop
+ doc_id         base   rid            twin
+      1 5BIEZP77.pdf 23056 BOWR__23056.pdf
+      2 5B4FTHGM.pdf 10110 WILL__10110.pdf
+      6 6RF3BQIE.pdf 14725 TABR__14725.pdf
+     11 A3V9DXWS.pdf 23005 BOWR__23005.pdf
+     18 DTXP7D8B.pdf   214   WILL__214.pdf
+     20 FWBET8JJ.pdf 10632 MCGR__10632.pdf
+     24 IJ8AJDWV.pdf 19694 MCGR__19694.pdf
+     26 CTQBWWZF.pdf 51910 BOWR__51910.pdf
+     30 NTF6DDGF.pdf 34087 BOWR__34087.pdf
+     43 VP34CQIK.pdf 59227 WILL__59227.pdf
+     77        0.pdf 52388 WILL__52388.pdf
+[1] TRUE
+backup -> data/rag/fraser.duckdb.bak
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmpT8JI5K/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+[1] 0
+  deleted 751 row(s) from embeddings
+  deleted 11 row(s) from documents
+deleted: documents 283 -> 272 | chunks 22883 -> 22132
+rebuilding vss + fts indexes ...
+store is 299 MB (not compacted — see note in this script)
+done. backup retained at data/rag/fraser.duckdb.bak
+Deduped locally only. Push before anything opens this store with VERIFY=TRUE:
+  ACTION=push STORE=fraser CONFIRM=TRUE Rscript scripts/0150-store.R
