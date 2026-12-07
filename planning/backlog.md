@@ -885,7 +885,7 @@ batches 13 and 23 ride: one regrade and one promotion carry all three. A full re
 word: the owner gave it for this retune at the 2026-12-04 pass's gate (option (a), 2026-12-05), so the move opens,
 after moves 13 and 27, and the promotion still waits on the owner's word after the candidates. #346's workbook-effort fix (move 32)
 changes the evidence recipe, so this batch's evidence build waits on it and carries it (an order, not a shared file).
-Move 38's batch 56 changes it again (#386's area), so the build waits on move 38 too and carries it.
+Move 38's batch 56 changes it again (a workbook site's area), so the build waits on move 38 too and carries it.
 A promotion appends to `data/archive_index.csv`. link's open work: its own retune
 of the GR, RB and KO MAD minima on wet's discharge, and its province-wide parent-gradient build. wet's open work: an issue
 asking for mean annual discharge on link's minimal network, so that thresholds are tuned on the discharge link classifies
@@ -1042,7 +1042,7 @@ store. A rebuild names each document by its attachment path, so `0154`, `0156` a
 group from harvest names, read it another way first, and so do `0152` (which dedups an ingest by its harvest name) and
 `0153` (whose `--from-store` reads harvest names out of a store); the instructions file's and `scripts/README.md`'s
 lines on `fraser` as a harvest store change, line edits named here in words; then the build, a comparison of document counts and texts with the
-harvest store, the push, and a rerun of the key map. Blocked by #372 and #373 (batch 52), so the move waits on move 35. Move 40 (#380) fixes `0153` and `0156` first, so it waits on move 40 too.
+harvest store, the push, and a rerun of the key map. Blocked by #372 and #373 (batch 52), so the move waits on move 35. Move 40 fixes `0153` and `0156` first, so it waits on move 40 too.
 It changes what move 11's report-priority scripts read (`0154`, `0161`), so move 11, parked on the owner's word, waits
 on it, and what move 28's `0153` reads, so move 28 waits on it too. The move is its own umbrella: one issue, no umbrella filed. Gate: how a cred-built `fraser` carries each
 document's watershed group.
@@ -1088,7 +1088,8 @@ counted as fish caught. One rerun of `0220`, `0225`, `0250` (its outputs byte-id
 recipe: move 8's evidence rebuild (batch 46) waits on this move and carries it, as it carries #346 (an order, not a
 shared file). #391 does not reach that table: report 17042's fractional totals are all species with no size-class
 group, which `0250` leaves out of it, so they change `data/fiss_site_species.csv`, the class table and
-`research/fdis_export.md` unless the gate finds whole-number estimates in grouped species. #386's area also reaches
+`research/fdis_export.md` unless the gate finds whole-number estimates in grouped species (the report's three rows in
+that table, GR counts of 1 at sites 72, 77 and 79, are the ones to check). #386's area also reaches
 `data-raw/grayling_workbook_use.R`, which reads `area_m2` against the tuning's area range, and through it
 `data/gr_use_workbook.csv` and `research/grayling_habitat.md`, as #346's fix did. The reruns go `0220`, a commit,
 `0225` (which refuses uncommitted inputs), `0250` (which reads `0220`'s tables), then the class script. #381 and #386

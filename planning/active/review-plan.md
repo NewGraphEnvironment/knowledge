@@ -9,7 +9,8 @@ Each finding was probed before it was folded or declined.
 ## Blocker
 
 - **B1. #391 does not reach `data/fiss_evidence.csv`.** Probed: `scripts/0250-fiss-evidence.R:300` filters
-  `!is.na(species_group)`; the table holds 0 rows of report 17042 and no fractional `n_caught`. Folded: the evidence
+  `!is.na(species_group)`; the table holds no fractional `n_caught` (its three rows of report 17042 are GR counts of 1, corrected at the
+  build's code-check round 1). Folded: the evidence
   claim rests on #386 alone in the premise bullet, batch 56, move 8's row, the top three and umbrella 38's draft. The
   move 8 edge stands on #386.
 

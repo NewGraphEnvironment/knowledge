@@ -51,7 +51,7 @@ Sweep: 4 moves, 5 batches, 0 closures, 81/81 placed
   - `scripts/0310-evidence-build.R` reads `knw_fiss_visits()` on `data/fiss_evidence.csv`, so #386's area changes the
     evidence recipe that move 8's evidence rebuild (batch 46) carries, as #346 did. #391 does not (corrected by the Plan
     review): report 17042's 120 fractional rows are all species with no size-class group (RSC, LNC, LSU, LKC, NSC),
-    which `scripts/0250-fiss-evidence.R:300` leaves out of `data/fiss_evidence.csv` (0 rows of report 17042 there), so
+    which `scripts/0250-fiss-evidence.R:300` leaves out of `data/fiss_evidence.csv` (none of them there: its three rows in that table are GR counts of 1), so
     they reach `data/fiss_site_species.csv`, the class table and `research/fdis_export.md` only.
 - Peer repos' open work on the new batches' subjects: link (nothing on the workbook reads or the class-3 load); fresh
   has an open issue on its loader's bcfishobs stage, which fails against a current bcfishobs checkout (its Makefile is
