@@ -204,7 +204,7 @@ data-raw/store_key_map.R  join fraser's documents to their Zotero items -> data/
 0150  ACTION=build STORE=fish_passage COLLECTIONS=HJZKI75D                                then ACTION=push
       (passage_limits alone: where the access gradients come from and the leap and speed behind them, #234)
 0150  ACTION=build STORE=pine COLLECTIONS=M4MDENDH                                       then ACTION=push
-      (Fisheries/pine: the five grayling and crossing reports the store held, #375)
+      (Fisheries/pine: the five reports the harvest store held, #375)
 0150  ACTION=build STORE=peace COLLECTIONS=TU9SEDAI                                      then ACTION=push
       (Fisheries/peace: the items behind the documents the harvest store held, New Graph's five reports on their
        own items, the four whose repositories publish a PDF with that PDF, #376)

@@ -95,8 +95,9 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
   (`V99NSE84`, `CQXEXDQ8`, `K9GF8QAW`, `YYXBQE24`, `DD8VHZGY`, keys Better BibTeX derived), which the plan's read had
   missed: `peace`'s copies were named by EcoCat report id or by an attachment key outside the group, so none joined
   them. Filing new items would have made the twice-filed items this move removes, so no `peace_additions.csv` was
-  written: the existing items joined `peace`'s collection, each holding its report repository's published PDF (two
-  uploaded where the item had none, a `replace` row where it held an earlier version, two already held one). None of
+  written: the existing items joined `peace`'s collection. The four whose repositories publish a PDF hold that PDF (two
+  uploaded where the item had none, a `replace` row where it held an earlier version, one already held it); the 2020
+  Parsnip report's repository publishes HTML only, and its item keeps the PDF it held, dated as the site is. None of
   the five repositories carries a `CITATION.cff`, and the items' metadata was left as it was.
 
 ## Phase 1: Batch 52, fraser's copies dropped and the store pushed (#373)

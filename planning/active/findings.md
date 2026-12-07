@@ -202,8 +202,9 @@ nearly every key and cite none, so a `.bib` entry alone counts as uncited.
   document, all 0 characters in the old store, so nothing searchable was lost; their OCR is #397. Of the 100
   documents that pair, 89 are the same attachment, whose text differs only by the reader (5-word shingles of the old
   document found in the new: median 0.90, range 0.28 to 1.00; the old store was ingested by `0151`'s path); the other
-  11 are the two scans now OCRed, the four EcoCat copies now the published versions (0.66 to 0.87), the 2020 report on
-  its item's PDF (0.92), and the three that followed merges (8088's second copy, the FWCP copy, `FK5CABQ2`).
+  11 are the two scans now OCRed, the four EcoCat copies now the published versions (0.66 to 0.87), the earlier version
+  of the 2023 report (`F5RQI6F7`) now the published one (0.66), the 2020 report on its item's PDF (0.92), and the three
+  that followed merges (8088's second copy, the FWCP copy, `FK5CABQ2`).
 - **`pine` and `peace` leave the key map**, which covers `fraser` alone (272 rows, none `ambiguous`, none `none`).
 
 ## Errors Encountered
