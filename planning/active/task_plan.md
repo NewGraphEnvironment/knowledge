@@ -158,21 +158,21 @@ bucket, a private repository) is a verdict of its own, never a held claim.
 
 ## Phase 3: Verify
 
-- [ ] `research_check.sh research/stream_temperature.md` prints a line ending `OK` (today `FLAG age`) and
+- [x] `research_check.sh research/stream_temperature.md` prints a line ending `OK` (today `FLAG age`) and
   `research_check.sh --added origin/main research/stream_temperature.md` prints nothing, both on the committed file
-- [ ] `grep -n "NGE" research/stream_temperature.md research/README.md` finds nothing in the file or in its row
+- [x] `grep -n "NGE" research/stream_temperature.md research/README.md` finds nothing in the file or in its row
   (other rows are not this issue's); `grep -n "skeena-stream-temp" research/stream_temperature.md` finds only the two
   public memo URLs; `grep -nE "/Users|~/|/home/|localhost" research/stream_temperature.md` finds nothing; and
   soul's `private_refs.sh` on the branch's diff reports nothing (its usage is in its header)
-- [ ] Every figure taken from wet or a model carries an "as of" phrase: a grep of the file's figure lines against the
+- [x] Every figure taken from wet or a model carries an "as of" phrase: a grep of the file's figure lines against the
   claim table, listing any without one
-- [ ] A claim table in `findings.md`: every sentence the file changed or kept, with its verdict and the source read
+- [x] A claim table in `findings.md`: every sentence the file changed or kept, with its verdict and the source read
   (the file's counts and quantifiers walked one by one: "three repos", "30–60×", "47 items", "306 stations",
   "none of the three code bases")
-- [ ] Every cross-reference resolves: each `repo#N` in the file returns, through `gh issue view`, the state the file
+- [x] Every cross-reference resolves: each `repo#N` in the file returns, through `gh issue view`, the state the file
   implies; each `https` URL and DOI ends in a final 200 through `curl -IL`; each file or heading another research
   file, `research/README.md` or wet's files cite is still there in the file as revised
-- [ ] At the PR, `git merge-base` and a merge of `origin/main`: four other moves list `research/README.md`, so the
+- [x] At the PR, `git merge-base` and a merge of `origin/main`: four other moves list `research/README.md`, so the
   one-row edit is checked for conflict
 
 ## Validation
