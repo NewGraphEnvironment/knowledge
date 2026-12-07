@@ -23,13 +23,13 @@ No plan gate in this pane (a reviewed park for a plan gate at the resume). Each 
 - [x] Case (g): set `serve_trashed`; assert the children read returns the trashed PDF (so the pass cannot be vacuous), that `has_pdf` is false for it, and, beside a live stored PDF, that `has_pdf` is true; its docstring line says it now reaches the `deleted` skip
 - [x] Case (w), failed-upload sub-case: also assert `s3-403` and `0/2 attached` are in the output, so a failure of any other kind (an empty attachment left live with no upload tried) fails the case
 - [x] New case (af), registered once (32 cases): (A) a report whose only top-level item carrying its id is a standalone attachment (`collections` set, `url` with the report id) is filed as a new report item and nothing is attached under the attachment; (B) a real parent holding a stored file plus a standalone attachment carrying the same id reads `1 filed`, `0 ambiguous` in the header line and writes nothing. Added to the docstring's case list and to its line-19 list of cases that run `0153`'s `__main__`, and to `CASES`
-- [ ] Commit the check script, then run it red on the unmodified `0153` and `0270` for (af) (A: no report item, children under the attachment; B: `1 ambiguous`), and in a detached worktree with the defect restored for (g) (the `deleted` skip removed) and (w) (`{"s3": "url"}` in place of the 403); results in `findings.md`
+- [x] Commit the check script, then run it red on the unmodified `0153` and `0270` for (af) (A: no report item, children under the attachment; B: `1 ambiguous`), and in a detached worktree with the defect restored for (g) (the `deleted` skip removed) and (w) (`{"s3": "url"}` in place of the 403); results in `findings.md`
 
 ## Phase 2: the definition and the headers
-- [ ] `scripts/0153-reports-to-zotero.py` `collection_reports()`: a top-level `attachment` or `note` is not a parent; the docstring says so and that `data-raw/store_key_map.R` holds a matching definition in SQL. Re-run (af) green, and (af) red again with the filter removed
-- [ ] `scripts/0153-reports-to-zotero.py` summary line, `WHY ALL DOCUMENTS` heading and body: say what the default attaches (above), what it skips and where the skipped are listed, and that `--all-docs` attaches every document; "so the record is complete" goes
-- [ ] `scripts/README.md` (step-list line 19, the `0153` section, the "several documents" bullet) and `CLAUDE.md`'s "An EcoCat report is several documents": the same, in each file's own wording, read against `select_docs()`
-- [ ] `scripts/0156-rag-dedup.R`: the `OUTPUT` line and the `HOW:` paragraph say the store is deduped and reindexed and is not compacted, and point at the "NOT COMPACTED" note
+- [x] `scripts/0153-reports-to-zotero.py` `collection_reports()`: a top-level `attachment` or `note` is not a parent; the docstring says so and that `data-raw/store_key_map.R` holds a matching definition in SQL. Re-run (af) green, and (af) red again with the filter removed
+- [x] `scripts/0153-reports-to-zotero.py` summary line, `WHY ALL DOCUMENTS` heading and body: say what the default attaches (above), what it skips and where the skipped are listed, and that `--all-docs` attaches every document; "so the record is complete" goes
+- [x] `scripts/README.md` (step-list line 19, the `0153` section, the "several documents" bullet) and `CLAUDE.md`'s "An EcoCat report is several documents": the same, in each file's own wording, read against `select_docs()`
+- [x] `scripts/0156-rag-dedup.R`: the `OUTPUT` line and the `HOW:` paragraph say the store is deduped and reindexed and is not compacted, and point at the "NOT COMPACTED" note
 
 ## Phase 3: verify
 - [ ] `python3 data-raw/zotero_upload_check.py` passes 32 of 32, run from the repo root

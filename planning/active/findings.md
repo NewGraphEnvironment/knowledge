@@ -23,6 +23,31 @@ Plan in the issue body (all unticked):
 - `pdf_children()` (`0270`, line 274): skips `d.get("deleted")`, but the fake's `children()` filters deleted children out before serving, so the skip is never reached; case (g) calls `has_pdf` and passes either way.
 - Case (w) second half: `Fake({"s3": "http"})` makes `urlopen` raise a 403, which `upload()` returns as `s3-403` (0153 line 329); the case asserts only that the empty attachment is not trashed.
 
+## Red proofs (2026-12-07, check script at 105c3552, detached worktrees)
+
+| Case | Defect restored | Result |
+|---|---|---|
+| (g) | `deleted` skip removed from `pdf_children` (0270) | FAIL (g) "a trashed PDF counts as present"; 31 of 32 other than (af) (30 of 32 with (af) red on the unmodified 0153) |
+| (w) | `{"s3": "url"}` in place of the 403 (empty attachment left live, no `s3-403`) | FAIL (w) "the upload did not fail as the fake makes it fail" |
+| (af) A | unmodified 0153 | FAIL: `report items for 120: []` (the lone standalone attachment read as a parent, documents filed under it) |
+| (af) B | unmodified 0153 | `1 targeted \| 0 filed \| 0 new \| 0 to re-file \| 1 ambiguous`, parents K0000001,K0000003 |
+| (af) | `itemType in (attachment, note)` skip removed from 0153 after the fix | FAIL (af) `report items for 120: []`; 31 of 32 |
+
+With the fix: 32 of 32. The old check script passed 31 of 31 with the `deleted` skip removed (the issue's own measurement); not re-run.
+
+## Facts the wording rests on (read from the code, 2026-12-07)
+
+- A file over `MAX_MB` is skipped inside `attach()` and shows only as `skip-<n>MB` in the status line; `select_docs()`'s `skipped` (the Extra list, new items only) holds the documents the selection leaves out.
+- `--all-docs` ignores the selection, not `MAX_MB`; only `chosen[0]` when it is a PDF is exempt from the cap.
+
+## Grep survivors (Phase 3)
+
+`git grep -i -E "all documents|every document|files all of them|all of the report|record is complete|compact"` outside `planning/archive/`, `scripts/logs/`, `planning/active/`. Rewritten: `0153` lines 6, 15-30, `scripts/README.md` lines 19, 258-262, 772, `CLAUDE.md` line 330, `0156` lines 25 and 29. Survivors, by reason: `0156`'s "NOT COMPACTED" note and its `message` (the body, true); `0150-store.R` line 31, `CLAUDE.md` lines 322 and `scripts/README.md` line 361 (cred 0.8.1's compacting update); `CLAUDE.md` 270, `scripts/README.md` 290, 323, 351 and `0154` line 87 ("every document" of the store, not of a report); `scripts/README.md` line 774 (the harvest, "Widening the harvest to all documents is open work"); `0153` line 528 (the `--all-docs` help string, true); `planning/backlog.md` 113, 273, 958, 1157-1158 (history and the move's own description); `CLAUDE.md`'s synced convention blocks (`/compact-prep`, compaction of the session); `data-raw/site_gradient_check.R` (a function named `compact`), `data/rag_priorities.gpkg`, `research/bull_trout_redds.md` and `research/grayling_spawning.md` (substrate compaction), `scripts/wf_farm_priority.js` (a "compact" target form).
+
+## Declined, for a later issue
+
+The `deleted` guard at `collection_reports()` (0153) is an unreached skip too: the fake's collection listing never serves trashed children, and serving them there changes the meaning of cases (u) and others. Named in the PR body.
+
 ## Errors Encountered
 
 | Error | Resolution |

@@ -16,7 +16,7 @@ This file is the run order and the wiring.
 0110  GNIS name-collision QA (before any name search)
 wf_report_harvest.js / wf_bowr_mcgr_harvest.js   harvest reports  -> <extent>__<reportId>.pdf
 0152  dedup-ingest the harvested PDFs into a ragnar store
-0153  file the reports to Zotero (ALL documents)  <- do not skip; see below
+0153  file the reports to Zotero (main PDF + data files)  <- do not skip; see below
 wf_farm_priority.js                          farm priority/crossing tables out of the PDFs
 0161  reconcile farmed rows -> PSCIS, stamp watershed_group_code
 0162  spatialize -> rag_priorities.gpkg
@@ -255,8 +255,12 @@ A report is reachable from more than one place; using only one axis misses repor
 - Needs Ollama up (`nomic-embed-text`)
 
 ## 0153-reports-to-zotero.py
-- Files each harvested report into its watershed-group Zotero collection, **with every document
-  EcoCat serves for it attached** — main report + appendices + map sheets + data files
+- Files each harvested report into its watershed-group Zotero collection, **with its main report PDF and its data
+  files attached**: every `xls xlsx zip csv doc docx` file and exactly one PDF (a name saying report or final and not
+  appendix, attach, map, plate, figure, photo or overview; else the first such PDF; else the first PDF). The other PDFs
+  (appendices, map sheets) are skipped, listed in a new item's Extra with the EcoCat link (a re-file writes no Extra),
+  and a file over `MAX_MB` (25) is skipped at upload, the main report excepted. `--all-docs` attaches every document (the
+  size cap still holds).
 - `python3 0153-reports-to-zotero.py --from-store data/rag/fraser.duckdb` (or `--reports COTR:137,157`)
 - Idempotent (#334): one listing of the collection (live children only, each with its `md5`) sorts each report, by
   its report id in either form the library uses (`EcoCat reportId: N`, `EcoCat reportId N; extent X`, `reportId=N`,
@@ -765,7 +769,7 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
 - **Don't harvest NGE's own reports from EcoCat** — they're stale; sync from the repo instead.
 - **An EcoCat report is usually SEVERAL documents** — 3 to 19 observed (report `163` has 19): main
   report, appendices, 1:20k map sheets, and `.xls`/`.zip` data files. The harvest workflows take only
-  the **first** PDF, so the rag store holds one document's text per report; `0153` files all of them
-  to Zotero. Two consequences: (a) the first PDF is not always the main report — report `52264`'s is
+  the **first** PDF, so the rag store holds one document's text per report; `0153` files the main PDF and the data
+  files to Zotero (every document with `--all-docs`). Two consequences: (a) the first PDF is not always the main report — report `52264`'s is
   `Appendix1`; (b) the FPCI form spreadsheets carrying per-site *no fish captured* comments and the
   inventory map sheets are **not** in the rag. Widening the harvest to all documents is open work.
