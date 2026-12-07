@@ -20,11 +20,11 @@
 ### Resume
 
 ```
-Continue knowledge#383 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `383-research-stream-temperature-md-re-verify`,
+Continue knowledge#383 from its parked PWF baseline. Repo (the main checkout), branch `383-research-stream-temperature-md-re-verify`,
 parked 2026-12-07 by `/planning-init knowledge#383 park review`, branched from origin/main at 770dfe4.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd <main checkout> && git fetch -q origin
 git worktree list | grep -F '[383-research-stream-temperature-md-re-verify]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-383 383-research-stream-temperature-md-re-verify and cd there
 git checkout 383-research-stream-temperature-md-re-verify   # fails: the branch is not on origin

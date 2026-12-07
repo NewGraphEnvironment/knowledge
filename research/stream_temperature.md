@@ -1,6 +1,6 @@
 # Stream temperature: what the network models do, and what New Graph holds
 
-**Verified:** 2026-12-07 (model code, memos, Zenodo records and issue states read 2026-12-06 to 2026-12-07; wet at 0.11.0, link at 0.107.1; the Zotero collection read from a copy of the local library with its write-ahead log, the store from the bucket's manifest, the evidence rows at `770dfe4`) · **Issues:** NewGraphEnvironment/wet#36, NewGraphEnvironment/wet#40, NewGraphEnvironment/link#21, #20, #383 · **Produced by:** reading `fish-passage-22` (model code at `526d02c`; its tip `072b7ba` adds only a bibliography change and a settings file), `fish-passage-22b` (model code at `1464c9d`; tip `e141e05`, the same two kinds of change) and the Skeena model's code (not public; read at its 2026-06-16 commit `fe587e5`), the two rendered memos ([hill_etal2024Spatialstream](https://www.poissonconsulting.ca/analyses/fish-passage-22b/), [hill_etal2025Spatialstream](https://www.poissonconsulting.ca/analyses/skeena-stream-temp-25/)), wet's [research files](https://github.com/NewGraphEnvironment/wet/tree/v0.11.0/research), and a read-only copy of the group library.
+**Verified:** 2026-12-07 (model code, memos, Zenodo records and issue states read 2026-12-06 to 2026-12-07; wet at 0.11.0, link at 0.107.1; the Zotero collection read from a copy of the local library with its write-ahead log, the store from the bucket's manifest, the evidence rows at `770dfe4`) · **Issues:** NewGraphEnvironment/wet#36, NewGraphEnvironment/wet#40, NewGraphEnvironment/link#21, NewGraphEnvironment/knowledge#20, #383 · **Produced by:** reading `fish-passage-22` (model code at `526d02c`; its tip `072b7ba` adds only a bibliography change and a settings file), `fish-passage-22b` (model code at `1464c9d`; tip `e141e05`, the same two kinds of change) and the Skeena model's code (not public; read at its 2026-06-16 commit `fe587e5`), the two rendered memos ([hill_etal2024Spatialstream](https://www.poissonconsulting.ca/analyses/fish-passage-22b/), [hill_etal2025Spatialstream](https://www.poissonconsulting.ca/analyses/skeena-stream-temp-25/)), wet's [research files](https://github.com/NewGraphEnvironment/wet/tree/v0.11.0/research), and a read-only copy of the group library.
 
 ## The three model repos
 
@@ -11,10 +11,11 @@
 | the Skeena model (code not public) | Skeena, 2015–2025 | ECCC hydrometric (water-temp-bc), 17 stations × 553 weeks, about 40 % of the grid estimated | 3-parameter air2stream, no discharge; a second Stan file (2026-06-16) fits the same recursion with a nugget and no network term, for comparison | `hill_etal2025Spatialstream` |
 
 The sites × weeks are each memo's convergence-table `n` (3,297 = 21 × 157; 9,401 = 17 × 553). The Skeena share
-estimated follows from its `K` of 3,802 parameters, 61 of them not missing weeks (3,741 of 9,401 weeks, 39.8 %).
+estimated is its `y_mis` count in the memo's sensitivity table, 3,792 of 9,401 weeks (40.3 %).
 Zenodo's 10.5281/zenodo.6426023 is the record's concept DOI and resolves to version 6426024 (CC BY 4.0, 2019–2021).
 
-The three share one structure, fitted in Stan:
+22b and the Skeena model share one structure, fitted in Stan (`fish-passage-22` replaces the recursion with the
+logistic curve of the same week's air temperature):
 
 - **Weekly recursion per site.** The weekly change in water temperature is
   `ΔW = a1_s + a2_s·A − a3_s·W_prev` (Skeena). 22b divides it by `(Q/Q̄)^a4_s`. It starts from one shared
@@ -52,10 +53,10 @@ mean GSDD by year runs 1,815 (2020) to 2,233 (2023). By site it runs from 1,029 
 - The grid takes in every site-week inside the date window. A station observed 2010–12 and 2014–20 gets
   predictions for 2012–14 from its fitted parameters and ERA5-Land. About 40 % of the Skeena grid is
   estimated this way.
-- **The predicted series is open-loop.** In the Stan code `eTemp` runs forward from week 1 on air
-  temperature and the fitted parameters, and `ePrediction` is a draw around it with the residual covariance.
-  Neither uses an observation or a `y_mis`, so, given the fitted parameters, readings either side of a gap and
-  other stations that week do not move the predicted series.
+- **The predicted series is open-loop.** In the 22b and Skeena Stan code `eTemp` runs forward from week 1 on
+  air temperature and the fitted parameters. The Skeena files also draw `ePrediction` around it with the
+  residual covariance. Neither uses an observation or a `y_mis`, so, given the fitted parameters, readings
+  either side of a gap and other stations that week do not move the predicted series.
 - **The missing weeks are estimated beside it.** The model estimates each missing week (`y_mis`) from the
   stations observed that week. The prediction script prints the model's coefficients without those rows
   (`filter(!(str_detect(term, "y_mis")))`, in `predict-air2stream.R`); its water-temperature plot predicts from
@@ -83,11 +84,11 @@ mean GSDD by year runs 1,815 (2020) to 2,233 (2023). By site it runs from 1,029 
 - wet 0.11.0's research compares its station GSDD with the Skeena model's at the 17 sites: the site means correlate at 0.997 and
   all 17 lie in the memo's 95 % intervals. By year the two differ by up to 191 °C-days (2024), and the
   comparison is being rerun on wet's screened fill (wet#276).
-- `fish-passage-22` issue #18 (open) says the logistic model runs warm in the warming phase, which would
-  raise GSDD.
+- `fish-passage-22` issue #18 (open) says the logistic model tends to overestimate water temperature in the warming phase, which could lead to
+  overestimating GSDD.
 
 **Time step: weekly.** `week = day %/% 7 + 1` with `day` counted from 1, continuous across years, so week 1 is
-six days long. Anything daily, wet#36 included, needs either a daily step or an explicit weekly product.
+six days long. Anything daily needs either a daily step or an explicit weekly product.
 
 ## What wet does for the same limits
 
@@ -98,7 +99,7 @@ wet 0.11.0 answers four of them for the stations it holds, in its own files
 
 - **Daily gap-filling.** `wet_temp_fill()` runs the three-parameter air2stream open-loop, then a Kalman
   smoother that restarts from each observed day and takes the other stations of the sub-drainage as peers
-  (wet#40). Held out at 1,005 station-years (2026-12-03), a 7-day gap has a daily RMSE of 0.49 °C against 1.31 for
+  (wet#40). From a truth set of 1,005 station-years (2026-12-03; 983 scored for the 7-day gap), a 7-day gap has a daily RMSE of 0.49 °C against 1.31 for
   air2stream alone. For a whole missing season its GSDD is no better than air2stream's.
 - **A station with no record.** Parameters predicted from catchment traits miss GSDD by about 295 °C-days at
   209 held-out stations (97 with a station's own parameters, 413 with the population mean; 2026-11-25, on the
@@ -140,12 +141,12 @@ distance script, and logger-cleaning literals.
 ## What New Graph holds besides the models
 
 - **Observed data.**
-  - water-temp-bc holds ECCC water temperature at 306 stations from 2002, mostly hourly
+  - water-temp-bc holds ECCC water temperature at 344 stations, 2002–2025 (wet's read of 2026-12-03), mostly hourly
     (`canonical/Parameter=5/`); `wet_temp_daily()` reads it, as it does two logger series: the Nechako loggers
     (Zenodo 10.5281/zenodo.15053907, 32 sites, 2019–2024, which hold the 24 sites of the record the models read)
     and the Upper Bulkley loggers (18 sites, 2016–2025). Weigert Creek has no logger record here.
-  - FDIS and FISS spot temperatures (`water_temp_c`, `temperature_c`) are parsed in this repo into the evidence
-    tables; no rule or score reads them (searched `R/`, `scripts/` and `data-raw/`, 2026-12-07).
+  - FDIS and FISS spot temperatures (`water_temp_c`, `temperature_c`) are parsed in this repo into the visit and
+    site tables; no rule or score reads them (searched `R/`, `scripts/` and `data-raw/`, 2026-12-07).
   - Weigert Creek recorded 693.5 °C-days across a logger deployment, not a growing season, against the 575–600
     thermal units of WCT emergence (Thorley et al. 2022); `thermal_requirements.md` says how to compare them.
 - **Evidence.** `data/literature_evidence.csv` holds 270 rows on temperature (217 temperature, 39 degree-day and

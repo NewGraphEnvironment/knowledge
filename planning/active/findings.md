@@ -57,9 +57,9 @@ Stan file with a nugget and no network term, added "for comparison"), the 2025 S
 |---|---|---|
 | repo table: 22 (24 sites, logistic Mohseni, correlated site effects, memo not published) | held; "24 sites" is the Zenodo record's, what 22 used was not counted; memo URL 404 | `temperature.stan` (logistic `eAlpha/(1+exp(eGamma(eBeta-A)))`, LKJ-correlated effects); Zenodo API record 6426024; address probed |
 | 22b: 21 sites × 157 weeks, 4-parameter air2stream with discharge | held | memo convergence `n` 3,297 = 21 × 157; `ssn-air2stream.stan` `a4`, `discharge^a4` |
-| Skeena: 17 × 553, 3-parameter, no discharge, 60 % observed | held (17 × 553 = 9,401; "40 % of the grid" derived: K 3,802 − 61 other parameters = 3,741 missing weeks = 39.8 %) | memo Table 4; `ssn-air2stream.stan` |
+| Skeena: 17 × 553, 3-parameter, no discharge, 60 % observed | held (17 × 553 = 9,401; "40 % of the grid": the memo's sensitivity table lists `y_mis` at 3,792 terms = 40.3 %; round 1 corrected an earlier derivation from K) | memo Table 4; `ssn-air2stream.stan` |
 | Skeena years "2015–2025.07" | moved to "2015–2025" (memo text: "between 2015 and 2025"; GSDD tables run 2015–2024) | memo |
-| shared structure: recursion, shared initial temperature, floor at 0, random effects without covariates, ERA5-Land nearest cell, PCIC `ACCESS1-0_rcp85`, nugget + tail-down on km, `y_mis` | held | both Stan files, `prepare-data.R`, 22b report source; the covariance form is `exp(−3d/range)` in all memos (now said) |
+| shared structure (round 1: holds for 22b and Skeena only; 22 has the logistic curve and no recursion, and `ePrediction` is in the Skeena files only): recursion, shared initial temperature, floor at 0, random effects without covariates, ERA5-Land nearest cell, PCIC `ACCESS1-0_rcp85`, nugget + tail-down on km, `y_mis` | held | both Stan files, `prepare-data.R`, 22b report source; the covariance form is `exp(−3d/range)` in all memos (now said) |
 | "abandoned before 22b: heat budget and 8-parameter air2stream, neither converged" | held | 22b report source ("full 8-parameter air2stream model did not converge"); 22 commit "Mechanistic temperature model (not converging)" 2024-10-21 |
 | GSDD rules (start above 5, end below 4) from weekly predictions with `gsdd` | held; wording tightened to the memo's | Skeena memo Data/Methods |
 | fitted values table (9,770 / 19,300 km; 1.37 / 0.835; 0.420 / 0.806; 1.43 / 1.16) | held, re-read; implied SDs recomputed: 1.433 and 1.161 | memo Table 3 of each |
@@ -80,7 +80,7 @@ Stan file with a nugget and no network term, added "for comparison"), the 2025 S
 | Skeena data URL 404 | held (re-probed 2026-12-07); water-temp-bc's read path `canonical/Parameter=5/` held per wet | curl |
 | hard-coded paths; manual segments; "~8 h" ERA5; Cholesky each week | held ("~8 hours?" is the script's own comment) | `header.R`, `ssnbler.R` line 93, `zzz-run-all.R` |
 | Reusable / study-specific lists | held, unchanged | code listings |
-| "water-temp-bc has 306 stations, hourly, from 2002; wet's station-temperature issue reads it" | held (README table: 306 stations from 2002-04; wet reads it) | README, wet research |
+| "water-temp-bc has 306 stations, hourly, from 2002; wet's station-temperature issue reads it" | **moved**: 344 stations, 2002–2025 (wet's read of 2026-12-03, in its research file at v0.11.0); 306 was the README's and wet's October count | README, wet research |
 | loggers: "Upper Bulkley, Nechako and Weigert Creek" | **moved**: wet reads the Nechako (32 sites 2019–2024) and the Upper Bulkley (18 sites 2016–2025); no Weigert logger record exists in wet or here | wet research; grep |
 | Zenodo 10.5281/zenodo.6426023 (24 sites) | held as a concept DOI that resolves to version 6426024; wet's 32-site record holds those 24 | Zenodo API, wet research |
 | "FDIS and FISS spot temperatures parsed and not used" | held, restated: carried into the evidence tables, read by no rule or score | grep of `R/`, `scripts/`, `data-raw/` |
