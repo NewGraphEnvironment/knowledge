@@ -1,0 +1,13 @@
+# after the fix to the pre-move check: 51630's rows
+F9V4WDAD beaudry2013Assessmentassignmenta                   merge-items would move 1 attachment(s) (64UB6N3T), add F9V4WDAD to ['5USQ8DRG', '7UFY2AG3'], record dc:replaces I2JGLSKW and trash it
+F9V4WDAD beaudry2013Assessmentassignmenta                   merge-items would add F9V4WDAD to [], record dc:replaces CJA8M5QM and trash it
+
+1 rows; 2 not done (dry run); 0 failed
+F9V4WDAD beaudry2013Assessmentassignmenta                   merge-items F9V4WDAD replaces I2JGLSKW, moved 64UB6N3T
+F9V4WDAD beaudry2013Assessmentassignmenta                   merge-items F9V4WDAD replaces CJA8M5QM
+
+1 rows; 2 not done; 0 failed
+attachments added:   
+attachments trashed: I2JGLSKW CJA8M5QM
+attachments moved:   64UB6N3T
+# exit 0

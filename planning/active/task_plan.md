@@ -107,21 +107,21 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
 
 ## Phase 2: Batch 52, the twice-filed reports merged (#372)
 
-- [ ] Read each of the 29 report ids' parents and the FWCP pair through a `crd_zot_snapshot()` copy: each copy's
+- [x] Read each of the 29 report ids' parents and the FWCP pair through a `crd_zot_snapshot()` copy: each copy's
   title, PDF md5, text (5-word shingles against the other copy), other attachments, collections and citation key.
   Search the group by title for copies with no report id (Beaudry 2013 and 2014 at least). Find every repository
   citing each key (a grep of every local checkout and GitHub code search), split into `.bib` entries and citations in
   text. Class each id as one work, different documents of one report, or different works, and name its kept item by
   the rule above. List the store documents that will read `none` after the merges, and the cred-built stores holding
   any copy. Write it all to `findings.md`: report ids, item keys and counts, other repositories never by name.
-- [ ] `0275`: `merge-items` moves the attachments a row names after the other copy, as the rule above says.
+- [x] `0275`: `merge-items` moves the attachments a row names after the other copy, as the rule above says.
   `--dry-run` says what would move. Prove it in a dry run on report 58639's pair, and prove that `main`'s `0275`
   refuses the same row.
-- [ ] Add a verdicts row for each merge (`merge-items`, or the `patch` pair where no copy holds a PDF), each row's
+- [x] Add a verdicts row for each merge (`merge-items`, or the `patch` pair where no copy holds a PDF), each row's
   `why` naming #372, its report id and the key kept, with decision 1's three report ids as the owner answered.
-- [ ] `0275 --dry-run --only <the new rows' items>`, then the live run, then a second run reading `done` throughout.
+- [x] `0275 --dry-run --only <the new rows' items>`, then the live run, then a second run reading `done` throughout.
   Wait for Zotero to sync before any read, since a build before the sync gives no sign it read the old state.
-- [ ] After the sync: every kept citation key unchanged, report id 52757 on `DWW6U2TF`, each trashed copy deleted.
+- [x] After the sync: every kept citation key unchanged, report id 52757 on `DWW6U2TF`, each trashed copy deleted.
 - [ ] Per decision 1: for each trashed key a committed document cites in its text, file an issue in the citing
   repository naming the swap (our own repositories, so no approval needed). Name them in #372's closing note in words.
 - [ ] `0150 ACTION=update` on each cred-built store the read listed (`bull_trout_grayling` and `habitat_modelling`

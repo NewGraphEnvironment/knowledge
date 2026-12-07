@@ -1,0 +1,47 @@
+ENVRJ3DM mackay_etal1998MidBulkleyDetailed                  merge       done
+TEEK5HKA hooft2015Fishpassage                               merge       done
+AQQGPKSX tritonenvironmentalconsultantsltd_1999Reconnaissance1a merge-items AQQGPKSX replaces J4UGZDJH
+H8M4MGP5 agraearthenvironmentalltd_1998120a                 merge-items H8M4MGP5 replaces RM52JQPV
+H8M4MGP5 agraearthenvironmentalltd_1998120a                 merge-items H8M4MGP5 replaces HGLU4WNZ, moved QLBT5RLP
+HBJPTW37 bchydro_morganm_r_1995CarbonCreek                  merge-items HBJPTW37 replaces 652MPRPR
+ENVRJ3DM mackay_etal1998MidBulkleyDetailed                  merge-items ENVRJ3DM replaces UJHD8ZSB
+ENVRJ3DM mackay_etal1998MidBulkleyDetailed                  merge-items ENVRJ3DM replaces VVLITEIM
+NB9NF8EJ r_m_vanschubertandt_j_newmanedienvironmentaldynamicsinc_2000FISHPRODUCTIONa merge-items NB9NF8EJ replaces HMR5NEN5
+N5VWQAJJ lheidlitennehband20001997Reconnaissance            merge-items N5VWQAJJ replaces CPG5ADIF
+CDS995B7 r_e_grahamengineeringltd_1997AccessManagement      merge-items CDS995B7 replaces 7CDK9MQX
+DQWT52C2 cezaryslugockieraforforestryltd_2002WorkCompletion merge-items DQWT52C2 replaces HTXHSZMQ
+V7QECUR2 r_j_drummondd_g_hickey1997FishPassage              merge-items V7QECUR2 replaces BEINHUPD
+34TR7EQE tritonenvironmentalservices1999BowronWatershed     merge-items 34TR7EQE replaces WKEHAHP7
+KFQLVT3X gaboury_etal1999Willowriver                        merge-items KFQLVT3X replaces I6U4ZSDF
+BG2EU9CJ dwbforestryservicesltd__hooftt_aitkenb_2007FishPassagea merge-items BG2EU9CJ replaces MN9BA98H
+BG2EU9CJ dwbforestryservicesltd__hooftt_aitkenb_2007FishPassagea merge-items BG2EU9CJ replaces XQP2PC2G
+UUQZPCQJ waberskidarrowsurveygroup1998FishHabitat           merge-items UUQZPCQJ replaces 4IUEQFBC
+4BPAPKZJ dwbforestryservicesltd__hoekstrak_2009ScientificFish merge-items 4BPAPKZJ replaces V9RDT5JS
+JFH5SDMT guppycrispins2009FishSalvage                       merge-items JFH5SDMT replaces Q6F3MATP
+ZNBK9JPW davisenvironmentalltd_2011MemoFile                 merge-items ZNBK9JPW replaces JJWKXC6Q
+2ZK7KDZI universityofnorthernbritishcolumbia_rankinl_1992PhlogeneticEcological merge-items 2ZK7KDZI replaces 82GFWH8M
+IGD2QX28 davisenvironmental2012WL1280720fish                merge-items IGD2QX28 replaces 837T9JWW
+TEEK5HKA hooft2015Fishpassage                               merge-items TEEK5HKA replaces H5MI67K4
+F9V4WDAD beaudry2013Assessmentassignmenta                   merge-items FAILED: F9V4WDAD holds no stored PDF: trashing I2JGLSKW could leave the work with none
+F9V4WDAD beaudry2013Assessmentassignmenta                   merge-items FAILED: F9V4WDAD holds no stored PDF: trashing CJA8M5QM could leave the work with none
+IWJYZFS6 beaudry2014Assessmentassignment                    merge-items IWJYZFS6 replaces TUPPMGTM
+IWJYZFS6 beaudry2014Assessmentassignment                    merge-items IWJYZFS6 replaces YQVI79FL
+IWJYZFS6 beaudry2014Assessmentassignment                    patch       set extra
+CP4ZESKQ carmanahresearchltd_1998SiteLevela                 merge-items CP4ZESKQ replaces 7MA9CHXI
+F5WWNW8K cascadiabiologicalservicesltd_2002Reconnaissance1  merge-items F5WWNW8K replaces ZXGI8AHK, moved TFC86SZC
+AJTTPI8P cascadiabiologicalservicesltd_20021999Reconnaissance merge-items AJTTPI8P replaces HQIRST3X, moved MM6WPM8K
+68NCXWR3 jasonhooftrpbiorpfnorthriverconsulting2014FISHPASSAGE merge-items 68NCXWR3 replaces FXXN4G5W
+5QI2M4EG macjedrzejczyk2020FishPresencea                    merge-items 5QI2M4EG replaces 979SCA42
+5QI2M4EG macjedrzejczyk2020FishPresencea                    merge-items 5QI2M4EG replaces ZD3SN6XP
+DWW6U2TF stamford_etal2017FWCPArctic                        merge-items DWW6U2TF replaces WVTFGPUT
+DWW6U2TF stamford_etal2017FWCPArctic                        merge-items DWW6U2TF replaces 5DJNPC7Y
+DWW6U2TF stamford_etal2017FWCPArctic                        patch       set extra
+A3VR5X2P beaudry2013Assessmentassignmentc                   patch       set collections, relations
+A7735EQR beaudry2013Assessmentassignmentd                   patch       set deleted
+THRY4WL3 beaudry2014Assessmentassignmenta                   patch       set collections, relations
+SXKLBW47 beaudry2014Assessmentassignmentb                   patch       set deleted
+
+31 rows; 40 not done; 2 failed
+attachments added:   
+attachments trashed: J4UGZDJH RM52JQPV HGLU4WNZ 652MPRPR UJHD8ZSB VVLITEIM HMR5NEN5 CPG5ADIF 7CDK9MQX HTXHSZMQ BEINHUPD WKEHAHP7 I6U4ZSDF MN9BA98H XQP2PC2G 4IUEQFBC V9RDT5JS Q6F3MATP JJWKXC6Q 82GFWH8M 837T9JWW H5MI67K4 TUPPMGTM YQVI79FL 7MA9CHXI ZXGI8AHK HQIRST3X FXXN4G5W 979SCA42 ZD3SN6XP WVTFGPUT 5DJNPC7Y
+attachments moved:   QLBT5RLP TFC86SZC MM6WPM8K

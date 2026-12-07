@@ -333,10 +333,10 @@ def do_merge_items(row, atts, dry):
     need_rel, need_coll = URI + other_key not in replaces, colls != sorted(keep.get("collections", []))
     if not need_rel and not need_coll and other.get("deleted") and not to_move:
         return "done"
-    # The duplicate goes to the trash only into an item that holds a stored PDF of its own, counting in a
-    # dry run the PDFs this row, or an earlier row of the run, would move onto it.
+    # The duplicate goes to the trash only into an item that holds a stored PDF of its own, counting the PDFs
+    # this row moves onto it (checked again after the move) and, in a dry run, those an earlier row would move.
     moving_pdf = [m for m in to_move if is_stored_pdf(get(m))]
-    if not (any(is_stored_pdf(c) for c in children(row["item"])) or (dry and (moving_pdf or row["item"] in pending))):
+    if not (any(is_stored_pdf(c) for c in children(row["item"])) or moving_pdf or (dry and row["item"] in pending)):
         raise RuntimeError(f"{row['item']} holds no stored PDF: trashing {other_key} could leave the work with none")
     if dry:
         if moving_pdf:

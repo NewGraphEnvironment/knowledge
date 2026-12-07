@@ -1,0 +1,31 @@
+OK  154    keep AQQGPKSX tritonenvironmentalconsultantsltd_1999Reconnaissance1a live=True rids=['154'] pdfs=1 | J4UGZDJH deleted=True
+OK  214    keep H8M4MGP5 agraearthenvironmentalltd_1998120a live=True rids=['214'] pdfs=2 | RM52JQPV deleted=True | HGLU4WNZ deleted=True QLBT5RLP->H8M4MGP5 md5same=True del=False
+OK  8088   keep HBJPTW37 bchydro_morganm_r_1995CarbonCreek live=True rids=['8088'] pdfs=1 | 652MPRPR deleted=True
+OK  8931   keep ENVRJ3DM mackay_etal1998MidBulkleyDetailed live=True rids=['8931'] pdfs=1 | UJHD8ZSB deleted=True | VVLITEIM deleted=True
+OK  10110  keep NB9NF8EJ r_m_vanschubertandt_j_newmanedienvironmentaldynamicsinc_2000FISHPRODUCTIONa live=True rids=['10110'] pdfs=1 | HMR5NEN5 deleted=True
+OK  10632  keep N5VWQAJJ lheidlitennehband20001997Reconnaissance live=True rids=['10632'] pdfs=1 | CPG5ADIF deleted=True
+OK  11418  keep CDS995B7 r_e_grahamengineeringltd_1997AccessManagement live=True rids=['11418'] pdfs=1 | 7CDK9MQX deleted=True
+OK  11430  keep DQWT52C2 cezaryslugockieraforforestryltd_2002WorkCompletion live=True rids=['11430'] pdfs=1 | HTXHSZMQ deleted=True
+OK  11639  keep V7QECUR2 r_j_drummondd_g_hickey1997FishPassage live=True rids=['11639'] pdfs=1 | BEINHUPD deleted=True
+OK  11657  keep 34TR7EQE tritonenvironmentalservices1999BowronWatershed live=True rids=['11657'] pdfs=1 | WKEHAHP7 deleted=True
+OK  14397  keep KFQLVT3X gaboury_etal1999Willowriver live=True rids=['14397'] pdfs=1 | I6U4ZSDF deleted=True
+OK  14725  keep BG2EU9CJ dwbforestryservicesltd__hooftt_aitkenb_2007FishPassagea live=True rids=['14725'] pdfs=1 | MN9BA98H deleted=True | XQP2PC2G deleted=True
+OK  19665  keep UUQZPCQJ waberskidarrowsurveygroup1998FishHabitat live=True rids=['19665'] pdfs=1 | 4IUEQFBC deleted=True
+OK  19694  keep 4BPAPKZJ dwbforestryservicesltd__hoekstrak_2009ScientificFish live=True rids=['19694'] pdfs=1 | V9RDT5JS deleted=True
+OK  23005  keep JFH5SDMT guppycrispins2009FishSalvage live=True rids=['23005'] pdfs=1 | Q6F3MATP deleted=True
+OK  23056  keep ZNBK9JPW davisenvironmentalltd_2011MemoFile live=True rids=['23056'] pdfs=1 | JJWKXC6Q deleted=True
+OK  23772  keep 2ZK7KDZI universityofnorthernbritishcolumbia_rankinl_1992PhlogeneticEcological live=True rids=['23772'] pdfs=1 | 82GFWH8M deleted=True
+OK  34087  keep IGD2QX28 davisenvironmental2012WL1280720fish live=True rids=['34087'] pdfs=1 | 837T9JWW deleted=True
+OK  50797  keep TEEK5HKA hooft2015Fishpassage live=True rids=['50797'] pdfs=1 | H5MI67K4 deleted=True
+OK  51630  keep F9V4WDAD beaudry2013Assessmentassignmenta live=True rids=['51630'] pdfs=1 | I2JGLSKW deleted=True 64UB6N3T->F9V4WDAD md5same=True del=False | CJA8M5QM deleted=True
+OK  51631  keep A3VR5X2P beaudry2013Assessmentassignmentc live=True rids=['51631'] pdfs=0 | A7735EQR deleted=True
+OK  51633  keep THRY4WL3 beaudry2014Assessmentassignmenta live=True rids=['51633'] pdfs=0 | SXKLBW47 deleted=True
+OK  51634  keep IWJYZFS6 beaudry2014Assessmentassignment live=True rids=['51634'] pdfs=1 | TUPPMGTM deleted=True | YQVI79FL deleted=True
+OK  51910  keep CP4ZESKQ carmanahresearchltd_1998SiteLevela live=True rids=['51910'] pdfs=1 | 7MA9CHXI deleted=True
+OK  52264  keep F5WWNW8K cascadiabiologicalservicesltd_2002Reconnaissance1 live=True rids=['52264'] pdfs=2 | ZXGI8AHK deleted=True TFC86SZC->F5WWNW8K md5same=True del=False
+OK  52313  keep AJTTPI8P cascadiabiologicalservicesltd_20021999Reconnaissance live=True rids=['52313'] pdfs=2 | HQIRST3X deleted=True MM6WPM8K->AJTTPI8P md5same=True del=False
+OK  58639  keep 68NCXWR3 jasonhooftrpbiorpfnorthriverconsulting2014FISHPASSAGE live=True rids=['58639'] pdfs=1 | FXXN4G5W deleted=True
+OK  59227  keep 5QI2M4EG macjedrzejczyk2020FishPresencea live=True rids=['59227'] pdfs=1 | 979SCA42 deleted=True | ZD3SN6XP deleted=True
+OK  FWCP   keep DWW6U2TF stamford_etal2017FWCPArctic live=True rids=['52757'] pdfs=1 | WVTFGPUT deleted=True | 5DJNPC7Y deleted=True
+
+0 bad
