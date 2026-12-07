@@ -36,3 +36,14 @@ file carries.
 - Key map rerun (no `ambiguous`), `0154` rerun (11 rows dropped), `0153` dry run 0 ambiguous.
 - Logs: `scripts/logs/rag/20261207_0275_382_*`, `20261207_0150_382_*`, `20261207_store_key_map.txt`,
   `20261207_0154_382_fraser.log`, `20261207_0153_382_fraser_dryrun.log`.
+
+## Phase 3, 2026-12-07 (UTC)
+
+- Tredger & Wightman 1977 OCRed (`ocrmypdf --deskew`, 48 pages, 5,632 words by `pdftotext`), uploaded by a `replace`
+  row (`ZGBHIQ7F` replaces `5QHVCWSE`); `0275` dry, live, then `done`.
+- `data/pine_members.csv`; `0270 --collection pine` created `M4MDENDH` under Fisheries with the five members.
+- `pine` built through cred: 5 documents, 2,285 chunks, none without text (the old store had 1,795 chunks and two
+  textless documents, Stuart & Chislett's and Tredger & Wightman's); Culling and Guppy hold the same text as before;
+  the FWCP document is now `DWW6U2TF`'s PDF (same text). `ACTION=check` 5 `ok`. Pushed (`17285479`).
+- The key map drops `pine`; rerun changes nothing else.
+- Logs this branch wrote were sanitized (home path as `~`, duckdb's tempdir notice dropped), as #223 did.

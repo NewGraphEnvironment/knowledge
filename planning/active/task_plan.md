@@ -136,18 +136,18 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
 
 ## Phase 3: Batch 53, pine rebuilt through cred (#375)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 382 <branch> --batch 53`. On a non-zero
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 382 <branch> --batch 53`. On a non-zero
   exit or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop.
-- [ ] OCR Tredger & Wightman 1977 (`ocrmypdf --deskew` into the ignored `data/rag/pdf/`). Add a `replace` row on its
+- [x] OCR Tredger & Wightman 1977 (`ocrmypdf --deskew` into the ignored `data/rag/pdf/`). Add a `replace` row on its
   item (attachment `5QHVCWSE`), run `0275` dry, then live, and wait for the sync.
-- [ ] `data/pine_members.csv` with the five keys and their sources (`culling1999BurntRiver`,
+- [x] `data/pine_members.csv` with the five keys and their sources (`culling1999BurntRiver`,
   `stamford_etal2017FWCPArctic`, `guppy2007PeaceRiver`, `stuart_chislett1979AspectsLife`,
   `tredger_wightman1977ReconnaissanceFish`), then `0270 --collection pine` (parent Fisheries), dry, then live, and
   wait for the sync.
-- [ ] `ACTION=build STORE=pine COLLECTIONS=<key> OVERWRITE=TRUE Rscript scripts/0150-store.R`. One document per live
+- [x] `ACTION=build STORE=pine COLLECTIONS=<key> OVERWRITE=TRUE Rscript scripts/0150-store.R`. One document per live
   PDF of the five items (an item holding several PDFs gives several), none without text, and `ACTION=check` all `ok`.
   Push, reading the result.
-- [ ] `data-raw/store_key_map.R` drops `pine` from `stores` and its listed entries in one commit. Rerun the map.
+- [x] `data-raw/store_key_map.R` drops `pine` from `stores` and its listed entries in one commit. Rerun the map.
 
 ## Phase 4: Batch 53, peace rebuilt through cred (#376)
 
