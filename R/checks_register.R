@@ -112,18 +112,36 @@
   if (length(v) && !anyNA(n)) n else v
 }
 
-# one key's tables for a register row, read as character with the named columns converted; a strict `$` and `[[`
-# so a column the table lacks is an error and never NULL
-.knw_checks_env <- function(row, key, root, settings) {
+# an environment for evaluating register and block expressions: base R only, with a strict `$` and `[[` for objects
+# of class `knw_strict`, so a column or element the object lacks is an error and never NULL (S3 dispatch from an
+# expression finds the methods here, where the expression is evaluated)
+.knw_strict_env <- function() {
   env <- new.env(parent = baseenv())
   strict <- function(x, name, ...) {
     if (!is.character(name) || length(name) != 1L || !name %in% names(x)) {
-      stop("no column `", name, "` in this table", call. = FALSE)
+      stop("no element `", paste(name, collapse = ""), "` here", call. = FALSE)
     }
     .subset2(x, name)
   }
-  assign("$.knw_check_table", strict, envir = env)
-  assign("[[.knw_check_table", strict, envir = env)
+  assign("$.knw_strict", strict, envir = env)
+  assign("[[.knw_strict", strict, envir = env)
+  env
+}
+
+# mark a list (recursively) or a data frame (not its columns) strict
+.knw_strict <- function(x) {
+  if (is.data.frame(x)) {
+    class(x) <- unique(c("knw_strict", class(x)))
+  } else if (is.list(x)) {
+    x[] <- lapply(x, .knw_strict)
+    class(x) <- unique(c("knw_strict", class(x)))
+  }
+  x
+}
+
+# one key's tables for a register row, read as character with the named columns converted, and the row's settings
+.knw_checks_env <- function(row, key, root, settings) {
+  env <- .knw_strict_env()
   tabs <- .knw_checks_tables(row$tables)
   cols <- .knw_split(row$columns)
   for (a in names(tabs)) {
@@ -137,8 +155,7 @@
            call. = FALSE)
     }
     for (cl in want) d[[cl]] <- utils::type.convert(d[[cl]], as.is = TRUE, na.strings = c("", "NA"))
-    class(d) <- c("knw_check_table", class(d))
-    assign(a, d, envir = env)
+    assign(a, .knw_strict(d), envir = env)
   }
   for (k in .knw_split(row$settings)) {
     assign(k, .knw_settings_value(settings$value[settings$key == k]), envir = env)

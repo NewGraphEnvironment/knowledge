@@ -118,7 +118,7 @@ test_that("a column or table the key lacks is an error, never NA", {
   # rather than reading NULL
   r <- mod(reg(), "direction", 1, "!summary$default_in_region && is.null(local({s <- summary; s$default_in_regio}))")
   expect_identical(.knw_checks_check(r), character())
-  expect_error(.knw_checks_eval("XX_rear", fixture_root(), reg = r), "default_in_regio")
+  expect_error(.knw_checks_eval("XX_rear", fixture_root(), reg = r), "no element `default_in_regio`")
   # a direction that is not one logical stops
   r <- mod(reg(), "direction", 1, "summary$default_ddev * !summary$default_in_region")
   expect_error(.knw_checks_eval("XX_rear", fixture_root(), reg = r), "one TRUE, FALSE or NA")

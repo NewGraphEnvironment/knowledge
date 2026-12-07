@@ -135,6 +135,47 @@ that reads `research/tuning/` skips under `R CMD check`. `yaml`, `ggplot2`, `gq`
 **Packages.** The stale-install check lists link (0.78.1 installed), wet and others as behind their releases. The
 work reads tracked tables and loads neither, so nothing is installed for it.
 
+## The claim walk: lines 1 to 231 of `research/chinook_rearing_tuned.md` (2026-12-07)
+
+Every number in these lines is #73's run on `fresh_default` (pick MAD ≥ 0.75 m³/s, ≤ 13 %, Q3 within 1 km); the
+published tables are the minimal network's run `20261103_0838` (≤ 9 %). So no number carries over as written: each
+claim is regenerated from the published tables, kept in chinook's block with an expectation, or history that stays in
+the archived copy.
+
+| lines | claim | verdict |
+|---|---|---|
+| 1-15 | header: dates, issues, producers, status | regenerated: the header line names `tune_run`, the grade record and the sources |
+| 17-34 | what to expect of juvenile chinook: the IP models' floors and limits, by literature row | kept in the block's prior, citing rows 120, 412, 403, 57, 37, 50 and 45 with their eight fields and line md5 (412 also a baselines source); every value a placeholder over the cited row; link's `default` printed from the tune table |
+| 36-44 | evidence: visits, detections, groups, the gradient-class rates, the near-river split | counts regenerated (summary: visits in, detections, groups, groups with both; tune table: visits modelled); the gradient-class rates and the near-river split read the ignored visit tables: history |
+| 46-55 | recommended rule, its departures, region size and spread, catch rates inside and outside, the two gates' shares | regenerated (summary, tune rows, `data/thresholds.csv` ranges); the gates' shares read the visit tables: history |
+| 57-61 | `default` and `default_tuned` outside the region; best without the exception; best width rule | regenerated: the register's first two checks and "the best rule without each part" |
+| 63-69 | the pick from link's flow start, and where the two starts part | regenerated (`rule_recommended_flow`, its row of the tune table) |
+| 71-73 | the picks at 1.96 SE | regenerated (`rule_196`, `rule_flow_196` of `data/thresholds.csv`) |
+| 75-83 | nested selection, extra seeds | regenerated through the register; the fold picks from `<key>_honest.csv` |
+| 84-88 | bootstrap shares by component | the exact rule's share regenerated (register, `reported`); the per-component shares are in no tracked table: history |
+| 89-93 | profiles | the figures' issue (#398); the page names the article's profile figure |
+| 94-103 | the joint curve's fit, its gate and its shape | the gate regenerated (register `curve_gate`); `curve_edf` printed; the shape's relative rates read the ignored curve: the article's figure until #398 |
+| 105-121 | what it is not | kept in the block, rewritten for the 9 % pick without the visit-table counts; the claims about #73's 13 % and #67's 15 % are history |
+| 117-146 | the gradient ladder (#67, `data/tune/grad_ext/`) | history: #67's evidence, not the published run's |
+| 147-159 | the intercept fit | history: a method fix (#73), in the methodology article and the archived record |
+| 161-173 | the grade: segments, walks, reference rate, graded km | regenerated: the grade record (walk, reference edges, flow load), graded km from the comparison; the segment and reference-rate counts from the chinook bundle's `meta$grade`, a declared source |
+| 175-200 | the comparison's three structures | the door alone regenerated (`<key>_compare.csv`, `<key>_change.csv`): `0330` regenerates `default` and `door` only since #112, so the free pass and the narrow scope are history |
+| 202-210 | FDIS and bcfishobs checks on link's segments | regenerated through the register (`fdis_inside`, `bcfishobs_lift`) |
+| 211-221 | the structure decision (door, pair on every line) | kept in the block as a decision made before the run, with `near_river_scope` printed from `data/thresholds.csv` and an expectation that it is `both` |
+| 222-231 | through-wetland lines | regenerated from the chinook bundle's `wetland` (declared source), all groups; the five groups' figures are history |
+
+## The cited literature rows, read against their PDFs (2026-12-07)
+
+Each row the chinook block cites, read in its PDF's text around the quote (`scratch_keytext.py` from the #29 archive):
+row 120 and row 57 (Sheer et al. 2009, p. 13, both "Spence/Agrawal": juvenile fall-run chinook IP, maximum gradient
+8 % with very low potential above 3.5 %, minimum MAD 0.28 m³/s); row 412 (Woll 2015, Table 3, juvenile chinook in
+summer: under 0.5 m³/s mean annual flow is "No potential"); row 403 (Cooney and Holzer 2006, Table C-1, spring and
+spring/summer chinook spawning and initial rearing: bankfull under 3.7 m rates None in every valley class); row 37
+(Woll et al. 2017, Table 17, chinook rearing: gradient over 7 % Not Suitable); row 50 (Partridge and Platts 1978, p. 9:
+chinook "not found in channels exceeding 10 percent gradient"); row 45 (Beamer et al. 2013, small non-natal streams:
+"channels steeper than 6.5% did not have juvenile Chinook salmon present"). Each says what the block says of it; row
+403 is "spawning and initial rearing", and the block says so.
+
 ## The split issue (draft, filed in Phase 1)
 
 Title: Figures on the generated research pages: detection curves, profiles and one map per key

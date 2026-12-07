@@ -108,19 +108,27 @@ structure comes from `tuned_structure`; the logic tests run on fixtures; the dir
 
 ## Phase 2: The claim walk, the template and the generator
 
+Built 2026-12-07: `.knw_lines_md5()` sits beside `.knw_rows_md5()` in `R/rows_md5.R`'s place, in
+`R/tuning_report.R`; the facts and the register's tables share one strict accessor (`.knw_strict_env()`), so a misspelt
+fact stops; a block placeholder is `{expression}`, with `num()`, `pct()`, `rule()`, `lrow(n)` (a cited row named by
+number) and `yr(n)` (its citation key's year) to keep row numbers and years out of the typed prose; the digit rule
+also passes the word md5; YAML block scalars that read as numbers (`|-` then `1`) are refused like plain ones. Cited
+registry rows are not read: chinook's block cites none, and the next key that needs one adds them. The change table
+sums the comparison's stream orders by direction and reason, with the first-order share beside it.
+
 Changed by the review: the claim walk moved here, ahead of the template; the README's table, the pins and the
 regenerate-and-compare test moved here from Phases 4 and 5; a fixture block lets the tests run before chinook's
 block exists; `data/thresholds.csv` became a source; a second row-hashing function replaces the misuse of
 `.knw_rows_md5()`; what a run mismatch can compare is stated; the predicates are strict.
 
-- [ ] Walk lines 1 to 231 of `research/chinook_rearing_tuned.md` claim by claim into a table in `findings.md`: each
+- [x] Walk lines 1 to 231 of `research/chinook_rearing_tuned.md` claim by claim into a table in `findings.md`: each
       claim is regenerated from the published tables, kept in chinook's block with an expectation (and a declared
       source where the facts hold no table for it), or history that stays in the archived copy. The sections with no
       template home are the #67 gradient ladder (lines 117 to 146, `data/tune/grad_ext/`), the intercept fit, the
       structure decision (211 to 221) and through-wetland lines (222 to 231): say of each which it is. The walk
       covers number words too ("three parts", "twice"), which the digit rule below cannot see. The template is fixed
       only after the walk.
-- [ ] Test first: `tests/testthat/test-tuning-report.R`, failing. On a fixture root (the Phase 1 fixture tables, an
+- [x] Test first: `tests/testthat/test-tuning-report.R`, failing. On a fixture root (the Phase 1 fixture tables, an
       inline block, a three-row literature table holding a pair of twin rows): a false expectation stops the
       generator and names it; an expectation that names a fact the facts lack is an error (`all(x$sumary$a == 2)` is
       `TRUE` in base R: the facts are an environment or a checked accessor where an unknown name stops); an
@@ -131,7 +139,7 @@ block exists; `data/thresholds.csv` became a source; a second row-hashing functi
       `research/tuning/README.md` equal a fresh regeneration into a temporary directory, byte for byte; every page's
       pins equal the tracked sources'; the README's table has one row per `data/tune/*_summary.csv` (a non-recursive
       listing) and its status counts are the summaries', read in the test, not typed.
-- [ ] `R/tuning_report.R`, internal:
+- [x] `R/tuning_report.R`, internal:
       - `.knw_report_facts(key, root)`: the summary row; the pick's, `default`'s and the best rule's rows of
         `<key>_tune.csv`; the best rule without each part, defined as the best rule with no near-a-river allowance
         (`exc_q` blank), the best on the other size variable, and the best at `default`'s gradient, each with its
@@ -169,7 +177,7 @@ block exists; `data/thresholds.csv` became a source; a second row-hashing functi
         strict row bind: key, status, the rule, kilometres changed (from `data/compare/compare.csv`), grade published
         or withheld, how firm (the checks that point away or were not run, by name; no score), and the page where
         there is one.
-- [ ] The template, fixed in `.knw_report_render()`, the same headings in the same order for every key:
+- [x] The template, fixed in `.knw_report_render()`, the same headings in the same order for every key:
       1. the header line (`**Verified:**` naming the tuning run, `**Issues:**`, `**Produced by:**`) and a line saying
          the page is generated and the block is what to edit;
       2. the plain-language walk: what link does now, what was asked, how it was judged, what was chosen and why
@@ -188,7 +196,7 @@ block exists; `data/thresholds.csv` became a source; a second row-hashing functi
          value, its limit and the direction it points; the grade, or why there is none (the gate's two numbers); the
          comparison's checks; what it is not (the block); provenance (the pins, the evidence ledger, link's build
          tokens and the flow load from the grade record, and what the run check cannot see).
-- [ ] `data-raw/tuning_reports.R`: `KEYS=` (default: every key with a block), writing
+- [x] `data-raw/tuning_reports.R`: `KEYS=` (default: every key with a block), writing
       `research/tuning/<page>.md` per key and `research/tuning/README.md` always (from
       `research/tuning/blocks/_opening.md`, which links the methodology article for the method and states the
       template and its order); it writes to a temporary file and moves it into place only when every expectation
