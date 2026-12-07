@@ -1,0 +1,15 @@
+# dry run
+YYXBQE24 irvine_winterscheidt2024RestoringFish              replace     would upload data/rag/pdf/ng382/irvine_winterscheidt_2024_restoring_fish_passage_in_the_peace_region_-_2023_v0.1.1.pdf and trash F5RQI6F7
+
+1 rows; 1 not done (dry run); 0 failed
+# live
+YYXBQE24 irvine_winterscheidt2024RestoringFish              replace     replaced F5RQI6F7 with irvine_winterscheidt_2024_restoring_fish_passage_in_the_peace_region_-_2023_v0.1.1.pdf
+
+1 rows; 1 not done; 0 failed
+attachments added:   SKXBHD9N
+attachments trashed: F5RQI6F7
+attachments moved:   
+# again
+YYXBQE24 irvine_winterscheidt2024RestoringFish              replace     done
+
+1 rows; 0 not done; 0 failed

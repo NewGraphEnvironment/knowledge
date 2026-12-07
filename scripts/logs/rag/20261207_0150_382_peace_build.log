@@ -1,0 +1,133 @@
+115 keys across 1 collections
+Ingesting 115 PDF(s) into data/rag/peace.duckdb
+Store built: data/rag/peace.duckdb | docs: 98 | chunks: 14908 | model: nomic-embed-text
+117 documents before, 98 after: 98 added, 117 dropped
+dropped:
+  data/rag/_pdfs/peace/6CA67GAK.pdf
+  data/rag/_pdfs/peace/7UD4CM6P.pdf
+  data/rag/_pdfs/peace/FZNRF5JX.pdf
+  data/rag/_pdfs/peace/BS3KM5RA.pdf
+  data/rag/_pdfs/peace/PL5QSMH2.pdf
+  data/rag/_pdfs/peace/RI2ZRZTT.pdf
+  data/rag/_pdfs/peace/QS8MZJIK.pdf
+  data/rag/_pdfs/peace/U48834MI.pdf
+  data/rag/_pdfs/peace/3F2EDDPQ.pdf
+  data/rag/_pdfs/peace/CXEGWCBR.pdf
+  data/rag/_pdfs/peace/VWX4S374.pdf
+  data/rag/_pdfs/peace/ZBJJ4ZFJ.pdf
+  <scratch>/nge_reports/MACK__63248.pdf
+  data/rag/_pdfs/peace/I7TQRS75.pdf
+  data/rag/_pdfs/peace/HWRV8GFM.pdf
+  data/rag/_pdfs/peace/KH425PGQ.pdf
+  data/rag/_pdfs/peace/T2F9PUWG.pdf
+  data/rag/_pdfs/peace/6KXSZJ6H.pdf
+  data/rag/_pdfs/peace/3NRR289Z.pdf
+  data/rag/_pdfs/peace/8J3K34R9.pdf
+  data/rag/_pdfs/peace/B39F37GK.pdf
+  data/rag/_pdfs/peace/JNRAZARW.pdf
+  data/rag/_pdfs/peace/ZZF24ITB.pdf
+  data/rag/_pdfs/peace/AUPQ76KV.pdf
+  data/rag/_pdfs/peace/A4TUW3PM.pdf
+  data/rag/_pdfs/peace/RZJFMKDQ.pdf
+  data/rag/_pdfs/peace/X3NH7P8E.pdf
+  data/rag/_pdfs/peace/XFC8FXJ6.pdf
+  data/rag/_pdfs/peace/5QHVCWSE.pdf
+  data/rag/_pdfs/peace/AG4ZUSRD.pdf
+  data/rag/_pdfs/peace/GVI36BPH.pdf
+  data/rag/_pdfs/peace/JKPRGS3V.pdf
+  data/rag/_pdfs/peace/TNZ2H94F.pdf
+  data/rag/_pdfs/peace/XDKIU3UA.pdf
+  data/rag/_pdfs/peace/WZ6FI5QB.pdf
+  data/rag/_pdfs/peace/DSXXHG2Z.pdf
+  data/rag/_pdfs/peace/BM8BQR3E.pdf
+  data/rag/_pdfs/peace/F5RQI6F7.pdf
+  data/rag/_pdfs/peace/GFZA2DW6.pdf
+  data/rag/_pdfs/peace/KHK3I2KB.pdf
+  data/rag/_pdfs/peace/Y42QBVUZ.pdf
+  data/rag/_pdfs/peace/2NR9URDD.pdf
+  data/rag/_pdfs/peace/9FSUBBF5.pdf
+  data/rag/_pdfs/peace/BB78D9NH.pdf
+  data/rag/_pdfs/peace/C8DUUUDU.pdf
+  data/rag/_pdfs/peace/BCF7RZT9.pdf
+  data/rag/_pdfs/peace/MNRFPXP4.pdf
+  data/rag/_pdfs/peace/T6WQ2KAW.pdf
+  data/rag/_pdfs/peace/UUUVARHQ.pdf
+  data/rag/_pdfs/peace/24I5HARX.pdf
+  data/rag/_pdfs/peace/82JPGSQT.pdf
+  data/rag/_pdfs/peace/FHHF9S9H.pdf
+  data/rag/_pdfs/peace/HE7J2I8C.pdf
+  data/rag/_pdfs/peace/NZ9QV4Z8.pdf
+  data/rag/_pdfs/peace/UUPF5T78.pdf
+  data/rag/_pdfs/peace/X87LJRII.pdf
+  data/rag/_pdfs/peace/64UB6N3T.pdf
+  data/rag/_pdfs/peace/64PB5TI2.pdf
+  data/rag/_pdfs/peace/6G7NQIFD.pdf
+  data/rag/_pdfs/peace/DSFGHKUA.pdf
+  data/rag/_pdfs/peace/SIZSFC6P.pdf
+  data/rag/_pdfs/peace/W4XB8KQ9.pdf
+  data/rag/_pdfs/peace/X4X33ISA.pdf
+  data/rag/_pdfs/peace/5CQH4ZKF.pdf
+  data/rag/_pdfs/peace/BJJW9NWM.pdf
+  data/rag/_pdfs/peace/G7B2VK6K.pdf
+  data/rag/_pdfs/peace/KRY35LK2.pdf
+  data/rag/_pdfs/peace/M5ZBTRUS.pdf
+  data/rag/_pdfs/peace/V43BKVFC.pdf
+  data/rag/_pdfs/peace/ZS59MC9G.pdf
+  <scratch>/nge_reports/MACK__60017.pdf
+  <scratch>/nge_reports/MACK__62435.pdf
+  data/rag/_pdfs/peace/3EIZGBQG.pdf
+  data/rag/_pdfs/peace/8XADVIFI.pdf
+  data/rag/_pdfs/peace/9U26CVS5.pdf
+  data/rag/_pdfs/peace/H9PUB9I5.pdf
+  data/rag/_pdfs/peace/QDEHWJAD.pdf
+  data/rag/_pdfs/peace/PAMSPHRB.pdf
+  data/rag/_pdfs/peace/MRTV2XAZ.pdf
+  data/rag/_pdfs/peace/S2VU9CW6.pdf
+  data/rag/_pdfs/peace/5EXJPB5T.pdf
+  data/rag/_pdfs/peace/9RI6BU87.pdf
+  data/rag/_pdfs/peace/DBPTJDVQ.pdf
+  data/rag/_pdfs/peace/AJKVTJQI.pdf
+  data/rag/_pdfs/peace/FCEFX7SP.pdf
+  data/rag/_pdfs/peace/FPZW8ZXC.pdf
+  data/rag/_pdfs/peace/GSJPZ4KE.pdf
+  data/rag/_pdfs/peace/IXUIARH5.pdf
+  data/rag/_pdfs/peace/KQ47XRPI.pdf
+  data/rag/_pdfs/peace/K7KBG8KU.pdf
+  data/rag/_pdfs/peace/R78ZHNDA.pdf
+  data/rag/_pdfs/peace/RCJ8WEDE.pdf
+  data/rag/_pdfs/peace/X3PPAKMS.pdf
+  data/rag/_pdfs/peace/9RREGRG8.pdf
+  data/rag/_pdfs/peace/FK5CABQ2.pdf
+  data/rag/_pdfs/peace/H8R75VIT.pdf
+  data/rag/_pdfs/peace/FIVJBMAF.pdf
+  data/rag/_pdfs/peace/TWGG42UV.pdf
+  data/rag/_pdfs/peace/U8CGZSQ8.pdf
+  data/rag/_pdfs/peace/6XV2R26Q.pdf
+  data/rag/_pdfs/peace/9E5ZGTCK.pdf
+  data/rag/_pdfs/peace/6MD4Q2EQ.pdf
+  data/rag/_pdfs/peace/GKA3WS33.pdf
+  data/rag/_pdfs/peace/ZBQMA24R.pdf
+  data/rag/_pdfs/peace/3Z4WA3UI.pdf
+  data/rag/_pdfs/peace/8DXEKSF8.pdf
+  data/rag/_pdfs/peace/7ZIV2AZF.pdf
+  data/rag/_pdfs/peace/7SG3XUGA.pdf
+  data/rag/_pdfs/peace/B68FIPUI.pdf
+  data/rag/_pdfs/peace/BX22PVXS.pdf
+  data/rag/_pdfs/peace/HAI4CFF6.pdf
+  data/rag/_pdfs/peace/IZVJZ3II.pdf
+  data/rag/_pdfs/peace/W7IPM9NC.pdf
+  data/rag/_pdfs/peace/V7TLEVCZ.pdf
+  data/rag/_pdfs/peace/USQK6S77.pdf
+  data/rag/_pdfs/peace/ERPXG4XR.pdf
+  <scratch>/nge_reports/MACK__63072.pdf
+Built data/rag/peace.duckdb. It is not in the bucket until ACTION=push.
+Warning message:
+Skipped 17 PDF(s):
+  p_a_harderandassociatesltd_1994SukunkaRiver (PINE__11973.pdf): no text (markdown reader: no text; pdftools: no text)
+  gollner_marlimecologicalconsulting1995StreamClassification (PINE__50828.pdf): no text (markdown reader: no text; pdftools: no text)
+  diversifiedenvironmentalservices2003Fishsalvage (PINE__1214.pdf): no text (markdown reader: no text; pdftools: no text)
+  hatfieldconsultantsltd_1997FishInventory (PINE__2675.pdf): no text (markdown reader: no text; pdftools: no text)
+  lgllimitedenvironmentalresearchassociates1999OverviewAssessment (PINE__10170.pdf): no text (markdown reader: no text; pdftools: no text)
+  diversifiedenvironmentalltd_TalismanEnergy (PINE__53477.pdf): no text (markdown reader: no text; pdftools: no text)
+  terraprogpssurveyslimitedandwhitepineenvironmentalresourcesinc_1998MesilinkaOsilinka (PARA__14185.pdf): no text (markdown reader: no text; pdftools: no text)
+  moe-fortst_john2003PeaceFisheries (PINE__2882.pdf): no text (markdown re [... truncated] 
