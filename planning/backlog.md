@@ -176,7 +176,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 37 | #369 | 55: `research/parameter_sets.md` folded (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/393 | X | — | sonnet |
 | - [ ] 38 | #394 | 56, 57: workbook catch and effort read again, the class-3 rate on a fresh bcfishobs load (5 issues) | open | Y | — | opus |
 | - [ ] 39 | #395 | 58: `habitat_modelling` scans OCRed, the catalogue captures merged (2 issues) | open | W | 35 | sonnet |
-| - [ ] 40 | #380 | 59: follow-ups from move 34's review (1 issue) | open | W | — | sonnet |
+| - [x] 40 | #380 | 59: follow-ups from move 34's review (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/400 | W | — | sonnet |
 | - [ ] 41 | #383 | 60: `research/stream_temperature.md` re-verified (1 issue) | open | Z | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
@@ -1151,7 +1151,7 @@ words)
 
 ### 59. Follow-ups from move 34's review
 
-- [ ] Carried by move 40, #380
+- [x] Carried by move 40, #380 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/400)
 
 #380, five small defects move 34's (#358) review rounds found and left, each in place before that branch or outside its
 targets: `scripts/0156-rag-dedup.R`'s header says the store is compacted when its body deliberately is not; `0153`'s
