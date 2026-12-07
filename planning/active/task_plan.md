@@ -75,7 +75,7 @@ bucket, a private repository) is a verdict of its own, never a held claim.
 - [x] GSDD and validation: the Coleman & Fausch rules (start above 5 °C, end below 4 °C), computed with `gsdd` from the
   weekly predictions; "no out-of-sample validation" (R̂ ≈ 1.01, ESS ≈ 500, prior sensitivity, no holdout, RMSE or NSE)
   against the memos and against wet's parity check of its station GSDD with the Skeena model's output, whose own
-  note says it is being rerun on the screened fill
+  note says its rerun on the screened fill is planned
 - [x] The computed claims: state which covariance form each memo gives (exponential in `d/range` or in `3d/range`),
   then re-derive "30–60× the network size" (the file states no network size: say what it is measured against),
   "correlation about 0.9–0.95 at 300 km" and "about half the residual variance"; the implied weekly SDs are

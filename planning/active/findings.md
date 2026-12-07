@@ -81,7 +81,7 @@ Stan file with a nugget and no network term, added "for comparison"), the 2025 S
 | hard-coded paths; manual segments; "~8 h" ERA5; Cholesky each week | held ("~8 hours?" is the script's own comment) | `header.R`, `ssnbler.R` line 93, `zzz-run-all.R` |
 | Reusable / study-specific lists | held, unchanged | code listings |
 | "water-temp-bc has 306 stations, hourly, from 2002; wet's station-temperature issue reads it" | **moved**: 344 stations, 2002–2025 (wet's read of 2026-12-03, in its research file at v0.11.0); 306 was the README's and wet's October count | README, wet research |
-| loggers: "Upper Bulkley, Nechako and Weigert Creek" | **moved**: wet reads the Nechako (32 sites 2019–2024) and the Upper Bulkley (18 sites 2016–2025); no Weigert logger record exists in wet or here | wet research; grep |
+| loggers: "Upper Bulkley, Nechako and Weigert Creek" | **moved**: wet reads the Nechako (32 sites 2019–2024) and the Upper Bulkley (18 sites 2016–2025); wet reads no Weigert logger and this repo holds none | wet research; grep |
 | Zenodo 10.5281/zenodo.6426023 (24 sites) | held as a concept DOI that resolves to version 6426024; wet's 32-site record holds those 24 | Zenodo API, wet research |
 | "FDIS and FISS spot temperatures parsed and not used" | held, restated: carried into the evidence tables, read by no rule or score | grep of `R/`, `scripts/`, `data-raw/` |
 | Weigert Creek 693.5 °C-days "against a WCT requirement of 570–600" | **wrong figure**: WCT emergence is 575–600 (Thorley et al. 2022 p. 30); 570–600 is the Colorado River cutthroat row. Fixed, and the total's basis (a deployment, not a growing season) now said | `thermal_requirements.md`; evidence rows |
