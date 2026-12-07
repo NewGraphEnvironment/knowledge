@@ -52,8 +52,10 @@ beyond the claim) and a first read of the sources.
   "NGE". "New Graph" is the issue's instruction for the public form.
 - **Words for the models.** Where the file passes a verdict on the Nechako and Skeena models ("overstates",
   "thrown away", "cheapest improvement", "Validation: none"), the revision states what the code and memos do and what
-  each lacks, with the evidence, and leaves the Skeena 2025 report's sentence quoted as what it says; whether the
-  file keeps verdict wording at all is the owner's (see Open decisions).
+  each lacks, with the evidence, and leaves the Skeena 2025 report's sentence quoted as what it says.
+- **Decision 1, answered 2026-12-07 at the plan gate (owner, in the issue body): the file states only what each code
+  and memo contains, without the verdict adjectives** ("overstates", "thrown away", "cheapest improvement",
+  "Validation: none" go; what each model has and lacks is said as a fact with its evidence).
 
 ## Phase 1: Re-read each source against the file's claims
 
@@ -61,96 +63,96 @@ Record a verdict per claim in `findings.md` (held, moved, wrong, unreadable), ea
 Cite another repository's issue by description there, never `repo#N`. Anything unreadable (the store's manifest, a
 bucket, a private repository) is a verdict of its own, never a held claim.
 
-- [ ] Step 0: `git fetch` in `wet`, `link`, `fish-passage-22`, `fish-passage-22b` and `water-temp-bc`, and read each at
+- [x] Step 0: `git fetch` in `wet`, `link`, `fish-passage-22`, `fish-passage-22b` and `water-temp-bc`, and read each at
   `origin/main` (`git show origin/main:<path>`, or `gh api`), recording the commit and release read; read the
   Skeena model's upstream tip through `gh api` (three commits past our fork's) and name the commit; re-take
   every figure the first read took from a stale checkout (wet's version, its fill's held-out score)
-- [ ] The three table rows: `fish-passage-22` (24 sites, the logistic Mohseni curve, correlated site effects, "not
+- [x] The three table rows: `fish-passage-22` (24 sites, the logistic Mohseni curve, correlated site effects, "not
   published"), `fish-passage-22b` (21 sites × 157 weeks, 4-parameter air2stream with discharge) and the Skeena
   model (17 stations × 553 weeks, 60 % observed, 40 % of the grid filled, 3-parameter, no discharge); and the shared
   structure's other sentences: the shared initial temperature, site effects with no covariates, `eTemp` open-loop from
   week 1, `ePrediction` an unconditional draw around it, "week 1 is six days long" (derived: say how)
-- [ ] GSDD and validation: the Coleman & Fausch rules (start above 5 °C, end below 4 °C), computed with `gsdd` from the
+- [x] GSDD and validation: the Coleman & Fausch rules (start above 5 °C, end below 4 °C), computed with `gsdd` from the
   weekly predictions; "no out-of-sample validation" (R̂ ≈ 1.01, ESS ≈ 500, prior sensitivity, no holdout, RMSE or NSE)
   against the memos and against wet's parity check of its station GSDD with the Skeena model's output, whose own
   note says it is being rerun on the screened fill
-- [ ] The computed claims: state which covariance form each memo gives (exponential in `d/range` or in `3d/range`),
+- [x] The computed claims: state which covariance form each memo gives (exponential in `d/range` or in `3d/range`),
   then re-derive "30–60× the network size" (the file states no network size: say what it is measured against),
   "correlation about 0.9–0.95 at 300 km" and "about half the residual variance"; the implied weekly SDs are
   recomputed from the memos (1.43 and 1.16 °C by the review's recomputation, to be re-done)
-- [ ] The reuse and re-run bullets: the Packages list against the Skeena model's own install script, the hand-listed
+- [x] The reuse and re-run bullets: the Packages list against the Skeena model's own install script, the hand-listed
   segments in `ssnbler.R`, the ~8 h ERA5 pull, the "Reusable as code" and "Study-specific" lists, the Stan versions
   and the licence files (none in either 22 repository at its tip; the Skeena ones)
-- [ ] The Zenodo records: the file cites 10.5281/zenodo.6426023 (24 sites); wet's station-water-temperature file lists
+- [x] The Zenodo records: the file cites 10.5281/zenodo.6426023 (24 sites); wet's station-water-temperature file lists
   the Nechako loggers as two records (32 sites 2019–2024, and 24 sites 2019–2021 pinned for comparison): reconcile
   them with what each model read; a probe follows redirects and passes on a final 200
-- [ ] The DFO CSAS 2025/013 layers and the Weller et al. thermalscape ("named but not obtained"): this repository's
+- [x] The DFO CSAS 2025/013 layers and the Weller et al. thermalscape ("named but not obtained"): this repository's
   closed issue on the DFO layers and the evidence rows added since for DFO's threat metrics (2026-11-10) mean the
   statement may have moved; read each source for the thermalscape too
 
-- [ ] The two Nechako model repositories: read `fish-passage-22` at `526d02c` and its tip, and `fish-passage-22b` at
+- [x] The two Nechako model repositories: read `fish-passage-22` at `526d02c` and its tip, and `fish-passage-22b` at
   `1464c9d` and its tip; the diff of each is the two later commits, so confirm no model, Stan, prediction or data
   file moved; then re-check the structural bullets against the code at the tip (the recursion and its floor, the
   `(Q/Q̄)^a4_s` term in 22b only, ERA5-Land from the nearest cell, PCIC VIC-GL `ACCESS1-0_rcp85` for discharge, the
   residual's nugget plus exponential tail-down, `y_mis` filtered out in `predict-air2stream.R`, `week = day %/% 7 + 1`,
   the Stan array syntax, the licence files, the hard-coded data paths, the per-week Cholesky), and the file's
   "abandoned before 22b" line against the issues and history
-- [ ] The Skeena model: read its tip (state the commit and date the file now rests on), the README it gained, and the
+- [x] The Skeena model: read its tip (state the commit and date the file now rests on), the README it gained, and the
   public rendered memo; re-check the 3-parameter form, the 17 stations × 553 weeks and 60 % observed, the data URL's
   404 (probe it again) and `water-temp-bc`'s read path against that repository's current layout
-- [ ] Fitted values: re-read both rendered memos' tail-down range, tail-down SD and nugget SD, the Skeena GSDD by year
+- [x] Fitted values: re-read both rendered memos' tail-down range, tail-down SD and nugget SD, the Skeena GSDD by year
   and by site, and recompute the implied weekly SDs; probe that the two memo URLs and the Zenodo DOI resolve
-- [ ] Issue states: for each issue the file cites today (wet's station-temperature issue, link's growing-season
+- [x] Issue states: for each issue the file cites today (wet's station-temperature issue, link's growing-season
   issue, this repository's DFO-layers issue, the 22 repository's kriging and warm-phase issues, wet's PCIC pilot
   issue), read the state and the last few comments, and for each open one the body; add an issue the revised file
   will cite only after reading it (wet's daily-fill issue, link's literature-evidence issue are candidates; the
   file's `#20` is this repository's, not link's)
-- [ ] The Skeena 2025 fish-passage report's methods sentence the file calls an overstatement: locate the report's
+- [x] The Skeena 2025 fish-passage report's methods sentence the file calls an overstatement: locate the report's
   current text (the report repository's visibility decides how it is named) and check the sentence and line cited
-- [ ] What wet now holds: read `wet`'s DESCRIPTION version, NEWS entries and `R/wet_temp_*.R`, and its research files
+- [x] What wet now holds: read `wet`'s DESCRIPTION version, NEWS entries and `R/wet_temp_*.R`, and its research files
   on station water temperature, the fill, the network model and the Bayesian alignment, for what a reader of this
   file should now be pointed to instead of repeating; take each figure the file borrows from wet from there
-- [ ] Observed data: `water-temp-bc`'s station count and read path (the file says 306 stations from 2002, hourly),
+- [x] Observed data: `water-temp-bc`'s station count and read path (the file says 306 stations from 2002, hourly),
   the small-stream loggers wet now reads (the file says Upper Bulkley, Nechako and Weigert Creek logger series),
   Weigert Creek's 693.5 °C-days against the WCT requirement, and the FDIS and FISS spot-temperature columns
   (`water_temp_c`, `temperature_c`) against `scripts/` and `R/` today ("parsed here and not used")
-- [ ] link: at `origin/main`, grep link's R code, `inst/extdata/configs/` (the `default` configs' README and
+- [x] link: at `origin/main`, grep link's R code, `inst/extdata/configs/` (the `default` configs' README and
   `config.yaml` now state a temperature dependency) and `data-raw/` for temperature, growing-season or
   degree-day inputs ("no code uses temperature"), and read its temperature issue's current plan
-- [ ] Evidence: count `data/literature_evidence.csv`'s temperature, air-temperature and degree-day rows by species
+- [x] Evidence: count `data/literature_evidence.csv`'s temperature, air-temperature and degree-day rows by species
   and life stage today; check each sentence of the file's "Evidence" bullet (rows' `metric`, WCT emergence 575 to
   600 thermal units from Thorley et al. 2022, the 800 to 900 degree-day Colorado River cutthroat row) against
   `research/thermal_requirements.md` and the rows; read `thermal_requirements.md`'s claims about this file for
   the reverse direction
-- [ ] Zotero and the store: the two memos' items and PDFs and their URLs; the count of items in
+- [x] Zotero and the store: the two memos' items and PDFs and their URLs; the count of items in
   `Fisheries/temperature` from `data/temperature_members.csv` (48 rows, not 47: the first read miscounted; its
   member list changed on 2026-11-28) and the local Zotero database (copied with its `-wal`, read in group
   4733734), and the `temperature` store's document count from the store manifest in the run archive through `cred`
   (read only; `scripts/README.md` says where; unreadable is a verdict); `thermal_requirements.md` says 46 members and
   the 2026-10-15 store log 52 documents, so say what each of the counts is (items, PDFs, store documents)
-- [ ] Consumers and words: grep this repository (outside `planning/archive/`) and wet's research and archived plan for
+- [x] Consumers and words: grep this repository (outside `planning/archive/`) and wet's research and archived plan for
   the file's path and headings, so the rewrite keeps what they cite; read the file once as a stranger would, and list
   each sentence that restates what wet's research files now carry (duplication to cut) and each that says "NGE"
   (the title and the "What NGE holds" heading, and the `research/README.md` row)
 
 ## Phase 2: Revise the file
 
-- [ ] Rewrite the header: `**Verified:**` today's date with each source's read date (code at its commit, memos,
+- [x] Rewrite the header: `**Verified:**` today's date with each source's read date (code at its commit, memos,
   issues, collection, store), `**Issues:**` the cited ones that still matter and #383, `**Produced by:**` the
   repositories and commits read; "NGE" becomes "New Graph" in the title and the "What New Graph holds besides the
   models" heading; the table cell and prose name the Skeena model by what it is ("the Skeena model, code not
   public"), keeping only the two public memo URLs that carry its name
-- [ ] Revise each claim Phase 1 marked moved or wrong, and say which version or commit each figure is on ("as of
+- [x] Revise each claim Phase 1 marked moved or wrong, and say which version or commit each figure is on ("as of
   `<commit>`", "wet 0.11.0"), every figure taken from wet or a model carrying its own "as of", with the superseded wording deleted rather than annotated; where wet now answers a limit the
   file lists (gap-filling that is not open-loop, station GSDD, small-stream loggers, the whole-station baseline),
   state what the Nechako and Skeena models do, then in a sentence what wet does instead and link wet's research
   file, without restating wet's method or numbers beyond the one or two the reader needs
-- [ ] Re-write "What New Graph holds" from the Phase 1 counts: observed data, evidence rows, the Zotero collection and
+- [x] Re-write "What New Graph holds" from the Phase 1 counts: observed data, evidence rows, the Zotero collection and
   the store, the external layers (obtained or still not), and link's state
-- [ ] Keep the file at or under the research-file limits (`research_check.sh`: prose words, no issue-headed section,
+- [x] Keep the file at or under the research-file limits (`research_check.sh`: prose words, no issue-headed section,
   a date in the last 60 days) and keep its plain-language order: what the models do, what they can and cannot do,
   re-running, what is held
-- [ ] `research/README.md`: edit the row for the file to say what it covers today (the model repositories now public
+- [x] `research/README.md`: edit the row for the file to say what it covers today (the model repositories now public
   or not, what it says of gap-filling and unmonitored segments given wet's station fill, the re-run state, the
   data and evidence held), a one-line edit
 
@@ -172,15 +174,6 @@ bucket, a private repository) is a verdict of its own, never a held claim.
   file, `research/README.md` or wet's files cite is still there in the file as revised
 - [ ] At the PR, `git merge-base` and a merge of `origin/main`: four other moves list `research/README.md`, so the
   one-row edit is checked for conflict
-
-## Open decisions
-
-- Whether the file keeps verdict wording about the Nechako and Skeena models ("overstates", "thrown away", "the
-  cheapest improvement", "Validation: none"), or states only what each code and memo does and does not contain. An
-  archived plan in wet for its own network-model file records that public text on this subject was to follow the
-  owner's rules (one team, offer and need, the models cited by their public memos without a verdict) and waits for
-  the owner's word. This plan states what the sources hold either way, without the verdicts' adjectives, and
-  asks the owner to confirm before the Phase 2 rewrite of those four passages.
 
 ## Validation
 

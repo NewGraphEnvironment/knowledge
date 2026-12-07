@@ -1,5 +1,15 @@
 # Progress — research/stream_temperature.md: re-verify against what it describes (#383)
 
+## Session 2026-12-07
+
+- Resumed from the park; decision 1 read from the issue body (owner, answered at the plan gate): the file states
+  only what each code and memo contains, no verdict adjectives. Recorded in `task_plan.md`, "Open decisions" removed
+- Phase 1: every source read at `origin/main` (wet 0.11.0, link 0.107.1, both Nechako repositories, the Skeena
+  model's upstream tip, memos, Zenodo, issues, evidence rows, the local Zotero copy, the store manifest); verdicts
+  and the claim table in `findings.md`. Wrong or unsupported: the `y_mis` filter's mechanism, "30–60×", the WCT
+  570–600 figure, the package list
+- Phase 2: `research/stream_temperature.md` rewritten (1,804 prose words, `OK`), `research/README.md` row edited
+
 ## Session 2026-12-06
 
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
