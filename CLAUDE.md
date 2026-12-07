@@ -286,7 +286,8 @@ documents to its Zotero item and report id where one is found (`ambiguous` and `
 which copy that is not harvest-named holds the same text as its harvest-named twin (`twin_same`, the only copies
 `0156` drops, #338; each row names the store copy it was read from, `store_md5`, and `0154` and `0156` refuse
 another). `pine` and `peace` are cred-built from collections of their own under Fisheries (#375, #376), `peace`'s
-holding New Graph's five Peace and Parsnip reports on their group items with each report repository's published PDF.
+holding New Graph's five Peace and Parsnip reports on their own group items, the four whose repositories publish a PDF
+with that PDF.
 
 ### Read `zotero.sqlite` from a guarded copy while Zotero runs
 

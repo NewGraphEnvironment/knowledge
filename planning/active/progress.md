@@ -12,7 +12,7 @@
 The resume block was used on 2026-12-07 and removed: it named a local checkout path, which no planning
 file carries.
 
-## Phase 1, 2026-12-07 (UTC; m4)
+## Phase 1, 2026-12-07 (UTC)
 
 - Resumed from the park: nothing the plan names moved on main; the owner's answers to decisions 1 and 2 (both (a))
   read from #382's body and recorded.
@@ -25,7 +25,7 @@ file carries.
   reconnect kept the local file.
 - Logs: `scripts/logs/rag/20261207_0156_382_*`, `20261207_0150_382_fraser_push.log`.
 
-## Phase 2, 2026-12-07 (UTC; m4)
+## Phase 2, 2026-12-07 (UTC)
 
 - Read every copy of the 29 report ids and the FWCP pair (snapshot, PDF text, local and GitHub citation search):
   36 copies merged into 29 kept items, 7296 left as four works; `findings.md` has each choice.

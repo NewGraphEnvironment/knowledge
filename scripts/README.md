@@ -207,7 +207,7 @@ data-raw/store_key_map.R  join fraser's documents to their Zotero items -> data/
       (Fisheries/pine: the five grayling and crossing reports the store held, #375)
 0150  ACTION=build STORE=peace COLLECTIONS=TU9SEDAI                                      then ACTION=push
       (Fisheries/peace: the items behind the documents the harvest store held, New Graph's five reports on their
-       own items with their published PDFs, #376)
+       own items, the four whose repositories publish a PDF with that PDF, #376)
 0150  ACTION=build STORE=statistics COLLECTIONS="LP4R4VYR,73PNRGJF,Z7JP8UN2,K2P7XGFG"         then ACTION=push
       (the statistics tree: statistics, detection, survey_design and model_selection, by key; McElreath 2020, BDA3,
       the detection, removal, eDNA, camera and diversity methods and the works their documentation cites (simulation
