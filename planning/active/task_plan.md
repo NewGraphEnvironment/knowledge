@@ -177,7 +177,7 @@ bucket, a private repository) is a verdict of its own, never a held claim.
 
 ## Validation
 
-- [ ] Tests pass (none touch the file; `devtools::test()` is not needed for a prose-only change, and none is run)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (none touch the file; `devtools::test()` is not needed for a prose-only change, and none is run)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion, then `/gh-pr-push`, the PR body carrying `Closes #383`

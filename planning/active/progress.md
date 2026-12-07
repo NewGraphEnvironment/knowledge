@@ -2,6 +2,8 @@
 
 ## Session 2026-12-07
 
+- `/code-check branch`: five reviewer rounds (10, 5, 16, 6 and 5 findings; rounds 3 and 4 each found a defect inside the previous round's fix, so it ended on round 5's enumeration of the file's 105 sentences and rows); every finding fixed; `review-verdict.md` written. One finding is outside this issue and left: `research/thermal_requirements.md` line 194 quotes a phrase ("across the logger deployment") that the Elk report does not carry; named in the PR
+
 - Resumed from the park; decision 1 read from the issue body (owner, answered at the plan gate): the file states
   only what each code and memo contains, no verdict adjectives. Recorded in `task_plan.md`, "Open decisions" removed
 - Phase 1: every source read at `origin/main` (wet 0.11.0, link 0.107.1, both Nechako repositories, the Skeena
