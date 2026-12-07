@@ -24,6 +24,8 @@ Sweep: 4 moves, 5 batches, 0 closures, 81/81 placed
   either): it is gate-free and can land now, where move 36 waits on move 35, which is in flight.
 - Mechanism, decided here: `#380`'s line edit of the scripts README and `#383`'s row of the research README are named in
   words, not as Touches paths, by the file's standing rule that a line or row edit of those files orders no move.
+- Answered at the plan gate, 2026-12-06 (the owner, in #392's body): 1, move 8's retune waits on move 38, as for #346;
+  2, move 25 waits on move 39.
 
 ## The report
 
@@ -251,34 +253,22 @@ an instructions-file line in words), the rerun order, the estimate-column limit,
 stale lines in the draft (batch 47's #318 line, the gradient track's and #277's order with move 32, now move 38). Two
 owner forks, below.
 
-## Open decisions
-
-1. **Does move 8's retune wait on move 38?** The draft says yes (move 8 waits on 12, 13, 19, 27, 32, 38), by #346's
-   precedent: #386 changes how a workbook site's area enters the evidence build move 8 runs. Against it: move 38 is a gated
-   opus move on the workbook machine, and no tuning reads the workbook tables yet, so the benefit is a correct evidence
-   recipe, not a moved pick. Recommended: wait, as for #346. The other way: drop 38 from move 8's `waits on` and batch
-   46's sentence, and #386 rides the evidence build after.
-2. **Does move 25 wait on move 39?** The draft says yes: move 25 quotes the `coho` store and revises the upper Fraser
-   coho records, and DFO's 1996 Fraser River coho report is one of the scans move 39 OCRs into that store. Recommended:
-   wait, since move 25 already waits on move 13 and others and move 39 is small. The other way: drop 39 from move 25's
-   `waits on` and from batch 58's sentence.
-
 ## Phase 1: Sweep build: re-list, write and scan
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
   `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
-- [ ] `/backlog-sweep` step 5 (the re-list against the frozen set; each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` applied as
+- [x] `/backlog-sweep` step 5 (the re-list against the frozen set; each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` applied as
   the step says), then write `planning/backlog.md` as the draft above, with stand-in umbrellas for moves 38 and 39, and
   run the coverage check with `SWEEP_ISSUE=392`
-- [ ] `/backlog-sweep` step 6: draft the two umbrella bodies to `$GD/umbrella_38.md` and `$GD/umbrella_39.md` after the go
+- [x] `/backlog-sweep` step 6: draft the two umbrella bodies to `$GD/umbrella_38.md` and `$GD/umbrella_39.md` after the go
   stamp, `UMBRELLAS=2`, then the public scan over `planning/backlog.md` and both drafts
 
 ## Phase 2: Sweep build: file, tick and commit
 
-- [ ] Step 7: file the two umbrellas (titles and bodies above), write their numbers into the Moves table, the Order table
+- [x] Step 7: file the two umbrellas (titles and bodies above), write their numbers into the Moves table, the Order table
   and the batch sections in place of the stand-ins, run the tick check on a copy, the lanes, and the model read; there
   are no closures to comment
-- [ ] Step 8 on this branch, never the default branch: open any move whose PR has merged (`prwaits`/`unwait`), commit
+- [x] Step 8 on this branch, never the default branch: open any move whose PR has merged (`prwaits`/`unwait`), commit
   `planning/backlog.md`
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #392` outside any code span (no agreed

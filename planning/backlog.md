@@ -104,6 +104,22 @@ next pass to place, and the other eight carried as before · the pass's own issu
 split from move 34 at its gate, join moves 35 and 36; #369 is move 37, its own umbrella; #371 done by this pass's PR;
 moves 11 and 28 wait on move 36, and move 28 on move 35, which waits on move 33
 
+**Verified:** 2026-12-06, a second pass, against 81 open issues · **Produced by:** a read of the 9 open issues the
+file did not place (#318, left open in batch 47 when move 33 merged; #380, #381, #383 to #387 and #391, filed during
+moves 32 to 34) and their comments; each premise checked against `origin/main` 69c6ec71 (`knw_fiss_nfc()` sums
+`ef_seconds` and `ef_length_m` over every Step 2 row of a site; `knw_fiss_visits()` takes `area_m2` and
+`fished_length_m` from a site's first pass; 120 rows of `data/fiss_site_species.csv` carry a fractional `n_caught`, all
+of them report 17042's; 52 rows read the labels "Trout Perch" or "Peamouth"; `knw_bcfishobs_match()` takes a `table`
+argument; `scripts/0156-rag-dedup.R`'s OUTPUT line says the store is compacted while its body does not compact it;
+`research/stream_temperature.md` verified 2026-10-06); `scripts/0310-evidence-build.R` reads `knw_fiss_visits()` on
+`data/fiss_evidence.csv`, so #386's area changes the evidence recipe move 8's rebuild carries, while #391's estimates,
+all in species with no size-class group, which `0250` leaves out of that table, do not; link's, fresh's and cred's open work on the new batches'
+subjects (fresh's open issue on its loader's bcfishobs stage, which fails against a current bcfishobs checkout, bears on
+batch 57's load; none in cred) · the research-file check, which flagged six files, all carried: three by #211 (batch
+20), `research/field_gradient.md` by #329, `research/parameter_sets.md` by #369 (move 37) and
+`research/stream_temperature.md` by #383 (batch 60); no new research issue · the pass's own issue, #392 · moves 38 to
+41; move 8 waits on move 38, move 25 on move 39, move 28 on moves 39 and 40, and move 36 on move 40; no closures
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and
@@ -128,7 +144,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 5 | #174 | 8, 9: timing table and NuSEDS, flow in windows (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/229 | — | — | — |
 | - [x] 6 | #175 | 10, 18: location error against flow resolution, the FDIS load's outputs (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/247 | A | — | opus |
 | - [x] 7 | #176 | 11: FISS parser, gradient and PINE (3 issues; batches 12 and 27 left unplaced at the gate, recorded in #176's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/249 | B | — | opus |
-| - [ ] 8 | #177 | 13, 23, 46, 50: promotion cargo, tuning-code fixes, retunes on wet's discharge and link's full network, the comparison on current fresh (7 issues) | open: the owner's word for the next full retune came at the 2026-12-04 pass's gate; #349's run waits on link's re-model of its full build, and the promotion on the owner's word after the candidates | E | 12, 13, 19, 27, 32 | fable then opus |
+| - [ ] 8 | #177 | 13, 23, 46, 50: promotion cargo, tuning-code fixes, retunes on wet's discharge and link's full network, the comparison on current fresh (7 issues) | open: the owner's word for the next full retune came at the 2026-12-04 pass's gate; #349's run waits on link's re-model of its full build, and the promotion on the owner's word after the candidates | E | 12, 13, 19, 27, 32, 38 | fable then opus |
 | - [x] 9 | #178 | 14: fish-passage literature, the access track's first piece (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/237 | C | — | fable then opus |
 | - [x] 10 | #179 | 16, 22: library, keys and our own prose; OCR of the scanned PDFs (2 issues; two of batch 16's members and the rest of #13 left unplaced at the gate, recorded in #179's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/252 | C | 9 | opus |
 | - [ ] 11 | #180 | 17: report-priority pipeline for any group (3 issues) | **waiting** on Al's word to resume the report-priority work, parked 2026-09-04 | C | 10, 34, 36 | opus |
@@ -145,10 +161,10 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 22 | #306 | 31, 32: `0270`'s uploads and entities, `0150` on cred's item record and WAL read (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/340 | M | 20, 24 | opus |
 | - [x] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (1 issue; one member left unplaced at the gate, recorded in #307's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/363 | N | 20, 22 | fable then opus |
 | - [x] 24 | #308 | 34: the evidence gate passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/316 | O | — | sonnet |
-| - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24, 29, 30, 31, 32, 34 | opus |
+| - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24, 29, 30, 31, 32, 34, 39 | opus |
 | - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 22, 23, 25, 29, 30, 31, 32 | opus |
 | - [ ] 27 | #312 | 38, 39, 41: articles as hubs and spokes, the planning-method article, the terms a readability pass finds, where each network cuts (4 issues) | open | R | 13, 20, 22, 23, 25, 26, 29, 32 | fable then opus |
-| - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34, 35, 36 | opus |
+| - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34, 35, 36, 39, 40 | opus |
 | - [x] 29 | #343 | 42: research files folded, the second PR (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/364 | I | 31 | sonnet |
 | - [x] 30 | #344 | 43: research files folded, the last PR (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/378 | T | 29, 31 | sonnet |
 | - [x] 31 | #342 | 44: research files re-verified (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/356 | U | — | sonnet |
@@ -156,8 +172,12 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 33 | #357 | 47: kokanee and sockeye items: duplicates merged, scans OCRed (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/390 | V | 23 | sonnet |
 | - [x] 34 | #358 | 48, 49: Zotero tooling after move 22, every store document joined to its Zotero item (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/379 | W | 23 | opus |
 | - [ ] 35 | #382 | 52, 53: `fraser`'s twice-filed reports merged and copies dropped; `pine` and `peace` rebuilt through cred (4 issues) | open | W | 33, 34 | opus |
-| - [ ] 36 | #374 | 54: `fraser` rebuilt through cred (1 issue) | open | W | 35 | opus |
+| - [ ] 36 | #374 | 54: `fraser` rebuilt through cred (1 issue) | open | W | 35, 40 | opus |
 | - [ ] 37 | #369 | 55: `research/parameter_sets.md` folded (1 issue) | open | X | — | sonnet |
+| - [ ] 38 | #394 | 56, 57: workbook catch and effort read again, the class-3 rate on a fresh bcfishobs load (5 issues) | open | Y | — | opus |
+| - [ ] 39 | #395 | 58: `habitat_modelling` scans OCRed, the catalogue captures merged (2 issues) | open | W | 35 | sonnet |
+| - [ ] 40 | #380 | 59: follow-ups from move 34's review (1 issue) | open | W | — | sonnet |
+| - [ ] 41 | #383 | 60: `research/stream_temperature.md` re-verified (1 issue) | open | Z | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
@@ -181,7 +201,7 @@ row of `research/bayesian_alignment.md`'s settings table, which `data-raw/bayesi
 `data-raw/sample_site_gradient_check.R` and `research/field_gradient.md`, which no open move holds; then #322, which
 also edits `data-raw/site_gradient_check.R`, `CLAUDE.md` and `research/fdis_export.md` (`research/fdis_export.md` is in
 move 32, `CLAUDE.md` in moves 13, 25 to 28 and 32), so it runs beside none of those moves: move 29 folded
-`research/fdis_export.md` first (#266, PR #364), so #322 adds to the folded file, and #322 and move 32 run one after the other; #71 a member; its windows and lidar wait on fresh#257). Move 9 split into the
+`research/fdis_export.md` first (#266, PR #364), so #322 adds to the folded file, and #322 and move 32 ran one after the other, as #322 and move 38 now do; #71 a member; its windows and lidar wait on fresh#257). Move 9 split into the
 two on 2026-11-18, at its gate. A track item or single that only adds or rewords a row of `research/README.md`
 or a line of `CLAUDE.md` or `scripts/README.md`, files most moves edit, is not ordered against the moves: whichever
 merges second merges `main` in; the orders written here are for files where the order changes the work (a fold, a
@@ -257,6 +277,11 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 53 | #382 | `pine` and `peace` rebuilt through cred: #375, #376 | 2 | how New Graph's own five reports enter the group library from their report repos; whether Tredger & Wightman 1977 is OCRed before the build; whether `pine` is built from a new collection or from keys | — | after batch 52, whose FWCP merge changes one of `pine`'s keys; the same build-check-push chain, and the key map rerun once after the stores move |
 | 54 | #374 | `fraser` rebuilt through cred: #374 | 1 | how a cred-built `fraser` carries each document's watershed group, which `0152` to `0156` and `0161` read from harvest names now | — | blocked by batch 52; it changes what moves 11's and 28's scripts read, so both wait on it |
 | 55 | #369 | `research/parameter_sets.md` folded: #369 | 1 | — | likely | no open move edits the file; a chinook promotion later rescores its tables, which revises numbers, not the fold |
+| 56 | #394 | workbook catch and effort read again: #381, #386, #387, #391 | 4 | how a fractional or estimated total is kept; whether the site tables' effort is per method or electrofishing only; whether `fished_length_m` sums over passes or takes the longest | — | one rerun of `0250`, `0220` and `0225` and the class script on the machine holding the workbooks; #381 is #346's defect again, in a second reader |
+| 57 | #394 | the class-3 rate on a fresh bcfishobs load: #384 | 1 | how the fresh load is made and into which database; whether its reading is a table of its own | — | the same class script and sitting, after batch 56 settles the units the rate is read over |
+| 58 | #395 | `habitat_modelling` scans OCRed, the catalogue captures merged: #385, #318 | 2 | which catalogue item and which key are kept | — | one sitting with Zotero and the Web API key, one sync, one update and push of `habitat_modelling` and `coho` |
+| 59 | #380 | follow-ups from move 34's review: #380 | 1 | — | likely | five small fixes to the Zotero and store scripts that move 36 rewrites next |
+| 60 | #383 | `research/stream_temperature.md` re-verified: #383 | 1 | — | likely | no open move edits the file; one read of its sources |
 
 ### 1. Evidence-build and test fixes
 
@@ -860,6 +885,7 @@ batches 13 and 23 ride: one regrade and one promotion carry all three. A full re
 word: the owner gave it for this retune at the 2026-12-04 pass's gate (option (a), 2026-12-05), so the move opens,
 after moves 13 and 27, and the promotion still waits on the owner's word after the candidates. #346's workbook-effort fix (move 32)
 changes the evidence recipe, so this batch's evidence build waits on it and carries it (an order, not a shared file).
+Move 38's batch 56 changes it again (#386's area), so the build waits on move 38 too and carries it.
 A promotion appends to `data/archive_index.csv`. link's open work: its own retune
 of the GR, RB and KO MAD minima on wet's discharge, and its province-wide parent-gradient build. wet's open work: an issue
 asking for mean annual discharge on link's minimal network, so that thresholds are tuned on the discharge link classifies
@@ -877,7 +903,7 @@ network once #349's picks are in; whether #219's `knowledge/fdis/v3` upload wait
 - [x] Carried by move 33, #357 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/390)
 - [x] #353 done: the duplicate kokanee and sockeye works merged (closed by PR #390)
 - [x] #352 done: the seven scans OCRed (closed by PR #390)
-- #318 stays open: PR #390 merged the Site Card pair and two catalogue captures; three captures remain, for the next pass to place
+- #318 stays open: PR #390 merged the Site Card pair and two catalogue captures; three captures remain, placed in batch 58 (move 39) by the second 2026-12-06 pass
 
 #353 and #352, split from #304 in move 23 (2026-12-04), and #318, a single since the 2026-12-03 pass, which said it
 rides any Zotero sitting: one sitting with Zotero and the Web API key, a person present. #353 merges the six kokanee and
@@ -1016,7 +1042,7 @@ store. A rebuild names each document by its attachment path, so `0154`, `0156` a
 group from harvest names, read it another way first, and so do `0152` (which dedups an ingest by its harvest name) and
 `0153` (whose `--from-store` reads harvest names out of a store); the instructions file's and `scripts/README.md`'s
 lines on `fraser` as a harvest store change, line edits named here in words; then the build, a comparison of document counts and texts with the
-harvest store, the push, and a rerun of the key map. Blocked by #372 and #373 (batch 52), so the move waits on move 35.
+harvest store, the push, and a rerun of the key map. Blocked by #372 and #373 (batch 52), so the move waits on move 35. Move 40 (#380) fixes `0153` and `0156` first, so it waits on move 40 too.
 It changes what move 11's report-priority scripts read (`0154`, `0161`), so move 11, parked on the owner's word, waits
 on it, and what move 28's `0153` reads, so move 28 waits on it too. The move is its own umbrella: one issue, no umbrella filed. Gate: how a cred-built `fraser` carries each
 document's watershed group.
@@ -1044,6 +1070,111 @@ numbers, not the fold.
 
 **Touches:** `research/parameter_sets.md`
 
+### 56. Workbook catch and effort read again
+
+- [ ] Carried by move 38, #394
+
+#381, #386, #387 and #391, filed during move 32 (#345) from its review and its class table, each a piece beyond that
+PR, read the Fish Data Submission workbooks' Step 2 forms again where move 32 fixed one defect and left its siblings.
+#381: `knw_fiss_nfc()` sums each site's electrofishing seconds and length over every species row (site 17042:72 reads
+1,962 s for one pass of 327 s), the defect #346 fixed in `knw_fiss_visits()`, so it reads them the same way, each pass
+once, and `0220` and `0225` rewrite each group's workbook site tables and `data/nfc.gpkg` with only the effort columns
+moving. #386: `knw_fiss_visits()` still takes a site's area from its first pass while its seconds sum over passes (448
+of 4,759 electrofishing sites have more than one pass). #387: `0250`'s `to_code()` misses "Trout Perch" and "Peamouth",
+52 rows the class table sets apart as unmatchable. #391: report 17042's 120 fractional Step 2 totals are estimates
+counted as fish caught. One rerun of `0220`, `0225`, `0250` (its outputs byte-identical where no fix reaches them) and
+`data-raw/workbook_bcfishobs_class.R`, on the machine holding the workbooks and a database with bcfishobs.
+`scripts/0310-evidence-build.R` reads `knw_fiss_visits()` on `data/fiss_evidence.csv`, so #386 changes the evidence
+recipe: move 8's evidence rebuild (batch 46) waits on this move and carries it, as it carries #346 (an order, not a
+shared file). #391 does not reach that table: report 17042's fractional totals are all species with no size-class
+group, which `0250` leaves out of it, so they change `data/fiss_site_species.csv`, the class table and
+`research/fdis_export.md` unless the gate finds whole-number estimates in grouped species. #386's area also reaches
+`data-raw/grayling_workbook_use.R`, which reads `area_m2` against the tuning's area range, and through it
+`data/gr_use_workbook.csv` and `research/grayling_habitat.md`, as #346's fix did. The reruns go `0220`, a commit,
+`0225` (which refuses uncommitted inputs), `0250` (which reads `0220`'s tables), then the class script. #381 and #386
+are measured as #346 was, by `data-raw/fiss_visits_effort_check.R` and its log.
+`research/fdis_export.md`'s class table and its note on report 17042 change with them; the gradient track's #322 and the
+single #277 also add to that file, so each runs one after the other with this move. Gate: whether a fractional total, or
+any the form marks as an estimate, is withheld from `n_caught`, kept in a column of its own (in
+`data/fiss_site_species.csv` and the class table only: `0250` refuses evidence tables whose columns differ from FDIS's)
+or rounded, and how a whole-number estimate is found; #387's labels are read through a list kept in `0250`, not in
+`data/fdis_species_codes.csv`, which the single #277 also edits; whether the site tables' effort columns become per method or electrofishing only;
+whether `fished_length_m` sums over passes or takes the longest, as an FDIS visit does.
+
+**Touches:** `R/fiss_nfc.R`, `tests/testthat/test-fiss_nfc.R`, `R/fiss_visits.R`, `man/knw_fiss_visits.Rd`,
+`tests/testthat/test-fiss_visits.R`, `scripts/0250-fiss-evidence.R`, `data/fiss_evidence.csv`,
+`data/fiss_site_species.csv`, `data/fiss_bcfishobs_class.csv`, `data/nfc.gpkg`, `data/nfc_coverage.gpkg`,
+`research/fdis_export.md`, `man/knw_fiss_nfc.Rd`, `data-raw/grayling_workbook_use.R`, `data/gr_use_workbook.csv`,
+`research/grayling_habitat.md`, `data-raw/fiss_visits_effort_check.R`, and, named here in words, each group's workbook
+site tables, the new run logs, and a line of the instructions file if `data/fiss_site_species.csv` gains a column
+
+### 57. The class-3 rate on a fresh bcfishobs load
+
+- [ ] Carried by move 38, #394
+
+#384, filed during move 32 (#345): its class table reads the database's `bcfishobs.observations` (375,959 records,
+newest real date 2026-10-10, on 2026-12-06), where 2,953 of 25,579 matchable units (11.5 %) match no record. Decided at
+move 32's gate (the owner, 2026-12-06): load a fresh bcfishobs into a schema of its own (`bcfishobs_<yyyymmdd>`), leave
+`bcfishobs` as link reads it, and read the class-3 rate against both through the matcher's `table` argument (`TABLE=` in
+`data-raw/workbook_bcfishobs_class.R`); its last task reads the 957 units `0250` judges FDIS surveys that match no
+record. After batch 56 in the same sitting, whose label and estimate fixes change the units the rate is read over.
+fresh's open work: its loader's bcfishobs stage fails against a current bcfishobs checkout, so a load through fresh's
+loader waits on that fix, or the load runs bcfishobs's own scripts by hand and stops before they publish. Gate: how the
+fresh load is made and into which database; whether the second reading becomes a table of its own or stays in
+`research/fdis_export.md`.
+
+**Touches:** `research/fdis_export.md`, `data-raw/workbook_bcfishobs_class.R`, `data/fiss_bcfishobs_class.csv` (the
+script writes a fixed path, so a second reading overwrites it unless the script changes), `data-raw/README.md`, and a
+new tracked log of the run (named here in words)
+
+### 58. `habitat_modelling` scans OCRed, the catalogue captures merged
+
+- [ ] Carried by move 39, #395
+
+#385, found by move 33's (#357) update of `habitat_modelling`, which skipped three PDFs as no text (two of them in
+`species/coho`, so `coho`'s builds skip them too), and #318, which move 33 left open: three group items for the
+Ministry of Environment's *Stream Inventory Sample Sites* catalogue page, two holding snapshots of different years and
+one whose key a 2023 report cites. Move 33's recipe and its kind of sitting: Zotero and the Web API key, a person
+present. #385 OCRs each scan (`ocrmypdf --deskew`), checks it at its title page, writes a `replace` row in
+`data/zotero_attachment_verdicts.csv` and runs `0275` (dry run, live, a no-op dry run). #318 merges through the Web API
+by the instructions file's recipe, after a search of every repository for the three keys, since a merge that trashes a
+cited key fails that report's next bibliography rebuild. Then one sync and one `0150 ACTION=update` with the whole build
+list of `habitat_modelling` and of `coho`, each pushed and its push read before any verified connect. Moves 35 and 28
+also write the verdicts table, and move 35 is in flight, so this move waits on move 35 and move 28 on this move. Move 25
+quotes the `coho` store (batch 35) and revises the upper Fraser coho records (batch 36), which DFO's 1996 Fraser River
+coho report among these scans bears on, so it waits on this move too. Gate: whether the two snapshots are one reference,
+which item is kept, and which key a report citing `moe2024StreamInventory` ends on.
+
+**Touches:** `data/zotero_attachment_verdicts.csv`, and any store's members file holding a merged key (named here in
+words)
+
+### 59. Follow-ups from move 34's review
+
+- [ ] Carried by move 40, #380
+
+#380, five small defects move 34's (#358) review rounds found and left, each in place before that branch or outside its
+targets: `scripts/0156-rag-dedup.R`'s header says the store is compacted when its body deliberately is not; `0153`'s
+"WHY ALL DOCUMENTS" docstring, and its section of the scripts README (a line edit, named here in words), say every
+document is filed when the default attaches the main PDF and the data files; `0153`'s `collection_reports()` counts any
+item without a parent as a parent, where `data-raw/store_key_map.R` leaves out attachments and notes; and two cases of
+`data-raw/zotero_upload_check.py` pass without reaching what they test (a trashed child the fake never returns, a failed
+upload the case never asserts). Move 36 rewrites `0153` and `0156` to read a cred-built `fraser`, so it waits on this
+move, and so does move 28, whose batch 40 edits `0153`. The move is its own umbrella: one issue, no umbrella filed.
+
+**Touches:** `scripts/0156-rag-dedup.R`, `scripts/0153-reports-to-zotero.py`, `data-raw/zotero_upload_check.py`
+
+### 60. `research/stream_temperature.md` re-verified
+
+- [ ] Carried by move 41, #383
+
+#383 (filed by the first 2026-12-06 pass): 1,079 prose words, verified 2026-10-06 and flagged for age. Re-read against
+the model memos and code its header names, the other repositories' issues it cites, and the group library's temperature
+collection and the `temperature` store; revise what has moved, name the version each figure is on, and write the
+company as "New Graph" where the header has "NGE". Its row of the research README says what it covers today, a line edit
+named here in words. No open move edits the file. The move is its own umbrella: one issue, no umbrella filed.
+
+**Touches:** `research/stream_temperature.md`
+
 ## Singles
 
 - #51: age-0 length against degree-days, its own analysis of FDIS lengths and station temperatures
@@ -1067,7 +1198,7 @@ numbers, not the fold.
   questions are the owner's (whether EB joins group `char`, which would hide BT absences). After #281 on the baselines
   track, which edits the same table; any edit is a new evidence recipe, so before or after #219's `fdis/v3` upload is
   part of its gate; after move 29 too, since `research/fdis_export.md` states the table's blocks and so changes with
-  it, and one after the other with move 32 and #322, which also add to that file (model: opus)
+  it, and one after the other with move 38 and #322, which also add to that file (model: opus)
 - #329: fold `research/field_gradient.md` into one topic statement once the gradient track's #320 and #322, which
   both add to it, have landed, so the fold is done once, and after moves 29 to 31, which edit `research/README.md` and
   `research/fdis_export.md`, whose citations of it the fold keeps (model: sonnet)

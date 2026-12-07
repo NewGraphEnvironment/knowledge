@@ -57,3 +57,14 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phases 1 and 2 (build), 2026-12-06
+
+- Resumed from the park: nothing on `origin/main` moved since 69c6ec71; the owner's answers to both open decisions read
+  from #392's body (move 8 waits on move 38; move 25 waits on move 39) and recorded under the decisions
+- Step 5's re-list: 81 open against 81 frozen, no `GO-CLOSED`, `GO-NEW` or `GO-MERGED`; coverage check clean with
+  `SWEEP_ISSUE=392`; step 6's public scan clean over the file and both umbrella drafts
+- Step 7: filed #394 (move 38) and #395 (move 39), numbers written in place of the stand-ins; tick check clean on a copy;
+  `lanes` prints the four clashes the report named (28–39, 28–40, 35–39, 36–40), each settled by a `waits on` edge;
+  model read clean; no closures
+- Step 8: `prwaits` lists no row; backlog committed
