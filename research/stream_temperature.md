@@ -11,7 +11,7 @@
 | the Skeena model (code not public) | Skeena, 2015–2025 | ECCC hydrometric (water-temp-bc), 17 stations × 553 weeks, about 40 % of the grid estimated | 3-parameter air2stream, no discharge; a second Stan file (2026-06-16) fits the same recursion with a nugget and no network term, for comparison | `hill_etal2025Spatialstream` |
 
 The sites × weeks are each memo's convergence-table `n` (3,297 = 21 × 157; 9,401 = 17 × 553). The Skeena share
-estimated is its `y_mis` count in the memo's sensitivity table, 3,792 of 9,401 weeks (40.3 %).
+estimated is its `y_mis` count in the memo's sensitivity table, 3,792 of 9,401 site-weeks (40.3 %).
 Zenodo's 10.5281/zenodo.6426023 is the record's concept DOI and resolves to version 6426024 (CC BY 4.0, 2019–2021).
 
 22b and the Skeena model share one structure, fitted in Stan (`fish-passage-22` replaces the recursion with the
@@ -54,12 +54,13 @@ mean GSDD by year runs 1,815 (2020) to 2,233 (2023). By site it runs from 1,029 
   predictions for 2012–14 from its fitted parameters and ERA5-Land. About 40 % of the Skeena grid is
   estimated this way.
 - **The predicted series is open-loop.** In the 22b and Skeena Stan code `eTemp` runs forward from week 1 on
-  air temperature and the fitted parameters. The Skeena files also draw `ePrediction` around it with the
-  residual covariance. Neither uses an observation or a `y_mis`, so, given the fitted parameters, readings
+  air temperature (and, in 22b, discharge) and the fitted parameters. The Skeena files also draw `ePrediction`
+  around it with the residual covariance (a nugget-only draw in the comparison file without the network term). Neither uses an observation or a `y_mis`, so, given the fitted parameters, readings
   either side of a gap and other stations that week do not move the predicted series.
-- **The missing weeks are estimated beside it.** The model estimates each missing week (`y_mis`) from the
-  stations observed that week. The prediction script prints the model's coefficients without those rows
-  (`filter(!(str_detect(term, "y_mis")))`, in `predict-air2stream.R`); its water-temperature plot predicts from
+- **The missing weeks are estimated beside it.** In the network files (22b and the Skeena
+  `ssn-air2stream.stan`) the model estimates each missing week (`y_mis`) from the stations observed that week
+  through the tail-down covariance; the comparison file without it has no cross-station term. The prediction script prints the model's coefficients without those rows
+  (`filter(!(str_detect(term, "y_mis")))`, in the Skeena `predict-air2stream.R`); its water-temperature plot predicts from
   `eTemp`.
 - **The "spatial" term acts as a shared weekly anomaly.** At the fitted ranges the covariance falls slowly:
   `exp(−3·300/range)` is 0.91 at 300 km for 22b and 0.95 for Skeena. In Skeena the tail-down term holds
@@ -92,16 +93,16 @@ six days long. Anything daily needs either a daily step or an explicit weekly pr
 
 ## What wet does for the same limits
 
-wet 0.11.0 answers four of them for the stations it holds, in its own files
+wet 0.11.0 addresses these limits for the stations it holds, and measures one more, in its own files
 ([fill](https://github.com/NewGraphEnvironment/wet/blob/v0.11.0/research/station_temperature_fill.md),
 [archive and loggers](https://github.com/NewGraphEnvironment/wet/blob/v0.11.0/research/station_water_temperature.md),
 [network model](https://github.com/NewGraphEnvironment/wet/blob/v0.11.0/research/temperature_network_model.md)):
 
 - **Daily gap-filling.** `wet_temp_fill()` runs the three-parameter air2stream open-loop, then a Kalman
   smoother that restarts from each observed day and takes the other stations of the sub-drainage as peers
-  (wet#40). From a truth set of 1,005 station-years (2026-12-03; 983 scored for the 7-day gap), a 7-day gap has a daily RMSE of 0.49 °C against 1.31 for
-  air2stream alone. For a whole missing season its GSDD is no better than air2stream's.
-- **A station with no record.** Parameters predicted from catchment traits miss GSDD by about 295 °C-days at
+  (wet#40). From a truth set of 1,005 station-years (2026-12-03; 983 scored for the 7-day gap), a 7-day gap in July has a daily RMSE of 0.49 °C against 1.31
+  for air2stream alone. For a whole missing season its GSDD is no better than air2stream's.
+- **A station with no record** (the limit on unmonitored sites, tested at stations). Parameters predicted from catchment traits miss GSDD by about 295 °C-days at
   209 held-out stations (97 with a station's own parameters, 413 with the population mean; 2026-11-25, on the
   fill before its edge screen; the rerun is wet#276).
 - **Growing-season degree days per station-year.** `wet_temp_gsdd()`, on the same `gsdd` rules.
