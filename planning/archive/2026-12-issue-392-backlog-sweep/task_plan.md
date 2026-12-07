@@ -271,15 +271,15 @@ owner forks, below.
 - [x] Step 8 on this branch, never the default branch: open any move whose PR has merged (`prwaits`/`unwait`), commit
   `planning/backlog.md`
 - [x] `/code-check` after the last edit to `planning/backlog.md`
-- [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #392` outside any code span (no agreed
+- [x] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #392` outside any code span (no agreed
   closures to add)
 
 ## Validation
 
 - [x] Tests pass (no code changes; `planning/backlog.md` only)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: step 5's coverage check (every frozen issue placed, #392 exempt); step 6's public scan clean;
 step 7's tick check (every open move ticks cleanly on a copy), `lanes` (each clash settled by a `waits on` edge) and the
