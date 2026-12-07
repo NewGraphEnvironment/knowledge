@@ -48,6 +48,10 @@ With the fix: 32 of 32. The old check script passed 31 of 31 with the `deleted` 
 
 The `deleted` guard at `collection_reports()` (0153) is an unreached skip too: the fake's collection listing never serves trashed children, and serving them there changes the meaning of cases (u) and others. Named in the PR body.
 
+## Found by the review
+
+- Round 2: `DOC_RE` (0153) reads an `.xlsx` or `.docx` href as `.xls` or `.doc` (alternatives not longest first, no terminator); pre-existing, outside #380's text-and-test remit, filed as [knowledge#399](https://github.com/NewGraphEnvironment/knowledge/issues/399). #380's prose names it rather than claiming every data file is attached.
+
 ## Errors Encountered
 
 | Error | Resolution |

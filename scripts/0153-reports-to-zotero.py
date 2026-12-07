@@ -19,15 +19,18 @@ WHY MORE THAN THE FIRST PDF:
   form spreadsheets that carry per-site "no fish captured" comments -- and the
   first PDF is not always the main report.
 WHAT THE DEFAULT ATTACHES (select_docs(), policy below):
-  every data file (xls xlsx zip csv doc docx) and one PDF, the main report (none
-  when the report has no PDF). Every other document is left out: the other PDFs
+  every data file (xls xlsx zip csv doc docx; DOC_RE reads an .xlsx or .docx href
+  as .xls or .doc, knowledge#399) and one PDF, the main report (none when the
+  report has no PDF). Every other document is left out: the other PDFs
   (appendices, the 1:20k inventory map sheets, plates, figures, photos) and any
   .txt file. The left-out documents are listed in the new item's Extra with the
   EcoCat link; a re-file onto an existing parent writes no Extra, so there the
   EcoCat report page is the list. A chosen file over MAX_MB (25 by default) is
   skipped at upload, the main report excepted, and shows only as `skip-<n>MB` in
   the report's status line. --all-docs attaches every document, whatever its
-  name; the MAX_MB cap still applies, except to a leading PDF.
+  name; the MAX_MB cap still applies, except to a leading PDF. In either mode a
+  document EcoCat does not serve, or one under 512 bytes, is not attached
+  (`fetch-fail`, `tiny/failed` in the status line).
 
 IDEMPOTENT: a report is matched to the parent items of its target collection by
 its report id, read from a parent's Extra or url in either form the library uses
@@ -102,14 +105,16 @@ API = api_key()
 # An EcoCat report is 3-19 documents (main report + appendices + scanned 1:20k map
 # sheets + data files). Attaching everything is several GB across a corpus this size
 # and the scanned appendix parts (23-43 MB each) dominate that, so by default we take:
-#   * ALL data files  (.xls/.xlsx/.zip/.csv/.doc/.docx) -- small, and the highest-value
+#   * ALL data files  (.xls/.xlsx/.zip/.csv/.doc/.docx; DOC_RE reads an .xlsx or .docx href
+#     as .xls or .doc, knowledge#399) -- small, and the highest-value
 #     material: FPCI form spreadsheets carry per-site "no fish captured" comments,
 #     .zip are shapefiles
 #   * the MAIN report PDF only -- prefer a filename saying report/final, else the first
 #     non-appendix PDF; appendix/attachment/map/plate PDFs are skipped
-#   * hard size guard: skip any single file over MAX_MB
-# Skipped documents are listed in the item's Extra with the EcoCat link, so nothing is
-# lost silently -- they can always be pulled from the report page.
+#   * hard size guard: skip any single file over MAX_MB, the main report excepted
+# Documents the selection leaves out are listed in a NEW item's Extra with the EcoCat link;
+# a re-file writes no Extra, and a file skipped for size shows only as `skip-<n>MB` in the
+# status line. Either way they can be pulled from the EcoCat report page.
 DATA_EXT = re.compile(r"\.(xls|xlsx|zip|csv|doc|docx)$", re.I)
 SUPPORTING = re.compile(r"(appendix|attach|map|plate|figure|photo|overview)", re.I)
 MAX_MB = float(os.environ.get("MAX_MB", "25"))
