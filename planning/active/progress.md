@@ -8,7 +8,7 @@
   model's upstream tip, memos, Zenodo, issues, evidence rows, the local Zotero copy, the store manifest); verdicts
   and the claim table in `findings.md`. Wrong or unsupported: the `y_mis` filter's mechanism, "30–60×", the WCT
   570–600 figure, the package list
-- Phase 2: `research/stream_temperature.md` rewritten (1,804 prose words, `OK`), `research/README.md` row edited
+- Phase 2: `research/stream_temperature.md` rewritten (`research_check.sh`: `OK`), `research/README.md` row edited
 
 ## Session 2026-12-06
 

@@ -32,7 +32,7 @@ beyond the claim) and a first read of the sources.
     (PCIC Raven channel-scale temperature)" bullets need re-reading against that.
   - `fish-passage-22` and `fish-passage-22b` are public repositories now, each two commits past the pinned ones
     (a bibliography clean-up and a settings file; no model code). The Skeena model is two private repositories: our
-    fork (last push 2025-09-24) and the upstream it was forked from, three commits ahead since 2026-06-16, one of
+    fork and the upstream it was forked from, three commits ahead since 2026-06-16, one of
     them model code (a Stan file without the network term). Neither is public, so claims about its code are read at
     the upstream's tip, say which commit they rest on, and are checked against the public rendered memo as well.
   - `thermal_requirements.md` and the literature table moved on with #38, #40, #47 and #48 (verified 2026-10-15);

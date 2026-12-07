@@ -24,7 +24,7 @@ Taken from `gh`, `git` and the checkouts on the planning machine. Phase 1 turns 
 - The file's header pins `fish-passage-22` `526d02c` and `fish-passage-22b` `1464c9d`. Both exist. Each repository is
   public now and two commits past its pin, 2026-11-01 (a bibliography change that drops local attachment paths) and
   2026-11-09 (a `.claude/settings.json` that keeps session links out); the remote's compare for each shows only those
-  two files. The Skeena model is two private repositories: our fork (last push 2025-09-24, tip `c128f14`) and its
+  two files. The Skeena model is two private repositories: our fork and its
   upstream (last push 2026-06-16, three commits ahead of the fork, one adding a Stan file without the network term).
   The two rendered memos return 200 today; the Zenodo DOI redirects (302) and a check must follow it.
 - The file's cited issues, by state today: wet's station-temperature issue (closed 2026-10-06), its PCIC
@@ -49,7 +49,7 @@ Verdicts: held, moved, wrong, unreadable. Other repositories' issues are cited b
 `origin/main` `ee38c4e1` (0.11.0, tag `v0.11.0` 2026-12-05), link `origin/main` `a3e0b879` (0.107.1),
 `fish-passage-22` tip `072b7ba`, `fish-passage-22b` tip `e141e05` (each two commits past its pin; the diff of each
 is a bibliography change and `.claude/settings.json`, nothing else), water-temp-bc `3be084c`, the Skeena model's
-upstream tip `fe587e5` (2026-06-16; three commits past our fork's `c128f14`, one of them the model-code change: a new
+upstream tip `fe587e5` (2026-06-16; three commits past our fork's tip, one of them the model-code change: a new
 Stan file with a nugget and no network term, added "for comparison"), the 2025 Skeena reporting repository `5450e84`
 (public). Both Skeena model repositories are private: named in words in the research file.
 

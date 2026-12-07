@@ -25,15 +25,15 @@ logistic curve of the same week's air temperature):
 - **Discharge (22b only)** is PCIC VIC-GL `ACCESS1-0_rcp85`, the area-weighted mean upstream of each site. It
   is a GCM-driven scenario run, so its 2019–21 days do not follow that period's real weather. It enters only
   normalised (`Q/Q̄`). PCIC has no Skeena output, which is why Skeena dropped the term.
-- **Residual.** Each week the residual is multivariate normal across sites, with a nugget plus an exponential
-  tail-down covariance, `exp(−3·d/range)`, on hydrologic distance (km). Missing site-weeks are parameters
-  (`y_mis`).
+- **Residual (the network files: 22, 22b and the Skeena `ssn-air2stream.stan`).** Each week the residual is
+  multivariate normal across sites, with a nugget plus an exponential tail-down covariance, `exp(−3·d/range)`, on
+  hydrologic distance (km). Missing site-weeks are parameters (`y_mis`).
 - **Earlier forms.** `fish-passage-22`'s history has a mechanistic heat-budget model committed as "not
   converging" (2024-10-21), and 22b's report source says the full 8-parameter air2stream "did not converge";
   22b keeps four parameters.
 - **GSDD** is computed from the weekly predictions with `gsdd`, using Coleman & Fausch (2007) growing-season
-  rules (starts when the weekly mean exceeds and stays above 5 °C, ends below 4 °C). The Skeena memo holds each
-  day at its week's predicted mean.
+  rules (starts when the weekly mean exceeds and stays above 5 °C, ends below 4 °C). Each memo holds every day at
+  its week's predicted mean.
 
 **Fitted values (rendered memos)**
 
@@ -50,9 +50,9 @@ mean GSDD by year runs 1,815 (2020) to 2,233 (2023). By site it runs from 1,029 
 ## What the models can and cannot do
 
 **Gap-filling at a monitored station.**
-- The grid takes in every site-week inside the date window. A station observed 2010–12 and 2014–20 gets
-  predictions for 2012–14 from its fitted parameters and ERA5-Land. About 40 % of the Skeena grid is
-  estimated this way.
+- The grid takes in every site-week inside the date window. A station with no observations for part of that
+  window still gets predictions for it from its fitted parameters and ERA5-Land. About 40 % of the Skeena grid
+  is estimated this way.
 - **The predicted series is open-loop.** In the 22b and Skeena Stan code `eTemp` runs forward from week 1 on
   air temperature (and, in 22b, discharge) and the fitted parameters. The Skeena files also draw `ePrediction`
   around it with the residual covariance (a nugget-only draw in the comparison file without the network term). Neither uses an observation or a `y_mis`, so, given the fitted parameters, readings
@@ -60,8 +60,9 @@ mean GSDD by year runs 1,815 (2020) to 2,233 (2023). By site it runs from 1,029 
 - **The missing weeks are estimated beside it.** In the network files (22b and the Skeena
   `ssn-air2stream.stan`) the model estimates each missing week (`y_mis`) from the stations observed that week
   through the tail-down covariance; the comparison file without it has no cross-station term. The prediction script prints the model's coefficients without those rows
-  (`filter(!(str_detect(term, "y_mis")))`, in the Skeena `predict-air2stream.R`); its water-temperature plot predicts from
-  `eTemp`.
+  (`filter(!(str_detect(term, "y_mis")))`, in the Skeena `predict-air2stream.R`). That script draws two
+  water-temperature plots, one from `eTemp` and one from the default term, which the Skeena files set from
+  `ePrediction`; neither term uses an observation.
 - **The "spatial" term acts as a shared weekly anomaly.** At the fitted ranges the covariance falls slowly:
   `exp(−3·300/range)` is 0.91 at 300 km for 22b and 0.95 for Skeena. In Skeena the tail-down term holds
   52 % of the residual variance (0.835² of 0.835² + 0.806²); in 22b it holds 91 %.
@@ -75,16 +76,16 @@ mean GSDD by year runs 1,815 (2020) to 2,233 (2023). By site it runs from 1,029 
   says the models "predict stream temperature at fine spatial resolution across the FWA network"; the Skeena
   memo's own question is how to model temperature "to include spatial correlation through a stream network,
   and predict growing season degree days".
-- wet 0.11.0 has the inputs for a per-segment model (daily air temperature on every segment, eight catchment
-  traits per segment) and a whole-station baseline; network kriging of the air2stream parameters is open
-  (wet#223).
+- wet 0.11.0 has built the inputs for a per-segment model (daily air temperature on every segment, eight
+  catchment traits per segment; not yet published) and a whole-station baseline; network kriging of the
+  air2stream parameters is open (wet#223).
 
 **Validation.**
 - The memos report convergence (R̂ 1.013 and 1.014, ESS 543 and 482) and prior sensitivity, with posterior
   predictive checks named in the Skeena memo's methods. They report no holdout, cross-validation, RMSE or NSE.
-- wet 0.11.0's research compares its station GSDD with the Skeena model's at the 17 sites: the site means correlate at 0.997 and
-  all 17 lie in the memo's 95 % intervals. By year the two differ by up to 191 °C-days (2024), and the
-  comparison is being rerun on wet's screened fill (wet#276).
+- wet 0.11.0's research compares its GSDD, held at weekly means, with the Skeena model's at the 17 sites: the
+  site means correlate at 0.997 and all 17 lie in the memo's 95 % intervals. By year the two differ by up to
+  191 °C-days (2024). The comparison was made before wet's edge screen, and its rerun waits on wet#276.
 - `fish-passage-22` issue #18 (open) says the logistic model tends to overestimate water temperature in the warming phase, which could lead to
   overestimating GSDD.
 
@@ -105,7 +106,7 @@ wet 0.11.0 addresses these limits for the stations it holds, and measures one mo
 - **A station with no record** (the limit on unmonitored sites, tested at stations). Parameters predicted from catchment traits miss GSDD by about 295 °C-days at
   209 held-out stations (97 with a station's own parameters, 413 with the population mean; 2026-11-25, on the
   fill before its edge screen; the rerun is wet#276).
-- **Growing-season degree days per station-year.** `wet_temp_gsdd()`, on the same `gsdd` rules.
+- **Growing-season degree days per station-year.** `wet_temp_gsdd()`, with the same 5 °C and 4 °C thresholds.
 - **Small-stream loggers.** `wet_temp_daily()` reads the Nechako loggers and Fisheries and Oceans Canada's
   Upper Bulkley loggers (below).
 
@@ -121,11 +122,12 @@ wet 0.11.0 addresses these limits for the stations it holds, and measures one mo
 - **Skeena data URL.** `.../data/realtime_raw_20250521.parquet` returns 404 (checked 2026-12-07);
   `stations_realtime.parquet` there returns 200. water-temp-bc's read path is now
   `data/canonical/Parameter=5/`.
-- **Data paths.** They are hard-coded to the authors' local synced folders. `output/` is gitignored,
+- **Data paths.** They are hard-coded to two synced folders (Poisson's and New Graph's) in each repository's
+  `header.R`. `output/` is gitignored,
   so no fitted objects are kept.
 - **Manual steps.** The Skeena network build lists connecting segments by hand in `ssnbler.R`, and
   `zzz-run-all.R` notes the ERA5 download at "~8 hours?".
-- **Cost.** The covariance Cholesky is recomputed every week inside every gradient evaluation, although
+- **Cost (network files).** The covariance Cholesky is recomputed every week inside every gradient evaluation, although
   the covariance is constant. Factoring it once would remove most of that work.
 
 **Reusable as code:**
@@ -142,14 +144,15 @@ distance script, and logger-cleaning literals.
 ## What New Graph holds besides the models
 
 - **Observed data.**
-  - water-temp-bc holds ECCC water temperature at 344 stations, 2002–2025 (wet's read of 2026-12-03), mostly hourly
-    (`canonical/Parameter=5/`); `wet_temp_daily()` reads it, as it does two logger series: the Nechako loggers
+  - water-temp-bc holds ECCC water temperature at 344 stations, from 2002 and mostly hourly
+    (`canonical/Parameter=5/`; the store, counted 2026-12-06); `wet_temp_daily()` reads it, as it does two logger series: the Nechako loggers
     (Zenodo 10.5281/zenodo.15053907, 32 sites, 2019–2024, which hold the 24 sites of the record the models read)
-    and the Upper Bulkley loggers (18 sites, 2016–2025). Weigert Creek has no logger record here.
+    and the Upper Bulkley loggers (18 sites, 2016–2025). wet reads no Weigert Creek logger.
   - FDIS and FISS spot temperatures (`water_temp_c`, `temperature_c`) are parsed in this repo into the visit and
     site tables; no rule or score reads them (searched `R/`, `scripts/` and `data-raw/`, 2026-12-07).
-  - Weigert Creek recorded 693.5 °C-days across a logger deployment, not a growing season, against the 575–600
-    thermal units of WCT emergence (Thorley et al. 2022); `thermal_requirements.md` says how to compare them.
+  - Weigert Creek: the 2022 Elk fish-passage report's discussion chapter gives 693.5 °C-days for the 16 weeks a
+    logger was in the stream in 2023, not a growing season, against the 575–600 thermal units of WCT emergence
+    (Thorley et al. 2022); `thermal_requirements.md` says how to compare them.
 - **Evidence.** `data/literature_evidence.csv` holds 270 rows on temperature (217 temperature, 39 degree-day and
   14 air-temperature) of 1,304 (at `770dfe4`): BT, WCT, CH, CO, ST and RB, a standard that names no species, and CRCT and CT
   degree-days, by life stage, each value with its `metric`. What they say, and what has no source, is
@@ -165,7 +168,7 @@ distance script, and logger-cleaning literals.
 - **External layers not obtained:** the Weller et al. thermalscape (August mean; the paper is in the library,
   its layers are not held), the DFO CSAS 2025/013 layers (#20 stored the document and its metrics as evidence
   rows and left the per-reach layers to the Province's transfer), and PCIC's channel-scale water temperature,
-  which wet piloted at six outlets (wet#9, report of 2026-11-23): at the one with a station record, Hope, PCIC
+  which wet piloted at six outlets (wet#9, report of 2026-11-23): at the one outlet with water-temperature days in water-temp-bc, Hope, PCIC
   runs 0.50 °C warm with an RMSE of 3.06 °C over 409 days.
 - **link.** No code in link 0.107.1 reads temperature; its `default` configs list temperature and thermal
   refugia as a separate follow-up. link#21 (GSDD and upper limits as IP variables) is open, last updated
