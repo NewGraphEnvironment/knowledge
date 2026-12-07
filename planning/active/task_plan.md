@@ -264,14 +264,14 @@ cross-species table joined the list; the closing grep's expected hits are listed
 
 ## Phase 5: The promotion's notes, and the record
 
-- [ ] `scripts/0335-promote.R`: "regenerate `research/tuning/`" joins the NOT DONE HERE list, with the command.
-- [ ] `CLAUDE.md`: the promotion paragraph names the pages among what a promotion stales; a Layout entry for
+- [x] `scripts/0335-promote.R`: "regenerate `research/tuning/`" joins the NOT DONE HERE list, with the command.
+- [x] `CLAUDE.md`: the promotion paragraph names the pages among what a promotion stales; a Layout entry for
       `research/tuning/` (the generator, the blocks, the template, what stops it, the regenerate-and-compare test,
       floodplain hectares withheld) and for `inst/method/checks.csv` beside the baselines register; the working note
       on reading the stability checks points to the register.
-- [ ] `data-raw/README.md` gains the generator; `NEWS.md` a bullet under the development heading; `Bump: minor` in
+- [x] `data-raw/README.md` gains the generator; `NEWS.md` a bullet under the development heading; `Bump: minor` in
       the PR body.
-- [ ] Edit #90's and #64's bodies: what landed here, and their next step. The PR body carries `Closes #232` and
+- [x] Edit #90's and #64's bodies: what landed here, and their next step. The PR body carries `Closes #232` and
       `Closes #211` (its body edited in Phase 1, so every task left in it has landed); #90 and #64 stay open for the
       other keys.
 - [ ] `/code-check branch`, then `/planning-archive`, then `/gh-pr-push`.

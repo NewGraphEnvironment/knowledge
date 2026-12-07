@@ -64,6 +64,12 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   and standing; `test-baselines-register.R` holds each row with a version to link's `default` at tag `v<version>` in the
   checkout `LINK_REPO` names (default `../link`), and `0320 START=register` (DEV only) reads the tuning's start from it. A cited literature row must match its register row's species, stage (an
   `overwintering` row is not rearing) and parameter, and every row it cites or names is read against its PDF first (#331).
+  Beside them, `inst/method/checks.csv` is the check register (#232): the tuning's stability checks in the order every
+  research page prints them, each with the tables and columns it reads, what it counts, its question and its value,
+  limit and direction as R expressions over the tracked tables and existing `settings.csv` keys (a check with no
+  comparator is `reported`, and a stage the comparison does not run, BT spawning's catch rates, is `NA`). It adds no
+  setting, so `method.rds` does not stale; `R/checks_register.R` reads, checks and evaluates it, and
+  `test-checks-register.R` holds it on its own, on made-up tables and on the seven keys' real ones.
   `test-vignette-data.R` holds `settings.csv` to the copy in `method.rds` on every column the article prints
   (all but `where` and `note`), so a changed value, label, unit, step, source, tested or issue, or a row added or
   removed, stales the bundle and a moved `where` path does not (#118). `method.rds` pins each grade table's tracked record (`data/tune/<key>_grades_record.csv`), not the table
@@ -101,6 +107,18 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   md5s differ (a promotion onto a new evidence build) or when their key sets differ. Its glossary closes it. Its book quotes are checked against the PDF
   pages by `MD=vignettes/tuning-bayesian-practice.Rmd Rscript data-raw/bayesian_alignment_check.R`; rerun that after
   any change to its quotes.
+- `research/tuning/` — one generated research page per tuned key, `<species>_<stage>.md` (chinook rearing first; the
+  other six fitted keys follow, #211, #232), and `README.md`, the table across every key with a summary. `data-raw/tuning_reports.R`
+  (`KEYS=`) writes them through `R/tuning_report.R` from the tracked tables and a hand-written block per page,
+  `research/tuning/blocks/<page>.yml` (`_opening.md` is the README's opening). A block's prose holds a number only as a
+  placeholder, `{expression}` over the facts (a digit outside one stops the generator, bar an issue reference or a
+  literal the block allows with its reason); its expectations must each return one `TRUE`; a literature row it cites
+  is held to its eight fields and its line's md5, and read against its PDF before it is cited. The generator refuses a
+  summary, grade record, comparison or thresholds rows of another run or rule, writes nothing on a refusal, takes the
+  comparison's totals from its `ALL` row, and withholds floodplain hectares until `data/compare/floodplain.csv` names a
+  tuning run. A page carries no wall-clock date (its `Verified` date is its tuning run's) and pins every source's md5;
+  `test-tuning-report.R` holds every committed page and the README to a fresh run, byte for byte, where `research/` and
+  `data/` exist. A page names its figures in #398 and, until then, the article's. Edit the block, never the page.
 - `scripts/` — the run order (`scripts/README.md`), calling the package (`pkgload::load_all()` from
   the root) and `cred`. Legacy literals in scripts are fixed forward as they are touched.
 - `data/<wsg>/` — per-group snapshots (csv/md) and small spatial deliverables (gpkg/kml). Tracked.
@@ -585,7 +603,8 @@ Fraser, Peace and Columbia and skips order-8+ mainstems (`research/modelled_disc
 ### Reading the tuning's stability checks: say what each one counts
 
 The checks answer different questions, and #67's article needed four review rounds to stop quoting them past what
-they show:
+they show. The check register (`inst/method/checks.csv`, #232) holds each with what it counts and the way it points,
+and the generated pages print it in that order:
 - **Exact rule or component.** `seeds_same_rec` and a rule's `boot_rec_share` in `<key>_tune.csv` count the exact rule;
   `boot_rec_share` in `grad_ext/<key>_by_grad.csv` counts any rule at that gradient. On #67's 30 % ladder the exact
   15 % rule came back on 0 of 4 seeds while all 4 picked a 15 % limit, and the published 9 % rule was itself the
@@ -803,7 +822,9 @@ published numbers also moves pins it cannot revise
 (`test-tune_repick.R`'s 1.96 picks, `test-vignette-data.R`'s key count and funnel, the articles' inline checks,
 among them the Bayesian-practice article's on which keys drop more than half their groups, which the gate withholds
 and chinook rearing's split of groups by outcome) and
-the `research/` prose that quotes them: those, and the articles' review, follow it by hand.
+the `research/` prose that quotes them: those, and the articles' review, follow it by hand. The generated pages of
+`research/tuning/` are rerun, not revised: `data-raw/tuning_reports.R` after the promotion, since
+`test-tuning-report.R` fails until the committed pages equal a fresh run (#232).
 
 **Run R from the repo root, and never add a project-level `.Renviron` here.** R loads a
 project `.Renviron` *instead of* `~/.Renviron`, not in addition to it, so one silently empties

@@ -30,7 +30,8 @@
 #     versions back over a shared folder, so it too needs bucket credentials, checked before anything moves back.
 #   - NOT DONE HERE: the tests that pin the published run's numbers (tests/testthat/test-tune_repick.R's 1.96 picks,
 #     test-vignette-data.R's key count and funnel, the articles' inline checks) and the research/ prose that quotes it
-#     are revised by hand after a promotion that moves them.
+#     are revised by hand after a promotion that moves them; the generated pages of research/tuning/ are rerun,
+#     `Rscript data-raw/tuning_reports.R` (#232), and tests/testthat/test-tuning-report.R fails until they are.
 #
 # INPUT:  data/tune/candidate/<run>/ (0320), data/compare/candidate/<run>/ (0330); for the rebuilds the fwapg database
 #         (PG* env vars; SCHEMA names the run's schema for vignette_chinook.R), LINK_REPO / WET_REPO as those scripts
