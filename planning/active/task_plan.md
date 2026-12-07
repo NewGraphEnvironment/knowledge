@@ -53,10 +53,10 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
   id (review finding 6). Beaudry 2014's PDF sits on `IWJYZFS6` (`beaudry2014Assessmentassignment`), which
   `data/grayling_members.csv` names in place of report 51634's PDF-less `YQVI79FL`. A copy found this way joins its
   report's merge, and its key is weighed like the others.
-- **Report 51630's `I2JGLSKW`**, whose key `newgraphenvironment/regions/parsnip` was set by hand (in its `citationKey` field, not Extra, as Phase 4's
-  review read it): it
+- **Report 51630's `I2JGLSKW`**, whose key `newgraphenvironment/regions/parsnip` was set by hand (in its `citationKey` field, not Extra, as code-check
+  round 4 read it): it
   holds 51630's only PDF and no committed document cites it. If it is merged into a cited copy, its PDF moves to that
-  copy. It was merged into the cited copy, so its key went with it.
+  copy. It was merged into the cited copy, so its key left the library with it.
 - **The FWCP 2017 grayling synthesis:** `stamford_etal2017FWCPArctic` (`DWW6U2TF`) is kept. It is cited by
   `data/literature_evidence.csv`, `data/grayling_members.csv`, five `research/` files and reports in other
   repositories, and `WVTFGPUT`'s key by nothing committed. Report id 52757 sits on `WVTFGPUT`, and the merge carries
