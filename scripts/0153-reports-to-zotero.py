@@ -19,14 +19,15 @@ WHY MORE THAN THE FIRST PDF:
   form spreadsheets that carry per-site "no fish captured" comments -- and the
   first PDF is not always the main report.
 WHAT THE DEFAULT ATTACHES (select_docs(), policy below):
-  every data file (xls xlsx zip csv doc docx) and exactly one PDF, the main
-  report. Every other PDF (appendices, the 1:20k inventory map sheets, plates,
-  figures, photos) is skipped. A file over MAX_MB (25 by default) is skipped at
-  upload too, the main report excepted, and shows as `skip-<n>MB` in the report's
-  status line. The skipped documents are listed in the new item's Extra with
-  the EcoCat link; a re-file onto an existing parent writes no Extra, so there
-  the EcoCat report page is the list. --all-docs attaches every document,
-  whatever its name; the MAX_MB cap still applies, except to a leading PDF.
+  every data file (xls xlsx zip csv doc docx) and one PDF, the main report (none
+  when the report has no PDF). Every other document is left out: the other PDFs
+  (appendices, the 1:20k inventory map sheets, plates, figures, photos) and any
+  .txt file. The left-out documents are listed in the new item's Extra with the
+  EcoCat link; a re-file onto an existing parent writes no Extra, so there the
+  EcoCat report page is the list. A chosen file over MAX_MB (25 by default) is
+  skipped at upload, the main report excepted, and shows only as `skip-<n>MB` in
+  the report's status line. --all-docs attaches every document, whatever its
+  name; the MAX_MB cap still applies, except to a leading PDF.
 
 IDEMPOTENT: a report is matched to the parent items of its target collection by
 its report id, read from a parent's Extra or url in either form the library uses
