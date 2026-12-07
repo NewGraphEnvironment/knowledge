@@ -91,7 +91,8 @@ gpkg_tab <- function(f) {
   x <- sf::st_read(f, quiet = TRUE)
   g <- sf::st_as_binary(sf::st_geometry(x), endian = "little")
   d <- sf::st_drop_geometry(x)
-  d[] <- lapply(d, function(v) ifelse(is.na(v), NA_character_, format(v, digits = 15, trim = TRUE)))
+  # each value on its own: format() pads a column to common decimals, so one fractional value would move them all
+  d[] <- lapply(d, function(v) ifelse(is.na(v), NA_character_, as.character(v)))
   d$geom_wkb <- vapply(g, function(b) paste(as.character(b), collapse = ""), character(1))
   tibble::as_tibble(d)
 }
@@ -180,9 +181,17 @@ if (stage == "rerun") {
              c(peamouth = "PCC", lamprey = "L")[l])
   }
   ss_key <- function(d) mutate(d, species_key = coalesce(na_if(species_code, ""), fold_code(species), species))
+  ss_old <- ss_key(rd(at_base("data/fiss_site_species.csv")))
+  ss_new <- ss_key(rd("data/fiss_site_species.csv"))
+  # a code row and a label row the fold now reads as that code were two units at BASE and are one now
+  merged <- ss_old |> group_by(site_key, species_key, method) |> filter(n() > 1) |> ungroup()
+  say("  data/fiss_site_species.csv: %d rows at BASE fold into %d now (a code beside the label the fold reads as it): %s",
+      nrow(merged), nrow(distinct(merged, site_key, species_key, method)),
+      paste(unique(sprintf("%s %s %s", merged$site_key, merged$species_key, merged$method)), collapse = "; "))
+  mk <- function(d) paste(d$site_key, d$species_key, d$method)
   hold("data/fiss_site_species.csv", c("site_key", "species_key", "method"),
        c("species_code", "species", "n_caught"), "n_estimated", rows_move = TRUE,
-       old = ss_key(rd(at_base("data/fiss_site_species.csv"))), new = ss_key(rd("data/fiss_site_species.csv")))
+       old = ss_old[!mk(ss_old) %in% mk(merged), ], new = ss_new[!mk(ss_new) %in% mk(merged), ])
   hold("data/fiss_bcfishobs_class.csv", c("site_key", "species_code", "observation_key"),
        c("n_caught", "ef_seconds", "ef_area_m2", "ef_fished_length_m", "species_code", "class", "reason",
          "distance_m", "record_in_export", "record_units", "fshclctn_id", "fish_observation_point_id", "methods",
@@ -195,7 +204,7 @@ if (stage == "rerun") {
   say("2. The site tables' effort against a distinct-pass reading of the forms, written here without the package")
   forms <- bind_rows(lapply(wsgs, function(w) rd(group_csv(w)[3]))) |> distinct()
   n <- function(x) suppressWarnings(as.numeric(x))
-  na_cell <- function(x) ifelse(x %in% c("", "NA"), NA, x)
+  na_cell <- function(x) ifelse(x %in% c("", "NA", "na", "n/a", "N/A", "UN", "-"), NA, x)   # 0250's na_str
   forms[] <- lapply(forms, na_cell)
   m <- tolower(gsub("\\s+", " ", trimws(forms$sampling_method)))
   forms$read_as <- ifelse(m %in% c("ef", "electrofishing"), "ef", ifelse(m %in% "boat electrofishing", "boat_ef", NA))
@@ -303,15 +312,16 @@ if (stage == "rerun") {
   est <- !is.na(tot) & forms$site_key %in% frac_sites
   say("  estimated totals in the forms: %d rows at %d sites of report(s) %s, %s fish", sum(est), length(frac_sites),
       paste(unique(forms$report_id[est]), collapse = ", "), format(round(sum(tot[est]), 2), nsmall = 2))
-  check(sum(est) == 144 && isTRUE(all.equal(sum(tot[est]), 24109.42)) && length(frac_sites) == 34,
+  near <- function(x) abs(x - 24109.42) < 0.005   # the plan's count, to the cent it was written at
+  check(sum(est) == 144 && near(sum(tot[est])) && length(frac_sites) == 34,
         "144 estimated rows at report 17042's 34 sites, 24,109.42 fish (the plan's count)")
   ss <- read_csv("data/fiss_site_species.csv", show_col_types = FALSE, col_types = cols(.default = "c"))
-  check(isTRUE(all.equal(sum(n(ss$n_estimated), na.rm = TRUE), 24109.42)) &&
+  check(isTRUE(all.equal(sum(n(ss$n_estimated), na.rm = TRUE), sum(tot[est]))) &&
           all(is.na(n(ss$n_caught[!is.na(n(ss$n_estimated))]))),
         "data/fiss_site_species.csv keeps 24,109.42 fish as n_estimated, n_caught blank on those rows")
   cl <- read_csv("data/fiss_bcfishobs_class.csv", show_col_types = FALSE, col_types = cols(.default = "c"))
   check(isTRUE(all.equal(sum(n(distinct(cl, site_key, species_code, n_estimated)$n_estimated), na.rm = TRUE),
-                         24109.42)), "data/fiss_bcfishobs_class.csv keeps the same 24,109.42 fish as n_estimated")
+                         sum(tot[est]))), "data/fiss_bcfishobs_class.csv keeps the same 24,109.42 fish as n_estimated")
   s3 <- bind_rows(lapply(wsgs, function(w) rd(group_csv(w)[4]))) |> distinct()
   s3[] <- lapply(s3, na_cell)
   lab <- c(forms$species, s3$species)

@@ -121,18 +121,18 @@ added the grayling inputs, the exclude line and the expected-moves list.
 - [x] #386: area summed over distinct passes, `fished_length_m` per decision 3, the ambiguity rule per decision 3;
   roxygen and `man/knw_fiss_visits.Rd`; `test-fiss_visits.R:88-89` (today's "the area still reads") rewritten to the
   decided rule, and a multi-pass area test
-- [ ] #387: `0250`'s `to_code()` folds case, punctuation and spacing, plus the written-out list; a reconcile row
+- [x] #387: `0250`'s `to_code()` folds case, punctuation and spacing, plus the written-out list; a reconcile row
   `labels_fold_unread` (labels a fold reads that the script leaves unread; 0, and "Trout Perch" on main) and the log
   listing every label still unread
-- [ ] #391: the estimate rule (one function in `R/`) in `0250` and in `knw_fiss_nfc()`'s `total_fish`, per decision 1;
+- [x] #391: the estimate rule (one function in `R/`) in `0250` and in `knw_fiss_nfc()`'s `total_fish`, per decision 1;
   a reconcile row counting estimates withheld, held to 144 rows and 24,109.42 fish computed straight from the forms;
   `0250`'s other reconcile checks still hold
-- [ ] File site 51767:8's issue (an observation counted as caught), naming move 38
-- [ ] `data-raw/fiss_effort_area_check.R` (base 770dfe41): site 17042:72's site-table seconds read 327; the sites whose
+- [x] File site 51767:8's issue (an observation counted as caught), naming move 38: #403
+- [x] `data-raw/fiss_effort_area_check.R` (base 770dfe41): site 17042:72's site-table seconds read 327; the sites whose
   area, length and seconds move under the new reads, and the rows entering or leaving the tuning's `area_range` (10 to
   10,000 m², `R/tune_run.R:110`); stops unless the helper's totals equal a distinct-pass sum taken straight from the forms;
   log under `scripts/logs/fdis/`
-- [ ] Rerun in order, committing where `0225` needs it: `0220` (five groups) → commit → `0225` → commit → `0250` →
+- [x] Rerun in order, committing where `0225` needs it: `0220` (five groups) → commit → `0225` → commit → `0250` →
   `data-raw/workbook_bcfishobs_class.R` → `data-raw/grayling_workbook_use.R`. The check script compares each tracked
   table with `git show <base>:<file>` and stops on any column outside its expected moves:
   - group site tables (`_all.csv`, `.csv`, `.gpkg`): effort columns, new boat columns, `total_fish` (upce), 0 → blank;

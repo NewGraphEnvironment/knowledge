@@ -83,3 +83,35 @@ the second reading is a table of its own.
 
 | Error | Resolution |
 |-------|------------|
+
+## Measured in the rerun (2026-12-07 UTC, m4, `fwapg` via `PGSERVICE=fresh_local`, published run 20261102_203300-60ab009d)
+
+Log: `scripts/logs/fdis/20261206_fiss_effort_area.txt` (rerun) and `-baseline.txt`.
+
+- Baseline: `0220` (five groups, about 1 min) and `0250` (11 s) on the code before the fixes reproduce every tracked CSV
+  byte for byte and every site GeoPackage by content. Each group's reconcile differs in two rows, not one:
+  `clip_polygon_source` (`local_fwapg` → `fwapg`, pine already `fwapg`) and `enumerate_db_source`, whose `expected`
+  cell an older 0220 wrote as `tunnel` and today's writes blank. Both are rewritten by the rerun.
+- Site tables (de-duplicated across groups): electrofishing seconds at 4,383 sites (sum 3,191,558 s), length at 4,392;
+  boat electrofishing seconds at 1,769 sites, length at 1,764; an ambiguous pass leaves 203 electrofishing sites and 1
+  boat site with none. Against BASE: `total_ef_secs` moves at 2,453 sites (all fall: 0 rise), 2,634 from 0 to blank and
+  1,977 from a value to blank; `total_ef_len_m` moves at 3,559 (3,149 rise, mostly sites with no `ef_length_m` that now
+  read `length_m`). Every value equals a distinct-pass reading of the forms written without the package. Site 17042:72
+  reads 327 s (1,962 before). `total_fish` moves at report 17042's 34 sites only (to blank).
+- `nfc`, `nfc_source`, `any_caught` unchanged at every site (the hold allows only effort columns and `total_fish`).
+- `knw_fiss_visits()` on the evidence: seconds move on 1 row, area on 43 rows (38 sites), length on 13 rows (11 sites);
+  287 rows score at BASE, 274 now (13 stop, none start, each at a pass that disagrees on length or area); 6 scoring rows
+  leave the tuning's area range (29177:48, 52345:1, 52772:43, 52772:44, 52772:52), none enter.
+- #391: 144 rows at report 17042's 34 sites, 24,109.4186 fish (the plan's 24,109.42, rounded). No other report
+  carries a fractional total.
+- #387: the bucket `species_unmapped` falls by 95, not the plan's 114: 114 was the Trout Perch fish across groups;
+  over owner groups 100 Trout Perch and 4 Lamprey fish now read, 9 of them at sites with no Step 1 row (bucketed there
+  first). At sites 17491:1, 49421:1 and 49421:2 a Step 2 row coded `L` and Step 3 fish labelled `Lamprey` were two
+  units, each fish counted twice; they are one now (`fiss_site_species.csv` rows 26,700 → 26,697), and their fish now
+  match FDIS by length, so the overlap moves at reports 49421 (109 → 112) and 17491 (27 → 28) beside 52187 (1,481 →
+  1,486). The sites judged FDIS surveys stay 2,939, and `data/fiss_evidence.csv` is byte-identical.
+- Labels still unread (rows of both forms, distinct across groups): WSC 1,033, Unidentified Species 58, PMC 52, YSU
+  33, NFP 24, SC 8, ACT 6, LNS, LSC, MU, RT 1 each.
+- Class table: units 26,263 → 26,260 (the three merged Lamprey units); unmatchable 684 → 629 (TP, L and PCC units
+  now coded); not_in_bcfishobs 2,953 → 2,969; in_export fish 154,088 → 130,259 (the estimates withheld).
+- `data/gr_use_workbook.csv` unchanged.
