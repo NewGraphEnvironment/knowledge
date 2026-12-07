@@ -4,7 +4,7 @@
 # cred 0.3.0 superseded: 0150 (build from a PDF dir), 0151 (build from the
 # Zotero Web API), 0155 (query) and 0157 (push/pull with log.json).
 #
-#   ACTION=build STORE=peace COLLECTIONS="pine - PINE,peace arm - PCEA"  Rscript scripts/0150-store.R
+#   ACTION=build STORE=peace COLLECTIONS=TU9SEDAI                        Rscript scripts/0150-store.R
 #   (COLLECTIONS takes names or 8-character Zotero keys, resolved in the NGE group
 #    library only; GROUP_ID= for another group. An ambiguous name is refused.)
 #   ACTION=update STORE=sturgeon COLLECTIONS=WEUFTSDC                      Rscript scripts/0150-store.R
@@ -44,10 +44,11 @@
 #   - A cred-built store is built from Better BibTeX citation keys and names each
 #     document by its attachment path (storage/<attachment key>/<file>), not by
 #     `<EXTENT>__<reportId>.pdf`; cred records the parent item, library and version beside
-#     it (#14), which ACTION=check reads. It has no watershed-group attribution. The three
-#     stores cred did not build (fraser, pine, peace) carry no such record; for them
-#     data/zotero_key_map.csv, written by data-raw/store_key_map.R, joins each document to
-#     its Zotero item and report id where one is found, which 0154 and 0156 read (#338). Items with
+#     it (#14), which ACTION=check reads. It has no watershed-group attribution. fraser, the
+#     one store cred did not build (pine and peace are cred-built from #375 and #376),
+#     carries no such record; for it data/zotero_key_map.csv, written by data-raw/store_key_map.R,
+#     joins each document to its Zotero item and report id where one is found, which 0154 and
+#     0156 read (#338). Items with
 #     no citation key or no PDF attachment are absent; build names each one
 #     (a standalone PDF a keyed item of the build also holds is not listed, #122). Prefer the
 #     harvest path (wf_report_harvest.js -> 0152) for anything group-scoped.
@@ -208,8 +209,8 @@ if (action %in% c("build", "update")) {
     }
     # crd_store_update() keeps a document only where its origin is a Zotero attachment
     # (storage/<8-character key>/<file>), cred's own test; anything else (a harvest file from 0152, a PDF
-    # ingested from a local directory) never resolves and would be dropped. fraser, peace and pine are
-    # all such documents; every store built by 0150 is none. The file name decides nothing: a Zotero
+    # ingested from a local directory) never resolves and would be dropped. fraser is all such
+    # documents; every store built by 0150 is none. The file name decides nothing: a Zotero
     # attachment named PINE__56963.pdf (habitat_modelling) resolves.
     harvest <- !grepl("/storage/[A-Z0-9]{8}/[^/]+$", before)
     if (any(harvest)) {

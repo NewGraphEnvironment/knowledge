@@ -24,9 +24,10 @@ wf_farm_priority.js                          farm priority/crossing tables out o
 0150  update a store in place     ACTION=update STORE=sturgeon COLLECTIONS=WEUFTSDC  (its whole build list; every action needs cred >= 0.13.0)
 0150  check a store's items       ACTION=check STORE=sturgeon  (each document's recorded Zotero item against Zotero now)
 
-data-raw/store_key_map.R  join fraser, pine and peace's documents to their Zotero items -> data/zotero_key_map.csv
-                          (after any ingest into those stores or 0156 run on one, before 0154 and 0156:
-                          both refuse a store whose md5 is not the map's store_md5)
+data-raw/store_key_map.R  join fraser's documents to their Zotero items -> data/zotero_key_map.csv
+                          (after any ingest into fraser or 0156 run on it, before 0154 and 0156:
+                          both refuse a store whose md5 is not the map's store_md5; pine and peace are
+                          cred-built from #375 and #376, which records their items)
 0154  content-tag the corpus (any time after 0152)
 0156  dedup the store        (before pushing it)
 0150  push the store         ACTION=push STORE=fraser CONFIRM=TRUE  <- after ANY local write
@@ -202,6 +203,11 @@ data-raw/store_key_map.R  join fraser, pine and peace's documents to their Zoter
 0150  ACTION=build STORE=flow COLLECTIONS=FWTJDD8Z                                         then ACTION=push
 0150  ACTION=build STORE=fish_passage COLLECTIONS=HJZKI75D                                then ACTION=push
       (passage_limits alone: where the access gradients come from and the leap and speed behind them, #234)
+0150  ACTION=build STORE=pine COLLECTIONS=M4MDENDH                                       then ACTION=push
+      (Fisheries/pine: the five grayling and crossing reports the store held, #375)
+0150  ACTION=build STORE=peace COLLECTIONS=TU9SEDAI                                      then ACTION=push
+      (Fisheries/peace: the items behind the documents the harvest store held, New Graph's five reports on their
+       own items with their published PDFs, #376)
 0150  ACTION=build STORE=statistics COLLECTIONS="LP4R4VYR,73PNRGJF,Z7JP8UN2,K2P7XGFG"         then ACTION=push
       (the statistics tree: statistics, detection, survey_design and model_selection, by key; McElreath 2020, BDA3,
       the detection, removal, eDNA, camera and diversity methods and the works their documentation cites (simulation
@@ -317,7 +323,7 @@ A report is reachable from more than one place; using only one axis misses repor
   collection) are dropped, the rest are kept without re-reading. Give the whole build list, or the documents of the
   collections left out are dropped. It needs the store local (`ACTION=query VERIFY=TRUE` pulls it) and the store's
   embedder answering, refuses a store holding any document from outside Zotero storage (`storage/<key>/`), which never
-  resolves and would be dropped: all of `fraser`, `peace` and `pine`), and prints the document counts before and after and every document it dropped. The
+  resolves and would be dropped: all of `fraser`, the one store not yet cred-built, #374), and prints the document counts before and after and every document it dropped. The
   update writes the store into a fresh file, the size a fresh build would be, from cred 0.8.1
   (NewGraphEnvironment/cred#48; before it, #194's updates left 32 to 76 % of their blocks free and an updated store was
   rebuilt before its push). An update records each kept document's Zotero item but reads no page range for it, which
@@ -674,9 +680,11 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   `split` moves a separate document to a new item in the parent's collections; `relabel`, `patch` and `replace` fix
   an attachment's type, an item's fields or its file; `merge-items` is the duplicate recipe under "Zotero access is
   local, except for filing" in CLAUDE.md, for a pair whose kept item holds a stored PDF (it refuses otherwise, since the
-  trashed copy could be the only one); a pair with no PDF on either item is merged by `patch` rows (the kept item's
+  trashed copy could be the only one). A row may name, after the other copy, attachments of it to move onto the kept
+  item first (another document of the same EcoCat report, or the work's only PDF, #372), and the PDF check counts what
+  moves; the row is done once each one's parent is the kept item. A pair with no PDF on either item is merged by `patch` rows (the kept item's
   `collections` and `relations`, then `{"deleted": 1}` on each duplicate, #357). A row is done when its end state holds, so a re-run after a crash finishes
-  the row. It prints the attachments it added and trashed: a cred-built store that holds one is brought up to date
+  the row. It prints the attachments it added, trashed and moved: a cred-built store that holds one is brought up to date
   with `0150 ACTION=update`; a harvest store waits for its next `0152` build.
   A `replace` of a scan that an evidence row quotes is followed by a `0280` run, because the replacement is other
   bytes and an `ocr` row's text is the OCR of that file (#308: three OCRed replacements failed 42 rows until each

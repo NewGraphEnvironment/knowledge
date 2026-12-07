@@ -105,8 +105,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   the root) and `cred`. Legacy literals in scripts are fixed forward as they are touched.
 - `data/<wsg>/` — per-group snapshots (csv/md) and small spatial deliverables (gpkg/kml). Tracked.
 - `data/` root — cross-group tier: `corpus_tags.csv`, `priority_farmed_all.csv`,
-  `zotero_key_map.csv` (`data-raw/store_key_map.R`: one row per document of `fraser`, `pine` and `peace`, joined to
-  its Zotero item where one is found, #338), `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
+  `zotero_key_map.csv` (`data-raw/store_key_map.R`: one row per document of `fraser`, joined to its Zotero item where
+  one is found, #338; `pine` and `peace` left it when cred rebuilt them, #375, #376), `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
   no-fish sites of every group `0220` parsed, and one polygon per group with its counts, each row stamped with the
   commit that built them; report repos read them from the raw URL at a commit, #248), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35),
   `fiss_site_species.csv` (every workbook site × species × method `0250` reads, all species, with its dates, UTM and
@@ -268,7 +268,7 @@ A push that failed partway (a dropped connection) leaves the same state, so read
 connect: #172's reconnect after one replaced an updated `habitat_modelling` with the older bucket copy. To bring a
 cred-built store up to date after a library change, `0150 ACTION=update` with the store's whole build list
 (`scripts/README.md`): cred's `crd_store_update()` drops every document outside the keys it is given, so `0150` refuses
-a store holding any document from outside Zotero storage (`fraser`, `peace`, `pine`). From cred 0.8.1 an update
+a store holding any document from outside Zotero storage (`fraser`). From cred 0.8.1 an update
 writes the store into a fresh file, the size a fresh build would be (NewGraphEnvironment/cred#48; before it, #194's
 updates left 32 to 76 % of their blocks free, `habitat_modelling` 3.6 GiB holding 0.9, and an updated store was rebuilt
 before its push); `scripts/README.md`'s `ACTION=update` bullet says what a rebuild reads that an update does not.
@@ -277,15 +277,16 @@ before its push); `scripts/README.md`'s `ACTION=update` bullet says what a rebui
 names each document by its attachment's path (`storage/<attachment key>/<file>`), which `crd_search()` resolves back to
 a citation key. From cred 0.13.0 it also records each document's parent item, library, attachment and version (#14),
 and `0150 ACTION=check` (`crd_store_check()`) compares that record with Zotero now: a store built before reads
-`not_recorded` until it is rebuilt or updated, and an update records kept documents' items but reads no page range. The path stays the document's
+`not_recorded` until it is rebuilt or updated, and an update records kept documents' items but reads no page range
+(nor a newer item version: a kept document whose item was edited reads `changed` until a rebuild, #357, #382). The path stays the document's
 identity. That is a different identity from the harvest's `<EXTENT>__<reportId>.pdf`, which
-`0152`–`0156` parse out of `origin` for watershed-group attribution. The three stores cred did not build (`fraser`,
-`pine`, `peace`) carry no item record: `data/zotero_key_map.csv`, which `data-raw/store_key_map.R` writes, joins each of
-their documents to its Zotero item and report id where one is found (`ambiguous` and `none` rows say where not), and
-says which copy that is not harvest-named holds the same text as its harvest-named twin (`twin_same`, the only copies
+`0152`–`0156` parse out of `origin` for watershed-group attribution. `fraser`, the one store cred did not build,
+carries no item record: `data/zotero_key_map.csv`, which `data-raw/store_key_map.R` writes, joins each of its
+documents to its Zotero item and report id where one is found (`ambiguous` and `none` rows say where not), and says
+which copy that is not harvest-named holds the same text as its harvest-named twin (`twin_same`, the only copies
 `0156` drops, #338; each row names the store copy it was read from, `store_md5`, and `0154` and `0156` refuse
-another). `peace.duckdb` is key-named but for 4 harvest-named `MACK` documents, and never deduped; the manifest entry
-says so.
+another). `pine` and `peace` are cred-built from collections of their own under Fisheries (#375, #376), `peace`'s
+holding New Graph's five Peace and Parsnip reports on their group items with each report repository's published PDF.
 
 ### Read `zotero.sqlite` from a guarded copy while Zotero runs
 

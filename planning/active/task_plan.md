@@ -174,16 +174,19 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
 
 ## Phase 5: Documentation
 
-- [ ] `scripts/README.md`: `pine` and `peace` gain build lines beside the other cred-built stores, and its lines
+- [x] `scripts/README.md`: `pine` and `peace` gain build lines beside the other cred-built stores, and its lines
   calling them stores outside Zotero storage, and the key map's line, change.
-- [ ] `scripts/0150-store.R`: the header example that builds `peace` from extent collections, and the comments on
+- [x] `scripts/0150-store.R`: the header example that builds `peace` from extent collections, and the comments on
   the three harvest stores and the key map, name `fraser` alone.
-- [ ] `data-raw/store_key_map.R`: its header lines on `peace`'s `XDKIU3UA`, its INPUT and the FWCP comment.
-- [ ] CLAUDE.md: the lines on stores outside Zotero storage, on `peace` being key-named with 4 `MACK` documents, and
+- [x] `data-raw/store_key_map.R`: its header lines on `peace`'s `XDKIU3UA`, its INPUT and the FWCP comment.
+- [x] CLAUDE.md: the lines on stores outside Zotero storage, on `peace` being key-named with 4 `MACK` documents, and
   on the key map's scope (`zotero_key_map.csv`'s line among them) name `fraser` alone.
-- [ ] `planning/backlog.md`: tick move 35 and batches 52 and 53.
+- [ ] `planning/backlog.md`: tick move 35 and batches 52 and 53, with the PR link, after the merge, as move 33's tick was
+  (`dafdddd4`); moved to "Owed at the end".
 
 ## Owed at the end (reported, done after merge)
+
+- [ ] Tick move 35 and batches 52 and 53 in `planning/backlog.md`, with the PR link.
 
 - [ ] Mark #374 (move 36) unblocked by hand once this PR merges: its body's "Blocked by" task ticked.
 
