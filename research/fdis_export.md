@@ -1,14 +1,17 @@
 # FDIS electrofishing export: contents, defects, and what it adds
 
 **Verified:** 2026-12-05 (the code and tracked tables re-read for the fold, #266; each measurement keeps the date it
-was taken); 2026-12-06 (the workbooks, #346, #333) · **Issues:** #18 (built from), #56 (published), #35, #91, #121, #225, #23, #231, #214, #245, #266 (fold), #346, #333, #345,
+was taken); 2026-12-06 (the workbooks, #346, #333); 2026-12-07 (the workbook catch, effort and labels read again,
+#394) · **Issues:** #18 (built from), #56 (published), #35, #91, #121, #225, #23, #231, #214, #245, #266 (fold), #346, #333, #345,
+#381, #386, #387, #391,
 NewGraphEnvironment/link#284 (consumer) · **Produced by:** direct reads of `s3://fresh-bc/fdis/` and the public BCGW
 layers; `scripts/0230`, `scripts/0240` and their logs (`scripts/logs/fdis/`); placement by
 `data-raw/snap_candidate_check.R` and `data-raw/snap_limit_sensitivity.R` (`scripts/logs/fdis/20261027_snap_*`); gradient
 by `data-raw/site_gradient_check.R` (`scripts/logs/habitat/20261030_site_gradient_check.txt`); where a record sits by
 `data-raw/fdis_downstream_end_check.R` (`scripts/logs/fdis/20261119_fdis_downstream_end_check.txt`); age codes by
 `data-raw/fdis_age_codes.R` and `data-raw/fdis_age_size_check.R` (`scripts/logs/fdis/20261204_fdis_age_*`); the workbooks
-by `data-raw/fiss_visits_effort_check.R` and `data-raw/workbook_bcfishobs_class.R` (`scripts/logs/fdis/20261206_*`) ·
+by `data-raw/fiss_visits_effort_check.R`, `data-raw/fiss_effort_area_check.R` and `data-raw/workbook_bcfishobs_class.R`
+(`scripts/logs/fdis/20261206_*`) ·
 **Status:** evidence built and published (`knowledge/fdis/v2`; v3 built, not yet uploaded).
 
 ## In brief
@@ -308,16 +311,23 @@ absent, which biases against large-river and lake use and adult chinook in mains
 ## The submission workbooks
 
 `scripts/0250` adds the workbooks `0220` parses (`data/fiss_evidence.csv`); most of their electrofished fish are in this
-export (45 of 68 reports match ≥ 90 % by date, place, species and length). Each workbook site × species is matched to
-its EcoCat report's bcfishobs records (same species and day, within 100 m) on 2026-12-06's snapshot (375,959 records,
-newest 2026-10-10; `data/fiss_bcfishobs_class.csv`):
+export (45 of 68 reports match ≥ 90 % by date, place, species and length). A form writes one row per species per pass,
+repeating the pass's seconds and length, so the site tables and `knw_fiss_visits()` read each pass once (#346, #381):
+electrofishing and boat electrofishing on their own, seconds and area summed over the passes, the length the longest
+pass's, as for FDIS visits (#386). A pass whose rows disagree on seconds, length or area leaves its site with none (203
+electrofishing sites), and a site with none reads blank, not 0. Report 17042 estimated its totals from a subsample at
+34 high-abundance sites (fractional totals): its 144 totals there, 24,109 fish, are kept apart as `n_estimated`, never
+counted as caught (#391). A species label reads as its code with case, punctuation and spacing folded, plus Peamouth
+and Lamprey (#387); the labels left unread are codes the codes table lacks (WSC, PMC, YSU and a few more). Each workbook
+site × species is matched to its EcoCat report's bcfishobs records (same species and day, within 100 m) on 2026-12-06's
+snapshot (375,959 records, newest 2026-10-10; `data/fiss_bcfishobs_class.csv`, read 2026-12-07):
 
-| class | units | fish recorded (23,801 of them one report's fractional estimates, 17042) |
+| class | units | fish caught |
 |---|---|---|
-| a matched record's collection is in the export | 12,422 | 154,088 |
-| matched, collection not in the export (mostly boat electrofishing and other methods) | 10,204 | 160,682 |
-| no record matches | 2,953 | 25,783 |
-| unmatchable (no site, date or UTM; a label read as no bcfishobs code, #387) | 684 | 3,702 |
+| a matched record's collection is in the export | 12,428 | 130,259 |
+| matched, collection not in the export (mostly boat electrofishing and other methods) | 10,234 | 160,868 |
+| no record matches | 2,969 | 25,735 |
+| unmatchable (no site, date or UTM; a species bcfishobs records under no code) | 629 | 3,280 |
 
-Within 50 to 250 m and ±1 day, the unmatched share of matchable units runs 9.5 to 15 % (11.5 % here); #384 rereads it on a fresh load. No workbook
-postdates 2021.
+Report 17042's estimated fish sit at units of the first class but one. Within 50 to 250 m and ±1 day, the unmatched
+share of matchable units runs 9.5 to 15 % (11.6 % here); #384 rereads it on a fresh load. No workbook postdates 2021.

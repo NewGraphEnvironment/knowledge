@@ -146,7 +146,7 @@ added the grayling inputs, the exclude line and the expected-moves list.
   - `data/fiss_bcfishobs_class.csv`: units, `n_caught`, `n_estimated`, `ef_area_m2`, `ef_fished_length_m`
   - `data/gr_use_workbook.csv`
   - unchanged, byte for byte: `data/fiss_evidence.csv`, `data/fiss_stage_vs_class.csv`, the Step 2 and Step 3 forms
-- [ ] `research/fdis_export.md` ("The submission workbooks": the class table and its estimate note) and
+- [x] `research/fdis_export.md` ("The submission workbooks": the class table and its estimate note) and
   `research/grayling_habitat.md` (its workbook section), each with its verified date
 - [ ] `/code-check` on the phase's commits
 
