@@ -34,7 +34,8 @@ ACTIONS (data/zotero_attachment_verdicts.csv, applied in file order)
                moved onto `item` first (another document of the same EcoCat report,
                #372); then `item` joins the other's collections, records
                dc:replaces, and the other is trashed, only while `item` holds a
-               stored PDF. Done when each named attachment's parent is `item`
+               stored PDF. Done when the other is trashed, its collections and
+               dc:replaces are on `item`, and each named attachment's parent is `item`
 
 DONE means the end state holds, not that the row ran: a merge is done when every
 part is trashed and `item` has one live attachment named `file`, so a re-run
@@ -46,7 +47,7 @@ INPUT   data/zotero_attachment_verdicts.csv
         ZOTERO_API_KEY, or the file ZOTERO_API_KEY_FILE names (0153's api_key()); group 4733734
         qpdf on PATH for merge
 OUTPUT  Zotero writes only; one status line per row, and the attachment keys
-        added and trashed (for finding the stores to update, 0150 ACTION=update).
+        added, trashed and moved (for finding the stores to update, 0150 ACTION=update).
         --dry-run does every read and no write.
 ---------------------------------------------------------------------------
 """

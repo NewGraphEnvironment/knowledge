@@ -40,9 +40,10 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
   copy unless the kept item holds a stored PDF, counting in a dry run the files that would move. A row is `done` only
   when each named attachment's `parentItem` is the kept item. Today `merge-items` moves nothing and refuses a kept
   item with no PDF; report 58639's cited `hooft2014PrinceGeorge` and 8931's cited `ncfdc1998` keys hold no PDF.
-- **A report id is not always one work.** Report 7296's four parents are three works: Baxter & Oliver 1997, Pollard
-  2001, and a 1999 metapopulation sample collection report under two author orders (`DRKN3NIU`, `S3WI5MTG`, same
-  title, different md5s). The three works are not merged with each other. The 1999 pair, and every pair whose PDFs
+- **A report id is not always one work.** Report 7296's four parents are four works (as read in Phase 2; the plan
+  said three, taking `DRKN3NIU` and `S3WI5MTG` for one 1999 report under two author orders): Baxter & Oliver 1997,
+  Pollard 2001, and the 1999 metapopulation sample collection reports for the Pine River and for the Murray River
+  (different titles, 1 % shared shingles). None is merged with another. The 1999 pair, and every pair whose PDFs
   differ (52264, 52313, 50797, the FWCP pair), are compared by text, 5-word shingles as `data-raw/store_key_map.R`
   does it. The same text means one work: merge, keeping the kept item's file. Different documents of one EcoCat report
   get one parent, the other copy's attachments moved onto it, which is how `0153` files a report
@@ -123,7 +124,8 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
   the rule above. List the store documents that will read `none` after the merges, and the cred-built stores holding
   any copy. Write it all to `findings.md`: report ids, item keys and counts, other repositories never by name.
 - [x] `0275`: `merge-items` moves the attachments a row names after the other copy, as the rule above says.
-  `--dry-run` says what would move. Prove it in a dry run on report 58639's pair, and prove that `main`'s `0275`
+  `--dry-run` says what would move. Prove it in a dry run on report 58639's pair (as run: on 51630's row, since
+  58639 has no cited copy and its kept item holds the PDF, so its row moves nothing), and prove that `main`'s `0275`
   refuses the same row.
 - [x] Add a verdicts row for each merge (`merge-items`, or the `patch` pair where no copy holds a PDF), each row's
   `why` naming #372, its report id and the key kept, with decision 1's three report ids as the owner answered.
@@ -134,6 +136,8 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
   repository naming the swap (our own repositories, so no approval needed). Name them in #372's closing note in words.
 - [x] `0150 ACTION=update` on each cred-built store the read listed (`bull_trout_grayling` and `habitat_modelling`
   at least), each with its whole build list, then `ACTION=check` all `ok` and a push, reading each push's result.
+  (As run: both updates left the files byte-identical to the bucket, so nothing was pushed, and `ACTION=check` reads
+  every row `ok` or `changed`, none missing or trashed; `findings.md`, "Phase 2 after the merges", says why.)
   `0280` where a kept item's PDF changed.
 - [x] `data-raw/store_key_map.R`: `pine`'s FWCP listed entry names `stamford_etal2017FWCPArctic`. Commit, rerun the
   map on the deduped `fraser`: no `fraser` row `ambiguous`, and the `none` rows exactly the ones listed.
@@ -205,9 +209,10 @@ How each change is proved:
 - Merges: `0275`'s second live run reads `done` throughout. The map's rerun has no `fraser` row `ambiguous` and only
   the listed `none` rows. `0153 --dry-run` reads no report ambiguous. The Web API shows each trashed copy `deleted`,
   every kept key unchanged, and each kept item that had a PDF still holding one.
-- `0275`'s attachment move: a dry run on report 58639's pair says what would move, `main`'s `0275` refuses the same
-  row, and the live run leaves the PDF on the kept item, its md5 unchanged.
-- The updated cred-built stores: `ACTION=check` all `ok`, and each push log names its own entry alone.
+- `0275`'s attachment move: a dry run on report 51630's row (the plan said 58639's) says what would move, `main`'s
+  `0275` refuses the same row, and the live run leaves the PDF on the kept item, its md5 unchanged.
+- The updated cred-built stores: `ACTION=check` all `ok`, and each push log names its own entry alone (as run: rows
+  `ok` or `changed`, none missing or trashed; no push, the files being the bucket's bytes).
 - Each rebuild: no document without text, `ACTION=check` all `ok`, document counts and texts match the store it
   replaces with every difference named, and the push log names that store's entry alone.
 - The logs go under `scripts/logs/rag/`, dated, and the archive README's Evidence cites their prefix.

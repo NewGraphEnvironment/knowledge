@@ -68,9 +68,10 @@ GitHub code search re-checks it in Phase 1.
   Copies whose PDFs differ: 52264, 52313, 50797, the FWCP pair. Copies where only one holds a PDF: 154, 8931, 58639.
   Copies with no PDF on any copy: 51631, 51633, 51634; 51630 has one PDF, on `I2JGLSKW`.
 - Report 7296: four different works, each with its own PDF (Baxter & Oliver 1997, the 1999 metapopulation sample
-  collection report under two author orders, Pollard 2001). `pollard2001LifeHistory` is cited by
-  `research/bull_trout_forms.md` and `research/bull_trout_juveniles.md`. The two 1999 copies (`DRKN3NIU`, `S3WI5MTG`) have the same title and
-  different md5s, so Phase 1 compares them by text.
+  collection reports for the Pine and Murray rivers, Pollard 2001; this bullet first read the two 1999 reports as one,
+  corrected by the Phase 2 read). `pollard2001LifeHistory` is cited by
+  `research/bull_trout_forms.md` and `research/bull_trout_juveniles.md`. The two 1999 items (`DRKN3NIU`, `S3WI5MTG`) were first read as one
+  title; Phase 2 found their titles and texts differ.
 - Keys a committed document cites, among the duplicates: `stamford_etal2017FWCPArctic` (knowledge and report
   repositories), `mackay_etal1998MidBulkleyDetailed` (1 repository), `ncfdc1998MidBulkleyDetailed` (6),
   `ncfdc1998MidBulkleyDetaileda` (1), `beaudry2013Assessmentassignmenta` (9), `…b` (2), `…c` (1, report 51631, whose

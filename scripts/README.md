@@ -682,7 +682,8 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   local, except for filing" in CLAUDE.md, for a pair whose kept item holds a stored PDF (it refuses otherwise, since the
   trashed copy could be the only one). A row may name, after the other copy, attachments of it to move onto the kept
   item first (another document of the same EcoCat report, or the work's only PDF, #372), and the PDF check counts what
-  moves; the row is done once each one's parent is the kept item. A pair with no PDF on either item is merged by `patch` rows (the kept item's
+  moves; such a row is done only once each one's parent is the kept item, beside the trash, collections and
+  `dc:replaces` every `merge-items` row needs. A pair with no PDF on either item is merged by `patch` rows (the kept item's
   `collections` and `relations`, then `{"deleted": 1}` on each duplicate, #357). A row is done when its end state holds, so a re-run after a crash finishes
   the row. It prints the attachments it added, trashed and moved: a cred-built store that holds one is brought up to date
   with `0150 ACTION=update`; a harvest store waits for its next `0152` build.

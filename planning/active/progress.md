@@ -30,7 +30,7 @@ file carries.
 - Read every copy of the 29 report ids and the FWCP pair (snapshot, PDF text, local and GitHub citation search):
   36 copies merged into 29 kept items, 7296 left as four works; `findings.md` has each choice.
 - `0275` `merge-items` moves named attachments; dry run proved against `main`'s refusal; live run (one fix to the
-  pre-move check), second run `done` throughout, whole verdicts file 0 not done; synced and checked locally.
+  pre-move check), second run `done` throughout, whole verdicts file 0 not done (a dry run over the whole file, logged after the review as `20261207_0275_382_wholefile_dryrun.log`: 115 rows, every one `done`, with Phases 3 and 4's two `replace` rows); synced and checked locally.
 - Three swap issues filed (two public report repositories, one private).
 - `bull_trout_grayling` and `habitat_modelling` updated: unchanged bytes, nothing to push.
 - Key map rerun (no `ambiguous`), `0154` rerun (11 rows dropped), `0153` dry run 0 ambiguous.
