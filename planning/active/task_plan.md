@@ -91,6 +91,13 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
   report repository's published PDF (copied into the ignored `data/rag/pdf/`) and its `CITATION.cff` metadata, through
   a `data/peace_additions.csv` row for `0270`, with the key Better BibTeX derives; a URL only where that report
   repository is public.
+- **Decision 2 as carried out (2026-12-07):** the group library already held a live item for each of the five reports
+  (`V99NSE84`, `CQXEXDQ8`, `K9GF8QAW`, `YYXBQE24`, `DD8VHZGY`, keys Better BibTeX derived), which the plan's read had
+  missed: `peace`'s copies were named by EcoCat report id or by an attachment key outside the group, so none joined
+  them. Filing new items would have made the twice-filed items this move removes, so no `peace_additions.csv` was
+  written: the existing items joined `peace`'s collection, each holding its report repository's published PDF (two
+  uploaded where the item had none, a `replace` row where it held an earlier version, two already held one). None of
+  the five repositories carries a `CITATION.cff`, and the items' metadata was left as it was.
 
 ## Phase 1: Batch 52, fraser's copies dropped and the store pushed (#373)
 
@@ -151,18 +158,18 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
 
 ## Phase 4: Batch 53, peace rebuilt through cred (#376)
 
-- [ ] Per decision 2. Under (a): identify each of the five from its text (title page), find its report repository's
+- [x] Per decision 2. Under (a): identify each of the five from its text (title page), find its report repository's
   published version, and add a `data/peace_additions.csv` row for it, as decision 2(a) says.
-- [ ] `data/peace_members.csv`: the citation key of each `peace` document's item, read from the committed map as it
+- [x] `data/peace_members.csv`: the citation key of each `peace` document's item, read from the committed map as it
   stood before the merges (the copy of it in the `0156` commit) and translated through Phase 2's merge table, so a
   document whose copy was trashed (both copies of 8088, 23772's `AG4ZUSRD`, 154's `9U26CVS5`) names its kept item.
   The FWCP copy names `stamford_etal2017FWCPArctic`, and `XDKIU3UA`, the trashed scan, names Stuart & Chislett's
   item. Then `0270 --collection peace` (parent Fisheries), dry, then live, and wait for the sync.
-- [ ] `ACTION=build STORE=peace COLLECTIONS=<key> OVERWRITE=TRUE`. Compare it with the store it replaces: the
+- [x] `ACTION=build STORE=peace COLLECTIONS=<key> OVERWRITE=TRUE`. Compare it with the store it replaces: the
   expected count is one document per live PDF of the members (8088's pair becomes one; an item holding several PDFs
   gives several; the five under decision 2), each document's text against its predecessor's, and every document
   `0150` lists as dropped. None without text, and `ACTION=check` all `ok`. Push, reading the result.
-- [ ] `data-raw/store_key_map.R` drops `peace` from `stores`, and its header says it covers `fraser` alone until move
+- [x] `data-raw/store_key_map.R` drops `peace` from `stores`, and its header says it covers `fraser` alone until move
   36. Rerun the map.
 
 ## Phase 5: Documentation

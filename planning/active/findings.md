@@ -184,6 +184,28 @@ nearly every key and cite none, so a `.bib` entry alone counts as uncited.
 - **`0153 --from-store data/rag/fraser.duckdb --dry-run`**: 0 ambiguous in every extent (BOWR 32, MCGR 19, WILL 11
   targeted, all filed).
 
+## Phases 3 and 4, 2026-12-07 (UTC)
+
+- **New Graph's five reports in `peace`** (title pages): the four *Restoring Fish Passage in the Peace Region*
+  reports for 2021 to 2024 (`MACK__60017`, `62435`, `63072`, `63248`, EcoCat copies) and the 2020 *Parsnip River
+  Watershed – Fish Habitat Confirmations* (`KH425PGQ`, an attachment key outside the group). Each has a public report
+  repository; none has a `CITATION.cff`. The group already held each as a live item (decision 2 as carried out, in
+  `task_plan.md`). Published PDFs: the 2021 to 2024 reports' `docs/` PDFs (versions 0.1.3 2022-11-09, 0.1.3
+  2023-08-16, 0.1.1 2025-05-15, 0.1.3 2026-04-21); the 2020 report publishes HTML only, and its item already held a
+  139-page PDF dated as the site is (August 30, 2020), so it was kept. A print of the tabbed site gave 3 pages, and of
+  its linear form plus 17 appendix pages 83, both short of the item's PDF, and neither was used.
+- **`peace`'s members** come from the committed map as it stood before the merges, translated through Phase 2's merge
+  table and move 33's (`A56NJA3Z` → `JSDILMU2`): 117 documents, 115 items. `YYXBQE24` sat in `peace` twice (an earlier
+  version of the 2023 report and its EcoCat copy), and 8088's two copies are one item.
+- **`peace` rebuilt**: 98 documents, 14,908 chunks, none without text, `ACTION=check` 98 `ok`, pushed (`adb6539b`).
+  The old store: 117 documents, 19 without text. The 17 textless scans cred skips are the 17 members with no new
+  document, all 0 characters in the old store, so nothing searchable was lost; their OCR is #397. Of the 100
+  documents that pair, 89 are the same attachment, whose text differs only by the reader (5-word shingles of the old
+  document found in the new: median 0.90, range 0.28 to 1.00; the old store was ingested by `0151`'s path); the other
+  11 are the two scans now OCRed, the four EcoCat copies now the published versions (0.66 to 0.87), the 2020 report on
+  its item's PDF (0.92), and the three that followed merges (8088's second copy, the FWCP copy, `FK5CABQ2`).
+- **`pine` and `peace` leave the key map**, which covers `fraser` alone (272 rows, none `ambiguous`, none `none`).
+
 ## Errors Encountered
 
 | Error | Resolution |

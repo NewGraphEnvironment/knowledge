@@ -47,3 +47,11 @@ file carries.
   the FWCP document is now `DWW6U2TF`'s PDF (same text). `ACTION=check` 5 `ok`. Pushed (`17285479`).
 - The key map drops `pine`; rerun changes nothing else.
 - Logs this branch wrote were sanitized (home path as `~`, duckdb's tempdir notice dropped), as #223 did.
+
+## Phase 4, 2026-12-07 (UTC)
+
+- Five New Graph reports identified; their existing group items used (no additions); two published PDFs uploaded
+  through `peace_members.csv`, the 2023 report's by a `replace` row.
+- `data/peace_members.csv` (115 keys); `0270 --collection peace` created `TU9SEDAI`; `peace` built (98 documents, none
+  without text), compared with the old store document by document, checked (98 `ok`) and pushed (`adb6539b`).
+- #397 filed for the 17 scans cred skips. The key map covers `fraser` alone.
