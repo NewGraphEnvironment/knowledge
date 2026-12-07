@@ -327,7 +327,7 @@ of an item ingested (0.5.0, NewGraphEnvironment/cred#40); `0150` passes the grou
 
 3 to 19 per report. The harvest workflows take only the first PDF, so the store holds one
 document's text per report and the first PDF is not always the main report. `0153` files each report's main
-PDF and its data files to Zotero, every document with `--all-docs`. Widening the harvest is open work.
+PDF and its data files to Zotero, every document its page lists with `--all-docs`. Widening the harvest is open work.
 
 ### Reconcile per crossing, not per report
 

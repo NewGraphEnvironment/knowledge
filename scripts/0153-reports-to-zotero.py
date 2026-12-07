@@ -18,17 +18,17 @@ WHY MORE THAN THE FIRST PDF:
   first PDF, so the data files were being dropped -- including the FPCI
   form spreadsheets that carry per-site "no fish captured" comments -- and the
   first PDF is not always the main report.
-WHAT THE DEFAULT ATTACHES (select_docs(), policy below):
-  every data file (xls xlsx zip csv doc docx; DOC_RE reads an .xlsx or .docx href
-  as .xls or .doc, knowledge#399) and one PDF, the main report (none when the
-  report has no PDF). Every other document is left out: the other PDFs
-  (appendices, the 1:20k inventory map sheets, plates, figures, photos) and any
-  .txt file. The left-out documents are listed in the new item's Extra with the
+WHAT THE DEFAULT ATTACHES (select_docs(), policy below), of the documents DOC_RE
+  finds on the report page (pdf zip xls xlsx doc docx csv txt; it reads an .xlsx or
+  .docx href as .xls or .doc, knowledge#399): every data file (xls xlsx zip csv doc
+  docx) and one PDF chosen as the main report (none when the page lists no PDF).
+  Every other document DOC_RE found is left out: the other PDFs (appendices, the
+  1:20k inventory map sheets, plates, figures, photos) and any .txt file. The left-out documents are listed in the new item's Extra with the
   EcoCat link; a re-file onto an existing parent writes no Extra, so there the
   EcoCat report page is the list. A chosen file over MAX_MB (25 by default) is
   skipped at upload, the main report excepted, and shows only as `skip-<n>MB` in
-  the report's status line. --all-docs attaches every document, whatever its
-  name; the MAX_MB cap still applies, except to a leading PDF. In either mode a
+  the report's status line. --all-docs attaches every document DOC_RE found; the
+  MAX_MB cap still applies, except to a leading PDF. In either mode a
   document EcoCat does not serve, or one under 512 bytes, is not attached
   (`fetch-fail`, `tiny/failed` in the status line).
 
@@ -109,8 +109,9 @@ API = api_key()
 #     as .xls or .doc, knowledge#399) -- small, and the highest-value
 #     material: FPCI form spreadsheets carry per-site "no fish captured" comments,
 #     .zip are shapefiles
-#   * the MAIN report PDF only -- prefer a filename saying report/final, else the first
-#     non-appendix PDF; appendix/attachment/map/plate PDFs are skipped
+#   * ONE PDF as the MAIN report -- prefer a filename saying report/final and not
+#     appendix/attach/map/plate/figure/photo/overview, else the first PDF not so named, else the
+#     first PDF; no other PDF is taken
 #   * hard size guard: skip any single file over MAX_MB, the main report excepted
 # Documents the selection leaves out are listed in a NEW item's Extra with the EcoCat link;
 # a re-file writes no Extra, and a file skipped for size shows only as `skip-<n>MB` in the

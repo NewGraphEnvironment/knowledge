@@ -1,0 +1,62 @@
+# Review round 3 (#380)
+
+## Checklist read
+
+- Index, diff (`git diff 770dfe41...HEAD -- scripts CLAUDE.md data-raw`) and changed files read from file before the first finding, with scripts/0270-habitat-collection-build.py (`pdf_children`, `has_pdf`) and data-raw/store_key_map.R (the `parents` query) beside them.
+- code-check-python.md: read in full. code-check.md: read as printed "A proxy is not the property", "A guard's scope, escape hatches, and remedies" and "Documentation Staleness"; "Verification that reads its own output" and "One fact derived twice" known from the index line (they name no tool or shape this diff uses beyond what the first three cover). code-check-r.md, -shell.md and -spatial.md: index only (0156 is a comment-only edit, no R, shell or spatial code changed).
+- My sentence set was derived BEFORE planning/active/review-round1.md and review-round2.md were opened: I walked `report_page()` / `DOC_RE`, `select_docs()`, `file_report()`, `attach()`, `upload()` and `collection_reports()` branch by branch, and grepped every tracked file outside planning/archive/ and scripts/logs/ for other copies of each fact. Then I read the two round files and compared.
+- Measured by running the three regexes and `select_docs()` as printed in 0153 on made-up hrefs in an isolated interpreter (scratchpad, file removed afterwards): `a.kmz`, `b.jpg` are not returned by `DOC_RE`; `c.xlsx` comes back as `c.xls`; a list of two appendix PDFs and a spreadsheet selects the first appendix PDF as the one PDF.
+- No edit, run or write inside the checkout other than this file.
+
+## Findings
+
+- **[severity: fragile]** scripts/0153-reports-to-zotero.py:112-113 (the policy comment, a copy of the fact "what the default attaches") — "the MAIN report PDF only -- prefer a filename saying report/final, else the first non-appendix PDF; appendix/attachment/map/plate PDFs are skipped" omits the third branch of `select_docs()`: `if not main: main = pdfs[:1]`. When every PDF of a report is named like a supporting one, the first of them (an appendix, a map sheet) is attached as "the main report", so "appendix ... PDFs are skipped" is false in that case. scripts/README.md:260-261 states all three branches ("else the first PDF"), so the file and the README now disagree, and the docstring's "one PDF, the main report" (0153:22-23) takes the fallback pick for the main report as well. Round 2 listed this comment only for the Extra and size-guard sentences; the PDF-choice sentence was not in its table. The branch rewrote the comment block around this bullet, so it is a sentence the diff left standing in a block it edited. One clause closes it: "else the first PDF, an appendix or map sheet if that is all there is".
+  - **Rule:** code-check.md "A proxy is not the property"
+
+- **[severity: fragile]** scripts/0153-reports-to-zotero.py:30, scripts/README.md:263, CLAUDE.md:330 (and the unchanged `--all-docs` help string at 0153:534 and the lead sentence at 0153:6) — "`--all-docs` attaches every document, whatever its name" is a quantifier over the set `report_page()` returns, and `DOC_RE` (line 78) defines that set as hrefs under `/pub/acat/documents/r<id>/` ending in pdf, zip, xls, xlsx, doc, docx, csv or txt. A document of another extension (a `.kmz`, `.jpg`, `.shp`, `.ppt`, anything outside the list) is never discovered, so it is attached in no mode, and "whatever its name" is false for such a name; a report whose page lists none of the eight extensions files no item at all (`no documents (record-only)`). Round 2 took the xlsx/docx truncation (#399) and the tiny and dead-link branches and wrote them into the prose; the discovery step's extension list as the boundary of "every document" was not tabulated. Whether EcoCat serves other extensions I did not measure (no network probe here), so the finding is about the sentence against the code: say "every document of the eight extensions `DOC_RE` finds" or "every document `DOC_RE` finds", in the one place that states the quantifier (the docstring) and let the README and CLAUDE.md say "every document it lists".
+  - **Rule:** code-check.md "A guard's scope, escape hatches, and remedies"
+
+## Enumeration
+
+Set: every prose sentence or comment line the diff wrote or changed, plus the other tracked copies of the facts. 29 members. Facts: (A) what the default attaches, (B) what is in Extra, (C) the size cap, (D) `--all-docs`, (E) what 0156 does to the store's size, (F) what a parent is, (G) what the check's fake serves.
+
+| # | where | sentence | fact | verdict |
+|---|---|---|---|---|
+| 1 | 0153:5-6 | "the report's main PDF and its data files attached (every document with --all-docs)" | A, D | A true; D: finding 2 |
+| 2 | 0153:15-20 | WHY MORE THAN THE FIRST PDF (harvest takes the first PDF; data files dropped; first PDF not always the main report) | A | true (matches CLAUDE.md and README's 52264 case) |
+| 3 | 0153:21-23 | "every data file (xls xlsx zip csv doc docx; DOC_RE reads an .xlsx or .docx href as .xls or .doc, knowledge#399)" | A | true: `DATA_EXT` selects all six; the discovery caveat is in the sentence |
+| 4 | 0153:22-24 | "and one PDF, the main report (none when the report has no PDF)" | A | "none": true; "the main report" is the fallback pick when every PDF is supporting-named: finding 1 |
+| 5 | 0153:24-26 | "Every other document is left out: the other PDFs (...) and any .txt file" | A | true (`.txt` is in `DOC_RE`, in neither `DATA_EXT` nor the PDF test) |
+| 6 | 0153:26-28 | "listed in the new item's Extra with the EcoCat link; a re-file ... writes no Extra, so there the EcoCat report page is the list" | B | true (`extra` built only in the `else` of `if parent`; names cut to 40 characters, not claimed) |
+| 7 | 0153:28-30 | "A chosen file over MAX_MB (25 by default) is skipped at upload, the main report excepted, and shows only as `skip-<n>MB` in the status line" | C | true (`attach()` after the fetch; `exempt_size` is `chosen[0]` ending `.pdf`, the main PDF in the default; `skip-<n>MB` lands in the bracketed result set; it is not in `skipped`, so not in Extra, not in "N skipped") |
+| 8 | 0153:30-31 | "--all-docs attaches every document, whatever its name; the MAX_MB cap still applies, except to a leading PDF" | D, C | cap and exception true (`chosen` is the sorted URL list, `chosen[0]` exempt only when `.pdf`); "every document, whatever its name": finding 2 |
+| 9 | 0153:31-33 | "In either mode a document EcoCat does not serve, or one under 512 bytes, is not attached (`fetch-fail`, `tiny/failed`)" | A, D | true (`attach()` first two returns) |
+| 10 | 0153:108-111 | "ALL data files (.xls/.xlsx/.zip/.csv/.doc/.docx; DOC_RE reads an .xlsx or .docx href as .xls or .doc, knowledge#399)" | A | true |
+| 11 | 0153:112-113 | "MAIN report PDF only -- ... else the first non-appendix PDF; appendix/attachment/map/plate PDFs are skipped" | A | finding 1 |
+| 12 | 0153:114 | "hard size guard: skip any single file over MAX_MB, the main report excepted" | C | true for the default |
+| 13 | 0153:115-117 | "listed in a NEW item's Extra ...; a re-file writes no Extra, and a file skipped for size shows only as `skip-<n>MB` in the status line" | B, C | true (round 2's finding 2 is closed) |
+| 14 | 0153:219-225 | `collection_reports()`: "A parent is a top-level item (no parentItem) that is not trashed, an attachment or a note ... matches data-raw/store_key_map.R, which holds the same definition in SQL (the whole library, attachments and notes left out); tied by this note, not shared code" | F | true: code order is `deleted`, `parentItem`, then the new `attachment`/`note` skip; the SQL joins `deletedItems`, `itemAttachments`, `itemNotes` as exclusions (store_key_map.R:108-111) |
+| 15 | 0153:223-225 | "A standalone attachment is skipped silently (case (af)); a note is skipped by the same test and not tested, since a real note carries neither a url nor an Extra to match" | F | true; the note arm is a no-op in effect (the blob reads `url` and `extra` only), which the sentence says |
+| 16 | 0153:216-217 | "Report ids are read from parent items only, in Extra and url ... so a child whose title carries 'reportId' is never read as a report" | F | true (unchanged meaning) |
+| 17 | 0156:25 | "DuckDB will not shrink the file on delete, and the store is not compacted afterwards (see "NOT COMPACTED" below)" | E | true (lines 107-121: no copy, no `COPY FROM DATABASE`; final message "not compacted") |
+| 18 | 0156:29 | "OUTPUT the store, deduped + reindexed, NOT compacted ... Backup written alongside" | E | true; the backup is written only when something is dropped and not in a dry run, pre-existing and not claimed otherwise |
+| 19 | README:19 | "0153 file the reports to Zotero (main PDF + data files)" | A | true |
+| 20 | README:258-264 | "main report PDF and its data files ...; one PDF (name saying report or final and not appendix ...; else the first such PDF; else the first PDF; none when the report has no PDF) ... listed in a new item's Extra (a re-file writes no Extra) ... over MAX_MB (25) skipped at upload, the main report excepted. --all-docs attaches every document (the size cap still holds, except to a leading PDF). In either mode a document EcoCat does not serve, or one under 512 bytes, is not attached" | A, B, C, D | A, B, C true, all three PDF branches stated ("else the first such PDF" parses as the non-supporting PDF, which is what branch 2 does); D: finding 2 |
+| 21 | README:774-775 | "0153 files the main PDF and the data files to Zotero (every document with --all-docs)" | A, D | A true; D: finding 2 |
+| 22 | README:776-777 | "Widening the harvest to all documents is open work" | harvest | about the harvest, accepted tradeoff, unchanged |
+| 23 | CLAUDE.md:329-330 | "0153 files each report's main PDF and its data files to Zotero, every document with --all-docs" | A, D | A true; D: finding 2 |
+| 24 | check:17-19 | "`serve_trashed` (off by default) makes the /children read serve trashed children as well: it stands in for the API changing, a guard on 0270's `deleted` skip, and is not a model of today's behaviour" | G | true (switch read only in the `/children` branch; collection listing, `/top` and single-item reads untouched; default `False`) |
+| 25 | check:21-22 | "The re-filing cases (u)-(ac), (ae) and (af) run 0153's own `__main__` block" | G | true ((ad) tests `report_page()` directly; (af) calls `run_main`) |
+| 26 | check:32-34 | (g): "trashed child PDF with an md5 does not count ..., with the /children read made to serve it, so 0270's `deleted` skip is reached; a live stored PDF beside it does count" | G | true (case asserts the served list holds the trashed child, then both `has_pdf` results) |
+| 27 | check:52-53 | (w): "when the upload fails (`s3-403`, `0/2 attached`), the empty one is left live" | G | true (the S3 `http` mode raises 403; two chosen documents; the assertion checks the text and the item) |
+| 28 | check:63-68 | (af): standalone attachment carrying a report id is not a parent; new item with nothing under the attachment; beside a real parent holding a stored file no second parent (`1 filed`, `0 ambiguous`, no writes); note skipped by the same filter and untested | F, G | true against the case body and the filter |
+| 29 | planning/backlog.md:1156-1162 (move 59 text) | "0153's 'WHY ALL DOCUMENTS' docstring ... say every document is filed when the default attaches the main PDF and the data files" | A | a record of the pre-fix state, deliberately left as the plan record; the docstring heading it quotes was renamed by this branch, which is the point of the sentence |
+
+## Against rounds 1 and 2
+
+- Round 1's three findings (exactly one PDF / PDF-only skip description; Extra sentence reading as covering the size skip; README `--all-docs` cap lacking the leading-PDF exception): all closed in the text as it stands (rows 4, 5, 7, 20).
+- Round 2's three findings (xlsx/docx truncation; policy comment on Extra; tiny and fetch-fail): closed (rows 3, 10, 13, 9, 20). #399 is named in the prose and is not re-raised.
+- My set has two members round 2's table did not list: the policy comment's PDF-choice sentence (row 11, finding 1) and the extension boundary of "every document" (rows 1, 8, 20, 21, 23, finding 2). Everything else in my 29 matches its table, except rows 14-16 and 24-28 which round 2 verified and I re-derived to the same verdicts.
+- Both findings are text edits; neither touches code or tests.
+
+index, diff and changed files read from file
