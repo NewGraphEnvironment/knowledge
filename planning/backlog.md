@@ -173,7 +173,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 34 | #358 | 48, 49: Zotero tooling after move 22, every store document joined to its Zotero item (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/379 | W | 23 | opus |
 | - [ ] 35 | #382 | 52, 53: `fraser`'s twice-filed reports merged and copies dropped; `pine` and `peace` rebuilt through cred (4 issues) | open | W | 33, 34 | opus |
 | - [ ] 36 | #374 | 54: `fraser` rebuilt through cred (1 issue) | open | W | 35, 40 | opus |
-| - [ ] 37 | #369 | 55: `research/parameter_sets.md` folded (1 issue) | open | X | — | sonnet |
+| - [x] 37 | #369 | 55: `research/parameter_sets.md` folded (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/393 | X | — | sonnet |
 | - [ ] 38 | #394 | 56, 57: workbook catch and effort read again, the class-3 rate on a fresh bcfishobs load (5 issues) | open | Y | — | opus |
 | - [ ] 39 | #395 | 58: `habitat_modelling` scans OCRed, the catalogue captures merged (2 issues) | open | W | 35 | sonnet |
 | - [ ] 40 | #380 | 59: follow-ups from move 34's review (1 issue) | open | W | — | sonnet |
@@ -1052,7 +1052,7 @@ document's watershed group.
 
 ### 55. `research/parameter_sets.md` folded
 
-- [ ] Carried by move 37, #369
+- [x] Carried by move 37, #369 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/393)
 
 #369 (filed by the 2026-12-05 pass): `research/parameter_sets.md` is 5,125 prose words against the research-file check's
 3,000, since #323's chinook spawning sections (PR #362). The fold keeps the path and every heading another file cites
