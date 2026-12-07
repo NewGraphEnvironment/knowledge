@@ -28,7 +28,7 @@
 #         differs, since the map's file names and twin verdicts describe that copy only), file (the document's base
 #         name), origin_kind (harvest, zotero-key, filename), item_key, citation_key, report_id, join (report_id,
 #         attachment_key, listed, ambiguous, none), twin, twin_same
-# INPUT   data/rag/{fraser,pine,peace}.duckdb (RAG_DIR= to read them elsewhere, opened read-only),
+# INPUT   data/rag/{fraser,peace}.duckdb (RAG_DIR= to read them elsewhere, opened read-only),
 #         ~/Zotero/zotero.sqlite through cred's crd_zot_snapshot() (cred >= 0.13.0), scripts/0153-reports-to-zotero.py
 #         (its COLLECTIONS)
 # OUTPUT  data/zotero_key_map.csv (rewritten); the none, ambiguous and twin rows on stdout
@@ -47,25 +47,14 @@ if (utils::packageVersion("cred") < "0.13.0") {
 
 rag_dir <- Sys.getenv("RAG_DIR", file.path("data", "rag"))
 group_id <- as.integer(Sys.getenv("GROUP_ID", "4733734"))
-stores <- c("fraser", "pine", "peace")
+stores <- c("fraser", "peace")   # pine is cred-built from #375
 RE_HARVEST <- "^([A-Za-z]+)__([0-9]+)[.]pdf$"
 RE_KEY <- "^[A-Z0-9]{8}[.]pdf$"
 RE_RID <- "reportId[=:]?\\s*([0-9]+)"
 
-# store/file -> citation key, for documents named by file name; how each was identified is in the comment
-LISTED <- c(
-  # the item's PDF carries this file name, and its text matches
-  "pine/culling_1999_burnt_river_grayling.pdf" = "culling1999BurntRiver",
-  # the FWCP 2017 grayling synthesis: WVTFGPUT, whose PDF carried this file name, was merged into DWW6U2TF, which
-  # holds the same text (#372)
-  "pine/fwcp_2017_grayling_synthesis_peace.pdf" = "stamford_etal2017FWCPArctic",
-  # Guppy's Peace River Stream Crossing Structure Inventory 2006 (title page); the item's PDF carries the file name
-  "pine/guppy_2006_peace_crossing_inventory.pdf" = "guppy2007PeaceRiver",
-  # no text in the store; the only Stuart & Chislett 1979 Sukunka grayling item
-  "pine/stuart_chislett_1979_grayling_sukunka.pdf" = "stuart_chislett1979AspectsLife",
-  # no text in the store; the item's PDF carries the file name
-  "pine/tredger_wightman_1977_ne_coal_barriers.pdf" = "tredger_wightman1977ReconnaissanceFish"
-)
+# store/file -> citation key, for documents named by file name; how each was identified is in the comment. None since
+# pine was rebuilt through cred (#375), which records its items; fraser's 0.pdf went with #373's dedup.
+LISTED <- character()
 
 # 0153's extent collections, read from its source so there is one copy
 src153 <- readLines("scripts/0153-reports-to-zotero.py")
