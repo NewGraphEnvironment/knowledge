@@ -68,11 +68,11 @@ script, and writes `inst/vignette-data/cut_points.rds`. The third names the stre
 the nearest town (Freshwater Atlas, BC Geographical Names), pinned to that bundle's md5.
 
 
-`store_key_map.R` writes `data/zotero_key_map.csv` (#338): one row per document of the three ragnar stores cred did
-not build (`fraser`, `pine`, `peace`), joined to its Zotero group item and report id where one is found (`ambiguous`
+`store_key_map.R` writes `data/zotero_key_map.csv` (#338): one row per document of `fraser`, the one ragnar store cred
+did not build (`pine` and `peace` left the map when cred rebuilt them, #375, #376), joined to its Zotero group item and report id where one is found (`ambiguous`
 and `none` rows say where not), by the report id a harvest name carries, the attachment key a key-named file carries,
 or a checked list of the documents named by file name; and, for a copy that is not harvest-named of a report its
 store also holds under its harvest name, whether the two texts are the same
 document (`twin_same`, the only copies `0156` drops). It reads Zotero through cred's `crd_zot_snapshot()` and the
 stores read-only (`RAG_DIR=` to read them from another checkout), refuses to run with its own code uncommitted, and
-is rerun after any ingest into those stores, before `0154` and `0156`.
+is rerun after any ingest into `fraser`, before `0154` and `0156`.
