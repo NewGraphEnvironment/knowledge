@@ -37,76 +37,34 @@ of the same day, `review-plan.md`; each stands unless the owner says otherwise a
   no row, `inst/vignette-data/method.rds` is not staled, and `research/bayesian_alignment.md`'s settings table is not
   touched. `R/tune_run.R`, `R/tune_score.R` and `R/grade.R` are not edited: `data-raw/bayesian_alignment_check.R`
   anchors on their lines. If the build finds a direction that needs a new number, the number is the owner's: it goes
-  under `## Open decisions` and the build carries on with `reported`.
-- **The generator's logic is package-internal code, its driver a `data-raw/` script**, as the baselines register is
-  (`R/baselines_register.R`, `.knw_baselines_check()` returning its problems as strings), so a test and a
-  restore-the-bug run read the same verdict. Its logic is tested on fixtures in a temporary root, so it runs on CI,
-  where `data/`, `research/` and `scripts/` are absent; only the tests of the real tables and pages skip there.
-- **The template prints tracked tables; a block may declare more.** A block lists any further source it quotes (a
-  tracked csv, with the rows it reads, or a named element of a tracked bundle such as
-  `inst/vignette-data/chinook_rearing.rds`): each declared source joins the facts and the page's pins, so a sentence
-  about it can carry an expectation. This is how a count only the chinook bundle holds is named (#211), how the
-  window-flow result is quoted, and how a claim kept from the old file gets a table.
-- **The season of flow.** `data/life_history_timing.csv` has no rearing row for any species (chinook: 14 rows in
-  BULK, MORR, UFRA and COTR, for migration, spawning, incubation, emergence, fry migration and outmigration; none for
-  GR or WCT). So "left open" prints from the timing table what it holds for the species, by group and stage with its
-  source, or "no timing row", and the chinook block states the window-flow result over
-  `data/tune/flow_window/ch_rear_verdict.csv`, a declared source, with the expectation that no reading beats MAD.
-- **The whole old file moves, verbatim**, to `planning/archive/2026-10-issue-54-chinook-rearing-tuned/` with its four
-  figures in `fig/` beside it (its image links keep resolving). Al's decision names the record from line 232 on;
-  lines 1 to 231 describe #73's run (a 13 % pick), which the published tables replaced on 2026-11-13 (9 %), so they
-  are history too. The move is its own commit and the pointer the next, so `git log --follow` keeps the file's
-  history.
-- **A page is held to a fresh regeneration**, not only to its pins: a test regenerates every page and the README
-  into a temporary directory and compares them byte for byte with the committed files. A page carries its run and
-  its sources' md5s, and no wall-clock date.
-- **Research pages keep the tables' word, "rule"**; "fish habitat definition" is the articles' vocabulary (#156).
-- The hand-written block per key is `research/tuning/blocks/<page>.yml` (`yaml` is in `Suggests`); the README's
-  hand-written opening is `research/tuning/blocks/_opening.md`.
-- The seven page stems, from the existing `_tuned.md` names: `BT_rear` `bull_trout_rearing`, `BT_spawn`
-  `bull_trout_spawning`, `CH_rear` `chinook_rearing`, `CO_rear` `coho_rearing`, `GR_rear` `grayling_rearing`,
-  `ST_rear` `steelhead_rearing`, `WCT_rear` `westslope_cutthroat_rearing`: one lookup in `R/tuning_report.R`
-  (`knw_species()` returns codes only).
+  under `Answered at the plan gate (Al, 2026-12-07, #232's body, "Answered at the plan gate, 2026-12-07"):
 
-## Open decisions
-
-The first two were left for the gate by the issue ("Decide at the gate"), and earlier records already lean one way,
-so each is a confirmation. The third came from the Plan review. The phases below are written on the recommended
-answers; the build replaces a name or a direction wherever the owner's answer differs.
-
-1. **Page names.** (a) `research/tuning/<species>_<stage>.md`, so `chinook_rearing.md` (recommended: it is the layout
-   #90 records as decided by Al on 2026-10-26; lower case like every `research/` file, findable by the species'
-   name, the same stem as the article `tuning-chinook-rearing` and the bundle `chinook_rearing.rds`; the table in
-   `research/tuning/README.md` gives each page's key beside its link). (b) `research/tuning/<key>.md`, so
-   `CH_rear.md` (the tables' own name and `KEYS=`'s, no lookup; mixed case, and the reader must know the species
-   code). (c) the key in lower case, `ch_rear.md`. The block and, later, the figures take the page's stem.
-2. **Where the check register lives.** (a) `inst/method/checks.csv`, beside `settings.csv`, `pipeline.csv` and
-   `baselines.csv` (recommended: #211's own finding says "under `inst/method/`"; it ships with the package, so its
-   structure test runs on CI and #90's readiness test can read it from an installed package; `.gitattributes` already
-   covers `inst/method/*.csv`, and nothing pins the directory's file list). (b) a tracked table at the top of
-   `data/`, which does not ship.
-3. **The direction each check points.** Which way a check points is a verdict the register will hold for every key
-   and #90's readiness test will read. Recommended: the eleven rows as listed in Phase 1, where every direction is
-   one the code's own gates or the chinook article's "Points to" column already draw, the exact-rule seed count and
-   the bootstrap share are `reported` (no comparator exists in the tables: `seeds_same_rec` runs 2, 0, 4, 3, 0, 3, 4
-   and `boot_rec_share` 0.045 to 0.36 across the seven keys), and "how firm" in the table across keys lists the
-   checks that point away or were not run, with no score. A `reported` row leaves the readiness test nothing to
-   read, so that test, when its issue is filed, sets its own bar.
+- **Page names:** (a) `research/tuning/<species>_<stage>.md`, so `chinook_rearing.md`; the block and, later, the
+  figures take the page's stem.
+- **Where the check register lives:** (a) `inst/method/checks.csv`.
+- **The direction each check points:** the eleven rows as listed in Phase 1.
 
 ## Phase 1: The split, and the check register
+
+Built 2026-12-07: `tables` cells are `alias=path` pairs and `columns` names `alias$column`, so the structure check
+reads every expression's `alias$column` and holds it to `columns` both ways; a strict `$` and `[[` on the tables stops
+on a column a local copy reads that the structure check cannot see. `value` and `limit` may be named numbers (the
+nested check carries its folds won, the catch-rate check inside and outside), and a direction may read them.
+`/code-check` runs in branch mode (`feature-workflow.md`, "When to Skip"): each phase's box below waits for the one
+`/code-check branch` before the PR.
 
 Changed by the review: the register's `table` became `tables`; a check a stage does not run evaluates to `NA`; the
 structure comes from `tuned_structure`; the logic tests run on fixtures; the directions are listed for the gate.
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 232 232-backlog-move-13-one-research-page-per-ke --batch 20`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 232 232-backlog-move-13-one-research-page-per-ke --batch 20`
       On a non-zero exit or any line but `FREE`, build nothing: write the line under `## Open decisions` and stop.
-- [ ] Record the owner's answers to the open decisions under "Decided at the gate" and take them out of
+- [x] Record the owner's answers to the open decisions under "Decided at the gate" and take them out of
       `## Open decisions`; where an answer differs from the recommended one, change it in every phase below.
-- [ ] File the split issue from the draft in `findings.md` ("The split issue"), naming move 13, #211, #90 item 5 and
+- [x] File the split issue from the draft in `findings.md` ("The split issue"; filed as #398), naming move 13, #211, #90 item 5 and
       #64's "one map"; edit #211's body: its second task no longer lists `research/tuning/fig/`, its "Figures"
       finding points to the new issue, and its "Decided" line that says "fixed fields and figures" gets a dated note
       that the figures follow in that issue. Leave `planning/backlog.md` alone.
-- [ ] Test first: `tests/testthat/test-checks-register.R`, failing. On the shipped register alone (runs on CI): its
+- [x] Test first: `tests/testthat/test-checks-register.R`, failing. On the shipped register alone (runs on CI): its
       columns and order; no duplicate `check`; every key in `settings` is a key of `settings.csv`; every `value`,
       `limit` and `direction` parses, and `direction` is `reported` or an expression. On a fixture root made in the
       test (small hand-made tables for one rearing key and one spawning key): each direction evaluates to one `TRUE`,
@@ -115,7 +73,7 @@ structure comes from `tuned_structure`; the logic tests run on fixtures; the dir
       On the real tables (skipped where the source tree's `data/` is absent): every file in `tables` exists for each
       of the seven keys that have tune tables, bar a check its stage does not run; every name in `columns` is a
       column there.
-- [ ] `inst/method/checks.csv`: one row per check, in the order every page prints them. Columns: `check`, `order`,
+- [x] `inst/method/checks.csv`: one row per check, in the order every page prints them. Columns: `check`, `order`,
       `tables` (tracked file patterns with `<key>`, `;`-separated), `columns`, `counts` (what the check counts: the
       exact rule, the choosing, link's `default`, the curve, the rule on link's segments), `question` (in plain
       words), `value`, `limit` and `direction` (R expressions over the tables' columns and the settings keys; once
@@ -141,7 +99,7 @@ structure comes from `tuned_structure`; the logic tests run on fixtures; the dir
           `default`'s (`data/compare/<key>_checks.csv`, `fdis_visits`); the article's reading. `NA`, printed "not
           run for this stage", where the table has no such rows (`R/compare_rules.R` writes them for rearing only).
       11. `bcfishobs_lift`: the `<tuned_structure>_minus_default` row's `lift_lo` above 0.
-- [ ] `R/checks_register.R`: `.knw_checks_read()`, `.knw_checks_check()` (the problems as strings) and
+- [x] `R/checks_register.R`: `.knw_checks_read()`, `.knw_checks_check()` (the problems as strings) and
       `.knw_checks_eval(key, root)`, one row per check for a key (check, value, limit, direction, points). Tables are
       read as character and the named columns converted (`read.csv` reads a sha such as `123e45` as a number); the
       summary is rounded to 4 decimals and the fold tables to 6, so a summary value is held to its components at a
