@@ -237,16 +237,19 @@
 
   structure <- unique(cmp$tuned_structure)
   if (length(structure) != 1L) stop(key, "_compare.csv names ", length(structure), " tuned structures", call. = FALSE)
+  # the comparison's totals are its `ALL` row; the groups are every other row
   door <- cmp[cmp$structure == structure, , drop = FALSE]
+  all_row <- door[door$watershed_group_code == "ALL", , drop = FALSE]
+  if (nrow(all_row) != 1L) stop(key, "_compare.csv has ", nrow(all_row), " ALL rows for ", structure, call. = FALSE)
+  door <- door[door$watershed_group_code != "ALL", , drop = FALSE]
   door <- door[order(door$watershed_group_code, method = "radix"), , drop = FALSE]
-  tot <- function(x) sum(door[[x]], na.rm = TRUE)
+  tot <- function(x) all_row[[x]]
   ord <- order(door$change_pct, door$watershed_group_code, method = "radix")
   draws <- list(
     structure = structure, groups = nrow(door), accessible_km = tot("accessible_km"), default_km = tot("default_km"),
     tuned_km = tot("tuned_km"), gained_km = tot("gained_km"), lost_km = tot("lost_km"),
     gained_exception_km = tot("gained_exception_km"), default_graded_km = tot("default_graded_km"),
-    tuned_graded_km = tot("tuned_graded_km"),
-    change_pct = 100 * (tot("tuned_km") - tot("default_km")) / tot("default_km"),
+    tuned_graded_km = tot("tuned_graded_km"), change_pct = tot("change_pct"),
     groups_gaining = sum(door$tuned_km > door$default_km), median_pct = stats::median(door$change_pct),
     least = as.list(door[ord[1], c("watershed_group_code", "change_pct", "tuned_km", "default_km")]),
     most = as.list(door[ord[nrow(door)], c("watershed_group_code", "change_pct", "tuned_km", "default_km")]),
@@ -441,7 +444,10 @@
 
   # 1. the header
   add(paste0("# ", block$title), "")
-  para("**Verified:** tuning run `", s$tune_run, "` on link build `", s$run_uid, "` (link ", facts$record$link_version,
+  # the run's own date, so the page carries no wall-clock date and a regeneration of the same tables is the same page
+  run_date <- sub("^([0-9]{4})([0-9]{2})([0-9]{2})_.*$", "\\1-\\2-\\3", s$tune_run)
+  para("**Verified:** ", run_date, ", the date of tuning run `", s$tune_run, "`, on link build `", s$run_uid, "` (link ",
+       facts$record$link_version,
        ", `", substr(facts$record$link_sha, 1, 8), "`) · **Issues:** ", fill("issues"),
        " · **Produced by:** `data-raw/tuning_reports.R` from the tables under \"Provenance\" · **Status:** generated ",
        "from the published tables; nothing on this page is applied in link.")
@@ -551,6 +557,8 @@
   ch <- facts$change
   add(.knw_md_table(data.frame(direction = ch$direction, reason = ch$reason, km = vapply(ch$km, km, ""),
                                `of it, first-order streams` = vapply(ch$km_order1, km, ""), check.names = FALSE)), "")
+  para("The table counts each changed segment once, under one reason, with through-wetland lines and connectivity ",
+       "taken first, so its near-a-river row is less than the allowance's whole gain above.")
   if (!is.null(block$draws)) para(fill("draws"))
   if (!facts$floodplain_named) {
     para("Floodplain hectares are withheld: the rows of `data/compare/floodplain.csv` name no tuning run, so they ",
@@ -640,12 +648,9 @@
     firm <- "—"
     rule <- if (!is.null(s$rule_recommended) && !is.na(s$rule_recommended)) .knw_rule_words(s$rule_recommended) else "—"
     if (tuned) {
-      c1 <- cmp[cmp$species_code == s$species_code & cmp$stage == s$stage & cmp$structure == cmp$tuned_structure, ,
-                drop = FALSE]
-      if (nrow(c1)) {
-        dk <- sum(c1$tuned_km) - sum(c1$default_km)
-        km <- paste0(.knw_fmt(round(dk)), " (", .knw_fmt(100 * dk / sum(c1$default_km), 1), " %)")
-      }
+      c1 <- cmp[cmp$species_code == s$species_code & cmp$stage == s$stage & cmp$structure == cmp$tuned_structure &
+                  cmp$watershed_group_code == "ALL", , drop = FALSE]
+      if (nrow(c1) == 1L) km <- paste0(.knw_fmt(round(c1$tuned_km - c1$default_km)), " (", .knw_fmt(c1$change_pct, 1), " %)")
       grade <- if (isTRUE(s$grade_withheld)) "withheld" else "published"
       e <- .knw_checks_eval(key, root, reg = .knw_checks_read(p("inst", "method", "checks.csv")),
                             settings = .knw_settings_read(p("inst", "method", "settings.csv")))
@@ -672,7 +677,7 @@
   c(opening, "",
     paste0(nrow(tab), " keys have a summary in `data/tune/`: ",
            paste0(as.integer(st), " ", names(st), collapse = ", "), ". \"km changed\" is the tuned rule's stream km ",
-           "less `default`'s under the comparison's tuned structure, over every group compared; \"checks away or ",
+           "less `default`'s under the comparison's tuned structure, its `ALL` row; \"checks away or ",
            "not run\" names the checks of `inst/method/checks.csv` that point away from their rule or were not run ",
            "for the stage, the two reported checks aside."), "",
     .knw_md_table(tab))

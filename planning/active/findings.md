@@ -176,6 +176,26 @@ chinook "not found in channels exceeding 10 percent gradient"); row 45 (Beamer e
 "channels steeper than 6.5% did not have juvenile Chinook salmon present"). Each says what the block says of it; row
 403 is "spawning and initial rearing", and the block says so.
 
+## Phase 3's restore-the-bug runs (2026-12-07)
+
+On a copy of the tree (`data/`, `inst/`, `research/`, `vignettes/` in the scratchpad), through `.knw_report_write()`:
+
+| mutation | result |
+|---|---|
+| `CH_rear_summary.csv` `default_in_region` `FALSE` to `TRUE` | refused: expectation `link's default is outside the region` does not hold |
+| one row's `tuned_rule` in `CH_rear_compare.csv` | refused: `CH_rear_compare.csv's tuned_rule mad>=1|g<=0.09|Q3@D1000 is not the summary's pick` |
+| `data/literature_evidence.csv` row 412's `page` 39 to 40, the line edited in place | refused: `literature row 412's page is 40, where the block expects 39` (a `write.csv` round trip re-quotes every line, and the first cited row's md5 refuses first) |
+| BULK's `accessible_km` + 1 in `CH_rear_compare.csv` | no refusal, by design; the regenerated page differs from the committed one (the file's pin) |
+
+On the real tree, the regenerate-and-compare test (`test-tuning-report.R`, "byte for byte") fails on a digit edited in
+the committed page, on a block edited and not regenerated, and on one cell of `CH_rear_compare.csv`; it passes once
+each is restored.
+
+The build found a defect of its own: the comparison tables carry an `ALL` row (`R/compare_rules.R`, `per_group(...,
+"ALL")`), so the first draft summed every group twice (209,502 km under `default` for 104,751). Totals now come from
+the `ALL` row and the per-group figures exclude it; the fixture carries an `ALL` row and the generator refuses a
+comparison without exactly one.
+
 ## The split issue (draft, filed in Phase 1)
 
 Title: Figures on the generated research pages: detection curves, profiles and one map per key

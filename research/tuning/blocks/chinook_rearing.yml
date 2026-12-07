@@ -1,0 +1,183 @@
+# The hand-written block of research/tuning/chinook_rearing.md. Every prose field is a block scalar; a number in it
+# is a placeholder, {expression}, over the facts (R, evaluated by R/tuning_report.R); every expectation must return
+# one TRUE or the generator stops. Each literature row cited was read against its PDF on 2026-12-07 (#232).
+key: |-
+  CH_rear
+title: |-
+  Chinook rearing: the tuned rule beside link's `default`
+issues: |-
+  #54, #57, #73, #80, #120, #145, #211, #232; the record of #54 and #73 is archived at `planning/archive/2026-10-issue-54-chinook-rearing-tuned/chinook_rearing_tuned.md`
+walk: |-
+  link draws chinook rearing where a stream is at least {num(facts$default$size_min)} m wide and no steeper than
+  {pct(facts$default$grad_max)}, with no allowance for small streams near a river. We asked which rule of stream size,
+  gradient and nearness to a river best predicts where juvenile chinook were caught by electrofishing, scoring every
+  rule of a grid on watershed groups it was not fitted to. link's rule is not among the close calls: it scores
+  {num(facts$summary$default_ddev, 1)} behind the best, {num(facts$summary$default_ddev / facts$summary$default_se, 1)}
+  standard errors. The rule chosen reads flow instead of width, allows a steeper slope and admits small streams close
+  to a large river: {facts$pick$words}. Every close call shares that shape: each reads flow, and each carries the
+  near-a-river allowance.
+prior: |-
+  Chinook fry and parr rear in larger streams than coho do, and in small streams mostly where those are tributaries of
+  a river that holds chinook. The intrinsic-potential models set a size floor well above zero: Agrawal's juvenile
+  model, as Sheer et al. ({yr(120)}) summarise it, at a mean annual discharge of {facts$lit$r120$value_min} m³/s
+  (`data/literature_evidence.csv` {lrow(120)}); Woll ({yr(412)}) at {facts$lit$r412$value_min} m³/s, below which a
+  stream has no summer potential ({lrow(412)}); and Cooney and Holzer ({yr(403)}) at a bankfull width of
+  {facts$lit$r403$value_min} m for spawning and initial rearing ({lrow(403)}). The gradient limits run from Agrawal's
+  {facts$lit$r57$value_max} %, with very low potential on much gentler slopes ({lrow(57)}), through Woll et al.'s
+  ({yr(37)}) {facts$lit$r37$value_max} % ({lrow(37)}) and the {facts$lit$r45$value_max} % above which Beamer et al.
+  ({yr(45)}) found no juvenile chinook in small non-natal streams ({lrow(45)}), to Partridge and Platts' ({yr(50)})
+  {facts$lit$r50$value_max} %, above which they found none ({lrow(50)}). So the expectation is a size floor near
+  {facts$lit$r120$value_min} to {facts$lit$r412$value_min} m³/s or a few metres of width, an allowance for small
+  streams close to a river, and a gradient limit between {facts$lit$r37$value_max} and {facts$lit$r50$value_max} %,
+  against link's `default` of {facts$default$words}.
+draws: |-
+  On lines drawn through wetlands, link's `default` keeps
+  {num(round(facts$src$bundle$wetland$km_default[facts$src$bundle$wetland$as_tuned]))} km of chinook rearing and the
+  tuned rule, which puts them through the same test as a stream line,
+  {num(round(facts$src$bundle$wetland$km_tuned[facts$src$bundle$wetland$as_tuned]))} km, with a median grade of
+  {num(facts$src$bundle$wetland$grade_median_tuned[facts$src$bundle$wetland$as_tuned], 2)} against
+  {num(facts$src$bundle$wetland$grade_median_default[facts$src$bundle$wetland$as_tuned], 2)} (the chinook article's
+  bundle, `inst/vignette-data/chinook_rearing.rds`). The grade itself covers
+  {num(facts$src$bundle$meta$grade$accessible)} accessible segments of {num(facts$src$bundle$meta$grade$groups)}
+  groups, {num(facts$src$bundle$meta$grade$graded)} of them graded, against a reference rate of
+  {num(facts$src$bundle$meta$grade$reference_rate)}.
+left_open: |-
+  Which season of flow a rearing rule should read: the timing table sets no rearing window, and the late-summer
+  windows tried beside MAD on chinook rearing did not beat it (#226; `data/tune/flow_window/ch_rear_verdict.csv` and
+  `research/chinook_window_flow.md`), so the rule stays on MAD. The baselines register proposes a MAD floor of
+  {num(facts$baselines$value[facts$baselines$link_parameter == "rear_mad_min"])} m³/s for link's `default` (#139),
+  below the tuned {num(facts$pick$size_min)}; moving `default` to MAD is link's decision, taken deliberately. The
+  figures this page lacks are #398, and the other six fitted keys' pages follow this one.
+not: |-
+  - **Not a gradient limit on where chinook rear.** The close calls run from {pct(min(facts$region$grad_max))} to
+    {pct(max(facts$region$grad_max))}: the records put the limit above link's {pct(facts$default$grad_max)} but cannot
+    place it within that span. {pct(facts$pick$grad_max)} is the pick because the best-scoring rule is also the one
+    the choice lands on.
+  - **Not a bend in flow.** Chinook get gradually less common as streams get smaller; floors from
+    {num(min(facts$region$size_min))} to {num(max(facts$region$size_min))} m³/s are close calls, and the floor is the
+    cut that best separates held-out detection, not a flow where chinook stop.
+  - **Not tested off the stream lines.** River polygons share the stream gradient limit though no visit in one was
+    scored; lines through wetlands meet the stream test; lakes keep their own condition.
+  - **Not a structure the checks chose.** The door on through-wetland lines, with the near-a-river pair on every line,
+    was decided before the run: the rule was scored on stream visits with the allowance in force, so publishing the pair
+    on through-wetland lines only would publish a rule the records never saw.
+  - **A rate per standard electrofishing visit**, not capacity or density.
+literature:
+  - row: "120"
+    citation_key: "sheer_etal2009DevelopmentManagement"
+    page: "13"
+    variable: "discharge"
+    parameter: "rear_mad_min"
+    bound: "min"
+    value_min: "0.28"
+    value_max: ""
+    unit: "m3/s"
+    md5: "ebfd346bfb9429dfedc2f63cdd56fc6f"
+  - row: "412"
+    citation_key: "woll2015Landscapescalemapping"
+    page: "39"
+    variable: "discharge"
+    parameter: "rear_mad_min"
+    bound: "min"
+    value_min: "0.5"
+    value_max: ""
+    unit: "m3/s"
+    md5: "0a883bac707b31c32a94d4dc4ac64b71"
+  - row: "403"
+    citation_key: "cooney_holzer2006AppendixInterior"
+    page: "C-16"
+    variable: "channel_width"
+    parameter: "rear_channel_width_min"
+    bound: "min"
+    value_min: "3.7"
+    value_max: ""
+    unit: "m bankfull"
+    md5: "6ff2e7a57e40f1707f98fbdf9f6e8c0f"
+  - row: "57"
+    citation_key: "sheer_etal2009DevelopmentManagement"
+    page: "13"
+    variable: "gradient"
+    parameter: "rear_gradient_max"
+    bound: "max"
+    value_min: ""
+    value_max: "8"
+    unit: "percent"
+    md5: "fe75679e9be8116eb0c406257dd5661c"
+  - row: "37"
+    citation_key: "woll_etal2017SalmonEcological"
+    page: "85"
+    variable: "gradient"
+    parameter: "rear_gradient_max"
+    bound: "max"
+    value_min: ""
+    value_max: "7"
+    unit: "percent"
+    md5: "41f0ba2523cecd8ce5c8add8216b3767"
+  - row: "50"
+    citation_key: "partridge_platts1978Rearingchinook"
+    page: "9"
+    variable: "gradient"
+    parameter: "rear_gradient_max"
+    bound: "max"
+    value_min: ""
+    value_max: "10"
+    unit: "percent"
+    md5: "6a20f0ba485b0bca96707098bbb1871b"
+  - row: "45"
+    citation_key: "beamer_etal2013JUVENILECHINOOK"
+    page: "51"
+    variable: "gradient"
+    parameter: "rear_gradient_max"
+    bound: "max"
+    value_min: ""
+    value_max: "6.5"
+    unit: "percent"
+    md5: "9aaee6b265f2603ceaf38b334976ed4d"
+sources:
+  - name: "window"
+    path: "data/tune/flow_window/ch_rear_verdict.csv"
+  - name: "bundle"
+    path: "inst/vignette-data/chinook_rearing.rds"
+allow:
+  - text: "planning/archive/2026-10-issue-54-chinook-rearing-tuned/chinook_rearing_tuned.md"
+    why: "the archived record's path, which carries its date and issue"
+expect:
+  - name: "link's default is outside the region"
+    test: |-
+      !facts$summary$default_in_region
+  - name: "link's default_tuned is outside the region"
+    test: |-
+      !facts$summary$link_tuned_in_region
+  - name: "every close call reads flow and carries the near-a-river allowance"
+    test: |-
+      all(facts$region$size_var == "mad" & !is.na(facts$region$exc_q))
+  - name: "the pick reads flow, is steeper than default and carries the allowance"
+    test: |-
+      facts$pick$size_var == "mad" && facts$pick$grad_max > facts$default$grad_max && !is.na(facts$pick$exc_q)
+  - name: "the pick is the best-scoring rule"
+    test: |-
+      facts$pick$rule == facts$best$rule
+  - name: "the close calls' gradient limits are all above default's"
+    test: |-
+      min(facts$region$grad_max) > facts$default$grad_max
+  - name: "the checks with a direction all point to their rule"
+    test: |-
+      all(facts$checks$direction[!facts$checks$reported])
+  - name: "the grade is published"
+    test: |-
+      !facts$summary$grade_withheld
+  - name: "no window reading beats MAD"
+    test: |-
+      !any(facts$src$window$beats_mad)
+  - name: "the near-a-river pair is published on every line"
+    test: |-
+      all(facts$thresholds$near_river_scope == "both")
+  - name: "the bundle is this run's"
+    test: |-
+      facts$src$bundle$summary$tune_run == facts$summary$tune_run && facts$src$bundle$meta$link_run_uid == facts$summary$run_uid
+  - name: "the tuned rule draws less on through-wetland lines than default"
+    test: |-
+      all(facts$src$bundle$wetland$km_tuned[facts$src$bundle$wetland$as_tuned] < facts$src$bundle$wetland$km_default[facts$src$bundle$wetland$as_tuned])
+  - name: "the proposed MAD floor is below the tuned one"
+    test: |-
+      facts$baselines$value[facts$baselines$link_parameter == "rear_mad_min"] < facts$pick$size_min

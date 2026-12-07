@@ -59,6 +59,12 @@ fixture_root <- function(block = fixture_block(), edit = NULL) {
                     lost_km = c(10, 2), gained_exception_km = c(4, 8), default_graded_km = 30, tuned_graded_km = 33,
                     change_pct = c(-10, 20), default_rule = "width>=1.5", tuned_rule = pick, tuned_structure = "door",
                     config_sha = "sha1")
+  all_row <- cmp[1, ]
+  all_row$watershed_group_code <- "ALL"
+  for (k in c("accessible_km", "default_km", "tuned_km", "gained_km", "lost_km", "gained_exception_km",
+              "default_graded_km", "tuned_graded_km")) all_row[[k]] <- sum(cmp[[k]])
+  all_row$change_pct <- 100 * (all_row$tuned_km - all_row$default_km) / all_row$default_km
+  cmp <- rbind(cmp, all_row)
   tabs$compare <- cmp
   tabs$change <- data.frame(direction = c("gained", "lost"), reason = c("exception", "size"), order = c("1", "2"),
                             km = c(12, 9), structure = "door", tuned_rule = pick)

@@ -206,18 +206,22 @@ block exists; `data/thresholds.csv` became a source; a second row-hashing functi
 
 ## Phase 3: Chinook rearing's block and page
 
+Built 2026-12-07: the page is 174 lines and passes the research-file check (1,472 prose words, dated by its tuning
+run's date, 2026-11-03, so it carries no wall-clock date). The mutations and the `ALL`-row defect the build found are
+in `findings.md`.
+
 Changed by the review: the mutations are named; the window-flow sentence has a declared source.
 
-- [ ] `research/tuning/blocks/chinook_rearing.yml`, from the claim walk: the walk, the prior's sentences, "left open"
+- [x] `research/tuning/blocks/chinook_rearing.yml`, from the claim walk: the walk, the prior's sentences, "left open"
       and "what it is not", with placeholders for every number, and its expectations as predicates over the facts
       (link's `default` outside the region; every region rule a flow rule with the near-a-river allowance; the pick's
       three parts; which checks point which way; the grade published; no window reading beats MAD, over the declared
       `data/tune/flow_window/ch_rear_verdict.csv`). Each literature row it cites or names is read against its PDF's
       text first (the rows chinook's baselines cite were read for #331; any other row is read here).
-- [ ] Run `KEYS=CH_rear Rscript data-raw/tuning_reports.R`; read the page top to bottom against the tables, number
+- [x] Run `KEYS=CH_rear Rscript data-raw/tuning_reports.R`; read the page top to bottom against the tables, number
       words included; run the research-file check on it and keep it inside its limits (about 150 lines was #90's
       target).
-- [ ] Restore the bug, on copied tables, and record each run in `findings.md`: `default_in_region` `FALSE` to `TRUE`
+- [x] Restore the bug, on copied tables, and record each run in `findings.md`: `default_in_region` `FALSE` to `TRUE`
       in the summary must trip the block's expectation that `default` is outside the region; one row's `tuned_rule`
       in `CH_rear_compare.csv` must trip the run-consistency refusal; a cited literature row's `page` must trip the
       row check. A changed `accessible_km` trips nothing in the generator by design: the regenerate-and-compare test
