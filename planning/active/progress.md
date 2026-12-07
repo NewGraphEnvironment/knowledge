@@ -76,3 +76,11 @@ mandate; the merge stays with me.
   and the driver's INPUT header), fixed in the next commit. Because a round found a defect inside a fix, the loop ends
   only on an enumeration: round 3 asks for the mechanism, then enumerate every claim the branch wrote about what the
   generator pins, refuses and prints against the code. Full suite after round 1: 3,053 expectations, 0 failed.
+
+## Code-check and close, 2026-12-07
+- `/code-check branch`: round 1 nine findings (279dbba1), round 2 three inside round 1's fixes (47944b5d), round 3
+  named the mechanism (universal claims held by hand-written lists) and nine findings (9a3ca6e0); ended on the
+  enumeration in `review-enumeration.md`; verdict `review-verdict.md`. Five review agents in all with the plan review.
+- Full suite at 9a3ca6e0: 3,064 expectations, 0 failed, 0 errors, 4 skipped. `document()` writes nothing; the
+  branch's files add no lint.
+- Owed after merge: the two issues under "Owed at the end".

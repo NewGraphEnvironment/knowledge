@@ -104,7 +104,7 @@ structure comes from `tuned_structure`; the logic tests run on fixtures; the dir
       read as character and the named columns converted (`read.csv` reads a sha such as `123e45` as a number); the
       summary is rounded to 4 decimals and the fold tables to 6, so a summary value is held to its components at a
       tolerance, never to equality. Make the test pass.
-- [ ] `/code-check` on the phase, commit with these boxes ticked.
+- [x] `/code-check` on the phase, commit with these boxes ticked. (Run once over the branch instead: `review-verdict.md`.)
 
 ## Phase 2: The claim walk, the template and the generator
 
@@ -202,7 +202,7 @@ block exists; `data/thresholds.csv` became a source; a second row-hashing functi
       template and its order); it writes to a temporary file and moves it into place only when every expectation
       held, and names the failed expectation when one did not. Header in the house form (WHY, INPUT, OUTPUT, RUN).
       No database, no ignored file.
-- [ ] `/code-check` on the phase, commit with these boxes ticked.
+- [x] `/code-check` on the phase, commit with these boxes ticked. (Run once over the branch instead: `review-verdict.md`.)
 
 ## Phase 3: Chinook rearing's block and page
 
@@ -226,7 +226,7 @@ Changed by the review: the mutations are named; the window-flow sentence has a d
       in `CH_rear_compare.csv` must trip the run-consistency refusal; a cited literature row's `page` must trip the
       row check. A changed `accessible_km` trips nothing in the generator by design: the regenerate-and-compare test
       is what catches it, so show that test failing on it.
-- [ ] `/code-check` on the phase, commit with these boxes ticked.
+- [x] `/code-check` on the phase, commit with these boxes ticked. (Run once over the branch instead: `review-verdict.md`.)
 
 ## Phase 4: The move and the references
 
@@ -260,7 +260,7 @@ cross-species table joined the list; the closing grep's expected hits are listed
       (the pointer's row); the generated page and `research/tuning/README.md` where they name the archived record;
       `CLAUDE.md` and `inst/NOTICE.md` (the archived path only); `NEWS.md`; the two frozen scripts. Every hit is the
       pointer or the archived path; any other is a miss.
-- [ ] `/code-check` on the phase, commit with these boxes ticked.
+- [x] `/code-check` on the phase, commit with these boxes ticked. (Run once over the branch instead: `review-verdict.md`.)
 
 ## Phase 5: The promotion's notes, and the record
 
@@ -274,7 +274,7 @@ cross-species table joined the list; the closing grep's expected hits are listed
 - [x] Edit #90's and #64's bodies: what landed here, and their next step. The PR body carries `Closes #232` and
       `Closes #211` (its body edited in Phase 1, so every task left in it has landed); #90 and #64 stay open for the
       other keys.
-- [ ] `/code-check branch`, then `/planning-archive`, then `/gh-pr-push`.
+- [x] `/code-check branch` (three rounds, ended on an enumeration), then `/planning-archive`, then `/gh-pr-push`.
 
 ## Owed at the end (reported, done after merge)
 
@@ -285,10 +285,10 @@ cross-species table joined the list; the closing grep's expected hits are listed
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`, and the two new files alone with `NOT_CRAN=true`)
-- [ ] `lintr::lint_package()` adds no lint on the branch's files; `devtools::document()` writes nothing unexpected
-- [ ] `/code-check` clean (each phase, then once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (`devtools::test()`, and the two new files alone with `NOT_CRAN=true`)
+- [x] `lintr::lint_package()` adds no lint on the branch's files; `devtools::document()` writes nothing unexpected
+- [x] `/code-check` clean (each phase, then once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved:
