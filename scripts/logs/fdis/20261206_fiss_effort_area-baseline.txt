@@ -1,0 +1,48 @@
+Move 38's workbook reads (#394), stage baseline, 2026-12-07 05:05 UTC; knowledge 46f15dd7, against BASE 770dfe41
+
+The rerun on the code before the fixes against the tracked tables at BASE
+  ok   byte-identical: data/cotr/fiss_sites_cotr_all.csv
+  ok   byte-identical: data/cotr/fiss_sites_cotr.csv
+  ok   byte-identical: data/cotr/fiss_step2_fishcoll_cotr.csv
+  ok   byte-identical: data/cotr/fiss_step3_fish_cotr.csv
+  ok   byte-identical: data/cotr/fiss_xls_parse_log.csv
+  ok   byte-identical: data/lnth/fiss_sites_lnth_all.csv
+  ok   byte-identical: data/lnth/fiss_sites_lnth.csv
+  ok   byte-identical: data/lnth/fiss_step2_fishcoll_lnth.csv
+  ok   byte-identical: data/lnth/fiss_step3_fish_lnth.csv
+  ok   byte-identical: data/lnth/fiss_xls_parse_log.csv
+  ok   byte-identical: data/pine/fiss_sites_pine_all.csv
+  ok   byte-identical: data/pine/fiss_sites_pine.csv
+  ok   byte-identical: data/pine/fiss_step2_fishcoll_pine.csv
+  ok   byte-identical: data/pine/fiss_step3_fish_pine.csv
+  ok   byte-identical: data/pine/fiss_xls_parse_log.csv
+  ok   byte-identical: data/unth/fiss_sites_unth_all.csv
+  ok   byte-identical: data/unth/fiss_sites_unth.csv
+  ok   byte-identical: data/unth/fiss_step2_fishcoll_unth.csv
+  ok   byte-identical: data/unth/fiss_step3_fish_unth.csv
+  ok   byte-identical: data/unth/fiss_xls_parse_log.csv
+  ok   byte-identical: data/upce/fiss_sites_upce_all.csv
+  ok   byte-identical: data/upce/fiss_sites_upce.csv
+  ok   byte-identical: data/upce/fiss_step2_fishcoll_upce.csv
+  ok   byte-identical: data/upce/fiss_step3_fish_upce.csv
+  ok   byte-identical: data/upce/fiss_xls_parse_log.csv
+  ok   byte-identical: data/fiss_evidence.csv
+  ok   byte-identical: data/fiss_fdis_overlap.csv
+  ok   byte-identical: data/fiss_stage_vs_class.csv
+  ok   byte-identical: data/fiss_evidence_reconcile.csv
+  ok   byte-identical: data/fiss_site_species.csv
+  ok   identical but the database rows: data/cotr/fiss_xls_reconcile.csv
+    data/cotr/fiss_xls_reconcile.csv: enumerate_db_source tunnel -> tunnel; clip_polygon_source local_fwapg -> fwapg
+  ok   equal by content: data/cotr/fiss_sites_cotr.gpkg
+  ok   identical but the database rows: data/lnth/fiss_xls_reconcile.csv
+    data/lnth/fiss_xls_reconcile.csv: enumerate_db_source tunnel -> tunnel; clip_polygon_source local_fwapg -> fwapg
+  ok   equal by content: data/lnth/fiss_sites_lnth.gpkg
+  ok   identical but the database rows: data/pine/fiss_xls_reconcile.csv
+    data/pine/fiss_xls_reconcile.csv: enumerate_db_source tunnel -> tunnel; clip_polygon_source fwapg -> fwapg
+  ok   equal by content: data/pine/fiss_sites_pine.gpkg
+  ok   identical but the database rows: data/unth/fiss_xls_reconcile.csv
+    data/unth/fiss_xls_reconcile.csv: enumerate_db_source tunnel -> tunnel; clip_polygon_source local_fwapg -> fwapg
+  ok   equal by content: data/unth/fiss_sites_unth.gpkg
+  ok   identical but the database rows: data/upce/fiss_xls_reconcile.csv
+    data/upce/fiss_xls_reconcile.csv: enumerate_db_source tunnel -> tunnel; clip_polygon_source local_fwapg -> fwapg
+  ok   equal by content: data/upce/fiss_sites_upce.gpkg

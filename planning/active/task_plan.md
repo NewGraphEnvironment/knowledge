@@ -75,41 +75,24 @@ No plan gate in this pane: a `park review` dispatched by the coordinator, which 
   decision 1's rule; it goes to an issue of its own, filed in Phase 1 naming move 38, and is placed nowhere in the
   backlog file.
 
+**Answered at the plan gate, 2026-12-07** (the owner, in #394's body):
+
+1. **#391, how a workbook estimate is kept: (a).** A total is an estimate when it is fractional or its site in that
+   report has a fractional total; it is withheld from `n_caught` (the row stays, `n_caught` blank) and kept in a new
+   `n_estimated` column of `data/fiss_site_species.csv` and `data/fiss_bcfishobs_class.csv`; the site tables'
+   `total_fish` withholds it the same way.
+2. **#381, the site tables' effort columns: (a).** Per method: `total_ef_secs` and `total_ef_len_m` read
+   electrofishing, new `total_boat_ef_secs` and `total_boat_ef_len_m` read boat electrofishing, each pass once, other
+   methods' seconds dropped; a site with no seconds or length reads blank, not 0; length falls back from `ef_length_m`
+   to `length_m` per pass.
+3. **#386, length and area over passes: (a).** `fished_length_m` takes the longest pass; one ambiguity rule (a pass
+   whose rows disagree on seconds, length or area is ambiguous for all three, so its site reads none of them); a
+   multi-pass site where some passes lack an area sums those present.
+4. **#384, now or after fresh's loader is fixed: (a).** Now, from upstream's processed file into
+   `bcfishobs_20261201.observations` in this machine's local database.
+
 ## Open decisions
 
-Each shapes a tracked table; decisions 1 to 3 were left "to be set at this move's plan gate" by the backlog sweep, and the
-review added the parts marked. Recommended option first.
-
-1. **#391: how a workbook estimate is kept.** Report 17042's comment reads "Total numbers of fish were estimated from
-   subsample at sites with high abundance"; 120 Step 2 totals are fractional, at 34 of its 86 sites, and 24
-   whole-number rows (308 fish) sit at those sites: 144 rows, 24,109.42 fish. (a) A total is an estimate when it is
-   fractional or its site in that report has a fractional total; it is withheld from `n_caught`, the row staying with
-   `n_caught` blank (the report has no Step 3 fish, so withheld-as-0 would drop 144 rows from the site-species and class
-   tables and move #384's denominators), and the value kept in a new `n_estimated` column of
-   `data/fiss_site_species.csv` and `data/fiss_bcfishobs_class.csv`; the site tables' `total_fish` withholds it the same
-   way; (b) the same, with no `n_estimated` column; (c) rounded and counted.
-2. **#381: the site tables' effort columns** (numbers corrected by the review). On the tracked forms, de-duplicated
-   across groups: boat electrofishing carries seconds at 1,770 sites, electrofishing at 4,586 of its 4,759, no site
-   carries both, and 9 sites carry seconds only on minnow traps, visual observation or no method. (a) Per method:
-   `total_ef_secs` and `total_ef_len_m` read electrofishing, new `total_boat_ef_secs` and `total_boat_ef_len_m` read boat
-   electrofishing, each pass once, other methods' seconds dropped; (b) electrofishing only, boat sites blank. Two parts
-   the review found no decision named: **a site with no seconds or length reads blank, not 0** (recommended, the
-   function's own rule that a blank is never read as zero; 3,308 site rows read `total_ef_secs` 0 today and 6,837
-   `total_ef_len_m` 0, and `test-fiss_nfc.R:35` expects 0), or keeps 0; and **the length column** reads as decision 3
-   does for each pass, with `ef_length_m` falling back to `length_m` as `knw_fiss_visits()` reads it (recommended;
-   11,192 rows carry `ef_length_m`, 13,458 `length_m`), or `ef_length_m` alone as today.
-3. **#386: length and area over passes.** (a) `fished_length_m` takes the longest pass, as FDIS visits do
-   (`scripts/0230-fdis-load.R:191-192`), since it places the fished span on the stream; (b) the sum over passes. 25 of
-   the 448 multi-pass electrofishing sites record more than one length. Part the review added: **one ambiguity rule** —
-   a pass whose rows disagree on seconds, length or area is ambiguous for all three, so its site reads none of them
-   (recommended: 200 sites withhold seconds today for a pass with two seconds, mostly passes with no number, such as
-   29177:48 at 942 s over 180 m and 595 s over 289 m; 20 of them keep one area and score on it, 9 in the evidence, which
-   is #386's own defect), or area withheld only where a pass records two areas (7 sites); and **a multi-pass site where
-   some passes lack an area** (6 sites) sums what is there, as `0230` does (recommended), or reads none.
-4. **#384: now, or after fresh's loader is fixed.** fresh's loader cannot load bcfishobs from a current checkout until
-   its open fix lands. (a) Now, from upstream's published processed file (rebuilt 2026-12-01, 375,959 records, the count
-   this machine's `bcfishobs.observations` holds) into `bcfishobs_20261201.observations` in this machine's local
-   database, the one the class script reads; (b) wait, and batch 57 leaves this pull request.
 5. **#384: whether the second reading is a table of its own.** (a) A tracked `data/fiss_bcfishobs_class_<yyyymmdd>.csv`
    named from `TABLE`, beside the current one, with its `inst/NOTICE.md` row; (b) a second class column in the one table;
    (c) the log and the research table only, the script writing nothing tracked for a table other than the default.
@@ -119,15 +102,15 @@ review added the parts marked. Recommended option first.
 The review moved this phase's checks from a read diff to scripted ones, put a commit between `0220` and `0225`, and
 added the grayling inputs, the exclude line and the expected-moves list.
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 394 394-backlog-move-38-workbook-catch-and-effor --batch 56`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 394 394-backlog-move-38-workbook-catch-and-effor --batch 56`
   (T from `soul_published_tree`); on a non-zero exit or any line but `FREE`, build nothing of this batch: write the
   line under `## Open decisions` and stop
-- [ ] Read the owner's answers first: the issue body's last `### Answered at the plan gate`; record each under "Decided
+- [x] Read the owner's answers first: the issue body's last `### Answered at the plan gate`; record each under "Decided
   at the gate" and take it out of `## Open decisions` (the last one out takes the heading)
-- [ ] Set up the run: `data/*/fiss_xls` into `.git/info/exclude`; symlink the five groups' `fiss_xls` from the main
+- [x] Set up the run: `data/*/fiss_xls` into `.git/info/exclude`; symlink the five groups' `fiss_xls` from the main
   checkout; copy `data/fdis/build/{sites,fish}.rds` and `data/fdis/derived/{visits_link,visits_species,walks}.csv` after
   their md5 checks; `PGSERVICE=fresh_local PGCONNECT_TIMEOUT=10`; confirm `fresh_default_minimal` is the published run
-- [ ] Baseline: rerun `0220` (each group, `WSG_TARGET` in upper case) and `0250` on the unchanged branch; hold it to
+- [x] Baseline: rerun `0220` (each group, `WSG_TARGET` in upper case) and `0250` on the unchanged branch; hold it to
   "the baseline holds" above with a script (`data-raw/fiss_effort_area_check.R`'s first part), then `git checkout` the
   outputs
 - [ ] Pass helper in `R/fiss_visits.R`; `knw_fiss_visits()` reads its seconds through it with no change in output
