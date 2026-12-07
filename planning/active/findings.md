@@ -64,7 +64,8 @@ citation keys (committed `.bib`, `.Rmd`, `.md` and `.csv` files; backups, logs, 
 GitHub code search re-checks it in Phase 1.
 
 - All 67 parent items #372 names, and the FWCP pair, are live. Copies with the same PDF md5: 10632, 11418, 11430,
-  11639, 11657, 14397, 14725 (three), 19665, 19694, 23005, 23056, 23772, 34087, 51910, 59227, 8088, 10110, 214.
+  11639, 11657, 14397, 14725 (three), 19665, 19694, 23005, 23056, 23772, 34087, 51910, 59227 (three), 8088, 10110, and
+  two of 214's three (the Phase 2 read found the third, `HGLU4WNZ`, holds another document of the report).
   Copies whose PDFs differ: 52264, 52313, 50797, the FWCP pair. Copies where only one holds a PDF: 154, 8931, 58639.
   Copies with no PDF on any copy: 51631, 51633, 51634; 51630 has one PDF, on `I2JGLSKW`.
 - Report 7296: four different works, each with its own PDF (Baxter & Oliver 1997, the 1999 metapopulation sample
@@ -79,8 +80,8 @@ GitHub code search re-checks it in Phase 1.
   `hooft2015Fishpassage` (report repositories), `pollard2001LifeHistory` (knowledge). Counts are repositories whose
   `.bib` or text holds the key, not yet split into the two. No other duplicate key is
   cited.
-- `I2JGLSKW`'s key `newgraphenvironment/regions/parsnip` is not Better BibTeX's formula, so it was set by hand in
-  Extra.
+- `I2JGLSKW`'s key `newgraphenvironment/regions/parsnip` is not Better BibTeX's formula, so it was set by hand, in
+  its `citationKey` field (it has no Extra; this bullet first said Extra).
 - Tredger & Wightman 1977's PDF (`5QHVCWSE`, `tredger_wightman_1977_ne_coal_barriers.pdf`) holds 1 word in
   `pdftotext`. Stuart & Chislett 1979's item holds `stuart_chislett1979AspectsLife_ocr.pdf` (`6V6ET4BB`, 18,886
   words).
@@ -190,7 +191,8 @@ nearly every key and cite none, so a `.bib` entry alone counts as uncited.
 - **New Graph's five reports in `peace`** (title pages): the four *Restoring Fish Passage in the Peace Region*
   reports for 2021 to 2024 (`MACK__60017`, `62435`, `63072`, `63248`, EcoCat copies) and the 2020 *Parsnip River
   Watershed – Fish Habitat Confirmations* (`KH425PGQ`, an attachment key outside the group). Each has a public report
-  repository; none has a `CITATION.cff`. The group already held each as a live item (decision 2 as carried out, in
+  repository; four have a `CITATION.cff` (not the 2020 one), which a read of stale local checkouts missed (open
+  decision 3). The group already held each as a live item (decision 2 as carried out, in
   `task_plan.md`). Published PDFs: the 2021 to 2024 reports' `docs/` PDFs (versions 0.1.3 2022-11-09, 0.1.3
   2023-08-16, 0.1.1 2025-05-15, 0.1.3 2026-04-21); the 2020 report publishes HTML only, and its item already held a
   139-page PDF dated as the site is (August 30, 2020), so it was kept. A print of the tabbed site gave 3 pages, and of

@@ -23,7 +23,7 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
   and Phase 2 merges. The map is rerun after the merges, and `0154` after that last rerun.
 - **How a merge is recorded:** as a `0275` `merge-items` row in `data/zotero_attachment_verdicts.csv`, the way move
   33 recorded its merges. Where no copy holds a PDF, as move 33 did it: one `patch` row on the kept item (the union of
-  collections and `dc:replaces` as a list, its current `relations` read first, since a PATCH replaces the whole
+  collections and `dc:replaces` (as run: a single URI, written as a string, as move 33's single-replace row did), its current `relations` read first, since a PATCH replaces the whole
   object), and one `{"deleted": 1}` `patch` row on each other copy, all named in `--only`. The verdicts stay the record
   of what was done to each item, and a re-run of `0275` changes nothing already done.
 - **Which item is kept:** the one whose key committed documents cite, searched in every local checkout and through
@@ -39,7 +39,8 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
   `0275` moves the named attachments (PATCH `parentItem`, CLAUDE.md's merge recipe), then refuses to trash the other
   copy unless the kept item holds a stored PDF, counting in a dry run the files that would move. A row is `done` only
   when each named attachment's `parentItem` is the kept item. Today `merge-items` moves nothing and refuses a kept
-  item with no PDF; report 58639's cited `hooft2014PrinceGeorge` and 8931's cited `ncfdc1998` keys hold no PDF.
+  item with no PDF; report 58639's `hooft2014PrinceGeorge` and 8931's `ncfdc1998` keys hold no PDF (Phase 2 found `hooft2014PrinceGeorge`
+  in bibliographies only, cited in no text, so 58639 kept the copy holding the PDF).
 - **A report id is not always one work.** Report 7296's four parents are four works (as read in Phase 2; the plan
   said three, taking `DRKN3NIU` and `S3WI5MTG` for one 1999 report under two author orders): Baxter & Oliver 1997,
   Pollard 2001, and the 1999 metapopulation sample collection reports for the Pine River and for the Murray River
@@ -52,9 +53,10 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
   id (review finding 6). Beaudry 2014's PDF sits on `IWJYZFS6` (`beaudry2014Assessmentassignment`), which
   `data/grayling_members.csv` names in place of report 51634's PDF-less `YQVI79FL`. A copy found this way joins its
   report's merge, and its key is weighed like the others.
-- **Report 51630's `I2JGLSKW`**, whose key `newgraphenvironment/regions/parsnip` was set by hand in its Extra: it
+- **Report 51630's `I2JGLSKW`**, whose key `newgraphenvironment/regions/parsnip` was set by hand (in its `citationKey` field, not Extra, as Phase 4's
+  review read it): it
   holds 51630's only PDF and no committed document cites it. If it is merged into a cited copy, its PDF moves to that
-  copy. If it is kept, its `Citation Key:` line comes out of Extra, so Better BibTeX derives the key.
+  copy. It was merged into the cited copy, so its key went with it.
 - **The FWCP 2017 grayling synthesis:** `stamford_etal2017FWCPArctic` (`DWW6U2TF`) is kept. It is cited by
   `data/literature_evidence.csv`, `data/grayling_members.csv`, five `research/` files and reports in other
   repositories, and `WVTFGPUT`'s key by nothing committed. Report id 52757 sits on `WVTFGPUT`, and the merge carries
@@ -85,21 +87,34 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
 
 ### Answered at the plan gate, 2026-12-06 (the owner, in #382's body)
 
-- **Decision 1, a report id whose copies are all cited by committed documents:** (a) merge them, keep the key current
-  work cites in its text, move the PDF onto it, and file an issue in each repository whose text cites a trashed key,
-  naming the swap.
-- **Decision 2, how New Graph's own five reports enter the group library:** (a) file each as a group item from its
-  report repository's published PDF (copied into the ignored `data/rag/pdf/`) and its `CITATION.cff` metadata, through
-  a `data/peace_additions.csv` row for `0270`, with the key Better BibTeX derives; a URL only where that report
-  repository is public.
+- **Decision 1, a report id whose copies are all cited by committed documents:** the owner's line: "(a) merge them,
+  keep the key current work cites, move the PDF onto it, file an issue in each repository citing a trashed key".
+  Applied with this plan's split of a `.bib` entry from a citation in the text: a key counts as cited where a
+  document's text cites it, since a `.bib` entry alone breaks no build, so swap issues went to the repositories whose
+  text cites a trashed key.
+- **Decision 2, how New Graph's own five reports enter the group library:** the owner's line: "(a) file each as a
+  group item from its published PDF and CITATION.cff through a data/peace_additions.csv row for 0270"; the plan's
+  option (a) adds the key Better BibTeX derives and a URL only where the report repository is public.
 - **Decision 2 as carried out (2026-12-07):** the group library already held a live item for each of the five reports
   (`V99NSE84`, `CQXEXDQ8`, `K9GF8QAW`, `YYXBQE24`, `DD8VHZGY`, keys Better BibTeX derived), which the plan's read had
   missed: `peace`'s copies were named by EcoCat report id or by an attachment key outside the group, so none joined
   them. Filing new items would have made the twice-filed items this move removes, so no `peace_additions.csv` was
   written: the existing items joined `peace`'s collection. The four whose repositories publish a PDF hold that PDF (two
   uploaded where the item had none, a `replace` row where it held an earlier version, one already held it); the 2020
-  Parsnip report's repository publishes HTML only, and its item keeps the PDF it held, dated as the site is. None of
-  the five repositories carries a `CITATION.cff`, and the items' metadata was left as it was.
+  Parsnip report's repository publishes HTML only, and its item keeps the PDF it held, dated as the site is. Four of the
+  five repositories carry a `CITATION.cff` (the 2020 Parsnip one does not); the plan's read of local checkouts missed
+  them, and the items' metadata was left as it was, which is decision 3 below.
+
+
+## Open decisions
+
+3. **The four Peace reports' items and their `CITATION.cff`** (found by code-check round 4, 2026-12-07). Decision 2(a)
+   named each report repository's `CITATION.cff` as the metadata source. Four of the five repositories carry one; the
+   existing items keep their own metadata, two of whose titles carry grant codes (`CQXEXDQ8`, `K9GF8QAW`) where the
+   `CITATION.cff` titles read "Restoring Fish Passage in the Peace Region 2021" and "2022". Options: (a) a `patch` row
+   per item setting title, creators and date from its `CITATION.cff` (keys unchanged; a report citing one of these keys
+   prints the new title at its next bibliography rebuild), as a follow-up issue; (b) leave the items as they are.
+   Recommended: (a), filed as its own issue, since the stores read the PDFs, not the titles.
 
 ## Phase 1: Batch 52, fraser's copies dropped and the store pushed (#373)
 
@@ -140,7 +155,8 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
   every row `ok` or `changed`, none missing or trashed; `findings.md`, "Phase 2 after the merges", says why.)
   `0280` where a kept item's PDF changed.
 - [x] `data-raw/store_key_map.R`: `pine`'s FWCP listed entry names `stamford_etal2017FWCPArctic`. Commit, rerun the
-  map on the deduped `fraser`: no `fraser` row `ambiguous`, and the `none` rows exactly the ones listed.
+  map on the deduped `fraser`: no `fraser` row `ambiguous`, and the `none` rows exactly the ones listed (as run: those and `peace/FK5CABQ2.pdf`, whose item move 33
+  merged after the committed map was written).
 - [x] `STORE=fraser Rscript scripts/0154-corpus-tag.R`: `data/corpus_tags.csv` loses the 11 dropped rows, and the
   report ids of the listed `none` rows, nothing else.
 - [x] `python3 scripts/0153-reports-to-zotero.py --from-store data/rag/fraser.duckdb --dry-run`: no report ambiguous
@@ -164,7 +180,8 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
 ## Phase 4: Batch 53, peace rebuilt through cred (#376)
 
 - [x] Per decision 2. Under (a): identify each of the five from its text (title page), find its report repository's
-  published version, and add a `data/peace_additions.csv` row for it, as decision 2(a) says.
+  published version, and add a `data/peace_additions.csv` row for it, as decision 2(a) says (as run: no additions
+  file, the five being existing items; "Decision 2 as carried out").
 - [x] `data/peace_members.csv`: the citation key of each `peace` document's item, read from the committed map as it
   stood before the merges (the copy of it in the `0156` commit) and translated through Phase 2's merge table, so a
   document whose copy was trashed (both copies of 8088, 23772's `AG4ZUSRD`, 154's `9U26CVS5`) names its kept item.
@@ -172,7 +189,7 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
   item. Then `0270 --collection peace` (parent Fisheries), dry, then live, and wait for the sync.
 - [x] `ACTION=build STORE=peace COLLECTIONS=<key> OVERWRITE=TRUE`. Compare it with the store it replaces: the
   expected count is one document per live PDF of the members (8088's pair becomes one; an item holding several PDFs
-  gives several; the five under decision 2), each document's text against its predecessor's, and every document
+  gives several; the five under decision 2; as run: 98 for 115 members, cred skipping 17 PDFs with no text, #397), each document's text against its predecessor's, and every document
   `0150` lists as dropped. None without text, and `ACTION=check` all `ok`. Push, reading the result.
 - [x] `data-raw/store_key_map.R` drops `peace` from `stores`, and its header says it covers `fraser` alone until move
   36. Rerun the map.
@@ -207,7 +224,7 @@ How each change is proved:
 - The dedup: 283 documents to 272, no orphaned embeddings, a query returns, and the push log names `fraser`'s entry
   alone.
 - Merges: `0275`'s second live run reads `done` throughout. The map's rerun has no `fraser` row `ambiguous` and only
-  the listed `none` rows. `0153 --dry-run` reads no report ambiguous. The Web API shows each trashed copy `deleted`,
+  the listed `none` rows (as run: and `peace/FK5CABQ2.pdf`, from move 33). `0153 --dry-run` reads no report ambiguous. The Web API shows each trashed copy `deleted`,
   every kept key unchanged, and each kept item that had a PDF still holding one.
 - `0275`'s attachment move: a dry run on report 51630's row (the plan said 58639's) says what would move, `main`'s
   `0275` refuses the same row, and the live run leaves the PDF on the kept item, its md5 unchanged.
