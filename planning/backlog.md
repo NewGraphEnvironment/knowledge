@@ -280,7 +280,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 56 | #394 | workbook catch and effort read again: #381, #386, #387, #391 | 4 | how a fractional or estimated total is kept; whether the site tables' effort is per method or electrofishing only; whether `fished_length_m` sums over passes or takes the longest | — | one rerun of `0220`, `0225`, `0250` and the class script, in that order, on the machine holding the workbooks; #381 is #346's defect again, in a second reader |
 | 57 | #394 | the class-3 rate on a fresh bcfishobs load: #384 | 1 | how the fresh load is made and into which database; whether its reading is a table of its own | — | the same class script and sitting, after batch 56 settles the units the rate is read over |
 | 58 | #395 | `habitat_modelling` scans OCRed, the catalogue captures merged: #385, #318 | 2 | which catalogue item and which key are kept | — | one sitting with Zotero and the Web API key, one sync, one update and push of `habitat_modelling` and `coho` |
-| 59 | #380 | follow-ups from move 34's review: #380 | 1 | — | likely | five small fixes to the Zotero and store scripts that move 36 rewrites next |
+| 59 | #380 | follow-ups from move 34's review: #380 | 1 | — | likely | five small fixes to `0153`, `0156` and the upload check, landed before move 36 rewrites `0153` and `0156` |
 | 60 | #383 | `research/stream_temperature.md` re-verified: #383 | 1 | — | likely | no open move edits the file; one read of its sources |
 
 ### 1. Evidence-build and test fixes

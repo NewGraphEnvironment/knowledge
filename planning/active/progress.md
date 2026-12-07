@@ -68,3 +68,6 @@ mandate; the merge stays with me.
   `lanes` prints the four clashes the report named (28–39, 28–40, 35–39, 36–40), each settled by a `waits on` edge;
   model read clean; no closures
 - Step 8: `prwaits` lists no row; backlog committed
+- `/code-check branch` round 4 found the new edges unwritten in their target issues' bodies: added a line to #177 (waits
+  on move 38), #374 (blocked by #380), #309 (move 39), #313 (moves 39 and 40), and moved #277's and #322's order lines
+  from move 32 to move 38; Order row 59 now names the files it fixes
