@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.11.2
 
 * `research/parameter_sets.md` reads as one topic statement under the research-file check's limits (#369): the rearing and spawning results lead, the three pre-registered rule blocks are unchanged, and no value is re-measured.
 
