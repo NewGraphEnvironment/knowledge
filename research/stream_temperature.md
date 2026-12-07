@@ -83,7 +83,7 @@ mean GSDD by year runs 1,815 (2020) to 2,233 (2023). By site it runs from 1,029 
 **Validation.**
 - The memos report convergence (R̂ 1.013 and 1.014, ESS 543 and 482) and prior sensitivity, with posterior
   predictive checks named in the Skeena memo's methods. They report no holdout, cross-validation, RMSE or NSE.
-- wet 0.11.0's research compares a GSDD computed under the memos' rule and held at weekly means with the Skeena model's at the 17 sites: the
+- wet 0.11.0's research compares a GSDD computed under the Skeena memo's rule and held at weekly means with the Skeena model's at the 17 sites: the
   site means correlate at 0.997 and all 17 lie in the memo's 95 % intervals. By year the two differ by up to
   191 °C-days (2024). The comparison was made before wet's edge screen, and its rerun waits on wet#276.
 - `fish-passage-22` issue #18 (open) says the logistic model tends to overestimate water temperature in the warming phase, which could lead to
@@ -150,9 +150,8 @@ distance script, and logger-cleaning literals.
     and the Upper Bulkley loggers (18 sites, 2016–2025). wet reads no Weigert Creek logger.
   - FDIS and FISS spot temperatures (`water_temp_c`, `temperature_c`) are parsed in this repo into the visit and
     site tables; no rule or score reads them (searched `R/`, `scripts/` and `data-raw/`, 2026-12-07).
-  - Weigert Creek: the 2022 Elk fish-passage report's discussion chapter gives 693.5 °C-days for a 16-week
-    season over which its logger was in the stream, not a growing season, against the 575–600 thermal units of WCT emergence
-    (Thorley et al. 2022); `thermal_requirements.md` says how to compare them.
+  - Weigert Creek's 693.5 °C-days, a logger total from the 2022 Elk fish-passage report, and how to compare it
+    with the thermal thresholds, are in `thermal_requirements.md`.
 - **Evidence.** `data/literature_evidence.csv` holds 270 rows on temperature (217 temperature, 39 degree-day and
   14 air-temperature) of 1,304 (at `770dfe4`): BT, WCT, CH, CO, ST and RB, a standard that names no species, and CRCT and CT
   degree-days, by life stage, each value with its `metric`. What they say, and what has no source, is
