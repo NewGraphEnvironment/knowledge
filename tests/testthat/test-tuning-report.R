@@ -166,6 +166,8 @@ test_that("a typed number in block prose stops; a placeholder, an issue referenc
 test_that("a number typed inside a placeholder or into the title stops; a row number or digits argument does not", {
   expect_error(gen(fixture_root(fixture_block(walk = "It is {0.75} m (#211)."))), "inside a placeholder \\(\\{0.75\\}")
   expect_error(gen(fixture_root(fixture_block(walk = "It is {num(0.75, 1)} m."))), "inside a placeholder")
+  expect_error(gen(fixture_root(fixture_block(walk = "It is {\"0.75\"} m."))), "inside a placeholder")
+  expect_error(gen(fixture_root(fixture_block(walk = "It is {rule(\"mad>=0.5|g<=0.07|none\")}."))), "inside a placeholder")
   b <- fixture_block(walk = "It is {num(facts$pick$size_min, 2)} ({lrow(1)}, {yr(1)}).")
   expect_no_error(gen(fixture_root(b)))
   b[which(b == "  Chinook rearing")] <- "  Chinook rearing in 2026"

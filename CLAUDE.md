@@ -115,8 +115,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   literal the block allows with its reason); its expectations must each return one `TRUE`; a literature row it cites
   is held to its eight fields and its line's md5, and read against its PDF before it is cited. The generator refuses a
   summary, grade record, comparison or thresholds rows of another run or rule, writes nothing on a refusal, takes the
-  comparison's totals from its `ALL` row, and withholds floodplain hectares until `data/compare/floodplain.csv` names a
-  tuning run. A page carries no wall-clock date (its `Verified` date is its tuning run's) and pins the md5 of every file it reads,
+  comparison's totals from its `ALL` row, and prints no floodplain hectares: it says they are withheld unless every row
+  of `data/compare/floodplain.csv` for the key names this tuning run, and that it does not yet print them when they do. A page carries no wall-clock date (its `Verified` date is its tuning run's) and pins the md5 of every file it reads,
   its generator's code among them, and whether its article exists; the README carries no pins;
   `test-tuning-report.R` holds every committed page and the README to a fresh run, byte for byte, where `research/` and
   `data/` exist. A page names its figures in #398 and, until then, the article's. Edit the block, never the page.

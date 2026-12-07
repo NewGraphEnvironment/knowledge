@@ -71,3 +71,8 @@ mandate; the merge stays with me.
 - Next: fix round 1's findings, commit with `review-round1.md`, run round 2 (and 3 at least), write the verdict,
   `/planning-archive`, `/gh-pr-push` (Bump: minor; Closes #232, #211). Public sweep (tree, commits): no hit in a
   file this branch touches.
+- Round 1 fixed in 279dbba1 (nine findings). Round 2 (`review-round2.md`) found three defects inside round 1's fixes
+  (digits in string literals in placeholders, the floodplain prose in CLAUDE.md and on the page, `R/rows_md5.R` unpinned
+  and the driver's INPUT header), fixed in the next commit. Because a round found a defect inside a fix, the loop ends
+  only on an enumeration: round 3 asks for the mechanism, then enumerate every claim the branch wrote about what the
+  generator pins, refuses and prints against the code. Full suite after round 1: 3,053 expectations, 0 failed.

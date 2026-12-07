@@ -77,7 +77,7 @@ The table counts each changed segment once, under one reason, with through-wetla
 
 On lines drawn through wetlands, link's `default` keeps 8,389 km of chinook rearing and the tuned rule, which puts them through the same test as a stream line, 2,521 km, with a median grade of 0.31 against 0.05 (the chinook article's bundle, `inst/vignette-data/chinook_rearing.rds`). The grade itself covers 761,552 accessible segments of 136 groups, 757,996 of them graded, against a reference rate of 0.16.
 
-Floodplain hectares are withheld: no rows of `data/compare/floodplain.csv` for this key name this tuning run, so they cannot be told to be this rule's; new rows need a comparison and a promotion.
+Floodplain hectares are withheld: no rows of `data/compare/floodplain.csv` for this key name this tuning run, so they cannot be told to be this rule's. Rows that do need a comparison and a promotion, and this generator does not yet print them.
 
 The figures follow in #398; until then they are the article's, <https://newgraphenvironment.github.io/knowledge/articles/tuning-chinook-rearing.html>.
 
@@ -167,8 +167,9 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `data/compare/CH_rear_checks.csv` | all | `dcf78338fc1285c38df188b7fd93c305` |
 | `inst/method/checks.csv` | all | `bcb8aa192ae420cfa65bd24d1da819db` |
 | `inst/method/settings.csv` | all | `7cc8de811ca4b8dd0e4b480f0b656833` |
-| `R/tuning_report.R` | all | `9faf026dc19c14850c9eec99e281eb61` |
+| `R/tuning_report.R` | all | `d80d9e8f6e6e8528accd38de265054ef` |
 | `R/checks_register.R` | all | `40000c532d0c2b9c2fd66112458fd739` |
+| `R/rows_md5.R` | all | `6b6f03af4705a945a7e14ae305cd8ee8` |
 | `data/thresholds.csv` | CH rear | `9713d24bf73b19160f7bfa5f600b116f` |
 | `inst/method/baselines.csv` | CH rear | `8d82bc94b803bb2334739d6061f99ae8` |
 | `data/compare/floodplain.csv` | all | `2633d66add63f3e145dd1d622f15e72b` |

@@ -162,14 +162,17 @@
   out
 }
 
-# the numeric literals of a placeholder that are not a cited row's number (`lrow()`, `yr()`) or a formatter's digits
-# (the second argument of `num()` or `pct()`); an expression that does not parse is left to the fill, which stops
+# the numeric literals of a placeholder, and its string constants holding a digit, that are not a cited row's number
+# (`lrow()`, `yr()`) or a formatter's digits (the second argument of `num()` or `pct()`); an expression that does not
+# parse is left to the fill, which stops
 .knw_report_literals <- function(code) {
   e <- tryCatch(parse(text = code, keep.source = FALSE), error = function(x) NULL)
   if (is.null(e)) return(character())
   out <- character()
   walk <- function(x, ok = FALSE) {
     if (is.numeric(x) && !ok) out <<- c(out, format(x))
+    # a digit inside a string constant (`{"0.75"}`, `{rule("mad>=0.5|g<=0.07|none")}`) is typed too
+    if (is.character(x) && !ok && any(grepl("[0-9]", x))) out <<- c(out, x)
     if (!is.call(x)) return(invisible())
     fn <- if (is.name(x[[1]])) as.character(x[[1]]) else ""
     args <- as.list(x)[-1]
@@ -352,7 +355,8 @@
   st <- facts$stage
   files <- c(paste0("data/tune/", k, "_", c("summary", "tune", "honest", "seeds", "smoke", "grades_record"), ".csv"),
              paste0("data/compare/", k, "_", c("compare", "change", "checks"), ".csv"),
-             "inst/method/checks.csv", "inst/method/settings.csv", "R/tuning_report.R", "R/checks_register.R")
+             "inst/method/checks.csv", "inst/method/settings.csv", "R/tuning_report.R", "R/checks_register.R",
+             "R/rows_md5.R")
   out <- data.frame(source = files, rows = "all", md5 = vapply(p(files), .knw_md5, character(1)))
   add <- function(source, rows, md5) out <<- rbind(out, data.frame(source = source, rows = rows, md5 = md5))
   add("data/thresholds.csv", paste(sp, st), .knw_rows_md5(p("data", "thresholds.csv"), sp, st))
@@ -491,7 +495,8 @@
        "` (link ",
        facts$record$link_version,
        ", `", substr(facts$record$link_sha, 1, 8), "`) · **Issues:** ", fill("issues"),
-       " · **Produced by:** `data-raw/tuning_reports.R` from the tables under \"Provenance\" · **Status:** generated ",
+       " · **Produced by:** `data-raw/tuning_reports.R` from the tables under \"Provenance\"",
+       " · **Status:** generated ",
        "from the published tables; nothing on this page is applied in link.")
   para("This page is generated. Edit its prose in `research/tuning/blocks/", facts$page, ".yml` and run `KEYS=",
        facts$key, " Rscript data-raw/tuning_reports.R`; never edit the page. The method is the methodology article, <",
@@ -606,8 +611,9 @@
     para("The rows of `data/compare/floodplain.csv` for this key name this tuning run; this page does not yet print ",
          "their hectares.")
   } else {
-    para("Floodplain hectares are withheld: no rows of `data/compare/floodplain.csv` for this key name this tuning run, ",
-         "so they cannot be told to be this rule's; new rows need a comparison and a promotion.")
+    para("Floodplain hectares are withheld: no rows of `data/compare/floodplain.csv` for this key name this tuning ",
+         "run, so they cannot be told to be this rule's. Rows that do need a comparison and a promotion, and this ",
+         "generator does not yet print them.")
   }
   fig <- if (has_article) paste0("; until then they are the article's, <", .knw_site, article, ".html>") else ""
   para("The figures follow in #398", fig, ".")
@@ -691,7 +697,8 @@
     km <- "—"
     grade <- "—"
     firm <- "—"
-    rule <- if (!is.null(s$rule_recommended) && !is.na(s$rule_recommended)) .knw_rule_words(s$rule_recommended) else "—"
+    has_rule <- !is.null(s$rule_recommended) && !is.na(s$rule_recommended)
+    rule <- if (has_rule) .knw_rule_words(s$rule_recommended) else "—"
     if (tuned) {
       c1 <- cmp[cmp$species_code == s$species_code & cmp$stage == s$stage & cmp$structure == cmp$tuned_structure &
                   cmp$watershed_group_code == "ALL", , drop = FALSE]
@@ -700,7 +707,9 @@
       if (!identical(rec$tune_run, s$tune_run) || !identical(rec$rule, s$rule_recommended)) {
         stop(key, "'s grade record is not its summary's run and rule", call. = FALSE)
       }
-      if (nrow(c1) == 1L && (!identical(c1$tuned_rule, s$rule_recommended) || !identical(c1$config_sha, rec$link_sha))) {
+      other <- nrow(c1) == 1L &&
+        (!identical(c1$tuned_rule, s$rule_recommended) || !identical(c1$config_sha, rec$link_sha))
+      if (other) {
         stop("data/compare/compare.csv's ", key, " ALL row is not the summary's rule on the grade record's link commit",
              call. = FALSE)
       }

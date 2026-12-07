@@ -2,7 +2,8 @@
 #   drift from the tables they describe; and research/tuning/README.md, the table across every key.
 # INPUT: data/tune/<key>_{summary,tune,honest,seeds,smoke,grades_record}.csv, data/compare/<key>_{compare,change,
 #   checks}.csv, data/compare/compare.csv, data/thresholds.csv, data/life_history_timing.csv,
-#   data/literature_evidence.csv, inst/method/{checks,settings,baselines}.csv, and research/tuning/blocks/ (a block
+#   data/literature_evidence.csv, data/compare/floodplain.csv, whether vignettes/tuning-<page>.Rmd exists,
+#   inst/method/{checks,settings,baselines}.csv, and research/tuning/blocks/ (a block
 #   per page, <page>.yml, and _opening.md); a block may declare further tracked sources. No database, no ignored file.
 # OUTPUT: research/tuning/<species>_<stage>.md for each key asked, and research/tuning/README.md always. Nothing is
 #   written unless every page renders and every block's expectations hold; a refusal names what failed.
