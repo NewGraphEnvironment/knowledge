@@ -61,3 +61,13 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phases 1-5, 2026-12-07
+- Built and committed: the check register (73f83960), the generator and template (baf8901d), chinook's block and page
+  (fbe27a42), the move alone (f1bc0db2), the pointer and references (9409d7d6), the promotion notes, CLAUDE.md,
+  data-raw README and NEWS (8067a956). Split issue filed: #398. #211, #90 and #64 bodies edited.
+- `/code-check branch` (BASE origin/main 873291cb): round 1 delivered `review-round1.md`, 9 findings (3 bug, 6
+  fragile), not yet triaged. The full suite found a name collision (`.knw_rule_parts`), fixed in the next commit.
+- Next: fix round 1's findings, commit with `review-round1.md`, run round 2 (and 3 at least), write the verdict,
+  `/planning-archive`, `/gh-pr-push` (Bump: minor; Closes #232, #211). Public sweep (tree, commits): no hit in a
+  file this branch touches.

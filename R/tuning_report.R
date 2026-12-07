@@ -80,7 +80,7 @@
 }
 
 # a rule's three parts in words, for a before/after table
-.knw_rule_parts <- function(rule) {
+.knw_report_rule_parts <- function(rule) {
   w <- strsplit(.knw_rule_words(rule), ", ", fixed = TRUE)[[1]]
   # the river's distance carries its own comma only past 999 m, inside "1,000": rejoin what the split cut
   c(size = w[1], gradient = w[2], near = paste(w[-(1:2)], collapse = ", "))
@@ -459,8 +459,8 @@
   # 2. the plain-language walk
   add("## In plain words", "")
   para(fill("walk"))
-  pp <- .knw_rule_parts(pk$rule)
-  dp <- .knw_rule_parts(df$rule)
+  pp <- .knw_report_rule_parts(pk$rule)
+  dp <- .knw_report_rule_parts(df$rule)
   ba <- data.frame(c("Stream size", "Gradient", "Near a river", "Held-out score (lower is better)",
                      paste0("Stream km drawn (", facts$draws$structure, ")")),
                    c(dp, f1(df$dev_heldout), km(facts$draws$default_km)),

@@ -231,3 +231,4 @@ Title: Figures on the generated research pages: detection curves, profiles and o
 
 | Error | Resolution |
 |-------|------------|
+| The full suite errored in `test-tune_anchor.R` (12 tests): `.knw_rule_parts(tune, i, b)` unused arguments | `R/tuning_report.R` had defined its own `.knw_rule_parts()`, and `load_all()` sources `R/` alphabetically, so it replaced `R/tune_anchor.R`'s; renamed `.knw_report_rule_parts()` and checked every new top-level name against `R/` for another definition (none) |
