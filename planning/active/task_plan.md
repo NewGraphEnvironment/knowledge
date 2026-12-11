@@ -273,12 +273,12 @@ public repo: the file and the umbrella body will be scanned before writing.
 
 ## Phase 2: Sweep build: file, tick and commit
 
-- [ ] Step 7: file move 43's umbrella (title and body above), write its number into the Moves table, the Order table
+- [x] Step 7: file move 43's umbrella (title and body above), write its number into the Moves table, the Order table
   and batch 62's section in place of the stand-in. Edit #395's body as shown above, through `--body-file`. Run the
   tick check on a copy, the lanes and the model read. There are no closures to comment.
-- [ ] The other bodies, each read first and edited through `--body-file`: #177's waits-on line gains move 43; #313's line
+- [x] The other bodies, each read first and edited through `--body-file`: #177's waits-on line gains move 43; #313's line
   on the moves the last pass added gains move 42 (`0153`); #374's "Blocked by" checklist gains #399 (move 42).
-- [ ] Step 8 on this branch, never the default branch: open any move whose PR has merged (`prwaits`/`unwait`), commit
+- [x] Step 8 on this branch, never the default branch: open any move whose PR has merged (`prwaits`/`unwait`), commit
   `planning/backlog.md`
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #404` outside any code span (no agreed

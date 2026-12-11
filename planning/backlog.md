@@ -193,7 +193,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 40 | #380 | 59: follow-ups from move 34's review (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/400 | W | — | sonnet |
 | - [x] 41 | #383 | 60: `research/stream_temperature.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/401 | Z | — | sonnet |
 | - [ ] 42 | #399 | 61: `0153` reads `.xlsx` and `.docx` hrefs whole (1 issue) | open | W | — | sonnet |
-| - [ ] 43 | #90043 | 62: workbook outputs after move 38: site GeoPackages that reproduce, fish seen and not caught (2 issues) | open | Y | 38 | opus |
+| - [ ] 43 | #405 | 62: workbook outputs after move 38: site GeoPackages that reproduce, fish seen and not caught (2 issues) | open | Y | 38 | opus |
 | - [ ] 44 | #398 | 63: figures on the generated research pages (1 issue) | open | E | 13, 27 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
@@ -300,7 +300,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 59 | #380 | follow-ups from move 34's review: #380 | 1 | — | likely | five small fixes to `0153`, `0156` and the upload check, landed before move 36 rewrites `0153` and `0156` |
 | 60 | #383 | `research/stream_temperature.md` re-verified: #383 | 1 | — | likely | no open move edits the file; one read of its sources |
 | 61 | #399 | `0153` reads `.xlsx` and `.docx` hrefs whole: #399 | 1 | — | likely | a regex and one case in `data-raw/zotero_upload_check.py`, landed before moves 36 and 28 edit `0153` |
-| 62 | #90043 | workbook outputs after move 38: #402, #403 | 2 | whether a seen fish is a presence with `n_caught` blank or leaves the catch tables; whether observation methods and Step 3 seen fish are in scope; how such rows are found and whether a total holds the seen fish; whether a seen-only site enters `data/nfc.gpkg`; which date `0220` pins | — | one rerun of move 38's chain (`0220`, `0225`, `0250`, the class and grayling scripts) on the machine holding the workbooks, after move 38's |
+| 62 | #405 | workbook outputs after move 38: #402, #403 | 2 | whether a seen fish is a presence with `n_caught` blank or leaves the catch tables; whether observation methods and Step 3 seen fish are in scope; how such rows are found and whether a total holds the seen fish; whether a seen-only site enters `data/nfc.gpkg`; which date `0220` pins | — | one rerun of move 38's chain (`0220`, `0225`, `0250`, the class and grayling scripts) on the machine holding the workbooks, after move 38's |
 | 63 | #398 | figures on the generated research pages: #398 | 1 | where the curve and profile functions live; what a key with no bundled segments shows in place of its map; whether a promotion redraws the figures through `0335` | — | the generator move 13 builds draws every page's figures from the same tables |
 
 ### 1. Evidence-build and test fixes
@@ -1219,7 +1219,7 @@ other moves while this fix needs nothing, so they wait on it instead, as move 36
 
 ### 62. Workbook outputs after move 38
 
-- [ ] Carried by move 43, #90043
+- [ ] Carried by move 43, #405
 
 #402 and #403, both filed 2026-12-07 while move 38 (#394) was planned: #402's body names that plan as where it was
 found, and the plan names #403's site as an issue of its own, so both go into a move other than move 38, after it. #402: `0220` writes each group's site GeoPackage without pinning `OGR_CURRENT_DATE`, so GDAL stamps the

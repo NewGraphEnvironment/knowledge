@@ -67,3 +67,13 @@ mandate; the merge stays with me.
 - The draft diff applied to the 0fffcb4c file and merged three ways onto `main`'s (one conflict, move 41's row).
 - Coverage: all 86 frozen issues placed (#404 exempt). Lanes: the five clashes the report named, each settled by its edge.
 - Move 43's umbrella body drafted after the go stamp; the public scan of `planning/backlog.md` and the draft: clean.
+
+## Phase 2, 2026-12-11
+
+- Filed move 43's umbrella as #405, the body the report showed; `#90043` replaced by `#405` in the Moves table, the
+  Order table and batch 62's carry line. `members_check.sh --list` reads #402 and #403 in batch 62.
+- #395's body edited as the report showed; `members_check.sh --list` reads #385, #318 and #397 in batch 58.
+- #177 (waits on move 43, #405), #313 (move 42 added) and #374 (blocked by #399) edited through `--body-file`.
+- Tick check: every open move ticks cleanly on a copy. Lanes against `main`'s file: the five clashes the report named,
+  each settled by a `waits on` edge (13–44 also shares `scripts/0335-promote.R`, settled by the same edge). Model read:
+  every open move names a rubric word. `prwaits`: none. `free`: moves 13, 35, 38 and 42 (42 the new one, lane W).
