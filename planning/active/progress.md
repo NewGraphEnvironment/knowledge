@@ -77,3 +77,18 @@ mandate; the merge stays with me.
 - Tick check: every open move ticks cleanly on a copy. Lanes against `main`'s file: the five clashes the report named,
   each settled by a `waits on` edge (13–44 also shares `scripts/0335-promote.R`, settled by the same edge). Model read:
   every open move names a rubric word. `prwaits`: none. `free`: moves 13, 35, 38 and 42 (42 the new one, lane W).
+
+## Validation, 2026-12-11
+
+`/code-check branch`, five rounds (`review-round1.md` to `review-round5.md`):
+
+| Round | Findings | Fixed | Inside previous fix? |
+|---|---|---|---|
+| 1 | 2: a home path in this file's resume block; move 8's owed redraw and move 43's evidence change missing from batch 46 and #177 | 2 | — |
+| 2 | 1: #398's body lacked its waits on moves 13 and 27 | 1 | yes (a body round 1 edited) |
+| 3 | 2 (enumeration of 15 orders and owed steps): the order with move 43 missing from #322's and #277's bodies | 2 (and #405 names both; #395 retitled) | yes |
+| 4 | 1 (re-enumeration, 19 rows pass): #398 and #403 still said unplaced | 1 (and #405's wording) | yes |
+| 5 | 0 (enumeration of 44 sentences in 15 bodies) | — | — |
+
+Ended on the enumeration of round 5. Mechanism: the pass edited bodies from a recalled list, so sentences its own
+placements made false survived in bodies nobody re-read. Five rounds, at the per-task bound.

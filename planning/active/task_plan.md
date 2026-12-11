@@ -280,15 +280,15 @@ public repo: the file and the umbrella body will be scanned before writing.
   on the moves the last pass added gains move 42 (`0153`); #374's "Blocked by" checklist gains #399 (move 42).
 - [x] Step 8 on this branch, never the default branch: open any move whose PR has merged (`prwaits`/`unwait`), commit
   `planning/backlog.md`
-- [ ] `/code-check` after the last edit to `planning/backlog.md`
+- [x] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #404` outside any code span (no agreed
   closures to add)
 
 ## Validation
 
-- [ ] Tests pass (no code changes; `planning/backlog.md` only)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (no code changes; `planning/backlog.md` only)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved:
