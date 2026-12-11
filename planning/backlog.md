@@ -906,6 +906,9 @@ word: the owner gave it for this retune at the 2026-12-04 pass's gate (option (a
 after moves 13 and 27, and the promotion still waits on the owner's word after the candidates. #346's workbook-effort fix (move 32)
 changes the evidence recipe, so this batch's evidence build waits on it and carries it (an order, not a shared file).
 Move 38's batch 56 changes it again (a workbook site's area), so the build waits on move 38 too and carries it.
+Move 43's batch 62 changes it once more (#403: fish seen and not caught leave the catch), so the build waits on move 43 as
+well and carries it. Move 44 (#398) draws figures from the curve tables this promotion rescores, and its figure-age test
+fails until they are redrawn: if move 44 merges first, this promotion redraws the figures with the pages.
 A promotion appends to `data/archive_index.csv`. link's open work: its own retune
 of the GR, RB and KO MAD minima on wet's discharge, and its province-wide parent-gradient build. wet's open work: an issue
 asking for mean annual discharge on link's minimal network, so that thresholds are tuned on the discharge link classifies
