@@ -56,3 +56,14 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-11
+
+- Resumed in the `knowledge-404` worktree; merged `origin/main` (move 41's tick, the only plan file that moved). The four
+  open decisions were answered in #404's body (owner, 2026-12-07), each the recommended option; recorded in
+  `task_plan.md`'s decisions.
+- Frozen set written from `findings.md` (86). Step 5's re-list at the go: 85 open, `GO-CLOSED: #383` (move 41, PR #401),
+  no `GO-NEW`, no `GO-MERGED`; #383 written under `## Closed and transferred` and on the pass's `**Verified:**` line.
+- The draft diff applied to the 0fffcb4c file and merged three ways onto `main`'s (one conflict, move 41's row).
+- Coverage: all 86 frozen issues placed (#404 exempt). Lanes: the five clashes the report named, each settled by its edge.
+- Move 43's umbrella body drafted after the go stamp; the public scan of `planning/backlog.md` and the draft: clean.

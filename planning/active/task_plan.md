@@ -32,6 +32,12 @@ three batches are new; a fourth issue, #397, joins an existing batch, 58.)
   `data/zotero_attachment_verdicts.csv` and two batches never edit one file. It follows the same recipe as #385, in the
   same sitting. Move 39 (#395) is unclaimed. Whether it should stay a move of its own is open decision 2.
 
+- Answered at the plan gate, 2026-12-07 (owner, #404's body), recorded at the resume of 2026-12-11:
+  1. Move 8 waits on move 43: yes.
+  2. #397 joins move 39's batch 58: yes.
+  3. Where the figures (#398) go: (a) move 44 of its own, waiting on moves 13 and 27.
+  4. Where #402 (the GeoPackage date pin) goes: (a) in move 43 with #403, after move 38.
+
 ## The report
 
 ### What was read
@@ -257,12 +263,12 @@ public repo: the file and the umbrella body will be scanned before writing.
 
 ## Phase 1: Sweep build: re-list, write and scan
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
   `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
-- [ ] `/backlog-sweep` step 5 (the re-list against the frozen set; each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` applied as
+- [x] `/backlog-sweep` step 5 (the re-list against the frozen set; each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` applied as
   the step says), then write `planning/backlog.md` as the draft above (`planning/active/backlog_draft.diff`, the draft's
   edits against 0fffcb4c, applied to `main` as it stands, with a stand-in umbrella `#90043` for move 43), and run the coverage check with `SWEEP_ISSUE=404`
-- [ ] `/backlog-sweep` step 6: draft move 43's umbrella body to `$GD/umbrella_43.md` after the go stamp, `UMBRELLAS=1`,
+- [x] `/backlog-sweep` step 6: draft move 43's umbrella body to `$GD/umbrella_43.md` after the go stamp, `UMBRELLAS=1`,
   then the public scan over `planning/backlog.md` and the draft
 
 ## Phase 2: Sweep build: file, tick and commit
@@ -309,19 +315,3 @@ marked in batch 63; the gate items on `0220`'s date and on seen-only sites in `d
 lines and the #177, #313 and #374 bodies; the placed count (13 singles, not 16); the grounds for #402, #403 and #399's
 placements. #394's body gained a line naming #403 so move 38's build does not file it twice. Two placement questions
 became open decisions 3(c) and 4.
-
-## Open decisions
-
-1. Move 8 waits on move 43 (recommended). #403's rule changes `data/fiss_evidence.csv` under almost any consistent rule
-   (21 observation-method rows, site 58778:3's grayling row), the evidence move 8 rebuilds. If move 8 should not wait on
-   move 43, say so: the edge is left out, and the retune's evidence build reads the workbook tables as they then stand.
-2. #397 joins move 39's batch 58 (recommended). It is the same OCR recipe and Zotero sitting, and it widens that move from
-   3 scans to 20. The alternative is a move of its own after move 39, since both write the attachment verdicts table.
-3. Where the figures (#398) go: (a, recommended) move 44 of its own, waiting on moves 13 and 27, by the default that an
-   open move keeps its place, though move 27 waits on eight other moves; (b) move 44 waiting on move 13 only, with move
-   27 waiting on move 44, so the figures land once move 13 merges and move 27's article pass reads the profile chunk
-   already refactored; (c) a batch of move 27, which edits the same article and already waits on move 13, one move fewer
-   and a larger move 27.
-4. Where #402 (the GeoPackage date pin) goes: (a, recommended) in move 43 with #403, after move 38; (b) a move of its own,
-   `sonnet`, that move 38's build waits on, so move 38's rerun already leaves the GeoPackages byte-identical. (b) changes
-   the row of move 38, which is claimed and parked; its plan compares the GeoPackages by content and needs no change.
