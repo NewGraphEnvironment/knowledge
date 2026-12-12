@@ -104,7 +104,8 @@ Title: `research/flow_requirements.md: re-verify against its sources`
 > among them, which bears on the generic floor the file takes from Ptolemy's BC standards. The grayling row's depth and
 > velocity cells name the sources and counts of 2026-10-09; its statement that grayling has no cited flow need still
 > holds (grayling's only `instream_flow` rows are `none` rows). Re-read it against those rows, the group's
-> `Fisheries/flow` collection and the `flow` store, and the latest `0280` log. Revise what has moved, say which rows each
+> `Fisheries/flow` collection and the `flow` store, and the latest `0280` log. The header gives that collection 40
+> items while `data/flow_members.csv` lists 26 rows: say which the collection holds now. Revise what has moved, say which rows each
 > statement rests on, and give it a current `**Verified:**` date; its `research/README.md` row says what it covers
 > today. The next `/backlog-sweep` places it.
 
