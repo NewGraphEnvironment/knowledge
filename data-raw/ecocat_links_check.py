@@ -18,7 +18,8 @@ Pass conditions (exit status 1 when one fails):
   1. new equals parser on every fetched page. A mismatch where the match ends fails; any other
      (an HTML entity, an apostrophe, which neither pattern reads) is listed as predating #399.
   2. every old URL absent from new is a truncation of a new URL, a truncation of an href whose
-     extension is not listed, or text that is no href; one that is itself a parser URL is a lost link.
+     extension is not listed, or text that is no href; one that is itself a parser URL, or whose href
+     holds a listed extension followed by `?` or `#`, is a lost link.
   3. a page that fails to fetch is counted and listed, never counted as agreeing.
   4. a range request (bytes=0-1023) for every URL new reads and old does not answers 200 or 206;
      the short names old read instead are requested too, counting apart those that are themselves
@@ -46,6 +47,7 @@ _spec.loader.exec_module(z)
 
 OLD_RE = re.compile(r'/pub/acat/documents/r\d+/[^"\']+?\.(?:pdf|zip|xls|xlsx|doc|docx|csv|txt)', re.I)
 LISTED = (".pdf", ".zip", ".xls", ".xlsx", ".doc", ".docx", ".csv", ".txt")
+QUERY_AFTER_EXT = re.compile(r"\.(?:pdf|zip|xls|xlsx|doc|docx|csv|txt)[?#]", re.I)
 DOCPATH = re.compile(r"/pub/acat/documents/r\d+/")
 
 
@@ -138,6 +140,10 @@ def main():
                 print(f"  LOST LINK, report {rid}: {o}")
             elif any(n.startswith(o) for n in new):
                 kinds["truncation of a new URL"] += 1
+            elif any(QUERY_AFTER_EXT.search(urllib.parse.unquote(h)) for h in allh - par if h.startswith(o)):
+                kinds["lost link: query or fragment after a listed extension"] += 1
+                bad = True
+                print(f"  LOST LINK (query or fragment), report {rid}: {o}")
             elif any(h.startswith(o) for h in allh - par):
                 kinds["truncation of an href with an unlisted extension"] += 1
                 print(f"  unlisted extension, report {rid}: {o} -> {sorted(h for h in allh - par if h.startswith(o))}")
@@ -148,7 +154,7 @@ def main():
                 bad = True
                 print(f"  UNCLASSIFIED, report {rid}: {o}")
         for n in sorted(new - old):
-            only_new[n] = (rid, sorted(o for o in old - new if n.startswith(o)), new)
+            only_new[n] = (rid, sorted(o for o in old if o != n and n.startswith(o)), new)
     print(f"\nnew against parser, mismatch where the match ends: {len(ends)}")
     for row in ends:
         print("  ", *row)
@@ -177,7 +183,7 @@ def main():
         if s not in (200, 206):
             bad = True
             print(f"  NOT SERVED ({s}): {u}")
-    pair = {o for n in only_new for o in only_new[n][1] if o in only_new[n][2]}
+    pair = {o for n in only_new for o in only_new[n][1] if o in only_new[n][2]}   # a short name old read that new also reads
     st2 = collections.Counter(str(s) for o, s in asked["short"].items() if o not in pair)
     st3 = collections.Counter(str(s) for o, s in asked["short"].items() if o in pair)
     print(f"range request, the short names old read instead (not a document on the page): {dict(sorted(st2.items()))}")
