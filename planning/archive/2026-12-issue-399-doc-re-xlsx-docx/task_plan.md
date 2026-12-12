@@ -88,7 +88,7 @@ Plan review (`review-plan.md`).
       missing. Phase 3 counts FISS-linked EcoCat pages, not what is filed in Zotero, so do not quote its numbers as the
       number of attachments missing
 - [x] Correct the second task in #399's body: a re-run reaches new and re-file reports only
-- [ ] PR body says the same, links the follow-up, and carries `Bump: patch`
+- [x] PR body says the same, links the follow-up, and carries `Bump: patch`
 
 ## Validation
 
