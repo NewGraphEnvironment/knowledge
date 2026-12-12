@@ -17,7 +17,7 @@ pages are #398.
 
 What was learned:
 - The comparison tables carry a per-structure `ALL` row. Summing every row double-counts.
-- An internal helper with the same name as another in `R/` silently replaced it (filed as soul#1726).
+- An internal helper with the same name as another in `R/` silently replaced it (filed with our shared coding conventions).
 - Three review rounds kept finding the same thing. A universal sentence ("every number", "every file", "when a claim
   no longer holds") was held by a hand-written list that happened to match today's data. The fix was to narrow each
   claim to what the code enforces, or to derive the list in code (`review-enumeration.md`).
