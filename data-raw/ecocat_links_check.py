@@ -19,7 +19,7 @@ Pass conditions (exit status 1 when one fails):
      (an HTML entity, an apostrophe, which neither pattern reads) is listed as predating #399.
   2. every old URL absent from new is a truncation of a new URL, a truncation of an href whose
      extension is not listed, or text that is no href; one that is itself a parser URL, or whose href
-     holds a listed extension followed by `?` or `#`, is a lost link; one it cannot place fails too.
+     holds a listed extension followed by text (`?`, `#`, `;`, `/`, `&`, a space), is a lost link; one it cannot place fails too.
   3. a page that fails to fetch, or fetches and lists no document, is counted and listed, never counted
      as agreeing.
   4. a range request (bytes=0-1023) for every URL new reads and old does not answers 200 or 206;
@@ -48,7 +48,8 @@ _spec.loader.exec_module(z)
 
 OLD_RE = re.compile(r'/pub/acat/documents/r\d+/[^"\']+?\.(?:pdf|zip|xls|xlsx|doc|docx|csv|txt)', re.I)
 LISTED = (".pdf", ".zip", ".xls", ".xlsx", ".doc", ".docx", ".csv", ".txt")
-QUERY_AFTER_EXT = re.compile(r"\.(?:pdf|zip|xls|xlsx|doc|docx|csv|txt)[?#]", re.I)
+# a listed extension the name goes on past without another word character or dot (`.pdf?x=1`, `.pdf;id=1`, `.pdf final`)
+AFTER_EXT = re.compile(r"\.(?:pdf|zip|xls|xlsx|doc|docx|csv|txt)(?![\w.])", re.I)
 DOCPATH = re.compile(r"/pub/acat/documents/r\d+/")
 
 
@@ -142,10 +143,10 @@ def main():
                 kinds["lost link"] += 1
                 bad = True
                 print(f"  LOST LINK, report {rid}: {o}")
-            elif any(QUERY_AFTER_EXT.search(urllib.parse.unquote(h)) for h in allh - par if h.startswith(o)):
-                kinds["lost link: query or fragment after a listed extension"] += 1
+            elif any(AFTER_EXT.search(urllib.parse.unquote(h)) for h in allh - par if h.startswith(o)):
+                kinds["lost link: text after a listed extension"] += 1
                 bad = True
-                print(f"  LOST LINK (query or fragment), report {rid}: {o}")
+                print(f"  LOST LINK (text after a listed extension), report {rid}: {o}")
             elif any(n.startswith(o) for n in new):
                 kinds["truncation of a new URL"] += 1
             elif any(h.startswith(o) for h in allh - par):

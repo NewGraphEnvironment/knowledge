@@ -88,3 +88,10 @@ mandate; the merge stays with me.
   (3) not a defect: the reviewer took the committed log as written by the pre-round-2 script, but it was written 23 s
   after the script's last edit (file times) and is regenerated again after fixes (1) and (2); identical output is why
   git showed no change
+- Round 4 (`review-round4.md`), the enumeration: 117 cells offline (24 href forms x 4 sibling configurations, 18
+  singles, 3 on condition 1). Three fragile findings, all on hrefs absent from the 219 live pages. Fixed (1): a listed
+  extension followed by `;`, `/`, `&` or a space passed under an "unlisted extension" label; the lost-link test is now
+  any listed extension not followed by a word character or dot, rechecked on 48 cells (12 forms x 4 siblings), 0
+  mismatches. Accepted (2) an HTML entity in a name (`a&amp;b.pdf?x`) read as text that is no href, and (3) an
+  unquoted `.xlsx` href whose verdict depends on a sibling: neither pattern reads either correctly, so nothing
+  regressed, and the live run lists none (`other` is 0)
