@@ -69,3 +69,9 @@ mandate; the merge stays with me.
 - `data-raw/ecocat_links_check.py` on the 219 manifest reports: new = parser on every page; 57 URLs newly read (56
   `.xlsx`, 1 `.xls`), all served (206), their short names all 404; one `.xlsm` href (report 49120) is outside the
   listed extensions, a gap that predates #399. Counts in `findings.md`
+
+## Phase 4, 2026-12-12
+
+- Owner's answer (a): no backfill here. Filed knowledge#407 (already-filed reports missing `.xlsx`/`.docx`, and the
+  `.xlsm` gap); corrected #399's second task to say a re-run reaches new and re-file reports only
+- Next: `/code-check branch`, archive, PR (`Bump: patch`)

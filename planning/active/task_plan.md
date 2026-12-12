@@ -83,11 +83,11 @@ Plan review (`review-plan.md`).
 
 ## Phase 4: Say what a re-run gains
 
-- [ ] Take the owner's answer to the open decision (the issue body's last `### Answered at the plan gate`
+- [x] Take the owner's answer to the open decision (the issue body's last `### Answered at the plan gate`
       subsection). On (a): file the follow-up issue, attaching the `.xlsx` and `.docx` files that filed reports are
       missing. Phase 3 counts FISS-linked EcoCat pages, not what is filed in Zotero, so do not quote its numbers as the
       number of attachments missing
-- [ ] Correct the second task in #399's body: a re-run reaches new and re-file reports only
+- [x] Correct the second task in #399's body: a re-run reaches new and re-file reports only
 - [ ] PR body says the same, links the follow-up, and carries `Bump: patch`
 
 ## Validation
