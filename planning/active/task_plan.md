@@ -92,9 +92,9 @@ Plan review (`review-plan.md`).
 
 ## Validation
 
-- [ ] Tests pass (`python3 data-raw/zotero_upload_check.py`; no R code changes)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (`python3 data-raw/zotero_upload_check.py`; no R code changes)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Proof of the fix: case (ag) red on the old pattern and green on the new one (Phases 1 and 2), and the live pages'
