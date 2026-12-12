@@ -65,7 +65,11 @@ Cases:
       whose only such item it is is filed as a new item with nothing attached under the attachment,
       and beside a real parent holding a stored file it makes no second parent (`1 filed`,
       `0 ambiguous`, no writes); a standalone note is skipped by the same filter and is not tested,
-      since a real note carries neither a `url` nor an `extra` for the reader to match.
+      since a real note carries neither a `url` nor an `extra` for the reader to match;
+  (ag) report_page() reads each document's href whole (#399): `.xlsx` and `.docx` (either case,
+      either quote) are not cut to `.xls` or `.doc`, a name holding a listed extension before its
+      real one (`d.pdf.zip`, `e.doc_v2.pdf`, `FJ08_Mar09.xls_1243_84.xls`) is read to the end, and a
+      space before the closing quote still reads; select_docs() then chooses the written-out list.
 
 Exit status 1 when any case fails.
 ---------------------------------------------------------------------------
@@ -635,6 +639,41 @@ def case_af():
     return f"{[ln.strip() for ln in out.splitlines() if ln.strip().startswith(CODE + ' 120')][0]} | {head}"
 
 
+def case_ag():
+    """DOC_RE reads each href whole (#399): an .xlsx or .docx is no longer cut to .xls or .doc."""
+    fake = Fake()
+    install(fake)
+    base = "/pub/acat/documents/r1/"
+    absolute = "https://a100.gov.bc.ca" + base
+    t = ' title="By Downloading, you agree"'
+    page = ("<H2>Report: A report</H2><B>Author:</B>&nbsp; Someone<BR>"
+            f'<a href="{absolute}a.xlsx"{t}>a</a><a href="{base}b.docx"{t}>b</a>'
+            f'<a href="{base}p.xls"{t}>p</a><a href="{absolute}p.xlsx"{t}>p</a>'
+            f'<a href="{base}q.doc"{t}>q</a><a href="{base}q.docx"{t}>q</a>'
+            f'<a href="{base}C.XLSX"{t}>c</a><a href=\'{base}s.xlsx\'{t}>s</a>'
+            f'<a href="{base}d.pdf.zip"{t}>d</a><a href="{base}e.doc_v2.pdf"{t}>e</a>'
+            f'<a href="{absolute}FJ08_Mar09.xls_1243_84.xls"{t}>fj</a>'
+            f'<a href="{base}f.pdf"{t}>f</a><a href="{base}g.pdf "{t}>g</a>')   # the last two read right today
+    real_fetch, real_page = z.fetch, z.report_page
+    z.report_page = REAL_REPORT_PAGE
+    z.fetch = lambda url, timeout=90: page.encode() if "viewReport.do" in url else real_fetch(url, timeout)
+    try:
+        _, _, _, docs = z.report_page("1")
+    finally:
+        z.fetch, z.report_page = real_fetch, real_page
+    names = ["a.xlsx", "b.docx", "p.xls", "p.xlsx", "q.doc", "q.docx", "C.XLSX", "s.xlsx", "d.pdf.zip",
+             "e.doc_v2.pdf", "FJ08_Mar09.xls_1243_84.xls", "f.pdf", "g.pdf"]
+    want = sorted(z.ACAT + base + n for n in names)
+    assert docs == want, f"document URLs: {sorted(set(docs) ^ set(want))}"
+    # written out, not derived from docs: a truncated name (a.xls) still matches DATA_EXT
+    data = [z.ACAT + base + n for n in ["C.XLSX", "FJ08_Mar09.xls_1243_84.xls", "a.xlsx", "b.docx", "d.pdf.zip",
+                                         "p.xls", "p.xlsx", "q.doc", "q.docx", "s.xlsx"]]
+    chosen, skipped = z.select_docs(docs)
+    assert chosen == [z.ACAT + base + "e.doc_v2.pdf"] + data, f"chosen: {chosen}"
+    assert skipped == [z.ACAT + base + n for n in ["f.pdf", "g.pdf"]], f"skipped: {skipped}"
+    return f"{len(docs)} documents read whole, {len(data)} data files chosen"
+
+
 CASES = [
     ("a", "4xx at file authorization", failed_upload({"auth": 403})),
     ("b", "S3 HTTPError", failed_upload({"s3": "http"})),
@@ -668,6 +707,7 @@ CASES = [
     ("ad", "a '#' in a document's name is percent-encoded", case_ad),
     ("ae", "a parent one listing misses gets no second parent", case_ae),
     ("af", "a standalone attachment carrying a report id is not a parent", case_af),
+    ("ag", "an .xlsx or .docx href is read whole, as are names holding a listed extension mid-name", case_ag),
 ]
 
 if __name__ == "__main__":

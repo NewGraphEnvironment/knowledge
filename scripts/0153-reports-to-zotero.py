@@ -19,8 +19,7 @@ WHY MORE THAN THE FIRST PDF:
   form spreadsheets that carry per-site "no fish captured" comments -- and the
   first PDF is not always the main report.
 WHAT THE DEFAULT ATTACHES (select_docs(), policy below), of the documents DOC_RE
-  finds on the report page (pdf zip xls xlsx doc docx csv txt; it reads an .xlsx or
-  .docx href as .xls or .doc, knowledge#399): every data file (xls xlsx zip csv doc
+  finds on the report page (pdf zip xls xlsx doc docx csv txt): every data file (xls xlsx zip csv doc
   docx) and one PDF chosen as the main report (none when the page lists no PDF).
   Every other document DOC_RE found is left out: the other PDFs (appendices, the
   1:20k inventory map sheets, plates, figures, photos) and any .txt file. The left-out documents are listed in the new item's Extra with the
@@ -75,7 +74,9 @@ COLLECTIONS = {
     "UFRA": "9GE8WK2K", "TABR": "E8SC2MAW", "FRAN": "JVPHQ8KK", "LCHL": "UKKDUN7W",
     "NECR": "977GE58E",
 }
-DOC_RE = re.compile(r'/pub/acat/documents/r\d+/[^"\']+?\.(?:pdf|zip|xls|xlsx|doc|docx|csv|txt)', re.I)
+# A document's href ends at its closing quote (spaces allowed before it), so the match reads the whole name
+# whatever extension it holds before its last one (.xlsx, .docx, `.xls_1243_84.xls`).
+DOC_RE = re.compile(r'/pub/acat/documents/r\d+/[^"\']+?\.(?:pdf|zip|xls|xlsx|doc|docx|csv|txt)(?=\s*["\'])', re.I)
 def api_key():
     """The Web API key: ZOTERO_API_KEY when set and not blank, else the first non-blank
     line of the file ZOTERO_API_KEY_FILE names. Exits when neither gives one, because an
@@ -105,8 +106,7 @@ API = api_key()
 # An EcoCat report is 3-19 documents (main report + appendices + scanned 1:20k map
 # sheets + data files). Attaching everything is several GB across a corpus this size
 # and the scanned appendix parts (23-43 MB each) dominate that, so by default we take:
-#   * ALL data files  (.xls/.xlsx/.zip/.csv/.doc/.docx; DOC_RE reads an .xlsx or .docx href
-#     as .xls or .doc, knowledge#399) -- small, and the highest-value
+#   * ALL data files  (.xls/.xlsx/.zip/.csv/.doc/.docx) -- small, and the highest-value
 #     material: FPCI form spreadsheets carry per-site "no fish captured" comments,
 #     .zip are shapefiles
 #   * ONE PDF as the MAIN report -- prefer a filename saying report/final and not
