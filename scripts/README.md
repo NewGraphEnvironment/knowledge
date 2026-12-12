@@ -256,8 +256,7 @@ A report is reachable from more than one place; using only one axis misses repor
 
 ## 0153-reports-to-zotero.py
 - Files each harvested report into its watershed-group Zotero collection, **with its main report PDF and its data
-  files attached**: every `xls xlsx zip csv doc docx` file (an `.xlsx` or `.docx` link is read as `.xls` or `.doc`,
-  #399) and one PDF (a name saying report or final and not appendix, attach, map, plate, figure, photo or overview;
+  files attached**: every `xls xlsx zip csv doc docx` file and one PDF (a name saying report or final and not appendix, attach, map, plate, figure, photo or overview;
   else the first such PDF; else the first PDF; none when the report has no PDF). Every other document (the other PDFs,
   `.txt` files) is left out and listed in a new item's Extra with the EcoCat link (a re-file writes no Extra), and a
   chosen file over `MAX_MB` (25) is skipped at upload, the main report excepted. `--all-docs` attaches every document
