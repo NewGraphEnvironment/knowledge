@@ -55,7 +55,7 @@ Plan review (`review-plan.md`).
 
 ## Phase 3: Measure on live EcoCat pages (reads only, no Zotero call)
 
-- [ ] Write `data-raw/ecocat_links_check.py` (committed, so the counts can be re-derived). It loads `0153` with
+- [x] Write `data-raw/ecocat_links_check.py` (committed, so the counts can be re-derived). It loads `0153` with
       `importlib.util.spec_from_file_location`, setting a dummy `ZOTERO_API_KEY` first, and never calls `z.api`. For
       every distinct `report_id` in `data/*/fiss_xls_manifest.csv` (219 on 2026-12-11, report 16173 among them) it
       fetches the page once with `z.fetch`, then reads it three ways:
@@ -65,19 +65,19 @@ Plan review (`review-plan.md`).
       - **parser:** stdlib `html.parser.HTMLParser`; each `href`, `.strip()`ped; keep those containing
         `/pub/acat/documents/r\d+/` and ending (case ignored) in a listed extension; map each to
         `z.ACAT + urllib.parse.quote(h[h.index("/pub/acat/documents/"):], safe="/%")`
-- [ ] Pass conditions, each reported by the script:
+- [x] Pass conditions, each reported by the script:
       - new = parser on every fetched page. A mismatch caused by **where the match ends** changes `DOC_RE`. Any other
         (an HTML entity such as `&amp;`, an apostrophe in a name, which neither old nor new matches) predates this
         issue: record it in `findings.md`, file it as an issue, leave `DOC_RE` alone
       - every old URL absent from new is listed as one of: a truncation of a new URL; a truncation of an href whose
         real extension is not listed (`.xlsm`), or of text that is no href; or a **lost link**, which changes `DOC_RE`
       - a page that fails to fetch (403s are common, see `0200`) is counted and listed, never counted as agreeing
-- [ ] For every URL in new but not old, send a range request (`bytes=0-1023`): each must answer 200 or 206, and any
+- [x] For every URL in new but not old, send a range request (`bytes=0-1023`): each must answer 200 or 206, and any
       other answer is listed and explained before the PR. Request the short name the old pattern cut it to as well,
       counting apart those where the short name is itself a document on the page (a same-stem pair)
-- [ ] If `DOC_RE` changes here: add the failing href to (ag) first, see it fail, fix, rerun the 33 cases and the
+- [x] If `DOC_RE` changes here: add the failing href to (ag) first, see it fail, fix, rerun the 33 cases and the
       reorder check, then rerun this phase whole
-- [ ] Save the output as `scripts/logs/rag/<YYYYMMDD>_ecocat_doc_links.txt` (public: no local paths) and put the
+- [x] Save the output as `scripts/logs/rag/<YYYYMMDD>_ecocat_doc_links.txt` (public: no local paths) and put the
       counts in `findings.md`: pages read and failed, changed URLs by extension. If no `.docx` turns up, say its proof
       is the offline case only
 

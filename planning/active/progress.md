@@ -63,3 +63,9 @@ mandate; the merge stays with me.
   `(?=\s*["\'])` (33 of 33); a reorder-only copy still fails (ag) on the mid-name hrefs
 - Cut the three statements of the bug from the `0153` docstring, its policy comment and `scripts/README.md`
 - Logs: `scripts/logs/rag/20261212_zotero_upload_check_red.txt`, `20261212_zotero_upload_check.txt`
+
+## Phase 3, 2026-12-12
+
+- `data-raw/ecocat_links_check.py` on the 219 manifest reports: new = parser on every page; 57 URLs newly read (56
+  `.xlsx`, 1 `.xls`), all served (206), their short names all 404; one `.xlsm` href (report 49120) is outside the
+  listed extensions, a gap that predates #399. Counts in `findings.md`
