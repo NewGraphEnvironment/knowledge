@@ -1,0 +1,35 @@
+PASS (a) 4xx at file authorization: auth-fail 403; attachment K0000002 trashed
+PASS (b) S3 HTTPError: s3-403; attachment K0000002 trashed
+PASS (c) registration refused with a 4xx: register-400; attachment K0000002 trashed
+PASS (d) S3 URLError: error URLError; attachment K0000002 trashed
+PASS (e) registration 412 after a landed try: uploaded
+PASS (f) an earlier empty attachment is cleared: member; pdf uploaded; trashed empty K0000002; member; pdf present; trashed empty K0000006
+PASS (g) a trashed PDF is not present: trashed PDF served and not counted; a live one counts
+PASS (h) dry run writes nothing, names the trash: member; would upload a.pdf; would trash empty K0000002; member; pdf present; would trash empty K0000005
+PASS (i) a failed trash is TRASH-FAIL: auth-fail 403; TRASH-FAIL K0000002 (patch-500); member; pdf present; TRASH-FAIL K0000003
+PASS (j) CrossRef container-title entity: Computational Statistics & Data Analysis
+PASS (k) an empty attachment of another name is kept: member; pdf present
+PASS (l) a recent empty attachment is kept: member; pdf present
+PASS (m) an empty attachment titled unlike its file is kept: member; pdf present
+PASS (n) a failed read-back leaves the attachment: register-500; attachment K0000002 UNREAD, left
+PASS (o) the trash refuses an attachment holding the bytes: uploaded
+PASS (p) a 502 at registration leaves the attachment: register-502; attachment K0000002 UNSETTLED, left
+PASS (q) a dropped registration leaves the attachment: error ConnectionResetError; attachment K0000002 UNSETTLED, left
+PASS (r) a 502 at authorization leaves the attachment: auth-fail 502; attachment K0000002 UNSETTLED, left
+PASS (s) a dropped authorization leaves the attachment: error ConnectionResetError; attachment K0000002 UNSETTLED, left
+PASS (t) an empty attachment a file lands on is kept: member; pdf present; kept K0000003: holds a file now
+PASS (u) a parent whose only child is trashed is re-filed onto itself: FRAN 100: K0000001 (re-filed, 0 already held) | 2/2 attached, 0 skipped [uploaded] | Report 100
+PASS (v) a parent holding a file is skipped: no writes; === FRAN (JVPHQ8KK): 1 targeted | 1 filed | 0 new | 0 to re-file | 0 ambiguous ===
+PASS (w) a parent holding only an empty attachment is re-filed, the empty one trashed: FRAN 102: K0000001 (re-filed, 0 already held) | 2/2 attached, 0 skipped [uploaded] [trashed empty K0000002] | Report 102
+PASS (x) a report id on two parents writes nothing and is printed: ambiguous 103: parents K0000001,K0000002 (skipped)
+PASS (y) 'EcoCat reportId NNNN; extent X' reads as filed: no writes; === FRAN (JVPHQ8KK): 1 targeted | 1 filed | 0 new | 0 to re-file | 0 ambiguous ===
+PASS (z) a child carrying reportId text is not a parent: FRAN 105: K0000004 | 2/2 attached, 0 skipped [uploaded] | Report 105
+PASS (aa) a file that landed since the listing is not attached again: FRAN 107: K0000001 (re-filed, 1 already held) | 1/1 attached, 0 skipped [uploaded] | Report 107
+PASS (ab) a listing over 100 items is read to its last page: no writes; === FRAN (JVPHQ8KK): 1 targeted | 1 filed | 0 new | 0 to re-file | 0 ambiguous ===
+PASS (ac) a dry run prints the new, re-file and ambiguous sets with parent keys and writes nothing: === FRAN (JVPHQ8KK): 3 targeted | 0 filed | 1 new | 1 to re-file | 1 ambiguous === | ambiguous 111: parents K0000003,K0000004 (skipped) | new: 112 | re-file 110 onto K0000001
+PASS (ad) a '#' in a document's name is percent-encoded: A report: Progress%20Report%20Final%233_1666.pdf
+PASS (ae) a parent one listing misses gets no second parent: listed on a second read, not filed this run: 113
+PASS (af) a standalone attachment carrying a report id is not a parent: FRAN 120: K0000002 | 2/2 attached, 0 skipped [uploaded] | Report 120 | === FRAN (JVPHQ8KK): 1 targeted | 1 filed | 0 new | 0 to re-file | 0 ambiguous ===
+FAIL (ag) an .xlsx or .docx href is read whole, as are names holding a listed extension mid-name: document URLs: ['https://a100.gov.bc.ca/pub/acat/documents/r1/C.XLS', 'https://a100.gov.bc.ca/pub/acat/documents/r1/C.XLSX', 'https://a100.gov.bc.ca/pub/acat/documents/r1/FJ08_Mar09.xls', 'https://a100.gov.bc.ca/pub/acat/documents/r1/FJ08_Mar09.xls_1243_84.xls', 'https://a100.gov.bc.ca/pub/acat/documents/r1/a.xls', 'https://a100.gov.bc.ca/pub/acat/documents/r1/a.xlsx', 'https://a100.gov.bc.ca/pub/acat/documents/r1/b.doc', 'https://a100.gov.bc.ca/pub/acat/documents/r1/b.docx', 'https://a100.gov.bc.ca/pub/acat/documents/r1/d.pdf', 'https://a100.gov.bc.ca/pub/acat/documents/r1/d.pdf.zip', 'https://a100.gov.bc.ca/pub/acat/documents/r1/e.doc', 'https://a100.gov.bc.ca/pub/acat/documents/r1/e.doc_v2.pdf', 'https://a100.gov.bc.ca/pub/acat/documents/r1/p.xlsx', 'https://a100.gov.bc.ca/pub/acat/documents/r1/q.docx', 'https://a100.gov.bc.ca/pub/acat/documents/r1/s.xls', 'https://a100.gov.bc.ca/pub/acat/documents/r1/s.xlsx']
+
+32 of 33 passed
