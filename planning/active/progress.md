@@ -75,3 +75,10 @@ mandate; the merge stays with me.
 - Owner's answer (a): no backfill here. Filed knowledge#407 (already-filed reports missing `.xlsx`/`.docx`, and the
   `.xlsm` gap); corrected #399's second task to say a re-run reaches new and re-file reports only
 - Next: `/code-check branch`, archive, PR (`Bump: patch`)
+
+## /code-check branch, 2026-12-12
+
+- Round 1: Clean (`review-round1.md`). Round 2 (`review-round2.md`): two fragile spots in `ecocat_links_check.py`, both
+  fixed: the same-stem count read `old - new` against `new` and could never be non-empty (it now takes the short
+  names from `old`), and a link lost to `?` or `#` after a listed extension was labelled "unlisted extension" and
+  passed (it is now a lost link and fails). Live log regenerated: same counts, `PASS`

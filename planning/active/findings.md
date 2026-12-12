@@ -67,7 +67,7 @@ selection-policy comment) and `scripts/README.md` (the `0153` section).
 - **57 URLs read by the new pattern and not the old**: 56 `.xlsx` and 1 `.xls` (report 16173's mid-name extension).
   No `.docx` turned up on these pages, so the `.docx` proof is the offline case (ag) only.
 - **EcoCat serves all 57** (range request answers 206) **and none of the short names the old pattern asked for**
-  (57 of 57 answer 404). So under the old pattern every one of them was a `fetch-fail`. No same-stem pair among them.
+  (57 of 57 answer 404). So under the old pattern every one of them was a `fetch-fail`. No same-stem pair among them (the script counts them since round 2 of the review).
 - **Old URLs absent from new:** 57 truncations of a new URL, and 1 truncation of an href whose extension is not listed:
   report 49120 lists `Lethal_fish_sampling_FJ12-77784_1444087387028_4086859039.xlsm`, which the old pattern read as
   `.xls` (not served) and the new one does not read at all. An `.xlsm` workbook is a gap that predates #399 and is
