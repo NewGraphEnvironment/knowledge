@@ -54,3 +54,12 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phases 1 and 2, 2026-12-12
+
+- Resumed; merged origin/main (a README table re-render only); no plan file moved since the park. Owner's gate answer
+  (option a, no backfill in this PR) recorded under the decisions
+- Case (ag) fails on the old pattern (32 of 33; 16 URLs differ, the two controls read right) and passes with
+  `(?=\s*["\'])` (33 of 33); a reorder-only copy still fails (ag) on the mid-name hrefs
+- Cut the three statements of the bug from the `0153` docstring, its policy comment and `scripts/README.md`
+- Logs: `scripts/logs/rag/20261212_zotero_upload_check_red.txt`, `20261212_zotero_upload_check.txt`

@@ -21,16 +21,12 @@ Plan review (`review-plan.md`).
   to attach the missing files, but `sort_reports()` puts a report whose parent holds any stored file in `filed` and
   skips it. Only a report in the re-file set (a parent with no stored file) or a new one gets them.
 
-## Open decisions
-
-1. **Should the reports already filed get their missing `.xlsx` and `.docx` files?** Re-running `0153` skips every
-  report that already holds a file, so this fix alone reaches only new reports and ones with no file. (a) Recommended:
-  not in this PR; Phase 4 files it as its own issue. (b) Add it here: a new pass that reads each filed report's EcoCat
-  page and uploads the missing files to the shared Zotero group library. Phases 1 to 3 do not depend on the answer.
+- **Reports already filed do not get their missing `.xlsx` and `.docx` files in this PR** (owner, answered at the plan
+  gate, 2026-12-12: option (a)). Phase 4 files it as its own issue.
 
 ## Phase 1: A case that fails with today's pattern
 
-- [ ] Add case (ag) to `data-raw/zotero_upload_check.py`, running the real `report_page()` on a stub page as
+- [x] Add case (ag) to `data-raw/zotero_upload_check.py`, running the real `report_page()` on a stub page as
       `case_ad()` does. Hrefs are under `/pub/acat/documents/r1/`, some absolute (`https://a100.gov.bc.ca/pub/...`)
       and some root-relative, followed by ` title="..."`. Use names that need no percent-encoding.
       - Wrong today: `a.xlsx`; `b.docx`; one stem listed as both `p.xls` and `p.xlsx`; one as both `q.doc` and
@@ -38,21 +34,21 @@ Plan review (`review-plan.md`).
         `FJ08_Mar09.xls_1243_84.xls`
       - Controls that read right today and must stay right: a plain `.pdf`; a `.pdf` with a space before the closing
         quote (this one guards the `\s*`)
-- [ ] Assert `report_page()`'s documents equal `sorted(z.ACAT + path for ...)` over a hand-written list of paths, and
+- [x] Assert `report_page()`'s documents equal `sorted(z.ACAT + path for ...)` over a hand-written list of paths, and
       that the non-PDF part of `select_docs(docs)[0]` equals a **hand-written** list of the expected data URLs (a list
       derived from `docs` passes today, because truncated names still match `DATA_EXT`)
-- [ ] Add (ag) to `CASES` and to the script docstring's case list
-- [ ] Run it against the unchanged `0153`: (ag) fails, the other 32 pass. Save the output as
+- [x] Add (ag) to `CASES` and to the script docstring's case list
+- [x] Run it against the unchanged `0153`: (ag) fails, the other 32 pass. Save the output as
       `scripts/logs/rag/<YYYYMMDD>_zotero_upload_check_red.txt`
 
 ## Phase 2: Fix the pattern and what describes it
 
-- [ ] In `DOC_RE` (`scripts/0153-reports-to-zotero.py`) add `(?=\s*["\'])` after the extension group
-- [ ] `python3 data-raw/zotero_upload_check.py`: 33 of 33 pass. Save the output as
+- [x] In `DOC_RE` (`scripts/0153-reports-to-zotero.py`) add `(?=\s*["\'])` after the extension group
+- [x] `python3 data-raw/zotero_upload_check.py`: 33 of 33 pass. Save the output as
       `scripts/logs/rag/<YYYYMMDD>_zotero_upload_check.txt`
-- [ ] Check the terminator is what carries the mid-name names: in a scratch copy of `scripts/` and `data-raw/`, with no
+- [x] Check the terminator is what carries the mid-name names: in a scratch copy of `scripts/` and `data-raw/`, with no
       terminator and the alternatives only reordered longest first, (ag) still fails
-- [ ] Cut the three parenthetical statements that an `.xlsx` or `.docx` href is read short, keeping the sentences they
+- [x] Cut the three parenthetical statements that an `.xlsx` or `.docx` href is read short, keeping the sentences they
       sit in: `0153`'s docstring ("WHAT THE DEFAULT ATTACHES"), its selection-policy comment above `DATA_EXT`, and the
       `0153` section of `scripts/README.md`. Then `grep -rn "399" scripts/*.py scripts/README.md data-raw/*.py` finds
       no statement of the bug as present behaviour
