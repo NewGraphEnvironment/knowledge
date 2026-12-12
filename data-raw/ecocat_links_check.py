@@ -19,11 +19,12 @@ Pass conditions (exit status 1 when one fails):
      (an HTML entity, an apostrophe, which neither pattern reads) is listed as predating #399.
   2. every old URL absent from new is a truncation of a new URL, a truncation of an href whose
      extension is not listed, or text that is no href; one that is itself a parser URL, or whose href
-     holds a listed extension followed by `?` or `#`, is a lost link.
-  3. a page that fails to fetch is counted and listed, never counted as agreeing.
+     holds a listed extension followed by `?` or `#`, is a lost link; one it cannot place fails too.
+  3. a page that fails to fetch, or fetches and lists no document, is counted and listed, never counted
+     as agreeing.
   4. a range request (bytes=0-1023) for every URL new reads and old does not answers 200 or 206;
      the short names old read instead are requested too, counting apart those that are themselves
-     a document on the page (a same-stem pair).
+     a document on the page (a same-stem pair); their answers are printed, not judged.
 """
 import collections
 import concurrent.futures
@@ -127,6 +128,9 @@ def main():
         old = set(encode(m) for m in OLD_RE.findall(raw))
         allh = set(encode(h) for h in doc_hrefs(raw))
         par = set(h for h in (encode(h) for h in doc_hrefs(raw)) if h.lower().endswith(LISTED))
+        if not par:
+            bad = True
+            print(f"  NO DOCUMENTS READ, report {rid}: the page fetched and lists no document href")
         # 1. new against the parser
         for p in par - new:
             (ends if any(n.startswith(p) or p.startswith(n) for n in new - par) else other).append((rid, "parser only", p))
@@ -138,12 +142,12 @@ def main():
                 kinds["lost link"] += 1
                 bad = True
                 print(f"  LOST LINK, report {rid}: {o}")
-            elif any(n.startswith(o) for n in new):
-                kinds["truncation of a new URL"] += 1
             elif any(QUERY_AFTER_EXT.search(urllib.parse.unquote(h)) for h in allh - par if h.startswith(o)):
                 kinds["lost link: query or fragment after a listed extension"] += 1
                 bad = True
                 print(f"  LOST LINK (query or fragment), report {rid}: {o}")
+            elif any(n.startswith(o) for n in new):
+                kinds["truncation of a new URL"] += 1
             elif any(h.startswith(o) for h in allh - par):
                 kinds["truncation of an href with an unlisted extension"] += 1
                 print(f"  unlisted extension, report {rid}: {o} -> {sorted(h for h in allh - par if h.startswith(o))}")

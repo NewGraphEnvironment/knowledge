@@ -82,3 +82,9 @@ mandate; the merge stays with me.
   fixed: the same-stem count read `old - new` against `new` and could never be non-empty (it now takes the short
   names from `old`), and a link lost to `?` or `#` after a listed extension was labelled "unlisted extension" and
   passed (it is now a lost link and fails). Live log regenerated: same counts, `PASS`
+- Round 3 (`review-round3.md`): three findings. (1) the "lost to `?` or `#`" branch sat after "truncation of a new
+  URL", so a sibling href sharing the prefix hid the loss (reproduced: `Report.xls?dl=1` beside `Report.xlsx` passed);
+  the branch now comes first. (2) a page that fetched and listed no document counted as agreeing; it now fails.
+  (3) not a defect: the reviewer took the committed log as written by the pre-round-2 script, but it was written 23 s
+  after the script's last edit (file times) and is regenerated again after fixes (1) and (2); identical output is why
+  git showed no change
