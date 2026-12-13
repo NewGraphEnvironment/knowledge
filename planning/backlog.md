@@ -192,7 +192,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 39 | #395 | 58: `habitat_modelling` and `peace` scans OCRed, the catalogue captures merged (3 issues) | open | W | 35 | sonnet |
 | - [x] 40 | #380 | 59: follow-ups from move 34's review (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/400 | W | — | sonnet |
 | - [x] 41 | #383 | 60: `research/stream_temperature.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/401 | Z | — | sonnet |
-| - [ ] 42 | #399 | 61: `0153` reads `.xlsx` and `.docx` hrefs whole (1 issue) | open | W | — | sonnet |
+| - [x] 42 | #399 | 61: `0153` reads `.xlsx` and `.docx` hrefs whole (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/409 | W | — | sonnet |
 | - [ ] 43 | #405 | 62: workbook outputs after move 38: site GeoPackages that reproduce, fish seen and not caught (2 issues) | open | Y | 38 | opus |
 | - [ ] 44 | #398 | 63: figures on the generated research pages (1 issue) | open | E | 13, 27 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
@@ -1209,7 +1209,7 @@ named here in words. No open move edits the file. The move is its own umbrella: 
 
 ### 61. `0153` reads `.xlsx` and `.docx` hrefs whole
 
-- [ ] Carried by move 42, #399
+- [x] Carried by move 42, #399 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/409)
 
 #399 (filed 2026-12-07 by the code check of move 40, #380): `0153`'s `DOC_RE` lists `xls` before `xlsx` and `doc`
 before `docx`, with no terminator after the extension group, so the non-greedy match stops at the shorter one and an
