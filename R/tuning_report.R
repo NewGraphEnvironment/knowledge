@@ -75,10 +75,10 @@
 .knw_rule_words <- function(rule) {
   m <- regmatches(rule, regexec("^(mad|width)>=([0-9.]+)\\|g<=([0-9.]+)\\|(none|Q([0-9.]+)@D([0-9]+))$", rule))[[1]]
   if (!length(m)) stop("not a rule of the tuning grid: ", rule, call. = FALSE)
-  size <- if (m[2] == "mad") paste0("MAD ≥ ", m[3], " m³/s") else paste0("channel width ≥ ", m[3], " m")
+  size <- if (m[2] == "mad") paste0("MAD \u2265 ", m[3], " m\u00b3/s") else paste0("channel width \u2265 ", m[3], " m")
   near <- if (m[5] == "none") "no near-a-river allowance" else
-    paste0("a ≥ ", m[6], " m³/s river within ", .knw_fmt(as.numeric(m[7])), " m")
-  paste0(size, ", gradient ≤ ", .knw_pct(as.numeric(m[4])), ", ", near)
+    paste0("a \u2265 ", m[6], " m\u00b3/s river within ", .knw_fmt(as.numeric(m[7])), " m")
+  paste0(size, ", gradient \u2264 ", .knw_pct(as.numeric(m[4])), ", ", near)
 }
 
 # a rule's three parts in words, for a before/after table
@@ -509,9 +509,9 @@
   para("**Verified:** ", run_date, ", the date of tuning run `", s$tune_run, "`, on link build `", s$run_uid,
        "` (link ",
        facts$record$link_version,
-       ", `", substr(facts$record$link_sha, 1, 8), "`) · **Issues:** ", fill("issues"),
-       " · **Produced by:** `data-raw/tuning_reports.R` from the tables under \"Provenance\"",
-       " · **Status:** generated ",
+       ", `", substr(facts$record$link_sha, 1, 8), "`) \u00b7 **Issues:** ", fill("issues"),
+       " \u00b7 **Produced by:** `data-raw/tuning_reports.R` from the tables under \"Provenance\"",
+       " \u00b7 **Status:** generated ",
        "from the published tables; nothing on this page is applied in link.")
   para("This page is generated. Edit its prose in `research/tuning/blocks/", facts$page, ".yml` and run `KEYS=",
        facts$key, " Rscript data-raw/tuning_reports.R`; never edit the page. The method is the methodology article, <",
@@ -681,7 +681,7 @@
   para("The detection curve (`", s$curve_edf, "`, prior SD ", .knw_fmt(s$curve_prior_sd), " on `", s$curve_grad,
        "`) scores ", f1(s$dev_curve), " held-out on its own visits against ", f1(s$null_heldout_curve),
        " for no rule, so grades are ", if (isTRUE(s$grade_withheld)) "withheld" else "published",
-       ". The grade walks to a ≥ ", rec$q_walk, " m³/s river (walk `", rec$walk,
+       ". The grade walks to a \u2265 ", rec$q_walk, " m\u00b3/s river (walk `", rec$walk,
        "`), against the reference population `", rec$ref_population,
        "` on edge types ", gsub(";", ", ", rec$ref_edge, fixed = TRUE), ".")
   add("### What it is not", "")
@@ -711,11 +711,11 @@
     s <- as.list(.knw_report_csv(p("data", "tune", f)))
     key <- sub("_summary\\.csv$", "", f)
     tuned <- file.exists(p("data", "tune", paste0(key, "_tune.csv")))
-    km <- "—"
-    grade <- "—"
-    firm <- "—"
+    km <- "\u2014"
+    grade <- "\u2014"
+    firm <- "\u2014"
     has_rule <- !is.null(s$rule_recommended) && !is.na(s$rule_recommended)
-    rule <- if (has_rule) .knw_rule_words(s$rule_recommended) else "—"
+    rule <- if (has_rule) .knw_rule_words(s$rule_recommended) else "\u2014"
     if (tuned) {
       c1 <- cmp[cmp$species_code == s$species_code & cmp$stage == s$stage & cmp$structure == cmp$tuned_structure &
                   cmp$watershed_group_code == "ALL", , drop = FALSE]
