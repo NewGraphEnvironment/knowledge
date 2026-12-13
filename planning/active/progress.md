@@ -53,3 +53,15 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-12 (resume)
+
+- Merged `origin/main`: PR #409 (move 42) had merged, so `planning/backlog.md` was blob `b06ee27b`, not `8da0e48c`; the
+  draft was re-applied onto it by a three-way merge (no conflict). Move 45's Touches lost "(on move 42's branch until it
+  merges)"; `CLASH 42 45` left `lanes`.
+- Step 5 at the go: `GO-CLOSED: #399` (recorded on the new `**Verified:**` line, done in PR #409); `GO-NEW: #411`, left
+  for the next pass; no `GO-MERGED`. Coverage: all 87 frozen issues placed (#408 exempt). Scan clean over the file and
+  the research issue body.
+- Filed the research issue as #412, named on the `**Verified:**` line for the next pass to place.
+- Tick check clean on a copy; `lanes` adds exactly `CLASH 28 45` and `CLASH 36 45`, the two the report named; model check
+  clean; `prwaits` lists nothing.

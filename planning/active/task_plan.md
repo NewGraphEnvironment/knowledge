@@ -123,21 +123,21 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 1: Write the pass (on the owner's go)
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt`
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt`
   every time, replacing whatever file is there, and refuse when that section is missing or empty
-- [ ] `git fetch -q origin && git merge origin/main` first, so a tick `/gh-pr-merge` made on `main` (move 42's, if PR #409
+- [x] `git fetch -q origin && git merge origin/main` first, so a tick `/gh-pr-merge` made on `main` (move 42's, if PR #409
   merged) is in the branch before the draft is applied
-- [ ] `/backlog-sweep` step 5: the re-list against the frozen set, applying each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` as
+- [x] `/backlog-sweep` step 5: the re-list against the frozen set, applying each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` as
   a fact. Then write `planning/backlog.md` from `planning/active/backlog_draft.md`: copy it over when the branch's
   `planning/backlog.md` is still blob `8da0e48c` (this plan's base), else re-apply the draft's changes onto the file as
   it now stands. Write the coverage check with `SWEEP_ISSUE=408`. If move 42 has merged by then, move 45's
   `data-raw/ecocat_links_check.py` loses "(on move 42's branch until it merges)", #399 closing that way goes on the new
   `**Verified:**` line ("closed since the report, done in PR #409 (move 42)"), not under `## Closed and transferred`, and
   `CLASH 42 45` leaves `lanes`.
-- [ ] `/backlog-sweep` step 6: `UMBRELLAS=0`; the scan over `planning/backlog.md` reads clean
-- [ ] Step 7: no umbrella to file and no closure to comment. Write the research issue's body (as shown) to a file, run
+- [x] `/backlog-sweep` step 6: `UMBRELLAS=0`; the scan over `planning/backlog.md` reads clean
+- [x] Step 7: no umbrella to file and no closure to comment. Write the research issue's body (as shown) to a file, run
   `public_leak_scan` on it (step 6's scan reads only the backlog and umbrella drafts), then file it through `--body-file`. Run the tick check on a copy, then `lanes` and the model check over `planning/backlog.md`.
-- [ ] Step 8 on this branch, never the default branch: `prwaits` and `unwait` for any move whose PR merged, then commit
+- [x] Step 8 on this branch, never the default branch: `prwaits` and `unwait` for any move whose PR merged, then commit
   `Backlog pass: 1 move, 1 batch, 0 closures`. Remove `planning/active/backlog_draft.md` in that commit. Push the branch.
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #408`, outside any code span
