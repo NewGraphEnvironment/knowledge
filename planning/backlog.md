@@ -1307,7 +1307,7 @@ same documents whichever lands first. Move 35's merges of twice-filed reports ar
 this move attaches to settled parents and does not wait on it. Moves 36 and 28 also edit `0153` and wait on other
 moves, while this one needs only move 42, so they wait on it, as they waited on move 42 for the same file. The lines of
 `CLAUDE.md` and of `scripts/README.md` on what `0153` attaches change, and the count and the live pass write new logs
-under the scripts' log directory, all named here in words: moves 13, 25 to 28, 35 and 36 also edit those two files, so
+under the scripts' log directory, all named here in words: moves 25 to 28, 35 and 36 also edit those two files, so
 whichever merges second merges `main` in. The
 move is its own umbrella: one issue, no umbrella filed. Gate: whether the live pass runs in this move or waits; whether
 `.xlsm` (report 49120 lists one) joins the extensions `0153` reads.
