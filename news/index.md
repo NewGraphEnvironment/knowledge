@@ -1,5 +1,35 @@
 # Changelog
 
+## knowledge (development version)
+
+- One research page per tuned key, generated from the tracked tables
+  ([\#232](https://github.com/NewGraphEnvironment/knowledge/issues/232),
+  carrying
+  [\#211](https://github.com/NewGraphEnvironment/knowledge/issues/211),
+  [\#90](https://github.com/NewGraphEnvironment/knowledge/issues/90) and
+  [\#64](https://github.com/NewGraphEnvironment/knowledge/issues/64)):
+  `data-raw/tuning_reports.R` writes
+  `research/tuning/<species>_<stage>.md` in one template (a
+  plain-language walk with a before/after table, then life history and
+  prior, evidence, what the data supports, the recommended rule, what it
+  draws and what is left open, then the specification) and
+  `research/tuning/README.md`, the table across all 22 keys. Chinook
+  rearing’s page is the first, from its hand-written block
+  (`research/tuning/blocks/chinook_rearing.yml`), whose prose holds no
+  typed digit outside a placeholder and whose expectations stop the
+  generator when a claim they test no longer holds; a test holds every
+  page to a fresh run. `inst/method/checks.csv` registers the eleven
+  stability checks in the order every page prints them, with what each
+  counts and the way it points, and adds no setting.
+  `research/chinook_rearing_tuned.md` becomes a pointer;
+  [\#54](https://github.com/NewGraphEnvironment/knowledge/issues/54)’s
+  and
+  [\#73](https://github.com/NewGraphEnvironment/knowledge/issues/73)’s
+  record and its four figures move to
+  `planning/archive/2026-10-issue-54-chinook-rearing-tuned/`. The
+  figures of the generated pages follow in
+  [\#398](https://github.com/NewGraphEnvironment/knowledge/issues/398).
+
 ## knowledge 0.11.2
 
 - `research/parameter_sets.md` reads as one topic statement under the
