@@ -139,14 +139,14 @@ public repo: the file and the umbrella bodies will be scanned before writing.
   `public_leak_scan` on it (step 6's scan reads only the backlog and umbrella drafts), then file it through `--body-file`. Run the tick check on a copy, then `lanes` and the model check over `planning/backlog.md`.
 - [x] Step 8 on this branch, never the default branch: `prwaits` and `unwait` for any move whose PR merged, then commit
   `Backlog pass: 1 move, 1 batch, 0 closures`. Remove `planning/active/backlog_draft.md` in that commit. Push the branch.
-- [ ] `/code-check` after the last edit to `planning/backlog.md`
+- [x] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #408`, outside any code span
 
 ## Validation
 
-- [ ] Tests pass (no code changes: the sweep's own checks, coverage, tick, lanes, model and scan, are the tests)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (no code changes: the sweep's own checks, coverage, tick, lanes, model and scan, are the tests)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification: step 5's coverage check prints `all 87 frozen issues placed`, with #408 exempt. Step 6's scan prints

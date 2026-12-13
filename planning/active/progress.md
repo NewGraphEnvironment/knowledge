@@ -65,3 +65,9 @@ mandate; the merge stays with me.
 - Filed the research issue as #412, named on the `**Verified:**` line for the next pass to place.
 - Tick check clean on a copy; `lanes` adds exactly `CLASH 28 45` and `CLASH 36 45`, the two the report named; model check
   clean; `prwaits` lists nothing.
+
+## Validation, 2026-12-13
+
+- `/code-check branch`: three rounds, each clean (`review-round1.md` to `review-round3.md`). Round 1's note: the conventions
+  repository is now named in words in `findings.md`. Between rounds 1 and 2 the branch merged `origin/main` (move 13's
+  tick, PR #410); round 2's note: batch 64 no longer lists move 13 among the moves editing `CLAUDE.md`.
