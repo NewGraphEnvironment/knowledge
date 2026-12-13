@@ -16,8 +16,8 @@ Start it with `/planning-init <this issue> park review`.
   visits. Move 42's PR #409 (open) ends the match at the closing quote, adds `data-raw/ecocat_links_check.py` and case
   (ag) in `data-raw/zotero_upload_check.py`, and attaches nothing to a filed report; its body names the backfill and the
   `.xlsm` href of report 49120 as #407's.
-- Other repos reading `0153`: an org code search finds only this repo's files, the report template's NEWS and soul's
-  Zotero key helper; none has open work on it.
+- Other repos reading `0153`: an org code search finds only this repo's files, the report template's NEWS and our
+  conventions repository's Zotero key helper; none has open work on it.
 - Research-file check (`research_check.sh`): five files flagged. `bull_trout_tuned.md`, `chinook_rearing_tuned.md`,
   `grayling_rearing_tuned.md` (words; carried by #211, batch 20), `field_gradient.md` (words; #329) and
   `flow_requirements.md` (age: verified 2026-10-09, limit 60 days, first flagged on 2026-12-08). No open issue proposes
