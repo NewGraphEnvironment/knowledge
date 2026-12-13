@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.12.0
 
 - One research page per tuned key, generated from the tracked tables
   ([\#232](https://github.com/NewGraphEnvironment/knowledge/issues/232),
@@ -29,6 +29,7 @@
   `planning/archive/2026-10-issue-54-chinook-rearing-tuned/`. The
   figures of the generated pages follow in
   [\#398](https://github.com/NewGraphEnvironment/knowledge/issues/398).
+- The README’s ecosystem table gains `peek`’s row.
 
 ## knowledge 0.11.2
 
