@@ -140,14 +140,14 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] Step 8 on this branch, never the default branch: `prwaits` and `unwait` for any move whose PR merged, then commit
   `Backlog pass: 1 move, 1 batch, 0 closures`. Remove `planning/active/backlog_draft.md` in that commit. Push the branch.
 - [x] `/code-check` after the last edit to `planning/backlog.md`
-- [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #408`, outside any code span
+- [x] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #408`, outside any code span
 
 ## Validation
 
 - [x] Tests pass (no code changes: the sweep's own checks, coverage, tick, lanes, model and scan, are the tests)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Verification: step 5's coverage check prints `all 87 frozen issues placed`, with #408 exempt. Step 6's scan prints
 `SCAN: clean`. Step 7's tick check prints `every open move ticks cleanly on a copy`, and `lanes` prints no clash the
