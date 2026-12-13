@@ -176,7 +176,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 10 | #179 | 16, 22: library, keys and our own prose; OCR of the scanned PDFs (2 issues; two of batch 16's members and the rest of #13 left unplaced at the gate, recorded in #179's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/252 | C | 9 | opus |
 | - [ ] 11 | #180 | 17: report-priority pipeline for any group (3 issues) | **waiting** on Al's word to resume the report-priority work, parked 2026-09-04 | C | 10, 34, 36 | opus |
 | - [x] 12 | #231 | 19: article wording and one method-bundle rebuild (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/300 | E | — | opus |
-| - [ ] 13 | #232 | 20: one research page per key (3 issues) | open | E | 10, 12, 20, 22, 23, 29, 30, 31, 32 | fable then opus |
+| - [x] 13 | #232 | 20: one research page per key (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/410 | E | 10, 12, 20, 22, 23, 29, 30, 31, 32 | fable then opus |
 | - [x] 14 | #233 | 21: window flow follow-ups (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/257 | G | — | fable then opus |
 | - [x] 15 | #236 | 24: PSCIS stream slope against link's gradient, the gradient track's first piece (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/297 | F | — | opus |
 | - [x] 16 | #244 | 25, 26: NuSEDS windows for every group, the timing track's first piece; a publish that runs as documented (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/250 | H | — | opus |
@@ -517,7 +517,7 @@ before and after checks #202.
 
 ### 20. One research page per key
 
-- [ ] Carried by move 13, #232
+- [x] Carried by move 13, #232 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/410)
 
 #211, split from move 4's batch 7 (2026-11-13), carrying #90 and #64: the check register, the template, the generator
 (`KEYS=`), chinook rearing's page, `research/tuning/README.md`'s table across the 22 keys, and #90's move of

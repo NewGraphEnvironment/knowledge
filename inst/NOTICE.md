@@ -11,8 +11,8 @@ the **BC Freshwater Atlas** lakes, rivers and stream network in `inst/vignette-d
 `inst/vignette-data/bulk_segments.rds`, `inst/vignette-data/cut_points.rds`, the stream names and named
 streams in `inst/vignette-data/cut_points_places.rds`, and the watershed group outline, the province drawn from the
 watershed groups and the river names in `inst/vignette-data/bulk_context.rds` (all installed with the package), and the
-Atlas's streams, lakes, rivers and watershed groups drawn in `man/figures/readme-bulk.png` and the maps in
-`research/fig/`; the watershed group outlines in `data/nfc_coverage.gpkg`; and the fields of the Province's
+Atlas's streams, lakes, rivers and watershed groups drawn in `man/figures/readme-bulk.png`, the map in
+`research/fig/` and the maps in `planning/archive/2026-10-issue-54-chinook-rearing-tuned/fig/`; the watershed group outlines in `data/nfc_coverage.gpkg`; and the fields of the Province's
 [Known BC Fish Observations](https://catalogue.data.gov.bc.ca/dataset/known-bc-fish-observations-and-bc-fish-distributions)
 (`WHSE_FISH.FISS_FISH_OBSRVTN_PNT_SP`, read as bcfishobs places it) in `scripts/logs/coho/*_upper_fraser_records.csv`,
 which `data-raw/coho_upper_fraser_records.R` writes (#284), and in `data/fiss_bcfishobs_class.csv` (each matched
