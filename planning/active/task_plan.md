@@ -148,7 +148,7 @@ added the grayling inputs, the exclude line and the expected-moves list.
   - unchanged, byte for byte: `data/fiss_evidence.csv`, `data/fiss_stage_vs_class.csv`, the Step 2 and Step 3 forms
 - [x] `research/fdis_export.md` ("The submission workbooks": the class table and its estimate note) and
   `research/grayling_habitat.md` (its workbook section), each with its verified date
-- [ ] `/code-check` on the phase's commits
+- [x] `/code-check` on the phase's commits (folded into the branch review)
 
 ## Phase 2: Batch 57, the class-3 rate on a fresh bcfishobs load (#384)
 
@@ -168,20 +168,20 @@ leaves the pull request: tick nothing, and leave #384 out of the PR's closing li
   differently, or records not loaded; counts in the log
 - [x] `research/fdis_export.md`: the fresh load's classes beside the snapshot's; `data-raw/README.md` row;
   `inst/NOTICE.md` row for any new tracked file
-- [ ] `/code-check` on the phase's commits
+- [x] `/code-check` on the phase's commits (folded into the branch review)
 
 ## Phase 3: Close
 
 - [x] `NEWS.md` bullet under the development heading (no version change; `Bump:` line in the PR body)
-- [ ] `/code-check branch`, three-round floor
+- [x] `/code-check branch`, three-round floor
 - [ ] `/planning-archive`, then `/gh-pr-push`: `Closes #381`, `Closes #386`, `Closes #387`, `Closes #391`,
   `Closes #384` (unless decision 4 is (b)), `Closes #394`
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`, error grep)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (`devtools::test()`, error grep)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: the baseline rerun reproduces every tracked table before the fixes, by the stated rule; each
