@@ -198,7 +198,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 32 | #345 | 45, 51: the workbook second source, its effort read, `research/grayling_habitat.md` folded after it (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/389 | I | 23, 29, 30 | opus |
 | - [x] 33 | #357 | 47: kokanee and sockeye items: duplicates merged, scans OCRed (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/390 | V | 23 | sonnet |
 | - [x] 34 | #358 | 48, 49: Zotero tooling after move 22, every store document joined to its Zotero item (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/379 | W | 23 | opus |
-| - [ ] 35 | #382 | 52, 53: `fraser`'s twice-filed reports merged and copies dropped; `pine` and `peace` rebuilt through cred (4 issues) | open | W | 33, 34 | opus |
+| - [x] 35 | #382 | 52, 53: `fraser`'s twice-filed reports merged and copies dropped; `pine` and `peace` rebuilt through cred (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/418 | W | 33, 34 | opus |
 | - [ ] 36 | #374 | 54: `fraser` rebuilt through cred (1 issue) | open | W | 35, 40, 42, 45 | opus |
 | - [x] 37 | #369 | 55: `research/parameter_sets.md` folded (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/393 | X | — | sonnet |
 | - [ ] 38 | #394 | 56, 57: workbook catch and effort read again, the class-3 rate on a fresh bcfishobs load (5 issues) | open | Y | — | opus |
@@ -1035,7 +1035,7 @@ brings `research/README.md` into the move, which move 30's folds also edit, so m
 
 ### 52. `fraser`'s twice-filed reports merged, copies dropped
 
-- [ ] Carried by move 35, #382
+- [x] Carried by move 35, #382 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/418)
 
 #372 and #373, split from move 34 (#358) at its gate (2026-12-06) and found by its batch 49. #372: 29 report ids sit on
 more than one live parent item in the group library, 20 of them `fraser`'s (8 skipped by `0153` as ambiguous), and one
@@ -1055,7 +1055,7 @@ move 35. Gate: a report id whose parents are both cited by a committed document;
 
 ### 53. `pine` and `peace` rebuilt through cred
 
-- [ ] Carried by move 35, #382
+- [x] Carried by move 35, #382 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/418)
 
 #375 and #376, split from move 34 at its gate (one rebuild issue per store). #375: `pine` built by `0150 ACTION=build`
 from its five citation keys, each document checked for text (Tredger & Wightman 1977 OCRed first where its PDF has none),
