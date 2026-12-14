@@ -92,7 +92,8 @@ repeats <- read_csv("data/fdis_repeat_surveys.csv", show_col_types = FALSE, col_
 coll_of <- function(site_visit) as.integer(sub("_.*$", "", site_visit))
 export_coll <- sort(unique(c(coll_of(readRDS(f_sites)$site_visit), coll_of(repeats$site_visit))))
 # the commit the log names holds the code that ran only when the tree is clean: say so when it is not
-dirty <- length(suppressWarnings(system2("git", c("status", "--porcelain", "--untracked-files=no", "--", "R",
+# untracked files count: load_all() sources a new file under R/ as readily as a tracked one
+dirty <- length(suppressWarnings(system2("git", c("status", "--porcelain", "--untracked-files=all", "--", "R",
                                                   "data-raw/workbook_bcfishobs_class.R"), stdout = TRUE))) > 0
 say("Workbook records against bcfishobs (#333), %s; knowledge %s%s", format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"),
     substr(system2("git", c("rev-parse", "HEAD"), stdout = TRUE), 1, 8),
