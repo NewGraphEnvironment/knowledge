@@ -1359,14 +1359,14 @@ every reference to it updated in one pass (`research/bull_trout_tuned.md` is cit
 files, `research/habitat_weights.md` and `research/habitat_thresholds_tuned.md`). Two of the replaced files are
 flagged by the research-file check for length, `research/bull_trout_tuned.md` (5,913 words) and
 `research/grayling_rearing_tuned.md` (3,159), so this move carries both. `research/habitat_thresholds_tuned.md` is
-named by `CLAUDE.md`, `NEWS.md`, the chinook bundle script, a test and nine research files (the six other `*_tuned.md`
-files, `research/habitat_weights.md`, `research/minimal_network_tuning.md` and the research README); whatever
+named by `CLAUDE.md`, `NEWS.md`, the chinook bundle script, a test and nine research files (six of the seven other
+`*_tuned.md` files, all but the chinook pointer; `research/habitat_weights.md`, `research/minimal_network_tuning.md` and the research README); whatever
 the gate chooses for it, a pointer stays at the old path, so the bundle script and the test, which move 8 edits, do not
 change in this move. Move 44 (#398) draws figures on the generated pages and redraws
 every page under `research/tuning/`, which this move adds to, and it waits on move 27, while this move waits on none:
-move 44 waits on this one, and its figures then cover seven pages, not one. Move 8's promotion reruns every page
-under `research/tuning/` through `0335`, so once this move lands it regenerates seven pages and holds six more blocks'
-expectations; no row changes for it. A row appended to the literature evidence
+move 44 waits on this one, and its figures then cover seven pages, not one. After move 8's promotion every page
+under `research/tuning/` is rerun by `data-raw/tuning_reports.R` (`0335` does not run it), so once this move lands that
+rerun regenerates seven pages and holds six more blocks' expectations; no row changes for it. A row appended to the literature evidence
 table is appended only, ordered against nothing, and the lines of `CLAUDE.md` and the research README that name the
 old files change, named here in words, as do the lines of the research README. The move is its own umbrella: one issue, no umbrella filed; the plan may split
 it by key, keeping #413 as the order. Gate: how `research/bull_trout_tuned.md` points at both bull trout pages and

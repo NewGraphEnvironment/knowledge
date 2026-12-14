@@ -87,3 +87,11 @@ mandate; the merge stays with me.
   `research/run_archive.md` among the private-repo hits; batch 65 (and the draft in findings) names every file that
   names `research/habitat_thresholds_tuned.md` (nine research files beside `CLAUDE.md`, `NEWS.md`, the bundle script
   and a test). The draft's hunk header was recounted, and it still applies to d18f13c3
+
+## Code-check round 4, 2026-12-14
+
+- Two findings, one inside round 3's fix: the nine research files named "the six other `*_tuned.md` files", where
+  there are seven and the chinook pointer does not name the file; and batch 65 said `0335` reruns the generated pages,
+  which its header leaves to `data-raw/tuning_reports.R` (the plan review's probe had said otherwise; noted there).
+  Both fixed in the file and the draft; the draft still applies to d18f13c3. A defect inside a fix: an enumeration
+  ends the loop from here

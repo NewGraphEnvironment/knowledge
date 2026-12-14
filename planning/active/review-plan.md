@@ -29,7 +29,8 @@ A Plan agent read `task_plan.md`, `findings.md` (with the draft patch), `plannin
 1. **Move 26 should wait on move 47.** Probed: #227's body flags segments against `research/flow_requirements.md`.
    **Folded:** move 26's `waits on` gains 47, batch 37 says why, and the report names the changed row.
 2. **Move 49 inherits move 8's outside waits.** **Folded:** one sentence in batch 68 and the report.
-3. **Move 8's promotion regenerates the new pages.** Probed: `0335` reruns `research/tuning/`. **Folded:** one sentence
+3. **Move 8's promotion regenerates the new pages.** Probed: `0335` reruns `research/tuning/`. (Wrong: `0335`'s header
+   leaves the rerun to `data-raw/tuning_reports.R` after it; corrected in the build's code-check round 4.) **Folded:** one sentence
    in batch 65; no row changes.
 
 ## Acceptance (facts)
