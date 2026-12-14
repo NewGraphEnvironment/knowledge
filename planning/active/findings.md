@@ -34,7 +34,7 @@ No comments but the claim. The last closed sweep (#408) closed through its pull 
   conventions (host 3, internal-ref 5, local-path 1, to be fixed at their source in the skills repository). Read here:
   every host hit is a two-character token the host pattern matches, used as a variable or fixture value (`tests/testthat/test-tune_score.R` 23, `tests/testthat/test-parent_read.R`
   5, `data-raw/segment_flow_resolution_check.R` 5); every private-repo hit names the `crate` package, which GitHub
-  reads as public (in `DESCRIPTION`, code comments and error messages); the project-repo hits are file names and
+  reads as public (in `DESCRIPTION`, code comments, error messages and `research/run_archive.md`); the project-repo hits are file names and
   URL slugs in the `pdf` and `url` columns of `data/bull_trout_additions.csv`, `data/coho_additions.csv` and
   `data/sturgeon_additions.csv`; the database hit is one row of
   `data/fiss_bcfishobs_class.csv`. Each is still the triage's to settle, not this pass's.
@@ -253,7 +253,7 @@ any hunk that no longer applies by hand, to the same text.
  **Touches:** `data/zotero_attachment_verdicts.csv`, `data/peace_members.csv` (written by move 35; each replaced scan's
  note names its new attachment), and any store's members file holding a merged key (named here in words)
  
-@@ -1314,6 +1343,100 @@
+@@ -1314,6 +1343,101 @@
  
  **Touches:** `scripts/0153-reports-to-zotero.py`, `data-raw/zotero_upload_check.py`, `data-raw/ecocat_links_check.py`
  
@@ -270,7 +270,8 @@ any hunk that no longer applies by hand, to the same text.
 +files, `research/habitat_weights.md` and `research/habitat_thresholds_tuned.md`). Two of the replaced files are
 +flagged by the research-file check for length, `research/bull_trout_tuned.md` (5,913 words) and
 +`research/grayling_rearing_tuned.md` (3,159), so this move carries both. `research/habitat_thresholds_tuned.md` is
-+named by `CLAUDE.md`, `NEWS.md`, `research/minimal_network_tuning.md`, the chinook bundle script and a test; whatever
++named by `CLAUDE.md`, `NEWS.md`, the chinook bundle script, a test and nine research files (the six other `*_tuned.md`
++files, `research/habitat_weights.md`, `research/minimal_network_tuning.md` and the research README); whatever
 +the gate chooses for it, a pointer stays at the old path, so the bundle script and the test, which move 8 edits, do not
 +change in this move. Move 44 (#398) draws figures on the generated pages and redraws
 +every page under `research/tuning/`, which this move adds to, and it waits on move 27, while this move waits on none:

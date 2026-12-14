@@ -79,3 +79,11 @@ mandate; the merge stays with me.
 
 - Round 1's fixes held. Two copies the pass had missed, neither inside a round-1 fix, fixed: batch 58's #397 paragraph
   now runs `0275` over all four issues' rows; findings counts seven research files citing `research/bull_trout_tuned.md`
+
+## Code-check round 3, 2026-12-14
+
+- The mechanism: a fact restated in several places, an edit reaching some copies. Four more copies fixed, none inside an
+  earlier fix: batch 63 names its wait on move 46; batch 58's "move 35 is in flight" is past tense; findings lists
+  `research/run_archive.md` among the private-repo hits; batch 65 (and the draft in findings) names every file that
+  names `research/habitat_thresholds_tuned.md` (nine research files beside `CLAUDE.md`, `NEWS.md`, the bundle script
+  and a test). The draft's hunk header was recounted, and it still applies to d18f13c3

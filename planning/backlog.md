@@ -1206,7 +1206,7 @@ present. #385 OCRs each scan (`ocrmypdf --deskew`), checks it at its title page,
 by the instructions file's recipe, after a search of every repository for the three keys, since a merge that trashes a
 cited key fails that report's next bibliography rebuild. Then one sync and one `0150 ACTION=update` with the whole build
 list of `habitat_modelling` and of `coho`, each pushed and its push read before any verified connect. Moves 35 and 28
-also write the verdicts table, and move 35 is in flight, so this move waits on move 35 and move 28 on this move. Move 25
+also write the verdicts table, and move 35 was in flight, so this move waits on move 35 (done in PR #418) and move 28 on this move. Move 25
 quotes the `coho` store (batch 35) and revises the upper Fraser coho records (batch 36), which DFO's 1996 Fraser River
 coho report among these scans bears on, so it waits on this move too. Gate: whether the two snapshots are one reference,
 which item is kept, and which key a report citing `moe2024StreamInventory` ends on.
@@ -1312,7 +1312,8 @@ before and after and compared by text and attributes), and one map panel per key
 arguments, a key with no bundled segments getting no map until a per-key bundle exists; each figure checked at its
 published width with alt text and a caption naming every mark, and a test that fails when a figure is older than the
 tables it reads. The generator is move 13's (`R/tuning_report.R`, `data-raw/tuning_reports.R`), so this move waits on
-move 13; it edits the chinook article, which move 27's batches 38 and 39 also edit, so it waits on move 27 too. A
+move 13; it edits the chinook article, which move 27's batches 38 and 39 also edit, so it waits on move 27 too.
+It draws figures on the six pages move 46 (#413) generates, so it waits on move 46 as well (the 2026-12-14 pass). A
 promotion (move 8) rescores the curve tables the figures read, so the figure-age test then fails until the figures are
 redrawn, so move 8's promotion reruns the figures with the pages wherever this move lands first. An exported profile
 function adds a `NAMESPACE` line, a reference page and an entry in the site's reference index, named here in words. The
@@ -1358,7 +1359,8 @@ every reference to it updated in one pass (`research/bull_trout_tuned.md` is cit
 files, `research/habitat_weights.md` and `research/habitat_thresholds_tuned.md`). Two of the replaced files are
 flagged by the research-file check for length, `research/bull_trout_tuned.md` (5,913 words) and
 `research/grayling_rearing_tuned.md` (3,159), so this move carries both. `research/habitat_thresholds_tuned.md` is
-named by `CLAUDE.md`, `NEWS.md`, `research/minimal_network_tuning.md`, the chinook bundle script and a test; whatever
+named by `CLAUDE.md`, `NEWS.md`, the chinook bundle script, a test and nine research files (the six other `*_tuned.md`
+files, `research/habitat_weights.md`, `research/minimal_network_tuning.md` and the research README); whatever
 the gate chooses for it, a pointer stays at the old path, so the bundle script and the test, which move 8 edits, do not
 change in this move. Move 44 (#398) draws figures on the generated pages and redraws
 every page under `research/tuning/`, which this move adds to, and it waits on move 27, while this move waits on none:
