@@ -5,7 +5,13 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `407-0153-attach-the-xlsx-and-docx-files-that` off origin/main
 - Scaffolded PWF baseline from issue #407 with the drafted phases
-- Next: parked 2026-12-13; paste the block under ### Resume into a fresh session
+- Next: parked 2026-12-13; paste the block under ## Session 2026-12-14 (resume)
+
+- Resumed in the worktree; merged origin/main (moved files: `scripts/README.md`, `CLAUDE.md`, `planning/backlog.md` prose only; `0153` and its checks untouched, so the plan stands)
+- Recorded the owner's four answers (all option a) from the issue's "Answered at the plan gate, 2026-12-14"
+- Phase 1: the fake extended (pages, Range probe, trashed children, per-name sizes and refusals) and cases (ah)-(ar) added, (ag) extended for `.xlsm` and the unread extensions; 12 cases red until Phase 2, the 32 earlier ones green
+
+### Resume into a fresh session
 
 ### Resume
 

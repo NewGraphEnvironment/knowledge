@@ -27,37 +27,29 @@ No plan gate in this pane: parked for the coordinator's plan gate (drafted 2026-
 - **The count and the live pass write logs** under `scripts/logs/zotero/` (a new directory, tracked): `<date>_0153_top_up_count.txt` and `<date>_0153_top_up_live.txt`.
 - **The check after the live pass** is that a second dry run's missing set equals the set the live log reports as not attached (`skip-<n>MB`, `tiny/failed`, `fetch-fail`, `held-as-`), each named in the log; it is not "nothing missing".
 
-## Open decisions
+## Decisions (answered at the plan gate, 2026-12-14, in the issue body)
 
-1. Does the live pass run in this move, or wait? It writes to the shared group library.
-   a. Run it in this move, after the count and a dry run have been read, in a sitting with the owner's word (recommended: the count says how many files and how many bytes it adds, and the owner reads that first).
-   b. Stop at the count and the dry run; the live pass waits for a later word, and #407 stays open.
-2. Does `.xlsm` join the extensions `0153` reads? Report 49120 lists `Lethal_fish_sampling_FJ12-77784_1444087387028_4086859039.xlsm`, which `DOC_RE` does not match today. The count lists every extension the pages carry that `DOC_RE` does not read, so the answer can rest on it.
-   a. Yes: add it to `DOC_RE` and `DATA_EXT`, and to `data-raw/ecocat_links_check.py`'s `LISTED` and `AFTER_EXT` (recommended: a macro-enabled workbook is the same data file; EcoCat serves it under its own name).
-   b. No: leave it out, say so in `scripts/README.md`.
-3. Which data files does the top-up add? The issue names `.xlsx` and `.docx`; `DATA_EXT` also holds `xls zip csv doc`, which read correctly before #399 and are missing from a filed report only when skipped (over `MAX_MB`, under 512 bytes, a dead link).
-   a. Every `DATA_EXT` extension, the size probe keeping over-cap files out (recommended: one rule for what a report's data files are, and the count shows how many of each).
-   b. Only `.xlsx`, `.docx` and a mid-name `.xls`, the files #399 freed.
-4. What does the live pass do with a data file whose name has a trashed copy? A failed upload trashes its attachment (`upload()`), and an owner may have trashed one on purpose; the two look alike.
-   a. Skip them and list them in the log, so nothing trashed on purpose returns (recommended: the count says how many there are; they are attached by hand or by a later word).
-   b. Attach them again like any other missing name.
+1. The live pass runs in this move: a dry run and the count are read first, then the live pass (Phase 4), one collection first. (Option a.)
+2. `.xlsm` joins the extensions `0153` reads: added to `DOC_RE` and `DATA_EXT`, and to `data-raw/ecocat_links_check.py`'s `LISTED` and `AFTER_EXT`. (Option a.)
+3. Every `DATA_EXT` extension is topped up, the size probe keeping over-cap files out. (Option a.)
+4. A data file whose name has a trashed copy is skipped and listed in the log, so nothing trashed on purpose returns. (Option a.)
 
 ## Phase 1: tests first, on the fake of the group library
 
 `data-raw/zotero_upload_check.py` holds the fake and the cases. Its `report_page` is stubbed to two documents and `Fake.fetch` always serves a body over 512 bytes, so first extend it: a per-report document table, per-URL responses (tiny, 404, a size above `z.MAX_MB`, a Range total), a page that raises, and a way to catch `SystemExit`. Then add cases that fail until Phase 2 lands.
 
-- [ ] The fake's extensions above, and the case list in its docstring updated per case
-- [ ] A filed report whose page lists a workbook its parent lacks: the workbook is attached to the existing parent, no new item, the PDF untouched
-- [ ] A name a live attachment with a stored file already carries (by filename or by title) is not attached again; a trashed attachment of that name does not count as held and is counted apart
-- [ ] A file whose md5 a live attachment holds under another name is skipped as `held-as-<name>`
-- [ ] A live empty attachment of a missing file's name is trashed once the file lands (the re-file's rule, `empty_only`)
-- [ ] A PDF the page lists that the parent lacks is not attached; `--all-docs --top-up` exits
-- [ ] A file over `MAX_MB` (by the probe), a document under 512 bytes and one EcoCat does not serve are not attached, show in the status line, and are not downloaded in full when over the cap
-- [ ] A parent carrying two report ids, an ambiguous report, a `new` report and a re-file report are skipped and printed, and a top-up files no new item
-- [ ] A page that fails or lists no documents is counted apart and its id printed; a report id read from two collections is fetched once
-- [ ] `--dry-run` writes nothing (the fake records no POST, PATCH or upload) and prints per collection the reports visited, with documents listed, held, missing, trashed-copy, over-cap and dead counts
-- [ ] The count agrees with `select_docs()` on a page listing every extension, `.xlsm` in or out as decision 2 says
-- [ ] `--top-up` with no `--from-store` and no `--reports` visits the collections; `--codes` narrows; the `filed N report(s)` line means reports topped up
+- [x] The fake's extensions above, and the case list in its docstring updated per case
+- [x] A filed report whose page lists a workbook its parent lacks: the workbook is attached to the existing parent, no new item, the PDF untouched
+- [x] A name a live attachment with a stored file already carries (by filename or by title) is not attached again; a trashed attachment of that name does not count as held and is counted apart
+- [x] A file whose md5 a live attachment holds under another name is skipped as `held-as-<name>`
+- [x] A live empty attachment of a missing file's name is trashed once the file lands (the re-file's rule, `empty_only`)
+- [x] A PDF the page lists that the parent lacks is not attached; `--all-docs --top-up` exits
+- [x] A file over `MAX_MB` (by the probe), a document under 512 bytes and one EcoCat does not serve are not attached, show in the status line, and are not downloaded in full when over the cap
+- [x] A parent carrying two report ids, an ambiguous report, a `new` report and a re-file report are skipped and printed, and a top-up files no new item
+- [x] A page that fails or lists no documents is counted apart and its id printed; a report id read from two collections is fetched once
+- [x] `--dry-run` writes nothing (the fake records no POST, PATCH or upload) and prints per collection the reports visited, with documents listed, held, missing, trashed-copy, over-cap and dead counts
+- [x] The count agrees with `select_docs()` on a page listing every extension, `.xlsm` in or out as decision 2 says
+- [x] `--top-up` with no `--from-store` and no `--reports` visits the collections; `--codes` narrows; the `filed N report(s)` line means reports topped up
 
 ## Phase 2: the `--top-up` mode in `scripts/0153-reports-to-zotero.py`
 
