@@ -106,15 +106,9 @@ mechanism, decided in the plan (2026-12-06, the planning session; the Plan revie
   them, and the items' metadata was left as it was, which is decision 3 below.
 
 
-## Open decisions
-
-3. **The four Peace reports' items and their `CITATION.cff`** (found by code-check round 4, 2026-12-07). Decision 2(a)
-   named each report repository's `CITATION.cff` as the metadata source. Four of the five repositories carry one; the
-   existing items keep their own metadata, two of whose titles carry grant codes (`CQXEXDQ8`, `K9GF8QAW`) where the
-   `CITATION.cff` titles read "Restoring Fish Passage in the Peace Region 2021" and "2022". Options: (a) a `patch` row
-   per item setting title, creators and date from its `CITATION.cff` (keys unchanged; a report citing one of these keys
-   prints the new title at its next bibliography rebuild), as a follow-up issue; (b) leave the items as they are.
-   Recommended: (a), filed as its own issue, since the stores read the PDFs, not the titles.
+- **Decision 3, the four Peace reports' items and their `CITATION.cff`** (found by code-check round 4; asked
+  2026-12-07, answered 2026-12-13): a follow-up issue, #417, patches title, creators and date of the four items from
+  their `CITATION.cff`; this PR opens without it.
 
 ## Phase 1: Batch 52, fraser's copies dropped and the store pushed (#373)
 
