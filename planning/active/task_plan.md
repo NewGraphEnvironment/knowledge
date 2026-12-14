@@ -90,12 +90,9 @@ No plan gate in this pane: a `park review` dispatched by the coordinator, which 
    multi-pass site where some passes lack an area sums those present.
 4. **#384, now or after fresh's loader is fixed: (a).** Now, from upstream's processed file into
    `bcfishobs_20261201.observations` in this machine's local database.
-
-## Open decisions
-
-5. **#384: whether the second reading is a table of its own.** (a) A tracked `data/fiss_bcfishobs_class_<yyyymmdd>.csv`
-   named from `TABLE`, beside the current one, with its `inst/NOTICE.md` row; (b) a second class column in the one table;
-   (c) the log and the research table only, the script writing nothing tracked for a table other than the default.
+5. **#384, whether the second reading is a table of its own: (a)** (the owner, asked at Phase 2, 2026-12-13). A
+   tracked `data/fiss_bcfishobs_class_<yyyymmdd>.csv` named from `TABLE`, beside the current one, with its
+   `inst/NOTICE.md` row.
 
 ## Phase 1: Batch 56, workbook catch and effort read again (#381, #386, #387, #391)
 
@@ -155,17 +152,18 @@ added the grayling inputs, the exclude line and the expected-moves list.
 The review fixed the load command, the matcher's columns and the database in the log. Under decision 4(b) this phase
 leaves the pull request: tick nothing, and leave #384 out of the PR's closing lines.
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 394 394-backlog-move-38-workbook-catch-and-effor --batch 57`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 394 394-backlog-move-38-workbook-catch-and-effor --batch 57`
   (T from `soul_published_tree`); on a non-zero exit or any line but `FREE`, build nothing of this batch: write the
   line under `## Open decisions` and stop
-- [ ] Class script names its output from `TABLE` (decision 5) and logs `current_database()`
-- [ ] Load per decision 4 into `bcfishobs_20261201`, `bcfishobs` untouched; record its count, newest real
+- [x] Class script names its output from `TABLE` (decision 5) and logs `current_database()`
+- [x] Load per decision 4 into `bcfishobs_20261201` (loaded as `bcfishobs_20261208`: upstream's weekly build of
+  2026-12-08 had replaced the 2026-12-01 file), `bcfishobs` untouched; record its count, newest real
   `observation_date` (upstream's file carries a 9999 sentinel date), and the keys it adds and drops against
   `bcfishobs.observations`
-- [ ] `TABLE=bcfishobs_20261201.observations Rscript data-raw/workbook_bcfishobs_class.R`; a tracked log of the run
-- [ ] Read the 957 units `0250` judges FDIS surveys that match no bcfishobs record (#384's last box): species recorded
+- [x] `TABLE=bcfishobs_20261201.observations Rscript data-raw/workbook_bcfishobs_class.R`; a tracked log of the run
+- [x] Read the 957 units `0250` judges FDIS surveys that match no bcfishobs record (#384's last box): species recorded
   differently, or records not loaded; counts in the log
-- [ ] `research/fdis_export.md`: the fresh load's classes beside the snapshot's; `data-raw/README.md` row;
+- [x] `research/fdis_export.md`: the fresh load's classes beside the snapshot's; `data-raw/README.md` row;
   `inst/NOTICE.md` row for any new tracked file
 - [ ] `/code-check` on the phase's commits
 

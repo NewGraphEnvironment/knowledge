@@ -115,3 +115,17 @@ Log: `scripts/logs/fdis/20261206_fiss_effort_area.txt` (rerun) and `-baseline.tx
 - Class table: units 26,263 → 26,260 (the three merged Lamprey units); unmatchable 684 → 629 (TP, L and PCC units
   now coded); not_in_bcfishobs 2,953 → 2,969; in_export fish 154,088 → 130,259 (the estimates withheld).
 - `data/gr_use_workbook.csv` unchanged.
+
+## Phase 2: the fresh bcfishobs load (2026-12-13 UTC, m4, database `fwapg`)
+
+- Upstream's processed file is rebuilt weekly and served under one name: on 2026-12-13 it was the 2026-12-08 build
+  (Last-Modified 2026-12-08 05:43:51 UTC, 41,801,691 bytes, md5 dc5897ea), the 2026-12-01 build decision 4 named being
+  gone. Loaded as `bcfishobs_20261208.observations` (the schema named from the build loaded, as #384's
+  `bcfishobs_<yyyymmdd>`), `bcfishobs` untouched: `CREATE SCHEMA`, `ogr2ogr ... -lco SCHEMA= -lco FID=ogc_fid -lco
+  GEOMETRY_NAME=geom -dim XY` (11 s), primary key on `observation_key` (text keys as the source's).
+- 375,963 records (the snapshot 375,959), newest real date 2026-10-10 in both; by key 1,799 added and 1,795 dropped.
+- The class run on it gives every unit the class it takes on the snapshot (same counts, same sensitivity table); 227
+  matched records carry a new key and 48 rows match another record of the same unit. Logs
+  `scripts/logs/fdis/20261213_workbook_bcfishobs_class.txt` (snapshot) and `-bcfishobs_20261208.txt`.
+- The 957 units `0250` judges FDIS surveys that match no record: 658 with no record of their report at the site that
+  day, 299 with records of other species there, none of theirs. Identical on both loads.

@@ -54,9 +54,19 @@ database; it logs to `scripts/logs/fdis/`.
 bcfishobs records of its EcoCat report through `knw_bcfishobs_match_workbook()` (#333): matched to a record from an
 export collection, matched only to records from other collections, matched to no record, or unmatchable. It logs the
 classes by year, species and method, against `0250`'s FDIS judgement, and under each tolerance it was chosen from, and
-writes `data/fiss_bcfishobs_class.csv`. It needs the published build's `sites.rds` and the database's bcfishobs
-(`TABLE` names another snapshot). It stops unless the classes hold every unit and fish of its input and agree with
-`0250`'s FDIS judgement within a band set before the first run.
+writes `data/fiss_bcfishobs_class.csv`. It needs the published build's `sites.rds` and the database's bcfishobs;
+`TABLE=bcfishobs_<yyyymmdd>.observations` reads a fresh load instead and writes `data/fiss_bcfishobs_class_<yyyymmdd>.csv`,
+never the default table (#384). It also reads the units `0250` judges FDIS surveys that match no record: whether the
+table holds a record of their report there that day under another species. It stops unless the classes hold every
+unit, fish and estimated total of its input and agree with `0250`'s FDIS judgement within a band set before the first
+run.
+
+`fiss_effort_area_check.R` holds move 38's reads of the forms (#381, #386, #387, #391) to the tables they write. With
+`STAGE=baseline`, after `0220` and `0250` rerun on the code before the fixes, the rerun reproduces the tracked tables at
+`BASE` (CSVs byte for byte bar the two reconcile rows naming the database, GeoPackages by content); by default, after the
+fixed scripts, each tracked table against `BASE` stops on any column outside its expected moves, the site tables'
+effort equals a distinct-pass reading of the forms written without the package, site 17042:72 reads 327 s, and report
+17042's 144 estimated totals are kept as `n_estimated`. No database; it logs to `scripts/logs/fdis/`.
 
 `minimal_network_check.R` sets two evidence builds of the same groups beside each other, one on link's full network and
 one on its minimal network (#120; `research/minimal_network_tuning.md`): the visits placed,

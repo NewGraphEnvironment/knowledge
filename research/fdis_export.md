@@ -2,8 +2,8 @@
 
 **Verified:** 2026-12-05 (the code and tracked tables re-read for the fold, #266; each measurement keeps the date it
 was taken); 2026-12-06 (the workbooks, #346, #333); 2026-12-07 (the workbook catch, effort and labels read again,
-#394) · **Issues:** #18 (built from), #56 (published), #35, #91, #121, #225, #23, #231, #214, #245, #266 (fold), #346, #333, #345,
-#381, #386, #387, #391,
+#394); 2026-12-13 (the classes on a fresh bcfishobs load, #384) · **Issues:** #18 (built from), #56 (published), #35, #91, #121, #225, #23, #231, #214, #245, #266 (fold), #346, #333, #345,
+#381, #384, #386, #387, #391,
 NewGraphEnvironment/link#284 (consumer) · **Produced by:** direct reads of `s3://fresh-bc/fdis/` and the public BCGW
 layers; `scripts/0230`, `scripts/0240` and their logs (`scripts/logs/fdis/`); placement by
 `data-raw/snap_candidate_check.R` and `data-raw/snap_limit_sensitivity.R` (`scripts/logs/fdis/20261027_snap_*`); gradient
@@ -330,4 +330,14 @@ snapshot (375,959 records, newest 2026-10-10; `data/fiss_bcfishobs_class.csv`, r
 | unmatchable (no site, date or UTM; a species bcfishobs records under no code) | 629 | 3,280 |
 
 Report 17042's estimated fish sit at units of the first class but one. Within 50 to 250 m and ±1 day, the unmatched
-share of matchable units runs 9.5 to 15 % (11.6 % here); #384 rereads it on a fresh load. No workbook postdates 2021.
+share of matchable units runs 9.5 to 15 % (11.6 % here). No workbook postdates 2021.
+
+Read again on a fresh load of bcfishobs (#384, 2026-12-13): upstream's processed file of 2026-12-08 (the weekly build
+had replaced the 2026-12-01 one; 375,963 records, newest real date 2026-10-10), loaded into `bcfishobs_20261208`
+beside the database's snapshot (`data/fiss_bcfishobs_class_20261208.csv`). Every unit takes the same class on both, so
+the table above holds on either: 1,799 records are new and 1,795 gone by key, but they move no unit's class (227
+matched records carry a new key, and 48 rows match another record of the same unit). The unmatched share is not the
+snapshot's age. Of the 957 units `0250` judges FDIS surveys that match no record, 658 have no record of their report at
+the site that day and 299 have records of other species there but not theirs (logs
+`scripts/logs/fdis/20261213_workbook_bcfishobs_class*`). The fresh load speaks only to what bcfishobs builds from the
+Province's layer; it cannot show records the layer itself lacks.
