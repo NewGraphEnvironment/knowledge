@@ -30,7 +30,7 @@ No comments but the claim. The last closed sweep (#408) closed through its pull 
   `variable` `instream_flow`, `depth` or `velocity` (GR depth 17, GR velocity 16, FISH `instream_flow` 5) from 14
   sources; `data/flow_members.csv` lists 26 items, against the 40 the file's header gives the collection.
 - **#411's premise holds:** `python3 planning/archive/2026-10-issue-56-public-flip/public_sweep.py tree` exits 1 with
-  52 hits in 17 tracked files (host 33, private-repo 12, project-repo 5, database 1) and a line for the generated
+  51 hits in 17 tracked files (host 33, private-repo 12, project-repo 5, database 1) and a line for the generated
   conventions (host 3, internal-ref 5, local-path 1, to be fixed at their source in the skills repository). Read here:
   every host hit is a two-character token the host pattern matches, used as a variable or fixture value (`tests/testthat/test-tune_score.R` 23, `tests/testthat/test-parent_read.R`
   5, `data-raw/segment_flow_resolution_check.R` 5); every private-repo hit names the `crate` package, which GitHub
@@ -162,7 +162,7 @@ any hunk that no longer applies by hand, to the same text.
 +hand-written files #413 replaces are all present; `inst/vignette-data/` holds no bundle per key beside
 +`chinook_rearing.rds`; the evidence table holds 38 `instream_flow`, `depth` or `velocity` rows from data row 1146 on,
 +33 grayling rows and 5 coded `FISH`, and `data/flow_members.csv` lists 26 items; the archived public sweep's `tree`
-+scan reports 52 hits in 17 tracked files and 9 in the generated conventions below `CLAUDE.md`'s marker); the open
++scan reports 51 hits in 17 tracked files and 9 in the generated conventions below `CLAUDE.md`'s marker); the open
 +work of wet, link, fresh and the skills repository on the new moves' subjects (none bears on them) · the research-file
 +check, which flagged four files, all carried: `research/bull_trout_tuned.md` and `research/grayling_rearing_tuned.md`
 +by #413 (move 46), `research/flow_requirements.md` by #412 (move 47) and `research/field_gradient.md` by #329; no new
@@ -313,7 +313,7 @@ any hunk that no longer applies by hand, to the same text.
 +- [ ] Carried by move 48, #411
 +
 +#411 (filed 2026-12-12 while checking move 13's branch): the archived public sweep's `tree` scan reports hits in tracked
-+files outside any branch's diff. On `origin/main` at this pass it reported 52 hits in 17 files (33 host, 12
++files outside any branch's diff. On `origin/main` at this pass it reported 51 hits in 17 files (33 host, 12
 +private-repo, 5 project-repo, 1 database) and 9 in the generated conventions below `CLAUDE.md`'s marker. Read here:
 +the host hits are variable and fixture names in two tests and one check script; the private-repo hits name a package
 +of ours that is now public, in `DESCRIPTION`, code comments, error messages and `research/run_archive.md`; the
@@ -321,7 +321,7 @@ any hunk that no longer applies by hand, to the same text.
 +database hit is one data value of the workbook class table. Each is triaged as the issue asks: a pattern narrowed or an allowance noted in the sweep, or a real identifier
 +removed; a removal from a data table, if one is needed, edits a file moves 25, 38 and 43 also edit, and is ordered
 +at the gate. The conventions' hits are fixed at their source, in the skills repository, never in place. The scan reported
-+the same hits again at this pass, so the recurrence rule puts this move first. The move is its own umbrella: one
++the same hits again at this pass, so the recurrence rule puts it first in this pass's ranked list. The move is its own umbrella: one
 +issue, no umbrella filed. Gate: whether the sweep stays in the archive or moves to a tracked tool path, which
 +`CLAUDE.md` names; for a real identifier, if the triage finds one, whether the history is rewritten.
 +

@@ -34,7 +34,8 @@ A Plan agent read `task_plan.md`, `findings.md` (with the draft patch), `plannin
 
 ## Acceptance (facts)
 
-1. **52 hits are in 17 files, not 18.** Probed: 17 distinct files. **Folded** in the Verified block, batch 67 and
+1. **52 hits are in 17 files, not 18.** Probed: 17 distinct files. (The hits are 51, not 52: corrected in the
+   build's code-check round 1.) **Folded** in the Verified block, batch 67 and
    findings.
 2. **The project-repo hits are file names and URL slugs in the `pdf` and `url` columns**, not report titles.
    **Folded.**

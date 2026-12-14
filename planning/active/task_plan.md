@@ -51,7 +51,7 @@ superseded.
   store and the latest `0280` log; a current date. No gate. Why here: no open move edits the file. Move 26 edits no
   line of it, but its #227 flags segments against the thresholds it states, so **move 26 waits on move 47** (a change
   to an existing row; move 26 already waits on move 25, and move 47 is free).
-- **Batch 67 (#411).** Each of the scan's 52 tree hits (17 files) a narrowed pattern, an allowance or a removal; the
+- **Batch 67 (#411).** Each of the scan's 51 tree hits (17 files) a narrowed pattern, an allowance or a removal; the
   9 in the generated conventions fixed at their source in the skills repository. A removal from a data table, if one
   is needed, edits a file moves 25, 38 and 43 also edit, and is ordered at its gate. Gate: whether the sweep stays in the archive
   or moves to a tracked tool path; for a real identifier, if one is found, whether history is rewritten.

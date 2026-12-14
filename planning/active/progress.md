@@ -10,11 +10,11 @@
 ### Resume
 
 ```
-Continue knowledge#416 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `416-backlog-sweep-2026-12-14`,
+Continue knowledge#416 from its parked PWF baseline. Repo: the main knowledge checkout, branch `416-backlog-sweep-2026-12-14`,
 parked 2026-12-14 by `/planning-init knowledge#416 park review`, branched from origin/main at d18f13c.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd <the main knowledge checkout> && git fetch -q origin
 git worktree list | grep -F '[416-backlog-sweep-2026-12-14]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-416 416-backlog-sweep-2026-12-14 and cd there
 git checkout 416-backlog-sweep-2026-12-14   # fails: the branch is not on origin
@@ -68,3 +68,9 @@ mandate; the merge stays with me.
   46–49) and no `UNKNOWN`; model check clean; #395's title and body and #398's, #310's and #414's bodies edited and
   read back equal to the drafts (#310 had no task list, so its wait line went under a new `## Tasks` heading)
 - Step 8: no PR waits; committed on this branch
+
+## Code-check round 1, 2026-12-14
+
+- Three findings, all reproduced and fixed: the tree scan's hits are 51, not 52 (the file, findings, task plan and
+  plan review); batch 67 no longer says the recurrence rule puts the move first in the table, only in the pass's
+  ranked list; the Resume block names the checkout in words, not by a home path

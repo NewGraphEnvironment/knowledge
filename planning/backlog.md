@@ -153,7 +153,7 @@ against `origin/main` d18f13c3 (`research/tuning/` holds chinook rearing's page 
 hand-written files #413 replaces are all present; `inst/vignette-data/` holds no bundle per key beside
 `chinook_rearing.rds`; the evidence table holds 38 `instream_flow`, `depth` or `velocity` rows from data row 1146 on,
 33 grayling rows and 5 coded `FISH`, and `data/flow_members.csv` lists 26 items; the archived public sweep's `tree`
-scan reports 52 hits in 17 tracked files and 9 in the generated conventions below `CLAUDE.md`'s marker); the open
+scan reports 51 hits in 17 tracked files and 9 in the generated conventions below `CLAUDE.md`'s marker); the open
 work of wet, link, fresh and the skills repository on the new moves' subjects (none bears on them) · the research-file
 check, which flagged four files, all carried: `research/bull_trout_tuned.md` and `research/grayling_rearing_tuned.md`
 by #413 (move 46), `research/flow_requirements.md` by #412 (move 47) and `research/field_gradient.md` by #329; no new
@@ -1401,7 +1401,7 @@ umbrella: one issue, no umbrella filed.
 - [ ] Carried by move 48, #411
 
 #411 (filed 2026-12-12 while checking move 13's branch): the archived public sweep's `tree` scan reports hits in tracked
-files outside any branch's diff. On `origin/main` at this pass it reported 52 hits in 17 files (33 host, 12
+files outside any branch's diff. On `origin/main` at this pass it reported 51 hits in 17 files (33 host, 12
 private-repo, 5 project-repo, 1 database) and 9 in the generated conventions below `CLAUDE.md`'s marker. Read here:
 the host hits are variable and fixture names in two tests and one check script; the private-repo hits name a package
 of ours that is now public, in `DESCRIPTION`, code comments, error messages and `research/run_archive.md`; the
@@ -1409,7 +1409,7 @@ project-repo hits are file names and URL slugs in the `pdf` and `url` columns of
 database hit is one data value of the workbook class table. Each is triaged as the issue asks: a pattern narrowed or an allowance noted in the sweep, or a real identifier
 removed; a removal from a data table, if one is needed, edits a file moves 25, 38 and 43 also edit, and is ordered
 at the gate. The conventions' hits are fixed at their source, in the skills repository, never in place. The scan reported
-the same hits again at this pass, so the recurrence rule puts this move first. The move is its own umbrella: one
+the same hits again at this pass, so the recurrence rule puts it first in this pass's ranked list. The move is its own umbrella: one
 issue, no umbrella filed. Gate: whether the sweep stays in the archive or moves to a tracked tool path, which
 `CLAUDE.md` names; for a real identifier, if the triage finds one, whether the history is rewritten.
 
