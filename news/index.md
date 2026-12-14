@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.12.1
 
 - EcoCat reports filed twice in the group library are merged, and the
   `pine` and `peace` stores are rebuilt through cred
