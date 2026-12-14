@@ -313,7 +313,8 @@ absent, which biases against large-river and lake use and adult chinook in mains
 `scripts/0250` adds the workbooks `0220` parses (`data/fiss_evidence.csv`); most of their electrofished fish are in this
 export (45 of 68 reports match ≥ 90 % by date, place, species and length). A form writes one row per species per pass,
 repeating the pass's seconds and length, so the site tables and `knw_fiss_visits()` read each pass once (#346, #381):
-electrofishing and boat electrofishing on their own, seconds and area summed over the passes, the length the longest
+electrofishing and boat electrofishing on their own (a row with no method counts toward neither), seconds and area
+summed over the passes, the length the longest
 pass's, as for FDIS visits (#386). A pass whose rows disagree on seconds, length or area leaves its site with none (203
 electrofishing sites), and a site with none reads blank, not 0. Report 17042 estimated its totals from a subsample at
 34 high-abundance sites (fractional totals): its 144 totals there, 24,109 fish, are kept apart as `n_estimated`, never

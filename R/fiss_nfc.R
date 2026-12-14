@@ -19,7 +19,8 @@
 #' pass's seconds and length on each species row, so a pass (site × `method_number` × `haul_pass`, a missing number a
 #' value of its own) counts them once. `total_ef_secs` and `total_ef_len_m` read the rows [knw_fiss_method()] reads
 #' as electrofishing, `total_boat_ef_secs` and `total_boat_ef_len_m` those it reads as boat electrofishing; other
-#' methods' seconds are not effort here. Seconds sum over the passes and the length is the longest pass's (the
+#' methods' seconds, and those of a row whose method is blank, are not effort here (a blank method is never guessed,
+#' as [knw_fiss_visits()] reads it), though they still mark `effort_recorded`. Seconds sum over the passes and the length is the longest pass's (the
 #' electrofished length where recorded, else the site's `length_m`); a pass whose rows disagree on seconds, length
 #' or area leaves its site with none, and a site that records none reads `NA`, never 0.
 #'

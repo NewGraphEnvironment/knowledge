@@ -91,8 +91,12 @@ units <- read_csv(f_units, show_col_types = FALSE,
 repeats <- read_csv("data/fdis_repeat_surveys.csv", show_col_types = FALSE, col_types = cols(.default = "c"))
 coll_of <- function(site_visit) as.integer(sub("_.*$", "", site_visit))
 export_coll <- sort(unique(c(coll_of(readRDS(f_sites)$site_visit), coll_of(repeats$site_visit))))
-say("Workbook records against bcfishobs (#333), %s; knowledge %s", format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"),
-    substr(system2("git", c("rev-parse", "HEAD"), stdout = TRUE), 1, 8))
+# the commit the log names holds the code that ran only when the tree is clean: say so when it is not
+dirty <- length(suppressWarnings(system2("git", c("status", "--porcelain", "--untracked-files=no", "--", "R",
+                                                  "data-raw/workbook_bcfishobs_class.R"), stdout = TRUE))) > 0
+say("Workbook records against bcfishobs (#333), %s; knowledge %s%s", format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"),
+    substr(system2("git", c("rev-parse", "HEAD"), stdout = TRUE), 1, 8),
+    if (dirty) " with uncommitted changes to the code it runs" else "")
 say("Inputs: %s (%d rows, md5 %s); the export's collections from %s (md5 %s, the ledger %s) and its repeat copies: %d",
     f_units, nrow(units), substr(unname(tools::md5sum(f_units)), 1, 8), f_sites, substr(md5_sites, 1, 8),
     rec$evidence_ledger[1], length(export_coll))

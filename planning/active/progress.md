@@ -5,7 +5,31 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `394-backlog-move-38-workbook-catch-and-effor` off origin/main
 - Scaffolded PWF baseline from issue #394 with the drafted phases
-- Next: parked 2026-12-06; paste the block under ### Resume into a fresh session
+- Next: parked 2026-12-06; paste the block under ## Phase 1, 2026-12-07 (UTC)
+- Resumed from the park: no plan file moved on main; merged origin/main. The owner's answers to decisions 1-4 read from
+  #394's body (OWNER) and recorded.
+- Members check: batch 56 FREE. Workbooks symlinked, inputs copied after md5 checks, `PGSERVICE=fresh_local`.
+- Baseline: `0220` (five groups) and `0250` reproduce every tracked table (`STAGE=baseline` of
+  `data-raw/fiss_effort_area_check.R`); two reconcile rows name the database, not one.
+- The pass helper and #386 landed in one commit (the decided ambiguity rule covers all three measures, so the
+  seconds could not stay unchanged through a refactor); then #381 and #391 in `knw_fiss_nfc()`; each new test block
+  red on the old reader.
+- `0250` folds labels (#387) and withholds estimates (#391); the class script joins `n_estimated`. Filed #403 (site
+  51767:8). Reran `0220` → commit → `0225` → commit → `0250` → class script → grayling script; the check holds every
+  table to its expected moves. Research files revised.
+- Commits: 854c6483, 13fbd56c, 873b1ba5, 0adb0f64 (0220 outputs), the 0225 outputs, f5d91b9d, c60cb6ad.
+
+## Phase 2, 2026-12-13 (UTC)
+- Decision 5 asked and answered (a). A week passed while it was open; main merged again (no plan file moved).
+- Upstream's weekly build had replaced the 2026-12-01 file: loaded the 2026-12-08 build as `bcfishobs_20261208`.
+- Class script names its output from TABLE, logs the database, reads the 957 FDIS-judged unmatched units. Both loads
+  give every unit the same class. NOTICE, data-raw README, CLAUDE.md and research revised.
+- Commit: cbd54992.
+
+## Phase 3, 2026-12-13 (UTC)
+- NEWS bullet; full suite 3,095 pass, 0 fail; the branch's added lints fixed (6a5c9b13); `/code-check branch` started.
+
+### Resume into a fresh session
 
 ### Resume
 

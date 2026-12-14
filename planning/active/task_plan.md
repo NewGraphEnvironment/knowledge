@@ -90,6 +90,9 @@ No plan gate in this pane: a `park review` dispatched by the coordinator, which 
    multi-pass site where some passes lack an area sums those present.
 4. **#384, now or after fresh's loader is fixed: (a).** Now, from upstream's processed file into
    `bcfishobs_20261201.observations` in this machine's local database.
+2b. **A row with a blank method: no method's effort** (the owner, at the branch review's round 1, 2026-12-14). Its
+   seconds count toward neither electrofishing column, as `knw_fiss_visits()` has read them since #346; four sites
+   that recorded seconds only on such rows (19090:1, 19092:2, :3, :4) read blank. Documented, not guessed.
 5. **#384, whether the second reading is a table of its own: (a)** (the owner, asked at Phase 2, 2026-12-13). A
    tracked `data/fiss_bcfishobs_class_<yyyymmdd>.csv` named from `TABLE`, beside the current one, with its
    `inst/NOTICE.md` row.

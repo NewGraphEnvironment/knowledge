@@ -17,7 +17,8 @@ be character, as the sheets give them.}
 }
 \value{
 A tibble, one row per \code{site_key}: \code{methods_used}, \code{n_records}, \code{total_ef_secs}, \code{total_ef_len_m},
-\code{total_boat_ef_secs}, \code{total_boat_ef_len_m}, \code{max_soak_time}, \code{total_fish}, \code{fish_counted}, \code{species_list}, \code{any_no_fish}, \code{any_caught},
+\code{total_boat_ef_secs}, \code{total_boat_ef_len_m}, \code{max_soak_time}, \code{total_fish}, \code{fish_counted}, \code{species_list},
+\code{any_no_fish}, \code{any_caught},
 \code{species_caught}, \code{effort_recorded}, \code{comments_fish}, \code{nfc_conflict}, \code{nfc}, \code{nfc_source}.
 }
 \description{
@@ -41,7 +42,8 @@ Effort is read per method and per pass, by the pass reader \code{\link[=knw_fiss
 pass's seconds and length on each species row, so a pass (site × \code{method_number} × \code{haul_pass}, a missing number a
 value of its own) counts them once. \code{total_ef_secs} and \code{total_ef_len_m} read the rows \code{\link[=knw_fiss_method]{knw_fiss_method()}} reads
 as electrofishing, \code{total_boat_ef_secs} and \code{total_boat_ef_len_m} those it reads as boat electrofishing; other
-methods' seconds are not effort here. Seconds sum over the passes and the length is the longest pass's (the
+methods' seconds, and those of a row whose method is blank, are not effort here (a blank method is never guessed,
+as \code{\link[=knw_fiss_visits]{knw_fiss_visits()}} reads it), though they still mark \code{effort_recorded}. Seconds sum over the passes and the length is the longest pass's (the
 electrofished length where recorded, else the site's \code{length_m}); a pass whose rows disagree on seconds, length
 or area leaves its site with none, and a site that records none reads \code{NA}, never 0.
 

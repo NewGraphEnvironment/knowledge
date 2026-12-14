@@ -14,7 +14,8 @@
 #                   its expected moves (each hold() call below names them), with data/fiss_evidence.csv,
 #                   data/fiss_stage_vs_class.csv and the Step 2 and Step 3 forms byte-identical; then the reads:
 #     - the effort the site tables carry against a distinct-pass sum taken straight from the forms, written here
-#       without the package: electrofishing and boat electrofishing each, a pass (site x method_number x haul_pass, a
+#       without the package: electrofishing and boat electrofishing each (a row with a blank method is neither, by
+#       the owner's call on #394's branch review; the four sites that recorded seconds only on such rows are listed), a pass (site x method_number x haul_pass, a
 #       missing number a value of its own) counted once, a pass whose rows disagree on seconds, length or area leaving
 #       its site with none of the three, length the longest pass's, area the sum of the passes that record one;
 #     - site 17042:72's site-table seconds read 327 (1,962 before, its six species rows each repeating one pass);
@@ -98,7 +99,13 @@ gpkg_tab <- function(f) {
   tibble::as_tibble(d)
 }
 say("Move 38's workbook reads (#394), stage %s, %s; knowledge %s, against BASE %s", stage,
-    format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"), substr(git_out(c("rev-parse", "HEAD")), 1, 8),
+    format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"),
+    paste0(substr(git_out(c("rev-parse", "HEAD")), 1, 8),
+           if (length(git_out(c("status", "--porcelain", "--untracked-files=no", "--", "R", "data-raw")))) {
+             " with uncommitted changes to the code it runs"
+           } else {
+             ""
+           }),
     substr(base, 1, 8))
 
 group_files <- c("fiss_sites_%s_all.csv", "fiss_sites_%s.csv", "fiss_step2_fishcoll_%s.csv", "fiss_step3_fish_%s.csv",
@@ -239,6 +246,14 @@ if (stage == "rerun") {
     say("    %s: %d sites with seconds, %d with a length; %d sites left without by an ambiguous pass", k,
         sum(!is.na(f$secs)), sum(!is.na(f$len_m)), sum(f$ambiguous))
   }
+  # a blank method is no method's effort: the sites whose only seconds sit on such rows read none
+  blank_only <- forms |>
+    filter(!is.na(num(ef_seconds))) |>
+    group_by(site_key) |>
+    filter(all(is.na(sampling_method))) |>
+    summarise(rows = n(), seconds = sum(num(ef_seconds)), .groups = "drop")
+  say("  sites whose seconds are all on rows with a blank method, read as no method's effort: %s",
+      paste(sprintf("%s (%d rows, %g s)", blank_only$site_key, blank_only$rows, blank_only$seconds), collapse = "; "))
   s72 <- num(site_tab$total_ef_secs[site_tab$site_key == "17042:72"])
   site_base <- bind_rows(lapply(wsgs, function(w) rd(at_base(group_csv(w)[1]))))
   old72 <- num(site_base$total_ef_secs[site_base$site_key == "17042:72"][1])
