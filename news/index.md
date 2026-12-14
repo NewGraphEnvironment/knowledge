@@ -1,5 +1,29 @@
 # Changelog
 
+## knowledge (development version)
+
+- EcoCat reports filed twice in the group library are merged, and the
+  `pine` and `peace` stores are rebuilt through cred
+  ([\#382](https://github.com/NewGraphEnvironment/knowledge/issues/382):
+  [\#372](https://github.com/NewGraphEnvironment/knowledge/issues/372),
+  [\#373](https://github.com/NewGraphEnvironment/knowledge/issues/373),
+  [\#375](https://github.com/NewGraphEnvironment/knowledge/issues/375),
+  [\#376](https://github.com/NewGraphEnvironment/knowledge/issues/376)).
+  36 duplicate copies are merged into the 29 items kept
+  (`data/zotero_attachment_verdicts.csv`), and a `merge-items` row of
+  `0275` can now move named attachments of the dropped copy onto the
+  kept item first. `fraser` drops the 11 copies whose text is their
+  harvest-named twin’s (283 to 272 documents), no `fraser` document
+  joins its item ambiguously, and `0153` finds no report ambiguous.
+  `pine` (5 documents) and `peace` (98) are built from collections of
+  their own, every document with text: Tredger & Wightman 1977 is OCRed,
+  and New Graph’s five Peace and Parsnip reports are read from their own
+  group items, the four whose repositories publish a PDF from that PDF.
+  `data/zotero_key_map.csv` now covers `fraser` alone. Where a dropped
+  key is cited in a report’s text, that report has an issue naming the
+  swap; the 17 scans `peace` skips as no text are
+  [\#397](https://github.com/NewGraphEnvironment/knowledge/issues/397).
+
 ## knowledge 0.12.0
 
 - One research page per tuned key, generated from the tracked tables
