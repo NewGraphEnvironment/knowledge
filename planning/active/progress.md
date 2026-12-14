@@ -55,3 +55,16 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phases 1 and 2, 2026-12-14
+
+- Resumed on this machine's worktree; merged `origin/main` (c5335195): move 35 (#382) ticked by PR #418 since the park
+- Step 5's re-list at the go: #372, #373, #375, #376 and #382 closed since the report (done in PR #418), written to
+  `## Closed and transferred` and the `**Verified:**` line; #419 and #420 filed since the report, left for the next
+  pass; no `GO-MERGED`
+- The draft diff applied cleanly on the merged file; coverage: all 89 frozen issues placed but #416
+- Step 6: four bodies drafted after the go and scanned with the file: clean
+- Step 7: tick check clean on a copy; `lanes` prints the six planned clashes (8–49, 27–49, 38–49, 44–46, 44–49,
+  46–49) and no `UNKNOWN`; model check clean; #395's title and body and #398's, #310's and #414's bodies edited and
+  read back equal to the drafts (#310 had no task list, so its wait line went under a new `## Tasks` heading)
+- Step 8: no PR waits; committed on this branch

@@ -119,24 +119,24 @@ Public repo: the file and the four revised bodies will be scanned before writing
 
 ## Phase 1: Write the pass
 
-- [ ] `git fetch -q origin && git merge origin/main`: a move that merged since the park (move 35's PR is in flight)
+- [x] `git fetch -q origin && git merge origin/main`: a move that merged since the park (move 35's PR is in flight)
   ticks its row on `main`, which the draft's patch must sit on
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
   `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or
   empty
-- [ ] `/backlog-sweep` step 5: the re-list against the frozen set (each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` applied
+- [x] `/backlog-sweep` step 5: the re-list against the frozen set (each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` applied
   as that step says), then `planning/backlog.md` from `findings.md`'s `## Draft diff` (`patch`), any hunk that no
   longer applies resolved by hand to the same text; the coverage check with `SWEEP_ISSUE=416`
-- [ ] `/backlog-sweep` step 6: the four revised bodies (#395, #398, #310, #414) drafted as `umbrella_<N>.md` under
+- [x] `/backlog-sweep` step 6: the four revised bodies (#395, #398, #310, #414) drafted as `umbrella_<N>.md` under
   the git dir after the go and counted (`UMBRELLAS=4`), then the scan of the file and those drafts
 
 ## Phase 2: File and record
 
-- [ ] `/backlog-sweep` step 7: no umbrella to file; #395's title and body, and #398's, #310's and #414's bodies,
+- [x] `/backlog-sweep` step 7: no umbrella to file; #395's title and body, and #398's, #310's and #414's bodies,
   edited to the scanned drafts, as the report shows them; no closure to comment;
   the tick check on a copy, `lanes` on the file (it must print the six clashes the report names and no other new one),
   and the model check
-- [ ] `/backlog-sweep` step 8 on this branch, never the default branch: `prwaits` and `unwait` for any merged PR, the
+- [x] `/backlog-sweep` step 8 on this branch, never the default branch: `prwaits` and `unwait` for any merged PR, the
   commit, no push to `main`
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 
