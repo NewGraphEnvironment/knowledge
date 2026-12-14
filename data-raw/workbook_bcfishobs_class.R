@@ -99,11 +99,13 @@ git_out <- function(args) {
   if (!is.null(attr(out, "status"))) stop("git ", paste(args, collapse = " "), " failed", call. = FALSE)
   out
 }
-# untracked files count: load_all() sources a new file under R/ as readily as a tracked one
-dirty <- length(git_out(c("status", "--porcelain", "--untracked-files=all", "--", "R",
+# the code and tracked tables it reads, untracked files counted: load_all() sources a new file under R/ as readily as a
+# tracked one (data/'s ignored caches do not show)
+dirty <- length(git_out(c("status", "--porcelain", "--untracked-files=all", "--", "R", "data",
                           "data-raw/workbook_bcfishobs_class.R"))) > 0
 say("Workbook records against bcfishobs (#333), %s; knowledge %s%s", format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"),
-    substr(git_out(c("rev-parse", "HEAD")), 1, 8), if (dirty) " with uncommitted changes to the code it runs" else "")
+    substr(git_out(c("rev-parse", "HEAD")), 1, 8),
+    if (dirty) " with uncommitted changes to the code or tables it reads" else "")
 say("Inputs: %s (%d rows, md5 %s); the export's collections from %s (md5 %s, the ledger %s) and its repeat copies: %d",
     f_units, nrow(units), substr(unname(tools::md5sum(f_units)), 1, 8), f_sites, substr(md5_sites, 1, 8),
     rec$evidence_ledger[1], length(export_coll))

@@ -103,10 +103,12 @@ gpkg_tab <- function(f) {
 say("Move 38's workbook reads (#394), stage %s, %s; knowledge %s, against BASE %s", stage,
     format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"),
     paste0(substr(git_out(c("rev-parse", "HEAD")), 1, 8),
-           # untracked files count: load_all() sources a new file under R/ as readily as a tracked one
-           if (length(git_out(c("status", "--porcelain", "--untracked-files=all", "--", "R",
+           # the code and tracked tables it reads, untracked files counted: load_all() sources a new file under R/
+           # (data/'s ignored caches do not show); a rerun is checked before its tables are committed, so a dirty data/
+           # is expected there and says which tables the log describes
+           if (length(git_out(c("status", "--porcelain", "--untracked-files=all", "--", "R", "data",
                                 "data-raw/fiss_effort_area_check.R")))) {
-             " with uncommitted changes to the code it runs"
+             " with uncommitted changes to the code or tables it reads"
            } else {
              ""
            }),
