@@ -12,6 +12,11 @@ Columbia for the keymap, its towns (Natural Resources Canada's geographical name
 bundled data, over Esri's topographic map blended with its shaded relief (fetched as it runs), and
 `make_hexsticker.R` the hex sticker; rerun the first two after `vignette_chinook.R`.
 
+`tuning_reports.R` writes `research/tuning/`: one research page per tuned key with a block in
+`research/tuning/blocks/`, and the table across every key, from the tracked tables alone (#232). Rerun it after a
+promotion (`scripts/0335`), or after editing a block; `tests/testthat/test-tuning-report.R` fails until the committed
+pages equal a fresh run.
+
 Four scripts are checks, not data: each proves that a faster or different path returns what the reference path
 returns, and writes its verdict to `scripts/logs/habitat/`. `walk_bank_check.R` holds the walk's bank rule to fresh's
 `frs_near_river()` on one group (#73). `walk_batch_check.R` holds the batched walk to the one-query-per-start walk on
