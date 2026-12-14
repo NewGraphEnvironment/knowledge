@@ -174,7 +174,7 @@ leaves the pull request: tick nothing, and leave #384 out of the PR's closing li
 
 - [x] `NEWS.md` bullet under the development heading (no version change; `Bump:` line in the PR body)
 - [x] `/code-check branch`, three-round floor
-- [ ] `/planning-archive`, then `/gh-pr-push`: `Closes #381`, `Closes #386`, `Closes #387`, `Closes #391`,
+- [x] `/planning-archive`, then `/gh-pr-push`: `Closes #381`, `Closes #386`, `Closes #387`, `Closes #391`,
   `Closes #384` (unless decision 4 is (b)), `Closes #394`
 
 ## Validation
@@ -182,7 +182,7 @@ leaves the pull request: tick nothing, and leave #384 out of the PR's closing li
 - [x] Tests pass (`devtools::test()`, error grep)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: the baseline rerun reproduces every tracked table before the fixes, by the stated rule; each
 reader fix carries a test that fails on main (restore the bug, watch it go red); #387 and #391, script changes with no
