@@ -86,7 +86,7 @@ the second reading is a table of its own.
 
 ## Measured in the rerun (2026-12-07 UTC, m4, `fwapg` via `PGSERVICE=fresh_local`, published run 20261102_203300-60ab009d)
 
-Logs: `scripts/logs/fdis/20261213_fiss_effort_area.txt` (rerun, after the lint tidy; the same numbers as the first rerun) and `20261206_fiss_effort_area-baseline.txt`.
+Logs: `scripts/logs/fdis/20261214_fiss_effort_area.txt` (rerun, after the lint tidy; the same numbers as the first rerun) and `20261206_fiss_effort_area-baseline.txt`.
 
 - Baseline: `0220` (five groups, about 1 min) and `0250` (11 s) on the code before the fixes reproduce every tracked CSV
   byte for byte and every site GeoPackage by content. Each group's reconcile differs in two rows, not one:
@@ -126,6 +126,6 @@ Logs: `scripts/logs/fdis/20261213_fiss_effort_area.txt` (rerun, after the lint t
 - 375,963 records (the snapshot 375,959), newest real date 2026-10-10 in both; by key 1,799 added and 1,795 dropped.
 - The class run on it gives every unit the class it takes on the snapshot (same counts, same sensitivity table); 227
   matched records carry a new key and 48 rows match another record of the same unit. Logs
-  `scripts/logs/fdis/20261213_workbook_bcfishobs_class.txt` (snapshot) and `-bcfishobs_20261208.txt`.
+  `scripts/logs/fdis/20261214_workbook_bcfishobs_class.txt` (snapshot) and `-bcfishobs_20261208.txt`.
 - The 957 units `0250` judges FDIS surveys that match no record: 658 with no record of their report at the site that
   day, 299 with records of other species there, none of theirs. Identical on both loads.

@@ -340,5 +340,5 @@ the table above holds on either: 1,799 records are new and 1,795 gone by key, bu
 matched records carry a new key, and 48 rows match another record of the same unit). The unmatched share is not the
 snapshot's age. Of the 957 units `0250` judges FDIS surveys that match no record, 658 have no record of their report at
 the site that day and 299 have records of other species there but not theirs (logs
-`scripts/logs/fdis/20261213_workbook_bcfishobs_class*`). The fresh load speaks only to what bcfishobs builds from the
+`scripts/logs/fdis/20261214_workbook_bcfishobs_class*`). The fresh load speaks only to what bcfishobs builds from the
 Province's layer; it cannot show records the layer itself lacks.
