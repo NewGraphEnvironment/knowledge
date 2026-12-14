@@ -86,7 +86,7 @@ the second reading is a table of its own.
 
 ## Measured in the rerun (2026-12-07 UTC, m4, `fwapg` via `PGSERVICE=fresh_local`, published run 20261102_203300-60ab009d)
 
-Log: `scripts/logs/fdis/20261206_fiss_effort_area.txt` (rerun) and `-baseline.txt`.
+Logs: `scripts/logs/fdis/20261213_fiss_effort_area.txt` (rerun, after the lint tidy; the same numbers as the first rerun) and `20261206_fiss_effort_area-baseline.txt`.
 
 - Baseline: `0220` (five groups, about 1 min) and `0250` (11 s) on the code before the fixes reproduce every tracked CSV
   byte for byte and every site GeoPackage by content. Each group's reconcile differs in two rows, not one:

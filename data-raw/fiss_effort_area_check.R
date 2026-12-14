@@ -6,12 +6,13 @@
 #   STAGE=baseline  after 0220 (every group) and 0250 rerun on the code before the fixes: the rerun reproduces the
 #                   tracked tables at BASE. CSVs byte-identical, bar the two rows of each group's fiss_xls_reconcile.csv
 #                   that name the database (`clip_polygon_source`, the clip's current_database(); `enumerate_db_source`,
-#                   whose `expected` cell an older 0220 wrote as the source and today's writes blank); GeoPackages equal by
-#                   content (attributes and geometry), since 0220 stamps gpkg_contents.last_change from the clock.
+#                   whose `expected` cell an older 0220 wrote as the source and today's writes blank); GeoPackages
+#                   equal by content (attributes and geometry), since 0220 stamps gpkg_contents.last_change from the
+#                   clock.
 #   STAGE=rerun     (the default) after the fixed 0220, 0225, 0250, data-raw/workbook_bcfishobs_class.R and
 #                   data-raw/grayling_workbook_use.R: each tracked table against BASE, stopping on any column outside
-#                   its expected moves (listed in `moves` below), with data/fiss_evidence.csv, data/fiss_stage_vs_class.csv
-#                   and the Step 2 and Step 3 forms byte-identical; then the reads themselves:
+#                   its expected moves (each hold() call below names them), with data/fiss_evidence.csv,
+#                   data/fiss_stage_vs_class.csv and the Step 2 and Step 3 forms byte-identical; then the reads:
 #     - the effort the site tables carry against a distinct-pass sum taken straight from the forms, written here
 #       without the package: electrofishing and boat electrofishing each, a pass (site x method_number x haul_pass, a
 #       missing number a value of its own) counted once, a pass whose rows disagree on seconds, length or area leaving
@@ -40,8 +41,8 @@ base <- Sys.getenv("BASE", "770dfe4183de3781f00125aec5f8f9729ab30e3a")   # origi
 stage <- Sys.getenv("STAGE", "rerun")
 stopifnot("STAGE is baseline or rerun" = stage %in% c("baseline", "rerun"))
 wsgs <- c("cotr", "lnth", "pine", "unth", "upce")
-path_log <- .knw_free_path(file.path("scripts/logs/fdis", paste0(format(Sys.Date(), "%Y%m%d"), "_fiss_effort_area",
-                                                                if (stage == "baseline") "-baseline", ".txt")))
+log_name <- paste0(format(Sys.Date(), "%Y%m%d"), "_fiss_effort_area", if (stage == "baseline") "-baseline", ".txt")
+path_log <- .knw_free_path(file.path("scripts/logs/fdis", log_name))
 log_lines <- character()
 say <- function(...) {
   x <- sprintf(...)
@@ -82,8 +83,8 @@ compare <- function(old, new, key) {
   o <- old[match(both, k_old), , drop = FALSE]
   n <- new[match(both, k_new), , drop = FALSE]
   cols <- setdiff(intersect(names(old), names(new)), key)
-  changed <- vapply(cols, function(cl) sum(!(o[[cl]] == n[[cl]] | (is.na(o[[cl]]) & is.na(n[[cl]]))) |
-                                             xor(is.na(o[[cl]]), is.na(n[[cl]])), na.rm = TRUE), integer(1))
+  differs <- function(a, b) xor(is.na(a), is.na(b)) | (!is.na(a) & !is.na(b) & a != b)
+  changed <- vapply(cols, function(cl) sum(differs(o[[cl]], n[[cl]])), integer(1))
   list(only_old = sum(!k_old %in% k_new), only_new = sum(!k_new %in% k_old), changed = changed[changed > 0],
        cols_only_old = setdiff(names(old), names(new)), cols_only_new = setdiff(names(new), names(old)))
 }
@@ -100,9 +101,9 @@ say("Move 38's workbook reads (#394), stage %s, %s; knowledge %s, against BASE %
     format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"), substr(git_out(c("rev-parse", "HEAD")), 1, 8),
     substr(base, 1, 8))
 
-group_csv <- function(w) file.path("data", w, paste0(c("fiss_sites_%s_all.csv", "fiss_sites_%s.csv",
-                                                         "fiss_step2_fishcoll_%s.csv", "fiss_step3_fish_%s.csv",
-                                                         "fiss_xls_parse_log.csv"), "") |> sprintf(w))
+group_files <- c("fiss_sites_%s_all.csv", "fiss_sites_%s.csv", "fiss_step2_fishcoll_%s.csv", "fiss_step3_fish_%s.csv",
+                 "fiss_xls_parse_log.csv")
+group_csv <- function(w) file.path("data", w, sprintf(group_files, w))
 evidence_csv <- c("data/fiss_evidence.csv", "data/fiss_fdis_overlap.csv", "data/fiss_stage_vs_class.csv",
                   "data/fiss_evidence_reconcile.csv", "data/fiss_site_species.csv")
 db_rows <- c("clip_polygon_source", "enumerate_db_source")
@@ -146,8 +147,7 @@ if (stage == "rerun") {
         if (length(cmp$changed)) paste(sprintf("%s %d", names(cmp$changed), cmp$changed), collapse = ", ") else "none",
         if (length(cmp$cols_only_new)) paste(cmp$cols_only_new, collapse = ", ") else "none")
     check(!length(cmp$cols_only_old), paste(f, "keeps every column"))
-    check(all(cmp$cols_only_new %in% cols_new), paste(f, "gains only", paste(c(cols_new, "no column")[1],
-                                                                              collapse = ", ")))
+    check(all(cmp$cols_only_new %in% cols_new), paste(f, "gains only its expected columns"))
     check(all(names(cmp$changed) %in% cols_move), paste(f, "moves only its expected columns"))
     if (!rows_move) check(cmp$only_old == 0 && cmp$only_new == 0, paste(f, "keeps its rows"))
     invisible(cmp)
@@ -185,7 +185,7 @@ if (stage == "rerun") {
   ss_new <- ss_key(rd("data/fiss_site_species.csv"))
   # a code row and a label row the fold now reads as that code were two units at BASE and are one now
   merged <- ss_old |> group_by(site_key, species_key, method) |> filter(n() > 1) |> ungroup()
-  say("  data/fiss_site_species.csv: %d rows at BASE fold into %d now (a code beside the label the fold reads as it): %s",
+  say("  data/fiss_site_species.csv: %d rows at BASE fold into %d now (a code beside a label read as it): %s",
       nrow(merged), nrow(distinct(merged, site_key, species_key, method)),
       paste(unique(sprintf("%s %s %s", merged$site_key, merged$species_key, merged$method)), collapse = "; "))
   mk <- function(d) paste(d$site_key, d$species_key, d$method)
@@ -196,23 +196,23 @@ if (stage == "rerun") {
        c("n_caught", "ef_seconds", "ef_area_m2", "ef_fished_length_m", "species_code", "class", "reason",
          "distance_m", "record_in_export", "record_units", "fshclctn_id", "fish_observation_point_id", "methods",
          "in_fdis"), "n_estimated", rows_move = TRUE)
-  hold("data/gr_use_workbook.csv", c("variable", "class"), setdiff(names(rd("data/gr_use_workbook.csv")),
-                                                                 c("variable", "class")))
+  gr_cols <- setdiff(names(rd("data/gr_use_workbook.csv")), c("variable", "class"))
+  hold("data/gr_use_workbook.csv", c("variable", "class"), gr_cols)
 
   # ---- 2. the site tables' effort against the forms, read without the package ----
   say("")
   say("2. The site tables' effort against a distinct-pass reading of the forms, written here without the package")
   forms <- bind_rows(lapply(wsgs, function(w) rd(group_csv(w)[3]))) |> distinct()
-  n <- function(x) suppressWarnings(as.numeric(x))
+  num <- function(x) suppressWarnings(as.numeric(x))
   na_cell <- function(x) ifelse(x %in% c("", "NA", "na", "n/a", "N/A", "UN", "-"), NA, x)   # 0250's na_str
   forms[] <- lapply(forms, na_cell)
   m <- tolower(gsub("\\s+", " ", trimws(forms$sampling_method)))
   forms$read_as <- ifelse(m %in% c("ef", "electrofishing"), "ef", ifelse(m %in% "boat electrofishing", "boat_ef", NA))
-  len <- ifelse(is.na(n(forms$ef_length_m)), n(forms$length_m), n(forms$ef_length_m))
-  wid <- ifelse(is.na(n(forms$ef_width_m)), n(forms$width_m), n(forms$ef_width_m))
+  len <- ifelse(is.na(num(forms$ef_length_m)), num(forms$length_m), num(forms$ef_length_m))
+  wid <- ifelse(is.na(num(forms$ef_width_m)), num(forms$width_m), num(forms$ef_width_m))
   passes <- forms |>
-    mutate(sec = n(ef_seconds), len = len, area = len * wid,
-           pass = paste(coalesce(method_number, "NA"), coalesce(as.character(n(haul_pass)), "NA"))) |>
+    mutate(sec = num(ef_seconds), len = len, area = len * wid,
+           pass = paste(coalesce(method_number, "NA"), coalesce(as.character(num(haul_pass)), "NA"))) |>
     filter(!is.na(read_as)) |>
     group_by(read_as, site_key, pass) |>
     summarise(amb = n_distinct(na.omit(sec)) > 1 | n_distinct(na.omit(len)) > 1 | n_distinct(na.omit(area)) > 1,
@@ -230,7 +230,7 @@ if (stage == "rerun") {
     f <- filter(from_forms, read_as == k)
     i <- match(site_tab$site_key, f$site_key)
     for (v in c("secs", "len_m")) {
-      tab <- n(site_tab[[paste0("total_", k, "_", v)]])
+      tab <- num(site_tab[[paste0("total_", k, "_", v)]])
       frm <- f[[v]][i]
       check(identical(is.na(tab), is.na(frm)) && isTRUE(all.equal(tab[!is.na(tab)], frm[!is.na(frm)])),
             sprintf("total_%s_%s equals the forms' reading at every site (%d sites with a value, sum %s)", k, v,
@@ -239,24 +239,21 @@ if (stage == "rerun") {
     say("    %s: %d sites with seconds, %d with a length; %d sites left without by an ambiguous pass", k,
         sum(!is.na(f$secs)), sum(!is.na(f$len_m)), sum(f$ambiguous))
   }
-  s72 <- n(site_tab$total_ef_secs[site_tab$site_key == "17042:72"])
-  old72 <- n(rd(at_base("data/upce/fiss_sites_upce_all.csv")) |> filter(site_key == "17042:72") |> pull(total_ef_secs))
+  s72 <- num(site_tab$total_ef_secs[site_tab$site_key == "17042:72"])
+  site_base <- bind_rows(lapply(wsgs, function(w) rd(at_base(group_csv(w)[1]))))
+  old72 <- num(site_base$total_ef_secs[site_base$site_key == "17042:72"][1])
   check(identical(s72, 327) && identical(old72, 1962), sprintf("site 17042:72 reads %s s (%s at BASE)", s72, old72))
-  site_old <- bind_rows(lapply(wsgs, function(w) rd(at_base(group_csv(w)[1])))) |>
-    distinct(site_key, total_ef_secs, total_ef_len_m)
-  mv <- inner_join(site_old, site_tab, by = "site_key", suffix = c("_old", "_new"))
-  tbl(tibble::tibble(
-    column = c("total_ef_secs", "total_ef_len_m"),
-    sites_moved = c(sum(n(mv$total_ef_secs_old) != n(mv$total_ef_secs_new), na.rm = TRUE),
-                    sum(n(mv$total_ef_len_m_old) != n(mv$total_ef_len_m_new), na.rm = TRUE)),
-    zero_to_blank = c(sum(n(mv$total_ef_secs_old) %in% 0 & is.na(n(mv$total_ef_secs_new))),
-                      sum(n(mv$total_ef_len_m_old) %in% 0 & is.na(n(mv$total_ef_len_m_new)))),
-    value_to_blank = c(sum(n(mv$total_ef_secs_old) > 0 & is.na(n(mv$total_ef_secs_new)), na.rm = TRUE),
-                       sum(n(mv$total_ef_len_m_old) > 0 & is.na(n(mv$total_ef_len_m_new)), na.rm = TRUE)),
-    fell = c(sum(n(mv$total_ef_secs_new) < n(mv$total_ef_secs_old), na.rm = TRUE),
-             sum(n(mv$total_ef_len_m_new) < n(mv$total_ef_len_m_old), na.rm = TRUE)),
-    rose = c(sum(n(mv$total_ef_secs_new) > n(mv$total_ef_secs_old), na.rm = TRUE),
-             sum(n(mv$total_ef_len_m_new) > n(mv$total_ef_len_m_old), na.rm = TRUE))))
+  mv <- inner_join(distinct(site_base, site_key, total_ef_secs, total_ef_len_m), site_tab, by = "site_key",
+                   suffix = c("_old", "_new"))
+  # how each column moved, site by site: a value to another, a 0 or a value to blank, down or up
+  moves_of <- function(col) {
+    a <- num(mv[[paste0(col, "_old")]])
+    b <- num(mv[[paste0(col, "_new")]])
+    tibble::tibble(column = col, value_changed = sum(a != b, na.rm = TRUE), zero_to_blank = sum(a %in% 0 & is.na(b)),
+                   value_to_blank = sum(a > 0 & is.na(b), na.rm = TRUE), fell = sum(b < a, na.rm = TRUE),
+                   rose = sum(b > a, na.rm = TRUE))
+  }
+  tbl(bind_rows(moves_of("total_ef_secs"), moves_of("total_ef_len_m")))
 
   # ---- 3. knw_fiss_visits() before and after, on the evidence 0310 places ----
   say("")
@@ -265,8 +262,8 @@ if (stage == "rerun") {
   old_env <- new.env(parent = asNamespace("knowledge"))
   eval(parse(text = old_src), envir = old_env)
   ev <- read_csv("data/fiss_evidence.csv", show_col_types = FALSE, col_types = cols(site_visit = "c"), guess_max = 1e5)
-  s2_all <- bind_rows(lapply(wsgs, function(w) read_csv(group_csv(w)[3], show_col_types = FALSE,
-                                                        col_types = cols(.default = "c"))))
+  read_form <- function(w) read_csv(group_csv(w)[3], show_col_types = FALSE, col_types = cols(.default = "c"))
+  s2_all <- bind_rows(lapply(wsgs, read_form))
   fw_old <- old_env$knw_fiss_visits(ev, s2_all)
   fw_new <- knw_fiss_visits(ev, s2_all)
   key <- c("site_visit", "species_code", "method")
@@ -278,16 +275,11 @@ if (stage == "rerun") {
                       area_o = fw_old$area_m2, area_n = fw_new$area_m2,
                       len_o = fw_old$fished_length_m, len_n = fw_new$fished_length_m,
                       sc_o = fw_old$scores, sc_n = fw_new$scores)
-  diff_n <- function(a, b) sum(xor(is.na(a), is.na(b)) | (!is.na(a) & !is.na(b) & a != b))
-  tbl(tibble::tibble(
-    measure = c("fishing_time_s", "area_m2", "fished_length_m"),
-    rows_moved = c(diff_n(d$sec_o, d$sec_n), diff_n(d$area_o, d$area_n), diff_n(d$len_o, d$len_n)),
-    sites_moved = c(n_distinct(d$site_visit[xor(is.na(d$sec_o), is.na(d$sec_n)) |
-                                              (!is.na(d$sec_o) & !is.na(d$sec_n) & d$sec_o != d$sec_n)]),
-                    n_distinct(d$site_visit[xor(is.na(d$area_o), is.na(d$area_n)) |
-                                              (!is.na(d$area_o) & !is.na(d$area_n) & d$area_o != d$area_n)]),
-                    n_distinct(d$site_visit[xor(is.na(d$len_o), is.na(d$len_n)) |
-                                              (!is.na(d$len_o) & !is.na(d$len_n) & d$len_o != d$len_n)]))))
+  differs <- function(a, b) xor(is.na(a), is.na(b)) | (!is.na(a) & !is.na(b) & a != b)
+  moved_rows <- function(a, b) c(rows_moved = sum(differs(a, b)), sites_moved = n_distinct(d$site_visit[differs(a, b)]))
+  tbl(cbind(measure = c("fishing_time_s", "area_m2", "fished_length_m"),
+            as.data.frame(rbind(moved_rows(d$sec_o, d$sec_n), moved_rows(d$area_o, d$area_n),
+                                moved_rows(d$len_o, d$len_n)))))
   say("  rows that score: %d at BASE, %d now (%d stop, %d start)", sum(d$sc_o), sum(d$sc_n), sum(d$sc_o & !d$sc_n),
       sum(!d$sc_o & d$sc_n))
   say("  scoring rows inside the tuning's area range (%g to %g m2): %d at BASE, %d now; %d leave it, %d enter it",
@@ -307,7 +299,7 @@ if (stage == "rerun") {
   # ---- 4. report 17042's estimates (#391) and the labels left unread (#387) ----
   say("")
   say("4. Estimates and labels")
-  tot <- n(forms$total_number)
+  tot <- num(forms$total_number)
   frac_sites <- unique(forms$site_key[!is.na(tot) & tot %% 1 != 0])
   est <- !is.na(tot) & forms$site_key %in% frac_sites
   say("  estimated totals in the forms: %d rows at %d sites of report(s) %s, %s fish", sum(est), length(frac_sites),
@@ -316,11 +308,11 @@ if (stage == "rerun") {
   check(sum(est) == 144 && near(sum(tot[est])) && length(frac_sites) == 34,
         "144 estimated rows at report 17042's 34 sites, 24,109.42 fish (the plan's count)")
   ss <- read_csv("data/fiss_site_species.csv", show_col_types = FALSE, col_types = cols(.default = "c"))
-  check(isTRUE(all.equal(sum(n(ss$n_estimated), na.rm = TRUE), sum(tot[est]))) &&
-          all(is.na(n(ss$n_caught[!is.na(n(ss$n_estimated))]))),
+  check(isTRUE(all.equal(sum(num(ss$n_estimated), na.rm = TRUE), sum(tot[est]))) &&
+          all(is.na(num(ss$n_caught[!is.na(num(ss$n_estimated))]))),
         "data/fiss_site_species.csv keeps 24,109.42 fish as n_estimated, n_caught blank on those rows")
   cl <- read_csv("data/fiss_bcfishobs_class.csv", show_col_types = FALSE, col_types = cols(.default = "c"))
-  check(isTRUE(all.equal(sum(n(distinct(cl, site_key, species_code, n_estimated)$n_estimated), na.rm = TRUE),
+  check(isTRUE(all.equal(sum(num(distinct(cl, site_key, species_code, n_estimated)$n_estimated), na.rm = TRUE),
                          sum(tot[est]))), "data/fiss_bcfishobs_class.csv keeps the same 24,109.42 fish as n_estimated")
   s3 <- bind_rows(lapply(wsgs, function(w) rd(group_csv(w)[4]))) |> distinct()
   s3[] <- lapply(s3, na_cell)
@@ -332,7 +324,8 @@ if (stage == "rerun") {
       paste(sprintf("%s=%d", names(unread), unread), collapse = "; "))
   rc <- rd("data/fiss_evidence_reconcile.csv")
   check(identical(rc$actual[rc$check == "labels_fold_unread"], "0"), "0250's labels_fold_unread row reads 0")
-  check(identical(rc$pass[rc$check == "step2_estimates_withheld"], "TRUE"), "0250's step2_estimates_withheld row passes")
+  check(identical(rc$pass[rc$check == "step2_estimates_withheld"], "TRUE"),
+        "0250's step2_estimates_withheld row passes")
 }
 
 if (length(fail)) {

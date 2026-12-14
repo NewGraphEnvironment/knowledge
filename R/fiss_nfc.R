@@ -37,7 +37,8 @@
 #' @param codes `data.frame`, `data/fdis_species_codes.csv`: `code`, `catch_class`. The codes whose class is
 #'   `"zero_catch"` are the no-fish entries.
 #' @return A tibble, one row per `site_key`: `methods_used`, `n_records`, `total_ef_secs`, `total_ef_len_m`,
-#'   `total_boat_ef_secs`, `total_boat_ef_len_m`, `max_soak_time`, `total_fish`, `fish_counted`, `species_list`, `any_no_fish`, `any_caught`,
+#'   `total_boat_ef_secs`, `total_boat_ef_len_m`, `max_soak_time`, `total_fish`, `fish_counted`, `species_list`,
+#'   `any_no_fish`, `any_caught`,
 #'   `species_caught`, `effort_recorded`, `comments_fish`, `nfc_conflict`, `nfc`, `nfc_source`.
 #' @export
 #' @examples
@@ -82,9 +83,14 @@ knw_fiss_nfc <- function(step2, codes) {
     n_records       = dplyr::n(),
     max_soak_time   = suppressWarnings(max(.data$soak_time, na.rm = TRUE)),
     total_counted   = sum(.data$total_number, na.rm = TRUE),
+    # a site whose every count is an estimate counts none; one with no count at all keeps 0, as before #391
     total_fish      = if (any(!is.na(.data$total_number) & !.data$estimated)) {
       sum(.data$total_number[!.data$estimated], na.rm = TRUE)
-    } else if (any(.data$estimated)) NA_real_ else 0,
+    } else if (any(.data$estimated)) {
+      NA_real_
+    } else {
+      0
+    },
     fish_counted    = any(!is.na(.data$total_number)),
     species_list    = paste(sort(unique(stats::na.omit(.data$species[!.data$is_no_fish]))), collapse = "; "),
     any_no_fish     = any(.data$is_no_fish, na.rm = TRUE),

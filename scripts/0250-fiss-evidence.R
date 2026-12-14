@@ -479,12 +479,15 @@ fold_tbl <- c(setNames(species_codes$code, gsub("[^a-z0-9]", "", tolower(species
               setNames(species_codes$code, gsub("[^a-z0-9]", "", tolower(species_codes$name))))
 fold_unread <- sort(labels[gsub("[^a-z0-9]", "", tolower(labels)) %in% names(fold_tbl) & is.na(to_code(labels))],
                     method = "radix")
-unread_s2 <- step2 |> filter(!is.na(species), !no_fish(species), is.na(to_code(species))) |>
+unread_s2 <- step2 |>
+  filter(!is.na(species), !no_fish(species), is.na(to_code(species))) |>
   count(species = str_squish(species), name = "step2_rows")
-unread_s3 <- step3 |> filter(!is.na(species), is.na(to_code(species))) |>
+unread_s3 <- step3 |>
+  filter(!is.na(species), is.na(to_code(species))) |>
   count(species = str_squish(species), name = "step3_fish")
 unread <- full_join(unread_s2, unread_s3, by = "species") |>
-  mutate(across(c(step2_rows, step3_fish), ~ coalesce(.x, 0L))) |> arrange(species)
+  mutate(across(c(step2_rows, step3_fish), ~ coalesce(.x, 0L))) |>
+  arrange(species)
 message("labels no code reads (Step 2 rows, Step 3 fish): ",
         paste(sprintf("%s=%d/%d", unread$species, unread$step2_rows, unread$step3_fish), collapse = "; "))
 tot_raw <- num(step2$total_number)

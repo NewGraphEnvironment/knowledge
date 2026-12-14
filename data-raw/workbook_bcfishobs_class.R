@@ -63,8 +63,8 @@ if (identical(table_read, "bcfishobs.observations")) {
 } else {
   stop("TABLE is bcfishobs.observations or bcfishobs_<yyyymmdd>.observations, not ", table_read, call. = FALSE)
 }
-path_log <- .knw_free_path(file.path("scripts/logs/fdis", paste0(format(Sys.Date(), "%Y%m%d"),
-                                                                "_workbook_bcfishobs_class", log_tag, ".txt")))
+log_name <- paste0(format(Sys.Date(), "%Y%m%d"), "_workbook_bcfishobs_class", log_tag, ".txt")
+path_log <- .knw_free_path(file.path("scripts/logs/fdis", log_name))
 log_lines <- character()
 say <- function(...) {
   x <- sprintf(...)
@@ -194,7 +194,9 @@ block("Those units by whether the table holds a record of their report there on 
                                         "records of other species there that day, none of this one")) |>
         count(reading, name = "units"))
 block("Those with records of other species there: the unit's species against theirs, most frequent first",
-      fd_un |> filter(!is.na(other_species)) |> count(species_code, records = other_species, sort = TRUE) |>
+      fd_un |>
+        filter(!is.na(other_species)) |>
+        count(species_code, records = other_species, sort = TRUE) |>
         head(25))
 
 # ---- the sensitivity table ---------------------------------------------------------------

@@ -1,4 +1,4 @@
-Move 38's workbook reads (#394), stage rerun, 2026-12-07 05:17 UTC; knowledge 0adb0f64, against BASE 770dfe41
+Move 38's workbook reads (#394), stage rerun, 2026-12-14 02:36 UTC; knowledge f9e99948, against BASE 770dfe41
 
 1. The tables against BASE, each held to its expected moves
   ok   byte-identical: data/fiss_evidence.csv
@@ -20,135 +20,135 @@ Move 38's workbook reads (#394), stage rerun, 2026-12-07 05:17 UTC; knowledge 0a
   ok   byte-identical: data/upce/fiss_xls_parse_log.csv
   data/cotr/fiss_sites_cotr_all.csv: 736 rows at BASE, 736 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 154, total_ef_len_m 184; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/cotr/fiss_sites_cotr_all.csv keeps every column
-  ok   data/cotr/fiss_sites_cotr_all.csv gains only total_boat_ef_secs
+  ok   data/cotr/fiss_sites_cotr_all.csv gains only its expected columns
   ok   data/cotr/fiss_sites_cotr_all.csv moves only its expected columns
   ok   data/cotr/fiss_sites_cotr_all.csv keeps its rows
   data/cotr/fiss_sites_cotr.csv: 154 rows at BASE, 154 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 34, total_ef_len_m 43; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/cotr/fiss_sites_cotr.csv keeps every column
-  ok   data/cotr/fiss_sites_cotr.csv gains only total_boat_ef_secs
+  ok   data/cotr/fiss_sites_cotr.csv gains only its expected columns
   ok   data/cotr/fiss_sites_cotr.csv moves only its expected columns
   ok   data/cotr/fiss_sites_cotr.csv keeps its rows
   data/cotr/fiss_xls_reconcile.csv: 22 rows at BASE, 22 now; rows only at BASE 0, only now 0; cells moved: none; new columns: none
   ok   data/cotr/fiss_xls_reconcile.csv keeps every column
-  ok   data/cotr/fiss_xls_reconcile.csv gains only no column
+  ok   data/cotr/fiss_xls_reconcile.csv gains only its expected columns
   ok   data/cotr/fiss_xls_reconcile.csv moves only its expected columns
   ok   data/cotr/fiss_xls_reconcile.csv keeps its rows
   data/cotr/fiss_sites_cotr.gpkg: 154 rows at BASE, 154 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 34, total_ef_len_m 43; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/cotr/fiss_sites_cotr.gpkg keeps every column
-  ok   data/cotr/fiss_sites_cotr.gpkg gains only total_boat_ef_secs
+  ok   data/cotr/fiss_sites_cotr.gpkg gains only its expected columns
   ok   data/cotr/fiss_sites_cotr.gpkg moves only its expected columns
   ok   data/cotr/fiss_sites_cotr.gpkg keeps its rows
   data/lnth/fiss_sites_lnth_all.csv: 1427 rows at BASE, 1427 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 1074, total_ef_len_m 1266; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/lnth/fiss_sites_lnth_all.csv keeps every column
-  ok   data/lnth/fiss_sites_lnth_all.csv gains only total_boat_ef_secs
+  ok   data/lnth/fiss_sites_lnth_all.csv gains only its expected columns
   ok   data/lnth/fiss_sites_lnth_all.csv moves only its expected columns
   ok   data/lnth/fiss_sites_lnth_all.csv keeps its rows
   data/lnth/fiss_sites_lnth.csv: 619 rows at BASE, 619 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 401, total_ef_len_m 549; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/lnth/fiss_sites_lnth.csv keeps every column
-  ok   data/lnth/fiss_sites_lnth.csv gains only total_boat_ef_secs
+  ok   data/lnth/fiss_sites_lnth.csv gains only its expected columns
   ok   data/lnth/fiss_sites_lnth.csv moves only its expected columns
   ok   data/lnth/fiss_sites_lnth.csv keeps its rows
   data/lnth/fiss_xls_reconcile.csv: 22 rows at BASE, 22 now; rows only at BASE 0, only now 0; cells moved: none; new columns: none
   ok   data/lnth/fiss_xls_reconcile.csv keeps every column
-  ok   data/lnth/fiss_xls_reconcile.csv gains only no column
+  ok   data/lnth/fiss_xls_reconcile.csv gains only its expected columns
   ok   data/lnth/fiss_xls_reconcile.csv moves only its expected columns
   ok   data/lnth/fiss_xls_reconcile.csv keeps its rows
   data/lnth/fiss_sites_lnth.gpkg: 619 rows at BASE, 619 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 401, total_ef_len_m 549; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/lnth/fiss_sites_lnth.gpkg keeps every column
-  ok   data/lnth/fiss_sites_lnth.gpkg gains only total_boat_ef_secs
+  ok   data/lnth/fiss_sites_lnth.gpkg gains only its expected columns
   ok   data/lnth/fiss_sites_lnth.gpkg moves only its expected columns
   ok   data/lnth/fiss_sites_lnth.gpkg keeps its rows
   data/pine/fiss_sites_pine_all.csv: 1610 rows at BASE, 1610 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 1228, total_ef_len_m 1377; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/pine/fiss_sites_pine_all.csv keeps every column
-  ok   data/pine/fiss_sites_pine_all.csv gains only total_boat_ef_secs
+  ok   data/pine/fiss_sites_pine_all.csv gains only its expected columns
   ok   data/pine/fiss_sites_pine_all.csv moves only its expected columns
   ok   data/pine/fiss_sites_pine_all.csv keeps its rows
   data/pine/fiss_sites_pine.csv: 411 rows at BASE, 411 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 178, total_ef_len_m 257; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/pine/fiss_sites_pine.csv keeps every column
-  ok   data/pine/fiss_sites_pine.csv gains only total_boat_ef_secs
+  ok   data/pine/fiss_sites_pine.csv gains only its expected columns
   ok   data/pine/fiss_sites_pine.csv moves only its expected columns
   ok   data/pine/fiss_sites_pine.csv keeps its rows
   data/pine/fiss_xls_reconcile.csv: 22 rows at BASE, 22 now; rows only at BASE 0, only now 0; cells moved: none; new columns: none
   ok   data/pine/fiss_xls_reconcile.csv keeps every column
-  ok   data/pine/fiss_xls_reconcile.csv gains only no column
+  ok   data/pine/fiss_xls_reconcile.csv gains only its expected columns
   ok   data/pine/fiss_xls_reconcile.csv moves only its expected columns
   ok   data/pine/fiss_xls_reconcile.csv keeps its rows
   data/pine/fiss_sites_pine.gpkg: 411 rows at BASE, 411 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 178, total_ef_len_m 257; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/pine/fiss_sites_pine.gpkg keeps every column
-  ok   data/pine/fiss_sites_pine.gpkg gains only total_boat_ef_secs
+  ok   data/pine/fiss_sites_pine.gpkg gains only its expected columns
   ok   data/pine/fiss_sites_pine.gpkg moves only its expected columns
   ok   data/pine/fiss_sites_pine.gpkg keeps its rows
   data/unth/fiss_sites_unth_all.csv: 989 rows at BASE, 989 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 724, total_ef_len_m 848; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/unth/fiss_sites_unth_all.csv keeps every column
-  ok   data/unth/fiss_sites_unth_all.csv gains only total_boat_ef_secs
+  ok   data/unth/fiss_sites_unth_all.csv gains only its expected columns
   ok   data/unth/fiss_sites_unth_all.csv moves only its expected columns
   ok   data/unth/fiss_sites_unth_all.csv keeps its rows
   data/unth/fiss_sites_unth.csv: 531 rows at BASE, 531 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 416, total_ef_len_m 448; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/unth/fiss_sites_unth.csv keeps every column
-  ok   data/unth/fiss_sites_unth.csv gains only total_boat_ef_secs
+  ok   data/unth/fiss_sites_unth.csv gains only its expected columns
   ok   data/unth/fiss_sites_unth.csv moves only its expected columns
   ok   data/unth/fiss_sites_unth.csv keeps its rows
   data/unth/fiss_xls_reconcile.csv: 22 rows at BASE, 22 now; rows only at BASE 0, only now 0; cells moved: none; new columns: none
   ok   data/unth/fiss_xls_reconcile.csv keeps every column
-  ok   data/unth/fiss_xls_reconcile.csv gains only no column
+  ok   data/unth/fiss_xls_reconcile.csv gains only its expected columns
   ok   data/unth/fiss_xls_reconcile.csv moves only its expected columns
   ok   data/unth/fiss_xls_reconcile.csv keeps its rows
   data/unth/fiss_sites_unth.gpkg: 531 rows at BASE, 531 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 416, total_ef_len_m 448; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/unth/fiss_sites_unth.gpkg keeps every column
-  ok   data/unth/fiss_sites_unth.gpkg gains only total_boat_ef_secs
+  ok   data/unth/fiss_sites_unth.gpkg gains only its expected columns
   ok   data/unth/fiss_sites_unth.gpkg moves only its expected columns
   ok   data/unth/fiss_sites_unth.gpkg keeps its rows
   data/upce/fiss_sites_upce_all.csv: 7023 rows at BASE, 7023 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 5637, total_ef_len_m 6426, total_fish 34; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/upce/fiss_sites_upce_all.csv keeps every column
-  ok   data/upce/fiss_sites_upce_all.csv gains only total_boat_ef_secs
+  ok   data/upce/fiss_sites_upce_all.csv gains only its expected columns
   ok   data/upce/fiss_sites_upce_all.csv moves only its expected columns
   ok   data/upce/fiss_sites_upce_all.csv keeps its rows
   data/upce/fiss_sites_upce.csv: 4921 rows at BASE, 4921 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 3804, total_ef_len_m 4491, total_fish 34; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/upce/fiss_sites_upce.csv keeps every column
-  ok   data/upce/fiss_sites_upce.csv gains only total_boat_ef_secs
+  ok   data/upce/fiss_sites_upce.csv gains only its expected columns
   ok   data/upce/fiss_sites_upce.csv moves only its expected columns
   ok   data/upce/fiss_sites_upce.csv keeps its rows
   data/upce/fiss_xls_reconcile.csv: 22 rows at BASE, 22 now; rows only at BASE 0, only now 0; cells moved: none; new columns: none
   ok   data/upce/fiss_xls_reconcile.csv keeps every column
-  ok   data/upce/fiss_xls_reconcile.csv gains only no column
+  ok   data/upce/fiss_xls_reconcile.csv gains only its expected columns
   ok   data/upce/fiss_xls_reconcile.csv moves only its expected columns
   ok   data/upce/fiss_xls_reconcile.csv keeps its rows
   data/upce/fiss_sites_upce.gpkg: 4921 rows at BASE, 4921 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 3804, total_ef_len_m 4491, total_fish 34; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/upce/fiss_sites_upce.gpkg keeps every column
-  ok   data/upce/fiss_sites_upce.gpkg gains only total_boat_ef_secs
+  ok   data/upce/fiss_sites_upce.gpkg gains only its expected columns
   ok   data/upce/fiss_sites_upce.gpkg moves only its expected columns
   ok   data/upce/fiss_sites_upce.gpkg keeps its rows
   data/nfc.gpkg: 660 rows at BASE, 660 now; rows only at BASE 0, only now 0; cells moved: total_ef_secs 295, total_ef_len_m 414, knowledge_commit 660; new columns: total_boat_ef_secs, total_boat_ef_len_m
   ok   data/nfc.gpkg keeps every column
-  ok   data/nfc.gpkg gains only total_boat_ef_secs
+  ok   data/nfc.gpkg gains only its expected columns
   ok   data/nfc.gpkg moves only its expected columns
   ok   data/nfc.gpkg keeps its rows
   data/nfc_coverage.gpkg: 5 rows at BASE, 5 now; rows only at BASE 0, only now 0; cells moved: knowledge_commit 5; new columns: none
   ok   data/nfc_coverage.gpkg keeps every column
-  ok   data/nfc_coverage.gpkg gains only no column
+  ok   data/nfc_coverage.gpkg gains only its expected columns
   ok   data/nfc_coverage.gpkg moves only its expected columns
   ok   data/nfc_coverage.gpkg keeps its rows
   data/fiss_fdis_overlap.csv: 72 rows at BASE, 72 now; rows only at BASE 0, only now 0; cells moved: fish_matched 3, share_matched 3; new columns: none
   ok   data/fiss_fdis_overlap.csv keeps every column
-  ok   data/fiss_fdis_overlap.csv gains only no column
+  ok   data/fiss_fdis_overlap.csv gains only its expected columns
   ok   data/fiss_fdis_overlap.csv moves only its expected columns
   ok   data/fiss_fdis_overlap.csv keeps its rows
   data/fiss_evidence_reconcile.csv: 15 rows at BASE, 17 now; rows only at BASE 0, only now 2; cells moved: actual 2, note 1; new columns: none
   ok   data/fiss_evidence_reconcile.csv keeps every column
-  ok   data/fiss_evidence_reconcile.csv gains only 
+  ok   data/fiss_evidence_reconcile.csv gains only its expected columns
   ok   data/fiss_evidence_reconcile.csv moves only its expected columns
-  data/fiss_site_species.csv: 6 rows at BASE fold into 3 now (a code beside the label the fold reads as it): 17491:1 L electrofishing; 49421:1 L electrofishing; 49421:2 L electrofishing
+  data/fiss_site_species.csv: 6 rows at BASE fold into 3 now (a code beside a label read as it): 17491:1 L electrofishing; 49421:1 L electrofishing; 49421:2 L electrofishing
   data/fiss_site_species.csv: 26697 rows at BASE, 26697 now; rows only at BASE 0, only now 0; cells moved: species_code 52, species 52, n_caught 144; new columns: n_estimated
   ok   data/fiss_site_species.csv keeps every column
-  ok   data/fiss_site_species.csv gains only n_estimated
+  ok   data/fiss_site_species.csv gains only its expected columns
   ok   data/fiss_site_species.csv moves only its expected columns
   data/fiss_bcfishobs_class.csv: 28895 rows at BASE, 28896 now; rows only at BASE 55, only now 56; cells moved: n_caught 400, ef_seconds 8, ef_area_m2 515, ef_fished_length_m 1628; new columns: n_estimated
   ok   data/fiss_bcfishobs_class.csv keeps every column
-  ok   data/fiss_bcfishobs_class.csv gains only n_estimated
+  ok   data/fiss_bcfishobs_class.csv gains only its expected columns
   ok   data/fiss_bcfishobs_class.csv moves only its expected columns
   data/gr_use_workbook.csv: 25 rows at BASE, 25 now; rows only at BASE 0, only now 0; cells moved: none; new columns: none
   ok   data/gr_use_workbook.csv keeps every column
-  ok   data/gr_use_workbook.csv gains only no column
+  ok   data/gr_use_workbook.csv gains only its expected columns
   ok   data/gr_use_workbook.csv moves only its expected columns
   ok   data/gr_use_workbook.csv keeps its rows
 
@@ -161,9 +161,9 @@ Move 38's workbook reads (#394), stage rerun, 2026-12-07 05:17 UTC; knowledge 0a
   ok   total_boat_ef_len_m equals the forms' reading at every site (1764 sites with a value, sum 1,677,585)
     boat_ef: 1769 sites with seconds, 1764 with a length; 1 sites left without by an ambiguous pass
   ok   site 17042:72 reads 327 s (1962 at BASE)
-         column sites_moved zero_to_blank value_to_blank fell rose
-  total_ef_secs        2453          2634           1977 2453    0
- total_ef_len_m        3559          2801           1801  410 3149
+         column value_changed zero_to_blank value_to_blank fell rose
+  total_ef_secs          2453          2634           1977 2453    0
+ total_ef_len_m          3559          2801           1801  410 3149
 
 3. knw_fiss_visits() at BASE and now, on data/fiss_evidence.csv and every group's forms
   ok   the same site x species x method rows
