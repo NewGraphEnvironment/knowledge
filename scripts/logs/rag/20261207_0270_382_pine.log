@@ -1,0 +1,27 @@
+# dry run
+collection pine (-) under TRXPJHQE: would create
+  culling1999BurntRiver: 4C2MRQJ5 | would add, pdf present
+  stamford_etal2017FWCPArctic: DWW6U2TF | would add, pdf present
+  guppy2007PeaceRiver: JVN2N7DW | would add, pdf present
+  stuart_chislett1979AspectsLife: 6JK88BUF | would add, pdf present
+  tredger_wightman1977ReconnaissanceFish: BJBQ92HP | would add, pdf present
+
+5 members, 0 additions | pdf 5 | would 5
+# live
+collection pine (M4MDENDH) under TRXPJHQE: created
+  culling1999BurntRiver: 4C2MRQJ5 | added, pdf present
+  stamford_etal2017FWCPArctic: DWW6U2TF | added, pdf present
+  guppy2007PeaceRiver: JVN2N7DW | added, pdf present
+  stuart_chislett1979AspectsLife: 6JK88BUF | added, pdf present
+  tredger_wightman1977ReconnaissanceFish: BJBQ92HP | added, pdf present
+
+5 members, 0 additions | added 5 | pdf 5
+# again
+collection pine (M4MDENDH) under TRXPJHQE: exists
+  culling1999BurntRiver: 4C2MRQJ5 | member, pdf present
+  stamford_etal2017FWCPArctic: DWW6U2TF | member, pdf present
+  guppy2007PeaceRiver: JVN2N7DW | member, pdf present
+  stuart_chislett1979AspectsLife: 6JK88BUF | member, pdf present
+  tredger_wightman1977ReconnaissanceFish: BJBQ92HP | member, pdf present
+
+5 members, 0 additions | member 5 | pdf 5

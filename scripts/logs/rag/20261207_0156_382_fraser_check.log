@@ -1,0 +1,21 @@
+ [1] "chunks"     "dict"       "docs"       "documents"  "embeddings"
+ [6] "fields"     "metadata"   "stats"      "stopwords"  "terms"     
+  docs
+1  272
+[1] "doc_id"    "chunk_id"  "start"     "end"       "context"   "embedding"
+  orphan_emb
+1          0
+  docs_no_emb
+1           0
+  min_chars empty
+1         0    75
+# A tibble: 6 × 1
+  origin                                                                        
+  <chr>                                                                         
+1 <scratch>…
+2 <scratch>…
+3 <scratch>…
+4 <scratch>…
+5 <scratch>…
+6 data/rag/_pdfs/fraser/KAW3R6X7.pdf                                            
+pre-dedup backup: 283 docs, 75 with empty documents.text, 0 without embeddings
