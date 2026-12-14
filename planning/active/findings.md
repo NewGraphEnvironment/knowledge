@@ -86,6 +86,8 @@ the second reading is a table of its own.
 
 ## Measured in the rerun (2026-12-07 UTC, m4, `fwapg` via `PGSERVICE=fresh_local`, published run 20261102_203300-60ab009d)
 
+The baseline log's stamp (`knowledge 46f15dd7`) names the commit before the check script existed: the script ran
+untracked and was committed with the log in 854c6483, whose script wrote it (round 3 of the branch review).
 Logs: `scripts/logs/fdis/20261214_fiss_effort_area.txt` (rerun, after the lint tidy; the same numbers as the first rerun) and `20261206_fiss_effort_area-baseline.txt`.
 
 - Baseline: `0220` (five groups, about 1 min) and `0250` (11 s) on the code before the fixes reproduce every tracked CSV

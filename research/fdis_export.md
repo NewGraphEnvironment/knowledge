@@ -11,7 +11,7 @@ by `data-raw/site_gradient_check.R` (`scripts/logs/habitat/20261030_site_gradien
 `data-raw/fdis_downstream_end_check.R` (`scripts/logs/fdis/20261119_fdis_downstream_end_check.txt`); age codes by
 `data-raw/fdis_age_codes.R` and `data-raw/fdis_age_size_check.R` (`scripts/logs/fdis/20261204_fdis_age_*`); the workbooks
 by `data-raw/fiss_visits_effort_check.R`, `data-raw/fiss_effort_area_check.R` and `data-raw/workbook_bcfishobs_class.R`
-(`scripts/logs/fdis/20261206_*`) ·
+(`scripts/logs/fdis/20261206_*`, `scripts/logs/fdis/20261214_*`) ·
 **Status:** evidence built and published (`knowledge/fdis/v2`; v3 built, not yet uploaded).
 
 ## In brief

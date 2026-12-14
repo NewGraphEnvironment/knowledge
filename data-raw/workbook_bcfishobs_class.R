@@ -63,7 +63,8 @@ if (identical(table_read, "bcfishobs.observations")) {
 } else {
   stop("TABLE is bcfishobs.observations or bcfishobs_<yyyymmdd>.observations, not ", table_read, call. = FALSE)
 }
-log_name <- paste0(format(Sys.Date(), "%Y%m%d"), "_workbook_bcfishobs_class", log_tag, ".txt")
+# named on the clock the log stamps inside it, UTC
+log_name <- paste0(format(Sys.time(), "%Y%m%d", tz = "UTC"), "_workbook_bcfishobs_class", log_tag, ".txt")
 path_log <- .knw_free_path(file.path("scripts/logs/fdis", log_name))
 log_lines <- character()
 say <- function(...) {
@@ -92,12 +93,17 @@ repeats <- read_csv("data/fdis_repeat_surveys.csv", show_col_types = FALSE, col_
 coll_of <- function(site_visit) as.integer(sub("_.*$", "", site_visit))
 export_coll <- sort(unique(c(coll_of(readRDS(f_sites)$site_visit), coll_of(repeats$site_visit))))
 # the commit the log names holds the code that ran only when the tree is clean: say so when it is not
+# git's answers, stopping on a failure: a failed status would otherwise read as a clean tree
+git_out <- function(args) {
+  out <- suppressWarnings(system2("git", args, stdout = TRUE))
+  if (!is.null(attr(out, "status"))) stop("git ", paste(args, collapse = " "), " failed", call. = FALSE)
+  out
+}
 # untracked files count: load_all() sources a new file under R/ as readily as a tracked one
-dirty <- length(suppressWarnings(system2("git", c("status", "--porcelain", "--untracked-files=all", "--", "R",
-                                                  "data-raw/workbook_bcfishobs_class.R"), stdout = TRUE))) > 0
+dirty <- length(git_out(c("status", "--porcelain", "--untracked-files=all", "--", "R",
+                          "data-raw/workbook_bcfishobs_class.R"))) > 0
 say("Workbook records against bcfishobs (#333), %s; knowledge %s%s", format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"),
-    substr(system2("git", c("rev-parse", "HEAD"), stdout = TRUE), 1, 8),
-    if (dirty) " with uncommitted changes to the code it runs" else "")
+    substr(git_out(c("rev-parse", "HEAD")), 1, 8), if (dirty) " with uncommitted changes to the code it runs" else "")
 say("Inputs: %s (%d rows, md5 %s); the export's collections from %s (md5 %s, the ledger %s) and its repeat copies: %d",
     f_units, nrow(units), substr(unname(tools::md5sum(f_units)), 1, 8), f_sites, substr(md5_sites, 1, 8),
     rec$evidence_ledger[1], length(export_coll))
@@ -110,6 +116,16 @@ snap <- DBI::dbGetQuery(conn, paste0("SELECT count(*)::integer AS n, max(observa
                                      "FROM ", tbl))
 say("bcfishobs: %s in database %s, %s records, newest real observation_date %s", table_read, snap$db,
     format(snap$n, big.mark = ","), format(snap$newest))
+if (!identical(table_read, "bcfishobs.observations")) {
+  # a fresh load against the database's snapshot, by key (#384)
+  snap0 <- knowledge:::.knw_bcfishobs_table(conn, "bcfishobs.observations")
+  keys <- DBI::dbGetQuery(conn, paste0(
+    "SELECT (SELECT count(*) FROM ", tbl, " n WHERE NOT EXISTS (SELECT 1 FROM ", snap0,
+    " o WHERE o.observation_key = n.observation_key))::integer AS added, (SELECT count(*) FROM ", snap0,
+    " o WHERE NOT EXISTS (SELECT 1 FROM ", tbl, " n WHERE n.observation_key = o.observation_key))::integer AS dropped"))
+  say("Against bcfishobs.observations by observation_key: %s records added, %s dropped",
+      format(keys$added, big.mark = ","), format(keys$dropped, big.mark = ","))
+}
 res <- knw_bcfishobs_match_workbook(conn, units, export_coll, distance_m = distance_m, days = days, table = table_read)
 # the sensitivity table reads the same records once, through the same core
 reports <- unique(stats::na.omit(units$report_id))

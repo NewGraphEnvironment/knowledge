@@ -42,7 +42,9 @@ base <- Sys.getenv("BASE", "770dfe4183de3781f00125aec5f8f9729ab30e3a")   # origi
 stage <- Sys.getenv("STAGE", "rerun")
 stopifnot("STAGE is baseline or rerun" = stage %in% c("baseline", "rerun"))
 wsgs <- c("cotr", "lnth", "pine", "unth", "upce")
-log_name <- paste0(format(Sys.Date(), "%Y%m%d"), "_fiss_effort_area", if (stage == "baseline") "-baseline", ".txt")
+# named on the clock the log stamps inside it, UTC
+log_name <- paste0(format(Sys.time(), "%Y%m%d", tz = "UTC"), "_fiss_effort_area",
+                   if (stage == "baseline") "-baseline", ".txt")
 path_log <- .knw_free_path(file.path("scripts/logs/fdis", log_name))
 log_lines <- character()
 say <- function(...) {
