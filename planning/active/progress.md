@@ -95,3 +95,8 @@ mandate; the merge stays with me.
   which its header leaves to `data-raw/tuning_reports.R` (the plan review's probe had said otherwise; noted there).
   Both fixed in the file and the draft; the draft still applies to d18f13c3. A defect inside a fix: an enumeration
   ends the loop from here
+
+## Code-check round 5, 2026-12-14
+
+- The enumeration: every claim the branch wrote (98 in the file's added lines, 9 issue-body lines, about 95 in the
+  report and measurements), each checked against what it names: all true. The loop ends on it, after five rounds

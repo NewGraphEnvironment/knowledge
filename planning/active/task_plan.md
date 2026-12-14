@@ -138,7 +138,7 @@ Public repo: the file and the four revised bodies will be scanned before writing
   and the model check
 - [x] `/backlog-sweep` step 8 on this branch, never the default branch: `prwaits` and `unwait` for any merged PR, the
   commit, no push to `main`
-- [ ] `/code-check` after the last edit to `planning/backlog.md`
+- [x] `/code-check` after the last edit to `planning/backlog.md`
 
 ## Phase 3: Archive and PR
 
@@ -147,8 +147,8 @@ Public repo: the file and the four revised bodies will be scanned before writing
 
 ## Validation
 
-- [ ] Tests pass (no code changes: the file's own checks, step 5's coverage, step 7's tick, lanes and model checks)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] Tests pass (no code changes: the file's own checks, step 5's coverage, step 7's tick, lanes and model checks)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
