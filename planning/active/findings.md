@@ -18,10 +18,23 @@ The issue has no comments beyond the in-flight claim.
 - The count reads every parent in a collection, not only the FISS manifests' reports (#399's count): `collection_reports()` lists them, and the report ids come from a store's origins or `--reports`.
 - No `scripts/logs/zotero/` directory exists yet.
 
+## Results (2026-12-14)
+
+- The count over the nine collections took about 4 min (not hours): 247 filed reports, 54 with a data file missing, 75 files as rows and 72 distinct (reports 214, 14725 and 59227 sit in two collections as one parent). 40 `.zip`, 26 `.xls`, 6 `.xlsx`, one each `.xlsm`, `.doc`, `.docx`. The gap is mostly `.zip` shapefiles and `.xls` that an earlier run left (a dead link, a size cap, an older filing), not only the `.xlsx` that #399 freed.
+- 60 distinct files attachable (about 180 MB); 11 over the 25 MB cap (782 MB, 128 to 138 MB `.zip` among them); 1 dead (a `.xls` EcoCat does not serve). No trashed copy of a data file, no parent carrying several reports, no page failed or empty; 2 LCHL reports have no stored file (re-file).
+- The live pass attached 60 files to 45 reports with no failed or unsettled upload; the second dry run's missing set equals the 12 files the log names as not attached.
+- `includeTrashed=1` on `/items/<key>/children` returns trashed children on the real API (3 of 3 trashed attachments probed read-only); the plain read omits them.
+- The pages list extensions `DOC_RE` does not read (`.mdb`, `.dbf`, `.e00`, `.tif`, `.kmz`, `.accd`, `.c39`, `.dat`, `.gif`, `.tiff`): in the count log by report id, none attached.
+
+## Review (3 rounds)
+
+R1 (seven fragile findings, fixed): the probe read every HTTP error as dead; a failed upload's trashed attachment would have read as a trashed copy; `--codes` and `--reports` combined wider than either; the in-page md5 hold was not updated; a 206 with no total fell back to Content-Length 1; a stale docstring. R2 (one): the empty-attachment cleanup would trash a person's linked-URL attachment (now imported files only). R3: clean; the mechanism was a state inferred from one proxy field (`md5` present or absent, the HTTP error class) where several real states share it; every read of `md5`, `deleted`, `linkMode`, name and status was walked. A same-size mutant swapped back within one second leaves a stale `.pyc` that a later run loads: delete `__pycache__` after a mutation check.
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| A mutation check's restored file failed a case that had passed | a stale `__pycache__` of the same-size mutant (mtime and size match); cleared it |
 
 ## Plan review (2026-12-13)
 

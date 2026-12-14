@@ -1,0 +1,43 @@
+
+=== BOWR (KVAZMDU9): top-up | 35 targeted | 35 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    BOWR 11450: WPE4FGRA | missing 1: 11450_1201547984949_8e248a68ce60068961c59084764862d95f23d2f192d.zip: skip-43MB
+    BOWR 11639: V7QECUR2 | missing 1: 11639_1203373499036_8e248a68ce5bb884de755674b1e9f3b88ad3b2e73d7.zip: skip-39MB
+    BOWR 11657: 34TR7EQE | missing 3: 11657_1203373814824_8e248a68ce5bb884de755674b1e9f3b88ad3b2e73d7.zip: skip-138MB; DigiMap_1201718044747_8e248a68ce63f5479fa9e8e4eaea2729cf7ce9fc198.zip: skip-128MB; E00_1206656730254_8e248a68ce5fee250dfe0d1442a92d4b3e1f88b9260.zip: skip-28MB
+    BOWR: 35 visited | 5 data files missing | 5 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== COTR (TD384BBA): top-up | 48 targeted | 48 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    COTR 8109: B6URFZ7B | missing 1: ShapeFileFishDistributionMapQuesnel_1162243379955_db012f63ac814b8c80b08154a3007e39.zip: skip-93MB
+    COTR 17718: 2UE9B56D | missing 2: IWRP_plot_files_1267057624508_4f67f8eb9d89cbd0c0c9ee01aa71a75a5ca82436729b1f0da906896d38af7aa2.zip: skip-135MB; deliverable_1267127191347_4d55e7b4d6fb89456b2e16ea5809e50e58e1bddd29dd052de773a50436fad835.zip: skip-42MB
+    COTR: 48 visited | 3 data files missing | 3 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== FRAN (JVPHQ8KK): top-up | 81 targeted | 81 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    FRAN: 81 visited | 0 data files missing | 0 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== LCHL (UKKDUN7W): top-up | 20 targeted | 18 filed | 0 on a parent carrying several reports | 0 ambiguous | 2 to re-file | 0 new ===
+    refile 16413: parents 878Y2GYY (not topped up)
+    refile 37144: parents HMTAEEGP (not topped up)
+    LCHL 16451: 452VZPKS | missing 1: VIPGFJ041888Tach__ZelkwasCreek_1246402034718_0940b258946f22d0339dd88bedc5ee72321191adb15773721471928dbe2a387f.xls: dead
+    LCHL: 18 visited | 1 data files missing | 1 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== MCGR (8PE924W9): top-up | 21 targeted | 21 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    MCGR 24085: 2P8CJTDD | missing 1: 2816006_Maps_1328047609080_418d58c10c0a5c537faf8f006e50fb6046278b9c3320cad2fcd5539069189eb3.zip: skip-30MB
+    MCGR 24141: 22H5ZBP9 | missing 1: 8033024_Maps_1328569682747_0bd68c842ee1398fde7c7fe754a7643122e5cb4e7c79ddd8436406d529bd7151.zip: skip-80MB
+    MCGR 51883: QQBA6WDX | missing 1: Carp_McGregor_Restoration_Recommendations_Combine_1484614573327_4613902787.docx: skip-26MB
+    MCGR: 21 visited | 3 data files missing | 3 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== NECR (977GE58E): top-up | 19 targeted | 19 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    NECR: 19 visited | 0 data files missing | 0 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== TABR (E8SC2MAW): top-up | 4 targeted | 4 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    TABR: 4 visited | 0 data files missing | 0 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== UFRA (9GE8WK2K): top-up | 6 targeted | 6 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    UFRA: 6 visited | 0 data files missing | 0 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== WILL (6MAEDJJK): top-up | 15 targeted | 15 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    WILL: 15 visited | 0 data files missing | 0 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+top-up dry run: 247 reports visited | 9 with a data file missing | 12 files missing, 789.0 MB probed | by extension {'.docx': 1, '.xls': 1, '.zip': 10}
+not attached: {'skip-<n>MB': 11, 'dead': 1} | trashed copies 0 | skipped reports {'multi': 0, 'ambiguous': 0, 'refile': 2, 'new': 0} | extensions DOC_RE does not read {'.accd': ['18310', '20475', '52536'], '.c39': ['1888'], '.dat': ['1889'], '.dbf': ['157', '214', '255', '265', '10629', '10630', '52101', '52191', '52264', '52313'], '.e00': ['139', '3090', '3219', '3222', '3223', '3225', '3230', '3232', '10632'], '.gif': ['1820', '1888', '1889'], '.kmz': ['61202', '62942'], '.mdb': ['137', '139', '157', '166', '265', '1608', '2477', '18276', '20475', '51980', '52101', '52191', '52264', '52313'], '.tif': ['163', '166', '8323'], '.tiff': ['144', '226']}
+
+filed 0 report(s)

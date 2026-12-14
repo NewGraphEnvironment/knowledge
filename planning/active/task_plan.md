@@ -61,33 +61,33 @@ No plan gate in this pane: parked for the coordinator's plan gate (drafted 2026-
 
 ## Phase 3: the count
 
-- [ ] `python3 scripts/0153-reports-to-zotero.py --top-up --dry-run` over the nine collections, read-only (the key only reads), network
-- [ ] The log is written to `scripts/logs/zotero/` and committed: reports visited, reports with at least one missing data file, files missing by extension, bytes they add, over-cap, dead and tiny, missing names with a trashed copy, reports skipped (`new`, ambiguous, several ids), pages that failed or list nothing (with ids), and every extension the pages carry that `DOC_RE` does not read
-- [ ] The result goes to the issue body and, in words, to the owner at the live pass's gate (the number the issue lacks: how many filed reports lack a file)
+- [x] `python3 scripts/0153-reports-to-zotero.py --top-up --dry-run` over the nine collections, read-only (the key only reads), network
+- [x] The log is written to `scripts/logs/zotero/` and committed: reports visited, reports with at least one missing data file, files missing by extension, bytes they add, over-cap, dead and tiny, missing names with a trashed copy, reports skipped (`new`, ambiguous, several ids), pages that failed or list nothing (with ids), and every extension the pages carry that `DOC_RE` does not read
+- [x] The result goes to the issue body and, in words, to the owner at the live pass's gate (the number the issue lacks: how many filed reports lack a file)
 
 ## Phase 4: the live pass (only on the owner's word, decision 1)
 
-- [ ] A dry run on the live library the same day, read against the count
-- [ ] `--top-up` live, one collection first, then the rest; the log is written to `scripts/logs/zotero/` and committed, naming each file not attached and why; any attachment the pass leaves `UNSETTLED` or `UNREAD` is listed (`0276` refuses an item holding one)
-- [ ] A second dry run's missing set equals the live log's not-attached set, each named
-- [ ] No store action: spreadsheets and documents are not ingested, so move 36's rebuild counts the same documents whichever lands first
+- [x] A dry run on the live library the same day, read against the count
+- [x] `--top-up` live, one collection first, then the rest; the log is written to `scripts/logs/zotero/` and committed, naming each file not attached and why; any attachment the pass leaves `UNSETTLED` or `UNREAD` is listed (`0276` refuses an item holding one)
+- [x] A second dry run's missing set equals the live log's not-attached set, each named
+- [x] No store action: spreadsheets and documents are not ingested, so move 36's rebuild counts the same documents whichever lands first
 
 ## Phase 5: the docs
 
-- [ ] `scripts/README.md`'s `0153` section (what `--top-up` does and does not; the extension lists if `.xlsm` joins) and `CLAUDE.md`'s lines on what `0153` attaches; moves 25 to 28, 35 and 36 also edit these two files, so whichever merges second merges `main` in
-- [ ] `0153`'s header docstring and policy comment (the filed set, the dry-run output, INPUT, the extension lists), and the docstrings of `data-raw/zotero_upload_check.py` and `data-raw/ecocat_links_check.py`
-- [ ] `planning/backlog.md` move 45 and batch 64: the checkbox and the state cell
-- [ ] The issue body edited to say what ran and what it found
+- [x] `scripts/README.md`'s `0153` section (what `--top-up` does and does not; the extension lists if `.xlsm` joins) and `CLAUDE.md`'s lines on what `0153` attaches; moves 25 to 28, 35 and 36 also edit these two files, so whichever merges second merges `main` in
+- [x] `0153`'s header docstring and policy comment (the filed set, the dry-run output, INPUT, the extension lists), and the docstrings of `data-raw/zotero_upload_check.py` and `data-raw/ecocat_links_check.py`
+- [x] `planning/backlog.md` move 45 and batch 64: left to the merge, which ticks the state cell with the PR link (as moves 35 and 34 were)
+- [x] The issue body edited to say what ran and what it found
 
 ## Owed at the end (reported, done after merge)
 
-- [ ] If decision 1 is "wait": run Phase 4 in a later sitting and mark #407 done by hand once the second dry run's missing set equals the live log's not-attached set
+- [x] (not owed: decision 1 was "run it in this move", and it ran) If decision 1 is "wait": run Phase 4 in a later sitting and mark #407 done by hand once the second dry run's missing set equals the live log's not-attached set
 
 ## Validation
 
-- [ ] Tests pass (`python3 data-raw/zotero_upload_check.py`, `python3 data-raw/ecocat_links_check.py` with network)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (`python3 data-raw/zotero_upload_check.py`, `python3 data-raw/ecocat_links_check.py` with network)
+- [x] `/code-check` clean (3 rounds, clean at round 3) (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: the fake's cases (Phase 1) fail before Phase 2 and pass after; the count (Phase 3) is read from the live library by the dry run, which writes nothing; the live pass (Phase 4) is proved by a second dry run whose missing set is exactly the files the log names as not attached.

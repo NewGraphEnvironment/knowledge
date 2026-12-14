@@ -11,6 +11,12 @@
 - Recorded the owner's four answers (all option a) from the issue's "Answered at the plan gate, 2026-12-14"
 - Phase 1: the fake extended (pages, Range probe, trashed children, per-name sizes and refusals) and cases (ah)-(ar) added, (ag) extended for `.xlsm` and the unread extensions; 12 cases red until Phase 2, the 32 earlier ones green
 
+- Phase 2: `--top-up` in `0153` (the filed set, data files only, md5, trashed-copy, Range-probe and page-politeness rules); `.xlsm` in `DOC_RE`/`DATA_EXT` and the links check's lists; 44 cases green, mutation-checked
+- Phase 3: the count, `scripts/logs/zotero/20261214_0153_top_up_count.txt`
+- `/code-check branch`: three rounds (7, 1, 0 findings), fixes in commits 03ecf08a and the round-2 commit
+- Phase 4 (the owner's answer 1a): the live pass on NECR then the other eight collections, 60 files attached to 45 reports; the second dry run equals the not-attached set; logs `..._top_up_live.txt` and `..._top_up_check.txt`
+- Phase 5: `scripts/README.md`, `CLAUDE.md`, the docstrings, the issue body; the backlog's state cell is ticked by the merge
+
 ### Resume into a fresh session
 
 ### Resume
