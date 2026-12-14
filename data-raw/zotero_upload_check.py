@@ -103,6 +103,8 @@ Cases:
   (at) a trashed attachment holding no file (a failed upload's) does not make a name a trashed copy,
       so it is attached again; a trashed one that held a file is listed and left;
   (au) two files of identical bytes on one page: the second is `held-as` the first;
+  (aw) a linked-URL attachment titled with a missing file's name is neither held nor empty: the file is
+      attached and the link is not trashed;
   (av) `--codes COTR --reports FRAN:id` visits nothing, and `--codes FRAN,COTR --reports FRAN:id`
       visits only that id.
 
@@ -342,7 +344,7 @@ def reports_filed(fake, rid):
 
 def live_docs(fake, par):
     return {it["data"]["filename"]: it["data"].get("md5") for it in fake.children(par)
-            if it["data"].get("itemType") == "attachment"}
+            if it["data"].get("itemType") == "attachment" and it["data"].get("filename")}
 
 
 def parent(fake):
@@ -1068,6 +1070,19 @@ def case_at():
     return "a trashed attachment with no file is no copy: attached; one that held a file is listed"
 
 
+def case_aw():
+    fake = Fake()
+    install(fake)
+    par = filed(fake, "254")
+    link = fake.add({"itemType": "attachment", "parentItem": par, "linkMode": "linked_url", "dateAdded": OLD,
+                     "contentType": "application/vnd.ms-excel", "title": "form_254.xlsx", "url": "https://example.invalid/form_254.xlsx"})
+    fake.pages["254"] = ["report_254.pdf", "form_254.xlsx"]
+    stats, out = top_up(fake)
+    assert not fake.items[link]["data"].get("deleted"), "a person's linked-URL attachment was trashed"
+    assert live_docs(fake, par).get("form_254.xlsx"), f"{live_docs(fake, par)}\n{out}"
+    return "the file is attached and a link carrying its name is left"
+
+
 def case_au():
     fake = Fake()
     install(fake)
@@ -1143,6 +1158,7 @@ CASES = [
     ("at", "a trashed attachment with no file is no trashed copy; one that held a file is", case_at),
     ("au", "a second file of the same bytes on one page is held-as the first", case_au),
     ("av", "--codes and --reports each narrow the visit", case_av),
+    ("aw", "a linked-URL attachment carrying a file's name is not an empty attachment to trash", case_aw),
 ]
 
 if __name__ == "__main__":

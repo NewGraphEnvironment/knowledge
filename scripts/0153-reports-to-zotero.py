@@ -483,7 +483,8 @@ def doc_name(url):
 def child_files(parent):
     """-> (held {name: md5}, empty {name: [empty attachment keys]}, trashed {names}) under `parent`, read
     now (trashed children included, paged), or None when the read fails. A name is held when a live
-    attachment carrying it (filename or title) has a stored file; an empty one has none; a trashed one
+    attachment carrying it (filename or title) has a stored file; an empty one is an imported-file attachment with
+    none (a link has no file to lack, and is neither held nor empty); a trashed one
     is in the trash and held a file, so an owner trashed it (a failed upload's attachment is trashed with no file, and
     is no copy: a name with only that is attached again) (#407)."""
     held, empty, trashed, start = {}, {}, set(), 0
@@ -502,7 +503,7 @@ def child_files(parent):
                     trashed |= names
             elif d.get("md5"):
                 held.update({n: d["md5"] for n in names})
-            else:
+            elif d.get("linkMode") in ("imported_file", "imported_url"):   # a link has no file to be empty of
                 for n in names:
                     empty.setdefault(n, []).append(c["key"])
         if len(kids) < 100:
