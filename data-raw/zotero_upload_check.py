@@ -2,8 +2,8 @@
 """
 data-raw/zotero_upload_check.py
 ---------------------------------------------------------------------------
-Checks 0153's upload() and re-filing and 0270's PDF handling against an in-memory fake
-of the group library, with no network (#286, #278, #334). Run from the repo root:
+Checks 0153's upload(), re-filing and top-up of filed reports and 0270's PDF handling against an
+in-memory fake of the group library, with no network (#286, #278, #334, #407). Run from the repo root:
 
     python3 data-raw/zotero_upload_check.py
 
@@ -17,7 +17,9 @@ children, paged by `start` and `limit`), `/collections/<key>/items/top`'s
 its file is registered. The switch `serve_trashed` (off by default) makes the `/children`
 read serve trashed children as well: it stands in for the API changing, a guard on 0270's
 `deleted` skip, and is not a model of today's behaviour. 0153's EcoCat reads are stubbed: `report_page()` returns a report
-of two chosen documents (`report_<id>.pdf`, `data_<id>.xls`) and `fetch()` serves their bytes.
+of two chosen documents (`report_<id>.pdf`, `data_<id>.xls`) unless the fake's `pages` table names the report's
+documents, `fetch()` serves their bytes, and `probe_size()` answers the Range probe from `sizes` and `dead`.
+The top-up cases (ah)-(ar) call 0153's `top_up()` (or its `__main__` block) with `--top-up`.
 The re-filing cases (u)-(ac), (ae) and (af) run 0153's own `__main__` block (taken from its source by
 `ast`, so the same cases run against any copy of 0153) on the fake, with `--reports`.
 
@@ -70,6 +72,31 @@ Cases:
       either quote) are not cut to `.xls` or `.doc`, a name holding a listed extension before its
       real one (`d.pdf.zip`, `e.doc_v2.pdf`, `FJ08_Mar09.xls_1243_84.xls`) is read to the end, and a
       space before the closing quote still reads; select_docs() then chooses the written-out list.
+      `.xlsm` is read as a data file too (#407), and the extensions the page lists that DOC_RE does
+      not read (`.xlsb`, `.pptx`) come back through `unread=`;
+  (ah) a filed report's page lists a workbook and a document its parent lacks: both are attached to
+      the existing parent, no new item, its PDF untouched, and `filed 1 report(s)` is printed;
+  (ai) a name a live attachment with a stored file carries, by filename or by title, is not attached
+      again; a name with a trashed copy is not attached either, and is listed;
+  (aj) a file whose md5 a live attachment holds under another name is skipped as `held-as-<name>`,
+      with no write;
+  (ak) a live empty attachment of a missing file's name is trashed once the file lands;
+  (al) a PDF the page lists that the parent lacks is not attached (a parent holding only a data file
+      is filed), and `--all-docs` with `--top-up` is refused by 0153's own guard, before a read;
+  (am) a file the probe says is over MAX_MB, under 512 bytes or not served is not attached and never
+      downloaded, one the probe reads and the fetch then refuses reads `fetch-fail(404)`, each is
+      named with its reason, and a dry run on the same library names the same files and downloads
+      none;
+  (an) a parent carrying two report ids, an ambiguous report, a re-file report and one `--reports`
+      names that is not in the collection are printed, not topped up, and write and read nothing;
+  (ao) a page that fails (read twice) or lists no document is counted apart and its id printed as a
+      `--reports` re-run, a page that fails once is read on the retry, and one report id carried by
+      two collections is fetched once for both parents;
+  (ap) `--top-up --dry-run` writes and downloads nothing and prints a header per collection;
+  (aq) the count agrees with select_docs() on a page listing every extension, written out, with
+      `.xlsm` in and `.xlsb` reported as not read;
+  (ar) `--top-up` with no store and no ids visits the collections, `--codes` and `--reports`
+      narrow it, and `--from-store` is refused.
 
 Exit status 1 when any case fails.
 ---------------------------------------------------------------------------
