@@ -92,7 +92,8 @@
 #                                  `main_profile_*` rows for the component profiles
 #         data/ch_rule_curves.csv  the smooths
 #         data/ch_rule_flips.csv   in/out flips between flow sources, by zone and MAD class
-#         research/fig/chinook_rearing_tuned_curves.png
+#         research/fig/chinook_rearing_tuned_curves.png (where #54 first wrote it; since #232 the figure is in
+#           planning/archive/2026-10-issue-54-chinook-rearing-tuned/fig/, and this frozen script is unchanged)
 #         scripts/logs/habitat/<date>_ch_rule_tune.txt
 # RUN:    Rscript scripts/0297-ch-rule-tune.R   (after 0296, from the repo root)
 # ---------------------------------------------------------------------------

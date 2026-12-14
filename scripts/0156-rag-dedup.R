@@ -22,11 +22,11 @@
 # HOW: delete the losing doc_ids from documents/chunks/embeddings, then rebuild
 #   the vss + fts indexes (the fts side lives in dict/docs/fields/stats/terms and
 #   would otherwise point at deleted rows). DuckDB will not shrink the file on
-#   delete, so we compact by copying the database into a fresh file.
+#   delete, and the store is not compacted afterwards (see "NOT COMPACTED" below).
 #
 # INPUT   STORE (env, default fraser) -> data/rag/<STORE>.duckdb
 #         data/zotero_key_map.csv (the store's rows; written by data-raw/store_key_map.R, rerun after an ingest)
-# OUTPUT  the store, deduped + reindexed + compacted. Backup written alongside.
+# OUTPUT  the store, deduped + reindexed, NOT compacted (see "NOT COMPACTED" below). Backup written alongside.
 # ---------------------------------------------------------------------------
 suppressMessages({library(DBI); library(ragnar); library(dplyr); library(stringr); library(readr)})
 
