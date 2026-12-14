@@ -1215,7 +1215,7 @@ which item is kept, and which key a report citing `moe2024StreamInventory` ends 
 rebuild of `peace` through cred skipped as no text (117 documents to 98; the store it replaced held them with no text,
 so nothing searchable was lost). The same recipe in the same sitting: each item's live PDFs read first, each scan OCRed
 into the ignored `data/rag/pdf/`, a `replace` row each in the attachment verdicts table, one `0275` run (dry, live and a
-no-op dry run) over all three issues' rows, one sync, then `0150 ACTION=update` with `peace`'s whole build list beside
+no-op dry run) over all four issues' rows, one sync, then `0150 ACTION=update` with `peace`'s whole build list beside
 the other two stores', checked and pushed. `peace` is cred-built only once move 35 merges, which this move already
 waits on.
 

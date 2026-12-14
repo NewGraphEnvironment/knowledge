@@ -74,3 +74,8 @@ mandate; the merge stays with me.
 - Three findings, all reproduced and fixed: the tree scan's hits are 51, not 52 (the file, findings, task plan and
   plan review); batch 67 no longer says the recurrence rule puts the move first in the table, only in the pass's
   ranked list; the Resume block names the checkout in words, not by a home path
+
+## Code-check round 2, 2026-12-14
+
+- Round 1's fixes held. Two copies the pass had missed, neither inside a round-1 fix, fixed: batch 58's #397 paragraph
+  now runs `0275` over all four issues' rows; findings counts seven research files citing `research/bull_trout_tuned.md`

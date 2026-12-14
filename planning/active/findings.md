@@ -21,8 +21,8 @@ No comments but the claim. The last closed sweep (#408) closed through its pull 
 - **#413's premise holds:** `research/tuning/` holds `README.md`, `chinook_rearing.md` and the blocks `_opening.md` and
   `chinook_rearing.yml` alone; the five hand-written `*_tuned.md` files it replaces are present, with
   `research/rainbow_rearing_tuned.md` and `research/habitat_thresholds_tuned.md`. `research/bull_trout_tuned.md` is
-  cited by six other research files (`bt_spawning`, `bull_trout_forms`, `bull_trout_juveniles`,
-  `bull_trout_migration`, `bull_trout_redds`, `habitat_weights`); `research/habitat_thresholds_tuned.md` by
+  cited by seven other research files (`bt_spawning`, `bull_trout_forms`, `bull_trout_juveniles`,
+  `bull_trout_migration`, `bull_trout_redds`, `habitat_weights`, `habitat_thresholds_tuned`) and the research README; `research/habitat_thresholds_tuned.md` by
   `CLAUDE.md`, `NEWS.md`, `data-raw/vignette_chinook.R`, `tests/testthat/test-tune_repick.R` and research files.
 - **#414's premise holds:** `inst/vignette-data/` holds `chinook_rearing.rds` and no other key's bundle;
   `data-raw/vignette_chinook.R` is the only per-key bundle script.
