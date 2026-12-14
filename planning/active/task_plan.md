@@ -53,11 +53,11 @@ No plan gate in this pane: parked for the coordinator's plan gate (drafted 2026-
 
 ## Phase 2: the `--top-up` mode in `scripts/0153-reports-to-zotero.py`
 
-- [ ] One function returns a report's missing data files from its page and the parent's children (names, md5s, trashed names), shared by the dry run and the live pass, whose pre-attach read is `file_report`'s existing re-file read
-- [ ] `live_children()` keeps md5s and, on request, trashed names; the main block's argument checks, the pause, the retry, the page cache and the printed failed ids
-- [ ] Decision 2 (`.xlsm` in `DOC_RE` and `DATA_EXT`, and `ecocat_links_check.py`'s new-pattern lists `LISTED` and `AFTER_EXT`) and decision 3 (the extension set), as decided
-- [ ] The Phase 1 cases pass; `data-raw/zotero_upload_check.py` and `data-raw/ecocat_links_check.py` still pass their earlier cases
-- [ ] `/code-check` on the diff
+- [x] One function returns a report's missing data files from its page and the parent's children (names, md5s, trashed names), shared by the dry run and the live pass, whose pre-attach read is `file_report`'s existing re-file read
+- [x] `live_children()` keeps md5s and, on request, trashed names; the main block's argument checks, the pause, the retry, the page cache and the printed failed ids
+- [x] Decision 2 (`.xlsm` in `DOC_RE` and `DATA_EXT`, and `ecocat_links_check.py`'s new-pattern lists `LISTED` and `AFTER_EXT`) and decision 3 (the extension set), as decided
+- [x] The Phase 1 cases pass; `data-raw/zotero_upload_check.py` and `data-raw/ecocat_links_check.py` still pass their earlier cases
+- [ ] `/code-check` on the diff (once over the branch, Validation)
 
 ## Phase 3: the count
 
