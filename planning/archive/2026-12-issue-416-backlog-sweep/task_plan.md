@@ -149,8 +149,8 @@ Public repo: the file and the four revised bodies will be scanned before writing
 
 - [x] Tests pass (no code changes: the file's own checks, step 5's coverage, step 7's tick, lanes and model checks)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Verification: step 5's coverage check reads every frozen issue placed but #416; step 7's tick check ticks every open
 move on a copy; `lanes` prints the six new clashes and each is ordered as the report says; the scan reads the file
