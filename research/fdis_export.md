@@ -319,7 +319,8 @@ pass's, as for FDIS visits (#386). A pass whose rows disagree on seconds, length
 electrofishing sites), and a site with none reads blank, not 0. Report 17042 estimated its totals from a subsample at
 34 high-abundance sites (fractional totals): its 144 totals there, 24,109 fish, are kept apart as `n_estimated`, never
 counted as caught (#391). A species label reads as its code with case, punctuation and spacing folded, plus Peamouth
-and Lamprey (#387); the labels left unread are codes the codes table lacks (WSC, PMC, YSU and a few more). Each workbook
+and Lamprey (#387); the labels left unread are mostly codes the codes table lacks (WSC, PMC, YSU and a few more) and "Unidentified
+Species". Each workbook
 site × species is matched to its EcoCat report's bcfishobs records (same species and day, within 100 m) on 2026-12-06's
 snapshot (375,959 records, newest 2026-10-10; `data/fiss_bcfishobs_class.csv`, read 2026-12-07):
 
@@ -336,8 +337,7 @@ share of matchable units runs 9.5 to 15 % (11.6 % here). No workbook postdates 2
 Read again on a fresh load of bcfishobs (#384, 2026-12-13): upstream's processed file of 2026-12-08 (the weekly build
 had replaced the 2026-12-01 one; 375,963 records, newest real date 2026-10-10), loaded into `bcfishobs_20261208`
 beside the database's snapshot (`data/fiss_bcfishobs_class_20261208.csv`). Every unit takes the same class on both, so
-the table above holds on either: 1,799 records are new and 1,795 gone by key, but they move no unit's class (227
-matched records carry a new key, and 48 rows match another record of the same unit). The unmatched share is not the
+the table above holds on either: 1,799 records are new and 1,795 gone by key, but they move no unit's class. The unmatched share is not the
 snapshot's age. Of the 957 units `0250` judges FDIS surveys that match no record, 658 have no record of their report at
 the site that day and 299 have records of other species there but not theirs (logs
 `scripts/logs/fdis/20261214_workbook_bcfishobs_class*`). The fresh load speaks only to what bcfishobs builds from the

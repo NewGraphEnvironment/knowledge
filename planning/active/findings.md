@@ -126,8 +126,9 @@ Logs: `scripts/logs/fdis/20261214_fiss_effort_area.txt` (rerun, after the lint t
   `bcfishobs_<yyyymmdd>`), `bcfishobs` untouched: `CREATE SCHEMA`, `ogr2ogr ... -lco SCHEMA= -lco FID=ogc_fid -lco
   GEOMETRY_NAME=geom -dim XY` (11 s), primary key on `observation_key` (text keys as the source's).
 - 375,963 records (the snapshot 375,959), newest real date 2026-10-10 in both; by key 1,799 added and 1,795 dropped.
-- The class run on it gives every unit the class it takes on the snapshot (same counts, same sensitivity table); 227
-  matched records carry a new key and 48 rows match another record of the same unit. Logs
+- The class run on it gives every unit the class it takes on the snapshot (same counts, same sensitivity table); 196
+  matched rows carry a new key (joined on site, species and key; round 4 of the branch review, whose count replaced a
+  row-order comparison of 227 and 48), and no unit's matched points differ. Logs
   `scripts/logs/fdis/20261214_workbook_bcfishobs_class.txt` (snapshot) and `-bcfishobs_20261208.txt`.
 - The 957 units `0250` judges FDIS surveys that match no record: 658 with no record of their report at the site that
   day, 299 with records of other species there, none of theirs. Identical on both loads.
