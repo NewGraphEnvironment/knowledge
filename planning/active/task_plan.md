@@ -169,7 +169,7 @@ leaves the pull request: tick nothing, and leave #384 out of the PR's closing li
 
 ## Phase 3: Close
 
-- [ ] `NEWS.md` bullet under the development heading (no version change; `Bump:` line in the PR body)
+- [x] `NEWS.md` bullet under the development heading (no version change; `Bump:` line in the PR body)
 - [ ] `/code-check branch`, three-round floor
 - [ ] `/planning-archive`, then `/gh-pr-push`: `Closes #381`, `Closes #386`, `Closes #387`, `Closes #391`,
   `Closes #384` (unless decision 4 is (b)), `Closes #394`
