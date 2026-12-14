@@ -96,7 +96,15 @@ Cases:
   (aq) the count agrees with select_docs() on a page listing every extension, written out, with
       `.xlsm` in and `.xlsb` reported as not read;
   (ar) `--top-up` with no store and no ids visits the collections, `--codes` and `--reports`
-      narrow it, and `--from-store` is refused.
+      narrow it, and `--from-store` is refused;
+  (as) the real probe_size() reads a 206's Content-Range total and a 200's Content-Length, a 404, 410
+      or 403 as not served, a 416 as empty and a total it is not told as -1, and raises on a 429 or a
+      5xx, which classify() reports `unreachable`, never `dead`;
+  (at) a trashed attachment holding no file (a failed upload's) does not make a name a trashed copy,
+      so it is attached again; a trashed one that held a file is listed and left;
+  (au) two files of identical bytes on one page: the second is `held-as` the first;
+  (av) `--codes COTR --reports FRAN:id` visits nothing, and `--codes FRAN,COTR --reports FRAN:id`
+      visits only that id.
 
 Exit status 1 when any case fails.
 ---------------------------------------------------------------------------
@@ -111,7 +119,9 @@ m270 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(m270)
 z = m270.z
 BASE = z.BASE
+REAL_PROBE = z.probe_size
 REAL_REPORT_PAGE = z.report_page          # install() stubs it; (ad) runs the real one
+REAL_PROBE = z.probe_size                 # install() stubs it; (as) runs the real one
 S3 = "https://s3.fake.invalid/upload"
 PDF = b"%PDF-1.4 fake bytes " + b"x" * 600
 NOW = datetime.datetime.now(datetime.timezone.utc)
@@ -139,6 +149,7 @@ class Fake:
         self.dead = set()                     # document names EcoCat does not serve (404 to the probe and the fetch)
         self.flaky = set()                    # document names the probe reads and the full fetch then refuses (404)
         self.fetched = []                     # document URLs fetched in full
+        self.bodies = {}                      # document name -> the bytes fetch() serves (default: doc_bytes(url))
 
     def add(self, data):
         self.n += 1
@@ -250,7 +261,7 @@ class Fake:
             if name in self.dead or name in self.flaky:
                 raise urllib.error.HTTPError(url, 404, "Not Found", {}, io.BytesIO(b""))
             self.fetched.append(url)
-            return doc_bytes(url)
+            return self.bodies.get(name) or doc_bytes(url)
         raise AssertionError(f"fetch outside the fake: {url}")
 
     def probe_size(self, url, timeout=60):
@@ -998,6 +1009,91 @@ def case_ar():
     return "collections visited with no store or ids; --codes and --reports narrow"
 
 
+def case_as():
+    """probe_size() reads the answer a Range request gets, and raises on what is no answer about the file."""
+    class Resp:
+        def __init__(self, status, headers):
+            self.status, self.headers = status, headers
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+
+    def serve(status=None, headers=None, code=None):
+        def urlopen(req, timeout=None):
+            assert req.get_header("Range") == "bytes=0-0", req.headers
+            if code:
+                raise urllib.error.HTTPError(req.full_url, code, "x", {}, io.BytesIO(b""))
+            return Resp(status, headers or {})
+        return urlopen
+    real = urllib.request.urlopen
+    got = {}
+    try:
+        for label, kw in [("206 total", dict(status=206, headers={"Content-Range": "bytes 0-0/12345"})),
+                          ("206 no total", dict(status=206, headers={"Content-Range": "bytes 0-0/*", "Content-Length": "1"})),
+                          ("206 no header", dict(status=206, headers={"Content-Length": "1"})),
+                          ("200 length", dict(status=200, headers={"Content-Length": "777"})),
+                          ("200 none", dict(status=200, headers={})),
+                          ("404", dict(code=404)), ("410", dict(code=410)), ("403", dict(code=403)), ("416", dict(code=416))]:
+            urllib.request.urlopen = serve(**kw)
+            got[label] = REAL_PROBE("https://example.invalid/d.xlsx")
+        for code in (429, 502, 503, 504):
+            urllib.request.urlopen = serve(code=code)
+            try:
+                REAL_PROBE("https://example.invalid/d.xlsx")
+            except urllib.error.HTTPError:
+                got[str(code)] = "raises"
+        urllib.request.urlopen = lambda *a, **k: (_ for _ in ()).throw(urllib.error.URLError("down"))
+        z.probe_size = REAL_PROBE
+        assert z.classify("https://example.invalid/d.xlsx") == ("unreachable", None), z.classify("https://example.invalid/d.xlsx")
+    finally:
+        urllib.request.urlopen = real
+    want = {"206 total": 12345, "206 no total": -1, "206 no header": -1, "200 length": 777, "200 none": -1,
+            "404": None, "410": None, "403": None, "416": 0, "429": "raises", "502": "raises", "503": "raises", "504": "raises"}
+    assert got == want, got
+    return "206/200 totals, 404/410/403 not served, 416 empty, 429/5xx raise and read `unreachable`"
+
+
+def case_at():
+    fake = Fake()
+    install(fake)
+    par = filed(fake, "250")
+    doc_attachment(fake, par, "form_250.xlsx", deleted=True)                       # a failed upload's residue: trashed, no file
+    doc_attachment(fake, par, "kept_250.xlsx", md5="7" * 32, deleted=True)         # an owner's trashed copy: it held a file
+    fake.pages["250"] = ["report_250.pdf", "form_250.xlsx", "kept_250.xlsx"]
+    stats, out = top_up(fake)
+    assert live_docs(fake, par).get("form_250.xlsx"), f"{live_docs(fake, par)}\n{out}"
+    assert "kept_250.xlsx" not in live_docs(fake, par), live_docs(fake, par)
+    assert [r[2] for r in stats["trashed_copy"]] == ["kept_250.xlsx"], stats["trashed_copy"]
+    return "a trashed attachment with no file is no copy: attached; one that held a file is listed"
+
+
+def case_au():
+    fake = Fake()
+    install(fake)
+    par = filed(fake, "251")
+    fake.pages["251"] = ["report_251.pdf", "a_251.xlsx", "b_251.xlsx"]
+    fake.bodies.update({"a_251.xlsx": b"same bytes " * 100, "b_251.xlsx": b"same bytes " * 100})
+    stats, out = top_up(fake)
+    assert set(live_docs(fake, par)) == {"report_251.pdf", "a_251.xlsx"}, f"{live_docs(fake, par)}\n{out}"
+    assert [(r[2], r[3]) for r in stats["not_attached"]] == [("b_251.xlsx", "held-as-a_251.xlsx")], stats["not_attached"]
+    return "the second file of identical bytes is held-as the first"
+
+
+def case_av():
+    fake = Fake()
+    install(fake)
+    filed(fake, "252")
+    filed(fake, "253", coll=z.COLLECTIONS["COTR"])
+    for rid in ("252", "253"):
+        fake.pages[rid] = [f"report_{rid}.pdf", f"form_{rid}.xlsx"]
+    out = run_main(["--top-up", "--codes", "COTR", "--reports", f"{CODE}:252"])
+    assert not fake.page_reads and not fake.writes, f"read {fake.page_reads}, wrote {fake.writes}\n{out}"
+    out = run_main(["--top-up", "--dry-run", "--codes", f"{CODE},COTR", "--reports", f"{CODE}:252"])
+    assert fake.page_reads == {"252": 1}, fake.page_reads
+    return "--codes and --reports each narrow: a code only one names is not visited"
+
+
 CASES = [
     ("a", "4xx at file authorization", failed_upload({"auth": 403})),
     ("b", "S3 HTTPError", failed_upload({"s3": "http"})),
@@ -1043,6 +1139,10 @@ CASES = [
     ("ap", "a top-up dry run writes and downloads nothing and prints per collection", case_ap),
     ("aq", "the count agrees with select_docs() on a page listing every extension", case_aq),
     ("ar", "--top-up needs no store or ids; --codes and --reports narrow it", case_ar),
+    ("as", "the Range probe reads 206 and 200 totals, a 404 as not served, a 429 or 5xx as no answer", case_as),
+    ("at", "a trashed attachment with no file is no trashed copy; one that held a file is", case_at),
+    ("au", "a second file of the same bytes on one page is held-as the first", case_au),
+    ("av", "--codes and --reports each narrow the visit", case_av),
 ]
 
 if __name__ == "__main__":

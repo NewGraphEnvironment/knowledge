@@ -19,7 +19,7 @@ WHY MORE THAN THE FIRST PDF:
   form spreadsheets that carry per-site "no fish captured" comments -- and the
   first PDF is not always the main report.
 WHAT THE DEFAULT ATTACHES (select_docs(), policy below), of the documents DOC_RE
-  finds on the report page (pdf zip xls xlsx doc docx csv txt): every data file (xls xlsx zip csv doc
+  finds on the report page (pdf zip xls xlsx xlsm doc docx csv txt): every data file (xls xlsx xlsm zip csv doc
   docx) and one PDF chosen as the main report (none when the page lists no PDF).
   Every other document DOC_RE found is left out: the other PDFs (appendices, the
   1:20k inventory map sheets, plates, figures, photos) and any .txt file. The left-out documents are listed in the new item's Extra with the
@@ -50,6 +50,18 @@ Trashed attachments are not counted: one listing of the collection
 parent's meta.numChildren counts trashed children too. Zotero's S3 layer dedups
 attachments by md5, so re-runs are cheap.
 
+TOP-UP  --top-up [--codes C,..] [--reports C:id,..] [--dry-run]  (#407): visits the FILED reports, which a normal
+        run never revisits, and attaches the data files (select_docs()'s: xls xlsx xlsm zip csv doc docx) their page
+        lists and their parent lacks. Never a PDF (--all-docs is refused), and no store is read (--from-store is
+        refused): the reports are every parent of each collection. A name held by a live attachment with a stored
+        file (filename or title), bytes held under another name (`held-as-<name>`), a name whose trashed copy held
+        a file (an owner trashed it: listed, not re-attached) and a file a `bytes=0-0` Range probe says is over
+        MAX_MB, under 512 bytes or not served (`skip-<n>MB`, `tiny`, `dead`) are not attached. A parent carrying
+        several report ids, an ambiguous report, one with no stored file and an id --reports names that is not
+        in the collection are printed and left alone. --dry-run reads and downloads nothing and prints, per report,
+        the missing names with sizes, then the totals, the files not attachable and why, the pages that failed or
+        list nothing (and the --reports argument that re-runs them) and the extensions the pages carry that
+        DOC_RE does not read. ECOCAT_PAUSE (0.5 s) spaces the page reads.
 INPUT   --reports COTR:48,80;FRAN:80,...  -- or --  --from-store data/rag/fraser.duckdb
         (--from-store reads `EXTENT__reportId.pdf` origins straight out of a
          ragnar store, which is how we recover ids after a harvest dir is gone)
@@ -179,15 +191,22 @@ PAUSE = float(os.environ.get("ECOCAT_PAUSE", "0.5"))     # seconds between two E
 
 def probe_size(url, timeout=60):
     """-> a document's total bytes (-1 when the server does not say), or None when EcoCat does not serve
-    it, from a `bytes=0-0` Range request: EcoCat answers 206 with the total in Content-Range, and a
-    server that ignores the Range gives its Content-Length, so no body is read either way (#407)."""
+    it (404, 410, 403), from a `bytes=0-0` Range request: EcoCat answers 206 with the total in
+    Content-Range, and a server that ignores the Range (200) gives its Content-Length, so no body is read
+    either way. A 416 is an empty file (0). Any other HTTP error (429, 5xx) and any network error is not
+    an answer about the document: it raises, and classify() reports it `unreachable` (#407)."""
     try:
         r = urllib.request.urlopen(urllib.request.Request(url, headers={**UA, "Range": "bytes=0-0"}), timeout=timeout)
-    except urllib.error.HTTPError:
-        return None
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 404, 410):
+            return None
+        if e.code == 416:
+            return 0
+        raise
     with r:
-        total = (r.headers.get("Content-Range") or "").rsplit("/", 1)[-1]
-        if not total.isdigit():
+        if r.status == 206:                       # the total is after the slash; absent or `*` is unknown
+            total = (r.headers.get("Content-Range") or "").rsplit("/", 1)[-1]
+        else:                                     # the whole file is the answer: its Content-Length
             total = r.headers.get("Content-Length") or ""
         return int(total) if total.isdigit() else -1
 
@@ -326,9 +345,13 @@ def attach(parent_key, url, fname, exempt_size=False, held_md5=None):
         return "tiny/failed"
     if not exempt_size and len(data) > MAX_MB * 1048576:
         return f"skip-{len(data)//1048576}MB"
-    if held_md5 and hashlib.md5(data).hexdigest() in held_md5:
-        return f"held-as-{held_md5[hashlib.md5(data).hexdigest()]}"
-    return upload(parent_key, data, fname)
+    h = hashlib.md5(data).hexdigest()
+    if held_md5 is not None and h in held_md5:
+        return f"held-as-{held_md5[h]}"
+    res = upload(parent_key, data, fname)
+    if held_md5 is not None and res in ("uploaded", "exists"):
+        held_md5[h] = fname                       # a later file of the same bytes on this page is held now
+    return res
 
 
 def trash(key, empty_only=False):
@@ -461,7 +484,8 @@ def child_files(parent):
     """-> (held {name: md5}, empty {name: [empty attachment keys]}, trashed {names}) under `parent`, read
     now (trashed children included, paged), or None when the read fails. A name is held when a live
     attachment carrying it (filename or title) has a stored file; an empty one has none; a trashed one
-    is in the trash, whether an upload failed or an owner trashed it on purpose (#407)."""
+    is in the trash and held a file, so an owner trashed it (a failed upload's attachment is trashed with no file, and
+    is no copy: a name with only that is attached again) (#407)."""
     held, empty, trashed, start = {}, {}, set(), 0
     while True:
         st, bd = api("GET", f"{BASE}/items/{parent}/children?includeTrashed=1&limit=100&start={start}")
@@ -474,7 +498,8 @@ def child_files(parent):
                 continue
             names = {n for n in (d.get("filename"), d.get("title")) if n}
             if d.get("deleted"):
-                trashed |= names
+                if d.get("md5"):                  # a trashed copy: it held a file. One with none is a failed upload's residue
+                    trashed |= names
             elif d.get("md5"):
                 held.update({n: d["md5"] for n in names})
             else:
@@ -706,7 +731,7 @@ def top_up(codes=None, ids=None, dry_run=False):
     cache = {}
     codes = set(codes) if codes else set(ids or COLLECTIONS)
     if ids:
-        codes &= set(ids)
+        codes &= set(ids)                      # --codes and --reports each narrow: a code only one names is not visited
     for code in sorted(codes):
         if code not in COLLECTIONS:
             print(f"\n=== {code}: no collection for this code; skipped ===", flush=True)
@@ -798,8 +823,7 @@ if __name__ == "__main__":
 
     grand = 0
     if a.top_up:
-        grand = top_up(codes or None, {c: i for c, i in targets.items() if not codes or c in codes} or None,
-                       a.dry_run)["topped"]
+        grand = top_up(codes or None, targets or None, a.dry_run)["topped"]
         targets = {}
     for code, ids in sorted(targets.items()):
         if code not in COLLECTIONS:
