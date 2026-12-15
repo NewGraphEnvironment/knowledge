@@ -104,7 +104,7 @@ The timing table (`data/life_history_timing.csv`) holds 14 chinook rows, none of
 | UFRA | migration | 04-01 | 08-10 | bradford_taylor2023Diversityfreshwater; cosewic2018COSEWICAssessment; fisheriesandoceanscanadaNuSEDSNewSalmon |
 | UFRA | spawning | 08-11 | 09-05 | fisheriesandoceanscanadaNuSEDSNewSalmon; candy_etal2002discussionpaper |
 
-Which season of flow a rearing rule should read: the timing table sets no rearing window, and the late-summer windows tried beside MAD on chinook rearing did not beat it (#226; `data/tune/flow_window/ch_rear_verdict.csv` and `research/chinook_window_flow.md`), so the rule stays on MAD. The baselines register proposes a MAD floor of 0.5 m³/s for link's `default` (#139), below the tuned 0.75; moving `default` to MAD is link's decision, taken deliberately. The figures this page lacks are #398; the other tuned keys' pages sit beside it, listed in `README.md`.
+Which season of flow a rearing rule should read: the timing table sets no rearing window, and the late-summer windows tried beside MAD on chinook rearing did not beat it (#226; `data/tune/flow_window/ch_rear_verdict.csv` and `research/chinook_window_flow.md`), so the rule stays on MAD. The baselines register proposes a MAD floor of 0.5 m³/s for link's `default` (#139), below the tuned 0.75; moving `default` to MAD is link's decision, taken deliberately. The figures this page lacks are #398; `README.md` lists every tuned key and links the pages generated so far.
 
 ## Specification
 
@@ -178,4 +178,4 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `data/literature_evidence.csv` | rows 12, 37, 40, 45, 50, 57, 120, 403, 412 | `312613d177deecf743e43228bf4fe389` |
 | `data/tune/flow_window/ch_rear_verdict.csv` | all | `ff942ad2008dd214488a6fdffa1916ec` |
 | `inst/vignette-data/chinook_rearing.rds` | all | `0d55d3afe8a76fa685f111564ad76ea3` |
-| `research/tuning/blocks/chinook_rearing.yml` | all | `cc730d4b46ef0c1e5bb36b22c68030df` |
+| `research/tuning/blocks/chinook_rearing.yml` | all | `4492a5fcaa02b0b092d0bb02cf983441` |

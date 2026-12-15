@@ -6,7 +6,7 @@ allowance, three figures being enough), with an expectation testing a narrower s
 reaches, by construction: every sentence the two bull trout blocks render (49, listed below from
 `.knw_report_fill()` over each prose field, split at sentence ends), and every other sentence this branch wrote or
 changed outside the generated pages (below the table). The generator's own sentences were enumerated per key in
-Phase 1 (`findings.md`). Each row names what holds the sentence; four sentences changed in this enumeration
+Phase 1 (`findings.md`). Each row names what holds the sentence; five sentences changed in this enumeration
 (BT_rear-09, BT_rear-22, BT_rear-26 and BT_spawn-15/21), two in round 3 (BT_rear-02, BT_rear-14).
 
 | sentence | field | text | held by |
@@ -58,13 +58,14 @@ Phase 1 (`findings.md`). Each row names what holds the sentence; four sentences 
 | BT_spawn-18 | not | - **Not where bull trout spawn.** The response is spawner codes on fish caught by electrofishing, where they were caught, not redds; the sources above describe spawning sites, and they sit on gradients link's limit already holds. | expectations "the response is spawner evidence", "every source's spawning gradient is within default's limit" |
 | BT_spawn-19 | not | - **Not a spawning gradient limit.** The close calls run from 11 % to 30 %; the pick's 25 % is the best rule's, not a gradient where spawning stops. | placeholders over the region; expectation "the pick is the best rule" |
 | BT_spawn-20 | not | - **Not backed by the presence records.** The observation records that are not electrofishing visits (presence of any life stage, not spawners) sit less densely, per km drawn, on the tuned rule's habitat than on `default`'s (`bcfishobs_lift`, under "The checks"). | expectation "bcfishobs_lift points away, and its whole interval is below zero" (declared source `BT_spawn_checks.csv`) |
-| BT_spawn-21 | not | - **Not tested off the stream lines.** Every scored visit is on the stream branch, none in a river polygon, a large wetland or a lake, though the comparison draws the rule on some of those lines (the change table above). | as BT_rear-26; expectation "the change table holds river-polygon lines" (582 km gained on that branch, so the #73-era wording was false) |
+| BT_spawn-21 | not | - **Not tested off the stream lines.** Every scored visit is on the stream branch, none in a river polygon, a large wetland or a lake. | the population is the stream branch (`knw_tune_run()` docs). Round 4: the clause "though the comparison draws the rule on some of those lines" rested on the change table's `other (river-polygon branch or mixed)` row, a fall-through label that stream segments also reach (`R/compare_rules.R`), so the clause and its expectation were cut |
 | BT_spawn-22 | not | - **A rate per visit**, not a count of spawners. | the response is per visit |
 
 ## Other sentences this branch wrote or changed
 
 | file | sentence | held by |
 |---|---|---|
+| `research/tuning/blocks/chinook_rearing.yml` `left_open` | `README.md` lists every tuned key and links the pages generated so far (round 4: it had said every other key's page sits beside it, false for four keys) | `.knw_report_readme()` writes one row per summary and a link only where a page is named; `test-tuning-report.R` "the README has one row per summary" |
 | `research/bt_spawning.md` status | the published rule is on the page, read as weak: admitted visits carry spawner evidence at the rest's rate, default is the 1.96 pick; the file's conclusion stands | BT_spawn expectations "raw rates do not separate", "at the stricter bar the pick is default itself"; the conclusion is the file's own "short answer" |
 | `research/habitat_weights.md` | superseded by the rearing grade, one surface over size, gradient and distance | BT_rear's curve `te(log_size,log_dist) + s(grad) + s(wsg)` on its page; grade published |
 | `research/bull_trout_{forms,juveniles,migration,redds}.md` | the tuned rules are the two pages | the pages exist |
