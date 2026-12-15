@@ -752,7 +752,8 @@
                                `held-out, default` = vapply(h$dev_default, f1, ""), check.names = FALSE)), "")
   rec <- facts$record
   add("### The grade", "")
-  para(if (resp == "U") "The detection curve" else "The spawner-evidence curve", " (`", s$curve_edf, "`, prior SD ", .knw_fmt(s$curve_prior_sd), " on `", s$curve_grad,
+  para(if (resp == "U") "The detection curve" else "The spawner-evidence curve", " (`", s$curve_edf, "`, prior SD ",
+       .knw_fmt(s$curve_prior_sd), " on `", s$curve_grad,
        "`) scores ", f1(s$dev_curve), " held-out on its own visits against ", f1(s$null_heldout_curve),
        " for no rule, so grades are ", if (isTRUE(s$grade_withheld)) "withheld" else "published",
        ". The grade walks to a \u2265 ", rec$q_walk, " m\u00b3/s river (walk `", rec$walk,

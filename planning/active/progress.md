@@ -62,3 +62,16 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-15 (resume)
+
+- Merged origin/main (d84491d5); the three plan files that moved on main (`CLAUDE.md`, `NEWS.md`,
+  `research/grayling_habitat.md`) moved in lines no phase here edits. Plan-gate answers from the issue body (OWNER):
+  1a, 2a, 3a, recorded in `task_plan.md`.
+- Phase 1, cce11784: the generator's fixes, each with a test that fails with its bug restored; chinook's page rerun.
+- Phase 2, f5752daf (pages), ee7bea27 (the move alone), the pointer commit, ab41a4a6 (references and decision 3a in
+  `habitat_thresholds_tuned.md`).
+- Phases 3 to 6 filed as #426, #427, #428, #429 (`track:tuning-pages`); #413 became the umbrella with a Members table;
+  #64's and #177's bodies updated.
+- Next: full test run, lint (one new long line to wrap, which reruns the pages' pins), `/code-check branch`, archive,
+  PR.

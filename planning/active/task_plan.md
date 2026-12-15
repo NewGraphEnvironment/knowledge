@@ -97,7 +97,7 @@ The review found these on stub renders of the published tables (`review-plan.md`
 
 ## Phase 3: Coho rearing page
 
-Under decision 1 (a) or (c), this phase is filed as an issue instead and this PR does not build it.
+Filed as #426 under decision 1a (its body carries these tasks); not built here.
 
 - [ ] Coho rearing literature rows chosen and read; recorded in `findings.md`.
 - [ ] `research/tuning/blocks/coho_rearing.yml` (its grade is withheld by `curve_gate`, which the prose says, with an
@@ -107,7 +107,7 @@ Under decision 1 (a) or (c), this phase is filed as an issue instead and this PR
 
 ## Phase 4: Grayling rearing page
 
-Under decision 1 (a) or (c), this phase is filed as an issue instead and this PR does not build it.
+Filed as #427 under decision 1a (its body carries these tasks); not built here.
 
 - [ ] Grayling rearing literature rows chosen and read, each matching its baselines register row
   (`inst/method/baselines.csv` holds three grayling rearing rows); recorded in `findings.md`.
@@ -118,7 +118,7 @@ Under decision 1 (a) or (c), this phase is filed as an issue instead and this PR
 
 ## Phase 5: Steelhead rearing page
 
-Under decision 1 (a) or (c), this phase is filed as an issue instead and this PR does not build it.
+Filed as #428 under decision 1a (its body carries these tasks); not built here.
 
 - [ ] Steelhead rearing literature rows chosen and read; recorded in `findings.md`.
 - [ ] `research/tuning/blocks/steelhead_rearing.yml` (`nested` points away; eleven groups had both outcomes);
@@ -128,7 +128,7 @@ Under decision 1 (a) or (c), this phase is filed as an issue instead and this PR
 
 ## Phase 6: Westslope cutthroat rearing page
 
-Under decision 1 (a) or (c), this phase is filed as an issue instead and this PR does not build it.
+Filed as #429 under decision 1a (its body carries these tasks); not built here.
 
 - [ ] Westslope cutthroat literature: no row bears on a rearing rule part (the only one is an access gradient), so
   the block cites none and its prose says the literature sets no value for these parts; confirm with a fresh read of
@@ -143,7 +143,7 @@ Under decision 1 (a) or (c), this phase is filed as an issue instead and this PR
 - [x] `research/rainbow_rearing_tuned.md` as decision 2 settles it. It stays; its one link, to `steelhead_rearing_tuned.md`, holds until the steelhead issue moves that file, and that issue repoints it.
 - [x] `research/habitat_thresholds_tuned.md` as decision 3 settles it; its lines on the species files (they "hold each
   species' reading of #73's run") rewritten either way.
-- [ ] Under decision 1 (a) or (c): file the issue or issues, each body holding its phase above, the generator this PR
+- [x] Filed #426 (coho), #427 (grayling), #428 (steelhead) and #429 (westslope cutthroat), labelled `track:tuning-pages`; #413 is the umbrella with a `## Members` table holding the order. Under decision 1 (a) or (c): file the issue or issues, each body holding its phase above, the generator this PR
   fixed, the bull trout block and pointer as the pattern, and the decisions settled here; each says which shared files
   it edits again (`research/README.md`, `research/habitat_thresholds_tuned.md`, `CLAUDE.md`); #413's body names them
   in its order. `#398`'s body is not edited (it already waits on #413).
@@ -151,17 +151,17 @@ Under decision 1 (a) or (c), this phase is filed as an issue instead and this PR
 ## Phase 8: Every reference in one pass
 
 - [x] `CLAUDE.md`'s `research/tuning/` paragraph (the pages it names) and any other line naming a moved file.
-- [ ] `research/README.md`: each moved file's row becomes a pointer row, as `chinook_rearing_tuned.md`'s is, and the
+- [x] `research/README.md`: each moved file's row becomes a pointer row, as `chinook_rearing_tuned.md`'s is, and the
   reading-order paragraph names the generated pages.
-- [ ] Open issue bodies naming a moved path (#64 and #177 found by the review; search again with `gh search issues`
+- [x] #64's "Next" line names the order and members; #177's "Touches" names the blocks. Open issue bodies naming a moved path (#64 and #177 found by the review; search again with `gh search issues`
   for each file name), each edited to the page.
-- [ ] `git grep` for each moved file name outside `planning/archive/`, `planning/backlog.md` and `scripts/logs/`
+- [x] `git grep` for each moved file name outside `planning/archive/`, `planning/backlog.md` and `scripts/logs/`
   returns only pointers and pointer rows.
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`; `test-tuning-report.R` holds every committed page and the README to a fresh run)
-- [ ] `lintr::lint_package()` adds no lint on `R/tuning_report.R` (per file, linter and line against `origin/main`)
+- [x] Tests pass (`devtools::test()`; `test-tuning-report.R` holds every committed page and the README to a fresh run)
+- [x] `lintr::lint_package()` adds no lint on `R/tuning_report.R` (per file, linter and line against `origin/main`)
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
