@@ -94,7 +94,7 @@ baseline (`review-plan.md`); its corrections are folded in below. Mechanism, dec
 - [x] Add the files to `QUOTED_DEFAULT` in `scripts/0280-literature-verify.R`
 - [x] Name them in `inst/NOTICE.md`'s "Quotes from published sources" row and give each a row in
   `research/README.md`, beside the bull trout and grayling rows
-- [ ] Run `0280` in full: it exits 0; its evidence log and `_ip_registry` log `cmp` equal to the committed
+- [x] Run `0280` in full: it exits 0; its evidence log and `_ip_registry` log `cmp` equal to the committed
   `scripts/logs/habitat/20261214_literature_verify.csv` (1,304 rows) and its `_ip_registry.csv` (117 rows), unless
   decision 3 (b) re-quoted rows 1137, 1138 and 1141, which are then the only rows that differ; the research log keeps its
   446 rows and adds the new ones
