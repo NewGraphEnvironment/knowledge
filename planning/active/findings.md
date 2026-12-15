@@ -154,3 +154,13 @@ the embedder answering.
   and 1269 still verify, on the same PDF pages (56, 53, 53). One research quote (line 141) failed: the fresh OCR reads
   "It" as "lt", so it was re-quoted in place from "..." onward (the passage and its values unchanged); its header's
   `Verified` date moved to 2026-12-14. No evidence value changed.
+- Phase 5: each store pulled equal to the bucket manifest (md5s as in Phase 1) just before its update. `0150 ACTION=update`
+  with each whole build list: `coho` 53 to 55, `bull_trout_grayling` 208 to 209, `peace` 98 to 115, `habitat_modelling`
+  511 to 514; every update reported 0 replaced and 0 removed, and the origin sets diffed before and after
+  (`scripts/logs/rag/20261215_0150_395_added_dropped.txt`) hold exactly the expected scans and no drop. All 20 new
+  documents have chunks in every store that holds them (4 to 1,137 each; `..._new_document_chunks.csv`). Pushed one at a
+  time from the pushed branch head; each manifest md5, document and chunk count equals the local file's. `ACTION=check`:
+  `peace` 111 ok and 4 `changed`, the four patched Peace report items as expected; `coho` 42 ok and 13 changed,
+  `bull_trout_grayling` 98 ok and 111, `habitat_modelling` 367 ok and 147: kept documents whose items were edited since
+  their record was written (an update records no newer item version), none of them one of the 20 scans' items. Their
+  check logs print the Zotero storage path from its `Zotero/` folder down, the home-directory prefix removed.

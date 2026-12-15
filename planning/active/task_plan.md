@@ -101,22 +101,22 @@ No plan gate in this pane (parked for the coordinator's plan gate). These are me
 
 ## Phase 5: Update the four stores and push
 
-- [ ] Before building: the member re-check of Phase 1, run again
-- [ ] Commit and push the branch first (the manifest records its branch and head); confirm the embedder answers
-- [ ] Just before each store's update, pull it again (`ACTION=query VERIFY=TRUE`) and compare its md5 with Phase 1's:
+- [x] Before building: the member re-check of Phase 1, run again
+- [x] Commit and push the branch first (the manifest records its branch and head); confirm the embedder answers
+- [x] Just before each store's update, pull it again (`ACTION=query VERIFY=TRUE`) and compare its md5 with Phase 1's:
       a push uploads the store file over whatever the bucket holds, so an update must start from today's copy (review)
-- [ ] `0150 ACTION=update` with each store's whole build list from `scripts/README.md`, one at a time: `coho`
+- [x] `0150 ACTION=update` with each store's whole build list from `scripts/README.md`, one at a time: `coho`
       (`ZPUIT73I`), `bull_trout_grayling` (`VHWEK6RE,GELFSUTU`), `peace` (`TU9SEDAI`), `habitat_modelling` (its 12 keys)
-- [ ] Reconcile each update with the scans: the added documents are the origin set after minus the one saved before,
+- [x] Reconcile each update with the scans: the added documents are the origin set after minus the one saved before,
       written to the update's log; expected `habitat_modelling` 511 to 514, `coho` 53 to 55, `peace` 98 to 115,
       `bull_trout_grayling` 208 to 209 (the live PDFs of each build list, counted 2026-12-14). Name every other document
       added or dropped, and explain any other count, before pushing
-- [ ] Query each updated store's `chunks` for every new origin and record chunk and word counts for all 20 scans (the two
+- [x] Query each updated store's `chunks` for every new origin and record chunk and word counts for all 20 scans (the two
       coho scans in both of their stores, the grayling scan in both of its): each has text, not just a row (review)
-- [ ] `0150 ACTION=push CONFIRM=TRUE` for each, reading each push's result before any verified connect
-- [ ] `0150 ACTION=check` on each; the four patched report items in `peace` are expected to read `changed` (an update
+- [x] `0150 ACTION=push CONFIRM=TRUE` for each, reading each push's result before any verified connect
+- [x] `0150 ACTION=check` on each; the four patched report items in `peace` are expected to read `changed` (an update
       records no newer item version)
-- [ ] Logs of the updates, pushes, checks and queries under `scripts/logs/rag/`
+- [x] Logs of the updates, pushes, checks and queries under `scripts/logs/rag/`
 
 ## Phase 6: Records
 

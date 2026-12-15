@@ -1,0 +1,55 @@
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmpvitisD/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+data/rag/coho.duckdb: 55 document-item rows
+  status rows
+ changed   13
+      ok   42
+13 not ok:
+ origin                                                                                    
+ Zotero/storage/4DE9ZRXE/nmfs_33.pdf                                        
+ Zotero/storage/5GGP8Q5Z/dfo2026_sara_management_scenarios_ifc_from_html.pdf
+ Zotero/storage/8P4S4IXH/249952.pdf                                         
+ Zotero/storage/9GUDH2CA/zoellick_et_al._adult_coho_salmon_us.pdf           
+ Zotero/storage/9JJIZ46U/mull_and_wilzbach_2007-selection_of_spawnin.pdf    
+ Zotero/storage/CFAT9B28/351117.pdf                                         
+ Zotero/storage/CZ6NW3ND/cosewic2002_coho_interior_fraser_from_html.pdf     
+ Zotero/storage/EPXBJ4XQ/file.pdf                                           
+ Zotero/storage/GX8HX9RV/360009.pdf                                         
+ Zotero/storage/IJWMDR7C/40864030.pdf                                       
+ Zotero/storage/JTTFMAJ6/256485.pdf                                         
+ Zotero/storage/P5Z8KMBB/40888721.pdf                                       
+ Zotero/storage/PXP2NICV/351053.pdf                                         
+ citation_key                                                          item_key
+ peterson1982PopulationCharacteristics                                 76ZVERIV
+ fisheriesandoceanscanada2026SpeciesRisk                               UFGI7REV
+ irvine_etal2000StockStatus                                            VEQWXGMB
+ zoellick_etalAdultCoho                                                V2XPZFVW
+ mull_wilzbach2007SelectionSpawning                                    CVKH629K
+ decker_irvine2013PreCOSEWICAssessment                                 IEHJPC5Z
+ committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment 8PQPPAPJ
+ sharma_hilborn2001Empiricalrelationships                              RRXAZXBI
+ decker_etal2014AssessmentInterior                                     TUCQEIB4
+ fisheriesandoceanscanada2019RecoveryPotential                         CR2CUG5B
+ irvine_etal20012001Stock                                              MMDPDKUN
+ arbeider_etal2020InteriorFraser                                       IWMMHVVX
+ fisheriesandoceanscanada2013ProceedingsPacific                        T6KWTSA5
+ status 
+ changed
+ changed
+ changed
+ changed
+ changed
+ changed
+ changed
+ changed
+ changed
+ changed
+ changed
+ changed
+ changed

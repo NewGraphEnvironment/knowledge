@@ -1,0 +1,23 @@
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmpZRs8NG/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+data/rag/peace.duckdb: 115 document-item rows
+  status rows
+ changed    4
+      ok  111
+4 not ok:
+ origin                                                                                                                         
+ Zotero/storage/D6234WT8/irvine_schick_2025_restoring_fish_passage_in_the_peace_region_-_2024_v0.1.3.pdf         
+ Zotero/storage/KKQV495T/irvine_2022_restoring_fish_passage_in_the_peace_region_pea-f22-f-3577-dca.pdf           
+ Zotero/storage/MT3C354S/Irvine and Winterscheidt - 2023 - Restoring Fish Passage in the Peace Region - 2022 .pdf
+ Zotero/storage/SKXBHD9N/irvine_winterscheidt_2024_restoring_fish_passage_in_the_peace_region_-_2023_v0.1.1.pdf  
+ citation_key                          item_key status 
+ irvine_schick2025RestoringFish        DD8VHZGY changed
+ irvine2022PEAF22F3577DCARestoring     CQXEXDQ8 changed
+ irvine_winterscheidt2023RestoringFish K9GF8QAW changed
+ irvine_winterscheidt2024RestoringFish YYXBQE24 changed
