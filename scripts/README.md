@@ -212,6 +212,7 @@ data-raw/store_key_map.R  read fraser's documents from its item record, with eac
 0150  ACTION=build STORE=fraser COLLECTIONS="XC9H2B6Q,KVAZMDU9,8PE924W9,TD384BBA,6MAEDJJK,9GE8WK2K,E8SC2MAW,JVPHQ8KK,UKKDUN7W,977GE58E"
       (regions/fraser and its nine extent collections, 0153's, by key: every report 0153 files and the items filed
        in regions/fraser itself, #374; then data-raw/store_key_map.R and 0154)                then ACTION=push
+      (its 68 scans with no text layer are skipped until they are OCRed, #437)
 0150  ACTION=build STORE=statistics COLLECTIONS="LP4R4VYR,73PNRGJF,Z7JP8UN2,K2P7XGFG"         then ACTION=push
       (the statistics tree: statistics, detection, survey_design and model_selection, by key; McElreath 2020, BDA3,
       the detection, removal, eDNA, camera and diversity methods and the works their documentation cites (simulation

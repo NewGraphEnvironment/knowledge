@@ -207,8 +207,8 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
   harvest store.
 - [x] `planning/backlog.md`: batch 54's Touches line gains `data-raw/store_rebuild_compare.R`, `data-raw/README.md`,
   `scripts/README.md`, the instructions file, `NEWS.md` and `data/archive_index.csv`.
-- [ ] `NEWS.md` bullet under the development heading.
-- [ ] File the follow-up issue: OCR the `fraser` PDFs the rebuild skips as no text, by the move 39 route, with the
+- [x] `NEWS.md` bullet under the development heading.
+- [x] File the follow-up issue: OCR the `fraser` PDFs the rebuild skips as no text, by the move 39 route, with the
   count and item keys from the comparison's skipped list.
 
 ## Owed at the end (reported, done after merge)
