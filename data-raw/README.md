@@ -68,6 +68,17 @@ fixed scripts, each tracked table against `BASE` stops on any column outside its
 effort equals a distinct-pass reading of the forms written without the package, site 17042:72 reads 327 s, and report
 17042's 144 estimated totals are kept as `n_estimated`. No database; it logs to `scripts/logs/fdis/`.
 
+`fiss_seen_candidates.R` finds the Step 2 rows whose comment may say fish were seen and not caught (#403): a wide
+case-insensitive word search over every comment of each report's owner group, written to `scripts/logs/fdis/` keyed as
+`data/fiss_seen_rows.csv` keys a row, with the rows found by their observation method marked. The list itself is read
+row by row from those candidates, one line per form row read, and is tracked; the search only says which rows to read.
+
+`fiss_seen_check.R` holds move 43's changes (#402, #403) to the tables they write. With `STAGE=baseline`, after `0220`,
+`0225` and `0250` rerun on the code before the fixes, the rerun reproduces the tracked tables at `BASE` (CSVs byte for
+byte bar the reconcile row naming the database, GeoPackages by content); by default, after the fixed scripts, each
+tracked table against `BASE` stops on any column outside its expected moves. No database; it logs to
+`scripts/logs/fdis/`.
+
 `minimal_network_check.R` sets two evidence builds of the same groups beside each other, one on link's full network and
 one on its minimal network (#120; `research/minimal_network_tuning.md`): the visits placed,
 the walks and outcomes, access per group, each visit's minimal parent, and with `STORED=TRUE` link's stored habitat km

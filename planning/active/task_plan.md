@@ -105,6 +105,25 @@ gate, 2026-12-15). Decided in the plan, as mechanism (each with its reason; the 
    `nfc_source` "seen", and the site tables and `data/nfc.gpkg` gain `fish_seen`. 17119:8 and 42618:5 stay in the layer
    with `fish_seen` TRUE; 52772:39, :44 and :90 caught fish and stay out.
 
+### Answered by the owner during Phase 1 (2026-12-15), on the readings the list could not settle alone
+
+The word search widened to `scare|missed|sited` after a probe found 58468:1 and :3 ("Fish were only sited as it was a
+scare pass and no fish were actually caught") and report 52772's salvage wording ("scared off", "missed"); 104 distinct
+candidate rows at 64 sites.
+
+5. Report 52772's seen fish against a row's total: beyond the total. 52772's totals are fish caught (it writes seen fish
+   on "No Fish Caught" rows with a total of 0); every fish its comments name as seen is a seen unit, and no caught fish
+   is taken away. A comment copied across one species' rows at a site counts once.
+6. 51793:1's "Observed while electrofishing" (Burbot 1, Longnose Dace 20): seen, the whole totals.
+7. 52772's bare "fish scare" pass totals: caught; only fish its comments name as scared off or missed are seen.
+8. Fish a comment names with no number (52804:72, 52789:2, 42639:25, 62266:15): kept in the list's reading only, no
+   unit; no number is invented.
+
+Settled from the comment or an earlier answer: 52789:1's "Observed 2 more RB" is 2 beyond the total ("more");
+42618:5's dead trout and 17119:8's unknown fish are seen fish beyond a no-fish row (decision 4's text names both);
+fish of unknown species are recorded under the forms' own label, "Unidentified Species"; a comment naming several
+species beyond its row lists them in parallel in `n_seen_beyond` and `seen_species`, separated by `;`.
+
 ## Phase 1: Batch 62, site GeoPackages that reproduce, fish seen and not caught (#402, #403)
 
 - [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 405 405-backlog-move-43-workbook-outputs-after-m --batch 62`
@@ -120,12 +139,12 @@ gate, 2026-12-15). Decided in the plan, as mechanism (each with its reason; the 
   fd3ece4f), committed before it runs, so its log names a commit that holds it
 - [x] Baseline: rerun `0220` (each group, `WSG_TARGET` in upper case), `0225` and `0250` on the unchanged code; hold
   them to "the baseline holds" with the first part; then `git checkout` the outputs
-- [ ] #402: the stamp, dirty check and `OGR_CURRENT_DATE` in `0220` per the decided rule, header note; commit the code;
+- [x] #402: the stamp, dirty check and `OGR_CURRENT_DATE` in `0220` per the decided rule, header note; commit the code;
   then run one group twice and compare the GeoPackage md5s; `git checkout` the outputs (they are committed in the rerun)
-- [ ] #403, the list: a `data-raw/` script running the word search over every owner group's Step 2 comments and writing
+- [x] #403, the list: a `data-raw/` script running the word search over every owner group's Step 2 comments and writing
   the candidates; read each row and write `data/fiss_seen_rows.csv` per "How the seen rows are found"; put the readings
   it cannot settle to the owner; a `data-raw/README.md` row
-- [ ] #403, the reader: `.knw_fiss_seen()` per "One seen reader", with `tests/testthat/test-fiss_seen.R` (a line
+- [x] #403, the reader: `.knw_fiss_seen()` per "One seen reader", with `tests/testthat/test-fiss_seen.R` (a line
   matching no row and two rows refuses, `n_rows`, observation methods by method, the NA set and number matching, a
   copied comment counted once); each test fails with its rule removed
 - [ ] #403, `knw_fiss_nfc()` per "with a seen reading" and decisions 1 and 4: the `seen` argument, `caught`,

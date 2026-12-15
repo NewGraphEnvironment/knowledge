@@ -94,3 +94,32 @@ total holds the seen fish; whether a site where fish were only seen enters `data
   and the three derived CSVs copied, md5s 39f751b1, 8cf27351, c746c582, 6a2e28f1, 2e0f0f41. `PGSERVICE=fresh_local`:
   `bcfishobs.observations` 375,959, `bcfishobs_20261208.observations` 375,963, `fresh_default_minimal` run
   `20261102_203300-60ab009d`.
+- #402: `0220` run twice on PINE after its stamp commit (eca35aef, stamp date 2026-12-15T13:41:08.000Z) wrote the same
+  GeoPackage both times (md5 9e5154d5); the dirty check refused an edited `R/fiss_method.R` and an untracked
+  `data/fiss_seen_rows.csv`.
+- Baseline (log `scripts/logs/fdis/20261215_fiss_seen-baseline.txt`): `0220` (five groups, 66 s), `0225` and `0250` on
+  the code at fd3ece4f reproduce every tracked CSV byte for byte (the reconcile's `clip_polygon_source` reads `fwapg`
+  on both sides), `data/nfc.gpkg` and `data/nfc_coverage.gpkg` byte for byte, and the five group GeoPackages by
+  content. `0225` refuses the rerun's GeoPackages as uncommitted changes, so they were set aside, `0225` ran on the
+  committed ones (equal by content), and the rerun's were put back for the check.
+
+## The seen list (2026-12-15)
+
+- The plan's word list missed seen fish: 58468:1 and :3 ("Fish were only sited as it was a scare pass and no fish were
+  actually caught", totals 3 and 5) and report 52772's fish-salvage wording ("scared off 3 MW and 1 LSU", "1 CC
+  missed"). Found by a probe for other wordings (`scare|flee|missed|lost|unable|too deep|...`); widened to add
+  `sited|scare|missed`. Over the owner groups: 108 form rows, 104 distinct, at 64 sites in all five groups; 6 of them
+  are observation-method rows (read by method, not listed), so `data/fiss_seen_rows.csv` has 98 lines (the 18417 false
+  hits match two identical form rows each, `n_rows` 2). Log: `scripts/logs/fdis/20261215_fiss_seen_candidates.csv`.
+- The park's "74 rows (72 distinct)" was over every group, not the owner groups; on the plan's words alone the owner
+  groups give 72 rows (68 distinct).
+- Observation methods as `knw_fiss_method()` reads them: `swimming/snorkeling`, `visual observation above water`, `VO`;
+  owner-group Step 2 rows 29, 25, 15 (69). `dead capture` (54 rows) is fish caught dead, not seen.
+- The owner settled four kinds of reading during the phase (plan, "Answered by the owner during Phase 1"). Over the
+  owner groups the list gives 48 fish of totals seen on 17 rows and 69 fish beyond their rows (40 MW, 15 CCG, ...);
+  the observation-method rows hold 695 fish (one with no total).
+- A comment can name several species beyond its row (52772:3, "scared off 3 MW and 1 LSU"), so `n_seen_beyond` and
+  `seen_species` take parallel `;` lists. LSU is kept as written though 52772:7's row is a Largescale Sucker (CSU).
+- The reader's tests each fail with their rule mutated in a scratch copy (11 mutants: no-match, `n_rows`, observation
+  by method, a listed observation row, squish, NA set, a duplicate line, within-total, parallel lists, reading only the
+  forms' reports, totals as numbers).

@@ -133,3 +133,100 @@ knw_fiss_nfc <- function(step2, codes) {
   frac <- !is.na(n) & n != round(n)
   !is.na(n) & site_key %in% site_key[frac]
 }
+
+# The methods that record fish seen, not caught (#403): snorkel surveys and visual observation, as knw_fiss_method()
+# reads them. Every fish of a row or a Step 3 fish recorded by one of them was seen.
+.knw_fiss_observation <- function(method) {
+  !is.na(method) & method %in% c("swimming/snorkeling", "visual observation above water", "VO")
+}
+
+# 0250's NA set: a cell holding one of these, after squishing, is empty
+.knw_fiss_na_set <- c("", "NA", "na", "n/a", "N/A", "UN", "-")
+
+# The key data/fiss_seen_rows.csv matches a Step 2 form row on (#403): report, site, species, method as recorded,
+# method number, pass, total and comment, each squished with 0250's NA set read as NA, and the total as a number, so
+# 0220's raw cells and 0250's re-read CSV give one key.
+.knw_fiss_seen_key <- function(d) {
+  txt <- function(x) {
+    x <- stringr::str_squish(as.character(x))
+    x[x %in% .knw_fiss_na_set] <- NA_character_
+    x
+  }
+  cols_text <- c("report_id", "site_key", "species", "sampling_method", "method_number", "haul_pass", "comments")
+  out <- lapply(d[cols_text], txt)
+  tot <- .knw_fiss_num(txt(d$total_number))
+  out$total_number <- ifelse(is.na(tot), NA_character_, format(tot, scientific = FALSE, trim = TRUE,
+                                                              drop0trailing = TRUE))
+  tibble::as_tibble(out[c(cols_text[1:6], "total_number", "comments")])
+}
+
+# The fish seen and not caught in Step 2 (#403), read from the forms and the tracked list data/fiss_seen_rows.csv.
+# Returns a list:
+#   n_seen    numeric, aligned to step2's rows: the fish of the row's total that were seen (the list's
+#             n_seen_in_total, or the whole total where the row's method is an observation; NA where such a row records
+#             no total), 0 elsewhere.
+#   all_seen  logical, aligned to step2's rows: every fish the row records was seen (an observation method, or a
+#             listed total all seen).
+#   beyond    a tibble of the seen fish a comment names beyond its row's total, one row per species a list line names:
+#             report_id, site_key, species (the list's seen_species, a label as the forms write one), sampling_method
+#             (the row's as recorded), n_seen. n_seen_beyond and seen_species list several in parallel, `;` between.
+# A list line of a report step2 holds must match form rows, as many as its n_rows; a line on a row whose method is an
+# observation, or naming more seen fish than the total, refuses. Lines of reports step2 does not hold are not read.
+.knw_fiss_seen <- function(step2, seen) {
+  chk::chk_data(step2)
+  chk::check_names(step2, c("report_id", "site_key", "species", "sampling_method", "method_number", "haul_pass",
+                            "total_number", "comments"))
+  chk::chk_data(seen)
+  chk::check_names(seen, c("report_id", "site_key", "species", "sampling_method", "method_number", "haul_pass",
+                           "total_number", "comments", "n_rows", "n_seen_in_total", "n_seen_beyond", "seen_species"))
+  num <- .knw_fiss_num
+  key_s2 <- .knw_fiss_seen_key(step2)
+  key_ln <- .knw_fiss_seen_key(seen)
+  paste_key <- function(k) do.call(paste, c(lapply(k, function(x) dplyr::coalesce(x, "\u0001")), sep = "\r"))
+  k_s2 <- paste_key(key_s2)
+  k_ln <- paste_key(key_ln)
+  if (anyDuplicated(k_ln)) stop("data/fiss_seen_rows.csv lists one form row twice: ",
+                                paste(unique(seen$site_key[duplicated(k_ln)]), collapse = ", "), call. = FALSE)
+  tot <- num(key_s2$total_number)
+  method <- knw_fiss_method(as.character(step2$sampling_method))
+  obs <- .knw_fiss_observation(method)
+  n_seen <- ifelse(obs, tot, 0)
+  all_seen <- obs
+  read <- key_ln$report_id %in% key_s2$report_id
+  in_total <- num(seen$n_seen_in_total)
+  # several species beyond one row are listed in parallel, separated by `;`
+  split <- function(x) {
+    x <- as.character(x)
+    if (is.na(x) || !nzchar(trimws(x))) character() else trimws(strsplit(x, ";", fixed = TRUE)[[1]])
+  }
+  beyond <- vector("list", sum(read))
+  for (j in which(read)) {
+    i <- which(k_s2 == k_ln[j])
+    where <- paste0(seen$site_key[j], " ", seen$species[j], " (", seen$comments[j], ")")
+    if (!length(i)) stop("data/fiss_seen_rows.csv: a line matches no form row: ", where, call. = FALSE)
+    if (!isTRUE(length(i) == num(seen$n_rows[j])))
+      stop("data/fiss_seen_rows.csv: a line matches ", length(i), " form rows, not its n_rows ", seen$n_rows[j], ": ",
+           where, call. = FALSE)
+    if (any(obs[i])) stop("data/fiss_seen_rows.csv lists a row whose method is an observation, which is read by its ",
+                          "method: ", where, call. = FALSE)
+    s <- dplyr::coalesce(in_total[j], 0)
+    if (s < 0 || (s > 0 && (is.na(tot[i[1]]) || s > tot[i[1]])))
+      stop("data/fiss_seen_rows.csv: n_seen_in_total is not within the row's total: ", where, call. = FALSE)
+    # the identical rows each read the same, so each holds the same seen fish; the fish beyond the total are one
+    # comment's, named once
+    n_seen[i] <- s
+    all_seen[i] <- s > 0 & s == tot[i]
+    b <- num(split(seen$n_seen_beyond[j]))
+    sp <- split(seen$seen_species[j])
+    if (length(b) != length(sp) || anyNA(b) || any(b <= 0) || any(!nzchar(sp)))
+      stop("data/fiss_seen_rows.csv: n_seen_beyond and seen_species name the same fish, in parallel, or nothing: ",
+           where, call. = FALSE)
+    if (length(b)) beyond[[match(j, which(read))]] <- tibble::tibble(
+      report_id = key_ln$report_id[j], site_key = key_ln$site_key[j], species = sp,
+      sampling_method = key_s2$sampling_method[i[1]], n_seen = b)
+  }
+  beyond <- dplyr::bind_rows(beyond)
+  if (!nrow(beyond)) beyond <- tibble::tibble(report_id = character(), site_key = character(), species = character(),
+                                              sampling_method = character(), n_seen = numeric())
+  list(n_seen = n_seen, all_seen = all_seen, beyond = beyond)
+}
