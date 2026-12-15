@@ -150,3 +150,15 @@ total holds the seen fish; whether a site where fish were only seen enters `data
 - 51767:8 never reached the evidence: rainbow trout have no species group there. Its two units in
   `data/fiss_site_species.csv` now read `n_caught` blank and `n_seen` 7 each, and its site is `nfc` "seen". The check
   first asserted it left the evidence, a wrong premise from the issue's wording; corrected.
+
+## Code-check round 1 (2026-12-15)
+
+- Fixed: an observation row recording no fish (52452:4; 29177:47, a "No Fish Caught" or NFC row with total 0) was read
+  as seen; now only a row recording a fish is (82 Step 2 rows all seen, not 84; `fish_seen` at 20 sites in
+  `data/nfc.gpkg`, not 21). `0220`'s stamp and dirty check cover all of `R/` (an untracked `R/` file changed its output
+  unseen). The roll-up's `sort()` is radix, so `species_list`, `species_caught` and `methods_used` no longer depend on
+  the collation (39 UPCE `species_list` cells reorder). `0250` refuses a list line of a report no group parsed; a
+  blank `n_seen_in_total` refuses.
+- Accepted: 42639:283's "Unidentified Species" row recorded by visual observation with no total keeps a unit with
+  `n_caught` and `n_seen` blank; its method marks it seen (research text says so).
+- Rerun on the fixed code: the class tables and `data/gr_use_workbook.csv` unchanged; evidence unchanged.

@@ -331,7 +331,7 @@ names beyond its row's total (a salvage's "scared off 3 MW and 1 LSU"). The comm
 on their words, which miscounts ("1 fish observed, 1 caught" under a total of 2; "other species were not captured"):
 `data/fiss_seen_rows.csv` holds the reading of each of the 98 rows a wide word search finds, read on 2026-12-15, and
 leaves a fish a comment names with no number uncounted. Over the groups `0250` reads, 743 fish of Step 2 totals were
-seen (84 rows all seen, 2 partly), 69 more beyond their rows, and 333 Step 3 fish. A seen fish keeps its unit in
+seen (82 rows all seen, 2 partly), 69 more beyond their rows, and 333 Step 3 fish. A seen fish keeps its unit in
 `data/fiss_site_species.csv` and the class tables as `n_seen`, with `n_caught` the fish in hand: a blank `n_caught` is
 now either a presence with no count or a unit whose every fish was seen, told apart by `n_seen` (or, for the one
 observation row with no total, by its method). `n_seen` is per unit and does not add across methods, since one fish can
