@@ -1,5 +1,18 @@
 # Changelog
 
+## knowledge (development version)
+
+- Bull trout rearing and spawning get generated research pages, and the
+  generator writes a true page for every key it fits
+  ([\#413](https://github.com/NewGraphEnvironment/knowledge/issues/413)).
+  A spawning page says its response is spawner evidence on visits that
+  caught bull trout and maturity-coded one of its fish, never a catch; a
+  withheld grade prints no graded km and says why; a group where
+  `default` draws nothing is named and left out of the range; a pick
+  without the near-a-river allowance prints `none` for its two parts.
+  `research/bull_trout_tuned.md`, which described an earlier run, moves
+  to its run’s archive and points to both pages.
+
 ## knowledge 0.13.1
 
 - Twenty scanned reports join their stores as text
