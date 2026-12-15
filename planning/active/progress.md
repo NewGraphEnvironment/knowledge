@@ -89,3 +89,14 @@ mandate; the merge stays with me.
 - Commits: 22e4148a, eca35aef, c86a8556, 51279d27, a99035f6, aa3149c7, then the rerun (0220, 0225, 0250, class and
   grayling tables, 28e8f627) and the prose.
 - Next: Phase 2 (NEWS, `/code-check branch`, #402's final proof, archive, PR).
+
+## Phase 2, 2026-12-15 (in progress)
+
+- Completed: NEWS bullet (072d87c4); full suite 3,150 pass; `/code-check branch` rounds 1 to 4 (fixes b2e44476 and the
+  0220/0225/0250 rerun after it, 0bdbc6c0, 770e2606); round 4 found a defect inside round 3's fix, so the loop ended
+  on the enumeration recorded in findings.md (105 lines). Mid-phase owner answers 5 to 8 written into the issue body.
+- Next: #402's final proof (rerun `0220` → commit → `0225` → commit, since R/ and the 0220/0225 headers changed after
+  the last rerun; then rerun both once more and compare every GeoPackage md5, `git status` clean); then run
+  `data-raw/fiss_seen_check.R` again; write the verdict (`ENDED=enumeration ROUNDS=4 INSIDE=yes`,
+  ESET "the 105 added lines naming the seen list, the word search, nfc_source or fish_seen"); `/planning-archive`;
+  `/gh-pr-push` (Closes #402, #403, #405; `Bump: minor`).
