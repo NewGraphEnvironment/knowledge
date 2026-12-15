@@ -1,0 +1,46 @@
+fraser md5 1ea95f228cde3f865bb1ce00e6dd3f71 
+region fraser XC9H2B6Q 
+
+harvest group check: 234 documents named by an extent code, each in that extent's collection; 21 named otherwise, read from their items' collections:
+ name_extent   coll  n
+        FRAS fraser  1
+      fraser   WILL  1
+      fraser fraser 19
+
+wrote data/zotero_key_map.csv : 272 rows
+  store origin_kind           join   n
+ fraser     harvest      report_id 255
+ fraser  zotero-key attachment_key  17
+
+groups:
+  store origin_kind watershed_group_code  n
+ fraser     harvest                 BOWR 32
+ fraser     harvest                 COTR 48
+ fraser     harvest                 FRAN 80
+ fraser     harvest                 FRAS  1
+ fraser     harvest                 LCHL 18
+ fraser     harvest                 MCGR 19
+ fraser     harvest                 NECR 18
+ fraser     harvest                 TABR  3
+ fraser     harvest                 UFRA  5
+ fraser     harvest                 WILL 11
+ fraser     harvest               fraser 20
+ fraser  zotero-key                 <NA> 17
+
+ambiguous:
+[1] store     file      report_id item_key 
+<0 rows> (or 0-length row.names)
+
+none (joined to no item):
+[1] store       file        origin_kind report_id  
+<0 rows> (or 0-length row.names)
+
+twins:
+  store         file report_id              twin twin_same
+ fraser 739GVVR4.pdf     19665 fraser__19665.pdf        NA
+ fraser BBV9ASC8.pdf     11418   BOWR__11418.pdf        NA
+ fraser KAW3R6X7.pdf     52313   BOWR__52313.pdf     FALSE
+ fraser KB8IS939.pdf     11430   BOWR__11430.pdf        NA
+ fraser MEIE2K79.pdf     11639   BOWR__11639.pdf        NA
+ fraser P69J24RE.pdf     52264   BOWR__52264.pdf     FALSE
+ fraser PF66XB2S.pdf     11657   BOWR__11657.pdf        NA

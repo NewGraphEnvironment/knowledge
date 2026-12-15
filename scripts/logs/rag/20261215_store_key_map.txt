@@ -1,0 +1,23 @@
+fraser md5 3436cf01cdf35ccf8fe7bc18cb2d9e7b 
+region fraser XC9H2B6Q 
+
+wrote data/zotero_key_map.csv : 255 rows, 234 items
+
+with no report id: 33 ; with no group: 0 
+
+groups:
+  store watershed_group_code  n
+ fraser                 BOWR 19
+ fraser            BOWR;TABR  1
+ fraser       BOWR;TABR;WILL  1
+ fraser            BOWR;WILL  3
+ fraser                 COTR 52
+ fraser                 FRAN 63
+ fraser                 LCHL 22
+ fraser                 MCGR 13
+ fraser            MCGR;WILL  1
+ fraser                 NECR 37
+ fraser                 TABR  4
+ fraser                 UFRA  7
+ fraser                 WILL  8
+ fraser               fraser 24

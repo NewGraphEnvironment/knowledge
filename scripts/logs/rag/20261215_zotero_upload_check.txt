@@ -1,0 +1,51 @@
+PASS (a) 4xx at file authorization: auth-fail 403; attachment K0000002 trashed
+PASS (b) S3 HTTPError: s3-403; attachment K0000002 trashed
+PASS (c) registration refused with a 4xx: register-400; attachment K0000002 trashed
+PASS (d) S3 URLError: error URLError; attachment K0000002 trashed
+PASS (e) registration 412 after a landed try: uploaded
+PASS (f) an earlier empty attachment is cleared: member; pdf uploaded; trashed empty K0000002; member; pdf present; trashed empty K0000006
+PASS (g) a trashed PDF is not present: trashed PDF served and not counted; a live one counts
+PASS (h) dry run writes nothing, names the trash: member; would upload a.pdf; would trash empty K0000002; member; pdf present; would trash empty K0000005
+PASS (i) a failed trash is TRASH-FAIL: auth-fail 403; TRASH-FAIL K0000002 (patch-500); member; pdf present; TRASH-FAIL K0000003
+PASS (j) CrossRef container-title entity: Computational Statistics & Data Analysis
+PASS (k) an empty attachment of another name is kept: member; pdf present
+PASS (l) a recent empty attachment is kept: member; pdf present
+PASS (m) an empty attachment titled unlike its file is kept: member; pdf present
+PASS (n) a failed read-back leaves the attachment: register-500; attachment K0000002 UNREAD, left
+PASS (o) the trash refuses an attachment holding the bytes: uploaded
+PASS (p) a 502 at registration leaves the attachment: register-502; attachment K0000002 UNSETTLED, left
+PASS (q) a dropped registration leaves the attachment: error ConnectionResetError; attachment K0000002 UNSETTLED, left
+PASS (r) a 502 at authorization leaves the attachment: auth-fail 502; attachment K0000002 UNSETTLED, left
+PASS (s) a dropped authorization leaves the attachment: error ConnectionResetError; attachment K0000002 UNSETTLED, left
+PASS (t) an empty attachment a file lands on is kept: member; pdf present; kept K0000003: holds a file now
+PASS (u) a parent whose only child is trashed is re-filed onto itself: FRAN 100: K0000001 (re-filed, 0 already held) | 2/2 attached, 0 skipped [uploaded] | Report 100
+PASS (v) a parent holding a file is skipped: no writes; === FRAN (JVPHQ8KK): 1 targeted | 1 filed | 0 new | 0 to re-file | 0 ambiguous ===
+PASS (w) a parent holding only an empty attachment is re-filed, the empty one trashed: FRAN 102: K0000001 (re-filed, 0 already held) | 2/2 attached, 0 skipped [uploaded] [trashed empty K0000002] | Report 102
+PASS (x) a report id on two parents writes nothing and is printed: ambiguous 103: parents K0000001,K0000002 (skipped)
+PASS (y) 'EcoCat reportId NNNN; extent X' reads as filed: no writes; === FRAN (JVPHQ8KK): 1 targeted | 1 filed | 0 new | 0 to re-file | 0 ambiguous ===
+PASS (z) a child carrying reportId text is not a parent: FRAN 105: K0000004 | 2/2 attached, 0 skipped [uploaded] | Report 105
+PASS (aa) a file that landed since the listing is not attached again: FRAN 107: K0000001 (re-filed, 1 already held) | 1/1 attached, 0 skipped [uploaded] | Report 107
+PASS (ab) a listing over 100 items is read to its last page: no writes; === FRAN (JVPHQ8KK): 1 targeted | 1 filed | 0 new | 0 to re-file | 0 ambiguous ===
+PASS (ac) a dry run prints the new, re-file and ambiguous sets with parent keys and writes nothing: === FRAN (JVPHQ8KK): 3 targeted | 0 filed | 1 new | 1 to re-file | 1 ambiguous === | ambiguous 111: parents K0000003,K0000004 (skipped) | new: 112 | re-file 110 onto K0000001
+PASS (ad) a '#' in a document's name is percent-encoded: A report: Progress%20Report%20Final%233_1666.pdf
+PASS (ae) a parent one listing misses gets no second parent: listed on a second read, not filed this run: 113
+PASS (af) a standalone attachment carrying a report id is not a parent: FRAN 120: K0000002 | 2/2 attached, 0 skipped [uploaded] | Report 120 | === FRAN (JVPHQ8KK): 1 targeted | 1 filed | 0 new | 0 to re-file | 0 ambiguous ===
+PASS (ag) an .xlsx, .xlsm or .docx href is read whole, as are names holding a listed extension mid-name: 15 documents read whole, 12 data files chosen, ['.pptx', '.xlsb'] not read
+PASS (ah) a filed report's missing workbooks are attached to its parent, the PDF untouched: FRAN 200: K0000001 | 2/2 attached; missing 2: form_200.xlsx; notes_200.docx
+PASS (ai) a name held by filename or title is not attached again; a trashed copy is listed, not attached: attached ['new_201.xlsx']; trashed copy old_201.xlsx left, listed
+PASS (aj) a file whose md5 a live attachment holds under another name is skipped as held-as: held-as-copy_202.xlsx, no writes
+PASS (ak) an empty attachment of a missing file's name is trashed once the file lands: empty attachment trashed once the file landed
+PASS (al) a PDF the parent lacks is not attached; --all-docs with --top-up is refused: no PDF attached; --all-docs refused
+PASS (am) over-cap, tiny, dead and unfetchable files are not attached, and the probe downloads none: 4 files not attached, each named; the dry run downloads none
+PASS (an) multi-report, ambiguous, re-file and new reports are printed and not topped up: {'multi': ['206', '207'], 'ambiguous': ['208'], 'refile': ['209'], 'new': ['210']}
+PASS (ao) a failed or empty page is counted apart; one report id in two collections is fetched once: page_fail 211, no_docs 212, 213 fetched once for two parents, 214 read on the retry
+PASS (ap) a top-up dry run writes and downloads nothing and prints per collection: === FRAN (JVPHQ8KK): top-up | 3 targeted | 3 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+PASS (aq) the count agrees with select_docs() on a page listing every extension: 7 data files counted; .xlsb reported as not read
+PASS (ar) --top-up needs no ids; --codes and --reports narrow it: collections visited with no ids; --codes and --reports narrow
+PASS (as) the Range probe reads 206 and 200 totals, a 404 as not served, a 429 or 5xx as no answer: 206/200 totals, 404/410/403 not served, 416 empty, 429/5xx raise and read `unreachable`
+PASS (at) a trashed attachment with no file is no trashed copy; one that held a file is: a trashed attachment with no file is no copy: attached; one that held a file is listed
+PASS (au) a second file of the same bytes on one page is held-as the first: the second file of identical bytes is held-as the first
+PASS (av) --codes and --reports each narrow the visit: --codes and --reports each narrow: a code only one names is not visited
+PASS (aw) a linked-URL attachment carrying a file's name is not an empty attachment to trash: the file is attached and a link carrying its name is left
+
+49 of 49 passed

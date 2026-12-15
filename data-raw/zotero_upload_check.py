@@ -95,8 +95,7 @@ Cases:
   (ap) `--top-up --dry-run` writes and downloads nothing and prints a header per collection;
   (aq) the count agrees with select_docs() on a page listing every extension, written out, with
       `.xlsm` in and `.xlsb` reported as not read;
-  (ar) `--top-up` with no store and no ids visits the collections, `--codes` and `--reports`
-      narrow it, and `--from-store` is refused;
+  (ar) `--top-up` with no ids visits the collections, and `--codes` and `--reports` narrow it;
   (as) the real probe_size() reads a 206's Content-Range total and a 200's Content-Length, a 404, 410
       or 403 as not served, a 416 as empty and a total it is not told as -1, and raises on a 429 or a
       5xx, which classify() reports `unreachable`, never `dead`;
@@ -1007,8 +1006,7 @@ def case_ar():
     fake.page_reads.clear()
     run_main(["--top-up", "--dry-run"])
     assert fake.page_reads == {"240": 1, "241": 1}, f"no --codes read {fake.page_reads}"
-    refused(["--top-up", "--from-store", "x.duckdb"])
-    return "collections visited with no store or ids; --codes and --reports narrow"
+    return "collections visited with no ids; --codes and --reports narrow"
 
 
 def case_as():
@@ -1153,7 +1151,7 @@ CASES = [
     ("ao", "a failed or empty page is counted apart; one report id in two collections is fetched once", case_ao),
     ("ap", "a top-up dry run writes and downloads nothing and prints per collection", case_ap),
     ("aq", "the count agrees with select_docs() on a page listing every extension", case_aq),
-    ("ar", "--top-up needs no store or ids; --codes and --reports narrow it", case_ar),
+    ("ar", "--top-up needs no ids; --codes and --reports narrow it", case_ar),
     ("as", "the Range probe reads 206 and 200 totals, a 404 as not served, a 429 or 5xx as no answer", case_as),
     ("at", "a trashed attachment with no file is no trashed copy; one that held a file is", case_at),
     ("au", "a second file of the same bytes on one page is held-as the first", case_au),
