@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.13.2
 
 - Bull trout rearing and spawning get generated research pages, and the
   generator writes a true page for every key it fits
