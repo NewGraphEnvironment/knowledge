@@ -87,7 +87,7 @@ No plan gate in this pane (parked for the coordinator's plan gate). These are me
       followed by the trashing)
 - [x] Wait for Zotero to sync, and confirm from a snapshot and on disk that the 20 new attachments' files are there, and
       that the four report items' attachment filenames are unchanged (a rename would change a store document's origin)
-- [ ] Where #318 ends as two items (option (a)), restate "one reference with one key" in this issue's body and #318's
+- [x] Where #318 ends as two items (option (a)), restate "one reference with one key" in this issue's body and #318's
 
 ## Phase 4: Re-verify the quoted grayling scan
 
@@ -137,10 +137,10 @@ No plan gate in this pane (parked for the coordinator's plan gate). These are me
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`; the baselines and tuning-report tests read `data/literature_evidence.csv`)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion, then `/gh-pr-push` with `Closes #395`, `Closes #385`, `Closes #397`,
+- [x] Tests pass (`devtools::test()`; the baselines and tuning-report tests read `data/literature_evidence.csv`)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion, then `/gh-pr-push` with `Closes #395`, `Closes #385`, `Closes #397`,
       `Closes #417`, and `Closes #318` only when the owner's answer leaves nothing of it open
 
 Each change is proved by its own evidence: an OCR by its page count, word count and title page; a Zotero write by the
