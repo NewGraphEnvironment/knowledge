@@ -115,8 +115,8 @@ knw_run_ledger <- function(tune_dir, log_dir = "scripts/logs/habitat") {
 .knw_evidence_schema <- function(evidence_dir = .knw_evidence_dir_default, log_dir = "scripts/logs/habitat") {
   f <- file.path(evidence_dir, "access_check.csv")
   if (!file.exists(f)) stop(evidence_dir, " lacks access_check.csv, which names the build's link run", call. = FALSE)
-  run <- unique(readr::read_csv(f, col_types = readr::cols(.default = "c"), col_select = "run_uid", na = "",
-                                progress = FALSE)$run_uid)
+  run <- unique(utils::read.csv(f, colClasses = "character", na.strings = "", check.names = FALSE,
+                                encoding = "UTF-8")$run_uid)
   if (length(run) != 1L || is.na(run)) stop(f, " names ", length(run), " link runs, not one", call. = FALSE)
   schemas <- character()
   for (l in list.files(log_dir, "_evidence_build_ledger.*[.]csv$", full.names = TRUE)) {

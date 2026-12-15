@@ -148,8 +148,8 @@ knw_evidence_receipt_write <- function(evidence_dir, settings, inputs, knowledge
   }
   led <- utils::read.csv(ledger, colClasses = "character", na.strings = "")
   # bcfishobs_fdis_match: one row per record and matched visit, so a record counts once
-  m <- readr::read_csv(f[1], col_types = readr::cols(.default = "c"),
-                       col_select = c("observation_key", "species_code", "match"), na = "", progress = FALSE)
+  m <- utils::read.csv(f[1], colClasses = "character", na.strings = "", check.names = FALSE,
+                       encoding = "UTF-8")[c("observation_key", "species_code", "match")]
   u <- unique(m)
   if (anyDuplicated(u$observation_key)) {
     stop(f[1], ": a record sits in more than one species or match class (",
@@ -169,7 +169,7 @@ knw_evidence_receipt_write <- function(evidence_dir, settings, inputs, knowledge
   # access_check: the build's link run on every row
   run <- led$note[led$step %in% "link_run_uid"]
   if (length(run) != 1L || is.na(run)) stop(ledger, " names no single link_run_uid", call. = FALSE)
-  a <- readr::read_csv(f[2], col_types = readr::cols(.default = "c"), na = "", progress = FALSE)
+  a <- utils::read.csv(f[2], colClasses = "character", na.strings = "", check.names = FALSE, encoding = "UTF-8")
   runs <- unique(a$run_uid)
   if (!identical(runs, run)) {
     stop(f[2], " is of link run ", paste(if (length(runs)) runs else "none", collapse = ", "), ", not ", run,
