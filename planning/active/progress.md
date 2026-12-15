@@ -58,3 +58,16 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 0, 2026-12-15
+- Completed: owner's answers recorded (1a-5a); #407 ticked in #374's body; harvest `fraser` pulled, archived
+  (`archive/knowledge/rag/`, row `rag_fraser`); cred, Ollama checked; `HESXZD5I`'s PDF attached (296 items, 299 PDFs).
+- Open: PR #424 still open, so the build waits; `HESXZD5I`'s file had synced as metadata, not yet downloaded.
+- Commits: b8b86886
+
+## Phase 1, 2026-12-15
+- Completed: map baseline; map script's cred branch, group column, harvest group check, `STORES=`/`OUT=`; map rerun
+  (equal but the new column); `0154` reads key, group and report id from the map (byte-identical on harvest);
+  both branches run on `pine`, both guards shown to fire.
+- Commits: 6a6c4c0d.. (map script), 0cc985d6 (map), this commit (0154)
+- Next: Phase 2 once PR #424 has merged and synced.

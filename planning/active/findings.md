@@ -66,3 +66,21 @@ Found by backlog move 34 (#358), batch 49 (#338).
 - Decision 4a: report 16181's one PDF (the harvest's `FRAN__16181.pdf`) attached to `HESXZD5I` through 0153's own
   `attach()` (attachment `62ITANK2`, md5 `5c53270a`; `scripts/logs/rag/20261215_374_attach_HESXZD5I.log`). After it
   the build list holds 296 items with a live PDF, 299 PDFs; all 265 of `fraser`'s items hold one.
+
+## Phase 1, 2026-12-15 (m4)
+
+- Baseline: `data-raw/store_key_map.R` at `b8b86886`, unchanged, rewrote `data/zotero_key_map.csv` byte for byte.
+- The harvest group check as planned ("the name's extent among the item's collections for every item in an extent
+  collection") would have stopped on one document, so it was narrowed to what it is for: a name whose extent is an
+  extent code must sit in that extent's collection (234 of 234 do); a name whose extent is not one (`fraser` 20,
+  `FRAS` 1) is printed with what its item's collections give. 20 read `fraser` (19 `fraser__`, the `FRAS__` one),
+  and one, `fraser__<id>`, reads WILL: its item sits in the WILL collection, so the rebuild moves it from `fraser`
+  to WILL. The region's code is read as the extent collections' one parent's name (`regions/fraser`, `XC9H2B6Q`).
+- The rerun on the harvest `fraser`: every column equal to the baseline, the new `watershed_group_code` the name's
+  extent on all 255 harvest rows and blank on the 17 key-named (`scripts/logs/rag/20261215_store_key_map_harvest.txt`).
+- `0154` on the harvest `fraser` with the new map: `data/corpus_tags.csv` byte-identical; with a map row removed it
+  stops before writing.
+- `pine` (5 documents, cred-built): the map's cred branch gives 5 `cred_item` rows, blank groups (none of its items
+  sits in a `fraser` collection); with one `cred_items` row deleted from a copy it stops on the one-to-one check and
+  writes nothing. `0154` on `pine` against a temporary map holding those rows: 5 rows, `origin_kind` `cred`, keyed by
+  `origin_id`, report ids from the map.

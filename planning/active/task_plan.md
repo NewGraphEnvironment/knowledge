@@ -136,12 +136,12 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
   An `OUT=` path lets it write elsewhere. Rewrite its header (it says the map retires with #374).
 - [x] Commit, rerun on the harvest `fraser`: every row equal to the baseline but the new column, and that column the
   name's extent on all 255 harvest rows; commit the map.
-- [ ] `scripts/0154-corpus-tag.R`: `watershed_group_code` from the map's column, the document key as the map keys it,
+- [x] `scripts/0154-corpus-tag.R`: `watershed_group_code` from the map's column, the document key as the map keys it,
   `origin_kind` `cred` decided by origin path first, the one-to-one stop for a cred-built store, a stop on any document
   the map lacks, and its duplication block reworded (in a cred store a shared report id is several PDFs of one item).
   Header lines 21-31 and 86-97 revised. Rerun on the harvest `fraser`, with `data/priority_farmed_all.csv` unchanged:
   `data/corpus_tags.csv` unchanged byte for byte.
-- [ ] Dry run of the cred branch on `pine` (5 documents, cred-built, pulled into `data/rag/`), the map written to
+- [x] Dry run of the cred branch on `pine` (5 documents, cred-built, pulled into `data/rag/`), the map written to
   `OUT=` in the scratch directory: 5 rows, all `cred_item`, no stop. No script here has a test; these reruns are the
   check, and a helper shared by two scripts stays in both (the package takes code that has run on two regions), each
   guarded by the map's stop.
