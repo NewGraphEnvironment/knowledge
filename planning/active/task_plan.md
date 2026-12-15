@@ -88,9 +88,9 @@ The review found these on stub renders of the published tables (`review-plan.md`
 - [x] `KEYS=BT_rear,BT_spawn Rscript data-raw/tuning_reports.R`; the README's two rows gain their links; `grep -n 'NA'`
   over both pages; restore one claim's fact (a withheld grade, a reworded expectation) and watch the generator stop.
 - [x] Disposition table for `research/bull_trout_tuned.md` in `findings.md`.
-- [ ] Commit `git mv research/bull_trout_tuned.md planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/`
+- [x] Commit `git mv research/bull_trout_tuned.md planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/`
   alone; then the pointer at the old path, naming both pages and the archive path.
-- [ ] References: `research/bt_spawning.md` (its sentence on #73's spawning rule re-read against the published pick and
+- [x] References: `research/bt_spawning.md` (its sentence on #73's spawning rule re-read against the published pick and
   rewritten), `research/bull_trout_forms.md`, `research/bull_trout_juveniles.md`, `research/bull_trout_migration.md`,
   `research/bull_trout_redds.md`, `research/habitat_weights.md` (its line 21 re-read the same way),
   `research/habitat_thresholds_tuned.md` (as decision 3 leaves it), and the file's row in `research/README.md`.
@@ -140,8 +140,8 @@ Under decision 1 (a) or (c), this phase is filed as an issue instead and this PR
 
 ## Phase 7: The cross-key files, and the follow-up issues
 
-- [ ] `research/rainbow_rearing_tuned.md` as decision 2 settles it.
-- [ ] `research/habitat_thresholds_tuned.md` as decision 3 settles it; its lines on the species files (they "hold each
+- [x] `research/rainbow_rearing_tuned.md` as decision 2 settles it. It stays; its one link, to `steelhead_rearing_tuned.md`, holds until the steelhead issue moves that file, and that issue repoints it.
+- [x] `research/habitat_thresholds_tuned.md` as decision 3 settles it; its lines on the species files (they "hold each
   species' reading of #73's run") rewritten either way.
 - [ ] Under decision 1 (a) or (c): file the issue or issues, each body holding its phase above, the generator this PR
   fixed, the bull trout block and pointer as the pattern, and the decisions settled here; each says which shared files
@@ -150,7 +150,7 @@ Under decision 1 (a) or (c), this phase is filed as an issue instead and this PR
 
 ## Phase 8: Every reference in one pass
 
-- [ ] `CLAUDE.md`'s `research/tuning/` paragraph (the pages it names) and any other line naming a moved file.
+- [x] `CLAUDE.md`'s `research/tuning/` paragraph (the pages it names) and any other line naming a moved file.
 - [ ] `research/README.md`: each moved file's row becomes a pointer row, as `chinook_rearing_tuned.md`'s is, and the
   reading-order paragraph names the generated pages.
 - [ ] Open issue bodies naming a moved path (#64 and #177 found by the review; search again with `gh search issues`
