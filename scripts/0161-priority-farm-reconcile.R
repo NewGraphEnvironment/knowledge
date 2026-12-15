@@ -6,8 +6,9 @@
 # WHY UNIFIED (not per-group):
 #   A single report can span several watershed groups (e.g. Hooft 2015 "Fish
 #   Passage Assessments, Willow/Tabor/Bowron, 787 locations" = report 50797),
-#   but a farm target names ONE group (its `code`, the report's watershed group in
-#   data/corpus_tags.csv). Reconciling only against the
+#   but a farm target names ONE group (its `code`: one of the report's groups in
+#   data/corpus_tags.csv, which joins with ";" the groups of a report filed in several
+#   extent collections; a joined code is refused). Reconciling only against the
 #   target group's crossings loses every crossing that belongs to a sibling group
 #   (Hooft's 5 Willow + 5 Tabor priority sites vanished). So we reconcile each
 #   farmed row against the UNION of all watershed groups' crossings and assign
@@ -54,6 +55,11 @@ extracts <- unlist(lapply(files, load_extracts), recursive = FALSE)
 seen <- character(0)
 extracts <- Filter(function(e) { k <- paste(e$code, e$report_id); if (k %in% seen) FALSE else { seen[[length(seen)+1]] <<- k; TRUE } }, extracts)
 stopifnot("no extracts found" = length(extracts) > 0)
+# a target names one group: data/corpus_tags.csv joins with ";" the groups of an item filed in several extent
+# collections (#374), which no crossing carries, so such a target would be kept unmatched under a group 0162 cannot place
+joined <- unique(Filter(function(x) !is.null(x) && grepl(";", x), lapply(extracts, `[[`, "code")))
+if (length(joined)) stop("farm targets name several groups in one code (", paste(joined, collapse = ", "),
+                         "): give each target one of its report's groups")
 
 # ---- flatten farmed rows (keep every field incl. notes) ---------------------
 rows <- map_dfr(extracts, function(e) {

@@ -357,8 +357,9 @@ normal run, so `--top-up` (#407) visits the filed ones and attaches the data fil
 
 ### Reconcile per crossing, not per report
 
-A report spans several watershed groups but a farm target names one (the report's group in `data/corpus_tags.csv`).
-`0161` reconciles against
+A report spans several watershed groups but a farm target names one (one of the report's groups in
+`data/corpus_tags.csv`, which joins with `;` the groups of a report filed in several extent collections; `0161` refuses a
+joined code). `0161` reconciles against
 the union of all groups' crossings and stamps the true group. Road-deactivation and riparian
 tables use the same high/moderate wording as fish-passage priorities — filter by `table_source`.
 Recon reports number reaches 1, 2, 3; those are not crossing ids.
