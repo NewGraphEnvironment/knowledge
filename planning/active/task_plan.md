@@ -184,17 +184,17 @@ species beyond its row lists them in parallel in `n_seen_beyond` and `seen_speci
 ## Phase 2: Close
 
 - [x] `NEWS.md` bullet under the development heading (no version change; `Bump:` line in the PR body)
-- [ ] `/code-check branch`, three-round floor
-- [ ] #402's proof, last, after every commit to a stamp path: if any landed since the rerun, rerun `0220` → commit →
+- [x] `/code-check branch`, three-round floor
+- [x] #402's proof, last, after every commit to a stamp path: if any landed since the rerun, rerun `0220` → commit →
   `0225` → commit; then rerun `0220` (five groups) and `0225` once more: every GeoPackage's md5 equals the committed
   one, and `git status` shows nothing; the md5s in the log
 - [ ] `/planning-archive`, then `/gh-pr-push`: `Closes #402`, `Closes #403`, `Closes #405`
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`, error grep)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (`devtools::test()`, error grep)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: the baseline rerun reproduces every tracked table before the fixes, by move 38's rule;

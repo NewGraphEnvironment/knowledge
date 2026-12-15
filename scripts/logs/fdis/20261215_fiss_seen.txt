@@ -1,4 +1,4 @@
-Move 43's workbook outputs (#405), stage rerun, 2026-12-15 14:59 UTC; knowledge 65262711, against BASE fd3ece4f
+Move 43's workbook outputs (#405), stage rerun, 2026-12-15 16:00 UTC; knowledge ce30b1df, against BASE fd3ece4f
 
 1. The tables against BASE, each held to its expected moves
   ok   byte-identical: data/fiss_fdis_overlap.csv
