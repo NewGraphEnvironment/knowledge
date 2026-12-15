@@ -21,7 +21,8 @@ pages equal a fresh run.
 port, a credential path or a private repository's name (#56, moved here by #411). `python3 -I data-raw/public_sweep.py tree`
 scans the tracked files; `github`, `commits`, `history` and `all` read issue and PR text, a branch's commit messages and
 earlier revisions through `gh`. It prints a line per hit and exits 1 on any. A measured false positive is an
-allowance in `ALLOWED`: a (file, text) pair, so a new hit in an allowed file, or a prefix on an allowed slug, still shows.
+allowance in `ALLOWED`: a (file, text) pair. A file name or URL allowance covers that one token, so a prefix on an allowed
+slug still shows; a text allowance (a model object's name, one record id) covers every occurrence of that text in its file.
 
 Four scripts are checks, not data: each proves that a faster or different path returns what the reference path
 returns, and writes its verdict to `scripts/logs/habitat/`. `walk_bank_check.R` holds the walk's bank rule to fresh's

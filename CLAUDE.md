@@ -265,7 +265,9 @@ public sweep, `data-raw/public_sweep.py` (kept in the #56 archive until #411), i
 `scripts/logs/` (`planning/active/` for client slugs and local paths only), issue and PR text,
 retitles and a branch's commit messages, and with `history` every earlier revision GitHub keeps.
 Its patterns are a list, not the class: a new kind of identifier needs a new pattern. A measured false positive is
-allowed as a (file, text) pair in the script's `ALLOWED`, never a whole file or pattern, so a new hit in an allowed file still shows.
+allowed as a (file, text) pair in the script's `ALLOWED`, never a whole file or pattern: a file name or URL allowance covers
+that one token, and a text allowance (a model object's name in a test, one record id in a table) every occurrence of that
+text in its file, so anything else, in an allowed file or another, still shows.
 
 Tracked data from other sources carries their terms, and `inst/NOTICE.md` lists each source with its files (it
 installs with the package because `inst/vignette-data/` ships Freshwater Atlas geometry). A new tracked source

@@ -48,8 +48,9 @@ EXEMPT_PATTERN = {"host": lambda f: f.endswith(".csv") or f == "scripts/0297-ch-
 # Measured false positives (#411), each a (file, text) pair and never a whole file or a whole pattern. A match is
 # allowed only when its matched text, or the whole delimited token around it (the run of characters between spaces,
 # quotes and commas), is one of the file's allowed strings, and a line is reported unless every one of its matches is
-# allowed. So `m4` on an allowed `m1` line, the same slug in another file, or a prefix on an allowed slug (the
-# project-repo pattern matches only the last two words and the year) still reports.
+# allowed. A file name or URL is allowed as that whole token, so a prefix on an allowed slug (the project-repo pattern
+# matches only the last two words and the year) or the same slug in another file still reports; a text allowance
+# (`m1`, the record id) covers every occurrence of that text in its file, and anything else on the line still reports.
 _FISS_DB = "63333"  # a fish_observation_point_id value in the workbook class table, not a port
 _CANADA = "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/"
 ALLOWED = {
