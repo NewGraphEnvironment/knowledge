@@ -19,7 +19,8 @@ Start it with `/planning-init <this issue> park review`.
   147/514 and 4/115 rows `changed`. Its plan carried a hand read of the new logs for home paths (a recurrence of #419).
 - `scripts/0150-store.R`, `scripts/0156-rag-dedup.R`, `data-raw/store_key_map.R` write no log themselves; the run's
   output is teed whole. Move 35's archived progress: "Logs this branch wrote were sanitized (home path as `~`, duckdb's
-  tempdir notice dropped)". Move 39 read its logs for home paths only: each of its
+  tempdir notice dropped)". Move 39 sanitized its logs by hand too (its code-check rewrote the notice's per-user
+  temporary path; wording corrected in code-check round 2) but kept the notice: each of its
   twelve committed store logs (`20261215_0150_395_{check,push,update}_*.log`) carries duckdb's tempdir notice, an 8-line
   block once in each check log, twice in each push log and seven times in each update log (the Plan review found
   it; probed; the line counts corrected in code-check round 1, which found the first count took in the store file's
@@ -142,7 +143,7 @@ it; no closures · during the read, move 38 merged (PR #421), closing its five m
 ### `## Order` row, after batch 68's
 
 ```markdown
-| 69 | #9001 | store logs written sanitized, the cred-built stores' checks read ok: #419, #420 | 2 | #419's route, a filter in each script or a cred issue for relative origins; #420's route, a rebuild now or a cred issue for an update that records current item versions; which stores are rebuilt | — | one store sitting: the rebuilds are the first logs written through the fix and committed as written; after move 39, which pushed the same stores, before move 36, which edits the same scripts |
+| 69 | #9001 | store logs written sanitized, the cred-built stores' checks read ok: #419, #420 | 2 | #419's route, a filter the three scripts share or a cred issue for relative origins; #420's route, a rebuild now or a cred issue for an update that records current item versions; which stores are rebuilt | — | one store sitting: the rebuilds are the first logs written through the fix and committed as written; after move 39, which pushed the same stores, before move 36, which edits the same scripts |
 ```
 
 ### Batch section, before `## Singles`
@@ -155,8 +156,8 @@ it; no closures · during the read, move 38 merged (PR #421), closing its five m
 #419 and #420, both filed 2026-12-14 from move 35's (#382) runs. #419: a `0150`, `0156` or `data-raw/store_key_map.R`
 log carries the home path (cred and ragnar print a store's origin as an absolute path) and duckdb's per-session tempdir
 notice, because the three scripts write no log of their own and each run's output is teed whole. Move 35 took both out
-by hand, and its first pushes carried them to the public branch; move 39 read its logs for home paths only, and its
-twelve committed store logs each still carry the tempdir notice. #420: `crd_store_update()` keeps a kept document's
+by hand, and its first pushes carried them to the public branch; move 39 sanitized its logs by hand too, rewriting the
+notice's per-user temporary path, and its twelve committed store logs each still carry the notice. #420: `crd_store_update()` keeps a kept document's
 recorded item version, so after an update `0150 ACTION=check` reads every edited item `changed` and says nothing about
 a new edit; after move 39's updates that is 111 of 209 rows in `bull_trout_grayling`, 147 of 514 in
 `habitat_modelling`, 13 of 55 in `coho` and the 4 items move 39 patched in `peace`. One sitting serves both: the

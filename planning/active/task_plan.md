@@ -32,7 +32,8 @@ which never passes a sweep plan, so the owner's yes is the go.
 ### Proposed closures
 
 None. Neither unplaced issue is done or disproved: #419's premise holds (the three scripts write no log of their own;
-move 35 took the home path and duckdb's tempdir notice out by hand, and move 39 read its logs for home paths only, so
+move 35 took the home path and duckdb's tempdir notice out by hand, and move 39 sanitized its logs by hand
+but kept the notice, so
 each of its twelve committed store logs still carries the tempdir notice), and #420's holds after move 39's updates
 (below).
 

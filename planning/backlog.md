@@ -356,7 +356,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 66 | #412 | `research/flow_requirements.md` re-verified: #412 | 1 | — | likely | no open move edits the file; one read of the evidence rows, the collection and the store |
 | 67 | #411 | the public sweep's tree hits triaged: #411 | 1 | whether the sweep stays in the archive or moves to a tracked tool path; for a real identifier, if the triage finds one, whether the history is rewritten | — | one run of the scan on `main`, each hit a narrowed pattern, an allowance or a removal |
 | 68 | #414 | one data bundle per key, a readiness test, example groups ranked from the data: #414 | 1 | where the bundles live and how the bundle test pins them; whether the pages read the bundle here or a test holds the two together; the split into pieces | — | one bundle script for every key replaces the chinook one, so a page and an article cannot disagree |
-| 69 | #430 | store logs written sanitized, the cred-built stores' checks read ok: #419, #420 | 2 | #419's route, a filter in each script or a cred issue for relative origins; #420's route, a rebuild now or a cred issue for an update that records current item versions; which stores are rebuilt | — | one store sitting: the rebuilds are the first logs written through the fix and committed as written; after move 39, which pushed the same stores, before move 36, which edits the same scripts |
+| 69 | #430 | store logs written sanitized, the cred-built stores' checks read ok: #419, #420 | 2 | #419's route, a filter the three scripts share or a cred issue for relative origins; #420's route, a rebuild now or a cred issue for an update that records current item versions; which stores are rebuilt | — | one store sitting: the rebuilds are the first logs written through the fix and committed as written; after move 39, which pushed the same stores, before move 36, which edits the same scripts |
 
 ### 1. Evidence-build and test fixes
 
@@ -1465,8 +1465,8 @@ read the bundle in this move or a test holds the two to each other; the split in
 #419 and #420, both filed 2026-12-14 from move 35's (#382) runs. #419: a `0150`, `0156` or `data-raw/store_key_map.R`
 log carries the home path (cred and ragnar print a store's origin as an absolute path) and duckdb's per-session tempdir
 notice, because the three scripts write no log of their own and each run's output is teed whole. Move 35 took both out
-by hand, and its first pushes carried them to the public branch; move 39 read its logs for home paths only, and its
-twelve committed store logs each still carry the tempdir notice. #420: `crd_store_update()` keeps a kept document's
+by hand, and its first pushes carried them to the public branch; move 39 sanitized its logs by hand too, rewriting the
+notice's per-user temporary path, and its twelve committed store logs each still carry the notice. #420: `crd_store_update()` keeps a kept document's
 recorded item version, so after an update `0150 ACTION=check` reads every edited item `changed` and says nothing about
 a new edit; after move 39's updates that is 111 of 209 rows in `bull_trout_grayling`, 147 of 514 in
 `habitat_modelling`, 13 of 55 in `coho` and the 4 items move 39 patched in `peace`. One sitting serves both: the
