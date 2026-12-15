@@ -21,7 +21,7 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
 
 - **Eggs spend the winter in the gravel.** In the Big Qualicum River (Vancouver Island) eggs and alevins stayed in
   the gravel from December to May. The colder the water, the longer they take.
-- **Fry come out in spring.** Fraser fry emerge from late April to late May; in the interior Fraser, emergence falls
+- **Fry come out in spring.** Fraser fry usually emerge from late April to late May; in the interior Fraser, emergence falls
   in the spring freshet.
 - **Most eggs die before emergence.** Under average conditions a review puts survival to emergence at 15 to 27 %;
   winter floods that move the gravel take a high share of the loss.
@@ -72,7 +72,8 @@ Incubation temperatures are data rows 564 and 567 (the review's criteria for spa
 
 ## What do alevins do in the gravel?
 
-They go deeper after hatching, live on the yolk, and turn upward near emergence. Sandercock, citing Dill 1969, a
+They go deeper after hatching, live mostly on the yolk, and turn upward near emergence. Sandercock, citing Dill 1969
+without saying where Dill worked, a
 study of how alevins move through gravel:
 
 > "In a study of intergravel movement of alevins, Dill (1969) found that, after hatching, the alevins moved a varying distance downward in the gravel, depending on gravel size." (sandercock1991LifeHistory, p. 414)
@@ -83,8 +84,8 @@ study of how alevins move through gravel:
 
 > "The deeper the alevins are found in the gravel, the longer the time for emergence. At this stage of emergence, yolk sac absorption is virtually complete (Plate 19)." (sandercock1991LifeHistory, p. 415)
 
-Buried deep, the eggs are out of reach of fish that eat them; the interior Fraser recovery assessment, citing Steen and
-Quinn 1999 and Foote and Brown 2011:
+Buried deep, the eggs are out of reach of fish that eat them; the interior Fraser recovery assessment, citing two
+studies of sockeye (Steen and Quinn 1999; Foote and Brown 2011), as its reference list shows:
 
 > "The fertilized eggs are functionally immobile until the egg develops into an alevin. The eggs must remain buried deep in the gravel otherwise other predatory fishes, such as cottids, will eat them" (arbeider_etal2020InteriorFraser, p. 34)
 
@@ -131,9 +132,14 @@ Redds measured one by one vary from none to most. In California and Oregon:
 
 > "Briggs (1953) examined 22 California coho redds and found that the average egg-to-fry survival was 74.3%; Koski (1966) sampled 21 coho redds in three Oregon coastal streams and found that survival ... ranged from 0% to 78% with a mean of 27.1 %" (sandercock1991LifeHistory, pp. 414-415)
 
-Neave tied coho's survival to the sites they pick:
+Neave put coho's higher survival, compared with other salmonids, down to better sites with stable flow and less
+crowding:
 
 > "Neave (1949) observed that the high ... survivals achieved by coho in comparison with other salmonids was due to the selection of better spawning sites in areas of good flow stability and to less crowding." (sandercock1991LifeHistory, p. 415)
+
+DFO's Coho Response Team gives a figure for natural spawning beside hatchery fry releases, with no source or place:
+
+> "For a fry release, about 90% of the eggs taken would survive to be released as fry, compared to 10-20% survival for natural spawning." (regionalcohoresponseteam1998CohoSalmon, p. 51)
 
 For the interior Fraser there are no measurements:
 
@@ -148,24 +154,26 @@ Floods that move the gravel, fine sediment, low flows that dry or freeze the red
 > "Winter flooding, with the disruptive effects of gravel movement, accounts for a high proportion of the loss. However, low flows, freezing of gravel, heavy silt loads, bird and insect predators, and infections, such as those by the fungus Saprolegnia, all take their toll." (sandercock1991LifeHistory, p. 414)
 
 In Carnation Creek, on the west coast of Vancouver Island, Holtby and Scrivener modelled coho egg survival on the peak
-winter discharge during incubation, and read the link as scour and poorer gravel:
+winter discharge during incubation, and suggest the link could reflect scour (Holtby and Healey 1986) and poorer
+gravel where the eggs lie (Scrivener and Brownlee 1989):
 
 > "The relationship between egg mortality and peak discharge could reflect the role of peak discharge events in gravel scour (Holtby and Healey 1986) and the inverse relationship between peak discharge and gravel quality of the stream bed at the depth where coho salmon eggs incubate (Scrivener and Brownlee 1989)." (holtby_scrivener1989Observedsimulated, p. 68)
 
-**Low water and ice in the interior.** For the interior Fraser, where flows fall through the winter:
+**Low water and ice.** For coho in general, the interior Fraser reviews list these threats to eggs:
 
 > "Low or high flows, freezing temperatures, siltation, predation, and disease can reduce egg survival." (decker_irvine2013PreCOSEWICAssessment, p. 5)
 
-> "This creates a risk of redds dewatering and freezing if spawning occurs too early." (decker_irvine2013PreCOSEWICAssessment, p. 5)
-
 > "Natural fluctuation in flow can cause dewatering, freezing, and hypoxia, which may limit egg and alevin survival." (arbeider_etal2020InteriorFraser, p. 63)
+
+The interior risk, that falling winter flows dewater and freeze redds spawned too early, is quoted in
+`coho_interior_fraser.md`.
 
 **Fine sediment.** Fines in the gravel cut survival and can hold fry in. McMahon's US review, citing field studies,
 Koski 1966's in Oregon among them, and laboratory work:
 
 > "An inverse relationship between percent fines < 3.3 mm and emergence of fry has been well established in field (Koski 1966; Hall and Lantz 1969; Cloern 1976) and laboratory (Phillips et al. 1975) experiments." (mcmahon1983Habitatsuitability, p. 4)
 
-Sandercock, citing Koski 1966, Phillips et al. 1975 (a laboratory study) and Tagart 1984, a study the review does not
+Sandercock, citing Koski 1966, Phillips et al. 1975 (a laboratory study, as McMahon notes) and Tagart 1984, a study the review does not
 place:
 
 > "If the gravel is heavily compacted or loaded with fine sediment and sand, the fry may not be able to get out of the gravel" (sandercock1991LifeHistory, p. 415)
@@ -174,7 +182,8 @@ place:
 
 > "Tagart (1984) suggested that the high proportion of fines in the gravel effectively reduced the dissolved oxygen levels available and resulted in smaller emergent fry." (sandercock1991LifeHistory, p. 415)
 
-McMahon names oxygen as what the gravel supplies, and what too little of it does:
+McMahon names oxygen as what the gravel supplies, and, citing Mason 1976a and four other studies, what too little of
+it does:
 
 > "Survival and emergence of embryos and alevins is greatly influenced by D.O. supply within the redd (Mason 1976a)." (mcmahon1983Habitatsuitability, p. 5)
 
@@ -184,40 +193,44 @@ Winter floods can carry the silt in. Sandercock, citing Neave and Wickett 1953:
 
 > "Winter storms often cause excessive siltation that may smother eggs and inhibit intergravel movement of alevins (Neave and Wickett 1953)." (sandercock1991LifeHistory, p. 410)
 
-**Logging, as the sources state it.** The interior Fraser recovery assessment, citing Chapman 1988 and Meehan 1992,
-names fine sediment from logging as a threat to eggs:
+**Logging, as the sources state it.** The interior Fraser recovery assessment, citing Wise et al. 2004 on logging and
+sedimentation and Chapman 1988 and Meehan 1992 on what fine sediment does to eggs, names fine sediment from logging as
+a threat:
 
 > "It is well established that logging practices may destabilize sediments and increase sedimentation in adjacent and downstream fish habitat with the additional increased risk of landslides that can affect connectivity (Wise et al. 2004)." (arbeider_etal2020InteriorFraser, p. 54)
 
 > "Fine sediments have more direct impacts than coarse, primarily by reducing egg survival through decreasing oxygen circulation, intrusion of fine sediments and preventing fry from emerging from redds (Chapman 1988, Meehan 1992)." (arbeider_etal2020InteriorFraser, p. 54)
 
-In Carnation Creek, logged during the study, the estimated effects differed by species. More fines in the
-gravel lowered chum incubation survival. For coho, the model took peak discharge as unchanged by logging, and the
-logging effect came through warmer water and poorer habitat:
+In Carnation Creek, logged during the study, the estimated effects differed by species. More fines in the gravel
+lowered chum incubation survival. For both species, peak discharges were assumed unaffected by logging (Hetherington
+1982); for coho the logging effect came through warmer water and poorer habitat:
 
 > "The decrease in chum salmon escapements resulted from earlier fry migration that was associated with increased spring temperatures and from poorer incubation survivals associated with increases of fines in the spawning gravels (Table 4)." (holtby_scrivener1989Observedsimulated, p. 75)
 
 > "Peak discharges were assumed unaffected by logging (Hetherington 1982)." (holtby_scrivener1989Observedsimulated, p. 75)
 
-> "For coho salmon, the temperature changes observed after logging were associated with a 3.6 % decrease in escapements (Table 5). Further partitioning the temperature effect indicated that earlier fry emergence associated with increased temperatures during February and March was associated with an increase of 23.3 % in escapements" (holtby_scrivener1989Observedsimulated, p. 75)
+> "For coho salmon, the temperature changes observed after logging were associated with a 3.6 % decrease in escapements (Table 5). Further partitioning the temperature effect indicated that earlier fry emergence associated with increased temperatures during February and March was associated with an increase of 23.3 % in escapements while earlier smolt emigration associated with increased temperatures in April was associated with a decrease of 31.8 %." (holtby_scrivener1989Observedsimulated, p. 75)
+
+The paper notes that the two temperature effects are not additive.
 
 > "The reductions in habitat quality that were observed after logging reduced escapements by 8.4 %." (holtby_scrivener1989Observedsimulated, p. 75)
 
-**Late spawners and crowding.** Where spawners crowd, later fish dig up earlier eggs. Sandercock, citing Semko 1954 in
-Kamchatka:
+**Crowding.** Where spawners crowd, spawning efficiency falls, Semko thought probably because eggs already laid are dug
+up. Sandercock, citing Semko 1954 in Kamchatka:
 
 > "Semko (1954) observed that spawning efficiency is decreased when there is a high density of spawners on the grounds, probably not as a result of congested deposition of eggs but because previously deposited eggs were dug up and lost." (sandercock1991LifeHistory, p. 410)
 
 ## What the documents read here do not settle
 
 - **Incubation in the interior.** No document read gives time to hatch, time to emergence or egg survival measured in
-  an interior Fraser stream; the interior status documents relay coastal and US figures. The recovery team says so.
+  an interior Fraser stream; the interior status documents relay coastal and US figures, and the recovery team says
+  there are no data. The Coho Response Team's natural-spawning figure names no place.
 - **Degree-days in the evidence table.** The Big Qualicum total quoted here is the only coho spawning-to-emergence
   degree-day value found in the store, and data rows 664 and 665 record none.
-- **Fines measured in BC for coho.** The fine-sediment figures are Oregon, California and laboratory work, and the
-  Carnation Creek gravel effect was measured on chum.
-- **Works not held that bear on it:** Holtby 1988, on earlier emergence after logging at Carnation Creek, is held
-  without a file (data row 1138 quotes its abstract).
+- **Fines measured in BC for coho.** The fine-sediment figures are from Oregon, the laboratory and a study the
+  review does not place (Tagart 1984), and the Carnation Creek gravel effect was estimated for chum.
+- **Works held without a PDF that bear on it:** Holtby 1988, on earlier emergence after logging at Carnation Creek
+  (data row 1138 quotes its abstract).
 - **Read and not quoted:**
   - fisheriesandoceanscanada2019RecoveryPotential, which repeats Arbeider et al.'s incubation and emergence
     paragraphs;
