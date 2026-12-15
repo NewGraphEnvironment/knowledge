@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.13.0
 
 - The workbook catch and effort read again
   ([\#394](https://github.com/NewGraphEnvironment/knowledge/issues/394),

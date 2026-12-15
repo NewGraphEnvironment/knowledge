@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">knowledge</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.12.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,7 +44,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="knowledge-development-version">knowledge (development version)<a class="anchor" aria-label="anchor" href="#knowledge-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.13.0" id="knowledge-0130">knowledge 0.13.0<a class="anchor" aria-label="anchor" href="#knowledge-0130"></a></h2>
 <ul><li>The workbook catch and effort read again (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/394" class="external-link">#394</a>, carrying <a href="https://github.com/NewGraphEnvironment/knowledge/issues/381" class="external-link">#381</a>, <a href="https://github.com/NewGraphEnvironment/knowledge/issues/386" class="external-link">#386</a>, <a href="https://github.com/NewGraphEnvironment/knowledge/issues/387" class="external-link">#387</a>, <a href="https://github.com/NewGraphEnvironment/knowledge/issues/391" class="external-link">#391</a> and <a href="https://github.com/NewGraphEnvironment/knowledge/issues/384" class="external-link">#384</a>). A Fish Data Submission form writes one row per species per pass, repeating the pass’s seconds, length and width, so <a href="https://newgraphenvironment.github.io/knowledge/reference/knw_fiss_visits.html"><code>knw_fiss_visits()</code></a> and <a href="https://newgraphenvironment.github.io/knowledge/reference/knw_fiss_nfc.html"><code>knw_fiss_nfc()</code></a> now read effort through one pass reader: each pass once, seconds and fished area summed over the passes, the length the longest pass’s (as for FDIS visits), and a site with none where a pass’s rows disagree on seconds, length or area. The site tables’ <code>total_ef_secs</code> and <code>total_ef_len_m</code> read electrofishing only, new <code>total_boat_ef_secs</code> and <code>total_boat_ef_len_m</code> boat electrofishing, and a site that records none reads blank, not 0; site 17042:72 reads 327 s, not 1,962. Report 17042’s 144 totals estimated from a subsample (24,109 fish) are no longer counted as caught: <code>data/fiss_site_species.csv</code> and <code>data/fiss_bcfishobs_class.csv</code> keep them as <code>n_estimated</code>. <code>0250</code> reads Trout Perch, Peamouth and Lamprey as their codes, which merges three Lamprey units counted twice. In the evidence, 13 workbook rows stop scoring and 6 leave the tuning’s area range; <code>data/fiss_evidence.csv</code> and <code>data/gr_use_workbook.csv</code> do not move, and the evidence is rebuilt with the next retune (<code>data-raw/fiss_effort_area_check.R</code>). The classes read on a fresh bcfishobs load (the 2026-12-08 build, <code>data/fiss_bcfishobs_class_20261208.csv</code>) are the snapshot’s for every unit: 11.6 % of matchable units match no record, which is not the snapshot’s age. Site 51767:8’s observed-not-caught fish are <a href="https://github.com/NewGraphEnvironment/knowledge/issues/403" class="external-link">#403</a>.</li>
 </ul></div>
     <div class="section level2">

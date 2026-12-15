@@ -87,5 +87,5 @@ r <- knw_evidence_receipt_write(ev, settings, inputs, knowledge = list(commit = 
 r$result$summary$visits
 #> [1] 2
 r$recipe$recipe_id
-#> [1] "300b0a0c9347e01409a7c084ddf66f8779f81d46f8bbe303cc9fecd2ad867ba0"
+#> [1] "2906d85a564c720c1fb6e851172d281fde13eafcfc6269894179f0c8e5c140f1"
 ```
