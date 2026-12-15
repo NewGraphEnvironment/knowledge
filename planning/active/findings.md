@@ -121,6 +121,29 @@ it cites), 72 (Ford's review of a redd-site value), 99 (Trotter restating Watson
 96 (habitat averages, not a limit). No row needed a fix; nothing in `data/literature_evidence.csv` changed. No bull
 trout row sets a value for the near-a-river allowance, which the spawning prior says.
 
+## Disposition of `research/bull_trout_tuned.md` (before its move, 2026-12-15)
+
+Every number in it is #73's run (`20261024`, verified 2026-10-25), not the published run (`20261103_0838`), so the
+file moves whole to `planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/` as that run's record.
+
+| section | where it now lives |
+|---|---|
+| Header (verified, issues, produced by, status) | history; each page's header is generated from its run's record |
+| In plain words (both stages, the before/after tables) | regenerated: each page's walk (block) and before/after table (generator), on the published run |
+| What to expect of bull trout: rearing | the rearing block's `prior`, from rows re-chosen and read against their PDFs (95, 98, 105, 107, 124, 190); rows 96, 97, 99 to 104, 106, 108 to 112 and 474 are not cited (findings, Phase 2) |
+| What to expect of bull trout: spawning | the spawning block's `prior` (rows 70, 80, 82, 85, 86, 188, 189); rows 71 to 79, 81, 83, 84, 89 to 94 and 496 not cited |
+| Rearing: evidence (detection by flow and gradient class) | the population counts are regenerated (Evidence); the class-by-class rates are history, and figures are #398 |
+| Rearing: recommended rule, region, the 1.96 reading | regenerated (Recommended, and why; What the data supports; thresholds table) |
+| Rearing: what the checks say (nested, seeds, bootstrap, profiles, curve) | regenerated where the register holds the check (The checks; Nested selection by fold; The grade); the profile and bootstrap value lists are history |
+| Rearing: what it is not | the rearing block's `not`, rewritten for the published pick (which keeps 10.49 %) |
+| Rearing: grade | regenerated (The grade); its km by grade class are history |
+| Spawning: evidence | regenerated (Evidence, now naming spawner evidence); class rates history |
+| Spawning: recommended rule, "read as weak", checks | regenerated, and the block's walk and `left_open` say why to read it as weak on the published run |
+| Spawning: what it is not | the spawning block's `not` |
+| Spawning: no grade (the gate, 2026-10-25) | history: on the published run the curve beats no rule on its own visits, so the grade is published |
+| What each rule changes (`0330`) | regenerated (What it draws, the change table, the checks on link's segments); #73's structures and km are history |
+| What this replaces (#28, #57) | history; #28's file keeps its own sections |
+
 ## Errors Encountered
 
 | Error | Resolution |

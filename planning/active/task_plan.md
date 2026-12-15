@@ -87,7 +87,7 @@ The review found these on stub renders of the published tables (`review-plan.md`
   md5, and an expectation for every claim the prose makes.
 - [x] `KEYS=BT_rear,BT_spawn Rscript data-raw/tuning_reports.R`; the README's two rows gain their links; `grep -n 'NA'`
   over both pages; restore one claim's fact (a withheld grade, a reworded expectation) and watch the generator stop.
-- [ ] Disposition table for `research/bull_trout_tuned.md` in `findings.md`.
+- [x] Disposition table for `research/bull_trout_tuned.md` in `findings.md`.
 - [ ] Commit `git mv research/bull_trout_tuned.md planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/`
   alone; then the pointer at the old path, naming both pages and the archive path.
 - [ ] References: `research/bt_spawning.md` (its sentence on #73's spawning rule re-read against the published pick and
