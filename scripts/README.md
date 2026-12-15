@@ -208,6 +208,9 @@ data-raw/store_key_map.R  join fraser's documents to their Zotero items -> data/
 0150  ACTION=build STORE=peace COLLECTIONS=TU9SEDAI                                      then ACTION=push
       (Fisheries/peace: the items behind the documents the harvest store held, New Graph's five reports on their
        own items, the four whose repositories publish a PDF with that PDF, #376)
+      (its 17 scans with no text layer, and the three such scans of habitat_modelling (two also in coho, one also in
+       bull_trout_grayling), were OCRed with ocrmypdf --deskew and replaced in the group library by 0275 replace rows,
+       #385 and #397, so those four stores hold them as text)
 0150  ACTION=build STORE=statistics COLLECTIONS="LP4R4VYR,73PNRGJF,Z7JP8UN2,K2P7XGFG"         then ACTION=push
       (the statistics tree: statistics, detection, survey_design and model_selection, by key; McElreath 2020, BDA3,
       the detection, removal, eDNA, camera and diversity methods and the works their documentation cites (simulation

@@ -164,3 +164,8 @@ the embedder answering.
   `bull_trout_grayling` 98 ok and 111, `habitat_modelling` 367 ok and 147: kept documents whose items were edited since
   their record was written (an update records no newer item version), none of them one of the 20 scans' items. Their
   check logs print the Zotero storage path from its `Zotero/` folder down, the home-directory prefix removed.
+- Phase 6: `data/peace_members.csv` notes carry each replaced scan's new attachment beside its old name (17 rows; no
+  members file holds a catalogue key); `scripts/README.md` and `NEWS.md` say the 20 scans are text in their stores; a grep of
+  `scripts/README.md`, `CLAUDE.md`, `research/` and the repository's tracked text found no sentence the update makes false
+  (the earlier NEWS entry that names the 17 scans as skipped is history). Public sweep `tree` after the change: db 1,
+  host 33, local_path 2, private_repo 12, project_repo 5, the Phase 1 counts; `commits` no hits.

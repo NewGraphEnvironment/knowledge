@@ -120,14 +120,14 @@ No plan gate in this pane (parked for the coordinator's plan gate). These are me
 
 ## Phase 6: Records
 
-- [ ] Before building: the member re-check of Phase 1, run again
-- [ ] `data/peace_members.csv`: append each replaced scan's new attachment to its `source` note, keeping the old name,
+- [x] Before building: the member re-check of Phase 1, run again
+- [x] `data/peace_members.csv`: append each replaced scan's new attachment to its `source` note, keeping the old name,
       which says which harvest document the member came from; any members file holding a
       merged key (none holds the three catalogue keys as of 2026-12-14)
-- [ ] `scripts/README.md`: one sentence that these scans are OCRed and in the stores; grep `scripts/README.md`,
+- [x] `scripts/README.md`: one sentence that these scans are OCRed and in the stores; grep `scripts/README.md`,
       `CLAUDE.md` and `research/` for a sentence the update makes false
-- [ ] `NEWS.md`: a bullet under the development heading, and `Bump: patch` in the PR body
-- [ ] Run `planning/archive/2026-10-issue-56-public-flip/public_sweep.py` (`tree` and `commits`) and read the new logs
+- [x] `NEWS.md`: a bullet under the development heading, and `Bump: patch` in the PR body
+- [x] Run `planning/archive/2026-10-issue-56-public-flip/public_sweep.py` (`tree` and `commits`) and read the new logs
       for host names and home paths before committing them; `tree` counts no higher than Phase 1's
 
 ## Owed at the end (reported, done after merge)
