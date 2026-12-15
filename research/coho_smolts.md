@@ -21,15 +21,16 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
 
 - **Most coho go to sea after one winter in fresh water.** In BC, fish that stay a second winter are a small share
   of most stocks, though Carnation Creek on Vancouver Island is an exception. Across western North America smolt age
-  rises with latitude, and where juveniles grow slowly they stay longer.
-- **Smolts leave in spring, mostly at night.** In southern BC the run's midpoint falls in May; from ponds on the
-  Coldwater River (Nicola system, in the Thompson drainage) it peaked in May and June with the snowmelt freshet. At Carnation Creek, April
-  warmth predicted the date, and earlier emigration after logging went with fewer returning adults.
+  rises with latitude, and where juveniles grow slowly they may stay longer.
+- **Smolts leave in spring, mostly at night.** In southern BC the run's midpoint falls in May; from the main study
+  pond on the Coldwater River (Nicola system, Thompson drainage) it peaked in May and June with the snowmelt freshet.
+  At Carnation Creek, April warmth predicted the date, and in Holtby and Scrivener's model of the years after
+  logging, earlier emigration went with fewer returning adults.
 - **Most return in their third year, after sixteen months at sea.** Jacks are males that return after four to six
   months; smolts that leave early and large tend to produce more of them.
-- **How many smolts a stream produces follows its length.** Within that, smolt numbers follow slow water: pools and
-  ponds in western Washington streams, beaver ponds in the Stillaguamish basin, side channels of the Cowichan River
-  in BC.
+- **How many smolts a stream produces follows its length.** Within that, smolt numbers follow pools and ponds in western
+  Washington streams; the loss of beaver ponds cost the Stillaguamish basin most of its estimated smolt capacity; and
+  low-gradient side channels of the Cowichan River in BC yielded far more smolts per area than the Big Qualicum.
 
 ## How long do coho stay in fresh water before going to sea?
 
@@ -42,7 +43,7 @@ review:
 
 **In BC, older smolts are few.** Sandercock reads the share from adult ages, citing Foerster 1955:
 
-> "In general, there is a decrease in the number of age 2.1 fish from north to south (Gilbert 1913), with age 1.1 fish comprising 95% of the stock in British Columbia (Foerster 1955), and virtually no coho of age 2.1 occurring further south (Fry and Hughes 1954)." (sandercock1991LifeHistory, p. 405)
+> "with age 1.1 fish comprising 95% of the stock in British Columbia (Foerster 1955)" (sandercock1991LifeHistory, p. 405)
 
 Carnation Creek, on the west coast of Vancouver Island, is the BC exception, Sandercock citing Andersen and Narver
 1975. Further north, two-year-olds are common:
@@ -56,7 +57,7 @@ of 48°N, smolt age rose with latitude:
 
 > "For streams north of 48°N, where variation in smolt age was observed, we found a positive relation between age and latitude" (bradford_etal1997EmpiricalReview, p. 53)
 
-**Growth sets the age.** Bradford et al. presume a shorter growing season in the north keeps juveniles from reaching
+**Growth sets the age.** Bradford et al., citing Holtby 1988, presume a shorter growing season in the north keeps juveniles from reaching
 smolt size in a year; Sandercock says the same of conditions that slow growth:
 
 > "Presumably it is due to the shorter growing season in northern rivers, which prevents juveniles from reaching sufficient size" (bradford_etal1997EmpiricalReview, p. 55)
@@ -71,21 +72,20 @@ then came from off-channel habitat on the valley floor:
 
 > "We suspect that as the quality of winter habitat in the main channel (indexed by HQiw) fell after logging, an increasing proportion of smolt production was originating from the off-channel habitat on the valley floor." (holtby_scrivener1989Observedsimulated, p. 70)
 
-On the Coldwater River (Nicola system, interior BC), coho grew faster in off-channel ponds than in the river, and
-Swales and Levings suggest pond fish may smolt earlier:
-
-> "The growth rate of coho in the ponds was faster than in the main river" (swales_levings1989RoleOffChannela, p. 232)
+On the Coldwater River (Nicola system, interior BC), coho grew faster in off-channel ponds than in the river
+(`coho_rearing.md`), and Swales and Levings suggest pond fish may smolt earlier:
 
 > "coho of a given age may smoltify earlier in the ponds than in the river." (swales_levings1989RoleOffChannela, p. 239)
 
-For the interior Fraser, Arbeider et al. tie the share that stays two years to the spring freshet and the
-off-channel habitat it connects. The interior Fraser shares by age are in `coho_interior_fraser.md`.
+For the interior Fraser, Arbeider et al. suggest the share that stays two years may depend on the spring freshet
+and the off-channel habitat it connects. The interior Fraser shares by age are in `coho_interior_fraser.md`.
 
 > "A small proportion of juveniles may spend two years in fresh water, and for IFC this proportion appears to be affected by the magnitude of the spring freshets connectivity to off-channel rearing habitats." (arbeider_etal2020InteriorFraser, p. 8)
 
 ## How big are smolts?
 
-About 10 cm, the size Sandercock, citing Gribanov 1948 on Kamchatkan coho, gives as the threshold for going to sea:
+Around 10 cm. Sandercock, citing Gribanov 1948 on Kamchatkan coho, reports that a fork length of 10 cm seemed to be a
+threshold for going to sea:
 
 > "Gribanov (1948) observed that a fork length of 10 cm seemed to be a threshold for smoltification." (sandercock1991LifeHistory, p. 424)
 
@@ -93,16 +93,16 @@ In Waddell Creek, California, Sandercock citing Shapovalov and Taft 1954:
 
 > "Shapovalov and Taft (1954) found that coho from Waddell Creek, California, migrated at an average length of 11.5 cm (range 7.5-16.5 cm)." (sandercock1991LifeHistory, p. 424)
 
-A smolt's size follows its size the fall before. At Carnation Creek:
+At Carnation Creek, a two-year-old smolt's size followed its size the fall before:
 
 > "The sizes of the 2-yr-old smolts were proportions of the sizes of the yearlings in the preceding fall." (holtby_scrivener1989Observedsimulated, p. 71)
 
-Across western North America, longer streams produced larger yearling smolts:
+Across western North America, longer streams tended to produce larger yearling smolts:
 
 > "Longer streams tended to produce larger age-1 smolts (Figure 5)." (bradford_etal1997EmpiricalReview, p. 53)
 
 In the West Fork Smith River (Oregon), smolt length rose with degree-days accumulated from January 1 to capture
-(data row 1134). Fall size and winter survival are `coho_overwintering.md`.
+(data row 1134), which the authors read mainly as an index of the date the smolt left. Fall size and winter survival are `coho_overwintering.md`.
 
 ## When do smolts migrate, and what sets the time?
 
@@ -123,22 +123,22 @@ Sandercock, citing Drucker 1972, puts the migration later the further north:
 
 > "Drucker observed that, in general, the higher the latitude the later the migration" (sandercock1991LifeHistory, p. 423)
 
-**In the interior.** From ponds on the Coldwater River, smolts left in late spring with the snowmelt freshet and
+**In the interior.** From the main study pond on the Coldwater River, smolts left in late spring with the snowmelt freshet and
 warming water:
 
 > "Smolt outmigration from the main study pond occurred in late spring with peak outmigration in May and June coinciding with peak river discharge and increasing water temperatures in the main river and pond." (swales_levings1989RoleOffChannela, p. 232)
 
 Interior Fraser smolts travel down the Fraser in spring and early summer, taking 10 to 16 days to reach the lower
 river (Chittenden et al. 2010, as the COSEWIC report cites it). Most juvenile Fraser coho reach the Strait of Georgia
-in May and June:
+in May and June (Healey 1978 and Whitehouse and Levings 1989, as DFO 1996 cites them):
 
 > "After one year in freshwater, juvenile Coho Salmon from the Interior Fraser migrate down the Fraser River in the spring and early summer and enter the Strait of Georgia. Tagging indicates that it takes from 10-16 days to migrate from the interior to the lower Fraser River (Chittenden et al. 2010)." (schweigert_etal2017COSEWICassessmenta, p. 13)
 
 > "Most juvenile Fraser River coho enter the Strait of Georgia in May and June (Healey 1978, Whitehouse and Levings 1989), usually in their second year of life." (departmentoffisheriesandoceans1996Fraserriver, p. 6)
 
 **Temperature.** At Carnation Creek, the median emigration date of both smolt ages was predicted from April's
-accumulated warmth. After logging, earlier emigration with warmer Aprils went with fewer returning adults, while
-earlier fry emergence went with more:
+accumulated warmth. In their model of the years after logging, earlier emigration with warmer Aprils went with fewer
+returning adults, while earlier fry emergence went with more:
 
 > "Sub-model 10 predicts the median date of smolt emigration for both smolt age groups from the Celsius thermal summations for April" (holtby_scrivener1989Observedsimulated, p. 71)
 
@@ -175,10 +175,8 @@ Interior Fraser coho return almost all at three years with very few jacks: `coho
 
 ## How many smolts does a stream produce?
 
-**Stream length first.** Across streams in western North America, mean smolt numbers followed stream length, and
-to a lesser degree latitude; the long-term flow regime showed no detectable effect:
-
-> "We found that only stream length and to a lesser extent latitude were useful in predicting mean smolt abundance." (bradford_etal1997EmpiricalReview, p. 49)
+**Stream length first.** Across streams in western North America, mean smolt numbers followed stream length; the long-term
+flow regime showed no detectable effect:
 
 > "We found that coho salmon smolt abundance was mostly correlated with stream length, suggesting that in a very general sense smolt production is likely limited by the availability of physical habitat." (bradford_etal1997EmpiricalReview, p. 54)
 
@@ -188,14 +186,16 @@ Smolts per kilometre were highest in the middle latitudes of the range:
 
 > "indicated smolt production was lowest and least variable at the edges of the latitudinal range, and highest and most variable in the middle latitudes (Figure 2)." (bradford_etal1997EmpiricalReview, p. 52)
 
-**BC streams.** Sandercock gives the Big Qualicum River's yield per area, citing Lister and Walker 1966, and side
-channels of the Cowichan River (Vancouver Island) that yielded far more, citing Armstrong and Argue 1977:
+**BC streams.** Sandercock gives the Big Qualicum River's yield per area, citing Lister and Walker 1966, and
+low-gradient side channels of the Cowichan River (Vancouver Island) that yielded far more, both counted per 100 square
+metres of stream, citing Armstrong and Argue 1977:
 
 > "Lister and Walker (1966) determined that in the Big Qualicum River, 19.1 smolts were produced per 100 ... of wetted stream area measured at low flow." (sandercock1991LifeHistory, p. 417)
 
 > "Armstrong and Argue (1977), in their assessment of some ... side channels of the Cowichan River that appeared to be rich in insect fauna, found that there were 125-141 smolts produced per 100" (sandercock1991LifeHistory, p. 417)
 
-On the Coldwater River (interior BC), Swales and Levings cite a preliminary estimate for the whole river:
+On the Coldwater River (interior BC), Swales and Levings cite a preliminary estimate for the whole river (Wightman
+1979):
 
 > "estimated from preliminary sampling to be around 30 000 or 300 smolts per kilometre of river (Wightman 1979)" (swales_levings1989RoleOffChannela, p. 241)
 
@@ -215,6 +215,8 @@ In the Stillaguamish River basin (Washington), the loss of beaver ponds cost the
 
 > "found that the greatest reduction in coho salmon smolt production capacity originated from the extensive loss of beaver ponds." (pollock_etal2004ImportanceBeaver, p. 749)
 
+Where winter habitat is short, adding it raised smolt numbers in two Oregon coast streams: `coho_overwintering.md`.
+
 **Summer heat and winter floods.** In the Scott River (Klamath basin, California), adding summer temperature and
 winter discharge to spawner numbers raised the share of the variation in smolt numbers the model explained:
 
@@ -227,14 +229,17 @@ winter discharge to spawner numbers raised the share of the variation in smolt n
   measures smolt size in an interior BC stream.
 - **Interior smolts by stream.** The only interior trap record read here is the Coldwater ponds', and the only
   interior yield the Coldwater's preliminary estimate.
-- **Not held:** Holtby 1988 (the growing-season explanation Bradford et al. cite for northern smolt age) and Beechie
-  et al. 1994 (the share of production from tributaries) are held without a file.
+- **Held without a PDF:** Holtby 1988 (the growing-season explanation Bradford et al. cite for northern smolt age)
+  and Beechie et al. 1994 (the share of production from tributaries).
 - **Read and not quoted:**
   - ebersole_etal2009ModelingStream, cited by data row 1134;
   - pess_etal2011InfluencesBody, Lake Washington smolts leaving in spring;
   - quinn_peterson1996influencehabitat, fall size against smolt survival, which is `coho_overwintering.md`;
-  - rosenfeld_etal2008EffectsSide, which found smolt production no different between stream-type and pond-type side
-    channels in BC and the Pacific Northwest.
+  - rosenfeld_etal2008EffectsSide, which found smolt production not significantly different between stream-type and
+    pond-type side channels in BC and the Pacific Northwest, on limited and variable data;
+  - solazzi_etal2000Effectsincreasing, nickelson_etal1992SeasonalChanges, reeves_etal1989Identificationphysical,
+    peterson1982PopulationCharacteristics and ebersole_etal2006JuvenileCoho, on smolt numbers and size against winter
+    habitat and fall size, quoted in `coho_overwintering.md`.
 
 ## How the quotes are checked
 
