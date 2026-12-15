@@ -188,14 +188,14 @@ species beyond its row lists them in parallel in `n_seen_beyond` and `seen_speci
 - [x] #402's proof, last, after every commit to a stamp path: if any landed since the rerun, rerun `0220` → commit →
   `0225` → commit; then rerun `0220` (five groups) and `0225` once more: every GeoPackage's md5 equals the committed
   one, and `git status` shows nothing; the md5s in the log
-- [ ] `/planning-archive`, then `/gh-pr-push`: `Closes #402`, `Closes #403`, `Closes #405`
+- [x] `/planning-archive`, then `/gh-pr-push`: `Closes #402`, `Closes #403`, `Closes #405`
 
 ## Validation
 
 - [x] Tests pass (`devtools::test()`, error grep)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: the baseline rerun reproduces every tracked table before the fixes, by move 38's rule;
 #402 by one group run twice, then two reruns of all five groups after the last commit to a stamp path giving the same
