@@ -156,7 +156,7 @@ species beyond its row lists them in parallel in `n_seen_beyond` and `seen_speci
   decision 1, a reconcile row counting the fish withheld (held to the list and the forms; the reader's tests and the
   list's reading are what prove the list right); header notes
 - [x] #403, the class script: the `n_seen` join per the decided rule, with its sum check
-- [ ] The check script's second part: each tracked table against `git show fd3ece4f:<file>`, stopping on any column
+- [x] The check script's second part: each tracked table against `git show fd3ece4f:<file>`, stopping on any column
   outside the expected moves below; 51767:8 per unit (its electrofishing unit and its visual-observation unit, each
   per decisions 1 and 2); the rows of `knw_fiss_visits()` on the new evidence that leave scoring or change `n_caught`;
   log under `scripts/logs/fdis/`
