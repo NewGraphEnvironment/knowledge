@@ -99,12 +99,10 @@ out <- tibble(
 
 # ---- origin kind, report id and watershed group ------------------------------------
 # A document's name need not carry its report id or group: a cred-built store names each document by its attachment
-# path, and in a harvest store an earlier build downloaded PDFs from Zotero by ATTACHMENT KEY (e.g. T4S54PZH.pdf).
-# Without the map those look un-farmed even when they were farmed under their report id (the first run mislabelled the
-# Masse/Triton McGregor reports as "never farmed"). data/zotero_key_map.csv gives each of the store's documents a
-# reportId (a harvest name's own, else the reportId of the Zotero item the document joins; blank where the item has
-# none, or where no single item was joined: its `join` reads ambiguous or none) and a watershed group (the item's
-# extent collections for a cred document, a harvest name's extent; see data-raw/store_key_map.R). Its rows describe one
+# path. Without the map such a document looks un-farmed even when it was farmed under its report id (the first run
+# mislabelled the Masse/Triton McGregor reports as "never farmed"). data/zotero_key_map.csv gives each of the store's
+# documents the reportId of its Zotero item (blank where the item carries none) and a watershed group (see
+# data-raw/store_key_map.R). Its rows describe one
 # copy of the store, named by store_md5, so a store whose md5 differs is refused, and so is a document the map lacks:
 # rerun data-raw/store_key_map.R on it.
 out <- out %>%

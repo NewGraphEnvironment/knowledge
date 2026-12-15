@@ -305,9 +305,9 @@ A report is reachable from more than one place; using only one axis misses repor
   any other waits to be trashed by hand (`0275` and `0276` refuse an item holding one)
 - The Web API key comes from `ZOTERO_API_KEY`, or when that is unset from the first non-blank line of the file
   `ZOTERO_API_KEY_FILE` names (#168); `0270` reads it through the same `api_key()`. Neither set: exits at once.
-- **Never skip this step.** The rag store holds only extracted text and the harvest dir is in `/tmp`;
-  Zotero is what a store rebuild (`0150-store.R`) reads. A group harvested + ingested but not filed silently vanishes
-  on the next rebuild or on another machine. (Learned the hard way — COTR/FRAN/LCHL/NECR were
+- **Never skip this step.** The harvest dir is in `/tmp`, and `fraser` is built from what this files, so a harvested
+  report that is not filed never reaches the store. (Learned the hard way, before #374, when the harvest was ingested
+  into the store directly — COTR/FRAN/LCHL/NECR were
   ingested in July 2026 and had to be re-downloaded from EcoCat to be filed.)
 - A report filed here joins `fraser` at its next `0150 ACTION=update` with the store's whole build list (#374)
 
@@ -779,7 +779,7 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
 
 ## Gotchas worth knowing before you start
 
-- **A report can span several watershed groups.** Harvest tags it with one extent; reconcile
+- **A report can span several watershed groups.** A farm target names one of them; reconcile
   per-crossing or you silently lose the sibling groups' sites.
 - **"Priority" is domain-specific.** Road-deactivation prescriptions and riparian reaches use the
   same high/moderate wording as fish-passage priorities. Filter by `table_source`.
@@ -788,7 +788,5 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
 - **An EcoCat report is usually SEVERAL documents** — 3 to 19 observed (report `163` has 19): main
   report, appendices, 1:20k map sheets, and `.xls`/`.zip` data files. The harvest workflows take only
   the **first** PDF; `0153` files the main PDF and the data files to Zotero (every document with `--all-docs`), and
-  `fraser` is built from what it files, so the store holds each report's main PDF, and another PDF only where one was
-  filed (#374 filed the document the harvest had taken where it was not the main one). Two consequences: (a) the first PDF is not always the main report — report `52264`'s is
-  `Appendix1`; (b) the FPCI form spreadsheets carrying per-site *no fish captured* comments and the
-  inventory map sheets are **not** in the rag. Widening the harvest to all documents is open work.
+  `fraser` is built from the PDFs it files. Two consequences: (a) the first PDF is not always the main report — report `52264`'s is
+  `Appendix1`; (b) the FPCI form spreadsheets carrying per-site *no fish captured* comments are **not** in the rag. Widening the harvest to all documents is open work.
