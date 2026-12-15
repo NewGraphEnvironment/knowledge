@@ -112,14 +112,14 @@ today's table, never from the file's figures.
 
 ## Phase 4: Checks and close
 
-- [ ] soul's `research_check.sh` (outside this repo) no longer flags
+- [x] soul's `research_check.sh` (outside this repo) no longer flags
   the file for age (at planning: `words=2226 sections=1 verified=2026-10-09 FLAG age`); adding `#N` to headings or splitting
   sections must not trip its `sections` reason
-- [ ] Not a check of this change, so not run as one: `0280`'s research-file quote gate does not list this file in
+- [x] Not a check of this change, so not run as one: `0280`'s research-file quote gate does not list this file in
   `QUOTED_DEFAULT`, and `tests/testthat/test-literature.R` never reads it. Run `0280`'s evidence gate only if a data file
   changes (none should)
-- [ ] Public-repo scan: no private repo name, host or home path in the file, `findings.md` or the PR text
-- [ ] `/code-check branch` (at least three rounds; a prose file, so each round reads each changed sentence against its row
+- [x] Public-repo scan: no private repo name, host or home path in the file, `findings.md` or the PR text
+- [x] `/code-check branch` (at least three rounds; a prose file, so each round reads each changed sentence against its row
   and each number against the Phase 1 measurement)
 - [ ] `/planning-archive`, then `/gh-pr-push`; the PR body carries `Closes #412`
 
@@ -130,11 +130,11 @@ today's table, never from the file's figures.
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (once over the branch, `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (once over the branch, `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
-- [ ] Every number and row citation in the revised file traces to a Phase 1 measurement in `findings.md`; the
+- [x] Every number and row citation in the revised file traces to a Phase 1 measurement in `findings.md`; the
   research-file check does not flag the file; row 698's consequence for the CH depth figure is resolved; the header says
   which sources are from the flow collection and which from the grayling collection; the collection count and store entry
   carry their read dates
