@@ -15,7 +15,8 @@ request (#424) and the backlog-sweep procedure. Each finding was probed before i
   `R/run_ledger.R:63`, and the three scripts write no log of their own. Folded: Touches gains `R/run_ledger.R` and
   `tests/testthat/test-run_ledger.R`; `lanes` on the redrafted file prints no new clash for them.
 - **G3, Gap: "moves 35 and 39 each read and sanitized their logs by hand" was half wrong.** Confirmed: each of move 39's
-  twelve committed store logs carries duckdb's tempdir notice (6, 12 or 38 lines each); it read for home paths only.
+  twelve committed store logs carries duckdb's tempdir notice (an 8-line block, 8, 16 or 56 lines
+  a log; corrected in code-check round 1); it read for home paths only.
   Folded in the report, the umbrella body, the batch section and the ranking, as the recurrence's evidence.
 - **G4, Gap: move 46 "unblocks moves 44 and 49" overstated it.** Confirmed from the Moves table (44 waits on 13, 27,
   46; 49 on 8, 27, 38, 44, 46). Folded: it removes one wait from each.

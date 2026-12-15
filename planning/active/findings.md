@@ -20,8 +20,10 @@ Start it with `/planning-init <this issue> park review`.
 - `scripts/0150-store.R`, `scripts/0156-rag-dedup.R`, `data-raw/store_key_map.R` write no log themselves; the run's
   output is teed whole. Move 35's archived progress: "Logs this branch wrote were sanitized (home path as `~`, duckdb's
   tempdir notice dropped)". Move 39 read its logs for home paths only: each of its
-  twelve committed store logs (`20261215_0150_395_{check,push,update}_*.log`) carries duckdb's tempdir notice, 6 to 38
-  lines each (the Plan review found it; probed).
+  twelve committed store logs (`20261215_0150_395_{check,push,update}_*.log`) carries duckdb's tempdir notice, an 8-line
+  block once in each check log, twice in each push log and seven times in each update log (the Plan review found
+  it; probed; the line counts corrected in code-check round 1, which found the first count took in the store file's
+  own `.duckdb` lines).
 - cred: one open issue (a vignette screenshot), nothing on store origins or an update's item record.
 - Research check: four flagged, all carried (#413 for two, #412, #329).
 - Lanes on the draft: one new pair, `CLASH 36 50` on the three scripts; coverage: every frozen issue placed.
