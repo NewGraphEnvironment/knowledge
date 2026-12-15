@@ -330,7 +330,7 @@ Step 3 fish recorded by an observation method (snorkelling, visual observation a
 names beyond its row's total (a salvage's "scared off 3 MW and 1 LSU"). The comments are read row by row, not by a rule
 on their words, which miscounts ("1 fish observed, 1 caught" under a total of 2; "other species were not captured"):
 a wide word search finds 104 rows, and `data/fiss_seen_rows.csv` holds the reading of each of the 98 not recorded by
-an observation method (52 of them name no fish seen), read on 2026-12-15; a fish a comment names with no number is
+an observation method, read on 2026-12-15; a fish a comment names with no number is
 left uncounted. Over the groups `0250` reads, 743 fish of Step 2 totals were
 seen (82 rows all seen, 2 partly), 69 more beyond their rows, and 333 Step 3 fish. A seen fish keeps its unit in
 `data/fiss_site_species.csv` and the class tables as `n_seen`, with `n_caught` the fish in hand: a blank `n_caught` is

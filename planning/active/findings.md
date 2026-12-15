@@ -171,3 +171,16 @@ total holds the seen fish; whether a site where fish were only seen enters `data
   20 `fish_seen` sites in `data/nfc.gpkg` read "submitted"), and the list is 98 of the 104 rows the search finds, 52
   of them reading no fish seen. Reworded everywhere the claims were copied (NEWS, research, CLAUDE.md,
   scripts/README.md, the roxygen and the 0220 and 0225 headers).
+
+## Code-check round 4 and the enumeration (2026-12-15)
+
+- Round 4 found three claims short of their source, one inside round 3's fix: "(52 of them name no fish seen)" (10 of
+  the 52 comments do name fish, counted on another row or with no number); cut, not reworded a third time.
+  `scripts/README.md` still called the list every row the search finds (fixed: bar the observation rows), and
+  `CLAUDE.md` said all three routes are read from the list (fixed: observation rows and fish are read by their method).
+- Enumeration that ends the loop: every line the branch adds outside `data/`, `scripts/logs/`, `planning/` and `man/`
+  that names the seen list, the word search, `nfc_source` or `fish_seen` (105 lines, by
+  `git diff fd3ece4f | grep '^+' | grep -iE 'fiss_seen_rows|seen list|the list|nfc_source|fish_seen|word search|"seen"|seen-only|only fish were seen|only seen'`).
+  Each prose and comment line was read against the code (`knw_fiss_nfc()`'s `case_when` puts "submitted" first;
+  `.knw_fiss_seen()` refuses a list line on an observation row; the list is 98 of the 104 candidates); each code and
+  test line is held by its test. None states more than its source.

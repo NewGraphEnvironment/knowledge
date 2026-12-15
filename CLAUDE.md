@@ -503,8 +503,9 @@ percent: the template's percent-formatted cell stores a fraction, which `0220` c
 Step 2 record under its reference number caught anything: one trap with fish makes it a fish
 site. `NFC` and "No Fish Caught" are the no-fish entries (confirmed with Al, 2026-09-28). A fish seen and not caught
 is no catch (#403; Al, 2026-12-15): a Step 2 total a comment says was seen, a row or Step 3 fish recorded by an
-observation method (snorkelling, visual observation, `VO`), and fish a comment names beyond its row. They are read from
-`data/fiss_seen_rows.csv`, row by row, never by a rule on the comment's words, and kept as `n_seen`; a site whose only
+observation method (snorkelling, visual observation, `VO`), and fish a comment names beyond its row. The comment rows are
+read from `data/fiss_seen_rows.csv`, row by row, never by a rule on the comment's words; rows and fish recorded by an
+observation method are read by their method and are never listed. All are kept as `n_seen`; a site whose only
 fish were seen is no-fish with `fish_seen` TRUE (its `nfc_source` reads "submitted" where a no-fish entry was also made
 there, else "seen"), and seen fish never reach the evidence. A new
 workbook means rerunning `data-raw/fiss_seen_candidates.R` and reading its new rows into the list: `0220` and `0250`

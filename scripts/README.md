@@ -491,8 +491,8 @@ fishless. Run on five groups (PINE, COTR, UNTH, LNTH, UPCE; #5).
   is NFC only if **no record there caught anything**: editions before 2016 record NFC per trap or
   pass, and a site with one empty trap beside a full one is `nfc_conflict`, not NFC. **`nfc = NA` means the
   site has no Step 2 record at all** (a location with no fish-collection rows), not FALSE. Fish seen and not caught
-  are no catch (#403): `0220` passes `data/fiss_seen_rows.csv` (the rows a word search over the comments finds, each with its
-  reading) to `knw_fiss_nfc()`, which also reads a row recorded by an observation method as seen. A site whose only fish
+  are no catch (#403): `0220` passes `data/fiss_seen_rows.csv` (the rows a word search over the comments finds, bar those recorded by
+  an observation method, each with its reading) to `knw_fiss_nfc()`, which also reads a row recorded by an observation method as seen. A site whose only fish
   were seen is NFC, with `nfc_source = "seen"` unless a no-fish entry was also made there ("submitted"), and `fish_seen`
   marks every site where fish were seen. `0220` refuses
   uncommitted changes to its script, the package code under `R/` (all of it: `load_all()` sources it), the codes table, the seen list and the group's fetch
