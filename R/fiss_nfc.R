@@ -262,9 +262,12 @@ knw_fiss_nfc <- function(step2, codes, seen = NULL) {
     if (length(b) != length(sp) || anyNA(b) || any(b <= 0) || any(!nzchar(sp)))
       stop("data/fiss_seen_rows.csv: n_seen_beyond and seen_species name the same fish, in parallel, or nothing: ",
            where, call. = FALSE)
-    if (length(b)) beyond[[match(j, which(read))]] <- tibble::tibble(
-      report_id = key_ln$report_id[j], site_key = key_ln$site_key[j], species = sp,
-      sampling_method = key_s2$sampling_method[i[1]], n_seen = b)
+    if (length(b)) {
+      beyond[[match(j, which(read))]] <- tibble::tibble(
+        report_id = key_ln$report_id[j], site_key = key_ln$site_key[j], species = sp,
+        sampling_method = key_s2$sampling_method[i[1]], n_seen = b
+      )
+    }
   }
   beyond <- dplyr::bind_rows(beyond)
   if (!nrow(beyond)) beyond <- tibble::tibble(report_id = character(), site_key = character(), species = character(),

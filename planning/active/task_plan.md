@@ -183,7 +183,7 @@ species beyond its row lists them in parallel in `n_seen_beyond` and `seen_speci
 
 ## Phase 2: Close
 
-- [ ] `NEWS.md` bullet under the development heading (no version change; `Bump:` line in the PR body)
+- [x] `NEWS.md` bullet under the development heading (no version change; `Bump:` line in the PR body)
 - [ ] `/code-check branch`, three-round floor
 - [ ] #402's proof, last, after every commit to a stamp path: if any landed since the rerun, rerun `0220` → commit →
   `0225` → commit; then rerun `0220` (five groups) and `0225` once more: every GeoPackage's md5 equals the committed

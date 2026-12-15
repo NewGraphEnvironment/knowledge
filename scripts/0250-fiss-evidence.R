@@ -61,7 +61,8 @@
 #         fiss_sites_<wsg>_all.csv (from 0220, every group that has them), each group read only when its
 #         fiss_xls_reconcile.csv passed every check;
 #         data/fdis/build/{sites,fish}.rds (from 0230); data/fdis_size_breaks.csv;
-#         data/fdis_species_codes.csv; data/fiss_seen_rows.csv (#403). Placement in the fwapg database (PG* environment variables).
+#         data/fdis_species_codes.csv; data/fiss_seen_rows.csv (#403).
+#         Placement in the fwapg database (PG* environment variables).
 # OUTPUT: data/fiss_evidence.csv            site x species x class x method, fdis shape plus
 #                                           `source` and `method`
 #         data/fiss_fdis_overlap.csv        per report: electrofished fish, fish matched in
@@ -315,7 +316,7 @@ ss_beyond <- seen_read$beyond |>
   mutate(species_code = to_code(species), method = method_of(sampling_method),
          in_fdis = site_key %in% in_fdis_sites & is_ef(method)) |>
   ss_rows() |>
-  inner_join(owner |> select(report_id, wsg = owner), by = "report_id") |>
+  inner_join(select(owner, report_id, wsg = owner), by = "report_id") |>
   group_by(across(all_of(key_ss))) |>
   summarise(report_id_b = first(report_id), wsg_b = first(wsg), in_fdis_b = any(in_fdis),
             n_seen_beyond = sum(n_seen), .groups = "drop")
@@ -454,12 +455,13 @@ stage_ok <- tribble(
 template_length_rule <- function(len) cut(len, c(0, 65, 110, 140, Inf), c("fry", "parr", "juvenile", "adult"),
                               right = TRUE) |> as.character()
 # a presence species has no length class to compare a label with
-# fish in hand only: a row whose every fish was seen and a fish recorded by an observation method are not compared (#403)
+# fish in hand only: a row whose every fish was seen and a fish recorded by an observation method are not compared
+# (#403)
 staged <- counts |> filter(!is.na(species_group), !species_group %in% presence_species, !is.na(stage_norm), !all_seen)
 # fish level: the label of the one staged row set for the fish's site x species x method
 one_stage <- staged |> distinct(site_key, species_code, method, stage_norm) |>
   add_count(site_key, species_code, method, name = "n_stages")
-fish_lab <- fish |> filter(!is.na(size_class), !seen) |>
+fish_lab <- filter(fish, !is.na(size_class), !seen) |>
   inner_join(one_stage, by = c("site_key", "species_code", "method"), relationship = "many-to-many")
 n_fish_ambiguous <- n_distinct(fish_lab |> filter(n_stages > 1) |> select(site_key, species_code, method))
 fish_cmp <- fish_lab |> filter(n_stages == 1) |>

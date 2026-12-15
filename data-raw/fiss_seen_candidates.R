@@ -22,8 +22,9 @@ pkgload::load_all(quiet = TRUE)
 
 words <- "observ|seen|sighted|sited|spotted|not captur|not caught|could not|escaped|unable to catch|visual|scare|missed"
 wsgs <- sort(basename(dirname(Sys.glob("data/*/fiss_step2_fishcoll_*.csv"))))
-rd <- function(f, w) read_csv(f, col_types = cols(.default = "c"), na = character(), show_col_types = FALSE) |>
-  mutate(wsg = w)
+rd <- function(f, w) {
+  read_csv(f, col_types = cols(.default = "c"), na = character(), show_col_types = FALSE) |> mutate(wsg = w)
+}
 s2 <- bind_rows(lapply(wsgs, \(w) rd(sprintf("data/%s/fiss_step2_fishcoll_%s.csv", w, w), w)))
 s3 <- bind_rows(lapply(wsgs, \(w) rd(sprintf("data/%s/fiss_step3_fish_%s.csv", w, w), w)))
 owner <- bind_rows(distinct(s2, report_id, wsg), distinct(s3, report_id, wsg)) |>

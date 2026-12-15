@@ -98,8 +98,7 @@ group_csv <- function(w) file.path("data", w, sprintf(group_files, w))
 evidence_csv <- c("data/fiss_evidence.csv", "data/fiss_fdis_overlap.csv", "data/fiss_stage_vs_class.csv",
                   "data/fiss_evidence_reconcile.csv", "data/fiss_site_species.csv")
 db_rows <- "clip_polygon_source"
-gpkgs <- function() c(file.path("data", wsgs, paste0("fiss_sites_", wsgs, ".gpkg")), "data/nfc.gpkg",
-                      "data/nfc_coverage.gpkg")
+gpkgs <- c(file.path("data", wsgs, paste0("fiss_sites_", wsgs, ".gpkg")), "data/nfc.gpkg", "data/nfc_coverage.gpkg")
 
 # ---- STAGE=baseline ----------------------------------------------------------------------
 if (stage == "baseline") {
@@ -118,7 +117,7 @@ if (stage == "baseline") {
                                        o$actual[match(n$check[n$check %in% db_rows], o$check)],
                                        n$actual[n$check %in% db_rows]), collapse = "; "))
   }
-  for (g in gpkgs()) {
+  for (g in gpkgs) {
     check(identical(gpkg_tab(at_base(g)), gpkg_tab(g)), paste("equal by content:", g))
     say("    %s: bytes %s", g, if (same_bytes(g)) "identical" else "differ")
   }
@@ -224,8 +223,8 @@ if (stage == "rerun") {
   ev_gone <- anti_join(ev_o, ev_n, by = ev_key)
   check(nrow(semi_join(ev_n, seen_only, by = c(site_visit = "site_key", "species_code", "method"))) == 0,
         sprintf("no evidence row is of the %d units whose fish were all seen", nrow(seen_only)))
-  check(nrow(anti_join(ev_gone, ss_n |> filter(n_seen != ""), by = c(site_visit = "site_key", "species_code",
-                                                                      "method"))) == 0,
+  seen_units <- filter(ss_n, n_seen != "")
+  check(nrow(anti_join(ev_gone, seen_units, by = c(site_visit = "site_key", "species_code", "method"))) == 0,
         sprintf("every one of the %d evidence rows gone is of a unit with fish seen", nrow(ev_gone)))
   say("  units with fish seen: %d (%s fish), %d of them with no fish in hand; units new beside BASE: %d",
       sum(ss_n$n_seen != ""), format(sum(as.numeric(ss_n$n_seen), na.rm = TRUE)), nrow(seen_only),
@@ -251,8 +250,8 @@ if (stage == "rerun") {
   say("")
   say("3. knw_fiss_visits() on data/fiss_evidence.csv at BASE and now, every group's forms")
   rd_ev <- function(f) read_csv(f, show_col_types = FALSE, col_types = cols(site_visit = "c"), guess_max = 1e5)
-  s2_all <- bind_rows(lapply(wsgs, function(w) read_csv(group_csv(w)[3], show_col_types = FALSE,
-                                                       col_types = cols(.default = "c"))))
+  read_form <- function(w) read_csv(group_csv(w)[3], show_col_types = FALSE, col_types = cols(.default = "c"))
+  s2_all <- bind_rows(lapply(wsgs, read_form))
   fw_o <- knw_fiss_visits(rd_ev(at_base("data/fiss_evidence.csv")), s2_all)
   fw_n <- knw_fiss_visits(rd_ev("data/fiss_evidence.csv"), s2_all)
   key <- c("site_visit", "species_code", "method")
