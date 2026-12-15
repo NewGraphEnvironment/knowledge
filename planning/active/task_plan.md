@@ -152,10 +152,10 @@ species beyond its row lists them in parallel in `n_seen_beyond` and `seen_speci
   `test-fiss_nfc.R`: 51767:8's row as a fixture (7 seen, 0 caught; the site's `nfc` per decision 4), a row partly
   seen, a no-fish row naming fish seen, each failing with the reading removed, and `seen = NULL` returning today's
   columns and values with `fish_seen` NA; `0220` reads the list and passes it
-- [ ] #403, `0250` per "with a seen reading" and decisions 1 to 3: `n_seen`, the `seen` bucket, the evidence per
+- [x] #403, `0250` per "with a seen reading" and decisions 1 to 3: `n_seen`, the `seen` bucket, the evidence per
   decision 1, a reconcile row counting the fish withheld (held to the list and the forms; the reader's tests and the
   list's reading are what prove the list right); header notes
-- [ ] #403, the class script: the `n_seen` join per the decided rule, with its sum check
+- [x] #403, the class script: the `n_seen` join per the decided rule, with its sum check
 - [ ] The check script's second part: each tracked table against `git show fd3ece4f:<file>`, stopping on any column
   outside the expected moves below; 51767:8 per unit (its electrofishing unit and its visual-observation unit, each
   per decisions 1 and 2); the rows of `knw_fiss_visits()` on the new evidence that leave scoring or change `n_caught`;

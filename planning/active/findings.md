@@ -128,3 +128,7 @@ total holds the seen fish; whether a site where fish were only seen enters `data
   `caught` matters only for an observation row with no total (the subtraction zeroes the others); its test is that
   case. Six mutants each fail a test. Two edges found while testing the key: `ifelse()` returns a logical on zero rows,
   and `format()` gives a vector common significant digits, so totals are formatted one by one.
+- `0250` trial on the unchanged forms (outputs reverted): evidence 1,736 → 1,715 rows (the 21 observation-method
+  rows), grayling 388 → 386 sites and 1,100 → 897 fish (48876:45's 200, :41's 2, 58778:3's 1); `seen` bucket 333 Step 3
+  fish; `step2_seen_withheld` "743 in totals, 69 beyond" on both sides (84 rows all seen, 2 partly);
+  `data/fiss_site_species.csv` 26,709 units, 105 with `n_seen` (820 fish), 88 of them with `n_caught` blank.
