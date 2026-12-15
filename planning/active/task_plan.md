@@ -160,7 +160,7 @@ species beyond its row lists them in parallel in `n_seen_beyond` and `seen_speci
   outside the expected moves below; 51767:8 per unit (its electrofishing unit and its visual-observation unit, each
   per decisions 1 and 2); the rows of `knw_fiss_visits()` on the new evidence that leave scoring or change `n_caught`;
   log under `scripts/logs/fdis/`
-- [ ] Rerun in order, committing where the next step needs it: `0220` (five groups) → commit → `0225` → commit →
+- [x] Rerun in order, committing where the next step needs it: `0220` (five groups) → commit → `0225` → commit →
   `0250` → commit → `data-raw/workbook_bcfishobs_class.R` (default table, then
   `TABLE=bcfishobs_20261208.observations`) → `data-raw/grayling_workbook_use.R` → commit. Expected moves:
   - group site tables (`_all.csv`, `.csv`, `.gpkg`): at the seen sites `total_fish`, `fish_seen`, and per decision 4

@@ -216,8 +216,9 @@ if (stage == "rerun") {
         "51767:8's site row: total_fish 0, fish_seen, any_caught FALSE, nfc with nfc_source seen")
   ev_n <- rd("data/fiss_evidence.csv")
   ev_o <- rd(at_base("data/fiss_evidence.csv"))
-  check(!any(ev_n$site_visit == "51767:8") && any(ev_o$site_visit == "51767:8"),
-        "51767:8 leaves data/fiss_evidence.csv")
+  # rainbow trout have no species group in the evidence (chinook, char and grayling do), so 51767:8 is in neither
+  check(!any(ev_n$site_visit == "51767:8") && !any(ev_o$site_visit == "51767:8"),
+        "51767:8 is in data/fiss_evidence.csv neither at BASE nor now (RB is not an evidence species)")
   # every unit seen and nothing caught leaves the evidence; every evidence row left is of a unit with fish seen
   seen_only <- ss_n |> filter(n_caught == "", n_seen != "")
   ev_gone <- anti_join(ev_o, ev_n, by = ev_key)
@@ -236,6 +237,11 @@ if (stage == "rerun") {
   say("  data/nfc.gpkg: %d sites at BASE, %d now; by nfc_source now: %s; fish_seen TRUE at %d", nrow(nfc_o),
       nrow(nfc_n), paste(sprintf("%s %d", names(table(nfc_n$nfc_source)), table(nfc_n$nfc_source)), collapse = ", "),
       sum(nfc_n$fish_seen %in% "TRUE"))
+  nfc_in <- nfc_n |> filter(!site_key %in% nfc_o$site_key)
+  # a submitted one recorded no fish caught beside fish now read as seen, so it no longer conflicts
+  say("  sites entering data/nfc.gpkg, by nfc_source: %s",
+      paste(sprintf("%s %d", names(table(nfc_in$nfc_source)), table(nfc_in$nfc_source)), collapse = ", "))
+  check(all(nfc_in$fish_seen %in% "TRUE"), "every site entering data/nfc.gpkg has fish_seen TRUE")
   check(all(c("17119:8", "42618:5") %in% nfc_n$site_key[nfc_n$fish_seen %in% "TRUE"]),
         "17119:8 and 42618:5 stay in data/nfc.gpkg with fish_seen TRUE")
   check(!any(c("52772:39", "52772:44", "52772:90") %in% nfc_n$site_key),

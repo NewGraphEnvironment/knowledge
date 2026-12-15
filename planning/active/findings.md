@@ -132,3 +132,21 @@ total holds the seen fish; whether a site where fish were only seen enters `data
   rows), grayling 388 → 386 sites and 1,100 → 897 fish (48876:45's 200, :41's 2, 58778:3's 1); `seen` bucket 333 Step 3
   fish; `step2_seen_withheld` "743 in totals, 69 beyond" on both sides (84 rows all seen, 2 partly);
   `data/fiss_site_species.csv` 26,709 units, 105 with `n_seen` (820 fish), 88 of them with `n_caught` blank.
+
+## The rerun (2026-12-15, m4; log `scripts/logs/fdis/20261215_fiss_seen.txt`)
+
+- `0220` (five groups, 66 s, stamp 51279d27 at 2026-12-15T14:30:55Z) → `0225` → `0250` → the class script (both
+  tables, about 1 min each) → `data-raw/grayling_workbook_use.R`. Every table held to its expected moves; the Step 2
+  and Step 3 forms, the parse logs and `data/fiss_fdis_overlap.csv` byte-identical.
+- Sites seen-only (`nfc_source` "seen"): COTR 9, LNTH 4, PINE 2, UNTH 2, UPCE 19 over all parsed sites;
+  `data/nfc.gpkg` 660 → 678 sites, 18 entering (12 "seen", 6 "submitted": a no-fish row beside fish now read as seen,
+  so no longer a conflict), every one with `fish_seen`; 21 sites carry `fish_seen` TRUE.
+- `data/fiss_site_species.csv` 26,700 → 26,709 units (9 new, fish seen beyond a row where no unit recorded them),
+  `n_caught` moved at 81; the class tables likewise (+9 rows, `n_caught` 86).
+- `data/fiss_evidence.csv` 1,736 → 1,715 rows, all 21 gone observation-method rows (BT 16, DV 2, GR 2 at 48876 ...);
+  one row moved (58778:3 GR, n_caught 2 → 1).
+- `knw_fiss_visits()` on the evidence: 1,553 → 1,533 rows; the 20 that leave are none of them scoring; 58778:3's
+  grayling is the one change in `n_caught`; scoring rows 274 → 274.
+- 51767:8 never reached the evidence: rainbow trout have no species group there. Its two units in
+  `data/fiss_site_species.csv` now read `n_caught` blank and `n_seen` 7 each, and its site is `nfc` "seen". The check
+  first asserted it left the evidence, a wrong premise from the issue's wording; corrected.
