@@ -164,14 +164,14 @@ batch 69's section before `## Singles`.
 ## Phase 3: Review and pull request
 
 - [x] `/code-check` after the last edit to `planning/backlog.md`
-- [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #425` outside any code span
+- [x] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #425` outside any code span
 
 ## Validation
 
 - [x] Tests pass (no code changes; `test-data-dir.R` and the suite still pass on the branch)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: step 5's coverage check reads all 80 frozen issues placed; step 7's tick check ticks every
 open move cleanly on a copy; `lanes` prints no clash the report did not name; step 6's scan reads the file and the
