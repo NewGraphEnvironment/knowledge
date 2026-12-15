@@ -1,5 +1,5 @@
 duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmpuuD9gQ/duckdb
+ℹ /tmp/RtmpuuD9gQ/duckdb
 This is removed when the R session ends.
 • Extensions are re-downloaded each session.
 • Secrets are lost.
@@ -100,7 +100,7 @@ This is removed when the R session ends.
   ZZNX5AR8  mcgurk2000Comparisonfecunditylengthlatitude  (no live PDF)
 514 keys across 12 collections
 duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmpuuD9gQ/duckdb
+ℹ /tmp/RtmpuuD9gQ/duckdb
 This is removed when the R session ends.
 • Extensions are re-downloaded each session.
 • Secrets are lost.
@@ -108,7 +108,7 @@ This is removed when the R session ends.
 ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 ℹ See ?duckdb_storage for details and alternatives.
 duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmpuuD9gQ/duckdb
+ℹ /tmp/RtmpuuD9gQ/duckdb
 This is removed when the R session ends.
 • Extensions are re-downloaded each session.
 • Secrets are lost.
@@ -116,7 +116,7 @@ This is removed when the R session ends.
 ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 ℹ See ?duckdb_storage for details and alternatives.
 duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmpuuD9gQ/duckdb
+ℹ /tmp/RtmpuuD9gQ/duckdb
 This is removed when the R session ends.
 • Extensions are re-downloaded each session.
 • Secrets are lost.
@@ -125,7 +125,7 @@ This is removed when the R session ends.
 ℹ See ?duckdb_storage for details and alternatives.
 Ingesting 3 PDF(s) into data/rag/habitat_modelling.duckdb
 duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmpuuD9gQ/duckdb
+ℹ /tmp/RtmpuuD9gQ/duckdb
 This is removed when the R session ends.
 • Extensions are re-downloaded each session.
 • Secrets are lost.
@@ -133,7 +133,7 @@ This is removed when the R session ends.
 ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
 ℹ See ?duckdb_storage for details and alternatives.
 duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmpuuD9gQ/duckdb
+ℹ /tmp/RtmpuuD9gQ/duckdb
 This is removed when the R session ends.
 • Extensions are re-downloaded each session.
 • Secrets are lost.
@@ -143,7 +143,7 @@ This is removed when the R session ends.
 Store updated: data/rag/habitat_modelling.duckdb | added: 3 | replaced: 0 | removed: 0 | kept: 511 | docs: 514 | chunks: 91381
   Its md5 has changed: push it with crd_store_push(), or open it with crd_store_connect(verify = FALSE) until then, which would otherwise replace it with the copy the manifest describes. Reconnect any session that had it open.
 duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmpuuD9gQ/duckdb
+ℹ /tmp/RtmpuuD9gQ/duckdb
 This is removed when the R session ends.
 • Extensions are re-downloaded each session.
 • Secrets are lost.
