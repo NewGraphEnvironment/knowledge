@@ -82,3 +82,15 @@ total holds the seen fish; whether a site where fish were only seen enters `data
 - Under 2(a), all 21 observation-method rows leave `data/fiss_evidence.csv`, among them 11 classed adult and subadult
   BT rows from report 48876 and GR units 48876:41 and :45; up to 30 sites record only observation methods in Step 2
   (25 with effort). These are the review's counts, not re-run here.
+
+## Resume, 2026-12-15 (m4)
+
+- `origin/main` still at fd3ece4f: no plan file moved since the park. Owner answered 1a, 2a, 3a, 4a in the issue body.
+- `members_check.sh --batch 62`: `FREE #402`, `FREE #403`.
+- `SN` confirmed a seine net: report 19729's converted workbook `19729_9__…xlsx`, Step 2 sheet, 73 `SN` rows; row 646
+  (reference 113, site 70) reads net type "sinking", net length 60, set "bottom". (The park's probe looked for a cell
+  equal to "SN" in another column.)
+- Inputs: the five `fiss_xls` symlinked from the main checkout (exclude line present, line 7); `sites.rds`, `fish.rds`
+  and the three derived CSVs copied, md5s 39f751b1, 8cf27351, c746c582, 6a2e28f1, 2e0f0f41. `PGSERVICE=fresh_local`:
+  `bcfishobs.observations` 375,959, `bcfishobs_20261208.observations` 375,963, `fresh_default_minimal` run
+  `20261102_203300-60ab009d`.

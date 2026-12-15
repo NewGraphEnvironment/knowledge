@@ -89,57 +89,34 @@ gate, 2026-12-15). Decided in the plan, as mechanism (each with its reason; the 
   `data/fiss_evidence.csv` and logs it.
 - **No package install.** `0220`, `0225`, `0250` and the two `data-raw/` scripts load the source tree.
 
-## Open decisions
+### Answered by the owner at the plan gate (issue body, 2026-12-15): 1a, 2a, 3a, 4a
 
-1. How is a fish that was seen and not caught kept? Today it is counted in `n_caught` (`0250:282-296`) and in the site
-   tables' `total_fish`.
-    a. (Recommended) Withheld from every count of fish caught and kept as a presence: in `data/fiss_site_species.csv`
-       and the class tables a unit keeps its row, `n_caught` holds only fish in hand (blank where every fish was seen,
-       so a blank now means either an uncounted presence or all fish seen, told apart by `n_seen`) and a new `n_seen`
-       column holds the fish seen, as move 38 kept estimates in `n_estimated`. `data/fiss_evidence.csv`, which holds
-       catch in the FDIS visits' shape, leaves them out, so the tuning never reads a seen fish as a detection (FDIS
-       records only fish caught).
-    b. A presence everywhere, `data/fiss_evidence.csv` included: a unit whose fish were all seen is an evidence row
-       with `n` and `n_caught` blank, so the tuning's workbook population reads the species as detected at that site.
-    c. Left out of every catch table: a unit whose fish were all seen leaves `data/fiss_site_species.csv`, the class
-       tables and the evidence, and the record that the species was seen there is kept nowhere.
-2. Which seen fish are in scope?
-    a. (Recommended) All three ways they reach the catch: Step 2 rows whose comment says fish were seen, Step 3 fish
-       recorded by an observation method (316 swimming/snorkeling, 9 visual observation above water, 8 `VO`), and
-       Step 2 rows whose method is an observation (29, 25 and 15 in the groups `0250` reads). Under 1(a) this takes all
-       21 observation-method rows out of `data/fiss_evidence.csv`, among them 11 classed adult and subadult bull trout
-       rows from snorkel report 48876 (the adult evidence other methods add) and grayling units 48876:41 (2 fish) and
-       48876:45 (200 fish), which moves `data/gr_use_workbook.csv`; with 4(a), up to 30 sites whose Step 2 records only
-       observation methods enter `data/nfc.gpkg` (the review's count).
-    b. Step 2 comments only (51767:8 and rows like it); rows and fish recorded by an observation method stay counted
-       as caught, and the 48876 bull trout and grayling stay in the evidence.
-3. Fish a comment names as seen beyond its row (another species, or on a no-fish row, as 52772:39's "3 MW adult
-   observed not caught" on a "No Fish Caught" row):
-    a. (Recommended) A unit of their own in `data/fiss_site_species.csv` and the class tables, `n_caught` blank and
-       `n_seen` the number named, so the species is recorded as seen at the site.
-    b. Only `fish_seen` at the site; no unit of their own.
-4. Does a site where fish were only seen enter `data/nfc.gpkg`, the no-fish layer? `nfc` today means no Step 2 record
-   caught anything (confirmed 2026-09-28).
-    a. (Recommended) Yes, flagged: `nfc` keeps meaning no fish caught, so a site whose only fish were seen (51767:8,
-       and observation-only sites under 2(a)) becomes `nfc` with `nfc_source` "seen" (neither "submitted" nor
-       "derived", which says a count of 0 was entered), and the site tables and `data/nfc.gpkg` gain `fish_seen`, so a
-       reader taking the layer as absence can drop those sites. 17119:8 and 42618:5 (a dead trout) are in the layer
-       today and gain `fish_seen` TRUE; 52772:39, :44 and :90 caught fish and stay out.
-    b. No: a site with fish seen is not a no-fish site. `nfc` reads FALSE wherever fish were seen, 17119:8 and
-       42618:5 leave `data/nfc.gpkg`, and the definition confirmed on 2026-09-28 changes.
+1. A fish seen and not caught: (a) withheld from every count of fish caught and kept as a presence: in
+   `data/fiss_site_species.csv` and the class tables a unit keeps its row, `n_caught` holds only fish in hand (blank
+   where every fish was seen, told apart from an uncounted presence by `n_seen`) and a new `n_seen` column holds the
+   fish seen. `data/fiss_evidence.csv` leaves them out, so the tuning never reads a seen fish as a detection.
+2. Seen fish in scope: (a) all three ways they reach the catch: Step 2 rows whose comment says fish were seen, Step 3
+   fish recorded by an observation method, and Step 2 rows whose method is an observation. All 21 observation-method
+   rows leave `data/fiss_evidence.csv` (among them 11 classed adult and subadult BT rows from snorkel report 48876 and
+   GR units 48876:41 and :45, which moves `data/gr_use_workbook.csv`); observation-only sites enter `data/nfc.gpkg`.
+3. Fish a comment names beyond its row: (a) a unit of their own in `data/fiss_site_species.csv` and the class tables,
+   `n_caught` blank and `n_seen` the number named.
+4. A site where fish were only seen: (a) enters `data/nfc.gpkg`, flagged: `nfc` keeps meaning no fish caught,
+   `nfc_source` "seen", and the site tables and `data/nfc.gpkg` gain `fish_seen`. 17119:8 and 42618:5 stay in the layer
+   with `fish_seen` TRUE; 52772:39, :44 and :90 caught fish and stay out.
 
 ## Phase 1: Batch 62, site GeoPackages that reproduce, fish seen and not caught (#402, #403)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 405 405-backlog-move-43-workbook-outputs-after-m --batch 62`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 405 405-backlog-move-43-workbook-outputs-after-m --batch 62`
   (T from `soul_published_tree`); on a non-zero exit or any line but `FREE`, build nothing of this batch: write the
   line under `## Open decisions` and stop
-- [ ] Read the owner's answers first: the issue body's last `### Answered at the plan gate`; record each under "Decided
+- [x] Read the owner's answers first: the issue body's last `### Answered at the plan gate`; record each under "Decided
   at the gate" and take it out of `## Open decisions` (the last one out takes the heading); ask what is still listed
   before the step that needs it
-- [ ] Set up the run as "The workbooks are linked" says; `PGSERVICE=fresh_local PGCONNECT_TIMEOUT=10`; confirm
+- [x] Set up the run as "The workbooks are linked" says; `PGSERVICE=fresh_local PGCONNECT_TIMEOUT=10`; confirm
   `bcfishobs` and `bcfishobs_20261208` are present and `fresh_default_minimal` is the published run; confirm `SN` is a
   net from a 19729, 48991 or 17043 Step 2 sheet (findings.md), else stop and ask
-- [ ] The check script's first part, `data-raw/fiss_seen_check.R` (based on `data-raw/fiss_effort_area_check.R`, BASE
+- [x] The check script's first part, `data-raw/fiss_seen_check.R` (based on `data-raw/fiss_effort_area_check.R`, BASE
   fd3ece4f), committed before it runs, so its log names a commit that holds it
 - [ ] Baseline: rerun `0220` (each group, `WSG_TARGET` in upper case), `0225` and `0250` on the unchanged code; hold
   them to "the baseline holds" with the first part; then `git checkout` the outputs
