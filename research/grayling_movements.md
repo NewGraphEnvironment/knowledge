@@ -1,6 +1,6 @@
 # Arctic grayling migration and winter habitat: what the documents say
 
-**Verified:** 2026-12-06 · **Produced by:** the grayling documents of the group library, and the BC and Alaska
+**Verified:** 2026-12-14 · **Produced by:** the grayling documents of the group library, and the BC and Alaska
 originals filed for the grayling habitat work (the Parsnip telemetry, habitat and fry reports, the Omineca, Osilinka,
 Ingenika and Nation fry surveys, Adsett Creek, the juvenile distribution study, the Omineca summary, the Trans Alaska
 Pipeline overview and the Little Smoky River thesis), read in their PDF text; every quote checked by
@@ -138,7 +138,7 @@ In Adsett Creek, grayling of every age left the creek in the month before freeze
 In the Little Smoky River (Alberta), radio-tagged grayling moved downstream in the fall, mostly before 19 October, as
 the water cooled and flows fell:
 
-> "It appears that most of the fall migration occurred by October 19 with fish moving downstream between August 31 and October 19, 1993." (stanislawski1997FallWinter, p. 35, OCR)
+> "... appears that most of the fall migration occurred by October 19 with fish moving downstream between August 31 and October 19, 1993." (stanislawski1997FallWinter, p. 35, OCR)
 
 > "In general, Arctic grayling in the Little Smoky River migrated downstream in fall as water temperatures and flows were decreasing." (stanislawski1997FallWinter, p. 43, OCR)
 

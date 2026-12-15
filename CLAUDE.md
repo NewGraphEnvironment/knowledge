@@ -107,8 +107,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   md5s differ (a promotion onto a new evidence build) or when their key sets differ. Its glossary closes it. Its book quotes are checked against the PDF
   pages by `MD=vignettes/tuning-bayesian-practice.Rmd Rscript data-raw/bayesian_alignment_check.R`; rerun that after
   any change to its quotes.
-- `research/tuning/` — one generated research page per tuned key, `<species>_<stage>.md` (chinook rearing first; the
-  other tuned keys follow, #211, #232), and `README.md`, the table across every key with a summary. `data-raw/tuning_reports.R`
+- `research/tuning/` — one generated research page per tuned key, `<species>_<stage>.md` (chinook rearing and bull
+  trout's two so far; the other tuned keys follow, #211, #232, #413), and `README.md`, the table across every key with a summary. `data-raw/tuning_reports.R`
   (`KEYS=`) writes them through `R/tuning_report.R` from the tracked tables and a hand-written block per page,
   `research/tuning/blocks/<page>.yml` (`_opening.md` is the README's opening). A block's prose types no digit outside a
   placeholder, `{expression}` over the facts, nor inside one bar a cited row's number or a formatter's digits (a typed
@@ -118,10 +118,16 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   summary, grade record or thresholds rows of another run or rule and a comparison of another rule or link commit (the
   key's `_checks.csv` is not refused), refuses a declared source that is untracked or outside the tree, writes nothing on a refusal, takes the
   comparison's totals from its `ALL` row, and prints no floodplain hectares: it says they are withheld unless every row
-  of `data/compare/floodplain.csv` for the key names this tuning run, and that it does not yet print them when they do. A page carries no wall-clock date (its `Verified` date is its tuning run's) and pins the md5 of the files it reads,
+  of `data/compare/floodplain.csv` for the key names this tuning run, and that it does not yet print them when they do. It
+  words a page by the summary's `response` (rearing's catch, spawning's spawner evidence; any other stops), and refuses
+  graded km that disagree with the grade's verdict, a `change_pct` that is not finite where `default` draws km (a group where
+  it draws none is named and left out of the range), a blank threshold the pick does not explain and a gain through an allowance
+  the pick lacks (#413). A page carries no wall-clock date (its `Verified` date is its tuning run's) and pins the md5 of the files it reads,
   the register's tables (from `checks.csv`'s `tables`) and its generator's code among them, and whether its article exists; the README carries no pins;
   `test-tuning-report.R` holds every committed page and the README to a fresh run, byte for byte, where `research/` and
-  `data/` exist. A page names its figures in #398 and, until then, the article's. Edit the block, never the page.
+  `data/` exist. A page names its figures in #398 and, until then, the article's. Edit the block, never the page. A block written from another
+  key's carries that key's assumptions (chinook's: a juvenile-only catch, every group drawing `default` km): read each of its sentences against this key's code and rows, which #413's review found one at
+  a time over four rounds.
 - `scripts/` — the run order (`scripts/README.md`), calling the package (`pkgload::load_all()` from
   the root) and `cred`. Legacy literals in scripts are fixed forward as they are touched.
 - `data/<wsg>/` — per-group snapshots (csv/md) and small spatial deliverables (gpkg/kml). Tracked.
@@ -265,10 +271,14 @@ client or project identifiers and no home paths; the `planning/archive/` and `sc
 before then are left as they were. Context that needs any of them belongs in a private coordination
 repo, not here. Credentials come from the environment (`PG*`, `ZOTERO_API_KEY` or the file `ZOTERO_API_KEY_FILE` names,
 AWS). The #56
-archive's `public_sweep.py` is the check: it searches tracked files outside `planning/archive/` and
+public sweep, `data-raw/public_sweep.py` (moved from the #56 archive by #411), is the check: it searches tracked files outside `planning/archive/` and
 `scripts/logs/` (`planning/active/` for client slugs and local paths only), issue and PR text,
 retitles and a branch's commit messages, and with `history` every earlier revision GitHub keeps.
-Its patterns are a list, not the class: a new kind of identifier needs a new pattern.
+Its patterns are a list, not the class: a new kind of identifier needs a new pattern. In the tree scan a new allowance for a measured false
+positive is a (file, text) pair in the script's `ALLOWED`, never a whole file or pattern: a file name or URL allowance covers
+that one token, and a text allowance (a model object's name in a test, one record id in a table) every occurrence of that
+text in its file, so anything else, in an allowed file or another, still shows. The other modes read no `ALLOWED`: issue,
+PR and commit text must not spell an allowed token.
 
 Tracked data from other sources carries their terms, and `inst/NOTICE.md` lists each source with its files (it
 installs with the package because `inst/vignette-data/` ships Freshwater Atlas geometry). A new tracked source
@@ -1031,8 +1041,8 @@ inline.
 
 Spawn a background subagent, then keep working on the lowest-risk part of the task
 (scaffolding, data files, tests). Treat findings as a review of landed work, not a
-precondition. If a result must precede the next step, run it synchronously
-(`run_in_background: false`) so the blocking is explicit.
+precondition. If a result must precede the next step, wait for its report
+before that step (`/code-check` says how).
 
 *8 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
@@ -3493,7 +3503,7 @@ Skip planning for single-file edits, quick fixes, or tasks with obvious next ste
    - `progress.md` — One entry per phase, with commit refs
 3. **Plan-review with the Plan agent — concurrently, not as a gate** — Once `task_plan.md` is scaffolded, spawn the Plan subagent (`Agent({subagent_type: "Plan", prompt: "..."}`) and ask it to critically review the task_plan against the issue body + actual codebase. Categorize findings as Blocker / Gap / Ordering / Assumption / Scope / Acceptance. The agent reads files fresh — it catches what you miss when you've been thinking about the design too long.
 
-   **Do not wait for it.** Spawn, then start the lowest-risk phase. Background agents have repeatedly returned late — in one case after the entire issue had shipped — so treating the review as a precondition stalls the work for as long as the agent takes (see `agent-operations.md` §2). Fold findings in whenever they land: pre-baseline they edit the plan; mid-implementation they become follow-up commits — unless the finding is a stored-data fork of the kind `agent-operations.md` §4 reserves for the user. If you genuinely cannot proceed without the result, run it with `run_in_background: false` so the blocking is explicit.
+   **Do not wait for it.** Spawn, then start the lowest-risk phase. Background agents have repeatedly returned late — in one case after the entire issue had shipped — so treating the review as a precondition stalls the work for as long as the agent takes (see `agent-operations.md` §2). Fold findings in whenever they land: pre-baseline they edit the plan; mid-implementation they become follow-up commits — unless the finding is a stored-data fork of the kind `agent-operations.md` §4 reserves for the user. If you genuinely cannot proceed without the result, wait for its report before the step that needs it.
 
    **On a plain park the review runs at the resume, beside Phase 1.** Keep it a review of the plan: read it against the issue, its comments and the code it names. One cheap probe (a grep, a listing) may settle a design fork; anything more becomes a checkbox in the phase that measures it.
 
