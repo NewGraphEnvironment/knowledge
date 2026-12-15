@@ -76,7 +76,7 @@ today's table, never from the file's figures.
   collection); say which the collection holds and how many carry a PDF
 - [x] Read the `flow` store's entry without touching the local store: from the repo root,
   `Rscript -e 'cred:::.crd_manifest_read("s3://fresh-bc/rag/")'` and read `$stores$flow` (documents, chunks, date, head);
-  it needs the AWS keys of `~/.Renviron`. Never `crd_store_connect()`, which can replace a local store with the bucket's.
+  it needs the AWS keys in the environment. Never `crd_store_connect()`, which can replace a local store with the bucket's.
   Record the date of reading beside what it says
 - [x] Read the file's statements about the gate log and `data/life_history_timing.csv` against today's files (at planning
   the timing table covers BULK, MORR, UFRA and COTR, CH only for the last two, with no `rearing` rows and no GR; the file's
@@ -84,35 +84,35 @@ today's table, never from the file's figures.
 
 ## Phase 2: Revise `research/flow_requirements.md`
 
-- [ ] Header: today's `**Verified:**` date for the file, with **read dates** where a claim is about a live source (the
+- [x] Header: today's `**Verified:**` date for the file, with **read dates** where a claim is about a live source (the
   collection's item count and PDFs, the store's entry, the table's last change and row count, the gate log), since one date
   over the whole file overstates what was re-read; the data-row ranges now including 1146–1304; the gate log
   `20261206_literature_verify.csv`; and "Produced by" saying which sources come from `Fisheries/flow` and which from the
   grayling collection
-- [ ] The species table and Status paragraph: recounted figures by the counting rule, CH spawning depth after row 698's
+- [x] The species table and Status paragraph: recounted figures by the counting rule, CH spawning depth after row 698's
   change, GR's depth and velocity cells (sources, row counts, what the rows are, which fill no cell), WCT and BT where a row
   moves them, and each statement saying which rows it rests on (or, for the unchanged CH, ST, CO and SK cells, the rows
   its figure counts)
-- [ ] "The generic floor": the 2022 standard's place from Phase 1's reading, and the narrowed sentence about the provincial
+- [x] "The generic floor": the 2022 standard's place from Phase 1's reading, and the narrowed sentence about the provincial
   standards
-- [ ] "Left out, and why", "How to read the rows" and "Comparing a need with #42's monthly flows": change a line only where a
+- [x] "Left out, and why", "How to read the rows" and "Comparing a need with #42's monthly flows": change a line only where a
   row or file now disagrees (the stale timing-table sentence, percent-MAD `monthly_mean` rows with no bound, rearing depths)
-- [ ] Keep every number in the prose derived from a Phase 1 measurement; stay under the research-file limit (3,000 words,
+- [x] Keep every number in the prose derived from a Phase 1 measurement; stay under the research-file limit (3,000 words,
   2,226 now); each `code:`-style phrase whole on one line
 
 ## Phase 3: README row and neighbours
 
-- [ ] `research/README.md`'s `flow_requirements.md` row says what the file covers today, kept to one line edit (other moves
+- [x] `research/README.md`'s `flow_requirements.md` row says what the file covers today, kept to one line edit (other moves
   list `research/README.md` among their `Touches`)
-- [ ] Neighbours, by disposition: `research/modelled_discharge.md` (line 166) and `research/habitat_literature.md`
-  (line 16) are pointers, leave them unless they restate a figure that moved; `CLAUDE.md` line 160 stays valid. Read, and
+- [x] Neighbours, by disposition: `research/modelled_discharge.md` (line 166) and `research/habitat_literature.md`
+  (line 16) are pointers, leave them unless they restate a figure that moved; `CLAUDE.md` line 167 (160 at planning; main moved it) stays valid. Read, and
   do not edit, `research/grayling_rearing_tuned.md` (move 46 rewrites it), `research/westslope_cutthroat_rearing_tuned.md`
   and `research/rainbow_rearing_tuned.md`: check only that the rows they cite (998, 1003, 1039, 1040, 961) still say what
   they cite them for, and report a mismatch in the PR. `planning/backlog.md` is the sweep's file
 
 ## Phase 4: Checks and close
 
-- [ ] `bash /Users/airvine/Projects/repo/soul/skills/_shared/research_check.sh` (soul's, outside this repo) no longer flags
+- [ ] soul's `research_check.sh` (outside this repo) no longer flags
   the file for age (at planning: `words=2226 sections=1 verified=2026-10-09 FLAG age`); adding `#N` to headings or splitting
   sections must not trip its `sections` reason
 - [ ] Not a check of this change, so not run as one: `0280`'s research-file quote gate does not list this file in

@@ -83,8 +83,8 @@ is newer): 1,304 rows, 0 failures, 60 `none_row`, 7 `verified_abstract`, 117 `ve
   of 0.1 - 0.4 m, and flows of 0.5 - 1.0 m/sec" where most spawning occurred. 1242, 1251 (House 2021 Table 3-3, PDF 97):
   56 incubating-egg sites, depth 0.15–0.86, velocity 0.0–1.26. 1250 (PDF 91): mean velocities of approximately 0.32 m/s.
   1253, 1254 (McPherson 2020 Table 3, PDF 44): young-of-year 0–1.12 (n = 22), juvenile 0.23–1.12 (n = 11). 1302
-  (Hawkshaw & Shrimpton 2014 Appendix F, PDF 65): sites with grayling, 0.01–1.13. All match their rows. The other 26 of
-  the 38 rows are gate-verified (quote found on its page), not meaning-read, and the revision cites none of them by number.
+  (Hawkshaw & Shrimpton 2014 Appendix F, PDF 65): sites with grayling, 0.01–1.13. All match their rows. 1250 (House 2021, PDF 91) also matches. The other 25 of
+  the 38 rows are gate-verified (quote found on its page), not meaning-read, and the revision cites them by number only for what their own columns say (variable, stage, bound, region), which the recount checks.
 - **Sources of the 38 new rows (cred snapshot of the group library, 2026-12-15):** 14 sources. In `Fisheries/flow`: 4
   (Ministry of Forests 2022, Iacarella 2025, Stewart et al. 2007, Stuart & Chislett 1979), 9 rows. Not in it: 10 sources,
   29 rows; 9 of them (28 rows) are in `species/grayling` alone (Stewart 1982, House 2021, McPherson 2020, Stamford 2017,
