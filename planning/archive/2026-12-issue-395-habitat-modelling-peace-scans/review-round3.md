@@ -1,0 +1,45 @@
+# Review round 3 of #395
+
+## Checklist read
+
+- code-check.md: the prose of the Mechanisms H3s read in full, "One fact derived twice", "A guard's scope, escape hatches, and remedies", "Written data outlives the fix", "Documentation Staleness" among them (14 of 14 H3s under `## Mechanisms`; the "Rules that stand alone" and Security H3s: headings only, about 25, none read in prose).
+- code-check-python.md: index headings only (about 9 headings; the diff changes no Python).
+- code-check-r.md: index headings only (about 190; the diff changes no R).
+- code-check-shell.md: index headings only (about 100; none apply to the diff).
+- code-check-spatial.md: index headings only (about 130; none apply).
+- index, diff and changed files read from file
+
+## Enumeration
+
+Method: the set is every sentence or cell in a tracked file this branch adds or changes that states a count, a status, a date, a version, an identifier mapping or what a script does, taken by walking the diff file by file (not by a word filter) and then checking each against its source. Sources used: the three `0275` logs, the five `0150` log kinds, `20261215_0150_395_added_dropped.txt`, `..._new_document_chunks.csv`, the two `0280` run sets against the 2026-12-06 set, the verdict table, `git log`, `scripts/0275-zotero-attachments-tidy.py`, the 20 local OCR files (`pdftotext`, `pdfinfo`), the 20 replaced attachments' local files (md5, pages, words), the issue's timeline, and `public_sweep.py tree` run read-only.
+
+Set size: 126 statements in 11 groups.
+
+| # | group | size | verdict |
+|---|---|---|---|
+| 1 | `NEWS.md` bullet: 20 scans (3 + 17), which stores gain which, 4 store counts before and after, "counts unchanged", one re-quote around "lt" for "It", 2020 item stays, two 2024 items merge | 12 | held: counts equal the update logs and `added_dropped.txt` (coho 53 to 55, bull_trout_grayling 208 to 209, peace 98 to 115, habitat_modelling 511 to 514); 0280 status counts equal 2026-12-06's (1,304 / 446 rows, same split, rows 1201, 1268 and 1269 on pages 56, 53, 53) |
+| 2 | `scripts/README.md` 3 new lines (17 peace scans, 3 habitat_modelling scans, 2 also coho, 1 also bull_trout_grayling, "#385 and #397") | 5 | held; build lists (12 habitat_modelling keys, `VHWEK6RE,GELFSUTU`, `ZPUIT73I`, `TU9SEDAI`) agree with the stores each scan reached; no other README or CLAUDE.md line states a count or "no text" for these stores |
+| 3 | `data/peace_members.csv` 17 changed notes (old attachment key, new attachment key, issue) | 34 | held by script: each member's old attachment equals its verdict row's, each new attachment equals the store path in `added_dropped.txt` for that item, 17 of 17; the other 98 rows unchanged |
+| 4 | 20 new `replace` rows' why cells (issue number, "0 words", word count, page count, "#385" for 3 and "#397" for 17) | 20 x 4 | held: word and page counts equal `pdftotext` and `pdfinfo` of every new file (20 of 20); every replaced original has 0 words and the page count and md5 findings.md records (20 of 20) |
+| 5 | 4 #417 `patch` rows' why and fields (CITATION.cff title, authors, date-released) | 4 | held against findings.md's table (titles, creators, dates equal); the live `0275` log shows each applied; no why cell names a report repository |
+| 6 | #318 rows (relabel, patch, trash; rewritten `JXYDYBQF` why) | 4 | held: relabel/patch/trash order re-runs as done in the no-op log; the item keys, collections and the "2024-11-07 same URL" statement equal findings.md's table; "owner's answer 2026-12-15" equals the issue's "Answered at the plan gate, 2026-12-15" (issue updated 2026-12-15T00:22Z). Not reproduced by me: the "cited in no report's text" search of every local checkout (my own grep of all checkouts exceeded its time limit); the finding rests on the author's search |
+| 7 | `research/grayling_movements.md` header date and line 141 | 2 | held: 0280 research log row for line 141 is `verified_ocr`; only line 141's quote differs between the 2026-12-06 and 2026-12-14 research logs; the seven quotes (lines 141, 143, 193 to 201) and three data rows are the only citations of the key outside the verdict table |
+| 8 | findings.md "Run 2026-12-15" entries: counts (27 rows = 20 + 4 + 3, 142 rows, 115 before), check results (111 ok + 4 changed, 42 + 13, 98 + 111, 367 + 147, each sum equals the store's document count), chunk counts (4 to 1,137; chunk totals reconcile store by store: 10,059 + 460 = 10,519, 14,908 + 3,273 = 18,181, 31,255 + 176 = 31,431, 90,745 + 636 = 91,381), push md5s (equal the local files' md5s), tool versions (cred 0.17.0, ocrmypdf 17.4.2, ragnar 0.4.0), sweep counts (db 1, host 33, private_repo 12, project_repo 5, local_path 0 now) | 22 | held; sweep re-run gives the same four counts and 0 `local_path` hits; none of the 20 scans' storage keys appears in any check log; the four `changed` peace items are the four patched report items |
+| 9 | findings.md Issue-context, Batch and Read-2026-12-14 tables (members, scan tables, store md5 table, catalogue and #417 tables) | 14 | held where checkable (md5, pages, words of the 20 originals; item-to-attachment pairs; the four CITATION.cff values as quoted in the verdict rows); the bucket md5s equal the Phase 1 values restated in the Run section |
+| 10 | task_plan.md ticked boxes (Phases 1 to 6) and the `Decided at the gate` list | 38 boxes | held except the two in Findings below; Phase 3's last box, the two Owed items and the four Validation items are unticked by design |
+| 11 | progress.md entries (commit references 3dab0071, 2d25f86e and acb8fc98, b520f547, ec285074; phase dates; test counts) | 11 | commit references and phase order equal `git log`; "0 failed, 3060 passed" not reproduced (the long suite was not to be run); phase dates: see finding 2 |
+
+Pushed state: `origin` holds the branch head, and the push logs' recorded `head_sha` (acb8fc98) is on the branch, so each store's manifest entry names a commit that is in the PR.
+
+Private-fact grep over every new log, planning/active and the changed files (home paths, per-user temp paths, `/var/folders`, the two Mac names, tailnet, cloud-sync folder names, ports, addresses, key-file words, password-manager words): 0 hits. The only temp paths are the generic `/tmp/Rtmp<id>/duckdb` form earlier committed logs already print.
+
+## Findings
+
+- **[severity: fragile]** planning/active/task_plan.md:129 — the Phase 6 box "`NEWS.md`: a bullet under the development heading, and `Bump: patch` in the PR body" is ticked, but no pull request exists yet (`gh pr list --head <branch> --state all` returns none) and nothing on the branch records the bump line. The NEWS half is done, the PR-body half cannot be. When the box is read later as the record of landed work (the Validation item "PWF checkboxes match landed work"), it overstates. Untick the second half, or move it to the Owed list or to the `/gh-pr-push` step.
+  - **Rule:** code-check.md "Documentation Staleness"
+- **[severity: fragile]** planning/active/task_plan.md Phase 5 box "record chunk and word counts for all 20 scans" (ticked) against `scripts/logs/rag/20261215_0150_395_new_document_chunks.csv` — the file has columns `store,item,chunks` only; no store-side word count is recorded for any of the 20 (the word counts are the OCR files' `pdftotext` counts in the verdict rows, not the stores'). The chunk counts do show each scan has text (all 23 rows above 0), so nothing is wrong with the stores, but the box states a measurement the log does not hold. Reword the box to "chunk counts", or add the word counts.
+  - **Rule:** code-check.md "One fact derived twice"
+- **[severity: fragile]** planning/active/progress.md ("Phase 4, 2026-12-15") and findings.md ("Run 2026-12-15 (Phases 1 to 3)", Phase 4 entry) against research/grayling_movements.md:3 (`Verified: 2026-12-14`) and `scripts/logs/habitat/20261214_literature_verify*.csv` — one run is dated two ways inside the branch: the planning records use the UTC date (the 0280 run was 2026-12-15T01:3x UTC, after the Phases 1 to 3 run they also date 2026-12-15, whose `0275` logs are named `20261215_*`), while the 0280 logs (named by the script from the local date) and the `Verified` header say 2026-12-14. The repo's own convention is UTC for stored artifacts, and the owner's answer is dated 2026-12-15 in the verdict rows, so the `Verified` date and the 0280 log names read as an earlier date than the answer that preceded the run they record. The earlier `Verified: 2026-12-06` matches its log name the same local-date way, so this is the script's habit and not new, but the PWF text now names a Phase 4 date that is not the header's. Either state the date basis in findings.md (local date for `Verified`), or set `Verified` to the UTC date of the run.
+  - **Rule:** code-check.md "One fact derived twice"
+
+Checked and held (not findings): the two earlier rounds' fixes (the logs hold no per-user temp path; the resume block and its three restatements are reconciled: progress.md:8 and :10, findings.md Phase 1 and Phase 6 entries, task_plan.md Phase 1 sweep box); every count, key mapping and word or page figure in groups 1 to 9 above.
