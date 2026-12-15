@@ -181,8 +181,8 @@ Tributaries can also dry before winter rains. At Carnation Creek:
 
 > "dead coho fry were found in dried pools in 750 Creek during an extended period without rain following a September freshet." (bustard_narver1975AspectsWinter, p. 679)
 
-**Ponds: depth and predators.** In the Clearwater River ponds (Washington), the deeper pond kept more of its
-fish; birds were the likely main cause of death:
+**Ponds: depth and predators.** In the Clearwater River ponds (Washington), the deeper pond kept more of its fish; birds
+were the likely main cause of death:
 
 > "Pond 1 is the deeper of the two ponds, and whereas Pond 2 is half again as large, it is shallow over most of its area" (peterson1982PopulationCharacteristics, p. 1303)
 
@@ -243,16 +243,16 @@ smolts and survived best, though they were of middling size in the fall:
   1982 on immigration into riverine ponds is held as an abstract only.
 - **Read and not quoted:**
   - donas_newman2010BulkleyRiver (2009–2010 monitoring), whose scan cuts off the text's right edge;
-  - donas_newman2008BulkleyRiver (2007–2008 monitoring), the same index sites again: by condition the authors judge
-    Barren Creek and the Waterfalls Creek sites good coho habitat, and Barren's pool, lost in 2006/07 to dredging and
-    low water, had recovered;
+  - donas_newman2008BulkleyRiver (2007–2008 monitoring): by condition the authors judge the four Waterfalls Creek sites
+    good coho habitat and suggest the Barren Creek site is too, and Barren's winter habitat, absent in 2006/07, likely
+    after dredging and low water, had greatly improved;
   - mcmahon1983Habitatsuitability's winter sentence, whose text layer is out of order (data row 1035);
   - roni_etal2002ReviewStreama, which restates Nickelson, Peterson, Swales and Levings, and Solazzi;
   - decker_irvine2013PreCOSEWICAssessment and fisheriesandoceanscanada2019RecoveryPotential, which print the
     overwintering sentence the 2020 assessment repeats;
   - committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment, whose winter sentences (a pre-winter move
-    into small tributaries and off-channel habitat; complex, slow water for overwinter survival) the later assessments
-    repeat, the 2020 one citing Solazzi et al. 2000 for the second;
+    into small tributaries and off-channel habitat; complex, slow water for overwinter survival) Decker and Irvine 2013
+    and the 2020 assessment repeat, citing Solazzi et al. 2000 for the second;
   - schweigert_etal2017COSEWICassessmenta, which gives the pre-winter move (citing Peterson 1982) and the loss of
     Sumas Lake in the lower Fraser.
 

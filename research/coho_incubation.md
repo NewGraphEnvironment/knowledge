@@ -203,8 +203,8 @@ a threat:
 > "Fine sediments have more direct impacts than coarse, primarily by reducing egg survival through decreasing oxygen circulation, intrusion of fine sediments and preventing fry from emerging from redds (Chapman 1988, Meehan 1992)." (arbeider_etal2020InteriorFraser, p. 54)
 
 In Carnation Creek, logged during the study, Holtby and Scrivener's direct estimate of logging effects differed by
-species. More
-fines in the gravel lowered chum incubation survival; for coho the effect came through warmer water and poorer habitat:
+species. More fines in the gravel lowered chum incubation survival; for coho the effect came through warmer water and
+poorer habitat:
 
 > "The decrease in chum salmon escapements resulted from earlier fry migration that was associated with increased spring temperatures and from poorer incubation survivals associated with increases of fines in the spawning gravels (Table 4)." (holtby_scrivener1989Observedsimulated, p. 75)
 

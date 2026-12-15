@@ -95,7 +95,7 @@ The smolts' trip down the Fraser is in `coho_smolts.md`.
 **Entering the river.** Interior Fraser coho pass the lower Fraser from late August to late October. At the Yale
 fishwheel in 2000, most passed in the last two weeks of September and the first week of October. DFO in 1996, from net
 catches between Hope and North Bend, put Thompson stocks in the same return period as lower Fraser coho, late August to
-late December, but weighted to its early part:
+late December, but tending toward its early part:
 
 > "Interior Fraser coho enter the lower Fraser River in late August and almost all appear to have entered the Fraser canyon area by late October." (irvine_etal2000StockStatus, p. 17)
 
@@ -125,10 +125,9 @@ slightly earlier:
 
 ## How long do they stay in fresh water?
 
-Most one year, then one winter at sea, returning at three. Two scale samples differ on the share staying longer:
-7%, with almost no jacks, in the 2002 COSEWIC report (Irvine et al. 1999a's sample, as Decker and Irvine
-2013 cite it); 12% in the 2020 recovery potential
-assessment (DFO's unpublished data):
+Most one year, then one winter at sea, returning at three. Two scale samples differ on the share staying longer: 7%,
+with almost no jacks, in the 2002 COSEWIC report (Irvine et al. 1999a's sample, as Decker and Irvine 2013 cite it); 12%
+in the 2020 recovery potential assessment (DFO's unpublished data):
 
 > "Most (93%) interior Fraser coho went to sea in their second year" (committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment, p. 20)
 
