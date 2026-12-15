@@ -138,7 +138,7 @@ In Adsett Creek, grayling of every age left the creek in the month before freeze
 In the Little Smoky River (Alberta), radio-tagged grayling moved downstream in the fall, mostly before 19 October, as
 the water cooled and flows fell:
 
-> "It appears that most of the fall migration occurred by October 19 with fish moving downstream between August 31 and October 19, 1993." (stanislawski1997FallWinter, p. 35, OCR)
+> "... appears that most of the fall migration occurred by October 19 with fish moving downstream between August 31 and October 19, 1993." (stanislawski1997FallWinter, p. 35, OCR)
 
 > "In general, Arctic grayling in the Little Smoky River migrated downstream in fall as water temperatures and flows were decreasing." (stanislawski1997FallWinter, p. 43, OCR)
 

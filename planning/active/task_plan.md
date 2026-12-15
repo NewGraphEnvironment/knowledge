@@ -91,13 +91,13 @@ No plan gate in this pane (parked for the coordinator's plan gate). These are me
 
 ## Phase 4: Re-verify the quoted grayling scan
 
-- [ ] Before building: the member re-check of Phase 1, run again
-- [ ] Run `scripts/0280-literature-verify.R` over the committed tables; compare its status counts with the 2026-12-06
+- [x] Before building: the member re-check of Phase 1, run again
+- [x] Run `scripts/0280-literature-verify.R` over the committed tables; compare its status counts with the 2026-12-06
       logs
-- [ ] Re-quote any of the ten quotes that no longer verifies to what the new file prints, in place (same data row, never
+- [x] Re-quote any of the ten quotes that no longer verifies to what the new file prints, in place (same data row, never
       inserted), reading the page; a value that would change is not edited but written under `## Open decisions`. Update
       `research/grayling_movements.md`'s header if it changes
-- [ ] Commit the run's three logs under `scripts/logs/habitat/`
+- [x] Commit the run's three logs under `scripts/logs/habitat/`
 
 ## Phase 5: Update the four stores and push
 

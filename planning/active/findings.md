@@ -149,3 +149,8 @@ the embedder answering.
   the Web API: each new attachment's md5 equals the local file's, each old one trashed, citation keys unchanged, the four
   report items hold their new title, creators and date with the attachments' file names unchanged, `ZDMAEWK7` is a child
   of `RM99UAKK`, `TISWFWZ2` is deleted. The 20 new files are on disk. `2ZK7KDZI` also keeps its `.xls` attachment.
+- Phase 4: `0280` over the committed tables on the new OCR file: status counts identical to 2026-12-06's (1,304 evidence
+  rows: 783 text, 337 table, 117 OCR, 7 abstract, 60 none; 446 research quotes: 417 text, 29 OCR). Data rows 1201, 1268
+  and 1269 still verify, on the same PDF pages (56, 53, 53). One research quote (line 141) failed: the fresh OCR reads
+  "It" as "lt", so it was re-quoted in place from "..." onward (the passage and its values unchanged); its header's
+  `Verified` date moved to 2026-12-14. No evidence value changed.
