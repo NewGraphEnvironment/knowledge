@@ -1,0 +1,11 @@
+5 keys across 1 collections
+Ingesting 5 PDF(s) into data/rag/pine.duckdb
+Store built: data/rag/pine.duckdb | docs: 5 | chunks: 2285 | model: nomic-embed-text
+5 documents before, 5 after: 5 added, 5 dropped
+dropped:
+  <scratch>/pine_pdfs/stuart_chislett_1979_grayling_sukunka.pdf
+  <scratch>/pine_pdfs/tredger_wightman_1977_ne_coal_barriers.pdf
+  <scratch>/pine_pdfs/fwcp_2017_grayling_synthesis_peace.pdf
+  <scratch>/pine_pdfs/guppy_2006_peace_crossing_inventory.pdf
+  <scratch>/pine_pdfs/culling_1999_burnt_river_grayling.pdf
+Built data/rag/pine.duckdb. It is not in the bucket until ACTION=push.
