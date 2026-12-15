@@ -39,7 +39,7 @@ prior: |-
 left_open: |-
   Whether spawner codes can place spawning habitat at all. The tuned rule admits
   {num(facts$pick$n_in)} of the {num(facts$pick$n_visits)} scored visits, and spawner evidence sits on them at the rate
-  it sits on the rest; the score, which compares visits within each watershed group, is what prefers it. The fold picks
+  it sits on the rest; the held-out score is what prefers it. The fold picks
   of nested selection all keep the width floor and split on the gradient limit (the table under "Nested selection by
   fold"); nested selection beats `default` on {num(sum(facts$honest$dev_rec < facts$honest$dev_default))} of
   {num(nrow(facts$honest))} folds; and no other split of the groups into sets recommends this exact rule
@@ -54,7 +54,8 @@ not: |-
   - **Not backed by the presence records.** The observation records that are not electrofishing visits (presence of
     any life stage, not spawners) sit less densely, per km drawn, on the tuned rule's habitat than on `default`'s
     (`bcfishobs_lift`, under "The checks").
-  - **Not tested off the stream lines.** River polygons, wetlands and lakes keep `default`'s tests.
+  - **Not tested off the stream lines.** Every scored visit is on the stream branch, none in a river polygon, a large
+    wetland or a lake, though the comparison draws the rule on some of those lines (the change table above).
   - **A rate per visit**, not a count of spawners.
 literature:
   - row: "86"
@@ -188,6 +189,9 @@ expect:
   - name: "the timing table holds bull trout spawning windows"
     test: |-
       any(facts$timing$life_stage == "spawning")
+  - name: "the change table holds river-polygon lines"
+    test: |-
+      any(grepl("river-polygon", facts$change$reason, fixed = TRUE))
   - name: "the grade is published"
     test: |-
       !facts$summary$grade_withheld

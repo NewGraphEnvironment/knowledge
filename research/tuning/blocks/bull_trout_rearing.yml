@@ -11,7 +11,7 @@ issues: |-
 walk: |-
   link draws bull trout rearing where a stream is at least {num(facts$default$size_min)} m wide and no steeper than
   {pct(facts$default$grad_max)}, with no allowance for small streams near a river. We asked which rule of stream size,
-  gradient and nearness to a river best predicts where juvenile bull trout were caught by electrofishing, scoring every
+  gradient and nearness to a river best predicts where bull trout of any size were caught by electrofishing, scoring every
   rule of a grid on watershed groups it was not fitted to. link's rule is not among the close calls: it scores
   {num(facts$summary$default_ddev, 1)} behind the best, {num(facts$summary$default_ddev / facts$summary$default_se, 1)}
   standard errors. Every close call reads mean annual discharge (MAD) instead of width. The rule chosen changes only
@@ -23,7 +23,7 @@ walk: |-
   tuned one.
 prior: |-
   Juvenile bull trout rear in cold tributaries, often small and steep ones; resident fish stay in the headwaters, and
-  migratory fish move to larger rivers or lakes when they leave. The sources put rearing well up the gradient. Isaak et
+  migratory fish move to larger rivers or lakes when they leave. The sources find rearing on gradients steeper than link's limit. Isaak et
   al. ({yr(95)}) trim reaches steeper than {facts$lit$r95$value_max} % from their model of bull trout and cutthroat natal
   habitat, because the species were rarely found there ({lrow(95)}); Trotter ({yr(98)}) read reach gradients up to
   {facts$lit$r98$value_max} % for the last-fish reaches of four Oregon headwater streams where bull trout were the
@@ -32,7 +32,8 @@ prior: |-
   Creek ({lrow(190)}). On size, Isaak et al. also trim streams whose summer flow approximates a wetted width of
   {facts$lit$r107$value_min} m or less ({lrow(107)}), and Dunham and Chandler ({yr(105)}), summarising an earlier Boise
   basin study, report occurrence very unlikely in streams under {facts$lit$r105$value_min} m wetted width
-  ({lrow(105)}). No source sets a floor in mean annual discharge ({lrow(124)}): Isaak's is a summer flow. A wetted width
+  ({lrow(105)}). A search of the bull trout sources found no floor in mean annual discharge ({lrow(124)}): Isaak's is
+  a summer flow. A wetted width
   is not link's modelled channel width, so those sizes guide rather than compare. The expectation, then, is a gradient
   limit above link's {pct(facts$default$grad_max)} and a size floor near a stream {facts$lit$r107$value_min} to
   {facts$lit$r105$value_min} m wide when wetted, against link's `default` of {facts$default$words}. The background, the
@@ -43,8 +44,8 @@ left_open: |-
   records cannot tell those limits apart, and every source's steepest gradient is above link's.
   The check on link's segments points away: inside the tuned rule's habitat the catch rate is higher than inside
   `default`'s, and outside it, where the streams the rule drops now sit, it is higher than outside `default`'s too, so
-  those streams still hold bull trout (`fdis_inside`, under "The checks"). The timing table sets no bull trout rearing window, so the rule reads annual
-  flow. #28's gradient use curve on link's earlier build (`research/habitat_weights.md`) is history this page does not
+  those streams still hold bull trout (`fdis_inside`, under "The checks"). The timing table sets no bull trout rearing window, and the rule reads mean
+  annual discharge, not a season's flow. #28's gradient use curve on link's earlier build (`research/habitat_weights.md`) is history this page does not
   restate.
 not: |-
   - **Not a finding that link's gradient limit is right.** The pick keeps {pct(facts$pick$grad_max)} because it is the
@@ -57,8 +58,8 @@ not: |-
   - **Not evidence for or against a near-a-river allowance.** Most close calls carry one, and the best rule without one
     is {num(facts$without$near_river$ddev_best, 1)} behind the best, itself a close call: the records cannot tell the two
     apart.
-  - **Not tested off the stream lines.** River polygons, wetlands and lakes keep `default`'s tests; through-wetland
-    lines meet the stream test (the door).
+  - **Not tested off the stream lines.** Every scored visit is on the stream branch, none in a river polygon, a large
+    wetland or a lake, though the comparison draws the rule on some of those lines (the change table above).
   - **A rate per standard electrofishing visit**, not capacity or density.
 literature:
   - row: "95"
@@ -176,6 +177,9 @@ expect:
   - name: "the best rule without an allowance is a close call"
     test: |-
       isTRUE(facts$without$near_river$in_region)
+  - name: "the change table holds through-wetland lines"
+    test: |-
+      any(grepl("through-wetland", facts$change$reason, fixed = TRUE))
   - name: "the grade is published"
     test: |-
       !facts$summary$grade_withheld

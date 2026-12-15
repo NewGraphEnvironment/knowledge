@@ -82,7 +82,7 @@ The timing table (`data/life_history_timing.csv`) holds 6 bull trout rows, among
 | MORR | incubation | 08-23 | 04-30 |  |
 | MORR | spawning | 08-23 | 09-15 | bustard_schell2002ConservingMorice |
 
-Whether spawner codes can place spawning habitat at all. The tuned rule admits 451 of the 513 scored visits, and spawner evidence sits on them at the rate it sits on the rest; the score, which compares visits within each watershed group, is what prefers it. The fold picks of nested selection all keep the width floor and split on the gradient limit (the table under "Nested selection by fold"); nested selection beats `default` on 3 of 5 folds; and no other split of the groups into sets recommends this exact rule (0 of 4). The rule reads no season: the timing table's spawning windows above are not part of it.
+Whether spawner codes can place spawning habitat at all. The tuned rule admits 451 of the 513 scored visits, and spawner evidence sits on them at the rate it sits on the rest; the held-out score is what prefers it. The fold picks of nested selection all keep the width floor and split on the gradient limit (the table under "Nested selection by fold"); nested selection beats `default` on 3 of 5 folds; and no other split of the groups into sets recommends this exact rule (0 of 4). The rule reads no season: the timing table's spawning windows above are not part of it.
 
 ## Specification
 
@@ -123,7 +123,7 @@ The spawner-evidence curve (`te(log_size,log_dist)=3.02; s(grad)=1.00; s(wsg)=12
 - **Not where bull trout spawn.** The response is spawner codes on fish caught by electrofishing, where they were caught, not redds; the sources above describe spawning sites, and they sit on gradients link's limit already holds.
 - **Not a spawning gradient limit.** The close calls run from 11 % to 30 %; the pick's 25 % is the best rule's, not a gradient where spawning stops.
 - **Not backed by the presence records.** The observation records that are not electrofishing visits (presence of any life stage, not spawners) sit less densely, per km drawn, on the tuned rule's habitat than on `default`'s (`bcfishobs_lift`, under "The checks").
-- **Not tested off the stream lines.** River polygons, wetlands and lakes keep `default`'s tests.
+- **Not tested off the stream lines.** Every scored visit is on the stream branch, none in a river polygon, a large wetland or a lake, though the comparison draws the rule on some of those lines (the change table above).
 - **A rate per visit**, not a count of spawners.
 
 ### Provenance
@@ -155,4 +155,4 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `data/life_history_timing.csv` | BT rows | `126f30384d69b3d45aba981c1a78bb8a` |
 | `data/literature_evidence.csv` | rows 70, 80, 82, 85, 86, 188, 189 | `73c59bf46f84a76f892ab81fbf33879a` |
 | `data/compare/BT_spawn_checks.csv` | all | `35ccc80936baabd39b4a867dac3d1c2b` |
-| `research/tuning/blocks/bull_trout_spawning.yml` | all | `f3c24930f37379e2070ee712e94527e8` |
+| `research/tuning/blocks/bull_trout_spawning.yml` | all | `4abdeab8309c94edebe9f81746a90eae` |
