@@ -52,3 +52,17 @@ Found by backlog move 34 (#358), batch 49 (#338).
 
 | Error | Resolution |
 |-------|------------|
+
+## Phase 0, 2026-12-15 (m4)
+
+- Owner's answers in #374's body (`### Answered at the plan gate, 2026-12-15`): 1a, 2a, 3a, 4a, 5a.
+- Harvest `fraser` pulled from the bucket: md5 `1ea95f22`, the manifest's (272 documents, 22,132 chunks, pushed
+  2026-12-07) and every key-map row's `store_md5`. Archived to
+  `archive/knowledge/rag/fraser_harvest_1ea95f228cde3f865bb1ce00e6dd3f71.duckdb`, version
+  `vnOHPCo55_ZALAl3djGhMRMmINZcgt7b`, 313,012,224 bytes, read back equal; row `rag_fraser` in `data/archive_index.csv`
+  (`scripts/logs/rag/20261215_374_archive_fraser_harvest.log`). A tune reader picks rows by key and the evidence
+  restore by `evidence_id`, so a row keyed `rag_fraser` with no evidence id is read by neither.
+- cred 0.17.0; Ollama serves `nomic-embed-text`.
+- Decision 4a: report 16181's one PDF (the harvest's `FRAN__16181.pdf`) attached to `HESXZD5I` through 0153's own
+  `attach()` (attachment `62ITANK2`, md5 `5c53270a`; `scripts/logs/rag/20261215_374_attach_HESXZD5I.log`). After it
+  the build list holds 296 items with a live PDF, 299 PDFs; all 265 of `fraser`'s items hold one.

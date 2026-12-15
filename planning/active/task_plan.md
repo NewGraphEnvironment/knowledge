@@ -14,7 +14,7 @@ member).
 ## Decided at the gate
 
 No plan gate in this pane: a `park review` dispatched by the coordinator (2026-12-14), so nobody approved this draft
-here. The stored-data and scope forks are under `## Open decisions` for the coordinator to put to the owner. The
+here. The stored-data and scope forks were put to the owner by the coordinator; the answers are below. The
 choices below are mechanism, made while planning, each with its reason; the owner may overrule any of them. The Plan
 review ran before the baseline (`review-plan.md`): its corrections are folded into the phases below.
 
@@ -49,7 +49,9 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
 - **The build waits for PR #424 (move 39) to merge and for its writes to sync.** Its live `0275` run replaced
   `2ZK7KDZI`'s scan (`fraser`'s `WILL__23772.pdf`) with an OCR, and it edits `scripts/README.md` and `NEWS.md`.
 
-## Open decisions
+### Answered at the plan gate, 2026-12-15 (#374's body, by the owner)
+
+1a, 2a, 3a, 4a and 5a: every recommended option, so the phases below stand as written. The decisions as they were put:
 
 1. What does the rebuilt `fraser` hold? (Probe of 2026-12-14, the local Zotero through cred's snapshot: all 265 items
    `fraser`'s 272 documents join sit in `regions/fraser`, key `XC9H2B6Q`, or in its nine extent children; those ten
@@ -105,19 +107,19 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
 
 ## Phase 0: Ready the inputs
 
-- [ ] Re-read #374's body for answers the coordinator wrote (`### Answered at the plan gate`), record them under
+- [x] Re-read #374's body for answers the coordinator wrote (`### Answered at the plan gate`), record them under
   "Decided at the gate", move them out of `## Open decisions`, and revise Phases 1 to 4 to the answers (the phases
   below are written for 1a, 2a, 3a, 4a and 5a).
-- [ ] Tick the #407 line of #374's body (merged in PR #423).
+- [x] Tick the #407 line of #374's body (merged in PR #423).
 - [ ] Wait for PR #424 to merge, then `git fetch -q origin && git merge origin/main`, and confirm Zotero has synced its
   writes (`2ZK7KDZI`'s attachment is the OCRed file).
-- [ ] Pull `fraser` into this worktree's `data/rag/` from the bucket (`cred::crd_store_connect("fraser", dir =
+- [x] Pull `fraser` into this worktree's `data/rag/` from the bucket (`cred::crd_store_connect("fraser", dir =
   "data/rag")`), never from the main checkout's copy (a stale July file, md5 `642d874e`); check its md5 is the
   manifest's (`1ea95f22` at the park) and the key map's `store_md5`. Copy it to `data/rag/fraser_harvest.duckdb`, then
   to the bucket's archive (decided above) with its `data/archive_index.csv` row.
-- [ ] Check cred is at least 0.13.0 (0.17.0 at the park), Ollama answers `nomic-embed-text` (the manifest's embedder,
+- [x] Check cred is at least 0.13.0 (0.17.0 at the park), Ollama answers `nomic-embed-text` (the manifest's embedder,
   768), and Zotero is synced.
-- [ ] Count the 265 items holding a live PDF in the build list (264 at the park, `HESXZD5I` the one without), and
+- [x] Count the 265 items holding a live PDF in the build list (264 at the park, `HESXZD5I` the one without), and
   attach `HESXZD5I`'s PDF by decision 4, then re-count.
 
 ## Phase 1: Read the group from the item, not the name (before the build)
