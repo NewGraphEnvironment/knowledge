@@ -261,7 +261,7 @@ client or project identifiers and no home paths; the `planning/archive/` and `sc
 before then are left as they were. Context that needs any of them belongs in a private coordination
 repo, not here. Credentials come from the environment (`PG*`, `ZOTERO_API_KEY` or the file `ZOTERO_API_KEY_FILE` names,
 AWS). The #56
-public sweep, `data-raw/public_sweep.py` (kept in the #56 archive until #411), is the check: it searches tracked files outside `planning/archive/` and
+public sweep, `data-raw/public_sweep.py` (moved from the #56 archive by #411), is the check: it searches tracked files outside `planning/archive/` and
 `scripts/logs/` (`planning/active/` for client slugs and local paths only), issue and PR text,
 retitles and a branch's commit messages, and with `history` every earlier revision GitHub keeps.
 Its patterns are a list, not the class: a new kind of identifier needs a new pattern. In the tree scan a new allowance for a measured false
