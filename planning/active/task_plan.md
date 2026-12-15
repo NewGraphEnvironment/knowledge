@@ -179,11 +179,11 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
 
 ## Phase 4: Records
 
-- [ ] The instructions file: line 4's pipeline ("harvest → Zotero → ragnar store"), the key map's `data/` root entry
+- [x] The instructions file: line 4's pipeline ("harvest → Zotero → ragnar store"), the key map's `data/` root entry
   (128-130), the Ragnar section (287's local writes, 293's update refusal, 304-311 on `fraser` as the one store cred did
   not build), the EcoCat section's "the store holds one document's text per report" (352-356) and 360's "the harvest
   tags one extent".
-- [ ] `scripts/README.md`: the run-order block (15-34: `0152`, `0154` after `0152`, `0156` before pushing, the key-map
+- [x] `scripts/README.md`: the run-order block (15-34: `0152`, `0154` after `0152`, `0156` before pushing, the key-map
   note), `--from-store` (271, 309-310), the `0150` update clause (349), 712's "a harvest store waits for its next `0152`
   build", a `fraser` build line beside the other cred-built stores, and the `0152`, `0154` and `0156` sections.
   `data-raw/README.md`'s key-map lines and a line for `store_rebuild_compare.R`. Grep `research/` for `fraser` as a

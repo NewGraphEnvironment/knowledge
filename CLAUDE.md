@@ -1,7 +1,7 @@
 # knowledge
 
 Watershed-group fisheries background for British Columbia: the past-report corpus (EcoCat
-harvest → Zotero → ragnar store → content tags), provincial fish records (FISS data submissions
+reports filed to Zotero → ragnar stores built by cred → content tags), provincial fish records (FISS data submissions
 and the FDIS electrofishing export), the cited habitat literature, and the habitat thresholds
 tested against them. The unit of work is the **watershed group**; downstream report and model
 repos consume snapshots from here instead of carrying the pipeline.
@@ -126,8 +126,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   the root) and `cred`. Legacy literals in scripts are fixed forward as they are touched.
 - `data/<wsg>/` — per-group snapshots (csv/md) and small spatial deliverables (gpkg/kml). Tracked.
 - `data/` root — cross-group tier: `corpus_tags.csv`, `priority_farmed_all.csv`,
-  `zotero_key_map.csv` (`data-raw/store_key_map.R`: one row per document of `fraser`, joined to its Zotero item where
-  one is found, #338; `pine` and `peace` left it when cred rebuilt them, #375, #376), `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
+  `zotero_key_map.csv` (`data-raw/store_key_map.R`: one row per document of `fraser`, read from cred's item record,
+  with its Zotero item, report id and watershed group, which `0154` reads; #338, #374), `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
   no-fish sites of every group `0220` parsed, and one polygon per group with its counts, each row stamped with the
   commit that built them; report repos read them from the raw URL at a commit, #248), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35),
   `fiss_site_species.csv` (every workbook site × species × method `0250` reads, all species, with its dates, UTM and
@@ -284,13 +284,13 @@ with the repo; a project `.Renviron` would replace the user's, see Database acce
 `~/.Rprofile` the same way, so ours sources it first: on CI that file holds the Posit binary repository `setup-r` writes, and
 without it every package built from CRAN source (#94). `cred::crd_store_connect("<store>")` pulls
 and md5-verifies; `cred::crd_store_push()` uploads and merges the `log.json` manifest. After a
-local write (`0152` ingest, `0156` dedup) the local md5 no longer matches the manifest, and the
+local write (a build or an update) the local md5 no longer matches the manifest, and the
 next `verify = TRUE` connect **replaces the local file with the bucket copy**. Push first.
 A push that failed partway (a dropped connection) leaves the same state, so read each push's result before any verified
 connect: #172's reconnect after one replaced an updated `habitat_modelling` with the older bucket copy. To bring a
 cred-built store up to date after a library change, `0150 ACTION=update` with the store's whole build list
 (`scripts/README.md`): cred's `crd_store_update()` drops every document outside the keys it is given, so `0150` refuses
-a store holding any document from outside Zotero storage (`fraser`). From cred 0.8.1 an update
+a store holding any document from outside Zotero storage (a harvest store, as `fraser` was until #374). From cred 0.8.1 an update
 writes the store into a fresh file, the size a fresh build would be (NewGraphEnvironment/cred#48; before it, #194's
 updates left 32 to 76 % of their blocks free, `habitat_modelling` 3.6 GiB holding 0.9, and an updated store was rebuilt
 before its push); `scripts/README.md`'s `ACTION=update` bullet says what a rebuild reads that an update does not.
@@ -301,13 +301,14 @@ a citation key. From cred 0.13.0 it also records each document's parent item, li
 and `0150 ACTION=check` (`crd_store_check()`) compares that record with Zotero now: a store built before reads
 `not_recorded` until it is rebuilt or updated, and an update records kept documents' items but reads no page range
 (nor a newer item version: a kept document whose item was edited reads `changed` until a rebuild, #357, #382). The path stays the document's
-identity. That is a different identity from the harvest's `<EXTENT>__<reportId>.pdf`, which
-`0152`–`0156` parse out of `origin` for watershed-group attribution. `fraser`, the one store cred did not build,
-carries no item record: `data/zotero_key_map.csv`, which `data-raw/store_key_map.R` writes, joins each of its
-documents to its Zotero item and report id where one is found (`ambiguous` and `none` rows say where not), and says
-which copy that is not harvest-named holds the same text as its harvest-named twin (`twin_same`, the only copies
-`0156` drops, #338; each row names the store copy it was read from, `store_md5`, and `0154` and `0156` refuse
-another). `pine` and `peace` are cred-built from collections of their own under Fisheries (#375, #376), `peace`'s
+identity, so a document's name carries no watershed group (the harvest store `fraser` was until #374 named each
+document `<EXTENT>__<reportId>.pdf`, and an attachment can still carry such a name). `fraser` is cred-built from
+`regions/fraser` and its nine extent collections, 0153's (#374); the harvest store it replaced is kept in the bucket's
+private archive (`data/archive_index.csv`, key `rag_fraser`). `data/zotero_key_map.csv`, which
+`data-raw/store_key_map.R` writes from `fraser`'s item record, gives each document its report id and watershed group
+(the extent collections its item sits in, joined by `;` for an item in several, and `fraser` for one in
+`regions/fraser` alone), so `0154` runs with no Zotero; each row names the store copy it was read from, `store_md5`,
+and `0154` refuses another. `pine` and `peace` are cred-built from collections of their own under Fisheries (#375, #376), `peace`'s
 holding New Graph's five Peace and Parsnip reports on their own group items, the four whose repositories publish a PDF
 with that PDF.
 
@@ -349,15 +350,15 @@ of an item ingested (0.5.0, NewGraphEnvironment/cred#40); `0150` passes the grou
 
 ### An EcoCat report is several documents
 
-3 to 19 per report. The harvest workflows take only the first PDF, so the store holds one
-document's text per report and the first PDF is not always the main report. `0153` files each report's main
-PDF and its data files to Zotero, every document its page lists with `--all-docs`; a report already filed is skipped by a
+3 to 19 per report. The harvest workflows take only the first PDF, and the first PDF is not always the main report.
+`0153` files each report's main PDF and its data files to Zotero, from which `fraser` is built, every document its page lists with `--all-docs`; a report already filed is skipped by a
 normal run, so `--top-up` (#407) visits the filed ones and attaches the data files their page lists and their parent lacks
 (never a PDF). Widening the harvest is open work.
 
 ### Reconcile per crossing, not per report
 
-A report spans several watershed groups but the harvest tags one extent. `0161` reconciles against
+A report spans several watershed groups but a farm target names one (the report's group in `data/corpus_tags.csv`).
+`0161` reconciles against
 the union of all groups' crossings and stamps the true group. Road-deactivation and riparian
 tables use the same high/moderate wording as fish-passage priorities — filter by `table_source`.
 Recon reports number reaches 1, 2, 3; those are not crossing ids.
