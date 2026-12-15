@@ -128,3 +128,16 @@ Found by backlog move 34 (#358), batch 49 (#338).
 - `ACTION=check`: 255 rows `ok`.
 - Pushed (`scripts/logs/rag/20261215_0150_374_push_fraser.log`, 15:13 UTC): the manifest's `fraser` entry reads 255
   documents, 37,829 chunks, md5 `3436cf01`, 511,979,520 bytes, `head_sha` `c4cfc1aa`, each equal to the local file.
+
+## Phase 3, 2026-12-15 (m4)
+
+- `data-raw/store_key_map.R` trimmed to cred-built stores: on the rebuilt `fraser` it writes the Phase 1 version's
+  rows without `twin` and `twin_same` (empty on every cred row). The map: 255 rows, 234 items, all `cred_item`, every
+  document a group (BOWR 19, COTR 52, FRAN 63, LCHL 22, MCGR 13, NECR 37, TABR 4, UFRA 7, WILL 8, `fraser` 24, and 6
+  joined: `BOWR;WILL` 3, `BOWR;TABR`, `BOWR;TABR;WILL`, `MCGR;WILL` 1 each), 33 with no report id (items carrying
+  none) (`scripts/logs/rag/20261215_store_key_map.txt`).
+- `0154` on the rebuilt store (`scripts/logs/rag/20261215_0154_374_corpus_tag.txt`): 255 rows against the harvest
+  run's 272. Every tag is more frequent (habitat-recon 83 to 105, hydrology 20 to 48, water-quality 23 to 44,
+  fish-sampling 38 to 58). Report ids 258 to 201: the 60 that leave are the items whose harvest documents were all
+  textless, which held no tags; 33 of them were farmed, so farmed report ids read 163 to 130. They return when their
+  scans are OCRed (the follow-up issue).

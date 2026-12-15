@@ -182,10 +182,10 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
 
 ## Phase 3: Downstream on the rebuilt store
 
-- [ ] Remove the harvest, key-name and listed paths and the twin comparison from `data-raw/store_key_map.R` and commit;
+- [x] Remove the harvest, key-name and listed paths and the twin comparison from `data-raw/store_key_map.R` and commit;
   then rerun it on the rebuilt `fraser` (about 300 rows, all `cred_item`, none `none`, every group filled) and commit
   the map in a second commit (the script refuses to run uncommitted).
-- [ ] Rerun `0154`: `data/corpus_tags.csv` from the rebuilt store; report the tag counts and the farmed join beside
+- [x] Rerun `0154`: `data/corpus_tags.csv` from the rebuilt store; report the tag counts and the farmed join beside
   the harvest run's.
 - [x] By decision 5a: delete `scripts/0152-rag-add-harvest.R` and `scripts/0156-rag-dedup.R`, remove `--from-store`
   and `ids_from_store()` from `0153` with its docstring lines 55-56 and 65-67, and prove `0153 --dry-run --top-up`
