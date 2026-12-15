@@ -20,6 +20,6 @@ placed_rows_vs_geometry_rows,1421,1421,TRUE,
 with_coords_placed_clipped,NA,1426 / 1421 / 619,TRUE,
 outside_group_fixable_by_zone_shift,NA,0,TRUE,
 nfc_na_no_step2,NA,36,TRUE,
-nfc_conflict_sites,NA,122,TRUE,a no-fish record beside a catch at the same site; not flagged nfc
-nfc_sites_listing_a_species,NA,2,TRUE,explicit zero counts; nfc_conflict sites are not flagged nfc
+nfc_conflict_sites,NA,119,TRUE,a no-fish record beside a catch at the same site; not flagged nfc
+nfc_sites_listing_a_species,NA,9,TRUE,explicit zero counts or species only seen; nfc_conflict sites are not flagged nfc
 clip_polygon_source,NA,fwapg,TRUE,
