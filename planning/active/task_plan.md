@@ -124,9 +124,9 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
 
 ## Phase 1: Read the group from the item, not the name (before the build)
 
-- [ ] Baseline: rerun `data-raw/store_key_map.R` unchanged at HEAD on the harvest `fraser` and diff against the
+- [x] Baseline: rerun `data-raw/store_key_map.R` unchanged at HEAD on the harvest `fraser` and diff against the
   committed map, so a Zotero change since the map was written is told from the code change.
-- [ ] `data-raw/store_key_map.R`: a cred-built store (decided above) is read from `cred_items`, one row per `origin_id`
+- [x] `data-raw/store_key_map.R`: a cred-built store (decided above) is read from `cred_items`, one row per `origin_id`
   (`join` = `cred_item`), with the one-to-one stop; `watershed_group_code` for a cred row from the extent collections
   holding the item (0153's `COLLECTIONS`, already read from its source; `fraser` for `regions/fraser` alone, by
   decision 3), for a harvest row its name's extent as written (`fraser` stays lower case, as `data/corpus_tags.csv`
