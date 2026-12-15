@@ -26,8 +26,9 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
   Coldwater River (interior BC) and on the coast, in off-channel ponds, beaver ponds, groundwater-fed channels and
   flooded side pools.
 - **Habitat and fish size set winter survival.** Off-channel water gave higher survival than the stream system as a
-  whole at Carnation Creek, and adding alcoves and dammed pools to two Oregon streams raised it. Freshets, dry spells
-  and predators also kill fish, and their condition falls through the winter.
+  whole at Carnation Creek, and adding alcoves and dammed pools to two Oregon streams raised it. Dry spells kill fish,
+  birds probably take most of those lost from Washington ponds, high winter flows can be hostile to small fish in
+  coastal streams, and in the Bulkley condition fell through the winter.
 - **Size helps, but not always.** Larger fish in the fall survived the first winter better at Carnation Creek, in
   Washington and in Oregon, but the relation was weak or absent in some years and streams, and no source gives a
   length below which fish die.
@@ -70,27 +71,22 @@ pools with organic cover, and not in the side channels sampled:
 
 > "During the three years of the overwintering study, cobble pools greater than 50 cm deep with sufficient flow to maintain water quality (particularly dissolved oxygen) throughout the winter were found to be most suitable for overwintering of rainbow trout and coho." (donas_saimoto1999UpperBulkley, p. iii)
 
-The authors found the upper Bulkley side channels sampled apparently unsuitable for any salmonid in winter:
+As for coho and rainbow trout, no chinook were caught in the upper Bulkley side channels sampled, which the authors
+found apparently unsuitable for any salmonid in winter:
 
-> "with coho and rainbow trout, chinook were not captured in Upper Bulkley side channel sites, which appeared to be unsuitable for any salmonid overwintering." (donas_saimoto1999UpperBulkley, p. iii)
+> "chinook were not captured in Upper Bulkley side channel sites, which appeared to be unsuitable for any salmonid overwintering." (donas_saimoto1999UpperBulkley, p. iii)
 
-Toboggan Lake, the one lake sampled, held few coho, which the authors put down to low oxygen in winter:
+In Toboggan Lake, the one lake sampled, coho were caught at lower rates than at the creek sites, which the authors put
+down to low oxygen in winter:
 
 > "The lower capture rates of coho and rainbow trout in Toboggan Lake can be attributed to significant oxygen depletion at these sites during the winter." (donas_saimoto1999UpperBulkley, p. 51)
 
-In the 2006–2007 monitoring, a groundwater channel at McKinnon Creek near Smithers held coho all
-winter, and the authors judged it good habitat:
+In the 2006–2007 monitoring, a groundwater channel in the McKinnon Creek study area near Smithers held
+coho all winter, and the authors judged it good habitat:
 
 > "also includes McKinnon Creek, a groundwater channel and an Unnamed Creek, which is a tributary of McKinnon Creek near the town of Smithers, B.C." (donas_newman2007BulkleyRiver, p. 2)
 
-> "The water depth at the groundwater channel was greater than 20 cm throughout the winter, providing continuous overwintering habitat." (donas_newman2007BulkleyRiver, p. 3)
-
 > "It appears that this site provides good overwintering habitat since the mean FCC was consistently above 1.0 throughout the winter." (donas_newman2007BulkleyRiver, p. 3)
-
-At Barren Creek in the upper Bulkley, the winter habitat by a culvert was gone in 2006/07, the authors think because
-of dredging and low water before freeze-up:
-
-> "The lack of overwintering habitat at Barren Creek in 2006/07 was likely due to extensive dredging activity upstream and downstream of the culvert in the summer of 2006, coupled with extremely low water levels immediately before freeze up in November 2006." (donas_newman2008BulkleyRiver, p. 2)
 
 **The Coldwater River and the interior Fraser.** Swales and Levings report that Swales et al. 1986, working in the
 Coldwater and Nicola rivers (Thompson system), found small off-channel ponds to be major overwintering areas:
@@ -140,11 +136,9 @@ Habitat that shelters fish from freshets and predators, and fish size; at Carnat
 winter survival went with fall size (data row 1123).
 
 **Off-channel water.** At Carnation Creek, coho in the beaver-pond tributary survived better than coho in the whole
-stream system, and the authors expect flooded side pools and small tributaries to give the highest survival:
+stream system:
 
 > "A series of unused beaver ponds, dry in the summer, was an important overwintering area for coho with a survival rate about twice as high as the 35% estimated for the entire stream system." (bustard_narver1975AspectsWinter, p. 667)
-
-> "As indicated by the 750 Creek study, flooded side pools and small tributaries are probably the areas of highest coho overwinter survival." (bustard_narver1975AspectsWinter, p. 679)
 
 Holtby and Scrivener's Carnation Creek model ties winter survival to fall size and a winter habitat index of pools and
 wood (data row 1123):
@@ -153,6 +147,8 @@ wood (data row 1123):
 
 In two Oregon coast streams, adding alcoves and dammed pools raised winter survival and smolt numbers against
 reference streams:
+
+> "Complex habitat was constructed by adding large woody debris to newly created alcoves and dammed pools. Numbers of coho salmon summer juveniles and smolts increased in the treatment streams relative to the control streams during the posttreatment period. Overwinter survival of juvenile coho salmon also increased significantly in both treatment streams posttreatment." (solazzi_etal2000Effectsincreasing, p. 906)
 
 > "However, our study demonstrates that overwinter survival was the key to the increased smolt abundance." (solazzi_etal2000Effectsincreasing, p. 911)
 
@@ -167,12 +163,10 @@ headwater and intermittent streams:
 > "Contributing basin area explained the majority of spatial variation (R2 = 0.57-0.63) in coho salmon overwinter survival (range = 0.02-0.63), with highest survival rates observed in smaller headwater and intermittent streams." (ebersole_etal2009ModelingStream, p. 564)
 
 In the Klamath River basin (California), Manhard and others' models found survival varied among years but not among
-rearing sites, and that about a fifth of first-year fish leave some rearing sites in winter; high winter flows can
-lower smolt production:
+rearing sites, and that about a fifth of first-year fish leave some rearing sites in winter (winter flows and smolt
+numbers are in `coho_smolts.md`):
 
 > "Our models of overwinter survival demonstrated extensive variability in survival among years, but not among rearing locations, and demonstrated that a substantial proportion (~ 20%) of age-0+ fish emigrate from some rearing sites in the winter." (manhard_etal2018Estimatingfreshwater, p. 2)
-
-> "high summer temperatures and high winter flows can both adversely affect smolt production" (manhard_etal2018Estimatingfreshwater, p. 1)
 
 The upper Bulkley study suggests winter habitat plays a role in limiting production in interior streams:
 
@@ -212,8 +206,8 @@ each measured and its caveats:
 
 None of these gives a length below which fish do not survive the winter.
 
-**Condition over winter.** In the Bulkley monitoring, fork length held but condition fell through the winter. In the
-upper Bulkley and Toboggan Creek:
+**Condition over winter.** In the Bulkley monitoring, length held at most sites but condition fell through the
+winter. In the upper Bulkley and Toboggan Creek:
 
 > "length did not change significantly over the winter at most sites, but condition factor declined significantly during the winter, and especially between February and March." (donas_saimoto1999UpperBulkley, p. ii)
 
@@ -229,8 +223,6 @@ Clearwater River ponds and in an intermittent Oregon tributary. Sandercock:
 
 > "feeding virtually ceases and growth stops." (sandercock1991LifeHistory, p. 420)
 
-> "Low winter temperatures are a major cause of growth reduction, but winter floods and turbid water conditions also restrict feeding opportunities." (sandercock1991LifeHistory, p. 420)
-
 In the West Fork Smith River (Oregon), fish wintering in the intermittent Moore Creek grew most, left as the largest
 smolts and survived best, though they were of middling size in the fall:
 
@@ -244,18 +236,23 @@ smolts and survived best, though they were of middling size in the fall:
   relations are the evidence rows above. No growing-season degree-day requirement was found (data row 667), nor a
   coho winter flow need (data row 873).
 - **Interior beaver ponds and lakes.** No document read measures winter use of interior BC beaver ponds; the one
-  interior lake sampled in winter, Toboggan Lake, held few coho, which the authors attribute to oxygen depletion. The
+  interior lake sampled in winter, Toboggan Lake, gave lower coho catches than the creek sites, which the authors
+  attribute to oxygen depletion. The
   Mat-Su basin (Alaska) winter habitat ratings are data rows 431–435.
 - **Works with no file, or not held, that bear on winter:** Swales et al. 1986 (Coldwater and Nicola rivers),
   Holtby 1988 (Carnation Creek), Bramblett et al. 2002 and Brakensiek & Hankin 2007 are held without a file; Peterson
   1982 on immigration into riverine ponds is held as an abstract only.
 - **Read and not quoted:**
   - donas_newman2010BulkleyRiver (2009–2010 monitoring), whose scan cuts off the text's right edge;
+  - donas_newman2008BulkleyRiver (2007–2008 monitoring), whose one winter-habitat note is a dredged culvert pool;
   - mcmahon1983Habitatsuitability's winter sentence, whose text layer is out of order (data row 1035);
   - roni_etal2002ReviewStreama, which restates Nickelson, Peterson, Swales and Levings, and Solazzi;
-  - schweigert_etal2017COSEWICassessmenta, fisheriesandoceanscanada2019RecoveryPotential,
-    committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment and decker_irvine2013PreCOSEWICAssessment,
-    which repeat the 2020 assessment's overwintering sentence.
+  - decker_irvine2013PreCOSEWICAssessment and fisheriesandoceanscanada2019RecoveryPotential, which print the
+    overwintering sentence the 2020 assessment repeats;
+  - committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment, whose one winter sentence (complex, slow
+    water for overwinter survival) the 2020 assessment repeats citing Solazzi et al. 2000;
+  - schweigert_etal2017COSEWICassessmenta, which gives no winter habitat use, only the loss of Sumas Lake in the
+    lower Fraser.
 
 ## How the quotes are checked
 

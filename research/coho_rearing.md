@@ -21,7 +21,8 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
 
 - **Fry go to slow water at the edges.** After emergence they gather in backwaters, side channels and stream margins,
   then move into pools as they grow. In the interior Fraser, fry emerge into the spring freshet; in the lower Thompson
-  a survey suggests they reared mainly in small tributaries, and many rear in streams other than the ones they were born in.
+  a survey suggests they reared mainly in small tributaries, and many rear in streams other than the ones they were
+  born in.
 - **Summer juveniles are densest in pools and in small streams.** On the BC coast they are densest in very small
   streams, and in Oregon coastal streams in pools. Beaver ponds, side channels and off-channel ponds rear them too,
   and in the Coldwater River (interior BC) pond fish grew faster than river fish.
@@ -135,10 +136,11 @@ Chilliwack River (BC), fish were also denser in the flowing parts but larger in 
 
 > "Side channels that incorporate a diversity of flowing- and standing-water areas are most likely to provide the variety of habitats (i.e., spawning, summer rearing, and overwintering) required by salmonids to complete their life cycle." (rosenfeld_etal2008EffectsSide, p. 1108)
 
-In the Stillaguamish River basin (Washington), Pollock and others estimated that losing beaver ponds cut the basin's
-coho smolt capacity more than any other habitat loss:
+Pollock and others, citing Murphy et al. 1989 and Leidholt-Bruner et al. 1992, say beaver ponds rear coho in summer
+too; their estimate for the Stillaguamish River basin (Washington), that losing beaver ponds cut smolt capacity most,
+is in `coho_smolts.md`:
 
-> "We assessed the current and historic distributions of beaver ponds and other coho salmon rearing habitat in the Stillaguamish River, a 1,771-km2 drainage basin in Washington and found that the greatest reduction in coho salmon smolt production capacity originated from the extensive loss of beaver ponds." (pollock_etal2004ImportanceBeaver, p. 749)
+> "Beaver ponds also serve as important rearing areas during the summer. Higher densities and larger sizes of juvenile coho salmon have been found upstream of beaver dams during the summer in main-stem and off-channel habitats" (pollock_etal2004ImportanceBeaver, p. 750)
 
 **Intermittent streams.** In the West Fork Smith River (coastal Oregon), juveniles lived through the dry season in
 pools left in streams that stopped flowing:
@@ -191,8 +193,6 @@ Tripp and McCart 1983 on fry outplants:
 
 > "Based on fry outplants, Tripp and McCart (1983) concluded that summer mortality of coho fry was density-independent." (sandercock1991LifeHistory, p. 421)
 
-Higher rearing flows go with growth and survival in McMahon's model, without a value (data row 1036).
-
 ## Do juveniles move among habitats during the growing season?
 
 Yes: they disperse up and down from the spawning reach, and some enter tributaries adults do not use. Sandercock,
@@ -240,9 +240,9 @@ Sandercock reports Foerster and Ricker's residuals in Cultus Lake (BC), and none
 ## What the documents read here do not settle
 
 - **Summer habitat in the interior Fraser and the Skeena.** The BC field measurements of summer habitat are from the
-  coast (Rosenfeld and others 2000, Carnation Creek), the Chilliwack River (Rosenfeld and others 2008) and one interior
-  Fraser stream, the Coldwater River; for the rest of the interior Fraser the documents give survey summaries, and
-  for the Bulkley only winter sampling (`coho_overwintering.md`).
+  coast (Rosenfeld and others 2000, Carnation Creek, and the Chilliwack River in the lower Fraser, Rosenfeld and
+  others 2008) and one interior Fraser stream, the Coldwater River; for the rest of the interior Fraser the documents
+  give survey summaries, and for the Bulkley only winter sampling (`coho_overwintering.md`).
 - **How far fry disperse in BC.** The measured dispersal distances are from the Cedar River (Washington).
 - **Works with no file, or not held, that bear on rearing:** Bisson et al. 1988 (habitat use in Washington
   streams), Beechie et al. 1994 (Skagit River rearing habitat lost) and Bramblett et al. 2002 (seasonal habitat use
