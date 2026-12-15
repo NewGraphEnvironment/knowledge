@@ -9,7 +9,7 @@
 
 The parked resume block started this run (its commands named home-directory paths, so it is removed here); the run is recorded below.
 
-## Phases 1 to 3, 2026-12-15
+## Phases 1 to 3, 2026-12-15 (UTC; the run began on the evening of 2026-12-14 in Vancouver, and `0280` and its logs carry that local date)
 - Completed: gate answer for #318 recorded (option a); members re-checked FREE; 4 stores pulled and baselined; 20 scans OCRed (page counts equal, low-word pages looked at); 27 verdict rows and one rewritten `why`; `0275` dry run, live, no-op (142 rows, 0 not done) and a read back of every write
 - Commits: 3dab0071
 - Next: Phase 4

@@ -111,7 +111,7 @@ No plan gate in this pane (parked for the coordinator's plan gate). These are me
       written to the update's log; expected `habitat_modelling` 511 to 514, `coho` 53 to 55, `peace` 98 to 115,
       `bull_trout_grayling` 208 to 209 (the live PDFs of each build list, counted 2026-12-14). Name every other document
       added or dropped, and explain any other count, before pushing
-- [x] Query each updated store's `chunks` for every new origin and record chunk and word counts for all 20 scans (the two
+- [x] Query each updated store's `chunks` for every new origin and record chunk counts for all 20 scans (their word counts are in the verdict rows' `why`; a chunk's text carries overlap, so its words are not the document's) (the two
       coho scans in both of their stores, the grayling scan in both of its): each has text, not just a row (review)
 - [x] `0150 ACTION=push CONFIRM=TRUE` for each, reading each push's result before any verified connect
 - [x] `0150 ACTION=check` on each; the four patched report items in `peace` are expected to read `changed` (an update
@@ -126,7 +126,7 @@ No plan gate in this pane (parked for the coordinator's plan gate). These are me
       merged key (none holds the three catalogue keys as of 2026-12-14)
 - [x] `scripts/README.md`: one sentence that these scans are OCRed and in the stores; grep `scripts/README.md`,
       `CLAUDE.md` and `research/` for a sentence the update makes false
-- [x] `NEWS.md`: a bullet under the development heading, and `Bump: patch` in the PR body
+- [x] `NEWS.md`: a bullet under the development heading (`Bump: patch` goes in the PR body at `/gh-pr-push`)
 - [x] Run `planning/archive/2026-10-issue-56-public-flip/public_sweep.py` (`tree` and `commits`) and read the new logs
       for host names and home paths before committing them; `tree` counts no higher than Phase 1's
 
