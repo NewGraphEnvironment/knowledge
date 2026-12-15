@@ -57,3 +57,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-15
+- Resumed: merged origin/main (c9b7187b), which ticked moves 39 (PR #424) and 45 (PR #423); `planning/backlog.md` was the
+  one plan file that moved, and only in those rows, so the draft applied as written, its `**Verified:**` block reworded
+  for move 39's pull request having merged
+- Step 5's re-list: GO-CLOSED #318, #385, #395, #397, #407, #417 (written to `## Closed and transferred`, closed since
+  the report, PRs #424 and #423); GO-NEW #426 to #429, left for the next pass; no GO-MERGED
+- Coverage: all 80 frozen issues placed (`SWEEP_ISSUE=425`); umbrella body drafted after the go stamp; public scan clean

@@ -140,13 +140,13 @@ batch 69's section before `## Singles`.
 
 ## Phase 1: Write the pass
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
       `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or
       empty
-- [ ] `/backlog-sweep` step 5 (the re-list against the frozen set; each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` applied as
+- [x] `/backlog-sweep` step 5 (the re-list against the frozen set; each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` applied as
       the step says; move 39's row is ticked by its own merge, not here), then the append from `findings.md`'s draft,
       the stand-in `#9001` kept until step 7, and the coverage check with `SWEEP_ISSUE=425`
-- [ ] Step 6: draft the umbrella body to `$GD/umbrella_50.md` after the go stamp, `UMBRELLAS=1`, and the public scan of
+- [x] Step 6: draft the umbrella body to `$GD/umbrella_50.md` after the go stamp, `UMBRELLAS=1`, and the public scan of
       `planning/backlog.md` and the draft; a body the scan makes us rewrite is shown to the owner again before filing
 
 ## Phase 2: File and record
