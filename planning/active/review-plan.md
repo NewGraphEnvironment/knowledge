@@ -23,7 +23,7 @@ request (#424) and the backlog-sweep procedure. Each finding was probed before i
   46; 49 on 8, 27, 38, 44, 46). Folded: it removes one wait from each.
 - **Assumption: the grouping deviates from step 3's "add a move only when no open one fits".** Agreed; the decision now
   rests on move 36's wait on move 45 and its design gate, with "its own umbrella" called secondary.
-- **Ordering: `waits on 39` has further reasons** (PR #424 edits `scripts/README.md` and `peace`'s build list).
+- **Ordering: `waits on 39` has further reasons** (PR #424 edits `scripts/README.md`; it left `peace`'s build list as it was, corrected in code-check round 3).
   Folded into the batch section's why-here.
 - **Minor: batch 54 gained no sentence saying why move 36 waits on move 50.** Folded: one sentence added in the draft,
   as earlier passes did.

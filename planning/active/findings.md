@@ -19,14 +19,14 @@ Start it with `/planning-init <this issue> park review`.
   147/514 and 4/115 rows `changed`. Its plan carried a hand read of the new logs for home paths (a recurrence of #419).
 - `scripts/0150-store.R`, `scripts/0156-rag-dedup.R`, `data-raw/store_key_map.R` write no log themselves; the run's
   output is teed whole. Move 35's archived progress: "Logs this branch wrote were sanitized (home path as `~`, duckdb's
-  tempdir notice dropped)". Move 39 sanitized its logs by hand too (its code-check rewrote the notice's per-user
+  tempdir notice dropped)". Move 39 sanitized its logs by hand too (it removed the home-directory prefix, and its code-check rewrote the notice's per-user
   temporary path; wording corrected in code-check round 2) but kept the notice: each of its
   twelve committed store logs (`20261215_0150_395_{check,push,update}_*.log`) carries duckdb's tempdir notice, an 8-line
   block once in each check log, twice in each push log and seven times in each update log (the Plan review found
   it; probed; the line counts corrected in code-check round 1, which found the first count took in the store file's
   own `.duckdb` lines).
 - cred: one open issue (a vignette screenshot), nothing on store origins or an update's item record.
-- Research check: four flagged, all carried (#413 for two, #412, #329).
+- Research check (at the read): four flagged, all carried (#413 for two, #412, #329); at the go seven, three filed as #431 to #433.
 - Lanes on the draft: one new pair, `CLASH 36 50` on the three scripts; coverage: every frozen issue placed.
 
 ## Frozen set
@@ -127,7 +127,8 @@ own, so each run's output is teed whole and move 35's logs were sanitized by han
 39's update of four stores (its pull request's `scripts/logs/rag/20261215_0150_395_check_*.log`) leaves 111 of 209
 `bull_trout_grayling` rows, 147 of 514 `habitat_modelling` rows, 13 of 55 `coho` rows and 4 of 115 `peace` rows (the four
 items it patched) reading `changed`; cred's open work on store origins and on an update's item record (none) · the
-research-file check, which flagged four files, all carried as before: `research/bull_trout_tuned.md` and
+research-file check, which flagged four files, all carried as before [at the read; run again at the go it flagged seven,
+and the backlog's block, corrected in code-check round 3, names the three new issues, #431 to #433]: `research/bull_trout_tuned.md` and
 `research/grayling_rearing_tuned.md` by #413 (move 46), `research/flow_requirements.md` by #412 (move 47) and
 `research/field_gradient.md` by #329; no new research issue · the pass's own issue, #425 · move 50; move 36 waits on
 it; no closures · during the read, move 38 merged (PR #421), closing its five members and its umbrella
@@ -156,8 +157,9 @@ it; no closures · during the read, move 38 merged (PR #421), closing its five m
 #419 and #420, both filed 2026-12-14 from move 35's (#382) runs. #419: a `0150`, `0156` or `data-raw/store_key_map.R`
 log carries the home path (cred and ragnar print a store's origin as an absolute path) and duckdb's per-session tempdir
 notice, because the three scripts write no log of their own and each run's output is teed whole. Move 35 took both out
-by hand, and its first pushes carried them to the public branch; move 39 sanitized its logs by hand too, rewriting the
-notice's per-user temporary path, and its twelve committed store logs each still carry the notice. #420: `crd_store_update()` keeps a kept document's
+by hand, and its first pushes carried them to the public branch; move 39 sanitized its logs by hand too, removing the
+home-directory prefix and rewriting the notice's per-user temporary path, and its twelve committed store logs each still
+carry the notice. #420: `crd_store_update()` keeps a kept document's
 recorded item version, so after an update `0150 ACTION=check` reads every edited item `changed` and says nothing about
 a new edit; after move 39's updates that is 111 of 209 rows in `bull_trout_grayling`, 147 of 514 in
 `habitat_modelling`, 13 of 55 in `coho` and the 4 items move 39 patched in `peace`. One sitting serves both: the
@@ -165,7 +167,7 @@ rebuilds (`ACTION=build` with each store's whole build list, `OVERWRITE=TRUE`, d
 the store each replaces, then check and push, each push read before any verified connect) are the first logs written
 through #419's fix and committed as written, and a unit test holds the filter itself. The repo already writes paths
 relative in ledgers (`.knw_path_rel()`), which the filter may reuse. It runs after move 39, which pushed the same four
-stores and edits `scripts/README.md` and `peace`'s build list, and before move 36, which edits the same three scripts
+stores and edits `scripts/README.md`'s notes on them, and before move 36, which edits the same three scripts
 and rebuilds `fraser`, so `fraser`'s logs are clean too. The lines of `CLAUDE.md` and `scripts/README.md` on how a
 store's log is written change, named here in words: whichever merges second merges `main` in. Gate: #419's route, a
 filter the three scripts share (home path to `~`, the tempdir lines dropped), or a cred issue asking that a store's

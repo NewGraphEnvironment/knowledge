@@ -33,7 +33,7 @@ which never passes a sweep plan, so the owner's yes is the go.
 
 None. Neither unplaced issue is done or disproved: #419's premise holds (the three scripts write no log of their own;
 move 35 took the home path and duckdb's tempdir notice out by hand, and move 39 sanitized its logs by hand
-but kept the notice, so
+(the home-directory prefix and the notice's temporary path) but kept the notice, so
 each of its twelve committed store logs still carries the tempdir notice), and #420's holds after move 39's updates
 (below).
 
@@ -50,7 +50,7 @@ questions are the gate's, not the build's).
 - Why here: one store sitting serves both. The rebuilds #420 asks for (each compared with the store it replaces by
   document counts and texts, as batches 53 and 54 do) are the first logs written through #419's fix and committed as
   written; a unit test holds the filter itself, which may reuse `.knw_path_rel()` (`R/run_ledger.R`). After move 39,
-  which pushed the same four stores and edits `scripts/README.md` and `peace`'s build list; before move 36, which
+  which pushed the same four stores and edits `scripts/README.md`'s notes on them; before move 36, which
   edits the same three scripts and rebuilds `fraser` (batch 54 gains a sentence saying so).
 - Gate: #419's route (a filter the three scripts share, home path to `~` and duckdb's tempdir lines dropped, or a cred issue
   asking that a store's origin print relative to the working directory, the duckdb notice filtered here either way);
@@ -84,7 +84,9 @@ questions are the gate's, not the build's).
 
 The check flags four, all carried as before: `research/bull_trout_tuned.md` and `research/grayling_rearing_tuned.md`
 by #413 (move 46), `research/flow_requirements.md` by #412 (move 47), `research/field_gradient.md` by #329 (single).
-No research issue to file.
+No research issue to file at the read. Run again at the go it flagged three more, `research/fdis_export.md` for length
+and `research/chinook_stream_size.md` and `research/thermal_requirements.md` for age: code-check round 3 found it, and
+the build filed #431, #432 and #433 for the next pass to place, as the 2026-12-12 pass did with #412.
 
 ### Umbrella to file
 

@@ -169,9 +169,11 @@ request (#424, open at the read, merged at the go): `scripts/0150-store.R`, `scr
 sanitized by hand (its archived progress says so); move 39's update of four stores
 (`scripts/logs/rag/20261215_0150_395_check_*.log`) leaves 111 of 209 `bull_trout_grayling` rows, 147 of 514
 `habitat_modelling` rows, 13 of 55 `coho` rows and 4 of 115 `peace` rows (the four items it patched) reading `changed`;
-cred's open work on store origins and on an update's item record (none) · the research-file check, which flagged four
-files, all carried as before: `research/bull_trout_tuned.md` and `research/grayling_rearing_tuned.md` by #413 (move
-46), `research/flow_requirements.md` by #412 (move 47) and `research/field_gradient.md` by #329; no new research issue
+cred's open work on store origins and on an update's item record (none) · the research-file check, run again at the go (2026-12-15), which flagged seven files: four carried as
+before, `research/bull_trout_tuned.md` and `research/grayling_rearing_tuned.md` by #413 (move 46),
+`research/flow_requirements.md` by #412 (move 47) and `research/field_gradient.md` by #329, and three with new issues,
+filed for the next pass to place: `research/fdis_export.md`, over the length limit since move 38's additions (#431),
+and `research/chinook_stream_size.md` and `research/thermal_requirements.md`, for age (#432, #433)
 · the pass's own issue, #425 · move 50; move 36 waits on it; no closures · during the read, move 38 merged (PR #421),
 closing its five members and its umbrella · at the go (2026-12-15), #318, #385, #395, #397 and #417 closed since the
 report, done in PR #424 (move 39), and #407 in PR #423 (move 45); #426 to #429, filed since the report, are left for
@@ -1465,8 +1467,9 @@ read the bundle in this move or a test holds the two to each other; the split in
 #419 and #420, both filed 2026-12-14 from move 35's (#382) runs. #419: a `0150`, `0156` or `data-raw/store_key_map.R`
 log carries the home path (cred and ragnar print a store's origin as an absolute path) and duckdb's per-session tempdir
 notice, because the three scripts write no log of their own and each run's output is teed whole. Move 35 took both out
-by hand, and its first pushes carried them to the public branch; move 39 sanitized its logs by hand too, rewriting the
-notice's per-user temporary path, and its twelve committed store logs each still carry the notice. #420: `crd_store_update()` keeps a kept document's
+by hand, and its first pushes carried them to the public branch; move 39 sanitized its logs by hand too, removing the
+home-directory prefix and rewriting the notice's per-user temporary path, and its twelve committed store logs each still
+carry the notice. #420: `crd_store_update()` keeps a kept document's
 recorded item version, so after an update `0150 ACTION=check` reads every edited item `changed` and says nothing about
 a new edit; after move 39's updates that is 111 of 209 rows in `bull_trout_grayling`, 147 of 514 in
 `habitat_modelling`, 13 of 55 in `coho` and the 4 items move 39 patched in `peace`. One sitting serves both: the
@@ -1474,7 +1477,7 @@ rebuilds (`ACTION=build` with each store's whole build list, `OVERWRITE=TRUE`, d
 the store each replaces, then check and push, each push read before any verified connect) are the first logs written
 through #419's fix and committed as written, and a unit test holds the filter itself. The repo already writes paths
 relative in ledgers (`.knw_path_rel()`), which the filter may reuse. It runs after move 39, which pushed the same four
-stores and edited `scripts/README.md` and `peace`'s build list, and before move 36, which edits the same three scripts
+stores and edited `scripts/README.md`'s notes on them, and before move 36, which edits the same three scripts
 and rebuilds `fraser`, so `fraser`'s logs are clean too. The lines of `CLAUDE.md` and `scripts/README.md` on how a
 store's log is written change, named here in words: whichever merges second merges `main` in. Gate: #419's route, a
 filter the three scripts share (home path to `~`, the tempdir lines dropped), or a cred issue asking that a store's
