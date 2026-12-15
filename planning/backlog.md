@@ -1415,7 +1415,7 @@ the same hits again at this pass, so the recurrence rule puts it first in this p
 issue, no umbrella filed. Gate: whether the sweep stays in the archive or moves to a tracked tool path, which
 `CLAUDE.md` names; for a real identifier, if the triage finds one, whether the history is rewritten.
 
-**Touches:** `planning/archive/2026-10-issue-56-public-flip/public_sweep.py`
+**Touches:** `data-raw/public_sweep.py` (moved from the #56 archive by #411)
 
 ### 68. One data bundle per key, a readiness test, example groups ranked from the data
 

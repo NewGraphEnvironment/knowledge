@@ -261,10 +261,14 @@ client or project identifiers and no home paths; the `planning/archive/` and `sc
 before then are left as they were. Context that needs any of them belongs in a private coordination
 repo, not here. Credentials come from the environment (`PG*`, `ZOTERO_API_KEY` or the file `ZOTERO_API_KEY_FILE` names,
 AWS). The #56
-archive's `public_sweep.py` is the check: it searches tracked files outside `planning/archive/` and
+public sweep, `data-raw/public_sweep.py` (moved from the #56 archive by #411), is the check: it searches tracked files outside `planning/archive/` and
 `scripts/logs/` (`planning/active/` for client slugs and local paths only), issue and PR text,
 retitles and a branch's commit messages, and with `history` every earlier revision GitHub keeps.
-Its patterns are a list, not the class: a new kind of identifier needs a new pattern.
+Its patterns are a list, not the class: a new kind of identifier needs a new pattern. In the tree scan a new allowance for a measured false
+positive is a (file, text) pair in the script's `ALLOWED`, never a whole file or pattern: a file name or URL allowance covers
+that one token, and a text allowance (a model object's name in a test, one record id in a table) every occurrence of that
+text in its file, so anything else, in an allowed file or another, still shows. The other modes read no `ALLOWED`: issue,
+PR and commit text must not spell an allowed token.
 
 Tracked data from other sources carries their terms, and `inst/NOTICE.md` lists each source with its files (it
 installs with the package because `inst/vignette-data/` ships Freshwater Atlas geometry). A new tracked source
