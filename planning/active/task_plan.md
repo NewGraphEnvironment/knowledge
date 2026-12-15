@@ -153,11 +153,11 @@ baseline (`review-plan.md`); its corrections are folded in below. Mechanism, dec
 ## Validation
 
 - [x] Tests pass (`devtools::test()`, NOT_CRAN: 576 blocks, 0 failed, 0 errors, 4 skipped: data or a schema not here, and one opt-in check)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] `public_sweep.py` (now `data-raw/public_sweep.py`, #411) clean on the branch's tree and commits
 - [x] Every committed log scrubbed of temp and home paths (a grep of the branch's new logs for the temp, private and
   home directory prefixes reads nothing)
-- [ ] PWF checkboxes match landed work
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: `0280` exits 0 with the new files in `QUOTED` and its evidence and registry logs `cmp`
