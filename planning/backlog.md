@@ -217,7 +217,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 36 | #374 | 54: `fraser` rebuilt through cred (1 issue) | open | W | 35, 40, 42, 45 | opus |
 | - [x] 37 | #369 | 55: `research/parameter_sets.md` folded (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/393 | X | — | sonnet |
 | - [x] 38 | #394 | 56, 57: workbook catch and effort read again, the class-3 rate on a fresh bcfishobs load (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/421 | Y | — | opus |
-| - [ ] 39 | #395 | 58: `habitat_modelling` and `peace` scans OCRed, the catalogue captures merged, the Peace reports' items from their citation files (4 issues) | open | W | 35 | sonnet |
+| - [x] 39 | #395 | 58: `habitat_modelling` and `peace` scans OCRed, the catalogue captures merged, the Peace reports' items from their citation files (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/424 | W | 35 | sonnet |
 | - [x] 40 | #380 | 59: follow-ups from move 34's review (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/400 | W | — | sonnet |
 | - [x] 41 | #383 | 60: `research/stream_temperature.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/401 | Z | — | sonnet |
 | - [x] 42 | #399 | 61: `0153` reads `.xlsx` and `.docx` hrefs whole (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/409 | W | — | sonnet |
@@ -226,7 +226,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 45 | #407 | 64: already-filed reports get their missing data files (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/423 | W | 42 | sonnet |
 | - [ ] 46 | #413 | 65: generated research pages for the six other fitted keys (1 issue) | open | E | — | opus |
 | - [ ] 47 | #412 | 66: `research/flow_requirements.md` re-verified (1 issue) | open | AA | — | sonnet |
-| - [ ] 48 | #411 | 67: the public sweep's tree hits triaged (1 issue) | open | AB | — | sonnet |
+| - [x] 48 | #411 | 67: the public sweep's tree hits triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/434 | AB | — | sonnet |
 | - [ ] 49 | #414 | 68: one data bundle per key, a readiness test, example groups ranked from the data (1 issue) | open | E | 8, 27, 38, 44, 46 | fable then opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
@@ -1196,7 +1196,7 @@ new tracked log of the run (named here in words)
 
 ### 58. `habitat_modelling` and `peace` scans OCRed, the catalogue captures merged, the Peace reports' items from their citation files
 
-- [ ] Carried by move 39, #395
+- [x] Carried by move 39, #395 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/424)
 
 #385, found by move 33's (#357) update of `habitat_modelling`, which skipped three PDFs as no text (two of them in
 `species/coho`, so `coho`'s builds skip them too), and #318, which move 33 left open: three group items for the
@@ -1401,7 +1401,7 @@ umbrella: one issue, no umbrella filed.
 
 ### 67. The public sweep's tree hits triaged
 
-- [ ] Carried by move 48, #411
+- [x] Carried by move 48, #411 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/434)
 
 #411 (filed 2026-12-12 while checking move 13's branch): the archived public sweep's `tree` scan reports hits in tracked
 files outside any branch's diff. On `origin/main` at this pass it reported 51 hits in 17 files (33 host, 12
@@ -1416,7 +1416,7 @@ the same hits again at this pass, so the recurrence rule puts it first in this p
 issue, no umbrella filed. Gate: whether the sweep stays in the archive or moves to a tracked tool path, which
 `CLAUDE.md` names; for a real identifier, if the triage finds one, whether the history is rewritten.
 
-**Touches:** `planning/archive/2026-10-issue-56-public-flip/public_sweep.py`
+**Touches:** `data-raw/public_sweep.py` (moved from the #56 archive by #411)
 
 ### 68. One data bundle per key, a readiness test, example groups ranked from the data
 

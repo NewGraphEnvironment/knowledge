@@ -1,0 +1,188 @@
+# The hand-written block of research/tuning/bull_trout_rearing.md. Every prose field is a block scalar; a number in it
+# is a placeholder, {expression}, over the facts (R, evaluated by R/tuning_report.R); every expectation must return
+# one TRUE or the generator stops. Each literature row cited was read against its PDF on 2026-12-15 (#413; row 124
+# records a search that found no value and has no PDF).
+key: |-
+  BT_rear
+title: |-
+  Bull trout rearing: the tuned rule beside link's `default`
+issues: |-
+  #28, #57, #65, #73, #120, #145, #211, #232, #413; the record of #57 and #73 is archived at `planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md`
+walk: |-
+  link draws bull trout rearing where a stream is at least {num(facts$default$size_min)} m wide and no steeper than
+  {pct(facts$default$grad_max)}, with no allowance for small streams near a river. We asked which rule of stream size,
+  gradient and nearness to a river best predicts where bull trout of any size were caught by electrofishing, scoring every
+  rule of a grid on watershed groups it was not fitted to. link's rule is not among the close calls: it scores
+  {num(facts$summary$default_ddev, 1)} behind the best, {num(facts$summary$default_ddev / facts$summary$default_se, 1)}
+  standard errors. Every close call reads mean annual discharge (MAD) instead of width. The rule chosen changes only
+  that: {facts$pick$words}, keeping link's gradient limit. It is a close call with the fewest changes from `default`,
+  not the best rule ({facts$best$words}), which it trails by {num(facts$pick$ddev_best, 1)}. It draws
+  {num(-facts$draws$change_pct, 1)} % less rearing than `default`, and most of what it drops
+  ({num(round(facts$change$km[facts$change$direction == "lost" & grepl("^size", facts$change$reason)]))} of
+  {num(round(facts$draws$lost_km))} km) is streams wide enough for link's floor that carry too little flow for the
+  tuned one.
+prior: |-
+  Juvenile bull trout rear in cold tributaries, often small and steep ones; resident fish stay in the headwaters, and
+  migratory fish move to larger rivers or lakes when they leave. The sources find rearing on gradients steeper than link's limit. Isaak et
+  al. ({yr(95)}) trim reaches steeper than {facts$lit$r95$value_max} % from their model of bull trout and cutthroat natal
+  habitat, because the species were rarely found there ({lrow(95)}); Trotter ({yr(98)}) read reach gradients up to
+  {facts$lit$r98$value_max} % for the last-fish reaches of four Oregon headwater streams where bull trout were the
+  uppermost fish, a place he expects resident fish ({lrow(98)}); and Bustard and Schell ({yr(190)}) found juveniles
+  rearing at {facts$lit$r190$value_min} to {facts$lit$r190$value_max} % across the Morice's Thautil River and Gosnell
+  Creek ({lrow(190)}). On size, Isaak et al. also trim streams whose summer flow approximates a wetted width of
+  {facts$lit$r107$value_min} m or less ({lrow(107)}), and Dunham and Chandler ({yr(105)}), summarising an earlier Boise
+  basin study, report occurrence very unlikely in streams under {facts$lit$r105$value_min} m wetted width
+  ({lrow(105)}). A search of the bull trout sources found no floor in mean annual discharge ({lrow(124)}): Isaak's is
+  a summer flow. A wetted width
+  is not link's modelled channel width, so those sizes guide rather than compare. The expectation, then, is a gradient
+  limit above link's {pct(facts$default$grad_max)} and a size floor near a stream {facts$lit$r107$value_min} to
+  {facts$lit$r105$value_min} m wide when wetted, against link's `default` of {facts$default$words}. The background, the
+  life history forms and the juvenile accounts, is `research/bull_trout_forms.md` and `research/bull_trout_juveniles.md`.
+left_open: |-
+  Where the gradient limit belongs. The close calls run from {pct(min(facts$region$grad_max))} to
+  {pct(max(facts$region$grad_max))}, and the best rule sits at {pct(facts$best$grad_max)}: the
+  records cannot tell those limits apart, and every source's steepest gradient is above link's.
+  The check on link's segments points away: inside the tuned rule's habitat the catch rate is higher than inside
+  `default`'s, and outside it, where the streams the rule drops now sit, it is higher than outside `default`'s too, so
+  those streams still hold bull trout (`fdis_inside`, under "The checks"). The timing table sets no bull trout rearing window, and the rule reads mean
+  annual discharge, not a season's flow. #28's gradient use curve on link's earlier build (`research/habitat_weights.md`) is history this page does not
+  restate.
+not: |-
+  - **Not a finding that link's gradient limit is right.** The pick keeps {pct(facts$pick$grad_max)} because it is the
+    close call with the fewest changes; every close call's limit is that or steeper, up to
+    {pct(max(facts$region$grad_max))}.
+  - **Not a lower bound on bull trout streams.** Floors from {num(min(facts$region$size_min))} to
+    {num(max(facts$region$size_min))} m³/s are close calls, and bull trout were caught on
+    {pct(facts$pick$raw_rate_out, 1)} of the scored visits outside the tuned rule; the pick's floor is one close
+    call among those, not a flow where bull trout stop.
+  - **Not evidence for or against a near-a-river allowance.** Most close calls carry one, and the best rule without one
+    is {num(facts$without$near_river$ddev_best, 1)} behind the best, itself a close call: the records cannot tell the two
+    apart.
+  - **Not tested off the stream lines.** Every scored visit is on the stream branch, none in a river polygon, a large
+    wetland or a lake, though the comparison draws the rule on some of those lines (the change table above).
+  - **A rate per standard electrofishing visit**, not capacity or density.
+literature:
+  - row: "95"
+    citation_key: "isaak_etal2015coldwaterclimate"
+    page: "2542"
+    variable: "gradient"
+    parameter: "rear_gradient_max"
+    bound: "max"
+    value_min: ""
+    value_max: "15"
+    unit: "percent"
+    md5: "d4a9687f5c59e9da14e75634cd3f8d7e"
+  - row: "98"
+    citation_key: "trotter2000Headwaterfishes"
+    page: "10"
+    variable: "gradient"
+    parameter: "rear_gradient_max"
+    bound: "max"
+    value_min: ""
+    value_max: "22.5"
+    unit: "percent"
+    md5: "eb49b6756aebe0b8a5077f5dbbd0a98c"
+  - row: "190"
+    citation_key: "bustard_schell2002ConservingMorice"
+    page: "106"
+    variable: "gradient"
+    parameter: "rear_gradient_max"
+    bound: "range"
+    value_min: "1"
+    value_max: "14.5"
+    unit: "percent"
+    md5: "5df6e62d9c0489c0d66a7d7e35ebf410"
+  - row: "105"
+    citation_key: "dunham_chandler2001Modelspredict"
+    page: "26"
+    variable: "channel_width"
+    parameter: "rear_channel_width_min"
+    bound: "min"
+    value_min: "2"
+    value_max: ""
+    unit: "m wetted"
+    md5: "6f19c6c8c9478cb978677330d423acf1"
+  - row: "107"
+    citation_key: "isaak_etal2015coldwaterclimate"
+    page: "2542"
+    variable: "channel_width"
+    parameter: "rear_channel_width_min"
+    bound: "min"
+    value_min: "1"
+    value_max: ""
+    unit: "m wetted"
+    md5: "167cdf9ae2616cb474a92ffc9e35eb6d"
+  - row: "124"
+    citation_key: ""
+    page: ""
+    variable: "discharge"
+    parameter: "rear_mad_min"
+    bound: ""
+    value_min: ""
+    value_max: ""
+    unit: ""
+    md5: "8dc5d226bd8129e0bf9b7838bd91fb84"
+allow:
+  - text: "planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md"
+    why: "the archived record's path, which carries its date and issue"
+expect:
+  - name: "link's default is outside the region"
+    test: |-
+      !facts$summary$default_in_region
+  - name: "every close call reads flow"
+    test: |-
+      all(facts$region$size_var == "mad")
+  - name: "the pick reads flow, keeps default's gradient and has no allowance"
+    test: |-
+      facts$pick$size_var == "mad" && isTRUE(all.equal(facts$pick$grad_max, facts$default$grad_max)) && is.na(facts$pick$exc_q)
+  - name: "the pick has the fewest departures in the region"
+    test: |-
+      facts$pick$departures == min(facts$region$departures)
+  - name: "the pick is not the best rule"
+    test: |-
+      facts$pick$rule != facts$best$rule
+  - name: "the tuned rule draws less, nearly all of the loss by size"
+    test: |-
+      facts$draws$change_pct < 0 && facts$change$km[facts$change$direction == "lost" & grepl("^size", facts$change$reason)] > 0.5 * facts$draws$lost_km
+  - name: "default reads width and carries no near-a-river allowance"
+    test: |-
+      facts$default$size_var == "width" && is.na(facts$default$exc_q)
+  - name: "every close call's gradient limit is default's or steeper"
+    test: |-
+      min(facts$region$grad_max) >= facts$default$grad_max - 1e-12
+  - name: "the best rule is steeper than default"
+    test: |-
+      facts$best$grad_max > facts$default$grad_max
+  - name: "every source's steepest gradient is above default's"
+    test: |-
+      all(as.numeric(c(facts$lit$r95$value_max, facts$lit$r98$value_max, facts$lit$r190$value_max)) / 100 > facts$default$grad_max)
+  - name: "the best rule's gradient lies inside the close calls' span, below its top"
+    test: |-
+      facts$best$grad_max < max(facts$region$grad_max)
+  - name: "the wetted widths cited run from Isaak's to Dunham and Chandler's"
+    test: |-
+      as.numeric(facts$lit$r107$value_min) < as.numeric(facts$lit$r105$value_min)
+  - name: "fdis_inside points away: higher inside and higher outside than default"
+    test: |-
+      identical(facts$checks$direction[facts$checks$check == "fdis_inside"], FALSE) && all(facts$checks$value[[match("fdis_inside", facts$checks$check)]] > facts$checks$limit[[match("fdis_inside", facts$checks$check)]])
+  - name: "the timing table sets no bull trout rearing window"
+    test: |-
+      !any(grepl("rear", facts$timing$life_stage, fixed = TRUE))
+  - name: "the pick's floor is one of several close-call floors"
+    test: |-
+      length(unique(facts$region$size_min)) > 1 && facts$pick$size_min %in% facts$region$size_min
+  - name: "most close calls carry a near-a-river allowance"
+    test: |-
+      mean(!is.na(facts$region$exc_q)) > 0.5
+  - name: "the best rule without an allowance is a close call"
+    test: |-
+      isTRUE(facts$without$near_river$in_region)
+  - name: "the change table holds through-wetland lines"
+    test: |-
+      any(grepl("through-wetland", facts$change$reason, fixed = TRUE))
+  - name: "the grade is published"
+    test: |-
+      !facts$summary$grade_withheld
+  - name: "the comparison's tuned structure is the door"
+    test: |-
+      facts$draws$structure == "door"
