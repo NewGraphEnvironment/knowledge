@@ -1,5 +1,28 @@
 # Changelog
 
+## knowledge (development version)
+
+- `fraser` is rebuilt through cred from `regions/fraser` and its nine
+  extent collections
+  ([\#374](https://github.com/NewGraphEnvironment/knowledge/issues/374)),
+  so every document carries its Zotero item record and
+  `0150 ACTION=check` reads it: 255 documents, 37,829 chunks, every one
+  `ok`. `data/zotero_key_map.csv` is now read from that record and gives
+  each document its report id and watershed group, the extent
+  collections its item sits in (`fraser` for an item in `regions/fraser`
+  and none of its extent collections), which `0154` reads;
+  `data/corpus_tags.csv` is rewritten from the rebuilt store. Every
+  harvest document with text has a rebuilt counterpart: the 25 whose
+  report the group library held as another document (an appendix, field
+  forms, a lake inventory) or as a scan with no text gained the
+  harvest’s PDF from EcoCat first. The 60 items whose harvest documents
+  were all textless scans leave the corpus tags until their scans are
+  OCRed
+  ([\#437](https://github.com/NewGraphEnvironment/knowledge/issues/437)).
+  `0152`, `0156` and `0153 --from-store`, which read harvest names, are
+  retired, and the harvest store is kept in the bucket’s private
+  archive.
+
 ## knowledge 0.13.2
 
 - Bull trout rearing and spawning get generated research pages, and the
