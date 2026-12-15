@@ -79,3 +79,13 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-15 (resumed on m4)
+
+- Completed: owner's gate answers recorded; members check FREE; `SN` confirmed a seine net; baseline reproduces;
+  #402 (stamp, dirty check, `OGR_CURRENT_DATE`; one group twice, same md5); the seen list (98 lines, four readings put
+  to the owner mid-phase); `.knw_fiss_seen()` with tests; `knw_fiss_nfc(seen =)`; `0250` and the class script; the
+  rerun chain held by `data-raw/fiss_seen_check.R`; research, `CLAUDE.md`, `scripts/README.md`.
+- Commits: 22e4148a, eca35aef, c86a8556, 51279d27, a99035f6, aa3149c7, then the rerun (0220, 0225, 0250, class and
+  grayling tables, 28e8f627) and the prose.
+- Next: Phase 2 (NEWS, `/code-check branch`, #402's final proof, archive, PR).
