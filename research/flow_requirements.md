@@ -145,7 +145,7 @@ coho rows but names no species, so it is cited in the coho `none` notes, not cod
 - **Not comparable with monthly means:**
   - `instantaneous` rows (Tennant, DFO), because a monthly mean hides the low days;
   - `percentile` rows (Hatfield 2003), which need the daily distribution, and Bradford & Heinonen's Q50 (1027),
-    whose page does not say whether it is of monthly means or daily flows.
+    a median, not a mean.
 
   #42 found that the model overstates drought low flows, so a modelled month that clears a need in a dry year is
   weak evidence that the need was met.
