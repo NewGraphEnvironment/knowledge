@@ -17,6 +17,12 @@ bundled data, over Esri's topographic map blended with its shaded relief (fetche
 promotion (`scripts/0335`), or after editing a block; `tests/testthat/test-tuning-report.R` fails until the committed
 pages equal a fresh run.
 
+`public_sweep.py` is the check that nothing public carries a client or project identifier, a host, a database host or
+port, a credential path or a private repository's name (#56, moved here by #411). `python3 -I data-raw/public_sweep.py tree`
+scans the tracked files; `github`, `commits`, `history` and `all` read issue and PR text, a branch's commit messages and
+earlier revisions through `gh`. It prints a line per hit and exits 1 on any. A measured false positive is an
+allowance in `ALLOWED`: a (file, text) pair, so a new hit in an allowed file, or a prefix on an allowed slug, still shows.
+
 Four scripts are checks, not data: each proves that a faster or different path returns what the reference path
 returns, and writes its verdict to `scripts/logs/habitat/`. `walk_bank_check.R` holds the walk's bank rule to fresh's
 `frs_near_river()` on one group (#73). `walk_batch_check.R` holds the batched walk to the one-query-per-start walk on

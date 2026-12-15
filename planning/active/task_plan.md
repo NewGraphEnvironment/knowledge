@@ -44,10 +44,10 @@ was measured on `origin/main` at 160d6046 (2026-12-14, `python3 -I planning/arch
 
 ## Phase 2: Point the documentation at it
 
-- [ ] `CLAUDE.md`: the public-discipline paragraph names `data-raw/public_sweep.py` (not "the #56 archive's"), and says in one clause that an allowance is a (file, text) pair, so a new hit in an allowed file still shows
-- [ ] `planning/backlog.md`'s move 48 entry names the script under `**Touches:**`: point it at `data-raw/public_sweep.py`
-- [ ] A short entry for the sweep in `data-raw/README.md` (what it scans, how to run it, that an allowance is a pair)
-- [ ] Search the tracked tree outside `planning/archive/` for `public_sweep` once more; the #56 archive's README, task plan and reviews (about 40 files cite the old path) are left as they were, and this issue's own archive README says the script moved
+- [x] `CLAUDE.md`: the public-discipline paragraph names `data-raw/public_sweep.py` (not "the #56 archive's"), and says in one clause that an allowance is a (file, text) pair, so a new hit in an allowed file still shows
+- [x] `planning/backlog.md`'s move 48 entry names the script under `**Touches:**`: point it at `data-raw/public_sweep.py`
+- [x] A short entry for the sweep in `data-raw/README.md` (what it scans, how to run it, that an allowance is a pair)
+- [x] Search the tracked tree outside `planning/archive/` for `public_sweep` once more; the #56 archive's README, task plan and reviews (about 40 files cite the old path) are left as they were, and this issue's own archive README says the script moved
 
 ## Phase 3: Verify (a mutation table, in a scratch repository)
 
