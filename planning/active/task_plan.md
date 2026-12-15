@@ -188,7 +188,7 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
   build", a `fraser` build line beside the other cred-built stores, and the `0152`, `0154` and `0156` sections.
   `data-raw/README.md`'s key-map lines and a line for `store_rebuild_compare.R`. Grep `research/` for `fraser` as a
   harvest store.
-- [ ] `planning/backlog.md`: batch 54's Touches line gains `data-raw/store_rebuild_compare.R`, `data-raw/README.md`,
+- [x] `planning/backlog.md`: batch 54's Touches line gains `data-raw/store_rebuild_compare.R`, `data-raw/README.md`,
   `scripts/README.md`, the instructions file, `NEWS.md` and `data/archive_index.csv`.
 - [ ] `NEWS.md` bullet under the development heading.
 - [ ] File the follow-up issue: OCR the `fraser` PDFs the rebuild skips as no text, by the move 39 route, with the

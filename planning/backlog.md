@@ -1113,7 +1113,8 @@ on it, and what move 28's `0153` reads, so move 28 waits on it too. The move is 
 document's watershed group.
 
 **Touches:** `scripts/0154-corpus-tag.R`, `scripts/0156-rag-dedup.R`, `scripts/0161-priority-farm-reconcile.R`,
-`scripts/0152-rag-add-harvest.R`, `scripts/0153-reports-to-zotero.py`, `scripts/0150-store.R`, `data-raw/store_key_map.R`, `data/zotero_key_map.csv`, `data/corpus_tags.csv`
+`scripts/0152-rag-add-harvest.R`, `scripts/0153-reports-to-zotero.py`, `scripts/0150-store.R`, `data-raw/store_key_map.R`, `data/zotero_key_map.csv`, `data/corpus_tags.csv`,
+`data-raw/store_rebuild_compare.R`, `data-raw/README.md`, `data-raw/zotero_upload_check.py`, `scripts/README.md`, the instructions file, `NEWS.md`, `data/archive_index.csv`
 
 ### 55. `research/parameter_sets.md` folded
 
