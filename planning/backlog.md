@@ -231,7 +231,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 33 | #357 | 47: kokanee and sockeye items: duplicates merged, scans OCRed (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/390 | V | 23 | sonnet |
 | - [x] 34 | #358 | 48, 49: Zotero tooling after move 22, every store document joined to its Zotero item (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/379 | W | 23 | opus |
 | - [x] 35 | #382 | 52, 53: `fraser`'s twice-filed reports merged and copies dropped; `pine` and `peace` rebuilt through cred (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/418 | W | 33, 34 | opus |
-| - [ ] 36 | #374 | 54: `fraser` rebuilt through cred (1 issue) | open | W | 35, 40, 42, 45, 50 | opus |
+| - [x] 36 | #374 | 54: `fraser` rebuilt through cred (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/438 | W | 35, 40, 42, 45, 50 | opus |
 | - [x] 37 | #369 | 55: `research/parameter_sets.md` folded (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/393 | X | — | sonnet |
 | - [x] 38 | #394 | 56, 57: workbook catch and effort read again, the class-3 rate on a fresh bcfishobs load (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/421 | Y | — | opus |
 | - [x] 39 | #395 | 58: `habitat_modelling` and `peace` scans OCRed, the catalogue captures merged, the Peace reports' items from their citation files (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/424 | W | 35 | sonnet |
@@ -1118,7 +1118,7 @@ built from a new collection (`0150 ACTION=build` takes collections) or from a ke
 
 ### 54. `fraser` rebuilt through cred
 
-- [ ] Carried by move 36, #374
+- [x] Carried by move 36, #374 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/438)
 
 #374, split from move 34 at its gate (one rebuild issue per store). Every `fraser` harvest report is filed in the group
 library, so a cred build from the nine extent collections and the other members `fraser` holds can replace the harvest
