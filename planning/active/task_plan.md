@@ -76,7 +76,7 @@ baseline (`review-plan.md`); its corrections are folded in below. Mechanism, dec
 
 ## Phase 2: Store read with expectations first
 
-- [ ] For each topic (decision 2): write what we expect the documents to say, then run 2 or 3 queries, logging both
+- [x] For each topic (decision 2): write what we expect the documents to say, then run 2 or 3 queries, logging both
   to `scripts/logs/rag/<date>_query_coho_287.log`, with the hit, miss and partial totals in its header
 - [ ] Read Sandercock 1991 and the Interior Fraser assessments directly for the topics they cover
 
