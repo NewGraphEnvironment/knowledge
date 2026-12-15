@@ -177,7 +177,7 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
   pair under 0.5 explained; every added document in one of the three classes. Expected size: about 300 documents from
   298 PDFs less the skipped set.
 - [x] `ACTION=check STORE=fraser`: every row `ok`, any other explained, logged.
-- [ ] `ACTION=push STORE=fraser CONFIRM=TRUE`, logged; read the push's result, then the manifest's md5, documents and
+- [x] `ACTION=push STORE=fraser CONFIRM=TRUE`, logged; read the push's result, then the manifest's md5, documents and
   chunks against the local file before any verified connect.
 
 ## Phase 3: Downstream on the rebuilt store

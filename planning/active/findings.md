@@ -126,3 +126,5 @@ Found by backlog move 34 (#358), batch 49 (#338).
   differences and `HESXZD5I` (its one PDF, 1.14M characters read against the harvest's 336k). Rebuilt documents:
   207 paired, 19 other PDFs of held items, 29 items `fraser` never held.
 - `ACTION=check`: 255 rows `ok`.
+- Pushed (`scripts/logs/rag/20261215_0150_374_push_fraser.log`, 15:13 UTC): the manifest's `fraser` entry reads 255
+  documents, 37,829 chunks, md5 `3436cf01`, 511,979,520 bytes, `head_sha` `c4cfc1aa`, each equal to the local file.
