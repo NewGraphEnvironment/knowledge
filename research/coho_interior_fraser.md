@@ -8,7 +8,7 @@ for its topic; gaps at the end.
 Each claim is a plain sentence followed by the passage that carries it, quoted verbatim with its citation key and page;
 pages are the printed ones, except those of the 2002 COSEWIC report and of DFO's listing-scenarios summary, which have
 no printed numbers: their pages are the PDF's. Where a source reports another study, the sentence names it, and every
-claim says where it was measured: a BC drainage first, then Washington, Oregon, California or Alaska. Numbers already in
+claim says where it was measured, BC first, or that the source does not say. Numbers already in
 `data/literature_evidence.csv` are cited by data row (row N is file line N + 1), not restated.
 
 Coho life history is read in six files: `coho_spawning.md` (spawning time and site choice), `coho_incubation.md`

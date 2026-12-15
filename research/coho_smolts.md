@@ -7,7 +7,7 @@ for its topic; gaps at the end.
 
 Each claim is a plain sentence followed by the passage that carries it, quoted verbatim with its citation key and
 page; pages are the printed ones. Where a source reports another study, the sentence names it, and every claim says
-where it was measured: a BC drainage first, then Washington, Oregon, California or Alaska. Numbers already in
+where it was measured, BC first, or that the source does not say. Numbers already in
 `data/literature_evidence.csv` are cited by data row (row N is file line N + 1), not restated.
 
 Coho life history is read in six files: `coho_spawning.md` (spawning time and site choice), `coho_incubation.md`
@@ -228,8 +228,8 @@ winter discharge to spawner numbers raised the share of the variation in smolt n
 - **Smolt size in BC streams.** Sandercock lists smolt lengths for Carnation Creek, the Cowichan and Big Qualicum
   rivers and Cultus Lake, but the PDF's text reads smolts as smelts there, so they are not quoted. No held document
   measures smolt size in an interior BC stream.
-- **Interior smolts by stream.** The only interior trap record read here is the Coldwater ponds', and the only
-  interior yield the Coldwater's preliminary estimate.
+- **Interior smolts by stream.** The only interior trap record read here is the Coldwater River main study pond's, in
+  1986, and the only interior yield the Coldwater's preliminary estimate.
 - **Held without a PDF:** Holtby 1988 (the growing-season explanation Bradford et al. cite for northern smolt age)
   and Beechie et al. 1994 (the share of production from tributaries).
 - **Read and not quoted:**

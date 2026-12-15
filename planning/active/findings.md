@@ -113,7 +113,8 @@ through a `crd_zot_snapshot()` copy of `zotero.sqlite`; pages from `cred_pages`.
 | `wigington_etal2006CohoSalmon` | 6 | Coho Salmon Dependence on Intermittent Streams |
 | `zoellick_etalAdultCoho` | 9 | Adult Coho Salmon use of restored side channel habita﻿t |
 
-Not held (decision 3 a, the gaps sections list them): Bisson et al. 1988, Beechie et al. 1994, Holtby 1988,
+Not held (decision 3 a; each file's gaps section lists those that bear on its topic, and Pess et al. 2002, never
+searched, bears on none): Bisson et al. 1988, Beechie et al. 1994, Holtby 1988,
 Bramblett et al. 2002, Swales et al. 1986, Brakensiek & Hankin 2007 (no file); Peterson 1982 and Bradford & Irvine 2000
 as abstracts only (Peterson 1982 here is the riverine-ponds paper, doi 10.1139/f82-173; the held `peterson1982PopulationCharacteristics` is another);
 not searched: Brett 1952, Konecki et al. 1995, Pess et al. 2002.

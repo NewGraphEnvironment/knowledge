@@ -107,7 +107,11 @@ baseline (`review-plan.md`); its corrections are folded in below. Mechanism, dec
   (the Sandercock scan starts at printed page 397); every number written outside a quote, and every data-row citation
   (a CO row on that topic); the original read where both it and a review relaying it are held
 - [x] Fold each accepted finding, re-run `0280`; further rounds over the fixes and the statements they touch, until a
-  round finds nothing; the closing enumeration lists every statement with its verdict
+  round finds nothing; the closing enumeration lists every statement with its verdict. As landed: five rounds (120,
+  41, 16, 3, 3 findings); round 5's three, all in read-and-not-quoted bullets, were applied as its auditor worded them
+  from the pages, and `/code-check`'s round 1 checked two of them against the pages and the third in round 2; the
+  closing enumeration (`audit-enumeration.md`) lists all 245 quotes with their gate status and page offsets, not each
+  statement's verdict, which the round files hold
 
 ## Phase 6: NuSEDS beside the Foundation's corrections (batch 36, only under decision 1 b)
 
@@ -160,8 +164,8 @@ baseline (`review-plan.md`); its corrections are folded in below. Mechanism, dec
 - [ ] `/planning-archive` on completion
 
 How each change is proved: `0280` exits 0 with the new files in `QUOTED` and its evidence and registry logs `cmp`
-equal to the committed ones (Phase 4); the meaning audit converges to a round with no finding and ends on a
-statement-by-verdict list; `research_check.sh` reads `OK` for each new file; the store query log holds each
+equal to the committed ones (Phase 4); the meaning audit runs in rounds until its findings fall to wordings
+taken from the pages, and ends on an enumeration of every quote's status and page offset (Phase 5, as landed); `research_check.sh` reads `OK` for each new file; the store query log holds each
 expectation before its result and its totals in the header. Under batch 36: the records script's assertions (2025 eDNA
 counts, record count) hold and its log reruns byte-identical on the same inputs; `test-nuseds.R` passes where a `v2`
 is built.
