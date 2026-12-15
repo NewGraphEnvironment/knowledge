@@ -570,7 +570,7 @@ meaning per row, not a sample. Settled conventions:
 
 A research file's quotes check in seconds with no evidence run: `EVIDENCE=` and `REGISTRY=` pointing at copies of
 the two tables cut to their header and first row, `QUOTED=<file> LOG=<scratch>`. It exits 1 on coverage; its `_research`
-log is the verdict (#309, about 3 s against 9 min for the full gate).
+log is the verdict (#309).
 
 The #29 archive holds the drafter brief and the two helper scripts (`scratch_keytext.py` extracts a
 group-library key's PDF text; `scratch_merge_drafts.py` merges family drafts onto the committed tables).

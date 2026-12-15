@@ -84,4 +84,4 @@ All five fixed: round 1 of the meaning audit had 130 findings (44, 47, 39), corr
 enumeration and #287's body; the plan says the round files hold findings and statement counts, not verdicts; Pess et
 al. 2002 is said to be named in no gaps section, in findings.md and #287's body; the method sentence reads "every
 measured claim says where, BC first, or that the source does not say"; the enumeration and progress name both
-two-page matches, and the COSEWIC row has four cells. Three of the five sat inside round 1's fixes.
+two-page matches, and the COSEWIC row has four cells. All five sat in text round 1's fixes wrote (round 3 corrected this triage's count of three).

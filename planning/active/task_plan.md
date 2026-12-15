@@ -19,7 +19,7 @@ baseline (`review-plan.md`); its corrections are folded in below. Mechanism, dec
 - **The move splits, by the backlog's rule** (`planning/backlog.md` header: "Split rather than take it all in one
   PR"). #287 alone was one PR's work for bull trout (#198: 170 quotes, three audit rounds); #289 and #285 are each a
   data job of their own. So this PR carries batch 35 unless the owner overrides the rule (decision 1).
-- **A split is recorded the way moves 4, 7, 10 and 23 were**, never in the state cell, which `backlog_moves.sh tick`
+- **A split is recorded the way moves 7, 10 and 23 were**, never in the state cell, which `backlog_moves.sh tick`
   overwrites with the PR URL and whose tick would also mark every batch the batches cell names: on this branch, move
   25's batches cell becomes `35: coho life history (1 issue; batch 36 left unplaced at the gate, recorded in #309's
   body)`, batch 36's carry line stays unticked and reads `- [ ] Carried by move 25, #309; not done there: left unplaced
@@ -101,16 +101,14 @@ baseline (`review-plan.md`); its corrections are folded in below. Mechanism, dec
 
 ## Phase 5: Meaning audit, per statement
 
-- [x] Round 1: reviewer agents (unnamed, each a share of the files) read every statement against its page and write
-  findings to `planning/active/audit-round-1.md`, checking for each: the sentence says no more than its passage;
+- [x] Round 1: reviewer agents (unnamed, each a share of the files) read every statement against its page and write findings to `planning/active/audit-round-1-{a,b,c}.md`, checking for each: the sentence says no more than its passage;
   region, life stage and form; every ellipsis re-read in context; the printed page against the PDF page `0280` logs
   (the Sandercock scan starts at printed page 397); every number written outside a quote, and every data-row citation
   (a CO row on that topic); the original read where both it and a review relaying it are held
 - [x] Fold each accepted finding, re-run `0280`; further rounds over the fixes and the statements they touch, until a
-  round finds nothing; the closing enumeration lists every statement with its verdict. As landed: five rounds (130,
-  41, 16, 3, 3 findings); round 5's three, all in read-and-not-quoted bullets, were applied as its auditor worded them
+  round finds nothing; the closing enumeration lists every statement with its verdict. As landed: five rounds, each round's findings and their disposition in its `audit-round-*.md`; round 5's three, all in read-and-not-quoted bullets, were applied as its auditor worded them
   from the pages, and `/code-check`'s round 1 checked two of them against the pages and the third in round 2; the
-  closing enumeration (`audit-enumeration.md`) lists all 245 quotes with their gate status and page offsets, not each statement's verdict: the round files hold each round's findings and the number of statements it read
+  closing enumeration (`audit-enumeration.md`) tallies the 245 quotes by document (43) with their page offsets, all `verified_text`, not each statement's verdict: the round files hold each round's findings and the number of statements it read
 
 ## Phase 6: NuSEDS beside the Foundation's corrections (batch 36, only under decision 1 b)
 
@@ -154,7 +152,7 @@ baseline (`review-plan.md`); its corrections are folded in below. Mechanism, dec
 
 ## Validation
 
-- [x] Tests pass (`devtools::test()`, NOT_CRAN: 576 blocks, 0 failed, 0 errors, 4 skipped for data not on this machine)
+- [x] Tests pass (`devtools::test()`, NOT_CRAN: 576 blocks, 0 failed, 0 errors, 4 skipped: data or a schema not here, and one opt-in check)
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] `public_sweep.py` (now `data-raw/public_sweep.py`, #411) clean on the branch's tree and commits
 - [x] Every committed log scrubbed of temp and home paths (a grep of the branch's new logs for the temp, private and

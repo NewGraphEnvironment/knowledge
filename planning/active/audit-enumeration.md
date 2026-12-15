@@ -54,6 +54,6 @@ checked by hand: Donas and Saimoto ii and iii are PDF pages 2 and 3, Schweigert 
 | `wigington_etal2006CohoSalmon` | 1 | 512 | 0 |
 
 Meaning, per statement: round 1 read every statement of the six files (315); rounds 2 to 5 read every line their
-predecessor changed and the statements beside it. Findings by round: 130, 41, 16, 3, 3. Round 5’s three sat in
-the read-and-not-quoted bullets, the one place where a file summarises a document without quoting it; they were
+predecessor changed and the statements beside it. Each round's findings and their disposition are in its file. Round 5’s three sat in
+the read-and-not-quoted bullets, where a file summarises a document without quoting it (gaps and read-and-not-quoted bullets do so throughout); they were
 applied as the auditor worded them from the pages, and the Peterson 1982 citation checked in all three documents.

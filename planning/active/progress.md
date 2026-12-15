@@ -32,22 +32,20 @@
 
 ## Phase 5 (meaning audit) and the full gate, 2026-12-15
 
-- Five audit rounds: 130, 41, 16, 3 and 3 findings (round 1 read all 315 statements; each later round read the
+- Five audit rounds, their findings and what was done with each in `audit-round-*.md` (round 1 read all 315 statements; each later round read the
   lines the round before changed). Rounds 2 to 5 each found defects inside the previous round's fixes, most often a
-  dropped hedge, a relayed study's place, or a summary in a read-and-not-quoted bullet. The drafters folded rounds 1
-  and 2; I folded rounds 2 (interior Fraser and smolts) to 5 myself, each finding checked on its page.
-- `audit-enumeration.md`: 245 quotes, all `verified_text`; 42 documents at one page offset each, two quotes matching two PDF pages each, their own page among them.
+  dropped hedge, a relayed study's place, or a summary in a read-and-not-quoted bullet. The drafters folded round 1 and, for spawning, incubation, rearing and overwintering, round 2; I folded round 2 for smolts and interior Fraser, and rounds 3 to 5, each finding checked on its page.
+- `audit-enumeration.md`: 245 quotes, all `verified_text`; 43 documents at one page offset each, two quotes matching two PDF pages each, their own page among them.
 - Full `0280` (d14d6637): exits 0; evidence and registry logs byte-identical to 2026-12-14's; research log 446 + 245.
 - Tests pass (fc8c4083). `public_sweep.py`: tree and commits clean on this branch (the plan's own path pattern
   reworded); the GitHub hits are older issues', none on the four bodies this branch edited.
-- Agents so far: 3 drafters (who also folded rounds 1 and 2 of their files), 10 auditors (3, 3, 2, 1, 1 by round)
+- Agents so far: 3 drafters (who also folded rounds of their files), 10 auditors (3, 3, 2, 1, 1 by round)
   and the code-check reviewers.
 
 
 ## /code-check branch, 2026-12-15 (in progress)
 
-- Round 1 (review-round1.md): 5 findings, all fixed (6292724a). Round 2 (review-round2.md): 5 findings, 3 inside
-  round 1's fixes, all fixed (3f19c8ce); so the loop ends only on an enumeration. Round 3 asks for the mechanism (facts
+- Round 1 (review-round1.md): 5 findings, all fixed (6292724a). Round 2 (review-round2.md): 5 findings, all in text round 1's fixes wrote, all fixed (3f19c8ce); so the loop ends only on an enumeration. Round 3 asks for the mechanism (facts
   typed by hand and restated across the plan, progress, the enumeration, NEWS, README rows and issue bodies) and the
   enumeration of every count, quantifier, list and attribution the branch wrote outside the quoted statements.
 - `CLAUDE.md` gains one line: the research-only `0280` run with stub tables (3 s), which the next round reviews.
