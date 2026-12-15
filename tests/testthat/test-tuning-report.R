@@ -371,6 +371,17 @@ test_that("a pick without the near-a-river allowance prints none, no allowance's
                                                              val = 4))), "allowance")
 })
 
+test_that("a check not run for the stage prints a dash for its value, not NA", {
+  no_fdis <- function(tabs) {
+    tabs$checks <- tabs$checks[tabs$checks$check != "fdis_visits", ]
+    tabs
+  }
+  page <- page_of(fixture_root(key = "BT_spawn", edit = no_fdis), "BT_spawn")
+  row <- grep("^\\| `fdis_inside` \\|", page, value = TRUE)
+  expect_length(row, 1)
+  expect_true(grepl("| \u2014 | \u2014 | not run for this stage |", row, fixed = TRUE))
+})
+
 test_that("a blank timing date prints blank, not NA", {
   page <- page_of(fixture_root(edit = list(tab = "timing", col = "end", row = 1, val = NA)))
   expect_true(has(page, "| AAAA | spawning | 08-01 |  | a_source |"))

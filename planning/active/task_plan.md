@@ -79,13 +79,13 @@ The review found these on stub renders of the published tables (`review-plan.md`
 
 ## Phase 2: Bull trout rearing and spawning pages
 
-- [ ] Bull trout rearing and spawning literature rows chosen and read as "The literature step" says; row, page and
+- [x] Bull trout rearing and spawning literature rows chosen and read as "The literature step" says; row, page and
   verdict in `findings.md`.
-- [ ] `research/tuning/blocks/bull_trout_rearing.yml` and `research/tuning/blocks/bull_trout_spawning.yml`: `walk`,
+- [x] `research/tuning/blocks/bull_trout_rearing.yml` and `research/tuning/blocks/bull_trout_spawning.yml`: `walk`,
   `prior` (life history first; the spawning one links `research/bt_spawning.md`), `left_open`, `not` (the spawning one
   says `bcfishobs_lift` counts presence records, not spawners), any `draws`, the `literature` entries with each line's
   md5, and an expectation for every claim the prose makes.
-- [ ] `KEYS=BT_rear,BT_spawn Rscript data-raw/tuning_reports.R`; the README's two rows gain their links; `grep -n 'NA'`
+- [x] `KEYS=BT_rear,BT_spawn Rscript data-raw/tuning_reports.R`; the README's two rows gain their links; `grep -n 'NA'`
   over both pages; restore one claim's fact (a withheld grade, a reworded expectation) and watch the generator stop.
 - [ ] Disposition table for `research/bull_trout_tuned.md` in `findings.md`.
 - [ ] Commit `git mv research/bull_trout_tuned.md planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/`

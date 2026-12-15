@@ -95,6 +95,32 @@ every key. `grep '\bNA\b'` over the six renders finds none outside the pins tabl
 Restore-the-bug runs: each of nine fixes reverted alone (and the register's old questions) fails its own test, and the
 two pin tests, which fail on any change to the generator.
 
+## Phase 2: bull trout literature rows read against their PDFs (2026-12-15)
+
+PDF text from the #29 archive's `scratch_keytext.py`, copied to the session scratchpad (group 4733734, `pdftotext`);
+each quote found on its page and read with the passage around it. A row is cited only where its species, stage and
+parameter match a part of the rule (#331's rule).
+
+| row | key, page | part | verdict |
+|---|---|---|---|
+| 95 | isaak_etal2015, 2542 | rear gradient max 15 % | verbatim; a network trim for bull trout and cutthroat natal habitat ("<1% of species occurrences"); `bound` max, percent; cited |
+| 107 | isaak_etal2015, 2542 | rear width min 1 m wetted | verbatim; the summer-flow trim the authors equate to a wetted width of 1 m or less; unit wetted, not link's modelled width (said in the prose); cited |
+| 98 | trotter2000, 10 | rear gradient max 22.5 % | verbatim; Trotter's own reading of Ziller's profiles for four last-fish reaches; `resident` holds (same page: stream-resident is the form most likely in the uppermost reaches); cited |
+| 190 | bustard_schell2002, 106 | rear gradient 1-14.5 % | verbatim; 33 Morice locations; a range observed, not a limit (prose says "rearing at"); cited |
+| 105 | dunham_chandler2001, 26 | rear width min 2 m wetted | verbatim; a review of Dunham and Rieman (1999), which the group library does not hold, so cited as the summary it is ("summarising an earlier Boise basin study"); cited |
+| 124 | (none) | rear MAD min | a search record, no PDF: no bull trout MAD floor; Isaak's flow is summer flow; cited for that |
+| 86 | hagen_etal2015, 23 | spawn width min 2 m wetted | verbatim; migratory spawners, the authors' experience and a survey design; cited. Row 496 (hagen_etal2020) is the same lead author's statement, not independent: not cited |
+| 188, 189 | bustard_schell2002, 101 | spawn gradient 1-4 %, width > 7 m | verbatim, one sentence; restating Bustard 1997a and 1999a, which the library does not hold (prose says "citing Bustard's earlier surveys"); width is "channel width"; cited |
+| 85 | cope_morris2001, 21-22 | spawn gradient 0.6, 1.0 % | verbatim, two Wigwam sites with redds (14 and 21); observed, not a limit; cited |
+| 80 | obrien1999, 36 | spawn gradient 1.3 % | verbatim; Houston Creek section II, redds identified; a section average; cited |
+| 82 | obrien1999, 52 | spawn gradient 4 % | verbatim; next page confirms two spawning groups and redds directly below the Poplar Creek falls, habitat the author would have rated poor; cited |
+| 70 | (none) | spawn gradient max | a search record, no PDF: no reach-scale spawning gradient limit in any source searched; cited for that |
+
+Not cited: row 84 (redds not confirmed), 83 (residency, redds not confirmed), 74 (Gill's number is not in the original
+it cites), 72 (Ford's review of a redd-site value), 99 (Trotter restating Watson and Hillman), 106 (a stated belief),
+96 (habitat averages, not a limit). No row needed a fix; nothing in `data/literature_evidence.csv` changed. No bull
+trout row sets a value for the near-a-river allowance, which the spawning prior says.
+
 ## Errors Encountered
 
 | Error | Resolution |

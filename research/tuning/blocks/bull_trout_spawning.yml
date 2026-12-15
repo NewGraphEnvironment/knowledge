@@ -1,0 +1,186 @@
+# The hand-written block of research/tuning/bull_trout_spawning.md. Every prose field is a block scalar; a number in
+# it is a placeholder, {expression}, over the facts (R, evaluated by R/tuning_report.R); every expectation must return
+# one TRUE or the generator stops. Each literature row cited was read against its PDF on 2026-12-15 (#413; row 70
+# records a search that found no value and has no PDF).
+key: |-
+  BT_spawn
+title: |-
+  Bull trout spawning: the tuned rule beside link's `default`
+issues: |-
+  #33, #57, #65, #73, #120, #145, #211, #232, #413; the record of #57 and #73 is archived at `planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md`
+walk: |-
+  link draws bull trout spawning where a stream is at least {num(facts$default$size_min)} m wide and no steeper than
+  {pct(facts$default$grad_max)}, with no allowance for small streams near a river. We asked which rule of stream size,
+  gradient and nearness to a river best predicts where a bull trout caught by electrofishing carried spawner evidence (a
+  fish coded spawning or spent, or mature in August to October), scoring every rule of a grid on watershed groups it was
+  not fitted to. link's rule is not among the close calls: it scores {num(facts$summary$default_ddev, 1)} behind the
+  best, {num(facts$summary$default_ddev / facts$summary$default_se, 1)} standard errors. Every close call allows a
+  gradient of at least {pct(min(facts$region$grad_max))}, and all but {num(sum(is.na(facts$region$exc_q)))} carry the
+  near-a-river allowance. The rule chosen is also the best: {facts$pick$words}, keeping link's width floor. It draws
+  {num(facts$draws$change_pct, 1)} % more spawning than `default` and drops none. Read it as weak: the records are
+  spawner codes on fish caught by electrofishing, not redds, they do not separate in raw rates, and at the stricter bar
+  under "Recommended" the pick is `default` itself.
+prior: |-
+  Bull trout spawn in late summer and fall in cold streams, migratory fish travelling up from rivers and lakes, and the
+  sources put their spawning reaches on low gradients. Cope and Morris ({yr(85)}) surveyed Wigwam River sites holding
+  redds at {facts$lit$r85$value_min} and {facts$lit$r85$value_max} % ({lrow(85)}); O'Brien ({yr(80)}) found redds in
+  Duncan tributary sections averaging {facts$lit$r80$value_min} % ({lrow(80)}), and redds directly below a falls in a
+  creek averaging {facts$lit$r82$value_min} %, in habitat he would have rated poor ({lrow(82)}); and Bustard and Schell ({yr(188)}),
+  citing Bustard's earlier surveys, put every spawning site in the Morice's Gosnell Creek and Thautil River at
+  {facts$lit$r188$value_min} to {facts$lit$r188$value_max} % ({lrow(188)}), in reaches over
+  {facts$lit$r189$value_min} m of channel width ({lrow(189)}). None gives a reach-scale limit ({lrow(70)}), and none
+  sets a value for nearness to a river. On size, Hagen et al. ({yr(86)}) surveyed no stream under
+  {facts$lit$r86$value_min} m wetted width for spawning, which in their experience is the limit migratory spawners use
+  ({lrow(86)}). The expectation, then, is a size floor near link's and a gradient limit no steeper than its
+  {pct(facts$default$grad_max)}. `research/bt_spawning.md` reads the spawner evidence by gradient class, and
+  `research/bull_trout_redds.md` and `research/bull_trout_migration.md` are the background on redds and the spawning
+  run.
+left_open: |-
+  Whether spawner codes can place spawning habitat at all. The tuned rule admits
+  {num(facts$pick$n_in)} of the {num(facts$pick$n_visits)} scored visits, and spawner evidence sits on them at the rate
+  it sits on the rest; the score, which compares visits within each watershed group, is what prefers it. The fold picks
+  of nested selection all keep the width floor and split on the gradient limit (the table under "Nested selection by
+  fold"); nested selection beats `default` on {num(sum(facts$honest$dev_rec < facts$honest$dev_default))} of
+  {num(nrow(facts$honest))} folds; and no other split of the groups into sets recommends this exact rule
+  ({num(facts$summary$seeds_same_rec)} of {num(facts$summary$seeds_n)}). The rule reads no season: the timing table's
+  spawning windows above are not part of it.
+not: |-
+  - **Not where bull trout spawn.** The response is spawner codes on fish caught by electrofishing, where they were
+    caught, not redds; the sources above describe spawning sites, and they sit on gradients link's limit already holds.
+  - **Not a spawning gradient limit.** The close calls run from {pct(min(facts$region$grad_max))} to
+    {pct(max(facts$region$grad_max))}; the pick's {pct(facts$pick$grad_max)} is the best rule's, not a gradient where
+    spawning stops.
+  - **Not backed by the presence records.** The observation records that are not electrofishing visits (presence of
+    any life stage, not spawners) sit less densely, per km drawn, on the tuned rule's habitat than on `default`'s
+    (`bcfishobs_lift`, under "The checks").
+  - **Not tested off the stream lines.** River polygons, wetlands and lakes keep `default`'s tests.
+  - **A rate per visit**, not a count of spawners.
+literature:
+  - row: "86"
+    citation_key: "hagen_etal2015Criticalhabitats"
+    page: "23"
+    variable: "channel_width"
+    parameter: "spawn_channel_width_min"
+    bound: "min"
+    value_min: "2"
+    value_max: ""
+    unit: "m wetted"
+    md5: "11ad8754a7d21c1c7b966b58e18d927b"
+  - row: "189"
+    citation_key: "bustard_schell2002ConservingMorice"
+    page: "101"
+    variable: "channel_width"
+    parameter: "spawn_channel_width_min"
+    bound: "min"
+    value_min: "7"
+    value_max: ""
+    unit: "m"
+    md5: "361b5d019179b930c247002ecc65dfb1"
+  - row: "188"
+    citation_key: "bustard_schell2002ConservingMorice"
+    page: "101"
+    variable: "gradient"
+    parameter: "spawn_gradient_max"
+    bound: "range"
+    value_min: "1"
+    value_max: "4"
+    unit: "percent"
+    md5: "08959d1559d13a23043a3d05cc24fbbc"
+  - row: "85"
+    citation_key: "cope_morris2001WigwamRiver"
+    page: "21-22"
+    variable: "gradient"
+    parameter: "spawn_gradient_max"
+    bound: "range"
+    value_min: "0.6"
+    value_max: "1.0"
+    unit: "percent"
+    md5: "bbf58b0ef625dd4b3308184a26dfc729"
+  - row: "80"
+    citation_key: "obrien1999Duncanbull"
+    page: "36"
+    variable: "gradient"
+    parameter: "spawn_gradient_max"
+    bound: ""
+    value_min: "1.3"
+    value_max: "1.3"
+    unit: "percent"
+    md5: "cbeaa59320f8a1bc3eb3b5aa1c8d509d"
+  - row: "82"
+    citation_key: "obrien1999Duncanbull"
+    page: "52"
+    variable: "gradient"
+    parameter: "spawn_gradient_max"
+    bound: ""
+    value_min: "4"
+    value_max: "4"
+    unit: "percent"
+    md5: "d391859acfc4c5035925b873f70be870"
+  - row: "70"
+    citation_key: ""
+    page: ""
+    variable: "gradient"
+    parameter: "spawn_gradient_max"
+    bound: ""
+    value_min: ""
+    value_max: ""
+    unit: ""
+    md5: "281bf67e70b3943710b711042a1a149e"
+sources:
+  - name: "checks"
+    path: "data/compare/BT_spawn_checks.csv"
+allow:
+  - text: "planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md"
+    why: "the archived record's path, which carries its date and issue"
+expect:
+  - name: "the response is spawner evidence"
+    test: |-
+      facts$summary$response == "S"
+  - name: "link's default is outside the region"
+    test: |-
+      !facts$summary$default_in_region
+  - name: "every close call is steeper than default"
+    test: |-
+      min(facts$region$grad_max) > facts$default$grad_max
+  - name: "all but a few close calls carry the near-a-river allowance"
+    test: |-
+      sum(is.na(facts$region$exc_q)) >= 1 && mean(!is.na(facts$region$exc_q)) > 0.9
+  - name: "the pick is the best rule, keeps default's width floor and carries the allowance"
+    test: |-
+      facts$pick$rule == facts$best$rule && facts$pick$size_var == "width" && facts$pick$size_min == facts$default$size_min && !is.na(facts$pick$exc_q)
+  - name: "the tuned rule draws more and drops none"
+    test: |-
+      facts$draws$change_pct > 0 && facts$draws$lost_km == 0
+  - name: "at the stricter bar the pick is default itself"
+    test: |-
+      all(facts$thresholds$rule_196 == facts$default$rule)
+  - name: "raw rates do not separate: within a point of each other inside and outside the tuned rule"
+    test: |-
+      abs(facts$pick$raw_rate_in - facts$pick$raw_rate_out) < 0.01
+  - name: "default carries no near-a-river allowance"
+    test: |-
+      is.na(facts$default$exc_q)
+  - name: "every source's spawning gradient is within default's limit"
+    test: |-
+      all(as.numeric(c(facts$lit$r85$value_max, facts$lit$r80$value_min, facts$lit$r82$value_min, facts$lit$r188$value_max)) / 100 <= facts$default$grad_max)
+  - name: "the cited spawning size floors are at least default's"
+    test: |-
+      as.numeric(facts$lit$r86$value_min) >= facts$default$size_min && as.numeric(facts$lit$r189$value_min) >= facts$default$size_min
+  - name: "every fold pick keeps the width floor"
+    test: |-
+      all(grepl(paste0("^width>=", facts$default$size_min, "\\|"), facts$honest$rule))
+  - name: "the fold picks split on the gradient limit"
+    test: |-
+      length(unique(sub(".*g<=([0-9.]+).*", "\\1", facts$honest$rule))) > 1
+  - name: "no other split recommends the exact rule"
+    test: |-
+      facts$summary$seeds_same_rec == 0
+  - name: "bcfishobs_lift points away, and its whole interval is below zero"
+    test: |-
+      identical(facts$checks$direction[facts$checks$check == "bcfishobs_lift"], FALSE) && facts$src$checks$lift_hi[facts$src$checks$check == "bcfishobs_outside" & facts$src$checks$rule == paste0(facts$draws$structure, "_minus_default")] < 0
+  - name: "the timing table holds bull trout spawning windows"
+    test: |-
+      any(facts$timing$life_stage == "spawning")
+  - name: "the grade is published"
+    test: |-
+      !facts$summary$grade_withheld

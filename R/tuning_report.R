@@ -728,7 +728,11 @@
   ck <- facts$checks
   reg <- facts$register
   vfmt <- function(x) {
-    one_v <- function(v) .knw_fmt(v, if (is.na(v) || abs(v - round(v)) < 1e-9) NULL else if (abs(v) >= 10) 1 else 3)
+    # a check not run for the stage has no value: a dash, as the README writes one
+    one_v <- function(v) {
+      if (is.na(v)) return("\u2014")
+      .knw_fmt(v, if (abs(v - round(v)) < 1e-9) NULL else if (abs(v) >= 10) 1 else 3)
+    }
     if (length(x) == 1L && is.null(names(x))) return(one_v(x))
     paste0(names(x), " ", vapply(x, one_v, ""), collapse = ", ")
   }
