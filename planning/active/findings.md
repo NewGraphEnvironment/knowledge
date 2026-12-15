@@ -50,6 +50,73 @@ CU-DU decoder with its NOTICE row; the eDNA verdict definitions. Members: #289, 
 - This Mac has Zotero (`~/Zotero/zotero.sqlite`) and cred 0.17.0; the worktree has no `data/rag/`, so the build pulls
   `coho` from the bucket with a verified connect.
 
+## The `coho` store's documents (2026-12-15, md5 03b9f042, 55 documents)
+
+Each document's item from the store's own record (`cred_items`), its citation key resolved inside group 4733734
+through a `crd_zot_snapshot()` copy of `zotero.sqlite`; pages from `cred_pages`.
+
+| citation key | pages | title |
+|---|---|---|
+| `agrawal_etalPREDICTINGPOTENTIAL` | 33 | PREDICTING THE POTENTIAL FOR HISTORICAL COHO, CHINOOK AND STEELHEAD HABITAT IN NORTHERN CA |
+| `anderson_etal2013Dispersaltributary` | 13 | Dispersal and tributary immigration by juvenile coho salmon contribute to spatial expansio |
+| `arbeider_etal2020InteriorFraser` | 222 | Interior Fraser Coho Salmon Recovery Potential Assessment |
+| `bradford_etal1997EmpiricalReview` | 16 | Empirical Review of Coho Salmon Smolt Abundance and the Prediction of Smolt Production at |
+| `bradford_wood2004reviewbiological` | 52 | A review of biological principles and methods involved in setting minimum population sizes |
+| `burnett_etal2007DISTRIBUTIONSALMONHABITAT` | 15 | DISTRIBUTION OF SALMON-HABITAT POTENTIAL RELATIVE TO LANDSCAPE CHARACTERISTICS AND IMPLICA |
+| `bustard_narver1975AspectsWinter` | 14 | Aspects of the Winter Ecology of Juvenile Coho Salmon (Oncorhynchus kisutch) and Steelhead |
+| `committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment` | 44 | COSEWIC assessment and status report on the coho salmon Oncorhynchus kisutch (Interior Fra |
+| `decker_etal2014AssessmentInterior` | 76 | Assessment of the Interior Fraser Coho Salmon (Oncorhynchus kisutch) Management Unit Relat |
+| `decker_irvine2013PreCOSEWICAssessment` | 67 | Pre-COSEWIC Assessment of Interior Fraser Coho Salmon (Oncorhynchus kisutch) |
+| `departmentoffisheriesandoceans1996Fraserriver` | 22 | Fraser river coho salmon |
+| `donas_newman2006BulkleyRiver` | 177 | Bulkley River Watershed Overwintering Study 2005 - 2006 |
+| `donas_newman2007BulkleyRiver` | 149 | Bulkley River Watershed Overwintering Study 2006 - 2007 |
+| `donas_newman2008BulkleyRiver` | 138 | Bulkley River Watershed Overwintering Study 2007 - 2008 |
+| `donas_newman2010BulkleyRiver` | 137 | Bulkley River Watershed Overwintering Study 2009 - 2010 |
+| `donas_saimoto1999UpperBulkley` | 459 | Upper Bulkley River and Toboggan Creek Overwintering Studies |
+| `ebersole_etal2006JuvenileCoho` | 17 | Juvenile Coho Salmon Growth and Survival across Stream Network Seasonal Habitats |
+| `ebersole_etal2009ModelingStream` | 17 | Modeling Stream Network‐Scale Variation in Coho Salmon Overwinter Survival and Smolt Size |
+| `fisheriesandoceanscanada2013ProceedingsPacific` | 31 | Proceedings of Pacific regional peer review of the Pre-COSEWIC assessment of Interior Fras |
+| `fisheriesandoceanscanada2014AssessmentInterior` | 11 | Assessment of the Interior Fraser River Coho Salmon Management Unit |
+| `fisheriesandoceanscanada2019RecoveryPotential` | 23 | Recovery Potential Assessment - Interior Fraser Coho (Oncorhynchus kisutch) |
+| `fisheriesandoceanscanada2021ProceedingsPacific` | 25 | Proceedings of the Pacific Regional Peer Review on Recovery Potential Assessment - Interio |
+| `fisheriesandoceanscanada2026SpeciesRisk` | 4 | Species at Risk Act management scenarios summary for Coho Salmon: Interior Fraser populati |
+| `folkes_etal2005Scientificadvice` | 51 | Scientific advice for input to the Allowable Harm Assessment for Interior Fraser Coho Salm |
+| `holtby_scrivener1989Observedsimulated` | 208 | Observed and simulated effects of climatic variability, clear-cut logging, and fishing on |
+| `interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy` | 146 | Conservation strategy for coho salmon (Oncorhynchus kisutch), interior Fraser River popula |
+| `irvineInteriorFraser` | 7 | Interior Fraser River Coho Salmon |
+| `irvine_etal2000StockStatus` | 49 | Stock Status and Genetics of Coho Salmon from the Interior Fraser River |
+| `irvine_etal20012001Stock` | 68 | 2001 Stock Status Assessment of Coho Salmon from the Interior Fraser River |
+| `lusardi_etal2020Oversummergrowth` | 12 | Oversummer growth and survival of juvenile coho salmon ( Oncorhynchus kisutch ) acr |
+| `manhard_etal2018Estimatingfreshwater` | 84 | Estimating freshwater productivity, overwinter survival, and migration patterns of Klamath |
+| `mcmahon1983Habitatsuitability` | 40 | Habitat suitability index models: coho salmon |
+| `mull_wilzbach2007SelectionSpawning` | 12 | Selection of Spawning Sites by Coho Salmon in a Northern California Stream |
+| `nickelson_etal1992SeasonalChanges` | 12 | Seasonal Changes in Habitat Use by Juvenile Coho Salmon ( Oncorhynchus kisutch ) in |
+| `parkinson_etal2017EvidenceFreshwater` | 8 | Evidence for Freshwater Residualism in Coho Salmon, Oncorhynchus kisutch, From a Wa |
+| `pess_etal2011InfluencesBody` | 16 | The Influences of Body Size, Habitat Quality, and Competition on the Movement and Survival |
+| `peterson1982PopulationCharacteristics` | 8 | Population Characteristics of Juvenile Coho Salmon (Oncorhynchus kisutch) Overwintering in |
+| `pollock_etal2004ImportanceBeaver` | 12 | The Importance of Beaver Ponds to Coho Salmon Production in the Stillaguamish River Basin, |
+| `porter_etal2000PredictiveModels` | 11 | Predictive Models of Fish Species Distribution in the Blackwater Drainage, British Columbi |
+| `quinn_peterson1996influencehabitat` | 10 | The influence of habitat complexity and fish size on over-winter survival and growth of in |
+| `reeves_etal1989Identificationphysical` | 24 | Identification of physical habitats limiting the production of coho salmon in western Oreg |
+| `regionalcohoresponseteam1998CohoSalmon` | 508 | Coho Salmon: Final Report of the Coho Response Team |
+| `richter_kolmes2005MaximumTemperature` | 28 | Maximum Temperature Limits for Chinook, Coho, and Chum Salmon, and Steelhead Trout in the |
+| `roni_etal2002ReviewStreama` | 20 | A Review of Stream Restoration Techniques and a Hierarchical Strategy for Prioritizing Res |
+| `rosenfeld_etal2000Habitatfactors` | 10 | Habitat factors affecting the abundance and distribution of juvenile cutthroat trout (Onco |
+| `rosenfeld_etal2008EffectsSide` | 12 | Effects of Side Channel Structure on Productivity of Floodplain Habitats for Juvenile Coho |
+| `sandercock1991LifeHistory` | 49 | Life History of Coho Salmon (Oncorhynchus kisutch) |
+| `schweigert_etal2017COSEWICassessmenta` | 61 | COSEWIC assessment and status report on the Coho salmon, Oncorhynchus kisutch, interior Fr |
+| `sharma_hilborn2001Empiricalrelationships` | 11 | Empirical relationships between watershed characteristics and coho salmon (Oncorhynchus ki |
+| `sheffieldREARINGCOHO` | 112 | REARING COHO SALMON (Oncorhynchus kisutch) SURVEYS OF 16 |
+| `solazzi_etal2000Effectsincreasing` | 9 | Effects of increasing winter rearing habitat on abundance of salmonids in two coastal Oreg |
+| `swales_levings1989RoleOffChannela` | 12 | Role of Off-Channel Ponds in the Life Cycle of Coho Salmon ( Oncorhynchus kisutch ) and Ot |
+| `westworthassociatesenvironmentalltd_20011996Reconnaissance` | 71 | A (1996) Reconnaissance Level Fish and Fish Habitat Inventory of Portions of the Chilako a |
+| `wigington_etal2006CohoSalmon` | 6 | Coho Salmon Dependence on Intermittent Streams |
+| `zoellick_etalAdultCoho` | 9 | Adult Coho Salmon use of restored side channel habita﻿t |
+
+Not held (decision 3 a, the gaps sections list them): Bisson et al. 1988, Beechie et al. 1994, Holtby 1988,
+Bramblett et al. 2002, Swales et al. 1986, Brakensiek & Hankin 2007 (no file); Peterson 1982 and Bradford & Irvine 2000
+as abstracts only (Peterson 1982 here is the riverine-ponds paper, doi 10.1139/f82-173; the held `peterson1982PopulationCharacteristics` is another);
+not searched: Brett 1952, Konecki et al. 1995, Pess et al. 2002.
 ## Errors Encountered
 
 | Error | Resolution |

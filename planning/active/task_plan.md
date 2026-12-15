@@ -43,49 +43,35 @@ baseline (`review-plan.md`); its corrections are folded in below. Mechanism, dec
   Its rounds and `/code-check`'s together will pass the bound of about five agents per task (#198 used 11): the build
   says so and reports the count.
 
-## Open decisions
+### Answered at the plan gate (#309's body, 2026-12-15, OWNER)
 
-1. **Does this PR carry only batch 35, as the backlog's split rule says?** The rule splits a move that is more than one PR; #287 alone was one PR's work for bull trout, and #289 and #285 are each a data job of their own.
-   - (a) **Recommended:** batch 35 (#287) only; #289 and #285 left unplaced for the next sweep to fold into another move
-   - (b) override the rule: both batches in this PR, three issues and two kinds of review in one diff, with this plan reviewed again before Phases 7 and 8 are built
-2. **Which topics does coho life history cover, BC first?** Each topic or pair becomes one `research/coho_<topic>.md` file, in place of the one `research/coho_life_history.md` the issue and backlog name.
-   - (a) **Recommended:** #287's six: spawning time and site choice; incubation and emergence; fry and juvenile rearing by season; overwintering; smolt age and migration; the interior Fraser stock against coastal coho
-   - (b) a narrower set, named in the answer
-3. **Are the missing PDFs filed before the drafting?** Not held: Bisson et al. 1988, Beechie et al. 1994, Holtby 1988, Bramblett et al. 2002, Swales et al. 1986, Brakensiek & Hankin 2007, and Peterson 1982 and Bradford & Irvine 2000 (abstract only); not yet searched: Brett 1952, Konecki et al. 1995, Pess et al. 2002. Filing Holtby 1988's or Brakensiek & Hankin's PDF makes `0280` refuse evidence rows 1137, 1138 and 1141, which quote their abstracts, until those rows are re-quoted from the papers and audited.
-   - (a) **Recommended:** draft from the 55 documents `coho` holds now and list the missing works under each file's gaps
-   - (b) file those with an open copy first (member rows' `pdf` cells for the six held without a file, the two abstract-only additions rows' `pdf` cells, new additions rows for the rest), update and push every store built from their collections, and re-quote and audit the evidence rows their PDFs unlock, then draft
-4. **Only if decision 1 is (b): where do the Foundation's NuSEDS flags go?** The records stay as DFO wrote them in every case.
-   - (a) **Recommended:** `research/` only, in a new `research/nuseds_corrections.md`, with the flag list as a log under `scripts/logs/`
-   - (b) a separate tracked table beside `knowledge/nuseds/v1`
-   - (c) a column of a new published version, `v2` (the `R/nuseds_records.R`, `scripts/0340-nuseds-build.R`, `data/nuseds_release.csv`, `data/nuseds_README.md`, `scripts/README.md` and `CLAUDE.md` changes a new version brings)
-5. **Only if decision 1 is (b): is the Foundation's CU-DU decoder tracked?**
-   - (a) **Recommended:** read at run time from its pinned commit over HTTPS, nothing tracked
-   - (b) a tracked copy, `data/cu_du_decoder.csv`, with its row in `inst/NOTICE.md`
-6. **Only if decision 1 is (b): the eDNA verdicts, as #289 drafts them?** A detection is 4 or more droplets.
-   - (a) **Recommended:** detection; negative only where the lab's amplification control passed; untested where no control was reported or it failed
-   - (b) another definition, given in the answer
+1. **Batch 35 only (a).** #287 in this PR; #289 and #285 left unplaced for the next sweep.
+2. **#287's six topics (a):** spawning time and site choice; incubation and emergence; fry and juvenile rearing by
+   season; overwintering; smolt age and migration; the interior Fraser stock against coastal coho.
+3. **Draft from what `coho` holds (a);** the missing works listed under each file's gaps, nothing filed.
+4. to 6. **(a) each,** moot under decision 1 (a): Phases 6 and 7 are not built.
 
 ## Phase 1: The coho store, and the missing PDFs where filed (batch 35)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 309 <branch> --batch 35` (T from
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 309 <branch> --batch 35` (T from
   `soul_published_tree`); on a non-zero exit or any line but `FREE`, build nothing of this batch: write the line
   under `## Open decisions` and stop
-- [ ] Read the owner's answers in #309's body (its last `### Answered at the plan gate`), record them under
+- [x] Read the owner's answers in #309's body (its last `### Answered at the plan gate`), record them under
   "Decided at the gate", and take them out of `## Open decisions` (the heading goes with the last one)
-- [ ] Bring `data/rag/coho.duckdb` into the worktree with `cred::crd_store_connect("coho")`, verified against the
+- [x] Bring `data/rag/coho.duckdb` into the worktree with `cred::crd_store_connect("coho")`, verified against the
   bucket manifest: md5 `03b9f0427fd1b889bbfbc377845cfe1c`, 55 documents (move 39's push of 2026-12-15)
-- [ ] Only under decision 3 (b): search each missing work for an open copy (author and institution pages,
+- [x] (not built: decision 3 a) Only under decision 3 (b): search each missing work for an open copy (author and institution pages,
   "<title> pdf"); set the `pdf` cell of the six member rows held without a file (`data/coho_members.csv`) and of the
   two abstract-only additions rows (`data/coho_additions.csv`), add additions rows for the rest after searching the
   group for a copy; check each DOI row's built title and creators against its PDF; `0270 --dry-run` then live
   (`--collection coho --parent 9U54XAND`)
-- [ ] Only under decision 3 (b), once Zotero has synced: find each changed item's collections through a guarded copy of
+- [x] (not built: decision 3 a) Only under decision 3 (b), once Zotero has synced: find each changed item's collections through a guarded copy of
   `zotero.sqlite` (not the live file) and, for every store built from them (`coho` and `habitat_modelling` at least),
   `0150 ACTION=update` with the store's whole build list (`scripts/README.md`), `ACTION=check` (`changed` on the 13 kept
   `coho` documents is move 39's, expected), `ACTION=push CONFIRM=TRUE`, each push's result read before a verified
   connect; re-quote evidence rows 1137, 1138 and 1141 from the papers and audit them per row, as CLAUDE.md's drafting
   section says
-- [ ] List the store's documents with their citation keys, resolved inside group 4733734, into `findings.md`; the
+- [x] List the store's documents with their citation keys, resolved inside group 4733734, into `findings.md`; the
   works still not held go to the gaps
 
 ## Phase 2: Store read with expectations first
