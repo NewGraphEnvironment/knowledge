@@ -5,9 +5,9 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `395-backlog-move-39-habitat-modelling-and-pe` off origin/main
 - Scaffolded PWF baseline from issue #395 with the drafted phases
-- Next: parked 2026-12-14; paste the block under ### Resume
+- Next: the parked resume block (consumed, see below) started the run 2026-12-15
 
-The parked resume block ran on 2026-12-14 and 2026-12-15 (its commands named home-directory paths, so it is removed here); the run is recorded below.
+The parked resume block started this run (its commands named home-directory paths, so it is removed here); the run is recorded below.
 
 ## Phases 1 to 3, 2026-12-15
 - Completed: gate answer for #318 recorded (option a); members re-checked FREE; 4 stores pulled and baselined; 20 scans OCRed (page counts equal, low-word pages looked at); 27 verdict rows and one rewritten `why`; `0275` dry run, live, no-op (142 rows, 0 not done) and a read back of every write

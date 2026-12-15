@@ -138,7 +138,7 @@ the embedder answering.
 - Phase 1 baselines: four stores pulled from the bucket, md5s equal the manifest (`coho` f49860b5, `peace` adb6539b,
   `bull_trout_grayling` 23594d79, `habitat_modelling` 5f0e1741); documents 53, 98, 208, 511; none holds any of the 20
   scans (the grayling scan included). Origin sets saved before the update in the session scratch directory. `0275`
-  baseline 115 rows, 0 not done. Public sweep `tree` baseline: db 1, host 33, local_path 2, private_repo 12,
+  baseline 115 rows, 0 not done. Public sweep `tree` baseline: db 1, host 33, local_path 2 (the parked resume block in `progress.md`, removed by code-check round 1: 0 since), private_repo 12,
   project_repo 5. All 20 local PDFs matched the server's md5s.
 - Phase 2: `ocrmypdf --deskew --language eng`, 20 outputs, every page count equals its source's. The 363-page
   damaged-xref file OCRed in 64 s to 56,167 words. Pages with under 8 words, all looked at (montages): blank
@@ -168,4 +168,4 @@ the embedder answering.
   members file holds a catalogue key); `scripts/README.md` and `NEWS.md` say the 20 scans are text in their stores; a grep of
   `scripts/README.md`, `CLAUDE.md`, `research/` and the repository's tracked text found no sentence the update makes false
   (the earlier NEWS entry that names the 17 scans as skipped is history). Public sweep `tree` after the change: db 1,
-  host 33, local_path 2, private_repo 12, project_repo 5, the Phase 1 counts; `commits` no hits.
+  host 33, local_path 2, private_repo 12, project_repo 5, the Phase 1 counts (local_path is 0 after round 1's removal of the resume block); `commits` no hits.

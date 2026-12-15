@@ -47,7 +47,7 @@ No plan gate in this pane (parked for the coordinator's plan gate). These are me
 - [x] From each pulled store, read-only, save the set of `documents.origin` to the scratch directory: `0150` prints no
       list of added documents, so the added ones are the difference of two sets (review)
 - [x] Record the public sweep's `tree` counts before any change (measured 2026-12-14: db 1, host 33, private_repo 12,
-      project_repo 5, and local_path 2, both from the resume block in `progress.md`); its exit status is no gate, only a
+      project_repo 5, and local_path 2, both from the resume block in `progress.md`, which code-check round 1 removed: 0 now); its exit status is no gate, only a
       rise is (review)
 - [x] Copy the main checkout's `data/rag/ocr/` cache (keyed by PDF md5) into the worktree, so `0280` re-OCRs only what
       changed
