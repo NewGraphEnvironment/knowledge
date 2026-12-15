@@ -787,7 +787,8 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
 - **Don't harvest NGE's own reports from EcoCat** — they're stale; sync from the repo instead.
 - **An EcoCat report is usually SEVERAL documents** — 3 to 19 observed (report `163` has 19): main
   report, appendices, 1:20k map sheets, and `.xls`/`.zip` data files. The harvest workflows take only
-  the **first** PDF, so the rag store holds one document's text per report; `0153` files the main PDF and the data
-  files to Zotero (every document with `--all-docs`). Two consequences: (a) the first PDF is not always the main report — report `52264`'s is
+  the **first** PDF; `0153` files the main PDF and the data files to Zotero (every document with `--all-docs`), and
+  `fraser` is built from what it files, so the store holds each report's main PDF, and another PDF only where one was
+  filed (#374 filed the document the harvest had taken where it was not the main one). Two consequences: (a) the first PDF is not always the main report — report `52264`'s is
   `Appendix1`; (b) the FPCI form spreadsheets carrying per-site *no fish captured* comments and the
   inventory map sheets are **not** in the rag. Widening the harvest to all documents is open work.

@@ -52,7 +52,7 @@
 #     no citation key or no PDF attachment are absent; build names each one
 #     (a standalone PDF a keyed item of the build also holds is not listed, #122), and cred
 #     skips a PDF it reads no text from, naming it only in a warning.
-#     data-raw/store_rebuild_compare.R lists those skipped from fraser's build list.
+#     For fraser's rebuild, data-raw/store_rebuild_compare.R listed them (#374; their OCR is #437).
 #   - The source of truth is s3://fresh-bc/rag/ (options(cred.store_source) in
 #     .Rprofile). Pull with cred::crd_store_connect("<store>"); a local write
 #     (a build or an update here) must be followed by ACTION=push, because

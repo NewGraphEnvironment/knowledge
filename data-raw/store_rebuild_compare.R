@@ -37,7 +37,7 @@ for (f in c(f_old, f_new)) if (!file.exists(f)) stop("store not found: ", f)
 RE_STORAGE <- "^.*/(storage/[A-Z0-9]{8}/[^/]+)$"
 LOW <- 0.5
 
-# share of a's 5-word shingles that occur in b (NA when a has none), the words split as store_key_map.R splits them
+# share of a's 5-word shingles that occur in b (NA when a has none), the words split on runs outside A-Z, a-z and 0-9
 shingles <- function(x, k = 5L) {
   w <- tolower(unlist(strsplit(x, "[^A-Za-z0-9]+")))
   w <- w[nzchar(w)]
