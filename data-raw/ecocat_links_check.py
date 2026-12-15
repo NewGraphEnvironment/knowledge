@@ -12,7 +12,7 @@ Each page is read three ways:
   new     0153's report_page(), with its fetch() replaced by the bytes already fetched;
   old     the pattern before #399 (no terminator), encoded as report_page() does;
   parser  the stdlib HTMLParser: each href, stripped, holding /pub/acat/documents/r<id>/ and ending
-          (case ignored) in a listed extension, encoded the same way.
+          (case ignored) in a listed extension (LISTED: DOC_RE's, `.xlsm` since #407), encoded the same way.
 
 Pass conditions (exit status 1 when one fails):
   1. new equals parser on every fetched page. A mismatch where the match ends fails; any other
@@ -47,9 +47,11 @@ z = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(z)
 
 OLD_RE = re.compile(r'/pub/acat/documents/r\d+/[^"\']+?\.(?:pdf|zip|xls|xlsx|doc|docx|csv|txt)', re.I)
-LISTED = (".pdf", ".zip", ".xls", ".xlsx", ".doc", ".docx", ".csv", ".txt")
+# OLD_RE stays the pattern as it was before #399 (no .xlsm, no terminator); LISTED and AFTER_EXT are what 0153 reads now,
+# .xlsm among them since #407
+LISTED = (".pdf", ".zip", ".xls", ".xlsx", ".xlsm", ".doc", ".docx", ".csv", ".txt")
 # a listed extension the name goes on past without another word character or dot (`.pdf?x=1`, `.pdf;id=1`, `.pdf final`)
-AFTER_EXT = re.compile(r"\.(?:pdf|zip|xls|xlsx|doc|docx|csv|txt)(?![\w.])", re.I)
+AFTER_EXT = re.compile(r"\.(?:pdf|zip|xls|xlsx|xlsm|doc|docx|csv|txt)(?![\w.])", re.I)
 DOCPATH = re.compile(r"/pub/acat/documents/r\d+/")
 
 
