@@ -43,3 +43,12 @@
 - Agents so far: 3 drafters (who also folded rounds 1 and 2 of their files), 10 auditors (3, 3, 2, 1, 1 by round)
   and the code-check reviewers.
 
+
+## /code-check branch, 2026-12-15 (in progress)
+
+- Round 1 (review-round1.md): 5 findings, all fixed (6292724a). Round 2 (review-round2.md): 5 findings, 3 inside
+  round 1's fixes, all fixed (3f19c8ce); so the loop ends only on an enumeration. Round 3 asks for the mechanism (facts
+  typed by hand and restated across the plan, progress, the enumeration, NEWS, README rows and issue bodies) and the
+  enumeration of every count, quantifier, list and attribution the branch wrote outside the quoted statements.
+- `CLAUDE.md` gains one line: the research-only `0280` run with stub tables (3 s), which the next round reviews.
+- Next: fold round 3; run 4b's verdict block; `/planning-archive`; `/gh-pr-push` (PR closes #287 and #309).
