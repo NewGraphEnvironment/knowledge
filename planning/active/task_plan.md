@@ -223,7 +223,7 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion; its README carries the Measurement (documents, chunks, md5 before and after,
   skipped and added counts, the archived harvest copy) and the Evidence prefix `scripts/logs/rag/<yyyymmdd>_0150_374_*`
-- [ ] The public sweep holds at its baseline (`public_sweep.py` from the #56 archive) over the branch
+- [x] The public sweep holds at its baseline (`public_sweep.py` from the #56 archive) over the branch
 
 How each change is proved: the map (against an unchanged baseline) and `corpus_tags.csv` reproduced on the harvest
 store, and the cred branch run on `pine`, before the build (Phase 1); the comparison and check logs for the build; the

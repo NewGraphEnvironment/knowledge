@@ -141,3 +141,13 @@ Found by backlog move 34 (#358), batch 49 (#338).
   fish-sampling 38 to 58). Report ids 258 to 201: the 60 that leave are the items whose harvest documents were all
   textless, which held no tags; 33 of them were farmed, so farmed report ids read 163 to 130. They return when their
   scans are OCRed (the follow-up issue).
+
+## Validation, 2026-12-15
+
+- `devtools::test()`: 0 failed, 0 errors, 3,091 passed, 4 skipped (each a machine-local input absent here).
+- `/code-check branch`: six rounds, ended on an enumeration (`review-verdict.md`). Round 1: 0161 and a joined farm
+  code. Rounds 2 to 5: copies of changed facts in the prose (2, 5, 9 and 4 stale), rounds 3 to 5 each finding one
+  inside the previous fix; the EcoCat gotcha's store clause and the build-list description, each found short twice,
+  were cut to their verified claims. Round 6: 23 copies at HEAD, none stale.
+- `public_sweep.py tree` at the base e0eafede and at HEAD: the same counts once the consumed resume block (two home
+  paths) left `progress.md`; `commits`: no hits.
