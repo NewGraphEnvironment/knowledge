@@ -134,7 +134,7 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
   the extent read from collection membership (not stored) and stops unless the name's extent is among them for every
   item in an extent collection, listing the 21 in `regions/fraser` alone: the collection rule's check before the build.
   An `OUT=` path lets it write elsewhere. Rewrite its header (it says the map retires with #374).
-- [ ] Commit, rerun on the harvest `fraser`: every row equal to the baseline but the new column, and that column the
+- [x] Commit, rerun on the harvest `fraser`: every row equal to the baseline but the new column, and that column the
   name's extent on all 255 harvest rows; commit the map.
 - [ ] `scripts/0154-corpus-tag.R`: `watershed_group_code` from the map's column, the document key as the map keys it,
   `origin_kind` `cred` decided by origin path first, the one-to-one stop for a cred-built store, a stop on any document
