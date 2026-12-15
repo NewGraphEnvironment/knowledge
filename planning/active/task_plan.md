@@ -105,6 +105,21 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
     b. Keep them, each refusing a cred-built store and naming that route: they stay usable on a harvest store built
        again some day, and `0156` can then run on no store at all.
 
+## Open decisions
+
+6. Harvest text the rebuild does not carry (decision 4a: "any further case the comparison finds is listed and put
+   to the owner before the push"). The first build (2026-12-15, 230 documents) carries no text for 25 harvest
+   documents that held some: 18 pairs whose rebuilt document is another document of the report (the harvest took an
+   appendix, field forms, a lake inventory or a cross-section sheet; 0153 filed the main report), and 7 items whose
+   filed PDF reads no text where the harvest's did (`HESXZD5I` among them, its file not yet synced). The other 15
+   pairs under 0.5 are one document read by two readers.
+    a. Attach the harvest's document to each of the 25 items (recommended): its EcoCat page read again, the PDF whose
+       text matches the harvest document found by shingle overlap, uploaded onto the item through 0153's `attach()`,
+       then a sync, `ACTION=update` with the build list, the comparison rerun, and the push.
+    b. Push as built: the 25 documents' text leaves the store (it stays in the archived harvest copy), each listed in
+       the archive README.
+    c. Restore only the 7 items left with no text at all, and accept the 18 whose main report the store now holds.
+
 ## Phase 0: Ready the inputs
 
 - [x] Re-read #374's body for answers the coordinator wrote (`### Answered at the plan gate`), record them under
@@ -151,7 +166,7 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
 - [x] `data-raw/store_rebuild_compare.R` (decided above): committed before it runs; reads `RAG_DIR`'s
   `fraser_harvest.duckdb` with the committed key map (no `ambiguous` or `none` row, `store_md5` the harvest copy's), the
   rebuilt `fraser.duckdb` with its item record, and the Zotero snapshot for the build list's live PDFs.
-- [ ] `ACTION=build STORE=fraser COLLECTIONS=XC9H2B6Q,KVAZMDU9,8PE924W9,TD384BBA,6MAEDJJK,9GE8WK2K,E8SC2MAW,JVPHQ8KK,UKKDUN7W,977GE58E OVERWRITE=TRUE Rscript scripts/0150-store.R`,
+- [x] `ACTION=build STORE=fraser COLLECTIONS=XC9H2B6Q,KVAZMDU9,8PE924W9,TD384BBA,6MAEDJJK,9GE8WK2K,E8SC2MAW,JVPHQ8KK,UKKDUN7W,977GE58E OVERWRITE=TRUE Rscript scripts/0150-store.R`,
   logged to `scripts/logs/rag/<yyyymmdd>_0150_374_build_fraser.log`. Its members left out (no key, no live PDF) are
   failures to fix before the push, not explanations; its dropped list is every harvest origin and says nothing.
 - [ ] Run the comparison into `scripts/logs/rag/<yyyymmdd>_0150_374_compare_fraser.txt`. A pass: every one of the 265

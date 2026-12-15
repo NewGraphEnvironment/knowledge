@@ -92,3 +92,22 @@ Found by backlog move 34 (#358), batch 49 (#338).
 - `data-raw/zotero_upload_check.py`'s case (ar) asserted `--top-up --from-store` was refused by 0153's guard; with
   the flag gone argparse refuses it, which `refused()` rejects as no guard, so that assertion went with the guard:
   49 of 49 pass (`scripts/logs/rag/20261215_zotero_upload_check.txt`).
+
+## Phase 2: the first build and comparison, 2026-12-15 (m4)
+
+- Build (`scripts/logs/rag/20261215_0150_374_build_fraser.log`, 14:15 to 14:31 UTC): 339 members, 42 left out (41
+  items with no live PDF, web pages and records `fraser` never held, and the standalone `RNK37IM8`
+  `Chronology-NFCP.pdf`, which no keyed item holds), 296 keys, 298 PDFs ingested (`HESXZD5I`'s file had not synced),
+  230 documents, 32,502 chunks, md5 `641a344e`. cred's no-text warning is cut in the log, as expected.
+- Comparison (`scripts/logs/rag/20261215_0150_374_compare_fraser.txt`): 200 of 272 harvest documents paired; 190
+  with text on both sides, overlap median 0.82; 10 textless harvest scans now paired with text (the move 39 OCRs,
+  `2ZK7KDZI` among them). 67 harvest items have no rebuilt document, none unexplained: 60 held only textless harvest
+  documents, 7 have their filed PDF in the skipped set while the harvest read text from its own (COTR 52263, FRAN
+  2477, 3238, 3366, 3377, 29525, 16181). Added: 29 items `fraser` never held, 1 other PDF of a held item. Skipped
+  set: 69 PDFs.
+- The 33 pairs under 0.5, read by their opening text: 15 are one document read by two readers (tables as pipes,
+  spacing: fraser 12119, 54210, 52440; BOWR 11422, 52264, 52313; MCGR 10632, 24184; COTR 17718, 32532; FRAN 521,
+  13641, 42699; NECR 62942; `AR3EUPPU`); 18 are another document of the report: the harvest took an appendix, field
+  forms, a lake inventory or a cross-section sheet and 0153 filed the main report (COTR 157, 137, 271, 1888, 8109,
+  52094, 52364, 54067; LCHL 139, 141, 144, 226, 3090, 10629; FRAN 17353, 23817; NECR 1889, 24366). Put to the owner
+  as open decision 6.
