@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.14.0
 
 - `fraser` is rebuilt through cred from `regions/fraser` and its nine
   extent collections

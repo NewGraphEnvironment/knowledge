@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">knowledge</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.13.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.14.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,7 +44,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="knowledge-development-version">knowledge (development version)<a class="anchor" aria-label="anchor" href="#knowledge-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.14.0" id="knowledge-0140">knowledge 0.14.0<a class="anchor" aria-label="anchor" href="#knowledge-0140"></a></h2>
 <ul><li>
 <code>fraser</code> is rebuilt through cred from <code>regions/fraser</code> and its nine extent collections (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/374" class="external-link">#374</a>), so every document carries its Zotero item record and <code>0150 ACTION=check</code> reads it: 255 documents, 37,829 chunks, every one <code>ok</code>. <code>data/zotero_key_map.csv</code> is now read from that record and gives each document its report id and watershed group, the extent collections its item sits in (<code>fraser</code> for an item in <code>regions/fraser</code> and none of its extent collections), which <code>0154</code> reads; <code>data/corpus_tags.csv</code> is rewritten from the rebuilt store. Every harvest document with text has a rebuilt counterpart: the 25 whose report the group library held as another document (an appendix, field forms, a lake inventory) or as a scan with no text gained the harvest’s PDF from EcoCat first. The 60 items whose harvest documents were all textless scans leave the corpus tags until their scans are OCRed (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/437" class="external-link">#437</a>). <code>0152</code>, <code>0156</code> and <code>0153 --from-store</code>, which read harvest names, are retired, and the harvest store is kept in the bucket’s private archive.</li>
 </ul></div>
