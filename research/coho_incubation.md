@@ -23,7 +23,7 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
   the gravel from December to May. The colder the water, the longer they take.
 - **Fry come out in spring.** Fraser fry usually emerge from late April to late May; in the interior Fraser, emergence falls
   in the spring freshet.
-- **Most eggs die before emergence.** Under average conditions a review puts survival to emergence at 15 to 27 %;
+- **Most eggs die before emergence.** Under average conditions a review puts survival to emergence at probably 15 to 27 %;
   winter floods that move the gravel take a high share of the loss.
 - **Fine sediment lowers survival** by cutting the flow of water and oxygen through the gravel and trapping fry. In
   Carnation Creek (Vancouver Island), coho egg loss was tied to peak winter discharge, and in the model of that
@@ -72,9 +72,8 @@ Incubation temperatures are data rows 564 and 567 (the review's criteria for spa
 
 ## What do alevins do in the gravel?
 
-They go deeper after hatching, live mostly on the yolk, and turn upward near emergence. Sandercock, citing Dill 1969
-without saying where Dill worked, a
-study of how alevins move through gravel:
+They go deeper after hatching, live mostly on the yolk, and turn upward near emergence. Sandercock, citing Dill 1969,
+a study of how alevins move through gravel, without saying where Dill worked:
 
 > "In a study of intergravel movement of alevins, Dill (1969) found that, after hatching, the alevins moved a varying distance downward in the gravel, depending on gravel size." (sandercock1991LifeHistory, p. 414)
 
@@ -182,12 +181,12 @@ place:
 
 > "Tagart (1984) suggested that the high proportion of fines in the gravel effectively reduced the dissolved oxygen levels available and resulted in smaller emergent fry." (sandercock1991LifeHistory, p. 415)
 
-McMahon names oxygen as what the gravel supplies, and, citing Mason 1976a and four other studies, what too little of
-it does:
+McMahon names oxygen as what the gravel supplies, and, citing Mason 1976a and four other studies, what follows when
+the oxygen in the gravel falls below saturation:
 
 > "Survival and emergence of embryos and alevins is greatly influenced by D.O. supply within the redd (Mason 1976a)." (mcmahon1983Habitatsuitability, p. 5)
 
-> "resulting in delayed hatching and emergence, smaller size of emerging fry, and increased incidence of developmental abnormalities" (mcmahon1983Habitatsuitability, p. 5)
+> "acting alone or in combination, reduces the intragravel ... supply below saturation, hypoxial stress occurs, resulting in delayed hatching and emergence, smaller size of emerging fry, and increased incidence of developmental abnormalities" (mcmahon1983Habitatsuitability, p. 5)
 
 Winter floods can carry the silt in. Sandercock, citing Neave and Wickett 1953:
 
@@ -201,17 +200,16 @@ a threat:
 
 > "Fine sediments have more direct impacts than coarse, primarily by reducing egg survival through decreasing oxygen circulation, intrusion of fine sediments and preventing fry from emerging from redds (Chapman 1988, Meehan 1992)." (arbeider_etal2020InteriorFraser, p. 54)
 
-In Carnation Creek, logged during the study, the estimated effects differed by species. More fines in the gravel
-lowered chum incubation survival. For both species, peak discharges were assumed unaffected by logging (Hetherington
-1982); for coho the logging effect came through warmer water and poorer habitat:
+In Carnation Creek, logged during the study, the paper's direct estimate of logging effects differed by species. More
+fines in the gravel lowered chum incubation survival; for coho the effect came through warmer water and poorer habitat:
 
 > "The decrease in chum salmon escapements resulted from earlier fry migration that was associated with increased spring temperatures and from poorer incubation survivals associated with increases of fines in the spawning gravels (Table 4)." (holtby_scrivener1989Observedsimulated, p. 75)
 
-> "Peak discharges were assumed unaffected by logging (Hetherington 1982)." (holtby_scrivener1989Observedsimulated, p. 75)
-
 > "For coho salmon, the temperature changes observed after logging were associated with a 3.6 % decrease in escapements (Table 5). Further partitioning the temperature effect indicated that earlier fry emergence associated with increased temperatures during February and March was associated with an increase of 23.3 % in escapements while earlier smolt emigration associated with increased temperatures in April was associated with a decrease of 31.8 %." (holtby_scrivener1989Observedsimulated, p. 75)
 
-The paper notes that the two temperature effects are not additive.
+The paper notes that the two temperature effects are not additive:
+
+> "Note that the temperature effects are not additive because of the nonlinearities embodied in several of the sub-models." (holtby_scrivener1989Observedsimulated, p. 75)
 
 > "The reductions in habitat quality that were observed after logging reduced escapements by 8.4 %." (holtby_scrivener1989Observedsimulated, p. 75)
 

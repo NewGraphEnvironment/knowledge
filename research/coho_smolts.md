@@ -23,13 +23,13 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
   of most stocks, though Carnation Creek on Vancouver Island is an exception. Across western North America smolt age
   rises with latitude, and where juveniles grow slowly they may stay longer.
 - **Smolts leave in spring, mostly at night.** In southern BC the run's midpoint falls in May; from the main study
-  pond on the Coldwater River (Nicola system, Thompson drainage) it peaked in May and June with the snowmelt freshet.
+  pond on the Coldwater River (Nicola system, Thompson drainage) it peaked in May and June 1986 with the river's peak flow.
   At Carnation Creek, April warmth predicted the date, and in Holtby and Scrivener's model of the years after
   logging, earlier emigration went with fewer returning adults.
 - **Most return in their third year, after sixteen months at sea.** Jacks are males that return after four to six
   months; smolts that leave early and large tend to produce more of them.
 - **How many smolts a stream produces follows its length.** Within that, smolt numbers follow pools and ponds in western
-  Washington streams; the loss of beaver ponds cost the Stillaguamish basin most of its estimated smolt capacity; and
+  Washington streams; the loss of beaver ponds was the largest source of lost smolt capacity in the Stillaguamish basin; and
   low-gradient side channels of the Cowichan River in BC yielded far more smolts per area than the Big Qualicum.
 
 ## How long do coho stay in fresh water before going to sea?
@@ -123,8 +123,8 @@ Sandercock, citing Drucker 1972, puts the migration later the further north:
 
 > "Drucker observed that, in general, the higher the latitude the later the migration" (sandercock1991LifeHistory, p. 423)
 
-**In the interior.** From the main study pond on the Coldwater River, smolts left in late spring with the snowmelt freshet and
-warming water:
+**In the interior.** From the main study pond on the Coldwater River, in 1986, smolts left in late spring with the
+river's peak flow and warming water:
 
 > "Smolt outmigration from the main study pond occurred in late spring with peak outmigration in May and June coinciding with peak river discharge and increasing water temperatures in the main river and pond." (swales_levings1989RoleOffChannela, p. 232)
 
@@ -137,7 +137,7 @@ in May and June (Healey 1978 and Whitehouse and Levings 1989, as DFO 1996 cites 
 > "Most juvenile Fraser River coho enter the Strait of Georgia in May and June (Healey 1978, Whitehouse and Levings 1989), usually in their second year of life." (departmentoffisheriesandoceans1996Fraserriver, p. 6)
 
 **Temperature.** At Carnation Creek, the median emigration date of both smolt ages was predicted from April's
-accumulated warmth. In their model of the years after logging, earlier emigration with warmer Aprils went with fewer
+accumulated warmth. In Holtby and Scrivener's model of the years after logging, earlier emigration with warmer Aprils went with fewer
 returning adults, while earlier fry emergence went with more:
 
 > "Sub-model 10 predicts the median date of smolt emigration for both smolt age groups from the Celsius thermal summations for April" (holtby_scrivener1989Observedsimulated, p. 71)
@@ -237,9 +237,11 @@ winter discharge to spawner numbers raised the share of the variation in smolt n
   - quinn_peterson1996influencehabitat, fall size against smolt survival, which is `coho_overwintering.md`;
   - rosenfeld_etal2008EffectsSide, which found smolt production not significantly different between stream-type and
     pond-type side channels in BC and the Pacific Northwest, on limited and variable data;
-  - solazzi_etal2000Effectsincreasing, nickelson_etal1992SeasonalChanges, reeves_etal1989Identificationphysical,
-    peterson1982PopulationCharacteristics and ebersole_etal2006JuvenileCoho, on smolt numbers and size against winter
-    habitat and fall size, quoted in `coho_overwintering.md`.
+  - solazzi_etal2000Effectsincreasing, nickelson_etal1992SeasonalChanges, peterson1982PopulationCharacteristics and
+    ebersole_etal2006JuvenileCoho, on smolt numbers and size against winter habitat and fall size, quoted in
+    `coho_overwintering.md`;
+  - reeves_etal1989Identificationphysical, on the habitat that limits smolt production; its habitat classes are quoted
+    in `coho_rearing.md`.
 
 ## How the quotes are checked
 

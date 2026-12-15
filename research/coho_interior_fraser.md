@@ -26,9 +26,9 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
 - **They travel far and spawn into winter.** Fish bound for the Thompson and the upper Fraser migrate 550 to 680 km up the
   Fraser and spawn into January. The assessments agree the timing fits interior winters, but differ on whether it is
   later or earlier than coastal spawning.
-- **Most go to sea after one year in fresh water and return at three.** The share staying longer than one year is 7% in
-  one scale sample (one or two more years) and 12% in a larger one (one more year); jacks are almost absent.
-- **Between them, the assessments name three causes of the decline of the 1990s:** fishing that stayed high as
+- **Most go to sea after one year in fresh water and return at three.** Two scale samples put the share staying longer at 7%
+  and 12%; jacks are almost absent.
+- **The assessments name three causes of the 1990s decline:** fishing that stayed high as
   marine survival fell, poor marine survival itself, and freshwater habitat altered by land use. They weigh them
   differently.
 - **COSEWIC designated them Endangered in 2002 and Threatened in 2016.** They were not listed under SARA in 2006, and DFO has set
@@ -43,8 +43,8 @@ to southeast Alaska:
 
 **Origin, where the sources differ.** The recovery potential assessment, citing Northcote and Larkin 1989, has
 interior Fraser coho colonizing from a refuge in the lower Columbia; coho of the middle and upper Columbia, which may
-have been genetically similar, are extinct (Nehlsen 1997, as Arbeider et al. cite it). DFO's stock status report for
-the interior Fraser has them descended from upper Columbia coho:
+have been genetically similar, are extinct (Nehlsen 1997, as Arbeider et al. cite it). DFO's 2001 stock status report
+for the interior Fraser has them descended from upper Columbia coho:
 
 > "It was during this period that Coho Salmon (and other species) colonized the interior Fraser River watershed from a glacial refugium in the lower Columbia River watershed (Northcote and Larkin 1989)." (arbeider_etal2020InteriorFraser, p. 6)
 
@@ -66,10 +66,14 @@ hatchery fish:
 
 Into five conservation units: the North, South and Lower Thompson, the Fraser Canyon, and the Middle (or
 Middle/Upper) Fraser above the Thompson confluence. The 2002 COSEWIC report saw at least five subpopulations that
-should perhaps be managed apart; the 2016 report, citing Holtby and Ciruna 2007, gives the five units and keeps one
-designatable unit, judging the evidence for local adaptation within them too thin:
+should perhaps be managed apart:
 
-> "Holtby and Ciruna (2007) reviewed the available genetic and ecological data for all Coho Salmon populations within British Columbia and identified five groupings within the Interior Fraser River watershed that are genetically distinct and display ecological differences and so could be considered for separate conservation units (CU) for management." (schweigert_etal2017COSEWICassessmenta, p. 8)
+> "there appear to be at least five separate subpopulations (North Thompson, South Thompson, lower Thompson/Nicola, Fraser canyon, and upper Fraser) which should perhaps be considered as separate conservation/management units." (committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment, p. 15)
+
+The 2016 report, citing Holtby and Ciruna 2007, names the five units and keeps one designatable unit, judging the
+evidence for local adaptation within them too thin:
+
+> "Holtby and Ciruna (2007) reviewed the available genetic and ecological data for all Coho Salmon populations within British Columbia and identified five groupings within the Interior Fraser River watershed that are genetically distinct and display ecological differences and so could be considered for separate conservation units (CU) for management. The five groups correspond to the five major Coho Salmon bearing drainages within the interior Fraser River watershed; three within the Thompson River: North Thompson, South Thompson, and Lower Thompson, and two within the Fraser River: Fraser Canyon (area between the lower Fraser Canyon and the Thompson-Fraser confluence), and Middle/Upper Fraser" (schweigert_etal2017COSEWICassessmenta, p. 8)
 
 > "However, the evidence supporting local adaptation within these units is based on minor differences in spawn timing of less than 1 week on average (Holtby and Ciruna 2007), and is insufficient to justify recognition as separate DUs within the Interior Fraser region." (schweigert_etal2017COSEWICassessmenta, p. 8)
 
@@ -85,7 +89,7 @@ estimates in the North and South Thompson. How far up the Fraser they are record
 
 ## How far do they migrate?
 
-Adults bound for the Thompson and the upper Fraser travel 550 km and more from the sea. Sandercock's distances:
+Sandercock's distances for the long-migrating Skeena and Fraser stocks:
 
 > "In British Columbia, the long migration stocks travel about 510 km in the Skeena River; and, in the Fraser River system, they migrate 550 km in the South Thompson, 570 km in the North Thompson; and 680 km to the tributaries of the upper Fraser River." (sandercock1991LifeHistory, p. 405)
 
@@ -95,8 +99,7 @@ The smolts' trip down the Fraser is in `coho_smolts.md`.
 
 **Entering the river.** Interior Fraser coho pass the lower Fraser from late August to late October. At the Yale
 fishwheel in 2000, most passed in the last two weeks of September and the first week of October. DFO in 1996, from
-Native net catches between Hope and North Bend, found the Thompson stocks in the same window as lower Fraser coho but
-weighted to its early part:
+net catches between Hope and North Bend, put Thompson stocks in the lower Fraser window, weighted early:
 
 > "Interior Fraser coho enter the lower Fraser River in late August and almost all appear to have entered the Fraser canyon area by late October." (irvine_etal2000StockStatus, p. 17)
 
@@ -126,10 +129,9 @@ slightly earlier:
 
 ## How long do they stay in fresh water?
 
-Most one year, then one winter at sea, returning at three. The two scale samples differ on the share
-staying longer. The 2002 COSEWIC report (2,274 adults, from Irvine et al. 1999a, repeated by Decker and Irvine and the
-2016 report) gives 7% with almost no jacks; the 2020 recovery potential assessment (7,261 fish, DFO's unpublished
-data) gives 12%:
+Most one year, then one winter at sea, returning at three. Two scale samples differ on the share staying longer:
+7%, with almost no jacks, in the 2002 COSEWIC report (from Irvine et al. 1999a); 12% in the 2020 recovery potential
+assessment (DFO's unpublished data):
 
 > "Most (93%) interior Fraser coho went to sea in their second year" (committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment, p. 20)
 
@@ -151,36 +153,30 @@ years of low survival mattered more:
 > "A quantitative analysis of land use patterns in Thompson basin watersheds suggests that habitat alteration caused by human activities played a role in the decline of the aggregate although high exploitations during years of low survival were a more significant factor." (irvine_etal2000StockStatus, p. 17)
 
 **The Coho Response Team, 1998**, relaying the PSARC Steering Committee on Thompson coho, and DFO's April 1998 package
-which it reprints: poor marine survival and overfishing, with habitat problems long-standing and not the cause of the
-recent decline:
+which it reprints: poor marine survival and overfishing; habitat loss is common, with hot spots in the Thompson and
+Skeena, but long-standing and not the cause of the recent decline:
 
 > "The cause of the decline is a combination of poor marine survival and overfishing. A full assessment of freshwater survival has not been completed." (regionalcohoresponseteam1998CohoSalmon, p. 18)
 
-> "most habitats in these areas are underseeded. These problems are long-standing and do not explain the recent ... decline. Furthermore, although coho habitat needs to be protected and restored where possible, addressing these problems alone will not conserve coho in the short term." (regionalcohoresponseteam1998CohoSalmon, pp. 94-95)
+> "Habitat loss and degradation is common throughout the region and ... exist in the Thompson and Skeena, however, most habitats in these areas are underseeded. These problems are long-standing and do not explain the recent ... decline. Furthermore, although coho habitat needs to be protected and restored where possible, addressing these problems alone will not conserve coho in the short term." (regionalcohoresponseteam1998CohoSalmon, pp. 94-95)
 
 **COSEWIC, 2002:** fishing first, because harvest was not cut as marine survival fell, with habitat a part:
 
 > "The main reason for the decline in numbers of interior Fraser coho salmon is excessive fishing that resulted when harvest rates were not reduced quickly in response to climate-driven declines in marine survival. Freshwater habitat degradation also played a role -- coho declines were related to the intensity of human disturbance in the watershed." (committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment, p. 7)
 
-**COSEWIC, 2016**, citing Decker et al. 2014: poor marine survival first, with freshwater threats continuing.
-Decker et al. rest it on a correlation with the marine survival of Strait of Georgia coho, not on interior smolt
+**COSEWIC, 2016**, citing Decker et al. 2014: poor marine survival first. Decker et al. rest it on a correlation with the marine survival of Strait of Georgia coho, not on interior smolt
 counts:
 
 > "The trend in marine survival suggests that reduced productivity of Interior Fraser Coho Salmon is primarily a result of poor marine survival as opposed to reduced freshwater survival of smolts (Decker et al. 2014)." (schweigert_etal2017COSEWICassessmenta, p. 19)
 
 > "The positive correlation between Interior Fraser Coho productivity and Strait of Georgia Coho Salmon smolt-adult survival (R2=0.35, Figure 6) suggests that the current low productivity regime for Interior Fraser Coho is primarily the results of reduced marine survival as opposed to freshwater survival or production." (decker_etal2014AssessmentInterior, p. 12)
 
-> "There are a number of threats to the freshwater habitat related to invasive species, drought, increased water temperatures, land use, and increased urbanization." (schweigert_etal2017COSEWICassessmenta, p. iii)
-
 **DFO, 2014 and 2019**, mark a fall in productivity after 1993, but start the earlier period in different years. The
-2019 advice names smolt-to-adult survival a major driver, and ranks catchment changes, linear development and
-farm and forestry effluents the top human threats:
+2019 advice names smolt-to-adult survival a major driver:
 
 > "Two distinct periods of productivity were evident in the observed data: a higher productivity period during 1978-1993 and a lower productivity period during 1994-2012." (fisheriesandoceanscanada2014AssessmentInterior, p. 2)
 
 > "Productivity was considerably higher during 1987-1993 ... lowered smolt-to-adult survival was a major driver that reduced average productivity since return year 1994." (fisheriesandoceanscanada2019RecoveryPotential, p. 2)
-
-> "The three highest ranked anthropogenic threats to IFC include modifications to catchment surfaces, linear development, and agricultural and forestry effluents." (fisheriesandoceanscanada2019RecoveryPotential, p. 2)
 
 ## How have they been listed?
 
@@ -202,8 +198,9 @@ Outside SARA, DFO's summary has them managed as a major fish stock under the Fis
 
 ## What the documents read here do not settle
 
-- **Spawn timing against coastal coho.** The assessments disagree on its direction. Irvine et al. 2001 measured the
-  interior run at the Yale fishwheel, but no document read here sets a measured coastal run beside it.
+- **Spawn timing against coastal coho.** The assessments disagree on its direction, and no document read here
+  measures interior spawning beside coastal spawning; Irvine et al. 2001's Yale fishwheel counts of 2000 are of the
+  interior run's passage, not of spawning, with no coastal run beside them.
 - **The share staying two years in fresh water** differs between the two scale samples, and neither is broken down
   by conservation unit.
 - **The weight of each cause of the decline** moves between assessments; the freshwater share is argued from land
@@ -215,8 +212,9 @@ Outside SARA, DFO's summary has them managed as a major fish stock under the Fis
     three-year life;
   - fisheriesandoceanscanada2021ProceedingsPacific: a reviewer asks whether the straying rate is specific to interior
     Fraser coho;
-  - irvine_etal20012001Stock (also Louis Creek fish three months in large rivers) and
-    decker_etal2014AssessmentInterior: distinctness, the units, and excessive harvest before 1998.
+  - beyond what is quoted from them, Irvine et al. 2001 and Decker et al. 2014 also give the five units and excessive
+    harvest before 1998, and Irvine et al.'s jaw-tagged fish suggest interior coho may spend three months in large
+    rivers before reaching Louis Creek.
 
 ## How the quotes are checked
 

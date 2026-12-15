@@ -20,11 +20,10 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
 ## In brief
 
 - **Coho come back in fall and spawn late.** In BC adults usually enter their rivers in September and October.
-  Fraser coho spawn from late October to late February, and interior Fraser spawning peaks in mid-November and runs
-  into January, sometimes under ice.
-- **Freshets bring them in.** Adults often gather at stream mouths and generally move up on rising flows. In the
-  interior Fraser, spawners are often seen in the mainstems when flows are low, presumably because the small
-  tributaries are harder to reach.
+  Fraser coho spawn from late October to late February, and interior Fraser spawning peaks in mid-November and often
+  runs into January, sometimes under ice.
+- **Freshets bring them in.** Adults often gather at stream mouths and generally move up on rising flows. At low
+  flow, interior Fraser spawners are often seen in the mainstems.
 - **Small streams, riffle heads and groundwater.** Coho spawn in coastal streams and small tributaries of larger
   rivers, often at the heads of riffles and in side channels. Interior Fraser coho pick sites with groundwater.
 - **The female digs several nests in a row,** moving upstream, and may guard the redd until she is too weak.
@@ -39,9 +38,7 @@ the timing of the run, with a later one in California:
 
 > "in British Columbia the normal timing is September/October (Fraser et al. 1983), whereas in California spawning migrations may be delayed until November/December (Shapovalov and Taft 1954)." (sandercock1991LifeHistory, p. 402)
 
-For interior Fraser coho, Irvine et al. conclude:
-
-> "Interior Fraser coho enter the lower Fraser River in late August and almost all appear to have entered the Fraser canyon area by late October." (irvine_etal2000StockStatus, p. 17)
+When interior Fraser coho enter the lower Fraser is quoted in `coho_interior_fraser.md`.
 
 Interior fish can spend months in the large rivers before reaching their spawning streams. At Louis Creek, a North
 Thompson tributary, in 2000:
@@ -59,18 +56,20 @@ by Sandercock):
 > "In the Cowichan River, British Columbia, spawning occurs in the November-December period (Neave 1949)" (sandercock1991LifeHistory, p. 410)
 
 Fraser coho spawn over a long season. DFO's upper Fraser is the stocks above Hope, the Thompson among them; they may
-spawn under ice, and at Louis Creek, a North Thompson tributary, they did in the 2000 run:
+spawn under ice. At Louis Creek, a North Thompson tributary, coho were still arriving after the creek froze in the
+2000 run, so spawning would have been under the ice:
 
 > "Fraser coho spawn from late October to late February, depending on the stock." (departmentoffisheriesandoceans1996Fraserriver, p. 6)
 
-> "coho in the upper Fraser may spawn under ice and often under turbid" (departmentoffisheriesandoceans1996Fraserriver, p. 7)
+> "coho in the upper Fraser may spawn under ice" (departmentoffisheriesandoceans1996Fraserriver, p. 7)
 
 > "After Louis Creek was covered by ice, coho were counted through the fence into January 2001 and spawning would have occurred under the ice." (irvine_etal20012001Stock, p. 15)
 
 The interior Fraser spawning peak in mid-November, and Decker and Irvine's reading of late spawning as an answer to
 winter flows that fall as the cold sets in, are quoted in `coho_interior_fraser.md`.
 
-Spawning temperatures are data rows 563, 566, 588, 608–611, 627 and 645, and row 629 for BC observations.
+Spawning temperatures are data rows 563, 566, 588, 608–611, 627 and 645, and row 629 for BC observations. Row 303
+is an August air temperature mask in an intrinsic potential model (north-central California coast).
 
 ## How do adults get into the streams?
 
@@ -86,7 +85,7 @@ Sandercock gathers the same cue from studies in BC, Oregon and California:
 
 > "Coho generally begin their upstream migration when there is a large increase in flow, particularly when combined with a high tide. This was observed by Neave (1943) in the Cowichan River, British Columbia; Sumner (1953) in Sand Creek, Oregon; Shapovalov and Taft (1954) in Waddell and Scott creeks, California; and Fraser et al. (1983) in the Big Qualicum River, British Columbia." (sandercock1991LifeHistory, p. 403)
 
-On the Big Qualicum, Fraser et al. 1983 saw secondary peaks of migration on steady or falling flows, and suggested
+On the Big Qualicum, Fraser et al. 1983 saw, in some years, secondary peaks of migration on steady or falling flows, and suggested
 migration may turn on more than flow:
 
 > "The latter authors noted that in some years there were secondary peaks in coho migration during stable or decreasing discharge periods and that migration may be related to factors other than flow." (sandercock1991LifeHistory, p. 403)
@@ -97,14 +96,14 @@ Sandercock, naming no study or place:
 
 The depth and velocity that let adults pass are data rows 692 and 693.
 
-**Low water in the interior.** In the upper North Thompson, in years when low water or beaver dams keep spawners from
-the small tributaries, spawning tends to occur in the lowest reaches of the larger rivers and in the mainstem:
+**Low water in the interior.** In the upper North Thompson, in years when low water or beaver dams make the small
+tributaries and the upper reaches of larger creeks hard to reach, spawning tends to occur in the lowest reaches of the larger rivers and in the mainstem:
 
 > "In years where access to smaller tributaries and upstream areas of larger creeks is poor due to low water or beaver activity, coho salmon spawning tends to occur in the lowermost reaches of the larger rivers (e.g. Blue and Albreda rivers) and in aggregations in the mainstem North Thompson from Blue River upstream" (interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy, p. 16)
 
-In the upper Bulkley River (Skeena system), low fall water and beaver dams may keep adults from spawning habitat, and
-the authors suggest low flows in late fall 2006 may have limited how many spawners entered. Low September flows there
-are data row 865.
+In the upper Bulkley River (Skeena system), Donas and Saimoto write that low fall water and beaver dams may keep
+adults from spawning habitat, and Donas and Newman 2008 suggest low flows in late fall 2006 may have limited how many
+spawners entered. Low September flows there, which impair adults reaching spawning areas, are data row 865.
 
 > "Adult coho may be deterred or prevented from accessing suitable spawning habitat in the Upper Bulkley system due to the low water levels and the presence of beaver dams in the fall." (donas_saimoto1999UpperBulkley, p. 84)
 
@@ -114,7 +113,8 @@ are data row 865.
 
 > "Good habitat present upstream of Bulkley falls is not utilized by coho due to limited access." (donas_saimoto1999UpperBulkley, p. 83)
 
-On Little Park Creek, Washington, coho used habitat above a passage improvement within a year:
+On Little Park Creek, Washington, a year after a fish passage improvement was finished, more than 90 % of coho
+spawning was above it; Roni et al.'s review, citing Beamer et al. 1998:
 
 > "Monitoring data from a fish passage improvement project on Little Park Creek, Washington indicated that more than 90% of the coho salmon spawning occurred above the fish passage improvement project 1 year after completion (Beamer et al. 1998)." (roni_etal2002ReviewStreama, p. 5)
 
@@ -149,9 +149,12 @@ Burner's redds in the upper Toutle and Green rivers (Washington), relayed by San
 
 > "The coho mostly selected small streams where the flow was 5.0-6.8 m3/min and the stream width did not exceed 1 m." (sandercock1991LifeHistory, p. 412)
 
-**Riffle heads and side channels.** Decker and Irvine's interior Fraser review states it of coho in general:
+**Riffle heads and side channels.** Decker and Irvine's interior Fraser review says, of coho in general, that
+spawning clusters at riffle heads and in side channels:
 
 > "The distribution of spawning habitat for Coho Salmon is usually clumped within watersheds, often at the heads of riffles in small streams, and in side channels of larger rivers." (decker_irvine2013PreCOSEWICAssessment, p. 5)
+
+For the interior Fraser, the recovery team adds that spawners are commonly seen in the mainstems at low flow:
 
 > "However, Interior Fraser Coho are commonly observed spawning in mainstems of larger rivers during periods of low flow, presumably when tributary and side-channel habitats are less accessible." (interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy, p. 31)
 
@@ -167,10 +170,6 @@ The head of a riffle is where water moves through the gravel. Sandercock, citing
 gravel as stable through freshets:
 
 > "Ideal spawning gravel for coho is stable and remains in the channel following freshet flows." (regionalcohoresponseteam1998CohoSalmon, p. 59)
-
-Decker and Irvine, relaying Sandercock 1991 for coho in general, put nests in shallow water over gravel under 15 cm:
-
-> "Females generally construct nests in shallow (30-cm) areas where the gravel is less than 15-cm diameter and has good circulation of well-oxygenated water (Sandercock 1991)." (decker_irvine2013PreCOSEWICAssessment, p. 5)
 
 **Site choice measured.** The one study in the store that measures why coho pick one site over another is in
 Freshwater Creek, northern California. Within habitat already deep and coarse enough, coho chose gravel–pebble
@@ -191,7 +190,8 @@ gather in side channels and other sites with abundant groundwater:
 
 > "For example, Coho Salmon spawning in the mainstems of larger streams such as the North Thompson River are often concentrated in side channels and other sites with abundant groundwater (IFCRT 2006)." (decker_irvine2013PreCOSEWICAssessment, p. 5)
 
-**Restored habitat.** In East Fork Lobster Creek, Oregon, coho spawned beside structures built to trap gravel:
+**Restored habitat.** In East Fork Lobster Creek, Oregon, after channel-spanning gabions were built to trap gravel,
+56 % of coho adults spawned within 5 m of them. Roni et al.'s review, citing House 1996:
 
 > "Following treatment, 60% of steelhead and 56% of coho salmon adults in East Fork Lobster Creek spawned within 5 m of structures" (roni_etal2002ReviewStreama, p. 10)
 
@@ -208,17 +208,12 @@ Burner 1951 (Washington), Briggs 1953 (California) and McPhail and Lindsey 1970:
 
 The redd is the whole patch she disturbs; the nests are the separate egg pockets in it:
 
-In the Cedar River, Washington, Anderson et al., citing Esteve 2005, describe a redd as a few nests laid over days,
-often with different males:
-
-> "The redd typically consists of a series of 4–5 egg pockets, deposited discretely over a period of a few days and often fertilised by different males, but all guarded by the mother until she dies (Esteve 2005)." (anderson_etal2013Dispersaltributary, p. 33)
-
 > "By definition, the whole area disturbed by a female is described as a redd, whereas the sites of separate egg depositions within the redd are called nests." (sandercock1991LifeHistory, p. 412)
 
 ## What happens to the adults after spawning?
 
-They die. The female may keep digging for up to 10 days and guard the redd until too weak. Sandercock, citing Burner
-1951 and Briggs 1953:
+They die. After spawning the female may keep making digging motions for 10 days until she dies, though those nests
+are shallow and nonfunctional, and may guard the redd until too weak. Sandercock, citing Burner 1951 and Briggs 1953:
 
 > "The spawned-out female may continue to go through digging motions for 10 days until she dies, but nests dug after spawning is complete are shallow and nonfunctional (Burner 1951). She also may continue to guard the redd site until too weak to do so (Briggs 1953)." (sandercock1991LifeHistory, p. 411)
 
@@ -237,12 +232,15 @@ They die. The female may keep digging for up to 10 days and guard the redd until
   and share of fines (p. 59).
 - **Works not held.** None of the works the coho files list as not held bears on spawning.
 - **Read and not quoted:**
-  - arbeider_etal2020InteriorFraser, fisheriesandoceanscanada2019RecoveryPotential,
-    committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment and irvineInteriorFraser, which repeat or
-    shorten Decker and Irvine's spawning paragraphs;
+  - arbeider_etal2020InteriorFraser and fisheriesandoceanscanada2019RecoveryPotential, which repeat Decker and Irvine
+    2013's spawning habitat paragraphs; committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment and
+    irvineInteriorFraser, whose life history paragraphs say less than Decker and Irvine's;
+  - anderson_etal2013Dispersaltributary, whose description of a coho redd (citing Esteve 2005) is an assumption in
+    the methods of its Cedar River, Washington, study, not an observation;
+  - decker_irvine2013PreCOSEWICAssessment's nest depth and gravel size, cited to Sandercock 1991, whose review gives
+    no 30 cm depth and whose 15 cm is Burner's figure for Washington redds;
   - sheffieldREARINGCOHO (southeast Alaska), whose spawning notes are incidental to rearing surveys;
-  - zoellick_etalAdultCoho, coho redds in restored side channels of the Salmon River, Oregon, left out for length
-    beside the Lobster Creek example.
+  - zoellick_etalAdultCoho, redds in restored side channels in Oregon, left out for length.
 
 ## How the quotes are checked
 
