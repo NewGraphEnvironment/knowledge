@@ -1,0 +1,70 @@
+# Findings — Backlog move 50: store logs written sanitized, the cred-built stores' checks read ok (#430)
+
+## Issue context
+
+**If we do it:** a store sitting's logs are committed as they are written, and `0150 ACTION=check` on each cred-built
+store reads `ok` until something really changes. **If we never do:** every store sitting reads and sanitizes its logs
+by hand (move 35 did; move 39's logs still carry duckdb's tempdir notice), and the checks of four stores keep reading edited items as `changed`, so a new edit
+does not stand out.
+
+Move 50 of `planning/backlog.md`. Start it with `/planning-init <this issue>`: one phase per batch, one pull request.
+When the plan finds that a batch, or one of its members, is more than one pull request's work, it carries the first
+piece and files each other piece as its own issue naming move 50, and places it nowhere in the backlog file.
+
+## Batch 69: Store logs written sanitized, the cred-built stores' checks read ok
+
+**Why here:** one store sitting serves both: the rebuilds are the first logs written through the fix and committed as
+written, which is its test. It runs after move 39, which pushed the same four stores. It was placed before move 36 so that `fraser`'s
+rebuild would write clean logs, but move 36 merged first (PR #438, 2026-12-15): `fraser` is rebuilt through cred and its
+logs were sanitized by hand, and that PR retired `scripts/0156-rag-dedup.R`, so the fix now reaches two scripts.
+
+**Touches:** `scripts/0150-store.R`, `data-raw/store_key_map.R` (`scripts/0156-rag-dedup.R` was retired by PR #438), `R/run_ledger.R`,
+`tests/testthat/test-run_ledger.R`; the lines of CLAUDE.md and scripts/README.md on how a store's log is written
+change too, whichever pull request merges second merging `main` in.
+
+**To decide at the plan gate:** #419's route, a filter the two scripts share (home path to `~`, duckdb's tempdir
+lines dropped) or a cred issue asking that a store's origin print relative to the working directory, the duckdb notice
+filtered here either way; #420's route, a rebuild of each store now or a cred issue asking that an update record a
+kept document's current item version; which stores are rebuilt, the two #420 names or `coho` and `peace` beside them
+(after move 39's updates: `bull_trout_grayling` 111 of 209 rows `changed`, `habitat_modelling` 147 of 514, `coho` 13 of
+55, `peace` the 4 items it patched).
+
+| issue | title |
+|---|---|
+| #419 | Store logs print the home path and duckdb's tempdir: write them sanitized |
+| #420 | Rebuild bull_trout_grayling and habitat_modelling so their checks read ok |
+
+## Measured while planning (2026-12-15)
+
+- The two scripts write no log of their own: `scripts/0150-store.R` and `data-raw/store_key_map.R` print to the
+  console and the operator redirects (`scripts/README.md` names no log convention for `0150`; `0156` was retired by
+  PR #438). So #419's fix is a log the script writes, not a filter on a redirect nobody has to use.
+- The leak is two things. duckdb's notice is an eight-line block, `duckdb keeps downloaded extensions and secrets in a
+  temporary directory:` to `See ?duckdb_storage for details and alternatives.`, naming the session's temp directory
+  (generic `/tmp/Rtmp<id>/duckdb` in earlier logs; a per-user form under the system temp root was the first of its
+  kind in move 39's logs, caught at its review round 1). An update log carries the block once per connection: 7
+  copies in move 39's coho and habitat_modelling updates (`grep -c`, 2026-12-15). The home path comes from a store's
+  origin printed by cred and ragnar; no committed log holds one.
+- Move 36's logs were not sanitized: `20261215_0150_374_{build,update,push}_fraser.log` and
+  `20261215_0154_374_corpus_tag.txt` hold 3, 7, 2 and 1 lines with a per-user temp path (plan review, re-measured
+  2026-12-15). They are the only committed logs from 20261016 on that do.
+- Update logs hold child-process output (`Downloading cryptography`, `Installed 48 packages`, from the Python
+  helper cred calls) that `sink()` and a message handler do not see: the reason `LOG=` relaunches the script.
+- `.knw_path_rel()` maps one whole path; the line filter is new logic.
+- `data-raw/public_sweep.py` flags a home-directory path and the owner's login name in tracked files outside `scripts/logs/` and
+  `planning/archive/`, so test fixtures must not spell either.
+- `.knw_path_rel()` in `R/run_ledger.R` already writes a home path as `~`; its test is the pattern the new tests follow.
+- Committed logs under `scripts/logs/rag/` dated from 20261016 holding a home path: none; holding a per-user temp
+  path: the four above (the first reading of this said none, wrongly: its grep missed move 36's logs).
+- The four stores' build lists are in `scripts/README.md` (`habitat_modelling` twelve collections,
+  `bull_trout_grayling` two, `coho` one, `peace` one).
+
+## Plan review (planning/active/review-plan.md)
+
+Three blockers raised and folded: the guard's starting state, the capture of child-process output, the error exit.
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
+| the published soul tree has no `coordinator_gate.sh check-plan` | the open-decisions section was written to the shape by hand (numbered at the margin, lettered options indented) |
