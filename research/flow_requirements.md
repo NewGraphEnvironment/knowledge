@@ -194,7 +194,7 @@ original's number until someone reads both.
 - **Out of scope, not written:**
   - smolt (downstream) migration flows: `migration` is adult upstream passage;
   - adult holding;
-  - rearing depths, except grayling's (1243–1248, 1287–1295), which the table holds and the grid has no cell for;
+  - rearing and overwintering depths, except grayling's (1243–1248, 1287–1295), which the table holds and the grid has no cell for;
   - values with no bound, by the salmon draft (the trout draft wrote four as `dist` rows with no bound, which fill
     no cell: the redd means 881–883, and 900, which its source does not call a mean or a limit);
   - equations with no tabulated values (Keeley & Slaney's regressions on fish length; the Washington toe-width
