@@ -1,35 +1,18 @@
 harvest store: 272 documents, 265 items, 75 without text; md5 1ea95f228cde3f865bb1ce00e6dd3f71 
-rebuilt store: 230 documents, 227 items, 0 without text; md5 641a344e728d9838753b7ad8d6686b84 
-build list: 299 live PDFs of 296 items; skipped (no record in the rebuilt store): 69 
+rebuilt store: 255 documents, 234 items, 0 without text; md5 3436cf01cdf35ccf8fe7bc18cb2d9e7b 
+build list: 323 live PDFs of 296 items; skipped (no record in the rebuilt store): 68 
 
-harvest documents paired: 200 of 272 ; with text on both sides 190 ; overlap median 0.82 range 0 to 1 
+harvest documents paired: 207 of 272 ; with text on both sides 197 ; overlap median 0.86 range 0.11 to 1 
 
-pairs under 0.5 overlap ( 33 ):
+pairs under 0.5 overlap ( 16 ):
               file item_key
-    COTR__1888.pdf HFXR8H8S
-    NECR__1889.pdf WEM5QPA8
-     COTR__157.pdf M6T34Z8F
-     LCHL__139.pdf XA8DN9PA
-   FRAN__23817.pdf 67BXU4TZ
-   LCHL__10629.pdf 9DGHPNDR
-    LCHL__3090.pdf I53TJPIH
-   COTR__52364.pdf D6EQXXR2
-    COTR__8109.pdf B6URFZ7B
-   COTR__52094.pdf 3H7AW369
-   FRAN__17353.pdf ZTFIWG77
-   NECR__24366.pdf DISP892D
-     LCHL__144.pdf BE8W8W9W
-     LCHL__226.pdf Q4H3H497
-     COTR__271.pdf HQRWTHKW
-   COTR__54067.pdf ZKW9J9S3
-     LCHL__141.pdf 6Q74KP5X
  fraser__12119.pdf G6BNDCPN
    BOWR__11422.pdf PUK4R88U
-     COTR__137.pdf GCRJND3N
    MCGR__10632.pdf N5VWQAJJ
    COTR__32532.pdf 7JH76GJ4
       AR3EUPPU.pdf XIH7YESL
    FRAN__13641.pdf HJPQWCZG
+   FRAN__16181.pdf HESXZD5I
    NECR__62942.pdf TMHY3X2K
    BOWR__52313.pdf AJTTPI8P
  fraser__54210.pdf ZTJUEZUE
@@ -40,30 +23,13 @@ pairs under 0.5 overlap ( 33 ):
  fraser__52440.pdf 8W8IHFH3
    MCGR__24184.pdf 2KH9WBZV
                                                                                                                             match
-                                                     storage/HGVFP7W3/3-93-9-1_1103304653254_4a67a6b1399f4baf9c70f4c646254263.pdf
-                                                       storage/EU4VUZ5P/5531-1_1103306139644_4a67a6b1399f4baf9c70f4c646254263.pdf
-                                              storage/KTSVI8ME/colebank_report_1058308461823_f401c59b759d4f4fab73a6ba8cd99869.pdf
-                                storage/VHIGE79P/301406ccl_vol7_lake126_report_1057858627951_bb38a4bbc20f44df9f3eb608bd9f0028.pdf
-                  storage/9KXE4EBF/FinalReport_1323467993065_d9e85f1c62bf56aa7088541e6daca2a219892fe7be1bd4ede50db34afe7e356c.pdf
-                                      storage/53U5JSTC/Isle_Pierre_Report_2001_1186351855221_00ac557ebf4d4f7c9b738a976634be78.pdf
-                                                      storage/GTH6QV25/2636IFS_1119312037691_5df4f248380744b398a9d9a5bcce4d9c.pdf
-                                                                          storage/RZHNGU6B/27_Report_1491939233553_1938570822.pdf
-                                                       storage/C83KDCPQ/93A116_1162509708456_1e3b7eb7e57248868cef870805ef099b.pdf
-                                                                       storage/VWNBGD34/51903-Report_1488785353164_8781743457.pdf
- storage/PKT9UFRP/300_Road_SKR_Consultants_Ltd_1259953468700_91546b09cf694c0e8da18e6a2984b52736d2da62c0e837647ac1c1700be99d30.pdf
-                storage/6X97VQT8/2424025Report_1330984450244_25625eff610f08dbe590040756178f9dd02d7e2d288f1a70aaf0160c9aeab62c.pdf
-                                     storage/BERZX8E2/final_rprt_chilako_rpt99_1057952240689_3b843b146a9f4b44b1b1c7d33514cca7.pdf
-                                           storage/MJJZE4CR/carmanah_rpt_final_1061327785737_92b6b3d73c96455fbfb4a1a2bf8ab4e5.pdf
-                                                   storage/NSUIR24R/1342report_1061924898960_c7b4a36df94d4eab8168f81646201d20.pdf
-                                                                    storage/GPD4SCT6/19_FinalEC54067_1583382695198_3381803079.pdf
-                                  storage/UZCGCIPK/chilako_3653ccl99_final_rpt_1057873818229_bf30f8699f694b919966d4909f79dc8c.pdf
                                                                                                storage/B8M8RZVA/fraser__12119.pdf
                                                                                                  storage/AUDEPXK7/BOWR__11422.pdf
-                                                                             storage/BBTIKWZ8/Report_1489385161296_9381499935.pdf
                                                                                                  storage/FWBET8JJ/MCGR__10632.pdf
                                                                storage/D3DXHRF3/Report_SovereignLake_1485844493558_5842715273.pdf
              storage/AR3EUPPU/bradford_et_al_2021_migration_and_distribution_of_juvenile_chinook_salmon_in_the_nechako_river,.pdf
                                        storage/V262CVA8/SM07-35801_1209485671609_8e248a8d30d9584b1b8916e14f14aee0caac657ee227.pdf
+                   storage/62ITANK2/SM08-45742_1243537327928_dae56182e7a5091f6324b6025d5ab66706a6f75242d402c9e5032f34347d442a.pdf
                                                                  storage/Z8EDERHU/PG23-802647_report_1709575995772_89A80DE518.pdf
                                                                                                  storage/MM6WPM8K/BOWR__52313.pdf
                                                                                                storage/ZXUQJG3S/fraser__54210.pdf
@@ -73,40 +39,23 @@ pairs under 0.5 overlap ( 33 ):
  storage/SX622D97/Cottonwood_IWRP_Carmanah1998_1267125370371_4d55e7b4d6fb89456b2e16ea5809e50e58e1bddd29dd052de773a50436fad835.pdf
                                                                                                storage/N9B84G35/fraser__52440.pdf
                                                                                                  storage/3RNBP7TV/MCGR__24184.pdf
-      overlap  chars new_chars
- 0.0000000000   7042      1726
- 0.0000000000   7042      1726
- 0.0003407542 157780     44684
- 0.0037078652 217716     12773
- 0.0040245305  38893    171065
- 0.0066614420  16651    136277
- 0.0083203328  19797    390594
- 0.0095057034  74094    223394
- 0.0147058824  31124       499
- 0.0172155240 122302    129502
- 0.0245183888   9834     64810
- 0.0377128954  35798     50665
- 0.0392813642  28319    111855
- 0.0392972723  32752    150374
- 0.0457939273 293334    318264
- 0.0992406389  76335    117854
- 0.1001322501  41041     81098
- 0.1058495822   1788      3045
- 0.1249475891  15447     26385
- 0.1783957060 401341    326087
- 0.2757297623 101770    105690
- 0.3428954873  38427     97603
- 0.3819394674 180991    165357
- 0.3850796880 292111   1385027
- 0.3913253012  15505     20590
- 0.4290568089  74762    147652
- 0.4366756922 271711    487547
- 0.4440354693  60791    124623
- 0.4576004790 101321    116646
- 0.4740532959   4068      4583
- 0.4954249272 345450    406684
- 0.4982332155   5587      5914
- 0.4990890161 237834    309081
+   overlap  chars new_chars
+ 0.1058496   1788      3045
+ 0.1249476  15447     26385
+ 0.2757298 101770    105690
+ 0.3428955  38427     97603
+ 0.3819395 180991    165357
+ 0.3850797 292111   1385027
+ 0.3885640 336146   1138850
+ 0.3913253  15505     20590
+ 0.4290568  74762    147652
+ 0.4366757 271711    487547
+ 0.4440355  60791    124623
+ 0.4576005 101321    116646
+ 0.4740533   4068      4583
+ 0.4954249 345450    406684
+ 0.4982332   5587      5914
+ 0.4990890 237834    309081
 
 paired with no text on one side ( 10 ):
             file item_key
@@ -143,82 +92,75 @@ paired with no text on one side ( 10 ):
      0     17605
      0     19383
 
-harvest documents with no rebuilt counterpart ( 72 ):
-              file item_key origin_kind  chars textless item_skipped
-      739GVVR4.pdf UUQZPCQJ  zotero-key      0     TRUE         TRUE
-      BBV9ASC8.pdf CDS995B7  zotero-key      0     TRUE         TRUE
-      KB8IS939.pdf DQWT52C2  zotero-key      0     TRUE         TRUE
-      MEIE2K79.pdf V7QECUR2  zotero-key      0     TRUE         TRUE
-      PF66XB2S.pdf 34TR7EQE  zotero-key      0     TRUE         TRUE
-      TUDPII2U.pdf 9EHDUBF6  zotero-key      0     TRUE         TRUE
-  fraser__7401.pdf EGW275V8     harvest      0     TRUE         TRUE
- fraser__14399.pdf JR4H3QCD     harvest      0     TRUE         TRUE
-  fraser__7403.pdf 878XM7I6     harvest      0     TRUE         TRUE
-   WILL__20475.pdf VUSI485M     harvest      0     TRUE         TRUE
- fraser__19665.pdf UUQZPCQJ     harvest      0     TRUE         TRUE
- fraser__13704.pdf 5ED868A6     harvest      0     TRUE         TRUE
- fraser__14397.pdf KFQLVT3X     harvest      0     TRUE         TRUE
-   BOWR__11652.pdf DMW6C6RT     harvest      0     TRUE         TRUE
-   BOWR__11647.pdf M9W565G5     harvest      0     TRUE         TRUE
-   BOWR__11640.pdf 29SMVMMJ     harvest      0     TRUE         TRUE
-   MCGR__17934.pdf PZK83T4B     harvest      0     TRUE         TRUE
-     MCGR__163.pdf K7PNFRXH     harvest      0     TRUE         TRUE
-   BOWR__11430.pdf DQWT52C2     harvest      0     TRUE         TRUE
-   BOWR__11425.pdf 9J8V5ZTA     harvest      0     TRUE         TRUE
-   BOWR__11639.pdf V7QECUR2     harvest      0     TRUE         TRUE
-   MCGR__56178.pdf C5283MJU     harvest      0     TRUE         TRUE
-   MCGR__57966.pdf 7RZ6G6U6     harvest      0     TRUE         TRUE
-   BOWR__11418.pdf CDS995B7     harvest      0     TRUE         TRUE
-   BOWR__11450.pdf WPE4FGRA     harvest      0     TRUE         TRUE
-   BOWR__11666.pdf 42HM2URI     harvest      0     TRUE         TRUE
-   BOWR__55064.pdf S8Q84MJ3     harvest      0     TRUE         TRUE
-   MCGR__13635.pdf 8KDSZ5TC     harvest      0     TRUE         TRUE
-   MCGR__24085.pdf 2P8CJTDD     harvest      0     TRUE         TRUE
-   BOWR__11423.pdf UBCN835B     harvest      0     TRUE         TRUE
-   BOWR__11611.pdf DWJG82WD     harvest      0     TRUE         TRUE
-   BOWR__11657.pdf 34TR7EQE     harvest      0     TRUE         TRUE
-   BOWR__11649.pdf PHWFK3NP     harvest      0     TRUE         TRUE
-   COTR__31019.pdf 7UQJMFZZ     harvest      0     TRUE         TRUE
-    COTR__7400.pdf RH3ZFUFR     harvest      0     TRUE         TRUE
-   COTR__49272.pdf 9TTRSNFB     harvest      0     TRUE         TRUE
-   COTR__35661.pdf 279R6XA7     harvest      0     TRUE         TRUE
-   COTR__52263.pdf XVEEB4TG     harvest  63845    FALSE         TRUE
-   FRAN__53706.pdf ZHKFI5KG     harvest      0     TRUE         TRUE
-   FRAN__53977.pdf 8R2JWABK     harvest      0     TRUE         TRUE
-   FRAN__54052.pdf Q4HTPDZ5     harvest      0     TRUE         TRUE
-   FRAN__11426.pdf 4K824PS7     harvest      0     TRUE         TRUE
-   FRAN__54003.pdf DJTGJMUB     harvest      0     TRUE         TRUE
-   LCHL__55063.pdf H6WAS3V7     harvest      0     TRUE         TRUE
-   FRAN__54000.pdf K8TXBTJQ     harvest      0     TRUE         TRUE
-   LCHL__16265.pdf IU289RAV     harvest      0     TRUE         TRUE
-   LCHL__16262.pdf 8J7QE35W     harvest      0     TRUE         TRUE
-   FRAN__20417.pdf Z9GNKSR9     harvest      0     TRUE         TRUE
-   FRAN__54049.pdf DTTV9NVZ     harvest      0     TRUE         TRUE
-    FRAN__3238.pdf 9DAQDXF3     harvest  79008    FALSE         TRUE
-   FRAN__53957.pdf ZJJQR6K9     harvest      0     TRUE         TRUE
-   FRAN__59949.pdf B69BRMZQ     harvest      0     TRUE         TRUE
-    FRAN__2477.pdf 3UNU9UVQ     harvest 184360    FALSE         TRUE
-   FRAN__53922.pdf HP7NHUM6     harvest      0     TRUE         TRUE
-   FRAN__54004.pdf 43ZTJZ57     harvest      0     TRUE         TRUE
-   FRAN__53546.pdf QINAD6RB     harvest      0     TRUE         TRUE
-   FRAN__53963.pdf CKD2S73X     harvest      0     TRUE         TRUE
-   NECR__12426.pdf 8Z3ZCRX3     harvest      0     TRUE         TRUE
-   FRAN__53959.pdf THTQ3MQ7     harvest      0     TRUE         TRUE
-    FRAN__3377.pdf 6SUFRMIP     harvest  46364    FALSE         TRUE
-   NECR__14293.pdf 49XUDQJD     harvest      0     TRUE         TRUE
-    FRAN__3366.pdf C77Z5KT3     harvest 101259    FALSE         TRUE
-    FRAN__2824.pdf NVFSGZ6X     harvest      0     TRUE         TRUE
-   FRAN__53914.pdf 2FIVQ66C     harvest      0     TRUE         TRUE
-   FRAN__53967.pdf 7ZXWNI9K     harvest      0     TRUE         TRUE
-   FRAN__54048.pdf 77WKDC45     harvest      0     TRUE         TRUE
-   NECR__10166.pdf T5PURI4J     harvest      0     TRUE         TRUE
-   FRAN__53732.pdf 6RV73FUC     harvest      0     TRUE         TRUE
-   FRAN__59953.pdf T5CCAXI5     harvest      0     TRUE         TRUE
-   NECR__16594.pdf M3VMKCES     harvest      0     TRUE         TRUE
-   FRAN__29525.pdf P2ZW728T     harvest 684997    FALSE         TRUE
-   FRAN__16181.pdf HESXZD5I     harvest 336146    FALSE         TRUE
+harvest documents with no rebuilt counterpart ( 65 ):
+              file item_key origin_kind chars textless item_skipped
+      739GVVR4.pdf UUQZPCQJ  zotero-key     0     TRUE         TRUE
+      BBV9ASC8.pdf CDS995B7  zotero-key     0     TRUE         TRUE
+      KB8IS939.pdf DQWT52C2  zotero-key     0     TRUE         TRUE
+      MEIE2K79.pdf V7QECUR2  zotero-key     0     TRUE         TRUE
+      PF66XB2S.pdf 34TR7EQE  zotero-key     0     TRUE         TRUE
+      TUDPII2U.pdf 9EHDUBF6  zotero-key     0     TRUE         TRUE
+  fraser__7401.pdf EGW275V8     harvest     0     TRUE         TRUE
+ fraser__14399.pdf JR4H3QCD     harvest     0     TRUE         TRUE
+  fraser__7403.pdf 878XM7I6     harvest     0     TRUE         TRUE
+   WILL__20475.pdf VUSI485M     harvest     0     TRUE         TRUE
+ fraser__19665.pdf UUQZPCQJ     harvest     0     TRUE         TRUE
+ fraser__13704.pdf 5ED868A6     harvest     0     TRUE         TRUE
+ fraser__14397.pdf KFQLVT3X     harvest     0     TRUE         TRUE
+   BOWR__11652.pdf DMW6C6RT     harvest     0     TRUE         TRUE
+   BOWR__11647.pdf M9W565G5     harvest     0     TRUE         TRUE
+   BOWR__11640.pdf 29SMVMMJ     harvest     0     TRUE         TRUE
+   MCGR__17934.pdf PZK83T4B     harvest     0     TRUE         TRUE
+     MCGR__163.pdf K7PNFRXH     harvest     0     TRUE         TRUE
+   BOWR__11430.pdf DQWT52C2     harvest     0     TRUE         TRUE
+   BOWR__11425.pdf 9J8V5ZTA     harvest     0     TRUE         TRUE
+   BOWR__11639.pdf V7QECUR2     harvest     0     TRUE         TRUE
+   MCGR__56178.pdf C5283MJU     harvest     0     TRUE         TRUE
+   MCGR__57966.pdf 7RZ6G6U6     harvest     0     TRUE         TRUE
+   BOWR__11418.pdf CDS995B7     harvest     0     TRUE         TRUE
+   BOWR__11450.pdf WPE4FGRA     harvest     0     TRUE         TRUE
+   BOWR__11666.pdf 42HM2URI     harvest     0     TRUE         TRUE
+   BOWR__55064.pdf S8Q84MJ3     harvest     0     TRUE         TRUE
+   MCGR__13635.pdf 8KDSZ5TC     harvest     0     TRUE         TRUE
+   MCGR__24085.pdf 2P8CJTDD     harvest     0     TRUE         TRUE
+   BOWR__11423.pdf UBCN835B     harvest     0     TRUE         TRUE
+   BOWR__11611.pdf DWJG82WD     harvest     0     TRUE         TRUE
+   BOWR__11657.pdf 34TR7EQE     harvest     0     TRUE         TRUE
+   BOWR__11649.pdf PHWFK3NP     harvest     0     TRUE         TRUE
+   COTR__31019.pdf 7UQJMFZZ     harvest     0     TRUE         TRUE
+    COTR__7400.pdf RH3ZFUFR     harvest     0     TRUE         TRUE
+   COTR__49272.pdf 9TTRSNFB     harvest     0     TRUE         TRUE
+   COTR__35661.pdf 279R6XA7     harvest     0     TRUE         TRUE
+   FRAN__53706.pdf ZHKFI5KG     harvest     0     TRUE         TRUE
+   FRAN__53977.pdf 8R2JWABK     harvest     0     TRUE         TRUE
+   FRAN__54052.pdf Q4HTPDZ5     harvest     0     TRUE         TRUE
+   FRAN__11426.pdf 4K824PS7     harvest     0     TRUE         TRUE
+   FRAN__54003.pdf DJTGJMUB     harvest     0     TRUE         TRUE
+   LCHL__55063.pdf H6WAS3V7     harvest     0     TRUE         TRUE
+   FRAN__54000.pdf K8TXBTJQ     harvest     0     TRUE         TRUE
+   LCHL__16265.pdf IU289RAV     harvest     0     TRUE         TRUE
+   LCHL__16262.pdf 8J7QE35W     harvest     0     TRUE         TRUE
+   FRAN__20417.pdf Z9GNKSR9     harvest     0     TRUE         TRUE
+   FRAN__54049.pdf DTTV9NVZ     harvest     0     TRUE         TRUE
+   FRAN__53957.pdf ZJJQR6K9     harvest     0     TRUE         TRUE
+   FRAN__59949.pdf B69BRMZQ     harvest     0     TRUE         TRUE
+   FRAN__53922.pdf HP7NHUM6     harvest     0     TRUE         TRUE
+   FRAN__54004.pdf 43ZTJZ57     harvest     0     TRUE         TRUE
+   FRAN__53546.pdf QINAD6RB     harvest     0     TRUE         TRUE
+   FRAN__53963.pdf CKD2S73X     harvest     0     TRUE         TRUE
+   NECR__12426.pdf 8Z3ZCRX3     harvest     0     TRUE         TRUE
+   FRAN__53959.pdf THTQ3MQ7     harvest     0     TRUE         TRUE
+   NECR__14293.pdf 49XUDQJD     harvest     0     TRUE         TRUE
+    FRAN__2824.pdf NVFSGZ6X     harvest     0     TRUE         TRUE
+   FRAN__53914.pdf 2FIVQ66C     harvest     0     TRUE         TRUE
+   FRAN__53967.pdf 7ZXWNI9K     harvest     0     TRUE         TRUE
+   FRAN__54048.pdf 77WKDC45     harvest     0     TRUE         TRUE
+   NECR__10166.pdf T5PURI4J     harvest     0     TRUE         TRUE
+   FRAN__53732.pdf 6RV73FUC     harvest     0     TRUE         TRUE
+   FRAN__59953.pdf T5CCAXI5     harvest     0     TRUE         TRUE
+   NECR__16594.pdf M3VMKCES     harvest     0     TRUE         TRUE
 
-harvest items with no rebuilt document ( 67 ): 
+harvest items with no rebuilt document ( 60 ): 
  item_key                             reason
  UUQZPCQJ all its harvest documents textless
  CDS995B7 all its harvest documents textless
@@ -252,7 +194,6 @@ harvest items with no rebuilt document ( 67 ):
  RH3ZFUFR all its harvest documents textless
  9TTRSNFB all its harvest documents textless
  279R6XA7 all its harvest documents textless
- XVEEB4TG         its PDF in the skipped set
  ZHKFI5KG all its harvest documents textless
  8R2JWABK all its harvest documents textless
  Q4HTPDZ5 all its harvest documents textless
@@ -264,19 +205,15 @@ harvest items with no rebuilt document ( 67 ):
  8J7QE35W all its harvest documents textless
  Z9GNKSR9 all its harvest documents textless
  DTTV9NVZ all its harvest documents textless
- 9DAQDXF3         its PDF in the skipped set
  ZJJQR6K9 all its harvest documents textless
  B69BRMZQ all its harvest documents textless
- 3UNU9UVQ         its PDF in the skipped set
  HP7NHUM6 all its harvest documents textless
  43ZTJZ57 all its harvest documents textless
  QINAD6RB all its harvest documents textless
  CKD2S73X all its harvest documents textless
  8Z3ZCRX3 all its harvest documents textless
  THTQ3MQ7 all its harvest documents textless
- 6SUFRMIP         its PDF in the skipped set
  49XUDQJD all its harvest documents textless
- C77Z5KT3         its PDF in the skipped set
  NVFSGZ6X all its harvest documents textless
  2FIVQ66C all its harvest documents textless
  7ZXWNI9K all its harvest documents textless
@@ -285,15 +222,13 @@ harvest items with no rebuilt document ( 67 ):
  6RV73FUC all its harvest documents textless
  T5CCAXI5 all its harvest documents textless
  M3VMKCES all its harvest documents textless
- P2ZW728T         its PDF in the skipped set
- HESXZD5I         its PDF in the skipped set
 unexplained: 0 
 
 rebuilt documents by class:
                       class   n
   an item fraser never held  29
- another PDF of a held item   1
-                     paired 200
+ another PDF of a held item  19
+                     paired 207
 
 rebuilt documents not paired:
                                                                                                                                 origin_id
@@ -326,7 +261,25 @@ rebuilt documents not paired:
                     storage/KPE7BIE9/Triton Environmental Consultants Ltd. - 2008 - Fish passage restoration effectiveness assessment.pdf
                    storage/IAQI87VE/macdonald_et_al_2007_examination_of_factors_influencing_nechako_river_discharge,_temperature,_and.pdf
                                                                   storage/TEQ5YC8S/newws_2021_ormond_creek_stream_restoration_project.pdf
+                                                                               storage/VWNBGD34/51903-Report_1488785353164_8781743457.pdf
+                          storage/9KXE4EBF/FinalReport_1323467993065_d9e85f1c62bf56aa7088541e6daca2a219892fe7be1bd4ede50db34afe7e356c.pdf
+                                          storage/UZCGCIPK/chilako_3653ccl99_final_rpt_1057873818229_bf30f8699f694b919966d4909f79dc8c.pdf
+                                              storage/53U5JSTC/Isle_Pierre_Report_2001_1186351855221_00ac557ebf4d4f7c9b738a976634be78.pdf
+                                                               storage/C83KDCPQ/93A116_1162509708456_1e3b7eb7e57248868cef870805ef099b.pdf
+                                             storage/BERZX8E2/final_rprt_chilako_rpt99_1057952240689_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+                                                                                  storage/RZHNGU6B/27_Report_1491939233553_1938570822.pdf
+                        storage/6X97VQT8/2424025Report_1330984450244_25625eff610f08dbe590040756178f9dd02d7e2d288f1a70aaf0160c9aeab62c.pdf
+                                                                                     storage/BBTIKWZ8/Report_1489385161296_9381499935.pdf
                                                   storage/QLBT5RLP/301306_rpt_Complete_1186428365050_b39c5ee2ddeb4e6a9f03fd9718c9f70d.pdf
+                                                             storage/HGVFP7W3/3-93-9-1_1103304653254_4a67a6b1399f4baf9c70f4c646254263.pdf
+                                                           storage/NSUIR24R/1342report_1061924898960_c7b4a36df94d4eab8168f81646201d20.pdf
+                                                              storage/GTH6QV25/2636IFS_1119312037691_5df4f248380744b398a9d9a5bcce4d9c.pdf
+                                                      storage/KTSVI8ME/colebank_report_1058308461823_f401c59b759d4f4fab73a6ba8cd99869.pdf
+                                                   storage/MJJZE4CR/carmanah_rpt_final_1061327785737_92b6b3d73c96455fbfb4a1a2bf8ab4e5.pdf
+                                                               storage/EU4VUZ5P/5531-1_1103306139644_4a67a6b1399f4baf9c70f4c646254263.pdf
+                                        storage/VHIGE79P/301406ccl_vol7_lake126_report_1057858627951_bb38a4bbc20f44df9f3eb608bd9f0028.pdf
+                                                                            storage/GPD4SCT6/19_FinalEC54067_1583382695198_3381803079.pdf
+         storage/PKT9UFRP/300_Road_SKR_Consultants_Ltd_1259953468700_91546b09cf694c0e8da18e6a2984b52736d2da62c0e837647ac1c1700be99d30.pdf
  item_key                      class  chars
  5FY6C8MW  an item fraser never held   4489
  5QNXHBAF  an item fraser never held   8624
@@ -357,7 +310,25 @@ rebuilt documents not paired:
  XAWVTLAZ  an item fraser never held  49112
  XVK9G9ZF  an item fraser never held  95938
  Y38IMW5C  an item fraser never held 261132
+ 3H7AW369 another PDF of a held item 129502
+ 67BXU4TZ another PDF of a held item 171065
+ 6Q74KP5X another PDF of a held item  81098
+ 9DGHPNDR another PDF of a held item 136277
+ B6URFZ7B another PDF of a held item    499
+ BE8W8W9W another PDF of a held item 111855
+ D6EQXXR2 another PDF of a held item 223394
+ DISP892D another PDF of a held item  50665
+ GCRJND3N another PDF of a held item 326087
  H8M4MGP5 another PDF of a held item 178553
+ HFXR8H8S another PDF of a held item   1726
+ HQRWTHKW another PDF of a held item 318264
+ I53TJPIH another PDF of a held item 390594
+ M6T34Z8F another PDF of a held item  44684
+ Q4H3H497 another PDF of a held item 150374
+ WEM5QPA8 another PDF of a held item   1726
+ XA8DN9PA another PDF of a held item  12773
+ ZKW9J9S3 another PDF of a held item 117854
+ ZTFIWG77 another PDF of a held item  64810
 
 skipped set (the build list's live PDFs the rebuilt store's record lacks; cred skips a PDF it reads no text from):
  item_key
@@ -401,7 +372,6 @@ skipped set (the build list's live PDFs the rebuilt store's record lacks; cred s
  DWJG82WD
  EGW275V8
  H6WAS3V7
- HESXZD5I
  HP7NHUM6
  IU289RAV
  JR4H3QCD
@@ -471,7 +441,6 @@ skipped set (the build list's live PDFs the rebuilt store's record lacks; cred s
                                    eskerconstructionmanagementinc_1997Level2
                             daviest__carmanahresearchltd_1999Reconnaissance1
                                     ministryofenvironmentstaffAnglingResults
-                             macjedrzejczyk;finsconsultingltd_20092008Stream
                  tritonenvironmentalconsultantsltd_2004Reconnaissance1_20000
                                                  griffithr_1983TroutSpawning
                                               lgllimited_etal1999WillowRiver
@@ -541,7 +510,6 @@ skipped set (the build list's live PDFs the rebuilt store's record lacks; cred s
                                                                                            storage/F7Q9UQCE/BOWR__11611.pdf
                                                                                           storage/4DF46G5Q/fraser__7401.pdf
                                                                             storage/DZQTZCXM/1_1542065728112_2059026295.pdf
-             storage/62ITANK2/SM08-45742_1243537327928_dae56182e7a5091f6324b6025d5ab66706a6f75242d402c9e5032f34347d442a.pdf
                             storage/PJ83WD9Z/Reconnaissance1_20,000FishandFishHabitatInventory_1520443461370_0440100474.pdf
       storage/7UXGUPSH/GriffithBeaverley_1250207971057_6cacfeb59797f6101b23b25b9e480fc1d031b296e0b9212cd57935c1d8e75126.pdf
                                                                                          storage/7XEWUUG3/fraser__14399.pdf
@@ -611,7 +579,6 @@ skipped set (the build list's live PDFs the rebuilt store's record lacks; cred s
   TRUE             0
   TRUE             0
   TRUE             0
-  TRUE        336146
   TRUE             0
   TRUE             0
   TRUE             0

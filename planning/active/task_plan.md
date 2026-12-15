@@ -105,7 +105,9 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
     b. Keep them, each refusing a cred-built store and naming that route: they stay usable on a harvest store built
        again some day, and `0156` can then run on no store at all.
 
-## Open decisions
+### Answered in this session, 2026-12-15 (the owner, through the question tool)
+
+6a: attach all 25.
 
 6. Harvest text the rebuild does not carry (decision 4a: "any further case the comparison finds is listed and put
    to the owner before the push"). The first build (2026-12-15, 230 documents) carries no text for 25 harvest
@@ -169,12 +171,12 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
 - [x] `ACTION=build STORE=fraser COLLECTIONS=XC9H2B6Q,KVAZMDU9,8PE924W9,TD384BBA,6MAEDJJK,9GE8WK2K,E8SC2MAW,JVPHQ8KK,UKKDUN7W,977GE58E OVERWRITE=TRUE Rscript scripts/0150-store.R`,
   logged to `scripts/logs/rag/<yyyymmdd>_0150_374_build_fraser.log`. Its members left out (no key, no live PDF) are
   failures to fix before the push, not explanations; its dropped list is every harvest origin and says nothing.
-- [ ] Run the comparison into `scripts/logs/rag/<yyyymmdd>_0150_374_compare_fraser.txt`. A pass: every one of the 265
+- [x] Run the comparison into `scripts/logs/rag/<yyyymmdd>_0150_374_compare_fraser.txt`. A pass: every one of the 265
   items present unless all its harvest documents are among the 75 textless ones (`documents.text` empty, counted
   2026-12-07) or its PDF is in the skipped set; `2ZK7KDZI` expected present with text the harvest copy lacked; every
   pair under 0.5 explained; every added document in one of the three classes. Expected size: about 300 documents from
   298 PDFs less the skipped set.
-- [ ] `ACTION=check STORE=fraser`: every row `ok`, any other explained, logged.
+- [x] `ACTION=check STORE=fraser`: every row `ok`, any other explained, logged.
 - [ ] `ACTION=push STORE=fraser CONFIRM=TRUE`, logged; read the push's result, then the manifest's md5, documents and
   chunks against the local file before any verified connect.
 

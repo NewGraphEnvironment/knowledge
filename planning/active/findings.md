@@ -111,3 +111,18 @@ Found by backlog move 34 (#358), batch 49 (#338).
   forms, a lake inventory or a cross-section sheet and 0153 filed the main report (COTR 157, 137, 271, 1888, 8109,
   52094, 52364, 54067; LCHL 139, 141, 144, 226, 3090, 10629; FRAN 17353, 23817; NECR 1889, 24366). Put to the owner
   as open decision 6.
+
+## Phase 2: decision 6a carried out, 2026-12-15 (m4)
+
+- The 24 items' harvest documents found on their EcoCat pages by 5-word shingles of the harvest text in each PDF's
+  `pdftotext` (21 by the rule "best at least 0.3 and twice the runner-up"; COTR 157, COTR 52364 and LCHL 144 picked by
+  their opening text) and attached through 0153's `attach()`: 17 uploaded, 7 `exists` (bytes the server held)
+  (`scripts/logs/rag/20261215_374_attach_harvest_docs.log`). Zotero then synced them and `HESXZD5I`'s file.
+- `ACTION=update` (`scripts/logs/rag/20261215_0150_374_update_fraser.log`): 25 added, none dropped; 255 documents,
+  37,829 chunks, md5 `3436cf01`. Build list: 323 PDFs of 296 items, 68 skipped as no text.
+- Comparison rerun (`..._compare_fraser.txt`; the first build's is `..._compare_fraser_build1.txt`): 207 of 272
+  harvest documents paired, overlap median 0.86; the 65 unpaired all textless scans; 60 items with no rebuilt document,
+  each holding only textless harvest documents, none unexplained; 16 pairs under 0.5, the 15 one-document reader
+  differences and `HESXZD5I` (its one PDF, 1.14M characters read against the harvest's 336k). Rebuilt documents:
+  207 paired, 19 other PDFs of held items, 29 items `fraser` never held.
+- `ACTION=check`: 255 rows `ok`.

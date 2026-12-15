@@ -1,0 +1,642 @@
+harvest store: 272 documents, 265 items, 75 without text; md5 1ea95f228cde3f865bb1ce00e6dd3f71 
+rebuilt store: 230 documents, 227 items, 0 without text; md5 641a344e728d9838753b7ad8d6686b84 
+build list: 299 live PDFs of 296 items; skipped (no record in the rebuilt store): 69 
+
+harvest documents paired: 200 of 272 ; with text on both sides 190 ; overlap median 0.82 range 0 to 1 
+
+pairs under 0.5 overlap ( 33 ):
+              file item_key
+    COTR__1888.pdf HFXR8H8S
+    NECR__1889.pdf WEM5QPA8
+     COTR__157.pdf M6T34Z8F
+     LCHL__139.pdf XA8DN9PA
+   FRAN__23817.pdf 67BXU4TZ
+   LCHL__10629.pdf 9DGHPNDR
+    LCHL__3090.pdf I53TJPIH
+   COTR__52364.pdf D6EQXXR2
+    COTR__8109.pdf B6URFZ7B
+   COTR__52094.pdf 3H7AW369
+   FRAN__17353.pdf ZTFIWG77
+   NECR__24366.pdf DISP892D
+     LCHL__144.pdf BE8W8W9W
+     LCHL__226.pdf Q4H3H497
+     COTR__271.pdf HQRWTHKW
+   COTR__54067.pdf ZKW9J9S3
+     LCHL__141.pdf 6Q74KP5X
+ fraser__12119.pdf G6BNDCPN
+   BOWR__11422.pdf PUK4R88U
+     COTR__137.pdf GCRJND3N
+   MCGR__10632.pdf N5VWQAJJ
+   COTR__32532.pdf 7JH76GJ4
+      AR3EUPPU.pdf XIH7YESL
+   FRAN__13641.pdf HJPQWCZG
+   NECR__62942.pdf TMHY3X2K
+   BOWR__52313.pdf AJTTPI8P
+ fraser__54210.pdf ZTJUEZUE
+   BOWR__52264.pdf F5WWNW8K
+     FRAN__521.pdf 827VXANI
+   FRAN__42699.pdf GZ8ET2SW
+   COTR__17718.pdf 2UE9B56D
+ fraser__52440.pdf 8W8IHFH3
+   MCGR__24184.pdf 2KH9WBZV
+                                                                                                                            match
+                                                     storage/HGVFP7W3/3-93-9-1_1103304653254_4a67a6b1399f4baf9c70f4c646254263.pdf
+                                                       storage/EU4VUZ5P/5531-1_1103306139644_4a67a6b1399f4baf9c70f4c646254263.pdf
+                                              storage/KTSVI8ME/colebank_report_1058308461823_f401c59b759d4f4fab73a6ba8cd99869.pdf
+                                storage/VHIGE79P/301406ccl_vol7_lake126_report_1057858627951_bb38a4bbc20f44df9f3eb608bd9f0028.pdf
+                  storage/9KXE4EBF/FinalReport_1323467993065_d9e85f1c62bf56aa7088541e6daca2a219892fe7be1bd4ede50db34afe7e356c.pdf
+                                      storage/53U5JSTC/Isle_Pierre_Report_2001_1186351855221_00ac557ebf4d4f7c9b738a976634be78.pdf
+                                                      storage/GTH6QV25/2636IFS_1119312037691_5df4f248380744b398a9d9a5bcce4d9c.pdf
+                                                                          storage/RZHNGU6B/27_Report_1491939233553_1938570822.pdf
+                                                       storage/C83KDCPQ/93A116_1162509708456_1e3b7eb7e57248868cef870805ef099b.pdf
+                                                                       storage/VWNBGD34/51903-Report_1488785353164_8781743457.pdf
+ storage/PKT9UFRP/300_Road_SKR_Consultants_Ltd_1259953468700_91546b09cf694c0e8da18e6a2984b52736d2da62c0e837647ac1c1700be99d30.pdf
+                storage/6X97VQT8/2424025Report_1330984450244_25625eff610f08dbe590040756178f9dd02d7e2d288f1a70aaf0160c9aeab62c.pdf
+                                     storage/BERZX8E2/final_rprt_chilako_rpt99_1057952240689_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+                                           storage/MJJZE4CR/carmanah_rpt_final_1061327785737_92b6b3d73c96455fbfb4a1a2bf8ab4e5.pdf
+                                                   storage/NSUIR24R/1342report_1061924898960_c7b4a36df94d4eab8168f81646201d20.pdf
+                                                                    storage/GPD4SCT6/19_FinalEC54067_1583382695198_3381803079.pdf
+                                  storage/UZCGCIPK/chilako_3653ccl99_final_rpt_1057873818229_bf30f8699f694b919966d4909f79dc8c.pdf
+                                                                                               storage/B8M8RZVA/fraser__12119.pdf
+                                                                                                 storage/AUDEPXK7/BOWR__11422.pdf
+                                                                             storage/BBTIKWZ8/Report_1489385161296_9381499935.pdf
+                                                                                                 storage/FWBET8JJ/MCGR__10632.pdf
+                                                               storage/D3DXHRF3/Report_SovereignLake_1485844493558_5842715273.pdf
+             storage/AR3EUPPU/bradford_et_al_2021_migration_and_distribution_of_juvenile_chinook_salmon_in_the_nechako_river,.pdf
+                                       storage/V262CVA8/SM07-35801_1209485671609_8e248a8d30d9584b1b8916e14f14aee0caac657ee227.pdf
+                                                                 storage/Z8EDERHU/PG23-802647_report_1709575995772_89A80DE518.pdf
+                                                                                                 storage/MM6WPM8K/BOWR__52313.pdf
+                                                                                               storage/ZXUQJG3S/fraser__54210.pdf
+                                                                                                 storage/TFC86SZC/BOWR__52264.pdf
+                                               storage/CF2T9ZSH/parrott_report_1067365401309_f9621139de6244ee87ced34d1340690d.pdf
+                                                              storage/H5JEV2AJ/Francois_Lake_Kokanee_1402058085675_2057410046.pdf
+ storage/SX622D97/Cottonwood_IWRP_Carmanah1998_1267125370371_4d55e7b4d6fb89456b2e16ea5809e50e58e1bddd29dd052de773a50436fad835.pdf
+                                                                                               storage/N9B84G35/fraser__52440.pdf
+                                                                                                 storage/3RNBP7TV/MCGR__24184.pdf
+      overlap  chars new_chars
+ 0.0000000000   7042      1726
+ 0.0000000000   7042      1726
+ 0.0003407542 157780     44684
+ 0.0037078652 217716     12773
+ 0.0040245305  38893    171065
+ 0.0066614420  16651    136277
+ 0.0083203328  19797    390594
+ 0.0095057034  74094    223394
+ 0.0147058824  31124       499
+ 0.0172155240 122302    129502
+ 0.0245183888   9834     64810
+ 0.0377128954  35798     50665
+ 0.0392813642  28319    111855
+ 0.0392972723  32752    150374
+ 0.0457939273 293334    318264
+ 0.0992406389  76335    117854
+ 0.1001322501  41041     81098
+ 0.1058495822   1788      3045
+ 0.1249475891  15447     26385
+ 0.1783957060 401341    326087
+ 0.2757297623 101770    105690
+ 0.3428954873  38427     97603
+ 0.3819394674 180991    165357
+ 0.3850796880 292111   1385027
+ 0.3913253012  15505     20590
+ 0.4290568089  74762    147652
+ 0.4366756922 271711    487547
+ 0.4440354693  60791    124623
+ 0.4576004790 101321    116646
+ 0.4740532959   4068      4583
+ 0.4954249272 345450    406684
+ 0.4982332155   5587      5914
+ 0.4990890161 237834    309081
+
+paired with no text on one side ( 10 ):
+            file item_key
+ WILL__23772.pdf 2ZK7KDZI
+ BOWR__43999.pdf E26IZIB8
+ FRAN__19423.pdf DN8J55CI
+ FRAN__53969.pdf RRFVNTDV
+ FRAN__13974.pdf 6ZQXSCA3
+ FRAN__54069.pdf KUZRJC4U
+ NECR__11556.pdf BMQQE8EM
+  LCHL__1820.pdf 5IGATU3P
+ FRAN__42690.pdf S3U7AMJ9
+ FRAN__53968.pdf 66P9S2H6
+                                                                                       match
+                                                           storage/XAQ3S2ZZ/2ZK7KDZI_ocr.pdf
+                                                           storage/37FTNK9B/E26IZIB8_ocr.pdf
+                                                           storage/I8WIVQZZ/DN8J55CI_ocr.pdf
+                                                           storage/PK33GB55/RRFVNTDV_ocr.pdf
+ storage/FT7NDBJC/finalreport_1212173615195_8e248a8d30d9803e291468b84e97a4f2c1ddfc75872d.pdf
+                                                           storage/WBT8FCTZ/KUZRJC4U_ocr.pdf
+                                                           storage/PBZ7QAJ2/BMQQE8EM_ocr.pdf
+                storage/HQE2N8Q4/3-93-1-1_1099599869549_f0565094b5e04a8c8003e2a04804eeae.pdf
+                                                           storage/TPUSDF4A/S3U7AMJ9_ocr.pdf
+                                                           storage/76VMN5XV/66P9S2H6_ocr.pdf
+ chars new_chars
+     0    236099
+     0      6504
+     0      2646
+     0     80821
+     0    221458
+     0    132828
+     0    156398
+     0      1726
+     0     17605
+     0     19383
+
+harvest documents with no rebuilt counterpart ( 72 ):
+              file item_key origin_kind  chars textless item_skipped
+      739GVVR4.pdf UUQZPCQJ  zotero-key      0     TRUE         TRUE
+      BBV9ASC8.pdf CDS995B7  zotero-key      0     TRUE         TRUE
+      KB8IS939.pdf DQWT52C2  zotero-key      0     TRUE         TRUE
+      MEIE2K79.pdf V7QECUR2  zotero-key      0     TRUE         TRUE
+      PF66XB2S.pdf 34TR7EQE  zotero-key      0     TRUE         TRUE
+      TUDPII2U.pdf 9EHDUBF6  zotero-key      0     TRUE         TRUE
+  fraser__7401.pdf EGW275V8     harvest      0     TRUE         TRUE
+ fraser__14399.pdf JR4H3QCD     harvest      0     TRUE         TRUE
+  fraser__7403.pdf 878XM7I6     harvest      0     TRUE         TRUE
+   WILL__20475.pdf VUSI485M     harvest      0     TRUE         TRUE
+ fraser__19665.pdf UUQZPCQJ     harvest      0     TRUE         TRUE
+ fraser__13704.pdf 5ED868A6     harvest      0     TRUE         TRUE
+ fraser__14397.pdf KFQLVT3X     harvest      0     TRUE         TRUE
+   BOWR__11652.pdf DMW6C6RT     harvest      0     TRUE         TRUE
+   BOWR__11647.pdf M9W565G5     harvest      0     TRUE         TRUE
+   BOWR__11640.pdf 29SMVMMJ     harvest      0     TRUE         TRUE
+   MCGR__17934.pdf PZK83T4B     harvest      0     TRUE         TRUE
+     MCGR__163.pdf K7PNFRXH     harvest      0     TRUE         TRUE
+   BOWR__11430.pdf DQWT52C2     harvest      0     TRUE         TRUE
+   BOWR__11425.pdf 9J8V5ZTA     harvest      0     TRUE         TRUE
+   BOWR__11639.pdf V7QECUR2     harvest      0     TRUE         TRUE
+   MCGR__56178.pdf C5283MJU     harvest      0     TRUE         TRUE
+   MCGR__57966.pdf 7RZ6G6U6     harvest      0     TRUE         TRUE
+   BOWR__11418.pdf CDS995B7     harvest      0     TRUE         TRUE
+   BOWR__11450.pdf WPE4FGRA     harvest      0     TRUE         TRUE
+   BOWR__11666.pdf 42HM2URI     harvest      0     TRUE         TRUE
+   BOWR__55064.pdf S8Q84MJ3     harvest      0     TRUE         TRUE
+   MCGR__13635.pdf 8KDSZ5TC     harvest      0     TRUE         TRUE
+   MCGR__24085.pdf 2P8CJTDD     harvest      0     TRUE         TRUE
+   BOWR__11423.pdf UBCN835B     harvest      0     TRUE         TRUE
+   BOWR__11611.pdf DWJG82WD     harvest      0     TRUE         TRUE
+   BOWR__11657.pdf 34TR7EQE     harvest      0     TRUE         TRUE
+   BOWR__11649.pdf PHWFK3NP     harvest      0     TRUE         TRUE
+   COTR__31019.pdf 7UQJMFZZ     harvest      0     TRUE         TRUE
+    COTR__7400.pdf RH3ZFUFR     harvest      0     TRUE         TRUE
+   COTR__49272.pdf 9TTRSNFB     harvest      0     TRUE         TRUE
+   COTR__35661.pdf 279R6XA7     harvest      0     TRUE         TRUE
+   COTR__52263.pdf XVEEB4TG     harvest  63845    FALSE         TRUE
+   FRAN__53706.pdf ZHKFI5KG     harvest      0     TRUE         TRUE
+   FRAN__53977.pdf 8R2JWABK     harvest      0     TRUE         TRUE
+   FRAN__54052.pdf Q4HTPDZ5     harvest      0     TRUE         TRUE
+   FRAN__11426.pdf 4K824PS7     harvest      0     TRUE         TRUE
+   FRAN__54003.pdf DJTGJMUB     harvest      0     TRUE         TRUE
+   LCHL__55063.pdf H6WAS3V7     harvest      0     TRUE         TRUE
+   FRAN__54000.pdf K8TXBTJQ     harvest      0     TRUE         TRUE
+   LCHL__16265.pdf IU289RAV     harvest      0     TRUE         TRUE
+   LCHL__16262.pdf 8J7QE35W     harvest      0     TRUE         TRUE
+   FRAN__20417.pdf Z9GNKSR9     harvest      0     TRUE         TRUE
+   FRAN__54049.pdf DTTV9NVZ     harvest      0     TRUE         TRUE
+    FRAN__3238.pdf 9DAQDXF3     harvest  79008    FALSE         TRUE
+   FRAN__53957.pdf ZJJQR6K9     harvest      0     TRUE         TRUE
+   FRAN__59949.pdf B69BRMZQ     harvest      0     TRUE         TRUE
+    FRAN__2477.pdf 3UNU9UVQ     harvest 184360    FALSE         TRUE
+   FRAN__53922.pdf HP7NHUM6     harvest      0     TRUE         TRUE
+   FRAN__54004.pdf 43ZTJZ57     harvest      0     TRUE         TRUE
+   FRAN__53546.pdf QINAD6RB     harvest      0     TRUE         TRUE
+   FRAN__53963.pdf CKD2S73X     harvest      0     TRUE         TRUE
+   NECR__12426.pdf 8Z3ZCRX3     harvest      0     TRUE         TRUE
+   FRAN__53959.pdf THTQ3MQ7     harvest      0     TRUE         TRUE
+    FRAN__3377.pdf 6SUFRMIP     harvest  46364    FALSE         TRUE
+   NECR__14293.pdf 49XUDQJD     harvest      0     TRUE         TRUE
+    FRAN__3366.pdf C77Z5KT3     harvest 101259    FALSE         TRUE
+    FRAN__2824.pdf NVFSGZ6X     harvest      0     TRUE         TRUE
+   FRAN__53914.pdf 2FIVQ66C     harvest      0     TRUE         TRUE
+   FRAN__53967.pdf 7ZXWNI9K     harvest      0     TRUE         TRUE
+   FRAN__54048.pdf 77WKDC45     harvest      0     TRUE         TRUE
+   NECR__10166.pdf T5PURI4J     harvest      0     TRUE         TRUE
+   FRAN__53732.pdf 6RV73FUC     harvest      0     TRUE         TRUE
+   FRAN__59953.pdf T5CCAXI5     harvest      0     TRUE         TRUE
+   NECR__16594.pdf M3VMKCES     harvest      0     TRUE         TRUE
+   FRAN__29525.pdf P2ZW728T     harvest 684997    FALSE         TRUE
+   FRAN__16181.pdf HESXZD5I     harvest 336146    FALSE         TRUE
+
+harvest items with no rebuilt document ( 67 ): 
+ item_key                             reason
+ UUQZPCQJ all its harvest documents textless
+ CDS995B7 all its harvest documents textless
+ DQWT52C2 all its harvest documents textless
+ V7QECUR2 all its harvest documents textless
+ 34TR7EQE all its harvest documents textless
+ 9EHDUBF6 all its harvest documents textless
+ EGW275V8 all its harvest documents textless
+ JR4H3QCD all its harvest documents textless
+ 878XM7I6 all its harvest documents textless
+ VUSI485M all its harvest documents textless
+ 5ED868A6 all its harvest documents textless
+ KFQLVT3X all its harvest documents textless
+ DMW6C6RT all its harvest documents textless
+ M9W565G5 all its harvest documents textless
+ 29SMVMMJ all its harvest documents textless
+ PZK83T4B all its harvest documents textless
+ K7PNFRXH all its harvest documents textless
+ 9J8V5ZTA all its harvest documents textless
+ C5283MJU all its harvest documents textless
+ 7RZ6G6U6 all its harvest documents textless
+ WPE4FGRA all its harvest documents textless
+ 42HM2URI all its harvest documents textless
+ S8Q84MJ3 all its harvest documents textless
+ 8KDSZ5TC all its harvest documents textless
+ 2P8CJTDD all its harvest documents textless
+ UBCN835B all its harvest documents textless
+ DWJG82WD all its harvest documents textless
+ PHWFK3NP all its harvest documents textless
+ 7UQJMFZZ all its harvest documents textless
+ RH3ZFUFR all its harvest documents textless
+ 9TTRSNFB all its harvest documents textless
+ 279R6XA7 all its harvest documents textless
+ XVEEB4TG         its PDF in the skipped set
+ ZHKFI5KG all its harvest documents textless
+ 8R2JWABK all its harvest documents textless
+ Q4HTPDZ5 all its harvest documents textless
+ 4K824PS7 all its harvest documents textless
+ DJTGJMUB all its harvest documents textless
+ H6WAS3V7 all its harvest documents textless
+ K8TXBTJQ all its harvest documents textless
+ IU289RAV all its harvest documents textless
+ 8J7QE35W all its harvest documents textless
+ Z9GNKSR9 all its harvest documents textless
+ DTTV9NVZ all its harvest documents textless
+ 9DAQDXF3         its PDF in the skipped set
+ ZJJQR6K9 all its harvest documents textless
+ B69BRMZQ all its harvest documents textless
+ 3UNU9UVQ         its PDF in the skipped set
+ HP7NHUM6 all its harvest documents textless
+ 43ZTJZ57 all its harvest documents textless
+ QINAD6RB all its harvest documents textless
+ CKD2S73X all its harvest documents textless
+ 8Z3ZCRX3 all its harvest documents textless
+ THTQ3MQ7 all its harvest documents textless
+ 6SUFRMIP         its PDF in the skipped set
+ 49XUDQJD all its harvest documents textless
+ C77Z5KT3         its PDF in the skipped set
+ NVFSGZ6X all its harvest documents textless
+ 2FIVQ66C all its harvest documents textless
+ 7ZXWNI9K all its harvest documents textless
+ 77WKDC45 all its harvest documents textless
+ T5PURI4J all its harvest documents textless
+ 6RV73FUC all its harvest documents textless
+ T5CCAXI5 all its harvest documents textless
+ M3VMKCES all its harvest documents textless
+ P2ZW728T         its PDF in the skipped set
+ HESXZD5I         its PDF in the skipped set
+unexplained: 0 
+
+rebuilt documents by class:
+                      class   n
+  an item fraser never held  29
+ another PDF of a held item   1
+                     paired 200
+
+rebuilt documents not paired:
+                                                                                                                                origin_id
+                                                                                                   storage/KXQEF3RW/bb_info_23aug2021.pdf
+                                                  storage/WR7JWTTA/ltd._2005_fish_collection_permit_no._vipgfj041888,_file_-_34770-20.pdf
+                                      storage/PC2YCIEK/booth_2023_summary_of_minnow_trapping_component_of_the_sd_91-unbc_edna_project.pdf
+ storage/PHIPCKBH/coastal_gaslink_pipeline_ltd._2023_notice_for_proposed_facility_application_-_coastal_gaslink_pipeline_ltd._–_clear.pdf
+                                                    storage/76RMU53N/murray_booth_2024_newss_salmon_recovery_projects_-_edna_research.pdf
+  storage/AGC7EBX4/m.a._whelen_and_associates_ltd._2001_reconnaissance_(1_-20,000)_fish_and_fish_habitat_inventory_borland_creek_ifpa.pdf
+                                                                     storage/IWRYCTYZ/valemount__area_environmental_background_report.pdf
+                                               storage/EBH7SSCC/Levy and Nicklin - A report prepared by the Upper Fraser Fisheries Co.pdf
+                                                                 storage/5B62CMEX/tredger_et_al_1984_nechako_river_reconnaissance_ocr.pdf
+                                                                          storage/AKE6X62Z/Nechako_Watershed_Strategy-31Oct2016-FINAL.pdf
+                         storage/9Z6EGR6J/cosewic_2017_cosewic_assessment_and_status_report_on_the_sockeye_salmon_oncorhynchus_nerka,.pdf
+                                                             storage/XB769KIP/helm_et_al_1980_a_review_of_the_nechako_river_watershed.pdf
+                                 storage/GV6UYBYL/fins_consulting_ltd._2000_operational_stream_inventories_for_fl_a-16825_and_a-16823.pdf
+                                                                        storage/T3CGAVYS/NFCP_Conservation_Report_Final_February_2023.pdf
+                                                         storage/8EHBKG7W/Antill - Recruitment Biochronology of Nechako White Sturgeo.pdf
+                          storage/JECVNZPE/albers_et_al_2015_flooding_in_the_nechako_river_basin_of_canada_-_a_random_forest_modeling.pdf
+                                                          storage/SLBDZYAG/nechako_watershed_roundtable_2021_strategic_plan_2022-2026.pdf
+                   storage/MH67EHB7/murray_booth_2023_report_on_the_2023_edna_survey_of_study_creeks_in_nechako_watershed_from_prince.pdf
+                   storage/ZD52RSYK/nowotny_hickey_1993_inventory_and_rating_of_salmonid_habitats_along_the_fraser_and_nechako_rivers.pdf
+                                                                                               storage/XZ7MPWMM/2023-24_Annual_Report.pdf
+                                                 storage/MU7HF8Z7/Boudreau - 2005 - Benefit of a Proposed Cold Water Release Facility.pdf
+                                                                                            storage/JXD9K6KJ/poisson_fish-passage-22b.pdf
+                                                               storage/R6A8I49M/schultze_1985_an_evaluation_of_the_co-op_lake_fishery.pdf
+                                                           storage/EBX5GEGI/fraser_basin_council_2015_nechako_watershed_health_report.pdf
+                                                          storage/KKT36HUI/Maxwell - 2019 - Chilako River Watershed Recovery Strategy.pdf
+                                                     storage/MUP2EXVQ/downie_wilson_2002_burns_and_decker_lakes_draft_management_plan.pdf
+                    storage/KPE7BIE9/Triton Environmental Consultants Ltd. - 2008 - Fish passage restoration effectiveness assessment.pdf
+                   storage/IAQI87VE/macdonald_et_al_2007_examination_of_factors_influencing_nechako_river_discharge,_temperature,_and.pdf
+                                                                  storage/TEQ5YC8S/newws_2021_ormond_creek_stream_restoration_project.pdf
+                                                  storage/QLBT5RLP/301306_rpt_Complete_1186428365050_b39c5ee2ddeb4e6a9f03fd9718c9f70d.pdf
+ item_key                      class  chars
+ 5FY6C8MW  an item fraser never held   4489
+ 5QNXHBAF  an item fraser never held   8624
+ 7QXF76VC  an item fraser never held  25646
+ 8JLXQ7SL  an item fraser never held  60016
+ 8Q8DVY6Y  an item fraser never held  23348
+ 8TY7LHRM  an item fraser never held  97486
+ 9SFHW9T8  an item fraser never held 176491
+ AFM6VEG9  an item fraser never held 139710
+ AHE9BFQQ  an item fraser never held 116482
+ B2UZ32FE  an item fraser never held 136713
+ BSV85PJ2  an item fraser never held 463341
+ EE97YVZ3  an item fraser never held 241817
+ G2YXP2PC  an item fraser never held    176
+ HJ39IHTM  an item fraser never held 103396
+ KE8WC6Y2  an item fraser never held  92575
+ KIWJSBYW  an item fraser never held  68878
+ KUXFTY8C  an item fraser never held  74225
+ M675BU87  an item fraser never held  33888
+ NHVNJFTZ  an item fraser never held  93469
+ PH5REA3P  an item fraser never held  93985
+ QK7WUQ85  an item fraser never held 347527
+ QYU2YFFZ  an item fraser never held  24018
+ RZAV6SJA  an item fraser never held  17432
+ SGCU6NSQ  an item fraser never held 108786
+ U327D5FP  an item fraser never held  94517
+ UFYGCLFB  an item fraser never held 177545
+ XAWVTLAZ  an item fraser never held  49112
+ XVK9G9ZF  an item fraser never held  95938
+ Y38IMW5C  an item fraser never held 261132
+ H8M4MGP5 another PDF of a held item 178553
+
+skipped set (the build list's live PDFs the rebuilt store's record lacks; cred skips a PDF it reads no text from):
+ item_key
+ 279R6XA7
+ 29SMVMMJ
+ 2FIVQ66C
+ 2P8CJTDD
+ 2QXUN4U3
+ 34TR7EQE
+ 3UNU9UVQ
+ 42HM2URI
+ 43ZTJZ57
+ 49XUDQJD
+ 4K824PS7
+ 5ED868A6
+ 6RV73FUC
+ 6SUFRMIP
+ 77WKDC45
+ 7RZ6G6U6
+ 7UQJMFZZ
+ 7ZXWNI9K
+ 878XM7I6
+ 8J7QE35W
+ 8KDSZ5TC
+ 8R2JWABK
+ 8Z3ZCRX3
+ 9DAQDXF3
+ 9EHDUBF6
+ 9J8V5ZTA
+ 9TTRSNFB
+ B69BRMZQ
+ C5283MJU
+ C77Z5KT3
+ CDS995B7
+ CKD2S73X
+ DJTGJMUB
+ DMW6C6RT
+ DQWT52C2
+ DSMDURFR
+ DTTV9NVZ
+ DWJG82WD
+ EGW275V8
+ H6WAS3V7
+ HESXZD5I
+ HP7NHUM6
+ IU289RAV
+ JR4H3QCD
+ K7PNFRXH
+ K8TXBTJQ
+ KFQLVT3X
+ M3VMKCES
+ M9W565G5
+ NVFSGZ6X
+ P2ZW728T
+ PHWFK3NP
+ PZK83T4B
+ Q4HTPDZ5
+ QINAD6RB
+ RH3ZFUFR
+ S8Q84MJ3
+ T5CCAXI5
+ T5PURI4J
+ THTQ3MQ7
+ UBCN835B
+ UUQZPCQJ
+ V7QECUR2
+ VUSI485M
+ WPE4FGRA
+ XVEEB4TG
+ Z9GNKSR9
+ ZHKFI5KG
+ ZJJQR6K9
+                                                                citation_key
+                                        walsh;newton1977ReconnaissanceSurvey
+                                          cezaryslugocki2001BowronWatersheda
+           finsconsultingltd_;babineforestproductsco_ltd_2002Reconnaissance1
+                                      dwbforestryservicesltd_2009FishPassage
+                            edienvironmentaldynamicsinc__etal2000Willowriver
+                              tritonenvironmentalservices1999BowronWatershed
+                                                 rjaforestryltd_1997FishFish
+                                           cezaryslugocki1999BowronWatershed
+                           amecearthenvironmentallimites2002RevisedReservoir
+                                      arcenvironmentallimited1998FishHabitat
+                                                  g_erosberg1975FrancoisLake
+                         fishandwildlifebranch:vatamaniuckm_ValemountMcBride
+                  finsconsultingltd_;babineforestproducts2001Reconnaissance1
+                                     aquaticresourcesltd_1999Reconnaissance1
+                                     davidbustardandassociates1991StreamFlow
+                                            g_wkingston1977FisheriesMcGregor
+                         aimecologicalconsultantsltd1997ReconnaissanceSurvey
+                                 davidbustardandassociatesltd_2000FishSample
+                                       imhofd__sutherlandd_r_1996FishHabitat
+                                                 griffithr_1982TroutSpawning
+           j_m_ryderandassociatesterrainanalysisinc_;tsangs_1998HerrickCreek
+                                         r_w_gordonandj_a_serviziNadinaRiver
+                                                      unknown1981FishSpecies
+                                             skrconsultantsltd_1998FishFisha
+                                    dwbconsultingservicesltd_2011HerrickRoad
+             WorkCompletionReportMiddleBowronWatershedRestorationProject2002
+              j_krajinaj_pojarc_parsonsr_g_mcminn1974InternationalBiological
+                                                 marshallrick1981NadinaMoose
+                                     lheidlitennehband19991998Reconnaissance
+                                      finsconsultingltd_2000Reconnaissance1a
+                               r_e_grahamengineeringltd_1997AccessManagement
+                         westworthbrusnykassociatesltd_1997NadinaParrotLakes
+                                       skrconsultantsltd_2004Reconnaissance1
+                                           cezaryslugocki2000BowronWatershed
+                          cezaryslugockieraforforestryltd_2002WorkCompletion
+              SanJuanWatershedRestorationProgramFishHabitatPrescriptions1998
+                                     davidbustardandassociates1994StreamFlow
+                                   eskerconstructionmanagementinc_1997Level2
+                            daviest__carmanahresearchltd_1999Reconnaissance1
+                                    ministryofenvironmentstaffAnglingResults
+                             macjedrzejczyk;finsconsultingltd_20092008Stream
+                 tritonenvironmentalconsultantsltd_2004Reconnaissance1_20000
+                                                 griffithr_1983TroutSpawning
+                                              lgllimited_etal1999WillowRiver
+                                    lheidlitennehband20001999Reconnaissancea
+                                     r_w_gordonandj_a_servizi1981NadinaRiver
+                                                 gaboury_etal1999Willowriver
+                                                wightmanj_c_1976CluculzCreek
+                                           cezaryslugocki2001BowronWatershed
+ thompsonc_;terrestrialstudiesbranchministryofenvironment;1982ForestZonation
+                                                    finsconsulting2002120000
+                                          cezaryslugocki2001BowronWatershedb
+                                           kingstong_w_1977FisheriesMcGregor
+                              mcelhanneyconsultingservicesltd_1998NithiRiver
+                                 skrconsultantsltd_2006Reconnaissance1_20000
+          quesnelriverenvironmentalrestorationservices2001BarkervilleHighway
+                                ministryofenvironmentstaff1961AnglingResults
+                                                    littlebob1986NadinaRiver
+                              mikelabachandlynnbirnie1989HABITATCONSERVATION
+                                          aquaticresourcesltd_19991999Endako
+                         cezaryslugockieraforforestryltd_2002WorkCompletionb
+                                    waberskidarrowsurveygroup1998FishHabitat
+                                       r_j_drummondd_g_hickey1997FishPassage
+                              cascadiabiologicalservicesvictoriabc2002120000
+                                  cerazislugockidavebrown2001BowronWatershed
+                      tritonenvironmentalconsultantsltd_2003Reconnaissance1a
+                                                    skrconsultants2010120000
+                                 finsconsultingltd_2004Reconnaissance1_20000
+                                        aquaticresourcesltd_1995EndakoNadina
+                                                                                                                  origin_id
+     storage/HBPDJVQA/Recon_Wingdam_1977_1361976477768_e50311ce9f84a6dad46cbb6fdfa7b5c787c751d3b31e97f24ded0e370e7dd144.pdf
+                                                                                           storage/5F67MH74/BOWR__11640.pdf
+                            storage/GSTNTSUC/Reconnaissance(120,000)FishandFishHabitatInventor_1520974305895_0955107208.pdf
+                                                                                           storage/8P32GFZJ/MCGR__24085.pdf
+                         storage/ANVIHMI3/willowriverrestprio_1202160461390_8e248a68ce5001a2d84f74345e6a3c7855b1d1124ed.pdf
+                                                                                         storage/PF66XB2S/fraser__11657.pdf
+                                          storage/IF78BJ3X/HQ086493I-040_1115070580490_fc6b73e7b13c4997a01ed86eb804db4d.pdf
+                                                                                           storage/9NIF7J8V/BOWR__11666.pdf
+                            storage/TS3DWA6J/RevisedReservoirRoutinganalysisandDesignofEndakoR_1542759695858_2735222863.pdf
+                               storage/6S9NRPFN/1851_nechako_1215454979199_8e248a8d30d9be97f88419c7478980e8e53e3bd11c5f.pdf
+                      storage/W8AIAM5X/FrancoisLakeWatershed1_1198523869603_8e248a68ce6bacd02f2c0d04ebf9444a4bca831dbfb.pdf
+                                                                                         storage/JUIGZDI4/fraser__13704.pdf
+                                                                     storage/S4KQR3GF/53732-10_1521574942018_1567057129.pdf
+                                                storage/GRMM2EGV/interp1_1125418423567_6223cd269e9e4ba3b386da9c9e624b89.pdf
+                            storage/BIV5CB39/StreamFlowMeasurementsforNithiRiver1990DataReport_1521071302546_1068795429.pdf
+                                                                                           storage/W855N86C/MCGR__57966.pdf
+       storage/AHSRQZI7/Recon_Ahbau_1997_1344530382812_fd574c48e2b4c10f5c0b295dfb6d6665f22510436bbc3247dd608e5b076998aa.pdf
+                            storage/IER58JFP/FishSampleSummariesatFourStreamsintheVicinityofth_1520634111875_0629859382.pdf
+                                                                                          storage/B8SCM2IV/fraser__7403.pdf
+ storage/DXAQ7KA5/Griffith_Beaverley1982_1244063435675_97904bd2433b249611bdf974f76e4ded82dcdad2b0436279e2cbde7429ffb6fc.pdf
+                                                                                           storage/SGXIADUS/MCGR__13635.pdf
+                            storage/JUE6G6SW/NadinaRiverWatershedWaterQualityCharacteristics19_1520641043331_0629859382.pdf
+       storage/8NSP5IBE/FishSpeciesDistributionCorkscrewCreek_1204932978491_8e248a68ce6d79a61322bf74e438275a28ad2bfc4b1.pdf
+                                                                       storage/H6MM8TK8/3238-1_1522345009907_2344555551.pdf
+                                                                                           storage/TUDPII2U/MCGR__24816.pdf
+                                                                                           storage/9T4Q7TDZ/BOWR__11425.pdf
+                                              storage/XI7IMRPS/LightningCreekEQuesnelEcosystem_1445796808253_5795197530.pdf
+                                    storage/AN256B6I/NadinaMooseMigrationStudyProgressReport#3_1666384509062_705412FABF.pdf
+                                                                                           storage/WPW3GMQV/MCGR__56178.pdf
+                                                          storage/WURFFIUF/3366_093K051_4_of_4_1539989517863_9983941579.pdf
+                                                                                         storage/BBV9ASC8/fraser__11418.pdf
+                            storage/GV5NA3KE/Nadina-ParrotLakesFishandFishHabitatOverviewAsses_1520631040421_0629859382.pdf
+                                                                     storage/2UG2E95V/54003-10_1522346493230_2344555551.pdf
+                                                                                           storage/ATMPVUPC/BOWR__11652.pdf
+                                                                                         storage/KB8IS939/fraser__11430.pdf
+                                storage/VKB4IVU8/1998_san_juan_watershed_restoration_program_fish_habitat_prescriptions.pdf
+                            storage/R3ABZZVN/StreamFlowMeasurementsforNithiRiver1993_94DataSum_1521071498903_1068795429.pdf
+                                                                                           storage/F7Q9UQCE/BOWR__11611.pdf
+                                                                                          storage/4DF46G5Q/fraser__7401.pdf
+                                                                            storage/DZQTZCXM/1_1542065728112_2059026295.pdf
+             storage/62ITANK2/SM08-45742_1243537327928_dae56182e7a5091f6324b6025d5ab66706a6f75242d402c9e5032f34347d442a.pdf
+                            storage/PJ83WD9Z/Reconnaissance1_20,000FishandFishHabitatInventory_1520443461370_0440100474.pdf
+      storage/7UXGUPSH/GriffithBeaverley_1250207971057_6cacfeb59797f6101b23b25b9e480fc1d031b296e0b9212cd57935c1d8e75126.pdf
+                                                                                         storage/7XEWUUG3/fraser__14399.pdf
+                                                                                             storage/C2QAPP55/MCGR__163.pdf
+                            storage/4JWF2N4X/NadinaRiverWatershedWaterQualityCharactteristics1_1520878653988_0878002136.pdf
+                               storage/9N2VAH8Z/willow_river_1216145001324_8e248a8d30daef362eb39eec40f9b5c4f6096df1dab4.pdf
+           storage/K7S8VK5Q/Wightman1976_1248105771445_a2ed2d5de2dd3fdfa9ff5a5ade5ee41c76497ee8dabc362baaaf7b0d2bec7194.pdf
+                                                                                           storage/MQ35ZG6Q/BOWR__11647.pdf
+                                 storage/UKBQ9A37/hab_4308_map93E15,93L2_1115406206315_97f74d574be94d88822e9b5a08478a8f.pdf
+                                                                      storage/249UTXZJ/29525-1_1520025712965_0021917326.pdf
+                                                                                           storage/QRKCQD4M/BOWR__11649.pdf
+                                                                                           storage/CFH5CX3H/MCGR__17934.pdf
+                                        storage/PBII6ACJ/NithiRiverControlStructureDesignBrief_1521075709062_1068795429.pdf
+                            storage/D7DZKTQN/Reconnaissance1_20,000FishandFishHabitatInventory_1519172880815_9172139587.pdf
+      storage/6WTP5EKB/BarkervilleHighwayFishInventoryandFPCInspectionAP_1152131361548_c69ce64dd8444290b419f1e67a896e7d.pdf
+                                                                                           storage/8FRZZF4E/BOWR__55064.pdf
+                                           storage/BBHZQ65U/NadinaRiverMooseHabitatEnhancement_1666825032559_A4DE7D9F79.pdf
+                               storage/N3MG78MA/bateman_enh_progress_rpt_1176496540981_40f9cd8dec974217894fed9224ec5971.pdf
+                                       storage/RZXVXVWB/1999EndakoRiverEnhancementFeasibillity_1520624068558_0612889815.pdf
+                                                                                           storage/9R6CWJCI/BOWR__11423.pdf
+                                                                                         storage/739GVVR4/fraser__19665.pdf
+                                                                                         storage/MEIE2K79/fraser__11639.pdf
+                                                                                           storage/DSFMQSZZ/WILL__20475.pdf
+                                                                                           storage/KAQBR77K/BOWR__11450.pdf
+                                                                      storage/R3J5Z659/52263-1_1520554978753_0544785535.pdf
+      storage/F36HDMJG/ResamplingNadinaR_1291762612566_261fec53ac4b461de3db1c08d5b8fcc21fad997098763d17760c4ecd5a140f2f.pdf
+                            storage/H6MEBPJ9/Reconnaissance1_20,000FishandFishHabitatInventory_1519754200865_9753014851.pdf
+                            storage/C5S9J394/EndakoandNadinaRiversBiophysicalandFisheriesSurve_1520622084715_0612889815.pdf
+  held harvest_chars
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+ FALSE            NA
+  TRUE             0
+  TRUE        184360
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE         46364
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE         79008
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE        101259
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+ FALSE            NA
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE        336146
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE        684997
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE             0
+  TRUE         63845
+  TRUE             0
+  TRUE             0
+  TRUE             0
