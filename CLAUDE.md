@@ -130,11 +130,12 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   one is found, #338; `pine` and `peace` left it when cred rebuilt them, #375, #376), `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
   no-fish sites of every group `0220` parsed, and one polygon per group with its counts, each row stamped with the
   commit that built them; report repos read them from the raw URL at a commit, #248; a site whose only fish were seen
-  is in it with `nfc_source` "seen", and `fish_seen` marks every site where fish were seen, #403), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35),
+  is in it, and `fish_seen`, not `nfc_source`, marks every site where fish were seen, #403), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35),
   `fiss_site_species.csv` (every workbook site × species × method `0250` reads, all species, with its dates, UTM and
   FDIS judgement; `n_caught` the fish in hand and `n_seen` the fish seen and not caught, #403), `fiss_seen_rows.csv` (the
-  Step 2 rows whose comment says fish were seen, one line per form row read, with the fish of its total seen and those it
-  names beyond it; `data-raw/fiss_seen_candidates.R` finds the rows to read, #403) and `fiss_bcfishobs_class.csv` (each workbook site × species classed against bcfishobs by
+  Step 2 rows a word search over the comments finds, bar those recorded by an observation method, one line per form row
+  read with its reading: the fish of its total seen and those it names beyond it, often none;
+  `data-raw/fiss_seen_candidates.R` finds the rows to read, #403) and `fiss_bcfishobs_class.csv` (each workbook site × species classed against bcfishobs by
   `knw_bcfishobs_match_workbook()`, one row per unit and matched record; `data-raw/workbook_bcfishobs_class.R`, #333; a
   fresh bcfishobs load's reading is `fiss_bcfishobs_class_<yyyymmdd>.csv`, #384), `life_history_timing.csv` (seeded by `0260`,
   then hand-edited; read with `knw_timing_read()`), `literature_evidence.csv` (cited habitat-threshold
@@ -504,7 +505,8 @@ site. `NFC` and "No Fish Caught" are the no-fish entries (confirmed with Al, 202
 is no catch (#403; Al, 2026-12-15): a Step 2 total a comment says was seen, a row or Step 3 fish recorded by an
 observation method (snorkelling, visual observation, `VO`), and fish a comment names beyond its row. They are read from
 `data/fiss_seen_rows.csv`, row by row, never by a rule on the comment's words, and kept as `n_seen`; a site whose only
-fish were seen is no-fish (`nfc_source` "seen") with `fish_seen` TRUE, and seen fish never reach the evidence. A new
+fish were seen is no-fish with `fish_seen` TRUE (its `nfc_source` reads "submitted" where a no-fish entry was also made
+there, else "seen"), and seen fish never reach the evidence. A new
 workbook means rerunning `data-raw/fiss_seen_candidates.R` and reading its new rows into the list: `0220` and `0250`
 stop on a line that matches no form row, but cannot see an unlisted one. `0220` refuses uncommitted changes to its
 script, the package code under `R/`, the codes table, the seen list and the group's fetch log, manifest and reports file, and pins

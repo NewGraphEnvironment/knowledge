@@ -30,12 +30,14 @@
 #' `total_fish` only: `caught`, `fish_counted` and the no-fish flags read every count as entered.
 #'
 #' Fish seen and not caught are not fish caught (#403). Given `seen`, the tracked list `data/fiss_seen_rows.csv` of
-#' the rows whose comment says some or all of their fish were only seen, a row is read with its seen fish left out:
+#' the Step 2 rows whose comments were read, each with the fish of its total seen and those it names beyond it, a row
+#' is read with its seen fish left out:
 #' a row whose every fish was seen, or whose method is an observation (a snorkel survey, a visual observation; read
 #' by [knw_fiss_method()]), is not `caught`, and `total_fish` counts only fish in hand. `fish_seen` marks a site
 #' where the forms say fish were seen, on a row's total or beyond it. `nfc` keeps meaning that nothing at the site was
-#' caught, so a site whose only fish were seen is flagged `nfc` with `nfc_source = "seen"`, and a reader taking the
-#' flag as absence can drop the sites with `fish_seen` TRUE. Without `seen` nothing is read as seen and `fish_seen` is
+#' caught, so a site whose only fish were seen is flagged `nfc`, with `nfc_source = "seen"` unless a no-fish entry was
+#' also made there (`"submitted"` comes first), and a reader taking the flag as absence drops the sites with `fish_seen`
+#' TRUE. Without `seen` nothing is read as seen and `fish_seen` is
 #' `NA`.
 #'
 #' Moved from `scripts/0220-fiss-xls-parse-nfc.R` (#7).

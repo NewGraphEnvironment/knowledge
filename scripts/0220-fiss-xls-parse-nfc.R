@@ -35,7 +35,8 @@
 #     weighs credibility ("electrofished 1200 m, nothing" vs "brief dipnet").
 #   - SEEN IS NOT CAUGHT (#403): fish a Step 2 comment says were only seen (data/fiss_seen_rows.csv, read row by
 #     row) and fish recorded by an observation method (snorkel, visual observation) are left out of total_fish and are
-#     not caught; fish_seen marks the site, and a site whose only fish were seen is nfc with nfc_source "seen".
+#     not caught; fish_seen marks the site, and a site whose only fish were seen is nfc ("seen", or "submitted" where
+#     a no-fish entry was also made).
 #   - SAME BYTES FROM TWO RUNS (#402): the GeoPackage's gpkg_contents.last_change is GDAL's OGR_CURRENT_DATE, set to
 #     the commit date of the stamp, the last commit touching this script, the package code under R/ it loads, the
 #     species codes, the seen list or the group's fetch log, manifest and reports file (0225's rule). The run refuses

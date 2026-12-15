@@ -162,3 +162,12 @@ total holds the seen fish; whether a site where fish were only seen enters `data
 - Accepted: 42639:283's "Unidentified Species" row recorded by visual observation with no total keeps a unit with
   `n_caught` and `n_seen` blank; its method marks it seen (research text says so).
 - Rerun on the fixed code: the class tables and `data/gr_use_workbook.csv` unchanged; evidence unchanged.
+
+## Code-check rounds 2 and 3 (2026-12-15)
+
+- Round 2 clean. Round 3 named round 1's mechanism (one rule written out by hand in two places with nothing holding
+  them equal), checked every such pair in the diff against the tables (none disagrees), and found two prose claims the
+  tables do not support: a seen-only site reads `nfc_source` "seen" only where no no-fish entry was also made (8 of the
+  20 `fish_seen` sites in `data/nfc.gpkg` read "submitted"), and the list is 98 of the 104 rows the search finds, 52
+  of them reading no fish seen. Reworded everywhere the claims were copied (NEWS, research, CLAUDE.md,
+  scripts/README.md, the roxygen and the 0220 and 0225 headers).

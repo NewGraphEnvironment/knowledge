@@ -7,7 +7,7 @@
 #   - 0220 writes one group at a time, so a cross-group layer is rebuilt here over every group, never from inside it.
 #   - data/nfc.gpkg (layer nfc) holds the placeable no-fish sites: the rows of each group's fiss_sites_<wsg>.gpkg with
 #     nfc TRUE, every column kept. The per-group files keep every site with its flag. No fish caught: a site whose only
-#     fish were seen is one (nfc_source "seen"), and fish_seen marks where fish were seen, for a reader taking the
+#     fish were seen is one, and fish_seen (not nfc_source) marks where fish were seen, for a reader taking the
 #     layer as absence (#403).
 #   - data/nfc_coverage.gpkg (layer nfc_coverage) is one polygon per group, with that group's counts, so a place with no
 #     no-fish point reads as "no workbook parsed here" or "parsed, none placed" rather than as fish being present. The

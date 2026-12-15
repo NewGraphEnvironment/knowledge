@@ -329,8 +329,9 @@ says some or all were only seen ("Observed 7 rainbow trout ... Not captured or m
 Step 3 fish recorded by an observation method (snorkelling, visual observation above water, `VO`), and fish a comment
 names beyond its row's total (a salvage's "scared off 3 MW and 1 LSU"). The comments are read row by row, not by a rule
 on their words, which miscounts ("1 fish observed, 1 caught" under a total of 2; "other species were not captured"):
-`data/fiss_seen_rows.csv` holds the reading of each of the 98 rows a wide word search finds, read on 2026-12-15, and
-leaves a fish a comment names with no number uncounted. Over the groups `0250` reads, 743 fish of Step 2 totals were
+a wide word search finds 104 rows, and `data/fiss_seen_rows.csv` holds the reading of each of the 98 not recorded by
+an observation method (52 of them name no fish seen), read on 2026-12-15; a fish a comment names with no number is
+left uncounted. Over the groups `0250` reads, 743 fish of Step 2 totals were
 seen (82 rows all seen, 2 partly), 69 more beyond their rows, and 333 Step 3 fish. A seen fish keeps its unit in
 `data/fiss_site_species.csv` and the class tables as `n_seen`, with `n_caught` the fish in hand: a blank `n_caught` is
 now either a presence with no count or a unit whose every fish was seen, told apart by `n_seen` (or, for the one
@@ -339,8 +340,9 @@ be recorded under two (51767:8's 7 trout are its electrofishing row's and its St
 Seen fish never reach `data/fiss_evidence.csv`, which holds catch as the FDIS visits do: the 21 observation-method rows
 left it, all char and grayling (11 of them snorkel report 48876's bull trout), and 58778:3's grayling reads 1 caught,
 not 2. None of the rows that left was one the tuning scores. In the site tables a site whose only fish were seen is a
-no-fish site (`nfc`, "no fish caught", with `nfc_source` "seen"), and `fish_seen` marks every site where fish were
-seen, so `data/nfc.gpkg` gained 18 sites, all with `fish_seen` (log `scripts/logs/fdis/20261215_fiss_seen.txt`).
+no-fish site (`nfc`, "no fish caught"; `nfc_source` "seen", or "submitted" where a no-fish entry was also made there),
+and `fish_seen` marks every site where fish were seen, so `data/nfc.gpkg` gained 18 sites, all with `fish_seen`; it is
+`fish_seen`, not `nfc_source`, that finds every no-fish site where fish were seen (log `scripts/logs/fdis/20261215_fiss_seen.txt`).
 
 Each workbook site × species is matched to its EcoCat report's bcfishobs records (same species and day, within 100 m)
 on 2026-12-06's snapshot (375,959 records, newest 2026-10-10; `data/fiss_bcfishobs_class.csv`, read 2026-12-15):
