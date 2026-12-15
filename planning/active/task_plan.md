@@ -111,51 +111,51 @@ baseline (`review-plan.md`); its corrections are folded in below. Mechanism, dec
 
 ## Phase 6: NuSEDS beside the Foundation's corrections (batch 36, only under decision 1 b)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 309 <branch> --batch 36`; on a non-zero
+- [x] (not built: decision 1 a) Before building: `bash "$T/skills/_shared/members_check.sh" <origin> 309 <branch> --batch 36`; on a non-zero
   exit or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions` and stop
-- [ ] This plan reviewed again for Phases 6 and 7 before either is built
-- [ ] Probe first: `knowledge/nuseds/v1` carries no conservation-unit column, so find what joins a NuSEDS population
+- [x] (not built: decision 1 a) This plan reviewed again for Phases 6 and 7 before either is built
+- [x] (not built: decision 1 a) Probe first: `knowledge/nuseds/v1` carries no conservation-unit column, so find what joins a NuSEDS population
   to the decoder (DFO's CU table) before the join is planned
-- [ ] Read `spawner-surveys/code/1_nuseds_collation.rmd` at a pinned commit of the Foundation's population-indicators
+- [x] (not built: decision 1 a) Read `spawner-surveys/code/1_nuseds_collation.rmd` at a pinned commit of the Foundation's population-indicators
   code; a `data-raw/` script lists each fix and exclusion by NuSEDS key with its reason, and joins the list to the
   published `knowledge/nuseds/v1` read over HTTPS; counts by area and species, Fraser coho apart
-- [ ] The decoder's licence and columns read, joined by conservation unit (decision 5)
-- [ ] The result written where decision 4 says (under 4 c, the v2 files it names, with `tests/testthat/test-nuseds.R`);
+- [x] (not built: decision 1 a) The decoder's licence and columns read, joined by conservation unit (decision 5)
+- [x] (not built: decision 1 a) The result written where decision 4 says (under 4 c, the v2 files it names, with `tests/testthat/test-nuseds.R`);
   the flags on the five upper Fraser coho populations (`nuseds:1812`, `2487`, `287`, `44756`, `45985` in
   `scripts/logs/coho/20261127_coho_upper_fraser_records.csv`) beside each verdict in `research/coho_upper_fraser.md`;
   `inst/NOTICE.md` rows for anything tracked from the Foundation
 
 ## Phase 7: Our eDNA and the three groups' records (batch 36, only under decision 1 b)
 
-- [ ] Our eDNA as a fourth record set in `data-raw/coho_upper_fraser_records.R`, read from our capture store's open
+- [x] (not built: decision 1 a) Our eDNA as a fourth record set in `data-raw/coho_upper_fraser_records.R`, read from our capture store's open
   results through a path given in the environment (no private repository named in code, log or prose; the run log
   grepped for the path before it is committed), restricted sources left out; one row per site and coho test with
   droplets, the detection call, the amplification control where reported and the rainbow result as context; assert the
   2025 counts (21 Fraser sites, 0 detected)
-- [ ] Verdicts by decision 6 in the script and `research/coho_upper_fraser.md`'s definitions
-- [ ] FRAN (collections 233885 and 245547), NAZR (the 1999 and 2001 Nazko counts) and STUL (the 1976 Ocock Lake
+- [x] (not built: decision 1 a) Verdicts by decision 6 in the script and `research/coho_upper_fraser.md`'s definitions
+- [x] (not built: decision 1 a) FRAN (collections 233885 and 245547), NAZR (the 1999 and 2001 Nazko counts) and STUL (the 1976 Ocock Lake
   report; Kuzkwa River and Kazchek Creek): each looked for and read, its verdict revised or its gap recorded
-- [ ] Place a Fraser-coded point on a segment with no `localcode` by its position on the river, and count the
+- [x] (not built: decision 1 a) Place a Fraser-coded point on a segment with no `localcode` by its position on the river, and count the
   records that moves
-- [ ] `research/coho_upper_fraser.md` revised: the eDNA records in the table, the checked records' verdicts, and what
+- [x] (not built: decision 1 a) `research/coho_upper_fraser.md` revised: the eDNA records in the table, the checked records' verdicts, and what
   changes for each group in question
-- [ ] File "#289's rerun on the 2026 lab results" as its own issue naming move 25 (it waits on the lab)
+- [x] (not built: decision 1 a) File "#289's rerun on the 2026 lab results" as its own issue naming move 25 (it waits on the lab)
 
 ## Phase 8: Backlog and umbrella
 
-- [ ] Under decision 1 (a): move 25's batches cell and batch 36's carry line in `planning/backlog.md` as "Decided at
+- [x] Under decision 1 (a): move 25's batches cell and batch 36's carry line in `planning/backlog.md` as "Decided at
   the gate" says; #309's body records batch 36 left unplaced; #289's and #285's bodies each name the split from move
   25; #287's body says its deliverable is the `coho_<topic>.md` files and has its boxes ticked
-- [ ] Under decision 1 (b): the three issues' bodies ticked, and the follow-up issue Phase 7 filed named in #309's body
+- [x] (not built: decision 1 a) Under decision 1 (b): the three issues' bodies ticked, and the follow-up issue Phase 7 filed named in #309's body
 - [ ] The PR body closes #287 and #309 (and under 1 b, #289 and #285), outside any code span
 
 ## Validation
 
 - [ ] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] `public_sweep.py` (`planning/archive/2026-10-issue-56-public-flip/`) clean on the branch's tree and commits
-- [ ] Every committed log scrubbed of temp and home paths (`grep -nE '/tmp/|/private/|/Users/'` on the branch's new
-  logs reads nothing)
+- [x] `public_sweep.py` (now `data-raw/public_sweep.py`, #411) clean on the branch's tree and commits
+- [x] Every committed log scrubbed of temp and home paths (a grep of the branch's new logs for the temp, private and
+  home directory prefixes reads nothing)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
