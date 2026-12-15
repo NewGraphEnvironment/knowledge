@@ -87,8 +87,8 @@ spawning velocity (6 to 8) and rearing velocity (5 to 8). The five `FISH` rows a
   policy's risk assessment classes a month by its long-term mean monthly discharge as a percent of long-term MAD:
   above 20 % is low flow sensitivity, 10–20 % moderate and below 10 % high, defaults regions may adjust (p. 8). The
   classes weigh the risk of a withdrawal and state no need, so each edge is a `FISH`, `expert`, `monthly_mean` row with
-  no `bound`, one for rearing and one for overwintering. The policy gives Ptolemy & Lewis's 20 % for rearing and
-  overwintering just before the classes without saying its 20 % edge comes from it, so the rows are neither a second
+  no `bound`, one for rearing and one for overwintering. The policy gives Ptolemy & Lewis's 20 % for summer and
+  winter rearing flows just before the classes without saying its 20 % edge comes from it, so the rows are neither a second
   floor nor an independent source for the 20 % (rows 805, 806). Iacarella et al. score low and high flow as the
   minimum August and maximum May percent of MAD-monthly and give no threshold (1150, `qual`).
 - **DFO 2013 (row 848).** Below 30 % MAD instantaneous flow, a more rigorous assessment is recommended. It is a
@@ -124,7 +124,7 @@ those columns in `data/literature_evidence.csv`.
 Of the 33 grayling rows after 1070, seven fill a cell (1241, 1242, 1249, 1251, 1253, 1254, 1302). Fifteen are rearing or
 overwintering depths (1243–1248, 1287–1295), which the grid has no cell for; three are rearing-velocity optima
 (1299–1301); seven have no bound (1250, 1252, 1296–1298, 1303, 1304: three `qual` rows and four single values); and 1185 is
-the culvert-test velocity that stopped migrating adults. Their sites are Adsett Creek (1241, 1249), the Fond du Lac River (1242, 1251), the Little
+the culvert-test velocity that stopped every spawning-run grayling under 300 mm. Their sites are Adsett Creek (1241, 1249), the Fond du Lac River (1242, 1251), the Little
 Nahanni watershed (1253, 1254) and, for 1302, streams of the Williston Reservoir watershed.
 
 Values are in each row's own unit and mix criteria, HSI zero edges and observed redd depths (row 777 is
