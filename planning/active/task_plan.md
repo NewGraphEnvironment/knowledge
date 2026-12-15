@@ -101,12 +101,12 @@ baseline (`review-plan.md`); its corrections are folded in below. Mechanism, dec
 
 ## Phase 5: Meaning audit, per statement
 
-- [ ] Round 1: reviewer agents (unnamed, each a share of the files) read every statement against its page and write
+- [x] Round 1: reviewer agents (unnamed, each a share of the files) read every statement against its page and write
   findings to `planning/active/audit-round-1.md`, checking for each: the sentence says no more than its passage;
   region, life stage and form; every ellipsis re-read in context; the printed page against the PDF page `0280` logs
   (the Sandercock scan starts at printed page 397); every number written outside a quote, and every data-row citation
   (a CO row on that topic); the original read where both it and a review relaying it are held
-- [ ] Fold each accepted finding, re-run `0280`; further rounds over the fixes and the statements they touch, until a
+- [x] Fold each accepted finding, re-run `0280`; further rounds over the fixes and the statements they touch, until a
   round finds nothing; the closing enumeration lists every statement with its verdict
 
 ## Phase 6: NuSEDS beside the Foundation's corrections (batch 36, only under decision 1 b)

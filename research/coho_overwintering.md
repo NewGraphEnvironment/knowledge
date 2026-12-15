@@ -244,15 +244,16 @@ smolts and survived best, though they were of middling size in the fall:
 - **Read and not quoted:**
   - donas_newman2010BulkleyRiver (2009–2010 monitoring), whose scan cuts off the text's right edge;
   - donas_newman2008BulkleyRiver (2007–2008 monitoring): by condition the authors judge the four Waterfalls Creek sites
-    good coho habitat and suggest the Barren Creek site is too, and Barren's winter habitat, absent in 2006/07, likely
-    after dredging and low water, had greatly improved;
+    good overwintering habitat for coho and suggest the Barren Creek site is too, and Barren's winter habitat, absent in
+    2006/07, likely after dredging and low water, had greatly improved;
   - mcmahon1983Habitatsuitability's winter sentence, whose text layer is out of order (data row 1035);
   - roni_etal2002ReviewStreama, which restates Nickelson, Peterson, Swales and Levings, and Solazzi;
   - decker_irvine2013PreCOSEWICAssessment and fisheriesandoceanscanada2019RecoveryPotential, which print the
     overwintering sentence the 2020 assessment repeats;
   - committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment, whose winter sentences (a pre-winter move
-    into small tributaries and off-channel habitat; complex, slow water for overwinter survival) Decker and Irvine 2013
-    and the 2020 assessment repeat, citing Solazzi et al. 2000 for the second;
+    into small tributaries and off-channel habitat; complex habitat and slow water, both needed for overwinter survival)
+    Decker and Irvine 2013 and the 2020 assessment repeat, citing Peterson 1982 for the first and Solazzi et al. 2000
+    for the second;
   - schweigert_etal2017COSEWICassessmenta, which gives the pre-winter move (citing Peterson 1982) and the loss of
     Sumas Lake in the lower Fraser.
 
