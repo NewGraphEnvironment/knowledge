@@ -107,11 +107,10 @@ baseline (`review-plan.md`); its corrections are folded in below. Mechanism, dec
   (the Sandercock scan starts at printed page 397); every number written outside a quote, and every data-row citation
   (a CO row on that topic); the original read where both it and a review relaying it are held
 - [x] Fold each accepted finding, re-run `0280`; further rounds over the fixes and the statements they touch, until a
-  round finds nothing; the closing enumeration lists every statement with its verdict. As landed: five rounds (120,
+  round finds nothing; the closing enumeration lists every statement with its verdict. As landed: five rounds (130,
   41, 16, 3, 3 findings); round 5's three, all in read-and-not-quoted bullets, were applied as its auditor worded them
   from the pages, and `/code-check`'s round 1 checked two of them against the pages and the third in round 2; the
-  closing enumeration (`audit-enumeration.md`) lists all 245 quotes with their gate status and page offsets, not each
-  statement's verdict, which the round files hold
+  closing enumeration (`audit-enumeration.md`) lists all 245 quotes with their gate status and page offsets, not each statement's verdict: the round files hold each round's findings and the number of statements it read
 
 ## Phase 6: NuSEDS beside the Foundation's corrections (batch 36, only under decision 1 b)
 

@@ -4,8 +4,7 @@ Every quote in the six files, from a research-only `0280` run on the files as co
 245 quotes, all `verified_text`; by file: `coho_incubation.md` 43, `coho_interior_fraser.md` 37, `coho_overwintering.md` 37, `coho_rearing.md` 47, `coho_smolts.md` 44, `coho_spawning.md` 37.
 
 Each quote cites a printed page, and the gate gives every PDF page its words match on. Printed page minus PDF page
-is the offset; one document has one offset. Every document below has one, except where a quote matches on two PDF
-pages, the document’s own offset among them (COSEWIC 2002, the quote at `coho_interior_fraser.md` line 83). Roman pages (front matter) are
+is the offset; one document has one offset. Every document below has one, except where a quote matches on two PDF pages, the document’s own offset among them (COSEWIC 2002 p. 6, PDF pages 6 and 35; Schweigert et al. p. iii, PDF pages 3 and 8). Roman pages (front matter) are
 checked by hand: Donas and Saimoto ii and iii are PDF pages 2 and 3, Schweigert et al. iii is PDF page 3.
 
 | citation key | quotes | printed minus PDF page | roman |
@@ -14,7 +13,7 @@ checked by hand: Donas and Saimoto ii and iii are PDF pages 2 and 3, Schweigert 
 | `arbeider_etal2020InteriorFraser` | 15 | -11 | 0 |
 | `bradford_etal1997EmpiricalReview` | 6 | 48 | 0 |
 | `bustard_narver1975AspectsWinter` | 5 | 666 | 0 |
-| `committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment` | 4 | -29;0 | 0 | 0 |
+| `committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment` | 4 | 0 (one quote also matches PDF page 35) | 0 |
 | `decker_etal2014AssessmentInterior` | 1 | -12 | 0 |
 | `decker_irvine2013PreCOSEWICAssessment` | 7 | -10 | 0 |
 | `departmentoffisheriesandoceans1996Fraserriver` | 9 | -2 | 0 |
@@ -55,6 +54,6 @@ checked by hand: Donas and Saimoto ii and iii are PDF pages 2 and 3, Schweigert 
 | `wigington_etal2006CohoSalmon` | 1 | 512 | 0 |
 
 Meaning, per statement: round 1 read every statement of the six files (315); rounds 2 to 5 read every line their
-predecessor changed and the statements beside it. Findings by round: 120, 41, 16, 3, 3. Round 5’s three sat in
+predecessor changed and the statements beside it. Findings by round: 130, 41, 16, 3, 3. Round 5’s three sat in
 the read-and-not-quoted bullets, the one place where a file summarises a document without quoting it; they were
 applied as the auditor worded them from the pages, and the Peterson 1982 citation checked in all three documents.

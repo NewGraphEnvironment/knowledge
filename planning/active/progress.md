@@ -32,12 +32,11 @@
 
 ## Phase 5 (meaning audit) and the full gate, 2026-12-15
 
-- Five audit rounds: 120, 41, 16, 3 and 3 findings (round 1 read all 315 statements; each later round read the
+- Five audit rounds: 130, 41, 16, 3 and 3 findings (round 1 read all 315 statements; each later round read the
   lines the round before changed). Rounds 2 to 5 each found defects inside the previous round's fixes, most often a
   dropped hedge, a relayed study's place, or a summary in a read-and-not-quoted bullet. The drafters folded rounds 1
   and 2; I folded rounds 2 (interior Fraser and smolts) to 5 myself, each finding checked on its page.
-- `audit-enumeration.md`: 245 quotes, all `verified_text`; 42 documents at one page offset each, one quote matching
-  two PDF pages including its own.
+- `audit-enumeration.md`: 245 quotes, all `verified_text`; 42 documents at one page offset each, two quotes matching two PDF pages each, their own page among them.
 - Full `0280` (d14d6637): exits 0; evidence and registry logs byte-identical to 2026-12-14's; research log 446 + 245.
 - Tests pass (fc8c4083). `public_sweep.py`: tree and commits clean on this branch (the plan's own path pattern
   reworded); the GitHub hits are older issues', none on the four bodies this branch edited.
