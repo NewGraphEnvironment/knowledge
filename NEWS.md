@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.13.1
 
 * Twenty scanned reports join their stores as text (#395: #385, #397), the Peace reports' group items carry the title, authors and date their report repositories publish (#417), and the Stream Inventory Sample Sites catalogue page keeps two references, one per year captured (#318). The scans are OCRed with `ocrmypdf --deskew` and replaced in the group library by `0275` `replace` rows (three for `habitat_modelling`, two of them also in `coho` and one also in `bull_trout_grayling`; 17 for `peace`), and the four stores are updated with their whole build lists and pushed: `coho` 53 to 55 documents, `bull_trout_grayling` 208 to 209, `peace` 98 to 115 and `habitat_modelling` 511 to 514. The one quoted scan, Stanislawski 1997, verifies against the new file with `0280`'s counts unchanged, and one research quote is re-quoted around the OCR's "lt" for "It". The two 2024 catalogue items merge into one, which takes the snapshot of the other, and the 2020 item stays.
 
