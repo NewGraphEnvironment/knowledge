@@ -1,9 +1,9 @@
 0220 (five groups) and 0225 rerun twice at ce30b1df, 2026-12-15, after the last commit to their stamp paths (#402): every GeoPackage's md5 the same both times, git status clean.
 stamp of 0220: PINE: stamp 0bdbc6c0de77 (2026-12-15T15:14:46.000Z)
-024d50d8af66b243c766d33becf7c793 [0m[00mdata/cotr/fiss_sites_cotr.gpkg[0m
-dfe848b973914d421689854b769b1a22 [00mdata/lnth/fiss_sites_lnth.gpkg[0m
-b2cfa95e37f0496dc41967b64a586301 [00mdata/nfc_coverage.gpkg[0m
-1fd0773cd3789102a576e9f9a097f597 [00mdata/nfc.gpkg[0m
-d3eeabce519bfcfc82abf00c4519367d [00mdata/pine/fiss_sites_pine.gpkg[0m
-04e277b8d7db8df1298cb04520dca011 [00mdata/unth/fiss_sites_unth.gpkg[0m
-c959b024762cbf27eb1f49e300677b96 [00mdata/upce/fiss_sites_upce.gpkg[0m
+024d50d8af66b243c766d33becf7c793 data/cotr/fiss_sites_cotr.gpkg
+dfe848b973914d421689854b769b1a22 data/lnth/fiss_sites_lnth.gpkg
+b2cfa95e37f0496dc41967b64a586301 data/pine/fiss_sites_pine.gpkg
+1fd0773cd3789102a576e9f9a097f597 data/unth/fiss_sites_unth.gpkg
+d3eeabce519bfcfc82abf00c4519367d data/upce/fiss_sites_upce.gpkg
+04e277b8d7db8df1298cb04520dca011 data/nfc.gpkg
+c959b024762cbf27eb1f49e300677b96 data/nfc_coverage.gpkg
