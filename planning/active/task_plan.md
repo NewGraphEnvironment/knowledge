@@ -12,7 +12,7 @@ the check register (`inst/method/checks.csv`) and chinook rearing's page. Part o
 ## Decided at the gate
 
 Drafted with no plan gate in this pane (a coordinator-dispatched `park review`); these are mechanism decisions,
-decided in the plan with the reason, and the scope forks are under `## Open decisions`. The Plan review
+decided in the plan with the reason, and the scope forks were answered at the plan gate (below). The Plan review
 (`review-plan.md`) changed the plan where each phase says so.
 
 - **The generator, not a block, says what each key measured, and prints no `NA`.** A block cannot override a fixed
@@ -44,43 +44,38 @@ decided in the plan with the reason, and the scope forks are under `## Open deci
 - **`planning/backlog.md` is not edited**: its mentions of the old paths are the sweep's record; the move's box is
   ticked at the merge.
 
-## Open decisions
+### Answered at the plan gate, 2026-12-15 (issue body, OWNER)
 
-1. Scope of this issue's pull request
-   a. This PR builds Phase 1 (the generator, for all six keys) and the two bull trout pages with `bull_trout_tuned.md`'s pointer, and files each of the four rearing keys (coho, grayling, steelhead, westslope cutthroat) as its own issue carrying its phase below, #413 keeping the order and the PR saying "Part of #413" (recommended: two pages and their literature rows read against PDFs is one reviewable PR, as chinook's one page was)
-   b. One PR for all six keys, a phase per key
-   c. This PR builds Phase 1 and bull trout, and one more issue carries the four rearing keys together
-2. What happens to `research/rainbow_rearing_tuned.md` (rainbow rearing, which link's `default` no longer models; #269 kept it in `research/` as a retired record, and `research/README.md` already says it has no page to point to)
-   a. It stays as #269's retired record, with its one link to `steelhead_rearing_tuned.md` repointed (recommended: no page replaces it, and #269 chose to keep it)
-   b. It moves to #73's archive with a pointer at its old path
-   c. It is folded into `research/tuning/README.md`
-3. What happens to `research/habitat_thresholds_tuned.md` (the cross-key narrative, re-read against the published run on 2026-12-05 by #267; nothing reads it by path, but its per-key tables are hand-written numbers a promotion moves)
-   a. Its per-key tables are replaced by links to `research/tuning/README.md` and the pages, and its narrative (the question, the evidence, which gradient is scored, how the picks moved, the limits) stays (recommended: it keeps what no page says and stops duplicating what the tables generate)
-   b. It stays as it is, its links repointed and its lines on the species files rewritten
-   c. It moves to #73's archive with a pointer, and the generated README takes its place
+1. **Scope: (a).** This PR builds Phase 1 (the generator, for all six keys) and the two bull trout pages with
+   `bull_trout_tuned.md`'s pointer; coho, grayling, steelhead and westslope cutthroat rearing are each filed as an issue
+   carrying its phase below, #413 keeping the order and the PR saying "Part of #413". Phases 3 to 6 are not built here.
+2. **`research/rainbow_rearing_tuned.md`: (a).** It stays as #269's retired record; its one link to
+   `steelhead_rearing_tuned.md` is repointed by the steelhead issue, when that file moves.
+3. **`research/habitat_thresholds_tuned.md`: (a).** Its per-key tables are replaced by links to
+   `research/tuning/README.md` and the pages, and its narrative stays.
 
 ## Phase 1: The generator writes a true page for every key
 
 The review found these on stub renders of the published tables (`review-plan.md`, B1, G1 to G3, A1).
 
-- [ ] Parametrise `tests/testthat/test-tuning-report.R`'s fixture by key and page stem (`fixture_root(key, page)`, its
+- [x] Parametrise `tests/testthat/test-tuning-report.R`'s fixture by key and page stem (`fixture_root(key, page)`, its
   summary carrying `response`), and write the failing tests first: a spawning key (`S`) whose Evidence paragraph says
   every visit in the population caught bull trout and names how many carried spawner evidence, never "were caught on",
   and whose curve and power sentences name spawner evidence; a withheld key prints no graded km and says why; a group
   with a blank `change_pct` is left out of the range, the median and the count, and the sentence says how many were;
   a pick without the near-a-river allowance prints `none` in the thresholds table's picked column and no "0 of them
   through the allowance"; "1 departure" is singular. Each fails on `main`.
-- [ ] Fix each in `R/tuning_report.R`, branching on the summary's `response`, never on the key's name.
-- [ ] `inst/method/checks.csv`: the `curve_gate` and `power` questions made true for both responses ("detection
+- [x] Fix each in `R/tuning_report.R`, branching on the summary's `response`, never on the key's name.
+- [x] `inst/method/checks.csv`: the `curve_gate` and `power` questions made true for both responses ("detection
   curve", "caught and not caught" are rearing's words). First `git grep` what reads the register's text (its tests, the
   method bundle, the articles) and run `tests/testthat/test-checks-register.R` and `test-vignette-data.R` after.
-- [ ] Render all six keys with a stub block and read every fixed sentence against each key; list each sentence and its
+- [x] Render all six keys with a stub block and read every fixed sentence against each key; list each sentence and its
   verdict in `findings.md`; `grep -n 'NA'` over each render finds no `NA` outside a table of source keys.
-- [ ] Restore each bug once and watch its test fail, then put the fix back.
-- [ ] `research/tuning/blocks/chinook_rearing.yml`'s `left_open`: "the other tuned keys' pages follow this one" reworded
+- [x] Restore each bug once and watch its test fail, then put the fix back.
+- [x] `research/tuning/blocks/chinook_rearing.yml`'s `left_open`: "the other tuned keys' pages follow this one" reworded
   to hold once they exist; `KEYS=CH_rear Rscript data-raw/tuning_reports.R`, and read chinook's diff (its pins move: the
   generator, the register, its block).
-- [ ] `NEWS.md`: a development heading and a bullet.
+- [x] `NEWS.md`: a development heading and a bullet.
 
 ## Phase 2: Bull trout rearing and spawning pages
 

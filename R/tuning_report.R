@@ -277,15 +277,26 @@
   door <- door[door$watershed_group_code != "ALL", , drop = FALSE]
   door <- door[order(door$watershed_group_code, method = "radix"), , drop = FALSE]
   tot <- function(x) all_row[[x]]
-  ord <- order(door$change_pct, door$watershed_group_code, method = "radix")
+  # a group where `default` draws nothing has no change to measure (its `change_pct` is blank); any other blank is
+  # not that, and stops
+  blank <- is.na(door$change_pct)
+  if (any(blank & door$default_km != 0)) {
+    stop(key, "_compare.csv has a blank change_pct where default draws km: ",
+         paste(door$watershed_group_code[blank & door$default_km != 0], collapse = ", "), call. = FALSE)
+  }
+  meas <- door[!blank, , drop = FALSE]
+  if (!nrow(meas)) stop(key, "_compare.csv has no group with a change to measure", call. = FALSE)
+  ord <- order(meas$change_pct, meas$watershed_group_code, method = "radix")
   draws <- list(
     structure = structure, groups = nrow(door), accessible_km = tot("accessible_km"), default_km = tot("default_km"),
     tuned_km = tot("tuned_km"), gained_km = tot("gained_km"), lost_km = tot("lost_km"),
     gained_exception_km = tot("gained_exception_km"), default_graded_km = tot("default_graded_km"),
     tuned_graded_km = tot("tuned_graded_km"), change_pct = tot("change_pct"),
-    groups_gaining = sum(door$tuned_km > door$default_km), median_pct = stats::median(door$change_pct),
-    least = as.list(door[ord[1], c("watershed_group_code", "change_pct", "tuned_km", "default_km")]),
-    most = as.list(door[ord[nrow(door)], c("watershed_group_code", "change_pct", "tuned_km", "default_km")]),
+    groups_measured = nrow(meas), groups_gaining = sum(meas$tuned_km > meas$default_km),
+    median_pct = stats::median(meas$change_pct),
+    least = as.list(meas[ord[1], c("watershed_group_code", "change_pct", "tuned_km", "default_km")]),
+    most = as.list(meas[ord[nrow(meas)], c("watershed_group_code", "change_pct", "tuned_km", "default_km")]),
+    unmeasured = door$watershed_group_code[blank], unmeasured_tuned_km = sum(door$tuned_km[blank]),
     default_label = unique(door$default_rule)
   )
   # the change by direction and reason, summed over stream orders, with the order-1 streams' share beside it
@@ -494,6 +505,14 @@
   rate <- function(x) paste0(.knw_fmt(100 * x, 1), " %")
   sp_name <- gsub("_", " ", sub("_[^_]*$", "", facts$page))
   stage_word <- sub("^.*_", "", facts$page)
+  # what the key measured: rearing's response is the species caught (`U`), spawning's spawner evidence (`S`,
+  # `knw_spawner_evidence()`), whose population is visits that caught the species and maturity-coded one of its fish
+  resp <- s$response
+  if (is.null(resp) || length(resp) != 1L || !resp %in% c("U", "S")) {
+    stop(facts$key, "_summary.csv's response is not U or S", call. = FALSE)
+  }
+  outcomes <- if (resp == "U") paste(sp_name, "caught and missed") else "spawner evidence found and not found"
+  n_word <- function(n, one, many) paste(km(n), if (isTRUE(all.equal(n, 1))) one else many)
   settings <- .knw_settings_read(file.path(root, "inst", "method", "settings.csv"))
   setting <- function(k) .knw_settings_value(settings$value[settings$key == k])
   article <- paste0("tuning-", gsub("_", "-", facts$page))
@@ -548,21 +567,38 @@
        "in no release.")
 
   add("## Evidence", "")
-  para(km(s$visits_in), " electrofishing visits in ", km(s$groups),
-       " watershed groups were in the tuning's population, ", km(s$detections), " of them with ", sp_name,
-       ". The ", km(s$groups_both), " groups where ", sp_name,
-       " were both caught and missed hold the ", km(pk$n_visits), " visits that were scored, ", km(pk$n_detect),
-       " with ", sp_name, ". The tuned rule admits ", km(pk$n_in), " of them and ", sp_name, " were caught on ",
-       rate(pk$raw_rate_in), " of those, against ", rate(pk$raw_rate_out), " outside it; link's `default` admits ",
-       km(df$n_in), ", ", rate(df$raw_rate_in), " against ", rate(df$raw_rate_out), ".")
+  if (resp == "U") {
+    para(km(s$visits_in), " electrofishing visits in ", km(s$groups),
+         " watershed groups were in the tuning's population, ", km(s$detections), " of them with ", sp_name,
+         ". The ", km(s$groups_both), " groups where ", sp_name,
+         " were both caught and missed hold the ", km(pk$n_visits), " visits that were scored, ", km(pk$n_detect),
+         " with ", sp_name, ". The tuned rule admits ", km(pk$n_in), " of them and ", sp_name, " were caught on ",
+         rate(pk$raw_rate_in), " of those, against ", rate(pk$raw_rate_out), " outside it; link's `default` admits ",
+         km(df$n_in), ", ", rate(df$raw_rate_in), " against ", rate(df$raw_rate_out), ".")
+  } else {
+    para(km(s$visits_in), " electrofishing visits in ", km(s$groups),
+         " watershed groups were in the tuning's population, each a visit that caught ", sp_name,
+         " and maturity-coded at least one of its fish; ", km(s$detections), " of them carried spawner evidence. ",
+         "The ", km(s$groups_both), " groups where spawner evidence was both found and not found hold the ",
+         km(pk$n_visits), " visits that were scored, ", km(pk$n_detect), " with spawner evidence. The tuned rule ",
+         "admits ", km(pk$n_in), " of them and spawner evidence was found on ", rate(pk$raw_rate_in),
+         " of those, against ", rate(pk$raw_rate_out), " outside it; link's `default` admits ", km(df$n_in), ", ",
+         rate(df$raw_rate_in), " against ", rate(df$raw_rate_out), ".")
+  }
 
   add("## What the data supports", "")
   para(km(s$region_n), " rules score within one standard error of the best (the region). The best is ",
        facts$best$words, ", ", f1(facts$best$dev_heldout), " held-out against ", f1(s$dev_null),
        " for no rule. The published region by part (`data/thresholds.csv`):")
   th <- facts$thresholds
+  # a pick without the near-a-river allowance has no value for its two parts; any other blank pick stops
+  near_part <- th$component %in% c("exception_q", "exception_d")
+  if (any(is.na(th$value) & (!near_part | !is.na(pk$exc_q)))) {
+    stop("data/thresholds.csv's ", facts$key, " rows have a blank value the pick does not explain", call. = FALSE)
+  }
   add(.knw_md_table(data.frame(part = th$component, `link parameter` = th$link_parameter,
-                               picked = vapply(th$value, .knw_fmt, character(1)),
+                               picked = vapply(th$value, function(v) if (is.na(v)) "none" else .knw_fmt(v),
+                                               character(1)),
                                `region from` = vapply(th$range_lo, .knw_fmt, character(1)),
                                to = vapply(th$range_hi, .knw_fmt, character(1)), unit = th$unit,
                                check.names = FALSE)), "")
@@ -599,7 +635,8 @@
   }
   scope <- one(th$near_river_scope, "near_river_scope")
   para("The pick is the region rule with the fewest departures from link's `default`, ties to the lower score: ",
-       pk$words, ", ", km(pk$departures), " departures from `default` and ", f1(pk$ddev_best), " behind the best. ",
+       pk$words, ", ", n_word(pk$departures, "departure", "departures"), " from `default` and ", f1(pk$ddev_best),
+       " behind the best. ",
        flow_txt, "At the stricter bar of ", .knw_fmt(setting("se_strict")), " standard errors the pick is ",
        if (is.na(r196)) "none" else .knw_rule_words(r196),
        if (!is.na(rf196)) paste0(", and from the flow start ", .knw_rule_words(rf196)) else "", ".",
@@ -607,15 +644,47 @@
 
   add("## What it draws", "")
   d <- facts$draws
+  near_pick <- !is.na(pk$exc_q)
+  if (!near_pick && !isTRUE(all.equal(d$gained_exception_km, 0))) {
+    stop(facts$key, "_compare.csv gains ", d$gained_exception_km, " km through an allowance the pick does not have",
+         call. = FALSE)
+  }
+  gain <- if (near_pick) {
+    paste0(km(d$gained_km), " km gained, ", km(d$gained_exception_km), " of them through the near-a-river allowance, ",
+           "and ", km(d$lost_km), " km lost")
+  } else {
+    paste0(km(d$gained_km), " km gained and ", km(d$lost_km), " km lost")
+  }
+  graded_na <- is.na(d$default_graded_km) || is.na(d$tuned_graded_km)
+  if (isTRUE(s$grade_withheld) != graded_na) {
+    stop(facts$key, "_compare.csv's graded km are ", if (graded_na) "missing" else "present", " where the grade is ",
+         if (isTRUE(s$grade_withheld)) "withheld" else "published", call. = FALSE)
+  }
+  graded <- if (graded_na) {
+    "Grades are withheld (\"The grade\", below), so no km are weighted by grade."
+  } else {
+    paste0("Weighted by grade, ", km(d$default_graded_km), " km under `default` become ", km(d$tuned_graded_km), ".")
+  }
+  across <- if (length(d$unmeasured)) paste0("Across the ", km(d$groups_measured), " groups with a change to measure, ")
+  else "Across groups "
+  unmeasured <- if (length(d$unmeasured)) {
+    paste0(" ", n_word(length(d$unmeasured), "group", "groups"), " (", paste(d$unmeasured, collapse = ", "), ") ",
+           if (length(d$unmeasured) == 1L) "draws" else "draw", " no km under `default`, ",
+           if (d$unmeasured_tuned_km > 0) paste0("and ", km(d$unmeasured_tuned_km), " km under the tuned rule") else
+             "nor under the tuned rule",
+           ", so ", if (length(d$unmeasured) == 1L) "has" else "have", " no change to measure.")
+  } else {
+    ""
+  }
   para("On link's segments in ", km(d$groups), " watershed groups, link's `default` (`", d$default_label, "`) draws ",
        km(d$default_km), " km and the tuned rule, under the `", d$structure, "` structure, ", km(d$tuned_km), " km (",
-       f1(d$change_pct), " %): ", km(d$gained_km), " km gained, ", km(d$gained_exception_km),
-       " of them through the near-a-river allowance, and ", km(d$lost_km), " km lost. Weighted by grade, ",
-       km(d$default_graded_km), " km under `default` become ", km(d$tuned_graded_km),
-       ". Across groups the change runs from ", f1(d$least$change_pct), " % (", d$least$watershed_group_code,
-       ") to ", f1(d$most$change_pct), " % (",
-       d$most$watershed_group_code, "), median ", f1(d$median_pct), " %; ", km(d$groups_gaining), " of the ",
-       km(d$groups), " groups gain.")
+       f1(d$change_pct), " %): ", gain, ". ", graded, " ", across, "the change runs from ", f1(d$least$change_pct),
+       " % (", d$least$watershed_group_code, ") to ", f1(d$most$change_pct), " % (", d$most$watershed_group_code,
+       "), median ", f1(d$median_pct), " %; ",
+       if (length(d$unmeasured)) paste0(km(d$groups_gaining), " of them ",
+                                        if (d$groups_gaining == 1) "gains" else "gain", ".")
+       else paste0(km(d$groups_gaining), " of the ", km(d$groups), " groups gain."),
+       unmeasured)
   ch <- facts$change
   add(.knw_md_table(data.frame(direction = ch$direction, reason = ch$reason, km = vapply(ch$km, km, ""),
                                `of it, first-order streams` = vapply(ch$km_order1, km, ""), check.names = FALSE)), "")
@@ -637,15 +706,16 @@
 
   add("## Left open", "")
   pw <- facts$checks$direction[facts$checks$check == "power"]
-  para(km(s$groups_both), " groups had both outcomes, against the ", .knw_fmt(setting("power_wsg")),
+  para(km(s$groups_both), " groups had both outcomes, ", outcomes, ", against the ", .knw_fmt(setting("power_wsg")),
        " under which a fit is underpowered: ", if (isTRUE(pw)) "a fit with power." else "underpowered.")
   tm <- facts$timing
   if (nrow(tm)) {
     para("The timing table (`data/life_history_timing.csv`) holds ", nrow(tm), " ", sp_name, " rows, ",
          if (any(grepl(stage_word, tm$life_stage, fixed = TRUE))) "among them" else "none of them for", " ",
          stage_word, ":")
-    add(.knw_md_table(data.frame(group = tm$wsg_code, stage = tm$life_stage, start = tm$start, end = tm$end,
-                                 source = ifelse(is.na(tm$source), "", tm$source))), "")
+    blank_na <- function(x) ifelse(is.na(x), "", x)
+    add(.knw_md_table(data.frame(group = tm$wsg_code, stage = tm$life_stage, start = blank_na(tm$start),
+                                 end = blank_na(tm$end), source = blank_na(tm$source))), "")
   } else {
     para("The timing table (`data/life_history_timing.csv`) holds no ", sp_name, " row.")
   }
@@ -678,7 +748,7 @@
                                `held-out, default` = vapply(h$dev_default, f1, ""), check.names = FALSE)), "")
   rec <- facts$record
   add("### The grade", "")
-  para("The detection curve (`", s$curve_edf, "`, prior SD ", .knw_fmt(s$curve_prior_sd), " on `", s$curve_grad,
+  para(if (resp == "U") "The detection curve" else "The spawner-evidence curve", " (`", s$curve_edf, "`, prior SD ", .knw_fmt(s$curve_prior_sd), " on `", s$curve_grad,
        "`) scores ", f1(s$dev_curve), " held-out on its own visits against ", f1(s$null_heldout_curve),
        " for no rule, so grades are ", if (isTRUE(s$grade_withheld)) "withheld" else "published",
        ". The grade walks to a \u2265 ", rec$q_walk, " m\u00b3/s river (walk `", rec$walk,

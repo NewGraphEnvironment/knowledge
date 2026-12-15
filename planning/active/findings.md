@@ -65,6 +65,36 @@ Figures stay with #398. The data bundle per key and the readiness test are #414 
 - **`test-tuning-report.R`'s byte-for-byte test covers every committed page**, so new pages need no new test of their
   own; its fixture is chinook's alone, so Phase 1's spawning test adds a fixture key.
 
+## Phase 1: every fixed sentence, read against each key (2026-12-15, stub renders of the published tables)
+
+Stub blocks (one word a field) rendered all six keys after the fixes; each sentence the generator writes was read on
+every key. `grep '\bNA\b'` over the six renders finds none outside the pins table.
+
+| sentence | verdict |
+|---|---|
+| Header, "generated" paragraph | true on all six (the run, build and link version are each key's record's) |
+| Before/after table | true; the pick's parts and km are the summary's and the `ALL` row's |
+| Baselines paragraph | GR_rear prints its three rows; the other five say the register holds no row, which is so |
+| Evidence, rearing (`U`) | true for BT_rear, CO_rear, GR_rear, ST_rear, WCT_rear (counts are the summary's and the pick's tune row) |
+| Evidence, spawning (`S`) | was false ("111 of them with bull trout", "were caught on"); now names visits that caught bull trout and maturity-coded one of its fish, and spawner evidence found, from `R/tune_run.R`'s `.tune_population()` and `knw_spawner_evidence()` |
+| Region and best | true; every pick is `in_region` (BT_rear's sits 65.3 behind the best with an SE of 73.7) |
+| Thresholds table | was `NA` in `picked` for the two near-a-river parts of a pick without the allowance (BT_rear, GR_rear, WCT_rear); now `none` |
+| Without-each-part table | true on all six |
+| Recommended | "1 departures" (BT_rear, GR_rear) now singular; the flow and 1.96 picks read true |
+| What it draws, allowance clause | "0 of them through the near-a-river allowance" dropped for a pick without one (BT_rear, GR_rear, WCT_rear); the generator stops on a gain through an allowance the pick lacks |
+| What it draws, graded km | was "NA km … become NA" for CO_rear and WCT_rear (withheld); now "Grades are withheld … so no km are weighted by grade"; a withheld grade with graded km, or a published one without, stops |
+| What it draws, range | was "to NA % (TURN), median NA %" for GR_rear: ELKR and TURN have 0 accessible km, so no change to measure; now left out of the range, median and gaining count and named, and a blank `change_pct` where `default` draws km stops |
+| Change-table note | true; its near-a-river clause shows only with the allowance |
+| Floodplain, figures | true on all six (no floodplain row names the run; only chinook has an article) |
+| Power sentence | true; now names the two outcomes per response (WCT_rear: "underpowered.") |
+| Timing table | CO_rear's BULK migration row has a blank `end`, which printed `NA`; now blank |
+| Checks table | `curve_gate` and `power` questions said "detection curve" and "caught and not caught"; both now name both responses |
+| The grade | "The detection curve" now "The spawner-evidence curve" for BT_spawn; withheld/published true on all six |
+| Provenance | true |
+
+Restore-the-bug runs: each of nine fixes reverted alone (and the register's old questions) fails its own test, and the
+two pin tests, which fail on any change to the generator.
+
 ## Errors Encountered
 
 | Error | Resolution |

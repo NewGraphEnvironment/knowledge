@@ -83,7 +83,7 @@ The figures follow in #398; until then they are the article's, <https://newgraph
 
 ## Left open
 
-45 groups had both outcomes, against the 10 under which a fit is underpowered: a fit with power.
+45 groups had both outcomes, chinook caught and missed, against the 10 under which a fit is underpowered: a fit with power.
 
 The timing table (`data/life_history_timing.csv`) holds 14 chinook rows, none of them for rearing:
 
@@ -104,7 +104,7 @@ The timing table (`data/life_history_timing.csv`) holds 14 chinook rows, none of
 | UFRA | migration | 04-01 | 08-10 | bradford_taylor2023Diversityfreshwater; cosewic2018COSEWICAssessment; fisheriesandoceanscanadaNuSEDSNewSalmon |
 | UFRA | spawning | 08-11 | 09-05 | fisheriesandoceanscanadaNuSEDSNewSalmon; candy_etal2002discussionpaper |
 
-Which season of flow a rearing rule should read: the timing table sets no rearing window, and the late-summer windows tried beside MAD on chinook rearing did not beat it (#226; `data/tune/flow_window/ch_rear_verdict.csv` and `research/chinook_window_flow.md`), so the rule stays on MAD. The baselines register proposes a MAD floor of 0.5 m³/s for link's `default` (#139), below the tuned 0.75; moving `default` to MAD is link's decision, taken deliberately. The figures this page lacks are #398, and the other tuned keys' pages follow this one.
+Which season of flow a rearing rule should read: the timing table sets no rearing window, and the late-summer windows tried beside MAD on chinook rearing did not beat it (#226; `data/tune/flow_window/ch_rear_verdict.csv` and `research/chinook_window_flow.md`), so the rule stays on MAD. The baselines register proposes a MAD floor of 0.5 m³/s for link's `default` (#139), below the tuned 0.75; moving `default` to MAD is link's decision, taken deliberately. The figures this page lacks are #398; the other tuned keys' pages sit beside it, listed in `README.md`.
 
 ## Specification
 
@@ -120,8 +120,8 @@ In the register's order (`inst/method/checks.csv`), each with what it counts, it
 | `seeds_region` | any close call | On other random splits into sets, is the recommended rule a close call more often than link's default rule? | recommended 4, default 0 | 4 | towards the recommended rule |
 | `seeds_exact` | the exact rule | On other random splits into sets, how often is the same rule recommended, all its parts at once? | 4 | 4 | reported |
 | `boot_exact` | the exact rule | Over redraws of the groups, how often is the recommended rule the pick, all its parts at once? | 0.095 | 200 | reported |
-| `curve_gate` | the curve | Does the detection curve score better on held-out groups than no rule, on the curve's own visits? | 1,167.6 | 1,502.6 | towards publishing the grade |
-| `power` | the records | Are there enough watershed groups where the species was both caught and not caught? | 45 | power 10, fit 5 | towards a fit with power |
+| `curve_gate` | the curve | Does the curve fitted at the pick (detection for rearing, spawner evidence for spawning) score better on held-out groups than no rule, on the curve's own visits? | 1,167.6 | 1,502.6 | towards publishing the grade |
+| `power` | the records | Are there enough watershed groups with both outcomes (the species caught and missed for rearing; spawner evidence found and not found for spawning)? | 45 | power 10, fit 5 | towards a fit with power |
 | `smoke` | the trial run | Did the trial run on a handful of rules pass its gates before the grid was scored? | 4 | 4 | towards scoring the grid |
 | `fdis_inside` | the rule on link's segments | On link's segments, is the catch rate higher inside the tuned rule's habitat than inside default's, and lower outside it? | inside 0.176, outside 0.011 | inside 0.142, outside 0.020 | towards the tuned rule |
 | `bcfishobs_lift` | the rule on link's segments | Do observation records not from the electrofishing visits gather in the tuned rule's habitat more than in default's, per km drawn? | 0.629 | 0 | towards the tuned rule |
@@ -165,9 +165,9 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `data/compare/CH_rear_compare.csv` | all | `f6fa2cdbf1b2fc5cc8e53561f479961f` |
 | `data/compare/CH_rear_change.csv` | all | `49f0bd795129bfcca4e8812224e2c266` |
 | `data/compare/CH_rear_checks.csv` | all | `dcf78338fc1285c38df188b7fd93c305` |
-| `inst/method/checks.csv` | all | `bcb8aa192ae420cfa65bd24d1da819db` |
+| `inst/method/checks.csv` | all | `ed487a6ed0d7e40effed38b74afbe2de` |
 | `inst/method/settings.csv` | all | `7cc8de811ca4b8dd0e4b480f0b656833` |
-| `R/tuning_report.R` | all | `5a1b3cea6d6c0ce1a928cea76ac0c209` |
+| `R/tuning_report.R` | all | `37ae0b46f7f9a17c9f3140c9ed0cc1ec` |
 | `R/checks_register.R` | all | `40000c532d0c2b9c2fd66112458fd739` |
 | `R/rows_md5.R` | all | `6b6f03af4705a945a7e14ae305cd8ee8` |
 | `data/thresholds.csv` | CH rear | `9713d24bf73b19160f7bfa5f600b116f` |
@@ -178,4 +178,4 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `data/literature_evidence.csv` | rows 12, 37, 40, 45, 50, 57, 120, 403, 412 | `312613d177deecf743e43228bf4fe389` |
 | `data/tune/flow_window/ch_rear_verdict.csv` | all | `ff942ad2008dd214488a6fdffa1916ec` |
 | `inst/vignette-data/chinook_rearing.rds` | all | `0d55d3afe8a76fa685f111564ad76ea3` |
-| `research/tuning/blocks/chinook_rearing.yml` | all | `0b01a1d9091c2b38b2c00c4cb6f78157` |
+| `research/tuning/blocks/chinook_rearing.yml` | all | `cc730d4b46ef0c1e5bb36b22c68030df` |
