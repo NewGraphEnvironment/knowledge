@@ -73,5 +73,9 @@ mandate; the merge stays with me.
   `habitat_thresholds_tuned.md`).
 - Phases 3 to 6 filed as #426, #427, #428, #429 (`track:tuning-pages`); #413 became the umbrella with a Members table;
   #64's and #177's bodies updated.
-- Next: full test run, lint (one new long line to wrap, which reruns the pages' pins), `/code-check branch`, archive,
-  PR.
+- Validation: full suite 575 blocks, 0 failed, 4 skipped; no lint added (650f96a9).
+- `/code-check branch`: round 1 (7f369dfc, 5 findings, all fixed; the cross-key tables restored and their replacement
+  moved to #429), round 2 (d797f09f, 3), round 3 (93237d74, 2, then an enumeration of every claim,
+  `review-enumeration.md`, which changed 5 more sentences), round 4 (dc729320, 2: one inside round 3's fix, so only a
+  verified enumeration ends the loop).
+- Next: merge origin/main (v0.13.1 landed), round 5 audits the corrected enumeration, then the verdict, archive, PR.

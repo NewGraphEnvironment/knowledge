@@ -125,7 +125,10 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   the pick lacks (#413). A page carries no wall-clock date (its `Verified` date is its tuning run's) and pins the md5 of the files it reads,
   the register's tables (from `checks.csv`'s `tables`) and its generator's code among them, and whether its article exists; the README carries no pins;
   `test-tuning-report.R` holds every committed page and the README to a fresh run, byte for byte, where `research/` and
-  `data/` exist. A page names its figures in #398 and, until then, the article's. Edit the block, never the page.
+  `data/` exist. A page names its figures in #398 and, until then, the article's. Edit the block, never the page. A block written from another
+  key's carries that key's assumptions (a juvenile-only catch, a search row covering every source cited, every group
+  drawing `default` km): read each of its sentences against this key's code and rows, which #413's review found one at
+  a time over four rounds.
 - `scripts/` — the run order (`scripts/README.md`), calling the package (`pkgload::load_all()` from
   the root) and `cred`. Legacy literals in scripts are fixed forward as they are touched.
 - `data/<wsg>/` — per-group snapshots (csv/md) and small spatial deliverables (gpkg/kml). Tracked.
