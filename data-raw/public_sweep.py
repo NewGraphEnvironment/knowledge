@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Sweep for text that must not be public (#56).
+"""Sweep for text that must not be public (#56; moved here and its allowances added in #411).
 
-Usage: python3 planning/active/public_sweep.py [tree|github|commits|all|history]
+Usage: python3 -I data-raw/public_sweep.py [tree|github|commits|all|history]
 (history is separate: earlier revisions that need deleting in the web UI)
 
 Tree: every tracked file except the exemptions. GitHub: issue and PR bodies,
@@ -17,6 +17,9 @@ REPO = "NewGraphEnvironment/knowledge"
 
 PRIVATE_REPOS = ("fish_passage_template_reporting|rtj|soul|logic|rfp|compost|kdot|sred|crate|"
                  "cyclops|rolex|compass")
+# Names that were private and are public now stay out of the pattern (#411).
+PUBLIC_NOW = ("crate",)
+PRIVATE_REPOS = "|".join(n for n in PRIVATE_REPOS.split("|") if n not in PUBLIC_NOW)
 PATTERNS = {
     "db": r"(?<![\d.])63333(?!\d)|host\s*=\s*\"localhost\"|user\s*=\s*\"(newgraph|postgres)\"|password\s*=\s*\"|"
           r":5432\b|port\s*=\s*5432|PG_[A-Z_]*SHARE|\bnewgraph DB\b",
@@ -42,8 +45,48 @@ EXEMPT_FILE = {"data/literature_evidence.csv"}
 # Per-pattern exemptions for measured false positives: site labels such as M1 in
 # data tables, and the model objects m1..m3 in 0297.
 EXEMPT_PATTERN = {"host": lambda f: f.endswith(".csv") or f == "scripts/0297-ch-rule-tune.R"}
+# Measured false positives (#411), each a (file, text) pair and never a whole file or a whole pattern. A match is
+# allowed only when its matched text, or the whole delimited token around it (the run of characters between spaces,
+# quotes and commas), is one of the file's allowed strings, and a line is reported unless every one of its matches is
+# allowed. A file name or URL is allowed as that whole token, so a prefix on an allowed slug (the project-repo pattern
+# matches only the last two words and the year) or the same slug in another file still reports; a text allowance
+# (`m1`, the record id) covers every occurrence of that text in its file, and anything else on the line still reports.
+_FISS_DB = "63333"  # a fish_observation_point_id value in the workbook class table, not a port
+_CANADA = "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/"
+ALLOWED = {
+    # m1 is a model object, a run-id fixture and a segment-measure column, not a host
+    "tests/testthat/test-tune_score.R": {"m1"},
+    "tests/testthat/test-parent_read.R": {"m1"},
+    "data-raw/segment_flow_resolution_check.R": {"m1"},
+    # local file names of two third-party reports, in the pdf column
+    "data/bull_trout_additions.csv": {"data/rag/pdf/bull_trout/salmo_scoping_2015.pdf",
+                                      "data/rag/pdf/bull_trout/kl_workshop_2018.pdf"},
+    # canada.ca registry page slugs, in the url column
+    "data/coho_additions.csv": {_CANADA + "consultation-documents/management-summary-coho-salmon-interior-fraser-2026.html"},
+    "data/sturgeon_additions.csv": {_CANADA + "action-plans/white-sturgeon-2024.html",
+                                    _CANADA + "report-progress-recovery-document/white-sturgeon-2014-2020.html"},
+    "data/fiss_bcfishobs_class.csv": {_FISS_DB},
+    "data/fiss_bcfishobs_class_20261208.csv": {_FISS_DB},
+}
+# This script spells every pattern, so the tree scan skips it whole; a line added to it is read at review.
+SELF = "data-raw/public_sweep.py"
 # Generated convention text below the marker is synced from soul, not edited here.
 CLAUDE_MARKER = "# Agent Operating Rules"
+
+
+def token(line, start, end):
+    """The run of characters around a match that holds no space, quote or comma."""
+    stop = lambda c: c.isspace() or c in "\"',"
+    while start > 0 and not stop(line[start - 1]):
+        start -= 1
+    while end < len(line) and not stop(line[end]):
+        end += 1
+    return line[start:end]
+
+
+def allowed(f, line, m):
+    ok = ALLOWED.get(f, ())
+    return m.group(0) in ok or token(line, m.start(), m.end()) in ok
 
 
 def tree():
@@ -72,9 +115,10 @@ def tree():
                     continue
                 if any(f.startswith(pre) and k not in keep for pre, keep in PARTIAL.items()):
                     continue
-                if f == "planning/active/public_sweep.py":
+                if f == SELF:
                     continue
-                if rx.search(line):
+                found = [m for m in rx.finditer(line) if not allowed(f, line, m)]
+                if found:
                     hits.append((k, f"{f}:{n}", line.strip()[:160]))
     return hits
 
@@ -211,6 +255,8 @@ def generated():
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if mode not in ("tree", "github", "commits", "all", "history"):
+        sys.exit(f"unknown mode {mode!r}: use tree, github, commits, all or history")
     hits = []
     if mode in ("tree", "all"):
         hits += tree()

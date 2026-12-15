@@ -50,7 +50,7 @@ left_open: |-
   `research/chinook_window_flow.md`), so the rule stays on MAD. The baselines register proposes a MAD floor of
   {num(facts$baselines$value[facts$baselines$link_parameter == "rear_mad_min"])} m³/s for link's `default` (#139),
   below the tuned {num(facts$pick$size_min)}; moving `default` to MAD is link's decision, taken deliberately. The
-  figures this page lacks are #398, and the other tuned keys' pages follow this one.
+  figures this page lacks are #398; `README.md` lists every tuned key and links the pages generated so far.
 not: |-
   - **Not a gradient limit on where chinook rear.** The close calls run from {pct(min(facts$region$grad_max))} to
     {pct(max(facts$region$grad_max))}: the records put the limit above link's {pct(facts$default$grad_max)} but cannot

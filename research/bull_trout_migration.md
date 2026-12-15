@@ -14,7 +14,7 @@ data row (row N is file line N + 1), not restated.
 Bull trout life history is read in four files: `bull_trout_forms.md` (forms and where the units are listed),
 `bull_trout_migration.md` (spawning runs and water temperature), `bull_trout_redds.md` (redd sites and eggs) and
 `bull_trout_juveniles.md` (fry and juveniles). They are not a source for habitat thresholds: spawning gradient and
-channel size are `bt_spawning.md` and `habitat_literature.md`, and the tuned rules are `bull_trout_tuned.md`.
+channel size are `bt_spawning.md` and `habitat_literature.md`, and the tuned rules are `tuning/bull_trout_rearing.md` and `tuning/bull_trout_spawning.md`.
 
 ## In brief
 

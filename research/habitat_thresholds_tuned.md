@@ -1,7 +1,8 @@
 # Habitat thresholds tuned for every species and life stage in one run
 
 **Verified:** 2026-12-05 (folded, #267; the published run's numbers re-read from `data/tune/` and `data/compare/`, as
-promoted 2026-11-13) · **Issues:** #57 (this), #65, #73, #79, #91, #92, #112, #145, #120, #267 (fold); it supersedes the
+promoted 2026-11-13); 2026-12-15 (the species files, #413) · **Issues:** #57 (this), #65, #73, #79, #91, #92, #112,
+#145, #120, #267 (fold), #413; it supersedes the
 one-species tunings #28 (`habitat_weights.md`), #33 (`bt_spawning.md`), #52 (`chinook_stream_size.md`) and #54
 (its record archived with #54's planning, #232; the page is `tuning/chinook_rearing.md`); link reads the result through NewGraphEnvironment/link#346 · **Produced by:**
 
@@ -16,10 +17,12 @@ one-species tunings #28 (`habitat_weights.md`), #33 (`bt_spawning.md`), #52 (`ch
   promoted tables are published;
 - #65's off-branch and connector measurements, `check_{off_branch,connector_share}.R` in its planning archive.
 
-**Status:** measured; nothing applied in link. Chinook rearing's page, `tuning/chinook_rearing.md`, is generated
-from the published tables (#232). The species files (`bull_trout_tuned.md`, `coho_rearing_tuned.md`, `grayling_rearing_tuned.md`, `rainbow_rearing_tuned.md`, `steelhead_rearing_tuned.md`,
-`westslope_cutthroat_rearing_tuned.md`) hold each species' reading of #73's run; where a pick or grade differs, this
-file is the current one.
+**Status:** measured; nothing applied in link. Chinook rearing's page and bull trout's two are generated from the
+published tables (`tuning/`, #232, #413). The species files still hand-written (`coho_rearing_tuned.md`,
+`grayling_rearing_tuned.md`, `steelhead_rearing_tuned.md`, `westslope_cutthroat_rearing_tuned.md`, and
+`rainbow_rearing_tuned.md` for a key no longer modelled) hold each species' reading of #73's run; where a pick or grade
+differs, this file is the current one. Its per-key tables give way to links to the pages once every fitted key has
+one (#413's decision 3a, done in #429).
 
 **In plain words.** link calls a stream segment rearing or spawning habitat with a yes-or-no test: big enough, and not
 too steep. For each species and stage the electrofishing record can speak to, this run tried a ladder of size floors (by

@@ -1,7 +1,7 @@
 # BT spawning: what the evidence says about gradient and channel size
 
-**Verified:** 2026-12-05 (#326); the figures were last computed 2026-10-17 without repeated surveys (#35) ·
-**Issues:** #33 (this); follows #28 (`habitat_weights.md`); spawned #34, #35, #36 ·
+**Verified:** 2026-12-05 (#326); 2026-12-15 (the tuned rule in the status, #413); the figures were last computed 2026-10-17 without repeated surveys (#35) ·
+**Issues:** #33 (this); follows #28 (`habitat_weights.md`); spawned #34, #35, #36; #413 (the status) ·
 **Produced by:**
 - `scripts/0293-bt-spawn-evidence.R`: `data/bt_spawn_evidence.csv`, log `scripts/logs/habitat/20261017_bt_spawn_evidence.txt`
   (its steep-patch table carried from `20261002_bt_spawn_evidence.txt`, see that log). Every figure from it below is
@@ -20,9 +20,11 @@
 **Status:** Tracks 1 and 2 done. Track 3 (the Williston critical spawning segments) is pending: the Williston critical spawning
 segments are not yet in hand. The question Track 3 answers waits on them; the conclusion here, from electrofishing
 and the literature, does not. **#57** and **#73** tuned a BT spawning rule on the province-wide
-run (`bull_trout_tuned.md`, read 2026-12-05): the rule it recommends (width ≥ 2 m, gradient ≤ 13 %) is read there as a
-weak row, behind no rule at all in nested selection, and the rise of spawner evidence with gradient stays between
-groups, so this file's conclusion stands. Nothing is proposed for link.
+run; the published run's rule is on `tuning/bull_trout_spawning.md`, generated from the tracked tables, which reads it
+as weak: the visits it admits carry spawner evidence at the rate the rest do, and at the stricter bar of 1.96 standard
+errors the pick is link's `default` itself. So this file's conclusion, that electrofishing spawner evidence cannot
+settle spawning gradient, stands. #73's reading is archived at
+`planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md`. Nothing is proposed for link.
 
 link rears BT only where stream connects to spawning, and spawning is gated at `spawn_gradient_max` 0.0549
 and `spawn_channel_width_min` 2 m. This file says what fish records and the literature can and cannot say

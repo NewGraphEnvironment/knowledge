@@ -1,39 +1,33 @@
 # data-raw/store_key_map.R
 # ---------------------------------------------------------------------------
-# Join each document of fraser, the one store cred did not build, to its Zotero item where one is found, and write
-# data/zotero_key_map.csv, one row per store document (#338). cred records each document's item in the stores it
-# builds (0150, #14); fraser was built from a harvest and from PDFs downloaded by name, so it carries no such record,
-# and the map is the join. 0154 reads its report ids and 0156 its twin verdicts. pine and peace were rebuilt through
-# cred (#375, #376) and left the map; fraser leaves it when it is (#374).
+# Give each document of fraser its Zotero item, report id and watershed group, and write data/zotero_key_map.csv, one
+# row per store document (#338, #374). 0154 reads the map's report ids and groups, so it runs from the store and
+# tracked files with no Zotero on the machine.
 #
-# A document is joined by what its name carries:
-#   harvest     `<EXTENT>__<reportId>.pdf`: the group's parent items carrying that report id, in either form the
-#               library uses (`EcoCat reportId: N`, `EcoCat reportId N; extent X`, `reportId=N`, in Extra or url).
-#               One parent: that one. Several: the one in the extent's collection (0153's COLLECTIONS) holding a
-#               stored file, when exactly one does; else `ambiguous`, with every parent's key in `item_key`.
-#   zotero-key  `<attachment key>.pdf` (an earlier build downloaded PDFs by attachment key): the attachment's parent
-#               item, when that item is live, and its report id (either form).
-#   filename    any other name: LISTED below, by store and file name, each entry a citation key checked against the
-#               group library (exactly one live item, holding a PDF; its title is printed). An entry is added only
-#               once the document has been identified from its text, or, for a store document with no text, from a
-#               name that only one item fits.
-# A document that joins nothing is a `none` row, printed. Every item is resolved inside the group, never across the
-# whole database (citation keys are not unique across libraries).
+# fraser is cred-built (0150, #374): cred records each document's parent item in the store (`cred_items`, #14), keyed by
+# `origin_id` (`storage/<attachment key>/<file>`). A store is read from that record, one row per `origin_id`, joined
+# `cred_item` to the record's `item_key` (never re-derived from the attachment, which a `replace` changes), and the
+# script stops unless the store's documents and the record match one to one (cred writes the record inside a handler
+# that only warns, so a store can hold documents and no record). A store holding no record and no document under
+# `/storage/<8-character key>/` is not cred-built and is refused. The citation key and report id are the item's, read
+# from the group library (the report id in either form the library uses: `EcoCat reportId: N`, `EcoCat reportId N;
+# extent X`, `reportId=N`, in Extra or url). Every item is resolved inside the group, never across the whole database
+# (citation keys are not unique across libraries).
 #
-# A non-harvest document whose report id a harvest document of the same store carries has a `twin`, compared by text
-# (decision 1 of #358): `twin_same` is TRUE when at least 95 % of each document's 5-word shingles occur in the other,
-# FALSE when both hold text and do not, and NA when either holds none, so text cannot tell. 0156 drops only a TRUE row.
+# A document's watershed group (decisions 2 and 3 of #374) is the extent collections (0153's COLLECTIONS) holding its
+# item, sorted and joined by `;` for an item in several, else the region's code (the extent collections' one parent,
+# `regions/fraser`, read as `fraser`) for an item in it and in none of the extent collections, whatever else holds
+# the item, else blank.
 #
-# COLUMNS store, store_md5 (the md5 of the store file the row was read from: 0154 and 0156 refuse a store whose md5
-#         differs, since the map's file names and twin verdicts describe that copy only), file (the document's base
-#         name), origin_kind (harvest, zotero-key, filename), item_key, citation_key, report_id, join (report_id,
-#         attachment_key, listed, ambiguous, none), twin, twin_same
-# INPUT   data/rag/fraser.duckdb (RAG_DIR= to read it elsewhere, opened read-only),
-#         ~/Zotero/zotero.sqlite through cred's crd_zot_snapshot() (cred >= 0.13.0), scripts/0153-reports-to-zotero.py
-#         (its COLLECTIONS)
-# OUTPUT  data/zotero_key_map.csv (rewritten); the none, ambiguous and twin rows on stdout
-# RUN     Rscript data-raw/store_key_map.R   (from the repo root, with this script committed; rerun after any ingest
-#         into fraser, before 0154 and 0156)
+# COLUMNS store, store_md5 (the md5 of the store file the row was read from: 0154 refuses a store whose md5 differs,
+#         since the map describes that copy only), file (cred's origin_id), origin_kind (cred), item_key, citation_key,
+#         report_id, watershed_group_code, join (cred_item)
+# INPUT   data/rag/<store>.duckdb for each store STORES= names (default fraser; RAG_DIR= to read them elsewhere, opened
+#         read-only), ~/Zotero/zotero.sqlite through cred's crd_zot_snapshot() (cred >= 0.13.0),
+#         scripts/0153-reports-to-zotero.py (its COLLECTIONS)
+# OUTPUT  data/zotero_key_map.csv, rewritten (OUT= to write it elsewhere); the counts by group on stdout
+# RUN     Rscript data-raw/store_key_map.R   (from the repo root, with this script committed; rerun after any build or
+#         update of fraser, before 0154)
 # ---------------------------------------------------------------------------
 suppressMessages({library(DBI); library(dplyr); library(readr)})
 
@@ -47,14 +41,10 @@ if (utils::packageVersion("cred") < "0.13.0") {
 
 rag_dir <- Sys.getenv("RAG_DIR", file.path("data", "rag"))
 group_id <- as.integer(Sys.getenv("GROUP_ID", "4733734"))
-stores <- "fraser"   # pine and peace are cred-built from #375 and #376
-RE_HARVEST <- "^([A-Za-z]+)__([0-9]+)[.]pdf$"
-RE_KEY <- "^[A-Z0-9]{8}[.]pdf$"
+stores <- strsplit(Sys.getenv("STORES", "fraser"), ",")[[1]]
+out_path <- Sys.getenv("OUT", file.path("data", "zotero_key_map.csv"))
+RE_STORAGE <- "^.*/(storage/[A-Z0-9]{8}/[^/]+)$"
 RE_RID <- "reportId[=:]?\\s*([0-9]+)"
-
-# store/file -> citation key, for documents named by file name; how each was identified is in the comment. None since
-# pine was rebuilt through cred (#375), which records its items; fraser's 0.pdf went with #373's dedup.
-LISTED <- character()
 
 # 0153's extent collections, read from its source so there is one copy
 src153 <- readLines("scripts/0153-reports-to-zotero.py")
@@ -63,7 +53,7 @@ cm <- regmatches(blk, gregexpr('"([A-Z]+)": "([A-Z0-9]{8})"', blk))[[1]]
 COLLECTIONS <- setNames(sub('.*: "([A-Z0-9]{8})"', "\\1", cm), sub('"([A-Z]+)".*', "\\1", cm))
 stopifnot("no collections read from 0153" = length(COLLECTIONS) > 0)
 
-# ---- the stores -----------------------------------------------------------------------------
+# ---- the stores and their item records ------------------------------------------------------------
 docs <- bind_rows(lapply(stores, function(s) {
   f <- file.path(rag_dir, paste0(s, ".duckdb"))
   if (!file.exists(f)) stop("store not found: ", f, "; pull it with cred::crd_store_connect(\"", s, "\") or set RAG_DIR")
@@ -71,15 +61,19 @@ docs <- bind_rows(lapply(stores, function(s) {
   cat(s, "md5", md5, "\n")
   con <- dbConnect(duckdb::duckdb(), f, read_only = TRUE)
   on.exit(dbDisconnect(con, shutdown = TRUE))
-  d <- dbGetQuery(con, "SELECT origin, text FROM documents")
-  tibble(store = s, store_md5 = md5, file = basename(d$origin), text = d$text)
+  d <- dbGetQuery(con, "SELECT origin FROM documents")
+  has_rec <- "cred_items" %in% dbListTables(con)
+  if (!has_rec && !any(grepl(RE_STORAGE, d$origin))) stop(s, " is not cred-built: it holds no cred item record")
+  rec <- if (has_rec) dbGetQuery(con, "SELECT origin_id, item_key FROM cred_items") else
+    data.frame(origin_id = character(), item_key = character())
+  id <- ifelse(grepl(RE_STORAGE, d$origin), sub(RE_STORAGE, "\\1", d$origin), NA_character_)
+  if (anyNA(id) || anyDuplicated(id) || anyDuplicated(rec$origin_id) || !setequal(id, rec$origin_id)) {
+    stop(s, " is cred-built and its documents and item record (cred_items) do not match one to one: ",
+         sum(is.na(id)), " documents outside storage/, ", length(setdiff(id[!is.na(id)], rec$origin_id)),
+         " with no record, ", length(setdiff(rec$origin_id, id)), " records with no document; rebuild it")
+  }
+  tibble(store = s, store_md5 = md5, file = id, rec_item = rec$item_key[match(id, rec$origin_id)])
 }))
-if (anyDuplicated(docs[c("store", "file")])) stop("a store holds two documents of one base name")
-docs <- docs |>
-  mutate(origin_kind = case_when(grepl(RE_HARVEST, file) ~ "harvest", grepl(RE_KEY, file) ~ "zotero-key",
-                                 TRUE ~ "filename"),
-         name_rid = ifelse(origin_kind == "harvest", sub(RE_HARVEST, "\\2", file), NA_character_),
-         extent = ifelse(origin_kind == "harvest", toupper(sub(RE_HARVEST, "\\1", file)), NA_character_))
 
 # ---- the group library, through cred's consistent copy (as 0150 and 0280 read it) -----------------
 snap <- NULL
@@ -102,116 +96,55 @@ fields <- dbGetQuery(con, "
   SELECT id.itemID, f.fieldName, v.value FROM itemData id
   JOIN itemDataValues v ON v.valueID = id.valueID JOIN fields f ON f.fieldID = id.fieldID
   JOIN items i ON i.itemID = id.itemID
-  WHERE i.libraryID = ? AND f.fieldName IN ('extra', 'url', 'citationKey', 'title')", params = list(lib))
-# every attachment, with whether it and its file are live, for the attachment-key join and the stored-file test
-atts <- dbGetQuery(con, "
-  SELECT a.key AS att_key, ia.parentItemID AS itemID, ia.contentType, ia.storageHash,
-         (x.itemID IS NOT NULL) AS deleted
-  FROM itemAttachments ia JOIN items a ON a.itemID = ia.itemID
-  LEFT JOIN deletedItems x ON x.itemID = a.itemID
-  WHERE a.libraryID = ?", params = list(lib))
+  WHERE i.libraryID = ? AND f.fieldName IN ('extra', 'url', 'citationKey')", params = list(lib))
 coll_items <- dbGetQuery(con, "
   SELECT c.key AS coll, ci.itemID FROM collectionItems ci JOIN collections c ON c.collectionID = ci.collectionID
   LEFT JOIN deletedCollections dc ON dc.collectionID = c.collectionID
   WHERE c.libraryID = ? AND dc.collectionID IS NULL", params = list(lib))
+# the region the extent collections sit in (regions/fraser): one parent, whose name is the region's code
+region <- dbGetQuery(con, sprintf("
+  SELECT DISTINCT p.key, p.collectionName FROM collections c JOIN collections p ON p.collectionID = c.parentCollectionID
+  WHERE c.libraryID = ? AND c.key IN ('%s')", paste(COLLECTIONS, collapse = "','")), params = list(lib))
 dbDisconnect(con)
 unlink(dirname(snap), recursive = TRUE)   # on.exit() does nothing at a script's top level
+if (nrow(region) != 1) stop("0153's extent collections sit in ", nrow(region), " parent collections, not one")
+REGION <- setNames(region$key, tolower(region$collectionName))
+cat("region", names(REGION), REGION, "\n")
 
 field <- function(ids, name) {
   f <- fields[fields$fieldName == name, ]
   f$value[match(ids, f$itemID)]
 }
 parents$citation_key <- field(parents$itemID, "citationKey")
-parents$title <- field(parents$itemID, "title")
 blob <- paste(coalesce(field(parents$itemID, "extra"), ""), coalesce(field(parents$itemID, "url"), ""))
 rid_hits <- regmatches(blob, gregexpr(RE_RID, blob))
 parents$rids <- vapply(rid_hits, function(h) paste(sort(unique(sub(RE_RID, "\\1", h)), method = "radix"),
                                                    collapse = ";"), "")
-live_file <- atts[!atts$deleted & !is.na(atts$storageHash) & !is.na(atts$itemID), ]
-parents$holds_file <- parents$itemID %in% live_file$itemID
-parents$holds_pdf <- parents$itemID %in% live_file$itemID[live_file$contentType == "application/pdf"]
-rid_long <- parents[nzchar(parents$rids), c("itemID", "key", "citation_key", "holds_file", "rids")] |>
-  tidyr::separate_rows(rids, sep = ";") |> rename(rid = rids)
-
-one_rid <- function(r, what) {
-  if (is.na(r) || !nzchar(r)) return(NA_character_)
-  if (grepl(";", r)) stop(what, " carries more than one report id: ", r)
-  r
-}
 
 # ---- the join -------------------------------------------------------------------------------
-join_one <- function(store, file, kind, name_rid, extent) {
-  out <- list(item_key = NA_character_, citation_key = NA_character_, report_id = name_rid, join = "none")
-  if (kind == "harvest") {
-    p <- rid_long[rid_long$rid == name_rid, ]
-    if (nrow(p) > 1) {
-      cl <- COLLECTIONS[extent]
-      pick <- if (is.na(cl)) p[0, ] else p[p$holds_file & p$itemID %in% coll_items$itemID[coll_items$coll == cl], ]
-      if (nrow(pick) == 1) p <- pick
-    }
-    if (nrow(p) == 1) {
-      out[c("item_key", "citation_key", "join")] <- list(p$key, p$citation_key, "report_id")
-    } else if (nrow(p) > 1) {
-      out[c("item_key", "join")] <- list(paste(sort(p$key, method = "radix"), collapse = ";"), "ambiguous")
-    }
-  } else if (kind == "zotero-key") {
-    a <- atts[atts$att_key == sub("[.]pdf$", "", file), ]
-    p <- parents[parents$itemID %in% a$itemID, ]
-    if (nrow(p) == 1) {
-      out[c("item_key", "citation_key", "report_id", "join")] <-
-        list(p$key, p$citation_key, one_rid(p$rids, p$key), "attachment_key")
-    }
-  } else {
-    ck <- LISTED[paste0(store, "/", file)]
-    if (!is.na(ck)) {
-      p <- parents[!is.na(parents$citation_key) & parents$citation_key == ck, ]
-      if (nrow(p) != 1 || !p$holds_pdf) {
-        stop("listed key ", ck, " for ", store, "/", file, " names ", nrow(p), " live group item(s)",
-             if (nrow(p) == 1) " holding no PDF")
-      }
-      cat("listed", store, "/", file, "->", ck, p$key, ":", substr(p$title, 1, 90), "\n")
-      out[c("item_key", "citation_key", "report_id", "join")] <- list(p$key, ck, one_rid(p$rids, p$key), "listed")
-    }
-  }
-  out
+# an item's watershed group from its collections: its extent codes, else the region's for an item in the region
+coll_group <- function(id) {
+  cl <- coll_items$coll[coll_items$itemID == id]
+  ext <- sort(names(COLLECTIONS)[COLLECTIONS %in% cl], method = "radix")
+  if (length(ext)) return(paste(ext, collapse = ";"))
+  if (REGION %in% cl) names(REGION) else NA_character_
 }
-unused <- setdiff(names(LISTED), paste0(docs$store, "/", docs$file))
-if (length(unused)) stop("listed but in no store: ", paste(unused, collapse = ", "))
-j <- bind_rows(lapply(seq_len(nrow(docs)), function(i) {
-  as_tibble(join_one(docs$store[i], docs$file[i], docs$origin_kind[i], docs$name_rid[i], docs$extent[i]))
-}))
-map <- bind_cols(docs, j)
-
-# ---- twins: a non-harvest document whose report id a harvest document of its store carries ------------
-shingles <- function(x, k = 5L) {
-  w <- tolower(unlist(strsplit(x, "[^A-Za-z0-9]+")))
-  w <- w[nzchar(w)]
-  if (length(w) < k) return(character())
-  unique(vapply(seq_len(length(w) - k + 1L), function(i) paste(w[i:(i + k - 1L)], collapse = " "), ""))
+p <- parents[match(docs$rec_item, parents$key), ]
+gone <- is.na(p$key)
+if (any(gone)) {
+  stop(sum(gone), " documents' recorded items are not live group items (", paste(head(docs$rec_item[gone], 3),
+       collapse = ", "), "): rerun after Zotero has synced, or rebuild the store")
 }
-harv <- map[map$origin_kind == "harvest", c("store", "file", "report_id", "text")]
-map$twin <- NA_character_
-map$twin_same <- NA
-for (i in which(map$origin_kind != "harvest" & !is.na(map$report_id))) {
-  tw <- harv[harv$store == map$store[i] & harv$report_id == map$report_id[i], ]
-  if (!nrow(tw)) next
-  if (nrow(tw) > 1) stop(map$store[i], " holds ", nrow(tw), " harvest documents of report ", map$report_id[i])
-  map$twin[i] <- tw$file
-  a <- shingles(map$text[i])
-  b <- shingles(tw$text)
-  if (length(a) && length(b)) map$twin_same[i] <- mean(a %in% b) >= 0.95 && mean(b %in% a) >= 0.95
+if (any(grepl(";", p$rids))) {
+  stop("an item carries more than one report id: ", paste(unique(p$key[grepl(";", p$rids)]), collapse = ", "))
 }
-
-out <- map |>
-  select(store, store_md5, file, origin_kind, item_key, citation_key, report_id, join, twin, twin_same)
+out <- tibble(store = docs$store, store_md5 = docs$store_md5, file = docs$file, origin_kind = "cred",
+              item_key = p$key, citation_key = p$citation_key, report_id = na_if(p$rids, ""),
+              watershed_group_code = vapply(p$itemID, coll_group, ""), join = "cred_item")
 out <- out[order(match(out$store, stores), out$file, method = "radix"), ]
-write_csv(out, file.path("data", "zotero_key_map.csv"), na = "")
+write_csv(out, out_path, na = "")
 
-cat("\nwrote data/zotero_key_map.csv:", nrow(out), "rows\n")
-print(as.data.frame(count(out, store, origin_kind, join)), row.names = FALSE)
-cat("\nambiguous:\n")
-print(as.data.frame(filter(out, join == "ambiguous") |> select(store, file, report_id, item_key)), row.names = FALSE)
-cat("\nnone (joined to no item):\n")
-print(as.data.frame(filter(out, join == "none") |> select(store, file, origin_kind, report_id)), row.names = FALSE)
-cat("\ntwins:\n")
-print(as.data.frame(filter(out, !is.na(twin)) |> select(store, file, report_id, twin, twin_same)), row.names = FALSE)
+cat("\nwrote", out_path, ":", nrow(out), "rows,", n_distinct(out$item_key), "items\n")
+cat("\nwith no report id:", sum(is.na(out$report_id)), "; with no group:", sum(is.na(out$watershed_group_code)), "\n")
+cat("\ngroups:\n")
+print(as.data.frame(count(out, store, watershed_group_code)), row.names = FALSE)
