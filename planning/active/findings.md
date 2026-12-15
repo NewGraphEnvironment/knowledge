@@ -84,3 +84,11 @@ Found by backlog move 34 (#358), batch 49 (#338).
   sits in a `fraser` collection); with one `cred_items` row deleted from a copy it stops on the one-to-one check and
   writes nothing. `0154` on `pine` against a temporary map holding those rows: 5 rows, `origin_kind` `cred`, keyed by
   `origin_id`, report ids from the map.
+
+## Phase 3's retirement, 2026-12-15 (done before the build: nothing in the build reads them)
+
+- `0153 --dry-run --top-up --codes TABR,UFRA` printed the same before and after `--from-store` and `ids_from_store()`
+  went (10 reports visited, 0 missing); `--from-store` is now an unknown argument.
+- `data-raw/zotero_upload_check.py`'s case (ar) asserted `--top-up --from-store` was refused by 0153's guard; with
+  the flag gone argparse refuses it, which `refused()` rejects as no guard, so that assertion went with the guard:
+  49 of 49 pass (`scripts/logs/rag/20261215_zotero_upload_check.txt`).

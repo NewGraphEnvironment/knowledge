@@ -6,8 +6,9 @@
 # WHY UNIFIED (not per-group):
 #   A single report can span several watershed groups (e.g. Hooft 2015 "Fish
 #   Passage Assessments, Willow/Tabor/Bowron, 787 locations" = report 50797),
-#   but the harvest tags a report with ONE extent. Reconciling only against the
-#   tag-group's crossings loses every crossing that belongs to a sibling group
+#   but a farm target names ONE group (its `code`, the report's watershed group in
+#   data/corpus_tags.csv). Reconciling only against the
+#   target group's crossings loses every crossing that belongs to a sibling group
 #   (Hooft's 5 Willow + 5 Tabor priority sites vanished). So we reconcile each
 #   farmed row against the UNION of all watershed groups' crossings and assign
 #   watershed_group_code from the crossing it actually matches.
@@ -15,11 +16,11 @@
 # JOIN LADDER per row (first hit wins), against the union of crossings:
 #   1. printed pscis_crossing_id  == stream_crossing_id      (globally unique)
 #   2. report_crossing_id         == external_crossing_reference
-#        - if the harvest-tag group holds that ref, prefer it (tie-break)
+#        - if the target's group holds that ref, prefer it (tie-break)
 #        - else if exactly one group holds it, take it
 #        - else first, flagged *-ambig
 #   3. normalized ref (BOWRON-NN <-> BOWRON_2008_NN)
-#   watershed_group_code = matched crossing's group; unmatched keeps harvest tag.
+#   watershed_group_code = matched crossing's group; unmatched keeps the target's group.
 #
 # INPUT:  FARM_JSON = comma-separated wf_farm_priority output file(s) OR the
 #         workflow journal.jsonl file(s) (per-agent {type:result} lines) —
@@ -91,11 +92,11 @@ by_nk   <- split(allx[!is.na(allx$nk),], allx$nk[!is.na(allx$nk)])
 message("union crossings: ", nrow(allx), " across ", n_distinct(allx$wsg), " groups")
 
 # pick one crossing record from a candidate set.
-#  - harvest-tag group holds the ref  -> use it (stays put; the common, safe case)
+#  - the target's group holds the ref -> use it (stays put; the common, safe case)
 #  - exactly one group holds it        -> move there (unambiguous, e.g. Hooft's Willow sites)
-#  - several groups hold it, none the tag group -> DON'T match. These are almost all
+#  - several groups hold it, none the target's group -> DON'T match. These are almost all
 #    recon reach-sequence numbers (1,2,3..) colliding with small integer crossing refs
-#    in big groups; moving them there is spurious. Leave the row in its harvest group, unmatched.
+#    in big groups; moving them there is spurious. Leave the row in the target's group, unmatched.
 choose <- function(cand, code, method) {
   if (is.null(cand) || !nrow(cand)) return(NULL)
   if (!is.na(code) && code %in% cand$wsg) return(cbind(cand[cand$wsg==code,][1,], method=method))
@@ -105,7 +106,7 @@ choose <- function(cand, code, method) {
 recon_row <- function(code, rid, pid, ts) {
   # habitat/reach inventories number sites 1,2,3.. (report-local sequence) — those are
   # NOT crossing ids; matching them to external_crossing_reference is spurious. Skip:
-  # keep the harvest group, place from the row's own report coords downstream.
+  # keep the target's group, place from the row's own report coords downstream.
   if (grepl("habitat-inventory", ts %||% "", ignore.case = TRUE)) return(NULL)
   if (nzchar(pid)) { h <- choose(by_scid[[pid]], code, "pscis-id"); if (!is.null(h)) return(h) }
   if (nzchar(rid)) {

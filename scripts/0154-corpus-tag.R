@@ -158,7 +158,7 @@ message("(", nrow(cand), " documents with a known reportId; ",
 # ---- duplication: one report id carried by several documents ---------------
 # A shared report id is not a duplicate by itself: an EcoCat report is several documents, so in a cred-built store a
 # shared id is several PDFs of one item (or items carrying one id), and in a harvest store a key-named copy can be
-# another document of the report (data/zotero_key_map.csv's twin_same says which are the same text; 0156 drops those).
+# another document of the report.
 dup <- out %>% filter(!is.na(report_id)) %>% count(report_id, name = "n_copies") %>% filter(n_copies > 1)
 message("\nSHARED REPORT IDS — one EcoCat report id on more than one document: ", nrow(dup), " report(s), ",
         sum(dup$n_copies) - nrow(dup), " extra document(s)")

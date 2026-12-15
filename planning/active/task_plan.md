@@ -170,11 +170,11 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
   the map in a second commit (the script refuses to run uncommitted).
 - [ ] Rerun `0154`: `data/corpus_tags.csv` from the rebuilt store; report the tag counts and the farmed join beside
   the harvest run's.
-- [ ] By decision 5a: delete `scripts/0152-rag-add-harvest.R` and `scripts/0156-rag-dedup.R`, remove `--from-store`
+- [x] By decision 5a: delete `scripts/0152-rag-add-harvest.R` and `scripts/0156-rag-dedup.R`, remove `--from-store`
   and `ids_from_store()` from `0153` with its docstring lines 55-56 and 65-67, and prove `0153 --dry-run --top-up`
   reads as before. (Under 5b instead: each refuses first, before any other read, proved with `--dry-run` and
   `DRY_RUN=1`, and `0156`'s harvest-copy proof runs before the map loses its harvest rows.)
-- [ ] `0161`'s header: "harvest tag" reads as the farm target's group. `scripts/0150-store.R`: header lines 44-57
+- [x] `0161`'s header: "harvest tag" reads as the farm target's group. `scripts/0150-store.R`: header lines 44-57
   (including "Prefer the harvest path ... for anything group-scoped", now wrong advice) and the comment at 210-214.
 
 ## Phase 4: Records
