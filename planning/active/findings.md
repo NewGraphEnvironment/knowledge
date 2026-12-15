@@ -1,0 +1,84 @@
+# Findings — Backlog move 43: workbook outputs after move 38: site GeoPackages that reproduce, fish seen and not caught (#405)
+
+## Issue context
+
+**If we do it:** a rerun of `0220` on unchanged workbooks leaves the five site GeoPackages byte-identical, and fish that
+were only seen stop counting as fish caught. **If we never do:** every rerun rewrites all five GeoPackages, so each diff
+has to be checked by content, and rows like site 51767:8's, 7 rainbow trout "not captured or measured", stay counted as
+caught, in the evidence the tuning reads among other tables.
+
+A backlog move: `planning/backlog.md` orders it (move 43), after move 38, which reruns the same chain over the same files.
+Start it with `/planning-init <this issue>`, one phase per batch, one pull request. When the plan finds that a batch, or
+one of its members, is more than one PR's work, it carries the first piece and files each other piece as its own issue
+naming move 43, and places it nowhere in the backlog file.
+
+## Batch 62: workbook outputs after move 38
+
+Why here: a rerun of move 38's chain after move 38's own: `0220`, a commit, `0225`, a commit, `0250`, the class script
+on a database with bcfishobs and the grayling script on the published build's database. #402 pins `OGR_CURRENT_DATE`
+around `0220`'s writes, as `0225` does. Seen fish reach the catch three ways: a Step 2 total whose comment says some
+were only seen (19 rows at 10 sites in three groups say fish were observed and not caught, five of them "No Fish Caught"
+rows, and more are worded otherwise), Step 3 fish recorded by an observation method, and rows whose method is an
+observation (21 in `data/fiss_evidence.csv`). So the evidence moves, and move 8's evidence rebuild carries it. `research/fdis_export.md` also gains lines from move 38,
+the gradient track's #322 and the single #277, so this move runs after move 38 and one after the other with #322 and #277.
+
+Touches: `scripts/0220-fiss-xls-parse-nfc.R`, `scripts/0250-fiss-evidence.R`, `R/fiss_nfc.R`, `man/knw_fiss_nfc.Rd`,
+`tests/testthat/test-fiss_nfc.R`, `data/fiss_site_species.csv`, `data/fiss_evidence.csv`,
+`data/fiss_evidence_reconcile.csv`, `data/fiss_stage_vs_class.csv`, `data/fiss_bcfishobs_class.csv`, `data/nfc.gpkg`,
+`data/nfc_coverage.gpkg`, `data/gr_use_workbook.csv`, `research/grayling_habitat.md`, `research/fdis_export.md`, and
+each group's site GeoPackage and workbook site tables.
+
+Decided at the gate: (to be set at this move's plan gate) whether a seen fish is a presence (`n_caught` blank) or leaves
+the catch tables; whether observation methods and Step 3 seen fish are in scope; how such rows are found and whether a
+total holds the seen fish; whether a site where fish were only seen enters `data/nfc.gpkg`; which date `0220` pins.
+
+| issue | title |
+|---|---|
+| #402 | 0220: pin OGR_CURRENT_DATE so reruns leave the site GeoPackages byte-identical |
+| #403 | 0250: workbook site 51767:8 counts 7 fish observed, not captured, as caught |
+
+
+
+
+## Members (read 2026-12-15)
+
+- #402: `0220` writes each group's GeoPackage with `st_write(delete_dsn = TRUE)` at `scripts/0220-fiss-xls-parse-nfc.R:362`
+  and no `OGR_CURRENT_DATE`; `0225` pins it to its stamp commit's date (`scripts/0225-fiss-nfc-rollup.R:59-70,172-173`).
+- #403: site 51767:8, one Step 2 electrofishing row, 7 RB, "Observed 7 rainbow trout ... Not captured or measured";
+  `0250` counts it in `n_caught` (`0250:282-292`), `knw_fiss_nfc()` in `total_fish` (`R/fiss_nfc.R:88`).
+
+## Exploration (2026-12-15, on origin/main fd3ece4f)
+
+- Methods over the five groups' forms (`knw_fiss_method()`): Step 2 holds 29 swimming/snorkeling, 33 visual
+  observation above water, 16 `VO`; Step 3 holds 316, 9 and 8. `SN` is 1,733 Step 2 rows and 9,651 Step 3 fish;
+  seining is also written out (331 rows), so whether `SN` is a seine or a snorkel is unread (`research/fdis_export.md`
+  names neither code).
+- A word search (`observ|seen|sighted|spotted|not captur|not caught|could not|escaped|unable to catch|visual`) over
+  every Step 2 comment matches 69 rows at 51 sites in all five groups. They fall into kinds: a whole total seen
+  (51767:8, 54161:14, 58778:3 RB and unidentified, 56979:3 and :4, 52804:166); a total partly seen (58778:3 GR, "1 fish
+  observed, 1 caught" under 2; 54161:120); seen fish beside a total that excludes them (49110:3, "only measured one
+  (other three were visual observation)" under 1; 52789:1, "Observed 2 more RB" under 3); a comment naming other
+  species seen (52772:38's rows); no-fish rows naming fish seen (52772:39, :44, :90, 17119:8, 42618:5's dead RB); and
+  false hits ("Only targeted BT, RB, GR; other species were not captured", "no fish caught/observed"). A rule on the
+  words cannot tell these apart.
+- `knw_fiss_visits()` (`R/fiss_visits.R:52-95`) carries `n_caught` per row; `0310:423-447` writes every row as
+  `workbook_species.csv`, so a kept row is a species recorded at the site for the tuning's workbook population.
+- Move 38's archive README records the chain's timings on this machine: `0220` five groups about 1 min, `0250` 11 s.
+
+## Plan review (2026-12-15), corrections to the exploration above
+
+- The word search above, run case-insensitive over every group, matches 74 rows (72 distinct) at 51 sites; the 69 was a
+  distinct count over another key. Over the groups `0250` reads, Step 2 observation methods are 29, 25 and 15, and `SN`
+  1,731.
+- `SN` is a seine net by the review's read of reports 19729, 48991 and 17043 (net type "sinking"/"floating", net length
+  15-75 m, set "bottom"; 1,590 of the 1,733 `SN` rows). A probe here of 19729's converted workbook found no cell equal
+  to "SN", so Phase 1 confirms it before #403 is built.
+- 52772:38's "CCG observed" comments name Slimy Sculpin (`CCG` in `data/fdis_species_codes.csv`), the row's own
+  species, not another one (checked).
+- 52772:39, :44 and :90 are `nfc_conflict` sites that caught fish (`any_caught` TRUE), not no-fish sites; of the sites
+  the first draft named, only 17119:8 and 42618:5 are in `data/nfc.gpkg` (checked in `fiss_sites_upce_all.csv`).
+- 51767:8 holds two units: the electrofishing row (7 seen) and 7 Step 3 fish under "visual observation above water",
+  very likely the same fish. 49110:3's "other three were visual observation" are its WSU `VO` row of 3.
+- Under 2(a), all 21 observation-method rows leave `data/fiss_evidence.csv`, among them 11 classed adult and subadult
+  BT rows from report 48876 and GR units 48876:41 and :45; up to 30 sites record only observation methods in Step 2
+  (25 with effort). These are the review's counts, not re-run here.
