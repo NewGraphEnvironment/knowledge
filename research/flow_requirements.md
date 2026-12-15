@@ -10,12 +10,12 @@ grayling depth and velocity rows from 12 sources and 5 `instream_flow` rows code
 429 verify or are `none` rows).
 The sources are the group's `Fisheries/flow` collection (`FWTJDD8Z`; `data/flow_{members,additions}.csv`) and the
 `flow` store, and for most grayling rows the `species/grayling` collection. Read on 2026-12-15, the collection held 43
-items, all with a PDF (26 in `flow_members.csv`, 17 in `flow_additions.csv`; this header said 40 on 2026-10-09), and
+items, all with a PDF (26 in `flow_members.csv`, 17 in `flow_additions.csv`), and
 the `flow` store's entry in the bucket's manifest held 43 documents, completed 2026-12-04. Of the 38 later rows, 9 are
 from four `Fisheries/flow` items (the Province's 2022 policy, Iacarella et al. 2025, Stewart et al. 2007, Stuart &
 Chislett 1979) and 29 from items outside it: 28 from nine in `species/grayling` and one culvert-test velocity from
 `Fish Passage/passage_limits`. Those 29 are read through `0280` from the group library's PDFs, not from the `flow`
-store.
+store. The earlier rows 250, 257, 264 and 407 rest on `Fisheries/habitat_modelling` items, which sit in neither.
 
 **Status:** every species × cell of the gate's flow grid (CH, CO, SK, ST, BT, GR, WCT; 60 cells) has a value or a
 `none` row: 39 cells have a valued row and 21 only `none` rows (data rows 870–875 and 992–1006), counted on 2026-12-15
@@ -40,7 +40,7 @@ spawning velocity (6 to 8) and rearing velocity (5 to 8). The five `FISH` rows a
   `m bankfull` and fills no cell. `0280` no longer rescales cm/s to m/s, and its m/km rescale is for bridge
   distance only.
 - **`metric` is the flow statistic the need is held to.** It is `unstated` unless the source names one, and it
-  is `unstated` on most rows: the BC standards name none. The Province's 2022 policy classes a month's mean flow,
+  is `unstated` on most rows: the BC standards name none. The Province's 2022 policy classes long-term mean monthly discharge,
   so its rows (1146–1149) are `monthly_mean`. Tennant asks for *instantaneous* flows (p. 10,
   recommendation 1). Warkentin et al. use mean August flow and Gottesfeld & Rabnett average September flow
   (rows 865, 866), both `monthly_mean`; Gottesfeld & Rabnett's salmon sentence (row 121) names no statistic and is
@@ -124,8 +124,7 @@ those columns in `data/literature_evidence.csv`.
 Of the 33 grayling rows after 1070, seven fill a cell (1241, 1242, 1249, 1251, 1253, 1254, 1302). Fifteen are rearing or
 overwintering depths (1243–1248, 1287–1295), which the grid has no cell for; three are rearing-velocity optima
 (1299–1301); seven have no bound (1250, 1252, 1296–1298, 1303, 1304: three `qual` rows and four single values); and 1185 is
-the culvert-test velocity that stopped every spawning-run grayling under 300 mm. Their sites are Adsett Creek (1241, 1249), the Fond du Lac River (1242, 1251), the Little
-Nahanni watershed (1253, 1254) and, for 1302, streams of the Williston Reservoir watershed.
+the culvert-test velocity that stopped every spawning-run grayling under 300 mm.
 
 Values are in each row's own unit and mix criteria, HSI zero edges and observed redd depths (row 777 is
 deep-water spawning at Columbia dam outfalls, 4.0–8.1 m), so a single span across a cell's rows means
@@ -140,8 +139,8 @@ coho rows but names no species, so it is cited in the coho `none` notes, not cod
 - **Comparable after scaling:** `percent MAD` rows. Multiply by the segment's MAD, then compare with the monthly
   mean of the stage's months. Most of these rows are `unstated`, so treating them as monthly means is an
   assumption, and a mild one only for the 20 % standards that run for months.
-- **Stated on a monthly mean:** the 2022 policy's rows (1146–1149) class a month's mean flow as a percent of MAD, so
-  a modelled monthly flow divided by the segment's MAD sets against the 20 and 10 % edges directly. They are risk
+- **Stated on a monthly mean:** the 2022 policy's rows (1146–1149) class long-term mean monthly discharge as a percent of long-term MAD, so
+  a modelled monthly flow (a 30-year climatology) divided by the segment's MAD sets against the 20 and 10 % edges directly. They are risk
   classes, so a month below an edge is not a failed need.
 - **Not comparable with monthly means:**
   - `instantaneous` rows (Tennant, DFO), because a monthly mean hides the low days;
