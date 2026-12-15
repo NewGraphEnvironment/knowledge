@@ -35,7 +35,7 @@ Where link's values appear on this page: `default` and `default_tuned` are link 
 | part | link parameter | picked | region from | to | unit |
 |---|---|---|---|---|---|
 | size | rear_mad_min | 0.35 | 0.1 | 0.5 | m3/s |
-| gradient | rear_gradient_max | 0.105 | 0.105 | 0.3 | fraction |
+| gradient | rear_gradient_max | 0.1049 | 0.1049 | 0.3 | fraction |
 | exception_q | rear_river_discharge_min | none | 1 | 50 | m3/s |
 | exception_d | rear_river_distance_max | none | 100 | 500 | m |
 
@@ -148,7 +148,7 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `data/compare/BT_rear_checks.csv` | all | `d299cf0e967f6fe62b97fe9d997aed7c` |
 | `inst/method/checks.csv` | all | `ed487a6ed0d7e40effed38b74afbe2de` |
 | `inst/method/settings.csv` | all | `7cc8de811ca4b8dd0e4b480f0b656833` |
-| `R/tuning_report.R` | all | `0f2f68ebe83d408b3689e5c32d5dc613` |
+| `R/tuning_report.R` | all | `389061c51d954d1e32a4dd9e141d286e` |
 | `R/checks_register.R` | all | `40000c532d0c2b9c2fd66112458fd739` |
 | `R/rows_md5.R` | all | `6b6f03af4705a945a7e14ae305cd8ee8` |
 | `data/thresholds.csv` | BT rear | `12a92fe0227da7d86dcc45befa28e46d` |

@@ -120,8 +120,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   comparison's totals from its `ALL` row, and prints no floodplain hectares: it says they are withheld unless every row
   of `data/compare/floodplain.csv` for the key names this tuning run, and that it does not yet print them when they do. It
   words a page by the summary's `response` (rearing's catch, spawning's spawner evidence; any other stops), and refuses
-  graded km that disagree with the grade's verdict, a blank `change_pct` where `default` draws km (a group where it draws
-  none is named and left out of the range), a blank threshold the pick does not explain and a gain through an allowance
+  graded km that disagree with the grade's verdict, a `change_pct` that is not finite where `default` draws km (a group where
+  it draws none is named and left out of the range), a blank threshold the pick does not explain and a gain through an allowance
   the pick lacks (#413). A page carries no wall-clock date (its `Verified` date is its tuning run's) and pins the md5 of the files it reads,
   the register's tables (from `checks.csv`'s `tables`) and its generator's code among them, and whether its article exists; the README carries no pins;
   `test-tuning-report.R` holds every committed page and the README to a fresh run, byte for byte, where `research/` and

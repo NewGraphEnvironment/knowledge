@@ -345,12 +345,32 @@ test_that("a group with no km under default is left out of the range, the median
                                "20.0 % (BBBB), median 5.0 %; 1 of them gains. 1 group (CCCC) draws no km under ",
                                "`default`, nor under the tuned rule, so has no change to measure.")))
   expect_false(has(page, "NA %"))
-  # a blank change where default draws km is not explained by that sentence, so it stops
-  odd <- function(tabs) {
-    tabs$compare$change_pct[1] <- NA
+  # x/0 is written Inf, not blank: a group where default draws nothing and the tuned rule draws km is named too
+  grows <- function(tabs) {
+    tabs <- empty(tabs)
+    z <- tabs$compare$watershed_group_code == "CCCC"
+    tabs$compare$tuned_km[z] <- 5
+    tabs$compare$gained_km[z] <- 5
+    tabs$compare$change_pct[z] <- Inf
     tabs
   }
-  expect_error(gen(fixture_root(edit = odd)), "change_pct")
+  page <- page_of(fixture_root(edit = grows))
+  expect_true(has(page, paste0("median 5.0 %; 1 of them gains. 1 group (CCCC) draws no km under `default`, and 5 km ",
+                               "under the tuned rule, so has no change to measure.")))
+  expect_false(has(page, "Inf %"))
+  # a change that is not finite where default draws km is not explained by that sentence, so it stops
+  for (v in c(NA, Inf)) {
+    odd <- function(tabs) {
+      tabs$compare$change_pct[1] <- v
+      tabs
+    }
+    expect_error(gen(fixture_root(edit = odd)), "change_pct", info = v)
+  }
+})
+
+test_that("the thresholds table prints a value as the table holds it, not to three figures", {
+  page <- page_of(fixture_root(edit = list(tab = "thresholds", col = "range_lo", row = 2, val = 0.1049)))
+  expect_true(has(page, "| gradient | rear_gradient_max | 0.09 | 0.1049 | 0.09 | fraction |"))
 })
 
 test_that("a pick without the near-a-river allowance prints none, no allowance's gain, and a singular departure", {

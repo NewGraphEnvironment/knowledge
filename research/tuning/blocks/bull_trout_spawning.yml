@@ -28,8 +28,9 @@ prior: |-
   creek averaging {facts$lit$r82$value_min} %, in habitat he would have rated poor ({lrow(82)}); and Bustard and Schell ({yr(188)}),
   citing Bustard's earlier surveys, put every spawning site in the Morice's Gosnell Creek and Thautil River at
   {facts$lit$r188$value_min} to {facts$lit$r188$value_max} % ({lrow(188)}), in reaches over
-  {facts$lit$r189$value_min} m of channel width ({lrow(189)}). None gives a reach-scale limit ({lrow(70)}), and none of
-  the rows cited here sets a value for nearness to a river. On size, Hagen et al. ({yr(86)}) surveyed no stream under
+  {facts$lit$r189$value_min} m of channel width ({lrow(189)}). These are gradients where spawning was found, not
+  limits, and a search of the bull trout sources found no reach-scale limit ({lrow(70)}); none of the rows cited here
+  sets a value for nearness to a river. On size, Hagen et al. ({yr(86)}) surveyed no stream under
   {facts$lit$r86$value_min} m wetted width for spawning, which in their experience is the limit migratory spawners use
   ({lrow(86)}). The expectation, then, is a size floor at or above link's and a gradient limit no steeper than its
   {pct(facts$default$grad_max)}. `research/bt_spawning.md` reads the spawner evidence by gradient class, and
@@ -160,6 +161,9 @@ expect:
   - name: "default reads width and carries no near-a-river allowance"
     test: |-
       facts$default$size_var == "width" && is.na(facts$default$exc_q)
+  - name: "no cited spawning gradient row is a limit"
+    test: |-
+      !any(vapply(facts$lit[c("r85", "r80", "r82", "r188")], function(r) r$bound == "max", logical(1)))
   - name: "no cited row sets a value for nearness to a river"
     test: |-
       !any(grepl("river", vapply(facts$lit, function(r) r$parameter, character(1)), fixed = TRUE))

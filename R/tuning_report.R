@@ -66,6 +66,13 @@
   paste(vapply(x, one, character(1)), collapse = ", ")
 }
 
+# a table's number as the table holds it (0.1049, not three figures' 0.105), whole numbers with thousands separators
+.knw_fmt_held <- function(v) {
+  if (is.na(v)) return("NA")
+  if (abs(v - round(v)) < 1e-9) return(formatC(round(v), format = "d", big.mark = ","))
+  format(v, digits = 15, scientific = FALSE, trim = TRUE)
+}
+
 # a fraction as a percentage, as the rules write gradients (0.0549 as 5.49 %)
 .knw_pct <- function(x, digits = 2) {
   paste0(format(round(x * 100, digits), scientific = FALSE, trim = TRUE, drop0trailing = TRUE), " %")
@@ -277,12 +284,12 @@
   door <- door[door$watershed_group_code != "ALL", , drop = FALSE]
   door <- door[order(door$watershed_group_code, method = "radix"), , drop = FALSE]
   tot <- function(x) all_row[[x]]
-  # a group where `default` draws nothing has no change to measure (its `change_pct` is blank); any other blank is
-  # not that, and stops
-  blank <- is.na(door$change_pct)
-  if (any(blank & door$default_km != 0)) {
-    stop(key, "_compare.csv has a blank change_pct where default draws km: ",
-         paste(door$watershed_group_code[blank & door$default_km != 0], collapse = ", "), call. = FALSE)
+  # a group where `default` draws nothing has no change to measure (its `change_pct` is 0/0, written blank, or x/0,
+  # written Inf); a change that is not finite where `default` draws km is neither, and stops
+  blank <- door$default_km == 0
+  if (any(!blank & !is.finite(door$change_pct))) {
+    stop(key, "_compare.csv has a change_pct that is not finite where default draws km: ",
+         paste(door$watershed_group_code[!blank & !is.finite(door$change_pct)], collapse = ", "), call. = FALSE)
   }
   meas <- door[!blank, , drop = FALSE]
   if (!nrow(meas)) stop(key, "_compare.csv has no group with a change to measure", call. = FALSE)
@@ -555,7 +562,7 @@
   if (nrow(b)) {
     para("The baselines register (`inst/method/baselines.csv`) holds ", nrow(b), " rows for ", sp_name, " ", stage_word,
          ", each the value we stand behind for a part of link's `default`:")
-    add(.knw_md_table(data.frame(part = b$link_parameter, value = vapply(b$value, .knw_fmt, character(1)),
+    add(.knw_md_table(data.frame(part = b$link_parameter, value = vapply(b$value, .knw_fmt_held, character(1)),
                                  unit = b$unit, `link version` = b$link_version, purpose = b$purpose,
                                  standing = b$standing,
                                  sources = gsub(";", "; ", b$source, fixed = TRUE), check.names = FALSE)), "")
@@ -597,10 +604,10 @@
     stop("data/thresholds.csv's ", facts$key, " rows have a blank value the pick does not explain", call. = FALSE)
   }
   add(.knw_md_table(data.frame(part = th$component, `link parameter` = th$link_parameter,
-                               picked = vapply(th$value, function(v) if (is.na(v)) "none" else .knw_fmt(v),
+                               picked = vapply(th$value, function(v) if (is.na(v)) "none" else .knw_fmt_held(v),
                                                character(1)),
-                               `region from` = vapply(th$range_lo, .knw_fmt, character(1)),
-                               to = vapply(th$range_hi, .knw_fmt, character(1)), unit = th$unit,
+                               `region from` = vapply(th$range_lo, .knw_fmt_held, character(1)),
+                               to = vapply(th$range_hi, .knw_fmt_held, character(1)), unit = th$unit,
                                check.names = FALSE)), "")
   para("The best rule without each part, each as deviance behind the best with the standard error of that difference:")
   wo <- facts$without

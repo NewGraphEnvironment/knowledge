@@ -18,7 +18,7 @@ link draws bull trout spawning where a stream is at least 2 m wide and no steepe
 
 ## Life history and prior
 
-Bull trout spawn in late summer and fall in cold streams, migratory fish travelling up from rivers and lakes, and the sources put their spawning reaches on low gradients. Cope and Morris (2001) surveyed Wigwam River sites holding redds at 0.6 and 1.0 % (row 85); O'Brien (1999) found redds in a Houston Creek section averaging 1.3 % (row 80), and redds directly below a falls in a creek averaging 4 %, in habitat he would have rated poor (row 82); and Bustard and Schell (2002), citing Bustard's earlier surveys, put every spawning site in the Morice's Gosnell Creek and Thautil River at 1 to 4 % (row 188), in reaches over 7 m of channel width (row 189). None gives a reach-scale limit (row 70), and none of the rows cited here sets a value for nearness to a river. On size, Hagen et al. (2015) surveyed no stream under 2 m wetted width for spawning, which in their experience is the limit migratory spawners use (row 86). The expectation, then, is a size floor at or above link's and a gradient limit no steeper than its 5.49 %. `research/bt_spawning.md` reads the spawner evidence by gradient class, and `research/bull_trout_redds.md` and `research/bull_trout_migration.md` are the background on redds and the spawning run.
+Bull trout spawn in late summer and fall in cold streams, migratory fish travelling up from rivers and lakes, and the sources put their spawning reaches on low gradients. Cope and Morris (2001) surveyed Wigwam River sites holding redds at 0.6 and 1.0 % (row 85); O'Brien (1999) found redds in a Houston Creek section averaging 1.3 % (row 80), and redds directly below a falls in a creek averaging 4 %, in habitat he would have rated poor (row 82); and Bustard and Schell (2002), citing Bustard's earlier surveys, put every spawning site in the Morice's Gosnell Creek and Thautil River at 1 to 4 % (row 188), in reaches over 7 m of channel width (row 189). These are gradients where spawning was found, not limits, and a search of the bull trout sources found no reach-scale limit (row 70); none of the rows cited here sets a value for nearness to a river. On size, Hagen et al. (2015) surveyed no stream under 2 m wetted width for spawning, which in their experience is the limit migratory spawners use (row 86). The expectation, then, is a size floor at or above link's and a gradient limit no steeper than its 5.49 %. `research/bt_spawning.md` reads the spawner evidence by gradient class, and `research/bull_trout_redds.md` and `research/bull_trout_migration.md` are the background on redds and the spawning run.
 
 The baselines register (`inst/method/baselines.csv`) holds no row for bull trout spawning.
 
@@ -145,7 +145,7 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `data/compare/BT_spawn_checks.csv` | all | `35ccc80936baabd39b4a867dac3d1c2b` |
 | `inst/method/checks.csv` | all | `ed487a6ed0d7e40effed38b74afbe2de` |
 | `inst/method/settings.csv` | all | `7cc8de811ca4b8dd0e4b480f0b656833` |
-| `R/tuning_report.R` | all | `0f2f68ebe83d408b3689e5c32d5dc613` |
+| `R/tuning_report.R` | all | `389061c51d954d1e32a4dd9e141d286e` |
 | `R/checks_register.R` | all | `40000c532d0c2b9c2fd66112458fd739` |
 | `R/rows_md5.R` | all | `6b6f03af4705a945a7e14ae305cd8ee8` |
 | `data/thresholds.csv` | BT spawn | `0dea4fd6f5c1d4269994ffee176aebac` |
@@ -155,4 +155,4 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `data/life_history_timing.csv` | BT rows | `126f30384d69b3d45aba981c1a78bb8a` |
 | `data/literature_evidence.csv` | rows 70, 80, 82, 85, 86, 188, 189 | `73c59bf46f84a76f892ab81fbf33879a` |
 | `data/compare/BT_spawn_checks.csv` | all | `35ccc80936baabd39b4a867dac3d1c2b` |
-| `research/tuning/blocks/bull_trout_spawning.yml` | all | `83740297f9b460e76b3c56c704bbf859` |
+| `research/tuning/blocks/bull_trout_spawning.yml` | all | `f3c24930f37379e2070ee712e94527e8` |
