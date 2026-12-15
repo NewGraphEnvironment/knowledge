@@ -51,7 +51,7 @@ was measured on `origin/main` at 160d6046 (2026-12-14, `python3 -I planning/arch
 
 ## Phase 3: Verify (a mutation table, in a scratch repository)
 
-- [ ] `python3 -I data-raw/public_sweep.py tree` exits 0 with `-- no hits` (the generated-conventions line is reported, not failed). While the plan files are in `planning/active/` it reports their lines that spell the allowed slugs (that directory is still held to the project-repo class; the Plan review reproduced 7 hits): so run it before archiving and expect exactly those, then again after `/planning-archive` and require exit 0
+- [x] `python3 -I data-raw/public_sweep.py tree` exits 0 with `-- no hits` (the generated-conventions line is reported, not failed). While the plan files are in `planning/active/` it reports their lines that spell the allowed slugs (that directory is still held to the project-repo class; the Plan review reproduced 7 hits): so run it before archiving and expect exactly those, then again after `/planning-archive` and require exit 0
 - [x] In a scratch `git init` copy of only the files the allowances name, each of these makes `tree` exit 1 with exactly the planted hit, and each is run once with the allowance restored to show the exit goes back to 0:
   `crate` put back into `PRIVATE_REPOS` (the crate lines return); one allowance deleted (each of the ten pairs, one at a time, its hits return); an `m4` token added on a line of an allowed `m1` file; a prefixed slug (`<client>-` before an allowed slug) in the sturgeon additions table; the allowed slug with a changed year in the bull-trout additions table; `m1` in a non-`.csv` file not on the allowance list (`.csv` is exempt from the host class, so a `.csv` plant proves nothing); a line added to the script itself is not reported (the accepted self-exemption, stated in the table, not a pass)
 - [ ] Record the table, the before/after count (52 hits to 0) and the command in this issue's archive README, under `Measurement`, and, described in words that spell none of the allowed tokens, in the PR body (the sweep's `github` mode has no allowances and would report them there); note there that `crate` leaving the shared pattern list also covers the `github`, `commits` and `history` modes, which read the same list and are not run here (`crate` is public)
@@ -62,8 +62,8 @@ was measured on `origin/main` at 160d6046 (2026-12-14, `python3 -I planning/arch
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`; nothing under `R/` changes, so the test run is a no-regression check)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (`devtools::test()`; nothing under `R/` changes, so the test run is a no-regression check)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 - [ ] The PR body says `Closes #411`; no `Bump:` line, since no package code or documentation page changes

@@ -6,7 +6,16 @@
 - Ran the sweep's `tree` scan on `origin/main` (51 hits, 17 files) and read every hit; all are false positives (`findings.md`, "Triage")
 - Created branch `411-triage-public-sweep-py-tree-hits-in-trac` off origin/main and claimed #411 for it
 - Scaffolded PWF baseline from issue #411 with the drafted phases
-- Next: parked; paste the block under ### Resume into a fresh session
+- Next: parked; paste the block under ## Session 2026-12-15 (resume to PR)
+
+- Merged origin/main (it added a dated copy of the workbook class table, so the scan read 52 hits in 18 files and a tenth allowance pair was needed); recorded the owner's answer to decision 1 (option a)
+- Phase 1: the sweep moved to `data-raw/public_sweep.py`; `crate` left the private list; `tree()` takes every match on a line and allows a (file, token) pair
+- Phase 2: `CLAUDE.md`, `planning/backlog.md` and `data-raw/README.md` name the moved script
+- Phase 3: the mutation table (`mutation_table.py`, 19 cases, each reporting exactly its planted hit; `findings.md`); `devtools::test()` passed
+- `/code-check branch`: four rounds, ended by enumeration (`review-verdict.md`); fixes: commit message, doc wording on text allowances, an unknown mode refusing, what each mode reads
+- Next: `/planning-archive`, then `/gh-pr-push`
+
+### Resume into a fresh session
 
 ### Resume
 
