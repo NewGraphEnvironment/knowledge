@@ -29,6 +29,15 @@
 #' high-abundance sites). A site whose every count is an estimate reads `NA`. The estimates are left out of
 #' `total_fish` only: `caught`, `fish_counted` and the no-fish flags read every count as entered.
 #'
+#' Fish seen and not caught are not fish caught (#403). Given `seen`, the tracked list `data/fiss_seen_rows.csv` of
+#' the rows whose comment says some or all of their fish were only seen, a row is read with its seen fish left out:
+#' a row whose every fish was seen, or whose method is an observation (a snorkel survey, a visual observation; read
+#' by [knw_fiss_method()]), is not `caught`, and `total_fish` counts only fish in hand. `fish_seen` marks a site
+#' where the forms say fish were seen, on a row's total or beyond it. `nfc` keeps meaning that nothing at the site was
+#' caught, so a site whose only fish were seen is flagged `nfc` with `nfc_source = "seen"`, and a reader taking the
+#' flag as absence can drop the sites with `fish_seen` TRUE. Without `seen` nothing is read as seen and `fish_seen` is
+#' `NA`.
+#'
 #' Moved from `scripts/0220-fiss-xls-parse-nfc.R` (#7).
 #'
 #' @param step2 `data.frame`, Step 2 rows as [knw_fiss_parse_step()] returns them, bound over workbooks:
@@ -37,10 +46,14 @@
 #'   be character, as the sheets give them.
 #' @param codes `data.frame`, `data/fdis_species_codes.csv`: `code`, `catch_class`. The codes whose class is
 #'   `"zero_catch"` are the no-fish entries.
+#' @param seen `NULL` or `data.frame`, `data/fiss_seen_rows.csv` read as character: one line per form row read, keyed
+#'   by `report_id`, `site_key`, `species`, `sampling_method`, `method_number`, `haul_pass`, `total_number` and
+#'   `comments`, with `n_rows`, `n_seen_in_total`, `n_seen_beyond` and `seen_species`. Given it, `step2` also needs
+#'   `report_id` and `method_number`, and a line of a report `step2` holds that matches no form row stops.
 #' @return A tibble, one row per `site_key`: `methods_used`, `n_records`, `total_ef_secs`, `total_ef_len_m`,
 #'   `total_boat_ef_secs`, `total_boat_ef_len_m`, `max_soak_time`, `total_fish`, `fish_counted`, `species_list`,
 #'   `any_no_fish`, `any_caught`,
-#'   `species_caught`, `effort_recorded`, `comments_fish`, `nfc_conflict`, `nfc`, `nfc_source`.
+#'   `species_caught`, `effort_recorded`, `comments_fish`, `fish_seen`, `nfc_conflict`, `nfc`, `nfc_source`.
 #' @export
 #' @examples
 #' step2 <- data.frame(
@@ -55,7 +68,16 @@
 #' # 1:1 a pass with fish beside an empty one, 1:2 submitted no fish, 1:3 a zero count with effort,
 #' # 1:4 effort and no count at all: not a no-fish site
 #' knw_fiss_nfc(step2, codes)[, c("site_key", "any_caught", "nfc_conflict", "nfc", "nfc_source")]
-knw_fiss_nfc <- function(step2, codes) {
+#' # 2:1's 7 rainbow trout were seen, not caught: a no-fish site whose fish were seen
+#' step2_seen <- data.frame(
+#'   report_id = "2", site_key = "2:1", sampling_method = "EF", method_number = "1", haul_pass = "1",
+#'   species = "Rainbow Trout", total_number = "7", ef_seconds = "400", ef_length_m = NA, length_m = NA,
+#'   width_m = NA, soak_time = NA, comments = "Observed 7 rainbow trout. Not captured.")
+#' seen <- cbind(step2_seen[, c("report_id", "site_key", "species", "sampling_method", "method_number",
+#'                              "haul_pass", "total_number", "comments")],
+#'               n_rows = "1", n_seen_in_total = "7", n_seen_beyond = NA, seen_species = NA)
+#' knw_fiss_nfc(step2_seen, codes, seen)[, c("site_key", "total_fish", "fish_seen", "nfc", "nfc_source")]
+knw_fiss_nfc <- function(step2, codes, seen = NULL) {
   chk::chk_data(step2)
   chk::check_names(step2, c("site_key", "sampling_method", "haul_pass", "species", "total_number", "ef_seconds",
                             "ef_length_m", "length_m", "width_m", "soak_time", "comments"))
@@ -64,18 +86,29 @@ knw_fiss_nfc <- function(step2, codes) {
   zero_catch_codes <- codes$code[codes$catch_class %in% "zero_catch"]
   if (!length(zero_catch_codes)) stop("codes has no zero_catch code", call. = FALSE)
   num <- function(x) .knw_fiss_num(x)
+  # fish seen and not caught (#403): none read without the list, so the counts are as entered and fish_seen is NA
+  sr <- if (is.null(seen)) {
+    list(n_seen = rep(0, nrow(step2)), all_seen = rep(FALSE, nrow(step2)),
+         beyond = data.frame(site_key = character()))
+  } else {
+    .knw_fiss_seen(step2, seen)
+  }
   s2 <- dplyr::mutate(
     step2,
     total_number = num(.data$total_number),
     estimated    = .knw_fiss_estimated(.data$site_key, .data$total_number),
+    all_seen     = sr$all_seen,
+    seen_any     = sr$all_seen | dplyr::coalesce(sr$n_seen, 0) > 0,
+    # the fish in hand: a total less the fish of it that were seen
+    total_number = .data$total_number - dplyr::coalesce(sr$n_seen, 0),
     ef_seconds   = num(.data$ef_seconds),
     ef_length_m  = num(.data$ef_length_m),
     soak_time    = num(.data$soak_time),
     is_no_fish   = stringr::str_detect(tolower(dplyr::coalesce(.data$species, "")), "no fish") |
       toupper(trimws(dplyr::coalesce(.data$species, ""))) %in% zero_catch_codes,
-    caught       = !.data$is_no_fish & ((nzchar(trimws(dplyr::coalesce(.data$species, ""))) &
-                                           (is.na(.data$total_number) | .data$total_number > 0)) |
-                                          dplyr::coalesce(.data$total_number, 0) > 0)
+    caught       = !.data$is_no_fish & !.data$all_seen &
+      ((nzchar(trimws(dplyr::coalesce(.data$species, ""))) & (is.na(.data$total_number) | .data$total_number > 0)) |
+         dplyr::coalesce(.data$total_number, 0) > 0)
   )
   s2 <- dplyr::group_by(s2, .data$site_key)
   out <- dplyr::summarise(
@@ -99,8 +132,10 @@ knw_fiss_nfc <- function(step2, codes) {
     species_caught  = paste(sort(unique(stats::na.omit(.data$species[.data$caught]))), collapse = "; "),
     effort_recorded = any(!is.na(.data$ef_seconds) | !is.na(.data$soak_time) | !is.na(.data$ef_length_m)),
     comments_fish   = paste(unique(stats::na.omit(as.character(.data$comments))), collapse = " | "),
+    fish_seen       = any(.data$seen_any),
     .groups = "drop"
   )
+  out$fish_seen <- if (is.null(seen)) NA else out$fish_seen | out$site_key %in% sr$beyond$site_key
   # effort per method, each pass once, through the reader knw_fiss_visits() shares (#381)
   method <- knw_fiss_method(as.character(step2$sampling_method))
   read_as <- c(ef = "electrofishing", boat_ef = "boat electrofishing")
@@ -116,10 +151,13 @@ knw_fiss_nfc <- function(step2, codes) {
     out,
     max_soak_time = ifelse(is.infinite(.data$max_soak_time), NA_real_, .data$max_soak_time),
     nfc_conflict  = .data$any_no_fish & .data$any_caught,
-    nfc           = !.data$any_caught & (.data$any_no_fish |
+    # a site where fish were seen and none caught is a no-fish site too: nfc means no fish caught (#403)
+    nfc           = !.data$any_caught & (.data$any_no_fish | .data$fish_seen %in% TRUE |
                                            (.data$fish_counted & .data$total_counted == 0 & .data$effort_recorded)),
-    nfc_source    = ifelse(.data$nfc & .data$any_no_fish, "submitted",
-                           ifelse(.data$nfc, "derived", NA_character_)),
+    nfc_source    = dplyr::case_when(.data$nfc & .data$any_no_fish ~ "submitted",
+                                     .data$nfc & .data$fish_seen %in% TRUE ~ "seen",
+                                     .data$nfc ~ "derived",
+                                     TRUE ~ NA_character_),
     total_counted = NULL
   )
 }
@@ -155,8 +193,11 @@ knw_fiss_nfc <- function(step2, codes) {
   cols_text <- c("report_id", "site_key", "species", "sampling_method", "method_number", "haul_pass", "comments")
   out <- lapply(d[cols_text], txt)
   tot <- .knw_fiss_num(txt(d$total_number))
-  out$total_number <- ifelse(is.na(tot), NA_character_, format(tot, scientific = FALSE, trim = TRUE,
-                                                              drop0trailing = TRUE))
+  # each number on its own (format() gives a vector common digits), filled by position (ifelse() returns a logical for
+  # no rows)
+  out$total_number <- rep(NA_character_, length(tot))
+  out$total_number[!is.na(tot)] <- vapply(tot[!is.na(tot)], format, character(1), digits = 15, scientific = FALSE,
+                                          trim = TRUE)
   tibble::as_tibble(out[c(cols_text[1:6], "total_number", "comments")])
 }
 

@@ -147,7 +147,7 @@ species beyond its row lists them in parallel in `n_seen_beyond` and `seen_speci
 - [x] #403, the reader: `.knw_fiss_seen()` per "One seen reader", with `tests/testthat/test-fiss_seen.R` (a line
   matching no row and two rows refuses, `n_rows`, observation methods by method, the NA set and number matching, a
   copied comment counted once); each test fails with its rule removed
-- [ ] #403, `knw_fiss_nfc()` per "with a seen reading" and decisions 1 and 4: the `seen` argument, `caught`,
+- [x] #403, `knw_fiss_nfc()` per "with a seen reading" and decisions 1 and 4: the `seen` argument, `caught`,
   `total_counted`, `total_fish`, `fish_seen`, `nfc_source`; roxygen, `man/knw_fiss_nfc.Rd`; tests in
   `test-fiss_nfc.R`: 51767:8's row as a fixture (7 seen, 0 caught; the site's `nfc` per decision 4), a row partly
   seen, a no-fish row naming fish seen, each failing with the reading removed, and `seen = NULL` returning today's

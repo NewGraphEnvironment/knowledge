@@ -123,3 +123,8 @@ total holds the seen fish; whether a site where fish were only seen enters `data
 - The reader's tests each fail with their rule mutated in a scratch copy (11 mutants: no-match, `n_rows`, observation
   by method, a listed observation row, squish, NA set, a duplicate line, within-total, parallel lists, reading only the
   forms' reports, totals as numbers).
+- `knw_fiss_nfc(seen =)`: a seen-only site is `nfc` whatever its effort (`nfc_source` "seen"); "submitted" comes first
+  where a no-fish row also names seen fish (17119:8, 42618:5), "seen" before "derived". The `!all_seen` term in
+  `caught` matters only for an observation row with no total (the subtraction zeroes the others); its test is that
+  case. Six mutants each fail a test. Two edges found while testing the key: `ifelse()` returns a logical on zero rows,
+  and `format()` gives a vector common significant digits, so totals are formatted one by one.

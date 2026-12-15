@@ -33,6 +33,9 @@
 #     effort recorded. We take the determination from the sheet — we do NOT invent
 #     an effort threshold. Effort + comments ride along as ATTRIBUTES so the planner
 #     weighs credibility ("electrofished 1200 m, nothing" vs "brief dipnet").
+#   - SEEN IS NOT CAUGHT (#403): fish a Step 2 comment says were only seen (data/fiss_seen_rows.csv, read row by
+#     row) and fish recorded by an observation method (snorkel, visual observation) are left out of total_fish and are
+#     not caught; fish_seen marks the site, and a site whose only fish were seen is nfc with nfc_source "seen".
 #   - SAME BYTES FROM TWO RUNS (#402): the GeoPackage's gpkg_contents.last_change is GDAL's OGR_CURRENT_DATE, set to
 #     the commit date of the stamp, the last commit touching this script, the parser files it reads, the species codes,
 #     the seen list or the group's fetch log, manifest and reports file (0225's rule). The run refuses uncommitted or
@@ -256,7 +259,11 @@ if (n_zone_nonnum) message(sprintf("  %d utm_zone value(s) carry no digits and w
 # zero-catch codes from the provincial code table (NFC, ZZZ), not a literal here; the roll-up and its NFC rule are
 # in the package, in R/fiss_nfc.R
 species_codes <- readr::read_csv("data/fdis_species_codes.csv", col_types = readr::cols(.default = "c"), na = "")
-step2_site <- knw_fiss_nfc(step2, species_codes)
+# the fish seen and not caught (#403): the rows of data/fiss_seen_rows.csv, read one by one from the forms' comments,
+# and the rows recorded by an observation method; knw_fiss_nfc() stops on a line of this group's reports that matches
+# no form row
+seen_rows <- readr::read_csv("data/fiss_seen_rows.csv", col_types = readr::cols(.default = "c"), na = "")
+step2_site <- knw_fiss_nfc(step2, species_codes, seen_rows)
 
 # ---- Step 1 location (one row per site) -------------------------------------
 step1_site <- step1 %>%
@@ -408,10 +415,11 @@ if (nrow(geo)) {
   message("No placeable sites (missing/invalid UTM) — the WSG-named CSV is the UNCLIPPED table this run; GPKG skipped and any earlier one removed.")
 }
 
-message(sprintf("Done %s: %d sites total, %d flagged NFC (%d submitted, %d derived); nfc is NA on %d (no Step 2 record).",
+message(sprintf("Done %s: %d sites total, %d flagged NFC (%d submitted, %d derived, %d seen); nfc is NA on %d (no Step 2 record).",
                 wsg_target, nrow(sites), sum(sites$nfc, na.rm = TRUE),
                 sum(sites$nfc_source == "submitted", na.rm = TRUE),
                 sum(sites$nfc_source == "derived", na.rm = TRUE),
+                sum(sites$nfc_source == "seen", na.rm = TRUE),
                 sum(is.na(sites$nfc))))
 
 # ---- reconcile: manifest <-> fetch log <-> parse log <-> sites -----------------
@@ -434,10 +442,10 @@ reconcile <- bind_rows(
   chk("nfc_na_no_step2", NA, sum(is.na(sites$nfc)), pass = TRUE),
   chk("nfc_conflict_sites", NA, sum(sites$nfc_conflict, na.rm = TRUE), pass = TRUE,
       note = "a no-fish record beside a catch at the same site; not flagged nfc"),
-  # visible, not a gate: explicit zero counts ("RB, 0") legitimately name a species at a
+  # visible, not a gate: explicit zero counts ("RB, 0") and species only seen legitimately name a species at a
   # no-fish site. A gate on species_caught would restate the nfc predicate and never fire.
   chk("nfc_sites_listing_a_species", NA, sum(sites$nfc %in% TRUE & nzchar(coalesce(sites$species_list, ""))),
-      pass = TRUE, note = "explicit zero counts; nfc_conflict sites are not flagged nfc"),
+      pass = TRUE, note = "explicit zero counts or species only seen; nfc_conflict sites are not flagged nfc"),
   chk("clip_polygon_source", NA, db_source, pass = TRUE)
 )
 readr::write_csv(reconcile, file.path(out_dir, "fiss_xls_reconcile.csv"))
