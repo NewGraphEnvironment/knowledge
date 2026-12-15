@@ -494,7 +494,7 @@ fishless. Run on five groups (PINE, COTR, UNTH, LNTH, UPCE; #5).
   are no catch (#403): `0220` passes `data/fiss_seen_rows.csv` (the rows whose comment says fish were seen, read one by
   one) to `knw_fiss_nfc()`, which also reads a row recorded by an observation method as seen. A site whose only fish
   were seen is NFC with `nfc_source = "seen"`, and `fish_seen` marks every site where fish were seen. `0220` refuses
-  uncommitted changes to its script, the parser files under `R/`, the codes table, the seen list and the group's fetch
+  uncommitted changes to its script, the package code under `R/` (all of it: `load_all()` sources it), the codes table, the seen list and the group's fetch
   log, manifest and reports file, and pins the GeoPackage's `last_change` to the last commit touching them, so a rerun on
   unchanged workbooks writes the same bytes (#402); commit parser work before running it.
   Writes `fiss_xls_parse_log.csv` (one row per workbook × step, with a `status` naming why a step

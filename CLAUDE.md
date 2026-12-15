@@ -507,8 +507,8 @@ observation method (snorkelling, visual observation, `VO`), and fish a comment n
 fish were seen is no-fish (`nfc_source` "seen") with `fish_seen` TRUE, and seen fish never reach the evidence. A new
 workbook means rerunning `data-raw/fiss_seen_candidates.R` and reading its new rows into the list: `0220` and `0250`
 stop on a line that matches no form row, but cannot see an unlisted one. `0220` refuses uncommitted changes to its
-script, the parser files, the codes table, the seen list and the group's fetch log, manifest and reports file, and pins
-the GeoPackage's date to the last commit touching them (#402), so commit parser work before running it. The
+script, the package code under `R/`, the codes table, the seen list and the group's fetch log, manifest and reports file, and pins
+the GeoPackage's date to the last commit touching them (#402), so commit package work before running it. The
 FDIS export was built from these submissions, so `0250` dedupes against it before counting
 anything as new. The harvest records no submitter, so NGE-authored workbooks cannot be picked
 out. `research/fdis_export.md` has the overlap figures.

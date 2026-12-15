@@ -91,7 +91,7 @@ knw_fiss_nfc <- function(step2, codes, seen = NULL) {
     list(n_seen = rep(0, nrow(step2)), all_seen = rep(FALSE, nrow(step2)),
          beyond = data.frame(site_key = character()))
   } else {
-    .knw_fiss_seen(step2, seen)
+    .knw_fiss_seen(step2, seen, zero_catch_codes)
   }
   s2 <- dplyr::mutate(
     step2,
@@ -113,7 +113,8 @@ knw_fiss_nfc <- function(step2, codes, seen = NULL) {
   s2 <- dplyr::group_by(s2, .data$site_key)
   out <- dplyr::summarise(
     s2,
-    methods_used    = paste(sort(unique(stats::na.omit(.data$sampling_method))), collapse = "; "),
+    # radix: a C-locale order, the same on every machine, so the tables reproduce (#402)
+    methods_used    = paste(sort(unique(stats::na.omit(.data$sampling_method)), method = "radix"), collapse = "; "),
     n_records       = dplyr::n(),
     max_soak_time   = suppressWarnings(max(.data$soak_time, na.rm = TRUE)),
     total_counted   = sum(.data$total_number, na.rm = TRUE),
@@ -126,10 +127,12 @@ knw_fiss_nfc <- function(step2, codes, seen = NULL) {
       0
     },
     fish_counted    = any(!is.na(.data$total_number)),
-    species_list    = paste(sort(unique(stats::na.omit(.data$species[!.data$is_no_fish]))), collapse = "; "),
+    species_list    = paste(sort(unique(stats::na.omit(.data$species[!.data$is_no_fish])), method = "radix"),
+                            collapse = "; "),
     any_no_fish     = any(.data$is_no_fish, na.rm = TRUE),
     any_caught      = any(.data$caught, na.rm = TRUE),
-    species_caught  = paste(sort(unique(stats::na.omit(.data$species[.data$caught]))), collapse = "; "),
+    species_caught  = paste(sort(unique(stats::na.omit(.data$species[.data$caught])), method = "radix"),
+                            collapse = "; "),
     effort_recorded = any(!is.na(.data$ef_seconds) | !is.na(.data$soak_time) | !is.na(.data$ef_length_m)),
     comments_fish   = paste(unique(stats::na.omit(as.character(.data$comments))), collapse = " | "),
     fish_seen       = any(.data$seen_any),
@@ -204,16 +207,18 @@ knw_fiss_nfc <- function(step2, codes, seen = NULL) {
 # The fish seen and not caught in Step 2 (#403), read from the forms and the tracked list data/fiss_seen_rows.csv.
 # Returns a list:
 #   n_seen    numeric, aligned to step2's rows: the fish of the row's total that were seen (the list's
-#             n_seen_in_total, or the whole total where the row's method is an observation; NA where such a row records
-#             no total), 0 elsewhere.
-#   all_seen  logical, aligned to step2's rows: every fish the row records was seen (an observation method, or a
-#             listed total all seen).
+#             n_seen_in_total, or the whole total where the row's method is an observation and it records a fish; NA
+#             where such a row names a species with no total), 0 elsewhere.
+#   all_seen  logical, aligned to step2's rows: every fish the row records was seen (an observation method on a row
+#             recording a fish, or a listed total all seen).
 #   beyond    a tibble of the seen fish a comment names beyond its row's total, one row per species a list line names:
 #             report_id, site_key, species (the list's seen_species, a label as the forms write one), sampling_method
 #             (the row's as recorded), n_seen. n_seen_beyond and seen_species list several in parallel, `;` between.
 # A list line of a report step2 holds must match form rows, as many as its n_rows; a line on a row whose method is an
-# observation, or naming more seen fish than the total, refuses. Lines of reports step2 does not hold are not read.
-.knw_fiss_seen <- function(step2, seen) {
+# observation, with a blank n_seen_in_total, or naming more seen fish than the total, refuses. Lines of reports step2
+# does not hold are not read (0250, which reads every report, refuses a line of a report no group parsed).
+# `zero_catch` are the codes the forms use for no fish (data/fdis_species_codes.csv's zero_catch class).
+.knw_fiss_seen <- function(step2, seen, zero_catch) {
   chk::chk_data(step2)
   chk::check_names(step2, c("report_id", "site_key", "species", "sampling_method", "method_number", "haul_pass",
                             "total_number", "comments"))
@@ -231,8 +236,13 @@ knw_fiss_nfc <- function(step2, codes, seen = NULL) {
   tot <- num(key_s2$total_number)
   method <- knw_fiss_method(as.character(step2$sampling_method))
   obs <- .knw_fiss_observation(method)
-  n_seen <- ifelse(obs, tot, 0)
-  all_seen <- obs
+  # an observation row records fish seen only where it records a fish at all, as knw_fiss_nfc() reads `caught`: not
+  # a no-fish entry, and a named species with no count or a count above 0
+  sp <- stringr::str_squish(as.character(step2$species))
+  no_fish <- grepl("no fish", tolower(dplyr::coalesce(sp, ""))) | toupper(dplyr::coalesce(sp, "")) %in% zero_catch
+  names_fish <- !no_fish & ((nzchar(dplyr::coalesce(sp, "")) & (is.na(tot) | tot > 0)) | dplyr::coalesce(tot, 0) > 0)
+  n_seen <- ifelse(obs & names_fish, tot, 0)
+  all_seen <- obs & names_fish
   read <- key_ln$report_id %in% key_s2$report_id
   in_total <- num(seen$n_seen_in_total)
   # several species beyond one row are listed in parallel, separated by `;`
@@ -250,7 +260,8 @@ knw_fiss_nfc <- function(step2, codes, seen = NULL) {
            where, call. = FALSE)
     if (any(obs[i])) stop("data/fiss_seen_rows.csv lists a row whose method is an observation, which is read by its ",
                           "method: ", where, call. = FALSE)
-    s <- dplyr::coalesce(in_total[j], 0)
+    if (is.na(in_total[j])) stop("data/fiss_seen_rows.csv: n_seen_in_total is blank: ", where, call. = FALSE)
+    s <- in_total[j]
     if (s < 0 || (s > 0 && (is.na(tot[i[1]]) || s > tot[i[1]])))
       stop("data/fiss_seen_rows.csv: n_seen_in_total is not within the row's total: ", where, call. = FALSE)
     # the identical rows each read the same, so each holds the same seen fish; the fish beyond the total are one

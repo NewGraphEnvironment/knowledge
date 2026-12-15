@@ -215,7 +215,11 @@ counts <- step2 |>
 # once; .knw_fiss_seen() stops on a line that matches no form row. Marked here and withheld after method inheritance
 # and the FDIS dedupe, which read every row as entered
 seen_rows <- read_csv("data/fiss_seen_rows.csv", col_types = cols(.default = "c"), na = "", show_col_types = FALSE)
-seen_read <- .knw_fiss_seen(step2, seen_rows)
+# every report is read here, so a line of a report no group parsed is a stale line, not another group's
+stale <- setdiff(unique(str_squish(seen_rows$report_id)), unique(str_squish(step2_all$report_id)))
+if (length(stale)) stop("data/fiss_seen_rows.csv names reports no group parsed: ", paste(stale, collapse = ", "),
+                        call. = FALSE)
+seen_read <- .knw_fiss_seen(step2, seen_rows, species_codes$code[species_codes$catch_class %in% "zero_catch"])
 counts <- counts |> mutate(n_seen = seen_read$n_seen, all_seen = seen_read$all_seen)
 # 1,143 Step 3 fish record no method. Where Step 2 names exactly one method for that species
 # at the site (else for the site), it is theirs; otherwise the fish stay under a blank method

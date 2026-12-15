@@ -37,9 +37,10 @@
 #     row) and fish recorded by an observation method (snorkel, visual observation) are left out of total_fish and are
 #     not caught; fish_seen marks the site, and a site whose only fish were seen is nfc with nfc_source "seen".
 #   - SAME BYTES FROM TWO RUNS (#402): the GeoPackage's gpkg_contents.last_change is GDAL's OGR_CURRENT_DATE, set to
-#     the commit date of the stamp, the last commit touching this script, the parser files it reads, the species codes,
-#     the seen list or the group's fetch log, manifest and reports file (0225's rule). The run refuses uncommitted or
-#     untracked changes to any of them, so parser work is committed before 0220 runs.
+#     the commit date of the stamp, the last commit touching this script, the package code under R/ it loads, the
+#     species codes, the seen list or the group's fetch log, manifest and reports file (0225's rule). The run refuses
+#     uncommitted or untracked changes to any of them, so package work is committed before 0220 runs. Sorts that build
+#     a cell are radix (C locale), so the bytes do not depend on the machine's collation.
 #
 # INPUT:  data/<wsg>/fiss_xls_fetch_log.csv (from 0210; uses parse_path), and
 #         data/<wsg>/fiss_xls_manifest.csv for the reconciliation at the end.
@@ -95,8 +96,8 @@ manifest_path <- file.path(out_dir, "fiss_xls_manifest.csv")
 # change to them shows in the content, never in the date. Checked before anything is written.
 script <- "scripts/0220-fiss-xls-parse-nfc.R"
 stopifnot("run from the repo root" = file.exists(script))
-stamp_paths <- c(script, "R/fiss_parse.R", "R/fiss_nfc.R", "R/fiss_visits.R", "R/fiss_method.R",
-                 "data/fdis_species_codes.csv", "data/fiss_seen_rows.csv", log_path, manifest_path,
+# all of R/, which pkgload::load_all() sources, untracked files included, not only the parser's files
+stamp_paths <- c(script, "R", "data/fdis_species_codes.csv", "data/fiss_seen_rows.csv", log_path, manifest_path,
                  file.path(out_dir, "fiss_xls_reports.csv"))
 git <- function(...) {
   # quoted: system2 goes through the shell, which would expand a pathspec glob to the files present

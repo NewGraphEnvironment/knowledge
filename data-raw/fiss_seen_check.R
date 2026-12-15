@@ -163,7 +163,9 @@ if (stage == "rerun") {
   for (f in c("data/fiss_fdis_overlap.csv", unlist(lapply(wsgs, function(w) group_csv(w)[3:5])))) {
     check(same_bytes(f), paste("byte-identical:", f))
   }
-  site_move <- c("total_fish", "any_caught", "species_caught", "nfc_conflict", "nfc", "nfc_source")
+  # species_list and methods_used: their sort is radix now (#402), which reorders a few names
+  site_move <- c("total_fish", "any_caught", "species_caught", "nfc_conflict", "nfc", "nfc_source", "species_list",
+                 "methods_used")
   for (w in wsgs) {
     for (f in group_csv(w)[1:2]) hold(f, "site_key", site_move, "fish_seen")
     f <- file.path("data", w, "fiss_xls_reconcile.csv")
