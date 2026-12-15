@@ -255,6 +255,8 @@ def generated():
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if mode not in ("tree", "github", "commits", "all", "history"):
+        sys.exit(f"unknown mode {mode!r}: use tree, github, commits, all or history")
     hits = []
     if mode in ("tree", "all"):
         hits += tree()

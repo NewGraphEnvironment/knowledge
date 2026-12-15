@@ -84,6 +84,8 @@ def plant_63333():
 case("63333 in a csv not on the list", plant_63333, ["data/other.csv"], 1)
 def plant_in_script():
     open(os.path.join(ROOT, S), "a").write("\n# m4 63333\n")
+fresh(); r = subprocess.run(["python3", "-I", "data-raw/public_sweep.py", "trees"], cwd=ROOT, capture_output=True, text=True)
+rows.append(("a mistyped mode (trees) refuses instead of reading as clean", r.returncode, 0, "", "ok" if r.returncode not in (0, 1) or (r.returncode == 1 and "unknown mode" in r.stderr) else "FAIL", None))
 fresh(); plant_in_script(); rc, hits = sweep(); rows.append(("a line added to the script itself (the accepted self-exemption, not a pass)", rc, len(hits), "", "not reported", None))
 shutil.rmtree(ROOT)
 print("| Case | exit | hits | files | verdict | exit with the allowance restored |\n|---|---|---|---|---|---|")

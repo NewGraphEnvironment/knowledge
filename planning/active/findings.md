@@ -47,7 +47,7 @@ matched text equal to the allowed text, and a pair keyed on the matched text alo
 ## Verification: the mutation table (Phase 3, 2026-12-15)
 
 `python3 -I mutation_table.py <repo root>` (this directory) copies the script and the ten files its allowances name, plus `DESCRIPTION`, into a
-scratch `git init`, plants one change at a time, and runs `tree`. Each must exit 1 with exactly the planted hit, and exit 0 with it restored.
+scratch `git init`, plants one change at a time, and runs `tree`. Each must exit 1 with exactly the planted hit, and exit 0 with it restored (19 cases after round 2 added the mistyped-mode refusal).
 On the branch's `data-raw/public_sweep.py` (before the table: 52 hits in 18 files; after: 0):
 
 | Case | exit | hits | files | verdict | exit with the allowance restored |
@@ -70,6 +70,7 @@ On the branch's `data-raw/public_sweep.py` (before the table: 52 hits in 18 file
 | m1 in a non-csv file not on the list (R/other.R) | 1 | 1 | R/other.R | ok | 0 |
 | an allowed project slug in a file not on the list | 1 | 1 | data/other_additions.csv | ok | 0 |
 | 63333 in a csv not on the list | 1 | 1 | data/other.csv | ok | 0 |
+| a mistyped mode (trees) refuses instead of reading as clean | 1 | 0 |  | ok |  |
 | a line added to the script itself (the accepted self-exemption, not a pass) | 0 | 0 |  | not reported |  |
 
 The sweep's real `tree` on the branch before archiving reports only the plan files' own lines that spell the allowed slugs and the resume block's
