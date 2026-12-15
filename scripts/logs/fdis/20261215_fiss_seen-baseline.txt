@@ -1,0 +1,57 @@
+Move 43's workbook outputs (#405), stage baseline, 2026-12-15 13:40 UTC; knowledge 22e4148a with uncommitted changes to the code or tables it reads, against BASE fd3ece4f
+
+The rerun on the code before the fixes against the tracked tables at BASE
+  ok   byte-identical: data/cotr/fiss_sites_cotr_all.csv
+  ok   byte-identical: data/cotr/fiss_sites_cotr.csv
+  ok   byte-identical: data/cotr/fiss_step2_fishcoll_cotr.csv
+  ok   byte-identical: data/cotr/fiss_step3_fish_cotr.csv
+  ok   byte-identical: data/cotr/fiss_xls_parse_log.csv
+  ok   byte-identical: data/lnth/fiss_sites_lnth_all.csv
+  ok   byte-identical: data/lnth/fiss_sites_lnth.csv
+  ok   byte-identical: data/lnth/fiss_step2_fishcoll_lnth.csv
+  ok   byte-identical: data/lnth/fiss_step3_fish_lnth.csv
+  ok   byte-identical: data/lnth/fiss_xls_parse_log.csv
+  ok   byte-identical: data/pine/fiss_sites_pine_all.csv
+  ok   byte-identical: data/pine/fiss_sites_pine.csv
+  ok   byte-identical: data/pine/fiss_step2_fishcoll_pine.csv
+  ok   byte-identical: data/pine/fiss_step3_fish_pine.csv
+  ok   byte-identical: data/pine/fiss_xls_parse_log.csv
+  ok   byte-identical: data/unth/fiss_sites_unth_all.csv
+  ok   byte-identical: data/unth/fiss_sites_unth.csv
+  ok   byte-identical: data/unth/fiss_step2_fishcoll_unth.csv
+  ok   byte-identical: data/unth/fiss_step3_fish_unth.csv
+  ok   byte-identical: data/unth/fiss_xls_parse_log.csv
+  ok   byte-identical: data/upce/fiss_sites_upce_all.csv
+  ok   byte-identical: data/upce/fiss_sites_upce.csv
+  ok   byte-identical: data/upce/fiss_step2_fishcoll_upce.csv
+  ok   byte-identical: data/upce/fiss_step3_fish_upce.csv
+  ok   byte-identical: data/upce/fiss_xls_parse_log.csv
+  ok   byte-identical: data/fiss_evidence.csv
+  ok   byte-identical: data/fiss_fdis_overlap.csv
+  ok   byte-identical: data/fiss_stage_vs_class.csv
+  ok   byte-identical: data/fiss_evidence_reconcile.csv
+  ok   byte-identical: data/fiss_site_species.csv
+  ok   identical but the database row: data/cotr/fiss_xls_reconcile.csv
+    data/cotr/fiss_xls_reconcile.csv: clip_polygon_source fwapg -> fwapg
+  ok   identical but the database row: data/lnth/fiss_xls_reconcile.csv
+    data/lnth/fiss_xls_reconcile.csv: clip_polygon_source fwapg -> fwapg
+  ok   identical but the database row: data/pine/fiss_xls_reconcile.csv
+    data/pine/fiss_xls_reconcile.csv: clip_polygon_source fwapg -> fwapg
+  ok   identical but the database row: data/unth/fiss_xls_reconcile.csv
+    data/unth/fiss_xls_reconcile.csv: clip_polygon_source fwapg -> fwapg
+  ok   identical but the database row: data/upce/fiss_xls_reconcile.csv
+    data/upce/fiss_xls_reconcile.csv: clip_polygon_source fwapg -> fwapg
+  ok   equal by content: data/cotr/fiss_sites_cotr.gpkg
+    data/cotr/fiss_sites_cotr.gpkg: bytes differ
+  ok   equal by content: data/lnth/fiss_sites_lnth.gpkg
+    data/lnth/fiss_sites_lnth.gpkg: bytes differ
+  ok   equal by content: data/pine/fiss_sites_pine.gpkg
+    data/pine/fiss_sites_pine.gpkg: bytes differ
+  ok   equal by content: data/unth/fiss_sites_unth.gpkg
+    data/unth/fiss_sites_unth.gpkg: bytes differ
+  ok   equal by content: data/upce/fiss_sites_upce.gpkg
+    data/upce/fiss_sites_upce.gpkg: bytes differ
+  ok   equal by content: data/nfc.gpkg
+    data/nfc.gpkg: bytes identical
+  ok   equal by content: data/nfc_coverage.gpkg
+    data/nfc_coverage.gpkg: bytes identical

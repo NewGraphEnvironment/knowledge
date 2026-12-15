@@ -118,7 +118,7 @@ gate, 2026-12-15). Decided in the plan, as mechanism (each with its reason; the 
   net from a 19729, 48991 or 17043 Step 2 sheet (findings.md), else stop and ask
 - [x] The check script's first part, `data-raw/fiss_seen_check.R` (based on `data-raw/fiss_effort_area_check.R`, BASE
   fd3ece4f), committed before it runs, so its log names a commit that holds it
-- [ ] Baseline: rerun `0220` (each group, `WSG_TARGET` in upper case), `0225` and `0250` on the unchanged code; hold
+- [x] Baseline: rerun `0220` (each group, `WSG_TARGET` in upper case), `0225` and `0250` on the unchanged code; hold
   them to "the baseline holds" with the first part; then `git checkout` the outputs
 - [ ] #402: the stamp, dirty check and `OGR_CURRENT_DATE` in `0220` per the decided rule, header note; commit the code;
   then run one group twice and compare the GeoPackage md5s; `git checkout` the outputs (they are committed in the rerun)

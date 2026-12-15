@@ -33,6 +33,10 @@
 #     effort recorded. We take the determination from the sheet — we do NOT invent
 #     an effort threshold. Effort + comments ride along as ATTRIBUTES so the planner
 #     weighs credibility ("electrofished 1200 m, nothing" vs "brief dipnet").
+#   - SAME BYTES FROM TWO RUNS (#402): the GeoPackage's gpkg_contents.last_change is GDAL's OGR_CURRENT_DATE, set to
+#     the commit date of the stamp, the last commit touching this script, the parser files it reads, the species codes,
+#     the seen list or the group's fetch log, manifest and reports file (0225's rule). The run refuses uncommitted or
+#     untracked changes to any of them, so parser work is committed before 0220 runs.
 #
 # INPUT:  data/<wsg>/fiss_xls_fetch_log.csv (from 0210; uses parse_path), and
 #         data/<wsg>/fiss_xls_manifest.csv for the reconciliation at the end.
@@ -80,6 +84,37 @@ wsg_lower     <- tolower(wsg_target)
 out_dir       <- file.path("data", wsg_lower)
 log_path      <- file.path(out_dir, "fiss_xls_fetch_log.csv")
 manifest_path <- file.path(out_dir, "fiss_xls_manifest.csv")
+
+# ---- the stamp: the commit whose code and tracked inputs build the group's GeoPackage (#402) ----
+# 0225's rule: the last commit touching this script, the parser it loads or a tracked file it reads; its commit date,
+# in UTC, is GDAL's OGR_CURRENT_DATE for the GeoPackage, so gpkg_contents.last_change moves only when what builds the
+# file moves and a rerun on unchanged workbooks writes the same bytes. The workbooks are ignored and carry no stamp: a
+# change to them shows in the content, never in the date. Checked before anything is written.
+script <- "scripts/0220-fiss-xls-parse-nfc.R"
+stopifnot("run from the repo root" = file.exists(script))
+stamp_paths <- c(script, "R/fiss_parse.R", "R/fiss_nfc.R", "R/fiss_visits.R", "R/fiss_method.R",
+                 "data/fdis_species_codes.csv", "data/fiss_seen_rows.csv", log_path, manifest_path,
+                 file.path(out_dir, "fiss_xls_reports.csv"))
+git <- function(...) {
+  # quoted: system2 goes through the shell, which would expand a pathspec glob to the files present
+  out <- suppressWarnings(system2("git", shQuote(c(...)), stdout = TRUE, stderr = TRUE))
+  if (!is.null(attr(out, "status")))
+    stop("git ", paste(c(...), collapse = " "), " failed: ", paste(out, collapse = " "), call. = FALSE)
+  out
+}
+# --glob-pathspecs: an inherited GIT_LITERAL_PATHSPECS or GIT_NOGLOB_PATHSPECS makes git refuse rather than read the
+# paths another way
+dirty <- git("--glob-pathspecs", "status", "--porcelain", "--untracked-files=all", "--", stamp_paths)
+if (length(dirty)) stop("uncommitted or untracked changes to files 0220 reads; commit them first:\n",
+                        paste(dirty, collapse = "\n"), call. = FALSE)
+stamp <- git("--glob-pathspecs", "log", "-1", "--format=%H", "--", stamp_paths)
+stopifnot("no commit touches 0220 or its inputs" = length(stamp) == 1 && grepl("^[0-9a-f]{40}$", stamp))
+stamp_date <- withr::with_envvar(
+  c(TZ = "UTC"),
+  git("log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%dT%H:%M:%S.000Z", stamp)
+)
+message(sprintf("%s: stamp %s (%s)", wsg_target, substr(stamp, 1, 12), stamp_date))
+
 # a reconcile table from an earlier run must not outlive an aborted one
 unlink(file.path(out_dir, "fiss_xls_reconcile.csv"))
 
@@ -359,7 +394,9 @@ if (nrow(geo)) {
          "re-run; the full unclipped parse is in fiss_sites_", wsg_lower, "_all.csv.")
   }
   gpkg <- file.path(out_dir, paste0("fiss_sites_", wsg_lower, ".gpkg"))
-  st_write(sites_sf, gpkg, layer = "fiss_sites", delete_dsn = TRUE, quiet = TRUE)
+  # OGR_CURRENT_DATE pins gpkg_contents.last_change to the stamp's date (#402)
+  st_write(sites_sf, gpkg, layer = "fiss_sites", delete_dsn = TRUE, quiet = TRUE,
+           config_options = c(OGR_CURRENT_DATE = stamp_date))
   # CSV mirrors the clipped spatial layer (same WSG sites)
   readr::write_csv(st_drop_geometry(sites_sf), sites_csv)
   message(sprintf("Wrote %s + .gpkg (%d sites; %d NFC)",
