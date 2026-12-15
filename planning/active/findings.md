@@ -128,3 +128,24 @@ GitHub Pages address, not the `CITATION.cff` one; the issue does not ask for tha
 
 `0275 --dry-run` on the committed verdicts: 115 rows, 0 not done, 0 failed. cred 0.17.0, ragnar 0.4.0, ocrmypdf 17.4.2,
 the embedder answering.
+
+## Run 2026-12-15 (Phases 1 to 3)
+
+- Gate: the owner answered #318 on the issue body, `a`: two references. `TISWFWZ2` merged into `RM99UAKK` (it takes
+  the snapshot `ZDMAEWK7`, the collection and `dc:replaces`); `JXYDYBQF` unchanged but its row's `why` rewritten.
+  A fresh search before trashing (GitHub code search, every local checkout, files read) found `moe2024StreamInventorya`
+  only in bibliography files exported from the library (a package's `references.bib`, an app bundle), in no report's text.
+- Phase 1 baselines: four stores pulled from the bucket, md5s equal the manifest (`coho` f49860b5, `peace` adb6539b,
+  `bull_trout_grayling` 23594d79, `habitat_modelling` 5f0e1741); documents 53, 98, 208, 511; none holds any of the 20
+  scans (the grayling scan included). Origin sets saved before the update in the session scratch directory. `0275`
+  baseline 115 rows, 0 not done. Public sweep `tree` baseline: db 1, host 33, local_path 2, private_repo 12,
+  project_repo 5. All 20 local PDFs matched the server's md5s.
+- Phase 2: `ocrmypdf --deskew --language eng`, 20 outputs, every page count equals its source's. The 363-page
+  damaged-xref file OCRed in 64 s to 56,167 words. Pages with under 8 words, all looked at (montages): blank
+  backs, divider pages, maps, photo plates, forms; no sideways text page. Title pages read: each is the item's report.
+  Words per scan are in the verdict rows' `why`.
+- Phase 3: 27 rows appended (20 `replace`, 4 `patch` for the Peace reports, `relabel` + 2 `patch` for #318) and one `why`
+  rewritten; `0275` dry run 27 not done, live 27 applied 0 failed, no-op dry run 142 rows 0 not done. Read back through
+  the Web API: each new attachment's md5 equals the local file's, each old one trashed, citation keys unchanged, the four
+  report items hold their new title, creators and date with the attachments' file names unchanged, `ZDMAEWK7` is a child
+  of `RM99UAKK`, `TISWFWZ2` is deleted. The 20 new files are on disk. `2ZK7KDZI` also keeps its `.xls` attachment.
