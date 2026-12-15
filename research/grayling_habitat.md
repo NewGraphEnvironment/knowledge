@@ -1,12 +1,13 @@
 # What the literature and grayling capture records say about link's grayling `default`
 
 **Verified:** 2026-11-26 (the evidence); 2026-12-04 (the proposed baseline and its retune); 2026-12-06 (the workbook
-records, read again on the fixed effort read) · **Issues:** #140, #280, #139, #281, #346, #359 (fold) · **Produced by:**
+records, read again on the fixed effort read); 2026-12-07 (the workbook effort read per pass, #386) · **Issues:** #140,
+#280, #139, #281, #346, #359 (fold), #386 · **Produced by:**
 `data/literature_evidence.csv`'s GR rows (audited for meaning, `planning/archive/2026-11-issue-140-grayling-evidence/`),
 the six life history files from `research/grayling_forms.md` (`research/README.md` lists them), `data-raw/grayling_use.R`
 (`data/gr_use.csv`, log `scripts/logs/habitat/20261126_grayling_use.txt`), `data-raw/grayling_segments.R` (log
 `scripts/logs/habitat/20261126_grayling_segments.txt`), `data-raw/grayling_workbook_use.R` (`data/gr_use_workbook.csv`,
-log `scripts/logs/habitat/20261206_grayling_workbook.txt`); the baseline: `inst/method/baselines.csv`,
+log `scripts/logs/habitat/20261207_grayling_workbook.txt`); the baseline: `inst/method/baselines.csv`,
 `data-raw/baseline_repick.R` and `scripts/0320-tune-run.R`'s `START=register` (logs `scripts/logs/habitat/20261204_*`)
 · **Status:** evidence gathered; a baseline proposed to link (#280), not yet adopted.
 
@@ -158,8 +159,9 @@ the 1,580 visits were fished in July to September, and the 175 in May and June c
 `0250` keeps 388 workbook sites that record grayling, 1,100 fish in 23 reports, nearly all in the Upper Peace (308),
 the Lower Peace, the Pine and the Halfway, as a presence species with no size class; 1,544 measured electrofished
 grayling were dropped as already in FDIS. The rest were caught mostly by boat electrofishing (236 sites), angling and
-methods recorded only by code (`RS`, `TN`). The tuning's reader takes effort from every backpack electrofishing row
-(#346): 24 of the 25 backpack sites carry an effort and 17 the fished area it needs to score a visit. Boat
+methods recorded only by code (`RS`, `TN`). The tuning's reader takes effort from every backpack electrofishing row,
+each pass once, and withholds it where a pass's rows disagree on seconds, length or area (#346, #386): 20 of the 25
+backpack sites carry an effort and 15 the fished area it needs to score a visit. Boat
 electrofishing never scores: its seconds over a large-river reach do not compare with a wadeable site's (#345's plan
 gate).
 

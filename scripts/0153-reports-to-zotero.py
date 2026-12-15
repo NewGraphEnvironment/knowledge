@@ -6,11 +6,11 @@ File harvested EcoCat reports into their watershed-group Zotero collection, with
 the report's main PDF and its data files attached (every document with --all-docs).
 
 WHY THIS EXISTS (pipeline step, not a one-off):
-  The rag store holds extracted TEXT; the PDFs live in an ephemeral harvest dir.
-  Zotero is the durable, synced, canonical home for the corpus and is what
-  0150-store.R (ACTION=build) rebuilds from. A group that is harvested and
-  ingested but never filed cannot be rebuilt -- it silently disappears on the
-  next rebuild or on another machine. Run this after 0152 (ingest), always.
+  Zotero is the durable, synced, canonical home for the corpus, and the fraser
+  store is built by cred from the collections this files into and their parent,
+  regions/fraser (0150, #374): a
+  report reaches the store only once it is filed here and the store is updated
+  with its whole build list (0150 ACTION=update).
 
 WHY MORE THAN THE FIRST PDF:
   An EcoCat report is usually several documents: main report + appendices +
@@ -19,7 +19,7 @@ WHY MORE THAN THE FIRST PDF:
   form spreadsheets that carry per-site "no fish captured" comments -- and the
   first PDF is not always the main report.
 WHAT THE DEFAULT ATTACHES (select_docs(), policy below), of the documents DOC_RE
-  finds on the report page (pdf zip xls xlsx doc docx csv txt): every data file (xls xlsx zip csv doc
+  finds on the report page (pdf zip xls xlsx xlsm doc docx csv txt): every data file (xls xlsx xlsm zip csv doc
   docx) and one PDF chosen as the main report (none when the page lists no PDF).
   Every other document DOC_RE found is left out: the other PDFs (appendices, the
   1:20k inventory map sheets, plates, figures, photos) and any .txt file. The left-out documents are listed in the new item's Extra with the
@@ -50,9 +50,19 @@ Trashed attachments are not counted: one listing of the collection
 parent's meta.numChildren counts trashed children too. Zotero's S3 layer dedups
 attachments by md5, so re-runs are cheap.
 
-INPUT   --reports COTR:48,80;FRAN:80,...  -- or --  --from-store data/rag/fraser.duckdb
-        (--from-store reads `EXTENT__reportId.pdf` origins straight out of a
-         ragnar store, which is how we recover ids after a harvest dir is gone)
+TOP-UP  --top-up [--codes C,..] [--reports C:id,..] [--dry-run]  (#407): visits the FILED reports, which a normal
+        run never revisits, and attaches the data files (select_docs()'s: xls xlsx xlsm zip csv doc docx) their page
+        lists and their parent lacks. Never a PDF (--all-docs is refused): the reports are every parent of each
+        collection. A name held by a live attachment with a stored
+        file (filename or title), bytes held under another name (`held-as-<name>`), a name whose trashed copy held
+        a file (an owner trashed it: listed, not re-attached) and a file a `bytes=0-0` Range probe says is over
+        MAX_MB, under 512 bytes or not served (`skip-<n>MB`, `tiny`, `dead`) are not attached. A parent carrying
+        several report ids, an ambiguous report, one with no stored file and an id --reports names that is not
+        in the collection are printed and left alone. --dry-run reads and downloads nothing and prints, per report,
+        the missing names with sizes, then the totals, the files not attachable and why, the pages that failed or
+        list nothing (and the --reports argument that re-runs them) and the extensions the pages carry that
+        DOC_RE does not read. ECOCAT_PAUSE (0.5 s) spaces the page reads.
+INPUT   --reports COTR:48,80;FRAN:80,...  (the report ids a harvest names)
         ZOTERO_API_KEY environment variable (write access to the group), or when it is
         unset the first non-blank line of the file ZOTERO_API_KEY_FILE names ; group 4733734
 OUTPUT  items + attachments in Zotero; a per-report status line; nothing local.
@@ -76,7 +86,9 @@ COLLECTIONS = {
 }
 # A document's href ends at its closing quote (spaces allowed before it), so the match reads the whole name
 # whatever extension it holds before its last one (.xlsx, .docx, `.xls_1243_84.xls`).
-DOC_RE = re.compile(r'/pub/acat/documents/r\d+/[^"\']+?\.(?:pdf|zip|xls|xlsx|doc|docx|csv|txt)(?=\s*["\'])', re.I)
+DOC_RE = re.compile(r'/pub/acat/documents/r\d+/[^"\']+?\.(?:pdf|zip|xls|xlsx|xlsm|doc|docx|csv|txt)(?=\s*["\'])', re.I)
+# Every document href on a page, read or not: report_page() sets the extensions DOC_RE leaves unread beside its documents.
+ANY_DOC_RE = re.compile(r'/pub/acat/documents/r\d+/[^"\']+(?=\s*["\'])', re.I)
 def api_key():
     """The Web API key: ZOTERO_API_KEY when set and not blank, else the first non-blank
     line of the file ZOTERO_API_KEY_FILE names. Exits when neither gives one, because an
@@ -116,7 +128,7 @@ API = api_key()
 # Documents the selection leaves out are listed in a NEW item's Extra with the EcoCat link;
 # a re-file writes no Extra, and a file skipped for size shows only as `skip-<n>MB` in the
 # status line. Either way they can be pulled from the EcoCat report page.
-DATA_EXT = re.compile(r"\.(xls|xlsx|zip|csv|doc|docx)$", re.I)
+DATA_EXT = re.compile(r"\.(xls|xlsx|xlsm|zip|csv|doc|docx)$", re.I)
 SUPPORTING = re.compile(r"(appendix|attach|map|plate|figure|photo|overview)", re.I)
 MAX_MB = float(os.environ.get("MAX_MB", "25"))
 
@@ -172,8 +184,35 @@ def fetch(url, timeout=90):
     return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
 
 
-def report_page(rid):
-    """Return (title, author, year, [doc urls]) for an EcoCat report.
+PAUSE = float(os.environ.get("ECOCAT_PAUSE", "0.5"))     # seconds between two EcoCat page reads of a top-up
+
+
+def probe_size(url, timeout=60):
+    """-> a document's total bytes (-1 when the server does not say), or None when EcoCat does not serve
+    it (404, 410, 403), from a `bytes=0-0` Range request: EcoCat answers 206 with the total in
+    Content-Range, and a server that ignores the Range (200) gives its Content-Length, so no body is read
+    either way. A 416 is an empty file (0). Any other HTTP error (429, 5xx) and any network error is not
+    an answer about the document: it raises, and classify() reports it `unreachable` (#407)."""
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(url, headers={**UA, "Range": "bytes=0-0"}), timeout=timeout)
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 404, 410):
+            return None
+        if e.code == 416:
+            return 0
+        raise
+    with r:
+        if r.status == 206:                       # the total is after the slash; absent or `*` is unknown
+            total = (r.headers.get("Content-Range") or "").rsplit("/", 1)[-1]
+        else:                                     # the whole file is the answer: its Content-Length
+            total = r.headers.get("Content-Length") or ""
+        return int(total) if total.isdigit() else -1
+
+
+def report_page(rid, unread=None):
+    """Return (title, author, year, [doc urls]) for an EcoCat report. With `unread` (a set) the
+    extension of every document href DOC_RE does not read is added to it (`.xlsb`), so a count can say
+    what the pages carry beyond what 0153 attaches (#407).
 
     Page structure (verified against several reports):
       title  -> a heading reading "Report:  <the actual title>"
@@ -187,6 +226,9 @@ def report_page(rid):
     # as a fragment and asks for a truncated path (404). `%` stays safe, so an escape EcoCat
     # already wrote is not encoded twice, and doc_name() unquotes back to the same name.
     docs = sorted(set(ACAT + urllib.parse.quote(m, safe="/%") for m in DOC_RE.findall(raw)))
+    if unread is not None:
+        unread.update(os.path.splitext(h.rstrip())[1].lower() or "(none)"
+                      for h in ANY_DOC_RE.findall(raw) if not DOC_RE.match(h.rstrip() + '"'))
 
     def field(label):
         m = re.search(label + r"\s*:\s*</B>\s*(?:&nbsp;)*\s*([^<]{2,300})", raw, re.I)
@@ -207,7 +249,7 @@ def report_page(rid):
 RID_RE = re.compile(r"reportId[=:]?\s*(\d+)")
 
 
-def collection_reports(coll_key):
+def collection_reports(coll_key, kids=None):
     """-> {reportId: [(parent key, holds a file)]} for the parent items of a collection.
 
     One paged listing of /collections/<key>/items, which returns the collection's
@@ -224,6 +266,10 @@ def collection_reports(coll_key):
     shared code, so a change to one is made to the other. A standalone attachment is skipped silently
     (data-raw/zotero_upload_check.py case (af)); a note is skipped by the same test and
     not tested, since a real note carries neither a url nor an Extra to match.
+
+    With `kids` (a dict) each parent's live attachments are added to it as
+    {parent key: [(names: its filename and title, md5 or None)]}, so a caller can read what a
+    parent holds without a read of its own (#407).
 
     The listing is read by offset, so a write to the collection between two pages (a child
     trashed by 0270, 0275 or 0276, a sync) can shift an item past the page boundary unread;
@@ -244,6 +290,9 @@ def collection_reports(coll_key):
             if d.get("parentItem"):
                 if d.get("itemType") == "attachment" and d.get("md5"):
                     held.add(d["parentItem"])
+                if kids is not None and d.get("itemType") == "attachment":
+                    kids.setdefault(d["parentItem"], []).append(
+                        ({n for n in (d.get("filename"), d.get("title")) if n}, d.get("md5")))
                 continue
             if d.get("itemType") in ("attachment", "note"):
                 continue
@@ -272,7 +321,7 @@ def sort_reports(ids, reports):
     return new, filed, refile, ambiguous
 
 
-def attach(parent_key, url, fname, exempt_size=False):
+def attach(parent_key, url, fname, exempt_size=False, held_md5=None):
     """Create an attachment item under parent and upload the file (4-step S3).
 
     Never raises: EcoCat serves the occasional dead document link (404) and a
@@ -282,6 +331,9 @@ def attach(parent_key, url, fname, exempt_size=False):
     be attached. The size guard exists to keep scanned appendix/map bulk out of
     the shared library, not to drop the report itself (52364's report is 32 MB,
     and capping it left the item with no attachment at all).
+
+    `held_md5` ({md5: name} of the parent's live stored files) skips a file whose bytes the parent
+    already holds under another name, `held-as-<name>`, as 0276's held() does (#407).
     """
     try:
         data = fetch(url)
@@ -291,7 +343,13 @@ def attach(parent_key, url, fname, exempt_size=False):
         return "tiny/failed"
     if not exempt_size and len(data) > MAX_MB * 1048576:
         return f"skip-{len(data)//1048576}MB"
-    return upload(parent_key, data, fname)
+    h = hashlib.md5(data).hexdigest()
+    if held_md5 is not None and h in held_md5:
+        return f"held-as-{held_md5[h]}"
+    res = upload(parent_key, data, fname)
+    if held_md5 is not None and res in ("uploaded", "exists"):
+        held_md5[h] = fname                       # a later file of the same bytes on this page is held now
+    return res
 
 
 def trash(key, empty_only=False):
@@ -420,25 +478,42 @@ def doc_name(url):
     return urllib.parse.unquote(url.rsplit("/", 1)[-1])[:120]
 
 
+def child_files(parent):
+    """-> (held {name: md5}, empty {name: [empty attachment keys]}, trashed {names}) under `parent`, read
+    now (trashed children included, paged), or None when the read fails. A name is held when a live
+    attachment carrying it (filename or title) has a stored file; an empty one is an imported-file attachment with
+    none (a link has no file to lack, and is neither held nor empty); a trashed one
+    is in the trash and held a file, so an owner trashed it (a failed upload's attachment is trashed with no file, and
+    is no copy: a name with only that is attached again) (#407)."""
+    held, empty, trashed, start = {}, {}, set(), 0
+    while True:
+        st, bd = api("GET", f"{BASE}/items/{parent}/children?includeTrashed=1&limit=100&start={start}")
+        if st != 200:
+            return None
+        kids = json.loads(bd)
+        for c in kids:
+            d = c["data"]
+            if d.get("itemType") != "attachment":
+                continue
+            names = {n for n in (d.get("filename"), d.get("title")) if n}
+            if d.get("deleted"):
+                if d.get("md5"):                  # a trashed copy: it held a file. One with none is a failed upload's residue
+                    trashed |= names
+            elif d.get("md5"):
+                held.update({n: d["md5"] for n in names})
+            elif d.get("linkMode") in ("imported_file", "imported_url"):   # a link has no file to be empty of
+                for n in names:
+                    empty.setdefault(n, []).append(c["key"])
+        if len(kids) < 100:
+            return held, empty, trashed
+        start += 100
+
+
 def live_children(parent):
     """-> (held names, {name: [empty attachment keys]}) under `parent`, read now, or None when the
-    read fails. A name is held when a live attachment carrying it (filename or title) has a stored
-    file; an empty one has none."""
-    st, bd = api("GET", f"{BASE}/items/{parent}/children?limit=100")
-    if st != 200:
-        return None
-    held, empty = set(), {}
-    for c in json.loads(bd):
-        d = c["data"]
-        if d.get("itemType") != "attachment" or d.get("deleted"):
-            continue
-        names = {n for n in (d.get("filename"), d.get("title")) if n}
-        if d.get("md5"):
-            held |= names
-        else:
-            for n in names:
-                empty.setdefault(n, []).append(c["key"])
-    return held, empty
+    read fails (child_files(), live children only)."""
+    r = child_files(parent)
+    return None if r is None else (set(r[0]), r[1])
 
 
 def file_report(code, rid, coll, all_docs=False, parent=None):
@@ -495,55 +570,224 @@ def file_report(code, rid, coll, all_docs=False, parent=None):
             + f" | {title[:46]}")
 
 
-def _store_origins(path):
-    """Read `origin` out of a ragnar store. Prefers python duckdb; falls back to
-    Rscript (the repo is R-centric and R's duckdb is always present here)."""
+# ---- the top-up of filed reports (#407) ------------------------------------------
+def data_docs(docs):
+    """The data files select_docs() chooses from a page's documents, so a top-up and a first filing
+    cannot disagree on what a report's data files are."""
+    return [d for d in select_docs(docs)[0] if DATA_EXT.search(d)]
+
+
+def classify(url):
+    """-> (kind, size) for a document a top-up would attach: kind is `ok`, `dead` (EcoCat does not
+    serve it), `tiny` (under 512 bytes, which attach() refuses), `over-cap` (over MAX_MB, never
+    downloaded) or `unreachable` (the probe itself failed); size is None unless the probe read it."""
     try:
-        import duckdb
-        con = duckdb.connect(path, read_only=True)
-        rows = [r[0] for r in con.execute("SELECT origin FROM documents").fetchall()]
-        con.close()
-        return rows
-    except ImportError:
-        import subprocess
-        r = subprocess.run(["Rscript", "-e", (
-            "suppressMessages(library(DBI));"
-            f"s<-dbConnect(duckdb::duckdb(),'{path}',read_only=TRUE);"
-            "cat(dbGetQuery(s,'SELECT origin FROM documents')$origin,sep='\\n');"
-            "dbDisconnect(s,shutdown=TRUE)")], capture_output=True, text=True)
-        if r.returncode != 0:
-            sys.exit(f"could not read store: {r.stderr[-400:]}")
-        return [l for l in r.stdout.splitlines() if l.strip()]
+        size = probe_size(url)
+    except Exception:
+        return "unreachable", None
+    if size is None:
+        return "dead", None
+    if 0 <= size < 512:
+        return "tiny", size
+    if size > MAX_MB * 1048576:
+        return "over-cap", size
+    return "ok", (size if size >= 0 else None)
 
 
-def ids_from_store(path, codes):
-    rows = [(o,) for o in _store_origins(path)]
-    out = {}
-    for (o,) in rows:
-        m = re.match(r"^([A-Za-z]+)__(\d+)\.pdf$", os.path.basename(o))
-        if m and (not codes or m.group(1).upper() in codes) and m.group(1).upper() in COLLECTIONS:
-            out.setdefault(m.group(1).upper(), set()).add(m.group(2))
-    return out
+def read_page(rid, cache, stats):
+    """-> ("ok", docs) or ("fail", error) for a report's EcoCat page, read at most once per run (a
+    report id carried by two collections is fetched once), after a pause, with one retry."""
+    if rid not in cache:
+        for attempt in (1, 2):
+            time.sleep(PAUSE)
+            unread = set()
+            try:
+                docs = report_page(rid, unread=unread)[3]
+            except Exception as e:
+                cache[rid] = ("fail", f"{type(e).__name__} {e}"[:120])
+                continue
+            cache[rid] = ("ok", docs)
+            for ext in unread:
+                stats["unread_ext"].setdefault(ext, set()).add(rid)
+            break
+    return cache[rid]
+
+
+def _size_mb(n):
+    return "?" if n is None else f"{n / 1048576:.1f} MB"
+
+
+def top_up_report(code, rid, parent, listed, docs, dry_run, stats):
+    """Attach the data files a filed report's page lists and its parent lacks, onto that parent: never
+    a PDF, never a name held by a live attachment with a file (by filename or title), never bytes the
+    parent already holds under another name, never a name with a trashed copy (an owner may have
+    trashed it on purpose, or a failed upload did: listed, not attached), never a file the Range probe
+    says is over MAX_MB, under 512 bytes or not served. -> a status line, or None when nothing is missing.
+    `listed` is what the collection listing showed the parent hold; a dry run only reads."""
+    urls = {doc_name(u): u for u in data_docs(docs)}
+    if all(n in listed for n in urls):
+        return None
+    kids = child_files(parent)               # fresh: held names and bytes now, empties, trashed copies
+    if kids is None:
+        stats["children_fail"].append((code, rid, parent))
+        return f"{code} {rid}: {parent}: children-read-fail"
+    held, empty, trashed = kids
+    held_md5 = {md5: n for n, md5 in held.items()}
+    missing = [n for n in urls if n not in held]
+    if not missing:
+        return None
+    res, cleared, parts = [], [], []
+    for n in missing:
+        stats["missing"].append((code, rid, n))
+        stats["by_ext"][os.path.splitext(n)[1].lower()] = stats["by_ext"].get(os.path.splitext(n)[1].lower(), 0) + 1
+        if n in trashed:
+            stats["trashed_copy"].append((code, rid, n))
+            stats["not_attached"].append((code, rid, n, "trashed-copy"))
+            parts.append(f"{n}: trashed-copy")
+            continue
+        kind, size = classify(urls[n])
+        if size is not None and size > 0:
+            stats["bytes"] += size
+        if kind != "ok":
+            why = f"skip-{size // 1048576}MB" if kind == "over-cap" else kind
+            stats["not_attached"].append((code, rid, n, why))
+            parts.append(f"{n}: {why}")
+            continue
+        if dry_run:
+            parts.append(f"{n} ({_size_mb(size)})")
+            continue
+        r = attach(parent, urls[n], n, held_md5=held_md5)
+        res.append(r)
+        if r in ("uploaded", "exists"):
+            stats["attached"].append((code, rid, n))
+            parts.append(n)
+            for k in empty.get(n, []):
+                t = trash(k, empty_only=True)
+                cleared.append(f"trashed empty {k}" if t == "trashed" else f"kept {k}: {t}")
+        else:
+            stats["not_attached"].append((code, rid, n, r))
+            parts.append(f"{n}: {r}")
+    ok = sum(1 for r in res if r in ("uploaded", "exists"))
+    if ok:
+        stats["topped"] += 1
+    verb = "missing" if dry_run else f"{ok}/{len(res)} attached; missing"
+    return (f"{code} {rid}: {parent} | {verb} {len(missing)}: {'; '.join(parts)}"
+            + (f" [{'; '.join(cleared)}]" if cleared else ""))
+
+
+def _rerun(rows):
+    """The `--reports` argument that re-runs only the (code, rid, ...) rows."""
+    by = {}
+    for r in rows:
+        by.setdefault(r[0], []).append(r[1])
+    arg = ";".join(f"{c}:{','.join(ids)}" for c, ids in sorted(by.items()))
+    return f'--reports "{arg}"' if len(by) > 1 else f"--reports {arg}"
+
+
+def top_up(codes=None, ids=None, dry_run=False):
+    """Visit the filed reports of the collections of `codes` (default every one; with `ids`, {code:
+    {report ids}}, only those) and attach the data files each one's page lists and its parent lacks.
+
+    A report is topped up when one parent in the collection holds a stored file and carries only that
+    report id. Reports with no stored file (a re-file), two parents (ambiguous), a parent that carries
+    several report ids (a workbook could land on the wrong report) or no parent in the collection (new:
+    filed elsewhere, or by id only) are printed and left alone. -> stats, a dict of the lists and counts
+    the log prints (data-raw/zotero_upload_check.py reads them)."""
+    stats = {"visited": [], "missing": [], "not_attached": [], "trashed_copy": [], "attached": [], "topped": 0,
+             "skipped": {"multi": [], "ambiguous": [], "refile": [], "new": []}, "page_fail": [], "no_docs": [],
+             "children_fail": [], "unread_ext": {}, "by_ext": {}, "bytes": 0}
+    cache = {}
+    codes = set(codes) if codes else set(ids or COLLECTIONS)
+    if ids:
+        codes &= set(ids)                      # --codes and --reports each narrow: a code only one names is not visited
+    for code in sorted(codes):
+        if code not in COLLECTIONS:
+            print(f"\n=== {code}: no collection for this code; skipped ===", flush=True)
+            continue
+        coll, kids = COLLECTIONS[code], {}
+        reports = collection_reports(coll, kids)
+        want = set((ids or {}).get(code, reports))
+        new, filed, refile, ambiguous = sort_reports(want, reports)
+        carried = {}
+        for rid, ps in reports.items():
+            for k, _ in ps:
+                carried.setdefault(k, set()).add(rid)
+        multi = [r for r in filed if len(carried[reports[r][0][0]]) > 1]
+        todo = [r for r in filed if r not in multi]
+        for kind, rows in (("multi", [(code, r, reports[r][0][0]) for r in multi]),
+                           ("ambiguous", [(code, r, ",".join(k for k, _ in reports[r])) for r in ambiguous]),
+                           ("refile", [(code, r, reports[r][0][0]) for r in refile]),
+                           ("new", [(code, r, "") for r in new])):
+            stats["skipped"][kind] += rows
+        print(f"\n=== {code} ({coll}): top-up | {len(want)} targeted | {len(filed)} filed | {len(multi)} on a parent "
+              f"carrying several reports | {len(ambiguous)} ambiguous | {len(refile)} to re-file | {len(new)} new ===",
+              flush=True)
+        for kind in ("multi", "ambiguous", "refile", "new"):
+            for _, rid, ks in [r for r in stats["skipped"][kind] if r[0] == code]:
+                print(f"    {kind} {rid}{': parents ' + ks if ks else ''} (not topped up)", flush=True)
+        for rid in todo:
+            parent = reports[rid][0][0]
+            state, docs = read_page(rid, cache, stats)
+            if state == "fail":
+                stats["page_fail"].append((code, rid, docs))
+                print(f"    {code} {rid}: page-fail {docs}", flush=True)
+                continue
+            if not docs:
+                stats["no_docs"].append((code, rid))
+                print(f"    {code} {rid}: no documents on the page", flush=True)
+                continue
+            stats["visited"].append((code, rid))
+            listed = {n for names, md5 in kids.get(parent, []) if md5 for n in names}
+            try:
+                line = top_up_report(code, rid, parent, listed, docs, dry_run, stats)
+            except Exception as e:                      # never abort the batch
+                line = f"{code} {rid}: ERROR {type(e).__name__} {e}"
+            if line:
+                print("    " + line, flush=True)
+        mine = lambda rows: sum(1 for r in rows if r[0] == code)
+        print(f"    {code}: {mine(stats['visited'])} visited | {mine(stats['missing'])} data files missing | "
+              f"{mine(stats['not_attached'])} not attachable | {mine(stats['attached'])} attached | "
+              f"{mine(stats['page_fail'])} page(s) failed | {mine(stats['no_docs'])} with no documents", flush=True)
+    miss = len({(r[0], r[1]) for r in stats["missing"]})
+    print(f"\ntop-up {'dry run' if dry_run else 'live'}: {len(stats['visited'])} reports visited | {miss} with a data file "
+          f"missing | {len(stats['missing'])} files missing, {_size_mb(stats['bytes'])} probed | "
+          f"by extension {dict(sorted(stats['by_ext'].items()))}", flush=True)
+    na = {}
+    for r in stats["not_attached"]:
+        why = re.sub(r"\d+", "<n>", r[3]) if r[3].startswith("skip-") else r[3].split(";")[0]
+        na[why] = na.get(why, 0) + 1
+    print(f"not attached: {na or 'none'} | trashed copies {len(stats['trashed_copy'])} | skipped reports "
+          f"{ {k: len(v) for k, v in stats['skipped'].items()} } | extensions DOC_RE does not read "
+          f"{ {e: sorted(v, key=int) for e, v in sorted(stats['unread_ext'].items())} or 'none' }", flush=True)
+    for label, rows in (("page failed", stats["page_fail"]), ("no documents", stats["no_docs"]),
+                        ("children unread", stats["children_fail"])):
+        if rows:
+            print(f"{label}: {', '.join(f'{r[0]}:{r[1]}' for r in rows)}; re-run only them with: --top-up {_rerun(rows)}")
+    return stats
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--from-store")
     p.add_argument("--codes", default="")
     p.add_argument("--reports", default="")           # CODE:id,id;CODE:id
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--all-docs", action="store_true", help="attach every document (ignores the selection policy)")
+    p.add_argument("--top-up", action="store_true",
+                   help="visit the filed reports of the collections and attach the data files they lack (#407)")
     a = p.parse_args()
+    if a.top_up and a.all_docs:
+        p.error("--top-up attaches data files only and never a PDF: leave out --all-docs")
     codes = {c.strip().upper() for c in a.codes.split(",") if c.strip()}
 
     targets = {}
-    if a.from_store:
-        targets = ids_from_store(a.from_store, codes)
     for chunk in filter(None, a.reports.split(";")):
         c, ids = chunk.split(":", 1)
         targets.setdefault(c.strip().upper(), set()).update(i.strip() for i in ids.split(",") if i.strip())
 
     grand = 0
+    if a.top_up:
+        grand = top_up(codes or None, targets or None, a.dry_run)["topped"]
+        targets = {}
     for code, ids in sorted(targets.items()):
         if code not in COLLECTIONS:
             print(f"\n=== {code}: no collection for this code; skipped ===", flush=True)

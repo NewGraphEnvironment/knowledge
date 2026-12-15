@@ -17,6 +17,16 @@ bundled data, over Esri's topographic map blended with its shaded relief (fetche
 promotion (`scripts/0335`), or after editing a block; `tests/testthat/test-tuning-report.R` fails until the committed
 pages equal a fresh run.
 
+`public_sweep.py` is the check that nothing public carries a client or project identifier, a host, a database host or
+port, a credential path or a private repository's name (#56, moved here by #411). `python3 -I data-raw/public_sweep.py tree`
+scans the tracked files; `github` reads issue and PR text through `gh`, `commits` a branch's commit messages through
+`git log`, `all` runs those three, and `history` (apart from `all`) reads the earlier revisions GitHub keeps. A mode it
+does not know exits 1 with a message. It prints a line per hit and exits 1 on any. In the tree scan a measured false
+positive is an allowance in `ALLOWED`: a (file, text) pair. A file name or URL allowance covers that one token, so a prefix
+on an allowed slug still shows; a text allowance (a model object's name, one record id) covers every occurrence of that
+text in its file. The other modes read no `ALLOWED`: issue, PR and commit text must not spell an allowed token, so say
+such a hit in words.
+
 Four scripts are checks, not data: each proves that a faster or different path returns what the reference path
 returns, and writes its verdict to `scripts/logs/habitat/`. `walk_bank_check.R` holds the walk's bank rule to fresh's
 `frs_near_river()` on one group (#73). `walk_batch_check.R` holds the batched walk to the one-query-per-start walk on
@@ -54,9 +64,19 @@ database; it logs to `scripts/logs/fdis/`.
 bcfishobs records of its EcoCat report through `knw_bcfishobs_match_workbook()` (#333): matched to a record from an
 export collection, matched only to records from other collections, matched to no record, or unmatchable. It logs the
 classes by year, species and method, against `0250`'s FDIS judgement, and under each tolerance it was chosen from, and
-writes `data/fiss_bcfishobs_class.csv`. It needs the published build's `sites.rds` and the database's bcfishobs
-(`TABLE` names another snapshot). It stops unless the classes hold every unit and fish of its input and agree with
-`0250`'s FDIS judgement within a band set before the first run.
+writes `data/fiss_bcfishobs_class.csv`. It needs the published build's `sites.rds` and the database's bcfishobs;
+`TABLE=bcfishobs_<yyyymmdd>.observations` reads a fresh load instead and writes `data/fiss_bcfishobs_class_<yyyymmdd>.csv`,
+never the default table (#384). It also reads the units `0250` judges FDIS surveys that match no record: whether the
+table holds a record of their report there that day under another species. It stops unless the classes hold every
+unit, fish and estimated total of its input and agree with `0250`'s FDIS judgement within a band set before the first
+run.
+
+`fiss_effort_area_check.R` holds move 38's reads of the forms (#381, #386, #387, #391) to the tables they write. With
+`STAGE=baseline`, after `0220` and `0250` rerun on the code before the fixes, the rerun reproduces the tracked tables at
+`BASE` (CSVs byte for byte bar the two reconcile rows naming the database, GeoPackages by content); by default, after the
+fixed scripts, each tracked table against `BASE` stops on any column outside its expected moves, the site tables'
+effort equals a distinct-pass reading of the forms written without the package, site 17042:72 reads 327 s, and report
+17042's 144 estimated totals are kept as `n_estimated`. No database; it logs to `scripts/logs/fdis/`.
 
 `minimal_network_check.R` sets two evidence builds of the same groups beside each other, one on link's full network and
 one on its minimal network (#120; `research/minimal_network_tuning.md`): the visits placed,
@@ -73,11 +93,17 @@ script, and writes `inst/vignette-data/cut_points.rds`. The third names the stre
 the nearest town (Freshwater Atlas, BC Geographical Names), pinned to that bundle's md5.
 
 
-`store_key_map.R` writes `data/zotero_key_map.csv` (#338): one row per document of `fraser`, the one ragnar store cred
-did not build (`pine` and `peace` left the map when cred rebuilt them, #375, #376), joined to its Zotero group item and report id where one is found (`ambiguous`
-and `none` rows say where not), by the report id a harvest name carries, the attachment key a key-named file carries,
-or a checked list of the documents named by file name; and, for a copy that is not harvest-named of a report its
-store also holds under its harvest name, whether the two texts are the same
-document (`twin_same`, the only copies `0156` drops). It reads Zotero through cred's `crd_zot_snapshot()` and the
-stores read-only (`RAG_DIR=` to read them from another checkout), refuses to run with its own code uncommitted, and
-is rerun after any ingest into `fraser`, before `0154` and `0156`.
+`store_key_map.R` writes `data/zotero_key_map.csv` (#338, #374): one row per document of `fraser`, read from cred's
+item record (`cred_items`; the store must hold its documents and the record one to one), with its Zotero group item,
+citation key and report id, and its watershed group: the extent collections its item sits in (0153's), joined by `;`
+for an item in several, or `fraser` for one in `regions/fraser` and none of its extent collections. `0154` reads the report ids and groups from
+it, so it runs with no Zotero. It reads Zotero through cred's `crd_zot_snapshot()` and the store read-only (`RAG_DIR=`
+to read it from another checkout, `STORES=` for other cred-built stores, `OUT=` to write elsewhere), refuses to run with
+its own code uncommitted, and is rerun after any build or update of `fraser`, before `0154`.
+
+`store_rebuild_compare.R` set `fraser` rebuilt through cred beside the harvest store it replaced, document by document,
+before the push (#374): each harvest document paired with the rebuilt documents of its item by 5-word shingle overlap,
+the pairs under 0.5, the harvest documents and items with no rebuilt counterpart, the rebuilt documents by class, and
+the build list's PDFs cred skipped for want of text. It reads the harvest copy, the key map as written from it and
+the rebuilt store, so it runs only at a commit whose map is the harvest store's; its output is
+`scripts/logs/rag/20261215_0150_374_compare_fraser.txt`.

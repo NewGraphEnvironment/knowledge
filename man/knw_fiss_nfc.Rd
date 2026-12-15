@@ -8,15 +8,17 @@ knw_fiss_nfc(step2, codes)
 }
 \arguments{
 \item{step2}{\code{data.frame}, Step 2 rows as \code{\link[=knw_fiss_parse_step]{knw_fiss_parse_step()}} returns them, bound over workbooks:
-\code{site_key}, \code{sampling_method}, \code{species}, \code{total_number}, \code{ef_seconds}, \code{ef_length_m}, \code{soak_time},
-\code{comments}. Cells may be character, as the sheets give them.}
+\code{site_key}, \code{sampling_method}, \code{haul_pass}, \code{species}, \code{total_number}, \code{ef_seconds}, \code{ef_length_m},
+\code{length_m}, \code{width_m}, \code{soak_time}, \code{comments}, and where present \code{method_number} and \code{ef_width_m}. Cells may
+be character, as the sheets give them.}
 
 \item{codes}{\code{data.frame}, \code{data/fdis_species_codes.csv}: \code{code}, \code{catch_class}. The codes whose class is
 \code{"zero_catch"} are the no-fish entries.}
 }
 \value{
 A tibble, one row per \code{site_key}: \code{methods_used}, \code{n_records}, \code{total_ef_secs}, \code{total_ef_len_m},
-\code{max_soak_time}, \code{total_fish}, \code{fish_counted}, \code{species_list}, \code{any_no_fish}, \code{any_caught},
+\code{total_boat_ef_secs}, \code{total_boat_ef_len_m}, \code{max_soak_time}, \code{total_fish}, \code{fish_counted}, \code{species_list},
+\code{any_no_fish}, \code{any_caught},
 \code{species_caught}, \code{effort_recorded}, \code{comments_fish}, \code{nfc_conflict}, \code{nfc}, \code{nfc_source}.
 }
 \description{
@@ -36,16 +38,31 @@ A record caught something when it names a species that is not a no-fish entry, u
 caught, so an empty trap recorded as "RB, 0" lists RB without catching it. Effort and comments ride along, so
 a reader can weigh a no-fish site ("electrofished 1200 m, nothing" against a brief dip net).
 
+Effort is read per method and per pass, by the pass reader \code{\link[=knw_fiss_visits]{knw_fiss_visits()}} uses (#381): a form repeats a
+pass's seconds and length on each species row, so a pass (site × \code{method_number} × \code{haul_pass}, a missing number a
+value of its own) counts them once. \code{total_ef_secs} and \code{total_ef_len_m} read the rows \code{\link[=knw_fiss_method]{knw_fiss_method()}} reads
+as electrofishing, \code{total_boat_ef_secs} and \code{total_boat_ef_len_m} those it reads as boat electrofishing; other
+methods' seconds, and those of a row whose method is blank, are not effort here (a blank method is never guessed,
+as \code{\link[=knw_fiss_visits]{knw_fiss_visits()}} reads it), though they still mark \code{effort_recorded}. Seconds sum over the passes and the length is the longest pass's (the
+electrofished length where recorded, else the site's \code{length_m}); a pass whose rows disagree on seconds, length
+or area leaves its site with none, and a site that records none reads \code{NA}, never 0.
+
+\code{total_fish} counts fish caught, so a total that is an estimate is left out of it (#391): one that is not a whole
+number, or any total at a site where another is not (report 17042 estimated its totals from a subsample at its
+high-abundance sites). A site whose every count is an estimate reads \code{NA}. The estimates are left out of
+\code{total_fish} only: \code{caught}, \code{fish_counted} and the no-fish flags read every count as entered.
+
 Moved from \code{scripts/0220-fiss-xls-parse-nfc.R} (#7).
 }
 \examples{
 step2 <- data.frame(
   site_key        = c("1:1", "1:1", "1:2", "1:3", "1:4"),
   sampling_method = "EF",
+  haul_pass       = c("1", "2", "1", "1", "1"),
   species         = c("Rainbow Trout", "No Fish Caught", "No Fish Caught", NA, NA),
   total_number    = c("4", NA, NA, "0", NA),
   ef_seconds      = c("300", "200", "450", "600", "500"),
-  ef_length_m = NA, soak_time = NA, comments = NA)
+  ef_length_m = NA, length_m = NA, width_m = NA, soak_time = NA, comments = NA)
 codes <- data.frame(code = c("RB", "NFC"), catch_class = c("fish", "zero_catch"))
 # 1:1 a pass with fish beside an empty one, 1:2 submitted no fish, 1:3 a zero count with effort,
 # 1:4 effort and no count at all: not a no-fish site

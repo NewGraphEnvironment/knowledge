@@ -22,8 +22,8 @@ until `data-raw/tuning_reports.R` is run again.
 
 | key | status | rule | km changed | grade | checks away or not run | page |
 |---|---|---|---|---|---|---|
-| BT_rear | fitted | MAD ≥ 0.35 m³/s, gradient ≤ 10.49 %, no near-a-river allowance | -106,967 (-43.1 %) | published | `fdis_inside` |  |
-| BT_spawn | fitted | channel width ≥ 2 m, gradient ≤ 25 %, a ≥ 1 m³/s river within 500 m | 87,248 (65.0 %) | published | `bcfishobs_lift`; not run: `fdis_inside` |  |
+| BT_rear | fitted | MAD ≥ 0.35 m³/s, gradient ≤ 10.49 %, no near-a-river allowance | -106,967 (-43.1 %) | published | `fdis_inside` | [bull_trout_rearing.md](bull_trout_rearing.md) |
+| BT_spawn | fitted | channel width ≥ 2 m, gradient ≤ 25 %, a ≥ 1 m³/s river within 500 m | 87,248 (65.0 %) | published | `bcfishobs_lift`; not run: `fdis_inside` | [bull_trout_spawning.md](bull_trout_spawning.md) |
 | CH_rear | fitted | MAD ≥ 0.75 m³/s, gradient ≤ 9 %, a ≥ 3 m³/s river within 1,000 m | -17,145 (-16.4 %) | published | none | [chinook_rearing.md](chinook_rearing.md) |
 | CH_spawn | no_response | — | — | — | — |  |
 | CM_rear | no_stream_rule | — | — | — | — |  |
