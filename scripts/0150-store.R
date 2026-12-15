@@ -48,7 +48,7 @@
 #     cred-built from regions/fraser and its extent collections since #374 (pine and peace
 #     since #375 and #376), data/zotero_key_map.csv, written by data-raw/store_key_map.R from
 #     that record, gives each document its report id and the watershed group of the extent
-#     collections its item sits in (fraser for an item in regions/fraser alone), which 0154 reads. Items with
+#     collections its item sits in (fraser for an item in regions/fraser and none of them), which 0154 reads. Items with
 #     no citation key or no PDF attachment are absent; build names each one
 #     (a standalone PDF a keyed item of the build also holds is not listed, #122), and cred
 #     skips a PDF it reads no text from, naming it only in a warning.

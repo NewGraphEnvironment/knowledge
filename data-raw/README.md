@@ -86,7 +86,7 @@ the nearest town (Freshwater Atlas, BC Geographical Names), pinned to that bundl
 `store_key_map.R` writes `data/zotero_key_map.csv` (#338, #374): one row per document of `fraser`, read from cred's
 item record (`cred_items`; the store must hold its documents and the record one to one), with its Zotero group item,
 citation key and report id, and its watershed group: the extent collections its item sits in (0153's), joined by `;`
-for an item in several, or `fraser` for one in `regions/fraser` alone. `0154` reads the report ids and groups from
+for an item in several, or `fraser` for one in `regions/fraser` and none of its extent collections. `0154` reads the report ids and groups from
 it, so it runs with no Zotero. It reads Zotero through cred's `crd_zot_snapshot()` and the store read-only (`RAG_DIR=`
 to read it from another checkout, `STORES=` for other cred-built stores, `OUT=` to write elsewhere), refuses to run with
 its own code uncommitted, and is rerun after any build or update of `fraser`, before `0154`.

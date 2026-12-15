@@ -16,7 +16,8 @@
 #
 # A document's watershed group (decisions 2 and 3 of #374) is the extent collections (0153's COLLECTIONS) holding its
 # item, sorted and joined by `;` for an item in several, else the region's code (the extent collections' one parent,
-# `regions/fraser`, read as `fraser`) for an item in that collection alone, else blank.
+# `regions/fraser`, read as `fraser`) for an item in it and in none of the extent collections, whatever else holds
+# the item, else blank.
 #
 # COLUMNS store, store_md5 (the md5 of the store file the row was read from: 0154 refuses a store whose md5 differs,
 #         since the map describes that copy only), file (cred's origin_id), origin_kind (cred), item_key, citation_key,
@@ -121,7 +122,7 @@ parents$rids <- vapply(rid_hits, function(h) paste(sort(unique(sub(RE_RID, "\\1"
                                                    collapse = ";"), "")
 
 # ---- the join -------------------------------------------------------------------------------
-# an item's watershed group from its collections: its extent codes, else the region's for an item in the region alone
+# an item's watershed group from its collections: its extent codes, else the region's for an item in the region
 coll_group <- function(id) {
   cl <- coll_items$coll[coll_items$itemID == id]
   ext <- sort(names(COLLECTIONS)[COLLECTIONS %in% cl], method = "radix")

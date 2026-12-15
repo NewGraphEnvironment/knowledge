@@ -15,7 +15,7 @@ This file is the run order and the wiring.
 0100  PSCIS pull per watershed group          WSG_TARGET=COTR
 0110  GNIS name-collision QA (before any name search)
 wf_report_harvest.js / wf_bowr_mcgr_harvest.js   harvest reports  -> <extent>__<reportId>.pdf
-0153  file the reports to Zotero (main PDF + data files)  <- do not skip: the fraser store is built from what it files
+0153  file the reports to Zotero (main PDF + data files)  <- do not skip: fraser is built from the collections it files into
 0150  bring fraser up to date      ACTION=update STORE=fraser COLLECTIONS=<its build list, below>
 wf_farm_priority.js                          farm priority/crossing tables out of the PDFs
 0161  reconcile farmed rows -> PSCIS, stamp watershed_group_code
@@ -305,7 +305,7 @@ A report is reachable from more than one place; using only one axis misses repor
   any other waits to be trashed by hand (`0275` and `0276` refuse an item holding one)
 - The Web API key comes from `ZOTERO_API_KEY`, or when that is unset from the first non-blank line of the file
   `ZOTERO_API_KEY_FILE` names (#168); `0270` reads it through the same `api_key()`. Neither set: exits at once.
-- **Never skip this step.** The harvest dir is in `/tmp`, and `fraser` is built from what this files, so a harvested
+- **Never skip this step.** The harvest dir is in `/tmp`, and `fraser` is built from the collections this files into, so a harvested
   report that is not filed never reaches the store. (Learned the hard way, before #374, when the harvest was ingested
   into the store directly — COTR/FRAN/LCHL/NECR were
   ingested in July 2026 and had to be re-downloaded from EcoCat to be filed.)
@@ -788,5 +788,5 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
 - **An EcoCat report is usually SEVERAL documents** — 3 to 19 observed (report `163` has 19): main
   report, appendices, 1:20k map sheets, and `.xls`/`.zip` data files. The harvest workflows take only
   the **first** PDF; `0153` files the main PDF and the data files to Zotero (every document with `--all-docs`), and
-  `fraser` is built from the PDFs it files. Two consequences: (a) the first PDF is not always the main report — report `52264`'s is
+  `fraser` is built from those PDFs and from items filed in `regions/fraser` itself. Two consequences: (a) the first PDF is not always the main report — report `52264`'s is
   `Appendix1`; (b) the FPCI form spreadsheets carrying per-site *no fish captured* comments are **not** in the rag. Widening the harvest to all documents is open work.

@@ -307,7 +307,7 @@ document `<EXTENT>__<reportId>.pdf`, and an attachment can still carry such a na
 private archive (`data/archive_index.csv`, key `rag_fraser`). `data/zotero_key_map.csv`, which
 `data-raw/store_key_map.R` writes from `fraser`'s item record, gives each document its report id and watershed group
 (the extent collections its item sits in, joined by `;` for an item in several, and `fraser` for one in
-`regions/fraser` alone), so `0154` runs with no Zotero; each row names the store copy it was read from, `store_md5`,
+`regions/fraser` and none of its extent collections), so `0154` runs with no Zotero; each row names the store copy it was read from, `store_md5`,
 and `0154` refuses another. `pine` and `peace` are cred-built from collections of their own under Fisheries (#375, #376), `peace`'s
 holding New Graph's five Peace and Parsnip reports on their own group items, the four whose repositories publish a PDF
 with that PDF.

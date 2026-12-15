@@ -7,7 +7,8 @@ the report's main PDF and its data files attached (every document with --all-doc
 
 WHY THIS EXISTS (pipeline step, not a one-off):
   Zotero is the durable, synced, canonical home for the corpus, and the fraser
-  store is built by cred from the collections this files into (0150, #374): a
+  store is built by cred from the collections this files into and their parent,
+  regions/fraser (0150, #374): a
   report reaches the store only once it is filed here and the store is updated
   with its whole build list (0150 ACTION=update).
 
