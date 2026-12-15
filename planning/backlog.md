@@ -217,7 +217,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 36 | #374 | 54: `fraser` rebuilt through cred (1 issue) | open | W | 35, 40, 42, 45 | opus |
 | - [x] 37 | #369 | 55: `research/parameter_sets.md` folded (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/393 | X | — | sonnet |
 | - [x] 38 | #394 | 56, 57: workbook catch and effort read again, the class-3 rate on a fresh bcfishobs load (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/421 | Y | — | opus |
-| - [ ] 39 | #395 | 58: `habitat_modelling` and `peace` scans OCRed, the catalogue captures merged, the Peace reports' items from their citation files (4 issues) | open | W | 35 | sonnet |
+| - [x] 39 | #395 | 58: `habitat_modelling` and `peace` scans OCRed, the catalogue captures merged, the Peace reports' items from their citation files (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/424 | W | 35 | sonnet |
 | - [x] 40 | #380 | 59: follow-ups from move 34's review (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/400 | W | — | sonnet |
 | - [x] 41 | #383 | 60: `research/stream_temperature.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/401 | Z | — | sonnet |
 | - [x] 42 | #399 | 61: `0153` reads `.xlsx` and `.docx` hrefs whole (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/409 | W | — | sonnet |
@@ -1195,7 +1195,7 @@ new tracked log of the run (named here in words)
 
 ### 58. `habitat_modelling` and `peace` scans OCRed, the catalogue captures merged, the Peace reports' items from their citation files
 
-- [ ] Carried by move 39, #395
+- [x] Carried by move 39, #395 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/424)
 
 #385, found by move 33's (#357) update of `habitat_modelling`, which skipped three PDFs as no text (two of them in
 `species/coho`, so `coho`'s builds skip them too), and #318, which move 33 left open: three group items for the
