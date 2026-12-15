@@ -68,7 +68,7 @@ ALLOWED = {
     "data/fiss_bcfishobs_class.csv": {_FISS_DB},
     "data/fiss_bcfishobs_class_20261208.csv": {_FISS_DB},
 }
-# This script spells every pattern, so the tree scan skips it whole (as it skips the files above); a line added to it is read at review.
+# This script spells every pattern, so the tree scan skips it whole; a line added to it is read at review.
 SELF = "data-raw/public_sweep.py"
 # Generated convention text below the marker is synced from soul, not edited here.
 CLAUDE_MARKER = "# Agent Operating Rules"

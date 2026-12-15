@@ -264,11 +264,11 @@ AWS). The #56
 public sweep, `data-raw/public_sweep.py` (kept in the #56 archive until #411), is the check: it searches tracked files outside `planning/archive/` and
 `scripts/logs/` (`planning/active/` for client slugs and local paths only), issue and PR text,
 retitles and a branch's commit messages, and with `history` every earlier revision GitHub keeps.
-Its patterns are a list, not the class: a new kind of identifier needs a new pattern. In the tree scan a measured false positive is
-allowed as a (file, text) pair in the script's `ALLOWED`, never a whole file or pattern (issue, PR and commit text have
-no allowances: they must not spell an allowed token): a file name or URL allowance covers
+Its patterns are a list, not the class: a new kind of identifier needs a new pattern. In the tree scan a new allowance for a measured false
+positive is a (file, text) pair in the script's `ALLOWED`, never a whole file or pattern: a file name or URL allowance covers
 that one token, and a text allowance (a model object's name in a test, one record id in a table) every occurrence of that
-text in its file, so anything else, in an allowed file or another, still shows.
+text in its file, so anything else, in an allowed file or another, still shows. The other modes read no `ALLOWED`: issue,
+PR and commit text must not spell an allowed token.
 
 Tracked data from other sources carries their terms, and `inst/NOTICE.md` lists each source with its files (it
 installs with the package because `inst/vignette-data/` ships Freshwater Atlas geometry). A new tracked source
