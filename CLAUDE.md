@@ -107,8 +107,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   md5s differ (a promotion onto a new evidence build) or when their key sets differ. Its glossary closes it. Its book quotes are checked against the PDF
   pages by `MD=vignettes/tuning-bayesian-practice.Rmd Rscript data-raw/bayesian_alignment_check.R`; rerun that after
   any change to its quotes.
-- `research/tuning/` — one generated research page per tuned key, `<species>_<stage>.md` (chinook rearing first; the
-  other tuned keys follow, #211, #232), and `README.md`, the table across every key with a summary. `data-raw/tuning_reports.R`
+- `research/tuning/` — one generated research page per tuned key, `<species>_<stage>.md` (chinook rearing and bull
+  trout's two so far; the other tuned keys follow, #211, #232, #413), and `README.md`, the table across every key with a summary. `data-raw/tuning_reports.R`
   (`KEYS=`) writes them through `R/tuning_report.R` from the tracked tables and a hand-written block per page,
   `research/tuning/blocks/<page>.yml` (`_opening.md` is the README's opening). A block's prose types no digit outside a
   placeholder, `{expression}` over the facts, nor inside one bar a cited row's number or a formatter's digits (a typed
@@ -118,10 +118,16 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   summary, grade record or thresholds rows of another run or rule and a comparison of another rule or link commit (the
   key's `_checks.csv` is not refused), refuses a declared source that is untracked or outside the tree, writes nothing on a refusal, takes the
   comparison's totals from its `ALL` row, and prints no floodplain hectares: it says they are withheld unless every row
-  of `data/compare/floodplain.csv` for the key names this tuning run, and that it does not yet print them when they do. A page carries no wall-clock date (its `Verified` date is its tuning run's) and pins the md5 of the files it reads,
+  of `data/compare/floodplain.csv` for the key names this tuning run, and that it does not yet print them when they do. It
+  words a page by the summary's `response` (rearing's catch, spawning's spawner evidence; any other stops), and refuses
+  graded km that disagree with the grade's verdict, a `change_pct` that is not finite where `default` draws km (a group where
+  it draws none is named and left out of the range), a blank threshold the pick does not explain and a gain through an allowance
+  the pick lacks (#413). A page carries no wall-clock date (its `Verified` date is its tuning run's) and pins the md5 of the files it reads,
   the register's tables (from `checks.csv`'s `tables`) and its generator's code among them, and whether its article exists; the README carries no pins;
   `test-tuning-report.R` holds every committed page and the README to a fresh run, byte for byte, where `research/` and
-  `data/` exist. A page names its figures in #398 and, until then, the article's. Edit the block, never the page.
+  `data/` exist. A page names its figures in #398 and, until then, the article's. Edit the block, never the page. A block written from another
+  key's carries that key's assumptions (chinook's: a juvenile-only catch, every group drawing `default` km): read each of its sentences against this key's code and rows, which #413's review found one at
+  a time over four rounds.
 - `scripts/` — the run order (`scripts/README.md`), calling the package (`pkgload::load_all()` from
   the root) and `cred`. Legacy literals in scripts are fixed forward as they are touched.
 - `data/<wsg>/` — per-group snapshots (csv/md) and small spatial deliverables (gpkg/kml). Tracked.

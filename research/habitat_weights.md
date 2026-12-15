@@ -18,7 +18,7 @@ by:**
   rows, not this file's prose.
 
 **Status:** candidate weight drafted; nothing applied in link. **Superseded for the weight by #57**
-(`bull_trout_tuned.md`, `habitat_thresholds_tuned.md`): the BT rearing grade is one surface over size, gradient
+(`tuning/bull_trout_rearing.md`, `habitat_thresholds_tuned.md`): the BT rearing grade is one surface over size, gradient
 and distance to a river on the province-wide run, graded against the best accessible segments. The sections
 below that rest on link's step-5 held-out split (the held-out elevation contrast, the step-5 classes) are
 history: one province-wide schema no longer carries that split.
