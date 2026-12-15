@@ -23,15 +23,15 @@ walk: |-
 prior: |-
   Bull trout spawn in late summer and fall in cold streams, migratory fish travelling up from rivers and lakes, and the
   sources put their spawning reaches on low gradients. Cope and Morris ({yr(85)}) surveyed Wigwam River sites holding
-  redds at {facts$lit$r85$value_min} and {facts$lit$r85$value_max} % ({lrow(85)}); O'Brien ({yr(80)}) found redds in
-  Duncan tributary sections averaging {facts$lit$r80$value_min} % ({lrow(80)}), and redds directly below a falls in a
+  redds at {facts$lit$r85$value_min} and {facts$lit$r85$value_max} % ({lrow(85)}); O'Brien ({yr(80)}) found redds in a
+  Houston Creek section averaging {facts$lit$r80$value_min} % ({lrow(80)}), and redds directly below a falls in a
   creek averaging {facts$lit$r82$value_min} %, in habitat he would have rated poor ({lrow(82)}); and Bustard and Schell ({yr(188)}),
   citing Bustard's earlier surveys, put every spawning site in the Morice's Gosnell Creek and Thautil River at
   {facts$lit$r188$value_min} to {facts$lit$r188$value_max} % ({lrow(188)}), in reaches over
-  {facts$lit$r189$value_min} m of channel width ({lrow(189)}). None gives a reach-scale limit ({lrow(70)}), and none
-  sets a value for nearness to a river. On size, Hagen et al. ({yr(86)}) surveyed no stream under
+  {facts$lit$r189$value_min} m of channel width ({lrow(189)}). None gives a reach-scale limit ({lrow(70)}), and none of
+  the rows cited here sets a value for nearness to a river. On size, Hagen et al. ({yr(86)}) surveyed no stream under
   {facts$lit$r86$value_min} m wetted width for spawning, which in their experience is the limit migratory spawners use
-  ({lrow(86)}). The expectation, then, is a size floor near link's and a gradient limit no steeper than its
+  ({lrow(86)}). The expectation, then, is a size floor at or above link's and a gradient limit no steeper than its
   {pct(facts$default$grad_max)}. `research/bt_spawning.md` reads the spawner evidence by gradient class, and
   `research/bull_trout_redds.md` and `research/bull_trout_migration.md` are the background on redds and the spawning
   run.
@@ -157,9 +157,12 @@ expect:
   - name: "raw rates do not separate: within a point of each other inside and outside the tuned rule"
     test: |-
       abs(facts$pick$raw_rate_in - facts$pick$raw_rate_out) < 0.01
-  - name: "default carries no near-a-river allowance"
+  - name: "default reads width and carries no near-a-river allowance"
     test: |-
-      is.na(facts$default$exc_q)
+      facts$default$size_var == "width" && is.na(facts$default$exc_q)
+  - name: "no cited row sets a value for nearness to a river"
+    test: |-
+      !any(grepl("river", vapply(facts$lit, function(r) r$parameter, character(1)), fixed = TRUE))
   - name: "every source's spawning gradient is within default's limit"
     test: |-
       all(as.numeric(c(facts$lit$r85$value_max, facts$lit$r80$value_min, facts$lit$r82$value_min, facts$lit$r188$value_max)) / 100 <= facts$default$grad_max)

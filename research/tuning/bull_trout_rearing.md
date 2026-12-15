@@ -85,7 +85,7 @@ The timing table (`data/life_history_timing.csv`) holds 6 bull trout rows, none 
 | MORR | incubation | 08-23 | 04-30 |  |
 | MORR | spawning | 08-23 | 09-15 | bustard_schell2002ConservingMorice |
 
-Where the gradient limit belongs. The close calls run from 10.49 % to 30 %, the top of the ladder, and the best rule sits at 20 %: the records cannot tell those limits apart, and every source's steepest gradient is above link's. The check on link's segments points away: inside the tuned rule's habitat the catch rate is higher than inside `default`'s, and outside it, where the streams the rule drops now sit, it is higher than outside `default`'s too, so those streams still hold bull trout (`fdis_inside`, under "The checks"). The timing table sets no bull trout rearing window, so the rule reads annual flow. #28's gradient use curve on link's earlier build (`research/habitat_weights.md`) is history this page does not restate.
+Where the gradient limit belongs. The close calls run from 10.49 % to 30 %, and the best rule sits at 20 %: the records cannot tell those limits apart, and every source's steepest gradient is above link's. The check on link's segments points away: inside the tuned rule's habitat the catch rate is higher than inside `default`'s, and outside it, where the streams the rule drops now sit, it is higher than outside `default`'s too, so those streams still hold bull trout (`fdis_inside`, under "The checks"). The timing table sets no bull trout rearing window, so the rule reads annual flow. #28's gradient use curve on link's earlier build (`research/habitat_weights.md`) is history this page does not restate.
 
 ## Specification
 
@@ -124,7 +124,7 @@ The detection curve (`te(log_size,log_dist)=18.67; s(grad)=3.46; s(wsg)=61.74`, 
 ### What it is not
 
 - **Not a finding that link's gradient limit is right.** The pick keeps 10.49 % because it is the close call with the fewest changes; every close call's limit is that or steeper, up to 30 %.
-- **Not a lower bound on bull trout streams.** Floors from 0.1 to 0.5 m³/s are close calls, and bull trout were caught on 9.1 % of the scored visits outside the tuned rule; the floor is the cut that best separates held-out detection, not a flow where bull trout stop.
+- **Not a lower bound on bull trout streams.** Floors from 0.1 to 0.5 m³/s are close calls, and bull trout were caught on 9.1 % of the scored visits outside the tuned rule; the pick's floor is one close call among those, not a flow where bull trout stop.
 - **Not evidence for or against a near-a-river allowance.** Most close calls carry one, and the best rule without one is 0.7 behind the best, itself a close call: the records cannot tell the two apart.
 - **Not tested off the stream lines.** River polygons, wetlands and lakes keep `default`'s tests; through-wetland lines meet the stream test (the door).
 - **A rate per standard electrofishing visit**, not capacity or density.
@@ -157,4 +157,4 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `vignettes/tuning-bull-trout-rearing.Rmd` | exists | `no` |
 | `data/life_history_timing.csv` | BT rows | `126f30384d69b3d45aba981c1a78bb8a` |
 | `data/literature_evidence.csv` | rows 95, 98, 105, 107, 124, 190 | `fd65648864cb4c7eb7bba956345aa1e6` |
-| `research/tuning/blocks/bull_trout_rearing.yml` | all | `7e93bc4cc8681a6c39266b943e33df3f` |
+| `research/tuning/blocks/bull_trout_rearing.yml` | all | `2ae728a89f06ffd40c82e073fbf6eb9a` |

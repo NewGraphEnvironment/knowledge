@@ -1,8 +1,8 @@
 # Habitat thresholds tuned for every species and life stage in one run
 
 **Verified:** 2026-12-05 (folded, #267; the published run's numbers re-read from `data/tune/` and `data/compare/`, as
-promoted 2026-11-13); 2026-12-15 (the per-key tables replaced by the generated pages, #413) · **Issues:** #57 (this),
-#65, #73, #79, #91, #92, #112, #145, #120, #267 (fold), #413; it supersedes the
+promoted 2026-11-13); 2026-12-15 (the species files, #413) · **Issues:** #57 (this), #65, #73, #79, #91, #92, #112,
+#145, #120, #267 (fold), #413; it supersedes the
 one-species tunings #28 (`habitat_weights.md`), #33 (`bt_spawning.md`), #52 (`chinook_stream_size.md`) and #54
 (its record archived with #54's planning, #232; the page is `tuning/chinook_rearing.md`); link reads the result through NewGraphEnvironment/link#346 · **Produced by:**
 
@@ -21,7 +21,8 @@ one-species tunings #28 (`habitat_weights.md`), #33 (`bt_spawning.md`), #52 (`ch
 published tables (`tuning/`, #232, #413). The species files still hand-written (`coho_rearing_tuned.md`,
 `grayling_rearing_tuned.md`, `steelhead_rearing_tuned.md`, `westslope_cutthroat_rearing_tuned.md`, and
 `rainbow_rearing_tuned.md` for a key no longer modelled) hold each species' reading of #73's run; where a pick or grade
-differs, `tuning/README.md` and this file are the current ones.
+differs, this file is the current one. Its per-key tables give way to links to the pages once every fitted key has
+one (#413's decision 3a, done in #429).
 
 **In plain words.** link calls a stream segment rearing or spawning habitat with a yes-or-no test: big enough, and not
 too steep. For each species and stage the electrofishing record can speak to, this run tried a ladder of size floors (by
@@ -43,9 +44,21 @@ crossings or hand-mapped habitat, with wet's 2026-10-24 flows (run `20261103_083
 `data/fdis/derived_minimal`), and promoted on Al's word on 2026-11-13. On the full network a site that caught fish
 often starts a short segment of its own, so the slope a rule is scored on depends on the catch; here it does not (3.4 %
 of stream-branch visits with fish start a segment against 3.0 % of empty ones; `minimal_network_tuning.md`).
-The table across keys that the tracked tables generate, and a test holds to them, is `tuning/README.md` (#232), and
-each key's page in `tuning/`, linked from it, gives its population, pick, region and `default`'s distance behind the
-best. This file no longer copies those per-key numbers (#413): a promotion moves them, and the pages are rerun with it.
+The table across keys that the tracked tables generate, and a test holds to them, is `tuning/README.md` (#232); the
+table below is this file's reading of the same run.
+
+| species × stage | visits (detections), groups | recommended rule | region | `default` | in the region on other seeds | #145's pick | in #145's region |
+|---|---|---|---|---|---|---|---|
+| BT rearing | 9,344 (1,281), 76 | MAD ≥ 0.35, ≤ 10.49 %, none | 241: MAD 0.1–0.5, 10.49–30 % | out, +224.9 (SE 77.4) | 4 of 4 | MAD ≥ 0.1, ≤ 25 % | no, 80.8 behind (SE 73.2) |
+| BT spawning | 513 (108), 22 | width ≥ 2, ≤ 25 %, a ≥ 1 m³/s river within 500 m | 97: MAD 1 or width 1.5–2, 11–30 % | out, +15.1 (SE 8.8) | 4 of 4 | width ≥ 2, ≤ 11 %, none | yes |
+| CH rearing | 4,858 (234), 45 | MAD ≥ 0.75, ≤ 9 %, a ≥ 3 m³/s river within 1 km | 102: MAD 0.1–1, 7–30 % | out, +238.3 (SE 95.0) | 4 of 4 | ≤ 13 % | yes |
+| CO rearing | 4,628 (1,211), 63 | MAD ≥ 0.1, ≤ 5.49 %, a ≥ 3 m³/s river within 2 km | 13: MAD 0.1–0.15, 3–7 % | out, +126.3 (SE 50.6) | 3 of 4 | the same | the same |
+| GR rearing | 1,355 (229), 27 | width ≥ 1.5, ≤ 5.49 %, none | 843: width 1–4, 3–30 % | out, +14.4 (SE 11.8) | 2 of 4 | the same | the same |
+| ST rearing | 1,530 (90), 11 | MAD ≥ 0.5, ≤ 8.49 %, a ≥ 1 m³/s river within 250 m | 89: MAD 0.15–1 or width 3–4, 5.49–11 % | out, +66.0 (SE 44.5) | 4 of 4 | MAD ≥ 1 | yes |
+| WCT rearing | 1,238 (577), 6 | MAD ≥ 0.03, ≤ 25 %, none | 104: MAD 0.03–0.28, 4–30 % | out, +37.0 (SE 26.3) | 4 of 4 | the same (underpowered) | the same |
+| RB rearing and spawning, KO spawning | — | — | — | — | — | — | not modelled on either build |
+| CH, CM, CO, GR, PK, SK, ST, WCT spawning | — | — | — | — | — | — | no electrofishing response |
+| CM, KO, PK, SK rearing | — | — | — | — | — | — | no stream rule in `default` |
 
 - **`default` is outside every region**, grayling's by the narrowest margin (1.22 SEs). Each key scores the same
   visits as #145's run, so a moved pick is the network moving under them. Three moves (bull trout spawning, chinook,
@@ -55,11 +68,20 @@ best. This file no longer copies those per-key numbers (#413): a promotion moves
 - **Readings across the table.** Most keys size streams by flow (a MAD floor) rather than `default`'s 1.5 m width. Where a
   region holds rules with and without the near-river exception, the exception is a tie-break, not a finding. ST and BT spawning are thin rows, WCT (6 groups) is
   underpowered.
-- **Nested selection** (pick on four folds, score the fifth; lower is better): each key's score beside `default`'s is
-  in its page's checks table (`nested`), with its fold picks below it.
+- **Nested selection** (pick on four folds, score the fifth; lower is better):
+
+| species × stage | nested selection | `default` | no rule |
+|---|---:|---:|---:|
+| BT rearing | 6,174.9 | 6,296.6 | |
+| BT spawning | 420.1 | 428.5 | 424.6 |
+| CH rearing | 1,322.7 | 1,460.4 | |
+| CO rearing | 4,218.7 | 4,318.6 | |
+| GR rearing | 915.1 | 897.9 | |
+| ST rearing | 447.8 | 397.5 | |
+| WCT rearing | 1,452.0 | 1,428.8 | 1,431.3 |
 
 For GR, ST and WCT the choosing on four folds does worse on the fifth than `default` does, as on #145's run;
-their picks stand as the grid's reading, and each key's page (until it has one, its species file) says what it can claim.
+their picks stand as the grid's reading, and each species file says what it can claim.
 
 ### At 1.96 SE
 
@@ -69,7 +91,17 @@ way; no unbiased estimator of K-fold cross-validation's variance exists (Bengio 
 estimate is too small (Bates, Hastie & Tibshirani 2024). The threshold was fixed before the run (#79) and is kept. The
 pick at 1.96 SE is read from the same tables (`knw_tune_repick()` on `data/tune/<key>_tune.csv`; each summary carries it
 as `rule_recommended_196`, and from link's flow start, `default`'s width floor written as the MAD it stands for, as
-`rule_recommended_flow_196`); each key's page gives both in "Recommended, and why".
+`rule_recommended_flow_196`):
+
+| species × stage | `default` behind the best, in SEs | pick at 1 SE | pick at 1.96 SE | from link's flow start, at 1.96 SE | rules within 1 SE → 1.96 SE, of |
+|---|---|---|---|---|---|
+| BT rearing | 2.91 | MAD ≥ 0.35, ≤ 10.49 % | MAD ≥ 0.1, ≤ 10.49 % | the same as from the width start | 241 → 1,698, of 8,385 |
+| BT spawning | 1.73 | width ≥ 2, ≤ 25 %, Q1 within 500 m | `default` | MAD ≥ 0.041, ≤ 5.49 % | 97 → 6,759, of 7,095 |
+| CH rearing | 2.51 | MAD ≥ 0.75, ≤ 9 %, Q3 within 1 km | MAD ≥ 1, ≤ 5.49 %, Q3 within 1 km | MAD ≥ 0.28, ≤ 5.49 %, the same exception | 102 → 2,011, of 6,149 |
+| CO rearing | 2.50 | MAD ≥ 0.1, ≤ 5.49 %, Q3 within 2 km | width ≥ 1.5, ≤ 5.49 %, Q1 within 500 m | MAD ≥ 0.03, ≤ 5.49 %, Q1 within 1 km | 13 → 1,267, of 6,622 |
+| GR rearing | 1.22 | width ≥ 1.5, ≤ 5.49 % | `default` (width ≥ 1.5, ≤ 3.49 %) | MAD ≥ 0.021, ≤ 3.49 % | 843 → 6,726, of 7,740 |
+| ST rearing | 1.48 | MAD ≥ 0.5, ≤ 8.49 %, Q1 within 250 m | `default` | MAD ≥ 0.02, ≤ 8.49 % | 89 → 6,396, of 7,224 |
+| WCT rearing | 1.41 | MAD ≥ 0.03, ≤ 25 % | `default` | MAD ≥ 0.03, ≤ 8.49 % | 104 → 7,215, of 7,224 |
 
 Four of seven keep `default` at 1.96, each with a 1.96 region holding most of the grid, so the stricter bar cannot
 separate the rules there; it does not say the records support `default`. Of the other three,
@@ -80,15 +112,32 @@ rule's 1.96 pick as `rule_196` and per component whether it keeps the value as `
 ### Grades
 
 The grade is published only where the curve behind it predicts held-out groups better than no rule on the curve's own
-visits (the gate). The scores are in the grade logs (`scripts/logs/habitat/20261103_tune_run-20261103_0838-p20261103083846-*.txt`)
-and each key's page ("The grade"), and the verdict in the README's grade column.
+visits (the gate). In the grade logs (`scripts/logs/habitat/20261103_tune_run-20261103_0838-p20261103083846-*.txt`):
+
+| species × stage | curve | no rule | grade |
+|---|---:|---:|---|
+| BT rearing | 6,031.8 | 6,414.8 | published |
+| BT spawning | 400.4 | 403.9 | published (withheld on #145's run by 0.5) |
+| CH rearing | 1,167.6 | 1,502.6 | published |
+| CO rearing | 4,583.4 | 4,416.8 | withheld |
+| GR rearing | 806.4 | 822.6 | published |
+| ST rearing | 401.6 | 432.7 | published |
+| WCT rearing | 1,546.1 | 1,430.4 | withheld |
 
 ### On link's minimal network
 
 Both rules regenerated through link's steps on every group the species' habitat table covers (`data/compare/`, the
-`door` structure, link's `stream`, which puts lines through wetlands through the same test as streams). Each key's km
-under both rules, by direction and reason, are in its page's "What it draws", and the change in the README's "km
-changed" column.
+`door` structure, link's `stream`, which puts lines through wetlands through the same test as streams):
+
+| species × stage | accessible km | `default` km | tuned km | change | lost | gained (by the exception) | graded km, `default` → tuned |
+|---|---|---|---|---|---|---|---|
+| BT rearing | 583,183 | 248,016 | 141,049 | −43.1 % | 108,307 | 1,340 (0) | 108,826 → 74,699 |
+| BT spawning | 583,183 | 134,200 | 221,448 | +65.0 % | 0 | 87,248 (41,390) | 79,026 → 117,982 |
+| CH rearing | 233,630 | 104,751 | 87,606 | −16.4 % | 31,788 | 14,643 (12,262) | 52,369 → 58,350 |
+| CO rearing | 168,080 | 90,350 | 88,006 | −2.6 % | 10,929 | 8,586 (6,192) | no grade |
+| GR rearing | 258,519 | 78,208 | 87,066 | +11.3 % | 312 | 9,170 (0) | 45,024 → 49,684 |
+| ST rearing | 180,031 | 84,880 | 70,007 | −17.5 % | 22,192 | 7,320 (6,642) | 43,632 → 46,069 |
+| WCT rearing | 35,245 | 20,613 | 24,416 | +18.4 % | 960 | 4,762 (0) | no grade |
 
 The km are the minimal network's. Drawn on the full network with each segment reading its minimal parent's slope,
 chinook rearing's rule loses 1,042 km through its near-river distance (`minimal_network_tuning.md`, link#462).
@@ -96,8 +145,17 @@ chinook rearing's rule loses 1,042 km through its near-river distance (`minimal_
 **Checks** (`data/compare/checks.csv`): FDIS detection on each rule's segments and on accessible segments outside them,
 and the bcfishobs records FDIS does not hold (never scored) as records per km of the rule's habitat over its share of
 accessible km. The visits overlap the ones scored, so the first is consistency, not a test; the ratio rewards a rule
-for drawing less, so it is not a claim about extent. Each key's values are in its page's checks table (`fdis_inside`,
-`bcfishobs_lift`).
+for drawing less, so it is not a claim about extent.
+
+| species × stage | FDIS detection, `default`: in / outside | tuned: in / outside | bcfishobs ratio, `default` → tuned |
+|---|---|---|---|
+| BT rearing | 16.9 % / 6.3 % | 21.4 % / 8.0 % | 2.47 → 5.28 |
+| BT spawning | — | — | 3.02 → 2.40 |
+| CH rearing | 14.2 % / 2.0 % | 17.6 % / 1.1 % | 2.46 → 3.19 |
+| CO rearing | 29.1 % / 12.1 % | 32.9 % / 8.7 % | 1.84 → 1.93 |
+| GR rearing | 15.4 % / 4.7 % | 14.7 % / 3.8 % | 3.55 → 3.25 |
+| ST rearing | 4.5 % / 0.5 % | 5.6 % / 0.2 % | 2.26 → 2.82 |
+| WCT rearing | 31.5 % / 24.1 % | 30.8 % / 19.8 % | 1.54 → 1.47 |
 
 ## The question
 

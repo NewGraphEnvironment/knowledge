@@ -141,7 +141,7 @@ Filed as #429 under decision 1a (its body carries these tasks); not built here.
 ## Phase 7: The cross-key files, and the follow-up issues
 
 - [x] `research/rainbow_rearing_tuned.md` as decision 2 settles it. It stays; its one link, to `steelhead_rearing_tuned.md`, holds until the steelhead issue moves that file, and that issue repoints it.
-- [x] `research/habitat_thresholds_tuned.md` as decision 3 settles it; its lines on the species files (they "hold each
+- [x] `research/habitat_thresholds_tuned.md`: its Status line names the pages and drops `bull_trout_tuned.md`; the per-key tables stay until every key has a page and are replaced in #429 (code-check round 1: removing them now dropped the published nested scores, 1.96 picks and grade scores of the four keys without a page). Was: as decision 3 settles it; its lines on the species files (they "hold each
   species' reading of #73's run") rewritten either way.
 - [x] Filed #426 (coho), #427 (grayling), #428 (steelhead) and #429 (westslope cutthroat), labelled `track:tuning-pages`; #413 is the umbrella with a `## Members` table holding the order. Under decision 1 (a) or (c): file the issue or issues, each body holding its phase above, the generator this PR
   fixed, the bull trout block and pointer as the pattern, and the decisions settled here; each says which shared files

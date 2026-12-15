@@ -39,7 +39,7 @@ prior: |-
   life history forms and the juvenile accounts, is `research/bull_trout_forms.md` and `research/bull_trout_juveniles.md`.
 left_open: |-
   Where the gradient limit belongs. The close calls run from {pct(min(facts$region$grad_max))} to
-  {pct(max(facts$region$grad_max))}, the top of the ladder, and the best rule sits at {pct(facts$best$grad_max)}: the
+  {pct(max(facts$region$grad_max))}, and the best rule sits at {pct(facts$best$grad_max)}: the
   records cannot tell those limits apart, and every source's steepest gradient is above link's.
   The check on link's segments points away: inside the tuned rule's habitat the catch rate is higher than inside
   `default`'s, and outside it, where the streams the rule drops now sit, it is higher than outside `default`'s too, so
@@ -52,8 +52,8 @@ not: |-
     {pct(max(facts$region$grad_max))}.
   - **Not a lower bound on bull trout streams.** Floors from {num(min(facts$region$size_min))} to
     {num(max(facts$region$size_min))} m³/s are close calls, and bull trout were caught on
-    {pct(facts$pick$raw_rate_out, 1)} of the scored visits outside the tuned rule; the floor is the cut that
-    best separates held-out detection, not a flow where bull trout stop.
+    {pct(facts$pick$raw_rate_out, 1)} of the scored visits outside the tuned rule; the pick's floor is one close
+    call among those, not a flow where bull trout stop.
   - **Not evidence for or against a near-a-river allowance.** Most close calls carry one, and the best rule without one
     is {num(facts$without$near_river$ddev_best, 1)} behind the best, itself a close call: the records cannot tell the two
     apart.
@@ -167,6 +167,9 @@ expect:
   - name: "the timing table sets no bull trout rearing window"
     test: |-
       !any(grepl("rear", facts$timing$life_stage, fixed = TRUE))
+  - name: "the pick's floor is one of several close-call floors"
+    test: |-
+      length(unique(facts$region$size_min)) > 1 && facts$pick$size_min %in% facts$region$size_min
   - name: "most close calls carry a near-a-river allowance"
     test: |-
       mean(!is.na(facts$region$exc_q)) > 0.5
