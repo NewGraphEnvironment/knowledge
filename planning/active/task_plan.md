@@ -163,13 +163,13 @@ batch 69's section before `## Singles`.
 
 ## Phase 3: Review and pull request
 
-- [ ] `/code-check` after the last edit to `planning/backlog.md`
+- [x] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #425` outside any code span
 
 ## Validation
 
-- [ ] Tests pass (no code changes; `test-data-dir.R` and the suite still pass on the branch)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] Tests pass (no code changes; `test-data-dir.R` and the suite still pass on the branch)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 

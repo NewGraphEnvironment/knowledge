@@ -71,3 +71,14 @@ mandate; the merge stays with me.
   and batch 69's carry line
 - Tick check: every open move ticks cleanly on a copy; `lanes`: the one new pair is `CLASH 36 50`, as the report named,
   move 36 waiting on move 50; model check: every open move names a rubric word; no PR waits to open
+
+## Phase 3, 2026-12-15
+- Tests: the branch changes only `planning/`; `test-data-dir.R` passes (2 of 2), and nothing R loads moved
+- `/code-check branch`, five rounds (`review-round1.md` to `review-round5.md`): round 1 a tempdir-notice line count taken
+  from a pattern match; round 2 "move 39 read its logs for home paths only" and the Order row's route wording; round 3
+  the research-file check not rerun after move 38's merge (seven flagged at the go, so #431, #432 and #433 filed for the
+  next pass to place, as the 2026-12-12 pass did with #412), "move 39 edited `peace`'s build list", and round 2's fix
+  missing the home-prefix removal (inside a fix); round 4 the enumeration, 77 sentences and cells (the backlog's added
+  lines and the bodies of #430 to #433), one false, in #432's body, which was edited; round 5 clean on #432 and on the
+  enumeration's coverage. Mechanism: a sentence about another move or the tree taken from an intermediate account
+  rather than re-derived from the artifact it names
