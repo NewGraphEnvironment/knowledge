@@ -16,12 +16,15 @@
 #' reach do not compare with a wadeable site's. A form writes one row per
 #' species per pass, each repeating the pass's seconds, so a pass (site ×
 #' `method_number` × `haul_pass`, a missing number being a value of its own)
-#' counts its seconds once, and the site's seconds are the sum over its passes.
-#' A pass whose rows record two different seconds is ambiguous, and its site
-#' reads no seconds. The fished area is the first pass's length × width (the
-#' electrofished length and width where recorded), one pass's while the seconds
-#' cover them all; the FDIS visits sum area over passes (issue #386). A report parsed in two groups
-#' repeats its rows, which change neither reading.
+#' counts its seconds, length and width once. Over the passes, the seconds and
+#' the fished area (length × width, the electrofished length and width where
+#' recorded) are summed over the passes that record them, and the fished length
+#' is the longest pass's, as the FDIS visits read theirs (`0230`): the area
+#' then covers the passes the catch and seconds cover (issue #386). A pass
+#' whose rows disagree on seconds, length or area is ambiguous, and its site
+#' reads none of the three. A report parsed in two groups repeats its rows,
+#' which change no reading. [knw_fiss_nfc()] reads a site's effort through the
+#' same pass reader.
 #'
 #' A site enters the scoring only with an effort (`scores`); the rest are
 #' presence-only, which choose groups and feed the outside check but never score
@@ -63,33 +66,9 @@ knw_fiss_visits <- function(evidence, step2 = NULL) {
     s2 <- step2[knw_fiss_method(step2$sampling_method) %in% "electrofishing", , drop = FALSE]
   }
   if (!is.null(step2) && nrow(step2) && nrow(s2)) {
-    num <- function(x) suppressWarnings(as.numeric(x))
-    pick_measure <- function(ef, plain) {
-      if (is.null(ef)) return(num(plain))
-      ifelse(is.na(num(ef)), num(plain), num(ef))
-    }
-    s2$len <- pick_measure(s2[["ef_length_m"]], s2$length_m)
-    s2$wid <- pick_measure(s2[["ef_width_m"]], s2$width_m)
-    s2$pass <- num(s2$haul_pass)
-    s2$sec <- num(s2$ef_seconds)
-    mn <- if (is.null(s2[["method_number"]])) rep(NA_character_, nrow(s2)) else as.character(s2$method_number)
-    s2$pass_key <- paste(s2$site_key, ifelse(is.na(mn), "NA", mn), ifelse(is.na(s2$pass), "NA", s2$pass), sep = "\r")
-    # each pass's seconds once: the distinct seconds its rows record
-    by_pass <- split(s2$sec, s2$pass_key)
-    pass_site <- s2$site_key[match(names(by_pass), s2$pass_key)]
-    pass_n <- vapply(by_pass, function(x) length(unique(x[!is.na(x)])), integer(1))
-    pass_sec <- vapply(by_pass, function(x) if (all(is.na(x))) NA_real_ else x[!is.na(x)][1], numeric(1))
-    site_sec <- tapply(seq_along(pass_sec), pass_site, function(i) {
-      if (any(pass_n[i] > 1)) return(NA_real_)   # a pass recording two seconds: ambiguous
-      if (all(is.na(pass_sec[i]))) NA_real_ else sum(pass_sec[i], na.rm = TRUE)
-    })
-    first <- s2[order(s2$site_key, s2$pass), ]
-    first <- first[!duplicated(first$site_key), ]
-    eff <- data.frame(site_visit = names(site_sec), method = "electrofishing",
-                      fishing_time_s = as.numeric(site_sec),
-                      fished_length_m = first$len[match(names(site_sec), first$site_key)],
-                      area_m2 = (first$len * first$wid)[match(names(site_sec), first$site_key)],
-                      stringsAsFactors = FALSE)
+    pe <- .knw_fiss_pass_effort(s2)
+    eff <- data.frame(site_visit = pe$site_key, method = "electrofishing", fishing_time_s = pe$seconds,
+                      fished_length_m = pe$length_m, area_m2 = pe$area_m2, stringsAsFactors = FALSE)
   }
   out <- tibble::tibble(
     site_visit = ev$site_visit, watershed_group_code = ev$watershed_group_code,
@@ -109,4 +88,40 @@ knw_fiss_visits <- function(evidence, step2 = NULL) {
   out$scores <- ef & (!is.na(out$fishing_time_s) | !is.na(out$area_m2))
   out$data_set <- "FISS_WORKBOOK"
   out[order(out$site_visit, out$species_code, out$method), , drop = FALSE]
+}
+
+# A site's Step 2 effort for one method's rows, read per pass: the one reader knw_fiss_visits() and knw_fiss_nfc()
+# share (#346, #381, #386). A pass is site x method_number x haul_pass, a missing number being a value of its own; a
+# form repeats a pass's seconds, length and width on each species row, so each is read once per pass. A pass whose rows
+# disagree on seconds, length or area is ambiguous, and its site reads none of the three. Over the passes, seconds and
+# area are summed over the passes that record them and the length is the longest pass's; a measure no pass records is
+# NA, never 0. Length and width are the electrofished ones (`ef_length_m`, `ef_width_m`, optional columns) where
+# recorded, else the site's (`length_m`, `width_m`); `method_number` is optional too. Returns one row per site_key:
+# `seconds`, `length_m`, `area_m2`, `n_pass`, `ambiguous`.
+.knw_fiss_pass_effort <- function(s2) {
+  num <- .knw_fiss_num
+  pick <- function(ef, plain) {
+    p <- num(plain)
+    if (is.null(ef)) p else ifelse(is.na(num(ef)), p, num(ef))
+  }
+  len <- pick(s2[["ef_length_m"]], s2$length_m)
+  mn <- if (is.null(s2[["method_number"]])) rep(NA_character_, nrow(s2)) else as.character(s2$method_number)
+  pass <- num(s2$haul_pass)
+  d <- data.frame(site_key = as.character(s2$site_key),
+                  pass_key = paste(s2$site_key, ifelse(is.na(mn), "NA", mn), ifelse(is.na(pass), "NA", pass),
+                                   sep = "\r"),
+                  sec = num(s2$ef_seconds), len = len, area = len * pick(s2[["ef_width_m"]], s2$width_m),
+                  stringsAsFactors = FALSE)
+  n_values <- function(x) length(unique(x[!is.na(x)]))
+  one <- function(x) if (all(is.na(x))) NA_real_ else x[!is.na(x)][1]
+  p <- dplyr::summarise(dplyr::group_by(d, .data$site_key, .data$pass_key),
+                        ambiguous = n_values(.data$sec) > 1 | n_values(.data$len) > 1 | n_values(.data$area) > 1,
+                        sec = one(.data$sec), len = one(.data$len), area = one(.data$area), .groups = "drop")
+  over <- function(x, amb, f) if (any(amb) || all(is.na(x))) NA_real_ else f(x, na.rm = TRUE)
+  out <- dplyr::summarise(dplyr::group_by(p, .data$site_key),
+                          seconds = over(.data$sec, .data$ambiguous, sum),
+                          length_m = over(.data$len, .data$ambiguous, max),
+                          area_m2 = over(.data$area, .data$ambiguous, sum),
+                          n_pass = dplyr::n(), ambiguous = any(.data$ambiguous), .groups = "drop")
+  as.data.frame(out, stringsAsFactors = FALSE)
 }

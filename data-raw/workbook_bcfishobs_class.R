@@ -15,7 +15,8 @@
 # non-electrofishing catch at in_export units (which the export lacks), the classes against 0250's FDIS judgement
 # (`in_fdis`), and the bcfishobs table's identity (its record count and newest real date). Writes the row-level table
 # data/fiss_bcfishobs_class.csv: one row per unit and matched record, with the site's electrofishing effort read by
-# knw_fiss_visits() for units fished that way.
+# knw_fiss_visits() for units fished that way, and the unit's estimated totals (n_estimated, #391: withheld from
+# n_caught by scripts/0250), joined here on the unit key.
 #
 # Stops unless: the fish caught over the four classes equal those of data/fiss_site_species.csv, and the units
 # number its distinct site x species (no unit lost; the unit key is the function's own, so this cannot catch a wrong
@@ -28,9 +29,12 @@
 # INPUT:  data/fiss_site_species.csv (scripts/0250); data/<wsg>/fiss_step2_fishcoll_<wsg>.csv (scripts/0220);
 #         data/fdis/build/sites.rds, held to the published run's evidence ledger (the one
 #         data/tune/CH_rear_grades_record.csv names); data/fdis_repeat_surveys.csv; the database (PG* or PGSERVICE):
-#         TABLE (default bcfishobs.observations), the bcfishobs table read.
-# OUTPUT: data/fiss_bcfishobs_class.csv
-#         scripts/logs/fdis/<yyyymmdd>_workbook_bcfishobs_class[-<n>].txt
+#         TABLE (default bcfishobs.observations), the bcfishobs table read: the database's snapshot, or a fresh load
+#         into bcfishobs_<yyyymmdd>.observations (#384), whose classes are a table of their own (the owner, #394's
+#         decision 5), never the default file.
+# OUTPUT: data/fiss_bcfishobs_class.csv (TABLE the default) or data/fiss_bcfishobs_class_<yyyymmdd>.csv (TABLE
+#         bcfishobs_<yyyymmdd>.observations; any other TABLE is refused)
+#         scripts/logs/fdis/<yyyymmdd>_workbook_bcfishobs_class[-bcfishobs_<yyyymmdd>][-<n>].txt
 # RUN:    Rscript data-raw/workbook_bcfishobs_class.R   (from the repo root)
 # ---------------------------------------------------------------------------
 suppressMessages({
@@ -48,9 +52,20 @@ char <- c("BT", "DV", "BTxDV", "DVxBT", "CHAR")   # pooled in the sensitivity ta
 table_read <- Sys.getenv("TABLE", "bcfishobs.observations")
 f_units <- "data/fiss_site_species.csv"
 f_sites <- "data/fdis/build/sites.rds"
-f_out <- "data/fiss_bcfishobs_class.csv"
-path_log <- .knw_free_path(file.path("scripts/logs/fdis",
-                                     paste0(format(Sys.Date(), "%Y%m%d"), "_workbook_bcfishobs_class.txt")))
+# the output is named from the table read, so a reading of another load never overwrites the snapshot's (#384)
+load_date <- regmatches(table_read, regexec("^bcfishobs_([0-9]{8})\\.observations$", table_read))[[1]][2]
+if (identical(table_read, "bcfishobs.observations")) {
+  f_out <- "data/fiss_bcfishobs_class.csv"
+  log_tag <- ""
+} else if (!is.na(load_date)) {
+  f_out <- sprintf("data/fiss_bcfishobs_class_%s.csv", load_date)
+  log_tag <- paste0("-bcfishobs_", load_date)
+} else {
+  stop("TABLE is bcfishobs.observations or bcfishobs_<yyyymmdd>.observations, not ", table_read, call. = FALSE)
+}
+# named on the clock the log stamps inside it, UTC
+log_name <- paste0(format(Sys.time(), "%Y%m%d", tz = "UTC"), "_workbook_bcfishobs_class", log_tag, ".txt")
+path_log <- .knw_free_path(file.path("scripts/logs/fdis", log_name))
 log_lines <- character()
 say <- function(...) {
   x <- sprintf(...)
@@ -77,8 +92,20 @@ units <- read_csv(f_units, show_col_types = FALSE,
 repeats <- read_csv("data/fdis_repeat_surveys.csv", show_col_types = FALSE, col_types = cols(.default = "c"))
 coll_of <- function(site_visit) as.integer(sub("_.*$", "", site_visit))
 export_coll <- sort(unique(c(coll_of(readRDS(f_sites)$site_visit), coll_of(repeats$site_visit))))
-say("Workbook records against bcfishobs (#333), %s; knowledge %s", format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"),
-    substr(system2("git", c("rev-parse", "HEAD"), stdout = TRUE), 1, 8))
+# the commit the log names holds the code that ran only when the tree is clean: say so when it is not
+# git's answers, stopping on a failure: a failed status would otherwise read as a clean tree
+git_out <- function(args) {
+  out <- suppressWarnings(system2("git", args, stdout = TRUE))
+  if (!is.null(attr(out, "status"))) stop("git ", paste(args, collapse = " "), " failed", call. = FALSE)
+  out
+}
+# the code and tracked tables it reads, untracked files counted: load_all() sources a new file under R/ as readily as a
+# tracked one (data/'s ignored caches do not show)
+dirty <- length(git_out(c("status", "--porcelain", "--untracked-files=all", "--", "R", "data",
+                          "data-raw/workbook_bcfishobs_class.R"))) > 0
+say("Workbook records against bcfishobs (#333), %s; knowledge %s%s", format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"),
+    substr(git_out(c("rev-parse", "HEAD")), 1, 8),
+    if (dirty) " with uncommitted changes to the code or tables it reads" else "")
 say("Inputs: %s (%d rows, md5 %s); the export's collections from %s (md5 %s, the ledger %s) and its repeat copies: %d",
     f_units, nrow(units), substr(unname(tools::md5sum(f_units)), 1, 8), f_sites, substr(md5_sites, 1, 8),
     rec$evidence_ledger[1], length(export_coll))
@@ -87,9 +114,20 @@ unreachable <- function(e) stop("database unreachable (PG* or PGSERVICE): ", con
 conn <- tryCatch(DBI::dbConnect(RPostgres::Postgres()), error = unreachable)
 tbl <- knowledge:::.knw_bcfishobs_table(conn, table_read)
 snap <- DBI::dbGetQuery(conn, paste0("SELECT count(*)::integer AS n, max(observation_date) FILTER ",
-                                     "(WHERE observation_date <= current_date) AS newest FROM ", tbl))
-say("bcfishobs: %s, %s records, newest real observation_date %s", table_read, format(snap$n, big.mark = ","),
-    format(snap$newest))
+                                     "(WHERE observation_date <= current_date) AS newest, current_database() AS db ",
+                                     "FROM ", tbl))
+say("bcfishobs: %s in database %s, %s records, newest real observation_date %s", table_read, snap$db,
+    format(snap$n, big.mark = ","), format(snap$newest))
+if (!identical(table_read, "bcfishobs.observations")) {
+  # a fresh load against the database's snapshot, by key (#384)
+  snap0 <- knowledge:::.knw_bcfishobs_table(conn, "bcfishobs.observations")
+  keys <- DBI::dbGetQuery(conn, paste0(
+    "SELECT (SELECT count(*) FROM ", tbl, " n WHERE NOT EXISTS (SELECT 1 FROM ", snap0,
+    " o WHERE o.observation_key = n.observation_key))::integer AS added, (SELECT count(*) FROM ", snap0,
+    " o WHERE NOT EXISTS (SELECT 1 FROM ", tbl, " n WHERE n.observation_key = o.observation_key))::integer AS dropped"))
+  say("Against bcfishobs.observations by observation_key: %s records added, %s dropped",
+      format(keys$added, big.mark = ","), format(keys$dropped, big.mark = ","))
+}
 res <- knw_bcfishobs_match_workbook(conn, units, export_coll, distance_m = distance_m, days = days, table = table_read)
 # the sensitivity table reads the same records once, through the same core
 reports <- unique(stats::na.omit(units$report_id))
@@ -160,6 +198,29 @@ block("The classes against 0250's FDIS judgement (in_fdis: the site is an FDIS s
       wide(un, "in_fdis"))
 say("In the export by 0250's judgement but matching no bcfishobs record: %d units",
     sum(un$in_fdis & un$class == "not_in_bcfishobs"))
+# why (#384): whether the table holds any record of the unit's report on its day within the match distance, under
+# another species (the site is there, not this species: absent from the layer or coded otherwise), or none at all (the
+# report's records for that site and day are not in the table)
+fd_un <- un |>
+  filter(in_fdis, class == "not_in_bcfishobs") |>
+  left_join(distinct(units, site_key, utm_zone, utm_easting, utm_northing), by = "site_key")
+ob_day <- obs |> mutate(observation_date = as.Date(observation_date), report_id = as.character(report_id))
+fd_un$other_species <- vapply(seq_len(nrow(fd_un)), function(i) {
+  o <- ob_day[ob_day$report_id %in% fd_un$report_id[i] & ob_day$utm_zone %in% fd_un$utm_zone[i] &
+                ob_day$observation_date %in% fd_un$date[i], ]
+  d <- sqrt((o$utm_easting - fd_un$utm_easting[i])^2 + (o$utm_northing - fd_un$utm_northing[i])^2)
+  sp <- sort(unique(o$species_code[!is.na(d) & d <= distance_m]), method = "radix")
+  if (length(sp)) paste(sp, collapse = "; ") else NA_character_
+}, character(1))
+block("Those units by whether the table holds a record of their report there on their day under another species",
+      fd_un |> mutate(reading = if_else(is.na(other_species), "no record of the report there that day",
+                                        "records of other species there that day, none of this one")) |>
+        count(reading, name = "units"))
+block("Those with records of other species there: the unit's species against theirs, most frequent first",
+      fd_un |>
+        filter(!is.na(other_species)) |>
+        count(species_code, records = other_species, sort = TRUE) |>
+        head(25))
 
 # ---- the sensitivity table ---------------------------------------------------------------
 sens <- expand.grid(days = c(0, 1), distance_m = c(50, 100, 250), pool_char = c(FALSE, TRUE))
@@ -193,12 +254,22 @@ s2 <- bind_rows(lapply(s2_files, read_csv, show_col_types = FALSE, col_types = c
 eff <- knw_fiss_visits(probe, s2) |>
   transmute(site_key = site_visit, ef_seconds = fishing_time_s, ef_area_m2 = area_m2,
             ef_fished_length_m = fished_length_m)
+# a unit's estimated totals (#391), on the unit key the matcher builds: the code, else the label
+est <- units |>
+  mutate(species_code = coalesce(species_code, species)) |>
+  group_by(site_key, species_code) |>
+  summarise(n_estimated = if (all(is.na(n_estimated))) NA_real_ else sum(n_estimated, na.rm = TRUE), .groups = "drop")
 out <- cl |>
+  left_join(est, by = c("site_key", "species_code")) |>
+  relocate(n_estimated, .after = n_caught) |>
   left_join(eff, by = "site_key") |>
   mutate(across(c(ef_seconds, ef_area_m2, ef_fished_length_m),
                 ~ if_else(grepl("(^|; )electrofishing(;|$)", methods), .x, NA_real_)),
          distance_m = round(distance_m, 1))
-stopifnot(nrow(out) == nrow(cl))
+stopifnot(nrow(out) == nrow(cl),
+          "the class table's estimated totals differ from those of data/fiss_site_species.csv" =
+            isTRUE(all.equal(sum(distinct(out, site_key, species_code, n_estimated)$n_estimated, na.rm = TRUE),
+                             sum(units$n_estimated, na.rm = TRUE))))
 say("Units fished by electrofishing with an effort read (knw_fiss_visits()): %d of %d",
     n_distinct(paste(out$site_key, out$species_code)[!is.na(out$ef_seconds) | !is.na(out$ef_area_m2)]),
     n_distinct(paste(out$site_key, out$species_code)[grepl("(^|; )electrofishing(;|$)", out$methods)]))
