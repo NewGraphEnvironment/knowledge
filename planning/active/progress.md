@@ -69,5 +69,5 @@ mandate; the merge stays with me.
 - Completed: map baseline; map script's cred branch, group column, harvest group check, `STORES=`/`OUT=`; map rerun
   (equal but the new column); `0154` reads key, group and report id from the map (byte-identical on harvest);
   both branches run on `pine`, both guards shown to fire.
-- Commits: 6a6c4c0d.. (map script), 0cc985d6 (map), this commit (0154)
+- Commits: 9e9bfc91 (map script), 0cc985d6 (map), ccb910ef (0154)
 - Next: Phase 2 once PR #424 has merged and synced.

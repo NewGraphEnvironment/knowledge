@@ -111,7 +111,7 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
   "Decided at the gate", move them out of `## Open decisions`, and revise Phases 1 to 4 to the answers (the phases
   below are written for 1a, 2a, 3a, 4a and 5a).
 - [x] Tick the #407 line of #374's body (merged in PR #423).
-- [ ] Wait for PR #424 to merge, then `git fetch -q origin && git merge origin/main`, and confirm Zotero has synced its
+- [x] Wait for PR #424 to merge, then `git fetch -q origin && git merge origin/main`, and confirm Zotero has synced its
   writes (`2ZK7KDZI`'s attachment is the OCRed file).
 - [x] Pull `fraser` into this worktree's `data/rag/` from the bucket (`cred::crd_store_connect("fraser", dir =
   "data/rag")`), never from the main checkout's copy (a stale July file, md5 `642d874e`); check its md5 is the
@@ -148,7 +148,7 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
 
 ## Phase 2: Build, compare, push
 
-- [ ] `data-raw/store_rebuild_compare.R` (decided above): committed before it runs; reads `RAG_DIR`'s
+- [x] `data-raw/store_rebuild_compare.R` (decided above): committed before it runs; reads `RAG_DIR`'s
   `fraser_harvest.duckdb` with the committed key map (no `ambiguous` or `none` row, `store_md5` the harvest copy's), the
   rebuilt `fraser.duckdb` with its item record, and the Zotero snapshot for the build list's live PDFs.
 - [ ] `ACTION=build STORE=fraser COLLECTIONS=XC9H2B6Q,KVAZMDU9,8PE924W9,TD384BBA,6MAEDJJK,9GE8WK2K,E8SC2MAW,JVPHQ8KK,UKKDUN7W,977GE58E OVERWRITE=TRUE Rscript scripts/0150-store.R`,
