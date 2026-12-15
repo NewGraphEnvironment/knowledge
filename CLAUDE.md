@@ -58,11 +58,19 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   reads the ledger the published tables name (`knw_run_ledger()`), and refuses on a machine whose `data/fdis/derived`
   is not that build's evidence. `tests/testthat/test-settings-register.R` fails when a register value and the code
   disagree: change both together, and add a row for any new number that shapes a result (the test cannot see one with
-  no row). Beside it, `inst/method/baselines.csv` (#139, #280) is the baselines register: one row per species × stage × part
-  of link's `default` rule we stand behind, with the link version that holds it (or `proposed`), its sources
+  no row). Beside it, `inst/method/baselines.csv` (#139, #280, #331) is the baselines register: one row per species × stage × part
+  of link's `default` rule we stand behind (grayling's and chinook's six each), with the link version that holds it (or `proposed`), its sources
   (`literature_evidence:<row>`, `gr_use:<response>:<variable>:<class>`, `hagen_segments`, `borrowed:`, `start`), purpose
   and standing; `test-baselines-register.R` holds each row with a version to link's `default` at tag `v<version>` in the
-  checkout `LINK_REPO` names (default `../link`), and `0320 START=register` (DEV only) reads the tuning's start from it. `test-vignette-data.R` holds `settings.csv` to the copy in `method.rds` on every column the article prints
+  checkout `LINK_REPO` names (default `../link`), and `0320 START=register` (DEV only) reads the tuning's start from it. A cited literature row must match its register row's species, stage (an
+  `overwintering` row is not rearing) and parameter, and every row it cites or names is read against its PDF first (#331).
+  Beside them, `inst/method/checks.csv` is the check register (#232): the tuning's stability checks in the order every
+  research page prints them, each with the tables and columns it reads, what it counts, its question and its value,
+  limit and direction as R expressions over the tracked tables and existing `settings.csv` keys (a check with no
+  comparator is `reported`, and a stage the comparison does not run, BT spawning's catch rates, is `NA`). It adds no
+  setting, so `method.rds` does not stale; `R/checks_register.R` reads, checks and evaluates it, and
+  `test-checks-register.R` holds it on its own, on made-up tables and on the seven keys' real ones.
+  `test-vignette-data.R` holds `settings.csv` to the copy in `method.rds` on every column the article prints
   (all but `where` and `note`), so a changed value, label, unit, step, source, tested or issue, or a row added or
   removed, stales the bundle and a moved `where` path does not (#118). `method.rds` pins each grade table's tracked record (`data/tune/<key>_grades_record.csv`), not the table
   (#119), and the md5s of the ignored evidence it was built from, which `test-vignette-data.R` checks wherever they
@@ -99,13 +107,39 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   md5s differ (a promotion onto a new evidence build) or when their key sets differ. Its glossary closes it. Its book quotes are checked against the PDF
   pages by `MD=vignettes/tuning-bayesian-practice.Rmd Rscript data-raw/bayesian_alignment_check.R`; rerun that after
   any change to its quotes.
+- `research/tuning/` — one generated research page per tuned key, `<species>_<stage>.md` (chinook rearing and bull
+  trout's two so far; the other tuned keys follow, #211, #232, #413), and `README.md`, the table across every key with a summary. `data-raw/tuning_reports.R`
+  (`KEYS=`) writes them through `R/tuning_report.R` from the tracked tables and a hand-written block per page,
+  `research/tuning/blocks/<page>.yml` (`_opening.md` is the README's opening). A block's prose types no digit outside a
+  placeholder, `{expression}` over the facts, nor inside one bar a cited row's number or a formatter's digits (a typed
+  digit stops the generator, bar an issue reference or a literal the block allows with its reason; a number word or a
+  base R value is not caught); its expectations must each return one `TRUE`, and test only the claims written for; a literature row it cites
+  is held to its eight fields and its line's md5, and read against its PDF before it is cited. The generator refuses a
+  summary, grade record or thresholds rows of another run or rule and a comparison of another rule or link commit (the
+  key's `_checks.csv` is not refused), refuses a declared source that is untracked or outside the tree, writes nothing on a refusal, takes the
+  comparison's totals from its `ALL` row, and prints no floodplain hectares: it says they are withheld unless every row
+  of `data/compare/floodplain.csv` for the key names this tuning run, and that it does not yet print them when they do. It
+  words a page by the summary's `response` (rearing's catch, spawning's spawner evidence; any other stops), and refuses
+  graded km that disagree with the grade's verdict, a `change_pct` that is not finite where `default` draws km (a group where
+  it draws none is named and left out of the range), a blank threshold the pick does not explain and a gain through an allowance
+  the pick lacks (#413). A page carries no wall-clock date (its `Verified` date is its tuning run's) and pins the md5 of the files it reads,
+  the register's tables (from `checks.csv`'s `tables`) and its generator's code among them, and whether its article exists; the README carries no pins;
+  `test-tuning-report.R` holds every committed page and the README to a fresh run, byte for byte, where `research/` and
+  `data/` exist. A page names its figures in #398 and, until then, the article's. Edit the block, never the page. A block written from another
+  key's carries that key's assumptions (chinook's: a juvenile-only catch, every group drawing `default` km): read each of its sentences against this key's code and rows, which #413's review found one at
+  a time over four rounds.
 - `scripts/` — the run order (`scripts/README.md`), calling the package (`pkgload::load_all()` from
   the root) and `cred`. Legacy literals in scripts are fixed forward as they are touched.
 - `data/<wsg>/` — per-group snapshots (csv/md) and small spatial deliverables (gpkg/kml). Tracked.
 - `data/` root — cross-group tier: `corpus_tags.csv`, `priority_farmed_all.csv`,
-  `zotero_key_map.csv`, `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
+  `zotero_key_map.csv` (`data-raw/store_key_map.R`: one row per document of `fraser`, joined to its Zotero item where
+  one is found, #338; `pine` and `peace` left it when cred rebuilt them, #375, #376), `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
   no-fish sites of every group `0220` parsed, and one polygon per group with its counts, each row stamped with the
-  commit that built them; report repos read them from the raw URL at a commit, #248), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35), `life_history_timing.csv` (seeded by `0260`,
+  commit that built them; report repos read them from the raw URL at a commit, #248), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35),
+  `fiss_site_species.csv` (every workbook site × species × method `0250` reads, all species, with its dates, UTM and
+  FDIS judgement) and `fiss_bcfishobs_class.csv` (each workbook site × species classed against bcfishobs by
+  `knw_bcfishobs_match_workbook()`, one row per unit and matched record; `data-raw/workbook_bcfishobs_class.R`, #333; a
+  fresh bcfishobs load's reading is `fiss_bcfishobs_class_<yyyymmdd>.csv`, #384), `life_history_timing.csv` (seeded by `0260`,
   then hand-edited; read with `knw_timing_read()`), `literature_evidence.csv` (cited habitat-threshold
   values with verbatim quotes, read with `knw_literature_read()`, gated by `0280`; a row stating an
   intrinsic-potential model's threshold carries that model's `model_id`; a temperature, air-temperature or
@@ -124,7 +158,7 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   effort-corrected, with stream-bootstrap intervals; `data-raw/grayling_use.R`, `research/grayling_habitat.md`, #140),
   `ch_rule_{tune,curves,flips,compare,checks,change}.csv` (the tuned CH rearing rule: every rule's held-out
   score on the main reading, with each other reading's region and picks, the GAM curves, flow-source flips, and the rule beside `default` on link's segments; `0296`-`0298`,
-  `research/chinook_rearing_tuned.md`),
+  #54's record, archived at `planning/archive/2026-10-issue-54-chinook-rearing-tuned/chinook_rearing_tuned.md`),
   and
   `habitat_modelling_{members,additions}.csv` (what `0270` puts in the group's `Fisheries/habitat_modelling`
   collection, which with the species collections feeds the `habitat_modelling` store), and
@@ -144,6 +178,10 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `coho_{members,additions}.csv` (the same for `species/coho`, the sole input of the `coho` store and one of
   `habitat_modelling`'s: the core coho freshwater habitat and life-history literature, the DFO Interior Fraser coho
   assessments, COSEWIC 2002 and 2016, and the reports behind upper Fraser coho records; #284), and
+  `sockeye_kokanee_{members,additions}.csv` (the same for `species/sockeye_kokanee`, the sole input of the
+  `sockeye_kokanee` store and one of `habitat_modelling`'s: telling kokanee from juvenile sockeye, kokanee above
+  barriers and in sockeye lakes, introduced kokanee, and the core life history of both forms; hand-curated, so the
+  files list what the build ensured, and 0270 never removes a member; #304), and
   `passage_limits_{members,additions}.csv` (what `0270 --collection passage_limits --parent ESNB4BQB` puts in
   `Fisheries/Fish Passage/passage_limits`, the sole input of the `fish_passage` store: the sources of link's access
   gradients and the leap and speed behind them; the rest of `Fisheries/Fish Passage` stays out; #234), and
@@ -229,10 +267,14 @@ client or project identifiers and no home paths; the `planning/archive/` and `sc
 before then are left as they were. Context that needs any of them belongs in a private coordination
 repo, not here. Credentials come from the environment (`PG*`, `ZOTERO_API_KEY` or the file `ZOTERO_API_KEY_FILE` names,
 AWS). The #56
-archive's `public_sweep.py` is the check: it searches tracked files outside `planning/archive/` and
+public sweep, `data-raw/public_sweep.py` (moved from the #56 archive by #411), is the check: it searches tracked files outside `planning/archive/` and
 `scripts/logs/` (`planning/active/` for client slugs and local paths only), issue and PR text,
 retitles and a branch's commit messages, and with `history` every earlier revision GitHub keeps.
-Its patterns are a list, not the class: a new kind of identifier needs a new pattern.
+Its patterns are a list, not the class: a new kind of identifier needs a new pattern. In the tree scan a new allowance for a measured false
+positive is a (file, text) pair in the script's `ALLOWED`, never a whole file or pattern: a file name or URL allowance covers
+that one token, and a text allowance (a model object's name in a test, one record id in a table) every occurrence of that
+text in its file, so anything else, in an allowed file or another, still shows. The other modes read no `ALLOWED`: issue,
+PR and commit text must not spell an allowed token.
 
 Tracked data from other sources carries their terms, and `inst/NOTICE.md` lists each source with its files (it
 installs with the package because `inst/vignette-data/` ships Freshwater Atlas geometry). A new tracked source
@@ -258,7 +300,7 @@ A push that failed partway (a dropped connection) leaves the same state, so read
 connect: #172's reconnect after one replaced an updated `habitat_modelling` with the older bucket copy. To bring a
 cred-built store up to date after a library change, `0150 ACTION=update` with the store's whole build list
 (`scripts/README.md`): cred's `crd_store_update()` drops every document outside the keys it is given, so `0150` refuses
-a store holding any document from outside Zotero storage (`fraser`, `peace`, `pine`). From cred 0.8.1 an update
+a store holding any document from outside Zotero storage (`fraser`). From cred 0.8.1 an update
 writes the store into a fresh file, the size a fresh build would be (NewGraphEnvironment/cred#48; before it, #194's
 updates left 32 to 76 % of their blocks free, `habitat_modelling` 3.6 GiB holding 0.9, and an updated store was rebuilt
 before its push); `scripts/README.md`'s `ACTION=update` bullet says what a rebuild reads that an update does not.
@@ -267,11 +309,17 @@ before its push); `scripts/README.md`'s `ACTION=update` bullet says what a rebui
 names each document by its attachment's path (`storage/<attachment key>/<file>`), which `crd_search()` resolves back to
 a citation key. From cred 0.13.0 it also records each document's parent item, library, attachment and version (#14),
 and `0150 ACTION=check` (`crd_store_check()`) compares that record with Zotero now: a store built before reads
-`not_recorded` until it is rebuilt or updated, and an update records kept documents' items but reads no page range. The path stays the document's
+`not_recorded` until it is rebuilt or updated, and an update records kept documents' items but reads no page range
+(nor a newer item version: a kept document whose item was edited reads `changed` until a rebuild, #357, #382). The path stays the document's
 identity. That is a different identity from the harvest's `<EXTENT>__<reportId>.pdf`, which
-`0152`–`0156` parse out of `origin` for watershed-group attribution. A key-named store needs
-`data/zotero_key_map.csv` to join the farm. `peace.duckdb` is key-named and never deduped; the
-manifest entry says so.
+`0152`–`0156` parse out of `origin` for watershed-group attribution. `fraser`, the one store cred did not build,
+carries no item record: `data/zotero_key_map.csv`, which `data-raw/store_key_map.R` writes, joins each of its
+documents to its Zotero item and report id where one is found (`ambiguous` and `none` rows say where not), and says
+which copy that is not harvest-named holds the same text as its harvest-named twin (`twin_same`, the only copies
+`0156` drops, #338; each row names the store copy it was read from, `store_md5`, and `0154` and `0156` refuse
+another). `pine` and `peace` are cred-built from collections of their own under Fisheries (#375, #376), `peace`'s
+holding New Graph's five Peace and Parsnip reports on their own group items, the four whose repositories publish a PDF
+with that PDF.
 
 ### Read `zotero.sqlite` from a guarded copy while Zotero runs
 
@@ -287,13 +335,13 @@ moves the `-wal`'s mtime while the main file's stays put (#127). cred 0.12.0's `
 copies the main file with its `-wal`, keeps the pair only when both files' size and mtime held across the copy, and
 folds the log into the copy; a cred build, update or check takes it whenever the `-wal` holds anything (the keys
 `crd_search()` names fall back to the live file, with a warning, when the copy is refused), and `0150`'s
-`collection_keys()` reads through it (#306). `0270`'s `db()` (Python) and `0280`'s `snapshot()` (until #337) keep their
+`collection_keys()` and `0280` read through it (#306, #337). `0270`'s `db()` (Python) alone keeps its
 own guard: the pair copied (not the `-shm`, which SQLite rebuilds), kept only when both files' mtime and size and the
 header's journal mode are unchanged across the copy, no rollback journal is open, and the copy opens and passes
 `quick_check`. The header change counter is no guard: SQLite did not bump it per commit in Zotero's exclusive mode,
-and need not in WAL mode. `data-raw/zotero_copy_check.R` runs cred's snapshot and read path and the two scripts' guards
+and need not in WAL mode. `data-raw/zotero_copy_check.R` runs cred's snapshot and read path and `0270`'s guard
 on fixtures whose `-wal` holds rows the main file lacks; what each piece of the guard is for, measured by removing it
-from the scripts' guards, and cred's guard measured on the same fixtures, interference and stress, are
+from the three scripts' guards as they stood on 2026-10-31, and cred's guard measured on the same fixtures, interference and stress, are
 `research/zotero_database.md`. After a Web API write (`0275`, `0270`),
 build only once Zotero has synced it: a `replace` keeps the citation key, so a build before the sync takes the old
 attachment again and gives no sign (#217, 2026-11-21). From cred 0.9.0 a push's dry run prints only the pushed store's
@@ -312,8 +360,10 @@ of an item ingested (0.5.0, NewGraphEnvironment/cred#40); `0150` passes the grou
 ### An EcoCat report is several documents
 
 3 to 19 per report. The harvest workflows take only the first PDF, so the store holds one
-document's text per report and the first PDF is not always the main report. `0153` files all of
-them to Zotero. Widening the harvest is open work.
+document's text per report and the first PDF is not always the main report. `0153` files each report's main
+PDF and its data files to Zotero, every document its page lists with `--all-docs`; a report already filed is skipped by a
+normal run, so `--top-up` (#407) visits the filed ones and attaches the data files their page lists and their parent lacks
+(never a PDF). Widening the harvest is open work.
 
 ### Reconcile per crossing, not per report
 
@@ -361,7 +411,9 @@ the group by DOI before chasing the paper; the Web API's `/items` omits trashed 
 copy shows only as a parent key. Merge through the Web API (PATCH the attachment's `parentItem`, the
 kept item's `collections` and `relations: {"dc:replaces": [...]}`, then `deleted: 1` on the duplicate
 and the empty attachment). The document joins a store at its next `0150 ACTION=update` with the store's whole
-build list (cred 0.7.0, NewGraphEnvironment/cred#44).
+build list (cred 0.7.0, NewGraphEnvironment/cred#44). Before trashing either copy of a pair, search the organisation's repositories for
+both citation keys (a local grep of every checkout, and GitHub code search): a key a report's committed `.bib` cites
+keeps building from that file, and fails only when the report next rebuilds its bibliography from Zotero (#357).
 
 ### The FDIS electrofishing export: public as received, and richer than the public layers
 
@@ -569,7 +621,8 @@ Fraser, Peace and Columbia and skips order-8+ mainstems (`research/modelled_disc
 ### Reading the tuning's stability checks: say what each one counts
 
 The checks answer different questions, and #67's article needed four review rounds to stop quoting them past what
-they show:
+they show. The check register (`inst/method/checks.csv`, #232) holds each with what it counts and the way it points,
+and the generated pages print it in that order:
 - **Exact rule or component.** `seeds_same_rec` and a rule's `boot_rec_share` in `<key>_tune.csv` count the exact rule;
   `boot_rec_share` in `grad_ext/<key>_by_grad.csv` counts any rule at that gradient. On #67's 30 % ladder the exact
   15 % rule came back on 0 of 4 seeds while all 4 picked a 15 % limit, and the published 9 % rule was itself the
@@ -793,7 +846,9 @@ published numbers also moves pins it cannot revise
 (`test-tune_repick.R`'s 1.96 picks, `test-vignette-data.R`'s key count and funnel, the articles' inline checks,
 among them the Bayesian-practice article's on which keys drop more than half their groups, which the gate withholds
 and chinook rearing's split of groups by outcome) and
-the `research/` prose that quotes them: those, and the articles' review, follow it by hand.
+the `research/` prose that quotes them: those, and the articles' review, follow it by hand. The generated pages of
+`research/tuning/` are rerun, not revised: `data-raw/tuning_reports.R` after the promotion, since
+`test-tuning-report.R` fails until the committed pages equal a fresh run (#232).
 
 **Run R from the repo root, and never add a project-level `.Renviron` here.** R loads a
 project `.Renviron` *instead of* `~/.Renviron`, not in addition to it, so one silently empties
@@ -939,13 +994,12 @@ mid-flight edit and a real regression look identical in a summary line. **A comm
 ### Spawning is your call, not the user's
 
 Deciding to spawn a subagent is an engineering judgment, the same kind as choosing
-to write a test or run a grep. **Do not ask permission for it.** The user is usually not
-positioned to answer, and under **Always Away** the work stalls until they wake up, for an
-answer that was yours to make.
+to write a test or run a grep. **Do not ask permission for it.** Under **Always Away** the work
+stalls until the user wakes up, for an answer that was yours to make.
 
 This does not soften `karpathy.md` §1's asks — *"if uncertain, ask"*. Those are about
 **what the user wants**: intent, scope, an ambiguous requirement, a tradeoff only they can
-weigh. This is about **how you carry it out**. Ask about intent; decide about mechanism.
+weigh. Ask about intent; decide about mechanism.
 
 #### Standing authorization: the harness bars the Agent tool by default on Opus 5
 
@@ -988,7 +1042,7 @@ precondition. If a result must precede the next step, run it synchronously
 
 With nothing of the task left while a review or a long run is in flight, wait or finish without
 asking, and name the free moves (`planning/backlog.md`, `umbrella.sh next`) in the report. A
-waiting session starts none; a move starts in a fresh session.
+waiting session starts none.
 
 *7 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
@@ -1255,18 +1309,19 @@ session reads the body, not this conversation.
 ### What still interrupts, and where it goes
 
 A decision that permanently shapes stored data — a key, an identifier, a schema
-choice, a deprecation shim versus a hard rename — is the user's, and it goes to the
+choice, a shim or a hard rename — goes to the user at the
 **plan gate**, batched, as two or three concrete options with the recommended one
-first and the consequence stated, including a word or field an upstream contract lacks. Found mid-run, it is still the user's:
-ask it the same way, commit, and continue on the phases that do not depend on it
+first and the consequence stated, including a word or field an upstream contract lacks. Found mid-run, still theirs:
+ask it the same way, commit, and go on with the phases that do not need it
 (`planning.md`, "When Something Keeps Failing": escalating is not stopping).
 
 In plan mode, ask the "this changes what I build" forks together before `ExitPlanMode`.
 **Ask only a real fork** (stored data, a post outside our repos, a machine change bar the first-party install `newgraph.md` allows, a merge, scope
 and priority); do anything else and report it. A question opens with what is happening (what
-started, where, what it does first) and a link to catch up from, then the options.
+started, where, what it does first), a link to catch up from, then the options. A count it
+quotes names what it counts.
 
-*8 lines of evidence for this rule are in `conventions/agent-operations.md`.*
+*9 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
 ### Record the owner's answers; promote a class only on the record
 
@@ -1329,11 +1384,12 @@ rather than propose (no imperative, a polite one included), and leave them every
 
 ### Review and thank outside PRs
 
-Edit the default `CONTRIBUTING.md` in `NewGraphEnvironment/.github`. Review outside pull requests
-as ours, asking for `Assisted-by:` if AI helped; thank the author in `NEWS.md` where kept, and as
-`ctb` if substantial.
+Default contributor files: `NewGraphEnvironment/.github`. Review an outside PR as ours, by its
+template: first ask, once, when "AI use" is blank or missing, and for `Assisted-by:` where it names
+a tool a commit lacks; then close what the guide says we may, with its reason. Thank in `NEWS.md`
+where kept, `ctb` if we judge it earned.
 
-*4 lines of evidence for this rule are in `conventions/agent-operations.md`.*
+*5 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
 ### Credit Claude; a session link only on a cloud PR in a private repo
 
@@ -3068,7 +3124,7 @@ reconciliation, every time.
 **How to apply:** `gh issue view N --json body -q .body` into a file, revise,
 `gh issue edit N --body-file`. Name what changed and why when the correction is
 load-bearing — the goal is a body that reads correctly top to bottom, not an
-erasure of history. Comments are for genuine commentary: a merge notice, a
+erasure of history (a public scrub names neither, below). Comments are for genuine commentary: a merge notice, a
 cross-repo pointer, a question. Applies to PR bodies too. Commit messages are
 immutable history and are never rewritten this way.
 
@@ -3137,6 +3193,13 @@ organisation, and it names internal work as it does so.
 - **One exception: the R&D tracking cross-reference.** `/gh-pr-push` writes it into PR
   bodies, resolved from the tracking issues' titles. It stays: it is deliberate claim
   tagging, and the only private pointer this rule allows.
+- **Say what is built and where it goes, never why work is kept private or when it opens:**
+  licence questions about others' data, those reasons and plans to open it stay in private records.
+- **Name the work, not a campaign** ("habitat map", not "publish").
+- **Write about another project's work as its maintainer would read it:** what we do with it,
+  never a review of their licence or choices.
+- **A scrub's public trace is neutral:** its commit, PR, issue, NEWS and `planning/` describe
+  the change ("tighten descriptions"), never what was removed or why.
 - **A scrub covers the surfaces you were editing; re-grep the others before merging.** The
   issue body is drafted at plan time and the code later, so scrubbing the tree and the PR
   body leaves the body untouched. `/gh-pr-merge` step 3b is the moment to grep it, then
@@ -3160,7 +3223,7 @@ This is the public-repo half of the rule that keeps project and client identifie
 public text. Both apply wherever the destination is public, whichever repo the session is
 running in.
 
-*22 lines of evidence for this rule are in `conventions/feature-workflow.md`.*
+*29 lines of evidence for this rule are in `conventions/feature-workflow.md`.*
 
 
 # LLM Behavioral Guidelines

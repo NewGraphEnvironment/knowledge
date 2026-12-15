@@ -1,0 +1,283 @@
+### store=fraser query=telling juvenile kokanee from juvenile sockeye in lake surveys
+Downloaded fraser (283 docs, 22883 chunks, embedded with nomic-embed-text (ollama)).
+# A tibble: 8 × 13
+  citation_key item_key library origin     chunk_id  start    end  page page_end
+  <chr>        <chr>    <chr>   <chr>         <int>  <int>  <int> <int>    <int>
+1 <NA>         <NA>     <NA>    /private/…    14478  26611  27772    NA       NA
+2 <NA>         <NA>     <NA>    /private/…    19629  18390  20064    NA       NA
+3 <NA>         <NA>     <NA>    /private/…    18693 153568 156025    NA       NA
+4 <NA>         <NA>     <NA>    /private/…    21723   3176   4805    NA       NA
+5 <NA>         <NA>     <NA>    /private/…    22795  17438  19202    NA       NA
+6 <NA>         <NA>     <NA>    /private/…    22131   1631   3186    NA       NA
+7 <NA>         <NA>     <NA>    /private/…    22091  55374  56638    NA       NA
+8 <NA>         <NA>     <NA>    /private/…     5320  14443  16024    NA       NA
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=fraser query=kokanee and sockeye in the same lake distinguished by size, gill rakers or genetics
+Opening data/rag/fraser.duckdb unverified (verify = FALSE).
+# A tibble: 6 × 13
+  citation_key item_key library origin chunk_id start   end  page page_end text 
+  <chr>        <chr>    <chr>   <chr>     <int> <int> <int> <int>    <int> <chr>
+1 <NA>         <NA>     <NA>    /priv…    19615  7359  9644    NA       NA "Aqu…
+2 <NA>         <NA>     <NA>    /priv…    19629 18390 20064    NA       NA "Res…
+3 <NA>         <NA>     <NA>    /priv…    19663 45600 48031    NA       NA "Pec…
+4 <NA>         <NA>     <NA>    /priv…    21725  4806  8020    NA       NA "Fig…
+5 <NA>         <NA>     <NA>    /priv…    21147  1581  3244    NA       NA "spa…
+6 <NA>         <NA>     <NA>    /priv…    22091 55374 56638    NA       NA "Kok…
+# ℹ 3 more variables: score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=fraser query=kokanee above a falls or barrier that sockeye cannot pass
+Opening data/rag/fraser.duckdb unverified (verify = FALSE).
+# A tibble: 6 × 13
+  citation_key item_key library origin     chunk_id  start    end  page page_end
+  <chr>        <chr>    <chr>   <chr>         <int>  <int>  <int> <int>    <int>
+1 <NA>         <NA>     <NA>    /private/…    15579  82517  84804    NA       NA
+2 <NA>         <NA>     <NA>    /private/…    19795  23368  24840    NA       NA
+3 <NA>         <NA>     <NA>    /private/…    19832  52843  54373    NA       NA
+4 <NA>         <NA>     <NA>    /private/…    20779  32633  35219    NA       NA
+5 <NA>         <NA>     <NA>    /private/…    20785  37781  39875    NA       NA
+6 <NA>         <NA>     <NA>    /private/…     6050 119345 120854    NA       NA
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=fraser query=kokanee introduced or stocked into a lake or reservoir
+Opening data/rag/fraser.duckdb unverified (verify = FALSE).
+# A tibble: 9 × 13
+  citation_key item_key library origin     chunk_id  start    end  page page_end
+  <chr>        <chr>    <chr>   <chr>         <int>  <int>  <int> <int>    <int>
+1 <NA>         <NA>     <NA>    /private/…     9872  60037  61568    NA       NA
+2 <NA>         <NA>     <NA>    /private/…    10448 521066 522380    NA       NA
+3 <NA>         <NA>     <NA>    /private/…    14478  26611  27772    NA       NA
+4 <NA>         <NA>     <NA>    /private/…    19630  19434  20884    NA       NA
+5 <NA>         <NA>     <NA>    /private/…    17639  38256  39997    NA       NA
+6 <NA>         <NA>     <NA>    /private/…    21723   3176   4805    NA       NA
+7 <NA>         <NA>     <NA>    /private/…    21147   1581   3244    NA       NA
+8 <NA>         <NA>     <NA>    /private/…    22091  55374  57757    NA       NA
+9 <NA>         <NA>     <NA>    /private/…    21488  33740  35216    NA       NA
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=peace query=telling juvenile kokanee from juvenile sockeye in lake surveys
+Downloaded peace (117 docs, 13632 chunks, embedded with nomic-embed-text).
+# A tibble: 5 × 13
+  citation_key item_key library origin     chunk_id  start    end  page page_end
+  <chr>        <chr>    <chr>   <chr>         <int>  <int>  <int> <int>    <int>
+1 <NA>         <NA>     <NA>    data/rag/…     1205  23331  24712    NA       NA
+2 <NA>         <NA>     <NA>    data/rag/…     2991   2394   3878    NA       NA
+3 <NA>         <NA>     <NA>    data/rag/…     3009  16811  19218    NA       NA
+4 <NA>         <NA>     <NA>    data/rag/…     4183  89375  91985    NA       NA
+5 <NA>         <NA>     <NA>    data/rag/…    12712 131245 135188    NA       NA
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=peace query=kokanee and sockeye in the same lake distinguished by size, gill rakers or genetics
+Opening data/rag/peace.duckdb unverified (verify = FALSE).
+# A tibble: 7 × 13
+  citation_key item_key library origin     chunk_id  start    end  page page_end
+  <chr>        <chr>    <chr>   <chr>         <int>  <int>  <int> <int>    <int>
+1 <NA>         <NA>     <NA>    data/rag/…     1205  23331  24712    NA       NA
+2 <NA>         <NA>     <NA>    data/rag/…     3082  75135  76798    NA       NA
+3 <NA>         <NA>     <NA>    data/rag/…     4207 108609 112780    NA       NA
+4 <NA>         <NA>     <NA>    data/rag/…     4216 116031 117595    NA       NA
+5 <NA>         <NA>     <NA>    data/rag/…     4220 119226 120783    NA       NA
+6 <NA>         <NA>     <NA>    data/rag/…     6818  16815  18396    NA       NA
+7 <NA>         <NA>     <NA>    data/rag/…    12713 131959 133616    NA       NA
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=peace query=kokanee above a falls or barrier that sockeye cannot pass
+Opening data/rag/peace.duckdb unverified (verify = FALSE).
+# A tibble: 9 × 13
+  citation_key item_key library origin chunk_id start   end  page page_end text 
+  <chr>        <chr>    <chr>   <chr>     <int> <int> <int> <int>    <int> <chr>
+1 <NA>         <NA>     <NA>    data/…     1205 23331 24712    NA       NA "The…
+2 <NA>         <NA>     <NA>    data/…     2678 21604 23188    NA       NA "At …
+3 <NA>         <NA>     <NA>    data/…     2680 23189 24709    NA       NA "an …
+4 <NA>         <NA>     <NA>    data/…     3009 16811 18395    NA       NA "wil…
+5 <NA>         <NA>     <NA>    data/…     3052 50976 53639    NA       NA "Of …
+6 <NA>         <NA>     <NA>    data/…     4183 89375 91043    NA       NA "The…
+7 <NA>         <NA>     <NA>    data/…     6892 76007 77596    NA       NA "Kok…
+8 <NA>         <NA>     <NA>    data/…     6896 79166 80964    NA       NA "•  …
+9 <NA>         <NA>     <NA>    data/…     6903 84784 86361    NA       NA "Cre…
+# ℹ 3 more variables: score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=peace query=kokanee introduced or stocked into a lake or reservoir
+Opening data/rag/peace.duckdb unverified (verify = FALSE).
+# A tibble: 8 × 13
+  citation_key item_key library origin chunk_id start   end  page page_end text 
+  <chr>        <chr>    <chr>   <chr>     <int> <int> <int> <int>    <int> <chr>
+1 <NA>         <NA>     <NA>    data/…     1996     1  2438    NA       NA "Spa…
+2 <NA>         <NA>     <NA>    data/…     2012 12650 14428    NA       NA "It …
+3 <NA>         <NA>     <NA>    data/…     2990  1628  3878    NA       NA "Mar…
+4 <NA>         <NA>     <NA>    data/…     3015 21603 22999    NA       NA "Thi…
+5 <NA>         <NA>     <NA>    data/…     6818 16815 18396    NA       NA "the…
+6 <NA>         <NA>     <NA>    data/…     6827 24071 25570    NA       NA "In …
+7 <NA>         <NA>     <NA>    data/…     6829 25571 27382    NA       NA "the…
+8 <NA>         <NA>     <NA>    data/…     6896 79166 80964    NA       NA "•  …
+# ℹ 3 more variables: score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=habitat_modelling query=telling juvenile kokanee from juvenile sockeye in lake surveys
+Downloaded habitat_modelling (465 docs, 78762 chunks, embedded with nomic-embed-text).
+# A tibble: 4 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 burton1975Envir… 4KQHNVLE 4733734 /User…    41903  86435  88848    41       49
+2 gottesfeld_rabn… MK6VKBZX 4733734 /User…    46583 210368 212690    66       67
+3 ford_etal1995Li… BYBWUKUG 4733734 /User…     7842  47176  48807    29       31
+4 gottesfeld_rabn… ZVQW88AW 4733734 /User…    17988 210368 212690    66       67
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=habitat_modelling query=kokanee and sockeye in the same lake distinguished by size, gill rakers or genetics
+Opening data/rag/habitat_modelling.duckdb unverified (verify = FALSE).
+# A tibble: 4 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 gottesfeld_rabn… MK6VKBZX 4733734 /User…    46582 209618 212690    66       67
+2 mcphail_carveth… 44PTFGQ3 4733734 /User…     5557 206375 207998   214      217
+3 ford_etal1995Li… BYBWUKUG 4733734 /User…     7837  43125  45644    25       28
+4 gottesfeld_rabn… ZVQW88AW 4733734 /User…    17988 210368 212690    66       67
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=habitat_modelling query=kokanee above a falls or barrier that sockeye cannot pass
+Opening data/rag/habitat_modelling.duckdb unverified (verify = FALSE).
+# A tibble: 5 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 schell2003Brief… G47BESSB 4733734 /User…    31356  78572  80661    26       27
+2 gottesfeld_rabn… MK6VKBZX 4733734 /User…    46583 210368 212690    66       67
+3 roberge_etal200… B3TYJ9I9 4733734 /User…     9446 317619 319264    83       83
+4 ford_etal1995Li… BYBWUKUG 4733734 /User…     7842  47176  48807    29       31
+5 gottesfeld_rabn… ZVQW88AW 4733734 /User…    17988 210368 212690    66       67
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=habitat_modelling query=kokanee introduced or stocked into a lake or reservoir
+Opening data/rag/habitat_modelling.duckdb unverified (verify = FALSE).
+# A tibble: 9 × 13
+  citation_key item_key library origin chunk_id start   end  page page_end text 
+  <chr>        <chr>    <chr>   <chr>     <int> <int> <int> <int>    <int> <chr>
+1 manson2005A… JBPSB4GC 4733734 /User…    62079 90389 92216    53       54 "sum…
+2 manson2005A… JBPSB4GC 4733734 /User…    62082 92921 94594    54       55 "Unl…
+3 ford_etal19… BYBWUKUG 4733734 /User…     7840 45645 47175    28       31 "197…
+4 ford_etal19… BYBWUKUG 4733734 /User…     7892 87197 88821    49       50 "In …
+5 ford_etal19… BYBWUKUG 4733734 /User…     7906 98401 99997    54       55 "H. …
+6 hagen_decke… XKFSH4K9 4733734 /User…    63781 21619 23961    12       13 "int…
+7 andrusak201… ZSSPZU3K 4733734 /User…    64540 23288 24669    11       11 "Kok…
+8 redfishcons… 79BW8FET 4733734 /User…    60739 33480 35081    16       16 "Pot…
+9 andrusak201… HIFNQBGK 4733734 /User…    64131 25622 27287    10       11 "spa…
+# ℹ 3 more variables: score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=bull_trout query=telling juvenile kokanee from juvenile sockeye in lake surveys
+Downloaded bull_trout (173 docs, 25491 chunks, embedded with nomic-embed-text).
+# A tibble: 8 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 arndt2004PostFe… H954VIG5 4733734 /User…    13474  48022  49594    24       24
+2 andrusak2010Kas… ZSSPZU3K 4733734 /User…    15953  23288  24669    11       11
+3 redfishconsulti… 79BW8FET 4733734 /User…    11086  14399  15991     8        9
+4 redfishconsulti… 79BW8FET 4733734 /User…    11207 111204 112818    47       47
+5 gutowsky2014Mov… A5K88VUH 4733734 /User…    14019 103191 105631    70       72
+6 andrusak2010Kas… HIFNQBGK 4733734 /User…    15457  25622  27287    10       11
+7 mcpherson2018Ko… F7VRAT4Z 4733734 /User…    13031   7986   9608     5        5
+8 mcpherson2018Ko… F7VRAT4Z 4733734 /User…    13174 122369 124001    81       84
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=bull_trout query=kokanee and sockeye in the same lake distinguished by size, gill rakers or genetics
+Opening data/rag/bull_trout.duckdb unverified (verify = FALSE).
+# A tibble: 7 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 b_c_ministryofw… 5U2CD244 4733734 /User…     1536  44046  46366    20       23
+2 rieman_mcintyre… W72N3HAG 4733734 /User…     3248 120797 122413    25       30
+3 arndt2004PostFe… H954VIG5 4733734 /User…    13470  44796  46397    23       24
+4 andrusak2010Kas… ZSSPZU3K 4733734 /User…    15953  23288  24669    11       11
+5 ladell2003Ecolo… NSQFVFMG 4733734 /User…    24949 107231 110417    80       82
+6 gutowsky2014Mov… A5K88VUH 4733734 /User…    14021 104780 106414    71       72
+7 andrusak2010Kas… HIFNQBGK 4733734 /User…    15457  25622  27287    10       11
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=bull_trout query=kokanee above a falls or barrier that sockeye cannot pass
+Opening data/rag/bull_trout.duckdb unverified (verify = FALSE).
+# A tibble: 9 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 manson2005Arrow… JBPSB4GC 4733734 /User…    13265  39199  40802    20       25
+2 Distributionlif… BHHDYTJI 4733734 /User…      323  23264  24806    13       14
+3 fernandes_heidt… 3QRPJ879 4733734 /User…    17233  27160  28810    11       12
+4 u_s_fishandwild… E9U3EMXW 4733734 /User…     9716 320802 323126   143      144
+5 u_s_fishandwild… E9U3EMXW 4733734 /User…    10246 744651 746445   343      343
+6 andrusak2010Kas… ZSSPZU3K 4733734 /User…    15953  23288  24669    11       11
+7 ladell2003Ecolo… NSQFVFMG 4733734 /User…    24908  74401  75964    61       64
+8 andrusak2014Bul… 2IGH6IPR 4733734 /User…    16449  53496  55331    23       24
+9 gutowsky2014Mov… A5K88VUH 4733734 /User…    14020 103992 105631    71       72
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=bull_trout query=kokanee introduced or stocked into a lake or reservoir
+Opening data/rag/bull_trout.duckdb unverified (verify = FALSE).
+# A tibble: 8 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 manson2005Arrow… JBPSB4GC 4733734 /User…    13329  90389  92216    53       54
+2 manson2005Arrow… JBPSB4GC 4733734 /User…    13332  92921  94594    54       55
+3 hagenj_spendlow… K87GPBBP 4733734 /User…     2487  66440  67847    35       35
+4 hagen_decker200… XKFSH4K9 4733734 /User…    14831  21619  23961    12       13
+5 andrusak2010Kas… ZSSPZU3K 4733734 /User…    15953  23288  24669    11       11
+6 redfishconsulti… 79BW8FET 4733734 /User…    11110  33480  35081    16       16
+7 redfishconsulti… 79BW8FET 4733734 /User…    11210 113612 115186    48       50
+8 andrusak2010Kas… HIFNQBGK 4733734 /User…    15457  25622  27287    10       11
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=sturgeon query=telling juvenile kokanee from juvenile sockeye in lake surveys
+Downloaded sturgeon (84 docs, 11109 chunks, embedded with nomic-embed-text).
+# A tibble: 5 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 fisheriesandoce… HPFEXX4G 4733734 /User…     8747 131199 132783    51       52
+2 courtier2010Nec… BN6JZHXS 4733734 /User…     6120  25653  28007    14       17
+3 fisheriesandoce… ZPTMFSWW 4733734 /User…     9997  84089  85725    26       26
+4 fisheriesandoce… ZPTMFSWW 4733734 /User…    10256 291173 294333   126      128
+5 fisheriesandoce… ZPTMFSWW 4733734 /User…    10506 491194 494387   198      204
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=sturgeon query=kokanee and sockeye in the same lake distinguished by size, gill rakers or genetics
+Opening data/rag/sturgeon.duckdb unverified (verify = FALSE).
+# A tibble: 8 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 tredger_etal198… AHE9BFQQ 4733734 /User…      141  34398  36043    17       19
+2 carriersekanitr… G3QJ2P7K 4733734 /User…     4434  19986  22389     1       22
+3 carriersekanitr… BUP4UWQN 4733734 /User…     3466  12107  13649     7        7
+4 levy_nicklin201… AFM6VEG9 4733734 /User…      891  92987  94332    57       58
+5 levy_nicklin201… AFM6VEG9 4733734 /User…      941 132840 134301    74       75
+6 courtier2010Nec… BN6JZHXS 4733734 /User…     6120  25653  28007    14       17
+7 fisheriesandoce… ZPTMFSWW 4733734 /User…     9997  84089  85725    26       26
+8 fisheriesandoce… ZPTMFSWW 4733734 /User…    10508 492915 494387   198      204
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=sturgeon query=kokanee above a falls or barrier that sockeye cannot pass
+Opening data/rag/sturgeon.duckdb unverified (verify = FALSE).
+# A tibble: 8 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 tredger_etal198… AHE9BFQQ 4733734 /User…      168  56020  57648    21       24
+2 carriersekanitr… G3QJ2P7K 4733734 /User…     4435  20838  22389     1       22
+3 carriersekanitr… BR9J6BFZ 4733734 /User…     3192  46414  47850    20       21
+4 levy_nicklin201… AFM6VEG9 4733734 /User…      904 102964 105484    62       63
+5 levy_nicklin201… AFM6VEG9 4733734 /User…      940 132102 134301    74       75
+6 courtier2010Nec… BN6JZHXS 4733734 /User…     6120  25653  27246    14       14
+7 fisheriesandoce… ZPTMFSWW 4733734 /User…    10333 352815 354323   140      157
+8 courtier2010200… WBE3EMDT 4733734 /User…     4739  39983  41641    25       26
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+### store=sturgeon query=kokanee introduced or stocked into a lake or reservoir
+Opening data/rag/sturgeon.duckdb unverified (verify = FALSE).
+# A tibble: 9 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 carriersekanitr… BUP4UWQN 4733734 /User…     3466  12107  13649     7        7
+2 fisheriesandoce… HPFEXX4G 4733734 /User…     8747 131199 132783    51       52
+3 fisheriesandoce… ZPTMFSWW 4733734 /User…     9947  44105  45584    15       15
+4 fisheriesandoce… ZPTMFSWW 4733734 /User…    10085 154440 156169    43       43
+5 fisheriesandoce… ZPTMFSWW 4733734 /User…    10091 159052 160571    44       44
+6 fisheriesandoce… ZPTMFSWW 4733734 /User…    10258 292841 295186   126      128
+7 fisheriesandoce… ZPTMFSWW 4733734 /User…    10358 372817 374364   162      163
+8 fisheriesandoce… ZPTMFSWW 4733734 /User…    10506 491194 492914   198      204
+9 fisheriesandoce… ZPTMFSWW 4733734 /User…    10508 492915 494387   198      204
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>
+### exit=0
+DONE

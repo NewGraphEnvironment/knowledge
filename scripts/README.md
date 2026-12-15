@@ -16,7 +16,7 @@ This file is the run order and the wiring.
 0110  GNIS name-collision QA (before any name search)
 wf_report_harvest.js / wf_bowr_mcgr_harvest.js   harvest reports  -> <extent>__<reportId>.pdf
 0152  dedup-ingest the harvested PDFs into a ragnar store
-0153  file the reports to Zotero (ALL documents)  <- do not skip; see below
+0153  file the reports to Zotero (main PDF + data files)  <- do not skip; see below
 wf_farm_priority.js                          farm priority/crossing tables out of the PDFs
 0161  reconcile farmed rows -> PSCIS, stamp watershed_group_code
 0162  spatialize -> rag_priorities.gpkg
@@ -24,6 +24,10 @@ wf_farm_priority.js                          farm priority/crossing tables out o
 0150  update a store in place     ACTION=update STORE=sturgeon COLLECTIONS=WEUFTSDC  (its whole build list; every action needs cred >= 0.13.0)
 0150  check a store's items       ACTION=check STORE=sturgeon  (each document's recorded Zotero item against Zotero now)
 
+data-raw/store_key_map.R  join fraser's documents to their Zotero items -> data/zotero_key_map.csv
+                          (after any ingest into fraser or 0156 run on it, before 0154 and 0156:
+                          both refuse a store whose md5 is not the map's store_md5; pine and peace are
+                          cred-built from #375 and #376, which records their items)
 0154  content-tag the corpus (any time after 0152)
 0156  dedup the store        (before pushing it)
 0150  push the store         ACTION=push STORE=fraser CONFIRM=TRUE  <- after ANY local write
@@ -47,7 +51,8 @@ wf_farm_priority.js                          farm priority/crossing tables out o
       (data/fdis/derived, for 0299); ONLY=passes writes the pass and age CSVs alone
 
 --- FISS individual fish -> size-class evidence (after 0220 on each group, and 0230) ---
-0250  Step 3 fish + Step 2 counts, deduped against FDIS -> data/fiss_evidence.csv (fwapg database (PG* env vars))
+0250  Step 3 fish + Step 2 counts, deduped against FDIS -> data/fiss_evidence.csv, and every site x species x method
+      -> data/fiss_site_species.csv (data-raw/workbook_bcfishobs_class.R's input) (fwapg database (PG* env vars))
 
 --- Life-history timing (independent; re-run only when the template's Gantt CSV changes) ---
 0260  reshape the template's Gantt CSV -> data/life_history_timing.csv   (read with knw_timing_read())
@@ -177,6 +182,7 @@ wf_farm_priority.js                          farm priority/crossing tables out o
       (--collection westslope_cutthroat --parent 9U54XAND: species/westslope_cutthroat, from data/westslope_cutthroat_*.csv)
       (--collection bull_trout --parent 9U54XAND: species/bull_trout, from data/bull_trout_*.csv, #194)
       (--collection coho --parent 9U54XAND: species/coho, from data/coho_*.csv, #284)
+      (--collection sockeye_kokanee --parent 9U54XAND: species/sockeye_kokanee, from data/sockeye_kokanee_*.csv, #304)
       (--collection statistics --parent top: the top-level statistics collection, from data/statistics_*.csv, #95)
       (--collection detection --parent LP4R4VYR: statistics/detection, from data/detection_*.csv, #216)
       (--collection passage_limits --parent ESNB4BQB: Fisheries/Fish Passage/passage_limits, from
@@ -189,18 +195,27 @@ wf_farm_priority.js                          farm priority/crossing tables out o
 0276  carry data/zotero_library_merges.csv out of the satellite libraries into the group   --dry-run first, then live
       (copy each `merge` item, upload the files a `present` item's central copy lacks, #251; run where Zotero holds
        every satellite group, then data-raw/zotero_library_triage.py once Zotero has synced)
-0150  ACTION=build STORE=habitat_modelling COLLECTIONS="U9ZCZ6RN,RXNFPBPH,VHWEK6RE,GELFSUTU,9U54XAND,SW2RXUJC,DQP29KU7,X29BX4U8,W4425VK5,545K8HP4,ZPUIT73I"
+0150  ACTION=build STORE=habitat_modelling COLLECTIONS="U9ZCZ6RN,RXNFPBPH,VHWEK6RE,GELFSUTU,9U54XAND,SW2RXUJC,DQP29KU7,X29BX4U8,W4425VK5,545K8HP4,ZPUIT73I,RFMHD7P5"
       (habitat_modelling, chinook, bull_trout, grayling, species, temperature, wedzin_kwa_chinook, hydrology, the
-      two salmon collections and coho (#284), by key)                                     then ACTION=push
+      two salmon collections, coho (#284) and sockeye_kokanee (#304), by key)            then ACTION=push
 0150  ACTION=build STORE=bull_trout_grayling COLLECTIONS="VHWEK6RE,GELFSUTU"               then ACTION=push
 0150  ACTION=build STORE=bull_trout COLLECTIONS=VHWEK6RE                                   then ACTION=push
 0150  ACTION=build STORE=sturgeon COLLECTIONS=WEUFTSDC                                     then ACTION=push
 0150  ACTION=build STORE=westslope_cutthroat COLLECTIONS=TIDR3PNN                          then ACTION=push
 0150  ACTION=build STORE=coho COLLECTIONS=ZPUIT73I                                         then ACTION=push
+0150  ACTION=build STORE=sockeye_kokanee COLLECTIONS=RFMHD7P5                              then ACTION=push
 0150  ACTION=build STORE=temperature COLLECTIONS=SW2RXUJC                                  then ACTION=push
 0150  ACTION=build STORE=flow COLLECTIONS=FWTJDD8Z                                         then ACTION=push
 0150  ACTION=build STORE=fish_passage COLLECTIONS=HJZKI75D                                then ACTION=push
       (passage_limits alone: where the access gradients come from and the leap and speed behind them, #234)
+0150  ACTION=build STORE=pine COLLECTIONS=M4MDENDH                                       then ACTION=push
+      (Fisheries/pine: the five reports the harvest store held, #375)
+0150  ACTION=build STORE=peace COLLECTIONS=TU9SEDAI                                      then ACTION=push
+      (Fisheries/peace: the items behind the documents the harvest store held, New Graph's five reports on their
+       own items, the four whose repositories publish a PDF with that PDF, #376)
+      (its 17 scans with no text layer, and the three such scans of habitat_modelling (two also in coho, one also in
+       bull_trout_grayling), were OCRed with ocrmypdf --deskew and replaced in the group library by 0275 replace rows,
+       #385 and #397, so those four stores hold them as text)
 0150  ACTION=build STORE=statistics COLLECTIONS="LP4R4VYR,73PNRGJF,Z7JP8UN2,K2P7XGFG"         then ACTION=push
       (the statistics tree: statistics, detection, survey_design and model_selection, by key; McElreath 2020, BDA3,
       the detection, removal, eDNA, camera and diversity methods and the works their documentation cites (simulation
@@ -254,18 +269,48 @@ A report is reachable from more than one place; using only one axis misses repor
 - Needs Ollama up (`nomic-embed-text`)
 
 ## 0153-reports-to-zotero.py
-- Files each harvested report into its watershed-group Zotero collection, **with every document
-  EcoCat serves for it attached** — main report + appendices + map sheets + data files
+- Files each harvested report into its watershed-group Zotero collection, **with its main report PDF and its data
+  files attached**: every `xls xlsx xlsm zip csv doc docx` file and one PDF (a name saying report or final and not appendix, attach, map, plate, figure, photo or overview;
+  else the first such PDF; else the first PDF; none when the report has no PDF). Every other document (the other PDFs,
+  `.txt` files) is left out and listed in a new item's Extra with the EcoCat link (a re-file writes no Extra), and a
+  chosen file over `MAX_MB` (25) is skipped at upload, the main report excepted. `--all-docs` attaches every document
+  the report page lists as pdf, zip, xls, xlsx, xlsm, doc, docx, csv or txt (the size cap still holds, except to a leading
+  PDF). In either mode a document EcoCat does not serve, or one under 512 bytes, is not attached.
 - `python3 0153-reports-to-zotero.py --from-store data/rag/fraser.duckdb` (or `--reports COTR:137,157`)
-- Idempotent: reports already in the collection are skipped; Zotero dedups files by md5
+- Idempotent (#334): one listing of the collection (live children only, each with its `md5`) sorts each report, by
+  its report id in either form the library uses (`EcoCat reportId: N`, `EcoCat reportId N; extent X`, `reportId=N`,
+  read from parent items only), into four sets, printed per collection. **Filed** (one parent holding a live
+  attachment with a stored file): skipped, partial reports included. **Re-file** (one parent holding no stored file):
+  the documents are attached to that parent, no new item; its children are read again just before, so a document of a
+  name already held is not attached twice, and a live empty attachment of a document's name is trashed once that
+  document's file lands. **Ambiguous** (two or more parents): printed with their keys and skipped. **New** (no
+  parent in two listings, so a parent a paged read missed gets no twin): a new item. `--dry-run` prints each set's count, the new report ids, and each re-file and ambiguous report with its parent keys,
+  and writes nothing. Zotero dedups files by md5
+- **`--top-up`** (#407) visits the other way round: the **filed** reports, which a normal run never revisits, so the data
+  files a first run could not attach (before #399 an `.xlsx` href was read as `.xls`, a name EcoCat does not serve) reach a
+  report already in the library. It needs no store: it reads every parent of each collection (`--codes` narrows,
+  `--reports CODE:id` restricts to ids), reads each report's EcoCat page once (a pause between pages, one retry, one fetch
+  per report id when two collections carry it), and attaches the data files the page lists (`select_docs()`'s, so
+  `xls xlsx xlsm zip csv doc docx`) that the parent lacks, **never a PDF** (`--all-docs` is refused, as is `--from-store`).
+  A file is not attached when a live attachment with a stored file already carries its name (filename or title), when
+  one holds its bytes under another name (`held-as-<name>`, from the md5), when the name has a **trashed copy** (an
+  owner may have trashed it on purpose, or a failed upload did: counted and listed, never re-attached), or when a
+  `bytes=0-0` Range probe says it is over `MAX_MB`, under 512 bytes or not served (`skip-<n>MB`, `tiny`, `dead`; the probe
+  downloads nothing, so a dry run reads no file and a live pass never downloads an over-cap one). A live empty attachment
+  of an attached file's name is trashed once the file lands. Reports left alone and printed: no stored file (a re-file),
+  two parents (ambiguous), a parent carrying several report ids (a workbook could land on the wrong report) and ids
+  `--reports` names that are not in the collection (new). `--dry-run` reads only and prints, per report, the missing
+  names with their sizes, then the totals by extension, the files not attachable and why, the pages that failed or list
+  nothing (with the `--reports` argument that re-runs only them) and the extensions the pages carry that `DOC_RE` does
+  not read. A live pass's check is a second dry run whose missing set equals the live log's not-attached set, each file
+  named; it is not "nothing missing". Logs: `scripts/logs/zotero/`
 - A failed upload leaves no empty attachment (#286): `upload()`, which `0270`, `0275` and `0276` share, reads the
   attachment it created back after any failure, returns `uploaded` where the file landed and otherwise trashes it
   (`; attachment <key> trashed`, or `; TRASH-FAIL <key>`), never once a file has landed on it. Where a file may yet
   land it leaves the attachment: when that read fails (`UNREAD, left`), and when the authorization or the registration
   was sent and not refused with a 4xx (`UNSETTLED, left`). A later `0270` run clears one that stays empty beside a
-  stored PDF of its name; any other waits to be trashed by hand (`0275` and `0276` refuse an item holding one) The Web API's `numChildren` counts a trashed child, so a
-  report whose only upload failed still reads as filed and is skipped on a re-run, as it was when the empty
-  attachment stayed
+  stored PDF of its name, and a later `0153` re-file of the report clears one of a document's name once that file lands;
+  any other waits to be trashed by hand (`0275` and `0276` refuse an item holding one)
 - The Web API key comes from `ZOTERO_API_KEY`, or when that is unset from the first non-blank line of the file
   `ZOTERO_API_KEY_FILE` names (#168); `0270` reads it through the same `api_key()`. Neither set: exits at once.
 - **Never skip this step.** The rag store holds only extracted text and the harvest dir is in `/tmp`;
@@ -278,21 +323,24 @@ A report is reachable from more than one place; using only one axis misses repor
 ## 0154-corpus-tag.R
 - Content-tags every document in the store from **table captions, headings and opening text** —
   not the title — and writes `data/corpus_tags.csv`
-  (`report_id, watershed_group_code, tags, n_table_captions, farmed, n_priority_rows`)
+  (`file, watershed_group_code, report_id, n_table_captions, tags, origin_kind, n_priority_rows, farmed`;
+  `origin_kind` is read from the file name: `harvest`, `zotero-key` or `filename`)
 - Regex over stored text, no LLM pass; runs in seconds
 - Answers "what do we actually have?" without farming. Farming is expensive (~4M subagent tokens per
   ~120 reports) and most reports yield no priority rows, so tag first and farm deliberately
 - Joins the farm outcome, which is what surfaces **table-dense reports that were never farmed** —
   the class of miss that a title-keyword triage produces (EcoCat `53762` ranks 28 salmon streams by
   10 sensitivity indices and was skipped as "narrative")
-- Uses `data/zotero_key_map.csv` to resolve legacy Zotero-attachment-key origins to
-  reportIds; without it those documents look un-farmed even when they were farmed
+- Takes a document's reportId from its name, else from its row of `data/zotero_key_map.csv`, so a key-named or
+  filename-named document is not read as un-farmed when it was farmed under its `EXTENT__id` twin
 
 ## 0156-rag-dedup.R
 - Removes duplicate documents before a store is published or synced. The same report can enter under
   two names — `EXTENT__<reportId>.pdf` (harvest) and `<ATTACHMENT_KEY>.pdf` (a Zotero build) —
   and a duplicated report gets **two chances at every retrieval**, biasing search
-- Keeps the harvest-named copy (it carries the watershed group)
+- Drops only a document `data/zotero_key_map.csv` marks `twin_same` (its text is its harvest-named twin's) and keeps
+  the harvest-named copy, which carries the watershed group. A shared reportId alone is not a duplicate: an EcoCat
+  report is several documents, so a key-named copy can be another of them (#358)
 - Two store internals it has to work around, both recorded in the script: `embeddings` has an **HNSW
   index** so a connection must `INSTALL/LOAD vss` before `DELETE`, and **`chunks` is a VIEW** so
   deletes must target `documents` + `embeddings`
@@ -306,7 +354,7 @@ A report is reachable from more than one place; using only one axis misses repor
   collection) are dropped, the rest are kept without re-reading. Give the whole build list, or the documents of the
   collections left out are dropped. It needs the store local (`ACTION=query VERIFY=TRUE` pulls it) and the store's
   embedder answering, refuses a store holding any document from outside Zotero storage (`storage/<key>/`), which never
-  resolves and would be dropped: all of `fraser`, `peace` and `pine`), and prints the document counts before and after and every document it dropped. The
+  resolves and would be dropped: all of `fraser`, the one store not yet cred-built, #374), and prints the document counts before and after and every document it dropped. The
   update writes the store into a fresh file, the size a fresh build would be, from cred 0.8.1
   (NewGraphEnvironment/cred#48; before it, #194's updates left 32 to 76 % of their blocks free and an updated store was
   rebuilt before its push). An update records each kept document's Zotero item but reads no page range for it, which
@@ -327,7 +375,7 @@ A report is reachable from more than one place; using only one axis misses repor
   cred and `collection_keys()` read a consistent copy of the database with its `-wal`, so a build sees what Zotero has
   synced and not yet checkpointed, cred#45). It names every member it leaves out (no citation key, no live PDF, a
   standalone PDF no keyed item of the build holds), because cred is handed keys and never sees those members (#122). That naming carries no watershed group and no
-  reportId; it needs `data/zotero_key_map.csv` to join the farm. Group-scoped work goes through the
+  reportId; cred records each document's item instead. Group-scoped work goes through the
   harvest (`wf_report_harvest.js` → `0152`), which names documents `<EXTENT>__<reportId>.pdf`
 - The manifest records document/chunk counts, **embedding model + size**, bytes, md5 and the
   `head_sha` that produced it. A store built with a different embedding model is not comparable, so
@@ -643,6 +691,14 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   Fraser coho assessments from 2000 to 2021, COSEWIC 2002 and 2016, and the reports behind upper Fraser coho records.
   `ZPUIT73I` is also in `habitat_modelling`'s list, so a change to the collection is followed by `ACTION=update` on
   both.
+  The `sockeye_kokanee` store is built from `species/sockeye_kokanee` alone (`COLLECTIONS=RFMHD7P5`, #304): telling
+  kokanee from juvenile sockeye (genetics, otolith chemistry, body form), kokanee above barriers and in sockeye nursery
+  lakes, introduced and native kokanee, the field key and provincial standards, and the core life history of both forms
+  (Foerster 1968, BC kokanee and nursery-lake reports); `research/kokanee_sockeye.md` is written from it. Its seven
+  scans that had no text layer (five reports and two Fraser sockeye rearing-lake map sheets, whose title blocks and lake
+  names read) were OCR'd with `ocrmypdf --deskew` and replaced in the group library (#357, `0275` `replace` rows), so
+  the store holds them as text. `RFMHD7P5` is also in `habitat_modelling`'s
+  list, so a change to the collection is followed by `ACTION=update` on both.
   The `statistics` store is built from the whole `statistics` tree (#216): the top-level collection (`LP4R4VYR`,
   `--parent top`, #95), the texts the tuning method is read against (#185), and its subcollections `detection`
   (`73PNRGJF`, the methods literature for detection, occupancy, removal, eDNA, camera surveys and diversity, from
@@ -654,8 +710,13 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   md5, joined with `qpdf --deterministic-id`) and trashes the parts; `keep` keeps one copy and trashes the rest;
   `split` moves a separate document to a new item in the parent's collections; `relabel`, `patch` and `replace` fix
   an attachment's type, an item's fields or its file; `merge-items` is the duplicate recipe under "Zotero access is
-  local, except for filing" in CLAUDE.md. A row is done when its end state holds, so a re-run after a crash finishes
-  the row. It prints the attachments it added and trashed: a cred-built store that holds one is brought up to date
+  local, except for filing" in CLAUDE.md, for a pair whose kept item holds a stored PDF (it refuses otherwise, since the
+  trashed copy could be the only one). A row may name, after the other copy, attachments of it to move onto the kept
+  item first (another document of the same EcoCat report, or the work's only PDF, #372), and the PDF check counts what
+  moves; such a row is done only once each one's parent is the kept item, beside the trash, collections and
+  `dc:replaces` every `merge-items` row needs. A pair with no PDF on either item is merged by `patch` rows (the kept item's
+  `collections` and `relations`, then `{"deleted": 1}` on each duplicate, #357). A row is done when its end state holds, so a re-run after a crash finishes
+  the row. It prints the attachments it added, trashed and moved: a cred-built store that holds one is brought up to date
   with `0150 ACTION=update`; a harvest store waits for its next `0152` build.
   A `replace` of a scan that an evidence row quotes is followed by a `0280` run, because the replacement is other
   bytes and an `ocr` row's text is the OCR of that file (#308: three OCRed replacements failed 42 rows until each
@@ -744,7 +805,7 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
 - **Don't harvest NGE's own reports from EcoCat** — they're stale; sync from the repo instead.
 - **An EcoCat report is usually SEVERAL documents** — 3 to 19 observed (report `163` has 19): main
   report, appendices, 1:20k map sheets, and `.xls`/`.zip` data files. The harvest workflows take only
-  the **first** PDF, so the rag store holds one document's text per report; `0153` files all of them
-  to Zotero. Two consequences: (a) the first PDF is not always the main report — report `52264`'s is
+  the **first** PDF, so the rag store holds one document's text per report; `0153` files the main PDF and the data
+  files to Zotero (every document with `--all-docs`). Two consequences: (a) the first PDF is not always the main report — report `52264`'s is
   `Appendix1`; (b) the FPCI form spreadsheets carrying per-site *no fish captured* comments and the
   inventory map sheets are **not** in the rag. Widening the harvest to all documents is open work.

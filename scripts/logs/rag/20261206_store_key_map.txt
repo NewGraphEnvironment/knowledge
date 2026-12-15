@@ -1,0 +1,62 @@
+fraser md5 642d874e42b3f7a07dd8b202ec0ecfb5 
+pine md5 f8356685bc0104f952353cd52daf9e26 
+peace md5 970dc5caa87d3681728099fc93375d23 
+listed fraser / 0.pdf -> finsconsultingandc0162016FINSConsulting XTMQHJGT : FINS Consulting Ltd. fish habitat and presence/absence assessment for BC Timber Sales (BCT 
+listed pine / culling_1999_burnt_river_grayling.pdf -> culling1999BurntRiver 4C2MRQJ5 : Burnt River Grayling Assessment Summary, 1999 
+listed pine / fwcp_2017_grayling_synthesis_peace.pdf -> fishandwildlifecompensationprogram2017ArcticGrayling WVTFGPUT : Arctic Grayling Synthesis Report - Peace Region 
+listed pine / stuart_chislett_1979_grayling_sukunka.pdf -> stuart_chislett1979AspectsLife 6JK88BUF : Aspects of the Life History of Arctic Grayling in the Sukunka Drainage 
+listed pine / tredger_wightman_1977_ne_coal_barriers.pdf -> tredger_wightman1977ReconnaissanceFish BJBQ92HP : Reconnaissance of Fish Passage Barriers in the Northeast Coal Block 
+listed pine / guppy_2006_peace_crossing_inventory.pdf -> guppy2007PeaceRiver JVN2N7DW : Peace River Stream Crossing Structure Inventory 2006 
+
+wrote data/zotero_key_map.csv: 405 rows
+  store origin_kind           join   n
+ fraser    filename         listed   1
+ fraser     harvest      ambiguous  10
+ fraser     harvest      report_id 245
+ fraser  zotero-key attachment_key  27
+  peace     harvest           none   4
+  peace  zotero-key attachment_key 112
+  peace  zotero-key           none   1
+   pine    filename         listed   5
+
+ambiguous:
+  store              file report_id                   item_key
+ fraser   BOWR__23005.pdf     23005          JFH5SDMT;Q6F3MATP
+ fraser   BOWR__23056.pdf     23056          JJWKXC6Q;ZNBK9JPW
+ fraser   BOWR__34087.pdf     34087          837T9JWW;IGD2QX28
+ fraser   BOWR__52264.pdf     52264          F5WWNW8K;ZXGI8AHK
+ fraser   BOWR__52313.pdf     52313          AJTTPI8P;HQIRST3X
+ fraser   MCGR__10632.pdf     10632          CPG5ADIF;N5VWQAJJ
+ fraser   MCGR__19694.pdf     19694          4BPAPKZJ;V9RDT5JS
+ fraser     WILL__214.pdf       214 H8M4MGP5;HGLU4WNZ;RM52JQPV
+ fraser fraser__14397.pdf     14397          I6U4ZSDF;KFQLVT3X
+ fraser fraser__19665.pdf     19665          4IUEQFBC;UUQZPCQJ
+
+none (joined to no item):
+ store            file origin_kind report_id
+ peace    KH425PGQ.pdf  zotero-key      <NA>
+ peace MACK__60017.pdf     harvest     60017
+ peace MACK__62435.pdf     harvest     62435
+ peace MACK__63072.pdf     harvest     63072
+ peace MACK__63248.pdf     harvest     63248
+
+twins:
+  store         file report_id              twin twin_same
+ fraser        0.pdf     52388   WILL__52388.pdf      TRUE
+ fraser 5B4FTHGM.pdf     10110   WILL__10110.pdf      TRUE
+ fraser 5BIEZP77.pdf     23056   BOWR__23056.pdf      TRUE
+ fraser 6RF3BQIE.pdf     14725   TABR__14725.pdf      TRUE
+ fraser 739GVVR4.pdf     19665 fraser__19665.pdf        NA
+ fraser A3V9DXWS.pdf     23005   BOWR__23005.pdf      TRUE
+ fraser BBV9ASC8.pdf     11418   BOWR__11418.pdf        NA
+ fraser CTQBWWZF.pdf     51910   BOWR__51910.pdf      TRUE
+ fraser DTXP7D8B.pdf       214     WILL__214.pdf      TRUE
+ fraser FWBET8JJ.pdf     10632   MCGR__10632.pdf      TRUE
+ fraser IJ8AJDWV.pdf     19694   MCGR__19694.pdf      TRUE
+ fraser KAW3R6X7.pdf     52313   BOWR__52313.pdf     FALSE
+ fraser KB8IS939.pdf     11430   BOWR__11430.pdf        NA
+ fraser MEIE2K79.pdf     11639   BOWR__11639.pdf        NA
+ fraser NTF6DDGF.pdf     34087   BOWR__34087.pdf      TRUE
+ fraser P69J24RE.pdf     52264   BOWR__52264.pdf     FALSE
+ fraser PF66XB2S.pdf     11657   BOWR__11657.pdf        NA
+ fraser VP34CQIK.pdf     59227   WILL__59227.pdf      TRUE

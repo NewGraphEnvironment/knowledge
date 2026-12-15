@@ -1,0 +1,13 @@
+4 of 217 members left out:
+  9QKA9FSA  hawkshaw_etal2013Habitatcharacteristics  (no live PDF)
+  H8IMD55M  williamson_zimmerman2005Region7a  (no live PDF)
+  VCRIZE5N  northcote1995Comparativebiology  (no live PDF)
+  VDHTRJ9Y  MigrationPatternsAdultBullTroutMetoliusRiverLakeBillyChinookOregon  (no live PDF)
+209 keys across 2 collections
+Ingesting 1 PDF(s) into data/rag/bull_trout_grayling.duckdb
+Store is current: data/rag/bull_trout_grayling.duckdb | kept: 208
+208 documents before, 208 after: 0 added, 0 dropped
+Updated data/rag/bull_trout_grayling.duckdb. It is not in the bucket until ACTION=push.
+Warning message:
+Skipped 1 PDF(s):
+  stanislawski1997FallWinter (download.pdf): no text (markdown reader: no text; pdftools: no text) 

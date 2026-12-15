@@ -40,6 +40,12 @@
 #     writes its fish as `unmeasured` rows carrying n_caught; Step 3 lengths still set
 #     min_length_mm and max_length_mm. Its electrofished fish at sites that are an FDIS survey drop
 #     as every species' do (`presence_species_in_fdis` in the reconcile).
+#   - SPECIES LABELS (#387): a label is a code or a name of data/fdis_species_codes.csv with case, punctuation and
+#     spacing folded, or one of a written-out list (Peamouth, Lamprey); the reconcile's `labels_fold_unread` row
+#     guards the fold, and the labels left unread are printed.
+#   - ESTIMATES (#391): a Step 2 total that is fractional, or any total at a site with one, is an estimate (report
+#     17042 estimated its high-abundance sites from a subsample), withheld from every count and kept as n_estimated in
+#     data/fiss_site_species.csv; `step2_estimates_withheld` holds them to a count taken straight from the forms.
 #
 # INPUT:  data/<wsg>/fiss_step3_fish_<wsg>.csv, fiss_step2_fishcoll_<wsg>.csv,
 #         fiss_sites_<wsg>_all.csv (from 0220, every group that has them), each group read only when its
@@ -53,6 +59,11 @@
 #         data/fiss_stage_vs_class.csv      submitter life-stage label vs length class, per fish
 #                                           and per Step 2 row, with the disagreement rate
 #         data/fiss_evidence_reconcile.csv  every Step 3 fish accounted for; stop() on failure
+#         data/fiss_site_species.csv        every site x species x method, all species, whether its Step 1 site
+#                                           exists (`step1`), the Step 1 date, the
+#                                           Step 2 dates in and out, UTM, fish caught, the totals estimated
+#                                           (n_estimated, #391) and the FDIS judgement:
+#                                           data-raw/workbook_bcfishobs_class.R's input (#333)
 # RUN:    Rscript scripts/0250-fiss-evidence.R   (after 0220 for each group and 0230, repo root)
 # ---------------------------------------------------------------------------
 suppressMessages({
@@ -115,11 +126,18 @@ message(sprintf("%d groups, %d reports (%d parsed in more than one group); %d St
 
 # ---- codes ------------------------------------------------------------------
 species_codes <- read_csv("data/fdis_species_codes.csv", col_types = cols(.default = "c"), na = "")
+# a label reads as a code or a name of the table with case, punctuation and spacing folded ("Trout Perch" is TP's
+# "Trout-perch"), and as the codes a written-out list gives the names the forms write in other words (#387). A
+# code-like label the table lacks (PMC, WSC, YSU ...) is left unread and listed, never guessed. The table itself is not
+# edited: it is a tracked source of the methodology bundle
+fold <- function(x) gsub("[^a-z0-9]", "", tolower(x))
+label_alias <- c(peamouth = "PCC", lamprey = "L")
 to_code <- function(label) {
-  l <- str_squish(label)
-  by_code <- species_codes$code[match(toupper(l), toupper(species_codes$code))]
-  by_name <- species_codes$code[match(tolower(l), tolower(species_codes$name))]
-  coalesce(by_code, by_name)
+  l <- fold(label)
+  l[is.na(l) | l == ""] <- NA_character_
+  by_code <- species_codes$code[match(l, fold(species_codes$code), incomparables = NA)]
+  by_name <- species_codes$code[match(l, fold(species_codes$name), incomparables = NA)]
+  coalesce(by_code, by_name, unname(label_alias[l]))
 }
 group_of <- function(code) {
   g <- species_codes$species_group[match(code, species_codes$code)]
@@ -133,18 +151,8 @@ maturity_code_of <- function(x) {
   case_when(m == "immature" ~ "IM", m == "mature" ~ "M", m == "maturing" ~ "MT",
             m == "spawning" ~ "SP", m == "spent" ~ "ST", TRUE ~ NA_character_)
 }
-# methods: long labels folded to lower case; only the codes whose meaning is certain are
-# spelled out, the rest (SN, TN, RS, VO) stay as recorded
-method_of <- function(x) {
-  m <- str_squish(x)
-  case_when(is.na(m) ~ NA_character_,
-            toupper(m) == "EF" ~ "electrofishing",
-            toupper(m) == "MT" ~ "minnow trapping",
-            toupper(m) == "GN" ~ "gill netting",
-            toupper(m) == "AG" ~ "angling",
-            str_detect(m, "[a-z]") ~ tolower(m),
-            TRUE ~ toupper(m))
-}
+# methods: read by knw_fiss_method(), the one reading knw_fiss_visits() shares (#346)
+method_of <- knw_fiss_method
 is_ef <- function(method) coalesce(str_detect(method, "electrofishing"), FALSE)
 
 # ---- sites: date, placement inputs ------------------------------------------
@@ -182,9 +190,15 @@ fish$size_class <- NA_character_
 focal <- !is.na(fish$species_group) & !fish$species_group %in% presence_species
 fish$size_class[focal] <- knw_size_class(fish$species_group[focal], fish$length_mm[focal], breaks)
 unmapped <- fish |> filter(is.na(species_code), !is.na(species)) |> count(species, sort = TRUE)
+# a total that is an estimate is no count of fish caught (#391): withheld from every count below and kept as
+# total_estimated, which reaches data/fiss_site_species.csv as n_estimated (.knw_fiss_estimated(), the rule
+# knw_fiss_nfc() reads too)
 counts <- step2 |>
   mutate(species_code = to_code(species), species_group = group_of(species_code),
          method = method_of(sampling_method), total_number = num(total_number),
+         estimated = .knw_fiss_estimated(site_key, total_number),
+         total_estimated = if_else(estimated, total_number, NA_real_),
+         total_number = if_else(estimated, NA_real_, total_number),
          min_length_mm = num(min_length_mm), max_length_mm = num(max_length_mm))
 # 1,143 Step 3 fish record no method. Where Step 2 names exactly one method for that species
 # at the site (else for the site), it is theirs; otherwise the fish stay under a blank method
@@ -248,6 +262,48 @@ drop_fdis <- function(d) d |> mutate(in_fdis = site_key %in% in_fdis_sites & (is
 fish <- drop_fdis(fish); counts <- drop_fdis(counts)
 message(sprintf("FDIS overlap: %d sites, %d electrofished fish dropped (%d matched by length)",
                 length(in_fdis_sites), sum(fish$in_fdis), sum(matched$n_matched)))
+
+# ---- every workbook site x species x method, the bcfishobs classes' input (#333) ----
+# every species, not only those with a size-class group, with the site's dates and UTM and 0250's FDIS judgement;
+# a species is its code where data/fdis_species_codes.csv reads the label, else the label as written (`species`).
+# No-fish entries go, as knw_fiss_nfc() reads them, and so does a species recorded with 0 caught and nothing measured
+zero_codes <- species_codes$code[species_codes$catch_class %in% "zero_catch"]
+no_fish <- function(label) {
+  l <- str_squish(label)
+  coalesce(str_detect(tolower(l), "no fish") | toupper(l) %in% zero_codes, FALSE)
+}
+key_ss <- c("site_key", "species_code", "species", "method")
+ss_rows <- function(d) {
+  d |>
+    filter(!is.na(.data$species), !no_fish(.data$species)) |>
+    mutate(species = if_else(is.na(.data$species_code), str_squish(.data$species), NA_character_))
+}
+ss_counts <- ss_rows(counts) |>
+  group_by(across(all_of(key_ss))) |>
+  summarise(report_id = first(report_id), wsg = first(wsg), in_fdis = any(in_fdis),
+            n_counted = if (all(is.na(total_number))) NA_real_ else sum(total_number, na.rm = TRUE),
+            n_estimated = if (all(is.na(total_estimated))) NA_real_ else sum(total_estimated, na.rm = TRUE),
+            date_in = suppressWarnings(min(parse_date(date_in), na.rm = TRUE)),
+            date_out = suppressWarnings(max(parse_date(date_out), na.rm = TRUE)), .groups = "drop")
+ss_fish <- ss_rows(fish) |>
+  group_by(across(all_of(key_ss))) |>
+  summarise(report_id = first(report_id), wsg = first(wsg), in_fdis = any(in_fdis), n_measured = n(),
+            .groups = "drop")
+site_species <- full_join(ss_counts, ss_fish, by = key_ss, suffix = c("", "_s3")) |>
+  mutate(report_id = coalesce(report_id, report_id_s3), wsg = coalesce(wsg, wsg_s3),
+         in_fdis = coalesce(in_fdis, FALSE) | coalesce(in_fdis_s3, FALSE),
+         n_measured = coalesce(n_measured, 0L),
+         n_caught = if_else(is.na(n_counted) & n_measured == 0, NA_real_, pmax(coalesce(n_counted, 0), n_measured)),
+         across(c(date_in, date_out), ~ if_else(is.finite(.x), .x, as.Date(NA)))) |>
+  filter(is.na(n_caught) | n_caught > 0) |>
+  left_join(select(sites, site_key, date, utm_zone, utm_easting, utm_northing, placeable), by = "site_key") |>
+  transmute(site_key, report_id, wsg, step1 = site_key %in% sites$site_key, date, date_in, date_out, utm_zone,
+            utm_easting, utm_northing, placeable = coalesce(placeable, FALSE), species_code, species, method, n_caught,
+            n_estimated, in_fdis)
+site_species <- site_species[order(site_species$site_key, site_species$species_code, site_species$species,
+                                   site_species$method, method = "radix"), ]
+stopifnot("a workbook site x species x method appears twice" = !anyDuplicated(site_species[key_ss]))
+write_csv(site_species, "data/fiss_site_species.csv", na = "")
 
 # ---- evidence ---------------------------------------------------------------
 ff <- fish |>
@@ -417,6 +473,29 @@ chk <- function(check, expected, actual, pass = expected == actual, note = "")
 # a presence species' electrofished fish the FDIS dedupe dropped, by method (#281)
 pres_fdis <- fish |> filter(in_fdis, species_code %in% presence_species) |>
   count(species_code, method = coalesce(method, "(blank)"), sort = TRUE)
+labels <- unique(str_squish(na.omit(c(step2$species, step3$species))))
+labels <- labels[!no_fish(labels)]
+fold_tbl <- c(setNames(species_codes$code, gsub("[^a-z0-9]", "", tolower(species_codes$code))),
+              setNames(species_codes$code, gsub("[^a-z0-9]", "", tolower(species_codes$name))))
+fold_unread <- sort(labels[gsub("[^a-z0-9]", "", tolower(labels)) %in% names(fold_tbl) & is.na(to_code(labels))],
+                    method = "radix")
+unread_s2 <- step2 |>
+  filter(!is.na(species), !no_fish(species), is.na(to_code(species))) |>
+  count(species = str_squish(species), name = "step2_rows")
+unread_s3 <- step3 |>
+  filter(!is.na(species), is.na(to_code(species))) |>
+  count(species = str_squish(species), name = "step3_fish")
+unread <- full_join(unread_s2, unread_s3, by = "species") |>
+  mutate(across(c(step2_rows, step3_fish), ~ coalesce(.x, 0L))) |>
+  arrange(species)
+message("labels no code reads (Step 2 rows, Step 3 fish): ",
+        paste(sprintf("%s=%d/%d", unread$species, unread$step2_rows, unread$step3_fish), collapse = "; "))
+tot_raw <- num(step2$total_number)
+frac_sites <- unique(step2$site_key[!is.na(tot_raw) & tot_raw %% 1 != 0])
+est_raw <- !is.na(tot_raw) & step2$site_key %in% frac_sites
+est_forms <- sprintf("%d rows, %s fish", sum(est_raw), format(round(sum(tot_raw[est_raw]), 2), nsmall = 2))
+est_kept <- sprintf("%d rows, %s fish", sum(counts$estimated),
+                    format(round(sum(site_species$n_estimated, na.rm = TRUE), 2), nsmall = 2))
 owned_fish <- fish_per_group |> arrange(report_id, wsg) |> group_by(report_id) |>
   summarise(n = first(n), .groups = "drop") |> pull(n) |> sum()
 written <- bind_rows(by_class, unmeasured) |> group_by(across(all_of(key))) |>
@@ -438,6 +517,12 @@ reconcile <- bind_rows(
   chk("step3_method_blank", NA, sum(is.na(fish$method)), pass = TRUE),
   chk("reports_parsed_differently_across_groups", 0L, n_report_mismatch),
   chk("buckets", NA, paste(sprintf("%s=%d", buckets$bucket, buckets$n), collapse = "; "), pass = TRUE),
+  # a label a fold of case, punctuation and spacing reads against the codes table that the script leaves unread
+  # (#387); counted over both forms' labels on a path of its own
+  chk("labels_fold_unread", 0L, length(fold_unread), note = paste(fold_unread, collapse = "; ")),
+  # report 17042's estimated totals (#391), counted straight from the owner groups' Step 2 forms against the totals
+  # withheld from the counts and kept as n_estimated
+  chk("step2_estimates_withheld", est_forms, est_kept),
   chk("species_labels_unmapped", NA, nrow(unmapped), pass = TRUE,
       note = paste(sprintf("%s=%d", unmapped$species, unmapped$n)[seq_len(min(15, nrow(unmapped)))], collapse = "; ")),
   chk("sites_undated", NA, n_undated, pass = TRUE),

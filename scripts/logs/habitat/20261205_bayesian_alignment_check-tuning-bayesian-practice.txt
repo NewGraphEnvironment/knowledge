@@ -1,0 +1,7 @@
+ok   line 234 mcelreath2020StatisticalRethinking p. 426
+ok   line 250 mcelreath2020StatisticalRethinking p. 227
+ok   line 260 gelman_etal2013Bayesiandata p. 182
+ok   line 302 mcelreath2020StatisticalRethinking p. 216
+ok   line 316 mcelreath2020StatisticalRethinking p. 413
+quotes: 5 checked in vignettes/tuning-bayesian-practice.Rmd
+PASS

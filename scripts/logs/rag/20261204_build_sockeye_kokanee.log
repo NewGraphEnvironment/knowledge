@@ -1,0 +1,21 @@
+5 of 63 members left out:
+  59AIUJNH  ricker1938Residualkokanee  (no live PDF)
+  JQT2A9EM  price_etal2019Geneticscenturyold  (no live PDF)
+  KARRJXF8  lemay_russello2015Geneticevidence  (no live PDF)
+  QEBKSBC6  ricker1959AdditionalObservations  (no live PDF)
+  ZZNX5AR8  mcgurk2000Comparisonfecunditylengthlatitude  (no live PDF)
+56 keys across 1 collections
+Ingesting 56 PDF(s) into data/rag/sockeye_kokanee.duckdb
+Read with pdftools, because markitdown could not:
+  smith_etal1987Sockeyesalmon (Smith et al. - 1987 - Sockeye salmon (Oncorhynchus nerka) population bio.pdf): invalid UTF-8 byte sequence detected; try calling stri_enc_toutf8()
+Store built: data/rag/sockeye_kokanee.duckdb | docs: 49 | chunks: 17840 | model: nomic-embed-text
+Built data/rag/sockeye_kokanee.duckdb. It is not in the bucket until ACTION=push.
+Warning message:
+Skipped 7 PDF(s):
+  aquaticeresourcesltd_2001FlowAugmentation (FlowAugmentationintheEndakoRivertoEnhanceChinooka_1520636416411_0629859382.pdf): no text (markdown reader: no text; pdftools: no text)
+  anonymous1970ExcerptSockeye (Sockeye_Prod_Francois_1401984002930_1980791124.pdf): no text (markdown reader: no text; pdftools: no text)
+  t_c_white1998KokaneeSpawning (11556_1204234940374_8e248a68ce6c18f651b66354b1c87f5ef0c50d9fc3e.pdf): no text (markdown reader: no text; pdftools: no text)
+  internationalpacificsalmonfisheriescommission1970ProposedArtificial (ProposedArtificialSpawningChannelforNadinaRiverSo_1521129881748_1128015045.pdf): no text (markdown reader: no text; pdftools: no text)
+  aquaticresourcesltd_2002KokaneeFry (KokaneeFryMigrationintheEndakoRiver_1520634663483_0629859382.pdf): no text (markdown reader: no text; pdftools: no text)
+  departmentoffisheriesandoceans;lwj1977MapSockeye (dfo_map_1279822401335_1aa05e0ede864f6d5f7027a0080623422b9b2328ac91e246ff406ecb82495d1b.pdf) [... truncated] 
+exit=0

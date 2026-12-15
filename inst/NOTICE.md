@@ -11,11 +11,14 @@ the **BC Freshwater Atlas** lakes, rivers and stream network in `inst/vignette-d
 `inst/vignette-data/bulk_segments.rds`, `inst/vignette-data/cut_points.rds`, the stream names and named
 streams in `inst/vignette-data/cut_points_places.rds`, and the watershed group outline, the province drawn from the
 watershed groups and the river names in `inst/vignette-data/bulk_context.rds` (all installed with the package), and the
-Atlas's streams, lakes, rivers and watershed groups drawn in `man/figures/readme-bulk.png` and the maps in
-`research/fig/`; the watershed group outlines in `data/nfc_coverage.gpkg`; and the fields of the Province's
+Atlas's streams, lakes, rivers and watershed groups drawn in `man/figures/readme-bulk.png`, the map in
+`research/fig/` and the maps in `planning/archive/2026-10-issue-54-chinook-rearing-tuned/fig/`; the watershed group outlines in `data/nfc_coverage.gpkg`; and the fields of the Province's
 [Known BC Fish Observations](https://catalogue.data.gov.bc.ca/dataset/known-bc-fish-observations-and-bc-fish-distributions)
 (`WHSE_FISH.FISS_FISH_OBSRVTN_PNT_SP`, read as bcfishobs places it) in `scripts/logs/coho/*_upper_fraser_records.csv`,
-which `data-raw/coho_upper_fraser_records.R` writes (#284); and the aggregates of the Province's
+which `data-raw/coho_upper_fraser_records.R` writes (#284), and in `data/fiss_bcfishobs_class.csv` and
+`data/fiss_bcfishobs_class_20261208.csv` (each matched record's key, point id and source; the second read from
+bcfishobs's processed file of 2026-12-08, #384), which `data-raw/workbook_bcfishobs_class.R` writes (#333; their
+workbook fields are under the EcoCat terms below); and the aggregates of the Province's
 [Stream Inventory Sample Sites](https://catalogue.data.gov.bc.ca/dataset/e616864b-8991-42d1-a2f9-4d4402c32be8)
 (`WHSE_FISH.FISS_STREAM_SAMPLE_SITES_SP`) in `scripts/logs/habitat/*_sample_site_gradient_check.txt`, which
 `data-raw/sample_site_gradient_check.R` writes (#317).
@@ -70,8 +73,9 @@ work under this repository's licence.
 ## Quotes from published sources
 
 `data/literature_evidence.csv` and `data/ip_model_registry.csv` quote short passages from the papers and reports
-each row cites, and `research/*_life_history.md` and `research/coho_upper_fraser.md` the passages each statement
-cites, so that every value and statement can be checked against its source. The quoted text remains its authors'.
+each row cites, and the bull trout and grayling life history files of `research/` (`research/README.md` lists them),
+`research/coho_upper_fraser.md` and `research/kokanee_sockeye.md` the passages each statement cites, so that every value and statement can be checked against its source. The quoted
+text remains its authors'.
 
 ## Provincial Stream Crossing Information System (PSCIS)
 

@@ -1,0 +1,21 @@
+Opening data/rag/sockeye_kokanee.duckdb unverified (verify = FALSE).
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ $TMPDIR/RtmpCueGfs/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+# A tibble: 8 × 13
+  citation_key     item_key library origin chunk_id  start    end  page page_end
+  <chr>            <chr>    <chr>   <chr>     <int>  <int>  <int> <int>    <int>
+1 cosewic2017COSE… BSV85PJ2 4733734 /User…    18646 231193 233626   106      114
+2 rabnett2005Mori… FEUDAE4P 4733734 /User…     2262  54406  55987    24       24
+3 anonymous1970Ex… S3U7AMJ9 4733734 /User…    18043   1623   3975     1        2
+4 internationalpa… KUZRJC4U 4733734 /User…    17892  13364  15422     8        8
+5 internationalpa… KUZRJC4U 4733734 /User…    17898  18387  20010    10       11
+6 internationalpa… KUZRJC4U 4733734 /User…    17944  55207  56790    25       26
+7 internationalpa… KUZRJC4U 4733734 /User…    18015 111985 113622    45       46
+8 foerster1968soc… 7V3RFQK7 4733734 /User…    12520 328788 330404   128      128
+# ℹ 4 more variables: text <chr>, score <dbl>, metric <chr>, method <chr>

@@ -1,0 +1,9 @@
+Tune tables compared (#280): A data/tune/dev_ch_control/CH_rear_tune.csv (md5 13b746e13c49e5356e5ade392e688671, 6149 rules), B data/tune/dev_ch_baseline/CH_rear_tune.csv (md5 cf08f532467e9842523b561352472260, 6149 rules).
+Columns compared: dev_heldout, ddev_best, se_diff, in_region, converged (numeric within 1e-06, logical exactly); picks compared: recommended.
+  dev_heldout: largest difference 0 over 6149 rules; 0 past 1e-06.
+  ddev_best: largest difference 0 over 6149 rules; 0 past 1e-06.
+  se_diff: largest difference 0 over 6149 rules; 0 past 1e-06.
+  in_region: 0 of 6149 rules differ.
+  converged: 0 of 6149 rules differ.
+  recommended: A mad>=0.75|g<=0.09|Q3@D1000; B mad>=0.75|g<=0.09|Q3@D1000.
+Verdict: the same.

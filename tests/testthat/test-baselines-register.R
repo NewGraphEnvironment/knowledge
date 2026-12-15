@@ -64,7 +64,8 @@ test_that("the source checks refuse a cited row of another species, stage or par
   r <- reg()
   lit <- utils::read.csv(file.path(root, "data", "literature_evidence.csv"), colClasses = "character")
   hit <- function(x, pattern) expect_match(paste(.knw_baselines_check(x, root = root), collapse = "\n"), pattern)
-  i <- which(r$link_parameter == "spawn_mad_min")
+  i <- which(r$species_code == "GR" & r$link_parameter == "spawn_mad_min")
+  expect_length(i, 1L)
   other_sp <- which(lit$species_code == "CH" & lit$life_stage == "spawning" & lit$parameter == "spawn_mad_min")[1]
   other_st <- which(lit$species_code == "GR" & lit$life_stage == "rearing" & lit$parameter == "rear_mad_min")[1]
   other_p <- which(lit$species_code == "GR" & lit$life_stage == "spawning" & lit$parameter == "spawn_gradient_max")[1]
@@ -89,4 +90,43 @@ test_that("the link check refuses a value link's default does not hold at the ro
   hit(mod(r, "value", i, as.character(as.numeric(r$value[i]) * 2)), "where link's default at v")
   hit(mod(r, "link_version", i, "0.0.1"), "link has no tag v0.0.1")
   expect_error(.knw_link_default_at(withr::local_tempdir(), r$link_version[i]), "git could not read")
+})
+
+# chinook's rows (#331): one per stage and part, each held to link at its version, and none citing a winter row
+test_that("chinook holds one row for each stage and part of link's rule", {
+  r <- reg()
+  ch <- r[r$species_code == "CH", , drop = FALSE]
+  want <- as.vector(outer(names(.knw_baselines_stages), names(.knw_baselines_parts), paste, sep = "_"))
+  expect_setequal(ch$link_parameter, want)
+})
+
+test_that("the link check refuses each chinook value link's default does not hold at the row's version", {
+  skip_if_not(has_link, paste0("no link checkout at LINK_REPO (", link_repo, ")"))
+  r <- reg()
+  idx <- which(r$species_code == "CH" & r$link_version != "proposed")
+  skip_if(!length(idx), "no chinook row names a link version")
+  skip_if(is.null(.knw_link_default_at(link_repo, r$link_version[idx[1]])), "the link checkout lacks the rows' tag")
+  for (i in idx) {
+    x <- mod(r, "value", i, as.character(as.numeric(r$value[i]) * 2))[i, ]
+    got <- .knw_baselines_check(x, link_repo = link_repo)
+    pat <- paste0("\\(CH ", r$link_parameter[i], "\\): value .* where link's default")
+    expect_match(paste(got, collapse = "\n"), pat)
+  }
+})
+
+test_that("the source check refuses a chinook winter-rearing row cited on a rearing row", {
+  skip_if_not(has_data, "no source-tree data/ (installed package)")
+  r <- reg()
+  lit <- utils::read.csv(file.path(root, "data", "literature_evidence.csv"), colClasses = "character")
+  # Woll 2015's Table 4 (winter rearing) rows: the same values as its summer rows, coded overwintering
+  for (p in c("rear_gradient_max", "rear_mad_min")) {
+    w <- which(lit$species_code == "CH" & lit$life_stage == "overwintering" & lit$parameter == p &
+                 lit$citation_key == "woll2015Landscapescalemapping")
+    expect_length(w, 1L)
+    i <- which(r$species_code == "CH" & r$link_parameter == p)
+    expect_length(i, 1L)
+    got <- .knw_baselines_check(mod(r, "source", i, paste0(r$source[i], ";literature_evidence:", w)), root = root)
+    pat <- paste0("literature_evidence:", w, " is CH overwintering ", p)
+    expect_match(paste(got, collapse = "\n"), pat, fixed = TRUE)
+  }
 })

@@ -51,7 +51,7 @@ verdicts <- c("aligned", "differs", "should change", "no bearing")
 frag_min <- 4L
 near <- 200L      # characters either side of a page citation in which a quote mark makes the page a quote's
 # the quotes each file checks; change a count with its file
-n_quotes <- c(bayesian_alignment.md = 23L, `tuning-bayesian-practice.Rmd` = 5L)
+n_quotes <- c(bayesian_alignment.md = 17L, `tuning-bayesian-practice.Rmd` = 5L)
 article <- "vignettes/tuning-bayesian-practice.Rmd"
 # method choices no setting names, each with a line of the code that makes it
 choices <- list(

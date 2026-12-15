@@ -1,0 +1,16 @@
+reports in the manifests: 219
+pages read: 219; failed to fetch: 0
+  unlisted extension, report 49120: https://a100.gov.bc.ca/pub/acat/documents/r49120/Lethal_fish_sampling_FJ12-77784_1444087387028_4086859039.xls -> ['https://a100.gov.bc.ca/pub/acat/documents/r49120/Lethal_fish_sampling_FJ12-77784_1444087387028_4086859039.xlsm']
+
+new against parser, mismatch where the match ends: 0
+new against parser, mismatch of another kind (predates #399): 0
+old URLs absent from new, by kind:
+  truncation of a new URL: 57
+  truncation of an href with an unlisted extension: 1
+URLs read by new and not by old: 57, by extension: {'.xls': 1, '.xlsx': 56}
+  no .docx among them: its proof is the offline case (ag) only
+range request, URLs new reads: {'206': 57}
+range request, the short names old read instead (not a document on the page): {'404': 57}
+range request, short names that are themselves a document on the page: {}
+
+PASS

@@ -26,9 +26,10 @@
 #   exists and LIVE is not FALSE. Reads only: the copies go to a tempdir.
 # INPUT:  RSQLite; ~/Zotero/zotero.sqlite for the live table
 # GUARDS: each guarded read, run on each fixture, must read its rows; the script stops if not. They are
-#   cred's crd_zot_snapshot() (what 0150 reads through, since #306), cred's own read path
-#   (.crd_zot_connect(): the snapshot when the -wal holds anything, else the live file immutable; what
-#   crd_store_build(), crd_store_update() and crd_store_check() read), 0280's snapshot() and 0270's db().
+#   cred's crd_zot_snapshot() (what 0150 reads through since #306, and 0280 since #337), cred's own read
+#   path (.crd_zot_connect(): the snapshot when the -wal holds anything, else the live file immutable;
+#   what crd_store_build(), crd_store_update() and crd_store_check() read), and 0270's db(), the one
+#   script that keeps a guard of its own.
 # INTERFERENCE: each guard's file copies are hooked to write a live file mid-copy, or to checkpoint it
 #   between tries; the guard must refuse the torn try and read the later state. These pin the
 #   stability check and the clearing of an earlier try's -wal, which the fixtures cannot reach. cred
@@ -38,8 +39,8 @@
 #   few pages, while each guard copies its files again and again; every copy a guard accepts must be a state
 #   the writer committed (rows = the largest itemID). It measures, it does not pin: with the stability
 #   check removed, 6 of 2,862 accepted copies were not committed in 90 s, so a short run usually passes
-#   without it. cred's guards take 3 tries (cred sleeps 0.5 s between tries and has no wait), the
-#   scripts' 500 tries 5 ms apart. STRESS_SECS=0 skips it.
+#   without it. cred's guards take 3 tries (cred sleeps 0.5 s between tries and has no wait), 0270's
+#   db() 500 tries 5 ms apart. STRESS_SECS=0 skips it.
 # LIVE GUARDS: each guard on the live database, beside a pair read taken at the same moment.
 # WRITES: nothing outside tempdir()
 # RUN:    Rscript data-raw/zotero_copy_check.R    (from the repo root; LIVE=FALSE skips the live tables)
@@ -124,59 +125,15 @@ tab$want <- ifelse(startsWith(tab$way, "pair"), expect_rows[tab$fixture], N_MAIN
 stopifnot("a fixture no longer separates the reads" = all(tab$opened & tab$quick_check == "ok" & tab$n == tab$want),
           "wal_empty's -wal is not 0 bytes" = file.size(file.path(fx[["wal_empty"]], "zotero.sqlite-wal")) == 0)
 
-# --- the guards, as the scripts define them ---------------------------------
-# Each is taken from its script by parse(), never retyped, and run once on each fixture: it must
-# return a connection whose items hold the fixture's rows.
-fn_from <- function(file, name) {
-  for (e in parse(file, keep.source = FALSE)) {
-    if (is.call(e) && identical(e[[1]], as.name("<-")) && identical(e[[2]], as.name(name))) {
-      env <- new.env()
-      eval(e, env)
-      return(env[[name]])
-    }
-  }
-  stop(name, "() not found in ", file)
-}
+# --- the guards, as cred and 0270 define them -------------------------------
+# cred's are called as installed and 0270's db() is loaded from its script, never retyped; each is
+# run once on each fixture and must read the fixture's rows.
 # Each guard returns c(rows, largest itemID) from the copy it accepted, and signals `guard_refused`
 # when it gives up on every try, the one outcome guard_rows() reads as a refusal.
 refused <- function(msg) stop(structure(class = c("guard_refused", "error", "condition"),
                                         list(message = msg, call = NULL)))
 count_sql <- "SELECT count(*), max(itemID) FROM items"
-# `event` (see INTERFERENCE) runs after the guard's `on`-th file copy, through a file.copy() the
-# guard finds before base's.
-r_guard <- function(file) {
-  f <- fn_from(file, "snapshot")
-  function(db, tries = 1, wait = 0, event = "none", on = 0L, other = "") {
-    g <- f
-    fired <- FALSE
-    if (event != "none") {
-      e <- new.env(parent = environment(f))
-      n <- 0L
-      e$file.copy <- function(...) {
-        r <- base::file.copy(...)
-        n <<- n + 1L
-        if (n == on) {
-          interfere(event, db, other)
-          fired <<- TRUE
-        }
-        r
-      }
-      environment(g) <- e
-    }
-    con <- tryCatch(g(live = db, tries = tries, wait = wait), error = function(e) e)
-    # the guard's own refusal is reported only once the hook is known to have fired
-    if (inherits(con, "error") && !startsWith(conditionMessage(con), "no consistent copy")) stop(con)
-    if (event != "none" && !fired) stop("the ", event, " hook never fired")
-    if (inherits(con, "error")) refused(conditionMessage(con))
-    copy <- DBI::dbGetInfo(con)$dbname
-    # the guard's copy is a tempfile; the stress makes hundreds, so each is removed once read
-    on.exit({
-      DBI::dbDisconnect(con)
-      unlink(paste0(copy, c("", "-wal", "-shm")))
-    })
-    unlist(DBI::dbGetQuery(con, count_sql), use.names = FALSE)
-  }
-}
+# `event` (see INTERFERENCE) runs after the guard's `on`-th file copy.
 # What Zotero might do to its files while a guard copies them
 interfere <- function(event, db, other) {
   switch(event,
@@ -227,7 +184,8 @@ py_guard <- function(file) {
 # cred's crd_zot_snapshot(), as installed. Its refusal is read by condition class, never by message. The
 # hook replaces cred's copy seam (.crd_zot_copy_files, both files in one call) in a copy of the function
 # whose environment is a child of cred's namespace, copying the files one at a time and counting them as
-# r_guard() counts file.copy() calls, so the same `on` lands between the same two copies.
+# py_guard() counts 0270's shutil.copyfile() calls (the main file, then the -wal), so the same `on` lands
+# between the same two copies.
 cred_guard <- function(db, tries = 1, wait = 0, event = "none", on = 0L, other = "") {
   g <- cred::crd_zot_snapshot
   fired <- FALSE
@@ -267,7 +225,6 @@ cred_read <- function(db, tries = 1, wait = 0, event = "none", on = 0L, other = 
 }
 guards <- list(`cred crd_zot_snapshot()` = cred_guard,
                `cred read path` = cred_read,
-               `0280 snapshot()` = r_guard("scripts/0280-literature-verify.R"),
                `0270 db()` = py_guard("scripts/0270-habitat-collection-build.py"))
 # A guard's own refusal (class guard_refused) is NA; any other error stops the check, so a broken hook
 # or a broken guard can never read as a refusal.

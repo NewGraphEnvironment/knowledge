@@ -1,0 +1,88 @@
+
+=== BOWR (KVAZMDU9): top-up | 35 targeted | 35 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    BOWR 214: H8M4MGP5 | missing 1: _L_GoodAbauFdisdat_1186428277321_b39c5ee2ddeb4e6a9f03fd9718c9f70d.zip (0.7 MB)
+    BOWR 11450: WPE4FGRA | missing 1: 11450_1201547984949_8e248a68ce60068961c59084764862d95f23d2f192d.zip: skip-43MB
+    BOWR 11611: DWJG82WD | missing 1: 11611_1203372565873_8e248a68ce5bb884de755674b1e9f3b88ad3b2e73d7.zip (9.4 MB)
+    BOWR 11639: V7QECUR2 | missing 1: 11639_1203373499036_8e248a68ce5bb884de755674b1e9f3b88ad3b2e73d7.zip: skip-39MB
+    BOWR 11640: 29SMVMMJ | missing 1: 11640_1203373623004_8e248a68ce5bb884de755674b1e9f3b88ad3b2e73d7.zip (8.9 MB)
+    BOWR 11649: PHWFK3NP | missing 1: 11649_1203373728272_8e248a68ce5bb884de755674b1e9f3b88ad3b2e73d7.zip (5.7 MB)
+    BOWR 11652: DMW6C6RT | missing 1: 11652_1203373756082_8e248a68ce5bb884de755674b1e9f3b88ad3b2e73d7.zip (4.1 MB)
+    BOWR 11657: 34TR7EQE | missing 6: 11657_1203373814824_8e248a68ce5bb884de755674b1e9f3b88ad3b2e73d7.zip: skip-138MB; Bowzip_1201653342147_8e248a68ce5736671b1c7fd4f6ca095c5c9f790a682.zip (0.4 MB); DigiMap_1201718044747_8e248a68ce63f5479fa9e8e4eaea2729cf7ce9fc198.zip: skip-128MB; E00_1206656730254_8e248a68ce5fee250dfe0d1442a92d4b3e1f88b9260.zip: skip-28MB; Report_1201653408868_8e248a68ce5736671b1c7fd4f6ca095c5c9f790a682.doc (0.6 MB); appendix_fishtool_FHAP_tbl_fig_profiles_1201653276449_8e248a68ce5736671b1c7fd4f6ca095c5c9f790a682.zip (2.3 MB)
+    BOWR 11666: 42HM2URI | missing 1: Maps_1203372167422_8e248a68ce5bb884de755674b1e9f3b88ad3b2e73d7.zip (3.5 MB)
+    BOWR 14725: BG2EU9CJ | missing 1: CanforSalmonFPCI2007-Fisheries_SubmissionsforMOE_1218751304498_8e248a8d30d9189654515dc949e3b012905b48a90c0e.xls (0.6 MB)
+    BOWR 18310: TS4I92BR | missing 3: Antlerphotodocumentation_1276032134297_0e5950d91e6826431e1bb18960e42ca98013a96515652797b9bfe339b872a7a1.xls (0.1 MB); Anttbl1-3-4-5_1276032568159_0e5950d91e6826431e1bb18960e42ca98013a96515652797b9bfe339b872a7a1.zip (0.0 MB); FISDATAN_1276032666596_0e5950d91e6826431e1bb18960e42ca98013a96515652797b9bfe339b872a7a1.xls (0.1 MB)
+    BOWR 23005: JFH5SDMT | missing 1: WL09-55804_XHAB-427-2009_1304535271830_1a38391b0c894dfba5c958238341bbc49626f596126e58ed6e95493128e94917.xls (0.9 MB)
+    BOWR 23056: ZNBK9JPW | missing 1: WL10-64377_1305133618054_8a605329cec7ca972f26867cea8940919de5939afc02e8f2bb29e8cc61ee4487.xls (0.9 MB)
+    BOWR 34087: IGD2QX28 | missing 1: WL12-80720_1355164704778_7ef4fa778ee0679aa99b18fb93ace123b2f2b6b9f5c94f48896d3a4200ca75c6.xls (3.6 MB)
+    BOWR 52313: AJTTPI8P | missing 1: KrugerFISSV3_1490718139860_0714351019.xls (1.2 MB)
+    BOWR 52425: ZQAHBCR3 | missing 1: BowronFPCIForms_1493065488245_3064300251.xls (0.1 MB)
+    BOWR 59227: 5QI2M4EG | missing 1: FishPresenceandFishHabitatAssessmentsCaribouChilc_1625092755945_559B99B7B9.xls (11.7 MB)
+    BOWR: 35 visited | 24 data files missing | 5 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== COTR (TD384BBA): top-up | 48 targeted | 48 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    COTR 8109: B6URFZ7B | missing 1: ShapeFileFishDistributionMapQuesnel_1162243379955_db012f63ac814b8c80b08154a3007e39.zip: skip-93MB
+    COTR 17718: 2UE9B56D | missing 2: IWRP_plot_files_1267057624508_4f67f8eb9d89cbd0c0c9ee01aa71a75a5ca82436729b1f0da906896d38af7aa2.zip: skip-135MB; deliverable_1267127191347_4d55e7b4d6fb89456b2e16ea5809e50e58e1bddd29dd052de773a50436fad835.zip: skip-42MB
+    COTR 51946: WHTJQSIZ | missing 1: WLPG13_87695a_1484982604345_4978848676.xlsx (3.8 MB)
+    COTR: 48 visited | 4 data files missing | 3 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== FRAN (JVPHQ8KK): top-up | 81 targeted | 81 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    FRAN 3360: 2932L2FN | missing 2: fdisdat_1125342401300_5b47df9c93ce4bb2ae43a09471c22d21.zip (0.4 MB); gisdata_1125342501409_5b47df9c93ce4bb2ae43a09471c22d21.zip (0.0 MB)
+    FRAN 13641: HJPQWCZG | missing 1: SM07_35801-fixed_1515514535196_5511771559.xlsx (3.9 MB)
+    FRAN 17353: ZTFIWG77 | missing 1: WLSM07-33754_1259953592799_91546b09cf694c0e8da18e6a2984b52736d2da62c0e837647ac1c1700be99d30.xlsx (0.3 MB)
+    FRAN 53829: QCZ36EWI | missing 1: SM17_277469_1520125499454_0124494748.xlsx (3.8 MB)
+    FRAN: 81 visited | 5 data files missing | 0 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== LCHL (UKKDUN7W): top-up | 20 targeted | 18 filed | 0 on a parent carrying several reports | 0 ambiguous | 2 to re-file | 0 new ===
+    refile 16413: parents 878Y2GYY (not topped up)
+    refile 37144: parents HMTAEEGP (not topped up)
+    LCHL 16451: 452VZPKS | missing 1: VIPGFJ041888Tach__ZelkwasCreek_1246402034718_0940b258946f22d0339dd88bedc5ee72321191adb15773721471928dbe2a387f.xls: dead
+    LCHL: 18 visited | 1 data files missing | 1 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== MCGR (8PE924W9): top-up | 21 targeted | 21 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    MCGR 163: K7PNFRXH | missing 2: digital_pt_cov_1058817374719_b2db10da5b5f43a894e884cbf5cf0483.zip (0.1 MB); herrick99fdisdat_1058817302052_b2db10da5b5f43a894e884cbf5cf0483.zip (0.7 MB)
+    MCGR 257: B44ZK53C | missing 4: C93I025_1185926675919_600116ee85d246b79d489b0b0312cb40.xls (0.0 MB); C93I026_1185926741419_600116ee85d246b79d489b0b0312cb40.xls (0.0 MB); Herrick1_1185926578684_600116ee85d246b79d489b0b0312cb40.zip (0.8 MB); Herrick2_1185926617059_600116ee85d246b79d489b0b0312cb40.zip (0.9 MB)
+    MCGR 10632: N5VWQAJJ | missing 1: Herrick97Fdisdat_1186503619073_d37d2a24300043e9ab43a8a4d8ce4572.zip (0.8 MB)
+    MCGR 19694: 4BPAPKZJ | missing 1: PG09-56255_1282839321788_e43be6e16731243042cc8799b7198cae58adf87a9501d1145551c6713895c8f6.xls (0.7 MB)
+    MCGR 24085: 2P8CJTDD | missing 2: 2816006_Maps_1328047609080_418d58c10c0a5c537faf8f006e50fb6046278b9c3320cad2fcd5539069189eb3.zip: skip-30MB; 2816006_Shapefiles_1328047648961_418d58c10c0a5c537faf8f006e50fb6046278b9c3320cad2fcd5539069189eb3.zip (0.1 MB)
+    MCGR 24141: 22H5ZBP9 | missing 2: 8033024_Maps_1328569682747_0bd68c842ee1398fde7c7fe754a7643122e5cb4e7c79ddd8436406d529bd7151.zip: skip-80MB; 8033024_Shapefiles_1328569363688_0bd68c842ee1398fde7c7fe754a7643122e5cb4e7c79ddd8436406d529bd7151.zip (0.2 MB)
+    MCGR 24178: CTF44P4H | missing 1: 9212003_Maps_1328810202273_e290a3301960cd596d2000cde9b5638e6bb4c55fba3f18c4c06c0cfba05ac89c.zip (15.1 MB)
+    MCGR 24181: XMC4NITA | missing 3: 9212004_Maps_1328810914930_e290a3301960cd596d2000cde9b5638e6bb4c55fba3f18c4c06c0cfba05ac89c.zip (4.0 MB); 9212004_Shapefiles_1328810841477_e290a3301960cd596d2000cde9b5638e6bb4c55fba3f18c4c06c0cfba05ac89c.zip (0.0 MB); High-Med_sites_Mcgregor_1475012522162_5012237022.zip (0.0 MB)
+    MCGR 24184: 2KH9WBZV | missing 2: 9212005_Maps_1328813917110_7bedaa5793a9cf5f6a564a7093c94aa07447fedcdfc2b50124ef5bb19350fa04.zip (4.6 MB); 9212005_Shapefiles_1328813682916_6591ca11f9f70671ec174256b82723c30c7d77f2249a068dbee8d2f22b70be1a.zip (0.0 MB)
+    MCGR 51883: QQBA6WDX | missing 1: Carp_McGregor_Restoration_Recommendations_Combine_1484614573327_4613902787.docx: skip-26MB
+    MCGR: 21 visited | 19 data files missing | 3 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== NECR (977GE58E): top-up | 19 targeted | 19 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    NECR 61202: 9A6G9EG2 | missing 1: PG22_738236_1681241855697_B431E76026.xlsx (3.7 MB)
+    NECR 61991: 7QXF76VC | missing 1: PG20_603855_1690914682395_2A6EC8369B.xls (11.8 MB)
+    NECR 62942: TMHY3X2K | missing 1: PG23_802647_1709575956856_89A80DE518.xlsm (3.7 MB)
+    NECR: 19 visited | 3 data files missing | 0 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== TABR (E8SC2MAW): top-up | 4 targeted | 4 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    TABR 10630: W47C2VAK | missing 2: Stone_1186353732533_00ac557ebf4d4f7c9b738a976634be78.zip (0.6 MB); government_1186353691346_00ac557ebf4d4f7c9b738a976634be78.zip (0.4 MB)
+    TABR 14725: BG2EU9CJ | missing 1: CanforSalmonFPCI2007-Fisheries_SubmissionsforMOE_1218751304498_8e248a8d30d9189654515dc949e3b012905b48a90c0e.xls (0.6 MB)
+    TABR 17682: SN7PK9EU | missing 1: WLPGFJ08-42685_StoneCr_1264031128010_6a9ce06a2d17acf241ee97544a3c5dc36fa6ced2f1188257a1651ec517d0f0b0.xls (0.6 MB)
+    TABR: 4 visited | 4 data files missing | 0 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== UFRA (9GE8WK2K): top-up | 6 targeted | 6 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    UFRA 17483: TEZ8DHVM | missing 1: PG07-33521_1260985617675_72e9d6629b082e8e808082afe7ca7b80d6875db7826c749b232dd0e0108b6edc.xls (0.9 MB)
+    UFRA 17681: 5I6UZVPA | missing 1: WLPGFJ08-42685_Dunster_1264030424408_6a9ce06a2d17acf241ee97544a3c5dc36fa6ced2f1188257a1651ec517d0f0b0.xls (0.6 MB)
+    UFRA 19681: HVPDKZ49 | missing 1: PG09-54943_1282753819988_cf4553408239e2d354a271349dd677ee54aa9924da445cb2d4846434890f274c.xls (0.9 MB)
+    UFRA 19689: 32DG3U2F | missing 1: PG09-55201CarrierMilk-Raush-WillowOAs_1282769647798_3ee8e4a7b100ec7f435cc7da702609daa607c684c09e557f7fc1080c92ba7fcf.xls (0.3 MB)
+    UFRA: 6 visited | 4 data files missing | 0 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+=== WILL (6MAEDJJK): top-up | 15 targeted | 15 filed | 0 on a parent carrying several reports | 0 ambiguous | 0 to re-file | 0 new ===
+    WILL 214: H8M4MGP5 | missing 1: _L_GoodAbauFdisdat_1186428277321_b39c5ee2ddeb4e6a9f03fd9718c9f70d.zip (0.7 MB)
+    WILL 11768: 2QXUN4U3 | missing 1: FHAPForms_1202160491765_8e248a68ce5001a2d84f74345e6a3c7855b1d1124ed.zip (0.0 MB)
+    WILL 20475: VUSI485M | missing 3: APP1_sitereachphoto_1292365287823_5f5dd25b897253907ff3a412ab844b1ae8bce04ce15f740564ea2b7a923570d6.zip (20.9 MB); JackofClubsFISSV3_1292365570962_5f5dd25b897253907ff3a412ab844b1ae8bce04ce15f740564ea2b7a923570d6.xls (1.7 MB); a0520005gis_1292365104947_5f5dd25b897253907ff3a412ab844b1ae8bce04ce15f740564ea2b7a923570d6.zip (0.0 MB)
+    WILL 23772: 2ZK7KDZI | missing 1: spreadsheet_1355953501802_1922ea26e8f40711ce711ee131df0bc709f65fe9fdf072ed5ae996777beb42d2.xls (3.6 MB)
+    WILL 34084: 5GH6BWZX | missing 1: WL11-72375_1355162876933_7ef4fa778ee0679aa99b18fb93ace123b2f2b6b9f5c94f48896d3a4200ca75c6.xls (0.9 MB)
+    WILL 50967: JS2DP7HM | missing 1: WL12_79659_1475581567891_5579965822.xlsx (1.1 MB)
+    WILL 52388: XTMQHJGT | missing 1: WL16_237380_1492537217593_2533089521.xls (11.7 MB)
+    WILL 53562: VT4A9UTU | missing 1: WL16_237016_1519239188157_9238710569.xls (11.7 MB)
+    WILL 59227: 5QI2M4EG | missing 1: FishPresenceandFishHabitatAssessmentsCaribouChilc_1625092755945_559B99B7B9.xls (11.7 MB)
+    WILL: 15 visited | 11 data files missing | 0 not attachable | 0 attached | 0 page(s) failed | 0 with no documents
+
+top-up dry run: 247 reports visited | 54 with a data file missing | 75 files missing, 972.0 MB probed | by extension {'.doc': 1, '.docx': 1, '.xls': 26, '.xlsm': 1, '.xlsx': 6, '.zip': 40}
+not attached: {'skip-<n>MB': 11, 'dead': 1} | trashed copies 0 | skipped reports {'multi': 0, 'ambiguous': 0, 'refile': 2, 'new': 0} | extensions DOC_RE does not read {'.accd': ['18310', '20475', '52536'], '.c39': ['1888'], '.dat': ['1889'], '.dbf': ['157', '214', '255', '265', '10629', '10630', '52101', '52191', '52264', '52313'], '.e00': ['139', '3090', '3219', '3222', '3223', '3225', '3230', '3232', '10632'], '.gif': ['1820', '1888', '1889'], '.kmz': ['61202', '62942'], '.mdb': ['137', '139', '157', '166', '265', '1608', '2477', '18276', '20475', '51980', '52101', '52191', '52264', '52313'], '.tif': ['163', '166', '8323'], '.tiff': ['144', '226']}
+
+filed 0 report(s)
