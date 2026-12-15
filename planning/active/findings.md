@@ -44,8 +44,40 @@ delimited token) pair blinds one known token, so `m4` on the same line, or a cli
 around the match, because the project-repo pattern matches only the last two words and the year: a `<client>-` prefix on an allowed slug leaves the
 matched text equal to the allowed text, and a pair keyed on the matched text alone hides it (Plan review, reproduced with a prefix on the sturgeon slug).
 
+## Verification: the mutation table (Phase 3, 2026-12-15)
+
+`python3 -I mutation_table.py <repo root>` (this directory) copies the script and the ten files its allowances name, plus `DESCRIPTION`, into a
+scratch `git init`, plants one change at a time, and runs `tree`. Each must exit 1 with exactly the planted hit, and exit 0 with it restored.
+On the branch's `data-raw/public_sweep.py` (before the table: 52 hits in 18 files; after: 0):
+
+| Case | exit | hits | files | verdict | exit with the allowance restored |
+|---|---|---|---|---|---|
+| baseline (allowances as committed) | 0 | 0 |  | ok |  |
+| crate put back into PRIVATE_REPOS | 1 | 1 | DESCRIPTION | ok | 0 |
+| allowance deleted: test-tune_score.R m1 | 1 | 23 | tests/testthat/test-tune_score.R | ok | 0 |
+| allowance deleted: test-parent_read.R m1 | 1 | 5 | tests/testthat/test-parent_read.R | ok | 0 |
+| allowance deleted: segment_flow_resolution_check.R m1 | 1 | 5 | data-raw/segment_flow_resolution_check.R | ok | 0 |
+| allowance deleted: bull_trout salmo_scoping_2015 | 1 | 1 | data/bull_trout_additions.csv | ok | 0 |
+| allowance deleted: bull_trout kl_workshop_2018 | 1 | 1 | data/bull_trout_additions.csv | ok | 0 |
+| allowance deleted: coho interior-fraser-2026 | 1 | 1 | data/coho_additions.csv | ok | 0 |
+| allowance deleted: sturgeon white-sturgeon-2024 | 1 | 1 | data/sturgeon_additions.csv | ok | 0 |
+| allowance deleted: sturgeon white-sturgeon-2014 | 1 | 1 | data/sturgeon_additions.csv | ok | 0 |
+| allowance deleted: fiss_bcfishobs_class 63333 | 1 | 1 | data/fiss_bcfishobs_class.csv | ok | 0 |
+| allowance deleted: fiss_bcfishobs_class_20261208 63333 | 1 | 1 | data/fiss_bcfishobs_class_20261208.csv | ok | 0 |
+| an m4 token added on a line of an allowed m1 file | 1 | 1 | tests/testthat/test-parent_read.R | ok | 0 |
+| a client-style prefix on an allowed slug (sturgeon) | 1 | 1 | data/sturgeon_additions.csv | ok | 0 |
+| an allowed slug with a changed year (bull trout) | 1 | 1 | data/bull_trout_additions.csv | ok | 0 |
+| m1 in a non-csv file not on the list (R/other.R) | 1 | 1 | R/other.R | ok | 0 |
+| an allowed project slug in a file not on the list | 1 | 1 | data/other_additions.csv | ok | 0 |
+| 63333 in a csv not on the list | 1 | 1 | data/other.csv | ok | 0 |
+| a line added to the script itself (the accepted self-exemption, not a pass) | 0 | 0 |  | not reported |  |
+
+The sweep's real `tree` on the branch before archiving reports only the plan files' own lines that spell the allowed slugs and the resume block's
+home path (`planning/active/` is held to the project-repo and local-path classes); the nine conventions hits are reported, not failed.
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| A BSD `sed -i` with a bare expression (a script edited in place) | edit through Python instead |
 | `grep -oE` with `{0,60}` over a CSV line failed with "exceeds complexity limits" (the shell's `grep` is ugrep) | read the columns with Python's `csv` module instead |
