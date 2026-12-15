@@ -218,8 +218,8 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`, 0 failed)
-- [ ] `/code-check branch`: three rounds at least, ended on an enumeration of every claim the diff wrote
+- [x] Tests pass (`devtools::test()`, 0 failed)
+- [x] `/code-check branch`: three rounds at least, ended on an enumeration of every claim the diff wrote
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion; its README carries the Measurement (documents, chunks, md5 before and after,
   skipped and added counts, the archived harvest copy) and the Evidence prefix `scripts/logs/rag/<yyyymmdd>_0150_374_*`
