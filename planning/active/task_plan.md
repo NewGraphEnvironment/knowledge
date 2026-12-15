@@ -175,11 +175,11 @@ species beyond its row lists them in parallel in `n_seen_beyond` and `seen_speci
     `data/fiss_stage_vs_class.csv`: the seen units' rows and fish
   - `data/gr_use_workbook.csv`: 58778:3's grayling under either option of decision 2, 48876's under 2(a)
   - unchanged, byte for byte: the Step 2 and Step 3 forms, `data/fiss_fdis_overlap.csv`
-- [ ] `research/fdis_export.md` ("The submission workbooks": seen fish, what a blank `n_caught` now means, the pinned
+- [x] `research/fdis_export.md` ("The submission workbooks": seen fish, what a blank `n_caught` now means, the pinned
   date) and `research/grayling_habitat.md` (its workbook section), each with its verified date; `CLAUDE.md`'s FISS
   workbook section (the no-fish rule and `fish_seen`), its `data/nfc.gpkg` line and the `0220` dirty check, and
   `scripts/README.md`'s `0220` line; the `0225` header's "no-fish sites" if decision 4 changes what they are
-- [ ] `/code-check` on the phase's commits (folded into the branch review)
+- [x] `/code-check` on the phase's commits (folded into Phase 2's `/code-check branch`) (folded into the branch review)
 
 ## Phase 2: Close
 

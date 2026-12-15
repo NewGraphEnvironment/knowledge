@@ -129,9 +129,12 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `zotero_key_map.csv` (`data-raw/store_key_map.R`: one row per document of `fraser`, joined to its Zotero item where
   one is found, #338; `pine` and `peace` left it when cred rebuilt them, #375, #376), `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
   no-fish sites of every group `0220` parsed, and one polygon per group with its counts, each row stamped with the
-  commit that built them; report repos read them from the raw URL at a commit, #248), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35),
+  commit that built them; report repos read them from the raw URL at a commit, #248; a site whose only fish were seen
+  is in it with `nfc_source` "seen", and `fish_seen` marks every site where fish were seen, #403), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35),
   `fiss_site_species.csv` (every workbook site × species × method `0250` reads, all species, with its dates, UTM and
-  FDIS judgement) and `fiss_bcfishobs_class.csv` (each workbook site × species classed against bcfishobs by
+  FDIS judgement; `n_caught` the fish in hand and `n_seen` the fish seen and not caught, #403), `fiss_seen_rows.csv` (the
+  Step 2 rows whose comment says fish were seen, one line per form row read, with the fish of its total seen and those it
+  names beyond it; `data-raw/fiss_seen_candidates.R` finds the rows to read, #403) and `fiss_bcfishobs_class.csv` (each workbook site × species classed against bcfishobs by
   `knw_bcfishobs_match_workbook()`, one row per unit and matched record; `data-raw/workbook_bcfishobs_class.R`, #333; a
   fresh bcfishobs load's reading is `fiss_bcfishobs_class_<yyyymmdd>.csv`, #384), `life_history_timing.csv` (seeded by `0260`,
   then hand-edited; read with `knw_timing_read()`), `literature_evidence.csv` (cited habitat-threshold
@@ -497,7 +500,15 @@ V2.0 template's 31, 23, 18 and 20 for every banner from 2012 to 2022). The parse
 against every layout's header, or it silently comes back NA on the old ones. Step 4's `average_gradient_percent` is in
 percent: the template's percent-formatted cell stores a fraction, which `0220` converts and refuses outside 0 to 1 (#34, #248). A site is no-fish only if no
 Step 2 record under its reference number caught anything: one trap with fish makes it a fish
-site. `NFC` and "No Fish Caught" are the no-fish entries (confirmed with Al, 2026-09-28). The
+site. `NFC` and "No Fish Caught" are the no-fish entries (confirmed with Al, 2026-09-28). A fish seen and not caught
+is no catch (#403; Al, 2026-12-15): a Step 2 total a comment says was seen, a row or Step 3 fish recorded by an
+observation method (snorkelling, visual observation, `VO`), and fish a comment names beyond its row. They are read from
+`data/fiss_seen_rows.csv`, row by row, never by a rule on the comment's words, and kept as `n_seen`; a site whose only
+fish were seen is no-fish (`nfc_source` "seen") with `fish_seen` TRUE, and seen fish never reach the evidence. A new
+workbook means rerunning `data-raw/fiss_seen_candidates.R` and reading its new rows into the list: `0220` and `0250`
+stop on a line that matches no form row, but cannot see an unlisted one. `0220` refuses uncommitted changes to its
+script, the parser files, the codes table, the seen list and the group's fetch log, manifest and reports file, and pins
+the GeoPackage's date to the last commit touching them (#402), so commit parser work before running it. The
 FDIS export was built from these submissions, so `0250` dedupes against it before counting
 anything as new. The harvest records no submitter, so NGE-authored workbooks cannot be picked
 out. `research/fdis_export.md` has the overlap figures.
