@@ -15,7 +15,7 @@ the `flow` store's entry in the bucket's manifest held 43 documents, completed 2
 from four `Fisheries/flow` items (the Province's 2022 policy, Iacarella et al. 2025, Stewart et al. 2007, Stuart &
 Chislett 1979) and 29 from items outside it: 28 from nine in `species/grayling` and one culvert-test velocity from
 `Fish Passage/passage_limits`. Those 29 are read through `0280` from the group library's PDFs, not from the `flow`
-store. The earlier rows 250, 257, 264 and 407 rest on `Fisheries/habitat_modelling` items, which sit in neither.
+store. The earlier rows 250, 257, 264 and 407 rest on `Fisheries/habitat_modelling` items, which sit in neither `Fisheries/flow` nor `species/grayling`.
 
 **Status:** every species × cell of the gate's flow grid (CH, CO, SK, ST, BT, GR, WCT; 60 cells) has a value or a
 `none` row: 39 cells have a valued row and 21 only `none` rows (data rows 870–875 and 992–1006), counted on 2026-12-15
@@ -140,11 +140,12 @@ coho rows but names no species, so it is cited in the coho `none` notes, not cod
   mean of the stage's months. Most of these rows are `unstated`, so treating them as monthly means is an
   assumption, and a mild one only for the 20 % standards that run for months.
 - **Stated on a monthly mean:** the 2022 policy's rows (1146–1149) class long-term mean monthly discharge as a percent of long-term MAD, so
-  a modelled monthly flow (a 30-year climatology) divided by the segment's MAD sets against the 20 and 10 % edges directly. They are risk
+  a modelled monthly flow divided by the segment's MAD sets against the 20 and 10 % edges directly. They are risk
   classes, so a month below an edge is not a failed need.
 - **Not comparable with monthly means:**
   - `instantaneous` rows (Tennant, DFO), because a monthly mean hides the low days;
-  - `percentile` rows (Hatfield 2003), which need the daily distribution.
+  - `percentile` rows (Hatfield 2003), which need the daily distribution, and Bradford & Heinonen's Q50 (1027),
+    whose page does not say whether it is of monthly means or daily flows.
 
   #42 found that the model overstates drought low flows, so a modelled month that clears a need in a dry year is
   weak evidence that the need was met.
