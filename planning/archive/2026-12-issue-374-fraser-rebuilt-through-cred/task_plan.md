@@ -220,8 +220,8 @@ review ran before the baseline (`review-plan.md`): its corrections are folded in
 
 - [x] Tests pass (`devtools::test()`, 0 failed)
 - [x] `/code-check branch`: three rounds at least, ended on an enumeration of every claim the diff wrote
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion; its README carries the Measurement (documents, chunks, md5 before and after,
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion; its README carries the Measurement (documents, chunks, md5 before and after,
   skipped and added counts, the archived harvest copy) and the Evidence prefix `scripts/logs/rag/<yyyymmdd>_0150_374_*`
 - [x] The public sweep holds at its baseline (`public_sweep.py` from the #56 archive) over the branch; after the merge of v0.13.2, `python3 -I data-raw/public_sweep.py tree` (#411's copy) reads no hits at the base and at HEAD
 
