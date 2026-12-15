@@ -1,0 +1,54 @@
+# Findings — Rebuild fraser through cred from the group library (#374)
+
+## Issue context
+
+**If we do it:** `fraser` is built by cred from the group library, so every document carries its Zotero item record and `0150 ACTION=check` can read it. **If we never do:** `fraser` stays a harvest store that joins its items only through `data/zotero_key_map.csv`.
+
+## Problem
+
+Decision 2 of backlog move 34 (#358): the three stores cred did not build are not rebuilt in #358; one issue per store. Every `fraser` harvest report is filed in the group library (all 255, each with a stored file since #358 re-filed FRAN 59949 onto `B69BRMZQ`), so a cred build from the extent collections can replace the harvest store. A rebuild names every document by its attachment path, so `0154`, `0156` and the map, which read harvest names for the watershed group, need to read the group another way first.
+
+## Plan
+
+- [x] Blocked by #372 (the duplicate parents merged) and #373 (the `fraser` dedup run and push) (done in PR #418).
+- [x] Blocked by #380 (backlog move 40: five fixes to `0153`, `0156` and `data-raw/zotero_upload_check.py`, which land before this issue rewrites `0153` and `0156`; added by the 2026-12-06 pass, #392).
+- [x] Blocked by #399 (done in PR #409; backlog move 42: `0153` reads `.xlsx` and `.docx` hrefs whole, which lands before this issue rewrites `0153`; added by the 2026-12-07 pass, #404).
+- [ ] Blocked by #407 (backlog move 45: already-filed reports get the data files an `.xlsx` href cut to `.xls` kept from them, which also edits `0153`, so it lands before this issue rewrites `0153`; added by the 2026-12-12 pass, #408).
+- [ ] Decide how a cred-built `fraser` carries the watershed group that the harvest names carry now (`0154`, `0156`, `0161` read it), before the build.
+- [ ] Build from the nine extent collections and the other members `fraser` holds, compare document counts and texts with the harvest store, push, and rerun `data-raw/store_key_map.R`.
+  The harvest store holds 75 documents whose `documents.text` is empty (counted before and after #382's dedup, 2026-12-07): read them in the comparison as textless scans, as `peace`'s 17 were (#397), not as documents the rebuild lost.
+
+Found by backlog move 34 (#358), batch 49 (#338).
+
+## Planning probes, 2026-12-14 (local Zotero through cred's snapshot, m4)
+
+- `data/zotero_key_map.csv` (store_md5 `1ea95f22`, the bucket manifest's): 272 `fraser` documents, 255 harvest
+  (`report_id` join) and 17 key-named (`attachment_key` join), 265 distinct items. Harvest extents: BOWR 32, COTR 48,
+  FRAN 80, FRAS 1, `fraser` 20, LCHL 18, MCGR 19, NECR 18, TABR 3, UFRA 5, WILL 11.
+- `0153`'s nine extent collections are the children of `regions/fraser` (`XC9H2B6Q`, under Fisheries/regions).
+  `regions/fraser` and its nine children hold 339 live items, 295 with a PDF, 298 PDFs, all with a stored file; all 265
+  of `fraser`'s items are among them. The nine children alone: 297 items, 266 with a PDF, 269 PDFs.
+- 30 documents join items in no extent collection: 19 `fraser__<id>`, 1 `FRAS__<id>`, 10 key-named. Those items sit
+  in `regions/fraser` (some also in `peace`, `mackenzie`, `species/chinook`).
+- 5 items sit in two or three extent collections (BOWR/TABR/WILL, BOWR/TABR, BOWR/WILL, MCGR/WILL); in each case the
+  harvest name's extent is one of them.
+- `data/corpus_tags.csv` writes the name's extent as written (20 rows `fraser`, lower case) and 17 rows `NA` (the
+  key-named documents).
+- Bucket manifest: `fraser` 272 documents, 22,132 chunks, `nomic-embed-text` 768, md5 `1ea95f22`; `peace` 115 and
+  `pine` 5, same embedder. `peace` went 98 to 115 on 2026-12-15 by move 39's OCR route (PR #424, open at the park).
+- cred 0.17.0 here. A cred-built store keeps `cred_items` (origin_id, item_key, library, attachment_key,
+  item_version, item_modified): the item per document, with no report id or group.
+- Readers of the harvest name: `0152` (dedup of an ingest), `0153 --from-store`, `0154` (group, report id,
+  `origin_kind`), `0156` (twin rule through the map), `data-raw/store_key_map.R` (extent for an ambiguous parent).
+  `0161` reads none: its `code` comes from the farm targets. Only `0154`, `0156`, `0150` and the map script read
+  `data/zotero_key_map.csv`; nothing tracked reads `data/corpus_tags.csv`.
+
+- Plan review probe (cred snapshot, 2026-12-14): of the 298 build-list PDFs, 90 carry harvest-shaped attachment
+  names (BOWR 28, `fraser` 25, MCGR 20, WILL 10, UFRA 4, TABR 3), so a base-name test misreads them; 264 of the 265
+  items hold a live PDF, `HESXZD5I` (`FRAN__16181.pdf`, report 16181) holding only two `.xls`; `2ZK7KDZI` is
+  `WILL__23772.pdf`, whose scan PR #424's live `0275` run replaced with an OCR.
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
