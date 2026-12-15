@@ -26,9 +26,10 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
   Coldwater River (interior BC) and on the coast, in off-channel ponds, beaver ponds, groundwater-fed channels and
   flooded side pools.
 - **Habitat and fish size set winter survival.** Off-channel water gave higher survival than the stream system as a
-  whole at Carnation Creek, and adding alcoves and dammed pools to two Oregon streams raised it. Dry spells kill fish,
-  birds probably take most of those lost from Washington ponds, high winter flows can be hostile to small fish in
-  coastal streams, and in the Bulkley condition fell through the winter.
+  whole at Carnation Creek, and adding alcoves and dammed pools to two Oregon streams raised it. At Carnation Creek fry
+  died where a tributary's pools dried before the winter rains, birds probably took most of the fish lost from two
+  Clearwater River ponds in Washington, high winter flows can be hostile to small fish in coastal streams, and in the
+  Bulkley condition fell through the winter.
 - **Size helps, but not always.** Larger fish in the fall survived the first winter better at Carnation Creek, in
   Washington and in Oregon, but the relation was weak or absent in some years and streams, and no source gives a
   length below which fish die.
@@ -71,7 +72,7 @@ pools with organic cover, and not in the side channels sampled:
 
 > "During the three years of the overwintering study, cobble pools greater than 50 cm deep with sufficient flow to maintain water quality (particularly dissolved oxygen) throughout the winter were found to be most suitable for overwintering of rainbow trout and coho." (donas_saimoto1999UpperBulkley, p. iii)
 
-As for coho and rainbow trout, no chinook were caught in the upper Bulkley side channels sampled, which the authors
+Like coho and rainbow trout, chinook were not caught in the upper Bulkley side channels sampled, which the authors
 found apparently unsuitable for any salmonid in winter:
 
 > "chinook were not captured in Upper Bulkley side channel sites, which appeared to be unsuitable for any salmonid overwintering." (donas_saimoto1999UpperBulkley, p. iii)
@@ -180,14 +181,12 @@ Tributaries can also dry before winter rains. At Carnation Creek:
 
 > "dead coho fry were found in dried pools in 750 Creek during an extended period without rain following a September freshet." (bustard_narver1975AspectsWinter, p. 679)
 
-**Ponds: depth, food and predators.** In the Clearwater River ponds (Washington), the deeper pond kept more of its
-fish and the shallow one grew them faster; birds were the likely main cause of death:
+**Ponds: depth and predators.** In the Clearwater River ponds (Washington), the deeper pond kept more of its
+fish; birds were the likely main cause of death:
 
 > "Pond 1 is the deeper of the two ponds, and whereas Pond 2 is half again as large, it is shallow over most of its area" (peterson1982PopulationCharacteristics, p. 1303)
 
 > "Overall survival of pond residents was 78 and 28% in Ponds 1 and 2, respectively." (peterson1982PopulationCharacteristics, p. 1305)
-
-> "Because temperatures were nearly identical, superior growth of fish in Pond 2 (nearly twice as great as in Pond 1) appears to be the outcome of greater prey abundance" (peterson1982PopulationCharacteristics, p. 1307)
 
 > "Avian predation is probably the main cause of mortality to pond residents" (peterson1982PopulationCharacteristics, p. 1306)
 
@@ -218,8 +217,8 @@ expected:
 
 ## Do they feed and grow in winter?
 
-Little in most streams. Groundwater-fed side channels may let fish keep feeding, and fish grew over winter in the
-Clearwater River ponds and in an intermittent Oregon tributary. Sandercock:
+Little in most streams. Groundwater-fed side channels may let fish keep feeding, and fish grew over winter in an
+intermittent Oregon tributary. Sandercock:
 
 > "feeding virtually ceases and growth stops." (sandercock1991LifeHistory, p. 420)
 
@@ -244,15 +243,18 @@ smolts and survived best, though they were of middling size in the fall:
   1982 on immigration into riverine ponds is held as an abstract only.
 - **Read and not quoted:**
   - donas_newman2010BulkleyRiver (2009–2010 monitoring), whose scan cuts off the text's right edge;
-  - donas_newman2008BulkleyRiver (2007–2008 monitoring), whose one winter-habitat note is a dredged culvert pool;
+  - donas_newman2008BulkleyRiver (2007–2008 monitoring), the same index sites again: by condition the authors judge
+    Barren Creek and the Waterfalls Creek sites good coho habitat, and Barren's pool, lost in 2006/07 to dredging and
+    low water, had recovered;
   - mcmahon1983Habitatsuitability's winter sentence, whose text layer is out of order (data row 1035);
   - roni_etal2002ReviewStreama, which restates Nickelson, Peterson, Swales and Levings, and Solazzi;
   - decker_irvine2013PreCOSEWICAssessment and fisheriesandoceanscanada2019RecoveryPotential, which print the
     overwintering sentence the 2020 assessment repeats;
-  - committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment, whose one winter sentence (complex, slow
-    water for overwinter survival) the 2020 assessment repeats citing Solazzi et al. 2000;
-  - schweigert_etal2017COSEWICassessmenta, which gives no winter habitat use, only the loss of Sumas Lake in the
-    lower Fraser.
+  - committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment, whose winter sentences (a pre-winter move
+    into small tributaries and off-channel habitat; complex, slow water for overwinter survival) the later assessments
+    repeat, the 2020 one citing Solazzi et al. 2000 for the second;
+  - schweigert_etal2017COSEWICassessmenta, which gives the pre-winter move (citing Peterson 1982) and the loss of
+    Sumas Lake in the lower Fraser.
 
 ## How the quotes are checked
 

@@ -85,8 +85,8 @@ Sandercock gathers the same cue from studies in BC, Oregon and California:
 
 > "Coho generally begin their upstream migration when there is a large increase in flow, particularly when combined with a high tide. This was observed by Neave (1943) in the Cowichan River, British Columbia; Sumner (1953) in Sand Creek, Oregon; Shapovalov and Taft (1954) in Waddell and Scott creeks, California; and Fraser et al. (1983) in the Big Qualicum River, British Columbia." (sandercock1991LifeHistory, p. 403)
 
-On the Big Qualicum, Fraser et al. 1983 saw, in some years, secondary peaks of migration on steady or falling flows, and suggested
-migration may turn on more than flow:
+On the Big Qualicum, Fraser et al. 1983 saw, in some years, secondary peaks of migration on steady or falling flows, and
+suggested migration may turn on more than flow:
 
 > "The latter authors noted that in some years there were secondary peaks in coho migration during stable or decreasing discharge periods and that migration may be related to factors other than flow." (sandercock1991LifeHistory, p. 403)
 
@@ -97,7 +97,8 @@ Sandercock, naming no study or place:
 The depth and velocity that let adults pass are data rows 692 and 693.
 
 **Low water in the interior.** In the upper North Thompson, in years when low water or beaver dams make the small
-tributaries and the upper reaches of larger creeks hard to reach, spawning tends to occur in the lowest reaches of the larger rivers and in the mainstem:
+tributaries and the upper reaches of larger creeks hard to reach, spawning tends to occur in the lowest reaches of the
+larger rivers and in the mainstem:
 
 > "In years where access to smaller tributaries and upstream areas of larger creeks is poor due to low water or beaver activity, coho salmon spawning tends to occur in the lowermost reaches of the larger rivers (e.g. Blue and Albreda rivers) and in aggregations in the mainstem North Thompson from Blue River upstream" (interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy, p. 16)
 
@@ -145,12 +146,14 @@ McMahon's US review, citing Scott and Crossman 1973, sets coho against chinook i
 
 > "Spawning occurs primarily in moderate-sized coastal streams and tributaries of larger rivers. Coho do not utilize main channels of large rivers for spawning as heavily as do chinook (0. tshawytscha) ..." (mcmahon1983Habitatsuitability, p. 2)
 
-Burner's redds in the upper Toutle and Green rivers (Washington), relayed by Sandercock, were mostly in very small streams:
+Burner's redds in the upper Toutle and Green rivers (Washington), relayed by Sandercock, were mostly in very small
+streams:
 
 > "The coho mostly selected small streams where the flow was 5.0-6.8 m3/min and the stream width did not exceed 1 m." (sandercock1991LifeHistory, p. 412)
 
-**Riffle heads and side channels.** Decker and Irvine's interior Fraser review says, of coho in general, that
-spawning clusters at riffle heads and in side channels:
+**Riffle heads and side channels.** Decker and Irvine's interior Fraser review says, of coho in general, in a
+sentence it takes word for word from COSEWIC's 2002 status report, that spawning clusters at riffle heads and in side
+channels:
 
 > "The distribution of spawning habitat for Coho Salmon is usually clumped within watersheds, often at the heads of riffles in small streams, and in side channels of larger rivers." (decker_irvine2013PreCOSEWICAssessment, p. 5)
 
@@ -212,8 +215,9 @@ The redd is the whole patch she disturbs; the nests are the separate egg pockets
 
 ## What happens to the adults after spawning?
 
-They die. After spawning the female may keep making digging motions for 10 days until she dies, though those nests
-are shallow and nonfunctional, and may guard the redd until too weak. Sandercock, citing Burner 1951 and Briggs 1953:
+They die. After spawning the female may keep making digging motions for 10 days until she dies, though nests dug after
+spawning are shallow and nonfunctional, and may guard the redd until too weak. Sandercock, citing Burner 1951 and Briggs
+1953:
 
 > "The spawned-out female may continue to go through digging motions for 10 days until she dies, but nests dug after spawning is complete are shallow and nonfunctional (Burner 1951). She also may continue to guard the redd site until too weak to do so (Briggs 1953)." (sandercock1991LifeHistory, p. 411)
 
@@ -232,15 +236,17 @@ are shallow and nonfunctional, and may guard the redd until too weak. Sandercock
   and share of fines (p. 59).
 - **Works not held.** None of the works the coho files list as not held bears on spawning.
 - **Read and not quoted:**
-  - arbeider_etal2020InteriorFraser and fisheriesandoceanscanada2019RecoveryPotential, which repeat Decker and Irvine
-    2013's spawning habitat paragraphs; committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment and
-    irvineInteriorFraser, whose life history paragraphs say less than Decker and Irvine's;
+  - arbeider_etal2020InteriorFraser, which repeats Decker and Irvine 2013's spawning habitat paragraphs, and
+    fisheriesandoceanscanada2019RecoveryPotential, which restates their interior flow and groundwater part;
+    committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment, whose habitat paragraph is the source of
+    Decker and Irvine's riffle-head, nest and egg-threat sentences; irvineInteriorFraser, which says only that adults
+    spawn in fall and early winter and die;
   - anderson_etal2013Dispersaltributary, whose description of a coho redd (citing Esteve 2005) is an assumption in
     the methods of its Cedar River, Washington, study, not an observation;
-  - decker_irvine2013PreCOSEWICAssessment's nest depth and gravel size, cited to Sandercock 1991, whose review gives
-    no 30 cm depth and whose 15 cm is Burner's figure for Washington redds;
+  - decker_irvine2013PreCOSEWICAssessment's nest depth and gravel size (COSEWIC 2002's sentence), cited to Sandercock
+    1991, whose review gives no 30 cm depth and whose 15 cm is Burner's figure for Washington redds;
   - sheffieldREARINGCOHO (southeast Alaska), whose spawning notes are incidental to rearing surveys;
-  - zoellick_etalAdultCoho, redds in restored side channels in Oregon, left out for length.
+  - zoellick_etalAdultCoho, redds in restored Oregon side channels.
 
 ## How the quotes are checked
 

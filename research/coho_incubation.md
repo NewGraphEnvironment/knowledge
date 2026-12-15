@@ -21,10 +21,10 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
 
 - **Eggs spend the winter in the gravel.** In the Big Qualicum River (Vancouver Island) eggs and alevins stayed in
   the gravel from December to May. The colder the water, the longer they take.
-- **Fry come out in spring.** Fraser fry usually emerge from late April to late May; in the interior Fraser, emergence falls
-  in the spring freshet.
-- **Most eggs die before emergence.** Under average conditions a review puts survival to emergence at probably 15 to 27 %;
-  winter floods that move the gravel take a high share of the loss.
+- **Fry come out in spring.** Fraser fry usually emerge from late April to late May; in the interior Fraser,
+  emergence falls in the spring freshet.
+- **Most eggs die before emergence.** Under average conditions a review puts survival to emergence at probably 15 to
+  27 %; winter floods that move the gravel take a high share of the loss.
 - **Fine sediment lowers survival** by cutting the flow of water and oxygen through the gravel and trapping fry. In
   Carnation Creek (Vancouver Island), coho egg loss was tied to peak winter discharge, and in the model of that
   creek's logging the change to coho came through warmer water and poorer habitat.
@@ -158,7 +158,8 @@ gravel where the eggs lie (Scrivener and Brownlee 1989):
 
 > "The relationship between egg mortality and peak discharge could reflect the role of peak discharge events in gravel scour (Holtby and Healey 1986) and the inverse relationship between peak discharge and gravel quality of the stream bed at the depth where coho salmon eggs incubate (Scrivener and Brownlee 1989)." (holtby_scrivener1989Observedsimulated, p. 68)
 
-**Low water and ice.** For coho in general, the interior Fraser reviews list these threats to eggs:
+**Low water and ice.** For coho in general, the interior Fraser reviews list these threats to eggs (Decker and
+Irvine's sentence is COSEWIC 2002's, word for word):
 
 > "Low or high flows, freezing temperatures, siltation, predation, and disease can reduce egg survival." (decker_irvine2013PreCOSEWICAssessment, p. 5)
 
@@ -172,8 +173,8 @@ Koski 1966's in Oregon among them, and laboratory work:
 
 > "An inverse relationship between percent fines < 3.3 mm and emergence of fry has been well established in field (Koski 1966; Hall and Lantz 1969; Cloern 1976) and laboratory (Phillips et al. 1975) experiments." (mcmahon1983Habitatsuitability, p. 4)
 
-Sandercock, citing Koski 1966, Phillips et al. 1975 (a laboratory study, as McMahon notes) and Tagart 1984, a study the review does not
-place:
+Sandercock, citing Koski 1966, Phillips et al. 1975 (a laboratory study, as McMahon notes) and Tagart 1984, a study the
+review does not place:
 
 > "If the gravel is heavily compacted or loaded with fine sediment and sand, the fry may not be able to get out of the gravel" (sandercock1991LifeHistory, p. 415)
 
@@ -182,7 +183,8 @@ place:
 > "Tagart (1984) suggested that the high proportion of fines in the gravel effectively reduced the dissolved oxygen levels available and resulted in smaller emergent fry." (sandercock1991LifeHistory, p. 415)
 
 McMahon names oxygen as what the gravel supplies, and, citing Mason 1976a and four other studies, what follows when
-the oxygen in the gravel falls below saturation:
+gravel permeability, water velocity or oxygen concentration, alone or together, bring the oxygen in the gravel below
+saturation:
 
 > "Survival and emergence of embryos and alevins is greatly influenced by D.O. supply within the redd (Mason 1976a)." (mcmahon1983Habitatsuitability, p. 5)
 
@@ -200,7 +202,8 @@ a threat:
 
 > "Fine sediments have more direct impacts than coarse, primarily by reducing egg survival through decreasing oxygen circulation, intrusion of fine sediments and preventing fry from emerging from redds (Chapman 1988, Meehan 1992)." (arbeider_etal2020InteriorFraser, p. 54)
 
-In Carnation Creek, logged during the study, the paper's direct estimate of logging effects differed by species. More
+In Carnation Creek, logged during the study, Holtby and Scrivener's direct estimate of logging effects differed by
+species. More
 fines in the gravel lowered chum incubation survival; for coho the effect came through warmer water and poorer habitat:
 
 > "The decrease in chum salmon escapements resulted from earlier fry migration that was associated with increased spring temperatures and from poorer incubation survivals associated with increases of fines in the spawning gravels (Table 4)." (holtby_scrivener1989Observedsimulated, p. 75)
@@ -232,8 +235,9 @@ up. Sandercock, citing Semko 1954 in Kamchatka:
 - **Read and not quoted:**
   - fisheriesandoceanscanada2019RecoveryPotential, which repeats Arbeider et al.'s incubation and emergence
     paragraphs;
-  - committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment and irvineInteriorFraser, which say only
-    that fry emerge the following spring;
+  - irvineInteriorFraser, which says only that fry emerge the following spring;
+    committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment, which says the same and is the source of
+    Decker and Irvine's egg-threat sentence;
   - mull_wilzbach2007SelectionSpawning, which cites the fines literature without measuring survival.
 
 ## How the quotes are checked

@@ -22,15 +22,15 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
 - **Most coho go to sea after one winter in fresh water.** In BC, fish that stay a second winter are a small share
   of most stocks, though Carnation Creek on Vancouver Island is an exception. Across western North America smolt age
   rises with latitude, and where juveniles grow slowly they may stay longer.
-- **Smolts leave in spring, mostly at night.** In southern BC the run's midpoint falls in May; from the main study
-  pond on the Coldwater River (Nicola system, Thompson drainage) it peaked in May and June 1986 with the river's peak flow.
-  At Carnation Creek, April warmth predicted the date, and in Holtby and Scrivener's model of the years after
-  logging, earlier emigration went with fewer returning adults.
+- **Smolts leave in spring, mostly at night.** In southern BC the run's midpoint falls in May; from the main study pond
+  on the Coldwater River (Nicola system, Thompson drainage) it peaked in May and June 1986 with the river's peak flow.
+  At Carnation Creek, April warmth predicted the date, and in Holtby and Scrivener's model of the years after logging,
+  earlier emigration went with fewer returning adults.
 - **Most return in their third year, after sixteen months at sea.** Jacks are males that return after four to six
   months; smolts that leave early and large tend to produce more of them.
 - **How many smolts a stream produces follows its length.** Within that, smolt numbers follow pools and ponds in western
-  Washington streams; the loss of beaver ponds was the largest source of lost smolt capacity in the Stillaguamish basin; and
-  low-gradient side channels of the Cowichan River in BC yielded far more smolts per area than the Big Qualicum.
+  Washington streams; the loss of beaver ponds was the largest source of lost smolt capacity in the Stillaguamish basin;
+  and low-gradient side channels of the Cowichan River in BC yielded far more smolts per area than the Big Qualicum.
 
 ## How long do coho stay in fresh water before going to sea?
 
@@ -57,8 +57,8 @@ of 48°N, smolt age rose with latitude:
 
 > "For streams north of 48°N, where variation in smolt age was observed, we found a positive relation between age and latitude" (bradford_etal1997EmpiricalReview, p. 53)
 
-**Growth sets the age.** Bradford et al., citing Holtby 1988, presume a shorter growing season in the north keeps juveniles from reaching
-smolt size in a year; Sandercock says the same of conditions that slow growth:
+**Growth sets the age.** Bradford et al., citing Holtby 1988, presume a shorter growing season in the north keeps
+juveniles from reaching smolt size in a year; Sandercock says the same of conditions that slow growth:
 
 > "Presumably it is due to the shorter growing season in northern rivers, which prevents juveniles from reaching sufficient size" (bradford_etal1997EmpiricalReview, p. 55)
 
@@ -101,8 +101,9 @@ Across western North America, longer streams tended to produce larger yearling s
 
 > "Longer streams tended to produce larger age-1 smolts (Figure 5)." (bradford_etal1997EmpiricalReview, p. 53)
 
-In the West Fork Smith River (Oregon), smolt length rose with degree-days accumulated from January 1 to capture
-(data row 1134), which the authors read mainly as an index of the date the smolt left. Fall size and winter survival are `coho_overwintering.md`.
+In the West Fork Smith River (Oregon), smolt length rose with degree-days accumulated from January 1 to capture (data
+row 1134), which the authors read mainly as an index of the date the smolt left. Fall size and winter survival are
+`coho_overwintering.md`.
 
 ## When do smolts migrate, and what sets the time?
 
@@ -137,8 +138,8 @@ in May and June (Healey 1978 and Whitehouse and Levings 1989, as DFO 1996 cites 
 > "Most juvenile Fraser River coho enter the Strait of Georgia in May and June (Healey 1978, Whitehouse and Levings 1989), usually in their second year of life." (departmentoffisheriesandoceans1996Fraserriver, p. 6)
 
 **Temperature.** At Carnation Creek, the median emigration date of both smolt ages was predicted from April's
-accumulated warmth. In Holtby and Scrivener's model of the years after logging, earlier emigration with warmer Aprils went with fewer
-returning adults, while earlier fry emergence went with more:
+accumulated warmth. In Holtby and Scrivener's model of the years after logging, earlier emigration with warmer Aprils
+went with fewer returning adults, while earlier fry emergence went with more:
 
 > "Sub-model 10 predicts the median date of smolt emigration for both smolt age groups from the Celsius thermal summations for April" (holtby_scrivener1989Observedsimulated, p. 71)
 
@@ -175,8 +176,8 @@ Interior Fraser coho return almost all at three years with very few jacks: `coho
 
 ## How many smolts does a stream produce?
 
-**Stream length first.** Across streams in western North America, mean smolt numbers followed stream length; the long-term
-flow regime showed no detectable effect:
+**Stream length first.** Across streams in western North America, mean smolt numbers followed stream length; the
+long-term flow regime showed no detectable effect:
 
 > "We found that coho salmon smolt abundance was mostly correlated with stream length, suggesting that in a very general sense smolt production is likely limited by the availability of physical habitat." (bradford_etal1997EmpiricalReview, p. 54)
 

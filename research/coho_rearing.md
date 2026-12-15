@@ -136,9 +136,9 @@ Chilliwack River (BC), fish were also denser in the flowing parts but larger in 
 
 > "Side channels that incorporate a diversity of flowing- and standing-water areas are most likely to provide the variety of habitats (i.e., spawning, summer rearing, and overwintering) required by salmonids to complete their life cycle." (rosenfeld_etal2008EffectsSide, p. 1108)
 
-Pollock and others, citing Murphy et al. 1989 and Leidholt-Bruner et al. 1992, say beaver ponds rear coho in summer
-too; their estimate for the Stillaguamish River basin (Washington), that losing beaver ponds cut smolt capacity most,
-is in `coho_smolts.md`:
+Pollock and others, citing Murphy et al. 1989 (Taku River, southeast Alaska) and Leidholt-Bruner et al. 1992 (two
+coastal Oregon streams), say beaver ponds rear coho in summer too; their estimate for the Stillaguamish River basin
+(Washington), that losing beaver ponds cut smolt capacity most, is in `coho_smolts.md`:
 
 > "Beaver ponds also serve as important rearing areas during the summer. Higher densities and larger sizes of juvenile coho salmon have been found upstream of beaver dams during the summer in main-stem and off-channel habitats" (pollock_etal2004ImportanceBeaver, p. 750)
 
