@@ -1,0 +1,44 @@
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpfP076L/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+[dry run] would upload data/rag/bull_trout_grayling.duckdb -> s3://fresh-bc/rag/bull_trout_grayling.duckdb
+[dry run] merged manifest would hold: fraser, vca_refs, peace, pine, habitat_modelling, temperature, flow, bull_trout_grayling, sturgeon, statistics, westslope_cutthroat, bull_trout, fish_passage, coho, sockeye_kokanee
+{
+  "date_updated": "2026-12-15T01:41:02Z",
+  "manifest_note": "Provenance is per store. Push must merge into this file, never replace it.",
+  "chunking": "ragnar defaults (ragnar_store_ingest)",
+  "generating_script": "cred::crd_store_push()",
+  "stores": {
+    "bull_trout_grayling": {
+      "documents": 209,
+      "chunks": 31431,
+      "embedding_size": 768,
+      "embedding_model": "nomic-embed-text",
+      "ragnar_version": "0.4.0",
+      "store_schema": "0.4.0",
+      "store_name": "store_001",
+      "bytes": 428617728,
+      "md5": "f42a75b07ab29ac50a8744ac9b539fb5",
+      "repo": "NewGraphEnvironment/knowledge",
+      "branch": "395-backlog-move-39-habitat-modelling-and-pe",
+      "head_sha": "acb8fc984b891e0891e5d723720795400e0c84c1",
+      "built_by": "cred::crd_store_push()",
+      "date_completed": "2026-12-15T01:41:02Z"
+    }
+  }
+} 
+duckdb keeps downloaded extensions and secrets in a temporary directory:
+ℹ /tmp/RtmpfP076L/duckdb
+This is removed when the R session ends.
+• Extensions are re-downloaded each session.
+• Secrets are lost.
+ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+ℹ See ?duckdb_storage for details and alternatives.
+Uploading bull_trout_grayling.duckdb (409 MB)
+Manifest updated -- now holds: fraser, vca_refs, peace, pine, habitat_modelling, temperature, flow, bull_trout_grayling, sturgeon, statistics, westslope_cutthroat, bull_trout, fish_passage, coho, sockeye_kokanee
