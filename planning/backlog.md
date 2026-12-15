@@ -216,7 +216,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 35 | #382 | 52, 53: `fraser`'s twice-filed reports merged and copies dropped; `pine` and `peace` rebuilt through cred (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/418 | W | 33, 34 | opus |
 | - [ ] 36 | #374 | 54: `fraser` rebuilt through cred (1 issue) | open | W | 35, 40, 42, 45 | opus |
 | - [x] 37 | #369 | 55: `research/parameter_sets.md` folded (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/393 | X | — | sonnet |
-| - [ ] 38 | #394 | 56, 57: workbook catch and effort read again, the class-3 rate on a fresh bcfishobs load (5 issues) | open | Y | — | opus |
+| - [x] 38 | #394 | 56, 57: workbook catch and effort read again, the class-3 rate on a fresh bcfishobs load (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/421 | Y | — | opus |
 | - [ ] 39 | #395 | 58: `habitat_modelling` and `peace` scans OCRed, the catalogue captures merged, the Peace reports' items from their citation files (4 issues) | open | W | 35 | sonnet |
 | - [x] 40 | #380 | 59: follow-ups from move 34's review (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/400 | W | — | sonnet |
 | - [x] 41 | #383 | 60: `research/stream_temperature.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/401 | Z | — | sonnet |
@@ -1137,7 +1137,7 @@ numbers, not the fold.
 
 ### 56. Workbook catch and effort read again
 
-- [ ] Carried by move 38, #394
+- [x] Carried by move 38, #394 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/421)
 
 #381, #386, #387 and #391, filed during move 32 (#345) from its review and its class table, each a piece beyond that
 PR, read the Fish Data Submission workbooks' Step 2 forms again where move 32 fixed one defect and left its siblings.
@@ -1176,7 +1176,7 @@ site tables, the new run logs, and a line of the instructions file if `data/fiss
 
 ### 57. The class-3 rate on a fresh bcfishobs load
 
-- [ ] Carried by move 38, #394
+- [x] Carried by move 38, #394 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/421)
 
 #384, filed during move 32 (#345): its class table reads the database's `bcfishobs.observations` (375,959 records,
 newest real date 2026-10-10, on 2026-12-06), where 2,953 of 25,579 matchable units (11.5 %) match no record. Decided at
