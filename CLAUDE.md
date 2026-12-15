@@ -132,7 +132,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   commit that built them; report repos read them from the raw URL at a commit, #248), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35),
   `fiss_site_species.csv` (every workbook site × species × method `0250` reads, all species, with its dates, UTM and
   FDIS judgement) and `fiss_bcfishobs_class.csv` (each workbook site × species classed against bcfishobs by
-  `knw_bcfishobs_match_workbook()`, one row per unit and matched record; `data-raw/workbook_bcfishobs_class.R`, #333), `life_history_timing.csv` (seeded by `0260`,
+  `knw_bcfishobs_match_workbook()`, one row per unit and matched record; `data-raw/workbook_bcfishobs_class.R`, #333; a
+  fresh bcfishobs load's reading is `fiss_bcfishobs_class_<yyyymmdd>.csv`, #384), `life_history_timing.csv` (seeded by `0260`,
   then hand-edited; read with `knw_timing_read()`), `literature_evidence.csv` (cited habitat-threshold
   values with verbatim quotes, read with `knw_literature_read()`, gated by `0280`; a row stating an
   intrinsic-potential model's threshold carries that model's `model_id`; a temperature, air-temperature or
@@ -350,7 +351,9 @@ of an item ingested (0.5.0, NewGraphEnvironment/cred#40); `0150` passes the grou
 
 3 to 19 per report. The harvest workflows take only the first PDF, so the store holds one
 document's text per report and the first PDF is not always the main report. `0153` files each report's main
-PDF and its data files to Zotero, every document its page lists with `--all-docs`. Widening the harvest is open work.
+PDF and its data files to Zotero, every document its page lists with `--all-docs`; a report already filed is skipped by a
+normal run, so `--top-up` (#407) visits the filed ones and attaches the data files their page lists and their parent lacks
+(never a PDF). Widening the harvest is open work.
 
 ### Reconcile per crossing, not per report
 

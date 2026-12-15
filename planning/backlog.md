@@ -216,14 +216,14 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 35 | #382 | 52, 53: `fraser`'s twice-filed reports merged and copies dropped; `pine` and `peace` rebuilt through cred (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/418 | W | 33, 34 | opus |
 | - [ ] 36 | #374 | 54: `fraser` rebuilt through cred (1 issue) | open | W | 35, 40, 42, 45 | opus |
 | - [x] 37 | #369 | 55: `research/parameter_sets.md` folded (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/393 | X | — | sonnet |
-| - [ ] 38 | #394 | 56, 57: workbook catch and effort read again, the class-3 rate on a fresh bcfishobs load (5 issues) | open | Y | — | opus |
+| - [x] 38 | #394 | 56, 57: workbook catch and effort read again, the class-3 rate on a fresh bcfishobs load (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/421 | Y | — | opus |
 | - [ ] 39 | #395 | 58: `habitat_modelling` and `peace` scans OCRed, the catalogue captures merged, the Peace reports' items from their citation files (4 issues) | open | W | 35 | sonnet |
 | - [x] 40 | #380 | 59: follow-ups from move 34's review (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/400 | W | — | sonnet |
 | - [x] 41 | #383 | 60: `research/stream_temperature.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/401 | Z | — | sonnet |
 | - [x] 42 | #399 | 61: `0153` reads `.xlsx` and `.docx` hrefs whole (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/409 | W | — | sonnet |
 | - [ ] 43 | #405 | 62: workbook outputs after move 38: site GeoPackages that reproduce, fish seen and not caught (2 issues) | open | Y | 38 | opus |
 | - [ ] 44 | #398 | 63: figures on the generated research pages (1 issue) | open | E | 13, 27, 46 | opus |
-| - [ ] 45 | #407 | 64: already-filed reports get their missing data files (1 issue) | open | W | 42 | sonnet |
+| - [x] 45 | #407 | 64: already-filed reports get their missing data files (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/423 | W | 42 | sonnet |
 | - [ ] 46 | #413 | 65: generated research pages for the six other fitted keys (1 issue) | open | E | — | opus |
 | - [ ] 47 | #412 | 66: `research/flow_requirements.md` re-verified (1 issue) | open | AA | — | sonnet |
 | - [ ] 48 | #411 | 67: the public sweep's tree hits triaged (1 issue) | open | AB | — | sonnet |
@@ -1137,7 +1137,7 @@ numbers, not the fold.
 
 ### 56. Workbook catch and effort read again
 
-- [ ] Carried by move 38, #394
+- [x] Carried by move 38, #394 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/421)
 
 #381, #386, #387 and #391, filed during move 32 (#345) from its review and its class table, each a piece beyond that
 PR, read the Fish Data Submission workbooks' Step 2 forms again where move 32 fixed one defect and left its siblings.
@@ -1176,7 +1176,7 @@ site tables, the new run logs, and a line of the instructions file if `data/fiss
 
 ### 57. The class-3 rate on a fresh bcfishobs load
 
-- [ ] Carried by move 38, #394
+- [x] Carried by move 38, #394 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/421)
 
 #384, filed during move 32 (#345): its class table reads the database's `bcfishobs.observations` (375,959 records,
 newest real date 2026-10-10, on 2026-12-06), where 2,953 of 25,579 matchable units (11.5 %) match no record. Decided at
@@ -1326,7 +1326,7 @@ new `R/tuning_figures.R`, a new `tests/testthat/test-tuning_figures.R`
 
 ### 64. Already-filed reports get their missing data files
 
-- [ ] Carried by move 45, #407
+- [x] Carried by move 45, #407 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/423)
 
 #407, split from move 42 (#399) at its gate (2026-12-12): until move 42's fix, `0153`'s `DOC_RE` read an `.xlsx` href as
 `.xls` and asked EcoCat for a name it does not serve, so every such file failed to fetch, and `sort_reports()` sets aside
