@@ -1,6 +1,6 @@
 # Arctic grayling migration and winter habitat: what the documents say
 
-**Verified:** 2026-12-06 · **Produced by:** the grayling documents of the group library, and the BC and Alaska
+**Verified:** 2026-12-14 · **Produced by:** the grayling documents of the group library, and the BC and Alaska
 originals filed for the grayling habitat work (the Parsnip telemetry, habitat and fry reports, the Omineca, Osilinka,
 Ingenika and Nation fry surveys, Adsett Creek, the juvenile distribution study, the Omineca summary, the Trans Alaska
 Pipeline overview and the Little Smoky River thesis), read in their PDF text; every quote checked by
