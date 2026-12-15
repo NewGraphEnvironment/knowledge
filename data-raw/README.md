@@ -19,10 +19,13 @@ pages equal a fresh run.
 
 `public_sweep.py` is the check that nothing public carries a client or project identifier, a host, a database host or
 port, a credential path or a private repository's name (#56, moved here by #411). `python3 -I data-raw/public_sweep.py tree`
-scans the tracked files; `github`, `commits`, `history` and `all` read issue and PR text, a branch's commit messages and
-earlier revisions through `gh`. It prints a line per hit and exits 1 on any. A measured false positive is an
-allowance in `ALLOWED`: a (file, text) pair. A file name or URL allowance covers that one token, so a prefix on an allowed
-slug still shows; a text allowance (a model object's name, one record id) covers every occurrence of that text in its file.
+scans the tracked files; `github` reads issue and PR text through `gh`, `commits` a branch's commit messages through
+`git log`, `all` runs those three, and `history` (apart from `all`) reads the earlier revisions GitHub keeps. A mode it
+does not know exits 1 with a message. It prints a line per hit and exits 1 on any. In the tree scan a measured false
+positive is an allowance in `ALLOWED`: a (file, text) pair. A file name or URL allowance covers that one token, so a prefix
+on an allowed slug still shows; a text allowance (a model object's name, one record id) covers every occurrence of that
+text in its file. The other modes read no `ALLOWED`: issue, PR and commit text must not spell an allowed token, so say
+such a hit in words.
 
 Four scripts are checks, not data: each proves that a faster or different path returns what the reference path
 returns, and writes its verdict to `scripts/logs/habitat/`. `walk_bank_check.R` holds the walk's bank rule to fresh's
