@@ -72,7 +72,7 @@ Phase 1 (`findings.md`). Each row names what holds the sentence; five sentences 
 | `research/bull_trout_tuned.md` | pointer: both pages and the archive path | the paths exist; `git log --follow` reads through the move |
 | `research/README.md` | the habitat_weights row, the pointer row, the reading-order paragraph's list | the files exist; the hand-written list is the five files still in `research/` |
 | `research/habitat_thresholds_tuned.md` status | chinook's and bull trout's pages generated; the five hand-written files read #73's run; tables give way in #429 | the files' own headers (verified 2026-10-24/25 on #73's run); #429's body |
-| `CLAUDE.md` | the pages so far; the generator's wording by `response` and its refusals | `R/tuning_report.R` (`resp`, the four `stop()`s), tested in `test-tuning-report.R` |
+| `CLAUDE.md` | the pages so far; the generator's wording by `response` and its refusals | `R/tuning_report.R` (`resp` and the five refusals), each tested in `test-tuning-report.R` (round 5 added the blank-threshold refusal's test); the line on a block written from another key's names chinook's two assumptions, each true of chinook's data (every measured chinook at most 200 mm; all 136 groups draw `default` km), measured by round 5 |
 | `NEWS.md` | the spawning response, the withheld grade, the group named and left out, `none` for a missing allowance; the file moved | the same code and tests; the move commit |
 | `inst/method/checks.csv` | the two questions name both responses | `.tune_population()` (`U`, `S`); `knw_spawner_evidence()` |
 | `tests/testthat/test-tune_repick.R` title | the replay gives each key's published 1.96 pick | the test compares with `data/tune/*_tune.csv` picks, which `data/thresholds.csv` carries as `rule_196` |

@@ -386,6 +386,11 @@ test_that("a pick without the near-a-river allowance prints none, no allowance's
   page <- page_of(fixture_root())
   expect_true(has(page, "15 km gained, 12 of them through the near-a-river allowance, and 12 km lost"))
   expect_true(has(page, ", 3 departures from `default` and"))
+  # a blank threshold the pick does not explain stops: a size part, or an allowance part under a pick that has one
+  expect_error(gen(fixture_root(pick = pick_none, edit = list(tab = "thresholds", col = "value", row = 1, val = NA))),
+               "blank value the pick does not explain")
+  expect_error(gen(fixture_root(edit = list(tab = "thresholds", col = "value", row = 3, val = NA))),
+               "blank value the pick does not explain")
   # a gain through an allowance the pick does not have stops
   expect_error(gen(fixture_root(pick = pick_none, edit = list(tab = "compare", col = "gained_exception_km", row = 1,
                                                              val = 4))), "allowance")

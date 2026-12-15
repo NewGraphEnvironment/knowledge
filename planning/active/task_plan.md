@@ -162,7 +162,7 @@ Filed as #429 under decision 1a (its body carries these tasks); not built here.
 
 - [x] Tests pass (`devtools::test()`; `test-tuning-report.R` holds every committed page and the README to a fresh run)
 - [x] `lintr::lint_package()` adds no lint on `R/tuning_report.R` (per file, linter and line against `origin/main`)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 - [ ] PR body carries `Bump: patch` (an `R/` change), and "Part of #413" under decision 1 (a) or (c)
