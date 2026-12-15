@@ -22,12 +22,12 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
 - **In fall, juveniles hide and seek slow water.** As streams cool they feed less and move into deep pools near logs
   and roots; with the fall freshets many leave the main channel for side pools, small tributaries and ponds.
 - **Winter habitat is slow, deep and covered, often off the channel.** In the upper Bulkley and Toboggan Creek, coho
-  wintered in cobble pools deeper than 50 cm with organic cover, mostly in tributaries; in the Coldwater River
-  (interior BC) and on the coast, in off-channel ponds, beaver ponds, groundwater-fed channels and flooded side
-  pools.
-- **Habitat sets winter survival.** Off-channel water gave higher survival than the main stream at Carnation Creek,
-  and adding alcoves and dammed pools to two Oregon streams raised it. Freshets, predators and the loss of condition over
-  winter take the rest.
+  wintered in cobble pools deeper than 50 cm with organic cover, in the upper Bulkley mostly in tributaries; in the
+  Coldwater River (interior BC) and on the coast, in off-channel ponds, beaver ponds, groundwater-fed channels and
+  flooded side pools.
+- **Habitat and fish size set winter survival.** Off-channel water gave higher survival than the stream system as a
+  whole at Carnation Creek, and adding alcoves and dammed pools to two Oregon streams raised it. Freshets, dry spells
+  and predators also kill fish, and their condition falls through the winter.
 - **Size helps, but not always.** Larger fish in the fall survived the first winter better at Carnation Creek, in
   Washington and in Oregon, but the relation was weak or absent in some years and streams, and no source gives a
   length below which fish die.
@@ -35,7 +35,8 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
 ## What changes in the fall?
 
 As water cools, juveniles feed less and move into deeper pools near cover; with the fall freshets many move again.
-Sandercock's review:
+Sandercock's review, citing Hartman 1965, Scott and Crossman 1973 and Bustard and Narver 1975a, and Scarlett and
+Cederholm 1984 on the fall freshets:
 
 > "By late summer and early autumn, as water temperatures begin to decline, juvenile coho feeding activity decreases, and the fish move into the deeper pools of the stream, especially those with overhanging logs (Hartman 1965; Scott and Crossman 1973; Bustard and Narver 1975a)." (sandercock1991LifeHistory, p. 419)
 
@@ -43,8 +44,6 @@ Sandercock's review:
 
 At Carnation Creek, a small stream on the west coast of Vancouver Island, Bustard and Narver watched coho through
 the winter. They moved closer to cover as it cooled:
-
-> "As water temperature decreased from 9 to 2 C, coho and steelhead moved closer to cover." (bustard_narver1975AspectsWinter, p. 667)
 
 > "When water temperatures became low (usually accompanied by low water), feeding activity was reduced, and nearly all fish were found either within or very near cover (Fig. 6)." (bustard_narver1975AspectsWinter, p. 672)
 
@@ -71,28 +70,35 @@ pools with organic cover, and not in the side channels sampled:
 
 > "During the three years of the overwintering study, cobble pools greater than 50 cm deep with sufficient flow to maintain water quality (particularly dissolved oxygen) throughout the winter were found to be most suitable for overwintering of rainbow trout and coho." (donas_saimoto1999UpperBulkley, p. iii)
 
-The authors judged the upper Bulkley side channels sampled unsuitable for any salmonid in winter:
+The authors found the upper Bulkley side channels sampled apparently unsuitable for any salmonid in winter:
 
-> "chinook were not captured in Upper Bulkley side channel sites, which appeared to be unsuitable for any salmonid overwintering." (donas_saimoto1999UpperBulkley, p. iii)
+> "with coho and rainbow trout, chinook were not captured in Upper Bulkley side channel sites, which appeared to be unsuitable for any salmonid overwintering." (donas_saimoto1999UpperBulkley, p. iii)
 
-In the 2006–2007 monitoring, a groundwater channel held coho all winter, and the authors judged it good habitat:
+Toboggan Lake, the one lake sampled, held few coho, which the authors put down to low oxygen in winter:
+
+> "The lower capture rates of coho and rainbow trout in Toboggan Lake can be attributed to significant oxygen depletion at these sites during the winter." (donas_saimoto1999UpperBulkley, p. 51)
+
+In the 2006–2007 monitoring, a groundwater channel at McKinnon Creek near Smithers held coho all
+winter, and the authors judged it good habitat:
+
+> "also includes McKinnon Creek, a groundwater channel and an Unnamed Creek, which is a tributary of McKinnon Creek near the town of Smithers, B.C." (donas_newman2007BulkleyRiver, p. 2)
 
 > "The water depth at the groundwater channel was greater than 20 cm throughout the winter, providing continuous overwintering habitat." (donas_newman2007BulkleyRiver, p. 3)
 
 > "It appears that this site provides good overwintering habitat since the mean FCC was consistently above 1.0 throughout the winter." (donas_newman2007BulkleyRiver, p. 3)
 
-At Barren Creek in the upper Bulkley, the winter habitat near a culvert was gone one winter after dredging and
-low water:
+At Barren Creek in the upper Bulkley, the winter habitat by a culvert was gone in 2006/07, the authors think because
+of dredging and low water before freeze-up:
 
 > "The lack of overwintering habitat at Barren Creek in 2006/07 was likely due to extensive dredging activity upstream and downstream of the culvert in the summer of 2006, coupled with extremely low water levels immediately before freeze up in November 2006." (donas_newman2008BulkleyRiver, p. 2)
 
-**The Coldwater River and the interior Fraser.** In the Coldwater River (Nicola system), Swales and Levings, citing
-Swales et al. 1986, found off-channel ponds the main winter habitat:
+**The Coldwater River and the interior Fraser.** Swales and Levings report that Swales et al. 1986, working in the
+Coldwater and Nicola rivers (Thompson system), found small off-channel ponds to be major overwintering areas:
 
 > "off-channel ponds were found to be major overwintering areas for juvenile coho salmon" (swales_levings1989RoleOffChannela, p. 232)
 
-The 2020 recovery potential assessment and the 2007 conservation strategy say the same for interior Fraser streams,
-naming groundwater-fed water and anchor ice:
+The 2020 recovery potential assessment and the 2007 conservation strategy, citing Swales and Levings 1989, Bratty
+1999 and Bennett 2004, say the same for interior Fraser streams, naming groundwater-fed water and anchor ice:
 
 > "Groundwater ponds and channels and other types of off-channel habitats often support large numbers of overwintering Coho Salmon fry in Interior Fraser streams (Swales and Levings 1989, Bratty 1999)." (arbeider_etal2020InteriorFraser, p. 21)
 
@@ -107,42 +113,31 @@ In Oregon coastal streams, winter juveniles were densest in alcoves and beaver p
 
 > "During winter, juvenile coho salmon were most abundant in alcoves and beaver ponds." (nickelson_etal1992SeasonalChanges, p. 783)
 
-For western Oregon and Washington, Reeves and others split winter habitat by mean winter water temperature; where
-winters are colder, they name beaver ponds, off-channel water and wood:
-
-> "Beaver ponds and off-channel areas associated with an abundance of cover, primarily large woody debris; also stream margins with concentrations of large woody debris and boulders that form pockets of deep (>0.5 m at winter base flow), slow (<0.3 m/s) water." (reeves_etal1989Identificationphysical, p. 3)
-
-Sandercock, citing Peterson 1980 and Narver 1978, names spring-fed ponds and side channels wetted only in winter, and
-says groundwater-fed side channels can let coho feed and grow:
-
-> "Coho streams with the best over-wintering habitat were those with spring-fed ponds adjacent to the mainstream (Peterson 1980) or protected, slow flowing side channels that may only be wetted in winter (Narver 1978)." (sandercock1991LifeHistory, p. 419)
+Sandercock, from G.F. Hartman (pers. comm.), says groundwater-fed side channels may let coho feed and grow:
 
 > "Where side channels are fed by groundwater, temperatures may be such that coho continue to feed and grow during the winter" (sandercock1991LifeHistory, p. 420)
 
 ## How far do they move to reach it?
 
-From a few hundred metres to tens of kilometres, up or down. Sandercock, citing Tripp and McCart 1983, and Scarlett
-and Cederholm 1984 on the Clearwater River (Washington):
-
-> "Tripp and McCart (1983) also observed that juvenile coho would move 200-400 m upstream to enter small tributary streams to overwinter." (sandercock1991LifeHistory, p. 419)
+Some travel tens of kilometres. Sandercock, citing Scarlett and Cederholm 1984 on the Clearwater River (Washington):
 
 > "In the Clearwater River, Washington, marked coho moved as far as 38 km downstream from summer rearing areas before entering tributaries (Scarlett and Cederholm 1984)." (sandercock1991LifeHistory, p. 419)
 
-In the West Fork Smith River (coastal Oregon), tagged fish moved from the main stem into intermittent
-tributaries within days of the first fall rains:
-
-> "Most mainstem-tagged juvenile coho salmon entered the intermittent tributaries during high streamflows in the fall months." (wigington_etal2006CohoSalmon, p. 516)
+In the West Fork Smith River (coastal Oregon), fish, some tagged in the main stem, recolonized Moore Creek, an
+intermittent tributary, within 3 days of the first substantial fall rains in 2002:
 
 > "fish quickly recolonized newly flooded habitat within 3 d of the first substantial fall rains" (ebersole_etal2006JuvenileCoho, p. 1690)
 
-Interior Fraser juveniles winter far downstream too: among juveniles caught in winter in lower Fraser side channels
-near Agassiz, about a third were interior Fraser coho:
+Interior Fraser juveniles winter far downstream too: in DFO's unpublished genetic data, reported by the 2020
+assessment, about a third of juveniles caught in the winter of 2006–2007 in lower Fraser side channels near Agassiz
+were interior Fraser coho:
 
 > "DNA analysis indicated that 35% of a sample of 1,800 juvenile Coho Salmon collected during the winter from side-channel and off-channel habitat in the lower Fraser River, near Agassiz, in 2006-2007 were IFC, with fish originating from all five IFC CUs" (arbeider_etal2020InteriorFraser, p. 22)
 
 ## What governs winter survival?
 
-Mostly habitat that shelters fish from freshets and predators, then fish size and condition.
+Habitat that shelters fish from freshets and predators, and fish size; at Carnation Creek most of the variation in
+winter survival went with fall size (data row 1123).
 
 **Off-channel water.** At Carnation Creek, coho in the beaver-pond tributary survived better than coho in the whole
 stream system, and the authors expect flooded side pools and small tributaries to give the highest survival:
@@ -161,8 +156,6 @@ reference streams:
 
 > "However, our study demonstrates that overwinter survival was the key to the increased smolt abundance." (solazzi_etal2000Effectsincreasing, p. 911)
 
-> "The alcoves and complex dammed pools constructed in these two streams provided the coho salmon with refuge from the high-velocity conditions that characterize most Oregon coastal streams during winter." (solazzi_etal2000Effectsincreasing, p. 912)
-
 In Big Beef Creek (Washington), survival followed the wood and habitat of the reach downstream, though distance from
 the estuary went with them:
 
@@ -173,7 +166,15 @@ headwater and intermittent streams:
 
 > "Contributing basin area explained the majority of spatial variation (R2 = 0.57-0.63) in coho salmon overwinter survival (range = 0.02-0.63), with highest survival rates observed in smaller headwater and intermittent streams." (ebersole_etal2009ModelingStream, p. 564)
 
-The upper Bulkley study reads winter habitat as a limit on production in interior streams:
+In the Klamath River basin (California), Manhard and others' models found survival varied among years but not among
+rearing sites, and that about a fifth of first-year fish leave some rearing sites in winter; high winter flows can
+lower smolt production:
+
+> "Our models of overwinter survival demonstrated extensive variability in survival among years, but not among rearing locations, and demonstrated that a substantial proportion (~ 20%) of age-0+ fish emigrate from some rearing sites in the winter." (manhard_etal2018Estimatingfreshwater, p. 2)
+
+> "high summer temperatures and high winter flows can both adversely affect smolt production" (manhard_etal2018Estimatingfreshwater, p. 1)
+
+The upper Bulkley study suggests winter habitat plays a role in limiting production in interior streams:
 
 > "The results of this three year study support that overwintering habitat is important since it appears to play a role in limiting fish production in interior streams." (donas_saimoto1999UpperBulkley, p. iii)
 
@@ -211,25 +212,24 @@ each measured and its caveats:
 
 None of these gives a length below which fish do not survive the winter.
 
-**Condition over winter.** In the Bulkley monitoring, fork length held but condition fell through the winter, as
-fish lived on stored energy. In the upper Bulkley and Toboggan Creek:
+**Condition over winter.** In the Bulkley monitoring, fork length held but condition fell through the winter. In the
+upper Bulkley and Toboggan Creek:
 
 > "length did not change significantly over the winter at most sites, but condition factor declined significantly during the winter, and especially between February and March." (donas_saimoto1999UpperBulkley, p. ii)
 
-At Waterfalls Creek (New Hazelton) in 2005–2006, condition fell at every site, as the authors expected:
+At Waterfalls Creek (New Hazelton) in 2005–2006, condition fell, as the authors, citing Dolloff 1987,
+expected:
 
 > "The decline in condition is to be expected since fish utilize their stored energy reserves to survive the stressful season (Dolloff 1987)." (donas_newman2006BulkleyRiver, p. 3)
 
 ## Do they feed and grow in winter?
 
-Little, unless the water is warmed by groundwater. Sandercock:
+Little in most streams. Groundwater-fed side channels may let fish keep feeding, and fish grew over winter in the
+Clearwater River ponds and in an intermittent Oregon tributary. Sandercock:
+
+> "feeding virtually ceases and growth stops." (sandercock1991LifeHistory, p. 420)
 
 > "Low winter temperatures are a major cause of growth reduction, but winter floods and turbid water conditions also restrict feeding opportunities." (sandercock1991LifeHistory, p. 420)
-
-In the Clearwater River ponds (Washington), Peterson suggests combining a shallow pond's food with a deeper pond's
-cover:
-
-> "It may be possible to maximize both survival and growth benefits to overwintering fish by combining the productivity of a shallow pond and the cover aspects of a deeper one in riverine environments." (peterson1982PopulationCharacteristics, p. 1307)
 
 In the West Fork Smith River (Oregon), fish wintering in the intermittent Moore Creek grew most, left as the largest
 smolts and survived best, though they were of middling size in the fall:
@@ -239,21 +239,23 @@ smolts and survived best, though they were of middling size in the fall:
 ## What the documents read here do not settle
 
 - **Winter survival in BC's interior.** The Bulkley studies count fish and condition at index sites; none estimates
-  winter survival or tracks fish between habitats. The survival measurements are from Carnation Creek (coast) and
-  from Washington, Oregon and California.
+  survival. The survival measurements are from Carnation Creek and from Washington, Oregon and California.
 - **A length threshold.** No held document prints a fall length below which coho do not survive the winter; the
   relations are the evidence rows above. No growing-season degree-day requirement was found (data row 667), nor a
   coho winter flow need (data row 873).
-- **Interior beaver ponds and lakes.** No document read measures winter use of interior BC beaver ponds or lakes.
-  The Mat-Su basin (Alaska) winter habitat ratings are data rows 431–435.
-- **Works not held that bear on winter:** Swales et al. 1986 (winter habitat in the Coldwater and Nicola rivers),
-  Holtby 1988 (Carnation Creek after logging), Bramblett et al. 2002 and Brakensiek & Hankin 2007 are held without a
-  file; Peterson 1982 on immigration into riverine ponds is held as an abstract only.
+- **Interior beaver ponds and lakes.** No document read measures winter use of interior BC beaver ponds; the one
+  interior lake sampled in winter, Toboggan Lake, held few coho, which the authors attribute to oxygen depletion. The
+  Mat-Su basin (Alaska) winter habitat ratings are data rows 431–435.
+- **Works with no file, or not held, that bear on winter:** Swales et al. 1986 (Coldwater and Nicola rivers),
+  Holtby 1988 (Carnation Creek), Bramblett et al. 2002 and Brakensiek & Hankin 2007 are held without a file; Peterson
+  1982 on immigration into riverine ponds is held as an abstract only.
 - **Read and not quoted:**
-  - donas_newman2010BulkleyRiver, monitoring of the same sites in 2009–2010, whose scan cuts off the right edge of
-    the text;
+  - donas_newman2010BulkleyRiver (2009–2010 monitoring), whose scan cuts off the text's right edge;
   - mcmahon1983Habitatsuitability's winter sentence, whose text layer is out of order (data row 1035);
-  - roni_etal2002ReviewStreama, which restates Nickelson, Peterson, Swales and Levings, and Solazzi.
+  - roni_etal2002ReviewStreama, which restates Nickelson, Peterson, Swales and Levings, and Solazzi;
+  - schweigert_etal2017COSEWICassessmenta, fisheriesandoceanscanada2019RecoveryPotential,
+    committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment and decker_irvine2013PreCOSEWICAssessment,
+    which repeat the 2020 assessment's overwintering sentence.
 
 ## How the quotes are checked
 

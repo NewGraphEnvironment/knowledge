@@ -19,23 +19,25 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
 
 ## In brief
 
-- **Fry go to slow water at the edges.** After emergence they gather in backwaters, side channels and stream
-  margins, then move into pools as they grow. In the interior Fraser, fry emerge into the spring freshet and spread
-  into flooded side water, small tributaries and streams where no coho spawn.
-- **Summer juveniles live in pools, in small streams.** On the BC coast they are densest in very small streams,
-  and in Oregon coastal streams in pools. Beaver ponds, side channels and off-channel ponds rear them too, and in the
-  Coldwater River (interior BC) pond fish grew faster than river fish.
+- **Fry go to slow water at the edges.** After emergence they gather in backwaters, side channels and stream margins,
+  then move into pools as they grow. In the interior Fraser, fry emerge into the spring freshet; in the lower Thompson
+  a survey suggests they reared mainly in small tributaries, and many rear in streams other than the ones they were born in.
+- **Summer juveniles are densest in pools and in small streams.** On the BC coast they are densest in very small
+  streams, and in Oregon coastal streams in pools. Beaver ponds, side channels and off-channel ponds rear them too,
+  and in the Coldwater River (interior BC) pond fish grew faster than river fish.
 - **Space is defended, so the surplus moves on.** Territories set how many fry a reach holds. Fish that cannot hold
-  one drift downstream, and at Carnation Creek (BC) many fry left even when fewer emerged than the stream could hold.
-- **Juveniles travel.** In the Cedar River (Washington) they dispersed kilometres from their mothers' redds and
-  up into a tributary where few adults spawned.
-- **A few never go to sea.** Coho matured without going to sea in two lakes on BC's north coast, and Cultus
+  one are generally displaced downstream, and at Carnation Creek (BC) many fry left even when fewer emerged than the
+  stream could hold.
+- **Juveniles travel.** In the Cedar River (Washington) some dispersed up to 6.3 km from their mothers' spawning
+  reach, and many moved into a tributary where few adults spawned.
+- **A few never go to sea.** Coho apparently matured without going to sea in two lakes on BC's north coast, and Cultus
   Lake held coho that spent their whole lives in fresh water; none are known from streams.
 
 ## Where do fry go after they emerge?
 
 Newly emerged fry gather in slow, shallow water at the edges and in backwaters, then move into pools and, as they
-grow, into faster water. McMahon's habitat suitability model, a review across the range:
+grow, into faster water. McMahon's habitat suitability model, a review across the range, citing Lister and Genoe
+1970 and Stein et al. 1972:
 
 > "Newly emerged fry aggregate along stream margins, in shallow pools, and in backwaters and eddies (Lister and Genoe 1970; Stein et al. 1972)." (mcmahon1983Habitatsuitability, p. 2)
 
@@ -45,23 +47,21 @@ Sandercock's review, citing Lister and Genoe 1970:
 
 > "Lister and Genoe (1970) found that coho progress through a series of preferred habitats: back eddies, log jams, undercuts or open bank areas, and, finally, fast water." (sandercock1991LifeHistory, p. 417)
 
-**In the interior Fraser.** The 2020 recovery potential assessment says fry emerge into the spring freshet and spread
-into small tributaries and flooded side water:
-
-> "In the interior Fraser River watershed, fry emergence corresponds with periods of high discharge, and fry likely colonize flooded habitats created by the spring freshets." (arbeider_etal2020InteriorFraser, p. 21)
-
-In the lower Thompson River, a 2001–2011 juvenile survey aimed at chinook and steelhead found coho fry mostly in
-small tributaries:
+**In the interior Fraser.** Fry emerge into the spring freshet and likely colonize the flooded habitat it creates
+(`coho_incubation.md`). The 2020 assessment, citing Decker et al. 2012, says a 2001–2011 juvenile survey aimed at
+chinook and steelhead in the lower Thompson River suggests coho fry reared mainly in small tributaries:
 
 > "Data collected during a multi-year (2001-2011) survey of juvenile Chinook Salmon (O. tshawytscha) and Steelhead (O. mykiss) in the lower Thompson River system suggest that Coho Salmon fry reared mainly in small tributaries, and were largely absent from mainstem habitats in larger streams" (arbeider_etal2020InteriorFraser, p. 21)
 
-Many interior Fraser fry rear in streams where no coho spawn, among them side channels of the North Thompson River:
+The 2020 assessment reports evidence that many interior Fraser fry rear in streams other than the ones they were born
+in, and, citing Scott et al. 1982 and Stewart et al. 1983, large catches of fry in North Thompson River side channels
+where no coho spawn:
 
 > "substantial numbers of Coho Salmon fry from the Interior Fraser rear in non-natal streams for at least part of their freshwater residence." (arbeider_etal2020InteriorFraser, p. 22)
 
 > "For example, large numbers of fry have been captured in side-channel habitats in the North Thompson River that do not support spawning (Scott et al. 1982, Stewart et al. 1983)." (arbeider_etal2020InteriorFraser, p. 22)
 
-Some fry rear along lake shores. DFO's 1998 Coho Response Team report (BC):
+Juveniles can also be abundant along the shores of large lakes. DFO's 1998 Coho Response Team report (BC):
 
 > "Coho juveniles can also be abundant in the littoral areas of large lakes and a distinctive lake ecotype has been described in the Cowichan system on Vancouver Island." (regionalcohoresponseteam1998CohoSalmon, p. 59)
 
@@ -95,8 +95,6 @@ Measured instream habitat explained little of coho density, which fell with chan
 
 > "Although coho are found in both pool and riffle areas of the stream, they are best adapted to holding in pools (Hartman 1965). They do not compete well with trout for rearing space on riffles." (sandercock1991LifeHistory, p. 416)
 
-> "A pool to riffle ratio of 1:1 provides optimum food and cover conditions for juvenile coho (Ruggles 1966)." (sandercock1991LifeHistory, p. 418)
-
 In Oregon coastal streams, juveniles were densest in pools in every season, though which kind of pool changed:
 
 > "Juvenile coho salmon were most abundant in pool habitat throughout the year (Fig. 2). However, the type of pool with the highest density varied by season." (nickelson_etal1992SeasonalChanges, p. 786)
@@ -105,9 +103,8 @@ For western Oregon and Washington, Reeves and others name pools and beaver ponds
 
 > "Summer rearing habitat: Pools of all types and beaver ponds are the preferred habitats. Glides and boulder-cobble riffles are also included but are much less preferred habitats." (reeves_etal1989Identificationphysical, p. 3)
 
-Across 14 western Washington streams, pool and pond density predicted smolt density:
-
-> "we found that pool and pond densities served as good predictors of smolt density" (sharma_hilborn2001Empiricalrelationships, p. 1453)
+In western Washington streams, pool and pond density predicted smolt density (Sharma and Hilborn, quoted in
+`coho_smolts.md`).
 
 **Side channels, beaver ponds and off-channel ponds.** DFO's 1998 Coho Response Team report (BC) puts juveniles of
 large rivers in side water, and names beaver ponds for interior streams:
@@ -119,15 +116,16 @@ ponds than in the river, and pond fish grew faster:
 
 > "Catches of juvenile coho were much lower in the main river than in the ponds where they were the main species" (swales_levings1989RoleOffChannela, p. 232)
 
-> "Coho fry in pond C1 showed a much faster growth rate than mainstem coho" (swales_levings1989RoleOffChannela, p. 239)
+> "The growth rate of coho in the ponds was faster than in the main river" (swales_levings1989RoleOffChannela, p. 232)
 
-There the ponds were also a refuge from the early-summer snowmelt freshet:
+Swales and Levings conclude that the ponds also appear to be a refuge from high flows in the main river during the
+summer snowmelt:
 
 > "as a refuge area where juveniles can shelter from high flows in the main river during summer snowmelt" (swales_levings1989RoleOffChannela, p. 241)
 
-Across natural and built side channels of BC and the Pacific Northwest, Rosenfeld and others found more juveniles in
-flowing channels than in pond-like ones; within one complex on the Chilliwack River (BC), fish were also denser in
-the flowing parts but larger in the ponds:
+Reviewing published data on natural and built side channels of BC and the Pacific Northwest, Rosenfeld and others
+found more juveniles in flowing channels than in pond-like ones; in their own sampling of one complex on the
+Chilliwack River (BC), fish were also denser in the flowing parts but larger in the ponds:
 
 > "Average density and biomass of coho salmon parr were significantly higher in stream-type side channels" (rosenfeld_etal2008EffectsSide, p. 1108)
 
@@ -156,15 +154,15 @@ Sandercock's review, citing Larkin 1977, and Scrivener and Andersen 1982 on stru
 
 > "More structurally complex streams that contain stones, logs, and bushes in the water support larger numbers of fry (Scrivener and Andersen 1982)." (sandercock1991LifeHistory, p. 416)
 
-Fish that cannot hold a territory are pushed downstream, usually to worse places:
+Fish that cannot hold a territory are generally pushed downstream, in most cases to worse places:
 
 > "Fish that are unable to find or to defend a territory are generally displaced downstream." (sandercock1991LifeHistory, p. 417)
 
 > "However, in most cases, the displacement of the surplus fish is to less favourable sites, where they become vulnerable to predators or may be driven to the estuary." (sandercock1991LifeHistory, p. 417)
 
 **Carrying capacity at Carnation Creek (west coast of Vancouver Island).** Holtby and Scrivener found many fry left
-the stream even when fewer emerged than it could hold, and that the stream's fall capacity for first-year fish was
-reached in about half the years measured:
+the stream even when fewer emerged than it could hold, and that an apparent fall capacity for first-year fish, a
+presumable habitat limitation in their words, was reached in 8 of the 15 years measured:
 
 > "even with emergence considerably below that number significant numbers of fry leave the stream." (holtby_scrivener1989Observedsimulated, p. 69)
 
@@ -172,18 +170,14 @@ reached in about half the years measured:
 
 ## How fast do they grow, and how many survive the summer?
 
-Fry grow fastest in spring and early summer; in Great Central Lake (BC), lake-dwelling coho slowed their growth
-in summer. Sandercock, reporting Mason 1974:
+In Great Central Lake (BC), coho grew fastest from April to mid-June and slowed in summer. Sandercock, reporting
+Mason 1974:
 
 > "Mason (1974) described two growth phases for coho of Great Central Lake, British Columbia. From April to mid-June, coho increased in length from 37 mm to 62 mm; in summer the growth slowed; and by October the coho averaged 72 mm in length." (sandercock1991LifeHistory, p. 420)
 
-In the Coldwater River (interior BC), pond fish outgrew river fish over the first season:
-
-> "The growth rate of coho in the ponds was faster than in the main river" (swales_levings1989RoleOffChannela, p. 232)
-
-At Carnation Creek (BC), summer growth rates did not respond to warmer summer water after logging (data row 1125),
-though a warmer summer went with larger fry in the fall (data row 1128), and earlier emergence lengthened the
-growing season (data rows 1127 and 1138).
+At Carnation Creek (BC), averaged over the study sections, summer growth rates did not respond to warmer summer
+water after logging (data row 1125), though a warmer summer went with larger fry in the fall (data row 1128), and
+earlier emergence lengthened the growing season (data rows 1127 and 1138).
 
 In the Shasta River (Klamath basin, northern California), fish held in enclosures grew most where prey was most
 abundant, the strongest of the factors examined; the temperature values are data rows 646–654:
@@ -197,8 +191,7 @@ Tripp and McCart 1983 on fry outplants:
 
 > "Based on fry outplants, Tripp and McCart (1983) concluded that summer mortality of coho fry was density-independent." (sandercock1991LifeHistory, p. 421)
 
-McMahon's model relates higher rearing flows to growth and survival without a value (data row 1036); no coho
-rearing flow need was found in the flow collection (data row 872).
+Higher rearing flows go with growth and survival in McMahon's model, without a value (data row 1036).
 
 ## Do juveniles move among habitats during the growing season?
 
@@ -207,26 +200,30 @@ citing Neave 1949:
 
 > "Coho fry from small tributaries may move upstream or downstream to rear and may occupy areas not accessible to adult coho (Neave 1949)." (sandercock1991LifeHistory, p. 416)
 
-Some move downstream all summer. Sandercock, citing Chapman 1962:
+In the Cedar River (Washington), reopened to coho above a dam in 2003, parentage analysis showed that some juveniles
+dispersed kilometres from their mothers' spawning reach and that most of those in a tributary where few adults
+spawned had come from the main river:
 
-> "Chapman (1962), in his work on coho in Oregon, described juveniles that moved downstream between the time of emergence and October of the same year as nomads." (sandercock1991LifeHistory, p. 417)
-
-In the Cedar River (Washington), newly reopened to coho above a dam, parentage analysis showed juveniles dispersed
-kilometres from their mothers' redds and moved up a tributary where few adults spawned:
+> "adult coho salmon and other anadromous fishes had been excluded by a dam from 1901 until fish ladder installation in 2003" (pess_etal2011InfluencesBody, p. 883)
 
 > "Among the offspring of radio-tagged mothers, 28% were collected outside the spawning reach and dispersed up to 6.3 km (median = 1.5 km)." (anderson_etal2013Dispersaltributary, p. 30)
 
 > "Most juveniles captured in a tributary (Rock Creek, where few adults spawned) had immigrated from the Cedar River and represented many different families." (anderson_etal2013Dispersaltributary, p. 30)
 
-In the same tributary, Rock Creek, survival to smolt rose with body size and habitat quality and fell with
-competition:
+In the same tributary, Rock Creek, apparent survival from late summer to the smolt run rose with body size and
+habitat quality and fell with competition:
 
 > "Survival was positively associated with body size and habitat quality and negatively associated with competition." (pess_etal2011InfluencesBody, p. 883)
+
+In the Klamath River basin (California), Manhard and others' migration models indicate many first-year fish moving
+within the basin in summer as well as winter:
+
+> "Our models of migration patterns indicated that many age-0+ fish redistribute in the basin during the summer and winter." (manhard_etal2018Estimatingfreshwater, p. 2)
 
 ## Do some coho stay in fresh water for life?
 
 Rarely, and the documents read find them only in lakes. In two lakes of the Skeena drainage on BC's north coast,
-Parkinson and others caught coho that had matured without going to sea:
+Parkinson and others caught coho that had apparently matured without going to sea:
 
 > "Here, we report maturation of Coho Salmon in two freshwater lakes on the north coast of British Columbia apparently without their being to sea." (parkinson_etal2017EvidenceFreshwater, p. 336)
 
@@ -243,20 +240,22 @@ Sandercock reports Foerster and Ricker's residuals in Cultus Lake (BC), and none
 ## What the documents read here do not settle
 
 - **Summer habitat in the interior Fraser and the Skeena.** The BC field measurements of summer habitat are from the
-  coast (Rosenfeld and others 2000, Carnation Creek) and the Coldwater River; for the interior Fraser the documents
-  give survey summaries (the lower Thompson, the North Thompson side channels), and for the Bulkley only winter
-  sampling (`coho_overwintering.md`).
+  coast (Rosenfeld and others 2000, Carnation Creek), the Chilliwack River (Rosenfeld and others 2008) and one interior
+  Fraser stream, the Coldwater River; for the rest of the interior Fraser the documents give survey summaries, and
+  for the Bulkley only winter sampling (`coho_overwintering.md`).
 - **How far fry disperse in BC.** The measured dispersal distances are from the Cedar River (Washington).
-- **Works not held that bear on rearing:** Bisson et al. 1988 (habitat use in Washington streams), Beechie et al.
-  1994 (Skagit River rearing habitat lost) and Bramblett et al. 2002 (seasonal habitat use in southeast Alaska) are
-  held without a file; Brett 1952 (temperature preference) and Konecki et al. 1995 are not held.
+- **Works with no file, or not held, that bear on rearing:** Bisson et al. 1988 (habitat use in Washington
+  streams), Beechie et al. 1994 (Skagit River rearing habitat lost) and Bramblett et al. 2002 (seasonal habitat use
+  in southeast Alaska) are held without a file; Brett 1952 (temperature preference) and Konecki et al. 1995 are not
+  held.
 - **Read and not quoted:**
   - sheffieldREARINGCOHO, summer trap surveys of 16 southeast Alaska watersheds, whose text layer spaces many words
     letter by letter;
   - roni_etal2002ReviewStreama, a restoration review that restates the held studies (it carries the Skagit finding
     of Beechie et al. 1994);
-  - committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment and decker_irvine2013PreCOSEWICAssessment,
-    whose rearing paragraphs the 2020 assessment repeats.
+  - committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment, decker_irvine2013PreCOSEWICAssessment,
+    schweigert_etal2017COSEWICassessmenta and fisheriesandoceanscanada2019RecoveryPotential, whose rearing
+    paragraphs the 2020 assessment repeats.
 
 ## How the quotes are checked
 
