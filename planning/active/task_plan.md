@@ -151,11 +151,11 @@ batch 69's section before `## Singles`.
 
 ## Phase 2: File and record
 
-- [ ] Step 7: file the umbrella (title and body above, changed only where the go changed them); write its number in
+- [x] Step 7: file the umbrella (title and body above, changed only where the go changed them); write its number in
       place of `#9001` in the Moves row, the `## Order` row and batch 69's carry line; the tick check on a copy; `lanes`
       on the file (the one `CLASH 36 50` the report named, move 36 waiting on move 50); the model check. No closures to
       comment
-- [ ] Step 8 on this branch, never the default branch: `prwaits`/`unwait` (none expected), commit
+- [x] Step 8 on this branch, never the default branch: `prwaits`/`unwait` (none expected), commit
       `Backlog pass: 1 move, 1 batch, 0 closures`, push the branch
 
 ## Phase 3: Review and pull request

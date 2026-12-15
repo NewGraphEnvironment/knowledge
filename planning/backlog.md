@@ -243,7 +243,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 47 | #412 | 66: `research/flow_requirements.md` re-verified (1 issue) | open | AA | — | sonnet |
 | - [ ] 48 | #411 | 67: the public sweep's tree hits triaged (1 issue) | open | AB | — | sonnet |
 | - [ ] 49 | #414 | 68: one data bundle per key, a readiness test, example groups ranked from the data (1 issue) | open | E | 8, 27, 38, 44, 46 | fable then opus |
-| - [ ] 50 | #9001 | 69: store logs written sanitized, the cred-built stores' checks read ok (2 issues) | open | W | 39 | sonnet |
+| - [ ] 50 | #430 | 69: store logs written sanitized, the cred-built stores' checks read ok (2 issues) | open | W | 39 | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
@@ -356,7 +356,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 66 | #412 | `research/flow_requirements.md` re-verified: #412 | 1 | — | likely | no open move edits the file; one read of the evidence rows, the collection and the store |
 | 67 | #411 | the public sweep's tree hits triaged: #411 | 1 | whether the sweep stays in the archive or moves to a tracked tool path; for a real identifier, if the triage finds one, whether the history is rewritten | — | one run of the scan on `main`, each hit a narrowed pattern, an allowance or a removal |
 | 68 | #414 | one data bundle per key, a readiness test, example groups ranked from the data: #414 | 1 | where the bundles live and how the bundle test pins them; whether the pages read the bundle here or a test holds the two together; the split into pieces | — | one bundle script for every key replaces the chinook one, so a page and an article cannot disagree |
-| 69 | #9001 | store logs written sanitized, the cred-built stores' checks read ok: #419, #420 | 2 | #419's route, a filter in each script or a cred issue for relative origins; #420's route, a rebuild now or a cred issue for an update that records current item versions; which stores are rebuilt | — | one store sitting: the rebuilds are the first logs written through the fix and committed as written; after move 39, which pushed the same stores, before move 36, which edits the same scripts |
+| 69 | #430 | store logs written sanitized, the cred-built stores' checks read ok: #419, #420 | 2 | #419's route, a filter in each script or a cred issue for relative origins; #420's route, a rebuild now or a cred issue for an update that records current item versions; which stores are rebuilt | — | one store sitting: the rebuilds are the first logs written through the fix and committed as written; after move 39, which pushed the same stores, before move 36, which edits the same scripts |
 
 ### 1. Evidence-build and test fixes
 
@@ -1460,7 +1460,7 @@ read the bundle in this move or a test holds the two to each other; the split in
 
 ### 69. Store logs written sanitized, the cred-built stores' checks read ok
 
-- [ ] Carried by move 50, #9001
+- [ ] Carried by move 50, #430
 
 #419 and #420, both filed 2026-12-14 from move 35's (#382) runs. #419: a `0150`, `0156` or `data-raw/store_key_map.R`
 log carries the home path (cred and ragnar print a store's origin as an absolute path) and duckdb's per-session tempdir

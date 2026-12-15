@@ -65,3 +65,9 @@ mandate; the merge stays with me.
 - Step 5's re-list: GO-CLOSED #318, #385, #395, #397, #407, #417 (written to `## Closed and transferred`, closed since
   the report, PRs #424 and #423); GO-NEW #426 to #429, left for the next pass; no GO-MERGED
 - Coverage: all 80 frozen issues placed (`SWEEP_ISSUE=425`); umbrella body drafted after the go stamp; public scan clean
+
+## Phase 2, 2026-12-15
+- Filed move 50's umbrella as #430 (body as the report showed it); `#9001` replaced in the Moves row, the `## Order` row
+  and batch 69's carry line
+- Tick check: every open move ticks cleanly on a copy; `lanes`: the one new pair is `CLASH 36 50`, as the report named,
+  move 36 waiting on move 50; model check: every open move names a rubric word; no PR waits to open
