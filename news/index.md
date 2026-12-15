@@ -1,5 +1,43 @@
 # Changelog
 
+## knowledge (development version)
+
+- The workbook catch and effort read again
+  ([\#394](https://github.com/NewGraphEnvironment/knowledge/issues/394),
+  carrying
+  [\#381](https://github.com/NewGraphEnvironment/knowledge/issues/381),
+  [\#386](https://github.com/NewGraphEnvironment/knowledge/issues/386),
+  [\#387](https://github.com/NewGraphEnvironment/knowledge/issues/387),
+  [\#391](https://github.com/NewGraphEnvironment/knowledge/issues/391)
+  and
+  [\#384](https://github.com/NewGraphEnvironment/knowledge/issues/384)).
+  A Fish Data Submission form writes one row per species per pass,
+  repeating the pass’s seconds, length and width, so
+  [`knw_fiss_visits()`](https://newgraphenvironment.github.io/knowledge/reference/knw_fiss_visits.html)
+  and
+  [`knw_fiss_nfc()`](https://newgraphenvironment.github.io/knowledge/reference/knw_fiss_nfc.html)
+  now read effort through one pass reader: each pass once, seconds and
+  fished area summed over the passes, the length the longest pass’s (as
+  for FDIS visits), and a site with none where a pass’s rows disagree on
+  seconds, length or area. The site tables’ `total_ef_secs` and
+  `total_ef_len_m` read electrofishing only, new `total_boat_ef_secs`
+  and `total_boat_ef_len_m` boat electrofishing, and a site that records
+  none reads blank, not 0; site 17042:72 reads 327 s, not 1,962. Report
+  17042’s 144 totals estimated from a subsample (24,109 fish) are no
+  longer counted as caught: `data/fiss_site_species.csv` and
+  `data/fiss_bcfishobs_class.csv` keep them as `n_estimated`. `0250`
+  reads Trout Perch, Peamouth and Lamprey as their codes, which merges
+  three Lamprey units counted twice. In the evidence, 13 workbook rows
+  stop scoring and 6 leave the tuning’s area range;
+  `data/fiss_evidence.csv` and `data/gr_use_workbook.csv` do not move,
+  and the evidence is rebuilt with the next retune
+  (`data-raw/fiss_effort_area_check.R`). The classes read on a fresh
+  bcfishobs load (the 2026-12-08 build,
+  `data/fiss_bcfishobs_class_20261208.csv`) are the snapshot’s for every
+  unit: 11.6 % of matchable units match no record, which is not the
+  snapshot’s age. Site 51767:8’s observed-not-caught fish are
+  [\#403](https://github.com/NewGraphEnvironment/knowledge/issues/403).
+
 ## knowledge 0.12.1
 
 - EcoCat reports filed twice in the group library are merged, and the

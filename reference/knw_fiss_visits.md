@@ -45,13 +45,17 @@ electrofishing is a method of its own and stays presence-only: its
 seconds over a large-river reach do not compare with a wadeable site's.
 A form writes one row per species per pass, each repeating the pass's
 seconds, so a pass (site × `method_number` × `haul_pass`, a missing
-number being a value of its own) counts its seconds once, and the site's
-seconds are the sum over its passes. A pass whose rows record two
-different seconds is ambiguous, and its site reads no seconds. The
-fished area is the first pass's length × width (the electrofished length
-and width where recorded), one pass's while the seconds cover them all;
-the FDIS visits sum area over passes (issue \#386). A report parsed in
-two groups repeats its rows, which change neither reading.
+number being a value of its own) counts its seconds, length and width
+once. Over the passes, the seconds and the fished area (length × width,
+the electrofished length and width where recorded) are summed over the
+passes that record them, and the fished length is the longest pass's, as
+the FDIS visits read theirs (`0230`): the area then covers the passes
+the catch and seconds cover (issue \#386). A pass whose rows disagree on
+seconds, length or area is ambiguous, and its site reads none of the
+three. A report parsed in two groups repeats its rows, which change no
+reading.
+[`knw_fiss_nfc()`](https://newgraphenvironment.github.io/knowledge/reference/knw_fiss_nfc.md)
+reads a site's effort through the same pass reader.
 
 A site enters the scoring only with an effort (`scores`); the rest are
 presence-only, which choose groups and feed the outside check but never
