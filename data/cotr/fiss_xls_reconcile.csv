@@ -6,7 +6,7 @@ report_pages_http_4xx,NA,3,TRUE,275=http_403; 51982=http_403; 52222=http_403
 fetch_failed,0,0,TRUE,
 fetch_http_4xx,NA,0,TRUE,
 fetch_unreadable,NA,0,TRUE,
-enumerate_db_source,tunnel,tunnel,TRUE,
+enumerate_db_source,NA,tunnel,TRUE,
 fetch_parseable_vs_parse_log_workbooks,30,30,TRUE,
 parse_log_rows_vs_steps_per_workbook,120,120,TRUE,
 fish_layout_sheets_read_as_step3,0,0,TRUE,
@@ -22,4 +22,4 @@ outside_group_fixable_by_zone_shift,NA,0,TRUE,
 nfc_na_no_step2,NA,104,TRUE,
 nfc_conflict_sites,NA,7,TRUE,a no-fish record beside a catch at the same site; not flagged nfc
 nfc_sites_listing_a_species,NA,0,TRUE,explicit zero counts; nfc_conflict sites are not flagged nfc
-clip_polygon_source,tunnel|local_fwapg,local_fwapg,TRUE,
+clip_polygon_source,NA,fwapg,TRUE,

@@ -262,11 +262,11 @@ A report is reachable from more than one place; using only one axis misses repor
 
 ## 0153-reports-to-zotero.py
 - Files each harvested report into its watershed-group Zotero collection, **with its main report PDF and its data
-  files attached**: every `xls xlsx zip csv doc docx` file and one PDF (a name saying report or final and not appendix, attach, map, plate, figure, photo or overview;
+  files attached**: every `xls xlsx xlsm zip csv doc docx` file and one PDF (a name saying report or final and not appendix, attach, map, plate, figure, photo or overview;
   else the first such PDF; else the first PDF; none when the report has no PDF). Every other document (the other PDFs,
   `.txt` files) is left out and listed in a new item's Extra with the EcoCat link (a re-file writes no Extra), and a
   chosen file over `MAX_MB` (25) is skipped at upload, the main report excepted. `--all-docs` attaches every document
-  the report page lists as pdf, zip, xls, xlsx, doc, docx, csv or txt (the size cap still holds, except to a leading
+  the report page lists as pdf, zip, xls, xlsx, xlsm, doc, docx, csv or txt (the size cap still holds, except to a leading
   PDF). In either mode a document EcoCat does not serve, or one under 512 bytes, is not attached.
 - `python3 0153-reports-to-zotero.py --from-store data/rag/fraser.duckdb` (or `--reports COTR:137,157`)
 - Idempotent (#334): one listing of the collection (live children only, each with its `md5`) sorts each report, by
@@ -278,6 +278,24 @@ A report is reachable from more than one place; using only one axis misses repor
   document's file lands. **Ambiguous** (two or more parents): printed with their keys and skipped. **New** (no
   parent in two listings, so a parent a paged read missed gets no twin): a new item. `--dry-run` prints each set's count, the new report ids, and each re-file and ambiguous report with its parent keys,
   and writes nothing. Zotero dedups files by md5
+- **`--top-up`** (#407) visits the other way round: the **filed** reports, which a normal run never revisits, so the data
+  files a first run could not attach (before #399 an `.xlsx` href was read as `.xls`, a name EcoCat does not serve) reach a
+  report already in the library. It needs no store: it reads every parent of each collection (`--codes` narrows,
+  `--reports CODE:id` restricts to ids), reads each report's EcoCat page once (a pause between pages, one retry, one fetch
+  per report id when two collections carry it), and attaches the data files the page lists (`select_docs()`'s, so
+  `xls xlsx xlsm zip csv doc docx`) that the parent lacks, **never a PDF** (`--all-docs` is refused, as is `--from-store`).
+  A file is not attached when a live attachment with a stored file already carries its name (filename or title), when
+  one holds its bytes under another name (`held-as-<name>`, from the md5), when the name has a **trashed copy** (an
+  owner may have trashed it on purpose, or a failed upload did: counted and listed, never re-attached), or when a
+  `bytes=0-0` Range probe says it is over `MAX_MB`, under 512 bytes or not served (`skip-<n>MB`, `tiny`, `dead`; the probe
+  downloads nothing, so a dry run reads no file and a live pass never downloads an over-cap one). A live empty attachment
+  of an attached file's name is trashed once the file lands. Reports left alone and printed: no stored file (a re-file),
+  two parents (ambiguous), a parent carrying several report ids (a workbook could land on the wrong report) and ids
+  `--reports` names that are not in the collection (new). `--dry-run` reads only and prints, per report, the missing
+  names with their sizes, then the totals by extension, the files not attachable and why, the pages that failed or list
+  nothing (with the `--reports` argument that re-runs only them) and the extensions the pages carry that `DOC_RE` does
+  not read. A live pass's check is a second dry run whose missing set equals the live log's not-attached set, each file
+  named; it is not "nothing missing". Logs: `scripts/logs/zotero/`
 - A failed upload leaves no empty attachment (#286): `upload()`, which `0270`, `0275` and `0276` share, reads the
   attachment it created back after any failure, returns `uploaded` where the file landed and otherwise trashes it
   (`; attachment <key> trashed`, or `; TRASH-FAIL <key>`), never once a file has landed on it. Where a file may yet
