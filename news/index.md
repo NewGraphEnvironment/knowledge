@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.13.1
 
 - Twenty scanned reports join their stores as text
   ([\#395](https://github.com/NewGraphEnvironment/knowledge/issues/395):
