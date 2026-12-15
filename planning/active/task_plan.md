@@ -78,21 +78,21 @@ baseline (`review-plan.md`); its corrections are folded in below. Mechanism, dec
 
 - [x] For each topic (decision 2): write what we expect the documents to say, then run 2 or 3 queries, logging both
   to `scripts/logs/rag/<date>_query_coho_287.log`, with the hit, miss and partial totals in its header
-- [ ] Read Sandercock 1991 and the Interior Fraser assessments directly for the topics they cover
+- [x] Read Sandercock 1991 and the Interior Fraser assessments directly for the topics they cover
 
 ## Phase 3: Draft the topic files
 
-- [ ] Read soul's `writing.md` in full first
-- [ ] Write `research/coho_<topic>.md` for each topic (decision 2), on the bull trout model above, BC first
-- [ ] Run `QUOTED=research/coho_<topic>.md LOG=<scratch> Rscript scripts/0280-literature-verify.R` on each file as it
+- [x] Read soul's `writing.md` in full first
+- [x] Write `research/coho_<topic>.md` for each topic (decision 2), on the bull trout model above, BC first
+- [x] Run `QUOTED=research/coho_<topic>.md LOG=<scratch> Rscript scripts/0280-literature-verify.R` on each file as it
   lands, every quote `verified_text` or `verified_ocr` before the next file
-- [ ] `bash "$T/skills/_shared/research_check.sh" research/coho_*.md` reads `OK` for each (under 3,000 words, a
+- [x] `bash "$T/skills/_shared/research_check.sh" research/coho_*.md` reads `OK` for each (under 3,000 words, a
   Verified date); a file that runs over is split
 
 ## Phase 4: Wired into the gate and the indexes
 
-- [ ] Add the files to `QUOTED_DEFAULT` in `scripts/0280-literature-verify.R`
-- [ ] Name them in `inst/NOTICE.md`'s "Quotes from published sources" row and give each a row in
+- [x] Add the files to `QUOTED_DEFAULT` in `scripts/0280-literature-verify.R`
+- [x] Name them in `inst/NOTICE.md`'s "Quotes from published sources" row and give each a row in
   `research/README.md`, beside the bull trout and grayling rows
 - [ ] Run `0280` in full: it exits 0; its evidence log and `_ip_registry` log `cmp` equal to the committed
   `scripts/logs/habitat/20261214_literature_verify.csv` (1,304 rows) and its `_ip_registry.csv` (117 rows), unless

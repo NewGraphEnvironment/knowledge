@@ -121,3 +121,4 @@ not searched: Brett 1952, Konecki et al. 1995, Pess et al. 2002.
 
 | Error | Resolution |
 |-------|------------|
+| Every per-page text file for the drafters came out empty: the Rscript that wrote the path list failed under `2>/dev/null`, so `pdftotext` got no paths | A drafter rebuilt the texts from the store's origins; copied to the shared path; never silence a step's stderr when its output feeds the next |
