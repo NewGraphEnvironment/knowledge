@@ -14,9 +14,9 @@ and a text allowance (the `m1` code identifiers, the record id) every occurrence
 allowances were never whole-file or whole-pattern exemptions; review made the docs say exactly what each kind covers. Learned: main
 moved while the issue was parked (a dated copy of the class table added a tenth pair), a mutation table is the proof an allowance
 hides only what it names, and the other modes read no allowances, so the PR body and commit messages must not spell an allowed token.
-`/code-check` ran four rounds; each of the first three found a defect in text the branch itself wrote (a commit message that tripped
+`/code-check` ran five rounds; each of the first three found a defect in text the branch itself wrote (a commit message that tripped
 `commits` mode, docs overstating what a text allowance hides, an unknown mode reading as a clean sweep, then wording about which mode
-reads what), and a claim enumeration (29 sentences and comments plus every restatement in 855 tracked files) ended it.
+reads what), and a claim enumeration (29 sentences and comments plus every restatement in 855 tracked files) ended it. The push-time private-reference scan then refused the edited private-name list line (an edited line counts as added), so the list line stayed byte-identical to the archived original and three added lines (`PUBLIC_NOW`) filter `crate` out of it, folded into the unpushed commits by a tree filter; round 5 read that rewrite (the trees differ from the pre-rewrite ones only by that change and the harness's two edits) and found one stale sentence in `CLAUDE.md`, fixed.
 
 ## Measurement
 
