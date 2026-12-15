@@ -16,9 +16,11 @@ which never passes a sweep plan, so the owner's yes is the go.
 
 - **#419 and #420 make a new move (50), not a fold into move 36** (mechanism, decided here). The sweep's rule puts an
   issue filed since the last pass into the open move whose batches touch its files, and move 36 (batch 54, `fraser`
-  rebuilt through cred) touches the three scripts #419 edits. But move 36 waits on move 45, whose pull request is
-  still open, and carries the stores' lane's heaviest design gate, while these two need only move 39 to merge (that
-  move 36 is its own umbrella, with no members table, is secondary). A move of their own lands the log fix before `fraser`'s
+  rebuilt through cred) touches the three scripts #419 edits. But move 36 carries the stores' lane's heaviest design
+  gate (how a cred-built `fraser` carries each document's watershed group), and these two are small and need only move
+  39 to merge; landing them first means `fraser`'s rebuild writes clean logs (that move 36 is its own umbrella, with no
+  members table, is secondary). Move 45, which move 36 also waited on, merged during the capture (PR #423), after
+  this report was drafted: move 50 is then move 36's one open wait. A move of their own lands the log fix before `fraser`'s
   rebuild, so move 36's logs are clean too, and move 36 waits on move 50 for the three scripts. Move 39 (#395) and move
   45 (#407) cannot take them: each has an open pull request (#424, #423), and the merge would tick a member undone.
 - **The build stamps the `**Verified:**` date at the write** (UTC, the file's practice), not the report's date.
@@ -73,8 +75,7 @@ questions are the gate's, not the build's).
 ### Lanes the pass makes
 
 - `LANES-NEW: CLASH 36 50: scripts/0156-rag-dedup.R, scripts/0150-store.R, data-raw/store_key_map.R`. Move 36 waits
-  on move 50 (its `waits on` becomes `35, 40, 42, 45, 50`): the ranked top three puts move 50 above it, and move 36 is
-  held by move 45 in any case. That is the one existing row this pass changes.
+  on move 50 (its `waits on` becomes `35, 40, 42, 45, 50`): the ranked top three puts move 50 above it. That is the one existing row this pass changes.
 - Move 50 waits on move 39 by an edge `lanes` cannot see: both write the same four stores in the bucket.
 - No older batch's Touches line narrowed.
 
