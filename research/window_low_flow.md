@@ -4,8 +4,8 @@
 segment piece is #448 · **Produced by:** `data-raw/window_low_flow.R` →
 `data/window_low_flow_gauge_years.csv`, `data/window_low_flow_gauges.csv`, `data/window_low_flow_run.csv` and the log
 `scripts/logs/flow_window/20261216_window_low_flow.txt` (knowledge cd140b5, wet 0.13.1 at 3600344, wet's site boxes at
-the same commit, HYDAT 2026-10-19; a second run with the same script gave byte-identical tables and the same log
-bar its times and commit)
+the same commit, HYDAT 2026-10-19; a second run with the same script gave byte-identical data tables, and the same
+log and run record bar their times and commit)
 
 **The answer.** At the natural gauges around BULK (Bulkley), MORR (Morice), UFRA (upper Fraser) and COTR (Cottonwood),
 a dry year (the driest year in ten) brings a life-stage window's mean flow down to 46 to 84 % of normal, depending on
