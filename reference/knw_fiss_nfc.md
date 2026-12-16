@@ -18,7 +18,7 @@ rather than no fish.
 ## Usage
 
 ``` r
-knw_fiss_nfc(step2, codes)
+knw_fiss_nfc(step2, codes, seen = NULL)
 ```
 
 ## Arguments
@@ -38,13 +38,24 @@ knw_fiss_nfc(step2, codes)
   `data.frame`, `data/fdis_species_codes.csv`: `code`, `catch_class`.
   The codes whose class is `"zero_catch"` are the no-fish entries.
 
+- seen:
+
+  `NULL` or `data.frame`, `data/fiss_seen_rows.csv` read as character:
+  one line per form row read, keyed by `report_id`, `site_key`,
+  `species`, `sampling_method`, `method_number`, `haul_pass`,
+  `total_number` and `comments`, with `n_rows`, `n_seen_in_total`,
+  `n_seen_beyond` and `seen_species`. Given it, `step2` also needs
+  `report_id` and `method_number`, and a line of a report `step2` holds
+  that matches no form row stops.
+
 ## Value
 
 A tibble, one row per `site_key`: `methods_used`, `n_records`,
 `total_ef_secs`, `total_ef_len_m`, `total_boat_ef_secs`,
 `total_boat_ef_len_m`, `max_soak_time`, `total_fish`, `fish_counted`,
 `species_list`, `any_no_fish`, `any_caught`, `species_caught`,
-`effort_recorded`, `comments_fish`, `nfc_conflict`, `nfc`, `nfc_source`.
+`effort_recorded`, `comments_fish`, `fish_seen`, `nfc_conflict`, `nfc`,
+`nfc_source`.
 
 ## Details
 
@@ -80,6 +91,22 @@ at its high-abundance sites). A site whose every count is an estimate
 reads `NA`. The estimates are left out of `total_fish` only: `caught`,
 `fish_counted` and the no-fish flags read every count as entered.
 
+Fish seen and not caught are not fish caught (#403). Given `seen`, the
+tracked list `data/fiss_seen_rows.csv` of the Step 2 rows whose comments
+were read, each with the fish of its total seen and those it names
+beyond it, a row is read with its seen fish left out: a row whose every
+fish was seen, or whose method is an observation (a snorkel survey, a
+visual observation; read by
+[`knw_fiss_method()`](https://newgraphenvironment.github.io/knowledge/reference/knw_fiss_method.md)),
+is not `caught`, and `total_fish` counts only fish in hand. `fish_seen`
+marks a site where the forms say fish were seen, on a row's total or
+beyond it. `nfc` keeps meaning that nothing at the site was caught, so a
+site whose only fish were seen is flagged `nfc`, with
+`nfc_source = "seen"` unless a no-fish entry was also made there
+(`"submitted"` comes first), and a reader taking the flag as absence
+drops the sites with `fish_seen` TRUE. Without `seen` nothing is read as
+seen and `fish_seen` is `NA`.
+
 Moved from `scripts/0220-fiss-xls-parse-nfc.R` (#7).
 
 ## Examples
@@ -104,4 +131,17 @@ knw_fiss_nfc(step2, codes)[, c("site_key", "any_caught", "nfc_conflict", "nfc", 
 #> 2 1:2      FALSE      FALSE        TRUE  submitted 
 #> 3 1:3      FALSE      FALSE        TRUE  derived   
 #> 4 1:4      FALSE      FALSE        FALSE NA        
+# 2:1's 7 rainbow trout were seen, not caught: a no-fish site whose fish were seen
+step2_seen <- data.frame(
+  report_id = "2", site_key = "2:1", sampling_method = "EF", method_number = "1", haul_pass = "1",
+  species = "Rainbow Trout", total_number = "7", ef_seconds = "400", ef_length_m = NA, length_m = NA,
+  width_m = NA, soak_time = NA, comments = "Observed 7 rainbow trout. Not captured.")
+seen <- cbind(step2_seen[, c("report_id", "site_key", "species", "sampling_method", "method_number",
+                             "haul_pass", "total_number", "comments")],
+              n_rows = "1", n_seen_in_total = "7", n_seen_beyond = NA, seen_species = NA)
+knw_fiss_nfc(step2_seen, codes, seen)[, c("site_key", "total_fish", "fish_seen", "nfc", "nfc_source")]
+#> # A tibble: 1 × 5
+#>   site_key total_fish fish_seen nfc   nfc_source
+#>   <chr>         <dbl> <lgl>     <lgl> <chr>     
+#> 1 2:1               0 TRUE      TRUE  seen      
 ```
