@@ -3,7 +3,7 @@
 **Verified:** 2026-12-16 · **Issues:** #227 (this), #310 (backlog move 26), #42 (window flows on segments); the
 segment piece is #448 · **Produced by:** `data-raw/window_low_flow.R` →
 `data/window_low_flow_gauge_years.csv`, `data/window_low_flow_gauges.csv`, `data/window_low_flow_run.csv` and the log
-`scripts/logs/flow_window/20261216_window_low_flow.txt` (knowledge 19eac82, wet 0.13.1 at 3600344, wet's site boxes at
+`scripts/logs/flow_window/20261216_window_low_flow.txt` (knowledge 1508b89, wet 0.13.1 at 3600344, wet's site boxes at
 the same commit, HYDAT 2026-10-19; a second run gave byte-identical tables)
 
 **The answer.** At the natural gauges around BULK (Bulkley), MORR (Morice), UFRA (upper Fraser) and COTR (Cottonwood),
@@ -126,10 +126,11 @@ groups in the same boxes (below).
 
 ## Winter windows are mostly ice estimates
 
-In the seven windows that cross 1 January (incubation and steelhead overwintering), the share of days HYDAT marks as
-ice-affected estimates is 0.27 to 0.33 (each gauge's median year, then the median over each box's gauges), and 0.53 and 0.57 at the gauges in BULK
-itself. Only gauges that ran year-round have a winter normal at all (BULK's incubation windows keep 23 of 31 gauges).
-A winter window's low flow is mostly an estimate made under ice, not a measurement.
+In the seven windows that cross 1 January (the winter incubation windows and steelhead overwintering), the share of days
+HYDAT marks as ice-affected estimates is 0.27 to 0.33 (each gauge's median year, then the median over each box's
+gauges), and 0.53 and 0.57 in BULK's two, at the gauges in BULK itself. Only gauges that ran year-round have a winter
+normal at all (BULK's incubation windows keep 23 of 31 gauges). A winter window's low flow is mostly an estimate made
+under ice, not a measurement.
 
 ## Reading a segment's window flow beside this
 

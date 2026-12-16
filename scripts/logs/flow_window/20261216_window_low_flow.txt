@@ -1,5 +1,5 @@
-started: 2026-12-16T14:42:58Z 
-knowledge commit: db002cb9e0eb09119420fe8585ab7fb6e67846c1 
+started: 2026-12-16T15:00:29Z 
+knowledge commit: 1508b89ef8fddba5ffeac5f79d39e7c806fe7c8e 
 wet: 0.13.1 3600344ae25ca1e7aa9bfd48b361de70d9ff4161 
 wet site boxes: scripts/departure_sites.csv at 3600344ae25ca1e7aa9bfd48b361de70d9ff4161 
 HYDAT release: 2026-10-19 
@@ -12,6 +12,7 @@ boxes (wet site, lon, lat):
   UFRA: swift, -121.17..-117.37, 51.74..53.94
 
 unregulated HYDAT stations in any box: 208 
+placement md5 (station, group, snapped, lake outlet): facdc5e186e2f71be39a705c56de041a 
 placed: in a watershed group 208 of 208 ; snapped to a stream 182 ; lake outlets 48 
 Warning: no flow found for: 08EC003, 08EC006, 08EC010, 08EC011, 08EC012, 08EE011, 08EE026, 08JB001, 08JB011, 08JC016, 08JE003, 08KD005, 08KH011, 08KH015, 08KH017, 08LA010, 08LA011, 08LA012, 08LA014
 days of approved flow: 1477023 at 189 stations
@@ -509,4 +510,4 @@ gauges per group: in the box / in the group / lake outlets
   UFRA: 13 / 3 / 2
 
 wrote data/window_low_flow_gauge_years.csv 62000 rows; data/window_low_flow_gauges.csv 1109 rows; data/window_low_flow_run.csv
-finished: 2026-12-16T14:43:41Z 
+finished: 2026-12-16T15:01:09Z 
