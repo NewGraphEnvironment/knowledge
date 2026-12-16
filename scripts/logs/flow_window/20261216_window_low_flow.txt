@@ -1,0 +1,386 @@
+started: 2026-12-16T14:37:24Z 
+knowledge commit: 952af8f2bc9df3ac7baf45273f5785548d1b0e8d 
+wet: 0.13.1 3600344ae25ca1e7aa9bfd48b361de70d9ff4161 
+wet site boxes: scripts/departure_sites.csv at 3600344ae25ca1e7aa9bfd48b361de70d9ff4161 
+HYDAT release: 2026-10-19 
+
+skipped (one end only): BULK CO migration 
+boxes (wet site, lon, lat):
+  BULK: maxan, -128.80..-125.00, 53.60..55.80
+  COTR: naver, -124.49..-120.69, 52.33..54.53
+  MORR: gosnell, -129.25..-125.45, 53.11..55.31
+  UFRA: swift, -121.17..-117.37, 51.74..53.94
+
+unregulated HYDAT stations in any box: 208 
+placed: in a watershed group 208 of 208 ; snapped to a stream 182 ; lake outlets 48 
+Warning: no flow found for: 08EC003, 08EC006, 08EC010, 08EC011, 08EC012, 08EE011, 08EE026, 08JB001, 08JB011, 08JC016, 08JE003, 08KD005, 08KH011, 08KH015, 08KH017, 08LA010, 08LA011, 08LA012, 08LA014
+days of approved flow: 1477023 at 189 stations
+
+BULK: 81 stations in the box, 72 with a window-year; 11 windows; 17733 window-years
+COTR: 81 stations in the box, 75 with a window-year; 2 windows; 3080 window-years
+MORR: 80 stations in the box, 72 with a window-year; 26 windows; 39543 window-years
+UFRA: 44 stations in the box, 38 with a window-year; 2 windows; 1644 window-years
+
+gauge-windows: 2551 ; left out of the summary for fewer than 10 normal window-years: 1442 
+one line per gauge: its window-years in all and starting in 1981-2010 (the most over the windows left out), and the windows left out
+  BULK 08EB001: 1, 0: BT spawning, CH spawning, CO spawning, SK spawning
+  BULK 08EB003: 25, 5: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EB006: 6, 6: CO spawning
+  BULK 08EB007: 5, 0: BT migration, BT spawning, CH emergence, CH fry_migration, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EC001: 42, 5: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EC005: 4, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EC008: 5, 0: BT migration, BT spawning, CH emergence, CH fry_migration, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EC009: 1, 0: CH emergence, CH migration, ST spawning
+  BULK 08EC014: 15, 9: CO spawning, ST spawning
+  BULK 08ED003: 1, 0: BT migration, BT spawning, CH emergence, CH fry_migration, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08ED004: 2, 1: CO spawning
+  BULK 08EE001: 11, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EE002: 1, 0: BT migration, BT spawning, CH fry_migration, CH spawning, CO spawning, SK spawning
+  BULK 08EE003: 38, 7: BT incubation, CH incubation, ST spawning
+  BULK 08EE005: 25, 2: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EE006: 3, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EE007: 1, 0: CO spawning
+  BULK 08EE009: 11, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EE010: 12, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EE015: 1, 0: BT spawning, CO spawning
+  BULK 08EE016: 1, 0: BT spawning, CO spawning
+  BULK 08EE017: 2, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EE018: 6, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EE019: 1, 0: BT migration, BT spawning, CH emergence, CH fry_migration, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EE023: 2, 0: BT migration, CH emergence, CH fry_migration, CH migration, CH spawning, SK spawning, ST spawning
+  BULK 08EE024: 1, 0: CH migration, CH spawning, SK spawning
+  BULK 08EE027: 1, 1: BT migration, CH fry_migration, CH spawning, SK spawning
+  BULK 08EF003: 13, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EF004: 12, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EF006: 2, 2: CO spawning
+  BULK 08EG006: 22, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EG007: 4, 0: BT migration, BT spawning, CH emergence, CH fry_migration, CH migration, CH spawning, SK spawning, ST spawning
+  BULK 08EG008: 1, 0: BT migration, CH migration
+  BULK 08EG010: 2, 0: BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08EG019: 6, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08FF004: 2, 2: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08FF005: 2, 2: BT incubation, CH incubation, CO spawning
+  BULK 08JA002: 23, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08JA003: 19, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08JA005: 22, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08JA006: 8, 0: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08JA025: 3, 3: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08JA026: 3, 3: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08JA029: 4, 1: CO spawning
+  BULK 08JB004: 1, 0: BT migration, BT spawning, CH emergence, CH fry_migration, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08JB006: 8, 0: BT migration, BT spawning, CH emergence, CH fry_migration, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08JB012: 9, 9: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  BULK 08JB013: 5, 4: CO spawning
+  BULK 08JE005: 7, 6: BT incubation, BT migration, BT spawning, CH emergence, CH fry_migration, CH incubation, CH migration, CH spawning, CO spawning, SK spawning, ST spawning
+  COTR 08JC005: 15, 0: CH migration, CH spawning
+  COTR 08JC007: 4, 0: CH migration, CH spawning
+  COTR 08JC009: 5, 0: CH migration, CH spawning
+  COTR 08JC010: 3, 0: CH migration, CH spawning
+  COTR 08JC011: 1, 0: CH spawning
+  COTR 08JC013: 3, 3: CH migration, CH spawning
+  COTR 08JC014: 1, 1: CH migration, CH spawning
+  COTR 08JC015: 2, 2: CH migration, CH spawning
+  COTR 08KB005: 5, 0: CH spawning
+  COTR 08KC002: 10, 0: CH migration, CH spawning
+  COTR 08KD002: 7, 0: CH migration, CH spawning
+  COTR 08KD003: 23, 0: CH migration, CH spawning
+  COTR 08KD004: 23, 0: CH migration, CH spawning
+  COTR 08KE003: 6, 0: CH migration, CH spawning
+  COTR 08KE004: 1, 0: CH spawning
+  COTR 08KE005: 8, 0: CH migration, CH spawning
+  COTR 08KE008: 5, 0: CH migration, CH spawning
+  COTR 08KE014: 18, 0: CH migration, CH spawning
+  COTR 08KE015: 19, 0: CH migration, CH spawning
+  COTR 08KE019: 3, 0: CH migration, CH spawning
+  COTR 08KE020: 5, 0: CH migration, CH spawning
+  COTR 08KE022: 5, 0: CH migration, CH spawning
+  COTR 08KE025: 3, 0: CH migration, CH spawning
+  COTR 08KE026: 3, 0: CH migration, CH spawning
+  COTR 08KE028: 8, 1: CH migration, CH spawning
+  COTR 08KE029: 6, 1: CH migration, CH spawning
+  COTR 08KE031: 2, 0: CH migration, CH spawning
+  COTR 08KE033: 6, 6: CH migration, CH spawning
+  COTR 08KE034: 6, 6: CH migration, CH spawning
+  COTR 08KE035: 2, 2: CH migration, CH spawning
+  COTR 08KE036: 2, 2: CH migration, CH spawning
+  COTR 08KE037: 1, 1: CH spawning
+  COTR 08KG004: 6, 1: CH migration, CH spawning
+  COTR 08KH002: 1, 0: CH migration
+  COTR 08KH004: 1, 0: CH migration, CH spawning
+  COTR 08KH005: 1, 0: CH migration, CH spawning
+  COTR 08KH007: 12, 0: CH migration, CH spawning
+  COTR 08KH008: 8, 0: CH migration, CH spawning
+  COTR 08KH013: 14, 0: CH migration, CH spawning
+  COTR 08KH014: 21, 2: CH migration, CH spawning
+  COTR 08KH018: 12, 0: CH migration, CH spawning
+  COTR 08KH021: 6, 0: CH migration, CH spawning
+  COTR 08KH022: 14, 5: CH migration, CH spawning
+  COTR 08KH023: 17, 7: CH migration, CH spawning
+  COTR 08KH025: 7, 7: CH migration, CH spawning
+  COTR 08KH026: 3, 3: CH migration, CH spawning
+  COTR 08KH027: 1, 1: CH migration, CH spawning
+  COTR 08KH031: 19, 4: CH migration, CH spawning
+  COTR 08MB010: 2, 2: CH migration, CH spawning
+  COTR 08MC011: 1, 0: CH spawning
+  COTR 08MC035: 2, 0: CH migration, CH spawning
+  MORR 08EB001: 1, 0: BT spawning, CH spawning, CO spawning, SK spawning, ST emergence
+  MORR 08EB003: 26, 5: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08EB007: 5, 0: BT migration, BT spawning, CH emergence, CH migration, CH outmigration, CH spawning, CO emergence, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST spawning
+  MORR 08EC005: 4, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08EC008: 5, 0: BT migration, BT spawning, CH emergence, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST spawning
+  MORR 08EC009: 2, 0: BT migration, CH outmigration, CO emergence, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK migration, ST incubation, ST spawning
+  MORR 08EC014: 2, 2: CH emergence
+  MORR 08ED003: 1, 0: BT migration, BT spawning, CH emergence, CH migration, CH outmigration, CH spawning, CO emergence, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST spawning
+  MORR 08ED004: 2, 2: CH emergence, CO incubation, CO spawning
+  MORR 08EE001: 11, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08EE002: 1, 0: BT spawning, CH spawning, CO migration, CO spawning, SK spawning, ST emergence
+  MORR 08EE003: 23, 4: BT incubation, CH emergence, CH incubation, CO incubation, CO spawning, SK incubation, ST overwintering
+  MORR 08EE005: 25, 3: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08EE006: 3, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08EE007: 1, 0: CH emergence, CO incubation, CO spawning, CT emergence, CT incubation, CT migration, PL spawning
+  MORR 08EE009: 11, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08EE010: 12, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08EE015: 1, 0: BT spawning, CH spawning, CO spawning, SK spawning
+  MORR 08EE016: 1, 0: BT spawning, CH spawning, CO spawning, SK spawning
+  MORR 08EE017: 2, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08EE018: 6, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08EE019: 1, 0: BT migration, BT spawning, CH emergence, CH migration, CH outmigration, CH spawning, CO emergence, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST spawning
+  MORR 08EE023: 2, 0: BT migration, BT spawning, CH migration, CH outmigration, CH spawning, CO emergence, CO migration, CO outmigration, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST spawning
+  MORR 08EE024: 1, 0: BT migration, BT spawning, CH migration, CO emergence, CT migration, CT spawning, PL spawning, SK migration, SK spawning, ST incubation, ST migration, ST spawning
+  MORR 08EE027: 1, 1: BT migration, BT spawning, CO emergence, CO migration, CT emergence, CT incubation, CT spawning, PL spawning, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST spawning
+  MORR 08EF003: 13, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08EF004: 12, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08EF006: 1, 1: CH emergence, CO incubation, CO spawning
+  MORR 08EG006: 22, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08EG007: 4, 0: BT migration, BT spawning, CH migration, CH outmigration, CH spawning, CO emergence, CO migration, CO outmigration, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST spawning
+  MORR 08EG008: 1, 0: BT migration, CO emergence, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK migration, ST emergence, ST incubation, ST spawning
+  MORR 08EG010: 2, 0: BT migration, BT spawning, CH migration, CH outmigration, CH spawning, CO emergence, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08EG018: 4, 4: BT incubation, CH emergence, CH incubation, CO incubation, CO spawning, SK incubation, ST overwintering
+  MORR 08EG019: 7, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08FE001: 4, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08FF004: 2, 2: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08FF005: 3, 3: BT incubation, CH emergence, CH incubation, CO incubation, CO spawning, SK incubation, ST overwintering
+  MORR 08JA002: 23, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08JA003: 20, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08JA004: 22, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08JA005: 23, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08JA006: 8, 0: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08JA020: 3, 3: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08JA021: 3, 3: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08JA025: 3, 3: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08JA026: 3, 3: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08JA028: 11, 9: BT incubation, CH incubation, CO incubation, SK incubation, ST overwintering
+  MORR 08JA029: 3, 1: CH emergence, CO incubation, CO spawning
+  MORR 08JB006: 8, 0: BT migration, BT spawning, CH migration, CH outmigration, CH spawning, CO emergence, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST spawning
+  MORR 08JB012: 9, 9: BT incubation, BT migration, BT spawning, CH emergence, CH incubation, CH migration, CH outmigration, CH spawning, CO emergence, CO incubation, CO migration, CO outmigration, CO spawning, CT emergence, CT incubation, CT migration, CT spawning, PL spawning, SK incubation, SK migration, SK spawning, ST emergence, ST incubation, ST migration, ST overwintering, ST spawning
+  MORR 08JB013: 2, 2: CH emergence, CO spawning
+  UFRA 08KA003: 3, 0: CH spawning
+  UFRA 08KA010: 9, 0: CH migration, CH spawning
+  UFRA 08KA011: 5, 5: CH migration, CH spawning
+  UFRA 08KH005: 1, 0: CH migration, CH spawning
+  UFRA 08KH014: 21, 2: CH migration, CH spawning
+  UFRA 08KH022: 14, 5: CH migration, CH spawning
+  UFRA 08LA002: 3, 0: CH migration, CH spawning
+  UFRA 08LA003: 7, 0: CH spawning
+  UFRA 08LA004: 36, 3: CH migration, CH spawning
+  UFRA 08LA006: 17, 0: CH migration, CH spawning
+  UFRA 08LA008: 32, 4: CH migration, CH spawning
+  UFRA 08LA009: 13, 0: CH migration, CH spawning
+  UFRA 08LA013: 24, 3: CH migration, CH spawning
+  UFRA 08LA018: 12, 4: CH migration, CH spawning
+  UFRA 08LA022: 7, 7: CH migration, CH spawning
+  UFRA 08LB037: 3, 0: CH migration, CH spawning
+  UFRA 08LB077: 6, 2: CH migration, CH spawning
+  UFRA 08LB079: 1, 0: CH spawning
+  UFRA 08NB006: 19, 0: CH migration, CH spawning
+  UFRA 08NB011: 5, 0: CH migration, CH spawning
+  UFRA 08NC001: 14, 0: CH migration, CH spawning
+  UFRA 08NC002: 12, 0: CH migration, CH spawning
+  UFRA 08NC003: 2, 0: CH migration, CH spawning
+  UFRA 08NC005: 1, 1: CH migration
+  UFRA 08ND015: 1, 0: CH migration, CH spawning
+
+every gauge in the group's box: the median over gauges of each gauge's value (mean/mean = window mean as % of the normal window mean; min7/mean = 7-day minimum as % of the normal window mean; min7/min7 = 7-day minimum as % of the normal 7-day minimum; each the gauge's median over its window-years, or its 10th percentile (_p10), which gauges_p10 gauges have)
+ watershed_group_code species_code    life_stage start   end gauges mean/mean mean/mean_p10 min7/mean min7/mean_p10 min7/min7 min7/min7_p10 frac_ice gauges_p10
+                 BULK           BT     migration 07-15 09-01     31     96.57         59.69     49.30         34.28     92.04         60.31     0.00         26
+                 BULK           BT    incubation 09-01 04-30     23     95.12         70.56     22.63         15.03     93.39         61.02     0.33         20
+                 BULK           BT      spawning 09-01 10-15     31     95.91         56.86     43.63         25.35     99.11         61.69     0.00         26
+                 BULK           CH     emergence 04-15 07-07     31     96.67         74.66     16.51          7.70     81.53         42.26     0.00         25
+                 BULK           CH     migration 05-01 08-01     31     97.27         72.55     31.67         17.99     91.60         50.71     0.00         26
+                 BULK           CH fry_migration 07-15 09-07     31     96.70         59.86     48.23         33.03     94.44         61.66     0.00         26
+                 BULK           CH    incubation 08-01 03-31     23     98.76         72.92     20.02         14.46     92.81         61.52     0.32         20
+                 BULK           CH      spawning 08-01 09-15     31     96.68         60.87     54.97         37.08     96.77         61.43     0.00         26
+                 BULK           CO      spawning 09-15 11-15     24     95.63         58.03     42.82         26.04     99.99         61.94     0.00         21
+                 BULK           SK      spawning 08-01 09-15     31     96.68         60.87     54.97         37.08     96.77         61.43     0.00         26
+                 BULK           ST      spawning 04-15 06-15     29     96.75         71.61     17.73          9.54     82.29         41.80     0.00         24
+                 COTR           CH     migration 04-01 08-09     24    101.64         73.30     15.58          7.76     89.38         50.99     0.06         21
+                 COTR           CH      spawning 08-10 09-06     24     96.27         56.75     79.56         49.30     95.12         62.98     0.00         21
+                 MORR           BT     migration 06-01 09-01     30     96.80         64.28     32.82         21.30     90.41         56.49     0.00         25
+                 MORR           BT    incubation 08-23 04-30     21     95.89         72.48     20.01         12.00     90.75         54.26     0.28         18
+                 MORR           BT      spawning 08-23 09-15     30     95.48         54.31     62.70         41.92     94.96         64.66     0.00         25
+                 MORR           CH     emergence 03-15 04-15     22     82.22         49.45     52.58         28.72     82.77         46.34     0.00         18
+                 MORR           CH  outmigration 04-15 07-15     30     97.40         75.80     16.82          8.24     81.14         42.78     0.00         24
+                 MORR           CH     migration 05-01 09-30     30     96.85         73.99     23.42         13.68     98.80         46.87     0.00         25
+                 MORR           CH    incubation 09-01 04-15     21     95.75         69.54     22.67         13.27     91.73         54.19     0.31         18
+                 MORR           CH      spawning 09-01 10-07     30     96.15         49.52     44.11         25.34     97.86         53.16     0.00         25
+                 MORR           CO  outmigration 04-21 07-31     30     97.49         76.56     22.16          9.41     84.14         42.52     0.00         25
+                 MORR           CO     emergence 05-15 07-07     30     96.45         70.20     48.02         34.41     90.01         60.62     0.00         25
+                 MORR           CO     migration 07-15 09-07     30     94.45         60.45     48.05         32.35     94.44         62.46     0.00         25
+                 MORR           CO    incubation 10-15 07-07     21     97.68         79.91     13.37          7.91     90.61         54.49     0.27         18
+                 MORR           CO      spawning 10-15 11-30     22     95.42         55.50     39.82         24.16     97.20         59.26     0.00         18
+                 MORR           CT     migration 05-01 06-01     30     97.50         64.13     47.54         24.51     93.76         47.43     0.00         25
+                 MORR           CT      spawning 06-01 06-30     30     93.05         62.62     67.61         42.39     92.57         60.78     0.00         25
+                 MORR           CT    incubation 06-30 08-07     30     95.28         57.35     58.33         32.90     91.82         52.94     0.00         25
+                 MORR           CT     emergence 07-01 08-07     30     96.25         57.56     58.93         34.19     91.82         52.94     0.00         25
+                 MORR           PL      spawning 06-30 07-31     30     95.20         57.17     64.15         37.60     92.59         53.36     0.00         25
+                 MORR           SK     migration 06-15 08-31     30     98.27         62.24     37.67         24.91     92.44         55.88     0.00         25
+                 MORR           SK    incubation 09-01 05-21     21     98.20         74.62     18.20         10.63     90.75         54.26     0.27         18
+                 MORR           SK      spawning 09-01 09-30     30     93.80         45.68     47.21         25.61     95.85         49.48     0.00         25
+                 MORR           ST    incubation 05-15 08-31     30     95.53         68.74     31.15         19.56     92.50         55.93     0.00         25
+                 MORR           ST      spawning 05-15 06-15     30     93.28         67.15     54.99         34.63     92.59         56.72     0.00         25
+                 MORR           ST     migration 07-01 09-15     30     97.00         58.39     37.63         25.66     95.49         56.29     0.00         25
+                 MORR           ST overwintering 07-01 03-21     21     99.58         77.62     15.15          9.21     92.13         55.39     0.27         18
+                 MORR           ST     emergence 08-01 08-31     30     95.32         61.73     61.56         41.06     93.05         58.48     0.00         25
+                 UFRA           CH     migration 04-01 08-10     13    101.88         83.74      9.06          5.86     89.03         59.03     0.01         11
+                 UFRA           CH      spawning 08-11 09-05     13     98.99         73.11     72.93         49.94     99.24         68.12     0.00         11
+
+gauges in the group itself: the median over gauges of each gauge's value (mean/mean = window mean as % of the normal window mean; min7/mean = 7-day minimum as % of the normal window mean; min7/min7 = 7-day minimum as % of the normal 7-day minimum; each the gauge's median over its window-years, or its 10th percentile (_p10), which gauges_p10 gauges have)
+ watershed_group_code species_code    life_stage start   end gauges mean/mean mean/mean_p10 min7/mean min7/mean_p10 min7/min7 min7/min7_p10 frac_ice gauges_p10
+                 BULK           BT     migration 07-15 09-01      8     93.82         59.35     50.87         34.82     90.62         63.54     0.00          7
+                 BULK           BT    incubation 09-01 04-30      7     93.71         61.66     24.26         16.48     95.88         57.69     0.57          6
+                 BULK           BT      spawning 09-01 10-15      8     95.22         58.13     41.79         32.99     98.45         65.62     0.00          7
+                 BULK           CH     emergence 04-15 07-07      8     96.57         72.60     15.40          7.17     79.86         34.24     0.00          7
+                 BULK           CH     migration 05-01 08-01      8     96.79         74.01     31.11         19.19     91.41         53.46     0.00          7
+                 BULK           CH fry_migration 07-15 09-07      8     96.02         60.45     49.42         33.70     93.24         64.38     0.00          7
+                 BULK           CH    incubation 08-01 03-31      7     99.33         65.34     19.66         13.72     95.83         57.18     0.53          6
+                 BULK           CH      spawning 08-01 09-15      8     94.99         61.56     52.42         37.18     93.87         62.98     0.00          7
+                 BULK           CO      spawning 09-15 11-15      8     94.83         53.44     40.76         25.41     98.23         59.88     0.00          7
+                 BULK           SK      spawning 08-01 09-15      8     94.99         61.56     52.42         37.18     93.87         62.98     0.00          7
+                 BULK           ST      spawning 04-15 06-15      7     96.75         69.03     17.13          7.14     86.45         33.10     0.00          6
+                 COTR           CH     migration 04-01 08-09      2    101.64         70.82     10.84          6.62     80.40         48.94     0.04          2
+                 COTR           CH      spawning 08-10 09-06      2     74.44         35.23     51.02         24.42     84.28         40.30     0.00          2
+                 MORR           BT     migration 06-01 09-01      3     96.65         68.39     38.24         28.35     90.86         67.36     0.00          3
+                 MORR           BT    incubation 08-23 04-30      2     98.00         73.91     29.16         22.09     90.12         68.22     0.08          2
+                 MORR           BT      spawning 08-23 09-15      3     96.01         67.91     81.91         55.78     98.33         66.96     0.00          3
+                 MORR           CH     emergence 03-15 04-15      2     82.86         61.85     75.73         56.35     84.68         63.00     0.00          2
+                 MORR           CH  outmigration 04-15 07-15      3     98.74         78.54     10.16          6.11     76.13         45.77     0.00          3
+                 MORR           CH     migration 05-01 09-30      3     96.11         82.91     24.45         13.68     83.76         46.87     0.00          3
+                 MORR           CH    incubation 09-01 04-15      2     97.14         71.98     29.78         22.39     90.12         67.73     0.09          2
+                 MORR           CH      spawning 09-01 10-07      3     92.97         63.34     65.08         42.21     98.27         63.74     0.00          3
+                 MORR           CO  outmigration 04-21 07-31      3     97.50         81.15     13.37          7.12     81.80         36.37     0.00          3
+                 MORR           CO     emergence 05-15 07-07      3     97.11         76.14     43.90         24.09     85.71         47.03     0.00          3
+                 MORR           CO     migration 07-15 09-07      3     92.54         65.45     57.70         40.24     95.45         66.58     0.00          3
+                 MORR           CO    incubation 10-15 07-07      2     99.15         79.92     18.26         13.92     89.60         68.14     0.07          2
+                 MORR           CO      spawning 10-15 11-30      2    100.89         53.55     60.09         38.16     98.25         62.08     0.00          2
+                 MORR           CT     migration 05-01 06-01      3    102.49         63.49     40.53         19.77     85.38         43.88     0.00          3
+                 MORR           CT      spawning 06-01 06-30      3     91.74         71.76     73.04         54.42     92.37         68.82     0.00          3
+                 MORR           CT    incubation 06-30 08-07      3     92.85         64.78     65.21         45.36     92.32         64.22     0.00          3
+                 MORR           CT     emergence 07-01 08-07      3     93.18         64.67     65.82         45.78     92.32         64.22     0.00          3
+                 MORR           PL      spawning 06-30 07-31      3     92.55         64.60     72.20         48.38     91.21         61.12     0.00          3
+                 MORR           SK     migration 06-15 08-31      3     98.08         68.20     43.72         31.59     93.29         67.41     0.00          3
+                 MORR           SK    incubation 09-01 05-21      2     96.91         76.51     27.95         21.28     89.60         68.14     0.07          2
+                 MORR           SK      spawning 09-01 09-30      3     92.31         66.06     67.82         45.76     95.29         64.30     0.00          3
+                 MORR           ST    incubation 05-15 08-31      3     95.08         82.09     36.99         27.51     93.49         60.68     0.00          3
+                 MORR           ST      spawning 05-15 06-15      3     96.41         67.15     48.73         26.74     84.00         46.09     0.00          3
+                 MORR           ST     migration 07-01 09-15      3     97.15         65.18     48.10         32.76     98.35         66.98     0.00          3
+                 MORR           ST overwintering 07-01 03-21      2    100.82         81.23     21.61         16.26     93.63         70.41     0.04          2
+                 MORR           ST     emergence 08-01 08-31      3     95.55         67.44     72.22         52.18     93.29         67.41     0.00          3
+                 UFRA           CH     migration 04-01 08-10      3    105.23         84.99      5.37          4.30     89.43         67.35     0.05          2
+                 UFRA           CH      spawning 08-11 09-05      3    108.03         76.61     80.20         58.12    103.89         74.14     0.00          2
+
+every gauge in the box but lake outlets: the median over gauges of each gauge's value (mean/mean = window mean as % of the normal window mean; min7/mean = 7-day minimum as % of the normal window mean; min7/min7 = 7-day minimum as % of the normal 7-day minimum; each the gauge's median over its window-years, or its 10th percentile (_p10), which gauges_p10 gauges have)
+ watershed_group_code species_code    life_stage start   end gauges mean/mean mean/mean_p10 min7/mean min7/mean_p10 min7/min7 min7/min7_p10 frac_ice gauges_p10
+                 BULK           BT     migration 07-15 09-01     28     96.02         59.35     48.53         30.88     90.68         56.49     0.00         23
+                 BULK           BT    incubation 09-01 04-30     20     95.75         70.16     20.99         12.32     93.79         56.05     0.51         17
+                 BULK           BT      spawning 09-01 10-15     28     95.11         54.95     40.51         23.50     99.33         55.74     0.00         23
+                 BULK           CH     emergence 04-15 07-07     28     96.57         74.34     16.65          7.44     79.99         40.21     0.00         22
+                 BULK           CH     migration 05-01 08-01     28     97.07         71.08     29.95         19.14     91.41         52.42     0.00         23
+                 BULK           CH fry_migration 07-15 09-07     28     96.02         58.91     47.63         28.05     92.87         52.19     0.00         23
+                 BULK           CH    incubation 08-01 03-31     20     99.04         73.13     19.70         12.00     92.66         55.15     0.47         17
+                 BULK           CH      spawning 08-01 09-15     28     96.64         59.98     52.27         30.85     93.87         56.10     0.00         23
+                 BULK           CO      spawning 09-15 11-15     21     95.28         57.82     41.15         22.92     99.78         60.91     0.00         18
+                 BULK           SK      spawning 08-01 09-15     28     96.64         59.98     52.27         30.85     93.87         56.10     0.00         23
+                 BULK           ST      spawning 04-15 06-15     26     97.35         72.31     19.07          8.64     81.91         40.41     0.00         21
+                 COTR           CH     migration 04-01 08-09     21    102.24         73.20     13.60          7.49     90.31         46.81     0.08         18
+                 COTR           CH      spawning 08-10 09-06     21     89.36         55.95     68.72         47.86     93.97         60.65     0.00         18
+                 MORR           BT     migration 06-01 09-01     27     96.95         59.88     30.16         20.95     89.36         49.14     0.00         23
+                 MORR           BT    incubation 08-23 04-30     19     95.89         72.48     19.73         11.32     91.74         52.59     0.31         16
+                 MORR           BT      spawning 08-23 09-15     27     93.89         54.17     59.27         32.07     93.03         52.72     0.00         23
+                 MORR           CH     emergence 03-15 04-15     19     82.70         48.15     52.32         25.83     79.51         45.91     0.00         16
+                 MORR           CH  outmigration 04-15 07-15     27     95.85         73.99     16.84          8.79     81.53         41.80     0.00         22
+                 MORR           CH     migration 05-01 09-30     27     97.56         71.69     21.96         10.98     98.52         45.52     0.00         23
+                 MORR           CH    incubation 09-01 04-15     19     95.75         69.02     21.20         11.84     92.38         52.59     0.36         16
+                 MORR           CH      spawning 09-01 10-07     27     95.91         44.15     43.81         24.04     96.82         52.58     0.00         23
+                 MORR           CO  outmigration 04-21 07-31     27     97.28         75.07     24.35         10.47     85.52         42.52     0.00         23
+                 MORR           CO     emergence 05-15 07-07     27     96.23         68.56     47.95         34.96     89.90         60.62     0.00         23
+                 MORR           CO     migration 07-15 09-07     27     94.19         58.91     47.38         28.05     91.46         52.19     0.00         23
+                 MORR           CO    incubation 10-15 07-07     19     97.68         79.63     13.23          7.61     90.92         54.09     0.29         16
+                 MORR           CO      spawning 10-15 11-30     19     94.97         55.50     37.33         21.67     96.62         58.85     0.00         16
+                 MORR           CT     migration 05-01 06-01     27     97.66         64.16     50.53         26.75     94.29         48.07     0.00         23
+                 MORR           CT      spawning 06-01 06-30     27     91.44         60.93     66.20         42.24     91.42         56.13     0.00         23
+                 MORR           CT    incubation 06-30 08-07     27     95.86         51.28     55.85         32.50     90.37         49.01     0.00         23
+                 MORR           CT     emergence 07-01 08-07     27     96.92         51.12     56.74         33.28     90.68         49.01     0.00         23
+                 MORR           PL      spawning 06-30 07-31     27     95.80         49.23     62.47         32.67     91.78         51.28     0.00         23
+                 MORR           SK     migration 06-15 08-31     27     98.89         60.05     36.01         23.16     91.91         48.16     0.00         23
+                 MORR           SK    incubation 09-01 05-21     19     98.20         74.62     16.48          9.55     92.38         52.59     0.31         16
+                 MORR           SK      spawning 09-01 09-30     27     93.66         41.16     46.67         24.31     95.00         48.34     0.00         23
+                 MORR           ST    incubation 05-15 08-31     27     95.58         68.56     27.69         19.07     91.46         53.06     0.00         23
+                 MORR           ST      spawning 05-15 06-15     27     92.99         65.16     54.50         35.49     93.50         58.73     0.00         23
+                 MORR           ST     migration 07-01 09-15     27     96.99         57.69     36.94         24.33     91.42         53.62     0.00         23
+                 MORR           ST overwintering 07-01 03-21     19     99.58         76.87     14.77          8.65     91.83         54.95     0.30         16
+                 MORR           ST     emergence 08-01 08-31     27     95.09         57.90     60.47         35.99     92.25         55.72     0.00         23
+                 UFRA           CH     migration 04-01 08-10     11    102.39         80.24      9.06          5.86     89.03         59.03     0.04          9
+                 UFRA           CH      spawning 08-11 09-05     11     98.99         64.93     72.06         46.84     96.47         66.67     0.00          9
+
+lake outlets in the box: the median over gauges of each gauge's value (mean/mean = window mean as % of the normal window mean; min7/mean = 7-day minimum as % of the normal window mean; min7/min7 = 7-day minimum as % of the normal 7-day minimum; each the gauge's median over its window-years, or its 10th percentile (_p10), which gauges_p10 gauges have)
+ watershed_group_code species_code    life_stage start   end gauges mean/mean mean/mean_p10 min7/mean min7/mean_p10 min7/min7 min7/min7_p10 frac_ice gauges_p10
+                 BULK           BT     migration 07-15 09-01      3     96.57         64.94     70.47         46.14     97.10         67.69     0.00          3
+                 BULK           BT    incubation 09-01 04-30      3     95.04         74.31     30.70         23.84     90.37         69.78     0.00          3
+                 BULK           BT      spawning 09-01 10-15      3     96.77         59.29     74.46         50.63     99.11         63.53     0.00          3
+                 BULK           CH     emergence 04-15 07-07      3     98.61         75.51     12.31          9.13     82.29         61.05     0.00          3
+                 BULK           CH     migration 05-01 08-01      3     97.50         81.53     31.67         15.45     94.66         46.17     0.00          3
+                 BULK           CH fry_migration 07-15 09-07      3     97.00         65.45     67.90         42.94     97.05         66.58     0.00          3
+                 BULK           CH    incubation 08-01 03-31      3     96.67         72.70     26.77         20.03     93.54         70.02     0.00          3
+                 BULK           CH      spawning 08-01 09-15      3     96.90         68.04     74.09         46.23     98.35         66.98     0.00          3
+                 BULK           CO      spawning 09-15 11-15      3     99.24         65.29     69.60         47.03    100.72         65.09     0.00          3
+                 BULK           SK      spawning 08-01 09-15      3     96.90         68.04     74.09         46.23     98.35         66.98     0.00          3
+                 BULK           ST      spawning 04-15 06-15      3     95.82         68.17     15.63         11.60     82.29         61.05     0.00          3
+                 COTR           CH     migration 04-01 08-09      3     96.05         73.42     20.92         11.68     87.25         53.46     0.00          3
+                 COTR           CH      spawning 08-10 09-06      3     96.96         67.33     83.32         57.31     97.95         67.37     0.00          3
+                 MORR           BT     migration 06-01 09-01      3     96.65         74.94     56.96         36.95     94.46         74.33     0.00          2
+                 MORR           BT    incubation 08-23 04-30      2     98.00         73.91     29.16         22.09     90.12         68.22     0.08          2
+                 MORR           BT      spawning 08-23 09-15      3    100.24         75.18     87.26         62.82     99.67         73.38     0.00          2
+                 MORR           CH     emergence 03-15 04-15      3     81.73         61.85     78.30         56.35     84.00         63.00     0.00          2
+                 MORR           CH  outmigration 04-15 07-15      3     98.74         80.78     11.91          7.47     80.74         53.41     0.00          2
+                 MORR           CH     migration 05-01 09-30      3     96.16         84.50     29.15         15.49     99.08         53.57     0.00          2
+                 MORR           CH    incubation 09-01 04-15      2     97.14         71.98     29.78         22.39     90.12         67.73     0.09          2
+                 MORR           CH      spawning 09-01 10-07      3     97.89         69.65     79.06         51.64    102.48         71.44     0.00          2
+                 MORR           CO  outmigration 04-21 07-31      3     97.58         81.90     13.52          8.25     81.80         46.89     0.00          2
+                 MORR           CO     emergence 05-15 07-07      3     97.22         76.38     55.44         29.25     91.51         54.23     0.00          2
+                 MORR           CO     migration 07-15 09-07      3     94.71         72.46     68.79         48.68     99.65         74.65     0.00          2
+                 MORR           CO    incubation 10-15 07-07      2     99.15         79.92     18.26         13.92     89.60         68.14     0.07          2
+                 MORR           CO      spawning 10-15 11-30      3     95.88         53.55     61.95         38.16     97.81         62.08     0.00          2
+                 MORR           CT     migration 05-01 06-01      3     92.34         58.87     40.53         19.57     82.74         43.20     0.00          2
+                 MORR           CT      spawning 06-01 06-30      3     94.99         73.43     76.33         55.52     95.58         69.86     0.00          2
+                 MORR           CT    incubation 06-30 08-07      3     94.08         71.19     76.28         53.12     92.32         70.09     0.00          2
+                 MORR           CT     emergence 07-01 08-07      3     94.17         71.22     76.64         53.51     92.32         70.09     0.00          2
+                 MORR           PL      spawning 06-30 07-31      3     94.59         71.22     81.88         56.61     93.40         68.67     0.00          2
+                 MORR           SK     migration 06-15 08-31      3     98.08         73.21     59.40         39.66     93.62         73.67     0.00          2
+                 MORR           SK    incubation 09-01 05-21      2     96.91         76.51     27.95         21.28     89.60         68.14     0.07          2
+                 MORR           SK      spawning 09-01 09-30      3     98.82         72.35     81.24         56.63     99.63         73.54     0.00          2
+                 MORR           ST    incubation 05-15 08-31      3     95.49         83.23     45.92         27.54     99.42         65.10     0.00          2
+                 MORR           ST      spawning 05-15 06-15      3     96.41         67.92     63.29         30.68     89.82         51.07     0.00          2
+                 MORR           ST     migration 07-01 09-15      3     97.15         71.91     58.73         39.89     99.67         73.39     0.00          2
+                 MORR           ST overwintering 07-01 03-21      2    100.82         81.23     21.61         16.26     93.63         70.41     0.04          2
+                 MORR           ST     emergence 08-01 08-31      3     95.55         73.38     78.75         59.06     93.62         73.67     0.00          2
+                 UFRA           CH     migration 04-01 08-10      2    101.44         87.73      7.92          6.05     86.56         66.79     0.00          2
+                 UFRA           CH      spawning 08-11 09-05      2     98.96         75.93     83.65         61.63    104.25         76.79     0.00          2
+
+gauges per group: in the box / in the group / lake outlets
+  BULK: 31 / 8 / 3
+  COTR: 24 / 2 / 3
+  MORR: 30 / 3 / 3
+  UFRA: 13 / 3 / 2
+
+wrote data/window_low_flow_gauge_years.csv 62000 rows; data/window_low_flow_gauges.csv 1109 rows; data/window_low_flow_run.csv
+finished: 2026-12-16T14:38:05Z 

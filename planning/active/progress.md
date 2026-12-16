@@ -66,3 +66,11 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-16
+
+- Merged origin/main (v0.15.0, #405); only `CLAUDE.md` of the plan's files moved, in entries this plan does not touch. Recorded the owner's gate answers (1a, 2a).
+- Members check: `FREE #227`. Installed wet 0.13.1 (3600344). Downloaded HYDAT 2026-10-19 into a private cache.
+- Wrote and ran `data-raw/window_low_flow.R`: 208 gauges, 62,000 window-years, 1,109 summary rows; the log names the commit, wet's version and commit, the site table's pin and HYDAT's release, and holds no home path; a rerun gave byte-identical output; one row recomputed by hand.
+- Commits: e0814e9, 952af8f, and the commit carrying the tables and log.
+- Next: Phase 2, the write-up.

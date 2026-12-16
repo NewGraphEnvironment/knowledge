@@ -34,7 +34,49 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 - `data/life_history_timing.csv` has complete windows in four groups: BULK (12 rows), MORR (26), UFRA (2), COTR (2; the Cottonwood, a Fraser tributary). `data/flow_window/` (the segment window flows) is ignored and absent from this worktree.
 - `inst/NOTICE.md` has no HYDAT row yet.
 
+## Phase 1 (2026-12-16)
+
+### Versions and inputs
+
+- wet installed at 0.13.1, commit 3600344ae25ca1e7aa9bfd48b361de70d9ff4161 (`pak::pak("NewGraphEnvironment/wet")`). Its window, select, daily and snap signatures are as planned. `wet_hydat_path()` is not exported, so the script defaults to `tidyhydat::hy_default_db()` and takes `HYDAT=`.
+- HYDAT: the machine's tidyhydat copy is the 2025-10-14 release; ECCC served 2026-10-19 (`tidyhydat:::hy_remote()`). The newest release was downloaded into a private cache outside the repo and passed as `HYDAT=`, leaving the shared copy alone. wet's site reports rest on 2026-07-17, so a figure set beside one of theirs can differ by the three months of approval between releases.
+- wet's site boxes are read from `scripts/departure_sites.csv` at the installed wet commit (the file last changed at 5f7b921). Boxes: BULK maxan (lon -128.80..-125.00, lat 53.60..55.80), MORR gosnell (-129.25..-125.45, 53.11..55.31), UFRA swift (-121.17..-117.37, 51.74..53.94), COTR naver (-124.49..-120.69, 52.33..54.53). The BULK and MORR boxes overlap heavily, so most of their gauges are read under both groups.
+- Database: a local fwapg load (`PG*` or `PGSERVICE`), for the watershed groups and `wet_station_snap()`.
+
+### What wet already measured, and what bears on the windows (read 2026-12-16)
+
+- **Monthly error** (wet's `research/monthly_error.md`, verified 2026-12-15): routed PCIC reads -17 % in March–May and +17 % in July–August across the province; the July–August excess holds in every basin size (+11 to +33 %). The balance is within 7 % by season, but runs +14 to +33 % high under 100 km². So the late-summer windows (spawning, fry migration, BT and ST migration) sit in the months where routed PCIC reads high, and the spring windows where it reads low.
+- **Station departures** (wet's `research/station_flow_departure.md`, verified 2026-11-27): 43.5 % of Buck Creek's (08EE013) approved days are ice estimates (`B`), 19.6 % at 08EE003; 08EE003 was seasonal 1981–1998, so it has no winter normal; mean-based normals are pulled up by wet years (at Buck Creek the median spawning year is 36 % under the mean normal); a window crossing 1 January takes its start year. Departures carried from donor gauges score median NSE 0.63 for the migration-window mean, 0.49 for the spawning-window mean and 0.23 for the migration-window 7-day minimum, which also extends badly (every method's median NSE below 0). So a dry-year 7-day minimum carried onto segments by wet's donor method would be its weakest statistic.
+- **Site reports** (`data/checks/departure_site_{maxan_bulk,gosnell_morr,swift_ufra,naver_cotr}_20260717.txt`): each holds the chinook migration and spawning windows only (from BULK's timing for maxan, and each group's own for the other three), at one target stream, with the box's pool counts. Maxan's box holds 81 natural gauges, 53 with at least 3 complete migration windows.
+- knowledge's `research/modelled_discharge.md` quotes wet's 2023–2026 spawning-window departures at 08EE013 and 08EE003 (58–82 % below the mean, 7-day minima 51–88 % below) and says a 7-day minimum per segment needs daily flow neither source publishes.
+- **What this adds:** every window of the timing table (11 at BULK, 26 at MORR, 2 each at UFRA and COTR), not only chinook migration and spawning; every gauge in each box rather than one target; the spread across gauges; gauges in the group beside the rest of the box; and lake outlets apart.
+
+### The run (`scripts/logs/flow_window/20261216_window_low_flow.txt`)
+
+- 208 unregulated HYDAT stations lie in any box; 19 have no approved daily flow; 182 snap to a stream, 48 of them lake outlets. Per group, gauges in the summary (in the box / in the group / lake outlets): BULK 31 / 8 / 3, COTR 24 / 2 / 3, MORR 30 / 3 / 3, UFRA 13 / 3 / 2.
+- 62,000 window-years; 2,551 gauge-windows, of which 1,442 have fewer than 10 normal window-years and are left out of the 1,109-row summary. Winter windows keep fewer gauges (BULK incubation 23 of 31): seasonal gauges have no winter.
+- 08ED002 (Morice River near Houston) is flagged a lake outlet; it sits a few kilometres below Morice Lake (lon -127.43, lat 54.12), so the flag is right.
+- **Reproducible:** a second run gave byte-identical tables and the same log bar its start and finish times.
+
+### Hand recomputation (BULK, 08EE013 Buck Creek, CH spawning 08-01 to 09-15)
+
+Recomputed from `wet::wet_station_daily()` with a loop of its own (80 % of the 46 days, window inside the record, 7-day means of present runs), not `wet_window_stats()`:
+
+| statistic | by hand | table |
+|---|---|---|
+| window-years | 50 | 50 |
+| normal window-years | 29 | 29 |
+| normal window mean (m³/s) | 0.912822 | 0.912822 |
+| normal 7-day minimum (m³/s) | 0.430015 | 0.430015 |
+| window mean % of normal mean, median / p10 | 64.4656 / 31.5622 | 64.47 / 31.56 |
+| 7-day min % of normal mean, median / p10 | 33.8745 / 15.6657 | 33.87 / 15.67 |
+| 7-day min % of normal 7-day min, median / p10 | 71.9078 / 33.2547 | 71.91 / 33.25 |
+
+Per year, the 50 window-years agree to within 4.4e-6 m³/s (the table's six significant figures). The median year sits 35.5 % under the mean normal, as wet's note gives (36 %).
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| `soul_published_tree`: "no such soul repo: '<empty>'" | Pass the soul checkout: `soul_published_tree ~/Projects/repo/soul` |
+| `wet::wet_hydat_path` is not exported | `tidyhydat::hy_default_db()`, with `HYDAT=` to name another copy |
