@@ -38,7 +38,7 @@
 Apart from the accepted items, every input the outputs depend on is covered. The fix for round 1's finding 4 is
 sound: the md5 is built from `st` in radix order, from `paste()` of characters and logicals (no locale), and changes
 with any moved group, snap or lake flag. The log (line 15) and the run record carry the same md5, and the script at
-1508b89 is byte-identical to HEAD's (`git diff 1508b89 HEAD -- data-raw R data/life_history_timing.csv` is empty).
+5221d6a is byte-identical to HEAD's (`git diff 5221d6a HEAD -- data-raw R data/life_history_timing.csv` is empty).
 
 The other round-1 fixes were re-executed: the ice share (seven windows cross 1 January, BULK BT and CH incubation,
 MORR BT, CH, CO and SK incubation and MORR ST overwintering; `frac_ice` 0.27 to 0.33 in the log's box table; 0.53 and
@@ -57,7 +57,7 @@ the Bulkley case table; 08EE003's 18 normal window-years, which HYDAT confirms: 
   the repo's public discipline (and the brief: nothing public may carry host names) keeps machine names and local
   connection config out of tracked files. The repo `CLAUDE.md` lets `planning/` name hosts only as "what was removed",
   which this is not. Describe it generically (e.g. "a local fwapg database") and keep the machine detail in memory.
-  It landed in commit 4ee9ffe8, which origin does not yet hold (origin's branch is at the baseline, 451d6019), so a
+  It landed in commit 15bc24dd, which origin does not yet hold (origin's branch is at the baseline, 451d6019), so a
   later commit alone would leave it in the pushed branch history; the public sweep's `history` mode reads that.
   - **Rule:** none
 
@@ -75,3 +75,6 @@ the Bulkley case table; 08EE003's 18 normal window-years, which HYDAT confirms: 
   - **Rule:** code-check.md "A proxy is not the property"
 
 index, diff and changed files read from file
+
+
+_Commit shas re-pointed after the fold this round asked for (15bc24dd is the folded commit, the old 4ee9ffe8)._

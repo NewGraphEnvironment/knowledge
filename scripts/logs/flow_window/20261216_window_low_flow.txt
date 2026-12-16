@@ -1,5 +1,5 @@
-started: 2026-12-16T15:00:29Z 
-knowledge commit: 1508b89ef8fddba5ffeac5f79d39e7c806fe7c8e 
+started: 2026-12-16T15:08:18Z 
+knowledge commit: cd140b5cb880e16a4dd217f392c933d24333d7c2 
 wet: 0.13.1 3600344ae25ca1e7aa9bfd48b361de70d9ff4161 
 wet site boxes: scripts/departure_sites.csv at 3600344ae25ca1e7aa9bfd48b361de70d9ff4161 
 HYDAT release: 2026-10-19 
@@ -12,8 +12,8 @@ boxes (wet site, lon, lat):
   UFRA: swift, -121.17..-117.37, 51.74..53.94
 
 unregulated HYDAT stations in any box: 208 
-placement md5 (station, group, snapped, lake outlet): facdc5e186e2f71be39a705c56de041a 
-placed: in a watershed group 208 of 208 ; snapped to a stream 182 ; lake outlets 48 
+placement md5 (station, group, snapped, lake outlet): bef1511ef5c477358b66f0d9a32209b8 
+placed: in a watershed group 208 of 208 ; snapped to a stream 182 ; lake outlets 46 
 Warning: no flow found for: 08EC003, 08EC006, 08EC010, 08EC011, 08EC012, 08EE011, 08EE026, 08JB001, 08JB011, 08JC016, 08JE003, 08KD005, 08KH011, 08KH015, 08KH017, 08LA010, 08LA011, 08LA012, 08LA014
 days of approved flow: 1477023 at 189 stations
 
@@ -302,8 +302,8 @@ every gauge in the box but lake outlets: the median over gauges of each gauge's 
                  BULK           CO      spawning 09-15 11-15     21     95.28         57.82     41.15         22.92     99.78         60.91     0.00         18
                  BULK           SK      spawning 08-01 09-15     28     96.64         59.98     52.27         30.85     93.87         56.10     0.00         23
                  BULK           ST      spawning 04-15 06-15     26     97.35         72.31     19.07          8.64     81.91         40.41     0.00         21
-                 COTR           CH     migration 04-01 08-09     21    102.24         73.20     13.60          7.49     90.31         46.81     0.08         18
-                 COTR           CH      spawning 08-10 09-06     21     89.36         55.95     68.72         47.86     93.97         60.65     0.00         18
+                 COTR           CH     migration 04-01 08-09     22    101.98         73.30     14.50          7.64     90.99         46.89     0.07         19
+                 COTR           CH      spawning 08-10 09-06     22     94.76         55.15     74.39         46.41     94.97         58.32     0.00         19
                  MORR           BT     migration 06-01 09-01     27     96.95         59.88     30.16         20.95     89.36         49.14     0.00         23
                  MORR           BT    incubation 08-23 04-30     19     95.89         72.48     19.73         11.32     91.74         52.59     0.31         16
                  MORR           BT      spawning 08-23 09-15     27     93.89         54.17     59.27         32.07     93.03         52.72     0.00         23
@@ -346,8 +346,8 @@ lake outlets in the box: the median over gauges of each gauge's value (mean/mean
                  BULK           CO      spawning 09-15 11-15      3     99.24         65.29     69.60         47.03    100.72         65.09     0.00          3
                  BULK           SK      spawning 08-01 09-15      3     96.90         68.04     74.09         46.23     98.35         66.98     0.00          3
                  BULK           ST      spawning 04-15 06-15      3     95.82         68.17     15.63         11.60     82.29         61.05     0.00          3
-                 COTR           CH     migration 04-01 08-09      3     96.05         73.42     20.92         11.68     87.25         53.46     0.00          3
-                 COTR           CH      spawning 08-10 09-06      3     96.96         67.33     83.32         57.31     97.95         67.37     0.00          3
+                 COTR           CH     migration 04-01 08-09      2     94.28         69.92     18.34         12.21     84.34         56.08     0.00          2
+                 COTR           CH      spawning 08-10 09-06      2     96.27         68.58     81.19         58.30     96.11         69.04     0.00          2
                  MORR           BT     migration 06-01 09-01      3     96.65         74.94     56.96         36.95     94.46         74.33     0.00          2
                  MORR           BT    incubation 08-23 04-30      2     98.00         73.91     29.16         22.09     90.12         68.22     0.08          2
                  MORR           BT      spawning 08-23 09-15      3    100.24         75.18     87.26         62.82     99.67         73.38     0.00          2
@@ -413,10 +413,10 @@ every gauge in the box but lake outlets, by gross drainage area (km2): the media
                  BULK           ST      spawning 04-15 06-15 100-1000      6          6         77.78     25.00         45.66                   78.26     1966.5
                  BULK           ST      spawning 04-15 06-15   >=1000      7          7         74.49     20.76         42.59                   76.88     1964.0
                  COTR           CH     migration 04-01 08-09     <100      3          1         37.78     15.95         46.73                   55.41     1988.0
-                 COTR           CH     migration 04-01 08-09 100-1000      5          4         74.24      9.51         46.71                   71.96     1977.0
+                 COTR           CH     migration 04-01 08-09 100-1000      6          5         75.13     11.38         46.89                   73.69     1976.5
                  COTR           CH     migration 04-01 08-09   >=1000     13         13         73.09     16.18         50.99                   72.73     1961.0
                  COTR           CH      spawning 08-10 09-06     <100      3          1         54.30     80.06         47.36                   43.46     1987.0
-                 COTR           CH      spawning 08-10 09-06 100-1000      5          4         42.50     45.69         48.40                   36.62     1977.0
+                 COTR           CH      spawning 08-10 09-06 100-1000      6          5         50.15     51.64         54.76                   41.51     1976.0
                  COTR           CH      spawning 08-10 09-06   >=1000     13         13         65.83     81.93         68.30                   58.03     1954.0
                  MORR           BT     migration 06-01 09-01     <100     14         10         33.56     18.88         33.35                   52.32     1997.0
                  MORR           BT     migration 06-01 09-01 100-1000      7          7         65.74     35.30         63.54                   72.41     1966.0
@@ -505,9 +505,9 @@ every gauge in the box but lake outlets, by gross drainage area (km2): the media
 
 gauges per group: in the box / in the group / lake outlets
   BULK: 31 / 8 / 3
-  COTR: 24 / 2 / 3
+  COTR: 24 / 2 / 2
   MORR: 30 / 3 / 3
   UFRA: 13 / 3 / 2
 
 wrote data/window_low_flow_gauge_years.csv 62000 rows; data/window_low_flow_gauges.csv 1109 rows; data/window_low_flow_run.csv
-finished: 2026-12-16T15:01:09Z 
+finished: 2026-12-16T15:08:58Z 

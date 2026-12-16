@@ -37,14 +37,14 @@ The guard (`data-raw/window_low_flow.R:75-81`) refuses a dirty `git status --por
 
 ## Findings
 
-- **[severity: bug]** research/window_low_flow.md:6 — The header says the tables and log come from "knowledge 19eac82",
+- **[severity: bug]** research/window_low_flow.md:6 — The header says the tables and log come from "knowledge 0cdd8d5",
   but the log it cites (`scripts/logs/flow_window/20261216_window_low_flow.txt`, line 2) and
-  `data/window_low_flow_run.csv` both name `db002cb9e0eb…`, the commit of the era-check rerun (f76a99c2 rewrote both).
-  19eac82 is two commits earlier and its script lacks the size table's 1981–2010 column the write-up quotes
+  `data/window_low_flow_run.csv` both name `f1dd8256…`, the commit of the era-check rerun (7dd5c5e1 rewrote both).
+  0cdd8d5 is two commits earlier and its script lacks the size table's 1981–2010 column the write-up quotes
   ("over 1981–2010 alone it narrows to 44 to 58 %"). The public provenance line names a commit that did not produce
-  the cited numbers. (The brief's "the log and run record name commit 19eac82" is wrong the same way.) After the
-  planned final rerun at HEAD, the header must name that rerun's commit, which neither 19eac82 nor db002cb9 is: HEAD's
-  script differs from db002cb9's by feeef1c0 (read: comment rewrap, `sql_wsg`/`pg_array` extraction and the
+  the cited numbers. (The brief's "the log and run record name commit 0cdd8d5" is wrong the same way.) After the
+  planned final rerun at HEAD, the header must name that rerun's commit, which neither 0cdd8d5 nor f1dd8256 is: HEAD's
+  script differs from f1dd8256's by c3294897 (read: comment rewrap, `sql_wsg`/`pg_array` extraction and the
   `cols_place` reorder, which selects the same columns in the same order; nothing computed moves).
   - **Rule:** code-check.md "Documentation Staleness"
 
@@ -94,3 +94,6 @@ figures (74/52, 67/56), the in-group counts (8, 3, 3, 2; 62 against 61), the 0.5
 share 64 of their 72 gauges with a window-year, so "most" holds.
 
 index, diff and changed files read from file
+
+
+_Commit shas in this file were re-pointed after round 2 folded a planning-note fix into an earlier commit, which rewrote every later sha._

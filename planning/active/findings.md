@@ -53,7 +53,7 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 
 ### The run (`scripts/logs/flow_window/20261216_window_low_flow.txt`)
 
-- 208 unregulated HYDAT stations lie in any box; 19 have no approved daily flow; 182 snap to a stream, 48 of them lake outlets. Per group, gauges in the summary (in the box / in the group / lake outlets): BULK 31 / 8 / 3, COTR 24 / 2 / 3, MORR 30 / 3 / 3, UFRA 13 / 3 / 2.
+- 208 unregulated HYDAT stations lie in any box; 19 have no approved daily flow; 182 snap to a stream, 48 of them lake outlets. (After code-check round 2 the lake flag is unknown where wet refused the snap: 46 lake outlets among the 182, 8 of them in the summary, and COTR's lake-outlet gauges drop from 3 to 2.) Per group, gauges in the summary (in the box / in the group / lake outlets): BULK 31 / 8 / 3, COTR 24 / 2 / 3, MORR 30 / 3 / 3, UFRA 13 / 3 / 2.
 - 62,000 window-years; 2,551 gauge-windows, of which 1,442 have fewer than 10 normal window-years and are left out of the 1,109-row summary. Winter windows keep fewer gauges (BULK incubation 23 of 31): seasonal gauges have no winter.
 - 08ED002 (Morice River near Houston) is flagged a lake outlet; it sits a few kilometres below Morice Lake (lon -127.43, lat 54.12), so the flag is right.
 - **Reproducible:** a second run gave byte-identical tables and the same log bar its start and finish times.

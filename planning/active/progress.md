@@ -82,3 +82,8 @@ mandate; the merge stays with me.
 - Filed #448, the segment piece (decision 1a), and put its number into the write-up and the README row.
 - `public_sweep.py tree`: no hits, after scrubbing three home paths from `planning/active/`.
 - Next: Validation (tests, /code-check branch), archive, PR.
+
+## Code-check, 2026-12-16
+
+- Round 1 (5 findings, all fixed): the write-up named the wrong run commit; the ice share was claimed for all incubation windows; wet's July–August +17 % read as every basin size; no record of the database behind the placement (now `placement_md5`); `WET_SITES_SHA` unchecked (now 40 hex only).
+- Round 2 (2 findings, both fixed): a planning note named the run's machine and its service entry, folded into the commit that added it (rebase above the merge, before any push; every later sha rewritten and re-pointed in the round files); the lake flag taken where wet refused the snap (now NA). The logged run is now at cd140b5.

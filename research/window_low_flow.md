@@ -3,7 +3,7 @@
 **Verified:** 2026-12-16 · **Issues:** #227 (this), #310 (backlog move 26), #42 (window flows on segments); the
 segment piece is #448 · **Produced by:** `data-raw/window_low_flow.R` →
 `data/window_low_flow_gauge_years.csv`, `data/window_low_flow_gauges.csv`, `data/window_low_flow_run.csv` and the log
-`scripts/logs/flow_window/20261216_window_low_flow.txt` (knowledge 1508b89, wet 0.13.1 at 3600344, wet's site boxes at
+`scripts/logs/flow_window/20261216_window_low_flow.txt` (knowledge cd140b5, wet 0.13.1 at 3600344, wet's site boxes at
 the same commit, HYDAT 2026-10-19; a second run gave byte-identical tables)
 
 **The answer.** At the natural gauges around BULK (Bulkley), MORR (Morice), UFRA (upper Fraser) and COTR (Cottonwood),
@@ -113,8 +113,9 @@ needs. The direction holds both ways; the size of the gap is not settled.
 
 ## Lake outlets and the gauges in each group
 
-**Below a large lake, low flows are damped.** wet flags 48 of the 208 gauges in the boxes as lake outlets (a lake of
-100 ha or more within 3 km that drains half or more of the gauge's area), and 9 of them are in the summary.
+**Below a large lake, low flows are damped.** Of the 182 gauges in the boxes that wet places on a stream, it flags 46
+as lake outlets (a lake of 100 ha or more within 3 km that drains half or more of the gauge's area), and 8 of them are
+in the summary. The 26 it could not place have no flag and count with the other gauges.
 In BULK's chinook spawning window the three lake outlets' lowest week is 74 % of the normal window mean against 52 % at
 the box's other 28 gauges, and a dry year's lowest week 67 % of the normal lowest week against 56 %. A segment below a
 lake should be read with the lake-outlet figures (the log's last table), not the box's.

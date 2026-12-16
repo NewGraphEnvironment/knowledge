@@ -1,2 +1,2 @@
 "knowledge_commit","wet_version","wet_commit","wet_sites_sha","hydat_release","groups","windows","stations","window_years","gauge_windows","placement_md5","normal","min_normal","min_p10","min_frac"
-"1508b89ef8fddba5ffeac5f79d39e7c806fe7c8e","0.13.1","3600344ae25ca1e7aa9bfd48b361de70d9ff4161","3600344ae25ca1e7aa9bfd48b361de70d9ff4161","2026-10-19","BULK;COTR;MORR;UFRA",41,208,62000,1109,"facdc5e186e2f71be39a705c56de041a","1981-2010",10,20,0.8
+"cd140b5cb880e16a4dd217f392c933d24333d7c2","0.13.1","3600344ae25ca1e7aa9bfd48b361de70d9ff4161","3600344ae25ca1e7aa9bfd48b361de70d9ff4161","2026-10-19","BULK;COTR;MORR;UFRA",41,208,62000,1109,"bef1511ef5c477358b66f0d9a32209b8","1981-2010",10,20,0.8
