@@ -152,10 +152,11 @@ knw_run_ledger <- function(tune_dir, log_dir = "scripts/logs/habitat") {
 }
 
 # which lines still hold a path that names a person or a machine's session: this home anywhere, any other account's home
-# written as a path (so CI, whose home is not the operator's, sees it too; a URL's /home/ is not one), a per-user temp
+# written as a path (a URL's /home/ is not one), a per-user temp directory (a session's scratch under /tmp among them), and
+# a home written with dashes for its slashes, as a directory named for a working directory is
 .knw_log_leaks <- function(lines, home = path.expand("~")) {
   leak <- grepl("(^|[\\s\"'`(=:<\\[]|file://)(/Users|/home)/[^/\\s\"']+", lines, perl = TRUE, useBytes = TRUE) |
-    grepl("/var/folders/|/private/var/", lines, useBytes = TRUE)
+    grepl("/var/folders/|/private/var/|/tmp/claude-[0-9]|/-(Users|home)-", lines, useBytes = TRUE)
   for (h in .knw_log_homes(home)) {
     leak <- leak | grepl(paste0("\\Q", h, "\\E", .knw_log_home_end), lines, perl = TRUE, useBytes = TRUE)
   }

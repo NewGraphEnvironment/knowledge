@@ -109,7 +109,8 @@ test_that("a log's home paths are written as ~, only at a path boundary (#419)",
 test_that("a home path a table cut short is rewritten too (#419)", {
   got <- .knw_log_sanitize(c("1 key /home/exa…     2204", "2 key /ho…     7060", "3 /home/e... [... truncated]"),
                            home = fake_home)
-  expect_identical(got, c("1 key ~…     2204", "2 key /ho…     7060", "3 ~... [... truncated]"))
+  expect_identical(lapply(got, charToRaw),
+                   lapply(c("1 key ~…     2204", "2 key /ho…     7060", "3 ~... [... truncated]"), charToRaw))
 })
 
 test_that("every copy of duckdb's notice is dropped, whole, and nothing else (#419)", {
@@ -135,6 +136,12 @@ test_that("a per-user temp path or another home that survives is refused by line
   expect_error(.knw_log_sanitize(c("a", "b", paste0("wrote ", per_user_tmp)), home = fake_home), "line 3")
   expect_error(.knw_log_sanitize("wrote /private/var/folders/ab/T/x", home = fake_home), "line 1")
   expect_error(.knw_log_sanitize("Skipping missing file /home/someone/a.pdf", home = fake_home), "line 1")
+  # a session's scratch directory under /tmp, and a home written with dashes for its slashes
+  expect_error(.knw_log_sanitize("read /private/tmp/claude-1000/x/scratchpad/a.pdf", home = fake_home), "line 1")
+  expect_error(.knw_log_sanitize("read /tmp/claude-1000/x/a.pdf", home = fake_home), "line 1")
+  expect_error(.knw_log_sanitize("read ~/.claude/projects/-home-example-repo-x/a.jsonl", home = fake_home), "line 1")
+  words <- "see the in-home-range study and data/re-Users-guide.pdf"
+  expect_identical(.knw_log_sanitize(words, home = fake_home), words)
   # the message names no path
   err <- tryCatch(.knw_log_sanitize(paste0("wrote ", per_user_tmp), home = fake_home), error = conditionMessage)
   expect_false(grepl("var/folders", err))
@@ -166,7 +173,7 @@ log_run <- function(body, log, env = parent.frame()) {
 test_that("LOG= writes the whole run's output, both streams and a child process's, sanitized (#419)", {
   d <- withr::local_tempdir()
   log <- file.path(d, "run.log")
-  body <- c(sprintf("message(paste(%s, collapse = '\\n'))", paste(deparse(notice()), collapse = "")),
+  body <- c(sprintf("message(paste(%s, collapse = '\\n'))", paste(deparse(notice(ascii = TRUE)), collapse = "")),
             "cat('stored at', file.path(path.expand('~'), 'x.pdf'), '\\n')",
             "invisible(system2('sh', c('-c', shQuote('echo from-a-child >&2'))))",
             "message('LOG is [', Sys.getenv('LOG'), ']')",

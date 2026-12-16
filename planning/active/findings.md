@@ -78,8 +78,11 @@ Three blockers raised and folded: the guard's starting state, the capture of chi
 
 ## Choices made while building
 
-- The guard runs on CI, whose home is not the operator's, so filter and guard share one predicate
-  (`.knw_log_leaks()`): this machine's home, any other home directory path, and a per-user temp path.
+- The guard runs from a source tree only (`devtools::test()`): the installed package R CMD check tests has no
+  `scripts/`. Filter and guard share one predicate (`.knw_log_leaks()`): this machine's home, any other home
+  directory path, and a per-user temp path, so a log written under another account is caught too.
+- Round 1 of the review widened the predicate to two more per-user forms (a session's scratch directory under `/tmp`,
+  and a home written with dashes); they are refused like other temp paths.
 - A home path cut by a table's `…` is rewritten (`~…`) rather than refused, so `query` can be logged.
 
 ## Errors Encountered
