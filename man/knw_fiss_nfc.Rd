@@ -4,7 +4,7 @@
 \alias{knw_fiss_nfc}
 \title{Roll Fish Data Submission Step 2 records up to sites, flagging no fish caught}
 \usage{
-knw_fiss_nfc(step2, codes)
+knw_fiss_nfc(step2, codes, seen = NULL)
 }
 \arguments{
 \item{step2}{\code{data.frame}, Step 2 rows as \code{\link[=knw_fiss_parse_step]{knw_fiss_parse_step()}} returns them, bound over workbooks:
@@ -14,12 +14,17 @@ be character, as the sheets give them.}
 
 \item{codes}{\code{data.frame}, \code{data/fdis_species_codes.csv}: \code{code}, \code{catch_class}. The codes whose class is
 \code{"zero_catch"} are the no-fish entries.}
+
+\item{seen}{\code{NULL} or \code{data.frame}, \code{data/fiss_seen_rows.csv} read as character: one line per form row read, keyed
+by \code{report_id}, \code{site_key}, \code{species}, \code{sampling_method}, \code{method_number}, \code{haul_pass}, \code{total_number} and
+\code{comments}, with \code{n_rows}, \code{n_seen_in_total}, \code{n_seen_beyond} and \code{seen_species}. Given it, \code{step2} also needs
+\code{report_id} and \code{method_number}, and a line of a report \code{step2} holds that matches no form row stops.}
 }
 \value{
 A tibble, one row per \code{site_key}: \code{methods_used}, \code{n_records}, \code{total_ef_secs}, \code{total_ef_len_m},
 \code{total_boat_ef_secs}, \code{total_boat_ef_len_m}, \code{max_soak_time}, \code{total_fish}, \code{fish_counted}, \code{species_list},
 \code{any_no_fish}, \code{any_caught},
-\code{species_caught}, \code{effort_recorded}, \code{comments_fish}, \code{nfc_conflict}, \code{nfc}, \code{nfc_source}.
+\code{species_caught}, \code{effort_recorded}, \code{comments_fish}, \code{fish_seen}, \code{nfc_conflict}, \code{nfc}, \code{nfc_source}.
 }
 \description{
 Step 2 of the provincial workbook carries one row per method, pass or trap and species: the effort and the
@@ -52,6 +57,17 @@ number, or any total at a site where another is not (report 17042 estimated its 
 high-abundance sites). A site whose every count is an estimate reads \code{NA}. The estimates are left out of
 \code{total_fish} only: \code{caught}, \code{fish_counted} and the no-fish flags read every count as entered.
 
+Fish seen and not caught are not fish caught (#403). Given \code{seen}, the tracked list \code{data/fiss_seen_rows.csv} of
+the Step 2 rows whose comments were read, each with the fish of its total seen and those it names beyond it, a row
+is read with its seen fish left out:
+a row whose every fish was seen, or whose method is an observation (a snorkel survey, a visual observation; read
+by \code{\link[=knw_fiss_method]{knw_fiss_method()}}), is not \code{caught}, and \code{total_fish} counts only fish in hand. \code{fish_seen} marks a site
+where the forms say fish were seen, on a row's total or beyond it. \code{nfc} keeps meaning that nothing at the site was
+caught, so a site whose only fish were seen is flagged \code{nfc}, with \code{nfc_source = "seen"} unless a no-fish entry was
+also made there (\code{"submitted"} comes first), and a reader taking the flag as absence drops the sites with \code{fish_seen}
+TRUE. Without \code{seen} nothing is read as seen and \code{fish_seen} is
+\code{NA}.
+
 Moved from \code{scripts/0220-fiss-xls-parse-nfc.R} (#7).
 }
 \examples{
@@ -67,4 +83,13 @@ codes <- data.frame(code = c("RB", "NFC"), catch_class = c("fish", "zero_catch")
 # 1:1 a pass with fish beside an empty one, 1:2 submitted no fish, 1:3 a zero count with effort,
 # 1:4 effort and no count at all: not a no-fish site
 knw_fiss_nfc(step2, codes)[, c("site_key", "any_caught", "nfc_conflict", "nfc", "nfc_source")]
+# 2:1's 7 rainbow trout were seen, not caught: a no-fish site whose fish were seen
+step2_seen <- data.frame(
+  report_id = "2", site_key = "2:1", sampling_method = "EF", method_number = "1", haul_pass = "1",
+  species = "Rainbow Trout", total_number = "7", ef_seconds = "400", ef_length_m = NA, length_m = NA,
+  width_m = NA, soak_time = NA, comments = "Observed 7 rainbow trout. Not captured.")
+seen <- cbind(step2_seen[, c("report_id", "site_key", "species", "sampling_method", "method_number",
+                             "haul_pass", "total_number", "comments")],
+              n_rows = "1", n_seen_in_total = "7", n_seen_beyond = NA, seen_species = NA)
+knw_fiss_nfc(step2_seen, codes, seen)[, c("site_key", "total_fish", "fish_seen", "nfc", "nfc_source")]
 }

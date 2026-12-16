@@ -238,7 +238,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 40 | #380 | 59: follow-ups from move 34's review (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/400 | W | — | sonnet |
 | - [x] 41 | #383 | 60: `research/stream_temperature.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/401 | Z | — | sonnet |
 | - [x] 42 | #399 | 61: `0153` reads `.xlsx` and `.docx` hrefs whole (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/409 | W | — | sonnet |
-| - [ ] 43 | #405 | 62: workbook outputs after move 38: site GeoPackages that reproduce, fish seen and not caught (2 issues) | open | Y | 38 | opus |
+| - [x] 43 | #405 | 62: workbook outputs after move 38: site GeoPackages that reproduce, fish seen and not caught (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/439 | Y | 38 | opus |
 | - [ ] 44 | #398 | 63: figures on the generated research pages (1 issue) | open | E | 13, 27, 46 | opus |
 | - [x] 45 | #407 | 64: already-filed reports get their missing data files (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/423 | W | 42 | sonnet |
 | - [ ] 46 | #413 | 65: generated research pages for the six other fitted keys (1 issue) | open | E | — | opus |
@@ -1292,7 +1292,7 @@ other moves while this fix needs nothing, so they wait on it instead, as move 36
 
 ### 62. Workbook outputs after move 38
 
-- [ ] Carried by move 43, #405
+- [x] Carried by move 43, #405 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/439)
 
 #402 and #403, both filed 2026-12-07 while move 38 (#394) was planned: #402's body names that plan as where it was
 found, and the plan names #403's site as an issue of its own, so both go into a move other than move 38, after it. #402: `0220` writes each group's site GeoPackage without pinning `OGR_CURRENT_DATE`, so GDAL stamps the

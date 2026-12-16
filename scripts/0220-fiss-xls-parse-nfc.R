@@ -33,6 +33,15 @@
 #     effort recorded. We take the determination from the sheet — we do NOT invent
 #     an effort threshold. Effort + comments ride along as ATTRIBUTES so the planner
 #     weighs credibility ("electrofished 1200 m, nothing" vs "brief dipnet").
+#   - SEEN IS NOT CAUGHT (#403): fish a Step 2 comment says were only seen (data/fiss_seen_rows.csv, read row by
+#     row) and fish recorded by an observation method (snorkel, visual observation) are left out of total_fish and are
+#     not caught; fish_seen marks the site, and a site whose only fish were seen is nfc ("seen", or "submitted" where
+#     a no-fish entry was also made).
+#   - SAME BYTES FROM TWO RUNS (#402): the GeoPackage's gpkg_contents.last_change is GDAL's OGR_CURRENT_DATE, set to
+#     the commit date of the stamp, the last commit touching this script, the package code under R/ it loads, the
+#     species codes, the seen list or the group's fetch log, manifest and reports file (0225's rule). The run refuses
+#     uncommitted or untracked changes to any of them, so package work is committed before 0220 runs. Sorts that build
+#     a cell are radix (C locale), so the bytes do not depend on the machine's collation.
 #
 # INPUT:  data/<wsg>/fiss_xls_fetch_log.csv (from 0210; uses parse_path), and
 #         data/<wsg>/fiss_xls_manifest.csv for the reconciliation at the end.
@@ -80,6 +89,37 @@ wsg_lower     <- tolower(wsg_target)
 out_dir       <- file.path("data", wsg_lower)
 log_path      <- file.path(out_dir, "fiss_xls_fetch_log.csv")
 manifest_path <- file.path(out_dir, "fiss_xls_manifest.csv")
+
+# ---- the stamp: the commit whose code and tracked inputs build the group's GeoPackage (#402) ----
+# 0225's rule: the last commit touching this script, the parser it loads or a tracked file it reads; its commit date,
+# in UTC, is GDAL's OGR_CURRENT_DATE for the GeoPackage, so gpkg_contents.last_change moves only when what builds the
+# file moves and a rerun on unchanged workbooks writes the same bytes. The workbooks are ignored and carry no stamp: a
+# change to them shows in the content, never in the date. Checked before anything is written.
+script <- "scripts/0220-fiss-xls-parse-nfc.R"
+stopifnot("run from the repo root" = file.exists(script))
+# all of R/, which pkgload::load_all() sources, untracked files included, not only the parser's files
+stamp_paths <- c(script, "R", "data/fdis_species_codes.csv", "data/fiss_seen_rows.csv", log_path, manifest_path,
+                 file.path(out_dir, "fiss_xls_reports.csv"))
+git <- function(...) {
+  # quoted: system2 goes through the shell, which would expand a pathspec glob to the files present
+  out <- suppressWarnings(system2("git", shQuote(c(...)), stdout = TRUE, stderr = TRUE))
+  if (!is.null(attr(out, "status")))
+    stop("git ", paste(c(...), collapse = " "), " failed: ", paste(out, collapse = " "), call. = FALSE)
+  out
+}
+# --glob-pathspecs: an inherited GIT_LITERAL_PATHSPECS or GIT_NOGLOB_PATHSPECS makes git refuse rather than read the
+# paths another way
+dirty <- git("--glob-pathspecs", "status", "--porcelain", "--untracked-files=all", "--", stamp_paths)
+if (length(dirty)) stop("uncommitted or untracked changes to files 0220 reads; commit them first:\n",
+                        paste(dirty, collapse = "\n"), call. = FALSE)
+stamp <- git("--glob-pathspecs", "log", "-1", "--format=%H", "--", stamp_paths)
+stopifnot("no commit touches 0220 or its inputs" = length(stamp) == 1 && grepl("^[0-9a-f]{40}$", stamp))
+stamp_date <- withr::with_envvar(
+  c(TZ = "UTC"),
+  git("log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%dT%H:%M:%S.000Z", stamp)
+)
+message(sprintf("%s: stamp %s (%s)", wsg_target, substr(stamp, 1, 12), stamp_date))
+
 # a reconcile table from an earlier run must not outlive an aborted one
 unlink(file.path(out_dir, "fiss_xls_reconcile.csv"))
 
@@ -221,7 +261,11 @@ if (n_zone_nonnum) message(sprintf("  %d utm_zone value(s) carry no digits and w
 # zero-catch codes from the provincial code table (NFC, ZZZ), not a literal here; the roll-up and its NFC rule are
 # in the package, in R/fiss_nfc.R
 species_codes <- readr::read_csv("data/fdis_species_codes.csv", col_types = readr::cols(.default = "c"), na = "")
-step2_site <- knw_fiss_nfc(step2, species_codes)
+# the fish seen and not caught (#403): the rows of data/fiss_seen_rows.csv, read one by one from the forms' comments,
+# and the rows recorded by an observation method; knw_fiss_nfc() stops on a line of this group's reports that matches
+# no form row
+seen_rows <- readr::read_csv("data/fiss_seen_rows.csv", col_types = readr::cols(.default = "c"), na = "")
+step2_site <- knw_fiss_nfc(step2, species_codes, seen_rows)
 
 # ---- Step 1 location (one row per site) -------------------------------------
 step1_site <- step1 %>%
@@ -359,7 +403,9 @@ if (nrow(geo)) {
          "re-run; the full unclipped parse is in fiss_sites_", wsg_lower, "_all.csv.")
   }
   gpkg <- file.path(out_dir, paste0("fiss_sites_", wsg_lower, ".gpkg"))
-  st_write(sites_sf, gpkg, layer = "fiss_sites", delete_dsn = TRUE, quiet = TRUE)
+  # OGR_CURRENT_DATE pins gpkg_contents.last_change to the stamp's date (#402)
+  st_write(sites_sf, gpkg, layer = "fiss_sites", delete_dsn = TRUE, quiet = TRUE,
+           config_options = c(OGR_CURRENT_DATE = stamp_date))
   # CSV mirrors the clipped spatial layer (same WSG sites)
   readr::write_csv(st_drop_geometry(sites_sf), sites_csv)
   message(sprintf("Wrote %s + .gpkg (%d sites; %d NFC)",
@@ -371,10 +417,11 @@ if (nrow(geo)) {
   message("No placeable sites (missing/invalid UTM) — the WSG-named CSV is the UNCLIPPED table this run; GPKG skipped and any earlier one removed.")
 }
 
-message(sprintf("Done %s: %d sites total, %d flagged NFC (%d submitted, %d derived); nfc is NA on %d (no Step 2 record).",
+message(sprintf("Done %s: %d sites total, %d flagged NFC (%d submitted, %d derived, %d seen); nfc is NA on %d (no Step 2 record).",
                 wsg_target, nrow(sites), sum(sites$nfc, na.rm = TRUE),
                 sum(sites$nfc_source == "submitted", na.rm = TRUE),
                 sum(sites$nfc_source == "derived", na.rm = TRUE),
+                sum(sites$nfc_source == "seen", na.rm = TRUE),
                 sum(is.na(sites$nfc))))
 
 # ---- reconcile: manifest <-> fetch log <-> parse log <-> sites -----------------
@@ -397,10 +444,10 @@ reconcile <- bind_rows(
   chk("nfc_na_no_step2", NA, sum(is.na(sites$nfc)), pass = TRUE),
   chk("nfc_conflict_sites", NA, sum(sites$nfc_conflict, na.rm = TRUE), pass = TRUE,
       note = "a no-fish record beside a catch at the same site; not flagged nfc"),
-  # visible, not a gate: explicit zero counts ("RB, 0") legitimately name a species at a
+  # visible, not a gate: explicit zero counts ("RB, 0") and species only seen legitimately name a species at a
   # no-fish site. A gate on species_caught would restate the nfc predicate and never fire.
   chk("nfc_sites_listing_a_species", NA, sum(sites$nfc %in% TRUE & nzchar(coalesce(sites$species_list, ""))),
-      pass = TRUE, note = "explicit zero counts; nfc_conflict sites are not flagged nfc"),
+      pass = TRUE, note = "explicit zero counts or species only seen; nfc_conflict sites are not flagged nfc"),
   chk("clip_polygon_source", NA, db_source, pass = TRUE)
 )
 readr::write_csv(reconcile, file.path(out_dir, "fiss_xls_reconcile.csv"))

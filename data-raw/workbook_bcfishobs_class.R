@@ -15,8 +15,9 @@
 # non-electrofishing catch at in_export units (which the export lacks), the classes against 0250's FDIS judgement
 # (`in_fdis`), and the bcfishobs table's identity (its record count and newest real date). Writes the row-level table
 # data/fiss_bcfishobs_class.csv: one row per unit and matched record, with the site's electrofishing effort read by
-# knw_fiss_visits() for units fished that way, and the unit's estimated totals (n_estimated, #391: withheld from
-# n_caught by scripts/0250), joined here on the unit key.
+# knw_fiss_visits() for units fished that way, the unit's estimated totals (n_estimated, #391: withheld from
+# n_caught by scripts/0250) and its fish seen and not caught (n_seen, #403: the largest over its methods), joined here
+# on the unit key.
 #
 # Stops unless: the fish caught over the four classes equal those of data/fiss_site_species.csv, and the units
 # number its distinct site x species (no unit lost; the unit key is the function's own, so this cannot catch a wrong
@@ -259,9 +260,16 @@ est <- units |>
   mutate(species_code = coalesce(species_code, species)) |>
   group_by(site_key, species_code) |>
   summarise(n_estimated = if (all(is.na(n_estimated))) NA_real_ else sum(n_estimated, na.rm = TRUE), .groups = "drop")
+# a unit's fish seen and not caught (#403), on the same key: the largest over its methods, not their sum, since one fish
+# can be recorded under two (51767:8's electrofishing row and its fish seen from above the water)
+seen_u <- units |>
+  mutate(species_code = coalesce(species_code, species)) |>
+  group_by(site_key, species_code) |>
+  summarise(n_seen = if (all(is.na(n_seen))) NA_real_ else max(n_seen, na.rm = TRUE), .groups = "drop")
 out <- cl |>
   left_join(est, by = c("site_key", "species_code")) |>
-  relocate(n_estimated, .after = n_caught) |>
+  left_join(seen_u, by = c("site_key", "species_code")) |>
+  relocate(n_estimated, n_seen, .after = n_caught) |>
   left_join(eff, by = "site_key") |>
   mutate(across(c(ef_seconds, ef_area_m2, ef_fished_length_m),
                 ~ if_else(grepl("(^|; )electrofishing(;|$)", methods), .x, NA_real_)),
@@ -269,7 +277,14 @@ out <- cl |>
 stopifnot(nrow(out) == nrow(cl),
           "the class table's estimated totals differ from those of data/fiss_site_species.csv" =
             isTRUE(all.equal(sum(distinct(out, site_key, species_code, n_estimated)$n_estimated, na.rm = TRUE),
-                             sum(units$n_estimated, na.rm = TRUE))))
+                             sum(units$n_estimated, na.rm = TRUE))),
+          # every unit with fish seen is classed, and each carries the most its methods recorded, taken here on a path
+          # of its own: the units' rows split by unit key
+          "the class table's seen fish differ from those of data/fiss_site_species.csv" =
+            isTRUE(all.equal(sum(distinct(out, site_key, species_code, n_seen)$n_seen, na.rm = TRUE),
+                             sum(vapply(split(units$n_seen, paste(units$site_key,
+                                                                  coalesce(units$species_code, units$species))),
+                                        function(v) if (all(is.na(v))) 0 else max(v, na.rm = TRUE), numeric(1))))))
 say("Units fished by electrofishing with an effort read (knw_fiss_visits()): %d of %d",
     n_distinct(paste(out$site_key, out$species_code)[!is.na(out$ef_seconds) | !is.na(out$ef_area_m2)]),
     n_distinct(paste(out$site_key, out$species_code)[grepl("(^|; )electrofishing(;|$)", out$methods)]))
