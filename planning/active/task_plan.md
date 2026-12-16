@@ -6,7 +6,7 @@ Move 26 carries batch 37, one member: #227 (7-day minimums and dry-year departur
 
 ## Decided at the gate
 
-No plan gate in this pane: a coordinator dispatched this park (`GATE=coordinator`). These are mechanism choices made while planning (2026-12-15), each with its reason, revised by the Plan review (`review-plan.md`); the forks that are the owner's are under `## Open decisions`.
+No plan gate in this pane: a coordinator dispatched this park (`GATE=coordinator`). These are mechanism choices made while planning (2026-12-15), each with its reason, revised by the Plan review (`review-plan.md`); the owner's forks were answered on #310 (below).
 
 - **wet current first.** wet 0.13.0 was released on 2026-12-16 (UTC), after 0.4.39 was installed here; the functions used kept their signatures, but `frac_provisional` changed meaning. The build installs current wet and the log records its version.
 - **Gauges: every unregulated BC station, gated per window.** `wet::wet_station_select(min_years = 0)`: its default counts only years with all 12 months, so it drops seasonal gauges, among them the Bulkley near Houston (08EE003), seasonal from 1981 to 1998. The selection is made per station and window instead: a window-year counts when `wet_window_stats()` finds at least 80 % of its days (`min_frac`), and a station-window needs at least 10 normal window-years. `wet_station_select()` keeps only stations HYDAT marks unregulated.
@@ -20,15 +20,10 @@ No plan gate in this pane: a coordinator dispatched this park (`GATE=coordinator
 - **No home path in the log.** HYDAT's release comes from `tidyhydat::hy_version()`; the path `wet` reads HYDAT from is never printed.
 - **The plan names other repositories' issues in words**, as the notes of this public repo must; the build may cite wet's issues by number in `research/`, as other research files do.
 
-## Open decisions
+### Answered at the plan gate, 2026-12-16 (#310's body)
 
-1. How this PR ends #227, whose last step asks for the segment choice with the gauge table in hand, a table that does not exist at this gate:
-   a. Close #227 at the gauge table and its write-up, and file the segment choice (flag segments near a threshold, or ask wet for a dry-year ratio) as its own issue naming move 26, decided there with the table in hand; the PR closes #227 and #310 (recommended; it follows the move's rule for a piece beyond one PR)
-   b. Hold this PR after Phase 2, put the table to the owner, and build the chosen way here before the PR opens
-2. What `data/` tracks from the gauges:
-   a. The per-station summary and the per-year rows of every gauge, the by-year table #227 asks for (estimated 50,000 to 100,000 rows, 3 to 5 MB; the repo already tracks CSVs of 4 to 8 MB) (recommended)
-   b. The summary only, the per-year rows in ignored `data/flow_window/`
-   c. The summary, and the per-year rows of the gauges in the group itself only
+- **1. How this PR ends #227: (a).** Close #227 at the gauge table and its write-up, and file the segment choice as its own issue naming move 26; the PR closes #227 and #310.
+- **2. What `data/` tracks from the gauges: (a).** The per-station summary (`data/window_low_flow_gauges.csv`) and the per-year rows of every gauge (`data/window_low_flow_gauge_years.csv`) are both tracked.
 
 ## Phase 1: The gauge table
 
