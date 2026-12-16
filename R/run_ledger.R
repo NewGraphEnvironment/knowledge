@@ -105,3 +105,116 @@ knw_run_ledger <- function(tune_dir, log_dir = "scripts/logs/habitat") {
   }
   f
 }
+
+# ---- a store script's log (#419) ------------------------------------------------------------------------------------
+# A store script's log is committed as written, so LOG=<path> has the script write it: it runs itself once more with LOG
+# unset, reads the child's stdout and stderr as one stream (a process the child starts writes there too, past any R
+# connection) and writes the text sanitized. The home directory becomes `~`, duckdb's per-session notice is dropped, and
+# a line still holding a home or per-user temp path refuses the whole log, keeping the raw output.
+
+# duckdb's notice, printed once per connection: eight lines, dropped only when all eight are there in order. cli writes
+# `i` and `*` for its two symbols in a locale without them.
+.knw_log_notice <- c(
+  "^duckdb keeps downloaded extensions and secrets in a temporary directory:$",
+  "^(\u2139|i) .*/duckdb$",
+  "^This is removed when the R session ends\\.$",
+  "^(\u2022|\\*) Extensions are re-downloaded each session\\.$",
+  "^(\u2022|\\*) Secrets are lost\\.$",
+  "^(\u2139|i) Run duckdb\\(shared_home = TRUE\\) ",
+  "^(\u2139|i) Run duckdb\\(shared_home = FALSE\\) ",
+  "^(\u2139|i) See \\?duckdb_storage for details and alternatives\\.$")
+
+# the home directory as given and as normalizePath() writes it, longest first
+.knw_log_homes <- function(home) {
+  chk::chk_string(home)
+  h <- sub("/+$", "", c(path.expand(home), normalizePath(home, mustWork = FALSE)))
+  if (any(!nzchar(h))) stop("the home directory is empty or the root, so no log can be cleaned of it", call. = FALSE)
+  unique(h[order(-nchar(h))])
+}
+
+# a home path ends where the next character cannot continue a file name
+.knw_log_home_end <- "(?![A-Za-z0-9_-]|\\.[A-Za-z0-9_-])"
+
+# every home path as `~`, and one a table or a warning cut short after the start of the account's name
+.knw_log_tilde <- function(lines, homes) {
+  for (h in homes) {
+    lines <- gsub(paste0("(?<![A-Za-z0-9._-])\\Q", h, "\\E", .knw_log_home_end), "~", lines,
+                  perl = TRUE, useBytes = TRUE)
+    # `...` can end a whole home path, which the line above has taken, so what is left here was cut
+    first <- nchar(dirname(h)) + 2L
+    for (k in rev(seq_len(nchar(h) - 1L))) {
+      if (k < first) break
+      lines <- gsub(paste0("(?<![A-Za-z0-9._-])\\Q", substr(h, 1L, k), "\\E(?=\u2026|\\.\\.\\.| \\[\\.\\.\\.)"), "~",
+                    lines, perl = TRUE, useBytes = TRUE)
+    }
+  }
+  lines
+}
+
+# which lines still hold a path that names a person or a machine's session: this home anywhere, any other account's home
+# written as a path (so CI, whose home is not the operator's, sees it too; a URL's /home/ is not one), a per-user temp
+.knw_log_leaks <- function(lines, home = path.expand("~")) {
+  leak <- grepl("(^|[\\s\"'`(=:<\\[]|file://)(/Users|/home)/[^/\\s\"']+", lines, perl = TRUE, useBytes = TRUE) |
+    grepl("/var/folders/|/private/var/", lines, useBytes = TRUE)
+  for (h in .knw_log_homes(home)) {
+    leak <- leak | grepl(paste0("\\Q", h, "\\E", .knw_log_home_end), lines, perl = TRUE, useBytes = TRUE)
+  }
+  leak
+}
+
+# the lines of a log as they can be committed; stops, naming the line and no path, where they cannot
+.knw_log_sanitize <- function(lines, home = path.expand("~")) {
+  homes <- .knw_log_homes(home)
+  keep <- rep(TRUE, length(lines))
+  for (i in grep(.knw_log_notice[1], lines, useBytes = TRUE)) {
+    block <- i + seq_along(.knw_log_notice) - 1L
+    whole <- max(block) <= length(lines) &&
+      all(mapply(grepl, .knw_log_notice, lines[block], MoreArgs = list(useBytes = TRUE)))
+    if (!whole) stop("duckdb's notice is cut short at line ", i, call. = FALSE)
+    keep[block] <- FALSE
+  }
+  out <- .knw_log_tilde(lines, homes)
+  bad <- which(keep & .knw_log_leaks(out, home))
+  if (length(bad)) stop("a home or per-user temp path survives at line ", paste(bad, collapse = ", "), call. = FALSE)
+  out[keep]
+}
+
+# with LOG=<path>, run the calling Rscript again without it, write its output to <path> sanitized, and quit with the
+# child's status; without LOG, return and let the script run. A refused log leaves no file at <path>.
+.knw_log_relaunch <- function(log = Sys.getenv("LOG")) {
+  if (!nzchar(log)) return(invisible(FALSE))
+  script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
+  if (length(script) != 1) stop("LOG= needs the script run with Rscript, as in its header", call. = FALSE)
+  script <- gsub("~+~", " ", script, fixed = TRUE)   # how Rscript writes a space
+  # both refused before the run, which can take hours
+  if (file.exists(log)) stop(log, " exists: a log is never overwritten, so name another", call. = FALSE)
+  if (!dir.exists(dirname(log))) stop("no directory ", dirname(log), " for the log", call. = FALSE)
+  homes <- .knw_log_homes(path.expand("~"))
+  # beside R's session tempdir, which R removes on exit, so a refused run's output outlives it
+  raw <- tempfile(paste0("knw_log_raw_", basename(log), "_"), tmpdir = dirname(tempdir()))
+  Sys.unsetenv("LOG")
+  cmd <- paste(c(shQuote(c(file.path(R.home("bin"), "Rscript"), script, commandArgs(TRUE))), "2>&1"), collapse = " ")
+  out <- file(raw, "wb")
+  con <- pipe(cmd, "r")
+  while (length(line <- readLines(con, n = 1L, warn = FALSE, skipNul = TRUE))) {
+    writeLines(line, out, useBytes = TRUE)
+    flush(out)
+    # the console follows the run, without the notice and with `~`; the file is what gets checked
+    if (!any(vapply(.knw_log_notice, grepl, logical(1), x = line, useBytes = TRUE))) {
+      cat(.knw_log_tilde(line, homes), "\n", sep = "")
+    }
+  }
+  close(out)
+  st <- close(con)   # the raw wait status
+  st <- if (is.null(st) || st == 0L) 0L else if (st >= 256L) st %/% 256L else st + 128L
+  clean <- tryCatch(.knw_log_sanitize(readLines(raw, warn = FALSE)), error = function(e) e)
+  if (inherits(clean, "error")) {
+    message("no log written to ", log, ": ", conditionMessage(clean), "; raw output: ", raw)
+    quit(save = "no", status = if (st == 0L) 1L else st)
+  }
+  part <- paste0(log, ".part")
+  writeLines(clean, part, useBytes = TRUE)
+  if (!file.rename(part, log)) stop("could not move ", part, " to ", log, call. = FALSE)
+  message("log written: ", log, "; raw output: ", raw)
+  quit(save = "no", status = st)
+}

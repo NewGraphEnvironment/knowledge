@@ -74,3 +74,148 @@ test_that("a path written into a tracked file is the repo's relative one, or und
   # the default written as relative and given as absolute is one directory
   expect_identical(.knw_evidence_tag(.knw_path_rel(file.path(getwd(), "data/fdis/derived"))), "")
 })
+
+# ---- a store script's log (#419) ------------------------------------------------------------------------------------
+# A log is committed, so it carries no home path, no per-user temp path and no duckdb notice. Fixtures use a made-up
+# home, never a real one: the public sweep reads this file.
+fake_home <- "/home/example"
+
+# the eight lines duckdb prints once per connection; `ascii` as cli writes them in a C locale
+notice <- function(dir = "/tmp/RtmpAb12Cd", ascii = FALSE) {
+  info <- if (ascii) "i" else "ℹ"
+  dot <- if (ascii) "*" else "•"
+  c("duckdb keeps downloaded extensions and secrets in a temporary directory:",
+    paste0(info, " ", dir, "/duckdb"),
+    "This is removed when the R session ends.",
+    paste(dot, "Extensions are re-downloaded each session."),
+    paste(dot, "Secrets are lost."),
+    paste(info, "Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users)."),
+    paste(info, "Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message)."),
+    paste(info, "See ?duckdb_storage for details and alternatives."))
+}
+per_user_tmp <- "/var/folders/ab/xyz123/T//Rtmp9/duckdb"
+
+test_that("a log's home paths are written as ~, only at a path boundary (#419)", {
+  got <- .knw_log_sanitize(c(paste0(fake_home, "/Zotero/storage/ABCD1234/a.pdf   key"),
+                             paste0("store at '", fake_home, "', read from ", fake_home, "."),
+                             "data/rag/coho.duckdb: 55 document-item rows"), home = fake_home)
+  expect_identical(got, c("~/Zotero/storage/ABCD1234/a.pdf   key", "store at '~', read from ~.",
+                          "data/rag/coho.duckdb: 55 document-item rows"))
+  # /home/example is not /home/examples, and is not rewritten inside a longer path: both are refused, not mangled
+  expect_error(.knw_log_sanitize(c("a", paste0(fake_home, "s/x.pdf")), home = fake_home), "line 2")
+  expect_error(.knw_log_sanitize(paste0("/Volumes/Data", fake_home, "/x.pdf"), home = fake_home), "line 1")
+})
+
+test_that("a home path a table cut short is rewritten too (#419)", {
+  got <- .knw_log_sanitize(c("1 key /home/exa…     2204", "2 key /ho…     7060", "3 /home/e... [... truncated]"),
+                           home = fake_home)
+  expect_identical(got, c("1 key ~…     2204", "2 key /ho…     7060", "3 ~... [... truncated]"))
+})
+
+test_that("every copy of duckdb's notice is dropped, whole, and nothing else (#419)", {
+  keep <- c("6 of 61 members left out:", "  5K2QTAN5  peterson1982  (no live PDF)", "")
+  x <- c(notice(), keep[1], notice(per_user_tmp), keep[2], notice(ascii = TRUE), keep[3])
+  expect_identical(.knw_log_sanitize(x, home = fake_home), keep)
+  expect_identical(.knw_log_sanitize(keep, home = fake_home), keep)
+  # a real committed log holds the block this is modelled on
+  real <- testthat::test_path("..", "..", "scripts", "logs", "rag", "20261215_0150_395_check_coho.log")
+  skip_if_not(file.exists(real), "no source-tree scripts/logs/ (installed package)")
+  lines <- readLines(real, warn = FALSE, encoding = "UTF-8")
+  got <- .knw_log_sanitize(lines, home = fake_home)
+  expect_identical(length(lines) - length(got), 8L * sum(lines == notice()[1]))
+  expect_false(any(got %in% notice()[-2]))
+})
+
+test_that("a notice cut short is refused, and does not swallow what follows (#419)", {
+  expect_error(.knw_log_sanitize(c("a", notice()[1:7], "the next line"), home = fake_home), "line 2")
+  expect_error(.knw_log_sanitize(notice()[1:3], home = fake_home), "line 1")
+})
+
+test_that("a per-user temp path or another home that survives is refused by line number (#419)", {
+  expect_error(.knw_log_sanitize(c("a", "b", paste0("wrote ", per_user_tmp)), home = fake_home), "line 3")
+  expect_error(.knw_log_sanitize("wrote /private/var/folders/ab/T/x", home = fake_home), "line 1")
+  expect_error(.knw_log_sanitize("Skipping missing file /home/someone/a.pdf", home = fake_home), "line 1")
+  # the message names no path
+  err <- tryCatch(.knw_log_sanitize(paste0("wrote ", per_user_tmp), home = fake_home), error = conditionMessage)
+  expect_false(grepl("var/folders", err))
+  # a URL with a /home/ segment is not a home path
+  url <- "see https://www.example.org/en/home/about"
+  expect_identical(.knw_log_sanitize(url, home = fake_home), url)
+})
+
+test_that("a home of nothing or the root is refused (#419)", {
+  expect_error(.knw_log_sanitize("a", home = ""), "home")
+  expect_error(.knw_log_sanitize("a", home = "/"), "home")
+})
+
+# run a stub script the way a store script runs, with LOG= set; returns the exit status and the console text
+log_run <- function(body, log, env = parent.frame()) {
+  src <- testthat::test_path("..", "..", "R", "run_ledger.R")
+  skip_if_not(file.exists(src), "no source-tree R/ (installed package)")
+  d <- withr::local_tempdir(.local_envir = env)
+  # neither the stub nor its relaunch reads this machine's startup files, which may print
+  withr::local_envvar(R_PROFILE_USER = "/dev/null", R_ENVIRON_USER = "/dev/null")
+  stub <- file.path(d, "stub.R")
+  writeLines(c(sprintf("source(%s)", deparse(normalizePath(src))), ".knw_log_relaunch()", body), stub)
+  out <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"), c("--vanilla", shQuote(stub)),
+                                  stdout = TRUE, stderr = TRUE, env = paste0("LOG=", shQuote(log))))
+  list(status = if (is.null(attr(out, "status"))) 0L else attr(out, "status"), out = out,
+       raw = sub(".*raw output: ", "", grep("raw output: ", out, value = TRUE)))
+}
+
+test_that("LOG= writes the whole run's output, both streams and a child process's, sanitized (#419)", {
+  d <- withr::local_tempdir()
+  log <- file.path(d, "run.log")
+  body <- c(sprintf("message(paste(%s, collapse = '\\n'))", paste(deparse(notice()), collapse = "")),
+            "cat('stored at', file.path(path.expand('~'), 'x.pdf'), '\\n')",
+            "invisible(system2('sh', c('-c', shQuote('echo from-a-child >&2'))))",
+            "message('LOG is [', Sys.getenv('LOG'), ']')",
+            "quit(status = 3)")
+  r <- log_run(body, log)
+  expect_identical(as.integer(r$status), 3L)
+  expect_identical(readLines(log), c("stored at ~/x.pdf ", "from-a-child", "LOG is []"))
+  expect_true(all(readLines(log) %in% r$out))
+  expect_length(r$raw, 1L)
+  expect_true(any(grepl(path.expand("~"), readLines(r$raw), fixed = TRUE)))
+  unlink(r$raw)
+  # a log is never overwritten, and the script's body does not run
+  again <- log_run(sprintf("file.create(%s)", deparse(file.path(d, "ran"))), log)
+  expect_false(again$status == 0L)
+  expect_false(file.exists(file.path(d, "ran")))
+  expect_identical(readLines(log)[1], "stored at ~/x.pdf ")
+})
+
+test_that("output that cannot be cleaned writes no log, keeps the raw file and exits non-zero (#419)", {
+  d <- withr::local_tempdir()
+  log <- file.path(d, "run.log")
+  r <- log_run(sprintf("cat('line one', 'wrote %s', sep = '\\n')", per_user_tmp), log)
+  expect_false(r$status == 0L)
+  expect_false(file.exists(log))
+  expect_identical(list.files(d), character(0))
+  expect_true(any(grepl("line 2", r$out)))
+  expect_length(r$raw, 1L)
+  expect_identical(readLines(r$raw), c("line one", paste("wrote", per_user_tmp)))
+  unlink(r$raw)
+})
+
+# the files under a log directory, dated `since` or later, that hold a home or per-user temp path
+leaky_logs <- function(dir, since = 20261016) {
+  files <- list.files(dir, "^[0-9]{8}_", full.names = TRUE)
+  files <- files[as.integer(substr(basename(files), 1, 8)) >= since]
+  basename(files[vapply(files, function(f) any(.knw_log_leaks(readLines(f, warn = FALSE))), logical(1))])
+}
+
+test_that("the guard names a leaky log and passes a clean one (#419)", {
+  d <- withr::local_tempdir()
+  writeLines(c("a", paste0("ℹ ", per_user_tmp)), file.path(d, "20261215_leaky.log"))
+  writeLines("wrote /home/someone/a.pdf", file.path(d, "20261216_other_home.txt"))
+  writeLines(c("data/rag/coho.duckdb", "~/Zotero"), file.path(d, "20261215_clean.log"))
+  writeLines(paste0("ℹ ", per_user_tmp), file.path(d, "20261015_before.log"))
+  expect_identical(leaky_logs(d), c("20261215_leaky.log", "20261216_other_home.txt"))
+})
+
+test_that("no committed store log from 20261016 on holds a home or per-user temp path (#419)", {
+  dir <- testthat::test_path("..", "..", "scripts", "logs", "rag")
+  skip_if_not(dir.exists(dir), "no source-tree scripts/logs/ (installed package)")
+  expect_identical(leaky_logs(dir), character(0))
+})

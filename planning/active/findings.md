@@ -63,6 +63,25 @@ kept document's current item version; which stores are rebuilt, the two #420 nam
 
 Three blockers raised and folded: the guard's starting state, the capture of child-process output, the error exit.
 
+## Phase 1 probe (2026-12-15, m4, cred 0.17.0, on the `coho` store pulled into this worktree)
+
+- `ACTION=query`: the result table goes to stdout; the pull message and duckdb's notice (with a per-user temp path) to
+  stderr. The table's `origin` column is a home path cut by pillar to `/User…`, which a whole-path match misses.
+- `ACTION=check`: the status table and the not-ok rows go to stdout, with the home path on 13 lines; the notice and the
+  counts to stderr. Move 39's committed check logs print `Zotero/storage/...` because the home prefix was removed by hand.
+- `ACTION=update` on a throwaway copy with `pine`'s five documents added: all 69 lines on stderr, the notice 7 times,
+  no home path. No child-process line this time (`uv`'s cache was warm); move 39's update logs have them, so the
+  relaunch stands (the plan's rule).
+- A piped `Rscript` child keeps stdout and stderr in order, and `close()` on the pipe returns the raw wait status (768
+  for exit 3), so the helper decodes it.
+- `R/run_ledger.R` sources on its own under `Rscript --vanilla`.
+
+## Choices made while building
+
+- The guard runs on CI, whose home is not the operator's, so filter and guard share one predicate
+  (`.knw_log_leaks()`): this machine's home, any other home directory path, and a per-user temp path.
+- A home path cut by a table's `…` is rewritten (`~…`) rather than refused, so `query` can be logged.
+
 ## Errors Encountered
 
 | Error | Resolution |

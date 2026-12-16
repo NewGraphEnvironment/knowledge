@@ -57,35 +57,23 @@ mechanism, decided by the planner and named here, not asked:
 - **#420 is a rebuild, and no cred issue is filed by this plan.** The rebuild is what makes the checks read `ok` now;
   a cred change (an update that records a kept document's current item version) would stop it recurring, and is a
   request to cred's owner, written in the PR body (owed at the end), not a step here.
-
-## Open decisions
-
-1. Does #420's rebuild run now, and on which stores? A rebuild re-reads every PDF (hours of embedding on a machine
-   that holds the embedder and a Zotero synced after move 39's patches; `ACTION=build` with the store's whole build
-   list and `OVERWRITE=TRUE`, then check and push), and its push replaces the store in the private bucket, so an
-   answer of a or b also approves those pushes.
-   a. All four cred-built stores the move names: `bull_trout_grayling`, `habitat_modelling`, `coho` and `peace`
-      (recommended: the move's outcome is that every cred-built store's check reads `ok`; the counts at the 2026-12-15
-      reading are `bull_trout_grayling` 111 of 209 rows `changed`, `habitat_modelling` 147 of 514, `coho` 13 of 55
-      and `peace` the 4 items it patched; #420's body, measured 2026-12-07, said 109 of 208 and 140 of 511).
-   b. Only the two #420 names, `bull_trout_grayling` and `habitat_modelling`; `coho` and `peace` wait for their next
-      library change.
-   c. No rebuild now: Part A (#419) alone; Part B is not built, the pull request closes #419 only, and #420 and #430
-      stay open for a cred change that records current versions.
+- **#420's rebuild runs now, on all four cred-built stores** (answered at the gate 2026-12-16, decision 1: a):
+  `bull_trout_grayling`, `habitat_modelling`, `coho` and `peace` are rebuilt, checked and pushed, and the answer
+  approves those four pushes to the private bucket.
 
 ## Phase 1: Batch 69 (#419, #420)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 430 430-backlog-move-50-store-logs-written-sanit --batch 69`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 430 430-backlog-move-50-store-logs-written-sanit --batch 69`
   (`T` is soul's published tree: `source "$SOUL/skills/_shared/soul_shared.sh" && T=$(soul_published_tree "$SOUL" --offline-falls-back-to-head)`,
   `SOUL` being the soul checkout). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the
   line under `## Open decisions` and stop.
-- [ ] Read the owner's answers first: the issue body's last `### Answered at the plan gate` subsection (the
+- [x] Read the owner's answers first: the issue body's last `### Answered at the plan gate` subsection (the
   coordinator writes it). Record them under "Decided at the gate", move them out of `## Open decisions` (the last
   one out takes the heading with it), and ask only what is left, before the phase that needs it.
 
 ### Part A: #419, logs written sanitized
 
-- [ ] Probe first, before any test or helper: on a local store (`ACTION=query VERIFY=TRUE` pulls one), run
+- [x] Probe first, before any test or helper: on a local store (`ACTION=query VERIFY=TRUE` pulls one), run
   `ACTION=check` and, on a throwaway copy, `ACTION=update`, with stdout and stderr to separate scratch files; record
   in `findings.md` which lines reach which stream, whether child-process lines appear, and that
   `R/run_ledger.R` sources on its own. The raw files stay in the scratch directory and no real home or temp path is
@@ -118,7 +106,7 @@ mechanism, decided by the planner and named here, not asked:
   in `CLAUDE.md`, say a log is written by `LOG=<path>`, sanitized, and that a hand-piped log is not. Grep both
   files for every other sentence that says how a store's log is written.
 
-### Part B: #420, the stores' checks read ok (only under open decision 1's a or b)
+### Part B: #420, the stores' checks read ok
 
 - [ ] Precondition: Zotero has synced move 39's patches (a build before the sync takes the old attachment and gives
   no sign). Pull each store to rebuild (`ACTION=query VERIFY=TRUE`) after comparing its local md5 with the bucket
