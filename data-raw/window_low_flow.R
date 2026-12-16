@@ -39,7 +39,7 @@
 #         (repo root)
 # ---------------------------------------------------------------------------
 pkgload::load_all(quiet = TRUE)
-options(warn = 1)
+options(warn = 1, width = 250)
 
 wet_sites_sha <- Sys.getenv("WET_SITES_SHA", "3600344ae25ca1e7aa9bfd48b361de70d9ff4161")
 normal_years <- 1981:2010
@@ -181,8 +181,13 @@ rownames(summ) <- NULL
 drop <- summ$n_normal < min_normal
 cat("\ngauge-windows:", nrow(summ), "; left out of the summary for fewer than", min_normal, "normal window-years:",
     sum(drop), "\n")
-dropped <- summ[drop, c(keys_w, "n_years", "n_normal", "first_year", "last_year")]
-print(dropped, row.names = FALSE)
+cat("one line per gauge: its window-years in all and starting in 1981-2010 (the most over the windows left out), and",
+    "the windows left out\n")
+dropped <- summ[drop, , drop = FALSE]
+for (k in split(dropped, dropped[c("watershed_group_code", "station_number")], drop = TRUE, lex.order = TRUE)) {
+  cat(sprintf("  %s %s: %d, %d: %s\n", k$watershed_group_code[1], k$station_number[1], max(k$n_years),
+              max(k$n_normal), paste(k$species_code, k$life_stage, collapse = ", ")))
+}
 summ <- summ[!drop, , drop = FALSE]
 meta <- st[match(summ$station_number, st$station_number),
            c("station_name", "lon", "lat", "drainage_area_gross_km2", "gauge_wsg", "snap_accepted", "lake")]
