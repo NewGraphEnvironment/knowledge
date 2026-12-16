@@ -1,6 +1,6 @@
 # data-raw/window_low_flow.R
 # ---------------------------------------------------------------------------
-# #227 (backlog move 26, #310): how low flow gets in each life-stage window of data/life_history_timing.csv, at the
+# Backlog move 26 (#310), #227: how low flow gets in each life-stage window of data/life_history_timing.csv, at
 # gauges. Per window-year: the window mean, the 7-day minimum and the minimum. Per gauge and window: the normal
 # (window-years starting in 1981-2010) and how far each year's window mean and 7-day minimum fall below it.
 #
@@ -29,9 +29,9 @@
 #     (point in fwa_watershed_groups_poly, in BC Albers) and wet::wet_station_snap()'s lake-outlet flag, since a gauge
 #     below a large lake has damped low flows.
 #   - BY SIZE. Low flow falls further on small streams, so the log also gives the medians by gross drainage area
-#     (under 100 km2, 100 to 1,000, 1,000 and over), lake outlets left out. Small gauges' records mostly start in the late
-#     1990s, so their 10th percentile over every year weighs recent dry years more; the log also gives it over the normal
-#     window-years alone, and the median first year.
+#     (under 100 km2, 100 to 1,000, 1,000 and over), lake outlets left out. Small gauges' records mostly start in the
+#     late 1990s, so their 10th percentile over every year weighs recent dry years more; the log also gives it over the
+#     normal window-years alone, and the median first year.
 #   - NO HOME PATH. HYDAT's release comes from tidyhydat::hy_version(); its path is never printed.
 #
 # INPUT:  data/life_history_timing.csv; HYDAT (HYDAT= a path, else tidyhydat's default); wet's site boxes over HTTPS
@@ -107,16 +107,17 @@ if (anyDuplicated(st$station_number)) stop("a station listed twice", call. = FAL
 cat("\nunregulated HYDAT stations in any box:", nrow(st), "\n")
 
 conn <- DBI::dbConnect(RPostgres::Postgres())
-wsg <- DBI::dbGetQuery(conn, "
+sql_wsg <- "
   SELECT p.station_number, g.watershed_group_code
   FROM unnest($1::text[], $2::float8[], $3::float8[]) AS p(station_number, lon, lat)
   LEFT JOIN whse_basemapping.fwa_watershed_groups_poly g
     ON ST_Intersects(g.geom, ST_Transform(ST_SetSRID(ST_MakePoint(p.lon, p.lat), 4326), 3005))
-  ORDER BY p.station_number, g.watershed_group_code",
-  params = list(paste0("{", paste(st$station_number, collapse = ","), "}"),
-                paste0("{", paste(format(st$lon, digits = 15), collapse = ","), "}"),
-                paste0("{", paste(format(st$lat, digits = 15), collapse = ","), "}")))
-wsg_of <- tapply(wsg$watershed_group_code, wsg$station_number, function(x) paste(sort(stats::na.omit(x)), collapse = ";"))
+  ORDER BY p.station_number, g.watershed_group_code"
+pg_array <- function(x) paste0("{", paste(x, collapse = ","), "}")
+wsg <- DBI::dbGetQuery(conn, sql_wsg, params = list(pg_array(st$station_number), pg_array(format(st$lon, digits = 15)),
+                                                    pg_array(format(st$lat, digits = 15))))
+wsg_of <- tapply(wsg$watershed_group_code, wsg$station_number,
+                 function(x) paste(sort(stats::na.omit(x)), collapse = ";"))
 st$gauge_wsg <- unname(wsg_of[st$station_number])
 snap_in <- st[!is.na(st$drainage_area_gross_km2), c("station_number", "lon", "lat", "drainage_area_gross_km2")]
 snap <- wet::wet_station_snap(conn, snap_in)
@@ -200,9 +201,9 @@ summ$subsubdrainage <- substr(summ$station_number, 1, 4)
 summ$in_group <- vapply(seq_len(nrow(summ)), function(i) {
   summ$watershed_group_code[i] %in% strsplit(summ$gauge_wsg[i], ";", fixed = TRUE)[[1]]
 }, logical(1))
-summ <- summ[c(keys_w, "station_name", "subsubdrainage", "gauge_wsg", "in_group", "lake", "snap_accepted", "lon",
-               "lat", "drainage_area_gross_km2", setdiff(names(summ), c(keys_w, names(meta), "subsubdrainage",
-                                                                       "in_group")))]
+cols_place <- c("station_name", "subsubdrainage", "gauge_wsg", "in_group", "lake", "snap_accepted", "lon", "lat",
+                "drainage_area_gross_km2")
+summ <- summ[c(keys_w, cols_place, setdiff(names(summ), c(keys_w, cols_place)))]
 
 # --- by group and window: the median over gauges ------------------------------------------------------------------
 cols_ratio <- c("mean_pct_of_normal_mean_median", "mean_pct_of_normal_mean_p10", "min7_pct_of_normal_mean_median",
