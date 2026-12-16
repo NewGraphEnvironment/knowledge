@@ -1,7 +1,7 @@
 # Flow needs by species and life stage
 
-**Verified:** 2026-12-15 · **Issues:** #44 (this), re-verified in #412; flows to compare against in
-`modelled_discharge.md` (#42); companion to `thermal_requirements.md` (#38) · **Produced by:** rows of
+**Verified:** 2026-12-15; the pointer to `window_low_flow.md` 2026-12-16 · **Issues:** #44 (this), re-verified in
+#412; flows to compare against in `modelled_discharge.md` (#42) and, at gauges, `window_low_flow.md` (#227); companion to `thermal_requirements.md` (#38) · **Produced by:** rows of
 `data/literature_evidence.csv` (1,304 data rows, last changed 2026-12-05) with `variable` `instream_flow`, `depth` or
 `velocity`, 429 rows: data rows 687–1070 are #44's (1015–1070 from six sources read after the first draft); 121, 250,
 257, 264, 407, 497 and 498 are from earlier issues, and #44 recoded all but 407; 1146–1304 hold 38 later rows, 33
@@ -146,6 +146,9 @@ coho rows but names no species, so it is cited in the coho `none` notes, not cod
   - `instantaneous` rows (Tennant, DFO), because a monthly mean hides the low days;
   - `percentile` rows (Hatfield 2003), which need the daily distribution, and Bradford & Heinonen's Q50 (1027),
     a median, not a mean.
+
+  At gauges, `window_low_flow.md` (#227) gives each life-stage window's lowest day and lowest week (7-day minimum) by
+  year: nearer the `instantaneous` rows than a monthly mean, though not the same statistic.
 
   #42 found that the model overstates drought low flows, so a modelled month that clears a need in a dry year is
   weak evidence that the need was met.

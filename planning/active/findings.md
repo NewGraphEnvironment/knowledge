@@ -78,5 +78,5 @@ Per year, the 50 window-years agree to within 4.4e-6 m³/s (the table's six sign
 
 | Error | Resolution |
 |-------|------------|
-| `soul_published_tree`: "no such soul repo: '<empty>'" | Pass the soul checkout: `soul_published_tree ~/Projects/repo/soul` |
+| `soul_published_tree`: "no such soul repo: '<empty>'" | Pass the soul checkout's path as its first argument |
 | `wet::wet_hydat_path` is not exported | `tidyhydat::hy_default_db()`, with `HYDAT=` to name another copy |

@@ -220,7 +220,7 @@ window's own days of the year) with the monthly basis beside it. It writes 2,020
 `data/flow_window/segment_windows.parquet` for four groups (BULK 30,037 segments with flow, MORR 22,218, UFRA 30,522,
 COTR 20,480) and 41 windows. The BULK coho migration has no end (#31) and is skipped. There is no `pick` column,
 because wet's readers return none (NewGraphEnvironment/wet#177), and no 7-day minimum, because wet publishes mean days,
-not each year's days (#227).
+not each year's days; the 7-day minimum and dry years are at gauges in `window_low_flow.md` (#227).
 
 **How far the monthly basis sits from the daily one.** Over every row it is within 5 % on 75 %. For the chinook
 windows, the median and 90th-percentile gap over segments and both sources are:
@@ -246,8 +246,8 @@ little about a small stream.
 ## Caveats
 
 - **Both flow sources are 30-year means.** No dry year is in them, so the comparison is a normal late summer against a
-  normal year. How low flow gets in a window, and how far a dry year falls below the normal, is #227, which these
-  means cannot answer. The monthly basis is weakest on small basins (`research/chinook_stream_size.md`,
+  normal year. How low flow gets in a window, and how far a dry year falls below the normal, these means cannot
+  answer; `window_low_flow.md` (#227) measures both at gauges. The monthly basis is weakest on small basins (`research/chinook_stream_size.md`,
   `research/modelled_discharge.md`).
 - **Late summer is where one source reads high.** At wet's calibration gauges routed PCIC reads 17 % high in July
   and August and its balance within 6 % (NewGraphEnvironment/wet#6); a window flow mixes the two by each segment's

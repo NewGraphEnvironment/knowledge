@@ -10,11 +10,11 @@
 ### Resume
 
 ```
-Continue knowledge#310 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `310-backlog-move-26-low-flow-in-life-stage-w`,
+Continue knowledge#310 from its parked PWF baseline. Repo the main knowledge checkout, branch `310-backlog-move-26-low-flow-in-life-stage-w`,
 parked 2026-12-16 by `/planning-init knowledge#310 park review`, branched from origin/main at 2caf890.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd the main knowledge checkout && git fetch -q origin
 git worktree list | grep -F '[310-backlog-move-26-low-flow-in-life-stage-w]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-310 310-backlog-move-26-low-flow-in-life-stage-w and cd there
 git checkout 310-backlog-move-26-low-flow-in-life-stage-w   # fails: the branch is not on origin
@@ -74,3 +74,11 @@ mandate; the merge stays with me.
 - Wrote and ran `data-raw/window_low_flow.R`: 208 gauges, 62,000 window-years, 1,109 summary rows; the log names the commit, wet's version and commit, the site table's pin and HYDAT's release, and holds no home path; a rerun gave byte-identical output; one row recomputed by hand.
 - Commits: e0814e9, 952af8f, and the commit carrying the tables and log.
 - Next: Phase 2, the write-up.
+
+## Phases 2 and 3, 2026-12-16
+
+- The log gained the medians by basin size, and with them an era check (the 10th percentile over 1981–2010 alone, and the median first year), after small streams were seen to fall much further and their records to start in the late 1990s; the tables stayed byte-identical through both reruns.
+- Wrote `research/window_low_flow.md`, every figure checked against the log or the table (several first-draft sentences corrected: the chinook migration range, the large-river share, the monthly error's basin-size scope, the cause of 08EE003's 18 normal years). Its row in `research/README.md`; pointers in `chinook_window_flow.md`, `modelled_discharge.md` and `flow_requirements.md`; HYDAT's row in `inst/NOTICE.md` (OGL-Canada, read from the Water Survey of Canada's catalogue record, ef2161a8, which covers the historical data at 7,600 stations; the catalogue holds no record named HYDAT); the tables in `CLAUDE.md`.
+- Filed #448, the segment piece (decision 1a), and put its number into the write-up and the README row.
+- `public_sweep.py tree`: no hits, after scrubbing three home paths from `planning/active/`.
+- Next: Validation (tests, /code-check branch), archive, PR.

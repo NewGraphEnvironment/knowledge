@@ -1,7 +1,8 @@
 # Modelled discharge in BC: wet's published flow per FWA segment, and what it is built from
 
-**Verified:** 2026-10-27 for the first section, at the build the database holds; 2026-10-07 for the rest · **Issues:**
-#42, #89, NewGraphEnvironment/fwapg#5, NewGraphEnvironment/fwapg#6, NewGraphEnvironment/link#331 · **Produced by:** the
+**Verified:** 2026-10-27 for the first section, at the build the database holds; 2026-10-07 for the rest, bar the
+pointer to `window_low_flow.md` (2026-12-16) · **Issues:**
+#42, #227, #89, NewGraphEnvironment/fwapg#5, NewGraphEnvironment/fwapg#6, NewGraphEnvironment/link#331 · **Produced by:** the
 table comment and a count of `discharge.fwa_v1_segment_monthly` (build 2026-10-19T06:08:31Z from wet `94deeb5`, the
 wet#103 branch at 0.4.13, released as 0.4.14 at `42c3da7`), wet's `data/checks/pcic_routed_compare_20260717.txt` and `segment_output_20260717.txt` at that commit, and its
 `NEWS.md`; the first section's earlier reading was of wet `647767d` (v0.4.7) and build `acb820f`; before that, `fwapg/extras/discharge`
@@ -64,7 +65,9 @@ series, not of the published means. How far a dry year falls below normal comes 
 path (`wet_station_daily()`, `wet_window_stats(stats = c("mean", "min7"))`, departures through cd). At
 08EE013 and 08EE003 the Chinook spawning window (1 Aug – 15 Sep) was 58–82 % below its 1981–2010 mean in
 every year 2023–2026, and the 7-day minima 51–88 % below (wet's `research/station_flow_departure.md`).
-Monthly bias by region and season is wet#6.
+Monthly bias by region and season is wet#6. `window_low_flow.md` (#227) reads every window of the timing table at
+every natural gauge around BULK, MORR, UFRA and COTR: in a dry year (one in ten) a window keeps 46 to 84 % of its
+normal mean, and its lowest week 42 to 68 % of the normal lowest week, with small streams falling much further.
 
 **Who reads it.** This repo's evidence, grades and comparison read its `pick` (`knw_link_flow()`, `knw_link_segments()`,
 `knw_compare_rules()`). link reads it only for a bundle that sets `discharge_source: wet` (NewGraphEnvironment/link#331):
