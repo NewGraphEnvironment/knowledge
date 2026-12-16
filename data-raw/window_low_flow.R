@@ -27,7 +27,7 @@
 #     normals are means, as wet's are, and mean-based normals are pulled up by wet years, so the medians lead.
 #   - PLACE. Each gauge carries its HYDAT sub-sub-drainage (first four characters), whether it lies in the group
 #     (point in fwa_watershed_groups_poly, in BC Albers) and wet::wet_station_snap()'s lake-outlet flag, since a gauge
-#     below a large lake has damped low flows.
+#     below a large lake has damped low flows; the flag is NA where wet refused the gauge's snap.
 #   - BY SIZE. Low flow falls further on small streams, so the log also gives the medians by gross drainage area
 #     (under 100 km2, 100 to 1,000, 1,000 and over), lake outlets left out. Small gauges' records mostly start in the
 #     late 1990s, so their 10th percentile over every year weighs recent dry years more; the log also gives it over the
@@ -128,6 +128,9 @@ DBI::dbDisconnect(conn)
 st$snap_accepted <- snap$accepted[match(st$station_number, snap$station_number)]
 st$lake <- snap$lake[match(st$station_number, snap$station_number)]
 st$snap_accepted[is.na(st$snap_accepted)] <- FALSE
+# wet sets the lake flag on the segment it snapped to even where it refused the snap (area off by more than its
+# tolerance); a flag there is not the gauge's, so it is unknown (NA) and the gauge counts with the non-lake gauges
+st$lake[!st$snap_accepted] <- NA
 # the database is not named (no host in a public log); the placement it gave is, by md5, so a rerun on another
 # database or FWA load that moves a gauge's group, snap or lake flag shows in the run record
 cols_placed <- c("station_number", "gauge_wsg", "snap_accepted", "lake")
