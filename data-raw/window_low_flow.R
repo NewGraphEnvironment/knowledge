@@ -29,7 +29,9 @@
 #     (point in fwa_watershed_groups_poly, in BC Albers) and wet::wet_station_snap()'s lake-outlet flag, since a gauge
 #     below a large lake has damped low flows.
 #   - BY SIZE. Low flow falls further on small streams, so the log also gives the medians by gross drainage area
-#     (under 100 km2, 100 to 1,000, 1,000 and over), lake outlets left out.
+#     (under 100 km2, 100 to 1,000, 1,000 and over), lake outlets left out. Small gauges' records mostly start in the late
+#     1990s, so their 10th percentile over every year weighs recent dry years more; the log also gives it over the normal
+#     window-years alone, and the median first year.
 #   - NO HOME PATH. HYDAT's release comes from tidyhydat::hy_version(); its path is never printed.
 #
 # INPUT:  data/life_history_timing.csv; HYDAT (HYDAT= a path, else tidyhydat's default); wet's site boxes over HTTPS
@@ -228,14 +230,26 @@ by_window(summ[summ$lake %in% TRUE, , drop = FALSE], "lake outlets in the box")
 nl <- summ[!(summ$lake %in% TRUE), , drop = FALSE]
 nl$size_km2 <- as.character(cut(nl$drainage_area_gross_km2, c(0, 100, 1000, Inf), right = FALSE,
                                 labels = c("<100", "100-1000", ">=1000")))
+# a small gauge's record is mostly recent, so its 10th percentile over every year weighs recent dry years more than a
+# long record's does; the same percentile over the normal window-years alone (each gauge has at least 10) is the check
+yn <- yr[yr$year %in% normal_years & !is.na(yr$q_mean), , drop = FALSE]
+yn$normal_mean <- nl$normal_mean[match(do.call(paste, yn[keys_w]), do.call(paste, nl[keys_w]))]
+yn <- yn[!is.na(yn$normal_mean), , drop = FALSE]
+p10n <- vapply(split(100 * yn$q_mean / yn$normal_mean, do.call(paste, yn[keys_w])),
+               function(v) stats::quantile(v, 0.1, names = FALSE), numeric(1))
+nl$p10_normal <- unname(p10n[do.call(paste, nl[keys_w])])
 keys_s <- c("watershed_group_code", "species_code", "life_stage", "start", "end", "size_km2")
 by_size <- do.call(rbind, lapply(split(nl, nl[keys_s], drop = TRUE, lex.order = TRUE), function(s) {
   data.frame(s[1, keys_s], gauges = nrow(s), gauges_p10 = sum(!is.na(s$mean_pct_of_normal_mean_p10)),
              `mean/mean_p10` = round(med(s$mean_pct_of_normal_mean_p10), 2),
              `min7/mean` = round(med(s$min7_pct_of_normal_mean_median), 2),
-             `min7/min7_p10` = round(med(s$min7_pct_of_normal_min7_p10), 2), check.names = FALSE)
+             `min7/min7_p10` = round(med(s$min7_pct_of_normal_min7_p10), 2),
+             `mean/mean_p10_1981_2010` = round(med(s$p10_normal), 2), first_year = stats::median(s$first_year),
+             check.names = FALSE)
 }))
-cat("\nevery gauge in the box but lake outlets, by gross drainage area (km2): the median over gauges, as above\n")
+cat("\nevery gauge in the box but lake outlets, by gross drainage area (km2): the median over gauges, as above;",
+    "mean/mean_p10_1981_2010 is each gauge's 10th percentile over its normal window-years alone (10 to 30 of them),",
+    "and first_year the median first window-year\n")
 print(by_size[order(by_size$watershed_group_code, by_size$species_code, by_size$start,
                     match(by_size$size_km2, c("<100", "100-1000", ">=1000")), method = "radix"), ], row.names = FALSE)
 cat("\ngauges per group: in the box / in the group / lake outlets\n")
