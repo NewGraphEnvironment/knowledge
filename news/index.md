@@ -1,5 +1,22 @@
 # Changelog
 
+## knowledge 0.15.1
+
+- Store logs are written sanitized, and the four cred-built stores are
+  rebuilt so every check reads `ok`
+  ([\#430](https://github.com/NewGraphEnvironment/knowledge/issues/430):
+  [\#419](https://github.com/NewGraphEnvironment/knowledge/issues/419),
+  [\#420](https://github.com/NewGraphEnvironment/knowledge/issues/420)).
+  `scripts/0150-store.R` and `data-raw/store_key_map.R` take
+  `LOG=<path>` and write their own log: the home directory as `~`,
+  duckdb’s tempdir notice dropped, and no log where a per-user path
+  would survive. `coho`, `peace`, `bull_trout_grayling` and
+  `habitat_modelling` are rebuilt and pushed, and every
+  `0150 ACTION=check` row reads `ok`. Store builds and updates now need
+  `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"`: `markitdown` 0.1.6
+  and later runs the words of two-column pages together
+  (`research/pdf_reader.md`).
+
 ## knowledge 0.15.0
 
 - Workbook fish seen and not caught are no longer counted as caught, and
