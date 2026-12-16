@@ -1,5 +1,23 @@
 # Changelog
 
+## knowledge 0.14.1
+
+- Coho life history is read in six research files quoted from the `coho`
+  store
+  ([\#287](https://github.com/NewGraphEnvironment/knowledge/issues/287),
+  move 25 of
+  [\#309](https://github.com/NewGraphEnvironment/knowledge/issues/309)):
+  `research/coho_spawning.md`, `coho_incubation.md`, `coho_rearing.md`,
+  `coho_overwintering.md`, `coho_smolts.md` and
+  `coho_interior_fraser.md`, BC first, each claim a plain sentence and
+  the passage that carries it with its page. `0280` checks their 245
+  quotes (`QUOTED`), with the evidence and registry logs unchanged; five
+  rounds of a meaning audit read every statement against its page. The
+  NuSEDS corrections and our eDNA records
+  ([\#285](https://github.com/NewGraphEnvironment/knowledge/issues/285),
+  [\#289](https://github.com/NewGraphEnvironment/knowledge/issues/289))
+  were left for another move.
+
 ## knowledge 0.14.0
 
 - `fraser` is rebuilt through cred from `regions/fraser` and its nine
