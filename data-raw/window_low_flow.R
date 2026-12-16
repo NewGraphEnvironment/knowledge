@@ -46,7 +46,9 @@ pkgload::load_all(quiet = TRUE)
 options(warn = 1, width = 250)
 
 wet_sites_sha <- Sys.getenv("WET_SITES_SHA", "3600344ae25ca1e7aa9bfd48b361de70d9ff4161")
-if (!grepl("^[0-9a-f]{40}$", wet_sites_sha)) stop("WET_SITES_SHA must be a full commit (40 hex), not a ref", call. = FALSE)
+if (!grepl("^[0-9a-f]{40}$", wet_sites_sha)) {
+  stop("WET_SITES_SHA must be a full commit (40 hex), not a ref", call. = FALSE)
+}
 normal_years <- 1981:2010
 min_normal <- 10L
 min_p10 <- 20L
@@ -282,7 +284,8 @@ utils::write.csv(data.frame(knowledge_commit = commit, wet_version = wet_version
                             wet_sites_sha = wet_sites_sha, hydat_release = hydat_release,
                             groups = paste(groups, collapse = ";"),
                             windows = nrow(timing), stations = nrow(st), window_years = nrow(yr_out),
-                            gauge_windows = nrow(summ_out), placement_md5 = placement_md5, normal = paste(range(normal_years), collapse = "-"),
+                            gauge_windows = nrow(summ_out), placement_md5 = placement_md5,
+                            normal = paste(range(normal_years), collapse = "-"),
                             min_normal = min_normal, min_p10 = min_p10, min_frac = min_frac),
                  "data/window_low_flow_run.csv", row.names = FALSE, na = "")
 cat("\nwrote data/window_low_flow_gauge_years.csv", nrow(yr_out), "rows; data/window_low_flow_gauges.csv",
