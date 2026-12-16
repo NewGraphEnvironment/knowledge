@@ -8,7 +8,7 @@ writes each window-year's mean, 7-day minimum and minimum and each gauge-window'
 1981–2010 normal; `research/window_low_flow.md` reads them. Learned: a dry year takes far more off small streams than
 off large rivers, but the small gauges' records mostly start in the late 1990s, so part of that gap is era; and wet's
 lake-outlet flag is set even where it refused the gauge's snap, so it is read only on accepted snaps. Review ran four
-rounds and ended on an enumeration (a fifth, over the merge of v0.15.1, was clean) of the 15 places a run token, a reproduction claim, a log pointer or a copied figure
+rounds and ended on an enumeration of the 15 places a run token, a reproduction claim, a log pointer or a copied figure
 stands for something (`review-enumeration.md`); round 2's history fold removed a machine name from an unpushed
 planning note.
 
