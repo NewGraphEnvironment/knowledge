@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.15.0
 
 - Workbook fish seen and not caught are no longer counted as caught, and
   the site GeoPackages reproduce
