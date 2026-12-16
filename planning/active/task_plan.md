@@ -78,7 +78,7 @@ mechanism, decided by the planner and named here, not asked:
   in `findings.md` which lines reach which stream, whether child-process lines appear, and that
   `R/run_ledger.R` sources on its own. The raw files stay in the scratch directory and no real home or temp path is
   pasted into `findings.md` (`planning/active/` is swept for local paths): write "a per-user temp path".
-- [ ] Tests first, in `tests/testthat/test-run_ledger.R`. Fixtures build the home from `path.expand("~")` at run time
+- [x] Tests first, in `tests/testthat/test-run_ledger.R`. Fixtures build the home from `path.expand("~")` at run time
   or use a fake such as `/home/example`, never a literal home-directory path (the public sweep flags it outside
   `scripts/logs/` and `planning/archive/`). `.knw_log_sanitize(lines, home = path.expand("~"))`: (1) writes the
   home path as `~` wherever it occurs, only at a path boundary; (2) drops the whole eight-line notice block, every
@@ -89,20 +89,20 @@ mechanism, decided by the planner and named here, not asked:
   per-user temp path and a child-process line to stderr, through the relaunch, and asserts the written log is clean,
   the exit status is the child's, an existing `LOG` is refused, and a refusal writes no repo log and keeps the raw
   file.
-- [ ] `R/run_ledger.R`: the filter and the relaunch helper; wire `scripts/0150-store.R` (every action) and
+- [x] `R/run_ledger.R`: the filter and the relaunch helper; wire `scripts/0150-store.R` (every action) and
   `data-raw/store_key_map.R` to `LOG=` and update their header usage lines. Run each once with `LOG=` and compare the
   log with the same run's raw output (kept in the scratch directory): only the notice and the home path differ. A
   run of 0150 holds no home path unless one is injected, so also run a stub or a store given by an absolute path so
   the comparison can fail. `data-raw/store_key_map.R` refuses to run uncommitted and rewrites the tracked
   `data/zotero_key_map.csv` (whose `store_md5` `0154` checks): commit the script first and run it with
   `OUT=<scratch path>`.
-- [ ] The guard test, where `scripts/logs/` exists (skipped otherwise, as `test-tuning-report.R` does): a function
+- [x] The guard test, where `scripts/logs/` exists (skipped otherwise, as `test-tuning-report.R` does): a function
   over a directory returns the offending files, tested on a temp directory holding one leaky and one clean file; the
   real check is that no log under `scripts/logs/rag/` dated from 20261016 holds a home path or a per-user temp
   path. Land it in the same commit as the four sanitized logs.
-- [ ] Sanitize the four move-36 logs with the filter (the notice dropped, nothing else changed; `diff` them against
+- [x] Sanitize the four move-36 logs with the filter (the notice dropped, nothing else changed; `diff` them against
   `git show HEAD:<path>`).
-- [ ] Docs: `scripts/README.md`'s `0150` section and the key map's entry, and the working note on a push log (#290)
+- [x] Docs: `scripts/README.md`'s `0150` section and the key map's entry, and the working note on a push log (#290)
   in `CLAUDE.md`, say a log is written by `LOG=<path>`, sanitized, and that a hand-piped log is not. Grep both
   files for every other sentence that says how a store's log is written.
 

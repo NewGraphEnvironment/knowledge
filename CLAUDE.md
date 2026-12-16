@@ -349,7 +349,10 @@ attachment again and gives no sign (#217, 2026-11-21). From cred 0.9.0 a push's 
 manifest entry and the names of the others, and the push itself only the names; `0150 ACTION=push CONFIRM=TRUE` prints
 its dry run first, so each push log holds its own store's entry and names no other repository (#290). The entry's `branch` and `head_sha` are read with `git -C` on the store file's directory, so push
 from a checkout or worktree of the issue's branch holding a real `data/rag/` (a symlinked one resolves to the checkout
-it points into; #223). Citation keys are not unique across libraries (the same key names different
+it points into; #223). A log to be committed
+is written by the script, `LOG=<path>` on `0150` or `data-raw/store_key_map.R`, which writes the home directory as `~`,
+drops duckdb's tempdir notice and writes nothing where a home or per-user temp path would survive; a log piped by hand is
+not sanitized (#419). Citation keys are not unique across libraries (the same key names different
 papers in the personal and group libraries), so resolve a key inside the group
 (`groups.groupID = 4733734`), never across the whole database.
 
