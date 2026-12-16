@@ -242,7 +242,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 44 | #398 | 63: figures on the generated research pages (1 issue) | open | E | 13, 27, 46 | opus |
 | - [x] 45 | #407 | 64: already-filed reports get their missing data files (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/423 | W | 42 | sonnet |
 | - [ ] 46 | #413 | 65: generated research pages for the six other fitted keys (1 issue) | open | E | — | opus |
-| - [ ] 47 | #412 | 66: `research/flow_requirements.md` re-verified (1 issue) | open | AA | — | sonnet |
+| - [x] 47 | #412 | 66: `research/flow_requirements.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/443 | AA | — | sonnet |
 | - [x] 48 | #411 | 67: the public sweep's tree hits triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/434 | AB | — | sonnet |
 | - [ ] 49 | #414 | 68: one data bundle per key, a readiness test, example groups ranked from the data (1 issue) | open | E | 8, 27, 38, 44, 46 | fable then opus |
 | - [ ] 50 | #430 | 69: store logs written sanitized, the cred-built stores' checks read ok (2 issues) | open | W | 39 | sonnet |
@@ -1404,7 +1404,7 @@ pointer, or fold into `research/tuning/README.md`; one plan or one per key.
 
 ### 66. `research/flow_requirements.md` re-verified
 
-- [ ] Carried by move 47, #412
+- [x] Carried by move 47, #412 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/443)
 
 #412 (filed by the 2026-12-12 pass from the research-file check): 2,226 prose words, verified 2026-10-09 and flagged
 for age. The evidence table holds 38 more `instream_flow`, `depth` or `velocity` rows than the file names (data rows
