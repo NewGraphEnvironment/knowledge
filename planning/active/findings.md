@@ -100,6 +100,24 @@ Three blockers raised and folded: the guard's starting state, the capture of chi
   8 of 209 and `habitat_modelling` 36 of 514; the measure also flags a few that the old reader reads alike).
 - Filed: NewGraphEnvironment/cred#82.
 
+## The rebuild as pushed (2026-12-15)
+
+Built with `UV_CONSTRAINT` holding `markitdown==0.1.5`; every `check` row `ok`, no document dropped or added, the
+members left out as at move 39's updates, each manifest entry equal to the local file.
+
+| store | documents | chunks before -> after | words read worse by > 3 % / better by > 3 % (documents over 2,000 letters) |
+|---|---|---|---|
+| `coho` | 55 | 10,519 -> 10,508 | 0 / 0 |
+| `peace` | 115 | 18,181 -> 16,250 | 0 / 2 |
+| `bull_trout_grayling` | 209 | 31,431 -> 31,383 | 0 / 0 |
+| `habitat_modelling` | 514 | 91,381 -> 89,051 | 3 / 6 |
+
+- The measure: letters held in words of 4 to 19 letters, per document, published copy against rebuilt. The three worse
+  are older scans whose text layer 0.1.5 splits inside words (`mccart1970`, 10.6 %; a Francois Lake kokanee report,
+  7.4 %; a paper on spawning sockeye behaviour, 4.3 %). Either reading can be had again by rebuilding.
+- `peace`'s smaller chunk count is table padding: non-space characters 8,064,753 -> 8,067,238. Some table and plot text
+  reads more run together there (tokens over 25 characters 3,355 -> 3,949, no document over 3 %).
+
 ## Errors Encountered
 
 | Error | Resolution |

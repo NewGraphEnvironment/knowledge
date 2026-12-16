@@ -108,24 +108,24 @@ mechanism, decided by the planner and named here, not asked:
 
 ### Part B: #420, the stores' checks read ok
 
-- [ ] Precondition: Zotero has synced move 39's patches (a build before the sync takes the old attachment and gives
+- [x] Precondition: Zotero has synced move 39's patches (a build before the sync takes the old attachment and gives
   no sign). Pull each store to rebuild (`ACTION=query VERIFY=TRUE`) after comparing its local md5 with the bucket
   manifest (a copy goes stale after any push from another checkout).
-- [ ] Rebuild each with its whole build list from `scripts/README.md` (`ACTION=build STORE=<store> COLLECTIONS=<list>
+- [x] Rebuild each with its whole build list from `scripts/README.md` (`ACTION=build STORE=<store> COLLECTIONS=<list>
   OVERWRITE=TRUE LOG=scripts/logs/rag/<date>_0150_430_build_<store>.log`), the first logs written through Part A's
   fix and committed as written. Read each rebuild's dropped list and its document and chunk counts against the store
   it replaced; a rebuild re-reads every PDF, so a PDF the current reader finds no text in drops where an update kept
   it: name each in `findings.md`.
-- [ ] `ACTION=check` on each rebuilt store (`LOG=` again). Acceptance: every row `ok` for `bull_trout_grayling` and
+- [x] `ACTION=check` on each rebuilt store (`LOG=` again). Acceptance: every row `ok` for `bull_trout_grayling` and
   `habitat_modelling` (#420's outcome), and for `coho` and `peace` under a. A row of any other status stops that
   store's push and goes to the owner under `## Open decisions`.
-- [ ] `ACTION=push` per store (the dry run, then `CONFIRM=TRUE`), reading each push's result before any verified
+- [x] `ACTION=push` per store (the dry run, then `CONFIRM=TRUE`), reading each push's result before any verified
   connect (a failed push leaves the next connect to replace the local store with the bucket copy); the manifest entry
   equals the local file afterwards. If the push is refused by auto mode, say so once and hand the owner the bare
   command.
-- [ ] `data-raw/store_key_map.R` is rerun only if `fraser` changed (it is not rebuilt here): say so in the PR.
-- [ ] Update the document and chunk counts that `scripts/README.md`, `CLAUDE.md` and `NEWS.md` quote for a rebuilt
-  store (grep each store's name).
+- [x] `data-raw/store_key_map.R` is rerun only if `fraser` changed (it is not rebuilt here): say so in the PR. Not rerun.
+- [x] Update the document and chunk counts that `scripts/README.md`, `CLAUDE.md` and `NEWS.md` quote for a rebuilt
+  store (grep each store's name). None quotes a count for a rebuilt store.
 
 ## Phase 2: Review, archive, pull request
 

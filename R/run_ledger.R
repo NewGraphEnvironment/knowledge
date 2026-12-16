@@ -122,7 +122,8 @@ knw_run_ledger <- function(tune_dir, log_dir = "scripts/logs/habitat") {
   "^(\u2022|\\*) Secrets are lost\\.$",
   "^(\u2139|i) Run duckdb\\(shared_home = TRUE\\) ",
   "^(\u2139|i) Run duckdb\\(shared_home = FALSE\\) ",
-  "^(\u2139|i) See \\?duckdb_storage for details and alternatives\\.$")
+  "^(\u2139|i) See \\?duckdb_storage for details and alternatives\\.$"
+)
 
 # the home directory as given and as normalizePath() writes it, longest first
 .knw_log_homes <- function(home) {
@@ -152,8 +153,8 @@ knw_run_ledger <- function(tune_dir, log_dir = "scripts/logs/habitat") {
 }
 
 # which lines still hold a path that names a person or a machine's session: this home anywhere, any other account's home
-# written as a path (a URL's /home/ is not one), a per-user temp directory (a session's scratch under /tmp among them), and
-# a home written with dashes for its slashes, as a directory named for a working directory is
+# written as a path (a URL's /home/ is not one), a per-user temp directory (a session's scratch under /tmp among them),
+# and a home written with dashes for its slashes, as a directory named for a working directory is
 .knw_log_leaks <- function(lines, home = path.expand("~")) {
   leak <- grepl("(^|[\\s\"'`(=:<\\[]|file://)(/Users|/home)/[^/\\s\"']+", lines, perl = TRUE, useBytes = TRUE) |
     grepl("/var/folders/|/private/var/|/tmp/claude-[0-9]|/-(Users|home)-", lines, useBytes = TRUE)
