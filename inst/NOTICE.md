@@ -73,7 +73,7 @@ work under this repository's licence.
 ## Quotes from published sources
 
 `data/literature_evidence.csv` and `data/ip_model_registry.csv` quote short passages from the papers and reports
-each row cites, and the bull trout and grayling life history files of `research/` (`research/README.md` lists them),
+each row cites, and the bull trout, grayling and coho life history files of `research/` (`research/README.md` lists them),
 `research/coho_upper_fraser.md` and `research/kokanee_sockeye.md` the passages each statement cites, so that every value and statement can be checked against its source. The quoted
 text remains its authors'.
 

@@ -220,7 +220,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 22 | #306 | 31, 32: `0270`'s uploads and entities, `0150` on cred's item record and WAL read (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/340 | M | 20, 24 | opus |
 | - [x] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (1 issue; one member left unplaced at the gate, recorded in #307's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/363 | N | 20, 22 | fable then opus |
 | - [x] 24 | #308 | 34: the evidence gate passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/316 | O | — | sonnet |
-| - [ ] 25 | #309 | 35, 36: coho life history, upper Fraser coho records (3 issues) | open | P | 13, 20, 22, 23, 24, 29, 30, 31, 32, 34, 39 | opus |
+| - [x] 25 | #309 | 35: coho life history (1 issue; batch 36 left unplaced at the gate, recorded in #309's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/445 | P | 13, 20, 22, 23, 24, 29, 30, 31, 32, 34, 39 | opus |
 | - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 22, 23, 25, 29, 30, 31, 32, 47 | opus |
 | - [ ] 27 | #312 | 38, 39, 41: articles as hubs and spokes, the planning-method article, the terms a readability pass finds, where each network cuts (4 issues) | open | R | 13, 20, 22, 23, 25, 26, 29, 32 | fable then opus |
 | - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34, 35, 36, 39, 40, 42, 45 | opus |
@@ -242,7 +242,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 44 | #398 | 63: figures on the generated research pages (1 issue) | open | E | 13, 27, 46 | opus |
 | - [x] 45 | #407 | 64: already-filed reports get their missing data files (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/423 | W | 42 | sonnet |
 | - [ ] 46 | #413 | 65: generated research pages for the six other fitted keys (1 issue) | open | E | — | opus |
-| - [ ] 47 | #412 | 66: `research/flow_requirements.md` re-verified (1 issue) | open | AA | — | sonnet |
+| - [x] 47 | #412 | 66: `research/flow_requirements.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/443 | AA | — | sonnet |
 | - [x] 48 | #411 | 67: the public sweep's tree hits triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/434 | AB | — | sonnet |
 | - [ ] 49 | #414 | 68: one data bundle per key, a readiness test, example groups ranked from the data (1 issue) | open | E | 8, 27, 38, 44, 46 | fable then opus |
 | - [ ] 50 | #430 | 69: store logs written sanitized, the cred-built stores' checks read ok (2 issues) | open | W | 39 | sonnet |
@@ -325,7 +325,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 33 | #307 | two new literature stores: #304 (first piece; one member left unplaced at the gate) | 1 | collection names and parents; one store per collection; scope and build list; the counting rule offered to link | — | `0270`, `0150` build and push in one sitting, on the tooling batches 31 and 32 fix |
 | 34 | #308 | the evidence gate passes again: #282 | 1 | — | likely | every later `0280` run needs a gate that exits 0: move 20's quoted folds and batch 35 among them, so it waits on nothing |
 | 35 | #309 | coho life history: #287 | 1 | the topics, BC first | — | quoted from the `coho` store and checked by `0280`, which batch 34 makes pass |
-| 36 | #309 | upper Fraser coho records: #289, #285 | 2 | the Foundation's flags as a `v2` column, a separate table or `research/` only; whether to track the CU-DU decoder; the eDNA verdicts | — | both revise `research/coho_upper_fraser.md` and its records; batch 35 shares their NOTICE and index lines |
+| 36 | #309 | upper Fraser coho records: #289, #285 (left unplaced at move 25's gate) | 2 | the Foundation's flags as a `v2` column, a separate table or `research/` only; whether to track the CU-DU decoder; the eDNA verdicts | — | both revise `research/coho_upper_fraser.md` and its records; batch 35 shares their NOTICE and index lines |
 | 37 | #310 | low flow in life-stage windows: #227 | 1 | flag segments near a threshold, or ask wet for a dry-year ratio, with the gauge table in hand | — | its own analysis on wet's gauges; the window means are done |
 | 38 | #312 | articles as hubs and spokes, the planning-method article: #291, #1 | 2 | which articles are hubs; what the outcomes hub computes from; #1's section and menu entry, describing the report-priority pipeline as it stands while move 11 waits | — | one article menu, one navbar test, one site build |
 | 39 | #312 | terms the second readability pass finds: #299 | 1 | rebuild the method bundle with this move or with move 8's promotion | — | after the hubs settle where each term is first used; one bundle rebuild, one blind readability pass |
@@ -759,18 +759,19 @@ need it.
 
 ### 35. Coho life history
 
-- [ ] Carried by move 25, #309
+- [x] Carried by move 25, #309 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/445)
 
-#287: `research/coho_life_history.md` quoted from the `coho` store, as bull trout's and grayling's are, added to
+#287: coho life history quoted from the `coho` store, as bull trout's and grayling's are (six `research/coho_<topic>.md`
+files, decided at move 25's gate), added to
 `0280`'s `QUOTED_DEFAULT` and NOTICE's quotes row, audited for meaning per statement. Its quotes are checked by the
 gate batch 34 makes pass. Gate: the topics, BC first; whether the missing PDFs are filed first.
 
-**Touches:** a new `research/coho_life_history.md`, `scripts/0280-literature-verify.R`, `inst/NOTICE.md`,
-`research/README.md`, `data/coho_additions.csv`
+**Touches:** six new `research/coho_<topic>.md` files, `scripts/0280-literature-verify.R`, `inst/NOTICE.md`,
+`research/README.md` (and `data/coho_additions.csv` had the missing PDFs been filed first, which the gate declined)
 
 ### 36. Upper Fraser coho records
 
-- [ ] Carried by move 25, #309
+- [ ] Carried by move 25, #309; not done there: left unplaced at its gate (2026-12-15), which the next `/backlog-sweep` places
 
 #289 (our eDNA results as a fourth record set, read from our capture store's open results, and the records behind
 NAZR, FRAN and STUL checked against their sources) and #285 (the Pacific Salmon Foundation's NuSEDS corrections and
@@ -1403,7 +1404,7 @@ pointer, or fold into `research/tuning/README.md`; one plan or one per key.
 
 ### 66. `research/flow_requirements.md` re-verified
 
-- [ ] Carried by move 47, #412
+- [x] Carried by move 47, #412 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/443)
 
 #412 (filed by the 2026-12-12 pass from the research-file check): 2,226 prose words, verified 2026-10-09 and flagged
 for age. The evidence table holds 38 more `instream_flow`, `depth` or `velocity` rows than the file names (data rows
