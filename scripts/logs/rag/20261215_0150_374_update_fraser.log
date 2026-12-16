@@ -1,11 +1,3 @@
-duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmppfvFLk/duckdb
-This is removed when the R session ends.
-• Extensions are re-downloaded each session.
-• Secrets are lost.
-ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
-ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
-ℹ See ?duckdb_storage for details and alternatives.
 42 of 339 members left out:
   3CVKLDY8  NechakoWhiteSturgeonRecoveryInitiativeHome  (no live PDF)
   3FKL3EGF  nfcpNechakoRiver  (no live PDF)
@@ -51,58 +43,10 @@ This is removed when the R session ends.
   YZHA3UIJ  FisheriesSimpcw  (no live PDF)
 296 keys across 10 collections
 Taking several PDFs for 27 item(s): agraearthenvironmentallimited20021998Report (2), agraearthenvironmentalltd_1998120a (2), agraearthenvironmentalltd_1998Reconnaissance1 (2), agraearthenvironmentalltd_20001997Reconnaissance (2), agraearthenvironmentalltd_20011999Reconnaissance (2), aimecologicalconsultantsltd_1996CottonwoodRiver (2), aquaticresourcesltd_1999Reconnaissance1 (2), bcwatersurveysunitandcanada-bcfloodplainmappingprogram1984NechakoRiver (2), bcwatersurveysunitandcanada-bcfloodplainmappingprogram1996NaverHixon (2), canadianforestproductsltd_2005FishPassage (2), carmanahresearchltd_1998OverviewReport (2), cascadiabiologicalservices20021998Reconnaissance (2), cascadiabiologicalservicesltd_20021999Reconnaissance (2), cascadiabiologicalservicesltd_2002Reconnaissance1 (2), finsconsulting2002120000 (2), finsconsultingltd_2000Reconnaissance1a (2), guppyc_s_2006ConsolidatedMap (2), rjaforestryltd_1997FishFish (2), skr1999WatershedRestoration (2), skrconsultantsltd_1998FishFisha (2), skrconsultantsltd2007FishCollection (2), tritonenvironmentalconsultantsltd_1999Reconnaissance1b (2), tritonenvironmentalconsultantsltd_1999Reconnaissance1d (2), tritonenvironmentalconsultantsltd_2001Reconnaissance1 (2), tritonenvironmentalconsultantsltd_2002Reconnaissance1 (2), tritonenvironmentalconsultantsltd_2003Reconnaissance1a (2), westworthassociatesenvironmentalltd_IslePierre (2)
-duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmppfvFLk/duckdb
-This is removed when the R session ends.
-• Extensions are re-downloaded each session.
-• Secrets are lost.
-ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
-ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
-ℹ See ?duckdb_storage for details and alternatives.
-duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmppfvFLk/duckdb
-This is removed when the R session ends.
-• Extensions are re-downloaded each session.
-• Secrets are lost.
-ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
-ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
-ℹ See ?duckdb_storage for details and alternatives.
-duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmppfvFLk/duckdb
-This is removed when the R session ends.
-• Extensions are re-downloaded each session.
-• Secrets are lost.
-ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
-ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
-ℹ See ?duckdb_storage for details and alternatives.
 Ingesting 93 PDF(s) into data/rag/fraser.duckdb
 The PDF <_io.BytesIO object at 0x16f3132e0> contains a metadata field indicating that it should not allow text extraction. Ignoring this field and proceeding. Use the check_extractable if you want to raise an error in this case
-duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmppfvFLk/duckdb
-This is removed when the R session ends.
-• Extensions are re-downloaded each session.
-• Secrets are lost.
-ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
-ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
-ℹ See ?duckdb_storage for details and alternatives.
-duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmppfvFLk/duckdb
-This is removed when the R session ends.
-• Extensions are re-downloaded each session.
-• Secrets are lost.
-ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
-ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
-ℹ See ?duckdb_storage for details and alternatives.
 Store updated: data/rag/fraser.duckdb | added: 25 | replaced: 0 | removed: 0 | kept: 230 | docs: 255 | chunks: 37829
   Its md5 has changed: push it with crd_store_push(), or open it with crd_store_connect(verify = FALSE) until then, which would otherwise replace it with the copy the manifest describes. Reconnect any session that had it open.
-duckdb keeps downloaded extensions and secrets in a temporary directory:
-ℹ /var/folders/mg/h910y2c54fsc99qj74dyrjph0000gn/T//RtmppfvFLk/duckdb
-This is removed when the R session ends.
-• Extensions are re-downloaded each session.
-• Secrets are lost.
-ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
-ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
-ℹ See ?duckdb_storage for details and alternatives.
 230 documents before, 255 after: 25 added, 0 dropped
 Updated data/rag/fraser.duckdb. It is not in the bucket until ACTION=push.
 Warning message:

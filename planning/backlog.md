@@ -245,7 +245,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 47 | #412 | 66: `research/flow_requirements.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/443 | AA | — | sonnet |
 | - [x] 48 | #411 | 67: the public sweep's tree hits triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/434 | AB | — | sonnet |
 | - [ ] 49 | #414 | 68: one data bundle per key, a readiness test, example groups ranked from the data (1 issue) | open | E | 8, 27, 38, 44, 46 | fable then opus |
-| - [ ] 50 | #430 | 69: store logs written sanitized, the cred-built stores' checks read ok (2 issues) | open | W | 39 | sonnet |
+| - [x] 50 | #430 | 69: store logs written sanitized, the cred-built stores' checks read ok (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/446 | W | 39 | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
@@ -1464,7 +1464,7 @@ read the bundle in this move or a test holds the two to each other; the split in
 
 ### 69. Store logs written sanitized, the cred-built stores' checks read ok
 
-- [ ] Carried by move 50, #430
+- [x] Carried by move 50, #430 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/446)
 
 #419 and #420, both filed 2026-12-14 from move 35's (#382) runs. #419: a `0150`, `0156` or `data-raw/store_key_map.R`
 log carries the home path (cred and ragnar print a store's origin as an absolute path) and duckdb's per-session tempdir

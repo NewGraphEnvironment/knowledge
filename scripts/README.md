@@ -372,6 +372,17 @@ A report is reachable from more than one place; using only one axis misses repor
 - A push's dry run prints only the pushed store's manifest entry and the names of the others, and the push itself only
   the names (cred 0.9.0); `CONFIRM=TRUE` prints its dry run first, so each push log holds its own store's entry and
   names no other repository (#290)
+- **A log to be committed is written by the script**: add `LOG=scripts/logs/rag/<yyyymmdd>_<name>.log` to any
+  `ACTION`, and to `data-raw/store_key_map.R`. The script runs itself again with its output in a scratch file, writes
+  that to `LOG` with the home directory as `~` and duckdb's tempdir notice dropped, and exits with the run's status. It
+  refuses a `LOG` that exists, and writes none where a home or per-user temp path would survive, keeping the raw output
+  and naming the line (#419). A log piped by hand is not sanitized; `tests/testthat/test-run_ledger.R` holds every log
+  under `scripts/logs/rag/` from 20261016 to it
+- **Hold the PDF reader on every `build` and `update`:** `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"` before the
+  command. `ragnar` converts each PDF with the newest `markitdown`, and from 0.1.6 that runs the words of a two-column
+  page together (measured 2026-12-15, 0.1.6 to 0.1.10: one paper read as 4,863 words for 10,790). Nothing reports it:
+  the document count, the drops and `ACTION=check` all look right. A `query`, `check` or `push` reads no PDF. The
+  variable reaches `ragnar`'s worker processes, which a `py_require()` in the calling script does not
 - Replaced `0150`/`0151` (build), `0155` (query) and `0157` (sync) in September 2026; `cred` 0.3.0. Every action needs
   cred 0.13.0 and refuses an older one (the item record; the read with the `-wal`, 0.12.0; the push, 0.9.0; the
   compacting update, 0.8.1; a key resolved inside one library, 0.5.0)

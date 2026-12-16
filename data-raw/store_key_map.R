@@ -27,8 +27,11 @@
 #         scripts/0153-reports-to-zotero.py (its COLLECTIONS)
 # OUTPUT  data/zotero_key_map.csv, rewritten (OUT= to write it elsewhere); the counts by group on stdout
 # RUN     Rscript data-raw/store_key_map.R   (from the repo root, with this script committed; rerun after any build or
-#         update of fraser, before 0154)
+#         update of fraser, before 0154). LOG=scripts/logs/rag/<yyyymmdd>_<name>.txt writes the run's log, sanitized
+#         (R/run_ledger.R, #419); a log piped by hand is not.
 # ---------------------------------------------------------------------------
+source(file.path("R", "run_ledger.R"))
+.knw_log_relaunch()   # with LOG=, runs this script again and writes its output, sanitized, to LOG
 suppressMessages({library(DBI); library(dplyr); library(readr)})
 
 dirty <- system2("git", c("status", "--porcelain", "--", "data-raw/store_key_map.R"), stdout = TRUE)
