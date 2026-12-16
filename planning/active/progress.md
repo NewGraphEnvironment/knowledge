@@ -66,3 +66,16 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-15
+
+- Gate answer recorded (decision 1: a). `LOG=` on `0150` and `store_key_map.R`, the filter, the guard, four logs
+  cleaned (718d4b03, 71a339b0, b163bff6).
+- The first rebuild showed a newer PDF reader running words together; reader held for builds (54726165), cred#82 filed.
+- Four stores rebuilt, checked (every row `ok`) and pushed (92c0c74c).
+
+## Phase 2, 2026-12-15
+
+- `/code-check branch`: three rounds, ending clean (review-round1.md to review-round3.md, review-verdict.md).
+- `devtools::test()`: 3,250 passed, 0 failed, 4 skipped. Public sweep: tree and commits, no hits.
+

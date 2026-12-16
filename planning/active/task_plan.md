@@ -129,10 +129,10 @@ mechanism, decided by the planner and named here, not asked:
 
 ## Phase 2: Review, archive, pull request
 
-- [ ] `/code-check branch` (three rounds, or until a round finds nothing inside the previous fix); the public sweep
+- [x] `/code-check branch` (three rounds, or until a round finds nothing inside the previous fix); the public sweep
   `python3 data-raw/public_sweep.py` over the branch, and every new log read for home paths, host names and
   addresses.
-- [ ] `devtools::test()` with `NOT_CRAN=true` and `lintr::lint_package()`, as the repo does.
+- [x] `devtools::test()` with `NOT_CRAN=true` and `lintr::lint_package()`, as the repo does.
 - [ ] `/planning-archive`, then `/gh-pr-push`: the body closes #419 (and #420 and #430 under a or b; under c only
   #419), the move's backlog row ticked in `planning/backlog.md` (row 50 only; stale `0156` text elsewhere in that
   file is not this PR's), the cred request named in words.
@@ -144,9 +144,9 @@ mechanism, decided by the planner and named here, not asked:
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 **How each change is proved:** the filter by its tests and a whole-run test through the relaunch; the real runs by
