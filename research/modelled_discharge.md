@@ -67,7 +67,8 @@ path (`wet_station_daily()`, `wet_window_stats(stats = c("mean", "min7"))`, depa
 every year 2023–2026, and the 7-day minima 51–88 % below (wet's `research/station_flow_departure.md`).
 Monthly bias by region and season is wet#6. `window_low_flow.md` (#227) reads every window of the timing table at
 every natural gauge around BULK, MORR, UFRA and COTR: in a dry year (one in ten) a window keeps 46 to 84 % of its
-normal mean, and its lowest week 42 to 68 % of the normal lowest week, with small streams falling much further.
+normal mean, and its lowest week 42 to 68 % of the normal lowest week (the median over the gauges in each group's
+box), with small streams falling much further.
 
 **Who reads it.** This repo's evidence, grades and comparison read its `pick` (`knw_link_flow()`, `knw_link_segments()`,
 `knw_compare_rules()`). link reads it only for a bundle that sets `discharge_source: wet` (NewGraphEnvironment/link#331):

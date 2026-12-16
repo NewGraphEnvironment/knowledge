@@ -52,8 +52,10 @@ Climate Change Canada's National Water Data Archive (HYDAT, the release named in
 by `data-raw/window_low_flow.R` (#227). The archive's historical station data are the Water Survey of Canada's, whose
 [catalogue record](https://open.canada.ca/data/en/dataset/ef2161a8-b01d-4dfb-ad00-1a70f7c4073b) covers its historical
 data at over 7,600 stations. Contains information licensed under the
-[Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). The group each gauge lies
-in (`gauge_wsg`) is read from the Freshwater Atlas's watershed groups (above).
+[Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). Where each gauge sits in
+`data/window_low_flow_gauges.csv` (`gauge_wsg` and `in_group`, from the watershed groups; `snap_accepted` and `lake`,
+from the stream network, watersheds and lakes, by `wet::wet_station_snap()`) is derived from the BC Freshwater Atlas,
+under the Open Government Licence - British Columbia (above).
 
 ## BC Geographical Names
 

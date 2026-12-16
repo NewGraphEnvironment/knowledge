@@ -4,7 +4,8 @@
 segment piece is #448 · **Produced by:** `data-raw/window_low_flow.R` →
 `data/window_low_flow_gauge_years.csv`, `data/window_low_flow_gauges.csv`, `data/window_low_flow_run.csv` and the log
 `scripts/logs/flow_window/20261216_window_low_flow.txt` (knowledge cd140b5, wet 0.13.1 at 3600344, wet's site boxes at
-the same commit, HYDAT 2026-10-19; a second run gave byte-identical tables)
+the same commit, HYDAT 2026-10-19; a second run with the same script gave byte-identical tables and the same log
+bar its times and commit)
 
 **The answer.** At the natural gauges around BULK (Bulkley), MORR (Morice), UFRA (upper Fraser) and COTR (Cottonwood),
 a dry year (the driest year in ten) brings a life-stage window's mean flow down to 46 to 84 % of normal, depending on
@@ -118,7 +119,7 @@ as lake outlets (a lake of 100 ha or more within 3 km that drains half or more o
 in the summary. The 26 it could not place have no flag and count with the other gauges.
 In BULK's chinook spawning window the three lake outlets' lowest week is 74 % of the normal window mean against 52 % at
 the box's other 28 gauges, and a dry year's lowest week 67 % of the normal lowest week against 56 %. A segment below a
-lake should be read with the lake-outlet figures (the log's last table), not the box's.
+lake should be read with the lake-outlet figures (the log's lake-outlet table), not the box's.
 
 **The gauges inside each group read as their box does, where there are enough of them.** BULK holds 8 of its box's
 31 gauges; their dry-year chinook spawning window is 62 % of normal against 61 % over the box. MORR, UFRA and COTR
