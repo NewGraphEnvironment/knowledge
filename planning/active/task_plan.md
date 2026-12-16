@@ -50,9 +50,9 @@ No plan gate in this pane: a coordinator dispatched this park (`GATE=coordinator
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`; `test-data-dir.R` holds `data/`'s top level)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (`devtools::test()`; `test-data-dir.R` holds `data/`'s top level)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: the script refuses an uncommitted tree and its log names the commit, wet version and commit, and HYDAT release (Phase 1's checkbox); one summary row is recomputed by hand before any number is quoted (Phase 1); every number in `research/window_low_flow.md` is checked against the table or log line it comes from; the public sweep and the test suite pass.
