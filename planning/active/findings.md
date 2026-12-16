@@ -85,8 +85,24 @@ Three blockers raised and folded: the guard's starting state, the capture of chi
   and a home written with dashes); they are refused like other temp paths.
 - A home path cut by a table's `…` is rewritten (`~…`) rather than refused, so `query` can be logged.
 
+## The PDF reader (found at the first rebuild, 2026-12-15)
+
+- A rebuild re-reads every PDF with the newest `markitdown` (0.1.10), which `ragnar` takes unpinned. From 0.1.6 it runs
+  the words of a two-column page together. One article: 0.1.3 to 0.1.5 read 10,790 tokens (mean length 5.7); 0.1.6 to
+  0.1.10 read 4,863 (13.6).
+- The first `coho` rebuild: 55 documents, none dropped, `check` all `ok`, 10,519 to 11,357 chunks, documents with over
+  3 % of tokens longer than 25 characters 3 to 8. The plan's acceptance (every row `ok`, the dropped list) passed it.
+  Not pushed.
+- `reticulate::py_require()` in the calling script did not reach ragnar's `mirai` workers. `UV_CONSTRAINT` naming
+  `markitdown==0.1.5` did: `coho` at 10,508 chunks, 656,779 words against 656,973, 3 flagged documents as before,
+  `check` 55 of 55 `ok`. Held in `scripts/uv_constraints.txt`; no script sets it.
+- The published stores already hold some such documents from earlier updates (by the same measure, `bull_trout_grayling`
+  8 of 209 and `habitat_modelling` 36 of 514; the measure also flags a few that the old reader reads alike).
+- Filed: NewGraphEnvironment/cred#82.
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
 | the published soul tree has no `coordinator_gate.sh check-plan` | the open-decisions section was written to the shape by hand (numbered at the margin, lettered options indented) |
+| The first rebuild of `coho` and `peace` passed the plan's checks with a degraded reader | compared per document with the published store; reader held; the runs' logs removed uncommitted |
