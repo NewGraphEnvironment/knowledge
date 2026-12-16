@@ -1,0 +1,105 @@
+report_id,site_key,species,sampling_method,method_number,haul_pass,total_number,comments,n_rows,observation_method
+16843,16843:18,RB,VO,1,,1,ALEVIN OBSERVED.,1,TRUE
+17119,17119:8,NFC,EF,,,,one unknown species observed. Possibly LKC,1,FALSE
+17503,17503:11,BT,VO,,,1,"One BT (about 30 cm) sighted in shallow pool, moved to another pool downstream.",1,TRUE
+18417,18417:1,NFC,EF,,,0,no fish caught/observed,2,FALSE
+18417,18417:2,NFC,EF,,,0,no fish caught/observed,2,FALSE
+18417,18417:3,NFC,EF,,,0,no fish caught/observed,2,FALSE
+18417,18417:3,NFC,MT,,,0,no fish caught/observed,2,FALSE
+18830,18830:1,NFC,EF,,,0,no fish caught/observed,1,FALSE
+18830,18830:1,NFC,MT,,,0,no fish caught/observed,1,FALSE
+18830,18830:12,NFC,EF,,,0,no fish caught/observed,1,FALSE
+18830,18830:13,NFC,EF,,,0,no fish caught/observed,1,FALSE
+18830,18830:2,NFC,EF,,,0,no fish caught/observed,1,FALSE
+18830,18830:3,NFC,EF,,,0,no fish caught/observed,1,FALSE
+18830,18830:5,NFC,EF,,,0,no fish caught/observed,1,FALSE
+18830,18830:6,NFC,EF,,,0,no fish caught/observed,1,FALSE
+42618,42618:2,No Fish Caught,electrofishing,,,,No fish observed,1,FALSE
+42618,42618:3,No Fish Caught,electrofishing,,,,No fish observed,1,FALSE
+42618,42618:4,No Fish Caught,electrofishing,,,,No fish Observed,1,FALSE
+42618,42618:5,No Fish Caught,electrofishing,,,,One dead 15cm Rainbow Trout observed,1,FALSE
+42639,42639:25,Coho Salmon,electrofishing,1,1,2,Abundant juvenille salmonids observed.,1,FALSE
+42639,42639:283,Unidentified Species,visual observation above water,,,,Fish visually observed,1,TRUE
+48977,48977:1,BT,EF,,,1,"Only targeted BT, RB, GR; other species were not captured",1,FALSE
+48977,48977:2,BT,EF,,,2,"Only targeted BT, RB, GR; other species were not captured",1,FALSE
+48977,48977:3,BT,EF,,,1,"Only targeted BT, RB, GR; other species were not captured",1,FALSE
+48977,48977:4,BT,EF,,,1,"Only targeted BT, RB, GR; other species were not captured",1,FALSE
+48977,48977:5,BT,EF,,,1,"Only targeted BT, RB, GR; other species were not captured",1,FALSE
+49110,49110:3,WSU,EF,2,1,1,only measured one (other three were visual observation),1,FALSE
+50497,50497:1,Rainbow Trout,visual observation above water,1,1,2,"Spawning pair observed under WCB. Many recently emerged fry observed - likely RB, no other trout documented in watershed.",1,TRUE
+51767,51767:8,Rainbow Trout,electrofishing,1,1,7,"Observed 7 rainbow trout, approximately 90-160mm FL. Not captured or measured.",1,FALSE
+51793,51793:1,Burbot,electrofishing,1,1,1,Observed while electrofishing,1,FALSE
+51793,51793:1,Longnose Dace,electrofishing,1,1,20,Observed while electrofishing,1,FALSE
+52772,52772:1,Mountain Whitefish,electrofishing,2,4,1,"L5, scared off adult SU",1,FALSE
+52772,52772:1,Mountain Whitefish,electrofishing,2,4,2,"L5, scared off adult SU",1,FALSE
+52772,52772:1,Mountain Whitefish,electrofishing,2,5,1,L5 boat electroshocking- scared 4 adult MW,1,FALSE
+52772,52772:1,Mountain Whitefish,electrofishing,2,6,1,L5 boat electroshocking - scared 2 adult MW and 2 juvenile MW,1,FALSE
+52772,52772:1,Mountain Whitefish,electrofishing,2,8,1,"L5 boat electroshocking, scared 5 juvenile MW",1,FALSE
+52772,52772:11,Arctic Grayling,electrofishing,2,1,1,Upstream Berm scare,1,FALSE
+52772,52772:11,Bull Trout,electrofishing,2,1,1,Upstream Berm scare,1,FALSE
+52772,52772:11,Mountain Whitefish,electrofishing,2,1,6,Upstream Berm scare,1,FALSE
+52772,52772:14,Bull Trout,electrofishing,2,1,1,Cell 4 Berm 2 fish scare,1,FALSE
+52772,52772:14,Redside Shiner,electrofishing,2,1,1,Cell 4 Berm 2 fish scare,1,FALSE
+52772,52772:14,longnose sucker,electrofishing,2,1,1,Cell 4 Berm 2 fish scare,1,FALSE
+52772,52772:14,no Fish Caught,electrofishing,2,1,0,Upstream Berm scare,1,FALSE
+52772,52772:19,No Fish Caught,electrofishing,2,1,0,cell 1 fish scare total seconds on 1 fish scare pass 10879 s data format will not except effort beyond 9999 s,1,FALSE
+52772,52772:19,no Fish Caught,electrofishing,2,1,0,cell 1 fish scare total seconds on 1 fish scare pass 10879 s data format will not except effort beyond 9999 s,1,FALSE
+52772,52772:25,No Fish Caught,electrofishing,2,1,0,Cell 1 Berm 4 Fish scare,1,FALSE
+52772,52772:26,No Fish Caught,electrofishing,2,1,0,Cell 1 fish scare,1,FALSE
+52772,52772:26,no Fish Caught,electrofishing,2,2,0,Cell 1 fish scare,1,FALSE
+52772,52772:3,Bull Trout,electrofishing,2,1,1,"outsisde of causeway- fish scare, scared off 3 MW and 1 LSU",1,FALSE
+52772,52772:3,Mountain Whitefish,electrofishing,2,1,2,outsisde of causeway- fish scare,1,FALSE
+52772,52772:38,Mountain Whitefish,electrofishing,2,3,1,Cell 2- 2 CCG observed,1,FALSE
+52772,52772:38,Mountain Whitefish,electrofishing,2,3,2,Cell 2- 2 CCG observed,1,FALSE
+52772,52772:38,Slimy Sculpin,electrofishing,2,2,2,"Cell 2- observed 3 MW, 10 CCG",1,FALSE
+52772,52772:38,Slimy Sculpin,electrofishing,2,4,3,Cell 2- 3 CCG observed,1,FALSE
+52772,52772:39,Mountain Whitefish,electrofishing,2,1,5,"L5 Causeway twinning, 1 MW adult observed not caught",1,FALSE
+52772,52772:39,Mountain Whitefish,electrofishing,2,2,3,"L5 Causeway twinning, 1 MW adult observed not caught",1,FALSE
+52772,52772:39,Mountain Whitefish,electrofishing,2,3,3,"L5 Causeway twinning, 1 MW adult observed not caught",1,FALSE
+52772,52772:39,No Fish Caught,electrofishing,2,1,0,"L5 Causeway twinning, 1 MW immature observed not caught",1,FALSE
+52772,52772:39,No Fish Caught,electrofishing,2,1,0,"L5 Causeway twinning, 3 MW adult observed not caught",1,FALSE
+52772,52772:39,No Fish Caught,electrofishing,2,2,0,"L5 Causeway twinning, 1 adult MW observed not caught",1,FALSE
+52772,52772:40,Mountain Whitefish,electrofishing,2,1,3,"L5 Causeway twinning, 1 adult MW and 1 Juv MW observed not caught",1,FALSE
+52772,52772:40,Mountain Whitefish,electrofishing,2,1,4,"L5 Causeway twinning, 1 CC adult and 1 MW adult observed not caught",1,FALSE
+52772,52772:40,Mountain Whitefish,electrofishing,2,3,1,"L5 Causeway twinning, 1 MW adult observed not caught",1,FALSE
+52772,52772:40,Mountain Whitefish,electrofishing,2,3,1,"L5 Causeway twinning, 1 juvenile SU observed but not caught",1,FALSE
+52772,52772:42,Mountain Whitefish,electrofishing,2,1,1,boat electroshocking scared 1 juvenile MW,1,FALSE
+52772,52772:42,Mountain Whitefish,electrofishing,2,2,1,"boat electroshocking downstream side of berm, 1 CC and 4 MW observed",1,FALSE
+52772,52772:42,Slimy Sculpin,electrofishing,2,2,1,"boat electroshocking downstream side of berm, 1 CC and 4 MW observed",1,FALSE
+52772,52772:42,no Fish Caught,electrofishing,2,1,0,boat electroshocking Right bank first scare,1,FALSE
+52772,52772:42,no Fish Caught,electrofishing,2,1,0,boat electroshocking Right bank second scare 1 juvenile MW scared away,1,FALSE
+52772,52772:42,no Fish Caught,electrofishing,2,2,0,boat electroshocking Right bank first scare,1,FALSE
+52772,52772:42,no Fish Caught,electrofishing,2,2,0,boat electroshocking Right bank second scare,1,FALSE
+52772,52772:42,no Fish Caught,electrofishing,2,3,0,boat electroshocking Right bank first scare,1,FALSE
+52772,52772:42,no Fish Caught,electrofishing,2,3,0,boat electroshocking Right bank second scare,1,FALSE
+52772,52772:43,Mountain Whitefish,electrofishing,2,3,1,1 juvenile MW observed,1,FALSE
+52772,52772:44,No Fish Caught,electrofishing,2,3,0,"upstream right bank coffer dam, observed 1 MW juvenile",1,FALSE
+52772,52772:5,Mountain Whitefish,electrofishing,2,1,1,boat elctroshockin g- fish scare,1,FALSE
+52772,52772:6,Mountain Whitefish,electrofishing,2,3,1,boat elctroshockin g- fish scare,1,FALSE
+52772,52772:6,Northern Pikeminnow,electrofishing,2,1,1,boat elctroshockin g- fish scare,1,FALSE
+52772,52772:6,Redside Shiner,electrofishing,2,3,1,"boat elctroshockin g- fish scare, 1 MW juvenile missed",1,FALSE
+52772,52772:6,no Fish Caught,electrofishing,2,2,0,boat elctroshockin g- fish scare,1,FALSE
+52772,52772:7,Bull Trout,electrofishing,2,1,1,"upstream side of berm and across channel, 1 MW juvenile scared off",1,FALSE
+52772,52772:7,Largescale Sucker,electrofishing,2,3,1,"upstream side of rb causeway, scared off /missed one RSC adult, 1 YOY MW and 1 adult LSU",1,FALSE
+52772,52772:8,Mountain Whitefish,electrofishing,2,1,1,"L5 Causeway, 1 CC missed",1,FALSE
+52772,52772:90,No Fish Caught,electrofishing,2,1,0,Cell F ( water too deep- observed 2 fish- unable to net ),1,FALSE
+52789,52789:1,Rainbow Trout,electrofishing,1,1,3,Observed 2 more RB.,1,FALSE
+52789,52789:2,Rainbow Trout,electrofishing,1,1,2,RB caught upstream of culvert. Unidentified fish visually observed.,1,FALSE
+52804,52804:109,Unidentified Species,electrofishing,1,1,1,unidentified fish observed near confluene with 236-313100-22400,1,FALSE
+52804,52804:166,Unidentified Species,electrofishing,1,1,1,observed not caught.,1,FALSE
+52804,52804:23,Unidentified Species,electrofishing,1,1,1,Sampling upstream from the Coalmine FSR crossing. I unidentified salmonid observed at culvert outlet.,1,FALSE
+52804,52804:44,Unidentified Species,electrofishing,1,1,1,1 unidentified fish observed at UTM provided.,1,FALSE
+52804,52804:72,Bull Trout,electrofishing,1,1,1,"sculpins, rainbow trout and salmonids visually observed during sampling near the Tumuch RSR.",1,FALSE
+52804,52804:97,Unidentified Species,electrofishing,1,1,1,I fish observed immediately downstream of culvert crossing on Sande FSR.,1,FALSE
+54161,54161:120,Rainbow Trout,minnow trapping,1,1,4,"The larger RB was visually observed, not trapped.",1,FALSE
+54161,54161:14,Rainbow Trout,electrofishing,1,1,1,observed but not captured,1,FALSE
+54161,54161:98,Rainbow Trout,visual observation above water,1,1,1,observed in culvert outlet pool,1,TRUE
+56979,56979:3,Unidentified Species,electrofishing,1,1,1,Unidentified fish observed but could not be captured.,1,FALSE
+56979,56979:4,Unidentified Species,electrofishing,1,1,1,Unidentified fish observed but could not be captured.,1,FALSE
+58468,58468:1,Unidentified Species,electrofishing,,1,3,Fish were only sited as it was a scare pass and no fish were actually caught. They were most likely Rainbow Trout,1,FALSE
+58468,58468:3,Unidentified Species,electrofishing,,1,5,Fish were only sites as is was a scare pass and no fish were actually caught. They were most likely Rainbow Trout,1,FALSE
+58778,58778:3,Arctic Grayling,electrofishing,1,1,2,"1 fish observed, 1 caught.",1,FALSE
+58778,58778:3,Rainbow Trout,electrofishing,1,1,1,Observed but not caught. Slightly less than 100mm,1,FALSE
+58778,58778:3,Unidentified Species,electrofishing,1,1,1,Observed but not caught jumping upstream,1,FALSE
+58812,58812:1,Bull Trout,visual observation above water,,,2,2 juvenile bull trout observed in off-channel water intake pond,1,TRUE
+62266,62266:15,Chub (General),dip netting,1,2,20,Dipnetted 50m section for ~20min. Couldn't net fish d/t difficult access in R3. Schools of CBC (likely RSC) observed in R3.,1,FALSE

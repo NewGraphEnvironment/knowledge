@@ -480,7 +480,14 @@ fishless. Run on five groups (PINE, COTR, UNTH, LNTH, UPCE; #5).
   with recorded effort is `"derived"`. Blank counts are **not** treated as zero. Either way a site
   is NFC only if **no record there caught anything**: editions before 2016 record NFC per trap or
   pass, and a site with one empty trap beside a full one is `nfc_conflict`, not NFC. **`nfc = NA` means the
-  site has no Step 2 record at all** (a location with no fish-collection rows), not FALSE.
+  site has no Step 2 record at all** (a location with no fish-collection rows), not FALSE. Fish seen and not caught
+  are no catch (#403): `0220` passes `data/fiss_seen_rows.csv` (the rows a word search over the comments finds, bar those recorded by
+  an observation method, each with its reading) to `knw_fiss_nfc()`, which also reads a row recorded by an observation method as seen. A site whose only fish
+  were seen is NFC, with `nfc_source = "seen"` unless a no-fish entry was also made there ("submitted"), and `fish_seen`
+  marks every site where fish were seen. `0220` refuses
+  uncommitted changes to its script, the package code under `R/` (all of it: `load_all()` sources it), the codes table, the seen list and the group's fetch
+  log, manifest and reports file, and pins the GeoPackage's `last_change` to the last commit touching them, so a rerun on
+  unchanged workbooks writes the same bytes (#402); commit parser work before running it.
   Writes `fiss_xls_parse_log.csv` (one row per workbook × step, with a `status` naming why a step
   yielded nothing: no_sheet_match for tissue-data and summary workbooks, no_header, no_rows …,
   plus `header_row` and the edition `banner`), then the site tables, then `fiss_xls_reconcile.csv`.
@@ -522,7 +529,9 @@ Sites outside the linked group are expected — a submission spans groups — an
 `0220` writes one group at a time; `0225` puts every group's no-fish sites in one layer for report repos (#17, #248).
 
 - **`data/nfc.gpkg`** (layer `nfc`, BC Albers): the rows of each group's `fiss_sites_<wsg>.gpkg` with `nfc` TRUE, every
-  column kept, sorted by group and `site_key`.
+  column kept, sorted by group and `site_key`. `nfc` means no fish caught, so a site whose only fish were seen is in it
+  (`nfc_source` "seen", or "submitted" where a no-fish entry was also made); a reader taking the layer as absence drops
+  the rows with `fish_seen` TRUE (#403).
 - **`data/nfc_coverage.gpkg`** (layer `nfc_coverage`): one Freshwater Atlas watershed-group polygon per group `0220` has
   parsed, so a place with no point reads as "not parsed here" or "parsed, none placed", never as fish present. Its
   counts: `n_workbooks` parsed, `n_sites` and `n_nfc` over every site in those workbooks wherever it lies (a submission

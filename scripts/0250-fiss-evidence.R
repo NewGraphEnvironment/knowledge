@@ -46,12 +46,23 @@
 #   - ESTIMATES (#391): a Step 2 total that is fractional, or any total at a site with one, is an estimate (report
 #     17042 estimated its high-abundance sites from a subsample), withheld from every count and kept as n_estimated in
 #     data/fiss_site_species.csv; `step2_estimates_withheld` holds them to a count taken straight from the forms.
+#   - SEEN FISH (#403): fish seen and not caught are no catch. They reach the forms three ways: a Step 2 total whose
+#     comment says some or all were only seen (data/fiss_seen_rows.csv, read row by row; with fish a comment names
+#     beyond its row), a Step 2 row whose method is an observation (snorkel, visual observation), and Step 3 fish
+#     recorded by one (blank-method fish that inherit one included). They leave the counts after method inheritance
+#     and the FDIS dedupe, so neither moves, and never reach the evidence or the label comparison. In
+#     data/fiss_site_species.csv a unit keeps its row with n_caught the fish in hand (blank where every fish was seen)
+#     and n_seen the fish seen: the larger of its Step 2 seen fish (in totals and beyond them) and its Step 3
+#     observation fish, as n_caught takes the larger of counted and measured. n_seen is per unit and not additive
+#     across methods: one fish can be recorded under two (51767:8's electrofishing row and its fish seen from above
+#     the water). `step2_seen_withheld` holds the Step 2 seen fish to a count taken from the list and the forms.
 #
 # INPUT:  data/<wsg>/fiss_step3_fish_<wsg>.csv, fiss_step2_fishcoll_<wsg>.csv,
 #         fiss_sites_<wsg>_all.csv (from 0220, every group that has them), each group read only when its
 #         fiss_xls_reconcile.csv passed every check;
 #         data/fdis/build/{sites,fish}.rds (from 0230); data/fdis_size_breaks.csv;
-#         data/fdis_species_codes.csv. Placement in the fwapg database (PG* environment variables).
+#         data/fdis_species_codes.csv; data/fiss_seen_rows.csv (#403).
+#         Placement in the fwapg database (PG* environment variables).
 # OUTPUT: data/fiss_evidence.csv            site x species x class x method, fdis shape plus
 #                                           `source` and `method`
 #         data/fiss_fdis_overlap.csv        per report: electrofished fish, fish matched in
@@ -62,7 +73,7 @@
 #         data/fiss_site_species.csv        every site x species x method, all species, whether its Step 1 site
 #                                           exists (`step1`), the Step 1 date, the
 #                                           Step 2 dates in and out, UTM, fish caught, the totals estimated
-#                                           (n_estimated, #391) and the FDIS judgement:
+#                                           (n_estimated, #391), the fish seen (n_seen, #403) and the FDIS judgement:
 #                                           data-raw/workbook_bcfishobs_class.R's input (#333)
 # RUN:    Rscript scripts/0250-fiss-evidence.R   (after 0220 for each group and 0230, repo root)
 # ---------------------------------------------------------------------------
@@ -200,6 +211,16 @@ counts <- step2 |>
          total_estimated = if_else(estimated, total_number, NA_real_),
          total_number = if_else(estimated, NA_real_, total_number),
          min_length_mm = num(min_length_mm), max_length_mm = num(max_length_mm))
+# fish seen and not caught (#403), read once one group per report is taken, so a report parsed in two groups is read
+# once; .knw_fiss_seen() stops on a line that matches no form row. Marked here and withheld after method inheritance
+# and the FDIS dedupe, which read every row as entered
+seen_rows <- read_csv("data/fiss_seen_rows.csv", col_types = cols(.default = "c"), na = "", show_col_types = FALSE)
+# every report is read here, so a line of a report no group parsed is a stale line, not another group's
+stale <- setdiff(unique(str_squish(seen_rows$report_id)), unique(str_squish(step2_all$report_id)))
+if (length(stale)) stop("data/fiss_seen_rows.csv names reports no group parsed: ", paste(stale, collapse = ", "),
+                        call. = FALSE)
+seen_read <- .knw_fiss_seen(step2, seen_rows, species_codes$code[species_codes$catch_class %in% "zero_catch"])
+counts <- counts |> mutate(n_seen = seen_read$n_seen, all_seen = seen_read$all_seen)
 # 1,143 Step 3 fish record no method. Where Step 2 names exactly one method for that species
 # at the site (else for the site), it is theirs; otherwise the fish stay under a blank method
 # rather than a guessed one. Per species first: a site that angled BT and trapped RB still
@@ -260,6 +281,10 @@ write_csv(overlap, "data/fiss_fdis_overlap.csv", na = "")
 # at a site that is an FDIS survey, a fish with no method is taken as electrofished too
 drop_fdis <- function(d) d |> mutate(in_fdis = site_key %in% in_fdis_sites & (is_ef(method) | is.na(method)))
 fish <- drop_fdis(fish); counts <- drop_fdis(counts)
+# what was caught: a total less its seen fish, and nothing of a row whose every fish was seen (NA, never 0); a Step 3
+# fish recorded by an observation method, its own or inherited, was seen (#403)
+counts <- counts |> mutate(total_caught = if_else(all_seen, NA_real_, total_number - coalesce(n_seen, 0)))
+fish <- fish |> mutate(seen = .knw_fiss_observation(method))
 message(sprintf("FDIS overlap: %d sites, %d electrofished fish dropped (%d matched by length)",
                 length(in_fdis_sites), sum(fish$in_fdis), sum(matched$n_matched)))
 
@@ -281,25 +306,42 @@ ss_rows <- function(d) {
 ss_counts <- ss_rows(counts) |>
   group_by(across(all_of(key_ss))) |>
   summarise(report_id = first(report_id), wsg = first(wsg), in_fdis = any(in_fdis),
-            n_counted = if (all(is.na(total_number))) NA_real_ else sum(total_number, na.rm = TRUE),
+            n_counted = if (all(is.na(total_caught))) NA_real_ else sum(total_caught, na.rm = TRUE),
+            n_seen_s2 = if (all(is.na(n_seen))) NA_real_ else sum(n_seen, na.rm = TRUE),
             n_estimated = if (all(is.na(total_estimated))) NA_real_ else sum(total_estimated, na.rm = TRUE),
             date_in = suppressWarnings(min(parse_date(date_in), na.rm = TRUE)),
             date_out = suppressWarnings(max(parse_date(date_out), na.rm = TRUE)), .groups = "drop")
 ss_fish <- ss_rows(fish) |>
   group_by(across(all_of(key_ss))) |>
-  summarise(report_id = first(report_id), wsg = first(wsg), in_fdis = any(in_fdis), n_measured = n(),
-            .groups = "drop")
+  summarise(report_id = first(report_id), wsg = first(wsg), in_fdis = any(in_fdis), n_measured = sum(!seen),
+            n_seen_s3 = sum(seen), .groups = "drop")
+# fish a comment names as seen beyond its row's total (#403), a unit of their own where no row records them
+ss_beyond <- seen_read$beyond |>
+  mutate(species_code = to_code(species), method = method_of(sampling_method),
+         in_fdis = site_key %in% in_fdis_sites & is_ef(method)) |>
+  ss_rows() |>
+  inner_join(select(owner, report_id, wsg = owner), by = "report_id") |>
+  group_by(across(all_of(key_ss))) |>
+  summarise(report_id_b = first(report_id), wsg_b = first(wsg), in_fdis_b = any(in_fdis),
+            n_seen_beyond = sum(n_seen), .groups = "drop")
 site_species <- full_join(ss_counts, ss_fish, by = key_ss, suffix = c("", "_s3")) |>
-  mutate(report_id = coalesce(report_id, report_id_s3), wsg = coalesce(wsg, wsg_s3),
-         in_fdis = coalesce(in_fdis, FALSE) | coalesce(in_fdis_s3, FALSE),
+  full_join(ss_beyond, by = key_ss) |>
+  mutate(report_id = coalesce(report_id, report_id_s3, report_id_b), wsg = coalesce(wsg, wsg_s3, wsg_b),
+         in_fdis = coalesce(in_fdis, FALSE) | coalesce(in_fdis_s3, FALSE) | coalesce(in_fdis_b, FALSE),
          n_measured = coalesce(n_measured, 0L),
          n_caught = if_else(is.na(n_counted) & n_measured == 0, NA_real_, pmax(coalesce(n_counted, 0), n_measured)),
+         # the fish seen: those of the Step 2 totals and beyond them, or the Step 3 fish recorded by an observation
+         # method, whichever is larger; blank where none was seen
+         n_seen = pmax(coalesce(n_seen_s2, 0) + coalesce(n_seen_beyond, 0), coalesce(n_seen_s3, 0L)),
+         n_seen = if_else(n_seen > 0, n_seen, NA_real_),
+         # a unit whose every fish was seen has no fish in hand: blank, not 0
+         n_caught = if_else(n_caught %in% 0 & !is.na(n_seen), NA_real_, n_caught),
          across(c(date_in, date_out), ~ if_else(is.finite(.x), .x, as.Date(NA)))) |>
   filter(is.na(n_caught) | n_caught > 0) |>
   left_join(select(sites, site_key, date, utm_zone, utm_easting, utm_northing, placeable), by = "site_key") |>
   transmute(site_key, report_id, wsg, step1 = site_key %in% sites$site_key, date, date_in, date_out, utm_zone,
             utm_easting, utm_northing, placeable = coalesce(placeable, FALSE), species_code, species, method, n_caught,
-            n_estimated, in_fdis)
+            n_estimated, n_seen, in_fdis)
 site_species <- site_species[order(site_species$site_key, site_species$species_code, site_species$species,
                                    site_species$method, method = "radix"), ]
 stopifnot("a workbook site x species x method appears twice" = !anyDuplicated(site_species[key_ss]))
@@ -307,7 +349,7 @@ write_csv(site_species, "data/fiss_site_species.csv", na = "")
 
 # ---- evidence ---------------------------------------------------------------
 ff <- fish |>
-  filter(!in_fdis, !is.na(species_group), site_key %in% sites$site_key) |>
+  filter(!in_fdis, !seen, !is.na(species_group), site_key %in% sites$site_key) |>
   mutate(spawner = species_group == "char" &
            (maturity_code %in% c("SP", "ST") | (maturity_code == "M" & month %in% 8:10)))
 key <- c("site_key", "species_code", "species_group", "method")
@@ -317,10 +359,11 @@ spawners <- ff |> filter(spawner) |> count(across(all_of(key)), name = "n") |>
 # counts and measured fish follow 0230: n_measured is every Step 3 row for the key, with or
 # without a length, and n_caught is the counted total or, where that is missing or short, the
 # fish measured. NA only for a species entered with no count and no fish: presence only.
+# a row whose every fish was seen is no catch, and a partly seen total counts only the fish in hand (#403)
 catch <- counts |>
-  filter(!in_fdis, !is.na(species_group), site_key %in% sites$site_key) |>
+  filter(!in_fdis, !all_seen, !is.na(species_group), site_key %in% sites$site_key) |>
   group_by(across(all_of(key))) |>
-  summarise(n_counted = if (all(is.na(total_number))) NA_real_ else sum(total_number, na.rm = TRUE),
+  summarise(n_counted = if (all(is.na(total_caught))) NA_real_ else sum(total_caught, na.rm = TRUE),
             min_len_s2 = suppressWarnings(min(min_length_mm, na.rm = TRUE)),
             max_len_s2 = suppressWarnings(max(coalesce(max_length_mm, min_length_mm), na.rm = TRUE)),
             .groups = "drop") |>
@@ -416,11 +459,13 @@ stage_ok <- tribble(
 template_length_rule <- function(len) cut(len, c(0, 65, 110, 140, Inf), c("fry", "parr", "juvenile", "adult"),
                               right = TRUE) |> as.character()
 # a presence species has no length class to compare a label with
-staged <- counts |> filter(!is.na(species_group), !species_group %in% presence_species, !is.na(stage_norm))
+# fish in hand only: a row whose every fish was seen and a fish recorded by an observation method are not compared
+# (#403)
+staged <- counts |> filter(!is.na(species_group), !species_group %in% presence_species, !is.na(stage_norm), !all_seen)
 # fish level: the label of the one staged row set for the fish's site x species x method
 one_stage <- staged |> distinct(site_key, species_code, method, stage_norm) |>
   add_count(site_key, species_code, method, name = "n_stages")
-fish_lab <- fish |> filter(!is.na(size_class)) |>
+fish_lab <- filter(fish, !is.na(size_class), !seen) |>
   inner_join(one_stage, by = c("site_key", "species_code", "method"), relationship = "many-to-many")
 n_fish_ambiguous <- n_distinct(fish_lab |> filter(n_stages > 1) |> select(site_key, species_code, method))
 fish_cmp <- fish_lab |> filter(n_stages == 1) |>
@@ -458,6 +503,7 @@ ff_ids <- fish |>
   mutate(bucket = case_when(
     !site_key %in% sites$site_key ~ "no_step1_site",
     in_fdis                       ~ "in_fdis",
+    seen                          ~ "seen",
     is.na(species_code)           ~ "species_unmapped",
     is.na(species_group)          ~ "not_focal",
     species_group %in% presence_species ~ "presence_only",
@@ -496,6 +542,18 @@ est_raw <- !is.na(tot_raw) & step2$site_key %in% frac_sites
 est_forms <- sprintf("%d rows, %s fish", sum(est_raw), format(round(sum(tot_raw[est_raw]), 2), nsmall = 2))
 est_kept <- sprintf("%d rows, %s fish", sum(counts$estimated),
                     format(round(sum(site_species$n_estimated, na.rm = TRUE), 2), nsmall = 2))
+# the Step 2 fish seen (#403), taken from the list and the forms without the reader: the list's seen fish in the totals
+# of the rows it names (each of n_rows identical rows) and beyond them, and the totals of the rows whose method, as
+# written, is an observation
+obs_written <- c("swimming/snorkeling", "visual observation above water", "vo")
+seen_ln <- seen_rows |> filter(report_id %in% step2$report_id)
+split_n <- function(x) sum(num(unlist(strsplit(x[!is.na(x)], ";", fixed = TRUE))))
+obs_tot <- num(step2$total_number)[tolower(str_squish(step2$sampling_method)) %in% obs_written]
+seen_forms <- sprintf("%s in totals, %s beyond",
+                      format(sum(num(seen_ln$n_seen_in_total) * num(seen_ln$n_rows)) + sum(obs_tot, na.rm = TRUE)),
+                      format(split_n(seen_ln$n_seen_beyond)))
+seen_kept <- sprintf("%s in totals, %s beyond", format(sum(counts$n_seen, na.rm = TRUE)),
+                     format(sum(seen_read$beyond$n_seen)))
 owned_fish <- fish_per_group |> arrange(report_id, wsg) |> group_by(report_id) |>
   summarise(n = first(n), .groups = "drop") |> pull(n) |> sum()
 written <- bind_rows(by_class, unmeasured) |> group_by(across(all_of(key))) |>
@@ -523,6 +581,11 @@ reconcile <- bind_rows(
   # report 17042's estimated totals (#391), counted straight from the owner groups' Step 2 forms against the totals
   # withheld from the counts and kept as n_estimated
   chk("step2_estimates_withheld", est_forms, est_kept),
+  # fish seen and not caught (#403), withheld from the counts and kept as n_seen; the list's reading and the reader's
+  # tests are what prove the list right, this that every fish it names was withheld once
+  chk("step2_seen_withheld", seen_forms, seen_kept,
+      note = sprintf("%d Step 2 rows all seen, %d partly; %d Step 3 fish recorded by an observation method",
+                     sum(counts$all_seen), sum(!counts$all_seen & coalesce(counts$n_seen, 0) > 0), sum(fish$seen))),
   chk("species_labels_unmapped", NA, nrow(unmapped), pass = TRUE,
       note = paste(sprintf("%s=%d", unmapped$species, unmapped$n)[seq_len(min(15, nrow(unmapped)))], collapse = "; ")),
   chk("sites_undated", NA, n_undated, pass = TRUE),
