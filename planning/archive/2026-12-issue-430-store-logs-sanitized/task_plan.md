@@ -133,9 +133,10 @@ mechanism, decided by the planner and named here, not asked:
   `python3 data-raw/public_sweep.py` over the branch, and every new log read for home paths, host names and
   addresses.
 - [x] `devtools::test()` with `NOT_CRAN=true` and `lintr::lint_package()`, as the repo does.
-- [ ] `/planning-archive`, then `/gh-pr-push`: the body closes #419 (and #420 and #430 under a or b; under c only
+- [x] `/planning-archive`, then `/gh-pr-push`: the body closes #419 (and #420 and #430 under a or b; under c only
   #419), the move's backlog row ticked in `planning/backlog.md` (row 50 only; stale `0156` text elsewhere in that
-  file is not this PR's), the cred request named in words.
+  file is not this PR's), the cred request named in words. Row 50 is left to `/gh-pr-merge` step 9c, which ticks it
+  after the merge.
 
 ## Owed at the end (reported, done after merge)
 
@@ -147,7 +148,7 @@ mechanism, decided by the planner and named here, not asked:
 - [x] Tests pass
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 **How each change is proved:** the filter by its tests and a whole-run test through the relaunch; the real runs by
 comparing each log with its raw output, a home path injected so the comparison can fail; the guard by its own test on
