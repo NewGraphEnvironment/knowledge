@@ -46,6 +46,7 @@ pkgload::load_all(quiet = TRUE)
 options(warn = 1, width = 250)
 
 wet_sites_sha <- Sys.getenv("WET_SITES_SHA", "3600344ae25ca1e7aa9bfd48b361de70d9ff4161")
+if (!grepl("^[0-9a-f]{40}$", wet_sites_sha)) stop("WET_SITES_SHA must be a full commit (40 hex), not a ref", call. = FALSE)
 normal_years <- 1981:2010
 min_normal <- 10L
 min_p10 <- 20L
@@ -125,6 +126,14 @@ DBI::dbDisconnect(conn)
 st$snap_accepted <- snap$accepted[match(st$station_number, snap$station_number)]
 st$lake <- snap$lake[match(st$station_number, snap$station_number)]
 st$snap_accepted[is.na(st$snap_accepted)] <- FALSE
+# the database is not named (no host in a public log); the placement it gave is, by md5, so a rerun on another
+# database or FWA load that moves a gauge's group, snap or lake flag shows in the run record
+cols_placed <- c("station_number", "gauge_wsg", "snap_accepted", "lake")
+placed_tmp <- tempfile(fileext = ".txt")
+writeLines(do.call(paste, c(unname(as.list(st[cols_placed])), sep = "|")), placed_tmp, useBytes = TRUE)
+placement_md5 <- unname(tools::md5sum(placed_tmp))
+unlink(placed_tmp)
+cat("placement md5 (station, group, snapped, lake outlet):", placement_md5, "\n")
 cat("placed: in a watershed group", sum(nzchar(st$gauge_wsg)), "of", nrow(st), "; snapped to a stream",
     sum(st$snap_accepted), "; lake outlets", sum(st$lake %in% TRUE), "\n")
 
@@ -273,7 +282,7 @@ utils::write.csv(data.frame(knowledge_commit = commit, wet_version = wet_version
                             wet_sites_sha = wet_sites_sha, hydat_release = hydat_release,
                             groups = paste(groups, collapse = ";"),
                             windows = nrow(timing), stations = nrow(st), window_years = nrow(yr_out),
-                            gauge_windows = nrow(summ_out), normal = paste(range(normal_years), collapse = "-"),
+                            gauge_windows = nrow(summ_out), placement_md5 = placement_md5, normal = paste(range(normal_years), collapse = "-"),
                             min_normal = min_normal, min_p10 = min_p10, min_frac = min_frac),
                  "data/window_low_flow_run.csv", row.names = FALSE, na = "")
 cat("\nwrote data/window_low_flow_gauge_years.csv", nrow(yr_out), "rows; data/window_low_flow_gauges.csv",

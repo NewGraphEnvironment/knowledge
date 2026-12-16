@@ -126,15 +126,16 @@ groups in the same boxes (below).
 
 ## Winter windows are mostly ice estimates
 
-In the incubation and steelhead overwintering windows, the share of days HYDAT marks as ice-affected estimates is 0.27
-to 0.33 (each gauge's median year, then the median over each box's gauges), and 0.53 and 0.57 at the gauges in BULK
+In the seven windows that cross 1 January (incubation and steelhead overwintering), the share of days HYDAT marks as
+ice-affected estimates is 0.27 to 0.33 (each gauge's median year, then the median over each box's gauges), and 0.53 and 0.57 at the gauges in BULK
 itself. Only gauges that ran year-round have a winter normal at all (BULK's incubation windows keep 23 of 31 gauges).
 A winter window's low flow is mostly an estimate made under ice, not a measurement.
 
 ## Reading a segment's window flow beside this
 
 - **The late-summer windows sit where wet's routed PCIC flow reads high.** At wet's calibration gauges routed PCIC
-  reads 17 % high in July and August, in every basin size, and 17 % low in March to May (wet's
+  reads a median 17 % high in July and August (11 to 33 % by basin size class, high in every one) and 17 % low in
+  March to May (wet's
   `research/monthly_error.md`, verified 2026-12-15). Its water balance is within 7 % by season but 14 to 33 % high
   under 100 km². So on a small stream a segment's normal late-summer window flow may read high before any dry year is
   taken off it, and the dry year takes most off small streams.
