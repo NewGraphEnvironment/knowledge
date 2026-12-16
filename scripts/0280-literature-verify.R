@@ -75,6 +75,8 @@ ocr_dir <- file.path("data", "rag", "ocr")
 # list (space-separated), and QUOTED= with nothing checks none.
 QUOTED_DEFAULT <- c(paste0("research/bull_trout_", c("forms", "migration", "redds", "juveniles"), ".md"),
                     paste0("research/grayling_", c("forms", "movements", "spawning", "spawning_sites", "fry", "summer"), ".md"),
+                    paste0("research/coho_", c("spawning", "incubation", "rearing", "overwintering", "smolts",
+                                               "interior_fraser"), ".md"),
                     "research/coho_upper_fraser.md", "research/kokanee_sockeye.md")
 COVERAGE <- list(
   species = c("CH", "BT", "CO", "ST"),

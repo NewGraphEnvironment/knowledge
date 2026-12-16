@@ -1,0 +1,237 @@
+# coho store: life-history searches, #287 (move 25, #309). Expectations written 2026-12-15 at 19:38Z, before any query ran. Totals: 10 hits, 4 partial, 1 miss of 15.
+# A hit returned at least two thirds of the keys expected, a partial some, a miss none.
+# A miss is reported, not tuned away. The keys each query returns follow it once it runs. A query only finds
+# candidates: every passage the research files quote is read on its PDF page.
+#
+# Spawning time and site choice
+# S1 "coho adults enter streams in fall and spawn from November to January"
+#    expect: sandercock1991LifeHistory, departmentoffisheriesandoceans1996Fraserriver, irvine_etal2000StockStatus
+# S2 "coho spawning site selection gravel riffles small tributaries"
+#    expect: mull_wilzbach2007SelectionSpawning, sandercock1991LifeHistory, zoellick_etalAdultCoho
+#
+# Incubation and emergence
+# I1 "coho egg incubation time to hatching depends on water temperature"
+#    expect: sandercock1991LifeHistory, mcmahon1983Habitatsuitability
+# I2 "coho fry emergence timing in spring and survival in gravel with fine sediment"
+#    expect: sandercock1991LifeHistory, mcmahon1983Habitatsuitability, holtby_scrivener1989Observedsimulated
+#
+# Fry and juvenile rearing by season
+# R1 "juvenile coho summer rearing in pools with low water velocity"
+#    expect: nickelson_etal1992SeasonalChanges, sandercock1991LifeHistory, reeves_etal1989Identificationphysical,
+#    rosenfeld_etal2000Habitatfactors
+# R2 "coho fry dispersal into tributaries and intermittent streams"
+#    expect: anderson_etal2013Dispersaltributary, wigington_etal2006CohoSalmon, ebersole_etal2006JuvenileCoho
+# R3 "juvenile coho rearing in beaver ponds and side channels"
+#    expect: pollock_etal2004ImportanceBeaver, swales_levings1989RoleOffChannela, rosenfeld_etal2008EffectsSide
+#
+# Overwintering
+# W1 "juvenile coho overwinter survival in off-channel ponds"
+#    expect: swales_levings1989RoleOffChannela, peterson1982PopulationCharacteristics, solazzi_etal2000Effectsincreasing,
+#    ebersole_etal2009ModelingStream
+# W2 "winter habitat of juvenile coho woody debris cover and low temperature"
+#    expect: bustard_narver1975AspectsWinter, quinn_peterson1996influencehabitat, nickelson_etal1992SeasonalChanges
+# W3 "juvenile coho overwintering in the Bulkley River watershed"
+#    expect: donas_newman2006BulkleyRiver, donas_newman2007BulkleyRiver, donas_newman2008BulkleyRiver,
+#    donas_newman2010BulkleyRiver, donas_saimoto1999UpperBulkley
+#
+# Smolt age and migration
+# M1 "coho smolt age one or two years and latitude"
+#    expect: sandercock1991LifeHistory, irvine_etal2000StockStatus, bradford_etal1997EmpiricalReview
+# M2 "timing of coho smolt migration downstream in spring"
+#    expect: sandercock1991LifeHistory, manhard_etal2018Estimatingfreshwater, holtby_scrivener1989Observedsimulated
+#
+# The interior Fraser stock against coastal coho
+# F1 "interior Fraser coho genetically distinct from coastal coho"
+#    expect: irvine_etal2000StockStatus, schweigert_etal2017COSEWICassessmenta,
+#    committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment,
+#    interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy
+# F2 "interior Fraser coho age at return and long migration to spawning streams"
+#    expect: irvine_etal2000StockStatus, departmentoffisheriesandoceans1996Fraserriver, arbeider_etal2020InteriorFraser
+# F3 "interior Fraser coho decline and freshwater habitat limits"
+#    expect: decker_etal2014AssessmentInterior, fisheriesandoceanscanada2019RecoveryPotential, arbeider_etal2020InteriorFraser
+#
+# Run on the store pushed 2026-12-15 (move 39, md5 03b9f042), cred 0.17.0, crd_search(top_k = 8), one process; methods: hybrid
+# S1 run 2026-12-15T19:38:32Z, 12 rows:
+#   1. ebersole_etal2009ModelingStream  p. 5  [bm25 7.325]
+#   2. regionalcohoresponseteam1998CohoSalmon  p. 59  [cosine_distance 0.209]
+#   3. sheffieldREARINGCOHO  p. 22  [bm25 7.076]
+#   4. interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy  p. 28  [cosine_distance 0.213]
+#   5. interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy  p. 45  [cosine_distance 0.214]
+#   6. fisheriesandoceanscanada2019RecoveryPotential  p. 4  [bm25 6.960]
+#   7. arbeider_etal2020InteriorFraser  p. 18  [bm25 6.659]
+#   8. sandercock1991LifeHistory  p. 7  [bm25 6.668]
+#   9. sandercock1991LifeHistory  p. 13  [bm25 7.053]
+#   10. sandercock1991LifeHistory  p. 22  [cosine_distance 0.197]
+#   11. sandercock1991LifeHistory  p. 38  [cosine_distance 0.212]
+#   12. departmentoffisheriesandoceans1996Fraserriver  p. 8  [cosine_distance 0.209]
+# S2 run 2026-12-15T19:38:34Z, 11 rows:
+#   1. mull_wilzbach2007SelectionSpawning  p. 7  [bm25 8.090]
+#   2. decker_irvine2013PreCOSEWICAssessment  p. 15  [bm25 8.176]
+#   3. regionalcohoresponseteam1998CohoSalmon  p. 59  [cosine_distance 0.202]
+#   4. interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy  p. 28  [cosine_distance 0.220]
+#   5. interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy  p. 28  [cosine_distance 0.205]
+#   6. interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy  p. 31  [cosine_distance 0.235]
+#   7. interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy  p. 45  [bm25 7.741]
+#   8. schweigert_etal2017COSEWICassessmenta  p. 23  [bm25 7.807]
+#   9. arbeider_etal2020InteriorFraser  p. 32  [bm25 7.785]
+#   10. arbeider_etal2020InteriorFraser  p. 45  [bm25 8.046]
+#   11. sandercock1991LifeHistory  p. 16  [bm25 9.268]
+# I1 run 2026-12-15T19:38:36Z, 7 rows:
+#   1. richter_kolmes2005MaximumTemperature  p. 9  [bm25 8.812]
+#   2. richter_kolmes2005MaximumTemperature  p. 11  [bm25 9.266]
+#   3. richter_kolmes2005MaximumTemperature  p. 13  [bm25 8.723]
+#   4. sandercock1991LifeHistory  p. 14  [cosine_distance 0.212]
+#   5. sandercock1991LifeHistory  p. 16  [cosine_distance 0.216]
+#   6. sandercock1991LifeHistory  p. 17  [bm25 14.892]
+#   7. sandercock1991LifeHistory  p. 39  [cosine_distance 0.250]
+# I2 run 2026-12-15T19:38:38Z, 7 rows:
+#   1. mcmahon1983Habitatsuitability  p. 12  [bm25 12.403]
+#   2. mcmahon1983Habitatsuitability  p. 15  [cosine_distance 0.224]
+#   3. interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy  p. 45  [cosine_distance 0.209]
+#   4. holtby_scrivener1989Observedsimulated  p. 73  [bm25 11.259]
+#   5. sandercock1991LifeHistory  p. 18  [cosine_distance 0.220]
+#   6. sandercock1991LifeHistory  p. 18  [bm25 13.823]
+#   7. sandercock1991LifeHistory  p. 24  [cosine_distance 0.220]
+# R1 run 2026-12-15T19:38:40Z, 10 rows:
+#   1. bustard_narver1975AspectsWinter  p. 6  [bm25 8.100]
+#   2. mcmahon1983Habitatsuitability  p. 14  [cosine_distance 0.256]
+#   3. mcmahon1983Habitatsuitability  p. 23  [cosine_distance 0.252]
+#   4. wigington_etal2006CohoSalmon  p. 5  [cosine_distance 0.235]
+#   5. regionalcohoresponseteam1998CohoSalmon  p. 59  [bm25 8.700]
+#   6. nickelson_etal1992SeasonalChanges  p. 3  [bm25 8.224]
+#   7. nickelson_etal1992SeasonalChanges  p. 5  [bm25 7.589]
+#   8. fisheriesandoceanscanada2019RecoveryPotential  p. 8  [bm25 7.680]
+#   9. sandercock1991LifeHistory  p. 22  [bm25 8.224]
+#   10. agrawal_etalPREDICTINGPOTENTIAL  p. 15  [cosine_distance 0.264]
+# R2 run 2026-12-15T19:38:41Z, 8 rows:
+#   1. wigington_etal2006CohoSalmon  p. 3  [bm25 6.324]
+#   2. wigington_etal2006CohoSalmon  p. 5  [bm25 6.722]
+#   3. decker_irvine2013PreCOSEWICAssessment  p. 15  [cosine_distance 0.199]
+#   4. committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment  p. 19  [cosine_distance 0.192]
+#   5. interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy  p. 45  [cosine_distance 0.179]
+#   6. arbeider_etal2020InteriorFraser  p. 32  [bm25 7.057]
+#   7. sandercock1991LifeHistory  p. 18  [cosine_distance 0.175]
+#   8. sandercock1991LifeHistory  p. 21  [cosine_distance 0.190]
+# R3 run 2026-12-15T19:38:43Z, 10 rows:
+#   1. regionalcohoresponseteam1998CohoSalmon  p. 59  [bm25 9.913]
+#   2. sheffieldREARINGCOHO  p. 36  [bm25 9.331]
+#   3. sheffieldREARINGCOHO  p. 47  [cosine_distance 0.181]
+#   4. pollock_etal2004ImportanceBeaver  p. 1  [cosine_distance 0.198]
+#   5. pollock_etal2004ImportanceBeaver  p. 2  [bm25 9.551]
+#   6. pollock_etal2004ImportanceBeaver  p. 3  [bm25 9.826]
+#   7. rosenfeld_etal2008EffectsSide  p. 1  [bm25 9.488]
+#   8. rosenfeld_etal2008EffectsSide  p. 9  [bm25 9.226]
+#   9. swales_levings1989RoleOffChannela  p. 11  [cosine_distance 0.192]
+#   10. swales_levings1989RoleOffChannela  p. 11  [cosine_distance 0.195]
+# W1 run 2026-12-15T19:38:45Z, 11 rows:
+#   1. roni_etal2002ReviewStreama  p. 4  [bm25 7.293]
+#   2. peterson1982PopulationCharacteristics  p. 1  [bm25 6.521]
+#   3. peterson1982PopulationCharacteristics  p. 1  [cosine_distance 0.177]
+#   4. regionalcohoresponseteam1998CohoSalmon  p. 59  [cosine_distance 0.190]
+#   5. sharma_hilborn2001Empiricalrelationships  p. 9  [bm25 6.361]
+#   6. interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy  p. 46  [cosine_distance 0.175]
+#   7. pollock_etal2004ImportanceBeaver  p. 2  [bm25 6.233]
+#   8. sandercock1991LifeHistory  p. 22  [cosine_distance 0.190]
+#   9. swales_levings1989RoleOffChannela  p. 2  [bm25 6.649]
+#   10. swales_levings1989RoleOffChannela  p. 3  [cosine_distance 0.180]
+#   11. swales_levings1989RoleOffChannela  p. 9  [bm25 6.417]
+# W2 run 2026-12-15T19:38:47Z, 9 rows:
+#   1. bustard_narver1975AspectsWinter  p. 13  [cosine_distance 0.257]
+#   2. mcmahon1983Habitatsuitability  p. 14  [cosine_distance 0.249]
+#   3. reeves_etal1989Identificationphysical  p. 6  [bm25 9.308]
+#   4. donas_newman2006BulkleyRiver  p. 20  [bm25 8.607]
+#   5. donas_newman2006BulkleyRiver  p. 102  [bm25 8.729]
+#   6. regionalcohoresponseteam1998CohoSalmon  p. 59  [bm25 10.500]
+#   7. nickelson_etal1992SeasonalChanges  p. 5  [cosine_distance 0.266]
+#   8. donas_saimoto1999UpperBulkley  p. 88  [cosine_distance 0.261]
+#   9. ebersole_etal2006JuvenileCoho  p. 12  [bm25 8.788]
+# W3 run 2026-12-15T19:38:49Z, 12 rows:
+#   1. donas_newman2008BulkleyRiver  p. 83  [bm25 6.536]
+#   2. donas_newman2006BulkleyRiver  p. 59  [bm25 6.214]
+#   3. wigington_etal2006CohoSalmon  p. 5  [cosine_distance 0.204]
+#   4. wigington_etal2006CohoSalmon  p. 5  [cosine_distance 0.218]
+#   5. donas_newman2010BulkleyRiver  p. 66  [bm25 6.596]
+#   6. sandercock1991LifeHistory  p. 22  [cosine_distance 0.201]
+#   7. sandercock1991LifeHistory  p. 39  [cosine_distance 0.213]
+#   8. donas_saimoto1999UpperBulkley  p. 10  [bm25 5.973]
+#   9. donas_newman2007BulkleyRiver  p. 70  [bm25 6.311]
+#   10. departmentoffisheriesandoceans1996Fraserriver  p. 8  [cosine_distance 0.205]
+#   11. swales_levings1989RoleOffChannela  p. 2  [cosine_distance 0.218]
+#   12. ebersole_etal2006JuvenileCoho  p. 9  [cosine_distance 0.188]
+# M1 run 2026-12-15T19:38:51Z, 9 rows:
+#   1. mcmahon1983Habitatsuitability  p. 10  [cosine_distance 0.345]
+#   2. bradford_etal1997EmpiricalReview  p. 4  [bm25 6.011]
+#   3. bradford_etal1997EmpiricalReview  p. 5  [bm25 7.690]
+#   4. bradford_etal1997EmpiricalReview  p. 5  [bm25 7.105]
+#   5. bradford_etal1997EmpiricalReview  p. 7  [bm25 7.409]
+#   6. sandercock1991LifeHistory  p. 9  [cosine_distance 0.320]
+#   7. sandercock1991LifeHistory  p. 28  [cosine_distance 0.283]
+#   8. manhard_etal2018Estimatingfreshwater  p. 25  [bm25 6.474]
+#   9. donas_saimoto1999UpperBulkley  p. 44  [cosine_distance 0.347]
+# M2 run 2026-12-15T19:38:53Z, 8 rows:
+#   1. pess_etal2011InfluencesBody  p. 5  [bm25 5.728]
+#   2. pess_etal2011InfluencesBody  p. 5  [bm25 5.861]
+#   3. sandercock1991LifeHistory  p. 6  [cosine_distance 0.228]
+#   4. sandercock1991LifeHistory  p. 21  [bm25 7.224]
+#   5. sandercock1991LifeHistory  p. 26  [bm25 6.470]
+#   6. sandercock1991LifeHistory  p. 27  [bm25 6.410]
+#   7. sandercock1991LifeHistory  p. 32  [cosine_distance 0.212]
+#   8. manhard_etal2018Estimatingfreshwater  p. 81  [bm25 5.676]
+# F1 run 2026-12-15T19:38:55Z, 11 rows:
+#   1. irvine_etal2000StockStatus  p. 6  [bm25 8.287]
+#   2. irvine_etal2000StockStatus  p. 9  [cosine_distance 0.215]
+#   3. decker_irvine2013PreCOSEWICAssessment  p. 13  [bm25 7.439]
+#   4. decker_irvine2013PreCOSEWICAssessment  p. 15  [bm25 7.177]
+#   5. committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment  p. 14  [cosine_distance 0.218]
+#   6. committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment  p. 15  [cosine_distance 0.217]
+#   7. interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy  p. 26  [bm25 7.640]
+#   8. schweigert_etal2017COSEWICassessmenta  p. 18  [bm25 7.738]
+#   9. arbeider_etal2020InteriorFraser  p. 17  [bm25 7.298]
+#   10. fisheriesandoceanscanada2013ProceedingsPacific  p. 6  [bm25 7.309]
+#   11. sandercock1991LifeHistory  p. 4  [cosine_distance 0.230]
+# F2 run 2026-12-15T19:38:57Z, 9 rows:
+#   1. irvine_etal2000StockStatus  p. 12  [cosine_distance 0.201]
+#   2. decker_irvine2013PreCOSEWICAssessment  p. 12  [bm25 8.044]
+#   3. committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment  p. 5  [bm25 7.392]
+#   4. committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment  p. 20  [bm25 7.563]
+#   5. schweigert_etal2017COSEWICassessmenta  p. 4  [bm25 8.058]
+#   6. schweigert_etal2017COSEWICassessmenta  p. 25  [bm25 7.505]
+#   7. sandercock1991LifeHistory  p. 9  [bm25 7.522]
+#   8. sandercock1991LifeHistory  p. 26  [cosine_distance 0.199]
+#   9. departmentoffisheriesandoceans1996Fraserriver  p. 8  [bm25 7.423]
+# F3 run 2026-12-15T19:38:59Z, 11 rows:
+#   1. irvine_etal2000StockStatus  p. 15  [cosine_distance 0.165]
+#   2. committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment  p. 6  [cosine_distance 0.187]
+#   3. committeeonthestatusofendangeredwildlifeincanada2002COSEWICassessment  p. 35  [cosine_distance 0.175]
+#   4. regionalcohoresponseteam1998CohoSalmon  p. 166  [cosine_distance 0.179]
+#   5. regionalcohoresponseteam1998CohoSalmon  p. 192  [cosine_distance 0.191]
+#   6. interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy  p. 66  [bm25 7.216]
+#   7. interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy  p. 72  [bm25 6.899]
+#   8. interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy  p. 83  [bm25 6.786]
+#   9. schweigert_etal2017COSEWICassessmenta  p. 5  [bm25 7.017]
+#   10. schweigert_etal2017COSEWICassessmenta  p. 9  [bm25 6.719]
+#   11. schweigert_etal2017COSEWICassessmenta  p. 33  [bm25 6.547]
+#
+# Verdicts against the expectations above:
+#   S1 hit (2 of 3): sandercock1991LifeHistory (four rows) and departmentoffisheriesandoceans1996Fraserriver;
+#      irvine_etal2000StockStatus did not.
+#   S2 hit (2 of 3): mull_wilzbach2007SelectionSpawning and sandercock1991LifeHistory; zoellick_etalAdultCoho did not.
+#   I1 partial (1 of 2): sandercock1991LifeHistory; mcmahon1983Habitatsuitability did not (richter_kolmes2005 did).
+#   I2 hit (3 of 3): sandercock1991LifeHistory, mcmahon1983Habitatsuitability, holtby_scrivener1989Observedsimulated.
+#   R1 partial (2 of 4): nickelson_etal1992SeasonalChanges and sandercock1991LifeHistory; reeves_etal1989 and
+#      rosenfeld_etal2000 did not.
+#   R2 partial (1 of 3): wigington_etal2006CohoSalmon; anderson_etal2013 and ebersole_etal2006 did not.
+#   R3 hit (3 of 3): pollock_etal2004, swales_levings1989, rosenfeld_etal2008.
+#   W1 partial (2 of 4): swales_levings1989 and peterson1982PopulationCharacteristics; solazzi_etal2000 and
+#      ebersole_etal2009 did not.
+#   W2 hit (2 of 3): bustard_narver1975AspectsWinter and nickelson_etal1992SeasonalChanges; quinn_peterson1996 did not.
+#   W3 hit (5 of 5): the four Bulkley overwintering reports and donas_saimoto1999UpperBulkley.
+#   M1 hit (2 of 3): sandercock1991LifeHistory and bradford_etal1997EmpiricalReview; irvine_etal2000StockStatus did not.
+#   M2 hit (2 of 3): sandercock1991LifeHistory and manhard_etal2018Estimatingfreshwater; holtby_scrivener1989 did not.
+#   F1 hit (4 of 4): irvine_etal2000, schweigert_etal2017, the 2002 COSEWIC report and the 2007 conservation strategy.
+#   F2 hit (2 of 3): irvine_etal2000StockStatus and departmentoffisheriesandoceans1996Fraserriver; arbeider_etal2020 did not.
+#   F3 miss: none of decker_etal2014, the 2019 recovery potential assessment or arbeider_etal2020; the COSEWIC reports,
+#      the 2007 strategy and irvine_etal2000 did.
+# Reading: the store returns Sandercock 1991 for almost every life-history query, and the interior Fraser documents
+# for the stock queries, so the files lean on Sandercock 1991 and the interior Fraser assessments, each read directly
+# from its PDF; the queries' returns that were not expected (the 1998 Coho Response Team report, and Sheffield's southeast Alaska # survey) were read as further sources.
