@@ -44,17 +44,18 @@
 #   - A cred-built store is built from Better BibTeX citation keys and names each
 #     document by its attachment path (storage/<attachment key>/<file>), not by
 #     `<EXTENT>__<reportId>.pdf`; cred records the parent item, library and version beside
-#     it (#14), which ACTION=check reads. It has no watershed-group attribution. fraser, the
-#     one store cred did not build (pine and peace are cred-built from #375 and #376),
-#     carries no such record; for it data/zotero_key_map.csv, written by data-raw/store_key_map.R,
-#     joins each document to its Zotero item and report id where one is found, which 0154 and
-#     0156 read (#338). Items with
+#     it (#14), which ACTION=check reads. It has no watershed-group attribution: for fraser,
+#     cred-built from regions/fraser and its extent collections since #374 (pine and peace
+#     since #375 and #376), data/zotero_key_map.csv, written by data-raw/store_key_map.R from
+#     that record, gives each document its report id and the watershed group of the extent
+#     collections its item sits in (fraser for an item in regions/fraser and none of them), which 0154 reads. Items with
 #     no citation key or no PDF attachment are absent; build names each one
-#     (a standalone PDF a keyed item of the build also holds is not listed, #122). Prefer the
-#     harvest path (wf_report_harvest.js -> 0152) for anything group-scoped.
+#     (a standalone PDF a keyed item of the build also holds is not listed, #122), and cred
+#     skips a PDF it reads no text from, naming it only in a warning.
+#     For fraser's rebuild, data-raw/store_rebuild_compare.R listed them (#374; their OCR is #437).
 #   - The source of truth is s3://fresh-bc/rag/ (options(cred.store_source) in
 #     .Rprofile). Pull with cred::crd_store_connect("<store>"); a local write
-#     (0152, 0156, or a rebuild here) must be followed by ACTION=push, because
+#     (a build or an update here) must be followed by ACTION=push, because
 #     the next verified connect replaces an unpushed local file.
 # ---------------------------------------------------------------------------
 suppressPackageStartupMessages(library(cred))
@@ -208,9 +209,9 @@ if (action %in% c("build", "update")) {
       stop(store_path, " is not here to update: pull it first with ACTION=query STORE=", store, " VERIFY=TRUE")
     }
     # crd_store_update() keeps a document only where its origin is a Zotero attachment
-    # (storage/<8-character key>/<file>), cred's own test; anything else (a harvest file from 0152, a PDF
-    # ingested from a local directory) never resolves and would be dropped. fraser is all such
-    # documents; every store built by 0150 is none. The file name decides nothing: a Zotero
+    # (storage/<8-character key>/<file>), cred's own test; anything else (a harvest file, a PDF
+    # ingested from a local directory) never resolves and would be dropped. Every store built by 0150
+    # is none, fraser included since #374. The file name decides nothing: a Zotero
     # attachment named PINE__56963.pdf (habitat_modelling) resolves.
     harvest <- !grepl("/storage/[A-Z0-9]{8}/[^/]+$", before)
     if (any(harvest)) {
@@ -235,7 +236,7 @@ if (action %in% c("build", "update")) {
   message(if (action == "build") "Built " else "Updated ", store_path, ". It is not in the bucket until ACTION=push.")
 } else if (action == "query") {
   # A verified connect replaces a local file whose md5 differs from the manifest.
-  # That is the state after build / 0152 / 0156, so an existing local store is
+  # That is the state after a build or an update, so an existing local store is
   # opened UNVERIFIED unless VERIFY=TRUE; a missing one is always downloaded.
   verify <- !file.exists(store_path) || identical(Sys.getenv("VERIFY"), "TRUE")
   s <- crd_store_connect(store, dir = dirname(store_path), verify = verify)

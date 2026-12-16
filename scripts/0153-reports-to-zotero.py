@@ -6,11 +6,11 @@ File harvested EcoCat reports into their watershed-group Zotero collection, with
 the report's main PDF and its data files attached (every document with --all-docs).
 
 WHY THIS EXISTS (pipeline step, not a one-off):
-  The rag store holds extracted TEXT; the PDFs live in an ephemeral harvest dir.
-  Zotero is the durable, synced, canonical home for the corpus and is what
-  0150-store.R (ACTION=build) rebuilds from. A group that is harvested and
-  ingested but never filed cannot be rebuilt -- it silently disappears on the
-  next rebuild or on another machine. Run this after 0152 (ingest), always.
+  Zotero is the durable, synced, canonical home for the corpus, and the fraser
+  store is built by cred from the collections this files into and their parent,
+  regions/fraser (0150, #374): a
+  report reaches the store only once it is filed here and the store is updated
+  with its whole build list (0150 ACTION=update).
 
 WHY MORE THAN THE FIRST PDF:
   An EcoCat report is usually several documents: main report + appendices +
@@ -52,8 +52,8 @@ attachments by md5, so re-runs are cheap.
 
 TOP-UP  --top-up [--codes C,..] [--reports C:id,..] [--dry-run]  (#407): visits the FILED reports, which a normal
         run never revisits, and attaches the data files (select_docs()'s: xls xlsx xlsm zip csv doc docx) their page
-        lists and their parent lacks. Never a PDF (--all-docs is refused), and no store is read (--from-store is
-        refused): the reports are every parent of each collection. A name held by a live attachment with a stored
+        lists and their parent lacks. Never a PDF (--all-docs is refused): the reports are every parent of each
+        collection. A name held by a live attachment with a stored
         file (filename or title), bytes held under another name (`held-as-<name>`), a name whose trashed copy held
         a file (an owner trashed it: listed, not re-attached) and a file a `bytes=0-0` Range probe says is over
         MAX_MB, under 512 bytes or not served (`skip-<n>MB`, `tiny`, `dead`) are not attached. A parent carrying
@@ -62,9 +62,7 @@ TOP-UP  --top-up [--codes C,..] [--reports C:id,..] [--dry-run]  (#407): visits 
         the missing names with sizes, then the totals, the files not attachable and why, the pages that failed or
         list nothing (and the --reports argument that re-runs them) and the extensions the pages carry that
         DOC_RE does not read. ECOCAT_PAUSE (0.5 s) spaces the page reads.
-INPUT   --reports COTR:48,80;FRAN:80,...  -- or --  --from-store data/rag/fraser.duckdb
-        (--from-store reads `EXTENT__reportId.pdf` origins straight out of a
-         ragnar store, which is how we recover ids after a harvest dir is gone)
+INPUT   --reports COTR:48,80;FRAN:80,...  (the report ids a harvest names)
         ZOTERO_API_KEY environment variable (write access to the group), or when it is
         unset the first non-blank line of the file ZOTERO_API_KEY_FILE names ; group 4733734
 OUTPUT  items + attachments in Zotero; a per-report status line; nothing local.
@@ -572,37 +570,6 @@ def file_report(code, rid, coll, all_docs=False, parent=None):
             + f" | {title[:46]}")
 
 
-def _store_origins(path):
-    """Read `origin` out of a ragnar store. Prefers python duckdb; falls back to
-    Rscript (the repo is R-centric and R's duckdb is always present here)."""
-    try:
-        import duckdb
-        con = duckdb.connect(path, read_only=True)
-        rows = [r[0] for r in con.execute("SELECT origin FROM documents").fetchall()]
-        con.close()
-        return rows
-    except ImportError:
-        import subprocess
-        r = subprocess.run(["Rscript", "-e", (
-            "suppressMessages(library(DBI));"
-            f"s<-dbConnect(duckdb::duckdb(),'{path}',read_only=TRUE);"
-            "cat(dbGetQuery(s,'SELECT origin FROM documents')$origin,sep='\\n');"
-            "dbDisconnect(s,shutdown=TRUE)")], capture_output=True, text=True)
-        if r.returncode != 0:
-            sys.exit(f"could not read store: {r.stderr[-400:]}")
-        return [l for l in r.stdout.splitlines() if l.strip()]
-
-
-def ids_from_store(path, codes):
-    rows = [(o,) for o in _store_origins(path)]
-    out = {}
-    for (o,) in rows:
-        m = re.match(r"^([A-Za-z]+)__(\d+)\.pdf$", os.path.basename(o))
-        if m and (not codes or m.group(1).upper() in codes) and m.group(1).upper() in COLLECTIONS:
-            out.setdefault(m.group(1).upper(), set()).add(m.group(2))
-    return out
-
-
 # ---- the top-up of filed reports (#407) ------------------------------------------
 def data_docs(docs):
     """The data files select_docs() chooses from a page's documents, so a top-up and a first filing
@@ -801,7 +768,6 @@ def top_up(codes=None, ids=None, dry_run=False):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--from-store")
     p.add_argument("--codes", default="")
     p.add_argument("--reports", default="")           # CODE:id,id;CODE:id
     p.add_argument("--dry-run", action="store_true")
@@ -809,15 +775,11 @@ if __name__ == "__main__":
     p.add_argument("--top-up", action="store_true",
                    help="visit the filed reports of the collections and attach the data files they lack (#407)")
     a = p.parse_args()
-    if a.top_up and a.from_store:
-        p.error("--top-up reads the collections, not a store: leave out --from-store (--codes and --reports narrow it)")
     if a.top_up and a.all_docs:
         p.error("--top-up attaches data files only and never a PDF: leave out --all-docs")
     codes = {c.strip().upper() for c in a.codes.split(",") if c.strip()}
 
     targets = {}
-    if a.from_store:
-        targets = ids_from_store(a.from_store, codes)
     for chunk in filter(None, a.reports.split(";")):
         c, ids = chunk.split(":", 1)
         targets.setdefault(c.strip().upper(), set()).update(i.strip() for i in ids.split(",") if i.strip())

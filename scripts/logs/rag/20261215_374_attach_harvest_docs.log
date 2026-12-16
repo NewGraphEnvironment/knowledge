@@ -1,0 +1,428 @@
+# Script run (python3 -u from the repo root, GO=1, 2026-12-15, m4; SCRATCH holds the 24 harvest texts exported from data/rag/fraser_harvest.duckdb):
+#> # One-off for #374, decision 6a: for each of 24 fraser items whose harvest document the cred rebuild does not carry,
+#> # find that document on the report's EcoCat page by text (5-word shingles of the harvest text found in each PDF's
+#> # pdftotext output) and, with GO=1, attach it to the item through 0153's own attach(). Reads only without GO.
+#> import hashlib, importlib.util, json, os, re, subprocess, sys
+#> spec = importlib.util.spec_from_file_location("z0153", "scripts/0153-reports-to-zotero.py")
+#> z = importlib.util.module_from_spec(spec); spec.loader.exec_module(z)
+#> S = os.environ["SCRATCH"]; GO = os.environ.get("GO") == "1"
+#> rows = json.load(open(os.path.join(S, "harvest24.json")))
+#> 
+#> def shingles(t, k=5):
+#>     w = [x for x in re.split(r"[^a-z0-9]+", t.lower()) if x]
+#>     return {" ".join(w[i:i + k]) for i in range(len(w) - k + 1)}
+#> 
+#> def pdf_text(url):
+#>     f = os.path.join(S, "ecocat_cache", hashlib.md5(url.encode()).hexdigest() + ".pdf")
+#>     if not os.path.exists(f):
+#>         open(f, "wb").write(z.fetch(url))
+#>     r = subprocess.run(["pdftotext", "-q", f, "-"], capture_output=True, text=True, errors="ignore")
+#>     return r.stdout, hashlib.md5(open(f, "rb").read()).hexdigest()
+#> 
+#> # picked by hand where the rule below held back: each harvest document's opening text names the document (#374)
+#> PICK = {"COTR__157.pdf": "appendix_1058307614292",       # opens "Appendix 1. Historical fisheries information"
+#>         "COTR__52364.pdf": "27_Appendicies_1491939257219",  # opens "... FHAP ... Appendix A"; the page's other PDF is held
+#>         "LCHL__144.pdf": "unnamed01100lchl_rpt99"}          # opens on the Lake #464 inventory, 0.834 against 0.438
+#> done = set()   # (item, name) attached this run: two rows can name one report's document
+#> for r in rows:
+#>     item, rid = r["item_key"], r["report_id"]
+#>     h = shingles(r["text"])
+#>     held, empty, trashed = z.child_files(item)
+#>     _, _, _, docs = z.report_page(rid)
+#>     pdfs = [u for u in docs if u.lower().endswith(".pdf")]
+#>     scores = []
+#>     for u in pdfs:
+#>         t, md5 = pdf_text(u)
+#>         ov = len(h & shingles(t)) / len(h) if h else 0.0
+#>         scores.append((ov, u, md5, z.doc_name(u)))
+#>     scores.sort(reverse=True)
+#>     print(f"\n{r['file']} item {item} report {rid}: {len(pdfs)} PDFs on the page, held {sorted(held)}")
+#>     for ov, u, md5, name in scores:
+#>         tag = "held" if name in held or md5 in held.values() else ("trashed" if name in trashed else "")
+#>         print(f"  {ov:.3f}  {tag:7s} {name[:110]}")
+#>     if not scores:
+#>         print("  -> no PDF on the page"); continue
+#>     best = scores[0]; second = scores[1][0] if len(scores) > 1 else 0.0
+#>     if best[3] in held or best[2] in held.values():
+#>         print("  -> best match already held: nothing to attach"); continue
+#>     if r["file"] in PICK:
+#>         best = next(x for x in scores if x[3].startswith(PICK[r["file"]]))
+#>         print(f"  -> picked by its opening text: {best[3]} ({best[0]:.3f})")
+#>     elif best[0] < 0.3 or best[0] < 2 * second:
+#>         print(f"  -> no clear match (best {best[0]:.3f}, second {second:.3f}): left for review"); continue
+#>     if not GO or (item, best[3]) in done:
+#>         print(f"  -> would attach {best[3]}" if not GO else f"  -> {best[3]} attached above"); continue
+#>     res = z.attach(item, best[1], best[3], exempt_size=True, held_md5={v: k for k, v in held.items()})
+#>     done.add((item, best[3]))
+#>     print(f"  -> attach {best[3]}: {res}")
+# Output:
+
+COTR__157.pdf item M6T34Z8F report 157: 36 PDFs on the page, held ['RMA_1058307641964_f401c59b759d4f4fab73a6ba8cd99869.xls', 'colebank_report_1058308461823_f401c59b759d4f4fab73a6ba8cd99869.pdf']
+  0.751          appendix_1058307614292_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.668          nonfishbearing_statusreport_1058307410839_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.021          narver_creek_watershed_report_1058307351120_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.001          elkington_report_1058308587479_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.001          hanekan_report_1058308870011_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.001          neck_report_1058308989745_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.000  held    colebank_report_1058308461823_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.000          neck_photo_1058308962979_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.000          neck_out_1058308935542_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.000          neck_bathy-e_1058308910292_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.000          hanekan_photo_1058308817526_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.000          hanekan_out_1058308778104_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.000          hanekan_bathy_e_1058308734323_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.000          elkington_photo_1058308647542_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.000          elkington_overmaps_1058308617354_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.000          colebank_photo_1058308552151_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.000          colebank_overview_1058308521214_f401c59b759d4f4fab73a6ba8cd99869.pdf
+  0.000          P720000509_1292367143029_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          P720000508_1292367112283_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          P720000507_1292367087761_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          P720000506_1292367062440_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          P720000505_1292367038311_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          P720000504_1292367014973_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          P720000503_1292366991462_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          P720000502_1292366969241_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          P720000501_1292366882133_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          O720000501_1292366819901_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          I720000509_1292366763280_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          I720000508_1292366730712_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          I720000507_1292366704270_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          I720000506_1292366681056_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          I720000505_1292366617739_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          I720000504_1292366577394_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          I720000503_1292366529751_271524337f50c62e4a092bdbc77eede5cad37a8107a5a033734c41f83e32d201.pdf
+  0.000          I720000502_1292286686275_447c57a19586d80655faf42b25d257f92beef3629e633bd8b7f98b877c0a2f36.pdf
+  0.000          I720000501_1292286643184_447c57a19586d80655faf42b25d257f92beef3629e633bd8b7f98b877c0a2f36.pdf
+  -> picked by its opening text: appendix_1058307614292_f401c59b759d4f4fab73a6ba8cd99869.pdf (0.751)
+  -> attach appendix_1058307614292_f401c59b759d4f4fab73a6ba8cd99869.pdf: uploaded
+
+COTR__137.pdf item GCRJND3N report 137: 29 PDFs on the page, held ['Report_1489385161296_9381499935.pdf']
+  0.404          Appendix3-Part1_1489386761944_9381499935.pdf
+  0.069  held    Report_1489385161296_9381499935.pdf
+  0.054          tfl5indx_1057855709431_bb38a4bbc20f44df9f3eb608bd9f0028.pdf
+  0.044          Appendix3-Part2_1489386950179_9381499935.pdf
+  0.032          Appendix3-Part3_1489387047172_9381499935.pdf
+  0.031          Appendix3-Part7_1489387757745_9381499935.pdf
+  0.031          Appendix3-Part6_1489387473212_9381499935.pdf
+  0.030          Appendix3-Part5_1489387375957_9381499935.pdf
+  0.028          Appendix3-Part4_1489387126756_9381499935.pdf
+  0.023          Appendix3-Part8_1489387892190_9381499935.pdf
+  0.000          EcoCat137_OverviewMap_1490738802103_0737476905.pdf
+  0.000          137-p9_1520547684782_0544785535.pdf
+  0.000          137-p8_1520547630856_0544785535.pdf
+  0.000          137-p7_1520547574509_0544785535.pdf
+  0.000          137-p6_1520547515385_0544785535.pdf
+  0.000          137-p5_1520547454519_0544785535.pdf
+  0.000          137-p4_1520546903908_0544785535.pdf
+  0.000          137-p3_1520546846038_0544785535.pdf
+  0.000          137-p2_1520546222846_0544785535.pdf
+  0.000          137-p1_1520546128865_0544785535.pdf
+  0.000          137-9_1520547666043_0544785535.pdf
+  0.000          137-8_1520547609788_0544785535.pdf
+  0.000          137-7_1520547553549_0544785535.pdf
+  0.000          137-6_1520547494725_0544785535.pdf
+  0.000          137-5_1520547432150_0544785535.pdf
+  0.000          137-4_1520546884096_0544785535.pdf
+  0.000          137-3_1520546824887_0544785535.pdf
+  0.000          137-2_1520546191567_0544785535.pdf
+  0.000          137-1_1520546064996_0544785535.pdf
+  -> attach Appendix3-Part1_1489386761944_9381499935.pdf: exists
+
+COTR__271.pdf item HQRWTHKW report 271: 26 PDFs on the page, held ['1342report_1061924898960_c7b4a36df94d4eab8168f81646201d20.pdf', 'Fdisdat_1065631946452_3827025617814f4abc90da81c17e8f4a.zip', 'GerimiFdisdat_1065631873406_3827025617814f4abc90da81c17e8f4a.zip', 'fdisdat_lower_victoria_creek_1061851354704_2b98c94e6cab43b88fbf84051b2fe467.zip', 'fdisdat_swift_river_1061851408114_2b98c94e6cab43b88fbf84051b2fe467.zip', 'points-gerimi_1061851446273_2b98c94e6cab43b88fbf84051b2fe467.zip', 'points-swift_1061851509872_2b98c94e6cab43b88fbf84051b2fe467.zip', 'points-victoria_1061851478557_2b98c94e6cab43b88fbf84051b2fe467.zip']
+  0.336          Appendix6-Part1_1490056557326_0055955495.pdf
+  0.090          Appendix6-Part2_1490056644983_0055955495.pdf
+  0.068          Appendix6-Part3_1490056825219_0055955495.pdf
+  0.064          Appendix6-Part7_1490057479853_0055955495.pdf
+  0.063          Appendix6-Part8_1490057533591_0055955495.pdf
+  0.063          Report_1489030268968_9024308372.pdf
+  0.058          Appendix6-Part4_1490057104823_0055955495.pdf
+  0.053          photo_summary_victoria_1061851592097_2b98c94e6cab43b88fbf84051b2fe467.pdf
+  0.051          Appendix6-Part9_1490057673658_0055955495.pdf
+  0.050          Appendix6-Part6_1490057373421_0055955495.pdf
+  0.042          Appendix6-Part5_1490057188367_0055955495.pdf
+  0.028          1528report_1061925095204_c7b4a36df94d4eab8168f81646201d20.pdf
+  0.022  held    1342report_1061924898960_c7b4a36df94d4eab8168f81646201d20.pdf
+  0.018          271report_1061856655314_2b98c94e6cab43b88fbf84051b2fe467.pdf
+  0.013          photo_summary_gerimi_1061851560626_2b98c94e6cab43b88fbf84051b2fe467.pdf
+  0.001          p520028902-gerimi_1061850619960_2b98c94e6cab43b88fbf84051b2fe467.pdf
+  0.001          p520028901-gerimi_1061850592614_2b98c94e6cab43b88fbf84051b2fe467.pdf
+  0.001          i520028902-gerimi_1061850989207_2b98c94e6cab43b88fbf84051b2fe467.pdf
+  0.001          i520028901-gerimi_1061850953563_2b98c94e6cab43b88fbf84051b2fe467.pdf
+  0.000          1528bathy_1061925142879_c7b4a36df94d4eab8168f81646201d20.pdf
+  0.000          o520028905_1061850558455_2b98c94e6cab43b88fbf84051b2fe467.pdf
+  0.000          p520029105-victoria_1061850924905_2b98c94e6cab43b88fbf84051b2fe467.pdf
+  0.000          p520029004-swift_1061850651462_2b98c94e6cab43b88fbf84051b2fe467.pdf
+  0.000          i520029004-swift_1061851025366_2b98c94e6cab43b88fbf84051b2fe467.pdf
+  0.000          271bathy_1061856688738_2b98c94e6cab43b88fbf84051b2fe467.pdf
+  0.000          1342bathy_1061924926164_c7b4a36df94d4eab8168f81646201d20.pdf
+  -> attach Appendix6-Part1_1490056557326_0055955495.pdf: uploaded
+
+COTR__1888.pdf item HFXR8H8S report 1888: 22 PDFs on the page, held ['3-93-9-1_1103304653254_4a67a6b1399f4baf9c70f4c646254263.pdf']
+  0.952          profile_cad_statement_1172185969772_499db3f5e96a40a4be38adc2a8deb412.pdf
+  0.077          xs_multiyear_plots_1988_1994_1172200709003_5b249fe1e96244e6a35a87060f9948f3.pdf
+  0.077          naver_wl_hwm_1988_1993_1172199939690_5b249fe1e96244e6a35a87060f9948f3.pdf
+  0.077          naver_wl_hwm_1988_1172199787643_5b249fe1e96244e6a35a87060f9948f3.pdf
+  0.077          hixon_wl_nb_hwm_1988_1172199694737_5b249fe1e96244e6a35a87060f9948f3.pdf
+  0.077          hixon_wl_1994_hwm_1993_1172199581690_5b249fe1e96244e6a35a87060f9948f3.pdf
+  0.077          hixon_wl_1988_hwm_1993_1172199493800_5b249fe1e96244e6a35a87060f9948f3.pdf
+  0.077          bridges_naver_1988_1993_1172199441815_5b249fe1e96244e6a35a87060f9948f3.pdf
+  0.077          bridge_hixon_1988_1172199227800_5b249fe1e96244e6a35a87060f9948f3.pdf
+  0.077          95_5_1_1111702565525_5d7ad9d9989543c7a9f3fe71ecb42cbc.pdf
+  0.077          94_3_3_1172184486715_499db3f5e96a40a4be38adc2a8deb412.pdf
+  0.077          94_3_2_1172184472918_499db3f5e96a40a4be38adc2a8deb412.pdf
+  0.077          94_3_1_1172184427762_499db3f5e96a40a4be38adc2a8deb412.pdf
+  0.077          88_51_1_1111702383602_5d7ad9d9989543c7a9f3fe71ecb42cbc.pdf
+  0.000          prosum_1994_1172186498155_499db3f5e96a40a4be38adc2a8deb412.pdf
+  0.000          prosum_1988_1172186471152_499db3f5e96a40a4be38adc2a8deb412.pdf
+  0.000          naver_hixon_data_index_1993_1988_1172188037609_499db3f5e96a40a4be38adc2a8deb412.pdf
+  0.000          gauge_08ke014_1172186415974_499db3f5e96a40a4be38adc2a8deb412.pdf
+  0.000          NaverandHixonCreeks2_1103304495207_4a67a6b1399f4baf9c70f4c646254263.pdf
+  0.000          3-93-9-3_1103305223316_4a67a6b1399f4baf9c70f4c646254263.pdf
+  0.000          3-93-9-2_1103305075988_4a67a6b1399f4baf9c70f4c646254263.pdf
+  0.000  held    3-93-9-1_1103304653254_4a67a6b1399f4baf9c70f4c646254263.pdf
+  -> attach profile_cad_statement_1172185969772_499db3f5e96a40a4be38adc2a8deb412.pdf: uploaded
+
+COTR__8109.pdf item B6URFZ7B report 8109: 19 PDFs on the page, held ['93A116_1162509708456_1e3b7eb7e57248868cef870805ef099b.pdf']
+  0.940          AquaticInformationMappingReport_1162232483399_d1b603e6c2f64f67a8a1cfc28d9965c6.pdf
+  0.015          keymap_1162243444520_db012f63ac814b8c80b08154a3007e39.pdf
+  0.015          93B123_1162511891760_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93B122_1162511853995_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93B121_1162511816010_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93B120_1162511787089_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93B119_1162511733729_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93B119_1162511655432_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93B117_1162511606565_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93B116_1162510486081_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93B115_1162510452862_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93B114_1162510420096_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93B113_1162510298237_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93B112_1162510248628_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93A124_1162509928956_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93A123_1162509888112_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93A122_1162509786862_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015          93A121_1162509237112_1e3b7eb7e57248868cef870805ef099b.pdf
+  0.015  held    93A116_1162509708456_1e3b7eb7e57248868cef870805ef099b.pdf
+  -> attach AquaticInformationMappingReport_1162232483399_d1b603e6c2f64f67a8a1cfc28d9965c6.pdf: exists
+
+COTR__52094.pdf item 3H7AW369 report 52094: 17 PDFs on the page, held ['51903-Report_1488785353164_8781743457.pdf']
+  0.865          WhittierReport_1488782266012_8781743457.pdf
+  0.066          Appendix3-Part1_1488783138496_8781743457.pdf
+  0.020  held    51903-Report_1488785353164_8781743457.pdf
+  0.004          Appendix1_2_5_6_1488782582753_8781743457.pdf
+  0.004          Appendix3-Part4_1488783617666_8781743457(52094)_1519935920223_9932901865.pdf
+  0.003          Appendix3-Part5_1488784202363_8781743457(52094)_1519936163004_9932901865.pdf
+  0.002          Appendix3-Part3_1488783399374_8781743457.pdf
+  0.001          Appendix3-Part2_1488783264427_8781743457(52094)_1519935879409_9932901865.pdf
+  0.000          OverviewMap_1488784385044_8781743457.pdf
+  0.000          52094-4_1519936331788_9932901865.pdf
+  0.000          52094-4-project_1519936353790_9932901865.pdf
+  0.000          52094-3_1519936292845_9932901865.pdf
+  0.000          52094-3-project_1519936311824_9932901865.pdf
+  0.000          52094-2_1519936247763_9932901865.pdf
+  0.000          52094-2-project_1519936267728_9932901865.pdf
+  0.000          52094-1_1519936211158_9932901865.pdf
+  0.000          52094-1-project_1519936227570_9932901865.pdf
+  -> attach WhittierReport_1488782266012_8781743457.pdf: exists
+
+COTR__52364.pdf item D6EQXXR2 report 52364: 2 PDFs on the page, held ['27_Report_1491939233553_1938570822.pdf']
+  0.286          27_Appendicies_1491939257219_1938570822.pdf
+  0.011  held    27_Report_1491939233553_1938570822.pdf
+  -> picked by its opening text: 27_Appendicies_1491939257219_1938570822.pdf (0.286)
+  -> attach 27_Appendicies_1491939257219_1938570822.pdf: uploaded
+
+COTR__54067.pdf item ZKW9J9S3 report 54067: 9 PDFs on the page, held ['19_FinalEC54067_1583382695198_3381803079.pdf']
+  0.407          Scan_5--EC-54067-B_1521104388110_1103189433.pdf
+  0.063          25_5-EC54067Reddish_Sovereign_Swift_1583475807336_3475806131.pdf
+  0.061  held    19_FinalEC54067_1583382695198_3381803079.pdf
+  0.032          25_Part3-EC54067JohnBoyd+Lightning_1583475468986_3475467734.pdf
+  0.029          25_Part2-EC54067Cottonwood_1583475334862_3474130439.pdf
+  0.028          25_6-EC54067Umiti_Victoria_1583475949309_3475948115.pdf
+  0.021          25_4-EC54067LittleSwift-McMartin_1583475640014_3475639094.pdf
+  0.012          Scan_5--EC-54067-A_1521104180443_1103189433.pdf
+  0.003          25_Part1-EC54067Ahbau_1583475220159_3474130439.pdf
+  -> attach Scan_5--EC-54067-B_1521104388110_1103189433.pdf: uploaded
+
+LCHL__139.pdf item XA8DN9PA report 139: 19 PDFs on the page, held ['301406ccl_vol7_lake126_report_1057858627951_bb38a4bbc20f44df9f3eb608bd9f0028.pdf', 'CanforIFS97Fdisdat_1186347714740_00ac557ebf4d4f7c9b738a976634be78.zip', '_L_Chilako98addendto97fdisdat3014_1186348582521_00ac557ebf4d4f7c9b738a976634be78.zip']
+  0.794          WatershedReport_Complete_1186346173224_e3c5cb857e584b848aeadbb7d0183981.pdf
+  0.016          301406ccl_site_index_1057861090568_bb38a4bbc20f44df9f3eb608bd9f0028.pdf
+  0.004          301406ccl_vol8_lake603_report_1057858667559_bb38a4bbc20f44df9f3eb608bd9f0028.pdf
+  0.004  held    301406ccl_vol7_lake126_report_1057858627951_bb38a4bbc20f44df9f3eb608bd9f0028.pdf
+  0.000          Lake603bathymetry_1186348382037_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.000          Lake126bathymetry_1186348427256_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.000          Readme_1186350076232_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.000          OVERVIEW_1186347364287_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.000          MAP10_proj_1186347346146_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.000          MAP09_proj_1186347316381_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.000          MAP08_proj_1186347293068_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.000          MAP07_proj_1186347260412_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.000          MAP07_int_1186348107490_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.000          MAP06_proj_1186347241224_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.000          MAP05_proj_1186347225224_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.000          MAP04_proj_1186347205756_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.000          MAP03_proj_1186347181459_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.000          MAP02_proj_1186347161849_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.000          MAP01_1186346804193_00ac557ebf4d4f7c9b738a976634be78.pdf
+  -> attach WatershedReport_Complete_1186346173224_e3c5cb857e584b848aeadbb7d0183981.pdf: exists
+
+LCHL__141.pdf item 6Q74KP5X report 141: 8 PDFs on the page, held ['Lake_figure4bathy_1057874567430_bf30f8699f694b919966d4909f79dc8c.zip', 'chilako_3653ccl99_final_rpt_1057873818229_bf30f8699f694b919966d4909f79dc8c.pdf', 'digital_pt_cov_1057874122414_bf30f8699f694b919966d4909f79dc8c.zip', 'p3_fdisdat01_1057874060174_bf30f8699f694b919966d4909f79dc8c.zip', 'p6_fdisdat02_1057874087168_bf30f8699f694b919966d4909f79dc8c.zip']
+  0.781          Lake_rprt_cleslake_3944_draft_1057874377489_bf30f8699f694b919966d4909f79dc8c.pdf
+  0.123  held    chilako_3653ccl99_final_rpt_1057873818229_bf30f8699f694b919966d4909f79dc8c.pdf
+  0.001          projMap_02_1057873951167_bf30f8699f694b919966d4909f79dc8c.pdf
+  0.001          overview_02_1057873884346_bf30f8699f694b919966d4909f79dc8c.pdf
+  0.001          interpMap02_1057874002544_bf30f8699f694b919966d4909f79dc8c.pdf
+  0.001          projMap_01_1057873923469_bf30f8699f694b919966d4909f79dc8c.pdf
+  0.001          overview_01_1057873863683_bf30f8699f694b919966d4909f79dc8c.pdf
+  0.001          interpMap01_1057873980505_bf30f8699f694b919966d4909f79dc8c.pdf
+  -> attach Lake_rprt_cleslake_3944_draft_1057874377489_bf30f8699f694b919966d4909f79dc8c.pdf: uploaded
+
+LCHL__144.pdf item BE8W8W9W report 144: 12 PDFs on the page, held ['bathy_unnamed01228chil_1009_1057953454820_3b843b146a9f4b44b1b1c7d33514cca7.zip', 'chilako982fdisdat_1057952728820_3b843b146a9f4b44b1b1c7d33514cca7.zip', 'dig_pt_cov_chilako_1057952781949_3b843b146a9f4b44b1b1c7d33514cca7.zip', 'final_rprt_chilako_rpt99_1057952240689_3b843b146a9f4b44b1b1c7d33514cca7.pdf']
+  0.834          unnamed01100lchl_rpt99_1057952963781_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+  0.438          unnamed01228chil_rpt99_1057953270502_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+  0.049  held    final_rprt_chilako_rpt99_1057952240689_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+  0.043          addendum_chilako_rpt99_1057952261697_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+  0.021          ProjectMap02_1057952630316_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+  0.021          InterMap03_1057952396543_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+  0.021          InterMap02_1057952374426_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+  0.021          ProjectMap03_1057952674691_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+  0.021          ProjectMap01_1057952608073_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+  0.021          InterMap01_1057952337584_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+  0.000          overview_west_1057953548682_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+  0.000          overview_east_1057953531207_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+  -> picked by its opening text: unnamed01100lchl_rpt99_1057952963781_3b843b146a9f4b44b1b1c7d33514cca7.pdf (0.834)
+  -> attach unnamed01100lchl_rpt99_1057952963781_3b843b146a9f4b44b1b1c7d33514cca7.pdf: uploaded
+
+LCHL__226.pdf item Q4H3H497 report 226: 4 PDFs on the page, held ['carmanah_rpt_final_1061327785737_92b6b3d73c96455fbfb4a1a2bf8ab4e5.pdf', 'dig_pt_carmanah_1061328168360_92b6b3d73c96455fbfb4a1a2bf8ab4e5.zip', 'dig_pt_westworth_1061328211348_92b6b3d73c96455fbfb4a1a2bf8ab4e5.zip', 'islepierre98fdisdat_1061327926857_92b6b3d73c96455fbfb4a1a2bf8ab4e5.zip', 'unnamed_lk01132_rpt_1061328069462_92b6b3d73c96455fbfb4a1a2bf8ab4e5.zip']
+  0.844          unnamed_lk00424_rpt_corrected_1173227120072_c8314674a7e44a978412f38d2c3e6493.pdf
+  0.363          unnames_lk01207_rpt_corrected_1173226020496_c8314674a7e44a978412f38d2c3e6493.pdf
+  0.048  held    carmanah_rpt_final_1061327785737_92b6b3d73c96455fbfb4a1a2bf8ab4e5.pdf
+  0.043          westworth_rpt_final_1061327854461_92b6b3d73c96455fbfb4a1a2bf8ab4e5.pdf
+  -> attach unnamed_lk00424_rpt_corrected_1173227120072_c8314674a7e44a978412f38d2c3e6493.pdf: uploaded
+
+LCHL__3090.pdf item I53TJPIH report 3090: 3 PDFs on the page, held ['2636IFS_1119312037691_5df4f248380744b398a9d9a5bcce4d9c.pdf', 'AgraClearLake_1119299219148_d48e572020104a6eac01f1efe75dc5a6.zip']
+  0.745          Scan_8--EC-3090_1521173390313_1172583588.pdf
+  0.008  held    2636IFS_1119312037691_5df4f248380744b398a9d9a5bcce4d9c.pdf
+  0.000          3090_1506727744432_6726149300.pdf
+  -> attach Scan_8--EC-3090_1521173390313_1172583588.pdf: uploaded
+
+LCHL__10629.pdf item 9DGHPNDR report 10629: 16 PDFs on the page, held ['IslePierre97fdisdat_1186351360233_00ac557ebf4d4f7c9b738a976634be78.zip', 'Isle_Pierre_Report_2001_1186351855221_00ac557ebf4d4f7c9b738a976634be78.pdf']
+  0.968          note_to_user_1186351938435_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.007  held    Isle_Pierre_Report_2001_1186351855221_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.005          photo_captions_1186351901133_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.002          westworth_overview_1186351567932_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.002          Trib17_project_map01_1186351702107_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.002          Trib17_interpretive_map01_1186351536428_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.002          naltesby_project_map01_1186351656647_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.002          naltesby_interpretive_map01_1186351487234_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.002          khai_project_map01_1186351620221_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.002          Cluculz_project_map01_1186351598952_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.002          Cluculz_interpretive_map01_1186351411646_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.001          khai_project_map02_1186351641223_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.001          khai_interpretive_map02_1186351451964_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.001          Trib14_project_map01_1186351675509_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.001          Trib14_interpretive_map01_1186351509409_00ac557ebf4d4f7c9b738a976634be78.pdf
+  0.001          Khai_interpretive_map01_1186351431977_00ac557ebf4d4f7c9b738a976634be78.pdf
+  -> attach note_to_user_1186351938435_00ac557ebf4d4f7c9b738a976634be78.pdf: uploaded
+
+FRAN__17353.pdf item ZTFIWG77 report 17353: 2 PDFs on the page, held ['300_Road_SKR_Consultants_Ltd_1259953468700_91546b09cf694c0e8da18e6a2984b52736d2da62c0e837647ac1c1700be99d30.pdf', 'WLSM07-33754_1259953592799_91546b09cf694c0e8da18e6a2984b52736d2da62c0e837647ac1c1700be99d30.xlsx']
+  1.000          300_Road_SKR_Field_Forms_1259953529136_91546b09cf694c0e8da18e6a2984b52736d2da62c0e837647ac1c1700be99d30.pdf
+  0.025  held    300_Road_SKR_Consultants_Ltd_1259953468700_91546b09cf694c0e8da18e6a2984b52736d2da62c0e837647ac1c1700be99d30.pd
+  -> attach 300_Road_SKR_Field_Forms_1259953529136_91546b09cf694c0e8da18e6a2984b52736d2da62c0e837647ac1c1700be99d30.pdf: uploaded
+
+FRAN__23817.pdf item 67BXU4TZ report 23817: 5 PDFs on the page, held ['FinalReport_1323467993065_d9e85f1c62bf56aa7088541e6daca2a219892fe7be1bd4ede50db34afe7e356c.pdf']
+  0.880          Appendices_1323468121944_d9e85f1c62bf56aa7088541e6daca2a219892fe7be1bd4ede50db34afe7e356c.pdf
+  0.004  held    FinalReport_1323467993065_d9e85f1c62bf56aa7088541e6daca2a219892fe7be1bd4ede50db34afe7e356c.pdf
+  0.000          gatesmap_1323468059425_d9e85f1c62bf56aa7088541e6daca2a219892fe7be1bd4ede50db34afe7e356c.pdf
+  0.000          cliffmap_1323468029474_d9e85f1c62bf56aa7088541e6daca2a219892fe7be1bd4ede50db34afe7e356c.pdf
+  0.000          HAYMMAP_1323468090735_d9e85f1c62bf56aa7088541e6daca2a219892fe7be1bd4ede50db34afe7e356c.pdf
+  -> attach Appendices_1323468121944_d9e85f1c62bf56aa7088541e6daca2a219892fe7be1bd4ede50db34afe7e356c.pdf: uploaded
+
+NECR__1889.pdf item WEM5QPA8 report 1889: 13 PDFs on the page, held ['5531-1_1103306139644_4a67a6b1399f4baf9c70f4c646254263.pdf']
+  0.952          profile_cad_statement_1171140791540_9c2ee25f397c4fd581e2ed8539716f1c.pdf
+  0.077          stony_xs_wl_1978_1171334212917_9c26171789024827ab478469519789d7.pdf
+  0.077          nechako_xs_wl_1978_1171334199932_9c26171789024827ab478469519789d7.pdf
+  0.077          culverts_stony_1978_1171334154807_9c26171789024827ab478469519789d7.pdf
+  0.077          bridge_nechako_1978_1171334144011_9c26171789024827ab478469519789d7.pdf
+  0.077          a5184_2_1112211453550_c4e1c24ffa7843359f8fa80659c019e8.pdf
+  0.077          a5184_1_1112209292989_c4e1c24ffa7843359f8fa80659c019e8.pdf
+  0.000          prosum_1978_1171140835107_9c2ee25f397c4fd581e2ed8539716f1c.pdf
+  0.000          gauge_08jc001_1171918518522_d33ffb8b488340f3ba568570df63befd.pdf
+  0.000          gauge_08jb005_1171918456605_d33ffb8b488340f3ba568570df63befd.pdf
+  0.000          5531-3_1103308154894_4a67a6b1399f4baf9c70f4c646254263.pdf
+  0.000          5531-2_1103307235816_4a67a6b1399f4baf9c70f4c646254263.pdf
+  0.000  held    5531-1_1103306139644_4a67a6b1399f4baf9c70f4c646254263.pdf
+  -> attach profile_cad_statement_1171140791540_9c2ee25f397c4fd581e2ed8539716f1c.pdf: exists
+
+NECR__24366.pdf item DISP892D report 24366: 2 PDFs on the page, held ['2424025Report_1330984450244_25625eff610f08dbe590040756178f9dd02d7e2d288f1a70aaf0160c9aeab62c.pdf']
+  0.602          2424025Appendix_1330984234622_7b9d8632ef49cf80a7d0f96e2beee24a0ef0fe15d0c12930daa961b30db89fe2.pdf
+  0.022  held    2424025Report_1330984450244_25625eff610f08dbe590040756178f9dd02d7e2d288f1a70aaf0160c9aeab62c.pdf
+  -> attach 2424025Appendix_1330984234622_7b9d8632ef49cf80a7d0f96e2beee24a0ef0fe15d0c12930daa961b30db89fe2.pdf: uploaded
+
+COTR__52263.pdf item XVEEB4TG report 52263: 14 PDFs on the page, held ['52263-1_1520554978753_0544785535.pdf']
+  0.864          Report_Appendix1_1489735752990_9732655331.pdf
+  0.135          Appendix2Part2_1489735928500_9732655331.pdf
+  0.050          Appendix2Part1_1489735811777_9732655331.pdf
+  0.001          OverviewMap_1489736027948_9732655331.pdf
+  0.000          52263-p5_1520555208885_0544785535.pdf
+  0.000          52263-p4_1520555166743_0544785535.pdf
+  0.000          52263-p3_1520555101234_0544785535.pdf
+  0.000          52263-p2_1520555043349_0544785535.pdf
+  0.000          52263-p1_1520554994997_0544785535.pdf
+  0.000          52263-5_1520555194846_0544785535.pdf
+  0.000          52263-4_1520555147206_0544785535.pdf
+  0.000          52263-3_1520555076212_0544785535.pdf
+  0.000          52263-2_1520555023947_0544785535.pdf
+  0.000  held    52263-1_1520554978753_0544785535.pdf
+  -> attach Report_Appendix1_1489735752990_9732655331.pdf: uploaded
+
+FRAN__2477.pdf item 3UNU9UVQ report 2477: 8 PDFs on the page, held ['Endakopost_1111169155426_5a4951d2397847c98445c3108fd6eee0.zip', 'HQ086493I-040_1115070580490_fc6b73e7b13c4997a01ed86eb804db4d.pdf']
+  0.817          endako_1111018814827_dc139a317a2f4b3ab4fbf5f65ac33401.pdf
+  0.000          HQ086493K-041_1115070670443_fc6b73e7b13c4997a01ed86eb804db4d.pdf
+  0.000          HQ086493K-031_1115070654881_fc6b73e7b13c4997a01ed86eb804db4d.pdf
+  0.000          HQ086493K-025_1115070695803_fc6b73e7b13c4997a01ed86eb804db4d.pdf
+  0.000          HQ086493K-024_1115070636209_fc6b73e7b13c4997a01ed86eb804db4d.pdf
+  0.000          HQ086493K-015_1115070618240_fc6b73e7b13c4997a01ed86eb804db4d.pdf
+  0.000          HQ086493I-050_1115070596599_fc6b73e7b13c4997a01ed86eb804db4d.pdf
+  0.000  held    HQ086493I-040_1115070580490_fc6b73e7b13c4997a01ed86eb804db4d.pdf
+  -> attach endako_1111018814827_dc139a317a2f4b3ab4fbf5f65ac33401.pdf: exists
+
+FRAN__3238.pdf item 9DAQDXF3 report 3238: 9 PDFs on the page, held ['3238-1_1522345009907_2344555551.pdf']
+  0.918          42-52fin_1124387711917_87403f8961374eae99c3f35656fce368.pdf
+  0.000          3238-8_1522345410335_2344555551.pdf
+  0.000          3238-7_1522345384253_2344555551.pdf
+  0.000          3238-6--_1522345306934_2344555551.pdf
+  0.000          3238-5_1522345227245_2344555551.pdf
+  0.000          3238-4_1522345089298_2344555551.pdf
+  0.000          3238-3_1522345059699_2344555551.pdf
+  0.000          3238-2_1522345034234_2344555551.pdf
+  0.000  held    3238-1_1522345009907_2344555551.pdf
+  -> attach 42-52fin_1124387711917_87403f8961374eae99c3f35656fce368.pdf: uploaded
+
+FRAN__3366.pdf item C77Z5KT3 report 3366: 10 PDFs on the page, held ['3366_093K051_4_of_4_1539989517863_9983941579.pdf']
+  0.802          pierre-twain_1125351030253_5b47df9c93ce4bb2ae43a09471c22d21.pdf
+  0.000          overview_pierre_twain_1125351233987_5b47df9c93ce4bb2ae43a09471c22d21.pdf
+  0.000          proj99_pt_093l070_1125352722409_5b47df9c93ce4bb2ae43a09471c22d21.pdf
+  0.000          proj99_pt_093l060_1125352559940_5b47df9c93ce4bb2ae43a09471c22d21.pdf
+  0.000          proj99_pt_093k061_1125352320534_5b47df9c93ce4bb2ae43a09471c22d21.pdf
+  0.000          proj99_pt_093k051_1125352106487_5b47df9c93ce4bb2ae43a09471c22d21.pdf
+  0.000          3366_093L070_1_of_4_1539988480012_9983941579.pdf
+  0.000          3366_093L060_2_of_4_1539988766922_9983941579.pdf
+  0.000          3366_093K061_3_of_4_1539989322369_9983941579.pdf
+  0.000  held    3366_093K051_4_of_4_1539989517863_9983941579.pdf
+  -> attach pierre-twain_1125351030253_5b47df9c93ce4bb2ae43a09471c22d21.pdf: uploaded
+
+FRAN__3377.pdf item 6SUFRMIP report 3377: 5 PDFs on the page, held ['interp1_1125418423567_6223cd269e9e4ba3b386da9c9e624b89.pdf']
+  0.853          upper_nithi_1125417112442_6223cd269e9e4ba3b386da9c9e624b89.pdf
+  0.000          proj2_1125419030732_6223cd269e9e4ba3b386da9c9e624b89.pdf
+  0.000          proj1_1125418953088_6223cd269e9e4ba3b386da9c9e624b89.pdf
+  0.000          interp2_1125418582338_6223cd269e9e4ba3b386da9c9e624b89.pdf
+  0.000  held    interp1_1125418423567_6223cd269e9e4ba3b386da9c9e624b89.pdf
+  -> attach upper_nithi_1125417112442_6223cd269e9e4ba3b386da9c9e624b89.pdf: exists
+
+FRAN__29525.pdf item P2ZW728T report 29525: 5 PDFs on the page, held ['29525-1_1520025712965_0021917326.pdf']
+  0.501          TributariesinEndakoRWatershed2001-02_1340219125025_7004666372dd0c4871b29ee3f8ed93b5c41f6521d21a91c10ef5afca274
+  0.000          29525-4_1520025742137_0021917326.pdf
+  0.000          29525-3_1520025732308_0021917326.pdf
+  0.000          29525-2_1520025721951_0021917326.pdf
+  0.000  held    29525-1_1520025712965_0021917326.pdf
+  -> attach TributariesinEndakoRWatershed2001-02_1340219125025_7004666372dd0c4871b29ee3f8ed93b5c41f6521d21a91c10ef5afca274f82a4.pdf: uploaded
