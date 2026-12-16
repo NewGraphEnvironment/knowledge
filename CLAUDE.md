@@ -305,6 +305,10 @@ writes the store into a fresh file, the size a fresh build would be (NewGraphEnv
 updates left 32 to 76 % of their blocks free, `habitat_modelling` 3.6 GiB holding 0.9, and an updated store was rebuilt
 before its push); `scripts/README.md`'s `ACTION=update` bullet says what a rebuild reads that an update does not.
 
+Every build and update needs the PDF reader held, `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"`: from 0.1.6
+`markitdown`, which `ragnar` takes unpinned, runs the words of a two-column page together, and nothing reports it
+(#420; `scripts/README.md`).
+
 `crd_store_build()` reads the local `~/Zotero/zotero.sqlite`, takes the Better BibTeX citation keys it is given, and
 names each document by its attachment's path (`storage/<attachment key>/<file>`), which `crd_search()` resolves back to
 a citation key. From cred 0.13.0 it also records each document's parent item, library, attachment and version (#14),
