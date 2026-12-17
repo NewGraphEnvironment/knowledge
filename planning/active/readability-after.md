@@ -447,3 +447,23 @@ I read all five files from start to finish and nothing else. File labels used be
 1. Refitting a left-out group's base rate "on that group's own sites" before scoring it, and why that does not leak (B:62-63, 109-110, 222-231).
 2. "reference level, the prior's centre" vs "the most common level" (B:175, 380-385).
 3. "site visits on the stream branch" (B:428), together with the earlier and current full-network builds (B:418-421, 510-515). The "spread", "scale" and "slope" double meanings (B:184, 277-282, 349) added to this.
+
+## What was done with it (2026-12-17)
+
+Fixed on the branch after the pass:
+- "6 species" (method) against 7 (outcomes): the method article now says westslope cutthroat trout rearing has a
+  definition chosen but not trusted, which makes 7, with a guard over `outcomes`’ statuses.
+- 52,000 / 46,000 / 45,529 / 6,100: steps 1 and 5 now print the exact 51,587 and 45,529, so they add up with the
+  dropped 6,058 the lost-sites section rounds to 6,100.
+- Outcomes: `default` and `default_tuned` are named as `link`’s configurations before use; "observation records … do not
+  gather" is now the `bcfishobs` observations, linked at first mention, "not more frequent per km".
+
+Answered, left as they are:
+- Diagram node ids and function, file and table names: the stripped text reads Graphviz ids and the folded code views,
+  which a reader of the page does not see as prose.
+- Settings-list codes used before Terms: each step's settings fold links Terms (#299's fix); the list stays where it is.
+- Issue numbers in the settings table and the "open work" lines: links for a reader who wants the history.
+- Figures missing from the text (map colours, curves): the pass read stripped text; the captions name every mark.
+- Spokes' terms defined only in the hub (`minimal network`, `default`): each spoke opens with its link back, and #312's
+  terms pass defined those #299 listed; the rest are for the per-article passes after #291.
+- Two `500 m` settings (search radius, inherited; tributary-code limit, measured): two settings, named apart in the list.

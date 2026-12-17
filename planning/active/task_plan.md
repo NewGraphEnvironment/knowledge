@@ -186,7 +186,7 @@ resume. Decided by the plan, as mechanism (2026-12-16):
       committed
 - [x] Commit, rebuild `method.rds` with `PGSERVICE=fresh_local` (only the registers, the diagrams and `meta` move), rerun
       `data-raw/tuning_reports.R` (each page pins `settings.csv`'s md5), commit, reinstall the branch
-- [ ] Blind pass, after, same brief, on every article; each item of #299 cleared or answered; saved as
+- [x] Blind pass, after, same brief, on every article; each item of #299 cleared or answered; saved as
       `readability-after.md`
 
 ## Phase 7: Close the loop

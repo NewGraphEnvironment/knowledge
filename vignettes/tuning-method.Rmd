@@ -187,7 +187,8 @@ scores the sites on stream lines.
 For chinook rearing, for example, `link`’s current habitat definition counts a stream as habitat if it
 `r rule_words(ch$default)`. The fish records support a habitat definition where it `r rule_words(ch$pick)`. We tested
 between `r about(min(pk$rules))` and `r about(max(pk$rules))` candidate habitat definitions for each of the `r nrow(pk)` species and life
-stages with enough records. The [chinook rearing article](tuning-chinook-rearing.html) works through one of them in full.
+stages with enough records. Westslope cutthroat trout rearing, with too few, has a definition chosen but not trusted,
+which makes `r sum(oc$tuned)` in [what the tuning found](tuning-outcomes.html)`r stopifnot(identical(sort(oc$key[oc$status == "fitted"]), sort(pk$key)), identical(oc$key[oc$status == "underpowered"], "WCT_rear"), sum(oc$tuned) == nrow(pk) + 1)`. The [chinook rearing article](tuning-chinook-rearing.html) works through one of them in full.
 
 ## What happens, in order? {#steps}
 
@@ -231,8 +232,8 @@ detail <- function(step) {
 
 The Province's electrofishing records, from its Fisheries Data Information System (FDIS)
 [@provinceofbritishcolumbia2022FisheriesData]: where crews fished, how much
-stream they covered, and what they caught. About `r about(fn("FDIS visits"))` site visits. A survey loaded twice is
-kept once.
+stream they covered, and what they caught. `r n0(fn("FDIS visits"))` site visits, a survey loaded twice counted
+once.
 
 `r detail(1)`
 
@@ -278,7 +279,7 @@ fifth of `wet`’s estimate on a stream's own line, it is `wet`’s own water ba
 Each kept site takes its segment's flow, width, access and slope, and the distance downstream to rivers of each size.
 The slope is the segment's own, not that of the whole Atlas line the segment was cut from: a line can be gentle at
 one end and steep at the other, and averaging it would score a habitat definition on a slope no segment has.
-Sites with no usable date, no fished area or time, no known catch, or no segment at their place drop out. About `r about(fn("no_link_segment"))` sites
+Sites with no usable date, no fished area or time, no known catch, or no segment at their place drop out. `r n0(fn("no_link_segment"))` of the `r n0(fn("FDIS visits"))` sites
 remain.
 
 `r detail(5)`

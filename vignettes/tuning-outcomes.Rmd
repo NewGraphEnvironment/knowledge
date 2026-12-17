@@ -128,10 +128,11 @@ knitr::kable(tab, format = "html", row.names = FALSE, align = "lllrrrll",
     "carries."))
 ```
 
-The table's habitat definitions are the tuning's. `link` has since moved one of them: from version 0.107.0 its
-`default` holds grayling rearing to a slope of at most 5.49 %, the tuned value
+The table's habitat definitions are the tuning's. `link` keeps its habitat definitions in named configurations:
+`default`, the one the table compares against, and `default_tuned`, built from the tuning. `link` has since moved one
+of `default`’s: from version 0.107.0 it holds grayling rearing to a slope of at most 5.49 %, the tuned value
 ([`link` 0.107.0](https://github.com/NewGraphEnvironment/link/blob/v0.107.0/inst/extdata/configs/default/parameters_habitat_thresholds.csv)).
-Its `default_tuned` configuration carries the tuned values but two: bull trout spawning's slope limit stays at
+`default_tuned` carries the tuned values but two: bull trout spawning's slope limit stays at
 `default`’s 5.49 %, and westslope cutthroat trout rearing keeps `default`’s definition. It sizes every stream by its
 flow, so the two definitions tuned on channel width, bull trout spawning and grayling rearing, keep `default`’s flow
 floor ([`link` 0.112.1](https://github.com/NewGraphEnvironment/link/blob/v0.112.1/inst/extdata/configs/default_tuned/README.md)).
@@ -152,8 +153,9 @@ evidence, fish the crew coded as spawning or spent, or as mature from August to 
 `r t7["BT_spawn", "groups_both"]` watershed groups where such evidence was both found and not found.
 
 What weakens it: on `link`’s segments, the rearing catch rate is not both higher inside the tuned habitat and lower
-outside it than under `link`’s; and for spawning, observation records from outside the electrofishing visits do not
-gather in the tuned habitat more than in `link`’s. The tuned spawning slope limit is much steeper than the low slopes where
+outside it than under `link`’s; and for spawning, the province's other fish observations, gathered in
+[`bcfishobs`](https://github.com/smnorris/bcfishobs), which record where fish were seen rather than where crews fished,
+are not more frequent per km in the tuned habitat than in `link`’s. The tuned spawning slope limit is much steeper than the low slopes where
 spawning sites have been described.
 
 ```{r bt-guard}
@@ -217,8 +219,8 @@ limit from `r signif(100 * as.numeric(sub("^g<=", "", part(t7["GR_rear", "rule_d
 `r signif(100 * as.numeric(sub("^g<=", "", part(t7["GR_rear", "rule_tuned"], 2))), 3)` %, which maps
 `r round(t7["GR_rear", "change_pct"])` % more habitat. What weakens it: choosing from the records did not beat
 `link`’s definition on groups left out; on `link`’s segments the catch rate is not both higher inside the tuned habitat
-and lower outside it than under `link`’s; and observation records from outside the electrofishing visits do not gather
-in it more than in `link`’s.
+and lower outside it than under `link`’s; and the `bcfishobs` observations are not more frequent
+per km in it than in `link`’s.
 
 ```{r gr-guard}
 stopifnot(identical(part(t7["GR_rear", "rule_tuned"], 1), part(t7["GR_rear", "rule_default"], 1)),
@@ -254,7 +256,7 @@ instead of its width and raises the slope limit from
 where the species was both caught and missed, fewer than the `r power_wsg` the tuning asks for before it trusts a
 choice. Four more checks point against it: the choosing did not beat `link`’s definition on groups left out, no grade
 is published, the catch rate on `link`’s segments is not both higher inside the tuned habitat and lower outside it, and
-observation records do not gather in it more than in `link`’s.
+the `bcfishobs` observations are not more frequent per km in it than in `link`’s.
 
 ```{r wct-guard}
 stopifnot(grepl("^mad>=", part(t7["WCT_rear", "rule_tuned"], 1)), grepl("^width>=", part(t7["WCT_rear", "rule_default"], 1)),
