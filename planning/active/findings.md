@@ -416,7 +416,19 @@ read on.
 #440
 #441
 
+## At the build (2026-12-17)
+
+- Re-list against the frozen 82: 76 open; `GO-CLOSED` #227, #287, #309, #310, #402, #403, #405, #412, #419, #420, #430
+  (PRs #445, #443, #439, #446, #450, read from each issue's closing pull request); `GO-NEW` #442, #444, #447, #448, #449.
+- `backlog_moves.sh unplaced` did not flag #289 or #285 after move 25 merged: batch 36's section, not ticked, names them
+  in prose, so the tool counts them placed although no open Moves row carries batch 36. Placed as move 54 (#453).
+- `lanes` after placing move 54: `CLASH 26 54` (`inst/NOTICE.md`, the instructions file), `CLASH 27 54`, `CLASH 28 54`
+  (the instructions file, `scripts/README.md`); settled by move 54 waiting on 26, 27 and 28 (owner, 2026-12-17).
+- The draft diff applied with no reject after main's ticks of moves 25 and 47; the second merge of main conflicted on
+  the Moves rows 43, 44 and 50 to 54, resolved by taking main's ticks and this pass's rows.
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| `gh_rest.sh: No such file` after a 36-hour wait | soul's published tree moved; recompute `T` with `soul_published_tree` each block |

@@ -7,7 +7,7 @@ A backlog sweep, run as planned work. This plan is the sweep's report (`/backlog
 2026-12-15 against `origin/main` 4ab6a6c1). The owner's yes to it is the go; the build then writes
 `planning/backlog.md`, files the two umbrella issues and opens one pull request that closes this issue.
 
-Sweep: 3 moves, 4 batches, 0 closures, 82/82 placed
+Sweep: 3 moves, 4 batches, 0 closures, 82/82 placed (at the build: 4 moves, 5 batches, batch 36 re-placed)
 
 ## Decided at the gate
 
@@ -42,6 +42,15 @@ review's corrections included (`review-plan.md`):
   `R/run_ledger.R` and its test, land one after the other (the habitat-map track text).
 - **The issue bodies that hold the new waits are edited**, as the 2026-12-14 pass did: #398 gains a blocked-by line for
   #429, and #313 a sentence for move 53.
+
+- **Resumed 2026-12-17: what moved under the plan.** Main ticked moves 25, 26, 43, 47 and 50 after the park, closing
+  #227, #287, #309, #310, #402, #403, #405, #412, #419, #420 and #430 (written under `## Closed and transferred`). #442,
+  #444, #447, #448 and #449 were filed since the report and are left for the next pass. Move 25's gate left batch 36
+  (#289, #285) unplaced for this sweep, so it becomes **move 54** (umbrella #453, `opus`, lane P), the batch's own
+  section and `## Order` row re-carried as batch 12's were by move 17. It shares `inst/NOTICE.md`, the instructions file
+  and `scripts/README.md` with moves 26, 27 and 28, and **waits on 26, 27 and 28** (the owner's answer, 2026-12-17: no
+  existing row changes). #289's and #285's bodies name move 54. The prose that named moves 43's and 50's pull requests as
+  open now names them merged. Umbrellas filed: #451 (move 51), #452 (move 53), #453 (move 54).
 
 ## The report
 
@@ -118,15 +127,15 @@ Public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 1: Write the pass
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
-- [ ] Apply `findings.md`'s "Draft" diff to `planning/backlog.md` (`patch -p1` from the repo root; where `main` moved under it, make the same edits by hand), `#9051` and `#9053` standing in for the two umbrellas
-- [ ] `/backlog-sweep` step 5's re-list against the frozen set, then each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` applied as a fact to the patched file (a closed tuning-pages member is written "done in PR #N" on the Tracks line, not under "Closed and transferred"); the coverage check with `SWEEP_ISSUE=441`
-- [ ] `/backlog-sweep` step 6: draft the two umbrella bodies from `findings.md` to `$GD/umbrella_51.md` and `$GD/umbrella_53.md` after the go stamp, `UMBRELLAS=2`, then the public scan of `planning/backlog.md` and both drafts
-- [ ] Step 7: file the two umbrellas (titles and bodies as `findings.md` shows), replace `#9051` and `#9053` in the file with their numbers, run the tick check on a copy, the lanes, and the model read; post no closure comment (none agreed)
-- [ ] Release #413's stranded claim with `gh_claim_release` (`gh_rest.sh`; a 404 is done), once PR #436 still reads merged
-- [ ] Rewrite #413's `## Members` table with the issue first (`| issue | order | what | status |`), row 1 naming `#436` in place of `#413 (its pull request)`; then `umbrella.sh next 413` prints `NEXT #426` (or the first member still open)
-- [ ] #398's body gains `- [ ] Blocked by the tuning-pages track's last page, #429 (#413's members), whose page its figures also draw; added by the 2026-12-15 second pass (#441).`; #313's body gains a sentence that move 28 waits on move 53 (`data/zotero_attachment_verdicts.csv`), naming the new umbrella
-- [ ] Step 8 on this branch, never the default branch: `prwaits`/`unwait` for any row whose PR merged, then commit `planning/backlog.md` ("Backlog pass: 3 moves, 4 batches, 0 closures")
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or empty
+- [x] Apply `findings.md`'s "Draft" diff to `planning/backlog.md` (`patch -p1` from the repo root; where `main` moved under it, make the same edits by hand), `#9051` and `#9053` standing in for the two umbrellas
+- [x] `/backlog-sweep` step 5's re-list against the frozen set, then each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` applied as a fact to the patched file (a closed tuning-pages member is written "done in PR #N" on the Tracks line, not under "Closed and transferred"); the coverage check with `SWEEP_ISSUE=441`
+- [x] `/backlog-sweep` step 6: draft the two umbrella bodies from `findings.md` to `$GD/umbrella_51.md` and `$GD/umbrella_53.md` after the go stamp, `UMBRELLAS=2`, then the public scan of `planning/backlog.md` and both drafts
+- [x] Step 7: file the two umbrellas (titles and bodies as `findings.md` shows), replace `#9051` and `#9053` in the file with their numbers, run the tick check on a copy, the lanes, and the model read; post no closure comment (none agreed)
+- [x] Release #413's stranded claim with `gh_claim_release` (`gh_rest.sh`; a 404 is done), once PR #436 still reads merged
+- [x] Rewrite #413's `## Members` table with the issue first (`| issue | order | what | status |`), row 1 naming `#436` in place of `#413 (its pull request)`; then `umbrella.sh next 413` prints `NEXT #426` (or the first member still open)
+- [x] #398's body gains `- [ ] Blocked by the tuning-pages track's last page, #429 (#413's members), whose page its figures also draw; added by the 2026-12-15 second pass (#441).`; #313's body gains a sentence that move 28 waits on move 53 (`data/zotero_attachment_verdicts.csv`), naming the new umbrella
+- [x] Step 8 on this branch, never the default branch: `prwaits`/`unwait` for any row whose PR merged, then commit `planning/backlog.md` ("Backlog pass: 3 moves, 4 batches, 0 closures")
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #441` outside any code span
 

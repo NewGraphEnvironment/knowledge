@@ -7,6 +7,15 @@
 - Scaffolded PWF baseline from issue #441 with the drafted phases
 - Next: parked 2026-12-15; paste the block under ### Resume into a fresh session
 
+## Phase 1, 2026-12-17
+
+- Resumed in the worktree; merged `origin/main` twice (moves 25, 47, then 26, 43, 50 ticked meanwhile)
+- Applied the draft, re-listed (11 closed since the report, 5 new left for the next pass), placed batch 36 as move 54 after
+  the owner's order (waits on 26, 27, 28); coverage, tick, lanes, model and public scan clean
+- Filed #451, #452, #453; released #413's stale claim and rewrote its Members table (`umbrella.sh next 413` reads #426);
+  edited #398, #313, #289 and #285
+- Next: `/code-check branch`, archive, PR
+
 ### Resume
 
 ```

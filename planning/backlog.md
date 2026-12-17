@@ -197,9 +197,11 @@ and `research/field_gradient.md` by #329; no new research issue · the pass's ow
 ticked for PR #436, and #413 named as the tuning-pages track with #426 to #429 its members; move 44 waits on the track's
 last page; move 28 waits on move 53, since both write `data/zotero_attachment_verdicts.csv`; the gradient track's #322
 and the single #277 come after move 52's fold, and #365 and move 50 one after the other; no closures · at the go
-(re-listed 2026-12-15, 81 open), #287 and #309 closed since the report, done in PR #445 (move 25), and #412 in PR #443
-(move 47); move 25's gate left batch 36 (#289, #285) unplaced, which this pass places as move 54; #442 and #444, filed
-since the report, are left for the next pass
+(re-listed 2026-12-17, 76 open), #287 and #309 closed since the report, done in PR #445 (move 25), #412 in PR #443
+(move 47), #402, #403 and #405 in PR #439 (move 43), #419, #420 and #430 in PR #446 (move 50), and #227 and #310 in PR
+#450 (move 26); move 25's gate left batch 36 (#289, #285) unplaced, which this pass places as move 54, after moves 26, 27
+and 28, with which it shares `inst/NOTICE.md`, the instructions file and `scripts/README.md` (the owner's order,
+2026-12-17); #442, #444, #447, #448 and #449, filed since the report, are left for the next pass
 
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
@@ -268,10 +270,10 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 48 | #411 | 67: the public sweep's tree hits triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/434 | AB | — | sonnet |
 | - [ ] 49 | #414 | 68: one data bundle per key, a readiness test, example groups ranked from the data (1 issue) | open | E | 8, 27, 38, 44, 46 | fable then opus |
 | - [x] 50 | #430 | 69: store logs written sanitized, the cred-built stores' checks read ok (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/446 | W | 39 | sonnet |
-| - [ ] 51 | #9051 | 70: `research/chinook_stream_size.md` and `research/thermal_requirements.md` re-verified (2 issues) | open | AC | — | sonnet |
+| - [ ] 51 | #451 | 70: `research/chinook_stream_size.md` and `research/thermal_requirements.md` re-verified (2 issues) | open | AC | — | sonnet |
 | - [ ] 52 | #431 | 71: `research/fdis_export.md` consolidated (1 issue) | open | Y | 43 | sonnet |
-| - [ ] 53 | #9053 | 72, 73: a build checks an upload's file is on disk; `fraser`'s 68 scans OCRed (2 issues) | open | W | 50 | sonnet |
-| - [ ] 54 | #9054 | 36: upper Fraser coho records (2 issues; left unplaced at move 25's gate) | open | P | 26, 27, 28 | opus |
+| - [ ] 53 | #452 | 72, 73: a build checks an upload's file is on disk; `fraser`'s 68 scans OCRed (2 issues) | open | W | 50 | sonnet |
+| - [ ] 54 | #453 | 36: upper Fraser coho records (2 issues; left unplaced at move 25's gate) | open | P | 26, 27, 28 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
@@ -279,8 +281,8 @@ so under #361's open terms); #331 done in PR #367, chinook's baselines, written 
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and habitat-map (#301,
 `track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and its `knowledge/fdis/v3` upload waits on Al's word, one of its two routes being move 8's evidence rebuild; #365, in
 flight, makes `0299` publish v3 from the restored published build (its open pull request also edits `R/run_ledger.R` and
-`tests/testthat/test-run_ledger.R`, which move 50 edits, so the two land one after the other, the second merging `main` in
-and running that test), the route batch 46's gate names as going up
+`tests/testthat/test-run_ledger.R`, which move 50 edited (PR #446), so it merges `main` in and runs that test before it
+merges), the route batch 46's gate names as going up
 first, so it comes before that upload; #361, the terms of
 the sources `inst/NOTICE.md` lists as unsettled, in deleted #76's place, ordered against nothing but the moves that edit
 `inst/NOTICE.md` (moves 25 and 26), whichever merges second merging `main` in; a removal of any file it lists is a
@@ -353,7 +355,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 33 | #307 | two new literature stores: #304 (first piece; one member left unplaced at the gate) | 1 | collection names and parents; one store per collection; scope and build list; the counting rule offered to link | — | `0270`, `0150` build and push in one sitting, on the tooling batches 31 and 32 fix |
 | 34 | #308 | the evidence gate passes again: #282 | 1 | — | likely | every later `0280` run needs a gate that exits 0: move 20's quoted folds and batch 35 among them, so it waits on nothing |
 | 35 | #309 | coho life history: #287 | 1 | the topics, BC first | — | quoted from the `coho` store and checked by `0280`, which batch 34 makes pass |
-| 36 | #9054 | upper Fraser coho records: #289, #285 (left unplaced at move 25's gate) | 2 | the Foundation's flags as a `v2` column, a separate table or `research/` only; whether to track the CU-DU decoder; the eDNA verdicts | — | both revise `research/coho_upper_fraser.md` and its records; batch 35 shares their NOTICE and index lines |
+| 36 | #453 | upper Fraser coho records: #289, #285 (left unplaced at move 25's gate) | 2 | the Foundation's flags as a `v2` column, a separate table or `research/` only; whether to track the CU-DU decoder; the eDNA verdicts | — | both revise `research/coho_upper_fraser.md` and its records; batch 35 shares their NOTICE and index lines |
 | 37 | #310 | low flow in life-stage windows: #227 | 1 | flag segments near a threshold, or ask wet for a dry-year ratio, with the gauge table in hand | — | its own analysis on wet's gauges; the window means are done |
 | 38 | #312 | articles as hubs and spokes, the planning-method article: #291, #1 | 2 | which articles are hubs; what the outcomes hub computes from; #1's section and menu entry, describing the report-priority pipeline as it stands while move 11 waits | — | one article menu, one navbar test, one site build |
 | 39 | #312 | terms the second readability pass finds: #299 | 1 | rebuild the method bundle with this move or with move 8's promotion | — | after the hubs settle where each term is first used; one bundle rebuild, one blind readability pass |
@@ -387,10 +389,10 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 67 | #411 | the public sweep's tree hits triaged: #411 | 1 | whether the sweep stays in the archive or moves to a tracked tool path; for a real identifier, if the triage finds one, whether the history is rewritten | — | one run of the scan on `main`, each hit a narrowed pattern, an allowance or a removal |
 | 68 | #414 | one data bundle per key, a readiness test, example groups ranked from the data: #414 | 1 | where the bundles live and how the bundle test pins them; whether the pages read the bundle here or a test holds the two together; the split into pieces | — | one bundle script for every key replaces the chinook one, so a page and an article cannot disagree |
 | 69 | #430 | store logs written sanitized, the cred-built stores' checks read ok: #419, #420 | 2 | #419's route, a filter the three scripts share or a cred issue for relative origins; #420's route, a rebuild now or a cred issue for an update that records current item versions; which stores are rebuilt | — | one store sitting: the rebuilds are the first logs written through the fix and committed as written; after move 39, which pushed the same stores, before move 36, which edits the same scripts |
-| 70 | #9051 | `research/chinook_stream_size.md` and `research/thermal_requirements.md` re-verified: #432, #433 | 2 | — | likely | one read of each file's sources in one pull request, one sonnet session; no open move edits either file |
-| 71 | #431 | `research/fdis_export.md` consolidated: #431 | 1 | — | likely | after move 43, whose open pull request adds to the file; the gradient track's #322 and the single #277 add to the folded file after it |
-| 72 | #9053 | a build checks an upload's file is on disk: #440 | 1 | whether `0150` lists the build-list attachments with no file on disk before a build or update, or only the instructions file's sentence changes, the listing left to cred's open issue on naming a skipped missing file | — | one edit to `0150`, after move 50 edits it; the check batch 73's update is the first to need |
-| 73 | #9053 | `fraser`'s 68 scans OCRed: #437 | 1 | none of the work's own; a person present for the live `0275` writes and the push, as batch 58 had | — | one sitting with Zotero and the Web API key: OCR, `0275` replace rows, then `fraser`'s update through batch 72's check and move 50's sanitized logs |
+| 70 | #451 | `research/chinook_stream_size.md` and `research/thermal_requirements.md` re-verified: #432, #433 | 2 | — | likely | one read of each file's sources in one pull request, one sonnet session; no open move edits either file |
+| 71 | #431 | `research/fdis_export.md` consolidated: #431 | 1 | — | likely | after move 43, which added to the file (PR #439); the gradient track's #322 and the single #277 add to the folded file after it |
+| 72 | #452 | a build checks an upload's file is on disk: #440 | 1 | whether `0150` lists the build-list attachments with no file on disk before a build or update, or only the instructions file's sentence changes, the listing left to cred's open issue on naming a skipped missing file | — | one edit to `0150`, on move 50's edit of it (PR #446); the check batch 73's update is the first to need |
+| 73 | #452 | `fraser`'s 68 scans OCRed: #437 | 1 | none of the work's own; a person present for the live `0275` writes and the push, as batch 58 had | — | one sitting with Zotero and the Web API key: OCR, `0275` replace rows, then `fraser`'s update through batch 72's check and move 50's sanitized logs |
 
 ### 1. Evidence-build and test fixes
 
@@ -803,7 +805,7 @@ gate batch 34 makes pass. Gate: the topics, BC first; whether the missing PDFs a
 
 ### 36. Upper Fraser coho records
 
-- [ ] Carried by move 54, #9054
+- [ ] Carried by move 54, #453
 
 #289 (our eDNA results as a fourth record set, read from our capture store's open results, and the records behind
 NAZR, FRAN and STUL checked against their sources) and #285 (the Pacific Salmon Foundation's NuSEDS corrections and
@@ -1527,7 +1529,7 @@ every later update read true; and which stores are rebuilt, the two #420 names o
 
 ### 70. `research/chinook_stream_size.md` and `research/thermal_requirements.md` re-verified
 
-- [ ] Carried by move 51, #9051
+- [ ] Carried by move 51, #451
 
 #432 and #433 (filed by the first 2026-12-15 pass from the research-file check), both verified 2026-10-15 and flagged for
 age. #432: 1,877 prose words; its figures come from `scripts/0294-ch-mad-build.R` as it stood before #57 and
@@ -1552,8 +1554,8 @@ move 38's additions (PR #421); #266 folded it under the limit in PR #364. Revise
 later finding superseded, and keep each measurement's date and its issues on the header line. Its "Placement" and "The
 site span" headings stay (the issue allows either; this pass keeps them), since the instructions file,
 `scripts/0230-fdis-load.R`, `research/discharge_resolution.md` and `research/habitat_thresholds_tuned.md` cite them by
-name; a plan that moves one adds those files to this batch. Move 43's open pull request adds the workbook's seen fish to
-the file, so this move waits on move 43 and folds what it lands; the gradient track's #322 and the single #277 add to the
+name; a plan that moves one adds those files to this batch. Move 43 added the workbook's seen fish to the file (PR #439),
+so this move waits on move 43 and folds what it landed; the gradient track's #322 and the single #277 add to the
 folded file after it. Its row of the research README says what it covers today, a line edit named here in words. The
 move is its own umbrella: one issue, no umbrella filed.
 
@@ -1561,7 +1563,7 @@ move is its own umbrella: one issue, no umbrella filed.
 
 ### 72. A build checks an upload's file is on disk
 
-- [ ] Carried by move 53, #9053
+- [ ] Carried by move 53, #452
 
 #440 (filed 2026-12-15 from #374's rebuild of `fraser`): a PDF attached through the Web API (`0153`'s `attach()`) reached
 the local Zotero as an attachment row with no file for over an hour, and the cred build run in between left it out with
@@ -1570,15 +1572,15 @@ names `0275` and `0270`, not `0153`, and covers the item, not its file. cred has
 each build-list PDF it skips for a missing file (searched `repo:NewGraphEnvironment/cred is:open missing file`). Gate:
 whether `0150 ACTION=build|update` lists the build-list attachments whose file is absent under `~/Zotero/storage/` and
 stops, or only the sentence changes (`0153` added, the file named), the listing left to cred. A plan that puts the check
-in a function under `R/` with a test adds those files here. It waits on move 50, which edits `scripts/0150-store.R`
-first. The lines of the instructions file and `scripts/README.md` on a build after a Web API write change, named here in
+in a function under `R/` with a test adds those files here. It waits on move 50, which edited `scripts/0150-store.R`
+first (PR #446). The lines of the instructions file and `scripts/README.md` on a build after a Web API write change, named here in
 words.
 
 **Touches:** `scripts/0150-store.R`
 
 ### 73. `fraser`'s 68 scans OCRed
 
-- [ ] Carried by move 53, #9053
+- [ ] Carried by move 53, #452
 
 #437 (filed 2026-12-15 from #374's rebuild): 68 PDFs of `fraser`'s build list carry no text, so cred skips them; 62
 are the only PDF of their item. OCR each with `ocrmypdf --deskew` and replace it in the group library by `0275` `replace`
@@ -1662,3 +1664,9 @@ named here in words, the run logs
 - #287: closed since the report, done in PR #445 (move 25)
 - #309: closed since the report, move 25's umbrella, done in PR #445
 - #412: closed since the report, move 47's umbrella and its one member, done in PR #443
+- #402, #403: closed since the report, done in PR #439 (move 43)
+- #405: closed since the report, move 43's umbrella, done in PR #439
+- #419, #420: closed since the report, done in PR #446 (move 50)
+- #430: closed since the report, move 50's umbrella, done in PR #446
+- #227: closed since the report, done in PR #450 (move 26)
+- #310: closed since the report, move 26's umbrella, done in PR #450
