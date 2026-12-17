@@ -1,0 +1,97 @@
+# Findings — Backlog move 27: articles as hubs and spokes, the planning-method article, the terms a readability pass finds (#312)
+
+## Issue context
+
+**If we do it:** a reader skims a hub per question and opens a spoke only for the whole story, the planning method is an article reports can port, and the settings and step lists define every term they use. **If we never do:** the articles multiply with no map between them, reports paraphrase the planning method, and a reader meets undefined codes in the settings.
+
+Backlog move 27 in `planning/backlog.md` (batches 38, 39 and 41). Run `/planning-init <this issue>`.
+
+When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and files each other piece as its own issue naming move 27, for the next `/backlog-sweep` to place in another move.
+
+## 38. Articles as hubs and spokes, the planning-method article
+
+**Why here:** one article menu written by hand in `_pkgdown.yml`, one navbar test, one site build.
+
+**Touches:** `_pkgdown.yml`, `tests/testthat/test-pkgdown-navbar.R`, `vignettes/tuning-method.Rmd`, `vignettes/tuning-stream-splits.Rmd`, `vignettes/tuning-bayesian-practice.Rmd`, `vignettes/tuning-chinook-rearing.Rmd`, a new `vignettes/tuning-outcomes.Rmd`, a new `vignettes/planning-method.Rmd`, a new `vignettes/tuning-outcomes.bib`, a new `vignettes/planning-method.bib`, `data-raw/vignette_bib.R`, `CLAUDE.md`
+
+**Gate:** which articles are hubs, what the outcomes hub computes from, #1's section; #1 describes the report-priority pipeline as it stands and says what move 11 (waiting) would change.
+
+| issue | title |
+|---|---|
+| #291 | Try organising the articles as hubs and spokes |
+| #1 | Planning-method article for reports to port as an appendix |
+
+## 39. Terms the second readability pass finds
+
+**Why here:** after batch 38, so each term is defined where the new layout first uses it; one bundle rebuild and one blind pass before and after.
+
+**Touches:** `vignettes/tuning-method.Rmd`, `vignettes/tuning-chinook-rearing.Rmd`, `vignettes/tuning-stream-splits.Rmd`, `inst/method/settings.csv`, `inst/method/pipeline.csv`, `data-raw/vignette_method.R`, `inst/vignette-data/method.rds`, `tests/testthat/test-vignette-data.R`, `tests/testthat/test-settings-register.R`, `research/bayesian_alignment.md` (its steps and settings tables repeat the labels this batch rewrites, and its check reads only each row's first and last cell)
+
+**Gate:** rebuild the method bundle with this move, on the database's host against the published build's evidence, or with move 8's promotion.
+
+| issue | title |
+|---|---|
+| #299 | Articles: terms the second readability pass still finds in the tuning articles |
+
+## 41. Where each network cuts, in the stream-splits article
+
+**Why here:** the same article and site build as batch 38, after it settles where the article's sections sit; text and a table only, no rerun and no rebuild of `cut_points.rds`.
+
+**Touches:** `vignettes/tuning-stream-splits.Rmd`
+
+**Gate:** which `link` release the token links point at; how the parent-gradient sentence reads while `link`'s province-wide parent-gradient build is open.
+
+| issue | title |
+|---|---|
+| #315 | Stream-splits article: state exactly where each network cuts, and name the builds compared |
+
+
+
+
+## What exploration found (2026-12-16)
+
+- **What a label change touches.** `test-vignette-data.R` holds `settings.csv`'s printed columns to `method.rds`, and
+  `pipeline.csv` by md5. `.knw_report_pins()` (`R/tuning_report.R:388`) pins the whole `settings.csv`, so every page in
+  `research/tuning/` goes stale too, which the umbrella's Touches do not name. `inst/receipt/{evidence,grade}.yaml` hash
+  it into their recipe ids.
+- **The bundle script needs little.** Only the three snap examples query the database (`whse_basemapping`); on this
+  machine `PGSERVICE=fresh_local`. It reads `../link` at 193cb8aa and `../wet` at b4bbc50, both present. #204 timed a
+  rebuild at 10 s.
+- **The evidence copy matters.** The main checkout's `data/fdis/derived/fdis_sites.csv` is an older file (2de46c60);
+  the bundle pins 081ef5be, which an archive restore brings back. The older one raises no error.
+- **The tuned keys** (from `data/tune/*_summary.csv`, 22 rows): six fitted (bull trout rearing and spawning; chinook,
+  coho, grayling and steelhead rearing) and westslope cutthroat rearing, underpowered with 6 groups. Grades are withheld
+  for coho and westslope cutthroat. Nested selection lost to link's current definition for grayling (915.1 against
+  897.9), steelhead (447.8 against 397.5) and westslope cutthroat (1,452.0 against 1,428.8).
+- **The planning tables today:** `data/priority_farmed_all.csv` holds 6,257 rows from 163 reports, 5,656 of them matched
+  to no crossing (4,522 are habitat inventory, which `0161` never tries to match); `rag_priorities.gpkg` holds 256 standouts (191 on a surveyed crossing, 35 from the report's
+  coordinates, 30 on a named or parent stream) and 1,601 placed sites; `corpus_tags.csv` 255 documents. The July archive
+  says about 9,100 rows from 218 extracts, so it is not a source for the article.
+- **`0161`'s header and code disagree:** the header says an ambiguous reference takes the first match; `choose()` returns
+  NULL, so the row stays unmatched. #180 already lists it.
+- **No record of an accuracy check on the transcribed rows** was found in the July archives or the script headers.
+- **link's networks.** `cut-full-top` cuts at each species' highest record on each line, gradient barriers, falls,
+  user-definite barriers, hand-mapped habitat ends and crossings; `cut-min` only at the gradient barriers, falls and
+  user-definite barriers. Both list a 30 % class, and the highest access limit in `default` at v0.78.1 is 25 %. Both
+  tokens were later retired for versions that cut elsewhere.
+- **The bundle already names the builds:** `cut_points.rds`'s `premise$link` (0.78.2, 0.78.1), `setups$link_run` and
+  `meta$link_run_{full,minimal}`, whose prefix is the date.
+- **`default_parent`:** link's `research/minimal_network.md` has "Classifying on the parent's gradient" from tag v0.81.0.
+  Its province-wide build is still open.
+- **link's `default_tuned`** (read at v0.112.0) carries the fitted rules of `data/thresholds.csv` at knowledge v0.7.0, on
+  the full network. `default` does not, with one exception: from v0.107.0 its grayling rearing slope limit is 5.49 %,
+  the tuned value (3.49 % when the tuning ran), and its chinook rearing flow floor is 0.5 m³/s (0.28 then). Bull trout spawning's slope limit stays at `default`'s 5.49 % there, "the
+  published 0.25 to be refit", so the outcomes hub must say that limit is not in use. Its text says the rules were tuned
+  on fwapg's discharge, while our register says the evidence reads `wet`'s; check before repeating either.
+- **Edge types** have a code table in the database (`whse_basemapping.fwa_edge_type_codes`), for example 1000 "Single
+  line blueline, main flow".
+- **Anchors other files use:** `tuning-method.html` `#thresholds`, `#se`, `#steps`, `#snap`, `#cuts`, `#lost`, `#limits`,
+  and stream splits' `#what-does-it-mean-for-someone-using-the-thresholds`.
+- **The field assessment protocol is in the group library three times** (`moe2011Fieldassessment`,
+  `moe2011Fieldassessmenta`, `ministryofenvironment2011Fieldassessment`); the report repositories cite the first.
+- **Installed `knowledge` here is 0.4.50**, so an article built without installing the branch reads an old bundle.
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
