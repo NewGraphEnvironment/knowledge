@@ -144,7 +144,7 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `data/compare/BT_spawn_change.csv` | all | `61bf49d1c57e9550a3ff9cebaa0e60e8` |
 | `data/compare/BT_spawn_checks.csv` | all | `35ccc80936baabd39b4a867dac3d1c2b` |
 | `inst/method/checks.csv` | all | `ed487a6ed0d7e40effed38b74afbe2de` |
-| `inst/method/settings.csv` | all | `0913eb1d064cf80e9c471018fec45d84` |
+| `inst/method/settings.csv` | all | `59d05fb586967705c796d02b53b4ff7b` |
 | `R/tuning_report.R` | all | `03da83f093fc8f373d5b02a693d42a2e` |
 | `R/checks_register.R` | all | `40000c532d0c2b9c2fd66112458fd739` |
 | `R/rows_md5.R` | all | `6b6f03af4705a945a7e14ae305cd8ee8` |
