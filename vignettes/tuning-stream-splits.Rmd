@@ -155,6 +155,9 @@ cr_scored <- st[st$cross_m & both_out, ]
 n_groups <- length(unique(st$watershed_group_code[both_out]))
 r_cross <- round(nrow(cr), -2)
 
+# the limits' list: the visits the tunings scored are a subset of those in chinook's range, and every one of those
+# that caught chinook and crossed a limit is among them
+stopifnot(sum(cr_scored$present) == sum(cr$present))
 stopifnot(sum(cr$present) < 10, sum(cr$d > 0) > 2 * sum(cr$d < 0),
           steep(st$full_gradient, FALSE) > steep(st$minimal_gradient, FALSE),
           steep(st$full_gradient, TRUE) > steep(st$minimal_gradient, TRUE))
@@ -170,7 +173,8 @@ count. A segment's slope is its drop over its whole length, so where a stream is
 definition is tested on, and some cuts fall exactly where fish were caught. Change the cuts and the habitat definition
 chosen from those catches can change. Chinook rearing's slope limit is **`r lim(s_of("published")$grad_max)`** on
 `link`’s full network and **`r lim(s_of("minimal")$grad_max)`** on its minimal network, which leaves out the cuts at
-fish records, at crossings and at hand-mapped habitat. Yet the two habitat definitions draw much the same habitat.
+fish records, at crossings and at the ends of stretches whose habitat has been mapped by hand. Yet the two habitat
+definitions draw much the same habitat.
 
 For someone using this package's chinook rearing thresholds, the slope limit is the best fit for the slopes it was
 tuned on, the minimal network's. A habitat definition tuned there can still be run on the full network, each
@@ -343,7 +347,7 @@ as the best, and checks it on parts of the province it was not chosen from ([how
 works](tuning-method.html)). A habitat map steers where restoration and conservation effort goes, and one tuned
 this way rests on where fish have actually been found.
 
-Chinook rearing is the worked example here; [the research notes](`r research`) hold every species tuned, each run
+Chinook rearing is the worked example here; [our research write-up](`r research`) holds every species tuned, each run
 behind this article and its checks.
 
 ## Why does a cut at a catch matter?
@@ -374,7 +378,8 @@ site_seg$lab <- sprintf("%s: %s over %s", site_seg$net, grad(site_seg$gradient),
                                paste(n0(site_seg$length_metre), "m")))
 ```
 
-Both of `link`’s networks cut a stream where one Atlas line meets the next, at natural barriers and at the steep sections
+The Freshwater Atlas draws each stream as a chain of lines, and both of `link`’s networks cut a stream where one
+Atlas line meets the next, at natural barriers and at the steep sections
 a species cannot pass. The full network adds cuts the minimal network does not make, among them crossings, the ends of
 stretches whose habitat has been mapped by hand, and records of the species `link` models in each watershed group (in the
 build used here, each such species' highest record on each stream, drawn from [`bcfishobs`](https://github.com/smnorris/bcfishobs)
@@ -541,7 +546,7 @@ How often does it happen? If `link` cut visits with fish and visits without alik
 same footing at both. On the full network it does not: a visit that caught fish starts a segment of its own far more
 often than one that caught none. The minimal network takes that difference away.
 
-```{r premise, fig.height = 2.6, fig.cap = paste0("Electrofishing visits that start a segment of their own, on three of `link`’s networks: dark, visits where fish of any species were caught; light, visits where none were. A visit starts its own segment when the segment begins between 1 m below it and 5 m above it. The same ", n0(sum(pm$visits[pm$network == "minimal"])), " visits are counted on each network (", n0(pm$visits[pm$network == "minimal" & pm$catch_status == "fish"]), " with fish, ", n0(pm$visits[pm$network == "minimal" & pm$catch_status == "zero"]), " without): those with a fished area in the usual range, on the stream lines the tuning scores. The networks are `link` ", unique(pm$link[pm$network == "published_92"]), "'s, `link` ", unique(pm$link[pm$network == "published_145"]), "'s and `link` ", unique(pm$link[pm$network == "minimal"]), "'s.")}
+```{r premise, fig.height = 2.6, fig.cap = paste0("Electrofishing visits that start a segment of their own, on three of `link`’s networks: dark, visits where fish of any species were caught; light, visits where none were. A visit starts its own segment when the segment begins between 1 m below it and 5 m above it. The same ", n0(sum(pm$visits[pm$network == "minimal"])), " visits are counted on each network (", n0(pm$visits[pm$network == "minimal" & pm$catch_status == "fish"]), " with fish, ", n0(pm$visits[pm$network == "minimal" & pm$catch_status == "zero"]), " without): those with a fished area in the range the tuning keeps, on the stream lines it scores. The networks are an earlier full network (`link` ", unique(pm$link[pm$network == "published_92"]), "'s), the full network compared here (`link` ", unique(pm$link[pm$network == "published_145"]), "'s) and the minimal network (`link` ", unique(pm$link[pm$network == "minimal"]), "'s).")}
 lab_pm <- c(published_92 = "An earlier full network,\ncut at every record",
             published_145 = "The full network compared here, cut at each\nspecies' highest record on a stream",
             minimal = "The minimal network, no cuts at\nrecords, crossings or mapped habitat")
@@ -563,7 +568,7 @@ ggplot(bars, aes(share, net, fill = who)) +
 ```
 
 Visits without chinook move too. Of the roughly `r n0(round(n_sites, -2))` visits in chinook's range that the tuning
-starts from, the two networks put the slope on opposite sides of `r lim(crit$limits[["minimal"]])` or
+starts from, before it keeps only the watershed groups where chinook were caught at some visits and not others, the two networks put the slope on opposite sides of `r lim(crit$limits[["minimal"]])` or
 `r lim(crit$limits[["published"]])` at about `r n0(r_cross)`, and only `r sum(cr$present)` of those caught chinook. These runs do not say which of the full network's
 cuts move them.
 
@@ -639,18 +644,20 @@ distance from a segment's downstream end.
   fit on the two networks' own slopes and, in a separate check, on the Atlas line each visit lies on
   ([the methodology article's limits](tuning-method.html#limits)). The network moved the habitat definition for some of those
   too.
-- The minimal network leaves out the cuts at fish records, at crossings and at hand-mapped habitat together, so these
+- The minimal network leaves out the cuts at fish records, at crossings and at the ends of hand-mapped habitat together, so these
   runs cannot say which of the three moved the limit. Builds that each leave out one kind of cut would.
-- Few visits carry the difference: of the roughly `r n0(round(su$n_visits[1], -2))` visits the tunings scored,
-  `r n0(nrow(cr_scored))` read a slope on opposite
-  sides of a chosen limit on the two networks, and `r sum(cr_scored$present)` of those caught chinook. The runs show
+- Few visits carry the difference: of the roughly `r n0(round(su$n_visits[1], -2))` visits the tunings scored, those in
+  the `r n_groups` watershed groups where chinook were caught at some visits and not others, `r n0(nrow(cr_scored))`
+  read a slope on opposite sides of `r lim(crit$limits[["minimal"]])` or `r lim(crit$limits[["published"]])` on the two
+  networks, and `r sum(cr_scored$present)` of those caught chinook, the same `r sum(cr$present)` as among all the visits
+  above. The runs show
   that the network moves the choice, not which visits move it.
 - Slopes taken over a fixed length of stream, which would not depend on where fish were caught, were not tested.
 
 ## How was this done?
 
-The numbers were bundled on `r x$meta$written` from the tuning runs and `link` builds the research notes
-describe. When it was written, the share of visits starting their own segment, the four tunings'
+The numbers were bundled on `r x$meta$written` from the tuning runs and `link` builds our research write-up
+describes. When it was written, the share of visits starting their own segment, the four tunings'
 choices and habitat, and the other species' choices were checked against the logs that report them there. The visits are the
 Fisheries Data Information System's electrofishing records [@provinceofbritishcolumbia2022FisheriesData], placed on
 the Freshwater Atlas; their flows are [`wet`](https://www.newgraphenvironment.com/wet/)’s [@wet], mostly PCIC's

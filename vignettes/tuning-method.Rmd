@@ -85,6 +85,9 @@ esc <- function(v) gsub(">", "&gt;", gsub("<", "&lt;", gsub("&", "&amp;", v, fix
 code_html <- function(v) gsub("`([^`]+)`", "<code>\\1</code>", esc(v))
 ch <- pk[pk$key == "CH_rear", ]
 oc <- as.data.frame(x$outcomes)
+area_v <- as.numeric(strsplit(reg$value[reg$key == "area_range"], ";", fixed = TRUE)[[1]])
+stopifnot(length(area_v) == 2)
+area_words <- paste0(format(area_v[1], big.mark = ","), " to ", format(area_v[2], big.mark = ",", scientific = FALSE), " m²")
 # the list's words: chinook rearing's chosen definition reads flow and has a near-a-river allowance
 stopifnot(!is.null(x$outcomes), sum(oc$tuned) >= 2, grepl("^mad>=", ch$pick), !grepl("\\|none$", ch$pick))
 eras <- as.numeric(strsplit(reg$value[reg$key == "era_breaks"], ";", fixed = TRUE)[[1]])
@@ -176,7 +179,10 @@ A few more terms recur. A **watershed group** is one of the large drainages the 
 tuning scores habitat definitions on whole groups left out of the fit. `link` cuts each Atlas stream into
 **segments**, each with its own slope. Its **minimal network** cuts streams at barriers and at slopes a species cannot
 pass, and the habitat definitions here are tuned on it ([why](#cuts)); its **full network** also cuts at road and rail
-crossings, at the ends of hand-mapped habitat and where fish have been observed, among other places.
+crossings, at the ends of stretches whose habitat has been mapped by hand and where fish have been observed, among other
+places. A **stream line** is an Atlas line not in a **river polygon** (a river wide enough for the Atlas to draw both its
+banks), a wetland of `r val("wetland_ha_min")` ha or more or a lake of `r val("lake_ha_min")` ha or more; the tuning
+scores the sites on stream lines.
 
 For chinook rearing, for example, `link`’s current habitat definition counts a stream as habitat if it
 `r rule_words(ch$default)`. The fish records support a habitat definition where it `r rule_words(ch$pick)`. We tested
@@ -216,7 +222,8 @@ detail <- function(step) {
   } else ""
   paste0("<details><summary>Code and settings</summary><ul>",
          "<li>Run by: ", code_html(gsub(";", ", ", p$scripts)), "; ", paste(code, collapse = ", "), "</li>",
-         "<li>In: ", code_html(p$inputs), ". Out: ", code_html(p$outputs), "</li>", set, open, "</ul></details>")
+         "<li>In: ", code_html(p$inputs), ". Out: ", code_html(p$outputs), "</li>", set, open,
+         if (nzchar(set)) "<li>Words in these lists: <a href=\"#terms\">Terms</a></li>" else "", "</ul></details>")
 }
 ```
 
@@ -297,12 +304,12 @@ the scoring before the full run starts.
 ### 8. `r pipe$label[8]` {#step-8}
 
 Many habitat definitions score almost alike, so the winner could come down to chance. We choose again three ways: with the groups
-split `r st$seeds_n` other ways; leaving out one part of the groups, choosing on the rest and scoring the choice on the
-part left out, for each part in turn; and on `r val("n_boot")` random redraws of the groups. For chinook rearing the
-exact habitat definition, all three parts at once, came back on `r st$seeds_same_rec` of the `r st$seeds_n` other
-splits but in only `r pc(st$boot_rec_share)` of the redraws; a count of one part alone, such as the slope limit, would
-be at least as high. It stayed a close call on all `r st$seeds_rec_in_region` splits, and choosing this way scored better than
-`link`’s current habitat definition on the parts left out (`r n0(st$honest_dev_rec)` against `r n0(st$honest_dev_default)`; lower is
+dealt into folds `r st$seeds_n` other ways; leaving out one fold, choosing on the other four and scoring the choice on the
+fold left out, for each fold in turn; and on `r val("n_boot")` random redraws of the groups. For chinook rearing the
+exact habitat definition, all three parts at once, was chosen again on `r st$seeds_same_rec` of the `r st$seeds_n` other
+dealings but in only `r pc(st$boot_rec_share)` of the redraws; a count of one part alone, such as the slope limit, would
+be at least as high. It stayed a close call on all `r st$seeds_rec_in_region` other dealings, and choosing this way scored better than
+`link`’s current habitat definition on the folds left out (`r n0(st$honest_dev_rec)` against `r n0(st$honest_dev_default)`; lower is
 better).
 
 `r detail(8)`
@@ -367,7 +374,8 @@ groups that were left out while the model was fitted. Lower is better.
 Scores move with the sites we happen to have. The **standard error (SE)** of the difference between two habitat definitions' scores
 says how far that difference would move with a different set of watershed groups. Habitat definitions whose scores are within
 `r val("se_region")` SE of the best are **close calls**: the records cannot rank them. From the close calls we take
-the one that changes the fewest parts of `link`’s current habitat definition, and among those the best scorer.
+the one that changes the fewest parts of `link`’s current habitat definition, and among those the best scorer. If its
+allowance near a river reaches less than `r val("d_floor")` m, the next close call in that order is taken instead.
 
 One SE is a rule of thumb, fixed before the run. It began with pruning classification trees
 [@breiman_etal1984ClassificationRegression; as cited in @chen_yang2021OneStandard] and is now a common way to prefer
@@ -447,8 +455,9 @@ ggplot(f, aes(x = drop, y = label)) +
 ```
 
 Each species then keeps the sites its habitat definitions can speak to: on a stream line (not in a river polygon, a wetland of
-`r val("wetland_ha_min")` ha or more or a lake of `r val("lake_ha_min")` ha or more), of a usual fished area, where
-`link` expects the species, with no code that could hide it and no natural barrier to it downstream. The score uses the
+`r val("wetland_ha_min")` ha or more or a lake of `r val("lake_ha_min")` ha or more), with a fished area of
+`r area_words`, in the watershed groups `link` models the species in, with no fish recorded under a broader code that
+could include it (such as salmon in general) and no natural barrier to it downstream. The score uses the
 groups where the species was caught at some sites and not others.
 
 ```{r funnel-species}
@@ -515,7 +524,7 @@ shows it on our own records (its data were written on `r cp$meta$written` at com
 - The results are on the segments of `link`’s minimal network, built on 2026-11-02
   ([link#441](https://github.com/NewGraphEnvironment/link/issues/441)), which cuts streams at barriers and access
   gradients but not where fish have been observed, at crossings or at hand-mapped habitat.
-- Crews measured the slope of the channel at `r n0(sgm$measured)` of the `r n0(sgm$placed)` placed sites. On the
+- Crews measured the slope of the channel at `r n0(sgm$measured)` of the `r n0(sgm$placed)` sites kept after every step above. On the
   stretches the habitat definitions score, `link`’s segment slope puts those sites in much the same order as the crews' readings (a
   rank correlation of `r r2(sgm$segment$spearman)`, where 1 is the same order and a second reading at the same site
   gives `r r2(sgm$yardstick$spearman)`), but differs from the site's by a median of
@@ -536,12 +545,7 @@ result has been compared with another value, which is not the same as tuned: a t
 fish records, while a tested setting is one whose result was run again on another value, whether or not it then
 changed. The untested rows come first: they are the work still to do.
 
-A few words in the table need a sentence each. A **walk** follows a stream downstream to the first river of a given
-flow, and a **hop** is one step of it, from a stream into the one it flows into. The **trial run** is the short run
-that checks the scoring before the full one. A coefficient is on the model's **cloglog** scale, where a step of 1
-multiplies the rate of catching by about 2.7. A **through-wetland structure** is how a habitat definition treats a line drawn
-through a wetland; the **door**, the one reported as tuned, gives it a stream line's test: not too steep, and either
-big enough or near a large river.
+The [terms](#terms) the table uses are defined below it.
 
 Of the `r nrow(reg)` settings, `r sum(reg$tested == "yes")` have been tested and `r sum(reg$tested == "no" & reg$source == "inherited")`
 of the untested ones were inherited.
@@ -556,6 +560,64 @@ knitr::kable(data.frame(setting = r$label, value = gsub(";", ", ", r$value), uni
 ```
 
 </details>
+
+## Terms {#terms}
+
+```{r terms}
+# the Freshwater Atlas's edge type codes the settings name, in words from its code table
+# (whse_basemapping.fwa_edge_type_codes); every code a setting lists must have its words here
+edge_words <- c(`1000` = "a single-line stream, main flow",
+                `1050` = "a single-line stream, main flow through a wetland",
+                `1100` = "a single-line stream, secondary flow (a side channel)",
+                `1150` = "a single-line stream, secondary flow through a wetland",
+                `1250` = "a line drawn through a double-line river, main flow",
+                `1300` = "a construction line, secondary flow",
+                `1350` = "a line drawn through a double-line river, secondary flow",
+                `1400` = "a construction line, other flow or an inferred connection",
+                `1450` = "a construction line joining two streams",
+                `2000` = "a single-line canal",
+                `2100` = "a double-line canal or reservoir bank",
+                `2300` = "a single-line canal, secondary flow",
+                `6010` = "a connector for a stream that leaves a watershed group and comes back")
+edges_used <- unique(unlist(strsplit(reg$value[grepl("edge type", reg$unit)], ";", fixed = TRUE)))
+stopifnot(length(edges_used) > 0, setequal(edges_used, names(edge_words)),
+          # the maturity codes the words below read
+          identical(val("spawn_codes"), "IM, M, MT, SP, ST"),
+          identical(val("bridge_distance"), "10000"), identical(val("bridge_gradient"), "0.05"))
+```
+
+- **Atlas line, blue line and measure.** The Freshwater Atlas draws each stream as one or more lines. A **blue line**
+  key names the stream, and a **measure** is a distance in metres up it from its mouth, so a blue line and a measure
+  place a point on a stream.
+- **Edge type.** The Atlas's code for what a line is. The codes the settings name:
+  `r paste0(names(edge_words), " ", edge_words, collapse = "; ")`.
+- **1:50k tributary code.** The code a site's record gives for its stream, from the older 1:50,000 watershed atlas: a
+  3-digit basin, then a 6-digit level for each step up a tributary. The Atlas publishes a table relating it to its own
+  streams, through which a site's code is checked.
+- **`pick` and `mad_pick`.** `pick` is `wet`’s default flow on each segment (step 4). `mad_pick` is a segment's mean
+  annual flow from it; a segment with none of its own borrows the flow of the nearest main-flow segment on its own line
+  or on the main stem it lies beside.
+- **`fe`.** Each watershed group's **base rate**, how often the species is caught there other things equal, is fitted
+  from that group's own sites as a fixed effect, with no pull towards the other groups'.
+- **Folds, seeds and redraws.** The watershed groups are dealt into `r val("folds")` **folds**, and each fold in turn is
+  left out of the fit and scored. A **seed** fixes how they are dealt. A **redraw** draws a new set of groups, the same
+  size, from the old one with replacement (a bootstrap).
+- **Deviance.** The unit of the score: how badly the predictions miss what crews caught, summed over sites. Lower is
+  better.
+- **The penalty.** The data-set and period terms are held near zero by a penalty, a normal prior of spread
+  `r val("prior_sd")` on the cloglog scale.
+- **cloglog.** The scale the scoring model works on, where a step of 1 multiplies the rate of catching by about 2.7.
+- **Walk and hop.** A **walk** follows a stream downstream to the first river of a given flow, and a **hop** is one step
+  of it, from a stream into the one it flows into.
+- **Trial run.** The short run that checks the scoring on a handful of habitat definitions before the full one.
+- **Maturity codes.** The codes crews give a fish's maturity: IM immature, MT maturing, M mature, SP spawning, ST spent
+  (the Province's standard codes; the export carries no code table, so these readings are inferred). A fish with one of
+  them counts as coded. Bull trout spawner evidence is a fish coded SP or ST, or M from August to October.
+- **Connectivity step.** `link` keeps rearing only where it connects to spawning: spawning upstream of it, or within
+  `r n0(as.numeric(val("bridge_distance")) / 1000)` km downstream over no segment steeper than
+  `r round(100 * as.numeric(val("bridge_gradient")))` %.
+- **Through-wetland structure.** How a habitat definition treats a line drawn through a wetland. The **door**, the one
+  reported as tuned, gives it a stream line's test: not too steep, and either big enough or near a large river.
 
 ## Software and citation {#software}
 

@@ -166,20 +166,20 @@ resume. Decided by the plan, as mechanism (2026-12-16):
 
 ## Phase 6: Batch 39, the terms (#299)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" origin 312 312-backlog-move-27-articles-as-hubs-and-spo --batch 39`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" origin 312 312-backlog-move-27-articles-as-hubs-and-spo --batch 39`
       (T from `soul_published_tree`); on a non-zero exit or any line but `FREE`, build nothing of this batch: write the
       line under `## Open decisions` and stop
-- [ ] A checklist in `findings.md`: every item of #299 and every new one from the "before" pass, with the fix for each
+- [x] A checklist in `findings.md`: every item of #299 and every new one from the "before" pass, with the fix for each
       (defined where first used, replaced, or left with a reason) and the code each definition was read from
-- [ ] `settings.csv` labels and `pipeline.csv` text: replace what a plain phrase can say (fold, prior, deviance, the
+- [x] `settings.csv` labels and `pipeline.csv` text: replace what a plain phrase can say (fold, prior, deviance, the
       connectivity bridge, the grade reference, the smooth's size); no `value`, `where` or `key` changes
-- [ ] A "Terms" section in the methodology article, linked from each step's list and the settings table, for what must
+- [x] A "Terms" section in the methodology article, linked from each step's list and the settings table, for what must
       keep its name: edge types (from the Atlas's own code table), maturity codes, `fe`, `pick`, `mad_pick`, the 1:50k
       code, blue line and measure
-- [ ] The 200 m rule said in prose where the choice is described, read from `knw_tune_repick()` first
-- [ ] "Parent", "crosswalk" and "split" each keep one meaning per article; the stream-splits counts (about 400 and 225)
+- [x] The 200 m rule said in prose where the choice is described, read from `knw_tune_repick()` first
+- [x] "Parent", "crosswalk" and "split" each keep one meaning per article; the stream-splits counts (about 400 and 225)
       say which sites each counts; the methodology's 45,529 is called what it is, the sites kept
-- [ ] Chinook and stream splits: each term #299 lists defined in the article that uses it. The register's `code:` phrases
+- [x] Chinook and stream splits: each term #299 lists defined in the article that uses it. The register's `code:` phrases
       in the chinook article stay whole on one line
 - [ ] `research/bayesian_alignment.md`'s steps and settings tables take the new labels, every cell compared by script
       (its check reads only the first and last); then `data-raw/bayesian_alignment_check.R` for both files, its two logs

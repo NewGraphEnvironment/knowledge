@@ -143,6 +143,45 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 - **Guards caught a wrong draft**: westslope cutthroat's tuned rule is a flow floor and a 25 % slope, not a near-a-river
   allowance; the first draft's guard would have stopped the build.
 
+## Phase 6 checklist: the terms (2026-12-17)
+
+Each item of #299, then the new ones the "before" pass (`readability-before.md`) found, with its fix and the code each
+definition was read from.
+
+| term | article | fix | read from |
+|---|---|---|---|
+| `fe` | method | Terms: a fixed effect per group's base rate; label "How each watershed group's own base rate is fitted" | `knw_tune_run(fit =)`, settings note |
+| prior spread | method | label "How far the penalty lets the data-set and period terms stray from zero"; Terms "The penalty" | `knw_tune_score()` |
+| deviance | method | Terms: the score's unit; unit column kept | `knw_tune_score()` |
+| fold, fold seed, extra fold seeds | method | labels "Folds the watershed groups are dealt into", "Seed for dealing…", "Seeds for the extra ways…"; Terms; step 8 "dealt into folds … other ways" | `knw_tune_score()` |
+| bootstrap resamples, seed | method | "Redraws of the watershed groups", "Seed for the redraws…"; Terms | `knw_tune_score()` |
+| edge types | method | Terms: every code the settings name, in words from the Atlas's code table, guarded by `setequal` | `whse_basemapping.fwa_edge_type_codes` |
+| 1:50k code, basin | method | labels "Length of the 1:50k tributary code…", "Digits after a 1:50k code's 3-digit basin that, all zero, mark a code naming no tributary…"; Terms | `0230` and the settings note |
+| `pick`, `mad_pick` | method | Terms | `knw_link_flow()` |
+| maturity codes | method | Terms; label "Maturity codes that mark a fish as coded…" (the old label said they count as spawner evidence, which is wrong) | `knw_spawner_evidence()`, `research/fdis_export.md` |
+| connectivity bridge | method | labels for distance and slope; Terms "Connectivity step" (spawning upstream, or within 10 km downstream over no segment steeper than 5 %) | link's `dictionary_parameters_fresh.csv` at v0.78.1 |
+| grade reference quantile | method | "Quantile of expected use on reachable stream segments that a grade of 1 stands for" | `knw_grade()` |
+| smooth basis sizes | method | "How much the curve may bend along size, distance and slope (basis sizes)" | `knw_tune_curve(k =)` |
+| blue line and measure | method | Terms | FWA |
+| the 200 m rule | method | `#se`: "If its allowance near a river reaches less than 200 m, the next close call in that order is taken instead" | `knw_tune_repick()` lines 54-55 |
+| stream-line site, river polygon | method | defined in `#thresholds`'s terms paragraph, before step 3 uses them | `edge_stream`, `wetland_ha_min`, `lake_ha_min` |
+| hand-mapped habitat | all three | "the ends of stretches whose habitat has been mapped by hand" at first use | link's `cut-full-top` |
+| a usual fished area | method, chinook | "a fished area of 10 to 10,000 m²", from the register | `area_range`, `cmp_area_min`/`max` |
+| a code that could hide a species | method, chinook | "fish recorded under a broader code that could include it (such as salmon in general)" | `knw_fdis_species()`, `data/fdis_species_codes.csv` (AF, AO, SA, SP) |
+| where `link` expects the species | method, chinook | "the watershed groups `link` models the species in" | `0310` range |
+| the comparison, all of `link`’s steps | chinook | "the two habitat definitions run side by side (the comparison)"; the three steps named | pipeline step 10 |
+| parent | chinook | bcfishpass's rule: "a first-order stream that flows into one of order 5 or more"; method: the flow fallback is "borrows"; "parent" kept only as stream splits' "minimal parent" | `knw_link_flow()` |
+| crosswalk | chinook, method | kept for the flow's fork only; the 1:50k one is "a table relating it to its own streams" | |
+| split | method | step 8 "dealt into folds"; "split" kept only for cutting streams | |
+| Atlas line, research notes, three `link` versions | stream splits | "The Freshwater Atlas draws each stream as a chain of lines"; "our research write-up"; the figure caption names each network | |
+| about 400 and 225 | stream splits | each count says its visits (in chinook's range before the groups are cut; in the groups with both outcomes), its limits (9 % or 13 %), and a guard that the 7 with chinook are the same | `x$sites` |
+| 45,529 | method | "sites kept after every step above" | `funnel`'s last row |
+| sentinel, snap, regulated reach, wetland branch, width model, routed flow | method | labels rewritten in plain words | settings notes, `R/link_regulated.R`, `R/link_width.R`, `0310` |
+| "came back" | method | step 8 "was chosen again" | `seeds_same_rec` |
+| diagram node ids (`cluster_src`, `x_fdis`, …) | method | left: the stripped text reads Graphviz's ids, which a reader of the page does not see (they are SVG ids, not drawn text) | |
+| function names, file paths, issue links in "Code and settings" | method | left: they are the folded code view, for a reader who wants the code | |
+| `link` 0.78.1 against 0.78.2 citation | Bayesian practice | left (see Phases 3 and 5) | |
+
 ## Errors Encountered
 
 | Error | Resolution |
