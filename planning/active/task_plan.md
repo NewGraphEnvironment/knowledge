@@ -191,14 +191,14 @@ resume. Decided by the plan, as mechanism (2026-12-16):
 
 ## Phase 7: Close the loop
 
-- [ ] #291's measure, after, on the same six questions; what the hub sections carry and what the layout made harder,
+- [x] #291's measure, after, on the same six questions; what the hub sections carry and what the layout made harder,
       written into #291's body
 - [x] `README.md` "Learn more" lists the hubs with their spokes; `CLAUDE.md`'s layout bullets describe the outcomes
       article, the `outcomes` element, the hub rule, and that a changed check verdict now stales `method.rds` (its
       check-register line says it does not); with #1, both name the planning article and its bundle; `NEWS.md` bullet with no
       version change; `data-raw/README.md` and `research/README.md` where they list articles or scripts
 - [ ] The rendered articles offered to the owner in a form that opens on a phone, before the merge
-- [ ] `git merge origin/main`, then, if a research page landed there, rerun `data-raw/tuning_reports.R` and add the page to
+- [x] `git merge origin/main` (nothing to merge: main had not moved, 2026-12-17), then, if a research page landed there, rerun `data-raw/tuning_reports.R` and add the page to
       the outcomes article's list
 
 ## Owed at the end (reported, done after merge)
