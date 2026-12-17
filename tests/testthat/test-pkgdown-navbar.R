@@ -35,7 +35,8 @@ test_that("each hub links its spokes and each spoke links its hub", {
   skip_if_not_installed("yaml")
   root <- testthat::test_path("..", "..")
   f <- file.path(root, "_pkgdown.yml")
-  skip_if_not(file.exists(f) && dir.exists(file.path(root, "vignettes")), "no _pkgdown.yml or vignettes/ (installed package)")
+  skip_if_not(file.exists(f) && dir.exists(file.path(root, "vignettes")),
+              "no _pkgdown.yml or vignettes/ (installed package)")
   y <- yaml::read_yaml(f)
   shown <- Filter(function(s) !is.null(s$navbar), y$articles)
   internal <- unlist(lapply(Filter(function(s) is.null(s$navbar), y$articles), function(s) s$contents))
@@ -44,7 +45,9 @@ test_that("each hub links its spokes and each spoke links its hub", {
   }))
   pairs <- rbind(pairs, data.frame(hub = "tuning-method", spoke = internal, stringsAsFactors = FALSE))
   expect_true(all(c("tuning-method", "tuning-outcomes") %in% pairs$hub))
-  text <- function(a) paste(readLines(file.path(root, "vignettes", paste0(a, ".Rmd")), encoding = "UTF-8"), collapse = "\n")
+  text <- function(a) {
+    paste(readLines(file.path(root, "vignettes", paste0(a, ".Rmd")), encoding = "UTF-8"), collapse = "\n")
+  }
   for (i in seq_len(nrow(pairs))) {
     expect_true(grepl(paste0("](", pairs$spoke[i], ".html"), text(pairs$hub[i]), fixed = TRUE),
                 info = paste(pairs$hub[i], "does not link", pairs$spoke[i]))

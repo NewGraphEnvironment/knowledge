@@ -170,7 +170,8 @@ test_that("the methodology bundle's scope covers every published key, with its g
   expect_setequal(s$key, unique(paste(thr$species_code, thr$stage, sep = "_")[!is.na(thr$value)]))
 })
 
-# the outcomes article (#291) reads each key's result from the bundle, through the helper behind research/tuning/README.md
+# the outcomes article (#291) reads each key's result from the bundle, through the helper behind
+# research/tuning/README.md
 test_that("the methodology bundle's outcomes are chinook rearing's comparison, as the chinook bundle holds it", {
   o <- readRDS(vd("method.rds"))$outcomes
   expect_false(is.null(o))
