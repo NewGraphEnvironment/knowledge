@@ -204,3 +204,9 @@ What it cost: the methodology article grew from 5,925 to 7,179 words of stripped
 
 | Error | Resolution |
 |-------|------------|
+
+## Notes for the archive README (2026-12-17)
+
+- Phases 3 and 5 landed in one commit (39961b4f), because `vignettes/tuning-stream-splits.Rmd` carries both phases' changes.
+- The rule-word helper prints 10.49 % as "10.5 %" (3 significant figures) in the method and outcomes articles alike; left as it was.
+- Steelhead's and bull trout's cited sources include US ones (Kirsch et al. 2014, Cooney & Holzer 2006, Table C-2 "spawning and initial rearing") where no BC row carries the value.
