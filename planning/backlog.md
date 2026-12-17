@@ -285,7 +285,7 @@ flight, makes `0299` publish v3 from the restored published build (its open pull
 merges), the route batch 46's gate names as going up
 first, so it comes before that upload; #361, the terms of
 the sources `inst/NOTICE.md` lists as unsettled, in deleted #76's place, ordered against nothing but the moves that edit
-`inst/NOTICE.md` (moves 25 and 26), whichever merges second merging `main` in; a removal of any file it lists is a
+`inst/NOTICE.md` (move 54, now that moves 25 and 26 have merged), whichever merges second merging `main` in; a removal of any file it lists is a
 stored-data decision of its own, which becomes a batch at the next pass; #276
 done in PR #325; then #302 and #303, in #301's order), access (#132, `track:access`: #234 first, in move 9; #351, swim speeds quoted from Katopodis and Gervais (2016)'s database
 into `data/literature_evidence.csv` and set against Bell's in `research/access_gradients.md`, appended rows only, so it
@@ -298,7 +298,7 @@ row of `research/bayesian_alignment.md`'s settings table, which `data-raw/bayesi
 `track:gradient`: #235 done in move 15 and #317 in PR #321; #320 next, on
 `data-raw/sample_site_gradient_check.R` and `research/field_gradient.md`, which no open move holds; then #322, which
 also edits `data-raw/site_gradient_check.R`, `CLAUDE.md` and `research/fdis_export.md` (`research/fdis_export.md` is in
-move 32, `CLAUDE.md` in moves 13, 25 to 28 and 32), so it runs beside none of those moves: move 29 folded
+move 32, `CLAUDE.md` in moves 13, 25 to 28, 32 and 54), so it runs beside none of those moves: move 29 folded
 `research/fdis_export.md` first (#266, PR #364), so #322 adds to the folded file, and #322 and move 32 ran one after the other, as #322 and moves 38 and 43 now do; move 52 folds the file again (#431) after move 43, and #322 adds to that fold after it; #71 a member; its windows and lidar wait on fresh#257). Move 9 split into the
 two on 2026-11-18, at its gate. A track item or single that only adds or rewords a row of `research/README.md`
 or a line of `CLAUDE.md` or `scripts/README.md`, files most moves edit, is not ordered against the moves: whichever
