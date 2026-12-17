@@ -181,10 +181,10 @@ resume. Decided by the plan, as mechanism (2026-12-16):
       say which sites each counts; the methodology's 45,529 is called what it is, the sites kept
 - [x] Chinook and stream splits: each term #299 lists defined in the article that uses it. The register's `code:` phrases
       in the chinook article stay whole on one line
-- [ ] `research/bayesian_alignment.md`'s steps and settings tables take the new labels, every cell compared by script
+- [x] `research/bayesian_alignment.md`'s steps and settings tables take the new labels (none to take: its settings table is keyed by `key` and its steps table by the step labels, which kept their text; so neither the file nor its check moves), every cell compared by script
       (its check reads only the first and last); then `data-raw/bayesian_alignment_check.R` for both files, its two logs
       committed
-- [ ] Commit, rebuild `method.rds` with `PGSERVICE=fresh_local` (only the registers, the diagrams and `meta` move), rerun
+- [x] Commit, rebuild `method.rds` with `PGSERVICE=fresh_local` (only the registers, the diagrams and `meta` move), rerun
       `data-raw/tuning_reports.R` (each page pins `settings.csv`'s md5), commit, reinstall the branch
 - [ ] Blind pass, after, same brief, on every article; each item of #299 cleared or answered; saved as
       `readability-after.md`
