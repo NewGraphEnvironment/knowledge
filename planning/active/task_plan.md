@@ -49,48 +49,44 @@ resume. Decided by the plan, as mechanism (2026-12-16):
   all hash `settings.csv`. No value changes, and the PR body says so.
 - **Token links point at the tags of the builds compared:** `cut-full-top` at link `v0.78.2` and `cut-min` at `v0.78.1`
   (`inst/extdata/vocabulary.csv`), not at the later tokens, which name other cuts.
+- **#1 is split out (decision 1, answered "a" at the plan gate, 2026-12-17).** Phase 4 is not built; #1 stays open
+  for the next `/backlog-sweep`, and the pull request is the two hubs, the cuts table and the terms.
 - **The parent-gradient sentence is written to stay true** while link's province-wide build is open: link has carried
   the setup as its config `default_parent` since 0.81.0, checked on four watershed groups, linked at tag `v0.81.0`.
 
-## Open decisions
-
-1. Does the planning-method article (#1) go in this move's pull request? It shares three files with the rest and brings its own script, bundle, article and sources; it was left out of move 17 as a writing piece of its own.
-   a. No, split it (recommended): Phase 4 is not built, #1 stays open for the next `/backlog-sweep`, and the pull request is the two hubs, the cuts table and the terms.
-   b. Yes, keep it: Phase 4 is built here, and the pull request carries two new articles.
-
 ## Phase 1: Before anything moves
 
-- [ ] Read `writing.md`, `readme.md` and `pkgdown-publishing.md` in full, and `cartography.md` if a map is drawn
-- [ ] Restore the published evidence: `PULL=TRUE Rscript scripts/0336-archive.R` in this worktree (no grade tables);
+- [x] Read `writing.md`, `readme.md` and `pkgdown-publishing.md` in full, and `cartography.md` if a map is drawn
+- [x] Restore the published evidence: `PULL=TRUE Rscript scripts/0336-archive.R` in this worktree (no grade tables);
       `fdis_sites.csv` must be `081ef5be…`, not the main checkout's `2de46c60…`, which silently drops two columns
-- [ ] Install the branch into a scratch library and build the four articles with pkgdown. An article reads the
+- [x] Install the branch into a scratch library and build the four articles with pkgdown. An article reads the
       installed bundle, so reinstall after every later bundle rebuild and before every article build. Keep the HTML and stripped text in the scratchpad as the "before"
-- [ ] Control: with `PGSERVICE=fresh_local`, rebuild `method.rds` from the unchanged commit and compare it with the tracked bundle slot by slot; only
+- [x] Control: with `PGSERVICE=fresh_local`, rebuild `method.rds` from the unchanged commit and compare it with the tracked bundle slot by slot; only
       `meta`'s date and commit may differ. Restore the tracked file after
 - [ ] Blind readability pass, before: an `Explore` agent given only the rendered text, with move 12's brief
       (`planning/archive/2026-11-issue-231-*/readability-before.md`); its reply saved as `readability-before.md`
-- [ ] #291's measure, before: for six reader questions fixed here in `findings.md`, the words a reader passes from the
+- [x] #291's measure, before: for six reader questions fixed here in `findings.md`, the words a reader passes from the
       top of the article they would open first to the answer, counted by script from the stripped text
 
 ## Phase 2: Batch 38, the outcomes element (#291)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" origin 312 312-backlog-move-27-articles-as-hubs-and-spo --batch 38`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" origin 312 312-backlog-move-27-articles-as-hubs-and-spo --batch 38`
       (T from `soul_published_tree`; add `--skip 1` on decision 1a); on a non-zero exit (a failed read, or no member
       under batch 38) or any line but `FREE`, build nothing of this batch: write the line under `## Open decisions`
       and stop
-- [ ] On decision 1a: add the plan's Phase 4 and its findings to #1's body, with a line naming move 27 as where it was
+- [x] On decision 1a: add the plan's Phase 4 and its findings to #1's body, with a line naming move 27 as where it was
       split from; say so in #312's body; and in `planning/backlog.md` say in move 27's `batches` cell that #1 was left
       unplaced, as move 25's row does
-- [ ] Split the values out of `.knw_report_readme()` (`R/tuning_report.R`) into a helper that returns them typed
+- [x] Split the values out of `.knw_report_readme()` (`R/tuning_report.R`) into a helper that returns them typed
       (status, both rules, km under each, change, grade withheld, checks away and not run, groups, groups with both
       outcomes, and link's version from the grade record); the README table formats that helper's rows. link's rule comes
       from the tune table's `is_default` row, with the comparison's own `default_rule` beside it: for chinook rearing
       the two differ, by a near-a-river allowance on wetland lines, and `.knw_rule_words()` stops on the second. `research/tuning/` must come out the same but for the
       pinned md5 of `R/tuning_report.R`
-- [ ] `data-raw/vignette_method.R` writes `outcomes` from the helper, without a `page` column, and adds the data tables
+- [x] `data-raw/vignette_method.R` writes `outcomes` from the helper, without a `page` column, and adds the data tables
       it reads to `meta$md5` (every summary, and each tuned key's `_honest`, `_smoke`, `_checks` and
       `data/compare/compare.csv`), but not `inst/method/checks.csv`, so a note edited there does not stale the bundle
-- [ ] Tests in `test-vignette-data.R`: `outcomes` covers every `data/tune/*_summary.csv`, its tuned keys are
+- [x] Tests in `test-vignette-data.R`: `outcomes` covers every `data/tune/*_summary.csv`, its tuned keys are
       `data/thresholds.csv`'s, and a fresh run of the helper equals it (all three in a source tree only, behind
       `skip_if_not(has_src)`); and its chinook rearing row equals `chinook_rearing.rds`'s `ALL` row (everywhere)
 - [ ] Commit, rebuild `method.rds` (`PGSERVICE=fresh_local`), compare slot by slot (only `outcomes` and `meta` move),
@@ -123,7 +119,7 @@ resume. Decided by the plan, as mechanism (2026-12-16):
       the menu's order, and each hub and spoke linking each other (including the internal one)
 - [ ] `data-raw/vignette_bib.R` writes `tuning-outcomes.bib` (Zotero running); its header names the new articles
 
-## Phase 4: Batch 38, the planning-method article (#1), only on decision 1b
+## Phase 4: Batch 38, the planning-method article (#1), only on decision 1b (not built: decision 1a)
 
 - [ ] `data-raw/vignette_planning.R` writes `inst/vignette-data/planning_method.rds` from `data/priority_farmed_all.csv`
       and `data/rag_priorities.gpkg`: counts only (points by how each was placed; rows matched, rows tried and not

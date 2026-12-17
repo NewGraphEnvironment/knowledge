@@ -91,6 +91,30 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
   `moe2011Fieldassessmenta`, `ministryofenvironment2011Fieldassessment`); the report repositories cite the first.
 - **Installed `knowledge` here is 0.4.50**, so an article built without installing the branch reads an old bundle.
 
+## Phase 1 measurements (2026-12-17, m4)
+
+- **Evidence restored** with `PULL=TRUE Rscript scripts/0336-archive.R` (no grade tables): `fdis_sites.csv` 081ef5be,
+  `visits_link` c746c582, `visits_species` 6a2e28f1, `walks` 2e0f0f41.
+- **Control:** `data-raw/vignette_method.R` from 25df0547 with `PGSERVICE=fresh_local` (13 s) gives a bundle identical to
+  the tracked one in every slot but `meta$written` and `meta$commit`.
+- **"Before" site:** the branch installed into a scratch library, `pkgdown::build_articles()` into a scratch destination
+  (49 s). A local build writes `pkgdown/favicon/` into the source tree: delete it before any `git add`.
+- **#291's measure.** Six reader questions, each with the article a reader opens first (the menu's first article, or the
+  article whose title names the question) and the phrase where the answer starts; the words passed from the top of that
+  article's stripped text to the phrase (`words_to.py`, whitespace normalised; the stripped text includes each step's
+  collapsed "Code and settings"):
+
+  | # | question | opened first, before | words, before |
+  |---|---|---|---|
+  | 1 | Which species have a tuned habitat definition, and what is it? | `tuning-method` ("link’s current habitat definition and the one chosen") | 3,257 |
+  | 2 | How much does the tuning change chinook rearing? | `tuning-chinook-rearing` ("The records support a slope") | 205 |
+  | 3 | Does where `link` cuts a stream change the habitat definitions? | `tuning-method` ("Does where link cuts a stream change") | 3,868 |
+  | 4 | Does the tuning hold up against Bayesian practice? | `tuning-method` ("against Bayesian practice is set out") | 3,245 |
+  | 5 | Did grayling rearing's tuned definition beat `link`'s on groups it was not chosen from? | `tuning-method` | not on the site (only `research/tuning/README.md`) |
+  | 6 | How is a site placed on a stream? (control: no hub changes it) | `tuning-method` ("How is a site placed?") | 2,742 |
+
+  The method article is 5,925 words of stripped text, chinook rearing 2,448, stream splits 2,696, Bayesian practice 4,141.
+
 ## Errors Encountered
 
 | Error | Resolution |
