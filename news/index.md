@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.15.2
 
 - How low flow gets in each life-stage window is measured at gauges
   ([\#227](https://github.com/NewGraphEnvironment/knowledge/issues/227),
