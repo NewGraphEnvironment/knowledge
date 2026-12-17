@@ -137,14 +137,14 @@ Public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] #398's body gains `- [ ] Blocked by the tuning-pages track's last page, #429 (#413's members), whose page its figures also draw; added by the 2026-12-15 second pass (#441).`; #313's body gains a sentence that move 28 waits on move 53 (`data/zotero_attachment_verdicts.csv`), naming the new umbrella
 - [x] Step 8 on this branch, never the default branch: `prwaits`/`unwait` for any row whose PR merged, then commit `planning/backlog.md` ("Backlog pass: 3 moves, 4 batches, 0 closures")
 - [x] `/code-check` after the last edit to `planning/backlog.md`
-- [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #441` outside any code span
+- [x] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #441` outside any code span
 
 ## Validation
 
 - [x] Tests pass (no code changes; `planning/` only)
 - [x] `/code-check` clean (once over the branch)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: `backlog_moves.sh unplaced` over the written file against the frozen set reads only #441;
 `lanes` prints no `CLASH` or `UNKNOWN` beyond the three named above and those the file already prints; the tick check
