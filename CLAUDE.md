@@ -24,7 +24,7 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   articles are one series, `tuning-<name>` (#118), laid out as hubs and spokes (#291): `_pkgdown.yml` groups them as
   "How the tuning works" (the methodology article, the hub, then the stream-splits article) and "What the tuning found"
   (the outcomes article, the hub, then each case study, `tuning-<species>-<stage>`), with one internal article, a spoke
-  of the method hub, and redirects their earlier names. A hub section answers its question in two or three sentences
+  of the method hub, and redirects their earlier names. A hub section answers its question in a few sentences (three to five so far)
   and links the spoke; the spoke opens with a line linking that section back and defines its own terms;
   `test-pkgdown-navbar.R` holds each section's order, hub first, and every hub-spoke link. Their prose says "fish
   habitat definition" at first mention and "habitat definition" after, never "rule" (#156). A package or lower-case
