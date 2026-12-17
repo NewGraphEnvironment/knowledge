@@ -81,7 +81,10 @@ stopifnot(nrow(t7) == 7, length(link_v) == 1, identical(link_v, "0.78.1"),
           all(as.numeric(regmatches(t7["CH_rear", "rule_default_compare"],
                                     gregexpr("(?<=@D)[0-9]+", t7["CH_rear", "rule_default_compare"], perl = TRUE))[[1]]) == 1000),
           setequal(names(st_n), c("no_response", "no_stream_rule", "not_modelled")),
-          all(others$stage[others$status == "no_response"] == "spawn"))
+          all(others$stage[others$status == "no_response"] == "spawn"),
+          # the first bullet below: every spawning key bar bull trout's and those link does not model has no response
+          setequal(others$key[others$stage == "spawn" & others$status != "not_modelled"],
+                   others$key[others$status == "no_response"]))
 ```
 
 A fish habitat definition is the few thresholds on a stream's size and slope that say where a species spawns or rears,
@@ -129,8 +132,9 @@ knitr::kable(tab, format = "html", row.names = FALSE, align = "lllrrrll",
 ```
 
 The table's habitat definitions are the tuning's. `link` keeps its habitat definitions in named configurations:
-`default`, the one the table compares against, and `default_tuned`, built from the tuning. `link` has since moved one
-of `default`’s: from version 0.107.0 it holds grayling rearing to a slope of at most 5.49 %, the tuned value
+`default`, the one the table compares against, and `default_tuned`, built from the tuning. Version 0.107.0 of `link`
+changed three of `default`’s values: it holds grayling rearing to a slope of at most 5.49 %, the tuned value, raises
+chinook rearing's flow floor from 0.28 to 0.5 m³/s and lowers grayling spawning's width floor from 4 to 3 m
 ([`link` 0.107.0](https://github.com/NewGraphEnvironment/link/blob/v0.107.0/inst/extdata/configs/default/parameters_habitat_thresholds.csv)).
 `default_tuned` carries the tuned values but two: bull trout spawning's slope limit stays at
 `default`’s 5.49 %, and westslope cutthroat trout rearing keeps `default`’s definition. It sizes every stream by its
@@ -268,7 +272,7 @@ stopifnot(grepl("^mad>=", part(t7["WCT_rear", "rule_tuned"], 1)), grepl("^width>
 
 ## Why do the other species and stages have none? {#none}
 
-- **Spawning, for every species but bull trout** (`r st_keys("no_response")`): spawning is scored on spawner
+- **Spawning, for every other species `link` models** (`r st_keys("no_response")`): spawning is scored on spawner
   evidence, and the tuning reads it for bull trout only.
 - **Rearing with no stream test** (`r st_keys("no_stream_rule")`): `link`’s definition for these has no stream rearing
   test for the tuning to change.

@@ -376,7 +376,8 @@ Scores move with the sites we happen to have. The **standard error (SE)** of the
 says how far that difference would move with a different set of watershed groups. Habitat definitions whose scores are within
 `r val("se_region")` SE of the best are **close calls**: the records cannot rank them. From the close calls we take
 the one that changes the fewest parts of `link`’s current habitat definition, and among those the best scorer. If its
-allowance near a river reaches less than `r val("d_floor")` m, the next close call in that order is taken instead.
+allowance near a river reaches less than `r val("d_floor")` m, the first close call in that order whose allowance is
+none or at least `r val("d_floor")` m is taken instead.
 
 One SE is a rule of thumb, fixed before the run. It began with pruning classification trees
 [@breiman_etal1984ClassificationRegression; as cited in @chen_yang2021OneStandard] and is now a common way to prefer
