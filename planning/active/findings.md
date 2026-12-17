@@ -115,6 +115,34 @@ When the plan finds that a batch, or one of its members, is more than one PR's w
 
   The method article is 5,925 words of stripped text, chinook rearing 2,448, stream splits 2,696, Bayesian practice 4,141.
 
+## Phases 3 and 5 (2026-12-17)
+
+- **`link`’s `default` and `default_tuned` at later tags** (read from the tags' csv and README): `default` at v0.107.0 and
+  v0.112.1 differs from v0.78.1, for the tuned keys, only in grayling rearing's slope (3.49 to 5.49 %) and chinook's
+  `rear_mad_min` (0.28 to 0.5, not read by `default`'s width rule). `default_tuned` at v0.112.1 fills the fitted rules of
+  `data/thresholds.csv` at knowledge v0.7.0 (equal to today's for the six fitted keys), keeps bull trout spawning's slope
+  at 5.49 %, leaves westslope cutthroat at `default`’s, and puts every group on flow, so grayling rearing and bull trout
+  spawning (tuned on width) keep `default`’s flow floor.
+- **The checks fail for different reasons**: bull trout rearing's catch rate is higher inside the tuned habitat
+  (0.214 against 0.169) and also outside it (0.080 against 0.063); grayling's and westslope cutthroat's are lower
+  inside. The bundle carries the check names only, so the outcomes article says what each check tests, not which half
+  failed.
+- **`spawn_codes`' label is wrong**: `IM;M;MT;SP;ST` are the codes that make a fish count as coded (the denominator);
+  spawner evidence is `SP` or `ST` at any date, or `M` in August to October (`knw_spawner_evidence()`). Fixed in Phase 6.
+- **Life-history sentences, each read against its PDF**: Bustard & Schell 2002 p. 106 (33 locations, 1 to 14.5 %, Thautil
+  and Gosnell); McPhail & Baxter 1996 p. 5 (spawning sites at relatively low gradients); Kirsch et al. 2014 p. 42;
+  Porter et al. 2008 p. 67 (coho capacity HIGH at 2.45 to 3.25 %, LOW at 3.25 % or more); Stamford et al. 2017 p. 16;
+  Cooney & Holzer 2006 p. C-17 (Table C-2, steelhead spawning and initial rearing: 0.5 to 4 % High in moderate and wide
+  valleys, Low in confined, none above 7 %, for 3.8 to 25 m bankfull). Westslope cutthroat rearing has no slope or size
+  row in `data/literature_evidence.csv`, so its section carries no life-history sentence.
+- **`vignette_bib.R` rewrites `tuning-bayesian-practice.bib`'s `link` version from 0.78.2 to 0.78.1** (the run's
+  version from the chinook bundle; the committed file has said 0.78.2 since #204). Not this move's: reverted, left as
+  found.
+- **Zotero's connector answers `curl` with an empty reply** while `rbbt` exports fine; the sandbox also blocks the port,
+  so the bib script runs outside it.
+- **Guards caught a wrong draft**: westslope cutthroat's tuned rule is a flow floor and a 25 % slope, not a near-a-river
+  allowance; the first draft's guard would have stopped the build.
+
 ## Errors Encountered
 
 | Error | Resolution |

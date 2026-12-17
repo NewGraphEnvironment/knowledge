@@ -63,7 +63,7 @@ resume. Decided by the plan, as mechanism (2026-12-16):
       installed bundle, so reinstall after every later bundle rebuild and before every article build. Keep the HTML and stripped text in the scratchpad as the "before"
 - [x] Control: with `PGSERVICE=fresh_local`, rebuild `method.rds` from the unchanged commit and compare it with the tracked bundle slot by slot; only
       `meta`'s date and commit may differ. Restore the tracked file after
-- [ ] Blind readability pass, before: an `Explore` agent given only the rendered text, with move 12's brief
+- [x] Blind readability pass, before: an `Explore` agent given only the rendered text, with move 12's brief
       (`planning/archive/2026-11-issue-231-*/readability-before.md`); its reply saved as `readability-before.md`
 - [x] #291's measure, before: for six reader questions fixed here in `findings.md`, the words a reader passes from the
       top of the article they would open first to the answer, counted by script from the stripped text
@@ -94,30 +94,30 @@ resume. Decided by the plan, as mechanism (2026-12-16):
 
 ## Phase 3: Batch 38, the two hubs (#291)
 
-- [ ] `vignettes/tuning-outcomes.Rmd`, "What has the tuning changed so far?" (title settled here): the answer first;
+- [x] `vignettes/tuning-outcomes.Rmd`, "What has the tuning changed so far?" (title settled here): the answer first;
       one table of the seven keys with a value (link's habitat definition when the tuning ran, the tuned one, habitat
       km under each, how sure); then a short section per species: what its biology expects, what changed, and what weakens it
-- [ ] Say plainly where a grade is withheld (coho, westslope cutthroat), where the choosing lost to link's
+- [x] Say plainly where a grade is withheld (coho, westslope cutthroat), where the choosing lost to link's
       definition on held-out groups (grayling, steelhead, westslope cutthroat), and that westslope cutthroat rests on
       six groups. A last section says why the other keys have no tuned definition, from `status`
-- [ ] Say where the tuned values are used, read at a named link tag: `default_tuned` carries the fitted rules but keeps
+- [x] Say where the tuned values are used, read at a named link tag: `default_tuned` carries the fitted rules but keeps
       bull trout spawning's slope limit at 5.49 %, not the tuned 25 %; `default` has held grayling rearing's 5.49 %
       since v0.107.0. The method article's picks table gets the same note on its "current" column
-- [ ] The table notes that link's chinook rule in the km also has an allowance on wetland lines, with a guard that only
+- [x] The table notes that link's chinook rule in the km also has an allowance on wetland lines, with a guard that only
       chinook rearing's two rules differ
-- [ ] The research-page links are a short list in the article, held to `research/tuning/*.md` by a source-tree test
-- [ ] Each life-history sentence cites a `data/literature_evidence.csv` row read against its PDF first
-- [ ] Chinook's section ends in a link to its article; a key with a generated research page links that page; a key with
+- [x] The research-page links are a short list in the article, held to `research/tuning/*.md` by a source-tree test
+- [x] Each life-history sentence cites a `data/literature_evidence.csv` row read against its PDF first
+- [x] Chinook's section ends in a link to its article; a key with a generated research page links that page; a key with
       neither links nothing
-- [ ] Guards: every quantifier in the prose has a `stopifnot()` over the set it names, so a promotion stops the build
-- [ ] `tuning-method.Rmd`: near the top, a short list of the questions with an article of their own, each answered in a
+- [x] Guards: every quantifier in the prose has a `stopifnot()` over the set it names, so a promotion stops the build
+- [x] `tuning-method.Rmd`: near the top, a short list of the questions with an article of their own, each answered in a
       sentence; `#cuts` cut to two or three sentences and its link, guards kept; a new section answers "does it hold up
       against Bayesian practice?" the same way, from `x$scope` and the settings its spoke reads, with a `stopifnot()` on
       each claim
-- [ ] Each spoke opens with one line linking the hub section it expands. Nothing it defines moves to the hub
-- [ ] `_pkgdown.yml` sections and menu as decided; `test-pkgdown-navbar.R` also holds each hub first in its section, in
+- [x] Each spoke opens with one line linking the hub section it expands. Nothing it defines moves to the hub
+- [x] `_pkgdown.yml` sections and menu as decided; `test-pkgdown-navbar.R` also holds each hub first in its section, in
       the menu's order, and each hub and spoke linking each other (including the internal one)
-- [ ] `data-raw/vignette_bib.R` writes `tuning-outcomes.bib` (Zotero running); its header names the new articles
+- [x] `data-raw/vignette_bib.R` writes `tuning-outcomes.bib` (Zotero running); its header names the new articles
 
 ## Phase 4: Batch 38, the planning-method article (#1), only on decision 1b (not built: decision 1a)
 
@@ -147,22 +147,22 @@ resume. Decided by the plan, as mechanism (2026-12-16):
 
 ## Phase 5: Batch 41, where each network cuts (#315)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" origin 312 312-backlog-move-27-articles-as-hubs-and-spo --batch 41`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" origin 312 312-backlog-move-27-articles-as-hubs-and-spo --batch 41`
       (T from `soul_published_tree`); on a non-zero exit or any line but `FREE`, build nothing of this batch: write the
       line under `## Open decisions` and stop
-- [ ] A table in "Why does a cut at a catch matter?": Atlas line ends; gradient barriers at 15, 20 and 25 % where a
+- [x] A table in "Why does a cut at a catch matter?": Atlas line ends; gradient barriers at 15, 20 and 25 % where a
       modelled species' access changes; falls; user-definite barriers; fish records; crossings; hand-mapped habitat
       ends; a yes or no for each network, and each network's token linked at its build's tag. Each cell read from that
       tag's `inst/extdata/vocabulary.csv`; the three limits from its
       `inst/extdata/configs/default/parameters_fresh.csv`; and the Atlas line ends, which the vocabulary does not name,
       from link's `research/minimal_network.md` at v0.81.0 ("neither network crosses an FWA segment boundary")
-- [ ] One sentence under it: a fish record still moves the minimal network's gradient cuts, by lifting a barrier for a
+- [x] One sentence under it: a fish record still moves the minimal network's gradient cuts, by lifting a barrier for a
       species
-- [ ] One sentence naming the builds compared (link version, run, date), computed from `x$premise`, `x$setups` and
+- [x] One sentence naming the builds compared (link version, run, date), computed from `x$premise`, `x$setups` and
       `x$meta`
-- [ ] The parent-gradient setup linked in both places the article says a definition tuned on the minimal network can run
+- [x] The parent-gradient setup linked in both places the article says a definition tuned on the minimal network can run
       on the full one
-- [ ] `cut_points.rds` and `cut_points_places.rds` unchanged (md5 before and after), and every heading id kept
+- [x] `cut_points.rds` and `cut_points_places.rds` unchanged (md5 before and after), and every heading id kept
 
 ## Phase 6: Batch 39, the terms (#299)
 

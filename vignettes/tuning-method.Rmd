@@ -84,6 +84,9 @@ esc <- function(v) gsub(">", "&gt;", gsub("<", "&lt;", gsub("&", "&amp;", v, fix
 # the registers mark package and tool names with backticks; in an HTML list they become code after escaping
 code_html <- function(v) gsub("`([^`]+)`", "<code>\\1</code>", esc(v))
 ch <- pk[pk$key == "CH_rear", ]
+oc <- as.data.frame(x$outcomes)
+# the list's words: chinook rearing's chosen definition reads flow and has a near-a-river allowance
+stopifnot(!is.null(x$outcomes), sum(oc$tuned) >= 2, grepl("^mad>=", ch$pick), !grepl("\\|none$", ch$pick))
 eras <- as.numeric(strsplit(reg$value[reg$key == "era_breaks"], ";", fixed = TRUE)[[1]])
 st <- x$stability[x$stability$species_code == "CH" & x$stability$stage == "rear", ]
 st[] <- lapply(st, function(v) if (all(grepl("^-?[0-9.]+$", v))) as.numeric(v) else v)
@@ -147,6 +150,18 @@ For every stretch of stream `link` asks a few plain questions: is it big enough,
 it? Each question is answered against a value in a config, so one habitat definition can be run beside another. We try many, keep
 the ones that best tell sites with the species from sites without it, and check that they hold where they were not
 chosen. The steps below run in order, from the fish records to values `link` can read.
+
+Four questions have an article of their own. Each is answered here in a sentence or two:
+
+- **What did the tuning change for each species?** `r sum(oc$tuned)` species and life stages have a habitat definition
+  chosen from the records; [What the tuning changed in each fish habitat definition](tuning-outcomes.html) takes them
+  one at a time.
+- **What does it change for chinook rearing?** The records support sizing a stream by its flow and counting small
+  streams near a large river; [Tuning habitat: chinook rearing](tuning-chinook-rearing.html) works through it in full.
+- **Does where `link` cuts a stream change the habitat definitions?** It can, so they are tuned on `link`’s minimal
+  network ([below](#cuts)).
+- **Does the tuning hold up against Bayesian practice?** In how it scores and compares habitat definitions it does,
+  with two things to change ([below](#bayes)).
 
 ## What is a threshold, and what does "tuned" mean? {#thresholds}
 
@@ -364,21 +379,52 @@ equal: there is no evidence it consistently beats taking the best score, though 
 [@chen_yang2021OneStandard].
 
 `r val("se_strict")` SE is the stricter reading, about the width of a 95 % interval: more habitat definitions become close calls, and
-the choice can stay nearer `link`’s current habitat definition. Both are reported. How this comparison, and the rest of the
-tuning, stands against Bayesian practice is set out in [an article of its own](tuning-bayesian-practice.html).
+the choice can stay nearer `link`’s current habitat definition. Both are reported.
 
 ```{r picks}
 knitr::kable(data.frame(
   `species and stage` = vapply(pk$key, key_words, ""),
-  "`link`’s current habitat definition" = vapply(pk$default, rule_words, ""),
+  "`link`’s habitat definition when the tuning ran" = vapply(pk$default, rule_words, ""),
   `close calls at 1 SE` = n0(pk$close_calls),
   `chosen at 1 SE` = vapply(pk$pick, rule_words, ""),
   `close calls at 1.96 SE` = n0(pk$close_calls_strict),
   `chosen at 1.96 SE` = vapply(pk$pick_strict, rule_words, ""),
   check.names = FALSE),
-  caption = "`link`’s current habitat definition and the one chosen at each width of close call, for each species and stage tuned.",
+  caption = "`link`’s habitat definition and the one chosen at each width of close call, for each species and stage tuned.",
   row.names = FALSE)
 ```
+
+`link`’s side of the table is its `default` at version `r unique(oc$link_version[oc$tuned])`, the one the tuning ran
+against. From version 0.107.0 its `default` holds grayling rearing to a slope of at most 5.49 %, the value chosen at
+1 SE ([`link` 0.107.0](https://github.com/NewGraphEnvironment/link/blob/v0.107.0/inst/extdata/configs/default/parameters_habitat_thresholds.csv)).
+
+```{r picks-guard}
+# the words: one link version; grayling rearing's pick at 1 SE is the 5.49 % slope link's default took in 0.107.0
+gr <- pk[pk$key == "GR_rear", ]
+stopifnot(length(unique(oc$link_version[oc$tuned])) == 1, nrow(gr) == 1, grepl("\\|g<=0\\.0549\\|", gr$pick),
+          !grepl("\\|g<=0\\.0549\\|", gr$default))
+```
+
+## Does the tuning hold up against Bayesian practice? {#bayes}
+
+```{r bayes}
+sc <- as.data.frame(x$scope)
+# the words: the score is taken on watershed groups left out across five folds; close calls are within one SE; the prior
+# is a normal of 2.5 on the scorer's scale; and every published key's score leaves out the groups where the species was
+# caught at every site or at none
+stopifnot(identical(val("folds"), "5"), identical(val("se_region"), "1"), identical(val("prior_sd"), "2.5"),
+          nrow(sc) > 0, all(sc$groups_both < sc$groups))
+```
+
+Two textbooks set out how such a choice is made well, *Statistical Rethinking* [@mcelreath2020StatisticalRethinking]
+and *Bayesian Data Analysis* [@gelman_etal2013Bayesiandata]. Read against them, the tuning judges habitat definitions as
+they teach: on watershed groups left out of the fit, telling two apart by the uncertainty of their difference, and
+reporting the close calls beside the one it chooses. Its prior is used as a penalty that finds one best value, not a
+full spread of values, and its score leaves out the groups where a species was caught at every site or at none. Two
+things should change: the check on the choosing does not fully hold its test data out, and the two models the
+publishing test compares treat a site from an unfamiliar data set or period differently.
+[Checking the tuning of fish habitat definitions against Bayesian practice](tuning-bayesian-practice.html) takes each
+in turn.
 
 ## Where are fish sampling records lost? {#lost}
 
@@ -446,16 +492,13 @@ stopifnot(cp_lim("published") > cp_lim("minimal"), nrow(cp_moved) >= 2,
           length(gs_ch) == 1, identical(gs_ch, cp$setups$pick[cp$setups$setup == "minimal"]))
 ```
 
-It can, and so the habitat definitions here are tuned on `link`’s minimal network. A habitat definition's slope test
-reads each segment's own slope, and `link`’s full network cuts some streams where fish have been observed, so a site that caught fish
-often starts a short segment whose slope is worked out from the catch upstream. Tuned on the full network, chinook
-rearing's steepest slope is `r paste0(signif(100 * cp_lim("published"), 3), " %")` rather than the minimal network's
+It can, and so the habitat definitions here are tuned on `link`’s minimal network. `link`’s full network also cuts
+streams where fish have been observed, so a site that caught fish often starts a short segment whose slope is worked
+out from the catch upstream: tuned on the full network, chinook rearing's steepest slope is
+`r paste0(signif(100 * cp_lim("published"), 3), " %")` rather than the minimal network's
 `r paste0(signif(100 * cp_lim("minimal"), 3), " %")`, and the network moves the habitat definitions of some other
-species and stages too. `link` draws habitat on its full network, where each segment can read the slope of the minimal
-segment it lies in ([link#463](https://github.com/NewGraphEnvironment/link/issues/463)), the slope a habitat definition
-here was tuned on. The article [Splitting streams at fish records shifts the steepest slope mapped as habitat](tuning-stream-splits.html)
-shows it on our own records; these figures come from that article's data, written on `r cp$meta$written` at commit
-`r cp$meta$commit`.
+species and stages too. [Splitting streams at fish records shifts the steepest slope mapped as habitat](tuning-stream-splits.html)
+shows it on our own records (its data were written on `r cp$meta$written` at commit `r cp$meta$commit`).
 
 ## Limits {#limits}
 

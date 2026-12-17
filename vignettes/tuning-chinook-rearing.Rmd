@@ -160,6 +160,8 @@ link_default <- sprintf("https://github.com/NewGraphEnvironment/link/tree/%s/ins
 bfp <- "https://github.com/smnorris/bcfishpass/blob/3bd2824c300c5f9c0c041380d412a52987df1ebb"
 ```
 
+*This article is the full story behind [chinook rearing](tuning-outcomes.html#chinook) in "What the tuning changed in each fish habitat definition".*
+
 Young chinook salmon do not always rear where they hatched: from earlier fish inventories in Alaska, Kirsch et al.
 recommend looking for more chinook rearing in the lower reaches of small tributaries, other than the ones they
 hatched in, of large rivers that hold chinook [-@kirsch_etal2014Fishinventory, p. 42]. British Columbia's electrofishing records point the same way, putting young

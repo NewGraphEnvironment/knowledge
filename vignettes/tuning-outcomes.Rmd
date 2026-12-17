@@ -1,0 +1,287 @@
+---
+title: "What the tuning changed in each fish habitat definition"
+output:
+  bookdown::html_vignette2
+bibliography: tuning-outcomes.bib
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{What the tuning changed in each fish habitat definition}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE
+)
+library(knowledge)
+```
+
+```{r load}
+# data from data-raw/vignette_method.R: `outcomes` is one row per species and stage with a summary, built by the helper
+# behind research/tuning/README.md's table (.knw_report_outcomes()), so this article and the research pages read one
+# source
+vd <- function(f) system.file("vignette-data", f, package = "knowledge", mustWork = TRUE)
+x <- readRDS(vd("method.rds"))
+o <- as.data.frame(x$outcomes)
+reg <- x$settings
+val <- function(key) gsub(";", ", ", reg$value[reg$key == key], fixed = TRUE)
+n0 <- function(v) format(round(v), big.mark = ",", trim = TRUE)
+species <- c(BT = "bull trout", CH = "chinook", CM = "chum", CO = "coho", GR = "grayling", KO = "kokanee", PK = "pink",
+             RB = "rainbow trout", SK = "sockeye", ST = "steelhead", WCT = "westslope cutthroat trout")
+key_words <- function(k) paste(species[[sub("_.*$", "", k)]], if (grepl("_rear$", k)) "rearing" else "spawning")
+words_and <- function(v) if (length(v) < 2) v else paste(paste(v[-length(v)], collapse = ", "), "and", v[length(v)])
+# a rule of the tuning grid (size|gradient|near-a-river) in words
+rule_words <- function(r) {
+  p <- strsplit(r, "|", fixed = TRUE)[[1]]
+  size <- if (grepl("^mad>=", p[1])) {
+    sprintf("carries at least %s m³/s", sub("^mad>=", "", p[1]))
+  } else {
+    sprintf("is at least %s m wide", sub("^width>=", "", p[1]))
+  }
+  slope <- sprintf("no steeper than %s %%", signif(100 * as.numeric(sub("^g<=", "", p[2])), 3))
+  near <- if (p[3] == "none") "" else {
+    q <- sub("^Q([0-9.]+)@D.*$", "\\1", p[3])
+    d <- as.numeric(sub("^.*@D", "", p[3]))
+    sprintf("; a smaller stream also counts if it passes the slope test and a river carrying at least %s m³/s lies within %s downstream",
+            q, if (d >= 1000) paste(d / 1000, "km") else paste(d, "m"))
+  }
+  paste0(size, ", ", slope, near)
+}
+part <- function(r, i) strsplit(r, "|", fixed = TRUE)[[1]][i]
+t7 <- o[o$tuned, ]
+rownames(t7) <- t7$key
+t7$beat <- t7$honest_dev_rec < t7$honest_dev_default
+has <- function(k, field, check) check %in% strsplit(t7[k, field], "; ", fixed = TRUE)[[1]]
+less <- t7$key[t7$change_pct < 0]
+more <- t7$key[t7$change_pct > 0]
+lost <- t7$key[!t7$beat]
+withheld <- t7$key[t7$grade_withheld]
+power_wsg <- as.numeric(val("power_wsg"))
+under <- t7$key[t7$groups_both < power_wsg]
+link_v <- unique(t7$link_version)
+others <- o[!o$tuned, ]
+st_n <- table(others$status)
+st_keys <- function(s) words_and(vapply(others$key[others$status == s], key_words, ""))
+# the words below: one link version for every comparison; the keys each sentence names; chinook rearing's two default
+# rules (the grid's and the comparison's) are the only pair that differ, by the comparison's allowance on wetland lines
+stopifnot(nrow(t7) == 7, length(link_v) == 1, identical(link_v, "0.78.1"),
+          identical(sort(less), c("BT_rear", "CH_rear", "CO_rear", "ST_rear")),
+          identical(sort(more), c("BT_spawn", "GR_rear", "WCT_rear")),
+          identical(sort(lost), c("GR_rear", "ST_rear", "WCT_rear")),
+          identical(sort(withheld), c("CO_rear", "WCT_rear")),
+          identical(under, "WCT_rear"),
+          identical(t7$key[t7$rule_default != t7$rule_default_compare], "CH_rear"),
+          grepl("wetland", t7["CH_rear", "rule_default_compare"]),
+          # the table note's "within 1 km": every near-a-river part of the comparison's chinook rule reaches 1,000 m
+          all(as.numeric(regmatches(t7["CH_rear", "rule_default_compare"],
+                                    gregexpr("(?<=@D)[0-9]+", t7["CH_rear", "rule_default_compare"], perl = TRUE))[[1]]) == 1000),
+          setequal(names(st_n), c("no_response", "no_stream_rule", "not_modelled")),
+          all(others$stage[others$status == "no_response"] == "spawn"))
+```
+
+A fish habitat definition is the few thresholds on a stream's size and slope that say where a species spawns or rears,
+so a habitat model can map it. The R package [`knowledge`](https://newgraphenvironment.github.io/knowledge/) tunes the
+definitions of [`link`](https://newgraphenvironment.github.io/link/) [@link], an R package that maps where each fish
+species can reach and where it can spawn and rear on BC's streams, against the Province's fish sampling records:
+where crews electrofished and caught the species and where they did not. [How the tuning
+works](tuning-method.html) sets out the method; this article says what it found, species by species.
+
+**The answer.** `r nrow(t7)` species and life stages have a habitat definition chosen from the records. For
+`r words_and(vapply(less, key_words, ""))` the chosen definition maps less habitat than `link`’s did when the tuning
+ran, and for `r words_and(vapply(more, key_words, ""))` it maps more. The choosing beat `link`’s definition on
+watershed groups it was not chosen from for all but `r words_and(vapply(lost, key_words, ""))`, and westslope
+cutthroat trout rearing rests on `r t7["WCT_rear", "groups_both"]` watershed groups, too few to trust the choice. The
+other `r nrow(others)` species and life stages have no tuned definition, for the reasons in the
+[last section](#none).
+
+## What changed for each species? {#table}
+
+`link`’s side of each row is its `default` habitat definition at version `r link_v`, the one the tuning was
+compared with. The habitat is the kilometres of stream on `link`’s minimal network that each definition maps across
+the watershed groups `link` models the species in.
+
+```{r outcomes}
+tab <- data.frame(
+  `species and stage` = vapply(t7$key, key_words, ""),
+  "`link`’s habitat definition" = vapply(t7$rule_default, rule_words, ""),
+  `tuned habitat definition` = vapply(t7$rule_tuned, rule_words, ""),
+  "km under `link`’s" = n0(t7$default_km),
+  `km tuned` = n0(t7$tuned_km),
+  change = paste0(ifelse(t7$change_pct > 0, "+", ""), round(t7$change_pct), " %"),
+  "beat `link`’s on groups left out" = ifelse(t7$beat, "yes", "no"),
+  `grade` = ifelse(t7$grade_withheld, "withheld", "published"),
+  check.names = FALSE)
+knitr::kable(tab, format = "html", row.names = FALSE, align = "lllrrrll",
+             caption = paste0("Each tuned habitat definition beside `link`’s at version ", link_v, ".")) |>
+  kableExtra::kable_styling(full_width = FALSE, font_size = 13) |>
+  kableExtra::footnote(general_title = "", general = paste0(
+    "\"Beat `link`’s on groups left out\": choosing a definition from the records on four of five sets of watershed ",
+    "groups, then scoring the choice on the fifth, scores better summed over the five than `link`’s definition does. ",
+    "\"Grade\": the use to expect on each stretch of stream, published only where the model behind it predicts the ",
+    "catch on groups left out better than no habitat definition at all. For chinook rearing the km under `link`’s also ",
+    "count lines drawn through wetlands within 1 km of a large river, an allowance none of the tuning's candidates ",
+    "carries."))
+```
+
+The table's habitat definitions are the tuning's. `link` has since moved one of them: from version 0.107.0 its
+`default` holds grayling rearing to a slope of at most 5.49 %, the tuned value
+([`link` 0.107.0](https://github.com/NewGraphEnvironment/link/blob/v0.107.0/inst/extdata/configs/default/parameters_habitat_thresholds.csv)).
+Its `default_tuned` configuration carries the tuned values but two: bull trout spawning's slope limit stays at
+`default`’s 5.49 %, and westslope cutthroat trout rearing keeps `default`’s definition. It sizes every stream by its
+flow, so the two definitions tuned on channel width, bull trout spawning and grayling rearing, keep `default`’s flow
+floor ([`link` 0.112.1](https://github.com/NewGraphEnvironment/link/blob/v0.112.1/inst/extdata/configs/default_tuned/README.md)).
+
+## Bull trout {#bull-trout}
+
+Young bull trout rear across a wide range of slopes: at 33 places sampled in the Thautil River and Gosnell Creek, in
+the upper Morice, from 1 to 14.5 % [@bustard_schell2002ConservingMorice, p. 106]. Their spawning sites are mostly on relatively
+low slopes [@mcphail_baxter1996reviewbull, p. 5].
+
+For rearing, the tuning keeps `link`’s slope limit and sizes a stream by its flow (at least
+`r sub("^mad>=", "", part(t7["BT_rear", "rule_tuned"], 1))` m³/s) instead of its width, which maps
+`r round(-t7["BT_rear", "change_pct"])` % less habitat. For spawning it raises the slope limit from
+`r signif(100 * as.numeric(sub("^g<=", "", part(t7["BT_spawn", "rule_default"], 2))), 3)` % to
+`r signif(100 * as.numeric(sub("^g<=", "", part(t7["BT_spawn", "rule_tuned"], 2))), 3)` % and lets a smaller stream
+count near a large river, which maps `r round(t7["BT_spawn", "change_pct"])` % more. Spawning is scored on spawner
+evidence, fish the crew coded as spawning or spent, or as mature from August to October, on
+`r t7["BT_spawn", "groups_both"]` watershed groups where such evidence was both found and not found.
+
+What weakens it: on `link`’s segments, the rearing catch rate is not both higher inside the tuned habitat and lower
+outside it than under `link`’s; and for spawning, observation records from outside the electrofishing visits do not
+gather in the tuned habitat more than in `link`’s. The tuned spawning slope limit is much steeper than the low slopes where
+spawning sites have been described.
+
+```{r bt-guard}
+# the words: rearing keeps link's slope and moves to flow; spawning raises the slope limit and adds the near-a-river
+# allowance; the weaknesses are the checks that point away (fdis_inside for rearing, bcfishobs_lift for spawning)
+stopifnot(identical(part(t7["BT_rear", "rule_tuned"], 2), part(t7["BT_rear", "rule_default"], 2)),
+          grepl("^mad>=", part(t7["BT_rear", "rule_tuned"], 1)), grepl("^width>=", part(t7["BT_rear", "rule_default"], 1)),
+          part(t7["BT_rear", "rule_tuned"], 3) == "none",
+          as.numeric(sub("^g<=", "", part(t7["BT_spawn", "rule_tuned"], 2))) >
+            as.numeric(sub("^g<=", "", part(t7["BT_spawn", "rule_default"], 2))),
+          part(t7["BT_spawn", "rule_default"], 3) == "none", part(t7["BT_spawn", "rule_tuned"], 3) != "none",
+          identical(part(t7["BT_spawn", "rule_tuned"], 1), part(t7["BT_spawn", "rule_default"], 1)),
+          identical(t7["BT_rear", "checks_away"], "fdis_inside"),
+          identical(t7["BT_spawn", "checks_away"], "bcfishobs_lift"))
+```
+
+The research pages hold every check:
+[rearing](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/tuning/bull_trout_rearing.md) and
+[spawning](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/tuning/bull_trout_spawning.md).
+
+## Chinook rearing {#chinook}
+
+Young chinook do not always rear where they hatched: from fish inventories in Alaska, Kirsch et al. recommend looking
+for more rearing in the lower reaches of small tributaries of large rivers that hold chinook
+[-@kirsch_etal2014Fishinventory, p. 42]. The tuning
+finds the same in BC: it sizes a stream by its flow and lets a smaller stream count where a large river lies within
+`r as.numeric(sub("^.*@D", "", part(t7["CH_rear", "rule_tuned"], 3))) / 1000` km downstream, and raises the slope limit,
+which together map `r round(-t7["CH_rear", "change_pct"])` % less habitat. No check points against it. [Tuning
+habitat: chinook rearing](tuning-chinook-rearing.html) works through it in full, and its
+[research page](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/tuning/chinook_rearing.md) holds
+every check.
+
+```{r ch-guard}
+# the words: flow, a near-a-river allowance in km, a steeper slope limit; no check points away or went unrun
+stopifnot(grepl("^mad>=", part(t7["CH_rear", "rule_tuned"], 1)), part(t7["CH_rear", "rule_tuned"], 3) != "none",
+          as.numeric(sub("^.*@D", "", part(t7["CH_rear", "rule_tuned"], 3))) >= 1000,
+          as.numeric(sub("^g<=", "", part(t7["CH_rear", "rule_tuned"], 2))) >
+            as.numeric(sub("^g<=", "", part(t7["CH_rear", "rule_default"], 2))),
+          identical(t7["CH_rear", "checks_away"], ""), identical(t7["CH_rear", "checks_not_run"], ""))
+```
+
+## Coho rearing {#coho}
+
+In the southern interior, coho rearing capacity was rated high on slopes between 2.45 and 3.25 % and low above
+[@porter_etal2008DevelopingFish, p. 67]. The tuning keeps `link`’s slope limit, sizes a stream by its flow and lets a smaller
+stream count near a large river, which maps `r round(-t7["CO_rear", "change_pct"])` % less habitat. What weakens it:
+the model behind the grade does not predict the catch on groups left out better than no habitat definition, so no
+grade is published.
+
+```{r co-guard}
+stopifnot(identical(part(t7["CO_rear", "rule_tuned"], 2), part(t7["CO_rear", "rule_default"], 2)),
+          grepl("^mad>=", part(t7["CO_rear", "rule_tuned"], 1)), part(t7["CO_rear", "rule_tuned"], 3) != "none",
+          identical(t7["CO_rear", "checks_away"], "curve_gate"), t7["CO_rear", "beat"])
+```
+
+## Grayling rearing {#grayling}
+
+In the Williston watershed, river-dwelling grayling centre on fry rearing areas in the low-slope middle reaches of
+larger tributaries [@stamford_etal2017FWCPArctic, p. 16]. The tuning keeps `link`’s width floor and raises its slope
+limit from `r signif(100 * as.numeric(sub("^g<=", "", part(t7["GR_rear", "rule_default"], 2))), 3)` % to
+`r signif(100 * as.numeric(sub("^g<=", "", part(t7["GR_rear", "rule_tuned"], 2))), 3)` %, which maps
+`r round(t7["GR_rear", "change_pct"])` % more habitat. What weakens it: choosing from the records did not beat
+`link`’s definition on groups left out; on `link`’s segments the catch rate is not both higher inside the tuned habitat
+and lower outside it than under `link`’s; and observation records from outside the electrofishing visits do not gather
+in it more than in `link`’s.
+
+```{r gr-guard}
+stopifnot(identical(part(t7["GR_rear", "rule_tuned"], 1), part(t7["GR_rear", "rule_default"], 1)),
+          as.numeric(sub("^g<=", "", part(t7["GR_rear", "rule_tuned"], 2))) >
+            as.numeric(sub("^g<=", "", part(t7["GR_rear", "rule_default"], 2))),
+          part(t7["GR_rear", "rule_tuned"], 3) == "none",
+          identical(t7["GR_rear", "checks_away"], "nested; fdis_inside; bcfishobs_lift"))
+```
+
+## Steelhead rearing {#steelhead}
+
+In the interior Columbia basin, reaches of 0.5 to 4 % slope in streams 3.8 to 25 m wide, outside confined valleys,
+are rated as having the most potential for steelhead spawning and early rearing, and reaches steeper than 7 % none
+[@cooney_holzer2006AppendixInterior, p. {C-17}]. The tuning keeps `link`’s slope limit, sizes a stream by its flow and lets
+a smaller stream count near a large river, which maps `r round(-t7["ST_rear", "change_pct"])` % less habitat. What
+weakens it: choosing from the records did not beat `link`’s definition on groups left out, and the choice rests on
+`r t7["ST_rear", "groups_both"]` watershed groups where steelhead were both caught and missed, of the
+`r t7["ST_rear", "groups"]` it was sampled in.
+
+```{r st-guard}
+stopifnot(identical(part(t7["ST_rear", "rule_tuned"], 2), part(t7["ST_rear", "rule_default"], 2)),
+          grepl("^mad>=", part(t7["ST_rear", "rule_tuned"], 1)), part(t7["ST_rear", "rule_tuned"], 3) != "none",
+          identical(t7["ST_rear", "checks_away"], "nested"), t7["ST_rear", "groups_both"] < t7["ST_rear", "groups"] / 2)
+```
+
+## Westslope cutthroat trout rearing {#westslope-cutthroat}
+
+The tuning sizes a stream by its flow (at least `r sub("^mad>=", "", part(t7["WCT_rear", "rule_tuned"], 1))` m³/s)
+instead of its width and raises the slope limit from
+`r signif(100 * as.numeric(sub("^g<=", "", part(t7["WCT_rear", "rule_default"], 2))), 3)` % to
+`r signif(100 * as.numeric(sub("^g<=", "", part(t7["WCT_rear", "rule_tuned"], 2))), 3)` %, which maps
+`r round(t7["WCT_rear", "change_pct"])` % more habitat. It rests on `r t7["WCT_rear", "groups_both"]` watershed groups
+where the species was both caught and missed, fewer than the `r power_wsg` the tuning asks for before it trusts a
+choice. Four more checks point against it: the choosing did not beat `link`’s definition on groups left out, no grade
+is published, the catch rate on `link`’s segments is not both higher inside the tuned habitat and lower outside it, and
+observation records do not gather in it more than in `link`’s.
+
+```{r wct-guard}
+stopifnot(grepl("^mad>=", part(t7["WCT_rear", "rule_tuned"], 1)), grepl("^width>=", part(t7["WCT_rear", "rule_default"], 1)),
+          as.numeric(sub("^g<=", "", part(t7["WCT_rear", "rule_tuned"], 2))) >
+            as.numeric(sub("^g<=", "", part(t7["WCT_rear", "rule_default"], 2))),
+          part(t7["WCT_rear", "rule_default"], 3) == "none", part(t7["WCT_rear", "rule_tuned"], 3) == "none",
+          identical(t7["WCT_rear", "checks_away"], "nested; curve_gate; power; fdis_inside; bcfishobs_lift"))
+```
+
+## Why do the other species and stages have none? {#none}
+
+- **Spawning, for every species but bull trout** (`r st_keys("no_response")`): spawning is scored on spawner
+  evidence, and the tuning reads it for bull trout only.
+- **Rearing with no stream test** (`r st_keys("no_stream_rule")`): `link`’s definition for these has no stream rearing
+  test for the tuning to change.
+- **Species `link` did not model in the build the tuning ran on** (`r st_keys("not_modelled")`): with no habitat drawn
+  for them, a tuned definition could not be applied.
+
+## Software and citation {#software}
+
+This article's data were written on `r x$meta$written` at commit `r x$meta$commit`. To cite this package:
+
+```{r citation, results = "asis"}
+cat(format(utils::citation("knowledge"), style = "text"), sep = "\n\n")
+```
+
+## References
+
+::: {#refs}
+:::

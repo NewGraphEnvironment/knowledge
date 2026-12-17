@@ -135,6 +135,8 @@ stopifnot(nrow(sc) > 0, setequal(sc$key, x$site_gradient$limits$key), all(sc$gro
 ```
 
 
+*This article is the full story behind ["Does the tuning hold up against Bayesian practice?"](tuning-method.html#bayes) in the methodology article.*
+
 The tuning chooses the thresholds of a fish habitat definition, the few limits on a stream's size and slope that say
 where a species spawns or rears, from the Province's fish sampling records, and grades each stream by how often the
 species is caught on streams like it. Two textbooks set out how such a choice is made well: *Statistical Rethinking*
