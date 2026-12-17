@@ -1,3 +1,7 @@
+## Checklist read
+
+(Added by the orchestrating session, not the reviewer.) An enumeration round: the prompt gave the checklist index only to name each finding's rule, and asked for every candidate line to be checked against the code and sources, not against the convention files; no convention file was read in full or by heading. Index, diff and candidate list read from file.
+
 # Code-check round 7 (#312): closing enumeration of round 6's two fixes
 
 Read-only. Diff reviewed: round 6's fixes (NEWS.md:3, README.md:71-72). Sources: `vignettes/tuning-outcomes.Rmd`,

@@ -91,3 +91,16 @@ mandate; the merge stays with me.
   (`test-vignette-data.R`). Next: get the `file:line` and the compared values (likely the chinook bundle's `compare`
   ALL row differs from `data/compare/compare.csv`'s, e.g. another run or a column the bundle holds as another type),
   then fix the test or the claim before `/code-check branch`.
+
+## Validation, 2026-12-17
+
+- The outcomes test's 3 failures were compare.csv's three-decimal rounding against the chinook bundle's unrounded km;
+  the test now allows half the last decimal (commit "Hold the outcomes row to compare.csv's three decimals").
+- After pass cleared or answered (`readability-after.md`'s closing section); #291's report written into its body.
+- R CMD check: 0 errors, 0 warnings, 1 note (Rd example widths, in files the branch did not touch). `check_pkgdown`
+  clean. Public sweep: two home paths in this file's resume block removed. Lints: 17 more than main, the new ones in
+  vignette prose strings, three false "no visible global function" for internal helpers, and the tests' wrapped.
+- `/code-check branch`: 8 rounds (findings 4, 5, 6, 2, 5, 2, 1, 0), every one a prose or label claim short of its code
+  or source, none a code bug; round 3 found one inside round 2's fix, so the loop ended on enumeration (round 6, 590
+  added lines, 160 claims; round 7, 14 copies; round 8, clean). `review-verdict.md` names 8480b9b6.
+- Full `devtools::test()` at 8480b9b6: 3,404 pass, 0 fail, 3 skip.

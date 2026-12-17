@@ -1,3 +1,7 @@
+## Checklist read
+
+(Added by the orchestrating session, not the reviewer.) An enumeration round: the prompt gave the checklist index only to name each finding's rule, and asked for every candidate line to be checked against the code and sources, not against the convention files; no convention file was read in full or by heading. Index, diff and candidate list read from file.
+
 # Code-check round 6 (#312): terminating enumeration
 
 Read only, in the worktree at 607b87e7. Probes: `knw_fdis_species()` (`R/fdis_species.R`: `blocked`, and `status`'s
