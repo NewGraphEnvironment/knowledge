@@ -86,3 +86,8 @@ mandate; the merge stays with me.
   outcomes article, "observation records" unnamed there); write #291's report into its body; tick the Phase 6 "after"
   box; then `/code-check branch`, `/planning-archive`, `/gh-pr-push`. The full `devtools::test()` run was in flight at
   the save (background task); rerun it if its result is lost.
+- Full `devtools::test()` at 1b28a9a2 (15:36 UTC): 3,401 pass, 3 fail, 0 error, 3 skip. All 3 failures are the new
+  test "the methodology bundle's outcomes are chinook rearing's comparison, as the chinook bundle holds it"
+  (`test-vignette-data.R`). Next: get the `file:line` and the compared values (likely the chinook bundle's `compare`
+  ALL row differs from `data/compare/compare.csv`'s, e.g. another run or a column the bundle holds as another type),
+  then fix the test or the claim before `/code-check branch`.
