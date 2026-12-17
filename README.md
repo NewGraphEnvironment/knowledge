@@ -68,8 +68,8 @@ Access and link's other steps then apply as they do to `default`.
 ## Learn more
 
 - [Tuning fish habitat definitions with fish sampling records](https://www.newgraphenvironment.com/knowledge/articles/tuning-method.html):
-  how the tuning works, every species' habitat definition by the same steps, and its limits. It links two articles
-  that each take one of its questions in full:
+  how the tuning works, every species' habitat definition by the same steps, and its limits. Two of the articles it links
+  are its spokes, each taking one of its questions in full:
   [Splitting streams at fish records shifts the steepest slope mapped as habitat](https://www.newgraphenvironment.com/knowledge/articles/tuning-stream-splits.html),
   how where `link` cuts a stream changes the slope limit the records choose, and
   [Checking the tuning of fish habitat definitions against Bayesian practice](https://www.newgraphenvironment.com/knowledge/articles/tuning-bayesian-practice.html).
