@@ -431,4 +431,4 @@ read on.
 
 | Error | Resolution |
 |-------|------------|
-| `gh_rest.sh: No such file` after a 36-hour wait | soul's published tree moved; recompute `T` with `soul_published_tree` each block |
+| `gh_rest.sh: No such file` after a 36-hour wait | the skills repository's published tree moved; recompute its path in each block |

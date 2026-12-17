@@ -26,7 +26,7 @@ No issues found.
   or in flight, sits in a ticked move's section (batches 54, 58, 64, 67, 65), in a `**Verified:**` paragraph at its read
   date, or is explicitly historical; batch 68 (move 49) still waits on move 44, which waits on #429, so the tuning-pages
   track is ordered before it transitively; #329 comes after #322, which comes after move 52, so its order holds.
-- Parser on a copy (soul's `backlog_moves.sh`): `list` rc 0, 54 rows parsed, move 54 `open P 26, 27, 28 opus`; `lanes`
+- Parser on a copy (the skills repository's `backlog_moves.sh`): `list` rc 0, 54 rows parsed, move 54 `open P 26, 27, 28 opus`; `lanes`
   rc 0, the clashes on new rows (27-54 `CLAUDE.md`; 28-54 `CLAUDE.md`, `scripts/README.md`; 28-53
   `data/zotero_attachment_verdicts.csv`) each settled by a `waits on` cell; `tick` of every open move (27, 28, 44, 49,
   51, 52, 53, 54) ticks its batches cleanly; `free` names #312, #451, #431, #452; `next` `/planning-init #312`;
@@ -45,4 +45,4 @@ No issues found.
   `degree_days` or `fish_length` row after data row 1151.
 - Public text: no host, home path, credential path, client identifier or private-repo link in the added lines;
   `data-raw/public_sweep.py tree` reports only the accepted `project_repo` hits on the branch name in progress.md. The
-  bare "soul" in findings.md's errors table matches earlier sweep archives and is no link or `name#N`.
+  bare name of the skills repository in findings.md's errors table matches earlier sweep archives and is no link or `name#N` (reworded in words before the PR opened).
