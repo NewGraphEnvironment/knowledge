@@ -125,8 +125,9 @@ knitr::kable(tab, format = "html", row.names = FALSE, align = "lllrrrll",
   kableExtra::footnote(general_title = "", general = paste0(
     "\"Beat `link`’s on groups left out\": choosing a definition from the records on four of five sets of watershed ",
     "groups, then scoring the choice on the fifth, scores better summed over the five than `link`’s definition does. ",
-    "\"Grade\": the use to expect on each stretch of stream, published only where the model behind it predicts the ",
-    "catch on groups left out better than no habitat definition at all. For chinook rearing the km under `link`’s also ",
+    "\"Grade\": the use to expect on each stretch of stream, published only where the model behind it predicts what ",
+    "the tuning scores (the catch for rearing, spawner evidence for spawning) on groups left out better than no ",
+    "habitat definition at all. For chinook rearing the km under `link`’s also ",
     "count lines drawn through wetlands within 1 km of a large river, an allowance none of the tuning's candidates ",
     "carries."))
 ```

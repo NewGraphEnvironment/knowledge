@@ -460,8 +460,7 @@ ggplot(f, aes(x = drop, y = label)) +
 
 Each species then keeps the sites its habitat definitions can speak to: on a stream line (edge types `r val("edge_stream")`, not in a river polygon, a wetland of
 `r val("wetland_ha_min")` ha or more or a lake of `r val("lake_ha_min")` ha or more), with a fished area of
-`r area_words`, in the watershed groups `link` models the species in, where it was not caught, no fish recorded under a
-broader code that could include it (such as salmon in general), and no natural barrier to it downstream. The score uses the
+`r area_words`, in the watershed groups `link` models the species in, and with no natural barrier to it downstream. The score uses the
 groups where the species was caught at some sites and not others.
 
 ```{r funnel-species}
