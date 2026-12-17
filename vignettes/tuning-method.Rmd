@@ -460,7 +460,9 @@ ggplot(f, aes(x = drop, y = label)) +
 
 Each species then keeps the sites its habitat definitions can speak to: on a stream line (edge types `r val("edge_stream")`, not in a river polygon, a wetland of
 `r val("wetland_ha_min")` ha or more or a lake of `r val("lake_ha_min")` ha or more), with a fished area of
-`r area_words`, in the watershed groups `link` models the species in, and with no natural barrier to it downstream. The score uses the
+`r area_words`, in the watershed groups `link` models the species in, and with no natural barrier to it downstream. A site where the
+species was not caught is also dropped when fish there were recorded under a broader code that could include it (such
+as salmon in general), since that code could hide it. The score uses the
 groups where the species was caught at some sites and not others.
 
 ```{r funnel-species}
@@ -598,14 +600,15 @@ stopifnot(length(edges_used) > 0, setequal(edges_used, names(edge_words)),
   3-digit basin, then a 6-digit level for each step up a tributary. The Atlas publishes a table relating it to its own
   streams, through which a site's code is checked.
 - **`pick` and `mad_pick`.** `pick` is `wet`’s default flow on each segment (step 4). `mad_pick` is a segment's mean
-  annual flow from it; a segment with none of its own borrows the flow of the nearest main-flow segment on its own line
-  or on the main stem it lies beside.
+  annual flow from it; a segment with none of its own borrows the flow of the nearest segment that is not a side channel
+  (edge types 1100, 1150, 1300, 1350 and 2300 are left out), on its own line or on the main stem it lies beside.
 - **`fe`.** Each watershed group's **base rate**, how often the species is caught there other things equal, is fitted
   from that group's own sites as a fixed effect, with no pull towards the other groups'.
 - **Folds, seeds and redraws.** The watershed groups are dealt into `r val("folds")` **folds**, and each fold in turn is
   left out of the fit and scored. A **seed** fixes how they are dealt. A **redraw** draws a new set of groups, the same
   size, from the old one with replacement (a bootstrap).
-- **Deviance.** The unit of the score: how badly the predictions miss what crews caught, summed over sites. Lower is
+- **Deviance.** The unit of the score: how badly the predictions miss what was recorded (the catch for rearing, spawner evidence for bull trout
+  spawning), summed over sites. Lower is
   better.
 - **The penalty.** The data-set and period terms are held near zero by a penalty, a normal prior of spread
   `r val("prior_sd")` on the cloglog scale.

@@ -219,3 +219,9 @@ the chinook article's Records row. Cut from both lists rather than reworded a th
 the methodology article's filter table ("not hidden") still carry it. Passages for the owner, if the lists should name
 it again: `vignettes/tuning-method.Rmd` #lost ("Each species then keeps the sites ...") and
 `vignettes/tuning-chinook-rearing.Rmd`'s Records row.
+
+The cut was the wrong remedy (round 5): both lists define the count beside them, so the clause went back as a clause of
+its own ("less those where …", "a site where the species was not caught is also dropped when …"), which cannot be read
+as a filter on every site. Pre-existing, not changed here (round 5's copies): `tuning-method.Rmd`'s steps 7 and 8 and
+its #se prose, and `tuning-bayesian-practice.Rmd` (two places), describe the score as against the catch only, though
+bull trout spawning is scored on spawner evidence; they were on main before this branch.
