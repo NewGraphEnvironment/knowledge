@@ -70,3 +70,19 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-17 (m4, worktree knowledge-312)
+
+- Resumed; nothing moved on main since the park. Decision 1 answered "a" in #312's body: #1 split out, its plan in #1's body.
+- Phase 1: evidence restored (archive), "before" site built, bundle control identical, blind pass before, #291's before measure.
+- Phase 2: `.knw_report_outcomes()` and `method.rds`'s `outcomes` (6b45c34f, 174df195).
+- Phases 3 and 5: the outcomes hub, the method hub's list, `#bayes`, `#cuts`, spokes' back-links, menu and navbar test,
+  the cuts table and builds sentence (39961b4f).
+- Phase 6: labels, step texts, Terms, the 200 m rule, terms per article (acabfcc0); bundle and pages rebuilt (fd7dfb35).
+- Phase 7: README, NEWS, CLAUDE.md, research index, #291's after measure (1b28a9a2). Blind pass after saved as
+  `readability-after.md`.
+- Next: read `readability-after.md` against #299's items (clear or answer each; likely fixes: "6 species" in the
+  method article where the outcomes say 7, the 52,000/45,529/6,100 counts, `default`/`default_tuned` words in the
+  outcomes article, "observation records" unnamed there); write #291's report into its body; tick the Phase 6 "after"
+  box; then `/code-check branch`, `/planning-archive`, `/gh-pr-push`. The full `devtools::test()` run was in flight at
+  the save (background task); rerun it if its result is lost.
