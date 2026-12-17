@@ -10,11 +10,11 @@
 ### Resume
 
 ```
-Continue knowledge#312 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `312-backlog-move-27-articles-as-hubs-and-spo`,
+Continue knowledge#312 from its parked PWF baseline. Repo knowledge (the main checkout), branch `312-backlog-move-27-articles-as-hubs-and-spo`,
 parked 2026-12-17 by `/planning-init knowledge#312 park review`, branched from origin/main at ab84cf9.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd <the knowledge checkout> && git fetch -q origin
 git worktree list | grep -F '[312-backlog-move-27-articles-as-hubs-and-spo]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-312 312-backlog-move-27-articles-as-hubs-and-spo and cd there
 git checkout 312-backlog-move-27-articles-as-hubs-and-spo   # fails: the branch is not on origin
