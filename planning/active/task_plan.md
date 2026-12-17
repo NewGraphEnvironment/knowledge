@@ -136,13 +136,13 @@ Public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] Rewrite #413's `## Members` table with the issue first (`| issue | order | what | status |`), row 1 naming `#436` in place of `#413 (its pull request)`; then `umbrella.sh next 413` prints `NEXT #426` (or the first member still open)
 - [x] #398's body gains `- [ ] Blocked by the tuning-pages track's last page, #429 (#413's members), whose page its figures also draw; added by the 2026-12-15 second pass (#441).`; #313's body gains a sentence that move 28 waits on move 53 (`data/zotero_attachment_verdicts.csv`), naming the new umbrella
 - [x] Step 8 on this branch, never the default branch: `prwaits`/`unwait` for any row whose PR merged, then commit `planning/backlog.md` ("Backlog pass: 3 moves, 4 batches, 0 closures")
-- [ ] `/code-check` after the last edit to `planning/backlog.md`
+- [x] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #441` outside any code span
 
 ## Validation
 
-- [ ] Tests pass (no code changes; `planning/` only)
-- [ ] `/code-check` clean (once over the branch)
+- [x] Tests pass (no code changes; `planning/` only)
+- [x] `/code-check` clean (once over the branch)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
