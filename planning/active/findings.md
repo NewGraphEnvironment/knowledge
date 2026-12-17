@@ -182,6 +182,24 @@ definition was read from.
 | function names, file paths, issue links in "Code and settings" | method | left: they are the folded code view, for a reader who wants the code | |
 | `link` 0.78.1 against 0.78.2 citation | Bayesian practice | left (see Phases 3 and 5) | |
 
+## #291's measure, after (2026-12-17)
+
+The same six questions, on the built "after" text (`words_to.py`); the reader opens the hub of the question's menu
+section first, or the article whose title names it.
+
+| # | question | opened first, after | words, after | before |
+|---|---|---|---|---|
+| 1 | Which species have a tuned habitat definition, and what is it? | `tuning-outcomes` ("species and life stages have a habitat definition chosen") | 111 | 3,257 (`tuning-method`) |
+| 2 | How much does the tuning change chinook rearing? | `tuning-chinook-rearing` ("The records support a slope") | 224 | 205 |
+| 3 | Does where `link` cuts a stream change the habitat definitions? | `tuning-method`'s list ("It can") | 494 | 3,868 |
+| 4 | Does the tuning hold up against Bayesian practice? | `tuning-method`'s list ("In how it scores") | 515 | 3,245 |
+| 5 | Did grayling rearing's tuned definition beat `link`'s on groups it was not chosen from? | `tuning-outcomes` ("for all but grayling rearing") | 175 | not on the site |
+| 6 | How is a site placed on a stream? (control) | `tuning-method` ("How is a site placed?") | 3,130 | 2,742 |
+
+What it cost: the methodology article grew from 5,925 to 7,179 words of stripped text, most of it the Terms section
+(#299) and the hub list; every question it answers from its own steps moved about 390 words further down (question
+6). The chinook article gained the one line back to its hub (19 words).
+
 ## Errors Encountered
 
 | Error | Resolution |

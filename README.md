@@ -68,11 +68,15 @@ Access and link's other steps then apply as they do to `default`.
 ## Learn more
 
 - [Tuning fish habitat definitions with fish sampling records](https://www.newgraphenvironment.com/knowledge/articles/tuning-method.html):
-  the method every species' habitat definition is tuned by, and its limits.
-- [Tuning habitat: chinook rearing](https://www.newgraphenvironment.com/knowledge/articles/tuning-chinook-rearing.html):
+  how the tuning works, every species' habitat definition by the same steps, and its limits. It links two articles
+  that each take one of its questions in full:
+  [Splitting streams at fish records shifts the steepest slope mapped as habitat](https://www.newgraphenvironment.com/knowledge/articles/tuning-stream-splits.html),
+  how where `link` cuts a stream changes the slope limit the records choose, and
+  [Checking the tuning of fish habitat definitions against Bayesian practice](https://www.newgraphenvironment.com/knowledge/articles/tuning-bayesian-practice.html).
+- [What the tuning changed in each fish habitat definition](https://www.newgraphenvironment.com/knowledge/articles/tuning-outcomes.html):
+  what the tuning found, species by species. Chinook rearing has an article of its own,
+  [Tuning habitat: chinook rearing](https://www.newgraphenvironment.com/knowledge/articles/tuning-chinook-rearing.html):
   the answer and the map first, why a nearby river matters, how sure we are, and how it was done.
-- [Splitting streams at fish records shifts the steepest slope mapped as habitat](https://www.newgraphenvironment.com/knowledge/articles/tuning-stream-splits.html):
-  how where link cuts a stream changes the slope limit the records choose.
 - [What is known](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/README.md): one file per topic, from the FDIS export and the cited literature
   to the tuned habitat definitions.
 - [Function reference](https://www.newgraphenvironment.com/knowledge/reference/index.html)

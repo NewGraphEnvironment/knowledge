@@ -21,8 +21,12 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `planning/` and `research/` out of the build, and `tests/testthat/test-data-dir.R` keeps `.R` and
   `.rda` files off the top of `data/`, where `pkgload::load_all()` would source or load them.
 - `vignettes/tuning-chinook-rearing.Rmd` — "Tuning habitat: chinook rearing", the case study of chinook rearing (#62). The
-  articles are one series, `tuning-<name>` (#118): `_pkgdown.yml` groups them as the method, the case studies
-  (`tuning-<species>-<stage>`), checks on the method and one internal article, and redirects their earlier names. Their prose says "fish
+  articles are one series, `tuning-<name>` (#118), laid out as hubs and spokes (#291): `_pkgdown.yml` groups them as
+  "How the tuning works" (the methodology article, the hub, then the stream-splits article) and "What the tuning found"
+  (the outcomes article, the hub, then each case study, `tuning-<species>-<stage>`), with one internal article, a spoke
+  of the method hub, and redirects their earlier names. A hub section answers its question in two or three sentences
+  and links the spoke; the spoke opens with a line linking that section back and defines its own terms;
+  `test-pkgdown-navbar.R` holds each section's order, hub first, and every hub-spoke link. Their prose says "fish
   habitat definition" at first mention and "habitat definition" after, never "rule" (#156). A package or lower-case
   tool name (`link`, `wet`, `bcfishpass`) is in code font at every mention and linked at its first only (#258; the
   methodology article's "Software and citation" links four again, and the text it prints from its bundle is #201's).
@@ -68,7 +72,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   research page prints them, each with the tables and columns it reads, what it counts, its question and its value,
   limit and direction as R expressions over the tracked tables and existing `settings.csv` keys (a check with no
   comparator is `reported`, and a stage the comparison does not run, BT spawning's catch rates, is `NA`). It adds no
-  setting, so `method.rds` does not stale; `R/checks_register.R` reads, checks and evaluates it, and
+  setting, so an edit to it does not stale `method.rds`, but a changed verdict does: `method.rds`’s `outcomes` (#291)
+  carries each key's checks pointing away, and pins the tables they read; `R/checks_register.R` reads, checks and evaluates it, and
   `test-checks-register.R` holds it on its own, on made-up tables and on the seven keys' real ones.
   `test-vignette-data.R` holds `settings.csv` to the copy in `method.rds` on every column the article prints
   (all but `where` and `note`), so a changed value, label, unit, step, source, tested or issue, or a row added or
@@ -81,6 +86,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   R that wrote the build: an RDS header carries the writing R version). The methodology article's references come from `data-raw/vignette_bib.R` with the chinook article's. A draft article is named
   `vignettes/_<name>.Rmd`: pkgdown skips it, `.Rbuildignore` keeps it out of the tarball, and pkgdown.yaml fails if
   one reaches `docs/articles/`.
+  Its `#terms` section defines the codes and words the settings and step lists use (#299), and each step's settings
+  fold links it; a new code in a setting the edge-type list lacks stops the build.
 - `vignettes/tuning-stream-splits.Rmd` — "Splitting streams at fish records shifts the steepest slope mapped as habitat" (#149): the share
   of sites starting their own segment on three networks, three example sites, chinook rearing on four setups and a
   group map. It reads `inst/vignette-data/cut_points.rds`, which `data-raw/vignette_cut_points.R` writes from a stage
@@ -93,11 +100,19 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   network since 2026-11-13, #120; the bundle's setup `published` is #145's full-network run).
   Its maps fetch Esri tiles when it builds, so a build needs network. Internal names (bundles, scripts, tests) keep
   `cut_points`.
+- `vignettes/tuning-outcomes.Rmd` — "What the tuning changed in each fish habitat definition" (#291), the hub of what
+  the tuning found: one table of the tuned keys beside `link`’s `default` at the version the tuning ran against (dated,
+  since `link` has moved since), and a section per species, each life-history sentence cited to a literature row read
+  against its PDF. It reads `method.rds`’s `outcomes`, one row per key with a summary, which `data-raw/vignette_method.R`
+  builds with `.knw_report_outcomes()`, the helper behind `research/tuning/README.md`’s table, so the article and the
+  research pages cannot differ; `test-vignette-data.R` holds `outcomes` to a fresh run of the helper and to the chinook
+  bundle. Its links to the research pages are typed, and `test-tuning-report.R` holds them to `research/tuning/`, so a
+  new page means a new link.
 - `vignettes/tuning-bayesian-practice.Rmd` — "Checking the tuning of fish habitat definitions against Bayesian practice" (#204): states
   `research/bayesian_alignment.md`'s findings for a reader, with *Statistical Rethinking* and *BDA3* cited, and what
   is tested next. It sits in `_pkgdown.yml`'s `internal` section, so pkgdown builds it at its own URL and leaves it out
   of the articles index and navbar (not out of `sitemap.xml`, the site search or the installed vignette index); the
-  methodology article's `#se` links it. Because that section has no navbar entry, `_pkgdown.yml` writes the Articles
+  methodology article's `#bayes` links it. Because that section has no navbar entry, `_pkgdown.yml` writes the Articles
   menu out by hand (pkgdown would add "More articles..."), and `tests/testthat/test-pkgdown-navbar.R` holds the menu to
   the sections (run by the pkgdown workflow, since R CMD check has no `_pkgdown.yml`). It reads `method.rds`, whose `scope` (each published key's groups, split into
   both outcomes, all caught and none caught, and the grade gate) `vignette_method.R` writes for it through the tuning's

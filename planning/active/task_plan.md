@@ -193,7 +193,7 @@ resume. Decided by the plan, as mechanism (2026-12-16):
 
 - [ ] #291's measure, after, on the same six questions; what the hub sections carry and what the layout made harder,
       written into #291's body
-- [ ] `README.md` "Learn more" lists the hubs with their spokes; `CLAUDE.md`'s layout bullets describe the outcomes
+- [x] `README.md` "Learn more" lists the hubs with their spokes; `CLAUDE.md`'s layout bullets describe the outcomes
       article, the `outcomes` element, the hub rule, and that a changed check verdict now stales `method.rds` (its
       check-register line says it does not); with #1, both name the planning article and its bundle; `NEWS.md` bullet with no
       version change; `data-raw/README.md` and `research/README.md` where they list articles or scripts
