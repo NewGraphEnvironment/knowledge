@@ -89,7 +89,7 @@ resume. Decided by the plan, as mechanism (2026-12-16):
 - [x] Tests in `test-vignette-data.R`: `outcomes` covers every `data/tune/*_summary.csv`, its tuned keys are
       `data/thresholds.csv`'s, and a fresh run of the helper equals it (all three in a source tree only, behind
       `skip_if_not(has_src)`); and its chinook rearing row equals `chinook_rearing.rds`'s `ALL` row (everywhere)
-- [ ] Commit, rebuild `method.rds` (`PGSERVICE=fresh_local`), compare slot by slot (only `outcomes` and `meta` move),
+- [x] Commit, rebuild `method.rds` (`PGSERVICE=fresh_local`), compare slot by slot (only `outcomes` and `meta` move),
       rerun `data-raw/tuning_reports.R`, commit, reinstall the branch into the scratch library
 
 ## Phase 3: Batch 38, the two hubs (#291)
