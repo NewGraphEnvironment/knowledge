@@ -180,8 +180,9 @@ tuning scores habitat definitions on whole groups left out of the fit. `link` cu
 **segments**, each with its own slope. Its **minimal network** cuts streams at barriers and at slopes a species cannot
 pass, and the habitat definitions here are tuned on it ([why](#cuts)); its **full network** also cuts at road and rail
 crossings, at the ends of stretches whose habitat has been mapped by hand and where fish have been observed, among other
-places. A **stream line** is an Atlas line not in a **river polygon** (a river wide enough for the Atlas to draw both its
-banks), a wetland of `r val("wetland_ha_min")` ha or more or a lake of `r val("lake_ha_min")` ha or more; the tuning
+places. A **stream line** is a single-line stream or canal, main flow or side channel (edge types
+`r val("edge_stream")`, in [Terms](#terms)), not in a **river polygon** (a river wide enough for the Atlas to draw both
+its banks), a wetland of `r val("wetland_ha_min")` ha or more or a lake of `r val("lake_ha_min")` ha or more; the tuning
 scores the sites on stream lines.
 
 For chinook rearing, for example, `link`’s current habitat definition counts a stream as habitat if it
@@ -456,7 +457,7 @@ ggplot(f, aes(x = drop, y = label)) +
   theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
 ```
 
-Each species then keeps the sites its habitat definitions can speak to: on a stream line (not in a river polygon, a wetland of
+Each species then keeps the sites its habitat definitions can speak to: on a stream line (a single-line stream or canal not in a river polygon, a wetland of
 `r val("wetland_ha_min")` ha or more or a lake of `r val("lake_ha_min")` ha or more), with a fished area of
 `r area_words`, in the watershed groups `link` models the species in, with no fish recorded under a broader code that
 could include it (such as salmon in general) and no natural barrier to it downstream. The score uses the
@@ -526,7 +527,7 @@ shows it on our own records (its data were written on `r cp$meta$written` at com
 - The results are on the segments of `link`’s minimal network, built on 2026-11-02
   ([link#441](https://github.com/NewGraphEnvironment/link/issues/441)), which cuts streams at barriers and access
   gradients but not where fish have been observed, at crossings or at hand-mapped habitat.
-- Crews measured the slope of the channel at `r n0(sgm$measured)` of the `r n0(sgm$placed)` sites kept after every step above. On the
+- Crews measured the slope of the channel at `r n0(sgm$measured)` of the `r n0(sgm$placed)` sites left after step 5, before each species keeps its own`r stopifnot(sgm$placed == fn("no_link_segment"))`. On the
   stretches the habitat definitions score, `link`’s segment slope puts those sites in much the same order as the crews' readings (a
   rank correlation of `r r2(sgm$segment$spearman)`, where 1 is the same order and a second reading at the same site
   gives `r r2(sgm$yardstick$spearman)`), but differs from the site's by a median of

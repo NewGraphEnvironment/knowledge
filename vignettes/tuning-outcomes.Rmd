@@ -144,8 +144,8 @@ floor ([`link` 0.112.1](https://github.com/NewGraphEnvironment/link/blob/v0.112.
 ## Bull trout {#bull-trout}
 
 Young bull trout rear across a wide range of slopes: at 33 places sampled in the Thautil River and Gosnell Creek, in
-the upper Morice, from 1 to 14.5 % [@bustard_schell2002ConservingMorice, p. 106]. Their spawning sites are mostly on relatively
-low slopes [@mcphail_baxter1996reviewbull, p. 5].
+the upper Morice, from 1 to 14.5 % [@bustard_schell2002ConservingMorice, p. 106]. Where their spawning has been observed, mostly in the
+Columbia system, the sites have relatively low slopes [@mcphail_baxter1996reviewbull, p. 5].
 
 For rearing, the tuning keeps `link`’s slope limit and sizes a stream by its flow (at least
 `r sub("^mad>=", "", part(t7["BT_rear", "rule_tuned"], 1))` m³/s) instead of its width, which maps
@@ -217,7 +217,7 @@ stopifnot(identical(part(t7["CO_rear", "rule_tuned"], 2), part(t7["CO_rear", "ru
 
 ## Grayling rearing {#grayling}
 
-In the Williston watershed, river-dwelling grayling centre on fry rearing areas in the low-slope middle reaches of
+In the Williston watershed, river-dwelling grayling appear to centre on fry rearing areas in the low-slope middle reaches of
 larger tributaries [@stamford_etal2017FWCPArctic, p. 16]. The tuning keeps `link`’s width floor and raises its slope
 limit from `r signif(100 * as.numeric(sub("^g<=", "", part(t7["GR_rear", "rule_default"], 2))), 3)` % to
 `r signif(100 * as.numeric(sub("^g<=", "", part(t7["GR_rear", "rule_tuned"], 2))), 3)` %, which maps

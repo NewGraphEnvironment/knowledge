@@ -53,7 +53,7 @@ set_v <- function(key) {
 }
 area_words <- paste0(format(set_v("area_range")[1], big.mark = ","), " to ",
                      format(set_v("area_range")[2], big.mark = ",", scientific = FALSE), " m²")
-line_words <- paste0("not in a river polygon, a wetland of ", set_v("wetland_ha_min"), " ha or more or a lake of ",
+line_words <- paste0("single-line streams and canals not in a river polygon, a wetland of ", set_v("wetland_ha_min"), " ha or more or a lake of ",
                      set_v("lake_ha_min"), " ha or more")
 # link's steps after its habitat test, in the order step 10 of the methodology article names them
 link_steps <- "`fresh`’s habitat test, the habitat mapped by hand in `link` and its step that keeps rearing only where it connects to spawning"
