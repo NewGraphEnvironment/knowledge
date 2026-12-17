@@ -158,6 +158,11 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `bt_spawn_evidence.csv` (BT spawner-evidence rates by gradient class; `0293`, `research/bt_spawning.md`),
   `ch_mad_use.csv` (CH detection by wet's MAD class and, on small streams, by distance to a large river,
   from FDIS visits; `0294`-`0295`, `research/chinook_stream_size.md`),
+  `window_low_flow_gauge_years.csv`, `window_low_flow_gauges.csv` and `window_low_flow_run.csv` (each life-stage
+  window's mean, 7-day minimum and minimum by year at every natural HYDAT gauge in the lon/lat box wet pools for each
+  timing group, approved days only; the summary per gauge and window against the 1981–2010 normal, with the group the
+  gauge lies in and wet's lake-outlet flag; and the run record naming the HYDAT release and wet's commit;
+  `data-raw/window_low_flow.R`, `research/window_low_flow.md`, #227),
   `gr_use.csv` (GR detection by gradient, channel width and MAD class on the tuning's own GR rearing population,
   effort-corrected, with stream-bootstrap intervals; `data-raw/grayling_use.R`, `research/grayling_habitat.md`, #140),
   `ch_rule_{tune,curves,flips,compare,checks,change}.csv` (the tuned CH rearing rule: every rule's held-out

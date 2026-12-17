@@ -1,3 +1,7 @@
+# knowledge (development version)
+
+* How low flow gets in each life-stage window is measured at gauges (#227, move 26 of #310): `data-raw/window_low_flow.R` reads every complete window of `data/life_history_timing.csv` at the natural HYDAT gauges in the boxes wet pools for BULK, MORR, UFRA and COTR (208 gauges, 189 with approved daily flow), and writes each window-year's mean, 7-day minimum and minimum (`data/window_low_flow_gauge_years.csv`) and, per gauge and window with 10 normal window-years, the median year and (with 20 window-years) the dry year, one in ten, against the 1981–2010 normal (`data/window_low_flow_gauges.csv`). `research/window_low_flow.md` reads them: a dry year keeps 46 to 84 % of a window's normal mean (the median over each box's gauges), and small streams fall much further. Carrying it to segments is #448.
+
 # knowledge 0.15.1
 
 * Store logs are written sanitized, and the four cred-built stores are rebuilt so every check reads `ok` (#430: #419, #420). `scripts/0150-store.R` and `data-raw/store_key_map.R` take `LOG=<path>` and write their own log: the home directory as `~`, duckdb's tempdir notice dropped, and no log where a per-user path would survive. `coho`, `peace`, `bull_trout_grayling` and `habitat_modelling` are rebuilt and pushed, and every `0150 ACTION=check` row reads `ok`. Store builds and updates now need `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"`: `markitdown` 0.1.6 and later runs the words of two-column pages together (`research/pdf_reader.md`).
