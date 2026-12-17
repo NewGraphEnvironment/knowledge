@@ -179,10 +179,11 @@ test_that("the methodology bundle's outcomes are chinook rearing's comparison, a
   cmp <- readRDS(vd("chinook_rearing.rds"))$compare
   all_row <- cmp[cmp$watershed_group_code == "ALL", ]
   expect_equal(nrow(all_row), 1)
-  # readr and read.csv parse a number apart only past 15 digits; the table holds three decimals
-  expect_equal(ch$default_km, all_row$default_km, tolerance = 1e-12)
-  expect_equal(ch$tuned_km, all_row$tuned_km, tolerance = 1e-12)
-  expect_equal(ch$change_pct, all_row$change_pct, tolerance = 1e-12)
+  # the outcomes read data/compare/compare.csv, written to three decimals; the chinook bundle keeps the unrounded
+  # values, so the two agree to half the last decimal
+  expect_lte(abs(ch$default_km - all_row$default_km), 5e-4 + 1e-9)
+  expect_lte(abs(ch$tuned_km - all_row$tuned_km), 5e-4 + 1e-9)
+  expect_lte(abs(ch$change_pct - all_row$change_pct), 5e-4 + 1e-9)
   expect_identical(ch$rule_tuned, all_row$tuned_rule)
   expect_identical(ch$rule_default_compare, all_row$default_rule)
 })
