@@ -372,6 +372,17 @@ A report is reachable from more than one place; using only one axis misses repor
 - A push's dry run prints only the pushed store's manifest entry and the names of the others, and the push itself only
   the names (cred 0.9.0); `CONFIRM=TRUE` prints its dry run first, so each push log holds its own store's entry and
   names no other repository (#290)
+- **A log to be committed is written by the script**: add `LOG=scripts/logs/rag/<yyyymmdd>_<name>.log` to any
+  `ACTION`, and to `data-raw/store_key_map.R`. The script runs itself again with its output in a scratch file, writes
+  that to `LOG` with the home directory as `~` and duckdb's tempdir notice dropped, and exits with the run's status. It
+  refuses a `LOG` that exists, and writes none where a home or per-user temp path would survive, keeping the raw output
+  and naming the line (#419). A log piped by hand is not sanitized; `tests/testthat/test-run_ledger.R` holds every log
+  under `scripts/logs/rag/` from 20261016 to it
+- **Hold the PDF reader on every `build` and `update`:** `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"` before the
+  command. `ragnar` converts each PDF with the newest `markitdown`, and from 0.1.6 that runs the words of a two-column
+  page together (measured 2026-12-15, 0.1.6 to 0.1.10: one paper read as 4,863 words for 10,790). Nothing reports it:
+  the document count, the drops and `ACTION=check` all look right. A `query`, `check` or `push` reads no PDF. The
+  variable reaches `ragnar`'s worker processes, which a `py_require()` in the calling script does not
 - Replaced `0150`/`0151` (build), `0155` (query) and `0157` (sync) in September 2026; `cred` 0.3.0. Every action needs
   cred 0.13.0 and refuses an older one (the item record; the read with the `-wal`, 0.12.0; the push, 0.9.0; the
   compacting update, 0.8.1; a key resolved inside one library, 0.5.0)
@@ -480,7 +491,14 @@ fishless. Run on five groups (PINE, COTR, UNTH, LNTH, UPCE; #5).
   with recorded effort is `"derived"`. Blank counts are **not** treated as zero. Either way a site
   is NFC only if **no record there caught anything**: editions before 2016 record NFC per trap or
   pass, and a site with one empty trap beside a full one is `nfc_conflict`, not NFC. **`nfc = NA` means the
-  site has no Step 2 record at all** (a location with no fish-collection rows), not FALSE.
+  site has no Step 2 record at all** (a location with no fish-collection rows), not FALSE. Fish seen and not caught
+  are no catch (#403): `0220` passes `data/fiss_seen_rows.csv` (the rows a word search over the comments finds, bar those recorded by
+  an observation method, each with its reading) to `knw_fiss_nfc()`, which also reads a row recorded by an observation method as seen. A site whose only fish
+  were seen is NFC, with `nfc_source = "seen"` unless a no-fish entry was also made there ("submitted"), and `fish_seen`
+  marks every site where fish were seen. `0220` refuses
+  uncommitted changes to its script, the package code under `R/` (all of it: `load_all()` sources it), the codes table, the seen list and the group's fetch
+  log, manifest and reports file, and pins the GeoPackage's `last_change` to the last commit touching them, so a rerun on
+  unchanged workbooks writes the same bytes (#402); commit parser work before running it.
   Writes `fiss_xls_parse_log.csv` (one row per workbook × step, with a `status` naming why a step
   yielded nothing: no_sheet_match for tissue-data and summary workbooks, no_header, no_rows …,
   plus `header_row` and the edition `banner`), then the site tables, then `fiss_xls_reconcile.csv`.
@@ -522,7 +540,9 @@ Sites outside the linked group are expected — a submission spans groups — an
 `0220` writes one group at a time; `0225` puts every group's no-fish sites in one layer for report repos (#17, #248).
 
 - **`data/nfc.gpkg`** (layer `nfc`, BC Albers): the rows of each group's `fiss_sites_<wsg>.gpkg` with `nfc` TRUE, every
-  column kept, sorted by group and `site_key`.
+  column kept, sorted by group and `site_key`. `nfc` means no fish caught, so a site whose only fish were seen is in it
+  (`nfc_source` "seen", or "submitted" where a no-fish entry was also made); a reader taking the layer as absence drops
+  the rows with `fish_seen` TRUE (#403).
 - **`data/nfc_coverage.gpkg`** (layer `nfc_coverage`): one Freshwater Atlas watershed-group polygon per group `0220` has
   parsed, so a place with no point reads as "not parsed here" or "parsed, none placed", never as fish present. Its
   counts: `n_workbooks` parsed, `n_sites` and `n_nfc` over every site in those workbooks wherever it lies (a submission

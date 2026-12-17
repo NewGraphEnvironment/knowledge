@@ -1,0 +1,15 @@
+6 of 61 members left out:
+  5K2QTAN5  peterson1982ImmigrationJuvenile  (no live PDF)
+  A63MWVKE  bramblett_etal2002SeasonalUse  (no live PDF)
+  DCBDX5ZE  bradford_irvine2000Landuse  (no live PDF)
+  JQ7AXPKG  brakensiek_hankin2007EstimatingOverwinter  (no live PDF)
+  LL5M9VTC  swales_etal1986Winterhabitat  (no live PDF)
+  UEG4KUPQ  holtby1988EffectsLogging  (no live PDF)
+55 keys across 1 collections
+Ingesting 55 PDF(s) into data/rag/coho.duckdb
+The PDF <_io.BytesIO object at 0x1378e3560> contains a metadata field indicating that it should not allow text extraction. Ignoring this field and proceeding. Use the check_extractable if you want to raise an error in this case
+The PDF <_io.BytesIO object at 0x302c5cb30> contains a metadata field indicating that it should not allow text extraction. Ignoring this field and proceeding. Use the check_extractable if you want to raise an error in this case
+The PDF <_io.BytesIO object at 0x12028b6f0> contains a metadata field indicating that it should not allow text extraction. Ignoring this field and proceeding. Use the check_extractable if you want to raise an error in this case
+Store built: data/rag/coho.duckdb | docs: 55 | chunks: 10508 | model: nomic-embed-text
+55 documents before, 55 after: 0 added, 0 dropped
+Built data/rag/coho.duckdb. It is not in the bucket until ACTION=push.

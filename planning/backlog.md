@@ -243,7 +243,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 23 | #307 | 33: two new literature stores, kokanee and sockeye, beaver and floodplain (1 issue; one member left unplaced at the gate, recorded in #307's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/363 | N | 20, 22 | fable then opus |
 | - [x] 24 | #308 | 34: the evidence gate passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/316 | O | — | sonnet |
 | - [x] 25 | #309 | 35: coho life history (1 issue; batch 36 left unplaced at the gate, recorded in #309's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/445 | P | 13, 20, 22, 23, 24, 29, 30, 31, 32, 34, 39 | opus |
-| - [ ] 26 | #310 | 37: low flow in life-stage windows (1 issue) | open | Q | 13, 20, 22, 23, 25, 29, 30, 31, 32, 47 | opus |
+| - [x] 26 | #310 | 37: low flow in life-stage windows (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/450 | Q | 13, 20, 22, 23, 25, 29, 30, 31, 32, 47 | opus |
 | - [ ] 27 | #312 | 38, 39, 41: articles as hubs and spokes, the planning-method article, the terms a readability pass finds, where each network cuts (4 issues) | open | R | 13, 20, 22, 23, 25, 26, 29, 32 | fable then opus |
 | - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34, 35, 36, 39, 40, 42, 45, 53 | opus |
 | - [x] 29 | #343 | 42: research files folded, the second PR (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/364 | I | 31 | sonnet |
@@ -260,18 +260,18 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 40 | #380 | 59: follow-ups from move 34's review (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/400 | W | — | sonnet |
 | - [x] 41 | #383 | 60: `research/stream_temperature.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/401 | Z | — | sonnet |
 | - [x] 42 | #399 | 61: `0153` reads `.xlsx` and `.docx` hrefs whole (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/409 | W | — | sonnet |
-| - [ ] 43 | #405 | 62: workbook outputs after move 38: site GeoPackages that reproduce, fish seen and not caught (2 issues) | open | Y | 38 | opus |
+| - [x] 43 | #405 | 62: workbook outputs after move 38: site GeoPackages that reproduce, fish seen and not caught (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/439 | Y | 38 | opus |
 | - [ ] 44 | #398 | 63: figures on the generated research pages (1 issue) | **waiting** on the tuning-pages track's last page, #429, so the figures are drawn once over every key's page; the next pass opens this row once #429 closes | E | 13, 27, 46 | opus |
 | - [x] 45 | #407 | 64: already-filed reports get their missing data files (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/423 | W | 42 | sonnet |
 | - [x] 46 | #413 | 65: generated research pages for the six other fitted keys (1 issue; the four keys after bull trout became the tuning-pages track) | done: https://github.com/NewGraphEnvironment/knowledge/pull/436 | E | — | opus |
 | - [x] 47 | #412 | 66: `research/flow_requirements.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/443 | AA | — | sonnet |
 | - [x] 48 | #411 | 67: the public sweep's tree hits triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/434 | AB | — | sonnet |
 | - [ ] 49 | #414 | 68: one data bundle per key, a readiness test, example groups ranked from the data (1 issue) | open | E | 8, 27, 38, 44, 46 | fable then opus |
-| - [ ] 50 | #430 | 69: store logs written sanitized, the cred-built stores' checks read ok (2 issues) | open | W | 39 | sonnet |
+| - [x] 50 | #430 | 69: store logs written sanitized, the cred-built stores' checks read ok (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/446 | W | 39 | sonnet |
 | - [ ] 51 | #9051 | 70: `research/chinook_stream_size.md` and `research/thermal_requirements.md` re-verified (2 issues) | open | AC | — | sonnet |
 | - [ ] 52 | #431 | 71: `research/fdis_export.md` consolidated (1 issue) | open | Y | 43 | sonnet |
 | - [ ] 53 | #9053 | 72, 73: a build checks an upload's file is on disk; `fraser`'s 68 scans OCRed (2 issues) | open | W | 50 | sonnet |
-| - [ ] 54 | #9054 | 36: upper Fraser coho records (2 issues; left unplaced at move 25's gate) | open | P | — | opus |
+| - [ ] 54 | #9054 | 36: upper Fraser coho records (2 issues; left unplaced at move 25's gate) | open | P | 26, 27, 28 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
@@ -820,7 +820,7 @@ tracked
 
 ### 37. Low flow in life-stage windows
 
-- [ ] Carried by move 26, #310
+- [x] Carried by move 26, #310 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/450)
 
 #227 (split from move 14, the rest of #42): 7-day minimums and dry-year departures by window at gauges across regions,
 then a choice of how a segment says how low it gets. wet's monthly error by region and season is done, its donor
@@ -1325,7 +1325,7 @@ other moves while this fix needs nothing, so they wait on it instead, as move 36
 
 ### 62. Workbook outputs after move 38
 
-- [ ] Carried by move 43, #405
+- [x] Carried by move 43, #405 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/439)
 
 #402 and #403, both filed 2026-12-07 while move 38 (#394) was planned: #402's body names that plan as where it was
 found, and the plan names #403's site as an issue of its own, so both go into a move other than move 38, after it. #402: `0220` writes each group's site GeoPackage without pinning `OGR_CURRENT_DATE`, so GDAL stamps the
@@ -1499,7 +1499,7 @@ read the bundle in this move or a test holds the two to each other; the split in
 
 ### 69. Store logs written sanitized, the cred-built stores' checks read ok
 
-- [ ] Carried by move 50, #430
+- [x] Carried by move 50, #430 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/446)
 
 #419 and #420, both filed 2026-12-14 from move 35's (#382) runs. #419: a `0150`, `0156` or `data-raw/store_key_map.R`
 log carries the home path (cred and ragnar print a store's origin as an absolute path) and duckdb's per-session tempdir

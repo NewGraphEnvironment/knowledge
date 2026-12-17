@@ -25,6 +25,10 @@
 #   ACTION=push  STORE=peace                                              Rscript scripts/0150-store.R
 #   (push prints a dry run, then uploads and merges the manifest with CONFIRM=TRUE.)
 #
+# A log to be committed: add LOG=scripts/logs/rag/<yyyymmdd>_<name>.log to any of these. The script writes it itself,
+# sanitized (the home directory as `~`, duckdb's tempdir notice dropped), and refuses a LOG that exists or output it
+# cannot clean (R/run_ledger.R, #419). A log piped by hand is not sanitized.
+#
 # Every action needs cred >= 0.13.0, checked first: 0.13.0 records each document's Zotero item
 # (parent key, library, attachment, version) and adds crd_store_check(); 0.12.0 brought the read
 # of zotero.sqlite with its -wal (crd_zot_snapshot(), cred#45); 0.9.0's push prints only the
@@ -58,6 +62,8 @@
 #     (a build or an update here) must be followed by ACTION=push, because
 #     the next verified connect replaces an unpushed local file.
 # ---------------------------------------------------------------------------
+source(file.path("R", "run_ledger.R"))
+.knw_log_relaunch()   # with LOG=, runs this script again and writes its output, sanitized, to LOG
 suppressPackageStartupMessages(library(cred))
 
 action <- match.arg(Sys.getenv("ACTION", "query"), c("build", "update", "query", "check", "push"))

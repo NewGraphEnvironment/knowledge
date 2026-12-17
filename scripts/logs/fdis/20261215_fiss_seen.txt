@@ -1,0 +1,227 @@
+Move 43's workbook outputs (#405), stage rerun, 2026-12-15 16:00 UTC; knowledge ce30b1df, against BASE fd3ece4f
+
+1. The tables against BASE, each held to its expected moves
+  ok   byte-identical: data/fiss_fdis_overlap.csv
+  ok   byte-identical: data/cotr/fiss_step2_fishcoll_cotr.csv
+  ok   byte-identical: data/cotr/fiss_step3_fish_cotr.csv
+  ok   byte-identical: data/cotr/fiss_xls_parse_log.csv
+  ok   byte-identical: data/lnth/fiss_step2_fishcoll_lnth.csv
+  ok   byte-identical: data/lnth/fiss_step3_fish_lnth.csv
+  ok   byte-identical: data/lnth/fiss_xls_parse_log.csv
+  ok   byte-identical: data/pine/fiss_step2_fishcoll_pine.csv
+  ok   byte-identical: data/pine/fiss_step3_fish_pine.csv
+  ok   byte-identical: data/pine/fiss_xls_parse_log.csv
+  ok   byte-identical: data/unth/fiss_step2_fishcoll_unth.csv
+  ok   byte-identical: data/unth/fiss_step3_fish_unth.csv
+  ok   byte-identical: data/unth/fiss_xls_parse_log.csv
+  ok   byte-identical: data/upce/fiss_step2_fishcoll_upce.csv
+  ok   byte-identical: data/upce/fiss_step3_fish_upce.csv
+  ok   byte-identical: data/upce/fiss_xls_parse_log.csv
+  data/cotr/fiss_sites_cotr_all.csv: 736 rows at BASE, 736 now; rows only at BASE 0, only now 0; cells moved: total_fish 17, species_list 2, any_caught 13, species_caught 18, nfc_conflict 4, nfc 13, nfc_source 13; new columns: fish_seen
+  ok   data/cotr/fiss_sites_cotr_all.csv keeps every column
+  ok   data/cotr/fiss_sites_cotr_all.csv gains only its expected columns
+  ok   data/cotr/fiss_sites_cotr_all.csv moves only its expected columns
+  ok   data/cotr/fiss_sites_cotr_all.csv loses no row
+  ok   data/cotr/fiss_sites_cotr_all.csv gains no row
+  data/cotr/fiss_sites_cotr.csv: 154 rows at BASE, 154 now; rows only at BASE 0, only now 0; cells moved: total_fish 4, species_list 2, any_caught 2, species_caught 6, nfc 2, nfc_source 2; new columns: fish_seen
+  ok   data/cotr/fiss_sites_cotr.csv keeps every column
+  ok   data/cotr/fiss_sites_cotr.csv gains only its expected columns
+  ok   data/cotr/fiss_sites_cotr.csv moves only its expected columns
+  ok   data/cotr/fiss_sites_cotr.csv loses no row
+  ok   data/cotr/fiss_sites_cotr.csv gains no row
+  data/cotr/fiss_xls_reconcile.csv: 23 rows at BASE, 23 now; rows only at BASE 0, only now 0; cells moved: actual 2, note 1; new columns: none
+  ok   data/cotr/fiss_xls_reconcile.csv keeps every column
+  ok   data/cotr/fiss_xls_reconcile.csv gains only its expected columns
+  ok   data/cotr/fiss_xls_reconcile.csv moves only its expected columns
+  ok   data/cotr/fiss_xls_reconcile.csv loses no row
+  ok   data/cotr/fiss_xls_reconcile.csv gains no row
+  ok   data/cotr/fiss_xls_reconcile.csv moves only its no-fish rows (nfc_conflict_sites, nfc_sites_listing_a_species)
+  data/cotr/fiss_sites_cotr.gpkg: 154 rows at BASE, 154 now; rows only at BASE 0, only now 0; cells moved: total_fish 4, species_list 2, any_caught 2, species_caught 6, nfc 2, nfc_source 2; new columns: fish_seen
+  ok   data/cotr/fiss_sites_cotr.gpkg keeps every column
+  ok   data/cotr/fiss_sites_cotr.gpkg gains only its expected columns
+  ok   data/cotr/fiss_sites_cotr.gpkg moves only its expected columns
+  ok   data/cotr/fiss_sites_cotr.gpkg loses no row
+  ok   data/cotr/fiss_sites_cotr.gpkg gains no row
+  data/lnth/fiss_sites_lnth_all.csv: 1427 rows at BASE, 1427 now; rows only at BASE 0, only now 0; cells moved: total_fish 11, species_list 1, any_caught 7, species_caught 11, nfc_conflict 3, nfc 7, nfc_source 7; new columns: fish_seen
+  ok   data/lnth/fiss_sites_lnth_all.csv keeps every column
+  ok   data/lnth/fiss_sites_lnth_all.csv gains only its expected columns
+  ok   data/lnth/fiss_sites_lnth_all.csv moves only its expected columns
+  ok   data/lnth/fiss_sites_lnth_all.csv loses no row
+  ok   data/lnth/fiss_sites_lnth_all.csv gains no row
+  data/lnth/fiss_sites_lnth.csv: 619 rows at BASE, 619 now; rows only at BASE 0, only now 0; cells moved: total_fish 6, any_caught 5, species_caught 5, nfc_conflict 2, nfc 5, nfc_source 5; new columns: fish_seen
+  ok   data/lnth/fiss_sites_lnth.csv keeps every column
+  ok   data/lnth/fiss_sites_lnth.csv gains only its expected columns
+  ok   data/lnth/fiss_sites_lnth.csv moves only its expected columns
+  ok   data/lnth/fiss_sites_lnth.csv loses no row
+  ok   data/lnth/fiss_sites_lnth.csv gains no row
+  data/lnth/fiss_xls_reconcile.csv: 23 rows at BASE, 23 now; rows only at BASE 0, only now 0; cells moved: actual 2, note 1; new columns: none
+  ok   data/lnth/fiss_xls_reconcile.csv keeps every column
+  ok   data/lnth/fiss_xls_reconcile.csv gains only its expected columns
+  ok   data/lnth/fiss_xls_reconcile.csv moves only its expected columns
+  ok   data/lnth/fiss_xls_reconcile.csv loses no row
+  ok   data/lnth/fiss_xls_reconcile.csv gains no row
+  ok   data/lnth/fiss_xls_reconcile.csv moves only its no-fish rows (nfc_conflict_sites, nfc_sites_listing_a_species)
+  data/lnth/fiss_sites_lnth.gpkg: 619 rows at BASE, 619 now; rows only at BASE 0, only now 0; cells moved: total_fish 6, any_caught 5, species_caught 5, nfc_conflict 2, nfc 5, nfc_source 5; new columns: fish_seen
+  ok   data/lnth/fiss_sites_lnth.gpkg keeps every column
+  ok   data/lnth/fiss_sites_lnth.gpkg gains only its expected columns
+  ok   data/lnth/fiss_sites_lnth.gpkg moves only its expected columns
+  ok   data/lnth/fiss_sites_lnth.gpkg loses no row
+  ok   data/lnth/fiss_sites_lnth.gpkg gains no row
+  data/pine/fiss_sites_pine_all.csv: 1610 rows at BASE, 1610 now; rows only at BASE 0, only now 0; cells moved: total_fish 4, species_list 2, any_caught 2, species_caught 5, nfc 2, nfc_source 2; new columns: fish_seen
+  ok   data/pine/fiss_sites_pine_all.csv keeps every column
+  ok   data/pine/fiss_sites_pine_all.csv gains only its expected columns
+  ok   data/pine/fiss_sites_pine_all.csv moves only its expected columns
+  ok   data/pine/fiss_sites_pine_all.csv loses no row
+  ok   data/pine/fiss_sites_pine_all.csv gains no row
+  data/pine/fiss_sites_pine.csv: 411 rows at BASE, 411 now; rows only at BASE 0, only now 0; cells moved: total_fish 2, species_list 2, any_caught 1, species_caught 4, nfc 1, nfc_source 1; new columns: fish_seen
+  ok   data/pine/fiss_sites_pine.csv keeps every column
+  ok   data/pine/fiss_sites_pine.csv gains only its expected columns
+  ok   data/pine/fiss_sites_pine.csv moves only its expected columns
+  ok   data/pine/fiss_sites_pine.csv loses no row
+  ok   data/pine/fiss_sites_pine.csv gains no row
+  data/pine/fiss_xls_reconcile.csv: 23 rows at BASE, 23 now; rows only at BASE 0, only now 0; cells moved: actual 1, note 1; new columns: none
+  ok   data/pine/fiss_xls_reconcile.csv keeps every column
+  ok   data/pine/fiss_xls_reconcile.csv gains only its expected columns
+  ok   data/pine/fiss_xls_reconcile.csv moves only its expected columns
+  ok   data/pine/fiss_xls_reconcile.csv loses no row
+  ok   data/pine/fiss_xls_reconcile.csv gains no row
+  ok   data/pine/fiss_xls_reconcile.csv moves only its no-fish rows (nfc_sites_listing_a_species)
+  data/pine/fiss_sites_pine.gpkg: 411 rows at BASE, 411 now; rows only at BASE 0, only now 0; cells moved: total_fish 2, species_list 2, any_caught 1, species_caught 4, nfc 1, nfc_source 1; new columns: fish_seen
+  ok   data/pine/fiss_sites_pine.gpkg keeps every column
+  ok   data/pine/fiss_sites_pine.gpkg gains only its expected columns
+  ok   data/pine/fiss_sites_pine.gpkg moves only its expected columns
+  ok   data/pine/fiss_sites_pine.gpkg loses no row
+  ok   data/pine/fiss_sites_pine.gpkg gains no row
+  data/unth/fiss_sites_unth_all.csv: 989 rows at BASE, 989 now; rows only at BASE 0, only now 0; cells moved: total_fish 12, any_caught 8, species_caught 11, nfc_conflict 6, nfc 8, nfc_source 8; new columns: fish_seen
+  ok   data/unth/fiss_sites_unth_all.csv keeps every column
+  ok   data/unth/fiss_sites_unth_all.csv gains only its expected columns
+  ok   data/unth/fiss_sites_unth_all.csv moves only its expected columns
+  ok   data/unth/fiss_sites_unth_all.csv loses no row
+  ok   data/unth/fiss_sites_unth_all.csv gains no row
+  data/unth/fiss_sites_unth.csv: 531 rows at BASE, 531 now; rows only at BASE 0, only now 0; cells moved: total_fish 11, any_caught 6, species_caught 9, nfc_conflict 4, nfc 6, nfc_source 6; new columns: fish_seen
+  ok   data/unth/fiss_sites_unth.csv keeps every column
+  ok   data/unth/fiss_sites_unth.csv gains only its expected columns
+  ok   data/unth/fiss_sites_unth.csv moves only its expected columns
+  ok   data/unth/fiss_sites_unth.csv loses no row
+  ok   data/unth/fiss_sites_unth.csv gains no row
+  data/unth/fiss_xls_reconcile.csv: 23 rows at BASE, 23 now; rows only at BASE 0, only now 0; cells moved: actual 2, note 1; new columns: none
+  ok   data/unth/fiss_xls_reconcile.csv keeps every column
+  ok   data/unth/fiss_xls_reconcile.csv gains only its expected columns
+  ok   data/unth/fiss_xls_reconcile.csv moves only its expected columns
+  ok   data/unth/fiss_xls_reconcile.csv loses no row
+  ok   data/unth/fiss_xls_reconcile.csv gains no row
+  ok   data/unth/fiss_xls_reconcile.csv moves only its no-fish rows (nfc_conflict_sites, nfc_sites_listing_a_species)
+  data/unth/fiss_sites_unth.gpkg: 531 rows at BASE, 531 now; rows only at BASE 0, only now 0; cells moved: total_fish 11, any_caught 6, species_caught 9, nfc_conflict 4, nfc 6, nfc_source 6; new columns: fish_seen
+  ok   data/unth/fiss_sites_unth.gpkg keeps every column
+  ok   data/unth/fiss_sites_unth.gpkg gains only its expected columns
+  ok   data/unth/fiss_sites_unth.gpkg moves only its expected columns
+  ok   data/unth/fiss_sites_unth.gpkg loses no row
+  ok   data/unth/fiss_sites_unth.gpkg gains no row
+  data/upce/fiss_sites_upce_all.csv: 7023 rows at BASE, 7023 now; rows only at BASE 0, only now 0; cells moved: total_fish 21, species_list 39, any_caught 19, species_caught 58, nfc 19, nfc_source 19; new columns: fish_seen
+  ok   data/upce/fiss_sites_upce_all.csv keeps every column
+  ok   data/upce/fiss_sites_upce_all.csv gains only its expected columns
+  ok   data/upce/fiss_sites_upce_all.csv moves only its expected columns
+  ok   data/upce/fiss_sites_upce_all.csv loses no row
+  ok   data/upce/fiss_sites_upce_all.csv gains no row
+  data/upce/fiss_sites_upce.csv: 4921 rows at BASE, 4921 now; rows only at BASE 0, only now 0; cells moved: total_fish 4, species_list 37, any_caught 4, species_caught 41, nfc 4, nfc_source 4; new columns: fish_seen
+  ok   data/upce/fiss_sites_upce.csv keeps every column
+  ok   data/upce/fiss_sites_upce.csv gains only its expected columns
+  ok   data/upce/fiss_sites_upce.csv moves only its expected columns
+  ok   data/upce/fiss_sites_upce.csv loses no row
+  ok   data/upce/fiss_sites_upce.csv gains no row
+  data/upce/fiss_xls_reconcile.csv: 23 rows at BASE, 23 now; rows only at BASE 0, only now 0; cells moved: actual 1, note 1; new columns: none
+  ok   data/upce/fiss_xls_reconcile.csv keeps every column
+  ok   data/upce/fiss_xls_reconcile.csv gains only its expected columns
+  ok   data/upce/fiss_xls_reconcile.csv moves only its expected columns
+  ok   data/upce/fiss_xls_reconcile.csv loses no row
+  ok   data/upce/fiss_xls_reconcile.csv gains no row
+  ok   data/upce/fiss_xls_reconcile.csv moves only its no-fish rows (nfc_sites_listing_a_species)
+  data/upce/fiss_sites_upce.gpkg: 4921 rows at BASE, 4921 now; rows only at BASE 0, only now 0; cells moved: total_fish 4, species_list 37, any_caught 4, species_caught 41, nfc 4, nfc_source 4; new columns: fish_seen
+  ok   data/upce/fiss_sites_upce.gpkg keeps every column
+  ok   data/upce/fiss_sites_upce.gpkg gains only its expected columns
+  ok   data/upce/fiss_sites_upce.gpkg moves only its expected columns
+  ok   data/upce/fiss_sites_upce.gpkg loses no row
+  ok   data/upce/fiss_sites_upce.gpkg gains no row
+  data/nfc.gpkg: 660 rows at BASE, 678 now; rows only at BASE 0, only now 18; cells moved: knowledge_commit 660; new columns: fish_seen
+  ok   data/nfc.gpkg keeps every column
+  ok   data/nfc.gpkg gains only its expected columns
+  ok   data/nfc.gpkg moves only its expected columns
+  ok   data/nfc.gpkg loses no row
+  data/nfc_coverage.gpkg: 5 rows at BASE, 5 now; rows only at BASE 0, only now 0; cells moved: n_nfc 5, n_nfc_mapped 5, knowledge_commit 5; new columns: none
+  ok   data/nfc_coverage.gpkg keeps every column
+  ok   data/nfc_coverage.gpkg gains only its expected columns
+  ok   data/nfc_coverage.gpkg moves only its expected columns
+  ok   data/nfc_coverage.gpkg loses no row
+  ok   data/nfc_coverage.gpkg gains no row
+  data/fiss_site_species.csv: 26700 rows at BASE, 26709 now; rows only at BASE 0, only now 9; cells moved: n_caught 81; new columns: n_seen
+  ok   data/fiss_site_species.csv keeps every column
+  ok   data/fiss_site_species.csv gains only its expected columns
+  ok   data/fiss_site_species.csv moves only its expected columns
+  ok   data/fiss_site_species.csv loses no row
+  data/fiss_bcfishobs_class.csv: 28896 rows at BASE, 28905 now; rows only at BASE 0, only now 9; cells moved: n_caught 86; new columns: n_seen
+  ok   data/fiss_bcfishobs_class.csv keeps every column
+  ok   data/fiss_bcfishobs_class.csv gains only its expected columns
+  ok   data/fiss_bcfishobs_class.csv moves only its expected columns
+  ok   data/fiss_bcfishobs_class.csv loses no row
+  data/fiss_bcfishobs_class_20261208.csv: 28896 rows at BASE, 28905 now; rows only at BASE 0, only now 9; cells moved: n_caught 86; new columns: n_seen
+  ok   data/fiss_bcfishobs_class_20261208.csv keeps every column
+  ok   data/fiss_bcfishobs_class_20261208.csv gains only its expected columns
+  ok   data/fiss_bcfishobs_class_20261208.csv moves only its expected columns
+  ok   data/fiss_bcfishobs_class_20261208.csv loses no row
+  data/fiss_evidence.csv: 1736 rows at BASE, 1715 now; rows only at BASE 21, only now 0; cells moved: n 1, n_caught 1; new columns: none
+  ok   data/fiss_evidence.csv keeps every column
+  ok   data/fiss_evidence.csv gains only its expected columns
+  ok   data/fiss_evidence.csv moves only its expected columns
+  ok   data/fiss_evidence.csv gains no row
+  data/fiss_evidence_reconcile.csv: 17 rows at BASE, 18 now; rows only at BASE 0, only now 1; cells moved: actual 1; new columns: none
+  ok   data/fiss_evidence_reconcile.csv keeps every column
+  ok   data/fiss_evidence_reconcile.csv gains only its expected columns
+  ok   data/fiss_evidence_reconcile.csv moves only its expected columns
+  ok   data/fiss_evidence_reconcile.csv loses no row
+  data/fiss_stage_vs_class.csv: 37 rows at BASE, 37 now; rows only at BASE 0, only now 0; cells moved: n 3; new columns: none
+  ok   data/fiss_stage_vs_class.csv keeps every column
+  ok   data/fiss_stage_vs_class.csv gains only its expected columns
+  ok   data/fiss_stage_vs_class.csv moves only its expected columns
+  ok   data/fiss_stage_vs_class.csv gains no row
+  data/gr_use_workbook.csv: 25 rows at BASE, 25 now; rows only at BASE 0, only now 0; cells moved: workbook_fish 3; new columns: none
+  ok   data/gr_use_workbook.csv keeps every column
+  ok   data/gr_use_workbook.csv gains only its expected columns
+  ok   data/gr_use_workbook.csv moves only its expected columns
+  ok   data/gr_use_workbook.csv loses no row
+  ok   data/gr_use_workbook.csv gains no row
+
+2. Site 51767:8, unit by unit, and the units the seen fish move
+ site_key species_code                         method n_caught n_seen in_fdis
+  51767:8           RB                 electrofishing               7   FALSE
+  51767:8           RB visual observation above water               7   FALSE
+  ok   51767:8: two RB units, electrofishing and visual observation above water, n_caught blank and n_seen 7 each
+  ok   51767:8: both units read 7 caught at BASE
+  ok   51767:8's site row: total_fish 0, fish_seen, any_caught FALSE, nfc with nfc_source seen
+  ok   51767:8 is in data/fiss_evidence.csv neither at BASE nor now (RB is not an evidence species)
+  ok   no evidence row is of the 88 units whose fish were all seen
+  ok   every one of the 21 evidence rows gone is of a unit with fish seen
+  units with fish seen: 105 (820 fish), 88 of them with no fish in hand; units new beside BASE: 9
+  evidence rows gone, by species group and method:
+ species_group                         method rows
+            GR            swimming/snorkeling    2
+          char                             VO    2
+          char            swimming/snorkeling   11
+          char visual observation above water    6
+  data/nfc.gpkg: 660 sites at BASE, 678 now; by nfc_source now: derived 4, seen 12, submitted 662; fish_seen TRUE at 20
+  sites entering data/nfc.gpkg, by nfc_source: seen 12, submitted 6
+  ok   every site entering data/nfc.gpkg has fish_seen TRUE
+  ok   17119:8 and 42618:5 stay in data/nfc.gpkg with fish_seen TRUE
+  ok   52772:39, :44 and :90 caught fish and stay out of data/nfc.gpkg
+
+3. knw_fiss_visits() on data/fiss_evidence.csv at BASE and now, every group's forms
+  ok   no knw_fiss_visits() row is new
+  rows at BASE 1553, now 1533; 20 leave (0 of them scoring), 1 change n_caught; scoring rows 274 -> 274
+  rows that leave, by species and method:
+ species_code                         method scores rows
+           BT                             VO  FALSE    2
+           BT            swimming/snorkeling  FALSE   10
+           BT visual observation above water  FALSE    4
+           DV visual observation above water  FALSE    2
+           GR            swimming/snorkeling  FALSE    2
+ site_visit species_code         method n_caught_o scores_o n_caught_n scores_n
+    58778:3           GR electrofishing          2     TRUE          1     TRUE

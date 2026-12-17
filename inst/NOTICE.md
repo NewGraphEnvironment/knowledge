@@ -43,6 +43,20 @@ those records to `scripts/logs/timing/` (`*_timing_nuseds.txt`, `*_timing_nuseds
 writes the upper Fraser coho populations' estimates to `scripts/logs/coho/` (#284). Contains information licensed under the
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada).
 
+## HYDAT (Open Government Licence - Canada)
+
+The daily flows behind `data/window_low_flow_gauge_years.csv` and `data/window_low_flow_gauges.csv` (each window-year
+and each gauge's summary, with the station's name, location and drainage area), the log
+`scripts/logs/flow_window/*_window_low_flow.txt` and the figures in `research/window_low_flow.md` are Environment and
+Climate Change Canada's National Water Data Archive (HYDAT, the release named in `data/window_low_flow_run.csv`), read
+by `data-raw/window_low_flow.R` (#227). The archive's historical station data are the Water Survey of Canada's, whose
+[catalogue record](https://open.canada.ca/data/en/dataset/ef2161a8-b01d-4dfb-ad00-1a70f7c4073b) covers its historical
+data at over 7,600 stations. Contains information licensed under the
+[Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). Where each gauge sits in
+`data/window_low_flow_gauges.csv` (`gauge_wsg` and `in_group`, from the watershed groups; `snap_accepted` and `lake`,
+from the stream network, watersheds and lakes, by `wet::wet_station_snap()`) is derived from the BC Freshwater Atlas,
+under the Open Government Licence - British Columbia (above).
+
 ## BC Geographical Names
 
 `inst/vignette-data/cut_points_places.rds` names, for each place the cut-points article describes, the nearest

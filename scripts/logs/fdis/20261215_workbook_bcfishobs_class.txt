@@ -1,0 +1,196 @@
+Workbook records against bcfishobs (#333), 2026-12-15 14:35 UTC; knowledge aa3149c7
+Inputs: data/fiss_site_species.csv (26709 rows, md5 6ff2306d); the export's collections from data/fdis/build/sites.rds (md5 39f751b1, the ledger scripts/logs/habitat/20261103_evidence_build_ledger-derived_minimal.csv) and its repeat copies: 51746
+bcfishobs: bcfishobs.observations in database fwapg, 375,959 records, newest real observation_date 2026-10-10
+Records of the workbooks' 213 EcoCat reports: 25,005 (213 reports carry any)
+0250's in_fdis units that are in_export: 0.898 (band: at least 0.80)
+
+## Units (site x species) and fish caught by class: same species, same day, within 100 m
+            class units n_caught share
+        in_export 12428   130166 0.473
+   bcfishobs_only 10234   160356 0.390
+ not_in_bcfishobs  2976    25708 0.113
+      unmatchable   631     3162 0.024
+Of the 25638 matchable units, 2976 (11.6 %) match no record on bcfishobs.observations (375,959 records, newest 2026-10-10).
+
+## Unmatchable units by reason
+                   reason units
+           no Step 1 site   175
+                  no date     4
+         no placeable UTM    31
+ species not in bcfishobs   421
+
+## By year (the site's date)
+ year in_export bcfishobs_only not_in_bcfishobs unmatchable units
+ 2001         7              0                0           0     7
+ 2002         8              0               15           0    23
+ 2005         0              3                0           0     3
+ 2006      1684            123               25          40  1872
+ 2007        85             88               30           0   203
+ 2008      1107            579              197          34  1917
+ 2009      4012            534              627         166  5339
+ 2010      3225           1795              611         159  5790
+ 2011      1132             59               51           4  1246
+ 2012       110            981               89           5  1185
+ 2013        36             67               42           0   145
+ 2014        63            837               77           5   982
+ 2015        83           1943              745           0  2771
+ 2016       739           2289              431          23  3482
+ 2017        82             59                7           7   155
+ 2018        39             27                2           1    69
+ 2019        16            790               20           6   832
+ 2020         0             58                5           2    65
+ 2021         0              2                2           0     4
+ <NA>         0              0                0         179   179
+
+## By species (a code, or the label where the codes table reads none)
+         species_code in_export bcfishobs_only not_in_bcfishobs unmatchable units
+                   MW      2329           1864              330          18  4541
+                  LSU      1649           1476              319           8  3452
+                   RB       911            766              301          31  2009
+                   BT       886            748              239          43  1916
+                  CSU       713            811              215           1  1740
+                  RSC       756            754              168           9  1687
+                  CCG       994            380              128          15  1517
+                  LNC       722            390              100           6  1218
+                  NSC       373            559              195           4  1131
+                   GR       717            314               80           2  1113
+                  LKC       523            258              115           1   897
+                   KO       288            198               62           6   554
+                  WSU        76            368              100           0   544
+                  CAS       297            134               68          12   511
+                   WP       125            196              116           0   437
+                   SU       151            168               43           3   365
+                   NP       173            148               35           1   357
+                  WSC         0              0                0         304   304
+                   TP       144             77               70           0   291
+                   BB       153             79               40           0   272
+                  STC        72            126               45           0   243
+                   CC        75            110               35           1   221
+                   CO        49             82               27           4   162
+                  FHC        60             24               51           0   135
+                   YP        32             38               26           0    96
+                   CH        15             33                7           6    61
+                   LW        26             24                4           6    60
+ Unidentified Species         0              0                0          48    48
+                   LT        10             16                8           9    43
+                   GE        17              7               15           0    39
+                  CRI        21              8                8           0    37
+                  RDC         6             21                5           0    32
+                  PCC         5              7                2          16    30
+                  NFP         0              0                0          24    24
+                  PMC         0              0                0          23    23
+                  FDC         9              8                2           0    19
+                  YSU         0              0                0          19    19
+                  CRH         8              5                1           0    14
+                   EB         1             12                0           0    13
+                   SA         1              8                3           0    12
+                   TR         6              0                2           0     8
+                  ACT         0              4                2           0     6
+                    L         6              0                0           0     6
+                  LDC         5              0                0           0     5
+                  PDC         4              0                1           0     5
+                   SC         0              0                0           5     5
+                   SP         4              0                1           0     5
+                   ST         0              5                0           0     5
+                   DV         2              2                0           0     4
+                   PL         4              0                0           0     4
+                  BSB         1              1                1           0     3
+                    C         3              0                0           0     3
+                  CBC         1              2                0           0     3
+                   DC         1              0                2           0     3
+                  CBA         0              0                2           0     2
+                   WF         2              0                0           0     2
+                  BMC         1              0                0           0     1
+                  BNH         0              1                0           0     1
+                BT/DV         0              0                1           0     1
+                   GC         0              1                0           0     1
+                  LNS         0              0                0           1     1
+                  LSC         0              0                0           1     1
+                  MSU         0              0                1           0     1
+                   MU         0              0                0           1     1
+                   PW         1              0                0           0     1
+                   RL         0              1                0           0     1
+                   RT         0              0                0           1     1
+                   SK         0              0                0           1     1
+ unidentified species         0              0                0           1     1
+
+## By method: a unit counted under each of its methods, so the rows are not additive
+                         method in_export bcfishobs_only not_in_bcfishobs unmatchable units
+                 electrofishing     12163            530             1104         305 14102
+            boat electrofishing        24           5968             1201           0  7193
+                             SN       162           1175              317          65  1719
+                             RS         0           1094                0          37  1131
+                             TN       209            614              221          16  1060
+                minnow trapping        74            303               97          15   489
+                   gill netting         0            172               65          20   257
+                                        5              4                1         157   167
+                        seining        55             66                0           5   126
+                    dip netting        29             83                7           5   124
+                       trap net         0             73               21           0    94
+                        angling         4             74                5           0    83
+                   dead capture         0             54                0           0    54
+            swimming/snorkeling         0             24                4           2    30
+ visual observation above water         9              9                0           6    24
+                 method unknown        17              1                0           0    18
+                             VO         7              4                1           0    12
+                             DN         3              1                1           0     5
+                             MN         0              5                0           0     5
+                             CR         0              1                0           0     1
+                      fish weir         1              0                0           0     1
+At in_export units, rows of another method than electrofishing (catch the electrofishing export lacks): 610 rows, 13,542 fish
+
+## The classes against 0250's FDIS judgement (in_fdis: the site is an FDIS survey, for its electrofishing rows)
+ in_fdis in_export bcfishobs_only not_in_bcfishobs unmatchable units
+   FALSE      1760          10232             2019         381 14392
+    TRUE     10668              2              957         250 11877
+In the export by 0250's judgement but matching no bcfishobs record: 957 units
+
+## Those units by whether the table holds a record of their report there on their day under another species
+                                                   reading units
+                    no record of the report there that day   658
+ records of other species there that day, none of this one   299
+
+## Those with records of other species there: the unit's species against theirs, most frequent first
+ species_code                                      records n
+          RSC                BT; CCG; GR; LNC; LSU; MW; RB 3
+           BB                                          LSU 2
+           BT BB; CCG; CSU; LKC; LNC; LSU; MW; NP; RSC; TP 2
+           BT              CSU; GR; LNC; LSU; MW; NSC; RSC 2
+           BT                  CSU; LNC; LSU; MW; NSC; RSC 2
+          CSU  BB; CCG; GR; LNC; LSU; MW; RSC; SU; TP; WSU 2
+          CSU                             BB; CCG; LNC; SU 2
+          FHC     BT; CSU; GR; LKC; LNC; LSU; MW; NSC; RSC 2
+           GR                  CSU; LNC; LSU; MW; NSC; RSC 2
+           GR                       CSU; LSU; MW; NSC; RSC 2
+           KO                BT; CCG; GR; LNC; LSU; MW; RB 2
+          LKC                       CSU; LSU; MW; NSC; RSC 2
+          LSU                             BB; CCG; LNC; SU 2
+           MW                             BB; CCG; LNC; SU 2
+           MW                                          LSU 2
+           RB      BB; CCG; LNC; LSU; MW; NP; RSC; TP; WSU 2
+           RB                       CSU; LSU; MW; NSC; RSC 2
+           RB                   GR; LKC; LNC; LSU; MW; RSC 2
+          RSC                     BT; CCG; GR; LSU; MW; RB 2
+           TP     BT; CSU; GR; LKC; LNC; LSU; MW; NSC; RSC 2
+           BB                                       BT; CC 1
+           BB                                      BT; CCG 1
+           BB                            CCG; CSU; GR; LSU 1
+           BB                                      CCG; GR 1
+           BB                                      CCG; NP 1
+
+## Sensitivity: units by class under each tolerance (the default: 0 days, 100 m, exact species)
+ days distance_m pool_char in_export bcfishobs_only not_in_bcfishobs unmatchable
+    0         50     FALSE     12092           9767             3779         631
+    1         50     FALSE     12215           9766             3657         631
+    0        100     FALSE     12428          10234             2976         631
+    1        100     FALSE     12564          10234             2840         631
+    0        250     FALSE     12864          10189             2585         631
+    1        250     FALSE     13074          10120             2444         631
+    0         50      TRUE     12092           9767             3779         631
+    1         50      TRUE     12215           9766             3657         631
+    0        100      TRUE     12428          10234             2976         631
+    1        100      TRUE     12564          10234             2840         631
+    0        250      TRUE     12864          10189             2585         631
+    1        250      TRUE     13074          10120             2444         631
+Units fished by electrofishing with an effort read (knw_fiss_visits()): 12428 of 14102
+Wrote data/fiss_bcfishobs_class.csv: 28905 rows (one per unit and matched record), 26269 units.

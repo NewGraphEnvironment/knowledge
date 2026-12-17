@@ -2,16 +2,18 @@
 
 **Verified:** 2026-12-05 (the code and tracked tables re-read for the fold, #266; each measurement keeps the date it
 was taken); 2026-12-06 (the workbooks, #346, #333); 2026-12-07 (the workbook catch, effort and labels read again,
-#394); 2026-12-13 (the classes on a fresh bcfishobs load, #384) · **Issues:** #18 (built from), #56 (published), #35, #91, #121, #225, #23, #231, #214, #245, #266 (fold), #346, #333, #345,
-#381, #384, #386, #387, #391,
+#394); 2026-12-13 (the classes on a fresh bcfishobs load, #384); 2026-12-15 (fish seen and not caught, the
+classes and no-fish sites read again, #403) · **Issues:** #18 (built from), #56 (published), #35, #91, #121, #225, #23, #231, #214, #245, #266 (fold), #346, #333, #345,
+#381, #384, #386, #387, #391, #402, #403,
 NewGraphEnvironment/link#284 (consumer) · **Produced by:** direct reads of `s3://fresh-bc/fdis/` and the public BCGW
 layers; `scripts/0230`, `scripts/0240` and their logs (`scripts/logs/fdis/`); placement by
 `data-raw/snap_candidate_check.R` and `data-raw/snap_limit_sensitivity.R` (`scripts/logs/fdis/20261027_snap_*`); gradient
 by `data-raw/site_gradient_check.R` (`scripts/logs/habitat/20261030_site_gradient_check.txt`); where a record sits by
 `data-raw/fdis_downstream_end_check.R` (`scripts/logs/fdis/20261119_fdis_downstream_end_check.txt`); age codes by
 `data-raw/fdis_age_codes.R` and `data-raw/fdis_age_size_check.R` (`scripts/logs/fdis/20261204_fdis_age_*`); the workbooks
-by `data-raw/fiss_visits_effort_check.R`, `data-raw/fiss_effort_area_check.R` and `data-raw/workbook_bcfishobs_class.R`
-(`scripts/logs/fdis/20261206_*`, `scripts/logs/fdis/20261214_*`) ·
+by `data-raw/fiss_visits_effort_check.R`, `data-raw/fiss_effort_area_check.R`, `data-raw/workbook_bcfishobs_class.R`,
+`data-raw/fiss_seen_candidates.R` and `data-raw/fiss_seen_check.R` (`scripts/logs/fdis/20261206_*`,
+`scripts/logs/fdis/20261214_*`, `scripts/logs/fdis/20261215_*`) ·
 **Status:** evidence built and published (`knowledge/fdis/v2`; v3 built, not yet uploaded).
 
 ## In brief
@@ -320,16 +322,37 @@ electrofishing sites), and a site with none reads blank, not 0. Report 17042 est
 34 high-abundance sites (fractional totals): its 144 totals there, 24,109 fish, are kept apart as `n_estimated`, never
 counted as caught (#391). A species label reads as its code with case, punctuation and spacing folded, plus Peamouth
 and Lamprey (#387); the labels left unread are mostly codes the codes table lacks (WSC, PMC, YSU and a few more) and "Unidentified
-Species". Each workbook
-site × species is matched to its EcoCat report's bcfishobs records (same species and day, within 100 m) on 2026-12-06's
-snapshot (375,959 records, newest 2026-10-10; `data/fiss_bcfishobs_class.csv`, read 2026-12-07):
+Species".
 
-| class | units | fish caught |
-|---|---|---|
-| a matched record's collection is in the export | 12,428 | 130,259 |
-| matched, collection not in the export (mostly boat electrofishing and other methods) | 10,234 | 160,868 |
-| no record matches | 2,969 | 25,735 |
-| unmatchable (no site, date or UTM; a species bcfishobs records under no code) | 629 | 3,280 |
+Fish seen and not caught are not fish caught (#403). They reach the forms three ways: a Step 2 total whose comment
+says some or all were only seen ("Observed 7 rainbow trout ... Not captured or measured", 51767:8), a Step 2 row or a
+Step 3 fish recorded by an observation method (snorkelling, visual observation above water, `VO`), and fish a comment
+names beyond its row's total (a salvage's "scared off 3 MW and 1 LSU"). The comments are read row by row, not by a rule
+on their words, which miscounts ("1 fish observed, 1 caught" under a total of 2; "other species were not captured"):
+a wide word search finds 104 rows, and `data/fiss_seen_rows.csv` holds the reading of each of the 98 not recorded by
+an observation method, read on 2026-12-15; a fish a comment names with no number is
+left uncounted. Over the groups `0250` reads, 743 fish of Step 2 totals were
+seen (82 rows all seen, 2 partly), 69 more beyond their rows, and 333 Step 3 fish. A seen fish keeps its unit in
+`data/fiss_site_species.csv` and the class tables as `n_seen`, with `n_caught` the fish in hand: a blank `n_caught` is
+now either a presence with no count or a unit whose every fish was seen, told apart by `n_seen` (or, for the one
+observation row with no total, by its method). `n_seen` is per unit and does not add across methods, since one fish can
+be recorded under two (51767:8's 7 trout are its electrofishing row's and its Step 3 fish seen from above the water).
+Seen fish never reach `data/fiss_evidence.csv`, which holds catch as the FDIS visits do: the 21 observation-method rows
+left it, all char and grayling (11 of them snorkel report 48876's bull trout), and 58778:3's grayling reads 1 caught,
+not 2. None of the rows that left was one the tuning scores. In the site tables a site whose only fish were seen is a
+no-fish site (`nfc`, "no fish caught"; `nfc_source` "seen", or "submitted" where a no-fish entry was also made there),
+and `fish_seen` marks every site where fish were seen, so `data/nfc.gpkg` gained 18 sites, all with `fish_seen`; it is
+`fish_seen`, not `nfc_source`, that finds every no-fish site where fish were seen (log `scripts/logs/fdis/20261215_fiss_seen.txt`).
+
+Each workbook site × species is matched to its EcoCat report's bcfishobs records (same species and day, within 100 m)
+on 2026-12-06's snapshot (375,959 records, newest 2026-10-10; `data/fiss_bcfishobs_class.csv`, read 2026-12-15):
+
+| class | units | fish caught | units with fish seen |
+|---|---|---|---|
+| a matched record's collection is in the export | 12,428 | 130,166 | 33 |
+| matched, collection not in the export (mostly boat electrofishing and other methods) | 10,234 | 160,356 | 39 |
+| no record matches | 2,976 | 25,708 | 13 |
+| unmatchable (no site, date or UTM; a species bcfishobs records under no code) | 631 | 3,162 | 19 |
 
 Report 17042's estimated fish sit at units of the first class but one. Within 50 to 250 m and ±1 day, the unmatched
 share of matchable units runs 9.5 to 15 % (11.6 % here). No workbook postdates 2021.
