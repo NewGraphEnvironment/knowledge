@@ -413,8 +413,10 @@ knitr::kable(cuts, format = "html", row.names = FALSE,
   kableExtra::kable_styling(full_width = FALSE, font_size = 13)
 ```
 
-A fish record still moves the minimal network's gradient cuts: where a species has been recorded above a gradient
-barrier, `link` lifts that barrier for the species, so it is no longer that species' cut. The full network compared here
+A fish record still moves the minimal network's gradient cuts: where enough fish have been recorded above a gradient
+barrier, `link` lifts that barrier for a species, so it is no longer that species' cut; for chinook it takes five
+records of any Pacific salmon since 1990, unless a table kept by hand says the barrier holds
+([`link` 0.78.1](https://github.com/NewGraphEnvironment/link/blob/v0.78.1/inst/extdata/configs/default/parameters_fresh.csv)). The full network compared here
 is `link` `r v_full`'s build of `r run_date(x$meta$link_run_full)` and the minimal network `link` `r v_min`'s of
 `r run_date(x$meta$link_run_minimal)`.
 

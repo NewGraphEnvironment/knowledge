@@ -180,8 +180,8 @@ tuning scores habitat definitions on whole groups left out of the fit. `link` cu
 **segments**, each with its own slope. Its **minimal network** cuts streams at barriers and at slopes a species cannot
 pass, and the habitat definitions here are tuned on it ([why](#cuts)); its **full network** also cuts at road and rail
 crossings, at the ends of stretches whose habitat has been mapped by hand and where fish have been observed, among other
-places. A **stream line** is a single-line stream or canal, main flow or side channel (edge types
-`r val("edge_stream")`, in [Terms](#terms)), not in a **river polygon** (a river wide enough for the Atlas to draw both
+places. A **stream line** is a single-line stream or canal, main flow or side channel, not drawn
+through a wetland (edge types `r val("edge_stream")`, in [Terms](#terms)), and not in a **river polygon** (a river wide enough for the Atlas to draw both
 its banks), a wetland of `r val("wetland_ha_min")` ha or more or a lake of `r val("lake_ha_min")` ha or more; the tuning
 scores the sites on stream lines.
 
@@ -428,9 +428,10 @@ stopifnot(identical(val("folds"), "5"), identical(val("se_region"), "1"), identi
 ```
 
 Two textbooks set out how such a choice is made well, *Statistical Rethinking* [@mcelreath2020StatisticalRethinking]
-and *Bayesian Data Analysis* [@gelman_etal2013Bayesiandata]. Read against them, the tuning judges habitat definitions as
-they teach: on watershed groups left out of the fit, telling two apart by the uncertainty of their difference, and
-reporting the close calls beside the one it chooses. Its prior is used as a penalty that finds one best value, not a
+and *Bayesian Data Analysis* [@gelman_etal2013Bayesiandata]. Read against them, the tuning follows *Statistical Rethinking*
+in three ways: it judges habitat definitions on watershed groups left out of the fit, tells two apart by the uncertainty
+of their difference, and, closer to what that book asks than a single answer, reports the close calls beside the one it
+chooses. Its prior is used as a penalty that finds one best value, not a
 full spread of values, and its score leaves out the groups where a species was caught at every site or at none. Two
 things should change: the check on the choosing does not fully hold its test data out, and the two models the
 publishing test compares treat a site from an unfamiliar data set or period differently.
@@ -457,10 +458,10 @@ ggplot(f, aes(x = drop, y = label)) +
   theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
 ```
 
-Each species then keeps the sites its habitat definitions can speak to: on a stream line (a single-line stream or canal not in a river polygon, a wetland of
+Each species then keeps the sites its habitat definitions can speak to: on a stream line (edge types `r val("edge_stream")`, not in a river polygon, a wetland of
 `r val("wetland_ha_min")` ha or more or a lake of `r val("lake_ha_min")` ha or more), with a fished area of
-`r area_words`, in the watershed groups `link` models the species in, with no fish recorded under a broader code that
-could include it (such as salmon in general) and no natural barrier to it downstream. The score uses the
+`r area_words`, in the watershed groups `link` models the species in, where it was not caught, no fish recorded under a
+broader code that could include it (such as salmon in general), and no natural barrier to it downstream. The score uses the
 groups where the species was caught at some sites and not others.
 
 ```{r funnel-species}
