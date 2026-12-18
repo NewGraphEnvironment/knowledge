@@ -1,5 +1,5 @@
 5 keys across 1 collections
-1 build-list PDF(s) whose file is not on disk:
+1 build-list PDF(s) whose current file is not on disk:
   6SKHWJ27  stamford_etal2017FWCPArctic  storage/6SKHWJ27/stamford_et_al_2017_fwcp_arctic_grayling_synthesis_report.pdf
 Error: 1 of them Zotero expects: let Zotero finish syncing, then run it again. ALLOW_MISSING_FILES=TRUE goes on without them.
 Execution halted

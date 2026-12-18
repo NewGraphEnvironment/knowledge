@@ -25,8 +25,9 @@
 #   ACTION=push  STORE=peace                                              Rscript scripts/0150-store.R
 #   (push prints a dry run, then uploads and merges the manifest with CONFIRM=TRUE.)
 #
-# build and update first list the build-list PDFs whose file is not on this machine, and stop on any Zotero expects
-# there (R/zot_check_files.R, #440), since cred leaves such a PDF out and says so only after the run: let Zotero finish
+# build and update first list the build-list PDFs whose current file is not on this machine, and stop on any Zotero
+# expects there (R/zot_check_files.R, #440), since cred leaves an absent one out, saying so only after the run, and
+# reads an older copy as it is: let Zotero finish
 # syncing and run it again. ALLOW_MISSING_FILES=TRUE goes on without them. ZOTERO_DIR=<dir> names another Zotero data
 # directory than ~/Zotero for a build or update, which the check and cred both read.
 #

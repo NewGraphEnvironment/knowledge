@@ -78,12 +78,13 @@ from Zotero 10's sync code, and on the group library on 2026-12-18:
   this client downloads or uploads the file. So a row waiting for its first download has no hash.
 - `syncState` is 1 (to download) or 4 (forced, a replaced file) while a download is owed, 2 (in sync) once done. A
   download that finds no file on the server also ends at 2 (`zfs.js`), and a row never uploaded stays at 0.
-- Every hashless row then in the database (18 live or trashed) read `syncState` 2 with no `md5` in the server JSON
-  Zotero had cached: stubs from uploads that never finished. The 2,202 live PDFs of the group library all had a hash
-  and a file.
+- Every hashless stored-file row then in the database (`linkMode` 0 or 1; 18, live or trashed) read `syncState` 2 with
+  no `md5` in the server JSON Zotero had cached: stubs from uploads that never finished. The 2,202 live PDFs of the group
+  library all had a hash and a file.
 
 So "Zotero expects no file here" is `storageHash IS NULL AND syncState IN (0, 2)`, which is what `0150` passes
-(`R/zot_check_files.R`, #440). Not observed on a live row: a hashless row at 1, which the reading of the code predicts
+(`R/zot_check_files.R`, #440). A file replaced elsewhere is the other case: its row goes to 4 while the old file is still
+on disk, so `0150` stops on a row at 1 or 4 whether or not a file is there. Not observed on a live row: a hashless row at 1, which the reading of the code predicts
 for a fresh upload. A row synced between an upload's item creation and its file's registration would read as a stub
 until the next sync.
 

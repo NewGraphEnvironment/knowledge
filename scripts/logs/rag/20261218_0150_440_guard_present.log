@@ -1,42 +1,4 @@
 5 keys across 1 collections
-Ingesting 5 PDF(s) into data/rag/proof440.duckdb
-Downloading Downloadinglxml  (8.4MiB)speechrecognition 
-(31.3MiB)
-Downloading pandas (10.7MiB)
-Downloading pdfminer-six (6.3MiB)
-Downloading magika (12.7MiB)
-Downloading pandas (10.7MiB)
-Downloading magika (12.7MiB)
-Downloading onnxruntime (21.5MiB)
-Downloading pdfminer-six (6.3MiB)
-Downloading onnxruntime (21.5MiB)
-Downloading numpy (5.3MiB)
-Downloading numpy (5.3MiB)
-Downloading pypdfium2 (3.5MiB)
-DownloadingDownloading  cryptographypypdfium2  (3.8MiB)(3.5MiB)
-
-Downloading lxml (8.4MiB)
-Downloading speechrecognition (31.3MiB)
-Downloading cryptography (3.8MiB)
- Downloaded pypdfium2
- Downloaded cryptography
- Downloaded pypdfium2
- Downloaded cryptography
- Downloaded numpy
- Downloaded pdfminer-six
- Downloaded numpy
- Downloaded lxml
- Downloaded pdfminer-six
- Downloaded pandas
- Downloaded magika
- Downloaded lxml
- Downloaded pandas
- Downloaded onnxruntime
- Downloaded magika
- Downloaded speechrecognition
-Installed 48 packages in 147ms
- Downloaded onnxruntime
- Downloaded speechrecognition
-Installed 48 packages in 102ms
-Store built: data/rag/proof440.duckdb | docs: 5 | chunks: 2273 | model: nomic-embed-text
-Built data/rag/proof440.duckdb. It is not in the bucket until ACTION=push.
+Ingesting 5 PDF(s) into data/rag/proof440_present.duckdb
+Store built: data/rag/proof440_present.duckdb | docs: 5 | chunks: 2273 | model: nomic-embed-text
+Built data/rag/proof440_present.duckdb. It is not in the bucket until ACTION=push.

@@ -350,8 +350,9 @@ A report is reachable from more than one place; using only one axis misses repor
   cred names those only in a warning R cuts at 1,000 characters, so `0150` prints a rebuild's whole dropped list, as
   it does an update's: read it before the push.
 - **A `build` or `update` stops on a PDF whose file has not downloaded** (#440). Before cred reads anything, `0150`
-  names every build-list PDF whose file is not on this machine (attachment key, citation key, file) and stops if Zotero
-  expects any of them there: let it finish syncing, then run again. A stub left by a failed upload (no file hash,
+  names every build-list PDF whose current file is not on this machine (attachment key, citation key, file), an older
+  copy of a file replaced elsewhere included, and stops if Zotero expects any of them there: let it finish syncing, then
+  run again. A stub left by a failed upload (no file hash,
   `syncState` 0 or 2) is named and passed, as is a linked file. `ALLOW_MISSING_FILES=TRUE` goes on without the rest
   (a machine set to download files only as needed). After a Web API write (`0153`, `0270`, `0275`) this covers a row
   that has synced, not one that has not, so check the new attachment keys themselves (#217). `ZOTERO_DIR=<dir>` reads

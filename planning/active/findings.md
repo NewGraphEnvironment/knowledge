@@ -44,9 +44,11 @@ Move 53 of `planning/backlog.md` (state `open`, no earlier work). Members: #440 
   Source reading and `research/zotero_database.md`. Observe a fresh upload's row in Phase 2.
 - Side finding, to file: `0280` treats a hashless row as a stub (`pdf_items`), so it reads a not-yet-downloaded PDF as
   not held.
-- Guard proofs: `scripts/logs/rag/20261218_0150_440_guard_{hashed,todownload,present,stub,override}.log`, on a scratch
-  Zotero directory (a snapshot copy of the database and symlinks to pine's five attachments). Nine mutations of the
-  function are each caught by the test file.
+- Guard proofs: `scripts/logs/rag/20261218_0150_440_guard_{hashed,todownload,replaced,present,stub,override}.log`, on a
+  scratch Zotero directory (a snapshot copy of the database and symlinks to pine's five attachments). Thirteen mutations
+  of the function are each caught by the test file.
+- Code-check round 1: a file replaced elsewhere (`syncState` 4) keeps its old copy on disk and passed; it now stops, as
+  does any row at 1 or 4. A citation key on two live items is left out, as cred reads neither.
 
 ## Errors Encountered
 
