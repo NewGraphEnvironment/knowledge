@@ -213,10 +213,10 @@ lengths and station temperatures, is knowledge#51 (open).
   growing season in which its logger was in the stream, and says the season may have started before the logger did.
   Beside 800 it reads as a lower bound on the season's total. It is not a count from spawning, so it does not compare
   with the 575–600 to emergence.
-- **WCT emergence in the field.** Degree-days to emergence would start counting at spawning (5 °C daily mean and 7 °C
-  daily maximum, Cope et al. 2016 via Thorley et al. 2022 p. 30); the source does not say when the hatchery count
-  starts. Where fry were measured, the size form is the more direct test: 30–35 mm TL (28–33 mm FL) at the onset of
-  winter, a Colorado value the Elk Valley reports apply to WCT.
+- **WCT emergence in the field.** Degree-days counted from spawning (5 °C daily mean and 7 °C daily maximum, Cope et al.
+  2016 via Thorley et al. 2022 p. 30) are what compare with the hatchery's 575–600 to emergence; the source does not say
+  when the hatchery count starts. Where fry were measured, the size form is the more direct test: 30–35 mm TL (28–33 mm
+  FL) at the onset of winter, a Colorado value the Elk Valley reports apply to WCT.
 - **Segment temperature.** A value compares only with a prediction of the same statistic. The Hill models predict
   weekly means, so `weekly_mean` and `mwat` rows compare directly; a `7dadm`, `7dec` or `daily_max` limit needs a
   daily maximum they do not produce. For BT rearing, 11 °C MWAT and 11 °C August mean (Isaak) are the BC and regional criteria.
