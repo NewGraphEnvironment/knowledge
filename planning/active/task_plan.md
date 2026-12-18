@@ -25,7 +25,7 @@ reviewed before the baseline (`review-plan.md`).
 
 ## Phase 1: Batch 70, both files re-verified
 
-- [x] Before building: `bash "$T/skills/_shared/members_check.sh" origin 451 451-backlog-move-51-research-chinook-stream --batch 70` (T from `soul_published_tree`); anything but `FREE #432` and `FREE #433` stops the batch.
+- [x] Before building: run the shared batch-members check for batch 70; anything but `FREE #432` and `FREE #433` stops the batch.
 
 ### 1a. `research/chinook_stream_size.md` (#432)
 
@@ -50,7 +50,7 @@ reviewed before the baseline (`review-plan.md`).
 
 - [x] Claim-by-source table in `progress.md` (statement, source, value read, match or revised) for every figure, row number, path and date each file states; the PR body links it.
 - [x] `git grep -n "20261015_\|archive/2026-10" research/chinook_stream_size.md research/thermal_requirements.md` returns only paths that exist (`ls` each).
-- [x] Give each file its `**Verified:**` date last, after the final edit, then run soul's `research_check.sh` on both (`$T/skills/_shared/research_check.sh`, from the published tree; the age limit is 60 days, the word limit 3,000 prose words outside tables, `RESEARCH_NOW` set to the day) and confirm neither is flagged; cut what no reader needs where a length flag appears.
+- [x] Give each file its `**Verified:**` date last, after the final edit, then run the shared research-file check on both (age limit 60 days, word limit 3,000 prose words outside tables) and confirm neither is flagged; cut what no reader needs where a length flag appears.
 - [ ] Scope guard: `git diff --stat origin/main` lists only the two research files, `research/README.md` (their two rows, edited in place) and the `planning/` files; the two issue bodies are also edited (outside "Touches": each of #432 and #433 gets a line saying the file was re-verified, on what date). Do not run `0294`, `0295`, `0299` or any script that writes `data/`. The open move-27 pull request also edits `research/README.md`, so edit only the two rows and `git merge origin/main` before the pull request.
 - [ ] `/code-check branch` over the diff (three rounds as the floor; each claim in the two files read against its source). No test suite is run for these files: only the research-file checks above.
 

@@ -27,9 +27,9 @@ Where are juvenile Chinook caught, by stream size? Two parts:
 - Is there a MAD below which CH are rarely caught?
 - Are the CH caught in small streams close to a large river?
 
-It needs no life-stage timing, so it can run wherever FDIS has visits. Here it ran in 106 WSGs, the chinook range as
-the v2 build drew it (below). A seasonal version needs life-stage timing (#42): the timing table holds chinook windows
-for BULK, MORR, UFRA and COTR, none of them a rearing window.
+It needs no life-stage timing, so it can run wherever FDIS has visits. Here it covered the chinook range as the v2
+build drew it, 106 WSGs (below), of which 102 have analysed visits. #42's seasonal question needs timing: the timing
+table holds chinook windows for BULK, MORR, UFRA and COTR, none of them a rearing window.
 
 ## Short answer
 
@@ -195,5 +195,5 @@ Against the v2 measurement:
   ≥ 100 m³/s and 51 % at 30–100 m³/s.
 - **Distance is measured to the large river's centreline** where a tributary's mouth meets it, so it includes
   part of the receiving channel's width (the v2 walk; see "Data").
-- **The 0.1, 1, 3 and 30 m³/s breaks have no source.** They fill the steps between the sourced breaks: link's
-  0.28 and 100, Woll's 0.5, and #52's 0.5 and 10.
+- **The 0.1, 1, 3 and 30 m³/s breaks have no source.** They fill the steps between the sourced breaks: 0.28 and 100
+  (Rebellato et al., link's bounds when #52 ran), Woll's 0.5, and #52's 0.5 and 10.

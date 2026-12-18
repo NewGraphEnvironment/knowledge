@@ -10,11 +10,11 @@
 ### Resume
 
 ```
-Continue knowledge#451 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `451-backlog-move-51-research-chinook-stream`,
+Continue knowledge#451 from its parked PWF baseline. Repo knowledge (local checkout), branch `451-backlog-move-51-research-chinook-stream`,
 parked 2026-12-18 by `/planning-init knowledge#451 park review`, branched from origin/main at 786f529.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd <repo root> && git fetch -q origin
 git worktree list | grep -F '[451-backlog-move-51-research-chinook-stream]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-451 451-backlog-move-51-research-chinook-stream and cd there
 git checkout 451-backlog-move-51-research-chinook-stream   # fails: the branch is not on origin
@@ -86,7 +86,7 @@ mandate; the merge stays with me.
 - Quote gate: `QUOTED=research/thermal_requirements.md` with the two tables cut to header and first row (`EVIDENCE=`,
   `REGISTRY=`, `LOG=<scratch>`): 7 quotes, 6 `verified_text`, 1 `verified_ocr`. Exit 1 is the cut tables' coverage
   cells.
-- `research_check.sh` (soul `e3c82965`): chinook 2,117 prose words, thermal 2,530; both `verified=2026-12-18 OK`.
+- The research-file check: chinook 2,117 prose words, thermal 2,530; both `verified=2026-12-18 OK`.
 - Filed: #459 (the thermal file into `QUOTED_DEFAULT`), NewGraphEnvironment/link#641 (`default_tuned`'s description of
   the flow its values were tuned on). No rerun issue: every v2 figure is labelled v2's and none needs a rerun.
 - Commits: this one.
@@ -123,7 +123,7 @@ mandate; the merge stays with me.
 |---|---|---|
 | 296 thermal rows of 1,304; ranges 511–674, 1071–1102, 1103–1136, 1137–1145, 1151 | key compare with `fda8d704`, `git blame` | one row added (1151); none changed in value; ranges revised |
 | gate log | `20261215_literature_verify.csv`: 296 pass | revised from `20261015_` |
-| 46 members | `temperature_members.csv` 48; collection 67 items, 55 with PDF; store manifest 55 docs | revised |
+| 46 members | `temperature_members.csv` 48; 55 collection items with a PDF; store manifest 55 docs | revised |
 | 8 + 7 works | `temperature_additions.csv` `why` column | match |
 | every thermal-grid cell has a value or `none`; degree-day cells mostly `none`; CO rearing lower only unmet value | `0280`'s grid over the table: 50 cells | match (17 of 20 degree-day cells are `none`) |
 | degree-day and first-winter tables, rows 1102–1145 | rows read by number | match; 8.7 % moved to row 1130 |

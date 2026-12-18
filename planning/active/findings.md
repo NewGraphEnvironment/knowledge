@@ -16,4 +16,4 @@ and are flagged for age by the research-file check (2026-12-15).
 
 | Error | Resolution |
 |-------|------------|
-| `research_check.sh` not at `soul/scripts/` | find it in soul's published tree (`soul_published_tree`) when Phase 1c runs |
+| the research-file check is not a script in this repository | run the shared one when Phase 1c runs |

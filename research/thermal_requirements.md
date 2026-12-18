@@ -3,26 +3,27 @@
 **Verified:** 2026-12-18 · **Issues:** #38 (this), #40 (Bear et al. 2005 and 2007), #47 (growing-season and
 first-winter size thresholds, searched beyond the collection), #48 (#47's paywalled candidates, from abstracts where no
 PDF could be had), #433 (re-verified); background in `stream_temperature.md`. Written for NewGraphEnvironment/link#21
-(closed as not planned on 2026-12-11, its degree-day work moved to #51, open) and NewGraphEnvironment/wet#40 (closed) ·
+(closed as not planned on 2026-12-11, its degree-day work moved to knowledge#51, open) and NewGraphEnvironment/wet#40 (closed) ·
 **Produced by:** rows of `data/literature_evidence.csv` with `variable` `temperature`, `air_temperature`,
 `degree_days` or `fish_length`, 296 of its 1,304 rows: data rows before 511 (earlier evidence, among them the IP
 models' air-temperature proxies), 511–674 (#38), 1071–1102 (#40), 1103–1136 (#47), 1137–1145 (#48) and 1151 (DFO
 2025/013's August mean metric, no threshold, added 2026-11-10). Since 2026-10-15 that one row was added and none
 dropped or changed in value; a few were re-keyed or re-quoted. `scripts/0280-literature-verify.R` passed all 296
 (log `scripts/logs/habitat/20261215_literature_verify.csv`), and this file's own quoted passages with
-`QUOTED=research/thermal_requirements.md` on 2026-12-18. Sources: the group's `Fisheries/temperature` collection (67
-items, 55 with a PDF, in the local library on 2026-12-18; `data/temperature_members.csv` names the 48 the store
+`QUOTED=research/thermal_requirements.md` on 2026-12-18. Sources: the group's `Fisheries/temperature` collection (55 of
+its items had a PDF in the local library on 2026-12-18; `data/temperature_members.csv` names the 48 the store
 build ensured, `data/temperature_additions.csv` 8 works #47 added and 7 #48 added) and the `temperature` store (55
 documents, built 2026-12-04). #47's search log and the sources it dropped are in
 `planning/archive/2026-10-issue-47-growing-season-thresholds/findings.md`.
 
 **Status:** every species × cell of the gate's thermal grid has a value or a `none` row. The degree-day
 cells are mostly `none`. No source found gives a growing-season degree-day requirement for a BC species: #38
-read the collection's members with a PDF (McMahon et al. 2007 has none), #40 read Bear et al. 2005 and 2007, and
+read the collection's members that had a PDF then, #40 read Bear et al. 2005 and 2007, and
 #47 searched beyond the collection (web search, forward citations of Coleman & Fausch 2007a/b, Quinn & Peterson
-1996 and Holtby 1988, and the reference lists of the BC reports). Two papers in the collection are not read into the
-table: McMahon et al. 2007 (bull trout and brook trout growth at held temperatures), whose PDF was attached after #38,
-and Mayer et al. 2024 (a review of upper thermal limits in Pacific salmon), which joined it later. The only growing-season threshold anywhere is
+1996 and Holtby 1988, and the reference lists of the BC reports). McMahon et al. 2007 (bull trout and brook trout
+growth at held temperatures), whose PDF was attached after #38, and Mayer et al. 2024 (a review of upper thermal
+limits in Pacific salmon), which joined the collection later, have not been read for the table. The only
+growing-season threshold anywhere is
 Colorado River cutthroat's (Coleman & Fausch). What #47 found instead is first-winter **size**: the cutthroat
 30–35 mm TL threshold that the BC reports apply to westslope cutthroat, coho size–survival relations, and
 counter-evidence that size does not set first-winter survival everywhere (below).
@@ -107,7 +108,7 @@ The fish-size form of the growing-season question: how big an age-0 fish must be
 
 | species | length | value | source | note |
 |---|---|---|---|---|
-| CRCT | total_length | ≥ 30–35 mm at onset of winter | Coleman & Fausch 2007a p. 1241 | proposed; a possible index for fisheries managers if the threshold "can be validated and generalized among streams" (coleman_fausch2007ColdSummera, p. 1241); field and laboratory (data row 1103) |
+| CRCT | total_length | ≥ 30–35 mm at onset of winter | Coleman & Fausch 2007a p. 1241 | proposed; if the threshold "can be validated and generalized among streams" (coleman_fausch2007ColdSummera, p. 1241), the number of age-0 fish reaching it might index recruitment; field and laboratory (data row 1103) |
 | CRCT | unstated | ≥ 30–35 mm | Coleman & Fausch 2007 p. 651 | laboratory paper (data row 1104) |
 | CRCT | fork_length | ≥ 28–33 mm | Thorley & Branton 2022 p. 3 | the report's FL conversion of the above (data row 1109) |
 | CRCT | unstated | 30 mm, applied to WCT fry | Thorley et al. 2022 p. 30 | age-0 fish "less than 30 mm, suggesting poor overwintering survival" (thorley_etal2022UpperFording, p. 30); data row 1110 |
@@ -200,7 +201,7 @@ Conventions a reader needs:
 The two issues this file was written for are closed. wet ships `wet_temp_gsdd()`, which computes GSDD with
 `gsdd::gsdd()` on station records (gaps filled by `wet_temp_fill()`); it applies no threshold. link's `default`
 (0.112.2) models no temperature, so no value here is in a habitat build. Degree-days against age-0 length, from FDIS
-lengths and station temperatures, is #51 (open).
+lengths and station temperatures, is knowledge#51 (open).
 
 - **GSDD.** `gsdd::gsdd()` computes the Coleman & Fausch window, the `growing_season` metric here. The only thresholds
   on that window are cutthroat ones (800, 900 and 900–1,200 degree-days) from Colorado's greenback and Colorado River
@@ -216,7 +217,7 @@ lengths and station temperatures, is #51 (open).
   of winter, a Colorado value the Elk Valley reports apply to WCT.
 - **Segment temperature.** A value compares only with a prediction of the same statistic. The Hill models predict
   weekly means, so `weekly_mean` and `mwat` rows compare directly; a `7dadm`, `7dec` or `daily_max` limit needs a
-  daily maximum they do not produce. For BT rearing the upper limits are 11 °C MWAT (BC) and 11 °C August mean (Isaak).
+  daily maximum they do not produce. For BT rearing, 11 °C MWAT and 11 °C August mean (Isaak) are the BC and regional criteria.
   For CH, CO and ST the Richter & Kolmes Table 1 weekly means are 15 °C rearing and 10 °C spawning and incubation, and
   Cooney & Holzer give 22 °C weekly mean for CH and ST. Iacarella's 24 °C 7DEC needs a 7DEC product (their own BC
   model): 7DEC is "the median value between 7DADM and MWAT" (iacarella_etal2024Projectingexceedance, p. 1220), so a
