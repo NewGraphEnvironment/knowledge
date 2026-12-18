@@ -50,6 +50,14 @@ Move 53 of `planning/backlog.md` (state `open`, no earlier work). Members: #440 
 - Code-check round 1: a file replaced elsewhere (`syncState` 4) keeps its old copy on disk and passed; it now stops, as
   does any row at 1 or 4. A citation key on two live items is left out, as cred reads neither.
 
+## Phase 2 (2026-12-18)
+
+- `FREE #437`. Re-measured: 323 build-list PDFs of 296 items, `fraser` holds 255, the 68 absent from its item record are
+  exactly #437's table (62 items with no other document); every file present, none encrypted, 0 words; 5,069 pages,
+  1.16 GB. No research file or evidence row cites any of the 68 keys, so `0280` is not needed.
+- Group file storage is unlimited, so the quota step is settled. `fraser` pulled: md5 `3436cf01`, equal to the manifest.
+- Public sweep before: `tree` only the two home paths of the parked resume block (removed), `commits` no hits.
+
 ## Errors Encountered
 
 | Error | Resolution |
