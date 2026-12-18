@@ -29,6 +29,9 @@ Mechanism now pointed at rather than restated: how age codes read (`data-raw/fdi
 hold counted fish (`knw_fdis_age_catch()`), how effort and seen fish read (`R/fiss_visits.R`, `R/fiss_nfc.R`, `scripts/0250` header), the repeat-survey
 signature and match rule (`scripts/0230` header).
 
+Headroom is 20 words, so the next finding added to this file (#322 and #277 are open and may add) will likely put it
+over again. The 2,900 target was not reachable without cutting findings or pointing more mechanism away.
+
 ## Errors Encountered
 
 | Error | Resolution |

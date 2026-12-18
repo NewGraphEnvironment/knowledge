@@ -88,3 +88,9 @@ mandate; the merge stays with me.
   against the originals restored several that the cuts had blurred
 - Next: Phase 4, then `/code-check branch`
 
+## Phase 4, 2026-12-18
+
+- `/code-check branch`: 4 rounds, ended by enumeration (245 sentences in round 3, the 4 rewritten after it in round 4)
+- Rounds 1 to 3 each found compression changing a figure's subject or scope, or dropping a caveat; round 4 clean
+- Final: 2,980 prose words; `research_check.sh` OK; public sweep no hits
+

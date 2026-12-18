@@ -66,17 +66,18 @@ Each section is its own edit; run the guard after each, and the heading diff at 
   restates a figure or section name from the file, and confirm each still matches
 
 ## Phase 4: Validate
-- [ ] `bash <soul>/skills/_shared/research_check.sh research/fdis_export.md` reads OK, sections=0; note the final
-  word count and the headroom
-- [ ] Heading diff empty; guard prints no ADDED token bar the header's date; every REMOVED token reviewed
-- [ ] `python3 -I data-raw/public_sweep.py tree` (it takes a mode, not a file) shows nothing new
-- [ ] No test reads the file (confirmed: nothing pins its text or md5); `git diff --stat` touches only
+- [x] `bash <soul>/skills/_shared/research_check.sh research/fdis_export.md` reads OK, sections=0; note the final
+  word count and the headroom: 2,980, 20 under the limit (the 2,900 target is missed by 80)
+- [x] Heading diff empty; guard prints no ADDED token bar the header's date; every REMOVED token reviewed.
+  ADDED also holds #431 and the pointer paths (`R/fiss_nfc.R`, `R/fiss_visits.R`, `scripts/0250`), no new figure
+- [x] `python3 -I data-raw/public_sweep.py tree` (it takes a mode, not a file) shows nothing new
+- [x] No test reads the file (confirmed: nothing pins its text or md5); `git diff --stat` touches only
   `research/fdis_export.md` and `research/README.md`
-- [ ] `/code-check` on the diff
+- [x] `/code-check` on the diff
 
 ## Validation
 
-- [ ] Tests pass (none read the file)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] No test reads the file (grep of `tests/`); the suite was not run locally
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
