@@ -5,22 +5,22 @@
 #266). The 2026-12-18 consolidation (#431) re-measured nothing. · **Issues:** #18 (built from), #56 (published), #35,
 #91, #121, #225, #23, #231, #214, #245, #266, #346, #333, #345, #381, #384, #386, #387, #391, #402, #403, #431,
 NewGraphEnvironment/link#284 (consumer) · **Produced by:** direct reads of `s3://fresh-bc/fdis/` and public BCGW layers;
-`scripts/0230`, `scripts/0240`, `scripts/0250` and the checks and logs each section names ·
+`scripts/0230`, `scripts/0240` (logs `scripts/logs/fdis/`), `scripts/0250` and the checks each section names ·
 **Status:** evidence built and published (`knowledge/fdis/v2`; v3 built, not yet uploaded).
 
 ## In brief
 
-The Province's electrofishing record: 53,018 site visits with fish measured one by one. Keeping repeated surveys once
-leaves 51,587, of which 45,529 are placed on link's segments. Over the public FISS layers it adds fish size and maturity
-at the pass where channel width and gradient were measured, with effort and zero catch. Little catch carries a readable
-age, and a crew's measured gradient follows link's published segment gradient (rank r 0.678,
-`minimal_network_tuning.md`) less closely than two readings at one site follow each other (0.90).
+The Province's electrofishing record: 53,018 site visits, 51,587 once repeated surveys are kept once, 45,529 of them
+placed on link's segments. Over the public FISS layers it adds fish size and maturity at the pass where channel width
+and gradient were measured, with effort and zero catch. A crew's measured gradient follows link's published segment
+gradient (rank r 0.678, `minimal_network_tuning.md`) less closely than two readings at one site follow each other
+(0.90).
 
 ## Provenance
 
 The Province of British Columbia supplied extracts of its Fisheries Data Information System (FDIS), exported 2020-11-16
 and 2022-03-22, to New Graph Environment for the 2021–22 channel-width and fish-density work, with no use terms. They
-were moved byte-identical to `s3://fresh-bc/fdis/` on 2026-09-26, `MANIFEST.md5` the checksum record. On 2026-10-16 the
+were moved byte-identical to `s3://fresh-bc/fdis/` on 2026-09-26. On 2026-10-16 the
 Province agreed to the extract being public, provided it carries a note of when and from where it was received (#56).
 
 ## Where it lives
@@ -30,8 +30,8 @@ Checked 2026-11-01.
 - `s3://fresh-bc/fdis/`: the extract as received (`2020-11-16/`, `2022-03-22-ef-export/`), export queries, FDIS
   data-model documents, `MANIFEST.md5` and `README.md`, the provenance note (tracked source `data/fdis_README.md`).
   Anything not part of the extract is in the bucket's private `archive/fdis/`.
-- `s3://fresh-bc/knowledge/fdis/v2/`: the visit tables built here, as Parquet, with a `manifest.json` naming each
-  table's rows, checksum, producing script, source CSV and commit. `scripts/0299` writes them, and `PULL=TRUE` restores
+- `s3://fresh-bc/knowledge/fdis/v2/`: the visit tables built here, as Parquet, with a `manifest.json` of each table's
+  rows, checksum, script, source CSV and commit. `scripts/0299` writes them, and `PULL=TRUE` restores
   `data/fdis/derived/`. `v1/` predates #35, counting repeated surveys once per copy; `fdis_repeat_surveys` maps its ids
   to v2's.
 - Both prefixes read without credentials; the bucket does not list, so start from the manifest.
@@ -70,9 +70,9 @@ range too; visit and pass tables sum over both. `0230` also keeps the counted nu
 fish keeping its age in `fish.rds`.
 
 **The codes are free text.** `data/fdis_age_codes.csv` reads the 126 distinct codes (years, ranges, sets, bounds, life
-stages, unknowns) apart from the tables, so a revised reading never moves them; a letter the export does not explain is
-unknown, never guessed. Ages 9 to 25 sit mostly on suckers, mountain whitefish and char (226 of 267 measured fish) at
-lengths that fit; 27 to 30, 58 and 59 sit on small fish.
+stages, unreadable scales, unknowns) apart from the tables, so a revised reading never moves them; a letter the export
+does not explain is unknown, never guessed. Ages 9 to 25 sit mostly on suckers, mountain whitefish and char (226 of 267
+measured fish) at lengths that fit; 27 to 30, 58 and 59 sit on small fish.
 
 **Little of the catch carries an age** (kept visits, sentinel counts excluded). Of 978,820 fish counted, 25.1 % carry an
 age code, 7.0 % one that reads as an age. The share read falls from 11.2 % in the 1990s to 4.3 % in the 2010s. By species
@@ -89,9 +89,9 @@ classes):
 | subadult | 406 | 289 age 3 or older |
 | adult (350 mm and over) | 356 | 355 age 3 or older |
 
-Count rows agree (1,977 of 2,123 fry-class char with a single-year age are age 0); chinook carry too few to say more
-(51 of 54 measured are age 0). 646 chinook and 4,667 char count rows have both length bounds in one class. Neither age
-nor size class is assigned from the other.
+Count rows within one class agree (1,977 of 2,123 fry-class char with a single-year age are age 0); chinook carry too
+few to say more (51 of 54 measured with a single-year age are age 0). 646 chinook and 4,667 char count rows have both
+length bounds in one class. Neither age nor size class is assigned from the other.
 
 ## Units and codes
 
@@ -126,7 +126,7 @@ above 0; the 0 is kept as a reading.
 
 Measured 2026-10-17 (#35, `scripts/logs/fdis/20261017_03_fdis_load.log`). Some surveys were loaded under two to four
 collection ids, thousands apart. `scripts/0230` keeps one copy;
-`data/fdis_repeat_surveys.csv` lists every member.
+`data/fdis_repeat_surveys.csv` lists every other member of each group.
 
 - **Signature:** UTM, date, pass count, each pass's fished length and width in order, and catch by species (an empty
   catch matches with or without NFC). Fishing time is left out (copies differ in it in 33 groups).
@@ -156,7 +156,7 @@ its FDIS 1:50k watershed code names (the code's `blue_line_key`s in `fwa_streams
 An unconfirmed pick beyond 200 m (`snap_limit`) or a confirmed one beyond 500 m (`snap_limit_code`) is dropped as a far
 snap. fresh never snaps to an unmapped or placeholder (`999`) line, `0230` also excludes the connectors across a
 watershed-group boundary (6010), and link's segments carry none of the three. Subsurface flow (1425) stays a candidate
-because link carries it: all 13 visits whose nearest line is 1425 are placed on it and 12 kept.
+because link's segments carry it: all 13 visits whose nearest line is 1425 are placed on it and 12 kept.
 
 **Against `fwa_indexpoint()`**, the old placement (a probe on the 2026-10-17 placement and link's schema of that run,
 whose snap also excluded 1425), over the 50,550 visits with a usable point:
@@ -207,25 +207,24 @@ one placement.
 Measured 2026-11-20 (#23; `data-raw/fdis_downstream_end_check.R`, log
 `scripts/logs/fdis/20261119_fdis_downstream_end_check.txt`). A bcfishobs record is a species, date and point, usually
 read as the downstream end of a 100 to 500 m site. `knw_fdis_span()` runs the fished length upstream from the visit's
-placed point, cut at the blue line's top, and since #231 `fdis_sites` carries it (`upstream_route_measure`,
-`flag_span_capped`). Records were matched to the published build's visits (`knw_bcfishobs_match()`, 375,962 records,
-newest 2026-10-10).
+placed point, cut at the blue line's top, and since #231 `fdis_sites` carries it. Records were matched to the published
+build's visits (`knw_bcfishobs_match()`, 375,962 records, newest 2026-10-10).
 
 - **Matches.** 24,163 of the 60,098 FDIS-keyed records (40.2 %) match exactly one visit by collection, species and
   date; 34,372 name a collection no kept visit holds (508 a dropped repeat copy).
-- **A record's point is the visit's point.** 14,056 one-to-one records (58.2 %) carry the visit's own UTM, and the 13,218
-  of them on its blue line all lie within 5 m of its placed point. The rest sit a median 13 m from that UTM (90th
-  percentile 80 m); of those on its blue line, 81 % lie within 5 m of its point, 9 % below it, 6 % inside its span, 2 %
-  above it and 2 % above a point with no fished length.
-- **What that cannot show** is where along the site a fish was caught: both points are the crew's UTM. The fished span
-  bounds that: over the 19,349 visits of the placed one-to-one records, median 100 m (quartiles 38 and 200 m, 90th
-  percentile 800 m; 1,799 record no length), 338 running past their blue line's top. That is the location error
-  `discharge_resolution.md` weighs one discharge per segment against.
+- **A record's point is the visit's point.** 14,056 of the one-to-one records (58.2 %) carry the visit's own UTM, and
+  the 13,218 of them on its blue line all lie within 5 m of its placed point. The rest sit a median 13 m from that UTM
+  (90th percentile 80 m); of those on its blue line, 81 % lie within 5 m of its point, 9 % below it, 6 % inside its
+  span, 2 % above it and 2 % above a point with no fished length.
+- **Where along the site** a fish was caught, only the fished span bounds: over the 19,349 visits of the placed
+  one-to-one records, median 100 m (quartiles 38 and 200 m, 90th percentile 800 m; 1,799 record no length), 338 running
+  past their blue line's top. That is the location error `discharge_resolution.md` weighs one discharge per segment
+  against.
 
 ## Measured against modelled width and gradient
 
-**First read, 2026-09-26** (counts after #35, `scripts/0240`), measured site gradient against link's `default` thresholds
-then:
+**First read, 2026-09-26** (counts after #35, `scripts/0240`), site visits by measured site gradient against link's
+`default` thresholds then:
 
 | group × class | sites | with gradient | above rear max | above spawn max | below rear cw min |
 |---|---:|---:|---:|---:|---:|
@@ -234,8 +233,9 @@ then:
 | char spawner evidence | 340 | 254 | 16 % | **41 %** | 4 % |
 
 Electrofishing caught 2 CH ≥ 150 mm in the whole export, so CH is rearing-only here. A third of SP/ST-coded char are
-80–200 mm, so spawner evidence uses maturity plus month, not length. FWA's `FIELD_MEASURMENT` widths are these sites, so
-the width model is never scored against them; at 3,637 `MODELLED` sites the log correlation is 0.54.
+80–200 mm, so spawner evidence uses maturity plus month, not length. FWA's `FIELD_MEASURMENT` widths are these sites,
+so the width model is never scored against them; width is compared at the 3,637 sites where the FWA width is `MODELLED`
+(log correlation 0.54).
 
 **Gradient, 2026-10-30** (#121; `data-raw/site_gradient_check.R`, log
 `scripts/logs/habitat/20261030_site_gradient_check.txt`). Published gradient limits are on link's segment gradient, a
@@ -253,13 +253,13 @@ gradient):
 - The segment gradient follows the site better than the whole line (p90 error 9.3 against 13.0 points; why #92 moved the
   tuning to it), well short of a second reading; best on segments 50 to 250 m long and orders 2 to 4 (rank r 0.70 to
   0.73), worst on segments of 10 m or less (0.53) and orders 5 and 6 (0.50 and 0.47).
-- **At the limits**, the share of scored visits whose measured gradient is on the other side: CH rearing at 11 %, 6.4 %
-  of 2,453; BT rearing at 30 %, 0.8 % of 4,427; WCT rearing at 25 %, 0.7 % of 461; CO and GR at 5.49 %,
-  25.8 % and 11.7 %; BT spawning at 13 %, 8.5 % (of the 5,660 measured among 11,805 BT visits passing all but the spawner
-  and group filters). Within one ladder step of a limit 33 to 42 % flip, so a limit sorts sites in bulk but is a ground
-  slope only to within a few points.
+- **At the limits**, the share of each species' gradient-measured scored visits on the other side on the ground: CH
+  rearing at 11 %, 6.4 % of 2,453; BT rearing at 30 %, 0.8 % of 4,427; WCT rearing at 25 %, 0.7 % of 461; CO and GR at
+  5.49 %, 25.8 % and 11.7 %; BT spawning at 13 %, 8.5 % (of the 5,660 measured among 11,805 BT visits passing all but
+  the spawner and group filters). Within one ladder step of a limit 33 to 42 % flip, so a limit sorts sites in bulk but
+  is a ground slope only to within a few points.
 - Visits that caught the species flip less often than those that did not (CH 4.1 against 6.5 %, CO 18.1 against 27.4 %,
-  GR 2.2 against 15.0 %), as link cutting a segment at a catch would produce, which this check cannot separate.
+  GR 2.2 against 15.0 %), which link cutting a segment at a catch would produce; this check cannot separate the two.
   `minimal_network_tuning.md` reruns it on link's minimal network.
 - 55 placed visits have a negative segment gradient, all on edge types the stream branch excludes: `knw_rule_in()` fails
   a gradient below 0, and the curve and grade clamp it to 0 (`R/tune_curve.R`, `R/grade.R`).
@@ -295,21 +295,22 @@ export (45 of 68 reports match ≥ 90 % by date, place, species and length). Che
 
 The site tables and `knw_fiss_visits()` read each pass once, though a form repeats its seconds and length on every
 species row (#346, which the published evidence predates; #381), summing seconds and area over passes and keeping the
-longest length (#386; `R/fiss_nfc.R`). A pass whose rows disagree on seconds, length or area leaves its site blank, not
-0 (203 electrofishing sites). Report 17042 estimated totals from a subsample at 34 high-abundance sites: its 144 totals
-there, 24,109 fish, are kept as `n_estimated`, never as caught (#391). Unread species labels are mostly codes the codes
-table lacks (WSC, PMC, YSU, a few more) and "Unidentified Species" (#387).
+longest length (#386; `R/fiss_visits.R`). A pass whose rows disagree on seconds, length or area leaves its site blank,
+not 0 (203 electrofishing sites). Report 17042 estimated totals from a subsample at 34 high-abundance sites: its 144
+totals there, 24,109 fish, are kept as `n_estimated`, never as caught (#391). Unread species labels are mostly codes the
+codes table lacks (WSC, PMC, YSU, a few more) and "Unidentified Species" (#387).
 
 **Fish seen and not caught are not fish caught** (#403), and reach the forms three ways: a Step 2 total whose comment
 says some or all were only seen (51767:8), a Step 2 row or Step 3 fish recorded by an observation method (snorkelling,
-visual observation, `VO`), and fish a comment names beyond its row's total. A wide word search finds 104 rows, and
+visual observation, `VO`), and fish a comment names beyond its row's total. A blank `n_caught` is no count or every fish
+seen: `n_seen` tells, bar one observation row with no total (its method). A wide word search finds 104 rows, and
 `data/fiss_seen_rows.csv` reads each of the 98 not recorded by an observation method, row by row on 2026-12-15, not by a
 rule on their words (a fish named with no number is uncounted). How `n_seen` (`data/fiss_site_species.csv`) and
 `fish_seen` then read is in `scripts/0250`'s header and `R/fiss_nfc.R`. Over the groups `0250` reads, 743 fish of Step 2
-totals were seen (82 rows all seen, 2 partly), 69 more beyond their rows, and 333 Step 3 fish. The 21 observation-method
-rows left `data/fiss_evidence.csv`, all char and grayling (11 of them snorkel report 48876's bull trout), and 58778:3's
-grayling reads 1 caught, not 2; no row that left was one the tuning scores. `data/nfc.gpkg` gained 18 sites, all with
-`fish_seen` (log `scripts/logs/fdis/20261215_fiss_seen.txt`).
+totals were seen (82 rows all seen, 2 partly), 69 more beyond their rows, and 333 Step 3 fish. Seen fish never reach the
+evidence: the 21 observation-method rows left `data/fiss_evidence.csv`, all char and grayling (11 of them snorkel report
+48876's bull trout), and 58778:3's grayling reads 1 caught, not 2; no row that left was one the tuning scores.
+`data/nfc.gpkg` gained 18 sites, all with `fish_seen` (log `scripts/logs/fdis/20261215_fiss_seen.txt`).
 
 Each workbook site × species is matched to its EcoCat report's bcfishobs records (same species and day, within 100 m),
 2026-12-06's snapshot (375,959 records, newest 2026-10-10; `data/fiss_bcfishobs_class.csv`, read 2026-12-15):
