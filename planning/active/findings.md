@@ -15,7 +15,20 @@ citers move with them. Its `research/README.md` row says what it covers today. T
 3,713 prose words by `research_check.sh` (sections=0, verified 2026-12-05); the 3,316 was the count of 2026-12-15,
 before #405's seen-fish material landed. About 713 words must go to reach the limit.
 
+## Measured after the consolidation, 2026-12-18
+
+2,959 prose words (`research_check.sh`: OK). Largest sections: submission workbooks 769 -> 488, measured against
+modelled 519 -> 472, placement 532 -> 438, counts by age code 386 -> 285.
+
+Removed figures (none quoted elsewhere, by grep outside `planning/archive/` and `scripts/logs/`): 135-151 m, 186
+checked, 92 % and 93 % (the `fwa_indexpoint()` probe prose, decision 1a), 74.9 % (complement of 25.1 %), and the
+date 2026-12-01 (the bcfishobs build the fresh load replaced); `fresh#266` went with the probe prose.
+
+Mechanism now pointed at rather than restated: how age codes read (`data-raw/fdis_age_codes.R`), why the age tables
+hold counted fish (`knw_fdis_age_catch()`), how effort and seen fish read (`R/fiss_nfc.R`, `scripts/0250` header).
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| Compressing for the word count changed the meaning of several sentences | Read each against the original and restored; the guard's token diff cannot see it |

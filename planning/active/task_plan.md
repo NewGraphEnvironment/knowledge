@@ -28,38 +28,41 @@ No plan gate in this pane (parked for the coordinator's plan gate); the draft wa
   clause of its own section where the script and log prefix are named today ("never a number without its
   producer").
 
+- Answered at the plan gate, 2026-12-18 (issue body): decision 1, the superseded 2026-09-26 "first read" and
+  `fwa_indexpoint()` probe prose is deleted and both tables are kept (option a).
+
 ## Phase 1: Guard and baseline
-- [ ] Write a throwaway guard script in the scratchpad: for the file at HEAD and the edited file print the
+- [x] Write a throwaway guard script in the scratchpad: for the file at HEAD and the edited file print the
   multiset of numeric tokens (digits with `,` `.` `%`, ranges with an en dash, the true minus, hex ids such as
   `1bd35829`), `#N` and `owner/repo#N` references, and `scripts/`, `data/`, `data-raw/`, `research/` paths, as
   ADDED and REMOVED; it also prints the heading list diff and the prose-word count (`research_check.sh`)
-- [ ] Record the baseline: 3,713 words, the heading list, the token multiset
-- [ ] For each REMOVED token the guard prints, grep the repo outside `planning/archive/` for it, so no figure a
+- [x] Record the baseline: 3,713 words, the heading list, the token multiset
+- [x] For each REMOVED token the guard prints, grep the repo outside `planning/archive/` for it, so no figure a
   citer quotes is orphaned (the citers named below are the known ones)
 
 ## Phase 2: Consolidate, largest section first
 Each section is its own edit; run the guard after each, and the heading diff at the end.
-- [ ] "The submission workbooks" (769 words): seen-fish paragraph to about 170 words, the fresh-load paragraph to
+- [x] "The submission workbooks" (769 words): seen-fish paragraph to about 170 words, the fresh-load paragraph to
   about 80, the first paragraph tightened; keep 45 of 68, the class table, 743 / 82 / 2 / 69 / 333, 104 / 98 /
   21 / 18 and the log path, each beside its date
-- [ ] "Measured against modelled width and gradient" (519): the 2026-09-26 first-read prose and the flip-rate and
+- [x] "Measured against modelled width and gradient" (519): the 2026-09-26 first-read prose and the flip-rate and
   at-the-limits bullets; keep both tables, 0.678, 16,279 and 2.2 points
-- [ ] "Placement" (532): the probe paragraph and the weak-check sentences; keep both tables, 45,529 / 10,210 / 748
+- [x] "Placement" (532): the probe paragraph and the weak-check sentences; keep both tables, 45,529 / 10,210 / 748
   and the limits' rule
-- [ ] "Counts by age code" (386): species shares, the chinook and char count sentences, the ages-9-to-25 sentence
-- [ ] "The site span", "Repeated surveys", "Contents and join structure" and the header's Produced-by list
-- [ ] Read each paragraph that lost a sentence for a figure left beside the wrong claim (a set diff cannot see
+- [x] "Counts by age code" (386): species shares, the chinook and char count sentences, the ages-9-to-25 sentence
+- [x] "The site span", "Repeated surveys", "Contents and join structure" and the header's Produced-by list
+- [x] Read each paragraph that lost a sentence for a figure left beside the wrong claim (a set diff cannot see
   that), and each kept figure for its date ("published build 2026-11-20", "2026-12-04", "read 2026-12-15")
-- [ ] Figures cited elsewhere stay: 19,349 and 1,799 (`research/discharge_resolution.md`), 94 of the 95 groups
+- [x] Figures cited elsewhere stay: 19,349 and 1,799 (`research/discharge_resolution.md`), 94 of the 95 groups
   (`scripts/0230-fdis-load.R`), 45 of 68 (`scripts/README.md`, `CLAUDE.md`), 1,431 (`research/bt_spawning.md`),
   0.678, 16,279 and 2.2 points (`research/field_gradient.md`), the Known defects table (`scripts/0230`,
   `inst/method/settings.csv`), the Provenance dates (`data/fdis_README.md` links the file by URL)
 
 ## Phase 3: Wire-up
-- [ ] Rewrite the Verified line as decided above, with #431 (fold) on the issues list
-- [ ] Rewrite the `research/README.md` row in one line: what the file covers today, the workbooks, catch, effort and
+- [x] Rewrite the Verified line as decided above, with #431 (fold) on the issues list
+- [x] Rewrite the `research/README.md` row in one line: what the file covers today, the workbooks, catch, effort and
   labels, the seen-fish and class tables included
-- [ ] Grep `CLAUDE.md`, `scripts/`, `data-raw/`, `research/`, `inst/` and `data/*_README.md` for a sentence that
+- [x] Grep `CLAUDE.md`, `scripts/`, `data-raw/`, `research/`, `inst/` and `data/*_README.md` for a sentence that
   restates a figure or section name from the file, and confirm each still matches
 
 ## Phase 4: Validate
@@ -70,17 +73,6 @@ Each section is its own edit; run the guard after each, and the heading diff at 
 - [ ] No test reads the file (confirmed: nothing pins its text or md5); `git diff --stat` touches only
   `research/fdis_export.md` and `research/README.md`
 - [ ] `/code-check` on the diff
-
-## Open decisions
-
-1. **Delete the superseded 2026-09-26 "first read" and the `fwa_indexpoint()` probe prose, and also their tables?**
-   The prose is replaced by the later measurements (2026-10-30 gradient, 2026-10-27 placement); the two tables
-   carry figures such as 1,359 sites and 41 % that appear nowhere else.
-   - (a) Recommended: delete the prose and keep both tables. Their figures stay on the page with their dates, and
-     the file lands under the limit (the table rows are not counted).
-   - (b) delete the prose and the tables too. About 40 more words go, and those measured figures leave the file;
-     they stay in git history only.
-   If not answered: the prose goes and the tables stay, as (a).
 
 ## Validation
 

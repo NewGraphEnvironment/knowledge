@@ -11,11 +11,11 @@
 ### Resume
 
 ```
-Continue knowledge#431 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `431-research-fdis-export-md-consolidate-unde`,
+Continue knowledge#431 from its parked PWF baseline. Branch `431-research-fdis-export-md-consolidate-unde`,
 parked 2026-12-18 by `/planning-init knowledge#431 park review`, branched from origin/main at 786f529.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd <repo root> && git fetch -q origin
 git worktree list | grep -F '[431-research-fdis-export-md-consolidate-unde]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-431 431-research-fdis-export-md-consolidate-unde and cd there
 git checkout 431-research-fdis-export-md-consolidate-unde   # fails: the branch is not on origin
@@ -78,3 +78,13 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phases 1 to 3, 2026-12-18
+
+- Resumed from the parked baseline; no plan file had moved on main. Decision 1 answered in the issue body: (a)
+- Guard written in the scratchpad (not committed): token multisets, heading list and prose words per section
+- `research/fdis_export.md` 3,713 -> 2,959 prose words; headings unchanged; `research/README.md` row rewritten
+- The plan's 2,900 target is missed by 59: what remains carries findings, and reading the compressed sentences
+  against the originals restored several that the cuts had blurred
+- Next: Phase 4, then `/code-check branch`
+
