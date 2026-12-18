@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.16.0
 
 - `knowledge/fdis/v3` can be published from the published evidence build
   as the run archive restores it
