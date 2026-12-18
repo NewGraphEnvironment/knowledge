@@ -26,8 +26,7 @@
 #   (push prints a dry run, then uploads and merges the manifest with CONFIRM=TRUE.)
 #
 # build and update first list the build-list PDFs whose current file is not on this machine, and stop on any Zotero
-# expects there (R/zot_check_files.R, #440), since cred leaves an absent one out, saying so only after the run, and
-# reads an older copy as it is: let Zotero finish
+# expects there (R/zot_check_files.R, #440): let Zotero finish
 # syncing and run it again. ALLOW_MISSING_FILES=TRUE goes on without them. ZOTERO_DIR=<dir> names another Zotero data
 # directory than ~/Zotero for a build or update, which the check and cred both read.
 #
@@ -191,7 +190,7 @@ collection_keys <- function(collections, zotero_dir = "~/Zotero",
   missing <- collections[!ids %in% res$collectionID]
   if (length(missing)) stop("No keyed PDF items in collection(s): ", paste(missing, collapse = ", "))
   message(sprintf("%d keys across %d collections", length(unique(res$citation_key)), length(collections)))
-  # Before cred reads any file: it leaves out a PDF whose file is not here, and says so only at the end.
+  # Before cred reads any file.
   .knw_zot_check_files(con, unique(res$citation_key), lib, zotero_dir = zotero_dir, allow_missing = allow_missing)
   unique(res$citation_key)
 }

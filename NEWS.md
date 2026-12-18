@@ -1,6 +1,6 @@
 # knowledge (development version)
 
-* A store build or update stops on a PDF whose file has not downloaded (#440, move 53 of #452). `scripts/0150-store.R` names every build-list PDF whose current file is not on the machine before cred reads any (`R/zot_check_files.R`); without it cred leaves an absent file out, naming its citation key only in a warning after the run, and reads the old copy of a file replaced elsewhere. A stub left by a failed upload is named and passed, `ALLOW_MISSING_FILES=TRUE` passes the rest, and `ZOTERO_DIR` reads another Zotero data directory. Zotero writes an attachment's hash only when the file is downloaded or uploaded, so the stub test reads `syncState` too.
+* A store build or update stops on a PDF whose file has not downloaded (#440, move 53 of #452). `scripts/0150-store.R` names every build-list PDF whose current file is not on the machine before cred reads any (`R/zot_check_files.R`). A stub left by a failed upload is named and passed, `ALLOW_MISSING_FILES=TRUE` passes the rest, and `ZOTERO_DIR` reads another Zotero data directory. Zotero writes an attachment's hash only when the file is downloaded or uploaded, so the stub test reads `syncState` too.
 
 # knowledge 0.16.0
 

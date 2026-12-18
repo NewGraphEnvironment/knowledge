@@ -76,7 +76,7 @@ test_that("a file Zotero owes stops the run: absent, or an older copy still on d
   expect_false(grepl(z$dir, msg, fixed = TRUE))
 })
 
-test_that("stubs and linked files alone are named and the run goes on", {
+test_that("stubs alone are named and the run goes on", {
   skip_if_not_installed("RSQLite")
   z <- zot_fixture()
   expect_message(out <- .knw_zot_check_files(z$con, "three", 9L, zotero_dir = z$dir), "2 build-list PDF")

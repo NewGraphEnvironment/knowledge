@@ -354,8 +354,9 @@ A report is reachable from more than one place; using only one axis misses repor
   copy of a file replaced elsewhere included, and stops if Zotero expects any of them there: let it finish syncing, then
   run again. A stub left by a failed upload (no file hash,
   `syncState` 0 or 2) is named and passed, as is a linked file. `ALLOW_MISSING_FILES=TRUE` goes on without the rest
-  (a machine set to download files only as needed). After a Web API write (`0153`, `0270`, `0275`) this covers a row
-  that has synced, not one that has not, so check the new attachment keys themselves (#217). `ZOTERO_DIR=<dir>` reads
+  (a machine set to download files only as needed). After a Web API write (`0153`, `0270`, `0275`) this does not cover a
+  row that has not synced, or one synced before its upload finished (it passes as a stub), so check the new attachment
+  keys themselves (#217). `ZOTERO_DIR=<dir>` reads
   another Zotero data directory than `~/Zotero`, for both the check and cred.
 - **Push after every local write** (a rebuild or an update). The next verified
   connect replaces a local file whose md5 no longer matches the manifest with the bucket copy —
