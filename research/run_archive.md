@@ -1,8 +1,8 @@
 # Keeping a tuning run: the archive
 
-**Verified:** 2026-10-30; receipts 2026-11-12 · **Issues:** #119 (built here), #111 (promotion),
+**Verified:** 2026-10-30; receipts 2026-11-12; the two extra 0310 tables 2026-12-05 · **Issues:** #119 (built here), #111 (promotion),
 NewGraphEnvironment/link#420 (tokens for older builds), #154 (receipts), #158 (the first rebuild compared across databases), #160 (the
-evidence build's and the published visit set's receipts), #165 (the roundings measured across two databases), #197 (the species column order) ·
+evidence build's and the published visit set's receipts), #165 (the roundings measured across two databases), #197 (the species column order), #365 (the two extra 0310 tables) ·
 **Produced by:** `R/archive.R`, `scripts/0336-archive.R`, `R/grade_receipt.R`, `R/evidence_receipt.R`, `inst/receipt/`; costs from #119's
 measurements of 2026-10-29, grade table sizes from the tracked records (2026-11-12) · **Status:** bucket configured 2026-10-30; first entry (the published run) pending;
 the first receipts arrive with the next retune
@@ -31,7 +31,12 @@ Everything is under `s3://fresh-bc/archive/knowledge/`, which is private:
   `fdis_sites.csv` from where `0240` writes it, `data/fdis/derived`, for a tagged build too (#136): it is built from
   `sites.rds` and reads no link schema. `sites.rds` is held to the run's ledger, and `fdis_sites.csv` to `sites.rds`
   (one row per site, the same placement columns), since nothing else ties the table to a build. A restore puts every
-  file back under `data/fdis/`, and refuses before writing anything when a file there has other bytes.
+  file back under `data/fdis/`, and refuses before writing anything when a file there has other bytes. Outside the
+  MANIFEST, so the id stays the tables': the build's receipt where `0310` wrote one (#160), and its
+  `bcfishobs_fdis_match.csv` and `access_check.csv` (#365, held to the run's ledger; added to the published build
+  `cf4f0020…` on 2026-12-05 with `EVIDENCE_ONLY=TRUE`, which refuses a build a restore of the records would not take, so
+  a `BATCH=` restore of another build gets neither). A restore of a build archived without them refuses copies in the
+  target.
 
 `data/archive_index.csv` (tracked) holds one row per stored object, with its source md5, its stored md5 and its S3
 version id. It also holds one row per key for each `promoted`, `superseded` or `undone` event. A run is found by

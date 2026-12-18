@@ -33,6 +33,8 @@ source's md5 as metadata, reads the version id back, and appends one
 \code{archived} row per object to the index. An object whose current version
 already carries the same md5 is not sent again: its version is recorded.
 Refused before anything is sent: a bucket whose versioning is not enabled
-(an overwrite would lose the last copy), and, for an unpromoted run, a
-setup folder whose current objects are a promoted run's.
+(an overwrite would lose the last copy), for an unpromoted run, a
+setup folder whose current objects are a promoted run's, and a plan of the
+evidence alone (\code{knw_archive_plan(evidence_only = TRUE)}) for a build no
+archived run in the index names.
 }
