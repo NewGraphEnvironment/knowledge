@@ -51,8 +51,8 @@ reviewed before the baseline (`review-plan.md`).
 - [x] Claim-by-source table in `progress.md` (statement, source, value read, match or revised) for every figure, row number, path and date each file states; the PR body links it.
 - [x] `git grep -n "20261015_\|archive/2026-10" research/chinook_stream_size.md research/thermal_requirements.md` returns only paths that exist (`ls` each).
 - [x] Give each file its `**Verified:**` date last, after the final edit, then run the shared research-file check on both (age limit 60 days, word limit 3,000 prose words outside tables) and confirm neither is flagged; cut what no reader needs where a length flag appears.
-- [ ] Scope guard: `git diff --stat origin/main` lists only the two research files, `research/README.md` (their two rows, edited in place) and the `planning/` files; the two issue bodies are also edited (outside "Touches": each of #432 and #433 gets a line saying the file was re-verified, on what date). Do not run `0294`, `0295`, `0299` or any script that writes `data/`. The open move-27 pull request also edits `research/README.md`, so edit only the two rows and `git merge origin/main` before the pull request.
-- [ ] `/code-check branch` over the diff (three rounds as the floor; each claim in the two files read against its source). No test suite is run for these files: only the research-file checks above.
+- [x] Scope guard: `git diff --stat origin/main` lists only the two research files, `research/README.md` (their two rows, edited in place) and the `planning/` files; the two issue bodies are also edited (outside "Touches": each of #432 and #433 gets a line saying the file was re-verified, on what date). Do not run `0294`, `0295`, `0299` or any script that writes `data/`. The open move-27 pull request also edits `research/README.md`, so edit only the two rows and `git merge origin/main` before the pull request.
+- [x] `/code-check branch` over the diff (three rounds as the floor; each claim in the two files read against its source). No test suite is run for these files: only the research-file checks above.
 
 ## Owed at the end (reported, done after merge)
 
@@ -62,9 +62,9 @@ reviewed before the baseline (`review-plan.md`).
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (no code changed; the research-file checks stand in: the quote gate and the research-file check)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification (checkable): the claim-by-source table has no unmatched row, the `grep` above finds only existing paths, `QUOTED=` passes on the thermal file, `research_check.sh` flags neither file, and the diff stays inside the scope guard. Each statement in each file is read against the table, script or log it names, the file's `**Verified:**`

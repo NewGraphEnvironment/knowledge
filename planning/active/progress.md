@@ -135,3 +135,18 @@ mandate; the merge stays with me.
 | wet#40 and link#21 advice | both closed; wet `v0.13.3` `wet_temp_gsdd()`; link v0.112.2 configs | revised to what was delivered |
 | bare quotes | `QUOTED=` run | checked form or paraphrase |
 | Weigert Creek 693.5 °C-days | the 2022 Elk report's prose and `scripts/tidy_temp.R` (public repository) | revised: a growing-season total for the logger's weeks, a lower bound against 800 |
+
+## Review, 2026-12-18
+
+`/code-check branch`, five rounds; findings in `review-round1.md` to `review-round5.md`.
+
+| round | findings | fixed | inside an earlier fix |
+|---|---|---|---|
+| 1 | 10 | 10 | |
+| 2 | 1 | 1 | yes: a second copy of a claim round 1 fixed once |
+| 3 (enumeration, 108 sentences) | 3 | 3 | |
+| 4 (enumeration, 33) | 1 | 1 | yes: splitting the Weigert bullet dropped a comparison |
+| 5 (enumeration, 15) | 1 | 1 | yes: the restored comparison lost two hedges |
+
+Ended by enumeration: round 3's 108 changed sentences, round 5's 15 statements on the last bullet, and that bullet
+restored to `main`'s own sentences, checked identical after joining wrapped lines.
