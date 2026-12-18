@@ -83,8 +83,8 @@ mandate; the merge stays with me.
 
 - Resumed from the parked baseline; no plan file had moved on main. Decision 1 answered in the issue body: (a)
 - Guard written in the scratchpad (not committed): token multisets, heading list and prose words per section
-- `research/fdis_export.md` 3,713 -> 2,959 prose words; headings unchanged; `research/README.md` row rewritten
-- The plan's 2,900 target is missed by 59: what remains carries findings, and reading the compressed sentences
+- `research/fdis_export.md` 3,713 -> 2,964 prose words; headings unchanged; `research/README.md` row rewritten
+- The plan's 2,900 target is missed by 64: what remains carries findings, and reading the compressed sentences
   against the originals restored several that the cuts had blurred
 - Next: Phase 4, then `/code-check branch`
 

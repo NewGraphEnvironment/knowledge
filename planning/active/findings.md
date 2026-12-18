@@ -17,15 +17,17 @@ before #405's seen-fish material landed. About 713 words must go to reach the li
 
 ## Measured after the consolidation, 2026-12-18
 
-2,959 prose words (`research_check.sh`: OK). Largest sections: submission workbooks 769 -> 488, measured against
-modelled 519 -> 472, placement 532 -> 438, counts by age code 386 -> 285.
+2,964 prose words after review rounds 1 and 2 (`research_check.sh`: OK). Largest sections: submission workbooks
+769 -> 516, measured against modelled 519 -> 495, placement 532 -> 439, counts by age code 386 -> 294, repeated
+surveys 279 -> 211.
 
 Removed figures (none quoted elsewhere, by grep outside `planning/archive/` and `scripts/logs/`): 135-151 m, 186
 checked, 92 % and 93 % (the `fwa_indexpoint()` probe prose, decision 1a), 74.9 % (complement of 25.1 %), and the
 date 2026-12-01 (the bcfishobs build the fresh load replaced); `fresh#266` went with the probe prose.
 
 Mechanism now pointed at rather than restated: how age codes read (`data-raw/fdis_age_codes.R`), why the age tables
-hold counted fish (`knw_fdis_age_catch()`), how effort and seen fish read (`R/fiss_nfc.R`, `scripts/0250` header).
+hold counted fish (`knw_fdis_age_catch()`), how effort and seen fish read (`R/fiss_visits.R`, `R/fiss_nfc.R`, `scripts/0250` header), the repeat-survey
+signature and match rule (`scripts/0230` header).
 
 ## Errors Encountered
 

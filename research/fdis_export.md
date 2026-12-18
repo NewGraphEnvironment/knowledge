@@ -125,16 +125,15 @@ above 0; the 0 is kept as a reading.
 ## Repeated surveys
 
 Measured 2026-10-17 (#35, `scripts/logs/fdis/20261017_03_fdis_load.log`). Some surveys were loaded under two to four
-collection ids, thousands apart. `scripts/0230` keeps one copy;
-`data/fdis_repeat_surveys.csv` lists every other member of each group.
+collection ids, thousands apart, with the same UTM, date, per-pass effort and catch. `scripts/0230` keeps one copy, by
+the signature, match rule and preference its header states; `data/fdis_repeat_surveys.csv` lists every other member of
+each group.
 
-- **Signature:** UTM, date, pass count, each pass's fished length and width in order, and catch by species (an empty
-  catch matches with or without NFC). Fishing time is left out (copies differ in it in 33 groups).
-- **A match counts** when each member has its own collection id and they share a site number or identical measured fish;
-  65 groups with neither, and 13 inside one collection, stay separate.
-- **The copy kept** has the most measured fish, then the most maturity-coded, then a known catch, then habitat, then
-  the lowest collection id, though in 94 of the 95 groups where one copy alone has measured fish it is the higher id. A
-  habitat value it lacks moves over from a dropped copy (5 pairs); `0230` stops if any would be lost.
+- **What matches:** fishing time is not in the signature (copies differ in it in 33 groups). 65 groups sharing neither a
+  site number nor identical measured fish, and 13 inside one collection, stay separate visits.
+- **Which copy:** the most measured fish comes first and the lowest collection id last; in 94 of the 95 groups where one
+  copy alone has measured fish, it is the higher id. A habitat value the kept copy lacks moves over from a dropped copy
+  (5 pairs).
 - **The count:** 1,308 groups; 1,431 visits dropped (623 with fish, 623 zero catch, 185 unknown), with 3,591 measured
   fish rows and 9,597 of 990,606 counted fish; 51,587 visits remain. Keeping one copy gives up 78 measured fish rows
   (mostly the same fish, another weight or code), 3 maturity-coded fish and 1 species measured only on a dropped copy;
@@ -241,8 +240,8 @@ so the width model is never scored against them; width is compared at the 3,637 
 `scripts/logs/habitat/20261030_site_gradient_check.txt`). Published gradient limits are on link's segment gradient, a
 Freshwater Atlas slope averaged over a segment. Crews record site bed slope by a method the export does not carry (RISC
 *Site Card Field Guide*, 2008, p. 13), so some may be map readings, and a riffle or step moves the site's slope, not the
-segment's. So the yardstick is two readings at one site, on the tuning's stream branch (16,279 visits with a measured
-gradient):
+segment's. So the yardstick is two readings at one site (first row, every visit with both); the other rows are on the
+tuning's stream branch (16,279 visits with a measured gradient):
 
 | against | rank r | log r | ratio p10–p50–p90 | median abs. difference | model higher |
 |---|---:|---:|---|---:|---:|
@@ -302,15 +301,16 @@ codes table lacks (WSC, PMC, YSU, a few more) and "Unidentified Species" (#387).
 
 **Fish seen and not caught are not fish caught** (#403), and reach the forms three ways: a Step 2 total whose comment
 says some or all were only seen (51767:8), a Step 2 row or Step 3 fish recorded by an observation method (snorkelling,
-visual observation, `VO`), and fish a comment names beyond its row's total. A blank `n_caught` is no count or every fish
-seen: `n_seen` tells, bar one observation row with no total (its method). A wide word search finds 104 rows, and
-`data/fiss_seen_rows.csv` reads each of the 98 not recorded by an observation method, row by row on 2026-12-15, not by a
-rule on their words (a fish named with no number is uncounted). How `n_seen` (`data/fiss_site_species.csv`) and
-`fish_seen` then read is in `scripts/0250`'s header and `R/fiss_nfc.R`. Over the groups `0250` reads, 743 fish of Step 2
-totals were seen (82 rows all seen, 2 partly), 69 more beyond their rows, and 333 Step 3 fish. Seen fish never reach the
-evidence: the 21 observation-method rows left `data/fiss_evidence.csv`, all char and grayling (11 of them snorkel report
-48876's bull trout), and 58778:3's grayling reads 1 caught, not 2; no row that left was one the tuning scores.
-`data/nfc.gpkg` gained 18 sites, all with `fish_seen` (log `scripts/logs/fdis/20261215_fiss_seen.txt`).
+visual observation, `VO`), and fish a comment names beyond its row's total. A blank `n_caught` is a withheld estimate
+(`n_estimated`), every fish seen (`n_seen`), no count, or (one row) an observation with no total. A wide word search
+finds 104 rows, and `data/fiss_seen_rows.csv` reads each of the 98 not recorded by an observation method, row by row on
+2026-12-15, not by a rule on their words (a fish named with no number is uncounted). How `n_seen`
+(`data/fiss_site_species.csv`) and `fish_seen` then read is in `scripts/0250`'s header and `R/fiss_nfc.R`. Over the
+groups `0250` reads, 743 fish of Step 2 totals were seen (82 rows all seen, 2 partly), 69 more beyond their rows, and
+333 Step 3 fish. Seen fish never reach the evidence: the 21 observation-method rows left `data/fiss_evidence.csv`, all
+char and grayling (11 of them snorkel report 48876's bull trout), and 58778:3's grayling reads 1 caught, not 2; no row
+that left was one the tuning scores. `data/nfc.gpkg` gained 18 sites, all with `fish_seen` (log
+`scripts/logs/fdis/20261215_fiss_seen.txt`).
 
 Each workbook site × species is matched to its EcoCat report's bcfishobs records (same species and day, within 100 m),
 2026-12-06's snapshot (375,959 records, newest 2026-10-10; `data/fiss_bcfishobs_class.csv`, read 2026-12-15):
