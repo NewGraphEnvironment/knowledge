@@ -301,16 +301,16 @@ codes table lacks (WSC, PMC, YSU, a few more) and "Unidentified Species" (#387).
 
 **Fish seen and not caught are not fish caught** (#403), and reach the forms three ways: a Step 2 total whose comment
 says some or all were only seen (51767:8), a Step 2 row or Step 3 fish recorded by an observation method (snorkelling,
-visual observation, `VO`), and fish a comment names beyond its row's total. A blank `n_caught` is a withheld estimate
-(`n_estimated`), every fish seen (`n_seen`), no count, or (one row) an observation with no total. A wide word search
-finds 104 rows, and `data/fiss_seen_rows.csv` reads each of the 98 not recorded by an observation method, row by row on
-2026-12-15, not by a rule on their words (a fish named with no number is uncounted). How `n_seen`
-(`data/fiss_site_species.csv`) and `fish_seen` then read is in `scripts/0250`'s header and `R/fiss_nfc.R`. Over the
-groups `0250` reads, 743 fish of Step 2 totals were seen (82 rows all seen, 2 partly), 69 more beyond their rows, and
-333 Step 3 fish. Seen fish never reach the evidence: the 21 observation-method rows left `data/fiss_evidence.csv`, all
-char and grayling (11 of them snorkel report 48876's bull trout), and 58778:3's grayling reads 1 caught, not 2; no row
-that left was one the tuning scores. `data/nfc.gpkg` gained 18 sites, all with `fish_seen` (log
-`scripts/logs/fdis/20261215_fiss_seen.txt`).
+visual observation, `VO`), and fish a comment names beyond its row's total. A wide word search of the comments finds 104
+rows, and `data/fiss_seen_rows.csv` reads each of the 98 not recorded by an observation method, row by row on
+2026-12-15, not by a rule on their words (a fish named with no number is uncounted). In `data/fiss_site_species.csv` a
+blank `n_caught` is a withheld estimate (`n_estimated`), every fish seen (`n_seen`), no count, or (one row) an
+observation with no total. How `n_seen` and `fish_seen` then read is in `scripts/0250`'s header and `R/fiss_nfc.R`. Over
+the groups `0250` reads, 743 fish of Step 2 totals were seen (82 rows all seen, 2 partly), 69 more beyond their rows,
+and 333 Step 3 fish. Seen fish never reach the evidence: the 21 observation-method rows left `data/fiss_evidence.csv`,
+all char and grayling (11 of them snorkel report 48876's bull trout), and 58778:3's grayling reads 1 caught, not 2; no
+row that left was one the tuning scores. A site whose only fish were seen is a no-fish site, so `data/nfc.gpkg` gained
+18 sites, all with `fish_seen` (log `scripts/logs/fdis/20261215_fiss_seen.txt`).
 
 Each workbook site × species is matched to its EcoCat report's bcfishobs records (same species and day, within 100 m),
 2026-12-06's snapshot (375,959 records, newest 2026-10-10; `data/fiss_bcfishobs_class.csv`, read 2026-12-15):

@@ -1,0 +1,289 @@
+## Checklist read
+
+- code-check-python.md: in full.
+- code-check.md: the prose of every H3 under `## Mechanisms` (table rows skipped). "A guard's scope, escape hatches, and remedies" is the one that applies (compression can drop the condition that made a statement true).
+- code-check-r.md, code-check-shell.md, code-check-spatial.md: their headings as the index lists them; no section was read in full, since the diff holds Markdown prose only.
+- index, diff and changed files read from file.
+
+## Mechanism
+
+The shared assumption: a sentence that was shortened, merged or moved still has its context beside it, so its subject, table, population or cause need not be said. It did where the sentence sat in the original. After a cut or a reorder, the neighbour that supplied it is gone or is a different one, and the figure or rule attaches to whatever is now nearest.
+
+Places it reaches in the current text:
+
+- N105, blank `n_caught`: its table is no longer the one named before it (finding 1).
+- N106, the word search: its object, the comments, sits two sentences back behind N105 (finding 1).
+- N109, `data/nfc.gpkg` gained 18 sites: the cause, and what the layer holds, were cut (finding 2).
+- N42, "chinook carry too few to say more": the noun "ages" is gone. The parenthesis restores it, so no finding.
+- N63, "Neither stepped down": the noun "limit" is gone. Only limits step down, so no finding.
+- N101, "leaves its site blank": "blank" of what is carried by "seconds, length or area" in the same sentence, so no finding.
+- N15, "They were moved": "They" follows "use terms", but only the extracts can be moved to S3, so no finding.
+- N31, "161 sum above": read with the same antecedent as the original, so no finding.
+
+## Findings
+
+- **[severity: fragile]** research/fdis_export.md:304-307. "A blank `n_caught` is a withheld estimate (`n_estimated`), every fish seen (`n_seen`), no count, or (one row) an observation with no total" names no table. The only table the section has named by this point is `data/fiss_evidence.csv` (line 289), which has no blank `n_caught` and has neither an `n_estimated` nor an `n_seen` column. The statement is about `data/fiss_site_species.csv` (233 blank: 144 estimates, 88 all seen, 1 observation), first named three sentences later. The original set the file in the same sentence. The inserted position also splits the "three ways" sentence from the reading of the comments, so "A wide word search finds 104 rows ... not by a rule on their words" no longer says that the comments are what was searched and read. Naming the file, moving this sentence after the `n_seen` pointer sentence and saying "a wide word search of the comments" would close both.
+  Rule: code-check.md "A guard's scope, escape hatches, and remedies"
+
+- **[severity: fragile]** research/fdis_export.md:312. "`data/nfc.gpkg` gained 18 sites, all with `fish_seen`" lost its cause, a site whose only fish were seen counts as a no-fish site. The body now says nowhere that `data/nfc.gpkg` holds no-fish sites or that such a site counts as one (the header at line 3 still says "no-fish sites" were read again, and no such statement is left below it). A reader takes "18 sites, all with `fish_seen`" as sites with fish, the reverse of what the layer records, and does not learn that a no-fish site may have had fish seen. The pointer at lines 307-308 sends the reader for `n_seen` and `fish_seen`, not for this; `R/fiss_nfc.R` does state it. One clause restores it.
+  Rule: code-check.md "A guard's scope, escape hatches, and remedies"
+
+Nothing else found. Headings and all table rows are identical to the original, `research_check.sh` reads 2,964 words and OK, and the `research/README.md` row matches what the file covers.
+
+## Enumeration
+
+### New or changed sentences (N)
+
+- N1: ok. Same date, subjects and issue.
+- N2: ok.
+- N3: ok.
+- N4: ok.
+- N5: ok. "code and tables" is the #266 read.
+- N6: ok. No figure in the diff is new.
+- N7: ok. Same issue list plus #431; "(fold)" label dropped.
+- N8: ok.
+- N9: ok. Each section below names its own script or log.
+- N10: ok.
+- N11: ok. 53,018, 51,587, 45,529 and their populations unchanged.
+- N12: ok.
+- N13: ok. 0.678 is in `minimal_network_tuning.md` and `field_gradient.md`; 0.90 is the log's yardstick row.
+- N14: ok.
+- N15: ok. "They" reads as the extracts from context.
+- N16: ok.
+- N17: ok.
+- N18: ok.
+- N19: ok.
+- N20: ok.
+- N21: ok.
+- N22: ok.
+- N23: ok.
+- N24: ok.
+- N25: ok. `0230` header names the two `.rds` files.
+- N26: ok. Log exists and carries the figures.
+- N27: ok. 61,388 and 73,567 match the log.
+- N28: ok. 35,642, 25,279, 467 match the log.
+- N29: ok. `0230` checks `n_pass`, fishing time and area.
+- N30: ok. 885 matches the log; population unchanged.
+- N31: ok. 161 matches the log; "below it: 0".
+- N32: ok.
+- N33: ok. Both scripts and both logs exist.
+- N34: ok.
+- N35: ok.
+- N36: ok.
+- N37: ok. "counted fish only" holds; the `n_caught` reason is in `R/fdis_age_catch.R`.
+- N38: ok. 126 codes; known, open, range, set, unknown and unreadable all listed; `A`, `F`, `M`, `P`, `R` are unknown in the CSV.
+- N39: ok. 978,820, 25.1, 7.0 match the log.
+- N40: ok. All eight species shares match the log.
+- N41: ok. Table sums match the log (1,310; 1,457; 406; 356).
+- N42: ok. 1,977 of 2,123 and 51 of 54 match the log.
+- N43: ok.
+- N44: ok.
+- N45: ok. Still marked inferred.
+- N46: ok. `0230` header states signature, match rule and preference.
+- N47: ok.
+- N48: ok.
+- N49: ok.
+- N50: ok. Preference order matches the header.
+- N51: ok.
+- N52: ok.
+- N53: ok.
+- N54: ok. Script and `20261027_snap_*` logs exist.
+- N55: ok.
+- N56: ok.
+- N57: ok. 10,889, 4,045, 388 unchanged.
+- N58: ok.
+- N59: ok.
+- N60: ok.
+- N61: ok.
+- N62: ok. Rule unchanged.
+- N63: ok.
+- N64: ok.
+- N65: ok. 56 and both distance conditions kept.
+- N66: ok.
+- N67: ok.
+- N68: ok. Script and log exist.
+- N69: ok.
+- N70: ok.
+- N71: ok. 375,962 and 2026-10-10 match the log.
+- N72: ok.
+- N73: ok. 14,056, 58.2, 13,218 match the log.
+- N74: ok. Percentages match the log.
+- N75: ok. 19,349 and quartiles match the log.
+- N76: ok. 1,799 and 338 match the log.
+- N77: ok.
+- N78: ok.
+- N79: ok.
+- N80: ok. Both width statements kept.
+- N81: ok.
+- N82: ok. Script and log exist.
+- N83: ok.
+- N84: ok.
+- N85: ok.
+- N86: ok. Log: yardstick over every visit with both (9,389 pairs); 16,279 on the stream branch.
+- N87: ok. 9.3, 13.0, 0.70-0.73, 0.53, 0.50, 0.47 match the log.
+- N88: ok.
+- N89: ok. 5,660 of 11,805 matches the log.
+- N90: ok. Log band flips run 33.3 to 42.4.
+- N91: ok. Six shares match the log.
+- N92: ok. 55 visits, none on the stream branch.
+- N93: ok. `R/tune_curve.R` and `R/grade.R` clamp at 0.
+- N94: ok.
+- N95: ok. Script name moved to N82.
+- N96: ok.
+- N97: ok. Scripts and log globs as before.
+- N98: ok.
+- N99: ok.
+- N100: ok. `R/fiss_visits.R` states seconds, area and length rules and #386.
+- N101: ok. 203 matches the log.
+- N102: ok. Log: 144 rows, 34 sites, 24,109.42 fish.
+- N103: ok.
+- N104: ok.
+- N105: WRONG. Names no table; reads against `data/fiss_evidence.csv` (finding 1). The four cases themselves hold for `data/fiss_site_species.csv`.
+- N106: ok as a claim (104 rows and 98 lines match the files); its object "the comments" is displaced by N105 (finding 1).
+- N107: ok. `0250` header states `n_seen`; `R/fiss_nfc.R` states `fish_seen`.
+- N108: ok. Log: 21 rows gone, 0 scoring; 58778:3 goes from 2 to 1.
+- N109: WRONG. The figure holds (660 to 678) but no longer says what the 18 are (finding 2).
+- N110: ok. 375,959 records and the dates unchanged.
+- N111: ok. 1,799 added and 1,795 dropped match the log.
+- N112: ok. 957, 658, 299 match the log.
+- N113: ok.
+
+### Old sentences no longer verbatim (O)
+
+- O1: kept (N5, N6). "each measurement keeps the date it was taken" is shown by the per-section dates.
+- O2: kept (N4).
+- O3: kept (N3).
+- O4: kept (N2).
+- O5: kept (N1).
+- O6: kept (N7).
+- O7: kept (N8).
+- O8: restated (N9, N33, N54, N68, N82, N97, N62's parenthesis).
+- O9: kept (N10).
+- O10: kept (N11; 62,892 passes stands in the contents table and the habitat-coverage bullet; "fish measured one by one" is N12's "fish size" and the grain column).
+- O11: kept (N11).
+- O12: kept (N12).
+- O13: restated (the age section, N39 and its bold lead; the gradient comparison in N13).
+- O14: kept (N14).
+- O15: kept (N15; `MANIFEST.md5` in N16).
+- O16: kept (N16).
+- O17: kept (N17).
+- O18: kept (N18).
+- O19: kept (N19).
+- O20: kept (N20).
+- O21: kept (N21).
+- O22: kept (N21).
+- O23: kept (N22).
+- O24: kept (N23).
+- O25: kept (N24).
+- O26: kept (N25); the file names are in `scripts/0230-fdis-load.R`'s header, checked.
+- O27: kept (N26).
+- O28: kept (N27).
+- O29: kept (N28).
+- O30: kept (N29).
+- O31: kept (N30).
+- O32: kept (N31).
+- O33: kept (N98).
+- O34: kept (N32).
+- O35: kept (N34).
+- O36: kept (N35).
+- O37: kept (N36); "per visit" and "per pass" follow from the names and the two row counts.
+- O38: kept in part (N37); the sum check is in `scripts/0230-fdis-load.R` and `R/fdis_age_catch.R`, checked.
+- O39: kept (N37).
+- O40: kept in part (N37); the `n_caught` reason is in `R/fdis_age_catch.R`'s roxygen, checked, and the passes bullet states the larger-of rule.
+- O41: kept (N38); the envelope reading is in `data/fdis_age_codes.csv`'s notes, checked, and `YOY` reads 0 there.
+- O42: kept (N38); the letters are in the CSV, checked.
+- O43: kept (N39).
+- O44: superseded (complement of 25.1 %).
+- O45: kept (N40).
+- O46: kept (N41).
+- O47: kept (N42).
+- O48: kept (N42).
+- O49: kept (N43); the join is implied by N38's "apart from the tables".
+- O50: kept (N44).
+- O51: kept (N45).
+- O52: kept (N46, N47).
+- O53: pointed (`scripts/0230-fdis-load.R` header states the signature, checked; the empty-catch detail is in the comment above the repeat block).
+- O54: kept (N48).
+- O55: pointed (`scripts/0230-fdis-load.R` header, checked).
+- O56: kept (N49).
+- O57: pointed (`scripts/0230-fdis-load.R` header, checked; first and last keys in N50).
+- O58: kept (N50).
+- O59: kept (N51); the stop is in `scripts/0230-fdis-load.R`'s code, checked.
+- O60: kept (N52).
+- O61: kept (N53).
+- O62: kept (N55).
+- O63: kept (N56).
+- O64: kept (N57).
+- O65: kept (N58).
+- O66: kept (N59).
+- O67: kept (N59).
+- O68: kept (N60).
+- O69: kept (N61).
+- O70: kept (N61).
+- O71: deleted by the owner's decision (probe prose).
+- O72: deleted by the owner's decision (probe prose); the tie row stays in the table.
+- O73: kept (N62).
+- O74: kept (N63).
+- O75: kept (N63, N64).
+- O76: kept (N65).
+- O77: kept (N66); "by their code" and "past a nearer stream" are defined in the Confirmed bullet.
+- O78: kept (N67).
+- O79: kept (N69).
+- O80: restated (N70).
+- O81: kept (N70); the two column names are not repeated and are not a caveat.
+- O82: kept (N68, N71).
+- O83: kept (N72).
+- O84: kept (N73).
+- O85: kept (N74).
+- O86: restated (N75: only the fished span bounds where a fish was caught).
+- O87: kept (N75).
+- O88: kept (N76).
+- O89: kept (N77).
+- O90: kept (N78).
+- O91: kept (N79).
+- O92: kept (N80).
+- O93: kept (N80).
+- O94: kept (N81).
+- O95: kept (N83).
+- O96: kept (N84).
+- O97: kept (N85).
+- O98: kept (N86).
+- O99: kept (N86).
+- O100: kept (N87).
+- O101: kept (N87).
+- O102: kept (N88).
+- O103: kept (N89).
+- O104: kept (N90).
+- O105: kept (N91).
+- O106: kept (N92).
+- O107: kept (N92, N93).
+- O108: kept (N94).
+- O109: kept (N95, N82).
+- O110: restated (N12, In brief).
+- O111: kept (N98, N99); boat electrofishing apart and the blank-method rule are stated in `R/fiss_visits.R` and `R/fiss_nfc.R`, checked.
+- O112: kept (N101).
+- O113: kept (N102); the fractional-total rule is in `scripts/0250`'s header, checked.
+- O114: kept in part (N103); the folding rule and Peamouth and Lamprey are in `scripts/0250`'s header, checked.
+- O115: kept (N104).
+- O116: kept (N104).
+- O117: kept (N104); the two quoted comments are examples.
+- O118: kept (N106); the examples of what a word rule miscounts are dropped, and NEWS.md records that it miscounts.
+- O119: kept (N105) and pointed (N107: `scripts/0250`'s header states `n_caught` is the fish in hand, checked). The file named for the blank-`n_caught` rule is finding 1.
+- O120: pointed (`scripts/0250`'s header states `n_seen` is not additive across methods, with 51767:8, checked).
+- O121: kept (N108).
+- O122: kept (N108).
+- O123: pointed (`R/fiss_nfc.R` states it, checked); its loss from the body is finding 2.
+- O124: kept (N109) and pointed (`R/fiss_nfc.R` states `nfc_source` and `fish_seen`, checked).
+- O125: kept (N110).
+- O126: kept (N111); the replaced 2026-12-01 build is superseded.
+- O127: kept (N111).
+- O128: kept (N111).
+- O129: kept (N111).
+- O130: kept (N111).
+- O131: kept (N112).
+- O132: kept (N113).
+
+### Totals
+
+- N: 113 verdicts; 111 ok, 2 WRONG (N105, N109). N106 is ok with a note under finding 1.
+- O: 132 verdicts; none LOST outright. O44 superseded; O71 and O72 deleted by the owner's decision; O53, O55, O57, O120 and O123 pointed; O8, O13, O80, O86 and O110 restated; the other 119 kept, some in part with the rest pointed as noted.

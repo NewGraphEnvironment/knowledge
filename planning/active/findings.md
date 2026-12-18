@@ -17,7 +17,7 @@ before #405's seen-fish material landed. About 713 words must go to reach the li
 
 ## Measured after the consolidation, 2026-12-18
 
-2,964 prose words after review rounds 1 and 2 (`research_check.sh`: OK). Largest sections: submission workbooks
+2,980 prose words after the review rounds (`research_check.sh`: OK). Largest sections: submission workbooks
 769 -> 516, measured against modelled 519 -> 495, placement 532 -> 439, counts by age code 386 -> 294, repeated
 surveys 279 -> 211.
 
