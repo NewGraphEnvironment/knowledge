@@ -78,6 +78,17 @@ fixed scripts, each tracked table against `BASE` stops on any column outside its
 effort equals a distinct-pass reading of the forms written without the package, site 17042:72 reads 327 s, and report
 17042's 144 estimated totals are kept as `n_estimated`. No database; it logs to `scripts/logs/fdis/`.
 
+`fiss_seen_candidates.R` finds the Step 2 rows whose comment may say fish were seen and not caught (#403): a wide
+case-insensitive word search over every comment of each report's owner group, written to `scripts/logs/fdis/` keyed as
+`data/fiss_seen_rows.csv` keys a row, with the rows found by their observation method marked. The list itself is read
+row by row from those candidates, one line per form row read, and is tracked; the search only says which rows to read.
+
+`fiss_seen_check.R` holds move 43's changes (#402, #403) to the tables they write. With `STAGE=baseline`, after `0220`,
+`0225` and `0250` rerun on the code before the fixes, the rerun reproduces the tracked tables at `BASE` (CSVs byte for
+byte bar the reconcile row naming the database, GeoPackages by content); by default, after the fixed scripts, each
+tracked table against `BASE` stops on any column outside its expected moves. No database; it logs to
+`scripts/logs/fdis/`.
+
 `minimal_network_check.R` sets two evidence builds of the same groups beside each other, one on link's full network and
 one on its minimal network (#120; `research/minimal_network_tuning.md`): the visits placed,
 the walks and outcomes, access per group, each visit's minimal parent, and with `STORED=TRUE` link's stored habitat km
@@ -93,11 +104,17 @@ script, and writes `inst/vignette-data/cut_points.rds`. The third names the stre
 the nearest town (Freshwater Atlas, BC Geographical Names), pinned to that bundle's md5.
 
 
-`store_key_map.R` writes `data/zotero_key_map.csv` (#338): one row per document of `fraser`, the one ragnar store cred
-did not build (`pine` and `peace` left the map when cred rebuilt them, #375, #376), joined to its Zotero group item and report id where one is found (`ambiguous`
-and `none` rows say where not), by the report id a harvest name carries, the attachment key a key-named file carries,
-or a checked list of the documents named by file name; and, for a copy that is not harvest-named of a report its
-store also holds under its harvest name, whether the two texts are the same
-document (`twin_same`, the only copies `0156` drops). It reads Zotero through cred's `crd_zot_snapshot()` and the
-stores read-only (`RAG_DIR=` to read them from another checkout), refuses to run with its own code uncommitted, and
-is rerun after any ingest into `fraser`, before `0154` and `0156`.
+`store_key_map.R` writes `data/zotero_key_map.csv` (#338, #374): one row per document of `fraser`, read from cred's
+item record (`cred_items`; the store must hold its documents and the record one to one), with its Zotero group item,
+citation key and report id, and its watershed group: the extent collections its item sits in (0153's), joined by `;`
+for an item in several, or `fraser` for one in `regions/fraser` and none of its extent collections. `0154` reads the report ids and groups from
+it, so it runs with no Zotero. It reads Zotero through cred's `crd_zot_snapshot()` and the store read-only (`RAG_DIR=`
+to read it from another checkout, `STORES=` for other cred-built stores, `OUT=` to write elsewhere), refuses to run with
+its own code uncommitted, and is rerun after any build or update of `fraser`, before `0154`.
+
+`store_rebuild_compare.R` set `fraser` rebuilt through cred beside the harvest store it replaced, document by document,
+before the push (#374): each harvest document paired with the rebuilt documents of its item by 5-word shingle overlap,
+the pairs under 0.5, the harvest documents and items with no rebuilt counterpart, the rebuilt documents by class, and
+the build list's PDFs cred skipped for want of text. It reads the harvest copy, the key map as written from it and
+the rebuilt store, so it runs only at a commit whose map is the harvest store's; its output is
+`scripts/logs/rag/20261215_0150_374_compare_fraser.txt`.

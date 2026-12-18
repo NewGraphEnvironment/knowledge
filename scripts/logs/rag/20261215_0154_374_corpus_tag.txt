@@ -1,0 +1,126 @@
+tagged 255 documents -> data/corpus_tags.csv
+
+tag frequency:
+.
+           habitat-recon                 riparian       crossing-inventory 
+                     105                       75                       67 
+           fish-sampling             nfc-evidence                hydrology 
+                      58                       58                       48 
+           water-quality        planning-priority restoration-prescription 
+                      44                       38                       33 
+        terrain-sediment      sensitivity-ranking               floodplain 
+                      23                       22                       15 
+            water-demand 
+                       8 
+
+table-dense (>=5 captions) but NEVER farmed — the 53762 class:
+ watershed_group_code report_id origin_kind n_table_captions
+                 FRAN     16181        cred               54
+                 FRAN     23817        cred               49
+                 LCHL       255        cred               34
+                 FRAN     48688        cred               30
+               fraser     51891        cred               25
+                 FRAN      3225        cred               23
+               fraser     56560        cred               22
+                 COTR      8563        cred               21
+               fraser     59199        cred               17
+                 NECR     58168        cred               17
+                 FRAN     58552        cred               17
+               fraser     24152        cred               16
+                 WILL     23772        cred               13
+                 COTR     53762        cred                9
+                 WILL     15950        cred                8
+                 FRAN      2564        cred                8
+                 NECR     61991        cred                7
+                 NECR      6918        cred                7
+                 FRAN     11420        cred                6
+                 COTR      8109        cred                6
+                 MCGR     63324        cred                5
+                                                                                       tags
+                                                        habitat-recon;riparian;nfc-evidence
+ crossing-inventory;restoration-prescription;riparian;sensitivity-ranking;planning-priority
+                                                      habitat-recon;hydrology;water-quality
+                                       habitat-recon;riparian;hydrology;sensitivity-ranking
+                                                                     habitat-recon;riparian
+                  habitat-recon;riparian;hydrology;fish-sampling;nfc-evidence;water-quality
+                                                  restoration-prescription;terrain-sediment
+                                                        riparian;hydrology;terrain-sediment
+                                                                         riparian;hydrology
+                               habitat-recon;hydrology;sensitivity-ranking;terrain-sediment
+                                                                         riparian;hydrology
+                      crossing-inventory;sensitivity-ranking;nfc-evidence;planning-priority
+                                                                                           
+                                hydrology;water-demand;sensitivity-ranking;terrain-sediment
+                                       crossing-inventory;sensitivity-ranking;fish-sampling
+                                                                                           
+                                                                    hydrology;fish-sampling
+                                                                    hydrology;water-quality
+                                                                                           
+                                                                               nfc-evidence
+                      crossing-inventory;riparian;hydrology;water-quality;planning-priority
+(21 documents with a known reportId; 11 more are dense+unfarmed but have no reportId — non-EcoCat references)
+
+SHARED REPORT IDS — one EcoCat report id on more than one document: 21 report(s), 21 extra document(s)
+ report_id
+     10629
+     10629
+       137
+       137
+       139
+       139
+       141
+       141
+       144
+       144
+       157
+       157
+     17353
+     17353
+      1888
+      1888
+      1889
+      1889
+       214
+       214
+                                                                                                                             file
+                                      storage/53U5JSTC/Isle_Pierre_Report_2001_1186351855221_00ac557ebf4d4f7c9b738a976634be78.pdf
+                                                 storage/X7TJ5PFR/note_to_user_1186351938435_00ac557ebf4d4f7c9b738a976634be78.pdf
+                                                                             storage/BBTIKWZ8/Report_1489385161296_9381499935.pdf
+                                                                    storage/F73N6WWR/Appendix3-Part1_1489386761944_9381499935.pdf
+                                     storage/IXUP974A/WatershedReport_Complete_1186346173224_e3c5cb857e584b848aeadbb7d0183981.pdf
+                                storage/VHIGE79P/301406ccl_vol7_lake126_report_1057858627951_bb38a4bbc20f44df9f3eb608bd9f0028.pdf
+                                storage/MVAAP4JK/Lake_rprt_cleslake_3944_draft_1057874377489_bf30f8699f694b919966d4909f79dc8c.pdf
+                                  storage/UZCGCIPK/chilako_3653ccl99_final_rpt_1057873818229_bf30f8699f694b919966d4909f79dc8c.pdf
+                                     storage/BERZX8E2/final_rprt_chilako_rpt99_1057952240689_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+                                       storage/75XQZF67/unnamed01100lchl_rpt99_1057952963781_3b843b146a9f4b44b1b1c7d33514cca7.pdf
+                                              storage/KTSVI8ME/colebank_report_1058308461823_f401c59b759d4f4fab73a6ba8cd99869.pdf
+                                                     storage/WBDUBF4Z/appendix_1058307614292_f401c59b759d4f4fab73a6ba8cd99869.pdf
+ storage/PKT9UFRP/300_Road_SKR_Consultants_Ltd_1259953468700_91546b09cf694c0e8da18e6a2984b52736d2da62c0e837647ac1c1700be99d30.pdf
+     storage/K9QICW33/300_Road_SKR_Field_Forms_1259953529136_91546b09cf694c0e8da18e6a2984b52736d2da62c0e837647ac1c1700be99d30.pdf
+                                                     storage/HGVFP7W3/3-93-9-1_1103304653254_4a67a6b1399f4baf9c70f4c646254263.pdf
+                                        storage/BN24GJW4/profile_cad_statement_1172185969772_499db3f5e96a40a4be38adc2a8deb412.pdf
+                                                       storage/EU4VUZ5P/5531-1_1103306139644_4a67a6b1399f4baf9c70f4c646254263.pdf
+                                        storage/BPNSU77M/profile_cad_statement_1171140791540_9c2ee25f397c4fd581e2ed8539716f1c.pdf
+                                                                                                   storage/HFS3AGJQ/WILL__214.pdf
+                                          storage/QLBT5RLP/301306_rpt_Complete_1186428365050_b39c5ee2ddeb4e6a9f03fd9718c9f70d.pdf
+ origin_kind watershed_group_code
+        cred                 LCHL
+        cred                 LCHL
+        cred                 COTR
+        cred                 COTR
+        cred                 LCHL
+        cred                 LCHL
+        cred                 LCHL
+        cred                 LCHL
+        cred                 LCHL
+        cred                 LCHL
+        cred                 COTR
+        cred                 COTR
+        cred                 FRAN
+        cred                 FRAN
+        cred                 COTR
+        cred                 COTR
+        cred                 NECR
+        cred                 NECR
+        cred            BOWR;WILL
+        cred            BOWR;WILL

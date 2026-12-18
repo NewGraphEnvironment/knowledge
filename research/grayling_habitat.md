@@ -1,13 +1,14 @@
 # What the literature and grayling capture records say about link's grayling `default`
 
 **Verified:** 2026-11-26 (the evidence); 2026-12-04 (the proposed baseline and its retune); 2026-12-06 (the workbook
-records, read again on the fixed effort read); 2026-12-07 (the workbook effort read per pass, #386) · **Issues:** #140,
-#280, #139, #281, #346, #359 (fold), #386 · **Produced by:**
+records, read again on the fixed effort read); 2026-12-07 (the workbook effort read per pass, #386); 2026-12-15 (the
+workbook records with fish seen and not caught left out, #403) · **Issues:** #140,
+#280, #139, #281, #346, #359 (fold), #386, #403 · **Produced by:**
 `data/literature_evidence.csv`'s GR rows (audited for meaning, `planning/archive/2026-11-issue-140-grayling-evidence/`),
 the six life history files from `research/grayling_forms.md` (`research/README.md` lists them), `data-raw/grayling_use.R`
 (`data/gr_use.csv`, log `scripts/logs/habitat/20261126_grayling_use.txt`), `data-raw/grayling_segments.R` (log
 `scripts/logs/habitat/20261126_grayling_segments.txt`), `data-raw/grayling_workbook_use.R` (`data/gr_use_workbook.csv`,
-log `scripts/logs/habitat/20261207_grayling_workbook.txt`); the baseline: `inst/method/baselines.csv`,
+log `scripts/logs/habitat/20261215_grayling_workbook.txt`); the baseline: `inst/method/baselines.csv`,
 `data-raw/baseline_repick.R` and `scripts/0320-tune-run.R`'s `START=register` (logs `scripts/logs/habitat/20261204_*`)
 · **Status:** evidence gathered; a baseline proposed to link (#280), not yet adopted.
 
@@ -156,29 +157,30 @@ the 1,580 visits were fished in July to September, and the 175 in May and June c
 
 ## What the fish data submission workbooks add
 
-`0250` keeps 388 workbook sites that record grayling, 1,100 fish in 23 reports, nearly all in the Upper Peace (308),
+`0250` keeps 386 workbook sites that caught grayling, 897 fish in 22 reports, nearly all in the Upper Peace (308),
 the Lower Peace, the Pine and the Halfway, as a presence species with no size class; 1,544 measured electrofished
 grayling were dropped as already in FDIS. The rest were caught mostly by boat electrofishing (236 sites), angling and
 methods recorded only by code (`RS`, `TN`). The tuning's reader takes effort from every backpack electrofishing row,
 each pass once, and withholds it where a pass's rows disagree on seconds, length or area (#346, #386): 20 of the 25
 backpack sites carry an effort and 15 the fished area it needs to score a visit. Boat
 electrofishing never scores: its seconds over a large-river reach do not compare with a wadeable site's (#345's plan
-gate).
+gate). Grayling only seen are not kept (#403): snorkel report 48876's two sites (200 and 2 fish) left, and 58778:3
+reads 1 caught where its form's total of 2 holds one seen.
 
 `data-raw/grayling_workbook_use.R` places each site on the published build's link segments, with its own Freshwater
 Atlas line's edge type, flow and width, and follows this file's population:
 
 | step | sites | fish |
 |---|---|---|
-| workbook sites with grayling | 388 | 1,100 |
-| on a Freshwater Atlas stream | 386 | 1,098 |
-| on a link segment | 315 | 986 |
-| in grayling's range | 315 | 986 |
-| on a stream-branch edge type | 13 | 104 |
-| not in a river polygon, wetland or lake | 13 | 104 |
-| no natural barrier downstream | 10 | 28 |
+| workbook sites with grayling | 386 | 897 |
+| on a Freshwater Atlas stream | 384 | 895 |
+| on a link segment | 313 | 783 |
+| in grayling's range | 313 | 783 |
+| on a stream-branch edge type | 13 | 103 |
+| not in a river polygon, wetland or lake | 13 | 103 |
+| no natural barrier downstream | 10 | 27 |
 
-300 of the 315 sites on a segment lie in double-line rivers, 245 on rivers of 5 m³/s or more; the 71 with no segment
+298 of the 313 sites on a segment lie in double-line rivers, 243 on rivers of 5 m³/s or more; the 71 with no segment
 lie on side channels and connectors. The 10 stream sites fall in the classes where FDIS's grayling were caught (eight
 at or under 3.49 %, all but one at or over 0.021 m³/s), and 5 carry the fished area the reader needs, though no tuning
 reads the workbook tables yet; one lies within 50 m of an FDIS visit on the same stream in the same month. They change nothing above or in

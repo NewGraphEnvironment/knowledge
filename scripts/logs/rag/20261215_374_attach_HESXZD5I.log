@@ -1,0 +1,38 @@
+# Script run (python3 from the repo root, GO=1, 2026-12-15, m4):
+#> # One-off for #374, decision 4a: attach report 16181's main PDF to HESXZD5I, which holds only its two .xls files.
+#> # Reads the item and the EcoCat page; uploads only with GO=1. Uses 0153's own helpers (page reader, selection, attach).
+#> import importlib.util, json, os, sys
+#> spec = importlib.util.spec_from_file_location("z0153", "scripts/0153-reports-to-zotero.py")
+#> z = importlib.util.module_from_spec(spec); spec.loader.exec_module(z)
+#> PARENT, RID = "HESXZD5I", 16181
+#> st, bd = z.api("GET", f"{z.BASE}/items/{PARENT}")
+#> assert st == 200, st
+#> d = json.loads(bd)["data"]
+#> print("item", PARENT, "|", d.get("title"), "|", d.get("extra"), "|", d.get("url"))
+#> assert str(RID) in (d.get("extra", "") + " " + d.get("url", "")), "item does not carry report 16181"
+#> held, empty, trashed = z.child_files(PARENT)
+#> print("held", held, "empty", empty, "trashed", trashed)
+#> title, author, year, docs = z.report_page(RID)
+#> print("page:", title, "|", author, "|", year)
+#> for u in docs: print("  doc", u)
+#> chosen, skipped = z.select_docs(docs)
+#> pdfs = [u for u in chosen if u.lower().endswith(".pdf")]
+#> print("main PDF by 0153's policy:", pdfs)
+#> assert len(pdfs) == 1, "no single main PDF"
+#> name = z.doc_name(pdfs[0])
+#> if name in held: sys.exit(f"{name} is already held")
+#> if os.environ.get("GO") != "1": sys.exit("dry run: set GO=1 to attach " + name)
+#> res = z.attach(PARENT, pdfs[0], name, exempt_size=True, held_md5={v: k for k, v in held.items()})
+#> print("attach", name, "->", res)
+#> print("held now", z.child_files(PARENT)[0])
+# Output:
+item HESXZD5I | 2008 Stream Assessment Assessment for Select Areas and Road Crossings within Nadina Forest District Scientific Fish Collection Permit SM08-45742 | EcoCat reportId: 16181
+acat_report_url: https://a100.gov.bc.ca/pub/acat/public/viewReport.do?reportId=16181 | https://a100.gov.bc.ca/pub/acat/public/viewReport.do?reportId=16181
+held {'SM08-45742_S178-S235_1243541461847_c1ec079a12789da0289fd8e02d6e8686723994b5612943161b593f14ede413fe.xls': 'be0278f1158d34d068371763cb0d4e63', 'SM08-45742_S1-S177_1243541428641_c1ec079a12789da0289fd8e02d6e8686723994b5612943161b593f14ede413fe.xls': 'f265d8baa382602e6cbe3de048583b87'} empty {} trashed set()
+page: 2008 Stream Assessment Assessment for Select Areas and Road Crossings within Nadina Forest District Scientific Fish Collection Permit SM08-45742 | Mac Jedrzejczyk; FINS Consulting Ltd. | 2009
+  doc https://a100.gov.bc.ca/pub/acat/documents/r16181/SM08-45742_1243537327928_dae56182e7a5091f6324b6025d5ab66706a6f75242d402c9e5032f34347d442a.pdf
+  doc https://a100.gov.bc.ca/pub/acat/documents/r16181/SM08-45742_S1-S177_1243541428641_c1ec079a12789da0289fd8e02d6e8686723994b5612943161b593f14ede413fe.xls
+  doc https://a100.gov.bc.ca/pub/acat/documents/r16181/SM08-45742_S178-S235_1243541461847_c1ec079a12789da0289fd8e02d6e8686723994b5612943161b593f14ede413fe.xls
+main PDF by 0153's policy: ['https://a100.gov.bc.ca/pub/acat/documents/r16181/SM08-45742_1243537327928_dae56182e7a5091f6324b6025d5ab66706a6f75242d402c9e5032f34347d442a.pdf']
+attach SM08-45742_1243537327928_dae56182e7a5091f6324b6025d5ab66706a6f75242d402c9e5032f34347d442a.pdf -> uploaded
+held now {'SM08-45742_1243537327928_dae56182e7a5091f6324b6025d5ab66706a6f75242d402c9e5032f34347d442a.pdf': '5c53270a5384b92648ff674af7c19abd', 'SM08-45742_S178-S235_1243541461847_c1ec079a12789da0289fd8e02d6e8686723994b5612943161b593f14ede413fe.xls': 'be0278f1158d34d068371763cb0d4e63', 'SM08-45742_S1-S177_1243541428641_c1ec079a12789da0289fd8e02d6e8686723994b5612943161b593f14ede413fe.xls': 'f265d8baa382602e6cbe3de048583b87'}

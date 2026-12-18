@@ -14,8 +14,8 @@ and the `habitat_modelling` store.
 The evidence table itself has since grown to 17 species codes (CH 296 rows, BT 183, CO 171, ST 163, GR 145, RB 88, WCT 64
 and fewer for the rest) and to temperature, flow, depth, velocity, fish length, groundwater, timing and passage
 variables. What each of those says is in its own file: `thermal_requirements.md`, `flow_requirements.md`,
-`access_gradients.md`, the bull trout and grayling life history files (`bull_trout_forms.md` and `grayling_forms.md`
-with their siblings), `coho_upper_fraser.md` and the species' `*_tuned.md` files (`README.md` lists them).
+`access_gradients.md`, the bull trout, grayling and coho life history files (`bull_trout_forms.md`, `grayling_forms.md`
+and `coho_spawning.md` with their siblings), `coho_upper_fraser.md` and the species' `*_tuned.md` files (`README.md` lists them).
 
 The intrinsic-potential models behind several of these sources (Rebellato, Cooney & Holzer, Busch, Agrawal, Woll),
 and how each sized streams, are in `ip_models.md` (#29). Their threshold rows here carry a `model_id`.

@@ -21,5 +21,5 @@ with_coords_placed_clipped,NA,1609 / 1608 / 411,TRUE,
 outside_group_fixable_by_zone_shift,NA,0,TRUE,
 nfc_na_no_step2,NA,91,TRUE,
 nfc_conflict_sites,NA,18,TRUE,a no-fish record beside a catch at the same site; not flagged nfc
-nfc_sites_listing_a_species,NA,0,TRUE,explicit zero counts; nfc_conflict sites are not flagged nfc
+nfc_sites_listing_a_species,NA,2,TRUE,explicit zero counts or species only seen; nfc_conflict sites are not flagged nfc
 clip_polygon_source,NA,fwapg,TRUE,

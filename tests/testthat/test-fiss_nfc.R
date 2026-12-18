@@ -106,3 +106,80 @@ test_that("knw_fiss_nfc() leaves estimates out of total_fish and nothing else (#
   expect_identical(out$nfc, c(FALSE, FALSE, FALSE))
   expect_identical(.knw_fiss_estimated(s2$site_key, s2$total_number), c(TRUE, TRUE, FALSE, FALSE, FALSE, FALSE))
 })
+
+# a line of data/fiss_seen_rows.csv for a form row, as .knw_fiss_seen() keys it (#403)
+seen_line <- function(s2, n_seen_in_total = "0", n_seen_beyond = NA, seen_species = NA) {
+  cbind(s2[, c("report_id", "site_key", "species", "sampling_method", "method_number", "haul_pass", "total_number",
+               "comments")],
+        n_rows = "1", n_seen_in_total = n_seen_in_total, n_seen_beyond = n_seen_beyond, seen_species = seen_species)
+}
+keyed <- function(d) cbind(report_id = sub(":.*", "", d$site_key), method_number = "1", d)
+
+test_that("knw_fiss_nfc() reads 51767:8's 7 rainbow trout, seen and not captured, as no fish caught (#403)", {
+  s2 <- keyed(s2_row("51767:8", "Rainbow Trout", "7", "631",
+                     comments = "Observed 7 rainbow trout, approximately 90-160mm FL. Not captured or measured."))
+  out <- knw_fiss_nfc(s2, codes, seen_line(s2, "7"))
+  expect_identical(out$any_caught, FALSE)
+  expect_identical(out$total_fish, 0)
+  expect_identical(out$species_caught, "")
+  expect_identical(out$species_list, "Rainbow Trout")
+  expect_identical(out$fish_seen, TRUE)
+  expect_identical(out$nfc, TRUE)
+  expect_identical(out$nfc_source, "seen")
+  # without the reading the 7 are caught, as before #403
+  out0 <- knw_fiss_nfc(s2, codes, seen_line(s2, "0"))
+  expect_identical(c(out0$any_caught, out0$total_fish, out0$nfc), c(TRUE, 7, FALSE))
+  expect_identical(out0$fish_seen, FALSE)
+})
+
+test_that("knw_fiss_nfc() takes the seen fish of a partly seen total out of total_fish only (#403)", {
+  s2 <- keyed(rbind(s2_row("58778:3", "Arctic Grayling", "2", "300", comments = "1 fish observed, 1 caught."),
+                    s2_row("58778:3", "Bull Trout", "3", "300")))
+  out <- knw_fiss_nfc(s2, codes, seen_line(s2[1, ], "1"))
+  expect_identical(out$total_fish, 4)
+  expect_identical(out$any_caught, TRUE)
+  expect_identical(out$species_caught, "Arctic Grayling; Bull Trout")
+  expect_identical(c(out$fish_seen, out$nfc), c(TRUE, FALSE))
+  out0 <- knw_fiss_nfc(s2, codes, seen_line(s2[1, ], "0"))
+  expect_identical(out0$total_fish, 5)
+})
+
+test_that("knw_fiss_nfc() keeps a no-fish row naming fish seen as submitted no fish, with fish_seen (#403)", {
+  s2 <- keyed(s2_row("42618:5", "No Fish Caught", NA, "500", comments = "One dead 15cm Rainbow Trout observed"))
+  out <- knw_fiss_nfc(s2, codes, seen_line(s2, "0", "1", "RB"))
+  expect_identical(c(out$nfc, out$fish_seen), c(TRUE, TRUE))
+  expect_identical(out$nfc_source, "submitted")
+  out0 <- knw_fiss_nfc(s2, codes, seen_line(s2, "0"))
+  expect_identical(out0$fish_seen, FALSE)
+})
+
+test_that("knw_fiss_nfc() reads a row whose method is an observation as seen, not caught (#403)", {
+  s2 <- keyed(rbind(s2_row("1:1", "Bull Trout", "2", sampling_method = "visual observation above water"),
+                    s2_row("1:2", "Bull Trout", "2", "300"),
+                    s2_row("1:2", "RB", "3", sampling_method = "VO"),
+                    # a species seen with no total: presence seen, not caught
+                    s2_row("1:3", "Bull Trout", NA, sampling_method = "swimming/snorkeling")))
+  out <- knw_fiss_nfc(s2, codes, seen_line(s2[1, ])[0, ])
+  expect_identical(out$any_caught, c(FALSE, TRUE, FALSE))
+  expect_identical(out$total_fish, c(0, 2, 0))
+  expect_identical(out$fish_seen, c(TRUE, TRUE, TRUE))
+  expect_identical(out$nfc, c(TRUE, FALSE, TRUE))
+  expect_identical(out$nfc_source, c("seen", NA, "seen"))
+  expect_identical(out$species_caught, c("", "Bull Trout", ""))
+})
+
+test_that("knw_fiss_nfc() without a seen list returns today's columns and values, fish_seen NA (#403)", {
+  s2 <- rbind(s2_row("a", "Rainbow Trout", "4", "300"), s2_row("b", "No Fish Caught", NA, "450"),
+              s2_row("c", "RB", "2", sampling_method = "VO"))
+  out <- knw_fiss_nfc(s2, codes)
+  expect_identical(out$fish_seen, rep(NA, 3))
+  # the observation row is caught, as before #403
+  expect_identical(out$any_caught, c(TRUE, FALSE, TRUE))
+  expect_identical(out$total_fish, c(4, 0, 2))
+  expect_identical(out$nfc_source, c(NA, "submitted", NA))
+  expect_identical(setdiff(names(out), "fish_seen"),
+                   c("site_key", "methods_used", "n_records", "total_ef_secs", "total_ef_len_m", "total_boat_ef_secs",
+                     "total_boat_ef_len_m", "max_soak_time", "total_fish", "fish_counted", "species_list",
+                     "any_no_fish", "any_caught", "species_caught", "effort_recorded", "comments_fish",
+                     "nfc_conflict", "nfc", "nfc_source"))
+})

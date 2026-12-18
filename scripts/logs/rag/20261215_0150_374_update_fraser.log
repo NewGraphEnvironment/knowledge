@@ -1,0 +1,61 @@
+42 of 339 members left out:
+  3CVKLDY8  NechakoWhiteSturgeonRecoveryInitiativeHome  (no live PDF)
+  3FKL3EGF  nfcpNechakoRiver  (no live PDF)
+  3IXV6JTY  recreationsitesandtrailsbcGroeneveldtrail  (no live PDF)
+  4FSAX9Q2  FraserBasinCouncilReportsGuidesToolkits  (no live PDF)
+  5PK63BDP  cbcnews2026BCconservation  (no live PDF)
+  6CRM75L3  NechakoWhiteSturgeonRecoveryInitiativeReports  (no live PDF)
+  7M8T75DG  KnightCreek2021  (no live PDF)
+  7STI6YTF  LandUseNechakoValley  (no live PDF)
+  878Y2GYY  hobson2004Scientificfish  (no live PDF)
+  8GXSFKX6  thetyee2026SalmonScientists  (no live PDF)
+  8XTF3JUI  theskeena2026OttawasRenewed  (no live PDF)
+  9FSDYDFC  UFFCAResourcePage  (no live PDF)
+  9Q4EJ8US  irvine2024EffectivenessMonitoring  (no live PDF)
+  BK582MVZ  fisheriesandoceanscanada2026PacificSalmon  (no live PDF)
+  BQ3LMJEF  MountTerryFoxPark  (no live PDF)
+  CRAWVTXN  newssGoldieCreek  (no live PDF)
+  DQMBW8JY  nechakoenvironmentandwaterstewardshipsocietyMurrayCreek  (no live PDF)
+  E9EUGTC8  UFFCAEndakoWeir  (no live PDF)
+  EDGIWFPJ  hikevalemount2023TeepeeCreek  (no live PDF)
+  EFHHSPYT  appliedaquaticresearch2006ScientificCollection  (no live PDF)
+  F5DME4BD  sprucecitywildlifeassociation2023SCWAHatchery  (no live PDF)
+  F8JEWPJJ  Upperfraserfisheriesconservationalliance  (no live PDF)
+  G2Q7CQ3X  cheslattacarriernationEnvironmentalStewardship  (no live PDF)
+  HMTAEEGP  godfreyson2010Scientificfish  (no live PDF)
+  HNSCFNMT  NechakoFisheriesConservationProgramHome  (no live PDF)
+  JZWVF9GA  irvine_schick2024Restoringfish  (no live PDF)
+  M8TEEW65  ResourceLibrary  (no live PDF)
+  MN67SBZ9  nechakowatershedroundtableWatershed  (no live PDF)
+  NY5ICJZ7  SockeyesalmonreturnWilliamsLakeWilliamsLakeTribune  (no live PDF)
+  P2PH9DQK  caledoniaramblershikingclub2025Mountterry  (no live PDF)
+  QCP22TFG  HollidayCreekArchProtectedArea  (no live PDF)
+  QUAR32Q9  impactassessmentagencyofcanada2024PacificSalmon  (no live PDF)
+  RLPY5SIU  tourismvalemountSpotSalmon  (no live PDF)
+  RNK37IM8  Chronology-NFCP.pdf  (standalone attachment, no keyed item in this build holds its file)
+  SBKCKGTD  salmonwatershedsprogram2025Spawnerabundance  (no live PDF)
+  U73GPRLM  FisheriesHabitat  (no live PDF)
+  ULD94GDP  cosewic2018COSEWICAssessment  (no live PDF)
+  WJ5TN2BG  upperfraserfisheriesconservationallianceSupportingEmergency  (no live PDF)
+  WTDKPXHD  MurrayCreek2022  (no live PDF)
+  WX9WU5FN  fisheriesandoceanscanada2026CanadasNature  (no live PDF)
+  XPNPB3AI  ChilakoRiverCorridorHeadwaterRestorationDemonstration  (no live PDF)
+  YZHA3UIJ  FisheriesSimpcw  (no live PDF)
+296 keys across 10 collections
+Taking several PDFs for 27 item(s): agraearthenvironmentallimited20021998Report (2), agraearthenvironmentalltd_1998120a (2), agraearthenvironmentalltd_1998Reconnaissance1 (2), agraearthenvironmentalltd_20001997Reconnaissance (2), agraearthenvironmentalltd_20011999Reconnaissance (2), aimecologicalconsultantsltd_1996CottonwoodRiver (2), aquaticresourcesltd_1999Reconnaissance1 (2), bcwatersurveysunitandcanada-bcfloodplainmappingprogram1984NechakoRiver (2), bcwatersurveysunitandcanada-bcfloodplainmappingprogram1996NaverHixon (2), canadianforestproductsltd_2005FishPassage (2), carmanahresearchltd_1998OverviewReport (2), cascadiabiologicalservices20021998Reconnaissance (2), cascadiabiologicalservicesltd_20021999Reconnaissance (2), cascadiabiologicalservicesltd_2002Reconnaissance1 (2), finsconsulting2002120000 (2), finsconsultingltd_2000Reconnaissance1a (2), guppyc_s_2006ConsolidatedMap (2), rjaforestryltd_1997FishFish (2), skr1999WatershedRestoration (2), skrconsultantsltd_1998FishFisha (2), skrconsultantsltd2007FishCollection (2), tritonenvironmentalconsultantsltd_1999Reconnaissance1b (2), tritonenvironmentalconsultantsltd_1999Reconnaissance1d (2), tritonenvironmentalconsultantsltd_2001Reconnaissance1 (2), tritonenvironmentalconsultantsltd_2002Reconnaissance1 (2), tritonenvironmentalconsultantsltd_2003Reconnaissance1a (2), westworthassociatesenvironmentalltd_IslePierre (2)
+Ingesting 93 PDF(s) into data/rag/fraser.duckdb
+The PDF <_io.BytesIO object at 0x16f3132e0> contains a metadata field indicating that it should not allow text extraction. Ignoring this field and proceeding. Use the check_extractable if you want to raise an error in this case
+Store updated: data/rag/fraser.duckdb | added: 25 | replaced: 0 | removed: 0 | kept: 230 | docs: 255 | chunks: 37829
+  Its md5 has changed: push it with crd_store_push(), or open it with crd_store_connect(verify = FALSE) until then, which would otherwise replace it with the copy the manifest describes. Reconnect any session that had it open.
+230 documents before, 255 after: 25 added, 0 dropped
+Updated data/rag/fraser.duckdb. It is not in the bucket until ACTION=push.
+Warning message:
+Skipped 68 PDF(s):
+  fishandwildlifebranch:vatamaniuckm_ValemountMcBride (fraser__13704.pdf): no text (markdown reader: no text; pdftools: no text)
+  skrconsultantsltd_2004Reconnaissance1 (54003-10_1522346493230_2344555551.pdf): no text (markdown reader: no text; pdftools: no text)
+  eskerconstructionmanagementinc_1997Level2 (BOWR__11611.pdf): no text (markdown reader: no text; pdftools: no text)
+  cezaryslugocki1999BowronWatershed (BOWR__11666.pdf): no text (markdown reader: no text; pdftools: no text)
+  kingstong_w_1977FisheriesMcGregor (MCGR__17934.pdf): no text (markdown reader: no text; pdftools: no text)
+  lheidlitennehband19991998Reconnaissance (MCGR__56178.pdf): no text (markdown reader: no text; pdftools: no text)
+  wightmanj_c_1976CluculzCreek (Wightman1976_1248105771445_a2ed2d5de2dd3fdfa9ff5a5ade5ee41c76497ee8dabc362baaaf7b0d2bec7194.pdf): no text (markdown reader: no text; pdftools: no text)
+  walsh;newton1977ReconnaissanceSurvey (Recon_Wingdam_1977_1361976477768_e50311ce9f [... truncated] 

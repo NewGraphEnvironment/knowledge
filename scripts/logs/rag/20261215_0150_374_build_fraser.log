@@ -1,0 +1,412 @@
+42 of 339 members left out:
+  3CVKLDY8  NechakoWhiteSturgeonRecoveryInitiativeHome  (no live PDF)
+  3FKL3EGF  nfcpNechakoRiver  (no live PDF)
+  3IXV6JTY  recreationsitesandtrailsbcGroeneveldtrail  (no live PDF)
+  4FSAX9Q2  FraserBasinCouncilReportsGuidesToolkits  (no live PDF)
+  5PK63BDP  cbcnews2026BCconservation  (no live PDF)
+  6CRM75L3  NechakoWhiteSturgeonRecoveryInitiativeReports  (no live PDF)
+  7M8T75DG  KnightCreek2021  (no live PDF)
+  7STI6YTF  LandUseNechakoValley  (no live PDF)
+  878Y2GYY  hobson2004Scientificfish  (no live PDF)
+  8GXSFKX6  thetyee2026SalmonScientists  (no live PDF)
+  8XTF3JUI  theskeena2026OttawasRenewed  (no live PDF)
+  9FSDYDFC  UFFCAResourcePage  (no live PDF)
+  9Q4EJ8US  irvine2024EffectivenessMonitoring  (no live PDF)
+  BK582MVZ  fisheriesandoceanscanada2026PacificSalmon  (no live PDF)
+  BQ3LMJEF  MountTerryFoxPark  (no live PDF)
+  CRAWVTXN  newssGoldieCreek  (no live PDF)
+  DQMBW8JY  nechakoenvironmentandwaterstewardshipsocietyMurrayCreek  (no live PDF)
+  E9EUGTC8  UFFCAEndakoWeir  (no live PDF)
+  EDGIWFPJ  hikevalemount2023TeepeeCreek  (no live PDF)
+  EFHHSPYT  appliedaquaticresearch2006ScientificCollection  (no live PDF)
+  F5DME4BD  sprucecitywildlifeassociation2023SCWAHatchery  (no live PDF)
+  F8JEWPJJ  Upperfraserfisheriesconservationalliance  (no live PDF)
+  G2Q7CQ3X  cheslattacarriernationEnvironmentalStewardship  (no live PDF)
+  HMTAEEGP  godfreyson2010Scientificfish  (no live PDF)
+  HNSCFNMT  NechakoFisheriesConservationProgramHome  (no live PDF)
+  JZWVF9GA  irvine_schick2024Restoringfish  (no live PDF)
+  M8TEEW65  ResourceLibrary  (no live PDF)
+  MN67SBZ9  nechakowatershedroundtableWatershed  (no live PDF)
+  NY5ICJZ7  SockeyesalmonreturnWilliamsLakeWilliamsLakeTribune  (no live PDF)
+  P2PH9DQK  caledoniaramblershikingclub2025Mountterry  (no live PDF)
+  QCP22TFG  HollidayCreekArchProtectedArea  (no live PDF)
+  QUAR32Q9  impactassessmentagencyofcanada2024PacificSalmon  (no live PDF)
+  RLPY5SIU  tourismvalemountSpotSalmon  (no live PDF)
+  RNK37IM8  Chronology-NFCP.pdf  (standalone attachment, no keyed item in this build holds its file)
+  SBKCKGTD  salmonwatershedsprogram2025Spawnerabundance  (no live PDF)
+  U73GPRLM  FisheriesHabitat  (no live PDF)
+  ULD94GDP  cosewic2018COSEWICAssessment  (no live PDF)
+  WJ5TN2BG  upperfraserfisheriesconservationallianceSupportingEmergency  (no live PDF)
+  WTDKPXHD  MurrayCreek2022  (no live PDF)
+  WX9WU5FN  fisheriesandoceanscanada2026CanadasNature  (no live PDF)
+  XPNPB3AI  ChilakoRiverCorridorHeadwaterRestorationDemonstration  (no live PDF)
+  YZHA3UIJ  FisheriesSimpcw  (no live PDF)
+296 keys across 10 collections
+Taking several PDFs for 3 item(s): agraearthenvironmentalltd_1998120a (2), cascadiabiologicalservicesltd_20021999Reconnaissance (2), cascadiabiologicalservicesltd_2002Reconnaissance1 (2)
+Ingesting 298 PDF(s) into data/rag/fraser.duckdb
+Installed 48 packages in 634ms
+Installed 48 packages in 705ms
+Installed 48 packages in 660ms
+Installed 48 packages in 696ms
+Installed 48 packages in 579ms
+Installed 48 packages in 711ms
+Installed 48 packages in 710ms
+Installed 48 packages in 714ms
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+The PDF <_io.BytesIO object at 0x151a2fa60> contains a metadata field indicating that it should not allow text extraction. Ignoring this field and proceeding. Use the check_extractable if you want to raise an error in this case
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Ignoring (part of) ToUnicode map because the PDF data does not conform to the format. This could result in (cid) values in the output. The start and end byte have different lengths.
+Read with pdftools, because markitdown could not:
+  bcwatersurveysunitandcanada-bcfloodplainmappingprogram1996NaverHixon (3-93-9-1_1103304653254_4a67a6b1399f4baf9c70f4c646254263.pdf): no text
+  guppyc_s_2006ConsolidatedMap (93A116_1162509708456_1e3b7eb7e57248868cef870805ef099b.pdf): no text
+  bcwatersurveysunitandcanada-bcfloodplainmappingprogram1997ChilakoRiver (3-93-1-1_1099599869549_f0565094b5e04a8c8003e2a04804eeae.pdf): no text
+  bcwatersurveysunitandcanada-bcfloodplainmappingprogram1984NechakoRiver (5531-1_1103306139644_4a67a6b1399f4baf9c70f4c646254263.pdf): no text
+Store built: data/rag/fraser.duckdb | docs: 230 | chunks: 32502 | model: nomic-embed-text
+272 documents before, 230 after: 230 added, 272 dropped
+dropped:
+  <scratch>/harvest_ufra/WILL__34084.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__23005.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__257.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__51883.pdf
+  <scratch>/harvest_cotr/COTR__31019.pdf
+  <scratch>/harvest_cotr/COTR__12671.pdf
+  <scratch>/harvest_cotr/COTR__8563.pdf
+  <scratch>/harvest_cotr/COTR__51903.pdf
+  <scratch>/harvest_nechako/FRAN__53969.pdf
+  <scratch>/harvest_nechako/FRAN__54000.pdf
+  <scratch>/harvest_nechako/LCHL__16265.pdf
+  <scratch>/harvest_nechako/FRAN__2564.pdf
+  <scratch>/harvest_nechako/LCHL__141.pdf
+  <scratch>/harvest_nechako/FRAN__11420.pdf
+  <scratch>/harvest_nechako/FRAN__3192.pdf
+  <scratch>/harvest_pscis/UFRA__24169.pdf
+  data/rag/_pdfs/fraser/KAW3R6X7.pdf
+  data/rag/_pdfs/fraser/PF66XB2S.pdf
+  data/rag/_pdfs/fraser/TUDPII2U.pdf
+  <scratch>/harvest_ufra/fraser__7401.pdf
+  <scratch>/harvest_ufra/fraser__14399.pdf
+  <scratch>/harvest_ufra/fraser__62833.pdf
+  <scratch>/harvest_ufra/fraser__8374.pdf
+  <scratch>/harvest_ufra/fraser__59199.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__11425.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__11639.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__56178.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__57966.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__52264.pdf
+  <scratch>/harvest_cotr/COTR__49272.pdf
+  <scratch>/harvest_cotr/COTR__54188.pdf
+  <scratch>/harvest_cotr/COTR__52094.pdf
+  <scratch>/harvest_nechako/NECR__1889.pdf
+  <scratch>/harvest_nechako/FRAN__3378.pdf
+  <scratch>/harvest_nechako/NECR__6918.pdf
+  <scratch>/harvest_nechako/FRAN__3165.pdf
+  <scratch>/harvest_nechako/FRAN__10218.pdf
+  data/rag/_pdfs/fraser/CVEAJS5T.pdf
+  <scratch>/harvest_ufra/fraser__7403.pdf
+  <scratch>/harvest_ufra/WILL__50967.pdf
+  <scratch>/harvest_ufra/UFRA__17681.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__11418.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__11450.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__63324.pdf
+  <scratch>/harvest_cotr/COTR__34096.pdf
+  <scratch>/harvest_cotr/COTR__57915.pdf
+  <scratch>/harvest_cotr/COTR__52191.pdf
+  <scratch>/harvest_nechako/FRAN__53957.pdf
+  <scratch>/harvest_nechako/FRAN__59949.pdf
+  <scratch>/harvest_nechako/LCHL__16451.pdf
+  <scratch>/harvest_nechako/NECR__62087.pdf
+  <scratch>/harvest_nechako/FRAN__3230.pdf
+  <scratch>/harvest_nechako/FRAN__13641.pdf
+  <scratch>/harvest_nechako/FRAN__29525.pdf
+  <scratch>/harvest_ufra/WILL__53562.pdf
+  <scratch>/harvest_ufra/TABR__10630.pdf
+  <scratch>/harvest_ufra/TABR__17682.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__55064.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__13635.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__63077.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__51909.pdf
+  <scratch>/harvest_cotr/COTR__58256.pdf
+  <scratch>/harvest_cotr/COTR__53762.pdf
+  <scratch>/harvest_cotr/COTR__1608.pdf
+  <scratch>/harvest_nechako/FRAN__12091.pdf
+  <scratch>/harvest_nechako/FRAN__15958.pdf
+  <scratch>/harvest_nechako/FRAN__53546.pdf
+  <scratch>/harvest_nechako/FRAN__53963.pdf
+  <scratch>/harvest_nechako/FRAN__3379.pdf
+  <scratch>/harvest_nechako/LCHL__144.pdf
+  <scratch>/harvest_nechako/NECR__12426.pdf
+  <scratch>/harvest_nechako/LCHL__270.pdf
+  <scratch>/harvest_nechako/LCHL__15940.pdf
+  <scratch>/harvest_nechako/NECR__13559.pdf
+  <scratch>/harvest_nechako/FRAN__3360.pdf
+  <scratch>/harvest_nechako/FRAN__3366.pdf
+  data/rag/_pdfs/fraser/Y9U6IBK8.pdf
+  <scratch>/harvest_ufra/WILL__10110.pdf
+  <scratch>/harvest_ufra/fraser__24152.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__34087.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__24085.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__156.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__10632.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__37282.pdf
+  <scratch>/harvest_cotr/COTR__9099.pdf
+  <scratch>/harvest_cotr/COTR__32532.pdf
+  <scratch>/harvest_cotr/COTR__271.pdf
+  <scratch>/harvest_nechako/FRAN__13974.pdf
+  <scratch>/harvest_nechako/NECR__13481.pdf
+  <scratch>/harvest_nechako/FRAN__7489.pdf
+  <scratch>/harvest_nechako/FRAN__3377.pdf
+  data/rag/_pdfs/fraser/P69J24RE.pdf
+  data/rag/_pdfs/fraser/YTCN6MN8.pdf
+  <scratch>/harvest_ufra/WILL__20475.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__11423.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__11611.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__24141.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__24181.pdf
+  <scratch>/harvest_cotr/COTR__51946.pdf
+  <scratch>/harvest_cotr/COTR__52413.pdf
+  <scratch>/harvest_cotr/COTR__54206.pdf
+  <scratch>/harvest_nechako/FRAN__54069.pdf
+  <scratch>/harvest_nechako/FRAN__17353.pdf
+  <scratch>/harvest_nechako/FRAN__37269.pdf
+  <scratch>/harvest_ufra/fraser__19665.pdf
+  <scratch>/harvest_ufra/fraser__52402.pdf
+  <scratch>/harvest_ufra/fraser__52447.pdf
+  <scratch>/harvest_ufra/TABR__14725.pdf
+  <scratch>/harvest_ufra/UFRA__17483.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__23056.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__8313.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__8550.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__52620.pdf
+  <scratch>/harvest_cotr/COTR__52536.pdf
+  <scratch>/harvest_nechako/FRAN__2824.pdf
+  <scratch>/harvest_nechako/FRAN__23817.pdf
+  <scratch>/harvest_nechako/FRAN__42699.pdf
+  <scratch>/harvest_nechako/FRAN__3225.pdf
+  <scratch>/harvest_nechako/FRAN__53914.pdf
+  <scratch>/harvest_nechako/FRAN__53967.pdf
+  <scratch>/harvest_nechako/FRAN__53829.pdf
+  <scratch>/harvest_nechako/FRAN__54048.pdf
+  <scratch>/harvest_nechako/FRAN__8247.pdf
+  <scratch>/harvest_nechako/NECR__10166.pdf
+  <scratch>/harvest_nechako/LCHL__226.pdf
+  <scratch>/harvest_nechako/FRAN__9311.pdf
+  <scratch>/harvest_nechako/FRAN__58552.pdf
+  <scratch>/harvest_nechako/NECR__58168.pdf
+  <scratch>/harvest_ufra/fraser__54190.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__11649.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__18310.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__51911.pdf
+  <scratch>/harvest_cotr/COTR__1888.pdf
+  <scratch>/harvest_cotr/COTR__52422.pdf
+  <scratch>/harvest_nechako/FRAN__42690.pdf
+  <scratch>/harvest_nechako/FRAN__53732.pdf
+  <scratch>/harvest_nechako/FRAN__53968.pdf
+  <scratch>/harvest_nechako/FRAN__59953.pdf
+  <scratch>/harvest_nechako/LCHL__16409.pdf
+  <scratch>/harvest_nechako/NECR__16594.pdf
+  <scratch>/harvest_nechako/NECR__15046.pdf
+  <scratch>/harvest_nechako/FRAN__59215.pdf
+  <scratch>/harvest_nechako/NECR__24366.pdf
+  data/rag/_pdfs/fraser/KB8IS939.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__11430.pdf
+  <scratch>/harvest_cotr/COTR__52426.pdf
+  <scratch>/harvest_cotr/COTR__62266.pdf
+  <scratch>/harvest_nechako/FRAN__20417.pdf
+  <scratch>/harvest_nechako/FRAN__15959.pdf
+  <scratch>/harvest_nechako/FRAN__54049.pdf
+  <scratch>/harvest_nechako/FRAN__3239.pdf
+  <scratch>/harvest_nechako/FRAN__2477.pdf
+  <scratch>/harvest_pscis/FRAS__51884.pdf
+  <scratch>/harvest_ufra/WILL__59227.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__11647.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__163.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__52425.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__50797.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__19694.pdf
+  <scratch>/harvest_cotr/COTR__7400.pdf
+  <scratch>/harvest_cotr/COTR__52395.pdf
+  <scratch>/harvest_cotr/COTR__157.pdf
+  <scratch>/harvest_nechako/FRAN__26163.pdf
+  <scratch>/harvest_nechako/LCHL__16262.pdf
+  <scratch>/harvest_nechako/FRAN__3223.pdf
+  <scratch>/harvest_nechako/FRAN__3238.pdf
+  <scratch>/harvest_nechako/FRAN__515.pdf
+  data/rag/_pdfs/fraser/6RTZFCUJ.pdf
+  <scratch>/harvest_ufra/WILL__214.pdf
+  <scratch>/harvest_ufra/UFRA__19681.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__43999.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__51910.pdf
+  <scratch>/harvest_cotr/COTR__53777.pdf
+  <scratch>/harvest_nechako/FRAN__53959.pdf
+  <scratch>/harvest_nechako/FRAN__265.pdf
+  <scratch>/harvest_nechako/FRAN__54051.pdf
+  <scratch>/harvest_nechako/NECR__14293.pdf
+  <scratch>/harvest_nechako/FRAN__8246.pdf
+  <scratch>/harvest_nechako/NECR__61202.pdf
+  <scratch>/harvest_nechako/FRAN__51299.pdf
+  <scratch>/harvest_nechako/LCHL__229.pdf
+  <scratch>/harvest_nechako/LCHL__139.pdf
+  data/rag/_pdfs/fraser/739GVVR4.pdf
+  <scratch>/harvest_ufra/fraser__12119.pdf
+  <scratch>/harvest_ufra/fraser__13704.pdf
+  <scratch>/harvest_ufra/fraser__14397.pdf
+  <scratch>/harvest_ufra/fraser__52440.pdf
+  <scratch>/harvest_ufra/fraser__54191.pdf
+  <scratch>/harvest_ufra/WILL__52388.pdf
+  <scratch>/harvest_ufra/fraser__56560.pdf
+  <scratch>/harvest_ufra/fraser__54210.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__11422.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__24178.pdf
+  <scratch>/harvest_cotr/COTR__16465.pdf
+  <scratch>/harvest_cotr/COTR__34095.pdf
+  <scratch>/harvest_cotr/COTR__52263.pdf
+  <scratch>/harvest_cotr/COTR__18276.pdf
+  <scratch>/harvest_cotr/COTR__52542.pdf
+  <scratch>/harvest_cotr/COTR__9027.pdf
+  <scratch>/harvest_cotr/COTR__54304.pdf
+  <scratch>/harvest_cotr/COTR__43864.pdf
+  <scratch>/harvest_nechako/FRAN__53961.pdf
+  <scratch>/harvest_nechako/FRAN__19417.pdf
+  <scratch>/harvest_nechako/LCHL__1820.pdf
+  <scratch>/harvest_nechako/LCHL__255.pdf
+  <scratch>/harvest_nechako/LCHL__10629.pdf
+  <scratch>/harvest_nechako/FRAN__54393.pdf
+  <scratch>/harvest_nechako/FRAN__16181.pdf
+  data/rag/_pdfs/fraser/4MDHVE3X.pdf
+  data/rag/_pdfs/fraser/BBV9ASC8.pdf
+  data/rag/_pdfs/fraser/MEIE2K79.pdf
+  data/rag/_pdfs/fraser/2FIJXQRT.pdf
+  data/rag/_pdfs/fraser/AR3EUPPU.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__11652.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__17934.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__52313.pdf
+  <scratch>/harvest_cotr/COTR__8420.pdf
+  <scratch>/harvest_cotr/COTR__52364.pdf
+  <scratch>/harvest_cotr/COTR__54067.pdf
+  <scratch>/harvest_cotr/COTR__54202.pdf
+  <scratch>/harvest_nechako/FRAN__53706.pdf
+  <scratch>/harvest_nechako/FRAN__19423.pdf
+  <scratch>/harvest_nechako/FRAN__53977.pdf
+  <scratch>/harvest_nechako/FRAN__54052.pdf
+  <scratch>/harvest_nechako/NECR__25476.pdf
+  <scratch>/harvest_nechako/FRAN__3222.pdf
+  <scratch>/harvest_nechako/FRAN__3232.pdf
+  <scratch>/harvest_nechako/FRAN__3456.pdf
+  <scratch>/harvest_nechako/NECR__24373.pdf
+  <scratch>/harvest_ufra/WILL__23772.pdf
+  <scratch>/harvest_ufra/fraser__40164.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__11666.pdf
+  <scratch>/harvest_bowr_mcgr/MCGR__24184.pdf
+  <scratch>/harvest_cotr/COTR__166.pdf
+  <scratch>/harvest_cotr/COTR__17718.pdf
+  <scratch>/harvest_nechako/FRAN__53922.pdf
+  <scratch>/harvest_nechako/FRAN__54004.pdf
+  <scratch>/harvest_nechako/FRAN__23667.pdf
+  <scratch>/harvest_nechako/FRAN__55814.pdf
+  <scratch>/harvest_nechako/FRAN__48688.pdf
+  <scratch>/harvest_nechako/FRAN__3455.pdf
+  <scratch>/harvest_nechako/FRAN__521.pdf
+  data/rag/_pdfs/fraser/FR6HJR2X.pdf
+  data/rag/_pdfs/fraser/TUNRPMWC.pdf
+  <scratch>/harvest_ufra/WILL__52101.pdf
+  <scratch>/harvest_ufra/fraser__51891.pdf
+  <scratch>/harvest_ufra/WILL__51980.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__11657.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__8314.pdf
+  <scratch>/harvest_cotr/COTR__35661.pdf
+  <scratch>/harvest_cotr/COTR__62268.pdf
+  <scratch>/harvest_cotr/COTR__52541.pdf
+  <scratch>/harvest_nechako/NECR__11556.pdf
+  <scratch>/harvest_nechako/NECR__62942.pdf
+  <scratch>/harvest_nechako/FRAN__2313.pdf
+  <scratch>/harvest_nechako/FRAN__23111.pdf
+  <scratch>/harvest_nechako/FRAN__41337.pdf
+  <scratch>/harvest_ufra/UFRA__19689.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__11640.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__8323.pdf
+  <scratch>/harvest_bowr_mcgr/BOWR__35014.pdf
+  <scratch>/harvest_cotr/COTR__8109.pdf
+  <scratch>/harvest_cotr/COTR__53654.pdf
+  <scratch>/harvest_cotr/COTR__137.pdf
+  <scratch>/harvest_nechako/FRAN__11426.pdf
+  <scratch>/harvest_nechako/FRAN__54003.pdf
+  <scratch>/harvest_nechako/LCHL__3090.pdf
+  <scratch>/harvest_nechako/LCHL__55063.pdf
+  <scratch>/harvest_nechako/NECR__16452.pdf
+  <scratch>/harvest_nechako/FRAN__3219.pdf
+  <scratch>/harvest_nechako/LCHL__15355.pdf
+  <scratch>/harvest_nechako/LCHL__15924.pdf
+Built data/rag/fraser.duckdb. It is not in the bucket until ACTION=push.
+Warning messages:
+1: Skipping 1 missing file(s): macjedrzejczyk;finsconsultingltd_20092008Stream 
+2: Skipped 68 PDF(s):
+  r_e_grahamengineeringltd_1997AccessManagement (fraser__11418.pdf): no text (markdown reader: no text; pdftools: no text)
+  finsconsultingltd_2004Reconnaissance1_20000 (Reconnaissance1_20,000FishandFishHabitatInventory_1519754200865_9753014851.pdf): no text (markdown reader: no text; pdftools: no text)
+  littlebob1986NadinaRiver (NadinaRiverMooseHabitatEnhancement_1666825032559_A4DE7D9F79.pdf): no text (markdown reader: no text; pdftools: no text)
+  cezaryslugockieraforforestryltd_2002WorkCompletion (fraser__11430.pdf): no text (markdown reader: no text; pdftools: no text)
+  ministryofenvironmentstaffAnglingResults (1_1542065728112_2059026295.pdf): no text (markdown reader: no text; pdftools: no text)
+  skrconsultantsltd_2006Reconnaissance1_20000 (Reconnaissance1_20,000FishandFishHabitatInventory_1519172880815_9172139587.pdf): no text (markdown reader: no text; pdftools: no text)
+  aquaticresourcesltd_1999Reconnaissance1 (interp1_1125418423567_6223cd269e9e4ba3b386da [... truncated] 

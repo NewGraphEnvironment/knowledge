@@ -1,7 +1,7 @@
 # knowledge
 
 Watershed-group fisheries background for British Columbia: the past-report corpus (EcoCat
-harvest → Zotero → ragnar store → content tags), provincial fish records (FISS data submissions
+reports filed to Zotero → ragnar stores built by cred → content tags), provincial fish records (FISS data submissions
 and the FDIS electrofishing export), the cited habitat literature, and the habitat thresholds
 tested against them. The unit of work is the **watershed group**; downstream report and model
 repos consume snapshots from here instead of carrying the pipeline.
@@ -132,12 +132,16 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   the root) and `cred`. Legacy literals in scripts are fixed forward as they are touched.
 - `data/<wsg>/` — per-group snapshots (csv/md) and small spatial deliverables (gpkg/kml). Tracked.
 - `data/` root — cross-group tier: `corpus_tags.csv`, `priority_farmed_all.csv`,
-  `zotero_key_map.csv` (`data-raw/store_key_map.R`: one row per document of `fraser`, joined to its Zotero item where
-  one is found, #338; `pine` and `peace` left it when cred rebuilt them, #375, #376), `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
+  `zotero_key_map.csv` (`data-raw/store_key_map.R`: one row per document of `fraser`, read from cred's item record,
+  with its Zotero item, report id and watershed group, which `0154` reads; #338, #374), `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
   no-fish sites of every group `0220` parsed, and one polygon per group with its counts, each row stamped with the
-  commit that built them; report repos read them from the raw URL at a commit, #248), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35),
+  commit that built them; report repos read them from the raw URL at a commit, #248; a site whose only fish were seen
+  is in it, and `fish_seen`, not `nfc_source`, marks every site where fish were seen, #403), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35),
   `fiss_site_species.csv` (every workbook site × species × method `0250` reads, all species, with its dates, UTM and
-  FDIS judgement) and `fiss_bcfishobs_class.csv` (each workbook site × species classed against bcfishobs by
+  FDIS judgement; `n_caught` the fish in hand and `n_seen` the fish seen and not caught, #403), `fiss_seen_rows.csv` (the
+  Step 2 rows a word search over the comments finds, bar those recorded by an observation method, one line per form row
+  read with its reading: the fish of its total seen and those it names beyond it, often none;
+  `data-raw/fiss_seen_candidates.R` finds the rows to read, #403) and `fiss_bcfishobs_class.csv` (each workbook site × species classed against bcfishobs by
   `knw_bcfishobs_match_workbook()`, one row per unit and matched record; `data-raw/workbook_bcfishobs_class.R`, #333; a
   fresh bcfishobs load's reading is `fiss_bcfishobs_class_<yyyymmdd>.csv`, #384), `life_history_timing.csv` (seeded by `0260`,
   then hand-edited; read with `knw_timing_read()`), `literature_evidence.csv` (cited habitat-threshold
@@ -154,6 +158,11 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `bt_spawn_evidence.csv` (BT spawner-evidence rates by gradient class; `0293`, `research/bt_spawning.md`),
   `ch_mad_use.csv` (CH detection by wet's MAD class and, on small streams, by distance to a large river,
   from FDIS visits; `0294`-`0295`, `research/chinook_stream_size.md`),
+  `window_low_flow_gauge_years.csv`, `window_low_flow_gauges.csv` and `window_low_flow_run.csv` (each life-stage
+  window's mean, 7-day minimum and minimum by year at every natural HYDAT gauge in the lon/lat box wet pools for each
+  timing group, approved days only; the summary per gauge and window against the 1981–2010 normal, with the group the
+  gauge lies in and wet's lake-outlet flag; and the run record naming the HYDAT release and wet's commit;
+  `data-raw/window_low_flow.R`, `research/window_low_flow.md`, #227),
   `gr_use.csv` (GR detection by gradient, channel width and MAD class on the tuning's own GR rearing population,
   effort-corrected, with stream-bootstrap intervals; `data-raw/grayling_use.R`, `research/grayling_habitat.md`, #140),
   `ch_rule_{tune,curves,flips,compare,checks,change}.csv` (the tuned CH rearing rule: every rule's held-out
@@ -294,16 +303,20 @@ with the repo; a project `.Renviron` would replace the user's, see Database acce
 `~/.Rprofile` the same way, so ours sources it first: on CI that file holds the Posit binary repository `setup-r` writes, and
 without it every package built from CRAN source (#94). `cred::crd_store_connect("<store>")` pulls
 and md5-verifies; `cred::crd_store_push()` uploads and merges the `log.json` manifest. After a
-local write (`0152` ingest, `0156` dedup) the local md5 no longer matches the manifest, and the
+local write (a build or an update) the local md5 no longer matches the manifest, and the
 next `verify = TRUE` connect **replaces the local file with the bucket copy**. Push first.
 A push that failed partway (a dropped connection) leaves the same state, so read each push's result before any verified
 connect: #172's reconnect after one replaced an updated `habitat_modelling` with the older bucket copy. To bring a
 cred-built store up to date after a library change, `0150 ACTION=update` with the store's whole build list
 (`scripts/README.md`): cred's `crd_store_update()` drops every document outside the keys it is given, so `0150` refuses
-a store holding any document from outside Zotero storage (`fraser`). From cred 0.8.1 an update
+a store holding any document from outside Zotero storage (a harvest store, as `fraser` was until #374). From cred 0.8.1 an update
 writes the store into a fresh file, the size a fresh build would be (NewGraphEnvironment/cred#48; before it, #194's
 updates left 32 to 76 % of their blocks free, `habitat_modelling` 3.6 GiB holding 0.9, and an updated store was rebuilt
 before its push); `scripts/README.md`'s `ACTION=update` bullet says what a rebuild reads that an update does not.
+
+Every build and update needs the PDF reader held, `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"`: from 0.1.6
+`markitdown`, which `ragnar` takes unpinned, runs the words of a two-column page together, and nothing reports it
+(#420; `scripts/README.md`).
 
 `crd_store_build()` reads the local `~/Zotero/zotero.sqlite`, takes the Better BibTeX citation keys it is given, and
 names each document by its attachment's path (`storage/<attachment key>/<file>`), which `crd_search()` resolves back to
@@ -311,13 +324,14 @@ a citation key. From cred 0.13.0 it also records each document's parent item, li
 and `0150 ACTION=check` (`crd_store_check()`) compares that record with Zotero now: a store built before reads
 `not_recorded` until it is rebuilt or updated, and an update records kept documents' items but reads no page range
 (nor a newer item version: a kept document whose item was edited reads `changed` until a rebuild, #357, #382). The path stays the document's
-identity. That is a different identity from the harvest's `<EXTENT>__<reportId>.pdf`, which
-`0152`–`0156` parse out of `origin` for watershed-group attribution. `fraser`, the one store cred did not build,
-carries no item record: `data/zotero_key_map.csv`, which `data-raw/store_key_map.R` writes, joins each of its
-documents to its Zotero item and report id where one is found (`ambiguous` and `none` rows say where not), and says
-which copy that is not harvest-named holds the same text as its harvest-named twin (`twin_same`, the only copies
-`0156` drops, #338; each row names the store copy it was read from, `store_md5`, and `0154` and `0156` refuse
-another). `pine` and `peace` are cred-built from collections of their own under Fisheries (#375, #376), `peace`'s
+identity, so a document's name carries no watershed group (the harvest store `fraser` was until #374 named each
+document `<EXTENT>__<reportId>.pdf`, and an attachment can still carry such a name). `fraser` is cred-built from
+`regions/fraser` and its nine extent collections, 0153's (#374); the harvest store it replaced is kept in the bucket's
+private archive (`data/archive_index.csv`, key `rag_fraser`). `data/zotero_key_map.csv`, which
+`data-raw/store_key_map.R` writes from `fraser`'s item record, gives each document its report id and watershed group
+(the extent collections its item sits in, joined by `;` for an item in several, and `fraser` for one in
+`regions/fraser` and none of its extent collections), so `0154` runs with no Zotero; each row names the store copy it was read from, `store_md5`,
+and `0154` refuses another. `pine` and `peace` are cred-built from collections of their own under Fisheries (#375, #376), `peace`'s
 holding New Graph's five Peace and Parsnip reports on their own group items, the four whose repositories publish a PDF
 with that PDF.
 
@@ -348,7 +362,10 @@ attachment again and gives no sign (#217, 2026-11-21). From cred 0.9.0 a push's 
 manifest entry and the names of the others, and the push itself only the names; `0150 ACTION=push CONFIRM=TRUE` prints
 its dry run first, so each push log holds its own store's entry and names no other repository (#290). The entry's `branch` and `head_sha` are read with `git -C` on the store file's directory, so push
 from a checkout or worktree of the issue's branch holding a real `data/rag/` (a symlinked one resolves to the checkout
-it points into; #223). Citation keys are not unique across libraries (the same key names different
+it points into; #223). A log to be committed
+is written by the script, `LOG=<path>` on `0150` or `data-raw/store_key_map.R`, which writes the home directory as `~`,
+drops duckdb's tempdir notice and writes nothing where a home or per-user temp path would survive; a log piped by hand is
+not sanitized (#419). Citation keys are not unique across libraries (the same key names different
 papers in the personal and group libraries), so resolve a key inside the group
 (`groups.groupID = 4733734`), never across the whole database.
 
@@ -359,15 +376,16 @@ of an item ingested (0.5.0, NewGraphEnvironment/cred#40); `0150` passes the grou
 
 ### An EcoCat report is several documents
 
-3 to 19 per report. The harvest workflows take only the first PDF, so the store holds one
-document's text per report and the first PDF is not always the main report. `0153` files each report's main
-PDF and its data files to Zotero, every document its page lists with `--all-docs`; a report already filed is skipped by a
+3 to 19 per report. The harvest workflows take only the first PDF, and the first PDF is not always the main report.
+`0153` files each report's main PDF and its data files to Zotero, from which `fraser` is built, every document its page lists with `--all-docs`; a report already filed is skipped by a
 normal run, so `--top-up` (#407) visits the filed ones and attaches the data files their page lists and their parent lacks
 (never a PDF). Widening the harvest is open work.
 
 ### Reconcile per crossing, not per report
 
-A report spans several watershed groups but the harvest tags one extent. `0161` reconciles against
+A report spans several watershed groups but a farm target names one (one of the report's groups in
+`data/corpus_tags.csv`, which joins with `;` the groups of a report filed in several extent collections; `0161` refuses a
+joined code). `0161` reconciles against
 the union of all groups' crossings and stamps the true group. Road-deactivation and riparian
 tables use the same high/moderate wording as fish-passage priorities — filter by `table_source`.
 Recon reports number reaches 1, 2, 3; those are not crossing ids.
@@ -507,7 +525,17 @@ V2.0 template's 31, 23, 18 and 20 for every banner from 2012 to 2022). The parse
 against every layout's header, or it silently comes back NA on the old ones. Step 4's `average_gradient_percent` is in
 percent: the template's percent-formatted cell stores a fraction, which `0220` converts and refuses outside 0 to 1 (#34, #248). A site is no-fish only if no
 Step 2 record under its reference number caught anything: one trap with fish makes it a fish
-site. `NFC` and "No Fish Caught" are the no-fish entries (confirmed with Al, 2026-09-28). The
+site. `NFC` and "No Fish Caught" are the no-fish entries (confirmed with Al, 2026-09-28). A fish seen and not caught
+is no catch (#403; Al, 2026-12-15): a Step 2 total a comment says was seen, a row or Step 3 fish recorded by an
+observation method (snorkelling, visual observation, `VO`), and fish a comment names beyond its row. The comment rows are
+read from `data/fiss_seen_rows.csv`, row by row, never by a rule on the comment's words; rows and fish recorded by an
+observation method are read by their method and are never listed. All are kept as `n_seen`; a site whose only
+fish were seen is no-fish with `fish_seen` TRUE (its `nfc_source` reads "submitted" where a no-fish entry was also made
+there, else "seen"), and seen fish never reach the evidence. A new
+workbook means rerunning `data-raw/fiss_seen_candidates.R` and reading its new rows into the list: `0220` and `0250`
+stop on a line that matches no form row, but cannot see an unlisted one. `0220` refuses uncommitted changes to its
+script, the package code under `R/`, the codes table, the seen list and the group's fetch log, manifest and reports file, and pins
+the GeoPackage's date to the last commit touching them (#402), so commit package work before running it. The
 FDIS export was built from these submissions, so `0250` dedupes against it before counting
 anything as new. The harvest records no submitter, so NGE-authored workbooks cannot be picked
 out. `research/fdis_export.md` has the overlap figures.
@@ -565,6 +593,10 @@ meaning per row, not a sample. Settled conventions:
   N + 1 (#36's plan named file lines and called them data rows). A statement that bears on two variables is
   two rows sharing one quote, each noting the other. Copy a sibling's fields only after checking them: #36
   copied a wrong `region` from a sibling and fixed all three rows that share the sentence.
+
+A research file's quotes check in seconds with no evidence run: `EVIDENCE=` and `REGISTRY=` pointing at copies of
+the two tables cut to their header and first row, `QUOTED=<file> LOG=<scratch>`. It exits 1 on coverage; its `_research`
+log is the verdict (#309).
 
 The #29 archive holds the drafter brief and the two helper scripts (`scratch_keytext.py` extracts a
 group-library key's PDF text; `scratch_merge_drafts.py` merges family drafts onto the committed tables).
@@ -1033,8 +1065,8 @@ inline.
 
 Spawn a background subagent, then keep working on the lowest-risk part of the task
 (scaffolding, data files, tests). Treat findings as a review of landed work, not a
-precondition. If a result must precede the next step, run it synchronously
-(`run_in_background: false`) so the blocking is explicit.
+precondition. If a result must precede the next step, wait for its report
+before that step (`/code-check` says how).
 
 *8 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
@@ -3495,7 +3527,7 @@ Skip planning for single-file edits, quick fixes, or tasks with obvious next ste
    - `progress.md` — One entry per phase, with commit refs
 3. **Plan-review with the Plan agent — concurrently, not as a gate** — Once `task_plan.md` is scaffolded, spawn the Plan subagent (`Agent({subagent_type: "Plan", prompt: "..."}`) and ask it to critically review the task_plan against the issue body + actual codebase. Categorize findings as Blocker / Gap / Ordering / Assumption / Scope / Acceptance. The agent reads files fresh — it catches what you miss when you've been thinking about the design too long.
 
-   **Do not wait for it.** Spawn, then start the lowest-risk phase. Background agents have repeatedly returned late — in one case after the entire issue had shipped — so treating the review as a precondition stalls the work for as long as the agent takes (see `agent-operations.md` §2). Fold findings in whenever they land: pre-baseline they edit the plan; mid-implementation they become follow-up commits — unless the finding is a stored-data fork of the kind `agent-operations.md` §4 reserves for the user. If you genuinely cannot proceed without the result, run it with `run_in_background: false` so the blocking is explicit.
+   **Do not wait for it.** Spawn, then start the lowest-risk phase. Background agents have repeatedly returned late — in one case after the entire issue had shipped — so treating the review as a precondition stalls the work for as long as the agent takes (see `agent-operations.md` §2). Fold findings in whenever they land: pre-baseline they edit the plan; mid-implementation they become follow-up commits — unless the finding is a stored-data fork of the kind `agent-operations.md` §4 reserves for the user. If you genuinely cannot proceed without the result, wait for its report before the step that needs it.
 
    **On a plain park the review runs at the resume, beside Phase 1.** Keep it a review of the plan: read it against the issue, its comments and the code it names. One cheap probe (a grep, a listing) may settle a design fork; anything more becomes a checkbox in the phase that measures it.
 
