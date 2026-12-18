@@ -134,3 +134,4 @@ mandate; the merge stays with me.
 | "members with a PDF read; McMahon has none" | Zotero snapshot | revised: McMahon now has one, unread; Mayer 2024 added, unread |
 | wet#40 and link#21 advice | both closed; wet `v0.13.3` `wet_temp_gsdd()`; link v0.112.2 configs | revised to what was delivered |
 | bare quotes | `QUOTED=` run | checked form or paraphrase |
+| Weigert Creek 693.5 °C-days | the 2022 Elk report's prose and `scripts/tidy_temp.R` (public repository) | revised: a growing-season total for the logger's weeks, a lower bound against 800 |

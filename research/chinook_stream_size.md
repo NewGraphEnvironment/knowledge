@@ -11,8 +11,8 @@
 - `scripts/0295-ch-mad-use.R`: `data/ch_mad_use.csv`, with log `scripts/logs/habitat/20261017_ch_mad_use.txt`;
 - plan review, review rounds and their disposition: `planning/archive/2026-10-issue-52-chinook-stream-size/`.
 
-**Status:** measured on the frozen v2 build. Every count and rate here is of that build, bar "What it means for link's
-CH bounds", which reads link 0.112.2 (2026-12-17). The tuned chinook rearing rule that followed is in link's
+**Status:** measured on the frozen v2 build, not rerun on the published evidence. link's bounds, under "What it means
+for link's CH bounds", are as of link 0.112.2 (2026-12-17). The tuned chinook rearing rule that followed is in link's
 `default_tuned`, not its `default`.
 
 Every figure below names its population. Two populations recur:

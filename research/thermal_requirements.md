@@ -11,8 +11,8 @@ models' air-temperature proxies), 511–674 (#38), 1071–1102 (#40), 1103–113
 dropped or changed in value; a few were re-keyed or re-quoted. `scripts/0280-literature-verify.R` passed all 296
 (log `scripts/logs/habitat/20261215_literature_verify.csv`), and this file's own quoted passages with
 `QUOTED=research/thermal_requirements.md` on 2026-12-18. Sources: the group's `Fisheries/temperature` collection (55 of
-its items had a PDF in the local library on 2026-12-18; `data/temperature_members.csv` names the 48 the store
-build ensured, `data/temperature_additions.csv` 8 works #47 added and 7 #48 added) and the `temperature` store (55
+its items had a PDF in the local library on 2026-12-18; `data/temperature_members.csv` lists 48 members the collection
+build (`0270`) ensures, `data/temperature_additions.csv` 8 works #47 added and 7 #48 added) and the `temperature` store (55
 documents, built 2026-12-04). #47's search log and the sources it dropped are in
 `planning/archive/2026-10-issue-47-growing-season-thresholds/findings.md`.
 
@@ -209,12 +209,14 @@ lengths and station temperatures, is knowledge#51 (open).
   BC precedent for applying them to WCT, and Hocking et al. found Elk Valley fry slightly larger than the Colorado
   relation predicts. 800 does not carry to bull trout as a floor: Mochnacz 2021 reports self-sustaining northern
   populations at or below it.
-- **Weigert Creek (693.5 °C-days,** from New Graph's 2022 Elk fish-passage report) covers the logger's deployment,
-  neither the growing season nor the time from spawning, so it compares with neither 800 nor 575–600 as it stands.
-  WCT spawning (5 °C daily mean and 7 °C daily maximum, Cope et al. 2016 via Thorley et al. 2022 p. 30) is where
-  degree-days to emergence (575–600) would start counting in the field; the source does not say when the hatchery
-  count starts. Where fry were measured, the size form is the more direct test: 30–35 mm TL (28–33 mm FL) at the onset
-  of winter, a Colorado value the Elk Valley reports apply to WCT.
+- **Weigert Creek (693.5 °C-days).** New Graph's 2022 Elk fish-passage report gives this total for the part of the
+  growing season in which its logger was in the stream, and says the season may have started before the logger did.
+  Beside 800 it reads as a lower bound on the season's total. It is not a count from spawning, so it does not compare
+  with the 575–600 to emergence.
+- **WCT emergence in the field.** Degree-days to emergence would start counting at spawning (5 °C daily mean and 7 °C
+  daily maximum, Cope et al. 2016 via Thorley et al. 2022 p. 30); the source does not say when the hatchery count
+  starts. Where fry were measured, the size form is the more direct test: 30–35 mm TL (28–33 mm FL) at the onset of
+  winter, a Colorado value the Elk Valley reports apply to WCT.
 - **Segment temperature.** A value compares only with a prediction of the same statistic. The Hill models predict
   weekly means, so `weekly_mean` and `mwat` rows compare directly; a `7dadm`, `7dec` or `daily_max` limit needs a
   daily maximum they do not produce. For BT rearing, 11 °C MWAT and 11 °C August mean (Isaak) are the BC and regional criteria.
