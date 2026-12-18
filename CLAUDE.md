@@ -359,8 +359,8 @@ from the three scripts' guards as they stood on 2026-10-31, and cred's guard mea
 `research/zotero_database.md`. After a Web API write (`0275`, `0270`, `0153`),
 build only once Zotero has synced it, the file as well as the item: a `replace` keeps the citation key, so a build before the sync takes the old
 attachment again and gives no sign (#217, 2026-11-21). A synced row whose file has not downloaded, or whose older
-file is still on disk (`syncState` 1 or 4), stops `0150 ACTION=build|update`, which names it (`R/zot_check_files.R`, #440): without that, cred leaves the PDF out and
-names its citation key only in a warning after the run. A stub (no file hash and `syncState` 0 or 2) is named and
+file is still on disk (`syncState` 1 or 4), stops `0150 ACTION=build|update`, which names it (`R/zot_check_files.R`, #440): without that, cred leaves an absent PDF
+out, naming its citation key only in a warning after the run, and reads an older copy as it is, with no warning. A stub (no file hash and `syncState` 0 or 2) is named and
 passed, and `ALLOW_MISSING_FILES=TRUE` passes the rest. Zotero writes a row's hash only when the file is downloaded or
 uploaded, so a hash alone does not tell a stub from a file still to come. From cred 0.9.0 a push's dry run prints only the pushed store's
 manifest entry and the names of the others, and the push itself only the names; `0150 ACTION=push CONFIRM=TRUE` prints
