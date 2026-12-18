@@ -18,8 +18,8 @@ Start it with `/planning-init <this issue> park review`.
 - Research-file check: six files flagged. `research/chinook_stream_size.md` and `research/thermal_requirements.md` (age;
   #432, #433, move 51), `research/fdis_export.md` (words; #431, move 52), `research/grayling_rearing_tuned.md` (words;
   #427, tuning-pages track), `research/field_gradient.md` (words; #329) are carried. `research/flow_requirements.md`
-  (3,026 prose words, flagged for words; #412, which re-verified it, is closed) has no issue: a search of every issue
-  for `flow_requirements` finds only #412. Move 26's commit 1b0ccddd added its gauge-table pointers.
+  (3,026 prose words, flagged for words; #412, which re-verified it, is closed) has no issue on its length: a title
+  search finds only #412, and the open issues that name the file (#442, #444, #448) ask nothing of its length. Move 26's commit 1b0ccddd added its gauge-table pointers.
 - Moves 51, 52 and 53 are claimed in flight, each with a parked baseline on its branch (2026-12-18). Move 53's plan
   edits `scripts/0150-store.R`'s build and update path (a check for absent files) and runs `fraser`'s update with
   `UV_CONSTRAINT` set by hand.
@@ -28,8 +28,12 @@ Start it with `/planning-init <this issue> park review`.
 
 - #442: data row 1027's note ends "Q50 estimated from 10 years of gauging carries a CV of about 36 % (Caissie et al.
   2007)". Open.
-- #444: data rows 664 and 665 (CO incubation, emergence) carry notes ending "no coho degree-days"; no `degree_days` row
-  for CO. `scripts/0280-literature-verify.R` takes `EVIDENCE=`, `REGISTRY=` and `QUOTED=`, so a research file checks
+- #444: the eight CO `degree_days` rows (664 to 667, 1122, 1127, 1128, 1134) hold no numeric spawning-to-emergence
+  total: 664 to 667 record none found ("no coho degree-days"), the other four are qualitative.
+  `research/coho_incubation.md` line 229 ("data rows 664 and 665 record none") and `research/thermal_requirements.md`
+  line 70 ("No source read gives degree-days to emergence for BT, CH, CO or ST") become false once the row lands. No
+  research file names Pess et al. 2002; `research/coho_rearing.md` line 248 lists Brett 1952 and Konecki et al. 1995 as
+  held without a file. `scripts/0280-literature-verify.R` takes `EVIDENCE=`, `REGISTRY=` and `QUOTED=`, so a research file checks
   alone only beside stub copies of the two tables (the instructions file's recipe); no research-only mode. Data row 1036
   (McMahon, CO rearing flow, no value) is as the issue says. All four asks open.
 - #447: `scripts/0150-store.R` names no `UV_CONSTRAINT` or `uv_constraints`. cred's issue on the reader's version is
@@ -42,31 +46,43 @@ Start it with `/planning-init <this issue> park review`.
   again with a commit that touches no parser file. A recurrence.
 - #454: on `main` and on PR #457's head, `vignettes/tuning-bayesian-practice.bib` carries `link` 0.78.2 and
   `data-raw/vignette_bib.R` sets versions from the chinook bundle's ledger. Open.
-- #455: `vignettes/tuning-outcomes.Rmd` is absent on `main` and present on PR #457's head. None of the 34 WCT rearing
+- #455: `vignettes/tuning-outcomes.Rmd` is absent on `main` and present on PR #457's head, where the bundle's
+  `outcomes` comes from `.knw_report_outcomes()` in `R/tuning_report.R` (line 795; `checks_away` built as names at line
+  840), which also writes the tuning pages' README table. None of the 34 WCT rearing
   rows of `data/literature_evidence.csv` is a gradient, channel-width or discharge row (variables: 25 temperature, 5
   velocity, 3 degree_days, 1 instream_flow). Open.
 - #1: its body carries move 27's reviewed plan; nothing of it is on `main`. Open.
+- A promotion (`scripts/0335-promote.R`, lines 164 to 165) reruns `0325`, `data-raw/vignette_chinook.R`,
+  `data-raw/vignette_method.R`, `data-raw/vignette_bib.R` (on `main` it writes four articles' bibliographies),
+  `data-raw/vignette_context.R` (`bulk_context.rds`) and `data-raw/readme_figure.R` (`man/figures/readme-bulk.png`),
+  never the cut-points bundles.
 - PR #457 (move 27, open, created 2026-12-17) closes #291, #299, #312 and #315, not #1. Its backlog diff touches only
   move 27's row and batch 38's carry line.
 
 ## Lanes
 
-`backlog_moves.sh lanes` over the draft, after narrowing batch 46's Touches (the lines this pass makes):
+`backlog_moves.sh lanes` over the draft after the Plan review's folds (the lines this pass makes):
 
 ```
-LANES-NEW: CLASH 8 27: vignettes/tuning-method.Rmd, inst/method/pipeline.csv, inst/vignette-data/method.rds, inst/method/settings.csv · ordered 8 waits on 27
+LANES-NEW: CLASH 8 27: vignettes/tuning-method.Rmd, inst/method/pipeline.csv, inst/vignette-data/method.rds, vignettes/tuning-outcomes.bib, inst/method/settings.csv · ordered 8 waits on 27
 LANES-NEW: CLASH 8 49: data-raw/vignette_chinook.R, inst/vignette-data/chinook_rearing.rds, inst/method/settings.csv · ordered 49 waits on 8
-LANES-NEW: CLASH 8 55: inst/vignette-data/method.rds · UNORDERED
-LANES-NEW: CLASH 27 55: vignettes/tuning-outcomes.Rmd, data-raw/vignette_bib.R, data-raw/vignette_method.R, inst/vignette-data/method.rds, tests/testthat/test-vignette-data.R · ordered 55 waits on 27
-LANES-NEW: CLASH 27 59: _pkgdown.yml, tests/testthat/test-pkgdown-navbar.R, vignettes/planning-method.Rmd, vignettes/planning-method.bib, data-raw/vignette_bib.R · ordered 59 waits on 27
-LANES-NEW: CLASH 49 55: tests/testthat/test-vignette-data.R · UNORDERED
+LANES-NEW: CLASH 8 60: inst/vignette-data/method.rds, vignettes/tuning-bayesian-practice.bib, vignettes/tuning-outcomes.bib · UNORDERED
+LANES-NEW: CLASH 27 59: _pkgdown.yml, tests/testthat/test-pkgdown-navbar.R, vignettes/planning-method.Rmd, vignettes/planning-method.bib, data-raw/vignette_bib.R, tests/testthat/test-vignette-data.R · ordered 59 waits on 27
+LANES-NEW: CLASH 27 60: vignettes/tuning-outcomes.Rmd, vignettes/tuning-outcomes.bib, data-raw/vignette_bib.R, data-raw/vignette_method.R, inst/vignette-data/method.rds, tests/testthat/test-vignette-data.R · ordered 60 waits on 27
+LANES-NEW: CLASH 44 60: R/tuning_report.R, tests/testthat/test-tuning-report.R, research/tuning (a directory over research/tuning/README.md) · UNORDERED
+LANES-NEW: CLASH 49 59: tests/testthat/test-vignette-data.R, data-raw/README.md · UNORDERED
+LANES-NEW: CLASH 49 60: tests/testthat/test-vignette-data.R, R/tuning_report.R, tests/testthat/test-tuning-report.R, research/tuning (a directory over research/tuning/README.md) · UNORDERED
+LANES-NEW: CLASH 51 55: research/thermal_requirements.md · UNORDERED
 LANES-NEW: CLASH 53 57: scripts/0150-store.R · UNORDERED
 LANES-NEW: CLASH 54 59: inst/NOTICE.md · UNORDERED
-LANES-NEW: CLASH 55 59: data-raw/vignette_bib.R · UNORDERED
+LANES-NEW: CLASH 55 60: data/literature_evidence.csv · UNORDERED
+LANES-NEW: CLASH 59 60: data-raw/vignette_bib.R, tests/testthat/test-vignette-data.R · UNORDERED
 ```
 
-Before the narrowing, move 8 also clashed with moves 55 and 59 over `inst/vignette-data (a directory over ...)`; the
-8-27 and 8-49 lines above reprint the existing pairs with batch 46's file names in place of the directory.
+Before batch 46 was narrowed, move 8 also clashed with move 59 over `inst/vignette-data (a directory over ...)`; the
+8-27 and 8-49 lines above reprint existing pairs with batch 46's file names in place of the directory. Moves 44 and 49
+name `research/tuning/` as a directory and do edit across it (every key's generated page), so their clashes with move
+60 are not narrowed.
 
 ## Frozen set
 
@@ -153,8 +169,8 @@ Before the narrowing, move 8 also clashed with moves 55 and 59 over `inst/vignet
 
 ## Draft
 
-The additions the build writes into `planning/backlog.md`, verbatim, at the places task_plan.md names (move 55's
-umbrella is the stand-in #9001 until step 7 files it).
+The additions the build writes into `planning/backlog.md`, verbatim, at the places task_plan.md names (moves 55's and
+60's umbrellas are the stand-ins #9001 and #9002 until step 7 files them).
 
 ### Verified block (before "How to use this file")
 
@@ -176,22 +192,24 @@ before, `research/chinook_stream_size.md` and `research/thermal_requirements.md`
 `research/fdis_export.md` by #431 (move 52), `research/grayling_rearing_tuned.md` by #427 (the tuning-pages track) and
 `research/field_gradient.md` by #329, and one new issue, filed for the next pass to place: `research/flow_requirements.md`,
 over the length limit at 3,026 prose words since move 26's write-up of the gauge table (PR #450) · the pass's own
-issue, #458 · moves 55 to 59; moves 55 and 59 wait on move 27; #449 ranked first, a recurrence; no closures
+issue, #458 · moves 55 to 60; moves 59 and 60 wait on move 27; batch 46's Touches names the files a promotion rewrites
+in place of `inst/vignette-data/`; #449 ranked first, a recurrence; no closures
 
 ### Moves rows (after move 54)
 
-| - [ ] 55 | #9001 | 74, 75: evidence rows and the coho follow-ups, the articles after move 27 (4 issues) | open | R | 27 | opus |
+| - [ ] 55 | #9001 | 74: evidence rows: row 1027's note and the coho follow-ups (2 issues) | open | AD | — | opus |
 | - [ ] 56 | #449 | 76: `0220`'s stamp on the parser's own files (1 issue) | open | Y | — | sonnet |
 | - [ ] 57 | #447 | 77: `0150` holds the PDF reader on build and update (1 issue) | open | W | — | sonnet |
 | - [ ] 58 | #448 | 78: low flow on segments (1 issue) | open | Q | — | fable then opus |
 | - [ ] 59 | #1 | 79: the planning-method article (1 issue) | open | R | 27 | opus |
+| - [ ] 60 | #9002 | 75: the articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article (2 issues) | open | R | 27 | opus |
 
 ### Order rows (after row 73)
 
-| 74 | #9001 | evidence table, row 1027's note and the coho follow-ups: #442, #444 | 2 | whether the coho works found are filed and the `coho` store updated and pushed in this move, with a person present, or left to a later store sitting | — | one `0280` run once every row has changed, each row read against its PDF; batch 75's new row rides the same run |
-| 75 | #9001 | articles after move 27: #454, #455 | 2 | which `link` version the Bayesian-practice article cites, the tuning run's or the full build's; the westslope cutthroat row's source | — | one bibliography rerun and one method-bundle rebuild, on move 27's merged articles |
-| 76 | #449 | `0220`'s stamp on the parser's own files: #449 | 1 | the issue's option 1 (stamp on the parser's files, with a test) or option 2 (keep all of `R/` and document it) | — | recurred since it was filed: the stamp moved again with a commit that touches no parser file |
-| 77 | #447 | `0150` holds the PDF reader on build and update: #447 | 1 | `0150` sets the constraint itself until cred holds the reader, or the command line keeps it | — | one edit to `0150`'s build and update path; a build that omits the variable garbles two-column text and nothing reports it |
+| 74 | #9001 | evidence table, row 1027's note and the coho follow-ups: #442, #444 | 2 | whether the coho works found are filed and the `coho` store updated and pushed in this move, with a person present, or left to a later store sitting | — | one `0280` run once every row has changed, each row read against its PDF; no open move edits the evidence table |
+| 75 | #9002 | articles after move 27: #454, #455 | 2 | which `link` version the Bayesian-practice article cites, the tuning run's or the full build's; if no source states a westslope cutthroat rearing gradient or stream size, whether that section keeps no life-history sentence or cites a source from outside the region | — | one bibliography rerun and one method-bundle rebuild, on move 27's merged articles |
+| 76 | #449 | `0220`'s stamp on the parser's own files: #449 | 1 | whether the committed group GeoPackages match a rerun byte for byte (the issue's option 1) or are documented to match only at their stamp commit (option 2); whether the five groups' committed GeoPackages are rewritten at the new stamp | — | recurred since it was filed: the stamp moved again with a commit that touches no parser file |
+| 77 | #447 | `0150` holds the PDF reader on build and update: #447 | 1 | a store build that forgets the setting garbles two-column PDFs with no warning: fix that here now, or leave it to the command line until cred holds the reader | — | one edit to `0150`'s build and update path; a build that omits the variable garbles two-column text and nothing reports it |
 | 78 | #448 | low flow on segments: #448 | 1 | flag segments near a need here, or ask wet for a dry-year ratio by region | — | the gauge table move 26 landed is the input either way, read beside wet's monthly error |
 | 79 | #1 | the planning-method article: #1 | 1 | — | likely | its plan was drafted and reviewed at move 27; it takes its place in the menu move 27 restructures |
 
@@ -204,6 +222,8 @@ To:
 ```
 `data/tune/`, `data/compare/`, `inst/vignette-data/chinook_rearing.rds`, `inst/vignette-data/method.rds`,
 `inst/vignette-data/bulk_context.rds`, `inst/vignette-data/bulk_segments.rds`, `inst/vignette-data/bulk_water.rds`,
+`man/figures/readme-bulk.png`, `vignettes/tuning-chinook-rearing.bib`, `vignettes/tuning-method.bib`,
+`vignettes/tuning-stream-splits.bib`, `vignettes/tuning-bayesian-practice.bib`, `vignettes/tuning-outcomes.bib`,
 `inst/method/settings.csv`
 ```
 
@@ -215,39 +235,53 @@ To:
 
 #442 (filed 2026-12-15 by the review of #412): data row 1027's note (Bradford and Heinonen 2008) gives Q50's
 coefficient of variation from ten years of gauging as about 36 %, where the page prints 3 to 6 % across a line break;
-correct the note, the research file needing no edit. #444 (filed 2026-12-15 from move 25): the three works the coho
-files list as not read (Pess et al. 2002, Brett 1952 and Konecki et al. 1995), searched for and filed through `0270
---collection coho` where found; Sandercock's relayed coho spawning-to-emergence total as a `degree_days` row once its
-original (Fraser et al. 1983) is read, by the relayed-value rule; a research-only mode of `0280` in place of the
+correct the note, the research file needing no edit. #444 (filed 2026-12-15 from move 25): the works it names as not
+read (Brett 1952 and Konecki et al. 1995, which `research/coho_rearing.md` lists as held without a file, and Pess et
+al. 2002, which no coho file names and move 25's review found bears on no topic), searched for and filed through `0270
+--collection coho` where found; Sandercock's relayed coho spawning-to-emergence total as a numeric `degree_days` row
+once its original (Fraser et al. 1983) is read, by the relayed-value rule (the eight coho `degree_days` rows hold no
+such total: four record none found, four are qualitative; the plan says whether data row 665's "none" row stays beside
+it, since `0280` counts degree-day totals by species and stage); a research-only mode of `0280` in place of the
 instructions file's stub-table recipe; and its drafting notes, which go where the instructions file keeps the drafting
 conventions. Its item on data row 1036 asks for no change unless the plan finds room for it in
-`research/coho_rearing.md`. The shared cost is one `0280` run once every row has changed, each new or edited row read
-against its PDF first; batch 75's westslope cutthroat row rides the same run. Gate: whether the works found are filed
-and the `coho` store updated and pushed in this move, with a person present, or left to a later store sitting. The
-instructions file's lines on `0280` and on drafting rows change with it, named here in words. Members: #442, #444.
+`research/coho_rearing.md`. The new row makes `research/coho_incubation.md`'s "data rows 664 and 665 record none" and
+`research/thermal_requirements.md`'s "No source read gives degree-days to emergence for ... CO" false, so both change
+with it; move 51 re-verifies `research/thermal_requirements.md`, and whichever merges second brings `main` in. The
+shared cost is one `0280` run once every row has changed, each new or edited row read against its PDF first. No open
+move edits the evidence table, so this move starts now. Gate: whether the works found are filed and the `coho` store
+updated and pushed in this move, with a person present, or left to a later store sitting (a store update is also
+where a build that omits #447's setting would bite). The instructions file's and `scripts/README.md`'s lines on `0280`
+and on drafting rows change with it, named here in words. Members: #442, #444.
 
 **Touches:** `data/literature_evidence.csv`, `data/coho_additions.csv`, `data/coho_members.csv`,
-`scripts/0280-literature-verify.R`, `research/coho_rearing.md`
+`scripts/0280-literature-verify.R`, `research/coho_rearing.md`, `research/coho_incubation.md`,
+`research/thermal_requirements.md`
 
 ### 75. Articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article
 
-- [ ] Carried by move 55, #9001
+- [ ] Carried by move 60, #9002
 
 #454 and #455 (both filed 2026-12-17 from move 27, whose pull request adds the outcomes article and edits the
 bibliography script, open at this pass). #454: `data-raw/vignette_bib.R` sets every article's software versions from the
 chinook bundle's run ledger (`link` 0.78.1), while the Bayesian-practice article's bibliography has cited 0.78.2 since
 #204, so each rerun rewrites it; decide which the article cites, then make the script write that and nothing else.
 #455: the method bundle's `outcomes` carries the names of each key's checks pointing away, not their values; carry the
-values from the check register's evaluated rows, so the outcomes article can say which half of a check failed; and a
-westslope cutthroat rearing row on gradient or stream size, read against its PDF by #331's rule, so that key's section
-gets a cited life-history sentence. Both need move 27's merged articles, so the move waits on move 27; split from it,
-they join another move. One bibliography rerun and one method-bundle rebuild serve both. Gate: which `link` version
-the Bayesian-practice article cites (the tuning run's 0.78.1, or the full build's 0.78.2, which its full-network
-discussion names); the westslope cutthroat row's source. Members: #454, #455.
+values from the check register's evaluated rows, so the outcomes article can say which half of a check failed (on
+move 27's branch the bundle takes them from the report helper in `R/tuning_report.R`, which also writes the tuning
+pages' README table); and a westslope cutthroat rearing row on gradient or stream size, read against its PDF by #331's
+rule, so that key's section gets a cited life-history sentence. Both need move 27's merged articles, so the move waits
+on move 27; split from it, they join another move. One bibliography rerun and one method-bundle rebuild serve both;
+the new row needs one `0280` run. A promotion also reruns the bibliography script, so this move is best landed before
+move 8's promotion, which would otherwise rewrite the Bayesian-practice bibliography's version again (an order of
+preference, not a wait). Gate: which `link` version the Bayesian-practice article cites (the tuning run's 0.78.1, or
+the full build's 0.78.2, which its full-network discussion names); if no source states a westslope cutthroat rearing
+gradient or stream size, whether that section keeps no life-history sentence or cites a source from outside the
+region. Members: #454, #455.
 
 **Touches:** `data-raw/vignette_bib.R`, `vignettes/tuning-bayesian-practice.bib`, `vignettes/tuning-outcomes.Rmd`,
-`data-raw/vignette_method.R`, `inst/vignette-data/method.rds`, `tests/testthat/test-vignette-data.R`,
-`data/literature_evidence.csv`
+`vignettes/tuning-outcomes.bib`, `data-raw/vignette_method.R`, `inst/vignette-data/method.rds`,
+`tests/testthat/test-vignette-data.R`, `R/tuning_report.R`, `tests/testthat/test-tuning-report.R`,
+`research/tuning/README.md`, `data/literature_evidence.csv`
 
 ### 76. `0220`'s stamp on the parser's own files
 
@@ -257,12 +291,12 @@ discussion names); the westslope cutthroat row's source. Members: #454, #455.
 of `R/`, the codes table, the seen list and the group's fetch files, so any commit under `R/` moves the stamp and the
 committed GeoPackages stop matching a rerun by one field (`gpkg_contents.last_change`), the rows unchanged. It has
 recurred since it was filed: the stamp on `main` has moved again, to the merge of #365's branch, which touches no
-parser file, so it ranks first. Gate: the issue's option 1 (stamp on the `R/` files the parser reaches, with a test
-holding that list to what the script calls) or option 2 (keep all of `R/` and say in the script header and the FDIS
-research file that the GeoPackages reproduce only at their stamp commit); option 2 edits `research/fdis_export.md`,
-which move 52 folds, so on option 2 it follows move 52. Whether the five groups' committed GeoPackages are rewritten at
-the new stamp, by a rerun of `0220` and `0225` on the machine holding the workbooks, is the plan's to say, named here
-in words. Members: #449.
+parser file, so it ranks first. Gate: whether the committed group GeoPackages match a rerun byte for byte (the
+issue's option 1: stamp on the `R/` files the parser reaches, with a test holding that list to what the script calls)
+or are documented to match only at their stamp commit (option 2: keep all of `R/` and say so in the script header and
+the FDIS research file; it edits `research/fdis_export.md`, which move 52 folds, so on option 2 it follows move 52);
+and whether the five groups' committed GeoPackages are rewritten at the new stamp, by a rerun of `0220` and `0225` on
+the machine holding the workbooks (stored data, named here in words). Members: #449.
 
 **Touches:** `scripts/0220-fiss-xls-parse-nfc.R`, a new `tests/testthat/test-fiss_stamp.R`
 
@@ -272,9 +306,9 @@ in words. Members: #449.
 
 #447 (filed 2026-12-16 from move 50): since #430 every `0150` build and update needs `UV_CONSTRAINT` set to
 `scripts/uv_constraints.txt`, and no script sets it, so a build or update that omits it can run the words of two-column
-pages together and nothing reports it. Gate: `0150` sets it for `build` and `update` when the caller has not, says so
-in its output and drops it once cred's open issue on the reader's version is done; or the command line keeps it and
-the work waits on cred. It shares `scripts/0150-store.R` with move 53, whose plan is parked: whichever merges second
+pages together and nothing reports it. Gate: fix that here now (`0150` sets it for `build` and `update` when the
+caller has not, says so in its output and drops it once cred's open issue on the reader's version is done), or leave
+it to the command line and wait on cred. It shares `scripts/0150-store.R` with move 53, whose plan is parked: whichever merges second
 brings `main` in. The instructions file's and `scripts/README.md`'s lines that give the variable change with it, named
 here in words. Members: #447.
 
@@ -308,12 +342,15 @@ article in the reader's order with one worked case before the counts, limits rea
 the bibliography script, and its own `_pkgdown.yml` section and menu entry. It shares `_pkgdown.yml`, the navbar test
 and the bibliography script with move 27, which restructures the articles menu into hubs and spokes, so it waits on
 move 27's merge; split from move 27, it joins another move. It shares `inst/NOTICE.md` with move 54 and the
-bibliography script with batch 75: whichever merges second brings `main` in. Members: #1.
+bibliography script with batch 75 (move 60): whichever merges second brings `main` in. Members: #1.
+
+The instructions file's paragraphs on the articles and their bundles gain the new article's, named here in words.
 
 **Touches:** a new `vignettes/planning-method.Rmd`, a new `vignettes/planning-method.bib`, a new
 `data-raw/vignette_planning.R`, a new `inst/vignette-data/planning_method.rds`, a new
 `tests/testthat/test-vignette-planning.R`, `inst/NOTICE.md`, `_pkgdown.yml`, `tests/testthat/test-pkgdown-navbar.R`,
-`data-raw/vignette_bib.R`
+`data-raw/vignette_bib.R`, `data-raw/README.md`, `tests/testthat/test-vignette-data.R`
+
 
 ## Errors Encountered
 
