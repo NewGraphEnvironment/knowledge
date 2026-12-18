@@ -12,7 +12,7 @@ edit of it, which has merged. Parked: no plan gate in this pane; the review ran 
 ## Decided at the gate
 
 No owner was at this pane; these are mechanism choices made when the plan was drafted (2026-12-18) and folded after the
-Plan review (`review-plan.md`). Two forks the owner must answer are under `## Open decisions` below.
+Plan review (`review-plan.md`). The two forks were answered by the owner on 2026-12-18 and are the last two items below.
 
 - **The check sits in a function under `R/`** (`knw_` style, one function one file, one test file), because `0150` is a
   script nothing tests; `0150` loads it with `source(file.path("R", ...))` as it loads `R/run_ledger.R`, so it
@@ -41,37 +41,23 @@ Plan review (`review-plan.md`). Two forks the owner must answer are under `## Op
   is in `deletedItems`, counted against the rows, before the update.
 - **A PDF OCR leaves without text** is listed in #437 with its reason and stays out of the store; it is not retried with
   other settings in this move.
-
-## Open decisions
-
-1. **Should a store build stop when a PDF it would ingest has no file on this machine, or only say so in a sentence?**
-   Today a build leaves such a PDF out and prints nothing (cred's own issue asking it to name it is open, no date).
-   - (a) Recommended: the build stops and names each one (attachment key, citation key, file name), except a row Zotero
-     holds no file hash for, which it names and goes on; `ALLOW_MISSING_FILES=TRUE` goes past a stop. A build after an
-     upload then cannot silently leave a PDF out; a person with a machine that never downloads some files sets the flag.
-   - (b) only the sentence changes: `0153` is added to the "build only once Zotero has synced it" line and the file is
-     named. Builds stay as they are, and the next dropped PDF is found by comparing a store to its build list, as #374's was.
-   If not answered: the build builds (a), since it changes only whether a build starts and the flag lifts it.
-2. **After `0275` replaces the scans, should the run also update and push every other store whose build list holds a
-   replaced scan?** Move 39's run did so for `coho`, `bull_trout_grayling` and `habitat_modelling`; the stores are not
-   known until `0275` prints its attachment keys.
-   - (a) Recommended: update `fraser` first, and before any other store show the person present each store, whether its
-     build list holds a replaced attachment, and its md5 against the bucket manifest; then update and push the ones
-     they name. Stores that hold a scan then agree with `fraser`; each push replaces the bucket's copy and is undone
-     only by restoring the previous object.
-   - (b) update and push `fraser` only. Another store keeps the old scan next to `fraser` holding its text, and its
-     next update picks the new file up.
-   If not answered: (a), and each push waits for the person present, as Phase 2's stop lines say.
+- **A store build stops when a PDF it would ingest has no file on this machine** (owner, 2026-12-18, answer a): it
+  names each one (attachment key, citation key, file name), except a row Zotero holds no file hash for, which it names
+  and goes on; `ALLOW_MISSING_FILES=TRUE` goes past a stop.
+- **After `0275` replaces the scans, other stores holding a replaced scan are updated only as named** (owner,
+  2026-12-18, answer a): update `fraser` first; before any other store, show the person present each store, whether its
+  build list holds a replaced attachment, and its md5 against the bucket manifest; then update and push the ones they
+  name.
 
 ## Phase 1: Batch 72, a build checks an upload's file is on disk (#440)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" origin 452 452-backlog-move-53-a-build-checks-an-upload --batch 72` (T from `soul_published_tree`; read `FREE #440` on 2026-12-18); on any other line or a non-zero exit, build nothing of this batch and write the line under `## Open decisions`. Read #440's comments again too. Open decision 1 is answered before the stop is built.
-- [ ] Measure first, on this machine and from a cred snapshot: for each store's build list (`fraser`, `pine`, `peace`, `habitat_modelling`, `coho`, `bull_trout_grayling`, `bull_trout`, `sturgeon`, `westslope_cutthroat`, `sockeye_kokanee`, `temperature`, `flow`, `fish_passage`, `statistics`; the collections are in `scripts/README.md`) the rows the function will list, each with `storageHash` and `syncState`, and how many carry no hash. Confirm against the installed cred (0.17.0) that cred ingests every live PDF of a key (the checkout of cred here is a stale 0.1.0). Record the counts and keys in `findings.md`.
-- [ ] Failing test first, `tests/testthat/test-<function>.R`: a made-up SQLite (`skip_if_not_installed("RSQLite")`; RSQLite to `Suggests`) with a present file, an absent file with a hash, an absent stub with no hash, a trashed attachment, a linked file, a non-PDF, an attachment of another library with the same citation key, and a key outside the build list; only the first two absences are listed, the stub flagged as a stub.
-- [ ] The function (`R/`, one file; `NAMESPACE` and `man/` only if exported), `source`d by `0150`; `collection_keys()` calls it after the members-left-out listing on `build` and `update`, prints `<n> build-list PDF(s) whose file is not on disk:` with one line each, and stops with "let Zotero finish syncing, then run it again" on a hashed row, and with `ALLOW_MISSING_FILES=TRUE` goes on (a stub only names). `ZOTERO_DIR` is added to the script's header and handed to `collection_keys()`.
-- [ ] Prove the guard fires, end to end, three cases each with a log under `scripts/logs/rag/` written through `LOG=`: a hashed attachment's file absent in the scratch tree (stops), the file present (passes), a stub (names and goes on). Read each log for a home path, host or temp path before it is committed.
-- [ ] Say where else the sentence lives and bring each to the code: `CLAUDE.md` ("After a Web API write (`0275`, `0270`), build only once Zotero has synced it", and the `0280` line about `0270`'s writes), `scripts/README.md` (line 678, "check that the files are on disk, before building", and the `0150` lines), the `0150` header, `research/zotero_database.md`; add `0153`, the stop, the stub rule and the flag, and say cred's open issue on a skipped PDF asks the same of cred.
-- [ ] `NEWS.md`: its top heading is the released `knowledge 0.16.0`, so add a development heading above it with the bullet; `Bump: patch` in the PR body.
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" origin 452 452-backlog-move-53-a-build-checks-an-upload --batch 72` (T from `soul_published_tree`; read `FREE #440` on 2026-12-18); on any other line or a non-zero exit, build nothing of this batch and write the line under `## Open decisions`. Read #440's comments again too. Decision 1 is answered (stop).
+- [x] Measure first, on this machine and from a cred snapshot: for each store's build list (`fraser`, `pine`, `peace`, `habitat_modelling`, `coho`, `bull_trout_grayling`, `bull_trout`, `sturgeon`, `westslope_cutthroat`, `sockeye_kokanee`, `temperature`, `flow`, `fish_passage`, `statistics`; the collections are in `scripts/README.md`) the rows the function will list, each with `storageHash` and `syncState`, and how many carry no hash. Confirm against the installed cred (0.17.0) that cred ingests every live PDF of a key (the checkout of cred here is a stale 0.1.0). Record the counts and keys in `findings.md`.
+- [x] Failing test first, `tests/testthat/test-<function>.R`: a made-up SQLite (`skip_if_not_installed("RSQLite")`; RSQLite to `Suggests`) with a present file, an absent file with a hash, an absent stub with no hash, a trashed attachment, a linked file, a non-PDF, an attachment of another library with the same citation key, and a key outside the build list; only the first two absences are listed, the stub flagged as a stub.
+- [x] The function (`R/`, one file; `NAMESPACE` and `man/` only if exported), `source`d by `0150`; `collection_keys()` calls it after the members-left-out listing on `build` and `update`, prints `<n> build-list PDF(s) whose file is not on disk:` with one line each, and stops with "let Zotero finish syncing, then run it again" on a hashed row, and with `ALLOW_MISSING_FILES=TRUE` goes on (a stub only names). `ZOTERO_DIR` is added to the script's header and handed to `collection_keys()`.
+- [x] Prove the guard fires, end to end, three cases each with a log under `scripts/logs/rag/` written through `LOG=`: a hashed attachment's file absent in the scratch tree (stops), the file present (passes), a stub (names and goes on). Read each log for a home path, host or temp path before it is committed.
+- [x] Say where else the sentence lives and bring each to the code: `CLAUDE.md` ("After a Web API write (`0275`, `0270`), build only once Zotero has synced it", and the `0280` line about `0270`'s writes), `scripts/README.md` (line 678, "check that the files are on disk, before building", and the `0150` lines), the `0150` header, `research/zotero_database.md`; add `0153`, the stop, the stub rule and the flag, and say cred's open issue on a skipped PDF asks the same of cred.
+- [x] `NEWS.md`: its top heading is the released `knowledge 0.16.0`, so add a development heading above it with the bullet; `Bump: patch` in the PR body.
 - [ ] `/code-check` on the diff.
 
 ## Phase 2: Batch 73, fraser's 68 scans OCRed (#437)
@@ -87,7 +73,7 @@ This phase writes to the live group library and pushes stores, so it needs a per
 - [ ] Wait for Zotero to sync, then from a fresh cred snapshot confirm every added key is a live row with its file on disk and every trashed key is in `deletedItems`, counted against the rows (#217).
 - [ ] `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt" ACTION=update STORE=fraser` with its whole build list (`scripts/README.md`), through `LOG=`, with Phase 1's check holding. Save the origin set again: the added origins equal the OCRed attachments as a set (not only a count), 0 dropped; query `chunks` for each new origin and show it holds text; for stores that keep a replaced item's attachment, its file name is unchanged.
 - [ ] `ACTION=check STORE=fraser`: no new `attachment_gone`, `trashed` or `missing`; `changed` is read as move 39's was (kept documents whose items were edited after their record).
-- [ ] Open decision 2: read the stores whose build lists hold a replaced attachment (the keys `0275` printed against each store's collections), show each with its md5 against the manifest (**stop line**), and update, check and pull-before-update each one the person names.
+- [ ] Decision 2: read the stores whose build lists hold a replaced attachment (the keys `0275` printed against each store's collections), show each with its md5 against the manifest (**stop line**), and update, check and pull-before-update each one the person names.
 - [ ] `ACTION=push CONFIRM=TRUE` for each updated store after its check (**stop line**), reading each push's result before any verified connect (CLAUDE.md, "a push that failed partway").
 - [ ] `data-raw/store_key_map.R` (`LOG=`) then `STORE=fraser Rscript scripts/0154-corpus-tag.R` (`0154` refuses a store whose md5 differs from the key map's `store_md5`): the diff of `data/zotero_key_map.csv` and `data/corpus_tags.csv` is the 68 added documents' rows (one row per document) and nothing else changes; the 62 items and the 33 farmed ones are counted from it.
 - [ ] Quote check: grep `research/` and `data/literature_evidence.csv` for a citation key of a replaced attachment; any an evidence row quotes needs `0280`'s run, since the new file has other bytes.

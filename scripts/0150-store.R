@@ -25,6 +25,11 @@
 #   ACTION=push  STORE=peace                                              Rscript scripts/0150-store.R
 #   (push prints a dry run, then uploads and merges the manifest with CONFIRM=TRUE.)
 #
+# build and update first list the build-list PDFs whose file is not on this machine, and stop on any Zotero expects
+# there (R/zot_check_files.R, #440), since cred leaves such a PDF out and says so only after the run: let Zotero finish
+# syncing and run it again. ALLOW_MISSING_FILES=TRUE goes on without them. ZOTERO_DIR=<dir> names another Zotero data
+# directory than ~/Zotero for a build or update, which the check and cred both read.
+#
 # A log to be committed: add LOG=scripts/logs/rag/<yyyymmdd>_<name>.log to any of these. The script writes it itself,
 # sanitized (the home directory as `~`, duckdb's tempdir notice dropped), and refuses a LOG that exists or output it
 # cannot clean (R/run_ledger.R, #419). A log piped by hand is not sanitized.
@@ -63,6 +68,8 @@
 #     the next verified connect replaces an unpushed local file.
 # ---------------------------------------------------------------------------
 source(file.path("R", "run_ledger.R"))
+source(file.path("R", "env_flag.R"))
+source(file.path("R", "zot_check_files.R"))
 .knw_log_relaunch()   # with LOG=, runs this script again and writes its output, sanitized, to LOG
 suppressPackageStartupMessages(library(cred))
 
@@ -88,7 +95,7 @@ dir.create(dirname(store_path), recursive = TRUE, showWarnings = FALSE)
 # an ambiguous name is refused and its keys are printed, so pass a key instead.
 # Collections in the Zotero trash are not candidates.
 collection_keys <- function(collections, zotero_dir = "~/Zotero",
-                            group_id = Sys.getenv("GROUP_ID", "4733734")) {
+                            group_id = Sys.getenv("GROUP_ID", "4733734"), allow_missing = FALSE) {
   db <- file.path(path.expand(zotero_dir), "zotero.sqlite")
   stopifnot("zotero.sqlite not found; sync Zotero on this machine" = file.exists(db))
   # cred's consistent copy of the file and its -wal, folded into one file (cred 0.12.0). It
@@ -183,6 +190,8 @@ collection_keys <- function(collections, zotero_dir = "~/Zotero",
   missing <- collections[!ids %in% res$collectionID]
   if (length(missing)) stop("No keyed PDF items in collection(s): ", paste(missing, collapse = ", "))
   message(sprintf("%d keys across %d collections", length(unique(res$citation_key)), length(collections)))
+  # Before cred reads any file: it leaves out a PDF whose file is not here, and says so only at the end.
+  .knw_zot_check_files(con, unique(res$citation_key), lib, zotero_dir = zotero_dir, allow_missing = allow_missing)
   unique(res$citation_key)
 }
 
@@ -225,13 +234,15 @@ if (action %in% c("build", "update")) {
            "which an update would drop: rebuild it, or bring them into Zotero first")
     }
   }
-  keys <- collection_keys(colls)
+  zotero_dir <- Sys.getenv("ZOTERO_DIR")
+  if (!nzchar(zotero_dir)) zotero_dir <- "~/Zotero"
+  keys <- collection_keys(colls, zotero_dir, allow_missing = .knw_env_flag("ALLOW_MISSING_FILES"))
   lib <- as.integer(Sys.getenv("GROUP_ID", "4733734"))
   if (action == "build") {
-    crd_store_build(store_path, citation_keys = keys, library = lib,
+    crd_store_build(store_path, citation_keys = keys, library = lib, zotero_dir = zotero_dir,
                     overwrite = identical(Sys.getenv("OVERWRITE"), "TRUE"))
   } else {
-    crd_store_update(store_path, citation_keys = keys, library = lib)
+    crd_store_update(store_path, citation_keys = keys, library = lib, zotero_dir = zotero_dir)
   }
   if (length(before)) {
     after <- doc_origins()

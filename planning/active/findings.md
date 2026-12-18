@@ -27,6 +27,27 @@ Move 53 of `planning/backlog.md` (state `open`, no earlier work). Members: #440 
   whose items were edited after their record.
 - `fresh` and `link` installs are stale here (0.57.1 -> 0.61.2, 0.78.1 -> 0.112.2) but nothing in this move uses them.
 
+## Phase 1 measurements (2026-12-18, m4)
+
+- Installed cred 0.17.0 ingests live PDF attachments of any `linkMode` but 3, so linked files too (the plan said
+  `IN (0, 1)`; the function mirrors cred). A build does name a missing file, `Skipping N missing file(s): <keys>`, in
+  R's deferred warnings after the run (line 404 of `scripts/logs/rag/20261215_0150_374_build_fraser.log`), so #440's
+  "nothing named the gap" is wrong; an update warns `missing or unreadable` for a new one and keeps a stored one.
+- Build lists today: 0 absent files in all 14 stores (fraser 296 keys/323 PDFs, pine 5/5, peace 115/115,
+  habitat_modelling 514/514, coho 55/55, bull_trout_grayling 209/209, bull_trout 173/173, sturgeon 84/85,
+  westslope_cutthroat 84/84, sockeye_kokanee 56/56, temperature 55/55, flow 43/43, fish_passage 25/25, statistics
+  68/68); no linked files; all 2,202 live group PDFs hashed, `syncState` 2.
+- Zotero 10 does not set `storageHash` from server metadata, so the plan's stub rule ("no hash: name and go on") would
+  have passed #374's row. The 18 hashless rows in the database are all `syncState` 2 with no server md5 (stubs). The
+  stop rule reads `syncState`: a stub is hashless with `syncState` 0 or 2; a download owed is 1 or 4. **This changes
+  the wording of the owner's answer 1** ("a row Zotero holds no file hash for" goes on) to keep its stated effect.
+  Source reading and `research/zotero_database.md`. Observe a fresh upload's row in Phase 2.
+- Side finding, to file: `0280` treats a hashless row as a stub (`pdf_items`), so it reads a not-yet-downloaded PDF as
+  not held.
+- Guard proofs: `scripts/logs/rag/20261218_0150_440_guard_{hashed,todownload,present,stub,override}.log`, on a scratch
+  Zotero directory (a snapshot copy of the database and symlinks to pine's five attachments). Nine mutations of the
+  function are each caught by the test file.
+
 ## Errors Encountered
 
 | Error | Resolution |

@@ -1,0 +1,8 @@
+5 keys across 1 collections
+1 build-list PDF(s) whose file is not on disk:
+  6SKHWJ27  stamford_etal2017FWCPArctic  storage/6SKHWJ27/stamford_et_al_2017_fwcp_arctic_grayling_synthesis_report.pdf  (no file Zotero would download: passed)
+Ingesting 4 PDF(s) into data/rag/proof440_stub.duckdb
+Store built: data/rag/proof440_stub.duckdb | docs: 4 | chunks: 1808 | model: nomic-embed-text
+Built data/rag/proof440_stub.duckdb. It is not in the bucket until ACTION=push.
+Warning message:
+Skipping 1 missing file(s): stamford_etal2017FWCPArctic 

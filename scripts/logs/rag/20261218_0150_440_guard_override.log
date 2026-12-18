@@ -1,0 +1,9 @@
+5 keys across 1 collections
+1 build-list PDF(s) whose file is not on disk:
+  6SKHWJ27  stamford_etal2017FWCPArctic  storage/6SKHWJ27/stamford_et_al_2017_fwcp_arctic_grayling_synthesis_report.pdf
+ALLOW_MISSING_FILES=TRUE: going on. None of these is read: a new one is not added to the store, and an update keeps a document the store already holds.
+Ingesting 4 PDF(s) into data/rag/proof440_override.duckdb
+Store built: data/rag/proof440_override.duckdb | docs: 4 | chunks: 1808 | model: nomic-embed-text
+Built data/rag/proof440_override.duckdb. It is not in the bucket until ACTION=push.
+Warning message:
+Skipping 1 missing file(s): stamford_etal2017FWCPArctic 
