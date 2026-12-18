@@ -58,6 +58,14 @@ Move 53 of `planning/backlog.md` (state `open`, no earlier work). Members: #440 
 - Group file storage is unlimited, so the quota step is settled. `fraser` pulled: md5 `3436cf01`, equal to the manifest.
 - Public sweep before: `tree` only the two home paths of the parked resume block (removed), `commits` no hits.
 
+- OCR: `ocrmypdf --deskew --language eng` over the 68, all exit 0, page counts equal. `--deskew` redraws JPEG2000 pages
+  losslessly, so 10 outputs grew about tenfold (104 MB of scans became 1,027 MB); without it the same 10 are 106 MB with
+  224,837 words against 224,516, so those 10 use `ocrmypdf --language eng` (mechanism choice; shown at the upload stop).
+  67 outputs hold 79 to 116,961 words; all 68 are 1.15 GB. 151 pages under 8 words, looked at on contact sheets: blank
+  backs, dividers, maps, air-photo mosaics, photo plates; no sideways text page. `GRMM2EGV` (a 42 x 32 inch vector
+  interpretive map whose labels are strokes, not text) has no words and stays out; its item has another document.
+- `0275 --dry-run`: 67 would upload and trash, 142 done, 0 failed (`scripts/logs/rag/20261218_0275_437_dryrun.log`).
+
 ## Errors Encountered
 
 | Error | Resolution |
