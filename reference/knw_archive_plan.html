@@ -6,7 +6,12 @@ receipt (#154), under tune/&amp;lt;key&amp;gt;/&amp;lt;setup&amp;gt;/; and the e
 the grades name, under evidence/&amp;lt;id&amp;gt;/ with a MANIFEST (one line per
 file, its md5 and name), &amp;lt;id&amp;gt; being the MANIFEST's md5, and the build's
 receipt where 0310 wrote one (#160), stored in the folder but outside the
-MANIFEST, so a rebuild with the same tables keeps its id. Each grade table
+MANIFEST, so a rebuild with the same tables keeps its id. The two tables
+0310 writes beside the visit tables, bcfishobs_fdis_match.csv and
+access_check.csv, are stored there too, outside the MANIFEST (#365), held
+to the build's ledger (and its receipt's bytes where it has one); a build
+whose ledger names a receipt is refused without them, and an older one is
+archived without them. Each grade table
 is checked against its record and the evidence against the grades'
 evidence_md5 before anything is listed, so an archive never stores a
 table its record does not describe."><meta property="og:description" content="Lists every file one archive of a run sends to the bucket: per key the
@@ -16,7 +21,12 @@ receipt (#154), under tune/&amp;lt;key&amp;gt;/&amp;lt;setup&amp;gt;/; and the e
 the grades name, under evidence/&amp;lt;id&amp;gt;/ with a MANIFEST (one line per
 file, its md5 and name), &amp;lt;id&amp;gt; being the MANIFEST's md5, and the build's
 receipt where 0310 wrote one (#160), stored in the folder but outside the
-MANIFEST, so a rebuild with the same tables keeps its id. Each grade table
+MANIFEST, so a rebuild with the same tables keeps its id. The two tables
+0310 writes beside the visit tables, bcfishobs_fdis_match.csv and
+access_check.csv, are stored there too, outside the MANIFEST (#365), held
+to the build's ledger (and its receipt's bytes where it has one); a build
+whose ledger names a receipt is refused without them, and an older one is
+archived without them. Each grade table
 is checked against its record and the evidence against the grades'
 evidence_md5 before anything is listed, so an archive never stores a
 table its record does not describe."><meta property="og:image" content="https://newgraphenvironment.github.io/knowledge/logo.png"></head><body>
@@ -72,7 +82,12 @@ receipt (#154), under <code>tune/&lt;key&gt;/&lt;setup&gt;/</code>; and the evid
 the grades name, under <code>evidence/&lt;id&gt;/</code> with a <code>MANIFEST</code> (one line per
 file, its md5 and name), <code>&lt;id&gt;</code> being the MANIFEST's md5, and the build's
 receipt where <code>0310</code> wrote one (#160), stored in the folder but outside the
-MANIFEST, so a rebuild with the same tables keeps its id. Each grade table
+MANIFEST, so a rebuild with the same tables keeps its id. The two tables
+<code>0310</code> writes beside the visit tables, <code>bcfishobs_fdis_match.csv</code> and
+<code>access_check.csv</code>, are stored there too, outside the MANIFEST (#365), held
+to the build's ledger (and its receipt's bytes where it has one); a build
+whose ledger names a receipt is refused without them, and an older one is
+archived without them. Each grade table
 is checked against its record and the evidence against the grades'
 <code>evidence_md5</code> before anything is listed, so an archive never stores a
 table its record does not describe.</p>
@@ -87,7 +102,9 @@ table its record does not describe.</p>
 <span>  <span class="va">evidence_dir</span>,</span>
 <span>  <span class="va">build_dir</span>,</span>
 <span>  vocabulary <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  sites_dir <span class="op">=</span> <span class="st">"data/fdis/derived"</span></span>
+<span>  sites_dir <span class="op">=</span> <span class="st">"data/fdis/derived"</span>,</span>
+<span>  evidence_only <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  index <span class="op">=</span> <span class="st">"data/archive_index.csv"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -118,6 +135,24 @@ tracked <code>data/tune</code> and <code>data/compare</code>, or a staged copy).
 <dd><p>where <code>0240</code> writes <code>fdis_sites.csv</code>, which is read from
 here whatever <code>evidence_dir</code> is, and held to <code>build_dir</code>'s <code>sites.rds</code>
 (#136).</p></dd>
+
+
+<dt id="arg-evidence-only">evidence_only<a class="anchor" aria-label="anchor" href="#arg-evidence-only"></a></dt>
+<dd><p><code>TRUE</code> lists the evidence build alone, to add a file to
+a build already archived (#365): each key's record, its <code>evidence_md5</code> and
+its ledger are checked as for a whole archive, but its grade table, curve
+and segments are neither needed nor listed. Each key's record is resolved
+through <code>index</code> as <code><a href="knw_archive_pull.html">knw_archive_pull()</a></code> resolves it, and a build other than
+the one a restore takes is refused: a file added to another would never be
+restored.</p></dd>
+
+
+<dt id="arg-index">index<a class="anchor" aria-label="anchor" href="#arg-index"></a></dt>
+<dd><p>the index path. Read when <code>evidence_only</code>, and where the
+build has no <code>bcfishobs_fdis_match.csv</code> and <code>access_check.csv</code>: a build
+(its three visit tables) the index holds with those two tables is not
+archived again without them, since a restore takes the newest folder and
+would lose them.</p></dd>
 
 </dl></div>
     <div class="section level2">
