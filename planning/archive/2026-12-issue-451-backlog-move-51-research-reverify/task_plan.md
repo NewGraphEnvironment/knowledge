@@ -65,7 +65,7 @@ reviewed before the baseline (`review-plan.md`).
 - [x] Tests pass (no code changed; the research-file checks stand in: the quote gate and the research-file check)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Verification (checkable): the claim-by-source table has no unmatched row, the `grep` above finds only existing paths, `QUOTED=` passes on the thermal file, `research_check.sh` flags neither file, and the diff stays inside the scope guard. Each statement in each file is read against the table, script or log it names, the file's `**Verified:**`
 date is the date of that read, and `research_check.sh` no longer flags either file.
