@@ -1,19 +1,28 @@
 # Thermal requirements by species and life stage
 
-**Verified:** 2026-10-15 · **Issues:** #38 (this), #40 (Bear et al. 2005 and 2007), #47 (growing-season and first-winter size thresholds, searched beyond the collection), #48 (#47's paywalled candidates, from abstracts where no PDF could be had); background in `stream_temperature.md`; for
-NewGraphEnvironment/link#21 and NewGraphEnvironment/wet#40 ·
-**Produced by:** rows of `data/literature_evidence.csv` with `variable` `temperature`, `air_temperature` or
-`degree_days` (rows 511 onward are #38's, rows 1071 onward #40's), and `fish_length` (rows 1103 onward are #47's, rows 1137 onward #48's), gated by
-`scripts/0280-literature-verify.R` (log `scripts/logs/habitat/20261015_literature_verify.csv`); sources in the group's
-`Fisheries/temperature` collection (`data/temperature_members.csv`, 46 members, and `data/temperature_additions.csv`, 8
-works #47 added and 7 #48 added) and the `temperature` store. #47's search log and the sources it dropped are in
+**Verified:** 2026-12-18 · **Issues:** #38 (this), #40 (Bear et al. 2005 and 2007), #47 (growing-season and
+first-winter size thresholds, searched beyond the collection), #48 (#47's paywalled candidates, from abstracts where no
+PDF could be had), #433 (re-verified); background in `stream_temperature.md`. Written for NewGraphEnvironment/link#21
+(closed as not planned on 2026-12-11, its degree-day work moved to #51, open) and NewGraphEnvironment/wet#40 (closed) ·
+**Produced by:** rows of `data/literature_evidence.csv` with `variable` `temperature`, `air_temperature`,
+`degree_days` or `fish_length`, 296 of its 1,304 rows: data rows before 511 (earlier evidence, among them the IP
+models' air-temperature proxies), 511–674 (#38), 1071–1102 (#40), 1103–1136 (#47), 1137–1145 (#48) and 1151 (DFO
+2025/013's August mean metric, no threshold, added 2026-11-10). Since 2026-10-15 that one row was added and none
+dropped or changed in value; a few were re-keyed or re-quoted. `scripts/0280-literature-verify.R` passed all 296
+(log `scripts/logs/habitat/20261215_literature_verify.csv`), and this file's own quoted passages with
+`QUOTED=research/thermal_requirements.md` on 2026-12-18. Sources: the group's `Fisheries/temperature` collection (67
+items, 55 with a PDF, in the local library on 2026-12-18; `data/temperature_members.csv` names the 48 the store
+build ensured, `data/temperature_additions.csv` 8 works #47 added and 7 #48 added) and the `temperature` store (55
+documents, built 2026-12-04). #47's search log and the sources it dropped are in
 `planning/archive/2026-10-issue-47-growing-season-thresholds/findings.md`.
 
 **Status:** every species × cell of the gate's thermal grid has a value or a `none` row. The degree-day
 cells are mostly `none`. No source found gives a growing-season degree-day requirement for a BC species: #38
 read the collection's members with a PDF (McMahon et al. 2007 has none), #40 read Bear et al. 2005 and 2007, and
 #47 searched beyond the collection (web search, forward citations of Coleman & Fausch 2007a/b, Quinn & Peterson
-1996 and Holtby 1988, and the reference lists of the BC reports). The only growing-season threshold anywhere is
+1996 and Holtby 1988, and the reference lists of the BC reports). Two papers in the collection are not read into the
+table: McMahon et al. 2007 (bull trout and brook trout growth at held temperatures), whose PDF was attached after #38,
+and Mayer et al. 2024 (a review of upper thermal limits in Pacific salmon), which joined it later. The only growing-season threshold anywhere is
 Colorado River cutthroat's (Coleman & Fausch). What #47 found instead is first-winter **size**: the cutthroat
 30–35 mm TL threshold that the BC reports apply to westslope cutthroat, coho size–survival relations, and
 counter-evidence that size does not set first-winter survival everywhere (below).
@@ -62,7 +71,7 @@ limit.
 | BT | to_hatch | 350 CTU | McPhail & Baxter 1996 p. 9 (Gould 1987) | base not stated |
 | CH | to_hatch | 900–1,000 TU | Raleigh et al. 1986 p. 4 (Seymour 1956) | base 0 °C |
 | CRCT | to_emergence | 570–600 | Coleman & Fausch 2007a p. 1234, citing the 2007 laboratory study | Colorado River cutthroat |
-| CRCT | growing_season | < 800 unsuitable; 800–900 recruitment "in some years"; 900–1,200 best | Coleman & Fausch 2007a p. 1231 | field, greenback and Colorado River cutthroat |
+| CRCT | growing_season | < 800 unsuitable; 800–900 probably sustains recruitment in some years; 900–1,200 best | Coleman & Fausch 2007a p. 1231 | field, greenback and Colorado River cutthroat |
 | CRCT | growing_season | > 900 for consistent recruitment | Coleman & Fausch 2007 p. 652 | laboratory regimes of 666, 763, 974 |
 | BT | unstated (egg deposition to onset of winter) | ≥ 1,600 | Mochnacz 2021 p. 98 | the author's inference; the post-emergence 800 is from Arctic char, not bull trout |
 | ST | unstated (base 7 °C) | 450 to smolt | Riley et al. 1998 p. 5 | Mid-Fraser model parameter; a smolting rule, not a first-winter one |
@@ -83,8 +92,8 @@ fewer thermal units from hatch to the onset of winter (data row 1118).
 
 The WCT documents borrow the cutthroat growing-season values. Thorley et al. 2022 reads age-0 fish under
 30 mm as poor overwinter survival, citing Coleman & Fausch. The Hill et al. 2024 and 2025 memos compute GSDD
-with Coleman & Fausch's start and end rules and call it "a useful predictor of age-0 rainbow and westslope
-cutthroat trout size at the beginning of winter". Neither states a WCT threshold. The two Teck Harmer Creek reports
+with Coleman & Fausch's start and end rules and each call it "a useful predictor of age-0 rainbow and westslope
+cutthroat trout size at the beginning of winter" (hill_etal2025Spatialstream, p. 3). Neither states a WCT threshold. The two Teck Harmer Creek reports
 (2022) fit Elk Valley WCT data: Thorley & Branton relate fork length at the onset of winter to GSDD and energetic
 status at the onset of winter to egg-to-age-1 survival, and say GSDD explains 34 % of Harmer Creek's reduced
 recruitment (data rows 1111–1113); Hocking et al. find Elk Valley fry slightly larger than the Colorado relation
@@ -98,19 +107,21 @@ The fish-size form of the growing-season question: how big an age-0 fish must be
 
 | species | length | value | source | note |
 |---|---|---|---|---|
-| CRCT | total_length | ≥ 30–35 mm at onset of winter | Coleman & Fausch 2007a p. 1241 | proposed, "if ... validated and generalized"; field and laboratory (data row 1103) |
+| CRCT | total_length | ≥ 30–35 mm at onset of winter | Coleman & Fausch 2007a p. 1241 | proposed; a possible index for fisheries managers if the threshold "can be validated and generalized among streams" (coleman_fausch2007ColdSummera, p. 1241); field and laboratory (data row 1103) |
 | CRCT | unstated | ≥ 30–35 mm | Coleman & Fausch 2007 p. 651 | laboratory paper (data row 1104) |
 | CRCT | fork_length | ≥ 28–33 mm | Thorley & Branton 2022 p. 3 | the report's FL conversion of the above (data row 1109) |
-| CRCT | unstated | 30 mm, applied to WCT fry | Thorley et al. 2022 p. 30 | "less than 30 mm, suggesting poor overwintering survival" (data row 1110) |
+| CRCT | unstated | 30 mm, applied to WCT fry | Thorley et al. 2022 p. 30 | age-0 fish "less than 30 mm, suggesting poor overwintering survival" (thorley_etal2022UpperFording, p. 30); data row 1110 |
 | CRCT | fork_length | > ~30 mm for > 90 % survival | Hocking et al. 2022 p. 51 | the report's logistic fit to three laboratory means (data row 1114) |
-| CO | fork_length | survival highest > 90 mm | Ebersole et al. 2006 p. 1690 | top length class, Oregon; the model explains 8.7 % of deviance (data row 1131) |
+| CO | fork_length | survival highest > 90 mm | Ebersole et al. 2006 p. 1690 | top length class, Oregon (data row 1131); the model explains 8.7 % of deviance (data row 1130) |
 | CO | fork_length | 80 mm | Ebersole et al. 2009 p. 569 | a threshold the model assumed, which then explained little (data row 1132) |
 | RB | unstated | all mortality < 90 mm, colder site only | Meyer & Griffith 1997, **abstract** | caged fish, Henrys Fork, Idaho; the edge of a size class, and no size effect at the warmer site (data rows 1139–1140) |
 
 Relations with no threshold: Carnation Creek coho winter survival rises with fall fork length (Holtby &
-Scrivener 1989 eq. 18, p. 70; Hartman & Scrivener 1990 Fig. 72, p. 88; data rows 1123, 1126), and is "an
-asymptotic function of size" (data row 1124). Counter-evidence: Ebersole et al. 2009 found fall length
-"relatively uninformative" (data row 1133); Quinn & Peterson 1996 found the size effect in one winter of two
+Scrivener 1989 eq. 18, p. 70; Hartman & Scrivener 1990 Fig. 72, p. 88; data rows 1123, 1126), and the authors
+suggest "over-winter survival is an asymptotic function of size" (holtby_scrivener1989Observedsimulated, p. 71), in data
+row 1124. Counter-evidence: Ebersole et al. 2009 found fall fork length, with other condition indices, "also
+relatively uninformative in coho salmon overwinter survival models" (ebersole_etal2009ModelingStream, p. 564), in data
+row 1133; Quinn & Peterson 1996 found the size effect in one winter of two
 (data rows 1135–1136); Coleman & Fausch's own laboratory size dependence held only in the colder regimes (data
 row 1105). Abstract only: coho survival estimates in a northern California stream rose from about 21 % at 55 mm FL
 to about 84 % at 106 mm, which the authors say may reflect movement or tagging mortality as well as winter
@@ -120,8 +131,8 @@ season lengthened by earlier emergence (data rows 1137–1138). For caged rainbo
 of two sites was in fish under 90 mm, and size made no significant difference at the warmer (Meyer & Griffith 1997,
 data rows 1139–1140); Smith & Griffith 1994 is held only as Quinn & Peterson's paraphrase, which ties the larger
 fish's better survival to warmer water and rocky cover (data row 1145), so its 100 mm October cutoff is not in the
-table. For stream-type Chinook the evidence is against an absolute size floor: survival in a Yukon tributary was
-"not dependent on fish size" (Bradford et al. 2001, abstract, data row 1142), and across 15 Snake River
+table. For stream-type Chinook the evidence is against an absolute size floor: survival in a Yukon tributary
+did not depend on fish size (Bradford et al. 2001, abstract, data row 1142), and across 15 Snake River
 populations mean length added nothing once site was modelled, while a fish's length relative to its population
 predicted survival to Lower Granite Dam (Zabel & Achord 2004 pp. 795–803, data rows 1143–1144); the authors
 caution that this does not rule out absolute size mattering at a later life stage. No source found gives a size threshold for BT, CH or ST. Not yet read:
@@ -132,7 +143,8 @@ abstracts until the papers can be had.
 
 The thermal grid asks, per species, for an upper and a lower water-temperature limit for spawning,
 incubation and rearing. A `range` fills both. Every cell has at least one value, except CO rearing lower.
-That cell's one value, Bjornn & Reiser's 1.7 °C lower lethal, OCRs as "17" on the scan and cannot be quoted.
+That cell's one value, Bjornn & Reiser's 1.7 °C lower lethal, OCRs as `17` on the scan and cannot be quoted, so
+its row is a `none` row.
 
 Values a BC model would most likely use:
 
@@ -168,7 +180,8 @@ Conventions a reader needs:
   (Hokanson et al. 1977's 17.2 °C optimum and 25.6 °C 7-d UUILT, Kaya 1978's 26.2 °C); cutthroat scope-for-activity
   values (Dwyer & Kramer 1975, 15 °C; Hickman & Raleigh 1982, 12–15 °C), which are species-level like Hasnain's
   (and Hickman & Raleigh is in the library to read directly); the 12–16 °C over which the report expects the two
-  species to compete equally, and the paper's "exceeded 22°C for even short periods" (competition, not a limit);
+  species to compete equally, and the paper's finding of a rainbow advantage if temperatures "exceeded 22°C for even
+  short periods" (bear_etal2007ComparativeThermal, p. 1119, OCR), which is competition, not a limit;
   survival percentages at single test temperatures; and the hybrid hatching failure. The report and the paper
   publish the same fitted growth and survival curves (identical coefficients), so the survival-curve UUILTs
   (19.6, 24.3 °C) and the optima are one estimate twice; the report's LD50-regression UUILTs (19.7, 24.2 °C) pool
@@ -182,34 +195,36 @@ Conventions a reader needs:
   Richter & Kolmes pp. 28–36 and Roberge et al. 2002 p. 65. **Resident rainbow trout** values are not steelhead (Bear et al.'s are filed as `RB`).
 - Draft notes with every source read: `planning/archive/2026-10-issue-38-*/draft-{tc,ps}-notes.md`.
 
-## What the consumers should use
+## What was delivered, and what each value compares with
 
-- **wet#40 (GSDD at stations).** `gsdd::gsdd()` computes the Coleman & Fausch window, which is the
-  `growing_season` metric here. The only thresholds to compare against are still cutthroat ones: 800, 900 and
-  900–1,200 degree-days; #47's wider search found no other. Report GSDD for every species, but threshold only
-  cutthroat, and label those values as Colorado cutthroat (greenback and Colorado River cutthroat; filed as
-  `CRCT`). For WCT, the Elk Valley reports (Thorley & Branton 2022, Hocking et al. 2022) are the BC
-  precedent for applying them, and say BC fry ran slightly larger than the Colorado relation predicts. Do not
-  threshold bull trout on 800: Mochnacz 2021 reports self-sustaining northern populations at or below it.
-- **Weigert Creek (693.5 °C-days).** That total runs "across the logger deployment", which is
-  neither the growing season nor the time from spawning. Compute GSDD on the Coleman & Fausch window before
-  comparing it with 800. Compare degree-days from WCT spawning (5 °C daily mean and 7 °C daily maximum, Cope et
-  al. 2016 via Thorley 2022 p. 30) with the 575–600 to emergence. The source does not say when the hatchery
-  count starts; counting from spawning onset is the nearest field equivalent. Cite Thorley et al. 2022 for WCT
-  emergence, and Coleman & Fausch only for the cutthroat transfer. Where fry were measured, the size form is the
-  more direct test: 30–35 mm TL (28–33 mm FL) at the onset of winter, a Colorado value the Elk Valley reports
-  apply to WCT.
-- **link#21 (temperature as an IP variable).** Match the metric to the per-segment product. The Hill models
-  predict weekly means, so `weekly_mean` and `mwat` rows apply directly. A `7dadm`, `7dec` or `daily_max` limit
-  needs a daily maximum the models do not produce. For the upper limit of BT rearing, 11 °C MWAT (BC) and 11 °C
-  August mean (Isaak) are the BC and regional criteria. For CH, CO and ST with Hill predictions, the Richter &
-  Kolmes Table 1 weekly means apply (15 °C rearing, 10 °C spawning and incubation), and Cooney & Holzer's 22 °C
-  weekly mean for CH and ST. Iacarella's 24 °C 7DEC needs a 7DEC product (Iacarella's own BC model): the 7DEC
-  is "the median value between 7DADM and MWAT", so a weekly mean compared with it under-calls exceedance.
-  For WCT rearing, Bear et al. 2005 recommends a maximum daily mean below 16 °C for growth (a weekly mean below
-  16 °C does not show that every daily mean was), and both daily-maximum criteria (13–15 °C, 20 °C) need a daily
-  maximum; the 19.6 °C 60-d UUILT is a held-temperature limit. The paper (p. 1118, citing other studies) notes that fish
-  allowed to recover at lower temperatures each day can survive brief exposure above such a limit, and lists the
-  untested fluctuating regime as a limitation of its own study.
-  There is no degree-day threshold to gate segments on for any BC species, and #47's wider search did not find one.
-  A GSDD layer can rank segments, but a cutoff would come from cutthroat in Colorado.
+The two issues this file was written for are closed. wet ships `wet_temp_gsdd()`, which computes GSDD with
+`gsdd::gsdd()` on station records (gaps filled by `wet_temp_fill()`); it applies no threshold. link's `default`
+(0.112.2) models no temperature, so no value here is in a habitat build. Degree-days against age-0 length, from FDIS
+lengths and station temperatures, is #51 (open).
+
+- **GSDD.** `gsdd::gsdd()` computes the Coleman & Fausch window, the `growing_season` metric here. The only thresholds
+  on that window are cutthroat ones (800, 900 and 900–1,200 degree-days) from Colorado's greenback and Colorado River
+  cutthroat, filed as `CRCT`; #47's wider search found no other. Thorley & Branton 2022 and Hocking et al. 2022 are the
+  BC precedent for applying them to WCT, and Hocking et al. found Elk Valley fry slightly larger than the Colorado
+  relation predicts. 800 does not carry to bull trout as a floor: Mochnacz 2021 reports self-sustaining northern
+  populations at or below it.
+- **Weigert Creek (693.5 °C-days,** from New Graph's 2022 Elk fish-passage report) covers the logger's deployment,
+  neither the growing season nor the time from spawning, so it compares with neither 800 nor 575–600 as it stands.
+  WCT spawning (5 °C daily mean and 7 °C daily maximum, Cope et al. 2016 via Thorley et al. 2022 p. 30) is where
+  degree-days to emergence (575–600) would start counting in the field; the source does not say when the hatchery
+  count starts. Where fry were measured, the size form is the more direct test: 30–35 mm TL (28–33 mm FL) at the onset
+  of winter, a Colorado value the Elk Valley reports apply to WCT.
+- **Segment temperature.** A value compares only with a prediction of the same statistic. The Hill models predict
+  weekly means, so `weekly_mean` and `mwat` rows compare directly; a `7dadm`, `7dec` or `daily_max` limit needs a
+  daily maximum they do not produce. For BT rearing the upper limits are 11 °C MWAT (BC) and 11 °C August mean (Isaak).
+  For CH, CO and ST the Richter & Kolmes Table 1 weekly means are 15 °C rearing and 10 °C spawning and incubation, and
+  Cooney & Holzer give 22 °C weekly mean for CH and ST. Iacarella's 24 °C 7DEC needs a 7DEC product (their own BC
+  model): 7DEC is "the median value between 7DADM and MWAT" (iacarella_etal2024Projectingexceedance, p. 1220), so a
+  weekly mean compared with it under-calls exceedance.
+- **WCT rearing.** Bear et al. 2005 recommend a maximum daily mean below 16 °C for growth (a weekly mean below 16 °C
+  does not show that every daily mean was), and both daily-maximum criteria (13–15 °C, 20 °C) need a daily maximum.
+  The 19.6 °C 60-d UUILT is a held-temperature limit; the paper (p. 1118, citing other studies) notes that fish allowed
+  to recover at lower temperatures each day can survive brief exposure above such a limit, and lists the untested
+  fluctuating regime as a limitation of its own study.
+- **No degree-day threshold gates a segment for any BC species,** and #47's wider search did not find one. A GSDD layer
+  can rank segments; a cutoff would come from cutthroat in Colorado.

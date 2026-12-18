@@ -78,3 +78,59 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-18
+
+- Completed: batch 70, both files re-verified. `members_check.sh` read `FREE #432`, `FREE #433`; `origin/main` had
+  moved no plan file since the park.
+- Quote gate: `QUOTED=research/thermal_requirements.md` with the two tables cut to header and first row (`EVIDENCE=`,
+  `REGISTRY=`, `LOG=<scratch>`): 7 quotes, 6 `verified_text`, 1 `verified_ocr`. Exit 1 is the cut tables' coverage
+  cells.
+- `research_check.sh` (soul `e3c82965`): chinook 2,117 prose words, thermal 2,530; both `verified=2026-12-18 OK`.
+- Filed: #459 (the thermal file into `QUOTED_DEFAULT`), NewGraphEnvironment/link#641 (`default_tuned`'s description of
+  the flow its values were tuned on). No rerun issue: every v2 figure is labelled v2's and none needs a rerun.
+- Commits: this one.
+- Next: `/code-check branch`, archive, pull request, then the line in each of #432 and #433.
+
+### Claim by source: `research/chinook_stream_size.md`
+
+| claim | source read | result |
+|---|---|---|
+| 19,085 visits, 978 CH, 102 WSGs; 15,630 in 67; 7,319 visits, 118 CH, 34 WSGs | `20261017_ch_mad_use.txt`, v2 `ch_mad_visits.parquet` | match |
+| every cell of the MAD table, the distance table, sensitivities, shares | `data/ch_mad_use.csv` | match |
+| 1,243 `none`; 558/9 and 685/2; 32 WSGs as 11/8/13; 82 of 142 within 500 m | v2 table (sha256 `95492c78`) | match; dropped "counted before #35" |
+| 428 parent-flow visits, 136 CH, 32 % against 5.5 % | v2 table | match |
+| 16 regulated detections at 0.1–0.28, CHES 14, NECR 2; 702 in river polygons | v2 table | match |
+| "275 of 978 remain" with no river polygons | log (`modelled()` drops one-outcome WSGs) | revised: "the refit keeps 275" |
+| 53,018; 51,587; 20,832 with 3 CH; 21,325/1,173; 21,862/1,186; 101 dams; 106 WSGs | `20261015_` ledger, repeat-filter log | match |
+| 507 and 499 duplicates | `20261015_ch_mad_use.txt`, #35 archive | match |
+| 4,384 bcfishobs records; 13/16 %, 71/24 %, 54 % | `20261017_ch_mad_use.txt` | match |
+| 38 of 2,592 dams | #52 archive (`cabd.dams` now holds 2,593) | dated to #52's run |
+| 2 CH ≥ 150 mm | published build's `fish.rds`: 2 of 5,525 measured | revised: of those measured |
+| Nechako below Kenney Dam 432; Bridge below Terzaghi 36 of 71 (added) | v2 table, FWA names, `cabd.dams` position | match |
+| "only BULK and MORR have timing" | `data/life_history_timing.csv` | revised: BULK, MORR, UFRA, COTR, no rearing window |
+| `default` MAD 0.28–100 from Rebellato | link v0.112.2 thresholds, NEWS 0.107.0, rows 118, 119, 412 | revised: 0.5 (Woll) to 100 |
+| "all 188 size streams by channel width" | link v0.112.2 `parameters_habitat_method.csv` | holds for `default`; `default_tuned` is all `mad` |
+| "nothing applied in link" | link v0.106.0 and v0.112.2 `default_tuned` | revised: it holds the tuned rule |
+| tuned rule values and run | `data/thresholds.csv`, `tuning/chinook_rearing.md` | stated; grid has no ceiling |
+| window flow ties or loses; 30-year means | `chinook_window_flow.md`, `modelled_discharge.md` | match |
+| walk to the centreline; "current `fresh_default`", #57 pending | `0294`, `CLAUDE.md` (#73), ledger list | revised: labelled v2's |
+| every path and log named | `[ -e ]` on each | exist |
+
+### Claim by source: `research/thermal_requirements.md`
+
+| claim | source read | result |
+|---|---|---|
+| 296 thermal rows of 1,304; ranges 511–674, 1071–1102, 1103–1136, 1137–1145, 1151 | key compare with `fda8d704`, `git blame` | one row added (1151); none changed in value; ranges revised |
+| gate log | `20261215_literature_verify.csv`: 296 pass | revised from `20261015_` |
+| 46 members | `temperature_members.csv` 48; collection 67 items, 55 with PDF; store manifest 55 docs | revised |
+| 8 + 7 works | `temperature_additions.csv` `why` column | match |
+| every thermal-grid cell has a value or `none`; degree-day cells mostly `none`; CO rearing lower only unmet value | `0280`'s grid over the table: 50 cells | match (17 of 20 degree-day cells are `none`) |
+| degree-day and first-winter tables, rows 1102–1145 | rows read by number | match; 8.7 % moved to row 1130 |
+| limits table and conventions | rows 135–156, 511–625, 655, 1071–1102 | match |
+| OCR-garbled Bjornn & Reiser cells | current scan's text layer | still garbled |
+| Hasnain: adults | the PDF | match |
+| Cooney & Holzer 22 °C p. C-9; Thorley p. 30; Bear p. 1118 | rows, the PDF | match |
+| "members with a PDF read; McMahon has none" | Zotero snapshot | revised: McMahon now has one, unread; Mayer 2024 added, unread |
+| wet#40 and link#21 advice | both closed; wet `v0.13.3` `wet_temp_gsdd()`; link v0.112.2 configs | revised to what was delivered |
+| bare quotes | `QUOTED=` run | checked form or paraphrase |
