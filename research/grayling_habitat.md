@@ -71,10 +71,10 @@ link's MAD floor with `default`'s gradient.
 
 | reading | start | `default` | `default` in the region | pick (behind / SE) | pick from the flow start (behind / SE) | picks at 1.96 SE |
 |---|---|---|---|---|---|---|
-| published (minimal network) | link's | `width>=1.5\|g<=0.0349\|none` | no (14.4 / 11.8) | `width>=1.5\|g<=0.0549\|none` (9.3 / 10.9) | `width>=2\|g<=0.0549\|none` (3.9 / 5.3) | link's two starts |
-| published (minimal network) | proposed | `width>=1.5\|g<=0.0549\|none` | yes (9.3 / 10.9) | the same | the same | the proposed two starts |
-| #92's (full network) | link's | `width>=1.5\|g<=0.0349\|none` | no (19.3 / 6.7) | `width>=2\|g<=0.0549\|none` (5.7 / 10.4) | `mad>=0.021\|g<=0.0549\|none` (11.6 / 13.9) | `width>=1.5\|g<=0.0549\|none`, `mad>=0.021\|g<=0.0549\|none` |
-| #92's (full network) | proposed | `width>=1.5\|g<=0.0549\|none` | no (10.0 / 5.5) | the same | the same | the same |
+| published (minimal network) | before link 0.107.0 | `width>=1.5\|g<=0.0349\|none` | no (14.4 / 11.8) | `width>=1.5\|g<=0.0549\|none` (9.3 / 10.9) | `width>=2\|g<=0.0549\|none` (3.9 / 5.3) | the two starts before link 0.107.0 |
+| published (minimal network) | baseline | `width>=1.5\|g<=0.0549\|none` | yes (9.3 / 10.9) | the same | the same | the baseline's two starts |
+| #92's (full network) | before link 0.107.0 | `width>=1.5\|g<=0.0349\|none` | no (19.3 / 6.7) | `width>=2\|g<=0.0549\|none` (5.7 / 10.4) | `mad>=0.021\|g<=0.0549\|none` (11.6 / 13.9) | `width>=1.5\|g<=0.0549\|none`, `mad>=0.021\|g<=0.0549\|none` |
+| #92's (full network) | baseline | `width>=1.5\|g<=0.0549\|none` | no (10.0 / 5.5) | the same | the same | the same |
 
 At 1.96 SE the region holds each start on the published tables, so the picks there are the starts. The best-scoring
 rules, two tied on each reading, are `width>=2|g<=0.0549|Q50@D500` (published) and `width>=1|g<=0.0549|Q50@D500`
