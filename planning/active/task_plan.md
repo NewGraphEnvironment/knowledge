@@ -2,7 +2,8 @@
 
 **If we do it:** a store build after a Web API upload waits for each uploaded attachment's file, not only its item, and
 the 68 scanned PDFs of `fraser`'s build list join the store as text, so 62 reports become searchable. **If we never
-do:** a build run between an upload's metadata sync and its file's download can drop a PDF with no line naming it, and
+do:** a build run between an upload's metadata sync and its file's download can drop a PDF with no line naming it (the
+issue's words; cred does name it, in a warning after the run), and
 those 62 reports stay out of every search of `fraser`.
 
 Move 53 of `planning/backlog.md`: batch 72 (#440, a build checks an upload's file is on disk) then batch 73 (#437,
@@ -21,7 +22,7 @@ Plan review (`review-plan.md`). The two forks were answered by the owner on 2026
   `deletedItems`) PDF attachments, `linkMode IN (0, 1)`, `path LIKE 'storage:%'`, in the group's library
   (`libraryID`, never across libraries: a citation key is not unique across libraries), of the build-list keys. The
   expected file is `~/Zotero/storage/<attachment key>/<file>`. A linked file (`linkMode` 2) is out of scope and the
-  function's header says so.
+  function's header says so. (Superseded at Phase 1: cred ingests linked files, so the check lists them and passes them.)
 - **A row with a hash and no file is "not yet here"; a row with no hash is a stub** (`0280`'s and `0270`'s rule: a stub is
   a failed upload and waiting never clears it, as Opperman et al. 2010 sat). Phase 1 records `storageHash` and
   `syncState` of every absent row, and first checks whether #374's row had a hash before its file arrived; if it had
@@ -58,7 +59,7 @@ Plan review (`review-plan.md`). The two forks were answered by the owner on 2026
 - [x] Prove the guard fires, end to end, three cases each with a log under `scripts/logs/rag/` written through `LOG=`: a hashed attachment's file absent in the scratch tree (stops), the file present (passes), a stub (names and goes on). Read each log for a home path, host or temp path before it is committed.
 - [x] Say where else the sentence lives and bring each to the code: `CLAUDE.md` ("After a Web API write (`0275`, `0270`), build only once Zotero has synced it", and the `0280` line about `0270`'s writes), `scripts/README.md` (line 678, "check that the files are on disk, before building", and the `0150` lines), the `0150` header, `research/zotero_database.md`; add `0153`, the stop, the stub rule and the flag, and say cred's open issue on a skipped PDF asks the same of cred.
 - [x] `NEWS.md`: its top heading is the released `knowledge 0.16.0`, so add a development heading above it with the bullet; `Bump: patch` in the PR body.
-- [ ] `/code-check` on the diff.
+- [x] `/code-check` on the diff.
 
 ## Phase 2: Batch 73, fraser's 68 scans OCRed (#437)
 
@@ -75,11 +76,11 @@ This phase writes to the live group library and pushes stores, so it needs a per
 - [x] `ACTION=check STORE=fraser`: no new `attachment_gone`, `trashed` or `missing`; `changed` is read as move 39's was (kept documents whose items were edited after their record).
 - [x] Decision 2: read the stores whose build lists hold a replaced attachment (the keys `0275` printed against each store's collections), show each with its md5 against the manifest (**stop line**), and update, check and pull-before-update each one the person names.
 - [x] `ACTION=push CONFIRM=TRUE` for each updated store after its check (**stop line**), reading each push's result before any verified connect (CLAUDE.md, "a push that failed partway").
-- [x] `data-raw/store_key_map.R` (`LOG=`) then `STORE=fraser Rscript scripts/0154-corpus-tag.R` (`0154` refuses a store whose md5 differs from the key map's `store_md5`): the diff of `data/zotero_key_map.csv` and `data/corpus_tags.csv` is the 68 added documents' rows (one row per document) and nothing else changes; the 62 items and the 33 farmed ones are counted from it.
+- [x] `data-raw/store_key_map.R` (`LOG=`) then `STORE=fraser Rscript scripts/0154-corpus-tag.R` (`0154` refuses a store whose md5 differs from the key map's `store_md5`): 67 rows added to each of `data/zotero_key_map.csv` and `data/corpus_tags.csv` (one per added document); the kept key-map rows change only `store_md5`; 62 of the items had no other document, 33 of them farmed.
 - [x] Quote check: grep `research/` and `data/literature_evidence.csv` for a citation key of a replaced attachment; any an evidence row quotes needs `0280`'s run, since the new file has other bytes.
 - [x] Bring each place that quotes the skipped scans to the new store: `scripts/README.md` (the `fraser` line, "its 68 scans ... are skipped until they are OCRed, #437") and the `0150` header ("their OCR is #437"); `NEWS.md`'s 255 is a past event and stays.
 - [x] Read each new log and the verdict rows for a host or home path before each commit, as move 39 did, not only at the end.
-- [ ] `NEWS.md` bullet; `/code-check` on the diff. Move 28 waits on this move because both write `data/zotero_attachment_verdicts.csv`: say so in the PR body.
+- [x] `NEWS.md` bullet; `/code-check` on the diff. Move 28 waits on this move because both write `data/zotero_attachment_verdicts.csv`: say so in the PR body.
 
 ## Owed at the end (reported, done after merge)
 
@@ -88,12 +89,12 @@ This phase writes to the live group library and pushes stores, so it needs a per
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`, with the new function's test, and the tracked-source tests for the data files
+- [x] Tests pass (`devtools::test()`, with the new function's test, and the tracked-source tests for the data files
   touched)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
-- [ ] The public sweep (`data-raw/public_sweep.py`) over the branch's text finds nothing: logs carry no home path, no
+- [x] The public sweep (`data-raw/public_sweep.py`) over the branch's text finds nothing: logs carry no home path, no
   host and no per-user temp directory
-- [ ] The guard's proof (Phase 1) shows the stop with a file absent and the pass with it present, and the run's `fraser`
+- [x] The guard's proof (Phase 1) shows the stop with a file absent and the pass with it present, and the run's `fraser`
   update shows 0 dropped
