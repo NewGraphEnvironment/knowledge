@@ -1,0 +1,133 @@
+# Findings — Backlog move 8: Rides the next retune and promotion (#177)
+
+## Issue context
+
+**If we do it:** the next promotion carries the register row #112 owed, a measured verdict on the near-a-river exception for every species, and a tested path for rainbow trout's return. **If we never do:** the register misstates the comparison's default, the coho and rainbow tie-break stays unstated, and the first `not_modelled` key to return is also its path's first run.
+
+Open: the owner's word for the next full retune came at the gate of the 2026-12-04 backlog pass (#354, answered 2026-12-05), and the move runs after moves 13 and 27. It waits on moves 12, 13, 19, 27, 38 and 43 (`planning/backlog.md`; move 38, #394, added by the 2026-12-06 pass, #392; move 43, #405, added by the 2026-12-07 pass, #404, because #403's rule for fish seen and not caught changes `data/fiss_evidence.csv`, which the evidence rebuild reads); move 32 merged in PR #389 (2026-12-06). Batch 46's #348 waits on a link bundle that reads wet's discharge with the main-stem fill on the minimal network (#348's comment of 2026-12-11, taken in by the 2026-12-12 pass, #408), #349 on link's re-model of its full build, and the promotion waits on Al's word after the candidates. #115 (the register's `structures` row) moved to move 12 (#231) on 2026-11-18, which rebuilds the method bundle without a promotion. The promotion of 2026-11-13 (PR #215, #120's minimal-network run) carried none of this batch, so it rides the one after. The walk changes in the speed and provenance tracks (#85, #162) regrade every key too, so the gate decides whether they ride the same retune.
+
+### Batch 13. Promotion cargo
+- **Why here:** each changes the tracked tables or the method bundle, which only a promotion may.
+- **Touches:** `inst/method/settings.csv`, `scripts/0325-publish.R` / `knw_thresholds_table()` (an `exception_evidence` column), `scripts/0330-compare.R`, `scripts/0322-tune-grad-extend.R`, `data-raw/vignette_chinook.R` (#72's readers), the generated pages' blocks (`research/tuning/blocks/*.yml`; the hand-written `research/*_tuned.md` that remain until #413's members land), `tests/testthat/test-tune_promote.R`.
+- **Decided at the gate:** #63's tie-break (keep the exception as a departure, or recommend it where the curve test supports it); #148's second half waits on link un-pausing rainbow trout.
+
+| issue | title |
+|---|---|
+| #63 | Distance to a river: measure its evidence per species and decide the tie-break on it |
+| #148 | Bring rainbow trout rearing back when link models it |
+| #72 | Grade tables should record how they were made (reopened 2026-11-09: `0330`, `0325`, `0322` and `data-raw/vignette_chinook.R` still gate on the `ref_population` literal) |
+
+### Batch 23. Tuning-code fixes (added 2026-11-18)
+- **Why here:** the curve change regrades every key, which only a promotion publishes; none of the three moves a published pick.
+- **Touches:** `R/tune_curve.R`, `R/tune_score.R`, `vignettes/tuning-method.Rmd`, `inst/method/pipeline.csv`.
+- **Decide at the gate:** nest `honest` (about five times the scoring cost, measured on one key first) or rename and redescribe it.
+
+| issue | title |
+|---|---|
+| #203 | Tuning: the curve takes the reference for an unseen level, a guard on the prior's fallback, and a nested check that is nested |
+
+### Batch 46. Retunes on wet's discharge and link's full network (added 2026-12-04)
+
+**Why here:** each is a full regrade and a promotion, which batches 13 and 23 ride: one regrade and one promotion carry all three. #348 retunes the keys whose rule reads discharge on a link run on wet's discharge, on the minimal network; #349 tunes every key on link's full build once link has re-modelled it. Both were filed at the owner's ask at the plan gate of link's move that reads this repo's thresholds (2026-12-04). The owner's ask to file them was also the word for this retune (#354's gate, 2026-12-05). Move 32 merged in PR #389 (2026-12-06, knowledge 0.11.0): `knw_fiss_visits()` now reads the workbook effort fixed by #346, and the published evidence predates it, so the evidence rebuild on the fixed effort read rides this batch's retune; no earlier build carries it. It waits on move 13. Open work elsewhere on its subject: link's own retune of the GR, RB and KO MAD minima on wet's discharge and its province-wide parent-gradient build; and wet's open work: an issue asking for mean annual discharge on link's minimal network, so that thresholds are tuned on the discharge link classifies on (it takes this repo's tuning to read fwapg's discharge, which the evidence build does not), and its republish of its balance, in flight, which changes the segment flows the evidence build reads.
+
+- [ ] The evidence build (`0310`) for this retune reads the fixed workbook effort (#346, merged in PR #389), so the workbook tables move with it.
+- [ ] It also waits on and carries move 38's (#394) workbook area fix (#386): `0310` reads `knw_fiss_visits()` on `data/fiss_evidence.csv`, so a site's area over its passes changes the evidence recipe.
+- [ ] It also waits on and carries move 43's (#405) rule for fish seen and not caught (#403): it changes `data/fiss_evidence.csv`, which the evidence rebuild reads.
+- [ ] If move 44 (#398, figures on the generated research pages) merges first, the promotion redraws those figures with the pages: they read the curve tables it rescores, and their figure-age test fails until redrawn.
+
+**Touches:** `R/link_flow.R`, `tests/testthat/test-link_flow.R`, `scripts/0320-tune-run.R`, `data/archive_index.csv`, `data/thresholds.csv`, `data/thresholds_groups.csv`, `data/tune/`, `data/compare/`, `inst/vignette-data/`, `inst/method/settings.csv`.
+
+**Gate:** which method table #348's retune reads, `default`'s or `default_tuned`'s (added by the 2026-12-12 pass, #408); one candidate run or two, and whether #349's run also reads wet's discharge; whether the published table moves to the full network; whether #219's `knowledge/fdis/v3` upload waits for this batch's evidence rebuild, one of #219's two routes, or goes up first from the published build (every published threshold row names `knowledge/fdis/v3` as its evidence).
+
+| issue | title |
+|---|---|
+| #348 | Retune the published flow thresholds on wet's discharge, on the minimal network |
+| #349 | Tune the published rules on link's full network |
+
+### Batch 50. The comparison on current fresh (added 2026-12-05)
+
+- **Why here:** `knw_compare_rules()` passes no `near_river_lfid` to `fresh::frs_habitat_predicates()`, which fresh 0.54.0 and later require with a near-river table, so `0330` stops for chinook before it compares anything. The move's candidate comparison is the first run that needs it; a unit test checks the fix.
+- **Touches:** `R/compare_rules.R`, `tests/testthat/test-compare_rules.R`, `DESCRIPTION` (the `fresh` floor).
+- **Decided at the gate:** pass `near_river_lfid` as `frs_habitat_classify()` does; move the predicate compile (a closure today) into a helper in `R/compare_rules.R`, and a test compiles it for a near-river parameter list it builds itself, so it runs without link's configs or the database. fresh's open backlog move on its connectivity step and parameter reads edits `R/frs_habitat_predicates.R`, so the fix is read against fresh as it stands when the move runs. Placed here at the owner's word (#368's gate, 2026-12-06).
+
+| issue | title |
+|---|---|
+| #355 | knw_compare_rules() stops on fresh 0.54.0 or later: it passes no near_river_lfid |
+
+---
+
+Backlog: `planning/backlog.md`, move 8. Plan it with `/planning-init <this issue>`: one phase per batch, one PR. If the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and files each other piece as its own issue, its body naming this move as where it was split from, and leaves it out of `planning/backlog.md`: the next `/backlog-sweep` reads an issue the file does not name as unplaced, and folds it into a move other than the one it was split from (a sweep run before that move merges would otherwise put it back in, and the merge would tick it undone). Split rather than take it all in one PR.
+
+
+
+
+
+
+
+## Read at the plan, 2026-12-19 (against `origin/main` ea29d632)
+
+### What the retunes wait on (read from the peer repositories' issues and releases)
+
+- link's minimal-network bundle on wet's filled discharge merged on 2026-12-15: `default_minimal_mad`, a child of
+  `default_minimal` with `default_mad`'s method table (every group on `mad`), `discharge_source: wet`,
+  `discharge_fill: true`, schema `fresh_default_minimal_mad`, tokens `cut-min-2 acc-v10 grad-seg q-wet-fill`. The owner
+  chose the method table at that move's plan gate (2026-12-14). Its provincial run is listed as owed, on the operator's
+  word, alongside link's other province-wide runs.
+- link's backlog move for province-wide builds at the new tokens is open and marked waiting; its body says a run of
+  2026-12-16 stopped 13 groups at a statement bound and that the `default` runs cannot finish before a further move
+  lands.
+- wet's blended balance build closed on 2026-12-16 with the build live (uploaded 2026-12-15).
+- link's `default` modelled-species table at v0.112.3 reads RB and KO as modelled.
+- An open link issue says `default_tuned`'s description calls the published values tuned on fwapg's discharge, where
+  the evidence reads wet's table. It supports #348's reading (`q-fwapg` is the token of link's own build).
+- Releases: link v0.112.3, fresh v0.61.2, wet v0.13.5. Installed here: link 0.78.1, fresh 0.57.1, wet 0.13.1.
+
+### Code anchors
+
+- `R/compare_rules.R:162-168`: `pred_of` calls `fresh::frs_habitat_predicates(..., near_river_table = )` with no
+  `near_river_lfid`. Installed fresh stops on that. `fresh::frs_habitat_classify()` passes `tgt$lfid`, read from the
+  tables; `fresh::frs_near_river()` decides the key from the tables it is given. The scratch `streams` copy carries
+  `linear_feature_id` (`:304`, `:617`). `R/known_spawning.R:112` already passes `near_river_lfid = TRUE`.
+- The `ref_population` literal: `scripts/0330-compare.R:307`, `scripts/0325-publish.R:113`,
+  `scripts/0322-tune-grad-extend.R:266` (gate) and `:284` (write), `data-raw/vignette_chinook.R:104`,
+  `scripts/0320-tune-run.R:723` (write). `0320:653-715` already takes `ref_edge` from the curve and compares it.
+  `R/grade_record.R:3` lists the record's columns, `ref_population` among them; `R/tuning_report.R:767` prints it.
+- `R/tune_curve.R:135-141`: an unseen held-out level takes the training mode.
+- `R/tune_score.R:184-191`: `out$honest` picks fold k's rule from `sw$Sw` rows of the other folds, which came from
+  fits trained on folds that include k. `:273`: the dense refit when `.tune_glm_fe()` reports `fallback` (`:391-399`).
+  The full run already rescores every pattern on four more fold seeds (`seeds_more`, `:192`), so the cost of nesting
+  against today's full scoring is to be measured, not taken from #203's estimate.
+- `research/bayesian_alignment.md:302-307`, `:320` state the three behaviours; `data-raw/bayesian_alignment_check.R:66-73`
+  holds each row to a line of code, so the code change and the rows move together.
+- `honest` is a stored name in many places: `data/tune/<key>_honest.csv`, the summary's `honest_dev_*` columns,
+  `inst/method/checks.csv` (the `nested` check), `inst/method/pipeline.csv` step 8, three articles and bull trout
+  spawning's page block. Nesting keeps every name; rewording touches the registers and so stales `method.rds`.
+- `scripts/0325-publish.R:9-10`: "A change of columns or meaning is a new version"; `:24`: `knw_publish()` refuses a
+  version whose tables, schemas or contents differ.
+- `tests/testthat/test-tune_promote.R:285` covers a key leaving a fit (`too_few_groups`); `:382` writes a
+  `not_modelled` summary for KO inside another test. No test returns a key from `not_modelled`.
+
+### The exception probe
+
+Produced by an ad hoc read of `data/tune/<key>_tune.csv` (columns `exc_q`, `dev_heldout`, `se_diff`, `in_region`,
+`recommended`) and each `<key>_summary.csv`, 2026-12-19; the table is in `task_plan.md`. Phase 2's
+`data-raw/exception_evidence_check.R` is its committed form and must reproduce it.
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
+
+## The Plan review, 2026-12-19
+
+`planning/active/review-plan.md` holds each finding with its verdict. What it added to the facts above:
+
+- The last comparison ran on fresh 0.53.0 (`scripts/logs/habitat/20261103_compare-20261103_0838.txt`), so the read of
+  fresh for #355 starts there, not at the installed 0.57.1.
+- `scripts/0322-tune-grad-extend.R` is #67's record and is not rerun; its grade files carry no `ref_edge`.
+- `scripts/0325-publish.R` loads no curve; under `ONLY=thresholds` its heads are the records themselves.
+- `knw_thresholds_table()` writes one column list for every run, so a new column cannot wait for a promotion.
+- A full run fits each rule pattern 25 times today (five fold seeds by five folds); nesting adds 20, about 1.8 times.
+- `DEV=1 0320` scores the main seed with no bootstrap, nested check or extra seeds.
+- The score cache is validated on `spec` alone (`R/tune_run.R:233-258`).
+- `data-raw/bayesian_alignment_check.R` holds every row of the choices table to its file and line.
