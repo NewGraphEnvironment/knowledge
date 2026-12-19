@@ -65,20 +65,20 @@ stay readable. Line numbers are at a09e5268.
 
 ## Phase 3: validate and open the PR
 
-- [ ] `LINK_REPO=../link Rscript -e 'devtools::test(filter = "baselines-register|tuning-report")'`: 0 failed and 0 skipped,
+- [x] `LINK_REPO=../link Rscript -e 'devtools::test(filter = "baselines-register|tuning-report")'`: 0 failed and 0 skipped,
   with the counts in the PR body, since CI has no link checkout and skips the link checks (review finding 8); then the
   full suite
-- [ ] The link check still refuses a wrong version, in memory, with no scratch file (the tests read the register through
+- [x] The link check still refuses a wrong version, in memory, with no scratch file (the tests read the register through
   `system.file()`, so a scratch csv never reaches them): after `pkgload::load_all()`, `r <- .knw_baselines_read()`, set
   `link_version` to `0.106.0` on rows 1, 5 and 9, and `.knw_baselines_check(r, link_repo = "../link")` returns exactly
   three problems, naming 0.0349, 4 and 0.28 (review finding 7)
 - [ ] `/code-check branch`
-- [ ] `NEWS.md`: a bullet under `# knowledge (development version)`, which must be added above 0.16.0 unless main already
+- [x] `NEWS.md`: a bullet under `# knowledge (development version)`, which must be added above 0.16.0 unless main already
   has it; `Bump: patch` in the PR body
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

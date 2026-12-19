@@ -80,3 +80,12 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Build 2026-12-19
+
+- Phase 1: register rows at 0.107.0, chinook block, page regenerated (4 lines moved) — d41f796d
+- Phase 2: research prose in five files — 23f33419
+- Phase 3: `LINK_REPO=../link` filtered run (baselines-register, tuning-report) 256 passed, 0 failed, 0 skipped; full suite
+  3,372 expectations, 0 failed, 0 errors, 4 skipped (the live build record and three ignored-data checks this worktree
+  lacks); the in-memory check at 0.106.0 returns exactly three problems (0.0349, 4, 0.28), none at 0.107.0; NEWS bullet
+  under a new development heading
