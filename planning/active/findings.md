@@ -321,8 +321,8 @@ the machine holding the workbooks (stored data, named here in words). Members: #
 `scripts/uv_constraints.txt`, and no script sets it, so a build or update that omits it can run the words of two-column
 pages together and nothing reports it. Gate: fix that here now (`0150` sets it for `build` and `update` when the
 caller has not, says so in its output and drops it once cred's open issue on the reader's version is done), or leave
-it to the command line and wait on cred. It shares `scripts/0150-store.R` with move 53, whose plan is parked: whichever merges second
-brings `main` in. The instructions file's and `scripts/README.md`'s lines that give the variable change with it, named
+it to the command line and wait on cred. It shares `scripts/0150-store.R` with move 53, whose branch already edits the
+build and update path (a check for files not on disk): whichever merges second brings `main` in. The instructions file's and `scripts/README.md`'s lines that give the variable change with it, named
 here in words. Members: #447.
 
 **Touches:** `scripts/0150-store.R`, `research/pdf_reader.md`

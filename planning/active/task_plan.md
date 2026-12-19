@@ -273,7 +273,7 @@ narrowed Touches line. Nothing else changes.
 ## Phase 4: Review and commit on this branch
 
 - [x] Step 8's `prwaits`/`unwait` for any move whose PR merged meanwhile
-- [ ] `/code-check` on the staged `planning/backlog.md`, then commit it ("Backlog pass: 6 moves, 6 batches, 0
+- [x] `/code-check` on the staged `planning/backlog.md`, then commit it ("Backlog pass: 6 moves, 6 batches, 0
   closures") on this branch, never the default branch, and push the branch
 
 ## Phase 5: Pull request
@@ -287,9 +287,9 @@ narrowed Touches line. Nothing else changes.
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the backlog file's own checks: coverage, tick on a copy, lanes, model)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (no code changes; the backlog file's own checks: coverage, tick on a copy, lanes, model)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification: step 5's coverage check reads every frozen issue placed (`SWEEP_ISSUE=458`); step 6's scan reads the file

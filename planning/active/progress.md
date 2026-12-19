@@ -105,3 +105,6 @@ mandate; the merge stays with me.
   each key's page pins `R/tuning_report.R`'s md5 (widened to `research/tuning/`, its why-here naming the regeneration).
   Fixed in the file, findings.md's draft and lanes note, task_plan.md and the bodies of #465 and #466; lanes print the
   same pairs
+- Round 4 enumerated the 82 claims this pass added to `planning/backlog.md`, each read against its artifact: 81 held;
+  batch 77 called move 53's plan parked, though its branch already edits `0150`'s build and update path (commit
+  1b87fc58), fixed in the file and findings.md's draft. Copies in findings.md, task_plan.md and #465 to #467 agree
