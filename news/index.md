@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.17.0
 
 - The tuning articles are organised as two hubs and their spokes
   ([\#291](https://github.com/NewGraphEnvironment/knowledge/issues/291),
