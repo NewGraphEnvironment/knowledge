@@ -81,7 +81,7 @@ stay readable. Line numbers are at a09e5268.
 - [x] Tests pass
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: the register by the link check at tag v0.107.0, run and not skipped, and by its three failures
 at v0.106.0; the page by `test-tuning-report.R`, which holds it to a fresh run byte for byte; the prose by two searches,
