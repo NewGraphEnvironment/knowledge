@@ -93,7 +93,7 @@ This phase writes to the live group library and pushes stores, so it needs a per
   touched)
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 - [x] The public sweep (`data-raw/public_sweep.py`) over the branch's text finds nothing: logs carry no home path, no
   host and no per-user temp directory
 - [x] The guard's proof (Phase 1) shows the stop with a file absent and the pass with it present, and the run's `fraser`
