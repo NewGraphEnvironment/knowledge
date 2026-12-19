@@ -89,5 +89,13 @@ mandate; the merge stays with me.
   transferred`; #459, #462, #463 and #464 filed since, left for the next pass; no move's PR merged. Coverage: all 80
   frozen issues placed (#458 exempt). Step 6's scan of the file, both umbrellas and the research body: clean
 - Phase 3: filed move 55's umbrella #465, move 60's #466 and the research issue #467; stand-ins replaced; tick on a
-  copy clean for every open move, lanes unchanged from the report, models in the rubric; `next` names #312
+  copy clean for every open move, lanes unchanged from the report (until code-check round 1 added `research/tuning/` to
+  batch 46's line, a new UNORDERED pair 8/44, no wait), models in the rubric; `next` names #312
 - Phase 4: no `prwaits` row
+- `/code-check branch`: round 1 found four (the evidence-table clash with move 60, Brett 1952 and Konecki et al. 1995
+  not held, `research/tuning/` missing from batch 46's line, two home paths in the resume block), all fixed in the file,
+  the plan and umbrellas #465 and #466; round 2 found two inside round 1's fixes (the draft in findings.md not brought
+  up, the new 8/44 pair unrecorded), fixed. Enumeration after round 2: each of round 1's four facts grepped in every
+  copy of the pass's text (`planning/backlog.md`, findings.md, task_plan.md, progress.md, review-plan.md, the bodies of
+  #465, #466 and #467): no stale copy left but the "From:" line, which records the old wording on purpose; one more copy
+  fixed (task_plan.md's draft of move 60's body)

@@ -205,7 +205,8 @@ the backlog file.
 
 **Why here:** both were filed from move 27 and need its merged articles and report helper, so this move waits on move
 27; one bibliography rerun and one method-bundle rebuild serve both. A promotion reruns the bibliography script, so
-this move is best landed before move 8's promotion.
+this move is best landed before move 8's promotion. Move 55 appends rows to the evidence table too: whichever merges
+second brings `main` in and renumbers its new rows and their citations.
 
 **Touches:** `data-raw/vignette_bib.R`, `vignettes/tuning-bayesian-practice.bib`, `vignettes/tuning-outcomes.Rmd`,
 `vignettes/tuning-outcomes.bib`, `data-raw/vignette_method.R`, `inst/vignette-data/method.rds`,
