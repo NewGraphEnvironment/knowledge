@@ -1,6 +1,6 @@
 # Reading Zotero's local database while Zotero runs
 
-**Verified:** 2026-10-31; cred's guard 2026-12-03; where the guard lives 2026-12-06; rows before their files 2026-12-18 · **Issues:** #127 (built here), #440,
+**Verified:** 2026-10-31; cred's guard 2026-12-03; where the guard lives 2026-12-06; rows before their files 2026-12-19 · **Issues:** #127 (built here), #440,
 #122 (where WAL mode was met), NewGraphEnvironment/cred#45 (cred's reads), #306 (`0150` moved to cred's guard), #337
 (`0280` moved to cred's guard) · **Produced by:** `data-raw/zotero_copy_check.R` (fixtures, interference, stress, live
 reads), on SQLite 3.53.3 through RSQLite and Python's `sqlite3`; cred 0.17.0
@@ -72,7 +72,7 @@ Each piece below was measured by removing it from the three scripts' guards as t
 ## An attachment row can be there before its file
 
 Metadata sync brings an attachment's row; the file downloads separately, and was over an hour behind once (#374). Read
-from Zotero 10's sync code, and on the group library on 2026-12-18:
+from Zotero 10's sync code, and on the group library on 2026-12-18 and 2026-12-19:
 
 - `itemAttachments.storageHash` is **not** set from the server's metadata (`fromJSON` skips `md5`); it is written when
   this client downloads or uploads the file. So a row waiting for its first download has no hash.
@@ -84,9 +84,9 @@ from Zotero 10's sync code, and on the group library on 2026-12-18:
 
 So "Zotero expects no file here" is `storageHash IS NULL AND syncState IN (0, 2)`, which is what `0150` passes
 (`R/zot_check_files.R`, #440). A file replaced elsewhere is the other case: its row goes to 4 while the old file is still
-on disk, so `0150` stops on a row at 1 or 4 whether or not a file is there. Not observed on a live row: a hashless row at 1, which the reading of the code predicts
-for a fresh upload. A row synced between an upload's item creation and its file's registration would read as a stub
-until the next sync.
+on disk, so `0150` stops on a row at 1 or 4 whether or not a file is there. Observed on 2026-12-19, during a run that uploaded 67 attachments: a row whose file had not arrived read hashless with
+`syncState` 1, and those whose files had arrived read hashed with 2. A row synced between an upload's item creation and
+its file's registration would read as a stub until the next sync.
 
 ## What a guarded copy cannot see
 

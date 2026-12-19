@@ -66,6 +66,10 @@ Move 53 of `planning/backlog.md` (state `open`, no earlier work). Members: #440 
   interpretive map whose labels are strokes, not text) has no words and stays out; its item has another document.
 - `0275 --dry-run`: 67 would upload and trash, 142 done, 0 failed (`scripts/logs/rag/20261218_0275_437_dryrun.log`).
 
+- Live `0275` run 2026-12-19: 67 replaced, rerun 0 not done; a fresh snapshot reads 67 new keys live with their files,
+  bytes equal to the local OCR, and 67 old keys trashed (#217). Mid-upload, one row read hashless at `syncState` 1 with
+  no file: the #440 shape, seen on a live row.
+
 ## Errors Encountered
 
 | Error | Resolution |
