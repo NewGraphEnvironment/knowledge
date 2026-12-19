@@ -99,3 +99,9 @@ mandate; the merge stays with me.
   copy of the pass's text (`planning/backlog.md`, findings.md, task_plan.md, progress.md, review-plan.md, the bodies of
   #465, #466 and #467): no stale copy left but the "From:" line, which records the old wording on purpose; one more copy
   fixed (task_plan.md's draft of move 60's body)
+- Round 3 (asked for the mechanism: a fact about another artifact written from a restatement of it and copied) found
+  two not inside a fix: batch 74 said move 25's review found Pess et al. 2002 bears on no topic, which that review's
+  round 2 withdrew (`research/coho_spawning.md` joins batch 74's Touches); batch 75 named only the tuning README though
+  each key's page pins `R/tuning_report.R`'s md5 (widened to `research/tuning/`, its why-here naming the regeneration).
+  Fixed in the file, findings.md's draft and lanes note, task_plan.md and the bodies of #465 and #466; lanes print the
+  same pairs

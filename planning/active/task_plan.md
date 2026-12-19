@@ -70,7 +70,7 @@ and #9002 in the draft); moves 56 to 59 are each one issue, their own umbrella, 
   updated and pushed in this move, with a person present, or left to a later store sitting. Headless: —.
 - **Batch 75** (#454, #455; move 60). Why here: both were filed from move 27 and need its merged articles
   (`vignettes/tuning-outcomes.Rmd` exists only on its branch, and the bundle's outcomes come from the report helper it
-  edits); one bibliography rerun and one method-bundle rebuild serve both. Split from move 27, they join another move.
+  edits); one bibliography rerun, one method-bundle rebuild and one regeneration of the tuning pages serve both. Split from move 27, they join another move.
   Best landed before move 8's promotion, which reruns the bibliography script (an order of preference, not a wait).
   Gate: which `link` version the Bayesian-practice article cites (the tuning run's 0.78.1 or the full build's 0.78.2);
   if no source states a westslope cutthroat rearing gradient or stream size, whether that section keeps no life-history
@@ -173,7 +173,7 @@ against its PDF first. Move 60 appends a row to the evidence table too; neither 
 on none, and whichever merges second brings `main` in and renumbers its new rows and their citations.
 
 **Touches:** `data/literature_evidence.csv`, `data/coho_additions.csv`, `data/coho_members.csv`,
-`scripts/0280-literature-verify.R`, `research/coho_rearing.md`, `research/coho_incubation.md`,
+`scripts/0280-literature-verify.R`, `research/coho_rearing.md`, `research/coho_incubation.md`, `research/coho_spawning.md`,
 `research/thermal_requirements.md`; the instructions file's and `scripts/README.md`'s lines on `0280` and on drafting
 rows. Move 51 re-verifies `research/thermal_requirements.md`: whichever merges second brings `main` in.
 
@@ -204,14 +204,14 @@ the backlog file.
 ## Batch 75: Articles after move 27
 
 **Why here:** both were filed from move 27 and need its merged articles and report helper, so this move waits on move
-27; one bibliography rerun and one method-bundle rebuild serve both. A promotion reruns the bibliography script, so
+27; one bibliography rerun, one method-bundle rebuild and one regeneration of the tuning pages serve both. A promotion reruns the bibliography script, so
 this move is best landed before move 8's promotion. Move 55 appends rows to the evidence table too: whichever merges
 second brings `main` in and renumbers its new rows and their citations.
 
 **Touches:** `data-raw/vignette_bib.R`, `vignettes/tuning-bayesian-practice.bib`, `vignettes/tuning-outcomes.Rmd`,
 `vignettes/tuning-outcomes.bib`, `data-raw/vignette_method.R`, `inst/vignette-data/method.rds`,
 `tests/testthat/test-vignette-data.R`, `R/tuning_report.R`, `tests/testthat/test-tuning-report.R`,
-`research/tuning/README.md`, `data/literature_evidence.csv`.
+`research/tuning/`, `data/literature_evidence.csv`.
 
 **To decide at the plan gate:** which `link` version the Bayesian-practice article cites (the tuning run's 0.78.1, or
 the full build's 0.78.2, which its full-network discussion names); if no source states a westslope cutthroat rearing
