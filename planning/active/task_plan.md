@@ -23,8 +23,8 @@ Mechanism decided here, each with one line of why:
   as "a move of its own", bringing its own script, bundle, article and sources.
 - **#442 and #444 (batch 74, move 55) and #454 and #455 (batch 75, move 60) are two moves**, not one (the Plan review,
   folded): move 27's pull request touches none of batch 74's files, so sharing a move would hold #442's one-line fix
-  of a public table behind move 27's merge to save one `0280` run of about nine minutes. Put to the owner under
-  `## Open decisions`.
+  of a public table behind move 27's merge to save one `0280` run of about nine minutes. Put to the owner as decision
+  1, answered (a) below.
 - **Batch 46's Touches narrowed** from the whole `inst/vignette-data/` directory to the files a promotion rewrites:
   `scripts/0335-promote.R` reruns `0325`, `data-raw/vignette_chinook.R` (`chinook_rearing.rds`, `bulk_segments.rds`,
   `bulk_water.rds`), `data-raw/vignette_method.R` (`method.rds`), `data-raw/vignette_bib.R` (the articles'
@@ -35,17 +35,9 @@ Mechanism decided here, each with one line of why:
 - **#1 stays named in batch 38 as well**, untouched: move 27's open pull request edits that section's carry line to say
   #1 was left at its gate, and an edit here would conflict with it. Batch 79's `Members` sentence places #1.
 
-## Open decisions
-
-1. **Split the evidence fixes from the articles follow-ups, so the evidence fixes can start now?** The sweep first had
-   #442, #444, #454 and #455 in one move, waiting on move 27's merge; the Plan review found that move 27's pull request
-   touches none of #442's or #444's files.
-   - (a) Recommended: two moves. Move 55 (#442's wrong number in the evidence table's note, #444's coho follow-ups)
-     starts now; move 60 (#454, #455) starts once move 27 merges. One more umbrella issue is filed, and the evidence
-     gate runs twice, about nine minutes each. Nothing is deleted.
-   - (b) one move, as first drafted. One umbrella and one gate run, and #442's fix waits until move 27's pull request
-     merges.
-   If not answered: the build files two moves, as (a).
+- **Decision 1, split the evidence fixes from the articles follow-ups: (a), two moves** (the owner, 2026-12-19, issue
+  body's "Answered at the plan gate, 2026-12-19"). Move 55 (#442, #444) starts now; move 60 (#454, #455) waits on move
+  27. The draft below already has this shape, so nothing changes.
 
 ## The report
 
@@ -246,37 +238,37 @@ narrowed Touches line. Nothing else changes.
 
 ## Phase 1: Rebuild the pass's inputs
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt`
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to `$GD/backlog_frozen.txt`
   every time, replacing whatever file is there, and refuse when that section is missing or empty
-- [ ] Read the owner's answers first (the issue body's last `### Answered at the plan gate`), record them in this plan
+- [x] Read the owner's answers first (the issue body's last `### Answered at the plan gate`), record them in this plan
   and move them out of `## Open decisions`. On (b) to decision 1, or any regrouping the owner asks for, change the
   draft, the umbrella titles and bodies and the `Sweep:` counts, and show what changed before step 7 files anything
-- [ ] `git merge origin/main`. If move 27's pull request (PR #457) has merged, read its final diff of
+- [x] `git merge origin/main`. If move 27's pull request (PR #457) has merged, read its final diff of
   `planning/backlog.md`, `data-raw/vignette_bib.R`, `data-raw/vignette_method.R` and `R/tuning_report.R`, and the bodies
   of #1, #454 and #455 again, and bring batches 75 and 79 to them; step 5's re-list catches state, not body edits
-- [ ] Rewrite `$GD/backlog_draft.md` from `findings.md`'s "Draft" section onto `planning/backlog.md` as it then stands
+- [x] Rewrite `$GD/backlog_draft.md` from `findings.md`'s "Draft" section onto `planning/backlog.md` as it then stands
   (move 27's PR edits row 27 and batch 38's carry line), and run step 4's lanes block over it: a clash the report did not
   name is shown before writing
 
 ## Phase 2: Write the pass
 
-- [ ] `/backlog-sweep` step 5 (re-list against the frozen set; apply each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` as the
+- [x] `/backlog-sweep` step 5 (re-list against the frozen set; apply each `GO-CLOSED`, `GO-NEW` and `GO-MERGED` as the
   step says; append the draft's additions and batch 46's narrowed line to `planning/backlog.md`; the coverage check with
   `SWEEP_ISSUE=458`)
-- [ ] Step 6: after the go stamp, draft `umbrella_55.md` and `umbrella_60.md` from this plan's bodies (`UMBRELLAS=2`) and
+- [x] Step 6: after the go stamp, draft `umbrella_55.md` and `umbrella_60.md` from this plan's bodies (`UMBRELLAS=2`) and
   the research issue's body as `research_issue.md` beside them; scan `planning/backlog.md`, both umbrellas and the
   research body (add `research_issue.md` to the scan's file list), and rewrite any hit in words
 
 ## Phase 3: File
 
-- [ ] Step 7: file moves 55's and 60's umbrellas and the research issue (the titles and bodies above, through
+- [x] Step 7: file moves 55's and 60's umbrellas and the research issue (the titles and bodies above, through
   `--body-file`); write the umbrella numbers in place of #9001 and #9002 in the Moves rows, Order rows 74 and 75 and
   batch sections 74 and 75; run the tick check on a copy, the lanes and the model check (`tick` and `unwait` always
   given a copy's path). No closure to comment
 
 ## Phase 4: Review and commit on this branch
 
-- [ ] Step 8's `prwaits`/`unwait` for any move whose PR merged meanwhile
+- [x] Step 8's `prwaits`/`unwait` for any move whose PR merged meanwhile
 - [ ] `/code-check` on the staged `planning/backlog.md`, then commit it ("Backlog pass: 6 moves, 6 batches, 0
   closures") on this branch, never the default branch, and push the branch
 

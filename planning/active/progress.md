@@ -77,3 +77,17 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-19 (resume)
+
+- Merged origin/main (move 52's tick only moved in `planning/backlog.md`); PR #457 (move 27) still open, so batches
+  75 and 79 stand as drafted
+- Decision 1 answered (a), two moves, in the issue body's "Answered at the plan gate, 2026-12-19"; recorded in the plan
+- Phase 1: frozen set written from findings.md (80); draft rebuilt onto the current file; its lanes print the same 13
+  new clashes as the report, nothing else
+- Phase 2: step 5's re-list (83 open): #431 closed since the report (PR #460, move 52), written under `## Closed and
+  transferred`; #459, #462, #463 and #464 filed since, left for the next pass; no move's PR merged. Coverage: all 80
+  frozen issues placed (#458 exempt). Step 6's scan of the file, both umbrellas and the research body: clean
+- Phase 3: filed move 55's umbrella #465, move 60's #466 and the research issue #467; stand-ins replaced; tick on a
+  copy clean for every open move, lanes unchanged from the report, models in the rubric; `next` names #312
+- Phase 4: no `prwaits` row
