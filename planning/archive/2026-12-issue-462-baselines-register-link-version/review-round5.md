@@ -27,7 +27,7 @@ spot-checked 33 (every 20th of the 668 dropped, plus a targeted 20 below); dropp
   variant" (now line 67, re-wrapped, not reworded) was link's `default_tuned` BT value until v0.106.0 (2026-12-05),
   after the file's `Verified` date (2026-12-02), and is BT, outside #462's three values: not a finding.
 - `research/field_gradient.md` header (3-5). Still the one-line provenance form: `**Verified:** <date> ... · **Issues:**
-  ... · **Produced by:** ...`. soul's `research_check.sh` takes the first ISO date after `**Verified:**` on the line
+  ... · **Produced by:** ...`. the research-file check takes the first ISO date after `**Verified:**` on the line
   carrying it, which is still 2026-12-02; the parenthetical dates only the grayling limit's link version and adds #462
   to Issues, consistent with `baseline_anchoring.md`'s and `grayling_rearing_tuned.md`'s headers.
 - `NEWS.md` 3. Every claim holds: the three register rows read `0.107.0` (`git diff origin/main...HEAD --
