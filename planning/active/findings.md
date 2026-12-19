@@ -70,6 +70,12 @@ Move 53 of `planning/backlog.md` (state `open`, no earlier work). Members: #440 
   bytes equal to the local OCR, and 67 old keys trashed (#217). Mid-upload, one row read hashless at `syncState` 1 with
   no file: the #440 shape, seen on a live row.
 
+- `fraser` updated: 255 to 322, the added origins equal to the 67 new attachments, each with chunks (1 to 1,962,
+  18,598 in all), 0 dropped, `ACTION=check` 322 `ok`. Pushed: bucket md5 `3436cf01` to `1c833ec1`. No other store's build
+  list takes in any of the 67 items, so decision 2 updated none.
+- Key map and tags: 67 rows added each; kept key-map rows change only `store_md5`; 62 of the 67 items had no other
+  document, 33 of them farmed, as #437 said. `DSMDURFR` has no report id.
+
 ## Errors Encountered
 
 | Error | Resolution |

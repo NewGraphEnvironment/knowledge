@@ -13,3 +13,10 @@
   wired into `0150` (`ALLOW_MISSING_FILES`, `ZOTERO_DIR`); five guard proofs; docs and `NEWS.md`
 - Commits: `1b87fc58`
 - Next: code-check rounds; Phase 2 (#437)
+
+## Phase 2, 2026-12-18 to 2026-12-19
+
+- Completed: 68 scans OCRed (10 without `--deskew`); 67 `replace` rows, `0275` dry run, live, no-op; Zotero sync checked
+  key by key; `fraser` updated, checked and pushed; key map and corpus tags rewritten; docs and `NEWS.md`
+- Commits: `204080af`, `6a2a24cb`, `285fc809` and the ones after
+- Next: review round 4 and the enumeration, full tests, PWF archive, PR
