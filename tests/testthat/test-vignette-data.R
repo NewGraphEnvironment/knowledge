@@ -170,6 +170,36 @@ test_that("the methodology bundle's scope covers every published key, with its g
   expect_setequal(s$key, unique(paste(thr$species_code, thr$stage, sep = "_")[!is.na(thr$value)]))
 })
 
+# the outcomes article (#291) reads each key's result from the bundle, through the helper behind
+# research/tuning/README.md
+test_that("the methodology bundle's outcomes are chinook rearing's comparison, as the chinook bundle holds it", {
+  o <- readRDS(vd("method.rds"))$outcomes
+  expect_false(is.null(o))
+  ch <- o[o$key == "CH_rear", ]
+  expect_equal(nrow(ch), 1)
+  cmp <- readRDS(vd("chinook_rearing.rds"))$compare
+  all_row <- cmp[cmp$watershed_group_code == "ALL", ]
+  expect_equal(nrow(all_row), 1)
+  # the outcomes read data/compare/compare.csv, written to three decimals; the chinook bundle keeps the unrounded
+  # values, so the two agree to half the last decimal
+  expect_lte(abs(ch$default_km - all_row$default_km), 5e-4 + 1e-9)
+  expect_lte(abs(ch$tuned_km - all_row$tuned_km), 5e-4 + 1e-9)
+  expect_lte(abs(ch$change_pct - all_row$change_pct), 5e-4 + 1e-9)
+  expect_identical(ch$rule_tuned, all_row$tuned_rule)
+  expect_identical(ch$rule_default_compare, all_row$default_rule)
+})
+
+test_that("the methodology bundle's outcomes cover every summary, tune the published keys and are the helper's", {
+  skip_if_not(has_src, "no source-tree data/ (installed package)")
+  o <- readRDS(vd("method.rds"))$outcomes
+  summ <- sub("_summary\\.csv$", "", list.files(file.path(root, "data", "tune"), pattern = "_summary\\.csv$"))
+  expect_setequal(o$key, summ)
+  thr <- utils::read.csv(file.path(root, "data", "thresholds.csv"), stringsAsFactors = FALSE)
+  expect_setequal(o$key[o$tuned], unique(paste(thr$species_code, thr$stage, sep = "_")[!is.na(thr$value)]))
+  expect_identical(.knw_report_outcomes(root), o,
+                   info = "a source of the outcomes moved: rerun Rscript data-raw/vignette_method.R")
+})
+
 test_that("the methodology bundle's site-gradient check covers every published gradient limit (#121)", {
   skip_if_not(has_src, "no source-tree data/ (installed package)")
   x <- readRDS(vd("method.rds"))

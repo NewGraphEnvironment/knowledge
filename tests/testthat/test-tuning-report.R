@@ -456,3 +456,16 @@ test_that("the README has one row per summary, and its status counts are the sum
     expect_true(any(grepl(paste0(sum(status == s), " ", s, "[,.]"), readme)), info = s)
   }
 })
+
+# the outcomes article (#291) links each research page by hand, a short list a new page would leave stale unseen: hold
+# it to the pages in research/tuning/
+test_that("the outcomes article links every research page and no other", {
+  skip_if_not(has_tree, "no source-tree research/ and data/ (installed package)")
+  rmd <- file.path(root, "vignettes", "tuning-outcomes.Rmd")
+  skip_if_not(file.exists(rmd), "no vignettes/ (installed package)")
+  txt <- paste(readLines(rmd, encoding = "UTF-8"), collapse = "\n")
+  linked <- unique(regmatches(txt, gregexpr("(?<=research/tuning/)[a-z_]+\\.md", txt, perl = TRUE))[[1]])
+  pages <- setdiff(list.files(file.path(root, "research", "tuning"), pattern = "\\.md$"), "README.md")
+  expect_gt(length(pages), 0)
+  expect_setequal(linked, pages)
+})
