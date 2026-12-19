@@ -1,5 +1,34 @@
 # Changelog
 
+## knowledge (development version)
+
+- The tuning articles are organised as two hubs and their spokes
+  ([\#291](https://github.com/NewGraphEnvironment/knowledge/issues/291),
+  move 27 of
+  [\#312](https://github.com/NewGraphEnvironment/knowledge/issues/312)).
+  A new article, [What the tuning changed in each fish habitat
+  definition](https://newgraphenvironment.github.io/knowledge/articles/tuning-outcomes.html),
+  is the hub of what the tuning found: one table of the seven tuned
+  species and stages against `link`’s definition at 0.78.1, then a short
+  section per species on what changed and what weakens it. It reads
+  `outcomes`, a new element of `inst/vignette-data/method.rds` built by
+  the helper behind `research/tuning/README.md`’s table, so the two
+  cannot differ. The methodology article is the hub of the method: it
+  answers the questions that have an article of their own in a sentence
+  or two and links each, and gains a section on Bayesian practice and a
+  Terms section. The Articles menu has two sections, each hub first. The
+  stream-splits article gains a table of where each of `link`’s networks
+  cuts a stream, names the builds it compared and links `link`’s
+  `default_parent` setup
+  ([\#315](https://github.com/NewGraphEnvironment/knowledge/issues/315)).
+  The settings labels and step texts are rewritten in plain words, and
+  the terms the readability passes found are defined in the article that
+  uses them
+  ([\#299](https://github.com/NewGraphEnvironment/knowledge/issues/299));
+  no setting’s value moves, but `inst/method/settings.csv`’s md5 does,
+  so later evidence, grade, habitat-grade and threshold receipts carry
+  new recipe ids.
+
 ## knowledge 0.16.0
 
 - `knowledge/fdis/v3` can be published from the published evidence build

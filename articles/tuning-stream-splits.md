@@ -1,5 +1,10 @@
 # Splitting streams at fish records shifts the steepest slope mapped as habitat
 
+*This article is the full story behind [“Does where `link` cuts a stream
+change the habitat
+definitions?”](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html#cuts)
+in the methodology article.*
+
 The R package [`link`](https://www.newgraphenvironment.com/link/)
 ([Irvine 2026b](#ref-link)) maps where each fish species can reach and
 where it can spawn and rear on British Columbia’s streams. It cuts each
@@ -14,14 +19,17 @@ some cuts fall exactly where fish were caught. Change the cuts and the
 habitat definition chosen from those catches can change. Chinook
 rearing’s slope limit is **13 %** on `link`’s full network and **9 %**
 on its minimal network, which leaves out the cuts at fish records, at
-crossings and at hand-mapped habitat. Yet the two habitat definitions
-draw much the same habitat.
+crossings and at the ends of stretches whose habitat has been mapped by
+hand. Yet the two habitat definitions draw much the same habitat.
 
 For someone using this package’s chinook rearing thresholds, the slope
 limit is the best fit for the slopes it was tuned on, the minimal
 network’s. A habitat definition tuned there can still be run on the full
 network, each segment reading the slope of the minimal segment it lies
-in ([what it means for someone using the
+in, as `link`’s configuration `default_parent` has done since version
+0.81.0, checked on four watershed groups ([`link`’s
+notes](https://github.com/NewGraphEnvironment/link/blob/v0.81.0/research/minimal_network.md#classifying-on-the-parents-gradient);
+[what it means for someone using the
 thresholds](#what-does-it-mean-for-someone-using-the-thresholds)). In
 one watershed group, one of the large drainages the Province divides
 BC’s streams into, the two habitat definitions differ in short pieces of
@@ -87,25 +95,48 @@ works](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.md
 A habitat map steers where restoration and conservation effort goes, and
 one tuned this way rests on where fish have actually been found.
 
-Chinook rearing is the worked example here; [the research
-notes](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/minimal_network_tuning.md)
-hold every species tuned, each run behind this article and its checks.
+Chinook rearing is the worked example here; [our research
+write-up](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/minimal_network_tuning.md)
+holds every species tuned, each run behind this article and its checks.
 
 ## Why does a cut at a catch matter?
 
-Both of `link`’s networks cut a stream where one Atlas line meets the
-next, at natural barriers and at the steep sections a species cannot
-pass. The full network adds cuts the minimal network does not make,
-among them crossings, the ends of stretches whose habitat has been
-mapped by hand, and records of the species `link` models in each
-watershed group (in the build used here, each such species’ highest
-record on each stream, drawn from
-[`bcfishobs`](https://github.com/smnorris/bcfishobs) ([Norris
+The Freshwater Atlas draws each stream as a chain of lines, and both of
+`link`’s networks cut a stream where one Atlas line meets the next, at
+natural barriers and at the steep sections a species cannot pass. The
+full network adds cuts the minimal network does not make, among them
+crossings, the ends of stretches whose habitat has been mapped by hand,
+and records of the species `link` models in each watershed group (in the
+build used here, each such species’ highest record on each stream, drawn
+from [`bcfishobs`](https://github.com/smnorris/bcfishobs) ([Norris
 2024a](#ref-norris2024smnorrisbcfishobs))). `link` cuts at those records
 so that a segment can say whether the species has been seen at or above
 it, as [`bcfishpass`](https://github.com/smnorris/bcfishpass) ([Norris
 2024b](#ref-norris2024smnorrisbcfishpass)) does. Every habitat
 definition is then tested on the slope of the shorter segment.
+
+| where a stream is cut | full network ([`cut-full-top`](https://github.com/NewGraphEnvironment/link/blob/v0.78.2/inst/extdata/vocabulary.csv), `link` 0.78.2) | minimal network ([`cut-min`](https://github.com/NewGraphEnvironment/link/blob/v0.78.1/inst/extdata/vocabulary.csv), `link` 0.78.1) |
+|:---|:---|:---|
+| Where one Atlas line meets the next | yes | yes |
+| Gradient barriers at 15, 20 and 25 %, where a modelled species’ access changes | yes | yes |
+| Falls | yes | yes |
+| Barriers entered by hand as definite | yes | yes |
+| Each modelled species’ highest fish record on each stream | yes | no |
+| Road and rail crossings | yes | no |
+| The ends of stretches whose habitat has been mapped by hand | yes | no |
+
+Where each of `link`’s networks cuts a stream, in the builds compared
+here. {.table .table
+style="font-size: 13px; width: auto !important; margin-left: auto; margin-right: auto;"}
+
+A fish record still moves the minimal network’s gradient cuts: where
+enough fish have been recorded above a gradient barrier, `link` lifts
+that barrier for a species, so it is no longer that species’ cut; for
+chinook it takes five records of any Pacific salmon since 1990, unless a
+table kept by hand says the barrier holds ([`link`
+0.78.1](https://github.com/NewGraphEnvironment/link/blob/v0.78.1/inst/extdata/configs/default/parameters_fresh.csv)).
+The full network compared here is `link` 0.78.2’s build of 3 November
+2026 and the minimal network `link` 0.78.1’s of 2 November 2026.
 
 An electrofishing visit that caught fish is often such a record, so the
 cut lands at the visit, and the slope tested there is worked out from
@@ -184,24 +215,28 @@ link’s networks: dark, visits where fish of any species were caught;
 light, visits where none were. A visit starts its own segment when the
 segment begins between 1 m below it and 5 m above it. The same 29,335
 visits are counted on each network (13,058 with fish, 16,277 without):
-those with a fished area in the usual range, on the stream lines the
-tuning scores. The networks are link 0.66.0's, link 0.78.2's and link
-0.78.1's.](tuning-stream-splits_files/figure-html/premise-1.png)
+those with a fished area in the range the tuning keeps, on the stream
+lines it scores. The networks are an earlier full network (link
+0.66.0's), the full network compared here (link 0.78.2's) and the
+minimal network (link
+0.78.1's).](tuning-stream-splits_files/figure-html/premise-1.png)
 
 Electrofishing visits that start a segment of their own, on three of
 `link`’s networks: dark, visits where fish of any species were caught;
 light, visits where none were. A visit starts its own segment when the
 segment begins between 1 m below it and 5 m above it. The same 29,335
 visits are counted on each network (13,058 with fish, 16,277 without):
-those with a fished area in the usual range, on the stream lines the
-tuning scores. The networks are `link` 0.66.0’s, `link` 0.78.2’s and
-`link` 0.78.1’s.
+those with a fished area in the range the tuning keeps, on the stream
+lines it scores. The networks are an earlier full network (`link`
+0.66.0’s), the full network compared here (`link` 0.78.2’s) and the
+minimal network (`link` 0.78.1’s).
 
 Visits without chinook move too. Of the roughly 7,800 visits in
-chinook’s range that the tuning starts from, the two networks put the
-slope on opposite sides of 9 % or 13 % at about 400, and only 7 of those
-caught chinook. These runs do not say which of the full network’s cuts
-move them.
+chinook’s range that the tuning starts from, before it keeps only the
+watershed groups where chinook were caught at some visits and not
+others, the two networks put the slope on opposite sides of 9 % or 13 %
+at about 400, and only 7 of those caught chinook. These runs do not say
+which of the full network’s cuts move them.
 
 ## How does the tuning choose a habitat definition?
 
@@ -267,7 +302,10 @@ rivers hold on all four. The records do not make one limit right
 everywhere: each is the best fit for the slopes it was tuned on.
 
 A habitat definition tuned on the minimal network can still be run on
-the full one, by giving each full segment its minimal parent’s slope.
+the full one, by giving each full segment its minimal parent’s slope, as
+`link`’s configuration `default_parent` has done since version 0.81.0,
+checked on four watershed groups ([`link`’s
+notes](https://github.com/NewGraphEnvironment/link/blob/v0.81.0/research/minimal_network.md#classifying-on-the-parents-gradient)).
 For chinook rearing it then draws 1.1 % less habitat than on the minimal
 network itself. The stretches only the minimal network draws are small
 streams near large rivers, because the allowance measures its distance
@@ -282,12 +320,14 @@ from a segment’s downstream end.
   limits](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html#limits)).
   The network moved the habitat definition for some of those too.
 - The minimal network leaves out the cuts at fish records, at crossings
-  and at hand-mapped habitat together, so these runs cannot say which of
-  the three moved the limit. Builds that each leave out one kind of cut
-  would.
+  and at the ends of hand-mapped habitat together, so these runs cannot
+  say which of the three moved the limit. Builds that each leave out one
+  kind of cut would.
 - Few visits carry the difference: of the roughly 4,900 visits the
-  tunings scored, 225 read a slope on opposite sides of a chosen limit
-  on the two networks, and 7 of those caught chinook. The runs show that
+  tunings scored, those in the 45 watershed groups where chinook were
+  caught at some visits and not others, 225 read a slope on opposite
+  sides of 9 % or 13 % on the two networks, and 7 of those caught
+  chinook, the same 7 as among all the visits above. The runs show that
   the network moves the choice, not which visits move it.
 - Slopes taken over a fixed length of stream, which would not depend on
   where fish were caught, were not tested.
@@ -295,8 +335,8 @@ from a segment’s downstream end.
 ## How was this done?
 
 The numbers were bundled on 2026-11-05 from the tuning runs and `link`
-builds the research notes describe. When it was written, the share of
-visits starting their own segment, the four tunings’ choices and
+builds our research write-up describes. When it was written, the share
+of visits starting their own segment, the four tunings’ choices and
 habitat, and the other species’ choices were checked against the logs
 that report them there. The visits are the Fisheries Data Information
 System’s electrofishing records ([Province of British Columbia

@@ -1,5 +1,10 @@
 # Checking the tuning of fish habitat definitions against Bayesian practice
 
+*This article is the full story behind [“Does the tuning hold up against
+Bayesian
+practice?”](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html#bayes)
+in the methodology article.*
+
 The tuning chooses the thresholds of a fish habitat definition, the few
 limits on a stream’s size and slope that say where a species spawns or
 rears, from the Province’s fish sampling records, and grades each stream
@@ -389,8 +394,8 @@ shows this in full.
   penalised splines are named in *Bayesian Data Analysis* without the
   smoothing library’s penalty scale, so this review stops at what the
   books say.
-- It describes the code at commit fca3e3e5 and the run whose summaries
-  this article’s data, written on 2026-12-01, read.
+- It describes the code at commit 3bc43273 and the run whose summaries
+  this article’s data, written on 2026-12-17, read.
 
 ## Terms
 

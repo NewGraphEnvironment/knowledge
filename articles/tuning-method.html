@@ -36,12 +36,11 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How the tuning works</h6></li>
     <li><a class="dropdown-item" href="../articles/tuning-method.html">Tuning fish habitat definitions with fish sampling records</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
-    <li><a class="dropdown-item" href="../articles/tuning-chinook-rearing.html">Tuning habitat: chinook rearing</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Checks on the method</h6></li>
     <li><a class="dropdown-item" href="../articles/tuning-stream-splits.html">Splitting streams at fish records shifts the steepest slope mapped as habitat</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>What the tuning found</h6></li>
+    <li><a class="dropdown-item" href="../articles/tuning-outcomes.html">What the tuning changed in each fish habitat definition</a></li>
+    <li><a class="dropdown-item" href="../articles/tuning-chinook-rearing.html">Tuning habitat: chinook rearing</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -112,6 +111,28 @@ definition can be run beside another. We try many, keep the ones that
 best tell sites with the species from sites without it, and check that
 they hold where they were not chosen. The steps below run in order, from
 the fish records to values <code>link</code> can read.</p>
+<p>Four questions have an article of their own. Each is answered here in
+a sentence or two:</p>
+<ul>
+<li>
+<strong>What did the tuning change for each species?</strong> 7
+species and life stages have a habitat definition chosen from the
+records; <a href="tuning-outcomes.html">What the tuning changed in each
+fish habitat definition</a> takes them one at a time.</li>
+<li>
+<strong>What does it change for chinook rearing?</strong> The
+records support sizing a stream by its flow and counting small streams
+near a large river; <a href="tuning-chinook-rearing.html">Tuning
+habitat: chinook rearing</a> works through it in full.</li>
+<li>
+<strong>Does where <code>link</code> cuts a stream change the
+habitat definitions?</strong> It can, so they are tuned on
+<code>link</code>’s minimal network (<a href="#cuts">below</a>).</li>
+<li>
+<strong>Does the tuning hold up against Bayesian practice?</strong>
+In how it scores and compares habitat definitions it does, with two
+things to change (<a href="#bayes">below</a>).</li>
+</ul>
 <div class="section level2">
 <h2 id="thresholds">What is a threshold, and what does “tuned” mean?<a class="anchor" aria-label="anchor" href="#thresholds"></a>
 </h2>
@@ -135,8 +156,14 @@ each with its own slope. Its <strong>minimal network</strong> cuts
 streams at barriers and at slopes a species cannot pass, and the habitat
 definitions here are tuned on it (<a href="#cuts">why</a>); its
 <strong>full network</strong> also cuts at road and rail crossings, at
-the ends of hand-mapped habitat and where fish have been observed, among
-other places.</p>
+the ends of stretches whose habitat has been mapped by hand and where
+fish have been observed, among other places. A <strong>stream
+line</strong> is a single-line stream or canal, main flow or side
+channel, not drawn through a wetland (edge types 1000, 1100, 2000, 2300,
+in <a href="#terms">Terms</a>), and not in a <strong>river
+polygon</strong> (a river wide enough for the Atlas to draw both its
+banks), a wetland of 1 ha or more or a lake of 100 ha or more; the
+tuning scores the sites on stream lines.</p>
 <p>For chinook rearing, for example, <code>link</code>’s current habitat
 definition counts a stream as habitat if it is at least 1.5 m wide, no
 steeper than 5.49 %. The fish records support a habitat definition where
@@ -144,8 +171,9 @@ it carries at least 0.75 m³/s, no steeper than 9 %; a smaller stream
 also counts if it passes the slope test and a river carrying at least 3
 m³/s lies within 1 km downstream. We tested between 6,100 and 8,400
 candidate habitat definitions for each of the 6 species and life stages
-with enough records. The <a href="tuning-chinook-rearing.html">chinook
-rearing article</a> works through one of them in full.</p>
+with enough records. Westslope cutthroat trout rearing, with too few,
+has a definition chosen but not trusted, which makes 7 in <a href="tuning-outcomes.html">what the tuning found</a>. The <a href="tuning-chinook-rearing.html">chinook rearing article</a> works
+through one of them in full.</p>
 </div>
 <div class="section level2">
 <h2 id="steps">What happens, in order?<a class="anchor" aria-label="anchor" href="#steps"></a>
@@ -300,8 +328,8 @@ s10-&gt;s11
 <p>The Province’s electrofishing records, from its Fisheries Data
 Information System (FDIS) <span class="citation">(<a href="#ref-provinceofbritishcolumbia2022FisheriesData">Province of
 British Columbia 2022</a>)</span>: where crews fished, how much stream
-they covered, and what they caught. About 52,000 site visits. A survey
-loaded twice is kept once.</p>
+they covered, and what they caught. 51,587 site visits, a survey loaded
+twice counted once.</p>
 <details><summary>
 Code and settings
 </summary><ul>
@@ -313,13 +341,17 @@ In: FDIS electrofishing export (2020-11-16; 2022-03-22). Out:
 data/fdis/derived/fdis_sites.csv
 </li>
 <li>
-Least value read as a no-value code in the electrofishing records: 9999
+Smallest number the electrofishing records use to mean no value in
+counts, fishing time and fished length and width: 9999
 </li>
 <li>
 Earliest visit year kept: 1950
 </li>
 <li>
 Latest visit year kept: 2022
+</li>
+<li>
+Words in these lists: <a href="#terms">Terms</a>
 </li>
 </ul></details>
 </div>
@@ -348,23 +380,27 @@ In: FDIS site points; Freshwater Atlas streams; fwa_streams_20k_50k.
 Out: placed visits (blue line and measure)
 </li>
 <li>
-Snap search radius: 500 m
+Distance searched for streams around a site’s point: 500 m
 </li>
 <li>
-Snap distance limit, unconfirmed pick: 200 m
+Farthest a site whose tributary code cannot be checked is moved to its
+nearest stream: 200 m
 </li>
 <li>
-Snap distance limit, code-confirmed pick: 500 m
+Farthest a site is moved to a stream its tributary code names: 500 m
 </li>
 <li>
-Edge type never snapped to: 6010 edge type
+Edge type a site is never moved onto: 6010 edge type
 </li>
 <li>
-1:50k code length the check reads: 45 characters
+Length of the 1:50k tributary code the check reads: 45 characters
 </li>
 <li>
-1:50k code digits below the basin that, all zero, mark a code not
-checked: 42 characters
+Digits after a 1:50k code’s 3-digit basin that, all zero, mark a code
+naming no tributary, which is not checked: 42 characters
+</li>
+<li>
+Words in these lists: <a href="#terms">Terms</a>
 </li>
 </ul></details>
 </div>
@@ -429,7 +465,11 @@ In: PCIC VIC-GL runoff routed by Raven; <code>wet</code>’s water
 balance. Out: discharge.fwa_v1_segment_monthly
 </li>
 <li>
-Routed flow kept unless under this share of the balance’s: 0.2 ratio
+Routed flow kept unless under this share of the water balance’s: 0.2
+ratio
+</li>
+<li>
+Words in these lists: <a href="#terms">Terms</a>
 </li>
 </ul></details>
 </div>
@@ -442,7 +482,7 @@ segment’s own, not that of the whole Atlas line the segment was cut
 from: a line can be gentle at one end and steep at the other, and
 averaging it would score a habitat definition on a slope no segment has.
 Sites with no usable date, no fished area or time, no known catch, or no
-segment at their place drop out. About 46,000 sites remain.</p>
+segment at their place drop out. 45,529 of the 51,587 sites remain.</p>
 <details><summary>
 Code and settings
 </summary><ul>
@@ -459,15 +499,16 @@ knw_build_record); discharge.fwa_v1_segment_monthly. Out:
 data/fdis/derived/visits_link.csv; visits_species.csv; walks.csv
 </li>
 <li>
-Width model control: least share within 5 %: 0.9 share
+Least share of channel widths the recomputed width model gets within 5 %
+of the stored ones: 0.9 share
 </li>
 <li>
-Edge types a parent’s flow is never taken from: 1100, 1150, 1300, 1350,
-2300 FWA edge type
+Edge types a segment with no flow of its own never borrows flow from:
+1100, 1150, 1300, 1350, 2300 FWA edge type
 </li>
 <li>
-Edge types a dam’s regulated reach never follows: 1100, 1150, 1300,
-1350, 2300 FWA edge type
+Edge types a dam is never placed on: 1100, 1150, 1300, 1350, 2300 FWA
+edge type
 </li>
 <li>
 River sizes a walk looks for downstream: 1, 3, 5, 10, 20, 30, 50 m3/s
@@ -479,10 +520,10 @@ Segment start taken as the visit’s segment within: 5 m
 Largest segment overlap tolerated: 0.01 m
 </li>
 <li>
-Wetland area making a line a wetland branch: 1 ha
+Smallest wetland whose lines are wetland lines: 1 ha
 </li>
 <li>
-Lake area making a line a lake branch: 100 ha
+Smallest lake whose lines are lake lines: 100 ha
 </li>
 <li>
 Dam to segment snap: 500 m
@@ -500,6 +541,9 @@ Edge types a walk never ends on: 1100, 1150, 1300, 1350, 2300, 1400,
 </li>
 <li>
 Most hops a walk takes before it stops: 60 hops
+</li>
+<li>
+Words in these lists: <a href="#terms">Terms</a>
 </li>
 </ul></details>
 </div>
@@ -538,6 +582,9 @@ Near-a-river allowance: river sizes tried: 1, 3, 5, 10, 20, 30, 50 m3/s
 Near-a-river allowance: distances tried: 100, 250, 500, 1000, 2000, 5000
 m
 </li>
+<li>
+Words in these lists: <a href="#terms">Terms</a>
+</li>
 </ul></details>
 </div>
 <div class="section level3">
@@ -575,16 +622,17 @@ Fished area kept: 10, 10000 m2
 Slope the habitat definitions are scored on: segment_gradient
 </li>
 <li>
-Fold seed: 54
+Seed for dealing the watershed groups into folds: 54
 </li>
 <li>
-Group folds: 5
+Folds the watershed groups are dealt into: 5
 </li>
 <li>
-How each watershed group’s own term is fitted: fe
+How each watershed group’s own base rate is fitted: fe
 </li>
 <li>
-Prior spread on the data-set and period terms: 2.5 cloglog
+Spread (standard deviation) of the normal prior that holds the data-set
+and period terms near zero: 2.5 cloglog
 </li>
 <li>
 Close-call width: 1 SE
@@ -597,7 +645,9 @@ Near-a-river distance under which the choice passes over a close call:
 200 m
 </li>
 <li>
-Trial run: tolerance against no habitat definition: 0.25 deviance
+Trial run: how far the no-habitat-definition model’s score on groups
+left out may exceed its score on the groups it was fitted to (as a
+share): 0.25 deviance
 </li>
 <li>
 Trial run: largest coefficient other than a watershed group’s: 5 cloglog
@@ -609,7 +659,8 @@ Least groups with both outcomes to fit: 5 groups
 Groups below which a fit is underpowered: 10 groups
 </li>
 <li>
-Maturity codes that count as spawner evidence: IM, M, MT, SP, ST
+Maturity codes that mark a fish as coded, so its visit can show spawner
+evidence or its absence: IM, M, MT, SP, ST
 </li>
 <li>
 Length counted as a large spawner: 350 mm
@@ -627,22 +678,25 @@ Years that divide the periods: 1994, 2004
 Open work:
 <a href="https://github.com/NewGraphEnvironment/knowledge/issues/70" class="external-link">#70</a>
 </li>
+<li>
+Words in these lists: <a href="#terms">Terms</a>
+</li>
 </ul></details>
 </div>
 <div class="section level3">
 <h3 id="step-8">8. Checking the choice is not luck<a class="anchor" aria-label="anchor" href="#step-8"></a>
 </h3>
 <p>Many habitat definitions score almost alike, so the winner could come
-down to chance. We choose again three ways: with the groups split 4
-other ways; leaving out one part of the groups, choosing on the rest and
-scoring the choice on the part left out, for each part in turn; and on
+down to chance. We choose again three ways: with the groups dealt into
+folds 4 other ways; leaving out one fold, choosing on the other four and
+scoring the choice on the fold left out, for each fold in turn; and on
 200 random redraws of the groups. For chinook rearing the exact habitat
-definition, all three parts at once, came back on 4 of the 4 other
-splits but in only 10 % of the redraws; a count of one part alone, such
-as the slope limit, would be at least as high. It stayed a close call on
-all 4 splits, and choosing this way scored better than
-<code>link</code>’s current habitat definition on the parts left out
-(1,323 against 1,460; lower is better).</p>
+definition, all three parts at once, was chosen again on 4 of the 4
+other dealings but in only 10 % of the redraws; a count of one part
+alone, such as the slope limit, would be at least as high. It stayed a
+close call on all 4 other dealings, and choosing this way scored better
+than <code>link</code>’s current habitat definition on the folds left
+out (1,323 against 1,460; lower is better).</p>
 <details><summary>
 Code and settings
 </summary><ul>
@@ -654,13 +708,17 @@ In: the evidence; the grid. Out: data/tune/&lt;key&gt;_seeds.csv;
 &lt;key&gt;_honest.csv; &lt;key&gt;_summary.csv
 </li>
 <li>
-Extra fold seeds: 55, 56, 57, 58
+Seeds for the extra ways of dealing the groups into folds: 55, 56, 57,
+58
 </li>
 <li>
-Group bootstrap resamples: 200
+Redraws of the watershed groups: 200
 </li>
 <li>
-Bootstrap seed: 541
+Seed for the redraws of the watershed groups: 541
+</li>
+<li>
+Words in these lists: <a href="#terms">Terms</a>
 </li>
 </ul></details>
 </div>
@@ -690,19 +748,21 @@ River size walked to where the choice has no near-a-river allowance: 10
 m3/s
 </li>
 <li>
-Smooth basis sizes (size, distance, slope): 6, 6, 6
+How much the curve may bend along size, distance and slope (basis
+sizes): 6, 6, 6
 </li>
 <li>
-Grade reference quantile: 0.95 quantile
+Quantile of expected use on reachable stream segments that a grade of 1
+stands for: 0.95 quantile
 </li>
 <li>
-Grade class breaks: 0, 0.2, 0.4, 0.6, 0.8, 1
+Breaks between grade classes: 0, 0.2, 0.4, 0.6, 0.8, 1
 </li>
 <li>
 Slope ceiling the curve and grade read: 0.2 m/m
 </li>
 <li>
-Offset before the log of distance: 10 m
+Metres added to a distance before its log is taken: 10 m
 </li>
 <li>
 Slope the grade reads on <code>link</code>’s segments: gradient
@@ -714,6 +774,9 @@ definition sized by average flow: mad_pick
 <li>
 Width the grade reads on <code>link</code>’s segments under a habitat
 definition sized by channel width: channel_width
+</li>
+<li>
+Words in these lists: <a href="#terms">Terms</a>
 </li>
 </ul></details>
 </div>
@@ -748,10 +811,13 @@ Comparison check: least fished area: 10 m2
 Comparison check: largest fished area: 10000 m2
 </li>
 <li>
-Connectivity bridge distance: 10000 m
+Farthest downstream the connectivity step looks for spawning that
+rearing connects to: 10000 m
 </li>
 <li>
-Connectivity bridge slope: 0.05 m/m
+Steepest single segment the connectivity step crosses looking downstream
+from rearing to spawning (looking upstream it has no slope limit): 0.05
+m/m
 </li>
 <li>
 Comparison bootstrap resamples: 200
@@ -772,6 +838,9 @@ Comparison bootstrap seed: 542
 <li>
 <code>discharge_source</code> in <code>link</code>’s
 <code>default</code> config: unset
+</li>
+<li>
+Words in these lists: <a href="#terms">Terms</a>
 </li>
 </ul></details>
 </div>
@@ -1105,7 +1174,9 @@ watershed groups. Habitat definitions whose scores are within 1 SE of
 the best are <strong>close calls</strong>: the records cannot rank them.
 From the close calls we take the one that changes the fewest parts of
 <code>link</code>’s current habitat definition, and among those the best
-scorer.</p>
+scorer. If its allowance near a river reaches less than 200 m, the first
+close call in that order whose allowance is none or at least 200 m is
+taken instead.</p>
 <p>One SE is a rule of thumb, fixed before the run. It began with
 pruning classification trees <span class="citation">(<a href="#ref-breiman_etal1984ClassificationRegression">Breiman et al.
 1984</a>; as cited in <a href="#ref-chen_yang2021OneStandard">Chen and
@@ -1123,13 +1194,11 @@ and Grandvalet 2004</a>; <a href="#ref-bates_etal2024CrossValidationWhat">Bates 
 <p>1.96 SE is the stricter reading, about the width of a 95 % interval:
 more habitat definitions become close calls, and the choice can stay
 nearer <code>link</code>’s current habitat definition. Both are
-reported. How this comparison, and the rest of the tuning, stands
-against Bayesian practice is set out in <a href="tuning-bayesian-practice.html">an article of its own</a>.</p>
+reported.</p>
 <table class="table">
 <caption>
-<code>link</code>’s current habitat definition and the one
-chosen at each width of close call, for each species and stage
-tuned.</caption>
+<code>link</code>’s habitat definition and the one chosen at
+each width of close call, for each species and stage tuned.</caption>
 <colgroup>
 <col width="4%">
 <col width="10%">
@@ -1141,7 +1210,8 @@ tuned.</caption>
 <thead><tr class="header">
 <th align="left">species and stage</th>
 <th align="left">
-<code>link</code>’s current habitat definition</th>
+<code>link</code>’s habitat definition when the tuning
+ran</th>
 <th align="left">close calls at 1 SE</th>
 <th align="left">chosen at 1 SE</th>
 <th align="left">close calls at 1.96 SE</th>
@@ -1210,6 +1280,30 @@ carrying at least 1 m³/s lies within 250 m downstream</td>
 </tr>
 </tbody>
 </table>
+<p><code>link</code>’s side of the table is its <code>default</code> at
+version 0.78.1, the one the tuning ran against. From version 0.107.0 its
+<code>default</code> holds grayling rearing to a slope of at most 5.49
+%, the value chosen at 1 SE (<a href="https://github.com/NewGraphEnvironment/link/blob/v0.107.0/inst/extdata/configs/default/parameters_habitat_thresholds.csv" class="external-link"><code>link</code>
+0.107.0</a>).</p>
+</div>
+<div class="section level2">
+<h2 id="bayes">Does the tuning hold up against Bayesian practice?<a class="anchor" aria-label="anchor" href="#bayes"></a>
+</h2>
+<p>Two textbooks set out how such a choice is made well, <em>Statistical
+Rethinking</em> <span class="citation">(<a href="#ref-mcelreath2020StatisticalRethinking">McElreath
+2020</a>)</span> and <em>Bayesian Data Analysis</em> <span class="citation">(<a href="#ref-gelman_etal2013Bayesiandata">Gelman et
+al. 2013</a>)</span>. Read against them, the tuning follows
+<em>Statistical Rethinking</em> in three ways: it judges habitat
+definitions on watershed groups left out of the fit, tells two apart by
+the uncertainty of their difference, and, closer to what that book asks
+than a single answer, reports the close calls beside the one it chooses.
+Its prior is used as a penalty that finds one best value, not a full
+spread of values, and its score leaves out the groups where a species
+was caught at every site or at none. Two things should change: the check
+on the choosing does not fully hold its test data out, and the two
+models the publishing test compares treat a site from an unfamiliar data
+set or period differently. <a href="tuning-bayesian-practice.html">Checking the tuning of fish habitat
+definitions against Bayesian practice</a> takes each in turn.</p>
 </div>
 <div class="section level2">
 <h2 id="lost">Where are fish sampling records lost?<a class="anchor" aria-label="anchor" href="#lost"></a>
@@ -1223,11 +1317,15 @@ Site visits each step drops, in the order the steps run.
 </p>
 </div>
 <p>Each species then keeps the sites its habitat definitions can speak
-to: on a stream line (not in a river polygon, a wetland of 1 ha or more
-or a lake of 100 ha or more), of a usual fished area, where
-<code>link</code> expects the species, with no code that could hide it
-and no natural barrier to it downstream. The score uses the groups where
-the species was caught at some sites and not others.</p>
+to: on a stream line (edge types 1000, 1100, 2000, 2300, not in a river
+polygon, a wetland of 1 ha or more or a lake of 100 ha or more), with a
+fished area of 10 to 10,000 m², in the watershed groups
+<code>link</code> models the species in, and with no natural barrier to
+it downstream. A site where the species was not caught is also dropped
+when fish there were recorded under a broader code that could include it
+(such as salmon in general), since that code could hide it. The score
+uses the groups where the species was caught at some sites and not
+others.</p>
 <table style="width:100%;" class="table">
 <caption>Rearing site visits per species after each filter.</caption>
 <colgroup>
@@ -1316,19 +1414,14 @@ the species was caught at some sites and not others.</p>
 definitions?<a class="anchor" aria-label="anchor" href="#cuts"></a>
 </h2>
 <p>It can, and so the habitat definitions here are tuned on
-<code>link</code>’s minimal network. A habitat definition’s slope test
-reads each segment’s own slope, and <code>link</code>’s full network
-cuts some streams where fish have been observed, so a site that caught
+<code>link</code>’s minimal network. <code>link</code>’s full network
+also cuts streams where fish have been observed, so a site that caught
 fish often starts a short segment whose slope is worked out from the
-catch upstream. Tuned on the full network, chinook rearing’s steepest
+catch upstream: tuned on the full network, chinook rearing’s steepest
 slope is 13 % rather than the minimal network’s 9 %, and the network
-moves the habitat definitions of some other species and stages too.
-<code>link</code> draws habitat on its full network, where each segment
-can read the slope of the minimal segment it lies in (<a href="https://github.com/NewGraphEnvironment/link/issues/463" class="external-link">link#463</a>),
-the slope a habitat definition here was tuned on. The article <a href="tuning-stream-splits.html">Splitting streams at fish records
+moves the habitat definitions of some other species and stages too. <a href="tuning-stream-splits.html">Splitting streams at fish records
 shifts the steepest slope mapped as habitat</a> shows it on our own
-records; these figures come from that article’s data, written on
-2026-11-05 at commit 4590e2f.</p>
+records (its data were written on 2026-11-05 at commit 4590e2f).</p>
 </div>
 <div class="section level2">
 <h2 id="limits">Limits<a class="anchor" aria-label="anchor" href="#limits"></a>
@@ -1353,15 +1446,16 @@ network, built on 2026-11-02 (<a href="https://github.com/NewGraphEnvironment/li
 which cuts streams at barriers and access gradients but not where fish
 have been observed, at crossings or at hand-mapped habitat.</li>
 <li>Crews measured the slope of the channel at 18,759 of the 45,529
-placed sites. On the stretches the habitat definitions score,
-<code>link</code>’s segment slope puts those sites in much the same
-order as the crews’ readings (a rank correlation of 0.68, where 1 is the
-same order and a second reading at the same site gives 0.90), but
-differs from the site’s by a median of 2.3 percentage points. So a tuned
-slope limit sorts sites well taken together, but reads as a slope on the
-ground only to within a few points: counting each species’ sites within
-one step of its own limit (1,527 in all), 37 % sit on the other side of
-it as the crews measured it (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/121" class="external-link">#121</a>).</li>
+sites left after step 5, before each species keeps its own. On the
+stretches the habitat definitions score, <code>link</code>’s segment
+slope puts those sites in much the same order as the crews’ readings (a
+rank correlation of 0.68, where 1 is the same order and a second reading
+at the same site gives 0.90), but differs from the site’s by a median of
+2.3 percentage points. So a tuned slope limit sorts sites well taken
+together, but reads as a slope on the ground only to within a few
+points: counting each species’ sites within one step of its own limit
+(1,527 in all), 37 % sit on the other side of it as the crews measured
+it (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/121" class="external-link">#121</a>).</li>
 <li>Flows are 30-year averages, so no single dry year is in them. They
 are also averages over the whole year: sizing chinook rearing streams by
 their average flow in August and September instead was tried, and
@@ -1382,17 +1476,8 @@ tuned: a tuned threshold is chosen from the fish records, while a tested
 setting is one whose result was run again on another value, whether or
 not it then changed. The untested rows come first: they are the work
 still to do.</p>
-<p>A few words in the table need a sentence each. A
-<strong>walk</strong> follows a stream downstream to the first river of
-a given flow, and a <strong>hop</strong> is one step of it, from a
-stream into the one it flows into. The <strong>trial run</strong> is the
-short run that checks the scoring before the full one. A coefficient is
-on the model’s <strong>cloglog</strong> scale, where a step of 1
-multiplies the rate of catching by about 2.7. A <strong>through-wetland
-structure</strong> is how a habitat definition treats a line drawn
-through a wetland; the <strong>door</strong>, the one reported as tuned,
-gives it a stream line’s test: not too steep, and either big enough or
-near a large river.</p>
+<p>The <a href="#terms">terms</a> the table uses are defined below
+it.</p>
 <p>Of the 70 settings, 11 have been tested and 8 of the untested ones
 were inherited.</p>
 <details><summary>
@@ -1400,12 +1485,12 @@ All 70 settings
 </summary><table style="width:100%;" class="table">
 <caption>The settings, from inst/method/settings.csv.</caption>
 <colgroup>
-<col width="46%">
-<col width="32%">
-<col width="6%">
-<col width="2%">
+<col width="56%">
+<col width="25%">
 <col width="5%">
-<col width="3%">
+<col width="1%">
+<col width="4%">
+<col width="2%">
 <col width="2%">
 </colgroup>
 <thead><tr class="header">
@@ -1419,7 +1504,8 @@ All 70 settings
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">Snap search radius</td>
+<td align="left">Distance searched for streams around a site’s
+point</td>
 <td align="left">500</td>
 <td align="left">m</td>
 <td align="left">2</td>
@@ -1428,7 +1514,7 @@ All 70 settings
 <td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/91" class="external-link">#91</a></td>
 </tr>
 <tr class="even">
-<td align="left">Wetland area making a line a wetland branch</td>
+<td align="left">Smallest wetland whose lines are wetland lines</td>
 <td align="left">1</td>
 <td align="left">ha</td>
 <td align="left">5</td>
@@ -1437,7 +1523,7 @@ All 70 settings
 <td align="right"></td>
 </tr>
 <tr class="odd">
-<td align="left">Lake area making a line a lake branch</td>
+<td align="left">Smallest lake whose lines are lake lines</td>
 <td align="left">100</td>
 <td align="left">ha</td>
 <td align="left">5</td>
@@ -1465,7 +1551,8 @@ segments</td>
 <td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/92" class="external-link">#92</a></td>
 </tr>
 <tr class="even">
-<td align="left">Connectivity bridge distance</td>
+<td align="left">Farthest downstream the connectivity step looks for
+spawning that rearing connects to</td>
 <td align="left">10000</td>
 <td align="left">m</td>
 <td align="left">10</td>
@@ -1474,7 +1561,9 @@ segments</td>
 <td align="right"></td>
 </tr>
 <tr class="odd">
-<td align="left">Connectivity bridge slope</td>
+<td align="left">Steepest single segment the connectivity step crosses
+looking downstream from rearing to spawning (looking upstream it has no
+slope limit)</td>
 <td align="left">0.05</td>
 <td align="left">m/m</td>
 <td align="left">10</td>
@@ -1494,8 +1583,8 @@ segments</td>
 <td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/89" class="external-link">#89</a></td>
 </tr>
 <tr class="odd">
-<td align="left">Least value read as a no-value code in the
-electrofishing records</td>
+<td align="left">Smallest number the electrofishing records use to mean
+no value in counts, fishing time and fished length and width</td>
 <td align="left">9999</td>
 <td align="left"></td>
 <td align="left">1</td>
@@ -1522,7 +1611,7 @@ electrofishing records</td>
 <td align="right"></td>
 </tr>
 <tr class="even">
-<td align="left">1:50k code length the check reads</td>
+<td align="left">Length of the 1:50k tributary code the check reads</td>
 <td align="left">45</td>
 <td align="left">characters</td>
 <td align="left">2</td>
@@ -1531,8 +1620,8 @@ electrofishing records</td>
 <td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/91" class="external-link">#91</a></td>
 </tr>
 <tr class="odd">
-<td align="left">1:50k code digits below the basin that, all zero, mark
-a code not checked</td>
+<td align="left">Digits after a 1:50k code’s 3-digit basin that, all
+zero, mark a code naming no tributary, which is not checked</td>
 <td align="left">42</td>
 <td align="left">characters</td>
 <td align="left">2</td>
@@ -1541,7 +1630,7 @@ a code not checked</td>
 <td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/91" class="external-link">#91</a></td>
 </tr>
 <tr class="even">
-<td align="left">Routed flow kept unless under this share of the
+<td align="left">Routed flow kept unless under this share of the water
 balance’s</td>
 <td align="left">0.2</td>
 <td align="left">ratio</td>
@@ -1551,7 +1640,8 @@ balance’s</td>
 <td align="right"></td>
 </tr>
 <tr class="odd">
-<td align="left">Width model control: least share within 5 %</td>
+<td align="left">Least share of channel widths the recomputed width
+model gets within 5 % of the stored ones</td>
 <td align="left">0.9</td>
 <td align="left">share</td>
 <td align="left">5</td>
@@ -1560,7 +1650,8 @@ balance’s</td>
 <td align="right"></td>
 </tr>
 <tr class="even">
-<td align="left">Edge types a parent’s flow is never taken from</td>
+<td align="left">Edge types a segment with no flow of its own never
+borrows flow from</td>
 <td align="left">1100, 1150, 1300, 1350, 2300</td>
 <td align="left">FWA edge type</td>
 <td align="left">5</td>
@@ -1569,7 +1660,7 @@ balance’s</td>
 <td align="right"></td>
 </tr>
 <tr class="odd">
-<td align="left">Edge types a dam’s regulated reach never follows</td>
+<td align="left">Edge types a dam is never placed on</td>
 <td align="left">1100, 1150, 1300, 1350, 2300</td>
 <td align="left">FWA edge type</td>
 <td align="left">5</td>
@@ -1696,7 +1787,7 @@ reservoir</td>
 <td align="right"></td>
 </tr>
 <tr class="odd">
-<td align="left">Group folds</td>
+<td align="left">Folds the watershed groups are dealt into</td>
 <td align="left">5</td>
 <td align="left"></td>
 <td align="left">7</td>
@@ -1715,7 +1806,9 @@ over a close call</td>
 <td align="right"></td>
 </tr>
 <tr class="odd">
-<td align="left">Trial run: tolerance against no habitat definition</td>
+<td align="left">Trial run: how far the no-habitat-definition model’s
+score on groups left out may exceed its score on the groups it was
+fitted to (as a share)</td>
 <td align="left">0.25</td>
 <td align="left">deviance</td>
 <td align="left">7</td>
@@ -1752,7 +1845,8 @@ group’s</td>
 <td align="right"></td>
 </tr>
 <tr class="odd">
-<td align="left">Maturity codes that count as spawner evidence</td>
+<td align="left">Maturity codes that mark a fish as coded, so its visit
+can show spawner evidence or its absence</td>
 <td align="left">IM, M, MT, SP, ST</td>
 <td align="left"></td>
 <td align="left">7</td>
@@ -1797,7 +1891,8 @@ group’s</td>
 <td align="right"></td>
 </tr>
 <tr class="even">
-<td align="left">Extra fold seeds</td>
+<td align="left">Seeds for the extra ways of dealing the groups into
+folds</td>
 <td align="left">55, 56, 57, 58</td>
 <td align="left"></td>
 <td align="left">8</td>
@@ -1806,7 +1901,7 @@ group’s</td>
 <td align="right"></td>
 </tr>
 <tr class="odd">
-<td align="left">Group bootstrap resamples</td>
+<td align="left">Redraws of the watershed groups</td>
 <td align="left">200</td>
 <td align="left"></td>
 <td align="left">8</td>
@@ -1815,7 +1910,7 @@ group’s</td>
 <td align="right"></td>
 </tr>
 <tr class="even">
-<td align="left">Bootstrap seed</td>
+<td align="left">Seed for the redraws of the watershed groups</td>
 <td align="left">541</td>
 <td align="left"></td>
 <td align="left">8</td>
@@ -1843,7 +1938,8 @@ near-a-river allowance</td>
 <td align="right"></td>
 </tr>
 <tr class="odd">
-<td align="left">Smooth basis sizes (size, distance, slope)</td>
+<td align="left">How much the curve may bend along size, distance and
+slope (basis sizes)</td>
 <td align="left">6, 6, 6</td>
 <td align="left"></td>
 <td align="left">9</td>
@@ -1852,7 +1948,8 @@ near-a-river allowance</td>
 <td align="right"></td>
 </tr>
 <tr class="even">
-<td align="left">Grade reference quantile</td>
+<td align="left">Quantile of expected use on reachable stream segments
+that a grade of 1 stands for</td>
 <td align="left">0.95</td>
 <td align="left">quantile</td>
 <td align="left">9</td>
@@ -1861,7 +1958,7 @@ near-a-river allowance</td>
 <td align="right"></td>
 </tr>
 <tr class="odd">
-<td align="left">Grade class breaks</td>
+<td align="left">Breaks between grade classes</td>
 <td align="left">0, 0.2, 0.4, 0.6, 0.8, 1</td>
 <td align="left"></td>
 <td align="left">9</td>
@@ -1879,7 +1976,7 @@ near-a-river allowance</td>
 <td align="right"></td>
 </tr>
 <tr class="odd">
-<td align="left">Offset before the log of distance</td>
+<td align="left">Metres added to a distance before its log is taken</td>
 <td align="left">10</td>
 <td align="left">m</td>
 <td align="left">9</td>
@@ -1964,7 +2061,8 @@ visits it counts</td>
 <td align="right"></td>
 </tr>
 <tr class="even">
-<td align="left">Snap distance limit, unconfirmed pick</td>
+<td align="left">Farthest a site whose tributary code cannot be checked
+is moved to its nearest stream</td>
 <td align="left">200</td>
 <td align="left">m</td>
 <td align="left">2</td>
@@ -1973,7 +2071,8 @@ visits it counts</td>
 <td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/91" class="external-link">#91</a></td>
 </tr>
 <tr class="odd">
-<td align="left">Snap distance limit, code-confirmed pick</td>
+<td align="left">Farthest a site is moved to a stream its tributary code
+names</td>
 <td align="left">500</td>
 <td align="left">m</td>
 <td align="left">2</td>
@@ -1982,7 +2081,7 @@ visits it counts</td>
 <td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/91" class="external-link">#91</a></td>
 </tr>
 <tr class="even">
-<td align="left">Edge type never snapped to</td>
+<td align="left">Edge type a site is never moved onto</td>
 <td align="left">6010</td>
 <td align="left">edge type</td>
 <td align="left">2</td>
@@ -2010,7 +2109,7 @@ visits it counts</td>
 <td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/92" class="external-link">#92</a></td>
 </tr>
 <tr class="odd">
-<td align="left">Fold seed</td>
+<td align="left">Seed for dealing the watershed groups into folds</td>
 <td align="left">54</td>
 <td align="left"></td>
 <td align="left">7</td>
@@ -2019,7 +2118,7 @@ visits it counts</td>
 <td align="right"></td>
 </tr>
 <tr class="even">
-<td align="left">How each watershed group’s own term is fitted</td>
+<td align="left">How each watershed group’s own base rate is fitted</td>
 <td align="left">fe</td>
 <td align="left"></td>
 <td align="left">7</td>
@@ -2028,7 +2127,8 @@ visits it counts</td>
 <td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/83" class="external-link">#83</a></td>
 </tr>
 <tr class="odd">
-<td align="left">Prior spread on the data-set and period terms</td>
+<td align="left">Spread (standard deviation) of the normal prior that
+holds the data-set and period terms near zero</td>
 <td align="left">2.5</td>
 <td align="left">cloglog</td>
 <td align="left">7</td>
@@ -2067,6 +2167,91 @@ visits it counts</td>
 </table></details>
 </div>
 <div class="section level2">
+<h2 id="terms">Terms<a class="anchor" aria-label="anchor" href="#terms"></a>
+</h2>
+<ul>
+<li>
+<strong>Atlas line, blue line and measure.</strong> The Freshwater
+Atlas draws each stream as one or more lines. A <strong>blue
+line</strong> key names the stream, and a <strong>measure</strong> is a
+distance in metres up it from its mouth, so a blue line and a measure
+place a point on a stream.</li>
+<li>
+<strong>Edge type.</strong> The Atlas’s code for what a line is. The
+codes the settings name: 1000 a single-line stream, main flow; 1050 a
+single-line stream, main flow through a wetland; 1100 a single-line
+stream, secondary flow (a side channel); 1150 a single-line stream,
+secondary flow through a wetland; 1250 a line drawn through a
+double-line river, main flow; 1300 a construction line, secondary flow;
+1350 a line drawn through a double-line river, secondary flow; 1400 a
+construction line, other flow or an inferred connection; 1450 a
+construction line joining two streams; 2000 a single-line canal; 2100 a
+double-line canal or reservoir bank; 2300 a single-line canal, secondary
+flow; 6010 a connector for a stream that leaves a watershed group and
+comes back.</li>
+<li>
+<strong>1:50k tributary code.</strong> The code a site’s record
+gives for its stream, from the older 1:50,000 watershed atlas: a 3-digit
+basin, then a 6-digit level for each step up a tributary. The Atlas
+publishes a table relating it to its own streams, through which a site’s
+code is checked.</li>
+<li>
+<strong><code>pick</code> and <code>mad_pick</code>.</strong>
+<code>pick</code> is <code>wet</code>’s default flow on each segment
+(step 4). <code>mad_pick</code> is a segment’s mean annual flow from it;
+a segment with none of its own borrows the flow of the nearest segment
+that is not a side channel (edge types 1100, 1150, 1300, 1350 and 2300
+are left out), on its own line or on the main stem it lies beside.</li>
+<li>
+<strong><code>fe</code>.</strong> Each watershed group’s
+<strong>base rate</strong>, how often the species is caught there other
+things equal, is fitted from that group’s own sites as a fixed effect,
+with no pull towards the other groups’.</li>
+<li>
+<strong>Folds, seeds and redraws.</strong> The watershed groups are
+dealt into 5 <strong>folds</strong>, and each fold in turn is left out
+of the fit and scored. A <strong>seed</strong> fixes how they are dealt.
+A <strong>redraw</strong> draws a new set of groups, the same size, from
+the old one with replacement (a bootstrap).</li>
+<li>
+<strong>Deviance.</strong> The unit of the score: how badly the
+predictions miss what was recorded (the catch for rearing, spawner
+evidence for bull trout spawning), summed over sites. Lower is
+better.</li>
+<li>
+<strong>The penalty.</strong> The data-set and period terms are held
+near zero by a penalty, a normal prior of spread 2.5 on the cloglog
+scale.</li>
+<li>
+<strong>cloglog.</strong> The scale the scoring model works on,
+where a step of 1 multiplies the rate of catching by about 2.7.</li>
+<li>
+<strong>Walk and hop.</strong> A <strong>walk</strong> follows a
+stream downstream to the first river of a given flow, and a
+<strong>hop</strong> is one step of it, from a stream into the one it
+flows into.</li>
+<li>
+<strong>Trial run.</strong> The short run that checks the scoring on
+a handful of habitat definitions before the full one.</li>
+<li>
+<strong>Maturity codes.</strong> The codes crews give a fish’s
+maturity: IM immature, MT maturing, M mature, SP spawning, ST spent (the
+Province’s standard codes; the export carries no code table, so these
+readings are inferred). A fish with one of them counts as coded. Bull
+trout spawner evidence is a fish coded SP or ST, or M from August to
+October.</li>
+<li>
+<strong>Connectivity step.</strong> <code>link</code> keeps rearing
+only where it connects to spawning: spawning upstream of it, or within
+10 km downstream over no segment steeper than 5 %.</li>
+<li>
+<strong>Through-wetland structure.</strong> How a habitat definition
+treats a line drawn through a wetland. The <strong>door</strong>, the
+one reported as tuned, gives it a stream line’s test: not too steep, and
+either big enough or near a large river.</li>
+</ul>
+</div>
+<div class="section level2">
 <h2 id="software">Software and citation<a class="anchor" aria-label="anchor" href="#software"></a>
 </h2>
 <p>The steps run on the PostgreSQL tools <a href="https://smnorris.github.io/fwapg/" class="external-link"><code>fwapg</code></a> and New
@@ -2076,7 +2261,7 @@ of it, and on the R packages <a href="https://newgraphenvironment.github.io/link
 (flows), <a href="https://newgraphenvironment.github.io/fresh/" class="external-link"><code>fresh</code></a>
 (the habitat tests) and <a href="https://newgraphenvironment.github.io/knowledge/"><code>knowledge</code></a>
 (the evidence and the tuning). This article’s data were written on
-2026-12-01 at commit fca3e3e5. To cite this package:</p>
+2026-12-17 at commit 3bc43273. To cite this package:</p>
 <p>Irvine A (2026). <em>knowledge: Tests Fish Habitat Definitions
 Against What is Known About Where Fish Live, and Tunes Them from the
 Fish Records</em>. New Graph Environment Ltd. <a href="doi:10.5281/zenodo.23990335" class="uri">doi:10.5281/zenodo.23990335</a> <a href="https://doi.org/10.5281/zenodo.23990335" class="external-link uri">https://doi.org/10.5281/zenodo.23990335</a>. Version 0.16.0,
@@ -2125,6 +2310,11 @@ FLNRORD. 2021. <span>“Freshwater <span>Atlas Stream Network</span> -
 <span>Data Catalogue</span>.”</span> Published by Ministry of Forests,
 Lands, Natural Resource Operations and Rural Development. <a href="https://catalogue.data.gov.bc.ca/dataset/freshwater-atlas-stream-network" class="external-link">https://catalogue.data.gov.bc.ca/dataset/freshwater-atlas-stream-network</a>.
 </div>
+<div id="ref-gelman_etal2013Bayesiandata" class="csl-entry">
+Gelman, Andrew, John B. Carlin, Hal S. Stern, David B. Dunson, Aki
+Vehtari, and Donald B. Rubin. 2013. <em>Bayesian Data Analysis</em>. 3rd
+ed. <span>Chapman and Hall/CRC</span>. <a href="https://sites.stat.columbia.edu/gelman/book/" class="external-link">https://sites.stat.columbia.edu/gelman/book/</a>.
+</div>
 <div id="ref-hastie_etal2009ElementsStatistical" class="csl-entry">
 Hastie, Trevor, Robert Tibshirani, and Jerome Friedman. 2009. <em>The
 <span>Elements</span> of <span>Statistical Learning</span>: <span>Data
@@ -2147,6 +2337,12 @@ Environment Ltd.</span> <a href="https://doi.org/10.5281/zenodo.23264990" class=
 Irvine, Allan. 2026c. <em><span class="nocase">wet</span>: Stream Flow
 and Water Temperature for the BC Freshwater Atlas</em>. Version
 discharge/fwa/v1. <span>New Graph Environment Ltd.</span> <a href="https://doi.org/10.5281/zenodo.23305781" class="external-link">https://doi.org/10.5281/zenodo.23305781</a>.
+</div>
+<div id="ref-mcelreath2020StatisticalRethinking" class="csl-entry">
+McElreath, Richard. 2020. <em>Statistical <span>Rethinking</span>:
+<span>A Bayesian Course</span> with <span>Examples</span> in
+<span>R</span> and <span>Stan</span></em>. 2nd ed. <span>Chapman and
+Hall/CRC</span>. <a href="https://doi.org/10.1201/9780429029608" class="external-link">https://doi.org/10.1201/9780429029608</a>.
 </div>
 <div id="ref-norris2024smnorrisbcfishobs" class="csl-entry">
 Norris, Simon. 2024a. <em><span class="nocase">bcfishobs</span></em>. <a href="https://github.com/smnorris/bcfishobs" class="external-link">https://github.com/smnorris/bcfishobs</a>.

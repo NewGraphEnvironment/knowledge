@@ -21,12 +21,11 @@
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How the tuning works</h6></li>
     <li><a class="dropdown-item" href="../articles/tuning-method.html">Tuning fish habitat definitions with fish sampling records</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
-    <li><a class="dropdown-item" href="../articles/tuning-chinook-rearing.html">Tuning habitat: chinook rearing</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Checks on the method</h6></li>
     <li><a class="dropdown-item" href="../articles/tuning-stream-splits.html">Splitting streams at fish records shifts the steepest slope mapped as habitat</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>What the tuning found</h6></li>
+    <li><a class="dropdown-item" href="../articles/tuning-outcomes.html">What the tuning changed in each fish habitat definition</a></li>
+    <li><a class="dropdown-item" href="../articles/tuning-chinook-rearing.html">Tuning habitat: chinook rearing</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -43,6 +42,10 @@
       <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="knowledge-development-version">knowledge (development version)<a class="anchor" aria-label="anchor" href="#knowledge-development-version"></a></h2>
+<ul><li>The tuning articles are organised as two hubs and their spokes (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/291" class="external-link">#291</a>, move 27 of <a href="https://github.com/NewGraphEnvironment/knowledge/issues/312" class="external-link">#312</a>). A new article, <a href="https://newgraphenvironment.github.io/knowledge/articles/tuning-outcomes.html">What the tuning changed in each fish habitat definition</a>, is the hub of what the tuning found: one table of the seven tuned species and stages against <code>link</code>’s definition at 0.78.1, then a short section per species on what changed and what weakens it. It reads <code>outcomes</code>, a new element of <code>inst/vignette-data/method.rds</code> built by the helper behind <code>research/tuning/README.md</code>’s table, so the two cannot differ. The methodology article is the hub of the method: it answers the questions that have an article of their own in a sentence or two and links each, and gains a section on Bayesian practice and a Terms section. The Articles menu has two sections, each hub first. The stream-splits article gains a table of where each of <code>link</code>’s networks cuts a stream, names the builds it compared and links <code>link</code>’s <code>default_parent</code> setup (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/315" class="external-link">#315</a>). The settings labels and step texts are rewritten in plain words, and the terms the readability passes found are defined in the article that uses them (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/299" class="external-link">#299</a>); no setting’s value moves, but <code>inst/method/settings.csv</code>’s md5 does, so later evidence, grade, habitat-grade and threshold receipts carry new recipe ids.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.16.0" id="knowledge-0160">knowledge 0.16.0<a class="anchor" aria-label="anchor" href="#knowledge-0160"></a></h2>
 <ul><li>

@@ -1,5 +1,9 @@
 # Tuning habitat: chinook rearing
 
+*This article is the full story behind [chinook
+rearing](https://newgraphenvironment.github.io/knowledge/articles/tuning-outcomes.html#chinook)
+in “What the tuning changed in each fish habitat definition”.*
+
 Young chinook salmon do not always rear where they hatched: from earlier
 fish inventories in Alaska, Kirsch et al. recommend looking for more
 chinook rearing in the lower reaches of small tributaries, other than
@@ -36,16 +40,17 @@ definition draws 1,547 km of rearing habitat against 2,205 under
 `link`’s, on `link`’s **minimal network**, the segments the habitat
 definitions were tuned on, which `link` cuts at barriers and at slopes
 chinook cannot pass but not where fish have been observed, at road and
-rail crossings or at hand-mapped habitat; the map, the totals and the
-rates below are all on that network. What it drops (orange) is mostly
-the upper reaches of tributaries, where flow falls below its floor more
-than 1 km from a river. What it adds (green) is short reaches of small
-streams beside a river. The rest comes from the two habitat definitions’
-own slope limits and flow floors, and from `link`’s step that keeps
-rearing only where it connects to spawning: that step keeps different
-stretches under each. Click a stream for what each habitat definition
-reads there; the switch at the top right shows the grade, the use to
-expect on each segment, from 0 to 1.
+rail crossings or at the ends of stretches whose habitat has been mapped
+by hand; the map, the totals and the rates below are all on that
+network. What it drops (orange) is mostly the upper reaches of
+tributaries, where flow falls below its floor more than 1 km from a
+river. What it adds (green) is short reaches of small streams beside a
+river. The rest comes from the two habitat definitions’ own slope limits
+and flow floors, and from `link`’s step that keeps rearing only where it
+connects to spawning: that step keeps different stretches under each.
+Click a stream for what each habitat definition reads there; the switch
+at the top right shows the grade, the use to expect on each segment,
+from 0 to 1.
 
 ## What changes?
 
@@ -60,7 +65,7 @@ chinook are caught on it more often and off it less often.
 | Rearing habitat | 104,751 km | 87,606 km |
 | Sites on the habitat that caught chinook | 14 % | 18 % |
 | Sites off the habitat that caught chinook | 2.0 % | 1.1 % |
-|  Habitat is summed over the 136 watershed groups `link` classified for chinook when the comparison ran, on `link`’s minimal network, each habitat definition run through all of `link`’s steps. Both totals include lines through wetlands, which the two habitat definitions test differently (below). Sites are the 11,755 electrofishing sites of a usual fished area on reachable stream, river and wetland lines in those groups, a wider set than the one the habitat definition was chosen on. They overlap the sites it was chosen on, so the rates show it does what it was chosen to do, not that it predicts new places. |  |  |
+|  Habitat is summed over the 136 watershed groups `link` classified for chinook when the two habitat definitions were run side by side (the comparison), on `link`’s minimal network, each run through `fresh`’s habitat test, the habitat mapped by hand in `link` and its step that keeps rearing only where it connects to spawning. Both totals include lines through wetlands, which the two habitat definitions test differently (below). Sites are the 11,755 electrofishing sites with a fished area of 10 to 10,000 m² on reachable stream, river and wetland lines in those groups, a wider set than the one the habitat definition was chosen on. They overlap the sites it was chosen on, so the rates show it does what it was chosen to do, not that it predicts new places. |  |  |
 
 Chinook rearing under `link`’s current habitat definition and the
 recommended one. {.table .table
@@ -70,9 +75,9 @@ style="width: auto !important; margin-left: auto; margin-right: auto;border-bott
 
 Young chinook move up from large rivers into small streams close by.
 `bcfishpass` writes that idea with stream order: where streams are sized
-by width, a first-order stream whose parent is order 5 or more counts as
-rearing below the minimum width, if its width is mapped, along its whole
-length ([its chinook
+by width, a first-order stream that flows into one of order 5 or more
+counts as rearing below the minimum width, if its width is mapped, along
+its whole length ([its chinook
 model](https://github.com/smnorris/bcfishpass/blob/3bd2824c300c5f9c0c041380d412a52987df1ebb/model/02_habitat_linear/sql/load_habitat_linear_ch.sql)).
 `link`’s current habitat definition leaves that exception off. A model
 fitted after the choice shows the same idea in the records, with a
@@ -195,14 +200,14 @@ style="font-size: 13px; width: auto !important; margin-left: auto; margin-right:
 
 | Step | For chinook rearing |
 |:---|:---|
-| Records | The Fisheries Data Information System’s electrofishing sites ([Province of British Columbia 2022](#ref-provinceofbritishcolumbia2022FisheriesData)): where crews fished, and whether they caught chinook. 7,823 sites in 111 watershed groups: those on ordinary stream lines, of a usual fished area, with no code in the catch that could hide chinook and no barrier to chinook downstream, in groups where `link` expected chinook when the tuning ran; the tests use the 45 groups where chinook were caught at some sites and not others, **4,858 sites, 234 with chinook**. ([More](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html#steps)) |
-| Placement | Each site went onto the BC Freshwater Atlas, loaded by [`fwapg`](https://smnorris.github.io/fwapg/) ([Norris 2024c](#ref-norris2024smnorrisfwapg)). A site whose 1:50k tributary code the Atlas’s crosswalk knows went to the nearest stream that code names, kept when it lay within 500 m of the point, and was dropped otherwise; a site with no such code went to the nearest stream, kept when it lay within 200 m. ([More](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html#snap)) |
+| Records | The Fisheries Data Information System’s electrofishing sites ([Province of British Columbia 2022](#ref-provinceofbritishcolumbia2022FisheriesData)): where crews fished, and whether they caught chinook. 7,823 sites in 111 watershed groups: those on ordinary stream lines (edge types 1000, 1100, 2000, 2300, single-line streams and canals not drawn through a wetland, and not in a river polygon, a wetland of 1 ha or more or a lake of 100 ha or more), with a fished area of 10 to 10,000 m², and with no natural barrier to chinook downstream, in the watershed groups `link` modelled chinook in when the tuning ran, less those where no chinook were caught but fish were recorded under a broader code that could include chinook (such as salmon in general); the tests use the 45 groups where chinook were caught at some sites and not others, **4,858 sites, 234 with chinook**. ([More](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html#steps)) |
+| Placement | Each site went onto the BC Freshwater Atlas, loaded by [`fwapg`](https://smnorris.github.io/fwapg/) ([Norris 2024c](#ref-norris2024smnorrisfwapg)). A site whose 1:50k tributary code the Atlas can relate to its own streams went to the nearest stream that code names, kept when it lay within 500 m of the point, and was dropped otherwise; a site with no such code went to the nearest stream, kept when it lay within 200 m. ([More](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html#snap)) |
 | Flow | [`wet`](https://newgraphenvironment.github.io/wet/)’s modelled average flow ([Irvine 2026c](#ref-wet)): PCIC’s VIC-GL runoff ([Schnorbus 2018](#ref-schnorbus2018VICGlacierVICGL)) routed with Raven ([Craig et al. 2020](#ref-craig_etal2020Flexiblewatershed)) and carried onto Atlas streams by a crosswalk in New Graph’s fork of `fwapg` ([Norris and Irvine 2026](#ref-norris_irvine2026NewGraphEnvironmentfwapg)), with `wet`’s own water balance where that flow does not reach or, on a stream’s own line, carries under a fifth of the balance’s. |
 | Slope | The slope of the segment a site sits on, on `link`’s minimal network, which does not cut streams at sites that caught fish, so a site’s slope hardly depends on its catch. ([More](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html#cuts)) |
 | Candidates | 6,149 habitat definitions, `link`’s among them, from its three parts: the smallest stream (an average flow of 0.1, 0.15, 0.2, 0.28, 0.35, 0.5, 0.75 or 1 m³/s, or a channel width of 1, 1.5, 2, 3 or 4 m); the steepest slope (3 %, 4 %, 5.49 %, 7 %, 9 %, 11 %, 13 %, 15 %, 20 %, 25 % or 30 %); and a near-a-river allowance (none, or a river of 1, 3, 5, 10, 20, 30 or 50 m³/s within 100, 250, 500, 1,000, 2,000 or 5,000 m downstream). |
 | Scoring | The groups were split into 5 sets, and each set was predicted by a model fitted to the others. The score adds up how far each prediction was from what the crew found; lower is better. ([More](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html#se)) |
-| Run by | [`fresh`](https://newgraphenvironment.github.io/fresh/) ([Irvine 2026a](#ref-fresh)), through all of `link`’s steps for the map and the habitat totals. |
-| Left out | The province’s other fish observations, gathered in [`bcfishobs`](https://github.com/smnorris/bcfishobs) ([Norris 2024a](#ref-norris2024smnorrisbcfishobs)): they record where fish were found, not where they were sought and missed. Sites off ordinary stream lines, of an unusual fished area, with a code in the catch that could hide chinook, or with a barrier to chinook downstream. ([More](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html#lost)) |
+| Run by | [`fresh`](https://newgraphenvironment.github.io/fresh/) ([Irvine 2026a](#ref-fresh)), through `fresh`’s habitat test, the habitat mapped by hand in `link` and its step that keeps rearing only where it connects to spawning for the map and the habitat totals. |
+| Left out | The province’s other fish observations, gathered in [`bcfishobs`](https://github.com/smnorris/bcfishobs) ([Norris 2024a](#ref-norris2024smnorrisbcfishobs)): they record where fish were found, not where they were sought and missed. Sites off ordinary stream lines, with a fished area outside 10 to 10,000 m², with no chinook caught but fish recorded under a broader code that could include chinook, or with a natural barrier to chinook downstream. ([More](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html#lost)) |
 
 How the chinook rearing habitat definition was tested. {.table}
 

@@ -36,12 +36,11 @@
 <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>How the tuning works</h6></li>
     <li><a class="dropdown-item" href="../articles/tuning-method.html">Tuning fish habitat definitions with fish sampling records</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Case studies</h6></li>
-    <li><a class="dropdown-item" href="../articles/tuning-chinook-rearing.html">Tuning habitat: chinook rearing</a></li>
-    <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Checks on the method</h6></li>
     <li><a class="dropdown-item" href="../articles/tuning-stream-splits.html">Splitting streams at fish records shifts the steepest slope mapped as habitat</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>What the tuning found</h6></li>
+    <li><a class="dropdown-item" href="../articles/tuning-outcomes.html">What the tuning changed in each fish habitat definition</a></li>
+    <li><a class="dropdown-item" href="../articles/tuning-chinook-rearing.html">Tuning habitat: chinook rearing</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -80,6 +79,8 @@
 
     
     
+<p><em>This article is the full story behind <a href="tuning-outcomes.html#chinook">chinook rearing</a> in “What the
+tuning changed in each fish habitat definition”.</em></p>
 <p>Young chinook salmon do not always rear where they hatched: from
 earlier fish inventories in Alaska, Kirsch et al. recommend looking for
 more chinook rearing in the lower reaches of small tributaries, other
@@ -114,16 +115,17 @@ habitat definition draws 1,547 km of rearing habitat against 2,205 under
 network</strong>, the segments the habitat definitions were tuned on,
 which <code>link</code> cuts at barriers and at slopes chinook cannot
 pass but not where fish have been observed, at road and rail crossings
-or at hand-mapped habitat; the map, the totals and the rates below are
-all on that network. What it drops (orange) is mostly the upper reaches
-of tributaries, where flow falls below its floor more than 1 km from a
-river. What it adds (green) is short reaches of small streams beside a
-river. The rest comes from the two habitat definitions’ own slope limits
-and flow floors, and from <code>link</code>’s step that keeps rearing
-only where it connects to spawning: that step keeps different stretches
-under each. Click a stream for what each habitat definition reads there;
-the switch at the top right shows the grade, the use to expect on each
-segment, from 0 to 1.</p>
+or at the ends of stretches whose habitat has been mapped by hand; the
+map, the totals and the rates below are all on that network. What it
+drops (orange) is mostly the upper reaches of tributaries, where flow
+falls below its floor more than 1 km from a river. What it adds (green)
+is short reaches of small streams beside a river. The rest comes from
+the two habitat definitions’ own slope limits and flow floors, and from
+<code>link</code>’s step that keeps rearing only where it connects to
+spawning: that step keeps different stretches under each. Click a stream
+for what each habitat definition reads there; the switch at the top
+right shows the grade, the use to expect on each segment, from 0 to
+1.</p>
 <div class="section level2">
 <h2 id="what-changes">What changes?<a class="anchor" aria-label="anchor" href="#what-changes"></a>
 </h2>
@@ -216,15 +218,18 @@ Sites off the habitat that caught chinook
 <tfoot><tr>
 <td style="padding: 0; " colspan="100%">
 <sup></sup> Habitat is summed over the 136 watershed groups
-<code>link</code> classified for chinook when the comparison ran, on
-<code>link</code>’s minimal network, each habitat definition run through
-all of <code>link</code>’s steps. Both totals include lines through
-wetlands, which the two habitat definitions test differently (below).
-Sites are the 11,755 electrofishing sites of a usual fished area on
-reachable stream, river and wetland lines in those groups, a wider set
-than the one the habitat definition was chosen on. They overlap the
-sites it was chosen on, so the rates show it does what it was chosen to
-do, not that it predicts new places.
+<code>link</code> classified for chinook when the two habitat
+definitions were run side by side (the comparison), on
+<code>link</code>’s minimal network, each run through
+<code>fresh</code>’s habitat test, the habitat mapped by hand in
+<code>link</code> and its step that keeps rearing only where it connects
+to spawning. Both totals include lines through wetlands, which the two
+habitat definitions test differently (below). Sites are the 11,755
+electrofishing sites with a fished area of 10 to 10,000 m² on reachable
+stream, river and wetland lines in those groups, a wider set than the
+one the habitat definition was chosen on. They overlap the sites it was
+chosen on, so the rates show it does what it was chosen to do, not that
+it predicts new places.
 </td>
 </tr></tfoot>
 </table>
@@ -234,9 +239,9 @@ do, not that it predicts new places.
 </h2>
 <p>Young chinook move up from large rivers into small streams close by.
 <code>bcfishpass</code> writes that idea with stream order: where
-streams are sized by width, a first-order stream whose parent is order 5
-or more counts as rearing below the minimum width, if its width is
-mapped, along its whole length (<a href="https://github.com/smnorris/bcfishpass/blob/3bd2824c300c5f9c0c041380d412a52987df1ebb/model/02_habitat_linear/sql/load_habitat_linear_ch.sql" class="external-link">its
+streams are sized by width, a first-order stream that flows into one of
+order 5 or more counts as rearing below the minimum width, if its width
+is mapped, along its whole length (<a href="https://github.com/smnorris/bcfishpass/blob/3bd2824c300c5f9c0c041380d412a52987df1ebb/model/02_habitat_linear/sql/load_habitat_linear_ch.sql" class="external-link">its
 chinook model</a>). <code>link</code>’s current habitat definition
 leaves that exception off. A model fitted after the choice shows the
 same idea in the records, with a distance on it:</p>
@@ -482,20 +487,26 @@ tested.</caption>
 sites <span class="citation">(<a href="#ref-provinceofbritishcolumbia2022FisheriesData">Province of
 British Columbia 2022</a>)</span>: where crews fished, and whether they
 caught chinook. 7,823 sites in 111 watershed groups: those on ordinary
-stream lines, of a usual fished area, with no code in the catch that
-could hide chinook and no barrier to chinook downstream, in groups where
-<code>link</code> expected chinook when the tuning ran; the tests use
-the 45 groups where chinook were caught at some sites and not others,
-<strong>4,858 sites, 234 with chinook</strong>. (<a href="tuning-method.html#steps">More</a>)</td>
+stream lines (edge types 1000, 1100, 2000, 2300, single-line streams and
+canals not drawn through a wetland, and not in a river polygon, a
+wetland of 1 ha or more or a lake of 100 ha or more), with a fished area
+of 10 to 10,000 m², and with no natural barrier to chinook downstream,
+in the watershed groups <code>link</code> modelled chinook in when the
+tuning ran, less those where no chinook were caught but fish were
+recorded under a broader code that could include chinook (such as salmon
+in general); the tests use the 45 groups where chinook were caught at
+some sites and not others, <strong>4,858 sites, 234 with
+chinook</strong>. (<a href="tuning-method.html#steps">More</a>)</td>
 </tr>
 <tr class="even">
 <td align="left">Placement</td>
 <td align="left">Each site went onto the BC Freshwater Atlas, loaded by
 <a href="https://smnorris.github.io/fwapg/" class="external-link"><code>fwapg</code></a> <span class="citation">(<a href="#ref-norris2024smnorrisfwapg">Norris
-2024c</a>)</span>. A site whose 1:50k tributary code the Atlas’s
-crosswalk knows went to the nearest stream that code names, kept when it
-lay within 500 m of the point, and was dropped otherwise; a site with no
-such code went to the nearest stream, kept when it lay within 200 m. (<a href="tuning-method.html#snap">More</a>)</td>
+2024c</a>)</span>. A site whose 1:50k tributary code the Atlas can
+relate to its own streams went to the nearest stream that code names,
+kept when it lay within 500 m of the point, and was dropped otherwise; a
+site with no such code went to the nearest stream, kept when it lay
+within 200 m. (<a href="tuning-method.html#snap">More</a>)</td>
 </tr>
 <tr class="odd">
 <td align="left">Flow</td>
@@ -537,17 +548,19 @@ each prediction was from what the crew found; lower is better. (<a href="tuning-
 <td align="left">
 <a href="https://newgraphenvironment.github.io/fresh/" class="external-link"><code>fresh</code></a>
 <span class="citation">(<a href="#ref-fresh">Irvine 2026a</a>)</span>,
-through all of <code>link</code>’s steps for the map and the habitat
-totals.</td>
+through <code>fresh</code>’s habitat test, the habitat mapped by hand in
+<code>link</code> and its step that keeps rearing only where it connects
+to spawning for the map and the habitat totals.</td>
 </tr>
 <tr class="even">
 <td align="left">Left out</td>
 <td align="left">The province’s other fish observations, gathered in <a href="https://github.com/smnorris/bcfishobs" class="external-link"><code>bcfishobs</code></a>
 <span class="citation">(<a href="#ref-norris2024smnorrisbcfishobs">Norris 2024a</a>)</span>: they
 record where fish were found, not where they were sought and missed.
-Sites off ordinary stream lines, of an unusual fished area, with a code
-in the catch that could hide chinook, or with a barrier to chinook
-downstream. (<a href="tuning-method.html#lost">More</a>)</td>
+Sites off ordinary stream lines, with a fished area outside 10 to 10,000
+m², with no chinook caught but fish recorded under a broader code that
+could include chinook, or with a natural barrier to chinook downstream.
+(<a href="tuning-method.html#lost">More</a>)</td>
 </tr>
 </tbody>
 </table>

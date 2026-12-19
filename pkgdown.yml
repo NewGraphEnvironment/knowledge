@@ -5,8 +5,9 @@ articles:
   tuning-bayesian-practice: tuning-bayesian-practice.html
   tuning-chinook-rearing: tuning-chinook-rearing.html
   tuning-method: tuning-method.html
+  tuning-outcomes: tuning-outcomes.html
   tuning-stream-splits: tuning-stream-splits.html
-last_built: 2026-12-19T18:11Z
+last_built: 2026-12-19T18:22Z
 urls:
   reference: https://newgraphenvironment.github.io/knowledge/reference
   article: https://newgraphenvironment.github.io/knowledge/articles
