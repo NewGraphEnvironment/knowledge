@@ -2,24 +2,25 @@
 
 **Verified:** 2026-11-26 (the evidence); 2026-12-04 (the proposed baseline and its retune); 2026-12-06 (the workbook
 records, read again on the fixed effort read); 2026-12-07 (the workbook effort read per pass, #386); 2026-12-15 (the
-workbook records with fish seen and not caught left out, #403) · **Issues:** #140,
-#280, #139, #281, #346, #359 (fold), #386, #403 · **Produced by:**
+workbook records with fish seen and not caught left out, #403); 2026-12-19 (link's values, read at its tags v0.106.0
+and v0.107.0, #462) · **Issues:** #140, #280, #139, #281, #346, #359 (fold), #386, #403, #462 · **Produced by:**
 `data/literature_evidence.csv`'s GR rows (audited for meaning, `planning/archive/2026-11-issue-140-grayling-evidence/`),
 the six life history files from `research/grayling_forms.md` (`research/README.md` lists them), `data-raw/grayling_use.R`
 (`data/gr_use.csv`, log `scripts/logs/habitat/20261126_grayling_use.txt`), `data-raw/grayling_segments.R` (log
 `scripts/logs/habitat/20261126_grayling_segments.txt`), `data-raw/grayling_workbook_use.R` (`data/gr_use_workbook.csv`,
 log `scripts/logs/habitat/20261215_grayling_workbook.txt`); the baseline: `inst/method/baselines.csv`,
 `data-raw/baseline_repick.R` and `scripts/0320-tune-run.R`'s `START=register` (logs `scripts/logs/habitat/20261204_*`)
-· **Status:** evidence gathered; a baseline proposed to link (#280), not yet adopted.
+· **Status:** evidence gathered; the baseline proposed to link (#280) is link's `default` since 0.107.0.
 
 ## In brief
 
-link calls a stream rearing habitat for Arctic grayling when it is no steeper than 3.49 %, at least 1.5 m wide and
-carries a mean annual discharge (MAD) of at least 0.021 m³/s, and spawning habitat at 2.49 %, 4 m and 0.2 m³/s. Those
-numbers were set to get the work started. Grayling spawn in spring, in tributaries and mainstem rivers
-(`research/grayling_spawning.md`), and their fry rear first in slow, shallow margins (`research/grayling_fry.md`);
-where juveniles and adults summer and winter differs from study to study (`research/grayling_summer.md`,
-`research/grayling_movements.md`).
+Before link 0.107.0, link's `default` called a stream rearing habitat for Arctic grayling when it was no steeper than
+3.49 %, at least 1.5 m wide and carried a mean annual discharge (MAD) of at least 0.021 m³/s, and spawning habitat at
+2.49 %, 4 m and 0.2 m³/s, numbers set to get the work started. Since 0.107.0 it holds the baseline below: rearing to
+5.49 % and spawning from 3 m, the other four values unchanged. Grayling spawn in spring, in tributaries and mainstem
+rivers (`research/grayling_spawning.md`), and their fry rear first in slow, shallow margins
+(`research/grayling_fry.md`); where juveniles and adults summer and winter differs from study to study
+(`research/grayling_summer.md`, `research/grayling_movements.md`).
 
 - **Gradient.** No source gives a gradient limit, though some tie steeper reaches to less use or less spawning. The
   gradients given are of rivers, reaches and map segments where grayling were found, mostly under 2 %, with sites
@@ -37,22 +38,22 @@ Most visits that caught grayling, nearly all the length of Hagen et al.'s critic
 grayling sites the fish data submission workbooks add are in large rivers that link's stream rules leave to its river
 branch. The small-stream thresholds are where the evidence is thinnest.
 
-## The baseline we propose
+## The baseline we proposed, which link holds since 0.107.0
 
-We propose two changes and keep link's other four values. Rearing streams run to 5.49 % rather than 3.49 %, the one
-change the evidence carries firmly: the catch rate holds to 5.49 % and falls at 5.49-8 %, and sites holding grayling
-sit on segments to 6.96 %. Spawning streams start at 3 m wide rather than 4 m, a placeholder resting on one
-constructed channel. The spawning gradient stays, grounded in sources that place spawning on low gradients and in
-Hagen et al.'s spawning segments; the rearing width and both MAD floors stay as placeholders, because nothing gives a
-better number. Each value is a row of the baselines register (`inst/method/baselines.csv`):
+We proposed two changes and kept link's other four values, and link took both in 0.107.0. Rearing streams run to 5.49 %
+rather than 3.49 %, the one change the evidence carries firmly: the catch rate holds to 5.49 % and falls at 5.49-8 %,
+and sites holding grayling sit on segments to 6.96 %. Spawning streams start at 3 m wide rather than 4 m, a placeholder
+resting on one constructed channel. The spawning gradient stays, grounded in sources that place spawning on low
+gradients and in Hagen et al.'s spawning segments; the rearing width and both MAD floors stay as placeholders, because
+nothing gives a better number. Each value is a row of the baselines register (`inst/method/baselines.csv`):
 
-| stage | part | link now | proposed | in link | rests on | purpose | standing |
+| stage | part | before link 0.107.0 | baseline | in link | rests on | purpose | standing |
 |---|---|---|---|---|---|---|---|
-| rearing | gradient max | 3.49 % | 5.49 % | proposed | catch rate by gradient class (`gr_use`); sites to 6.96 % (row 1263); reviews call rearing habitat low gradient (rows 1194-1197) and one medium (row 1193), against it | biological | grounded |
+| rearing | gradient max | 3.49 % | 5.49 % | 0.107.0 | catch rate by gradient class (`gr_use`); sites to 6.96 % (row 1263); reviews call rearing habitat low gradient (rows 1194-1197) and one medium (row 1193), against it | biological | grounded |
 | rearing | channel width min | 1.5 m | 1.5 m | 0.104.0 | juveniles at sites from about 1 m wetted (row 1272) and selecting 1-8 m channels (row 1215); the low catch rate under 2 m goes with few visits catching any fish | screening | placeholder |
 | rearing | MAD min | 0.021 m³/s | 0.021 m³/s | 0.104.0 | no source gives a MAD limit; the low catch rate under 0.021 m³/s goes with few visits catching any fish | screening | placeholder |
 | spawning | gradient max | 2.49 % | 2.49 % | 0.104.0 | spawning streams of medium (row 1190) and low gradient (1191, 1192), less severe gradient (1255); 99.7 % of the km of Hagen et al.'s spawning segments | biological | grounded |
-| spawning | channel width min | 4 m | 3 m | proposed | one constructed channel averaging 3.0 m drew spawners (row 1203) | biological | placeholder |
+| spawning | channel width min | 4 m | 3 m | 0.107.0 | one constructed channel averaging 3.0 m drew spawners (row 1203) | biological | placeholder |
 | spawning | MAD min | 0.2 m³/s | 0.2 m³/s | 0.104.0 | peak-spawning flows of 0.21 and 0.25 m³/s in that channel (1224, 1225), spawning flows from 0.096 m³/s (1223); none a MAD | biological | placeholder |
 
 Row numbers are data rows of `data/literature_evidence.csv`. "In link" is the link version that already holds a value,
@@ -64,16 +65,16 @@ The tuning keeps every rule whose held-out score is within one standard error (S
 rank, and picks the one closest to its start, link's `default`; so the start chooses among equals. Retuned from the
 proposed start on the published run's evidence (link's minimal network), no score or pick moved, and picked again from
 #92's saved full-network table, none moved there either. What changed is where the start sits: on the published tables
-the proposed `default` is itself the pick, where link's current one is outside the region; on #92's it is still
-outside. Each distance below is behind the best-scoring rule, in held-out deviance, with its SE; the flow start is
+the proposed `default` is itself the pick, where link's `default` before 0.107.0 is outside the region; on #92's it is
+still outside. Each distance below is behind the best-scoring rule, in held-out deviance, with its SE; the flow start is
 link's MAD floor with `default`'s gradient.
 
 | reading | start | `default` | `default` in the region | pick (behind / SE) | pick from the flow start (behind / SE) | picks at 1.96 SE |
 |---|---|---|---|---|---|---|
-| published (minimal network) | link's | `width>=1.5\|g<=0.0349\|none` | no (14.4 / 11.8) | `width>=1.5\|g<=0.0549\|none` (9.3 / 10.9) | `width>=2\|g<=0.0549\|none` (3.9 / 5.3) | link's two starts |
-| published (minimal network) | proposed | `width>=1.5\|g<=0.0549\|none` | yes (9.3 / 10.9) | the same | the same | the proposed two starts |
-| #92's (full network) | link's | `width>=1.5\|g<=0.0349\|none` | no (19.3 / 6.7) | `width>=2\|g<=0.0549\|none` (5.7 / 10.4) | `mad>=0.021\|g<=0.0549\|none` (11.6 / 13.9) | `width>=1.5\|g<=0.0549\|none`, `mad>=0.021\|g<=0.0549\|none` |
-| #92's (full network) | proposed | `width>=1.5\|g<=0.0549\|none` | no (10.0 / 5.5) | the same | the same | the same |
+| published (minimal network) | before link 0.107.0 | `width>=1.5\|g<=0.0349\|none` | no (14.4 / 11.8) | `width>=1.5\|g<=0.0549\|none` (9.3 / 10.9) | `width>=2\|g<=0.0549\|none` (3.9 / 5.3) | the two starts before link 0.107.0 |
+| published (minimal network) | baseline | `width>=1.5\|g<=0.0549\|none` | yes (9.3 / 10.9) | the same | the same | the baseline's two starts |
+| #92's (full network) | before link 0.107.0 | `width>=1.5\|g<=0.0349\|none` | no (19.3 / 6.7) | `width>=2\|g<=0.0549\|none` (5.7 / 10.4) | `mad>=0.021\|g<=0.0549\|none` (11.6 / 13.9) | `width>=1.5\|g<=0.0549\|none`, `mad>=0.021\|g<=0.0549\|none` |
+| #92's (full network) | baseline | `width>=1.5\|g<=0.0549\|none` | no (10.0 / 5.5) | the same | the same | the same |
 
 At 1.96 SE the region holds each start on the published tables, so the picks there are the starts. The best-scoring
 rules, two tied on each reading, are `width>=2|g<=0.0549|Q50@D500` (published) and `width>=1|g<=0.0549|Q50@D500`
@@ -116,8 +117,8 @@ mid-sized streams.
 | 8-12 % | 49 | 5 | 1.084 (0.296–3.426), underpowered |
 | > 12 % | 5 | 0 | none caught |
 
-The catch rate does not fall across link's spawning limit (2.49 %) or its rearing limit (3.49 %): every class up to
-5.49 % has an interval that holds 1. The 54 visits over 8 % caught 5, too few to read.
+The catch rate does not fall across link's spawning limit (2.49 %) or its rearing limit before 0.107.0 (3.49 %): every
+class up to 5.49 % has an interval that holds 1. The 54 visits over 8 % caught 5, too few to read.
 
 | width (m) | visits | with grayling | rate ratio (95 % interval) |
 |---|---|---|---|
@@ -202,7 +203,7 @@ Williston's grayling live and are protected, not where small-stream rearing stop
 `scripts/0280-literature-verify.R` and audited for meaning against its page, cited below by data row. Most say where
 grayling were found, not where they could not live.
 
-### Gradient (rearing 3.49 %, spawning 2.49 %)
+### Gradient (rearing 5.49 %, 3.49 % before link 0.107.0; spawning 2.49 %)
 
 No source gives a gradient limit. The reviews call grayling habitat "medium", "low" or "relatively low" gradient (1190,
 1193-1195, 1197), one sentence passed from Hagen et al. 2015 to Stamford et al. 2017 to Hagen et al. 2026 (1194, 1195,
@@ -226,7 +227,7 @@ Hawkshaw and Shrimpton's 27 sites scored as holding juveniles (one grayling of a
 Osilinka reach inferred from fry (1257). Overwintering fish in Alberta's Little Smoky held reaches of 0.08-0.33 % (1201,
 1268, 1269).
 
-### Channel width (rearing 1.5 m, spawning 4 m)
+### Channel width (rearing 1.5 m; spawning 3 m, 4 m before link 0.107.0)
 
 No source gives a minimum. In Alaska juveniles appeared to select channels 1-8 m wide and against those wider than
 14 m (1215, 1216), and adults used channels averaging 10 m (1216's note): preferences, not limits. The Northwest
