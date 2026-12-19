@@ -46,22 +46,22 @@ fail (review finding 1).
 Where a table has "link now" and "proposed" columns, head them "before link 0.107.0" and "baseline", so the old values
 stay readable. Line numbers are at a09e5268.
 
-- [ ] `research/grayling_habitat.md`: the header's status (13); "In brief" (17-18: rearing to 5.49 %, spawning from 3 m);
+- [x] `research/grayling_habitat.md`: the header's status (13); "In brief" (17-18: rearing to 5.49 %, spawning from 3 m);
   the lead and table of "The baseline we propose" (40-55), both changed rows "in link" 0.107.0; "link's current one" (67)
   becomes link's `default` before 0.107.0; "its rearing limit (3.49 %)" (119); the headings at 205 (rearing) and 229
   (spawning). Leave 27, the retune results (63-88) otherwise and the class tables (review finding 2)
-- [ ] `research/habitat_literature.md`: the `rear_mad_min` row of the origins table (48: `default` holds 0.5 since
+- [x] `research/habitat_literature.md`: the `rear_mad_min` row of the origins table (48: `default` holds 0.5 since
   0.107.0, 0.28 is still bcfishpass's); "holds the same six" (67: five of the six, the rearing MAD differs); the table
   and "Only the rearing MAD changes" (76-87: past tense); "they are the same numbers" (120-121: true of the `default` the
   run read, before 0.107.0); "link decides the 0.5 m³/s floor" (132-133: link took it in 0.107.0). Keep the heading's
   opening words "Chinook's baselines", which `research/baseline_anchoring.md` cites (review finding 3)
-- [ ] `research/grayling_rearing_tuned.md`: "link calls ..." (15-16) and the table head "link's `default` today" (26)
+- [x] `research/grayling_rearing_tuned.md`: "link calls ..." (15-16) and the table head "link's `default` today" (26)
   become `default` as the run read it, with one clause: 5.49 % since 0.107.0 (review finding 4)
-- [ ] `research/baseline_anchoring.md`: one clause in each "after" section (114 and 128) that link has held the baseline
+- [x] `research/baseline_anchoring.md`: one clause in each "after" section (114 and 128) that link has held the baseline
   since 0.107.0; the retune results stay
-- [ ] `research/README.md`: the rows of `habitat_literature.md` (15), `grayling_habitat.md` (45) and
+- [x] `research/README.md`: the rows of `habitat_literature.md` (15), `grayling_habitat.md` (45) and
   `baseline_anchoring.md` (57), a clause each; it has no `Verified` line (review finding 12)
-- [ ] The `Verified` (or section-level checked) line of each other file edited says what was re-read and when
+- [x] The `Verified` (or section-level checked) line of each other file edited says what was re-read and when
 
 ## Phase 3: validate and open the PR
 

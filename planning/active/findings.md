@@ -45,6 +45,17 @@ Found re-verifying #451.
 - The bull trout pages pin only the register's header, so a changed row does not move them.
 - No test suite and no generator run was made while planning.
 
+## Built (2026-12-19)
+
+- Phase 1 moved the chinook page on exactly the 4 lines predicted; the version prints plain ("from link 0.107.0"), not
+  in code font, as the research files write link versions.
+- `research/grayling_habitat.md`'s heading "The baseline we propose" became "The baseline we proposed, which link holds
+  since 0.107.0", keeping the words the #280 archive cites.
+- The validation searches, after Phase 2: every remaining "propos" hit in `research/` is a dated run's start, a log
+  name, or the proposal named as such; every remaining 3.49 % / 0.0349 / 0.28 hit is a dated run (#73's grayling tuning
+  and `habitat_thresholds_tuned.md`; `field_gradient.md`, measured 2026-12-02 on the 0.78-era published builds), a
+  measured class, or another model's value (Agrawal's, bcfishpass's).
+
 ## Errors Encountered
 
 | Error | Resolution |
