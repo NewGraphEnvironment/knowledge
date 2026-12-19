@@ -33,7 +33,7 @@ Start it with `/planning-init <this issue> park review`.
   `research/coho_incubation.md` line 229 ("data rows 664 and 665 record none") and `research/thermal_requirements.md`
   line 70 ("No source read gives degree-days to emergence for BT, CH, CO or ST") become false once the row lands. No
   research file names Pess et al. 2002; `research/coho_rearing.md` line 248 lists Brett 1952 and Konecki et al. 1995 as
-  held without a file. `scripts/0280-literature-verify.R` takes `EVIDENCE=`, `REGISTRY=` and `QUOTED=`, so a research file checks
+  not held (corrected 2026-12-19 by code-check round 1). `scripts/0280-literature-verify.R` takes `EVIDENCE=`, `REGISTRY=` and `QUOTED=`, so a research file checks
   alone only beside stub copies of the two tables (the instructions file's recipe); no research-only mode. Data row 1036
   (McMahon, CO rearing flow, no value) is as the issue says. All four asks open.
 - #447: `scripts/0150-store.R` names no `UV_CONSTRAINT` or `uv_constraints`. cred's issue on the reader's version is

@@ -61,7 +61,7 @@ and #9002 in the draft); moves 56 to 59 are each one issue, their own umbrella, 
 | 60 | new (filed at step 7) | 75: articles after move 27 (#454, #455) | 27 | opus: multi-file code (the method bundle, the report helper, the bibliography script) with real choices |
 
 - **Batch 74** (#442, #444; move 55). Why here: one `0280` run once every row of `data/literature_evidence.csv` has
-  changed, each row read against its PDF first; no open move edits the evidence table. #442: data row 1027's note gives
+  changed, each row read against its PDF first; move 60 appends a row too, neither waiting on the other. #442: data row 1027's note gives
   Q50's coefficient of variation as about 36 %, where the page prints 3 to 6 % across a line break. #444: Brett 1952 and
   Konecki et al. 1995 (and Pess et al. 2002, which no coho file names) searched for and filed through `0270 --collection
   coho` where found; Sandercock's relayed total as a numeric `degree_days` row once the original is read, which makes a
@@ -115,6 +115,8 @@ From `backlog_moves.sh lanes` over the draft (findings.md, "Lanes"):
   move 55 against move 51 (`research/thermal_requirements.md`: one sentence here, a re-verify there); move 57 against
   move 53 (`scripts/0150-store.R`); move 59 against move 49 (the bundle test, `data-raw/README.md`) and move 54
   (`inst/NOTICE.md`). For a binary bundle (`method.rds`) the second to merge rebuilds it rather than merging bytes.
+- Move 8 against move 44 (`research/tuning/`, UNORDERED): new with code-check round 1, which added `research/tuning/`
+  to batch 46's line, since a promotion regenerates the tuning pages; no wait.
 - Move 8 against moves 27 and 49: reprinted because batch 46's Touches line now names files instead of the directory;
   the same pairs and order as before.
 - No existing row's `waits on` changes. Lanes: 59 and 60 in lane R (after move 27), 55 in a new lane AD, 56 in Y, 57 in
@@ -127,7 +129,7 @@ Narrowed Touches line, batch 46 (move 8), replacing its last line:
 `inst/vignette-data/bulk_context.rds`, `inst/vignette-data/bulk_segments.rds`, `inst/vignette-data/bulk_water.rds`,
 `man/figures/readme-bulk.png`, `vignettes/tuning-chinook-rearing.bib`, `vignettes/tuning-method.bib`,
 `vignettes/tuning-stream-splits.bib`, `vignettes/tuning-bayesian-practice.bib`, `vignettes/tuning-outcomes.bib`,
-`inst/method/settings.csv`
+`inst/method/settings.csv`, `research/tuning/`
 ```
 
 ### Research issue to file (step 7), left for the next pass to place
@@ -167,7 +169,8 @@ piece and files each other piece as its own issue naming move 55, and places it 
 ## Batch 74: Evidence table: row 1027's note, the coho follow-ups
 
 **Why here:** one `0280` run once every row of `data/literature_evidence.csv` has changed, each new or edited row read
-against its PDF first. No open move edits the evidence table, so this move waits on none.
+against its PDF first. Move 60 appends a row to the evidence table too; neither needs the other's, so this move waits
+on none, and whichever merges second brings `main` in and renumbers its new rows and their citations.
 
 **Touches:** `data/literature_evidence.csv`, `data/coho_additions.csv`, `data/coho_members.csv`,
 `scripts/0280-literature-verify.R`, `research/coho_rearing.md`, `research/coho_incubation.md`,

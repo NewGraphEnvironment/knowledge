@@ -422,7 +422,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 71 | #431 | `research/fdis_export.md` consolidated: #431 | 1 | — | likely | after move 43, which added to the file (PR #439); the gradient track's #322 and the single #277 add to the folded file after it |
 | 72 | #452 | a build checks an upload's file is on disk: #440 | 1 | whether `0150` lists the build-list attachments with no file on disk before a build or update, or only the instructions file's sentence changes, the listing left to cred's open issue on naming a skipped missing file | — | one edit to `0150`, on move 50's edit of it (PR #446); the check batch 73's update is the first to need |
 | 73 | #452 | `fraser`'s 68 scans OCRed: #437 | 1 | none of the work's own; a person present for the live `0275` writes and the push, as batch 58 had | — | one sitting with Zotero and the Web API key: OCR, `0275` replace rows, then `fraser`'s update through batch 72's check and move 50's sanitized logs |
-| 74 | #465 | evidence table, row 1027's note and the coho follow-ups: #442, #444 | 2 | whether the coho works found are filed and the `coho` store updated and pushed in this move, with a person present, or left to a later store sitting | — | one `0280` run once every row has changed, each row read against its PDF; no open move edits the evidence table |
+| 74 | #465 | evidence table, row 1027's note and the coho follow-ups: #442, #444 | 2 | whether the coho works found are filed and the `coho` store updated and pushed in this move, with a person present, or left to a later store sitting | — | one `0280` run once every row has changed, each row read against its PDF; move 60 appends a row too, and neither waits on the other |
 | 75 | #466 | articles after move 27: #454, #455 | 2 | which `link` version the Bayesian-practice article cites, the tuning run's or the full build's; if no source states a westslope cutthroat rearing gradient or stream size, whether that section keeps no life-history sentence or cites a source from outside the region | — | one bibliography rerun and one method-bundle rebuild, on move 27's merged articles |
 | 76 | #449 | `0220`'s stamp on the parser's own files: #449 | 1 | whether the committed group GeoPackages match a rerun byte for byte (the issue's option 1) or are documented to match only at their stamp commit (option 2); whether the five groups' committed GeoPackages are rewritten at the new stamp | — | recurred since it was filed: the stamp moved again with a commit that touches no parser file |
 | 77 | #447 | `0150` holds the PDF reader on build and update: #447 | 1 | a store build that forgets the setting garbles two-column PDFs with no warning: fix that here now, or leave it to the command line until cred holds the reader | — | one edit to `0150`'s build and update path; a build that omits the variable garbles two-column text and nothing reports it |
@@ -1055,7 +1055,7 @@ network once #349's picks are in; whether #219's `knowledge/fdis/v3` upload wait
 `inst/vignette-data/bulk_context.rds`, `inst/vignette-data/bulk_segments.rds`, `inst/vignette-data/bulk_water.rds`,
 `man/figures/readme-bulk.png`, `vignettes/tuning-chinook-rearing.bib`, `vignettes/tuning-method.bib`,
 `vignettes/tuning-stream-splits.bib`, `vignettes/tuning-bayesian-practice.bib`, `vignettes/tuning-outcomes.bib`,
-`inst/method/settings.csv`
+`inst/method/settings.csv`, `research/tuning/`
 
 ### 47. Kokanee and sockeye items: duplicates merged, scans OCRed
 
@@ -1640,7 +1640,7 @@ named here in words, the run logs
 #442 (filed 2026-12-15 by the review of #412): data row 1027's note (Bradford and Heinonen 2008) gives Q50's
 coefficient of variation from ten years of gauging as about 36 %, where the page prints 3 to 6 % across a line break;
 correct the note, the research file needing no edit. #444 (filed 2026-12-15 from move 25): the works it names as not
-read (Brett 1952 and Konecki et al. 1995, which `research/coho_rearing.md` lists as held without a file, and Pess et
+read (Brett 1952 and Konecki et al. 1995, which `research/coho_rearing.md` lists as not held, and Pess et
 al. 2002, which no coho file names and move 25's review found bears on no topic), searched for and filed through `0270
 --collection coho` where found; Sandercock's relayed coho spawning-to-emergence total as a numeric `degree_days` row
 once its original (Fraser et al. 1983) is read, by the relayed-value rule (the eight coho `degree_days` rows hold no
@@ -1651,8 +1651,9 @@ conventions. Its item on data row 1036 asks for no change unless the plan finds 
 `research/coho_rearing.md`. The new row makes `research/coho_incubation.md`'s "data rows 664 and 665 record none" and
 `research/thermal_requirements.md`'s "No source read gives degree-days to emergence for ... CO" false, so both change
 with it; move 51 re-verifies `research/thermal_requirements.md`, and whichever merges second brings `main` in. The
-shared cost is one `0280` run once every row has changed, each new or edited row read against its PDF first. No open
-move edits the evidence table, so this move starts now. Gate: whether the works found are filed and the `coho` store
+shared cost is one `0280` run once every row has changed, each new or edited row read against its PDF first. Move 60
+appends a row to the evidence table too (#455's westslope cutthroat rearing row); neither needs the other's, so this
+move starts now, and whichever merges second brings `main` in and renumbers its new rows and their citations. Gate: whether the works found are filed and the `coho` store
 updated and pushed in this move, with a person present, or left to a later store sitting (a store update is also
 where a build that omits #447's setting would bite). The instructions file's and `scripts/README.md`'s lines on `0280`
 and on drafting rows change with it, named here in words. Members: #442, #444.
@@ -1673,7 +1674,8 @@ chinook bundle's run ledger (`link` 0.78.1), while the Bayesian-practice article
 values from the check register's evaluated rows, so the outcomes article can say which half of a check failed (on
 move 27's branch the bundle takes them from the report helper in `R/tuning_report.R`, which also writes the tuning
 pages' README table); and a westslope cutthroat rearing row on gradient or stream size, read against its PDF by #331's
-rule, so that key's section gets a cited life-history sentence. Both need move 27's merged articles, so the move waits
+rule, so that key's section gets a cited life-history sentence (move 55 appends rows to the evidence table too:
+whichever merges second brings `main` in and renumbers its new rows and their citations). Both need move 27's merged articles, so the move waits
 on move 27; split from it, they join another move. One bibliography rerun and one method-bundle rebuild serve both;
 the new row needs one `0280` run. A promotion also reruns the bibliography script, so this move is best landed before
 move 8's promotion, which would otherwise rewrite the Bayesian-practice bibliography's version again (an order of
