@@ -26,19 +26,19 @@ Edit the two sources, run the generator on the uncommitted tree (it hashes the w
 commit the three files together, named one by one. Committing the sources first would leave a commit whose page tests
 fail (review finding 1).
 
-- [ ] `inst/method/baselines.csv`, edited as text and never through `write.csv()`: `,proposed,` becomes `,0.107.0,` on its
+- [x] `inst/method/baselines.csv`, edited as text and never through `write.csv()`: `,proposed,` becomes `,0.107.0,` on its
   three lines (GR `rear_gradient_max`, GR `spawn_channel_width_min`, CH `rear_mad_min`). The diff is exactly 3 lines
-- [ ] `research/tuning/blocks/chinook_rearing.yml`, `left_open`: the sentence "The baselines register proposes a MAD floor
+- [x] `research/tuning/blocks/chinook_rearing.yml`, `left_open`: the sentence "The baselines register proposes a MAD floor
   of ..." becomes: link's `default` holds a MAD floor of {the existing value placeholder} m³/s from link
   `{facts$baselines$link_version[facts$baselines$link_parameter == "rear_mad_min"]}` (the baselines register, #139),
   below the tuned {existing placeholder}, and at that version still sizes rearing by width; moving `default` to MAD is
   link's decision, taken deliberately. A typed version is refused; the width claim is tied to the version so it cannot
   go stale (review findings 9, 10)
-- [ ] Same block, expectations: "the MAD floor in the baselines register is proposed" becomes "the MAD floor in the
+- [x] Same block, expectations: "the MAD floor in the baselines register is proposed" becomes "the MAD floor in the
   baselines register names a link version", testing
   `grepl("^[0-9]+[.][0-9]+[.][0-9]+$", facts$baselines$link_version[facts$baselines$link_parameter == "rear_mad_min"])`;
   "the proposed MAD floor is below the tuned one" becomes "the register's MAD floor is below the tuned one"
-- [ ] `Rscript data-raw/tuning_reports.R`: `research/tuning/chinook_rearing.md` changes on 4 lines (the table row, the
+- [x] `Rscript data-raw/tuning_reports.R`: `research/tuning/chinook_rearing.md` changes on 4 lines (the table row, the
   sentence, the pins of the register's rows and of the block), and `git status` shows no other page moved
 
 ## Phase 2: research prose that still says proposed, or gives the old values as link's
