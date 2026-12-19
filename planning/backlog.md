@@ -271,7 +271,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 49 | #414 | 68: one data bundle per key, a readiness test, example groups ranked from the data (1 issue) | open | E | 8, 27, 38, 44, 46 | fable then opus |
 | - [x] 50 | #430 | 69: store logs written sanitized, the cred-built stores' checks read ok (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/446 | W | 39 | sonnet |
 | - [ ] 51 | #451 | 70: `research/chinook_stream_size.md` and `research/thermal_requirements.md` re-verified (2 issues) | open | AC | — | sonnet |
-| - [ ] 52 | #431 | 71: `research/fdis_export.md` consolidated (1 issue) | open | Y | 43 | sonnet |
+| - [x] 52 | #431 | 71: `research/fdis_export.md` consolidated (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/460 | Y | 43 | sonnet |
 | - [ ] 53 | #452 | 72, 73: a build checks an upload's file is on disk; `fraser`'s 68 scans OCRed (2 issues) | open | W | 50 | sonnet |
 | - [ ] 54 | #453 | 36: upper Fraser coho records (2 issues; left unplaced at move 25's gate) | open | P | 26, 27, 28 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
@@ -1547,7 +1547,7 @@ here in words. No open move edits either file, so the move waits on none.
 
 ### 71. `research/fdis_export.md` consolidated
 
-- [ ] Carried by move 52, #431
+- [x] Carried by move 52, #431 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/460)
 
 #431 (filed by the first 2026-12-15 pass from the research-file check): 3,316 prose words, over the 3,000-word limit since
 move 38's additions (PR #421); #266 folded it under the limit in PR #364. Revise each statement in place, delete what a
