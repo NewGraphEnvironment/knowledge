@@ -785,51 +785,89 @@
 
 # ---- the table across keys ---------------------------------------------------------------------------------------
 
-.knw_report_readme <- function(root, pages) {
+# one row per key with a summary in `data/tune/`, its values typed: what the tuning found for each species and stage.
+# The README table formats these rows and `data-raw/vignette_method.R` bundles them as the methodology bundle's
+# `outcomes` (#291), so the research pages and the outcomes article read one source. A key with no tune table (`tuned`
+# FALSE) has NA in every column after `rule_tuned`. `rule_default` is `link`'s rule as the grid writes it (the tune
+# table's `is_default` row); `rule_default_compare` is the rule the comparison drew for `default`, which for chinook
+# rearing adds an allowance on wetland lines the grid cannot write. The checks are `inst/method/checks.csv`'s names,
+# joined by "; ", "" for none.
+.knw_report_outcomes <- function(root) {
   p <- function(...) file.path(root, ...)
   files <- sort(list.files(p("data", "tune"), pattern = "_summary\\.csv$"), method = "radix")
   cmp <- .knw_report_csv(p("data", "compare", "compare.csv"))
+  reg <- .knw_checks_read(p("inst", "method", "checks.csv"))
+  settings <- .knw_settings_read(p("inst", "method", "settings.csv"))
   rows <- lapply(files, function(f) {
     s <- as.list(.knw_report_csv(p("data", "tune", f)))
     key <- sub("_summary\\.csv$", "", f)
     tuned <- file.exists(p("data", "tune", paste0(key, "_tune.csv")))
+    has_rule <- !is.null(s$rule_recommended) && !is.na(s$rule_recommended)
+    out <- data.frame(key = key, species_code = s$species_code, stage = s$stage, status = s$status, tuned = tuned,
+                      rule_tuned = if (has_rule) s$rule_recommended else NA_character_,
+                      rule_default = NA_character_, rule_default_compare = NA_character_, default_km = NA_real_,
+                      tuned_km = NA_real_, change_pct = NA_real_, grade_withheld = NA, checks_away = NA_character_,
+                      checks_not_run = NA_character_, groups = NA_integer_, groups_both = NA_integer_,
+                      honest_dev_rec = NA_real_, honest_dev_default = NA_real_, link_version = NA_character_,
+                      stringsAsFactors = FALSE)
+    if (!tuned) return(out)
+    c1 <- cmp[cmp$species_code == s$species_code & cmp$stage == s$stage & cmp$structure == cmp$tuned_structure &
+                cmp$watershed_group_code == "ALL", , drop = FALSE]
+    # the page's refusals, for the table's rows: the comparison is of this summary's rule, on its record's commit
+    rec <- as.list(.knw_report_csv(p("data", "tune", paste0(key, "_grades_record.csv"))))
+    if (!identical(rec$tune_run, s$tune_run) || !identical(rec$rule, s$rule_recommended)) {
+      stop(key, "'s grade record is not its summary's run and rule", call. = FALSE)
+    }
+    other <- nrow(c1) == 1L &&
+      (!identical(c1$tuned_rule, s$rule_recommended) || !identical(c1$config_sha, rec$link_sha))
+    if (other) {
+      stop("data/compare/compare.csv's ", key, " ALL row is not the summary's rule on the grade record's link commit",
+           call. = FALSE)
+    }
+    if (nrow(c1) != 1L) {
+      stop("data/compare/compare.csv holds ", nrow(c1), " ALL rows of ", key, "'s tuned structure", call. = FALSE)
+    }
+    tune <- .knw_report_csv(p("data", "tune", paste0(key, "_tune.csv")))
+    def <- unique(tune$rule[tune$is_default %in% TRUE])
+    if (length(def) != 1L) stop(key, "'s tune table marks ", length(def), " rules as default", call. = FALSE)
+    e <- .knw_checks_eval(key, root, reg = reg, settings = settings)
+    out$rule_default <- def
+    out$rule_default_compare <- c1$default_rule
+    out$default_km <- as.numeric(c1$default_km)
+    out$tuned_km <- as.numeric(c1$tuned_km)
+    out$change_pct <- as.numeric(c1$change_pct)
+    out$grade_withheld <- isTRUE(s$grade_withheld)
+    out$checks_away <- paste(e$check[!e$reported & e$direction %in% FALSE], collapse = "; ")
+    out$checks_not_run <- paste(e$check[!e$reported & is.na(e$direction)], collapse = "; ")
+    out$groups <- as.integer(s$groups)
+    out$groups_both <- as.integer(s$groups_both)
+    out$honest_dev_rec <- as.numeric(s$honest_dev_rec)
+    out$honest_dev_default <- as.numeric(s$honest_dev_default)
+    out$link_version <- as.character(rec$link_version)
+    out
+  })
+  do.call(rbind, rows)
+}
+
+.knw_report_readme <- function(root, pages) {
+  o <- .knw_report_outcomes(root)
+  code <- function(x) if (nzchar(x)) paste0("`", strsplit(x, "; ", fixed = TRUE)[[1]], "`", collapse = ", ")
+  rows <- lapply(seq_len(nrow(o)), function(i) {
+    r <- o[i, ]
+    rule <- if (is.na(r$rule_tuned)) "\u2014" else .knw_rule_words(r$rule_tuned)
     km <- "\u2014"
     grade <- "\u2014"
     firm <- "\u2014"
-    has_rule <- !is.null(s$rule_recommended) && !is.na(s$rule_recommended)
-    rule <- if (has_rule) .knw_rule_words(s$rule_recommended) else "\u2014"
-    if (tuned) {
-      c1 <- cmp[cmp$species_code == s$species_code & cmp$stage == s$stage & cmp$structure == cmp$tuned_structure &
-                  cmp$watershed_group_code == "ALL", , drop = FALSE]
-      # the page's refusals, for the table's rows: the comparison is of this summary's rule, on its record's commit
-      rec <- as.list(.knw_report_csv(p("data", "tune", paste0(key, "_grades_record.csv"))))
-      if (!identical(rec$tune_run, s$tune_run) || !identical(rec$rule, s$rule_recommended)) {
-        stop(key, "'s grade record is not its summary's run and rule", call. = FALSE)
-      }
-      other <- nrow(c1) == 1L &&
-        (!identical(c1$tuned_rule, s$rule_recommended) || !identical(c1$config_sha, rec$link_sha))
-      if (other) {
-        stop("data/compare/compare.csv's ", key, " ALL row is not the summary's rule on the grade record's link commit",
-             call. = FALSE)
-      }
-      if (nrow(c1) != 1L) {
-        stop("data/compare/compare.csv holds ", nrow(c1), " ALL rows of ", key, "'s tuned structure", call. = FALSE)
-      }
-      if (nrow(c1) == 1L) {
-        km <- paste0(.knw_fmt(round(c1$tuned_km - c1$default_km)), " (", .knw_fmt(c1$change_pct, 1), " %)")
-      }
-      grade <- if (isTRUE(s$grade_withheld)) "withheld" else "published"
-      e <- .knw_checks_eval(key, root, reg = .knw_checks_read(p("inst", "method", "checks.csv")),
-                            settings = .knw_settings_read(p("inst", "method", "settings.csv")))
-      away <- e$check[!e$reported & e$direction %in% FALSE]
-      unrun <- e$check[!e$reported & is.na(e$direction)]
-      firm <- paste(c(if (length(away)) paste0("`", away, "`", collapse = ", "),
-                      if (length(unrun)) paste0("not run: ", paste0("`", unrun, "`", collapse = ", "))),
+    if (r$tuned) {
+      km <- paste0(.knw_fmt(round(r$tuned_km - r$default_km)), " (", .knw_fmt(r$change_pct, 1), " %)")
+      grade <- if (r$grade_withheld) "withheld" else "published"
+      firm <- paste(c(code(r$checks_away),
+                      if (nzchar(r$checks_not_run)) paste0("not run: ", code(r$checks_not_run))),
                     collapse = "; ")
       if (!nzchar(firm)) firm <- "none"
     }
-    page <- if (key %in% names(pages)) paste0("[", pages[[key]], ".md](", pages[[key]], ".md)") else ""
-    data.frame(key = key, status = s$status, rule = rule, `km changed` = km, grade = grade,
+    page <- if (r$key %in% names(pages)) paste0("[", pages[[r$key]], ".md](", pages[[r$key]], ".md)") else ""
+    data.frame(key = r$key, status = r$status, rule = rule, `km changed` = km, grade = grade,
                `checks away or not run` = firm, page = page, check.names = FALSE)
   })
   do.call(rbind, rows)
