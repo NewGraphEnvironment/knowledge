@@ -89,3 +89,8 @@ mandate; the merge stays with me.
   3,372 expectations, 0 failed, 0 errors, 4 skipped (the live build record and three ignored-data checks this worktree
   lacks); the in-memory check at 0.106.0 returns exactly three problems (0.0349, 4, 0.28), none at 0.107.0; NEWS bullet
   under a new development heading
+- `/code-check branch`: five rounds, ended by enumeration. Round 1 clean; round 2 found two present-tense mentions of
+  link's `default` before 0.107.0 left outside the diff (a466b786); round 3 the grayling retune table's labels, which the
+  sweep after round 2 had passed (c4271c29); round 4, enumerating by one pattern (809 lines matched, 145 attributing a
+  value to an owner), `field_gradient.md`'s step definition and the NEWS bullet's scope (4b0d36ad); round 5 clean, 810
+  matched, 142 hold, 3 in `chinook_stream_size.md` left to PR #461, 33 dropped lines spot-checked, none dropped wrongly

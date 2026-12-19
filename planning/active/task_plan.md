@@ -72,15 +72,15 @@ stay readable. Line numbers are at a09e5268.
   `system.file()`, so a scratch csv never reaches them): after `pkgload::load_all()`, `r <- .knw_baselines_read()`, set
   `link_version` to `0.106.0` on rows 1, 5 and 9, and `.knw_baselines_check(r, link_repo = "../link")` returns exactly
   three problems, naming 0.0349, 4 and 0.28 (review finding 7)
-- [ ] `/code-check branch`
+- [x] `/code-check branch`
 - [x] `NEWS.md`: a bullet under `# knowledge (development version)`, which must be added above 0.16.0 unless main already
   has it; `Bump: patch` in the PR body
 
 ## Validation
 
 - [x] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: the register by the link check at tag v0.107.0, run and not skipped, and by its three failures
