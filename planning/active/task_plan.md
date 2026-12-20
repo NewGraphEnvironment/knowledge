@@ -250,13 +250,13 @@ column; the gap is a package helper; the direct test is a one-off; the measureme
 
 ### #63: the exception's evidence, measured
 
-- [ ] Test first, then one package helper that takes a tune table and returns the gap and its standard error (the
+- [x] Test first, then one package helper that takes a tune table and returns the gap and its standard error (the
       held-out deviance of the best rule with no exception minus the best rule's, and that rule's `se_diff`). A grid
       whose best rule has no exception reads 0; a table with no exception-free rule reads `NA`, not 0.
       `scripts/0320-tune-run.R` calls it where the summary is assembled (`:508-547`) and writes `exception_gap` and
       `exception_gap_se` (decision 5; under (b) it writes neither). `R/thresholds_table.R` and `scripts/0325-publish.R`
       are not edited.
-- [ ] Test first, then `knw_tune_curve(dist = TRUE)`: `FALSE` takes the no-distance formula on the same folds; the
+- [x] Test first, then `knw_tune_curve(dist = TRUE)`: `FALSE` takes the no-distance formula on the same folds; the
       default leaves today's fit and every caller unchanged (`R/tune_run.R:272` passes nothing). On simulated visits,
       assert a contrast, not a verdict: with a distance effect added to `tests/testthat/helper-tune_sim.R` (as an
       option that leaves its default draws unchanged) the full curve's advantage over the no-distance curve is larger

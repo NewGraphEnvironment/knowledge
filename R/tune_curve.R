@@ -37,6 +37,10 @@
 #'   of a normal prior on the `data_set` and `era` coefficients, as in
 #'   [knw_tune_score()]: a fixed penalty `b^2 / prior_sd^2` per coefficient.
 #'   `Inf` for none (the curve before #73's Phase 7).
+#' @param dist `logical(1)` fit the surface of size and distance (`TRUE`, the
+#'   tuning's curve) or size alone (`FALSE`), on the same visits and folds, so
+#'   the two held-out deviances say what distance to a river adds (#63;
+#'   `data-raw/exception_evidence_check.R`).
 #' @return A list: `model` (the `mgcv::gam`), `data` (the rows fitted, with
 #'   `log_size`, `log_dist`, `grad`), `ref` (the reference nuisance values a
 #'   segment is predicted at: median `log_area`, modal `data_set`, latest `era`),
@@ -62,9 +66,11 @@
 knw_tune_curve <- function(d, pick, walks, folds, resp = "U",
                            cols = c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick"), src = "pick",
                            dist_cap_m = 50000, q_default = 10, k = c(size = 6, dist = 6, grad = 6),
-                           edge_stream = NULL, prior_sd = 2.5) {
+                           edge_stream = NULL, prior_sd = 2.5, dist = TRUE) {
   chk::chk_data(d)
   chk::chk_number(prior_sd)
+  chk::chk_flag(dist)
+  use_dist <- dist   # `dist` is the walk distances below
   if (prior_sd <= 0) stop("prior_sd must be positive (Inf for no prior)", call. = FALSE)
   chk::check_names(d, c(resp, "wsg", "log_area", "data_set", "era", "blue_line_key", "downstream_route_measure",
                         unname(cols)))
@@ -91,7 +97,7 @@ knw_tune_curve <- function(d, pick, walks, folds, resp = "U",
   nuis <- nuis[vapply(nuis, function(t) length(unique(dd[[t]])) > 1L, logical(1))]
   # the distance smooth needs distinct distances; with too few (every walk the same) size stands alone
   k_dist <- min(k[["dist"]], length(unique(dd$log_dist)) - 1L)
-  dist_in_model <- k_dist >= 3L
+  dist_in_model <- use_dist && k_dist >= 3L
   smooths <- function(nu) {
     paste0(if (dist_in_model) sprintf("te(log_size, log_dist, k = c(%d, %d))", k[["size"]], k_dist)
            else sprintf("s(log_size, k = %d)", k[["size"]]),

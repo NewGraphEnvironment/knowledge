@@ -529,6 +529,10 @@ for (k in names(out)) {
       # the curve's held-out visits whose data set or era no training fold held, read at the zero contrast (#203); the
       # scorer's own count is the tune table's unseen_level_visits
       curve_unseen_level_visits = r$curve$unseen_level_visits,
+      # the near-a-river exception's evidence on the grid (#63): how far the best rule with no exception sits behind the
+      # best rule, and that rule's SE of the difference; NA where the grid holds no rule without one
+      exception_gap = .knw_exception_gap(rules)$exception_gap,
+      exception_gap_se = .knw_exception_gap(rules)$exception_gap_se,
       # the gradient the rule and the curve read (#92), which every grade table records and 0320's keep-check, 0325,
       # 0330 and the two data-raw/vignette_*.R scripts compare
       curve_grad = r$curve$cols[["grad"]],

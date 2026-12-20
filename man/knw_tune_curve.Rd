@@ -16,7 +16,8 @@ knw_tune_curve(
   q_default = 10,
   k = c(size = 6, dist = 6, grad = 6),
   edge_stream = NULL,
-  prior_sd = 2.5
+  prior_sd = 2.5,
+  dist = TRUE
 )
 }
 \arguments{
@@ -45,6 +46,11 @@ reference population can be taken from the curve (#72).}
 of a normal prior on the \code{data_set} and \code{era} coefficients, as in
 \code{\link[=knw_tune_score]{knw_tune_score()}}: a fixed penalty \code{b^2 / prior_sd^2} per coefficient.
 \code{Inf} for none (the curve before #73's Phase 7).}
+
+\item{dist}{\code{logical(1)} fit the surface of size and distance (\code{TRUE}, the
+tuning's curve) or size alone (\code{FALSE}), on the same visits and folds, so
+the two held-out deviances say what distance to a river adds (#63;
+\code{data-raw/exception_evidence_check.R}).}
 }
 \value{
 A list: \code{model} (the \code{mgcv::gam}), \code{data} (the rows fitted, with
