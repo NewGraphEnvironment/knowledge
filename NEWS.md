@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.17.1
 
 * `fraser`'s scanned reports are searchable (#437, move 53 of #452): 67 PDFs with no text layer were OCRed and replaced in the group library, and the store is updated and pushed with 322 documents (was 255), every item record `ok`. They add 62 items no search of `fraser` reached, and `data/zotero_key_map.csv` and `data/corpus_tags.csv` gain their rows. Ten were OCRed without `--deskew`, with which each came out at 2 to 12 times the size (1,027 MB against 106 MB in all). One vector map (`GRMM2EGV`) gets no text and stays out.
 * A store build or update stops on a PDF whose file has not downloaded (#440, move 53 of #452). `scripts/0150-store.R` names every build-list PDF whose current file is not on the machine before cred reads any (`R/zot_check_files.R`). A stub left by a failed upload is named and passed, `ALLOW_MISSING_FILES=TRUE` passes the rest, and `ZOTERO_DIR` reads another Zotero data directory. Zotero writes an attachment's hash only when the file is downloaded or uploaded, so the stub test reads `syncState` too.
