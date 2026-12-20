@@ -640,6 +640,15 @@ Seeds `data/life_history_timing.csv` from the fish-passage reporting template's
   must give the published run back, by the verdict rule `research/parameter_sets.md` set first. No
   database; `EVIDENCE_DIR` must hold the published evidence. Output in `data/tune/parameter_sets/`; nothing here is
   graded, compared or published.
+- Checks of the tuning and comparison code on the published run (#177's move): `data-raw/compare_fresh_check.R` (#355:
+  chinook rearing through `knw_compare_rules()` on two groups in one bin on the installed fresh, beside the tracked
+  comparison; on the database's host), `data-raw/tune_score_nested_check.R` (#203: the seven fitted keys scored with
+  the extras and no grade, each key's minutes and nested-check rows, run before and after a scorer change),
+  `data-raw/grade_edge_check.R` (#72: the readers' edge-type gate on the published grades, and on copies altered
+  under the same `ref_population`) and `data-raw/exception_evidence_check.R` (#63: the near-a-river exception's gap on
+  each grid and the curve with and without distance, held first to each summary's `dev_curve`; writes
+  `data/tune/exception/`, which `0325`, `0330` and `knw_thresholds_table()` never read). None needs a database but the
+  first; logs in `scripts/logs/habitat/`.
 - Logs: `scripts/logs/timing/`.
 
 <br>

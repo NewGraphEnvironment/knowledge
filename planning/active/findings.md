@@ -160,3 +160,20 @@ Read with `git diff v0.53.0 v0.61.2` in fresh's checkout, call by call:
 |-------|------------|
 | `test-vignette-data.R:131` fails: `fdis_sites.csv` 2de46c60, pinned 081ef5be | m4's main checkout holds the pre-#231 copy; remove it from the worktree (no step here reads it) |
 | `compare_fresh_check.R` first run compared the `ALL` row too | compare the named groups' rows only |
+
+## Phase 3, 2026-12-20: the exception's evidence on the published run (#63)
+
+`data-raw/exception_evidence_check.R` (trial at the branch's code before review; rerun at the final code). The control
+holds on all seven keys: the refit with distance reproduces each summary's `dev_curve` to a relative 2e-8 or better,
+WCT 8.2e-6 with its one held-out visit at an unseen level (now read at the zero contrast). The grid's gaps reproduce
+the plan's table. The curve test (held-out deviance, size alone minus size and distance; positive favours distance):
+CH +189.8, ST +31.7, GR +1.1, BT spawn −4.4, WCT −71.4, BT rear −156.7, CO −166.8. CO's step rule favours the
+exception (gap 59.3, SE 26.8; none in the region without it) while its curve predicts held-out groups better without
+distance: the one disagreement. Decision 2 option (b) would change grayling's published row only (BT rearing's curve
+loses with distance), on a gain of 1.1.
+
+Steelhead's and bull trout spawning's regions each hold one rule without the exception; it ties the recommended rule
+on departures (2) and scores worse, so the tie goes to the rule with the exception.
+
+The curve tests use `tests/testthat/test-tune_curve.R`'s own `sim()`, given `b_dist` and a centring `dist_ref`
+(defaults leave its draws unchanged), not `helper-tune_sim.R`'s `sim_build()`, whose use does not follow distance.

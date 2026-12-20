@@ -269,15 +269,15 @@ column; the gap is a package helper; the direct test is a one-off; the measureme
       It writes `data/tune/exception/exception_evidence.csv` and a run table naming the commit, the evidence and the
       `mgcv` version, and a log under `scripts/logs/habitat/`. The gaps must reproduce the table at the top of this
       plan.
-- [ ] `research/exception_evidence.md`, a topic file with the provenance line and a row in `research/README.md`: the
+- [x] `research/exception_evidence.md`, a topic file with the provenance line and a row in `research/README.md`: the
       tie-break stated plainly (the recommendation is the region's rule with the fewest departures from `default`, and
       the exception counts as one), each key's measured evidence, what sat on the other side of the tie-break, that
       the curve test is one summed deviance with no standard error, and that the numbers are the published run's until
       the next promotion. One sentence in `research/habitat_thresholds_tuned.md` links it (if #429 has replaced that
       file's tables by then, in the file that took their place).
-- [ ] `CLAUDE.md`: the `data/tune/` paragraph names `data/tune/exception/`; `scripts/README.md` gains the two new
+- [x] `CLAUDE.md`: the `data/tune/` paragraph names `data/tune/exception/`; `scripts/README.md` gains the two new
       `data-raw/` scripts where it lists such checks.
-- [ ] `NEWS.md` bullets for the three issues.
+- [x] `NEWS.md` bullets for the three issues.
 
 ## Phase 4: Batch 46, what this move carries of the retunes (#348, #349)
 

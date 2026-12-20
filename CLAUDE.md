@@ -233,6 +233,9 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `<key>_grades_record.csv`, is tracked, and `0336` keeps the tables in the bucket's private `archive/knowledge/`, with
   `data/archive_index.csv` saying where, #119, `research/run_archive.md`), `data/compare/` the comparison
   tables (its catalog cache and interactive maps ignored), `data/publish/` the Parquet sets (ignored).
+  `data/tune/exception/` (tracked, #63) holds `data-raw/exception_evidence_check.R`'s reading of the near-a-river
+  exception on the published run (each key's gap on its grid and its curve with and without distance), remeasured at
+  each promotion; `0325`, `0330` and `knw_thresholds_table()` do not read it.
   `data/tune/grad_ext/` and `data/compare/grad_ext/` hold `0322`'s CH rearing run on a gradient ladder extended to
   30 % (#67, on the evidence build before #73; the main run carries that ladder for every species since #68);
   `0325`, `0330` and `knw_thresholds_table()` do not read them, because they list their directories non-recursively;
