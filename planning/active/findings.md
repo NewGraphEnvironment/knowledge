@@ -39,6 +39,9 @@ Read through `0270`'s guarded copy with the triage script's own `items()`, `inde
   2026-11-21 was about 280).
 - `central_file` over all 868: 289 + 89 + 3 `same`; 4 `part` (bytes), 10 + 1 + 1 `other`, 123 + 1 `none` (none of
   them matched but 1), 169 + 124 + 51 + 1 blank (no stored file). Of the 294 unmatched, 125 hold a stored file.
+- **Corrected by the plan review:** the linked files below were read by their raw paths. Rebased onto the base
+  attachment path (`~/zotero/storage` in Zotero's prefs) by `0270`'s `local_pdf()` rule, 170 of the 177 resolve on m4;
+  7 resolve nowhere. The two bullets after this one count what the raw read saw.
 - Attachments: 207 stored PDFs and 72 other stored files (`linkMode` 0), 203 and 58 imported from URLs (1), **177
   linked PDFs (2)** and 20 linked URLs (3). No linked file resolves on m4: 158 paths are absolute Windows paths under
   `D:\New_Graph\References\zotero\<account>\storage\`, 18 are relative to an unset base directory and 1 names a
@@ -48,8 +51,8 @@ Read through `0270`'s guarded copy with the triage script's own `items()`, `inde
   the 4 with no stored PDF matched by title or DOI.
 - `fish_passage` (`YK5IUK37`, 33 items): 12 by DOI, 11 by title, 5 by bytes, 1 by title with another file, 4 unmatched
   (3 with a file the central library lacks).
-- Citation keys: 588 personal items carry one, 216 of them keys the group library does not; 190 of the 294 unmatched
-  items carry one. 81 of those 190 appear (substring match) in a tracked `.bib` of a local checkout under
+- Citation keys: 588 distinct keys (640 items: 52 keys are each held by two personal items), 216 of them keys the
+  group library does not hold; 190 distinct keys (240 items) among the 294 unmatched. 81 of those 190 appear (substring match) in a tracked `.bib` of a local checkout under
   `~/Projects/repo`; Phase 2 confirms by whole key and across the organisation.
 - The Web API key reads and writes the personal library as well as the groups (`/keys/current`).
 
