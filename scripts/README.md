@@ -656,7 +656,8 @@ Seeds `data/life_history_timing.csv` from the fish-passage reporting template's
   the extras and no grade, each key's minutes and nested-check rows, run before and after a scorer change),
   `data-raw/grade_edge_check.R` (#72: the readers' edge-type gate on the published grades, and on copies altered
   under the same `ref_population`) and `data-raw/exception_evidence_check.R` (#63: the near-a-river exception's gap on
-  each grid and the curve with and without distance, held first to each summary's `dev_curve`; writes
+  each grid and the curve with and without distance, held first to each summary's `dev_curve` where the key's curve
+  counts no visit at an unseen level (the others are reported beside their count); writes
   `data/tune/exception/`, which `0325`, `0330` and `knw_thresholds_table()` never read). None needs a database but the
   first; logs in `scripts/logs/habitat/`.
 - Logs: `scripts/logs/timing/`.

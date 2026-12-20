@@ -267,8 +267,12 @@ cat(sprintf("control: largest held-out difference from the published table %.3g;
             diff_dev, ctl_summ[["honest"]], as.integer(ctl_summ[["seeds"]]), ctl_summ[["boot"]]))
 print(guard)
 if (!all(guard)) {
+  # only the nested check's sum can differ because of #203; the other checks and the summary's seeds and bootstrap
+  # share read the main scoring, which #203 left as it was
+  only_nested <- identical(names(guard)[!guard], "summary") &&
+    all(abs(ctl_summ[c("seeds", "boot")] - pub_summ[c("seeds", "boot")]) <= 1e-3)
   stop("the control does not give the published run back: ", paste(names(guard)[!guard], collapse = ", "),
-       " (from knowledge 0.18.0 the nested check is nested, #203, so a run published before it is given back only from a checkout of an earlier commit, until the next chinook promotion)", call. = FALSE)
+       if (only_nested) " (from knowledge 0.18.0 the nested check is nested, #203, so a run published before it is given back only from a checkout of an earlier commit, until the next chinook promotion)" else "", call. = FALSE)
 }
 
 # ---- the joint call, and each extra seed ----

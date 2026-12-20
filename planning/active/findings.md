@@ -241,3 +241,7 @@ gate's reading). Batch 46's member check (`--skip 348,349`) printed nothing, rc 
   `unseen_reference` row that called the minimal network's run uncounted. The sixth: `data-raw/parameter_sets_score.R`
   and `data-raw/chinook_window_tune.R` hold a rescore to the published nested check, which the new code no longer
   gives back; both now say why when they refuse, and NEWS says they refuse until the next chinook promotion.
+- Round 4 (an enumeration of 46 items): three findings, two inside round 3's fixes. The refusal note in the two
+  rescoring scripts blamed #203 for any failed check, where only the nested sum can move; it now prints only when that
+  is the one difference (checked on three made-up failures). The `cache_dir` roxygen also lacked `evidence`; and
+  `scripts/README.md` said every key is held to its `dev_curve`, where a key with an unseen-level visit is reported.

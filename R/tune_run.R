@@ -56,7 +56,8 @@
 #'   the same order (every [knw_tune_grid()] column, so a moved `default`
 #'   counts), and the settings the score was made with match (`fit`, `prior_sd`,
 #'   `seed`, `folds`, `d_floor` and `extra`, recorded as `spec` by
-#'   [knw_tune_score()], the gradient column, `grad`, the three columns `cols` names, and the walk's flow source,
+#'   [knw_tune_score()], the evidence build, `evidence`, the gradient column, `grad`, the three columns `cols` names,
+#'   and the walk's flow source,
 #'   `src`, and how the nested check is made, `nested`); a cache whose record lacks `grad`, `cols`, `src` or
 #'   `nested` is rescored, and one
 #'   written before any record is rescored unless `cols[["grad"]]` is `fwa_gradient`, `cols[["mad"]]` is `mad_pick`
