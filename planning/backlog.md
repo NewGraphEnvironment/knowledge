@@ -250,7 +250,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 5 | #174 | 8, 9: timing table and NuSEDS, flow in windows (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/229 | — | — | — |
 | - [x] 6 | #175 | 10, 18: location error against flow resolution, the FDIS load's outputs (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/247 | A | — | opus |
 | - [x] 7 | #176 | 11: FISS parser, gradient and PINE (3 issues; batches 12 and 27 left unplaced at the gate, recorded in #176's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/249 | B | — | opus |
-| - [ ] 8 | #177 | 13, 23, 46, 50: promotion cargo, tuning-code fixes, retunes on wet's discharge and link's full network, the comparison on current fresh (7 issues) | open: the owner's word for the next full retune came at the 2026-12-04 pass's gate; #348's run waits on a link bundle that reads wet's discharge with the main-stem fill on the minimal network, #349's on link's re-model of its full build, and the promotion on the owner's word after the candidates | E | 12, 13, 19, 27, 32, 38, 43 | fable then opus |
+| - [ ] 8 | #177 | 13, 23, 50: promotion cargo, tuning-code fixes, the comparison on current fresh (5 issues; batch 46, and the remainders of #63 and #148, left unplaced at the gate, recorded in #177's body) | open: the owner's word for the next full retune came at the 2026-12-04 pass's gate; #348's run waits on a link bundle that reads wet's discharge with the main-stem fill on the minimal network, #349's on link's re-model of its full build, and the promotion on the owner's word after the candidates | E | 12, 13, 19, 27, 32, 38, 43 | fable then opus |
 | - [x] 9 | #178 | 14: fish-passage literature, the access track's first piece (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/237 | C | — | fable then opus |
 | - [x] 10 | #179 | 16, 22: library, keys and our own prose; OCR of the scanned PDFs (2 issues; two of batch 16's members and the rest of #13 left unplaced at the gate, recorded in #179's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/252 | C | 9 | opus |
 | - [ ] 11 | #180 | 17: report-priority pipeline for any group (3 issues) | **waiting** on Al's word to resume the report-priority work, parked 2026-09-04 | C | 10, 34, 36 | opus |
@@ -343,6 +343,13 @@ decision, against the header's rule that split pieces wait for the next sweep
 (#7, #34, #10) as one PR's work · batches 12 and 27 were left out of this file so the next sweep places them; #176's
 body names the issues
 
+**Verified:** 2026-12-20, a hand edit at move 8's gate (#177), not a sweep · **Produced by:** the plan's finding that
+neither retune can start (link has not run the provincial builds #348 and #349 read), answered (a) at the gate · move 8
+carries batches 13, 23 and 50's code and proof on the published run; batch 46 (#348, #349) and the remainders of #63 and
+#148 are left for the next sweep, and #177's, #348's and #349's bodies name what the first promotion after move 8
+owes. Elsewhere in this file "move 8's promotion" and "move 8's evidence rebuild" now mean the move that will carry
+#348 and #349
+
 link's own pass: link#468, a backlog pass for link that carries the link issues moves 8 and 9 and the baselines and minimal-run tracks wait on, so link's backlog can place them knowing what they hold up.
 
 ## Order
@@ -394,7 +401,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 43 | #344 | research files folded, the last PR: #264, #292 | 2 | — | likely | the last of #272's three PRs; both are quoted literature reviews, so one `0280` quote check covers both |
 | 44 | #342 | research files re-verified: #311, #326, #327, #328 | 4 | — | likely | four files past the research-file check's age limit, each re-read against the rows, tables and `0280` logs it cites; one `0280` run, now that the gate passes (PR #316) |
 | 45 | #345 | the workbook second source, its effort read: #346, #333 | 2 | the date and distance tolerances of the match; whether the classes are a tracked table or a research file only; which new bcfishobs load the class-3 rate is read against; whether boat electrofishing's effort is comparable | — | split from #245 at move 18's gate; reads the workbooks and the database's bcfishobs snapshot in one sitting on the database's host; #346's effort read is #333's first task |
-| 46 | #177 | retunes on wet's discharge and link's full network: #348, #349 | 2 | which method table #348's retune reads, `default`'s or `default_tuned`'s; one candidate run or two, and whether #349's full-network run also reads wet's discharge; whether the published table moves to the full network; whether #219's `knowledge/fdis/v3` upload waits for this batch's evidence rebuild, one of #219's two routes, or goes up first from the published build | — | each is a full regrade and a promotion, which batches 13 and 23 ride: one regrade and one promotion carry all three |
+| 46 | #177 | retunes on wet's discharge and link's full network: #348, #349 (left unplaced at move 8's gate) | 2 | which method table #348's retune reads, `default`'s or `default_tuned`'s; one candidate run or two, and whether #349's full-network run also reads wet's discharge; whether the published table moves to the full network; whether #219's `knowledge/fdis/v3` upload waits for this batch's evidence rebuild, one of #219's two routes, or goes up first from the published build | — | each is a full regrade and a promotion, which batches 13 and 23 ride: one regrade and one promotion carry all three |
 | 47 | #357 | kokanee and sockeye items: duplicates merged, scans OCRed: #353, #352, #318 | 3 | which item each merge keeps; whether the two Fraser sockeye maps are worth a document each; which of #318's six catalogue captures is kept | — | one sitting with Zotero and the Web API key, one sync, one update and push of each store that held a dropped copy or a scan |
 | 48 | #358 | Zotero tooling after move 22: #337, #334 | 2 | — | likely | one review of the repo's Zotero read and write code; #334's re-file is the filing batch 49 may run |
 | 49 | #358 | every store document joined to its Zotero item: #338 | 1 | whether the unfiled harvest reports go into Zotero first; whether `peace` is rebuilt, renaming every document | — | after batch 48's re-file fix, through which the harvest reports would be filed |
@@ -543,7 +550,7 @@ planning-method vignette if #1 is kept
 
 ### 13. Promotion cargo
 
-- [ ] Carried by move 8, #177
+- [ ] Carried by move 8, #177; the remainders of #63 (the thresholds table's columns, and the evidence read against each species' prior) and #148 (the read of rainbow trout's and kokanee's outcomes) not done there: left unplaced at its gate (2026-12-20), which the next `/backlog-sweep` places
 
 #63 (distance to a river: its evidence per species and the tie-break) and #148 (a test of a key's return from `not_modelled`; its second half waits on link un-pausing
 rainbow trout). #72 (reopened 2026-11-09: four readers still gate on the `ref_population` literal rather than the curve's
@@ -1020,7 +1027,7 @@ comparable (#346 leaves it open).
 
 ### 46. Retunes on wet's discharge and link's full network
 
-- [ ] Carried by move 8, #177
+- [ ] Carried by move 8, #177; not done there: left unplaced at its gate (2026-12-20), which the next `/backlog-sweep` places
 
 #348 and #349, both filed at the owner's ask at the plan gate of link's move that reads this repo's published
 thresholds (2026-12-04). #348 rebuilds the evidence's flows from wet's discharge on the minimal network, with the main-stem fill
