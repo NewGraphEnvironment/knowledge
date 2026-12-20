@@ -322,7 +322,12 @@ stale <- names(jobs)[!vapply(names(jobs), function(k) {
     # graded from a curve fitted on the run's gradient, the curve this comparison reads (#92, #120)
     .knw_grade_grad_ok(h, run_grad) && identical(curves[[k]]$curve$cols[["grad"]], h$curve_grad)
 }, logical(1))]
-if (length(stale)) stop("grade tables made before #73's curve prior (reference edge types other than the curve's, #72, a walk not ending at the bank, or no curve_prior_sd, grade_withheld, null_heldout_curve and evidence_md5), graded from a curve on another gradient than the run's (curve_grad, #92, #120), walked by another walk than this tree's (walk_md5, #87) or on another flow load than the database's, or graded under another pick, link run or evidence build than the curve record's; rerun 0320: ",
+if (length(stale)) stop("grade tables made before #73's curve prior (reference edge types other than the curve's, ",
+                        "#72, a walk not ending at the bank, or no curve_prior_sd, grade_withheld, null_heldout_curve ",
+                        "and evidence_md5), graded from a curve on another gradient than the run's (curve_grad, #92, ",
+                        "#120), walked by another walk than this tree's (walk_md5, #87) or on another flow load than ",
+                        "the database's, or graded under another pick, link run or evidence build than the curve ",
+                        "record's; rerun 0320: ",
                         paste(stale, collapse = ", "))
 # each job writes its own tables as it finishes and returns its error rather than raising it, so one failed
 # species cannot discard the others (code-check round 2); the grade table is read with the six columns the

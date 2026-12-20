@@ -80,8 +80,8 @@
 #         the candidate, a UTC stamp YYYYMMDD_HHMM (the default, and the only form taken))
 #         Scored grids (<key>_score.rds) and grade tables already in the run directory are kept, so RUN=<name> resumes
 #         a run, and a run over a subset of species on another host, with the caches copied, grades only what is missing. The cache is keyed on the
-#         population, the grid and the settings the scorer records (knw_tune_run()'s `spec`: the fit, prior, seed, folds,
-#         extras, evidence, gradient, size columns, flow source and, from #203, how the nested check is made), not on
+#         population, the grid and the settings the scorer records (knw_tune_run()'s `spec`: the fit, prior, seed,
+#         folds, extras, evidence, gradient, size columns, flow source and, from #203, how the nested check is made), not on
 #         the scorer's code: a change to R/tune_score.R that none of those names needs the <key>_score.rds removed.
 #         DEV=1 is the development setting (#84): the smoke run and the full grid on the main fold seed only (no
 #         bootstrap, nested selection or extra seeds), the curve and the summary, no grades, every output under

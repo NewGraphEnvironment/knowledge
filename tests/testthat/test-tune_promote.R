@@ -535,7 +535,7 @@ test_that("a run's figures from before #173 are not promoted, and the promotion 
   expect_true(any(grepl("fig/: 1 figure\\(s\\) from before #173 left in", p$notes)))
 })
 
-test_that("a key returns from not_modelled with the run that fits it again, and leaves nothing of its retirement (#148)", {
+test_that("a key returns from not_modelled with the run that fits it, leaving nothing of its retirement (#148)", {
   fx <- promote_fx()
   # the tracked tables hold CH rearing as not_modelled: a summary and a curve record, and no row in the comparison
   unlink(c(list.files(fx$tune, "^CH_rear_", full.names = TRUE), list.files(fx$compare, "^CH_rear_", full.names = TRUE)))

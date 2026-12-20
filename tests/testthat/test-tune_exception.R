@@ -11,10 +11,12 @@ test_that("the gap is the best exception-free rule's deviance less the best rule
 })
 
 test_that("a best rule with no exception reads 0, and a grid with no exception-free rule reads NA, not 0", {
-  best_plain <- data.frame(rule = c("a|none", "b|Q3@D1000"), exc_q = c(NA, 3), dev_heldout = c(50, 52), se_diff = c(0, 1))
+  best_plain <- data.frame(rule = c("a|none", "b|Q3@D1000"), exc_q = c(NA, 3), dev_heldout = c(50, 52),
+                           se_diff = c(0, 1))
   g <- .knw_exception_gap(best_plain)
   expect_identical(c(g$exception_gap, g$exception_gap_se), c(0, 0))
-  all_exc <- data.frame(rule = c("a|Q3@D1000", "b|Q1@D500"), exc_q = c(3, 1), dev_heldout = c(50, 52), se_diff = c(0, 1))
+  all_exc <- data.frame(rule = c("a|Q3@D1000", "b|Q1@D500"), exc_q = c(3, 1), dev_heldout = c(50, 52),
+                        se_diff = c(0, 1))
   g0 <- .knw_exception_gap(all_exc)
   expect_true(is.na(g0$exception_gap) && is.na(g0$exception_gap_se) && is.na(g0$rule_no_exception))
   expect_error(.knw_exception_gap(all_exc[0, ]), "no rule")

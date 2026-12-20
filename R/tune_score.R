@@ -271,9 +271,9 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
 # held-out deviance per visit for one in/out pattern, with each fold's non-group training coefficients
 # (the nuisance terms and the rule; `NA` where aliased), which the smoke run's coefficient gate reads (#84).
 # `fit = "fe"` absorbs the groups (`.tune_glm_fe()`, #83) and falls back to the dense `glm.fit()` on a fold where
-# the two would drop different columns, with no prior only (under one it stops, #203); `"dense"` is the model matrix with one column per group. `prior_sd` is the
-# normal prior on the `data_set` and `era` coefficients (a ridge inside the fit; `Inf` for none), which the dense fit
-# does not take.
+# the two would drop different columns, with no prior only (under one it stops, #203); `"dense"` is the model matrix
+# with one column per group. `prior_sd` is the normal prior on the `data_set` and `era` coefficients (a ridge inside
+# the fit; `Inf` for none), which the dense fit does not take.
 .tune_score_one <- function(x, folds, fit = "fe", prior_sd = 2.5) {
   fam <- stats::binomial(link = "cloglog")
   if (fit == "dense" && is.finite(prior_sd)) stop("the dense fit takes no prior; set prior_sd = Inf", call. = FALSE)

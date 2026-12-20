@@ -10,11 +10,11 @@
 ### Resume
 
 ```
-Continue knowledge#177 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `177-backlog-move-8-rides-the-next-retune-and`,
+Continue knowledge#177 from its parked PWF baseline. Repo knowledge (the main checkout), branch `177-backlog-move-8-rides-the-next-retune-and`,
 parked 2026-12-19 by `/planning-init knowledge#177 park review`, branched from origin/main at ea29d63.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd <the main knowledge checkout> && git fetch -q origin
 git worktree list | grep -F '[177-backlog-move-8-rides-the-next-retune-and]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-177 177-backlog-move-8-rides-the-next-retune-and and cd there
 git checkout 177-backlog-move-8-rides-the-next-retune-and   # fails: the branch is not on origin
@@ -132,3 +132,20 @@ mandate; the merge stays with me.
   (copies staged in both trees); then the issue bodies (#348, #349, #63, #148, #72, #177); `git merge origin/main`
   (v0.17.1 landed; keep this branch's NEWS bullets under the development heading); rerun
   `data-raw/exception_evidence_check.R`; full suite; /code-check branch; archive; PR.
+
+## Phase 4 and validation, 2026-12-20 (m4)
+
+- DEV pair (c72c289c): the control reproduces every published pick; the branch picks the same rule for every key; no
+  grade gate moves (WCT's curve deviance −0.013). Issue bodies of #72, #63, #148, #177, #348, #349 rewritten.
+- Merged `origin/main` (v0.17.1, 239751ce): NEWS keeps this branch's bullets under the development heading.
+- `data-raw/exception_evidence_check.R` rerun at the merged code (07ac7c2f): the same numbers, a clean commit named.
+- Full suite on the merged branch: 3551 passed, 0 failed, 3 skipped (stages not on this machine), with
+  `data/fdis/derived/fdis_sites.csv` left out of this tree (m4's main checkout holds a stale copy).
+- Lint per file against the before-tree: the new lints are the `data-raw` idiom 17 scripts on main use (`say`, braces
+  and semicolons on one line), one `object_usage_linter` on `.tune_nested` (new on this branch, so the installed
+  package lacks it), and over-long lines the branch added, which this commit wraps.
+- Public sweep: tree clean after this commit drops two home paths from the park's resume block; commit messages and
+  issue and PR text clean. Tracked tables: only `data/tune/exception/`, the table decision 5 allowed (the plan's
+  pathspec `data/tune/*.csv` matches into that subdirectory).
+- `data-raw/bayesian_alignment_check.R` passes after the rewrap.
+- Next: /code-check branch, /planning-archive, /gh-pr-push (Bump: minor).

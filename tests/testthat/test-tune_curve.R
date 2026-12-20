@@ -10,7 +10,8 @@ sim <- function(seed = 3, n_wsg = 10, per = 60, b_dist = -0.3, dist_ref = 0) {
                   edge_type = 1000, mad_pick = exp(stats::runif(n, log(0.02), log(20))),
                   cw_deploy = exp(stats::runif(n, log(0.5), log(20))), segment_gradient = stats::runif(n, 0, 0.15))
   dist <- exp(stats::runif(n, log(20), log(40000)))
-  d$U <- stats::rbinom(n, 1, stats::plogis(-2 + 0.8 * log(d$mad_pick) - 10 * d$segment_gradient + b_dist * (log(dist) - dist_ref)))
+  d$U <- stats::rbinom(n, 1, stats::plogis(-2 + 0.8 * log(d$mad_pick) - 10 * d$segment_gradient +
+                                              b_dist * (log(dist) - dist_ref)))
   w <- data.frame(blue_line_key = 1, downstream_route_measure = seq_len(n), src = "pick", qmin = 3,
                   status = ifelse(dist > 30000, "none", "found"), dist_m = ifelse(dist > 30000, NA, dist))
   list(d = d, walks = knw_walk_index(w))
@@ -103,7 +104,7 @@ test_that("the data-set and era terms carry the scorer's prior, so aliased level
   expect_error(knw_tune_curve(s$d, pick, s$walks, folds, prior_sd = 0), "positive")
 })
 
-test_that("a held-out data set the training folds lack takes the zero contrast, as the scorer's, and is counted (#203)", {
+test_that("a held-out data set the training folds lack takes the zero contrast and is counted (#203)", {
   s <- sim(seed = 5)
   # the training mode (FDS) is not the first level (FDIS), and the data set moves use, so the two readings differ
   set.seed(9)
@@ -131,7 +132,7 @@ test_that("a held-out data set the training folds lack takes the zero contrast, 
   expect_identical(knw_tune_curve(s$d, pick, s$walks, folds)$unseen_level_visits, 0L)
 })
 
-test_that("dist = FALSE fits size alone on the same folds, and the distance term earns more where use follows distance (#63)", {
+test_that("dist = FALSE fits size alone, and distance earns more where use follows distance (#63)", {
   pick <- data.frame(size_var = "mad", size_min = 0.5, grad_max = 0.07, exc_q = 3, exc_d = 1000)
   gain <- function(b) {
     s <- sim(seed = 7, n_wsg = 12, per = 80, b_dist = b, dist_ref = log(1000))
