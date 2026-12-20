@@ -8,27 +8,29 @@ retune.
 
 Only chinook rearing has clear support for the near-a-river exception from both readings. The scored rules favour it
 there by more than two standard errors, and a curve that knows distance to a river predicts held-out groups much better
-than one that does not. For coho the scored rules favour it but the curve does not. For steelhead both lean towards it
-within one standard error. For bull trout rearing, bull trout spawning, grayling and westslope cutthroat there is no
-case for it worth a departure from `default`. The published recommendations keep the exception for chinook, coho,
-steelhead and bull trout spawning: chinook's and coho's regions hold no rule without it, and steelhead's and bull trout
-spawning's each hold one, which departs from `default` as often as the recommended rule and scores worse.
+than one that does not. For coho the scored rules favour it by more than two standard errors and the curve does not.
+For bull trout spawning the scored rules favour it by just over one standard error and the curve does not. For steelhead
+the scored rules favour it within one standard error and the curve gains from distance. For bull trout rearing, grayling
+and westslope cutthroat the scored rules favour it by less than one standard error, or not at all. The published
+recommendations keep the exception for chinook, coho, steelhead and bull trout spawning: chinook's and coho's regions
+hold no rule without it, and steelhead's and bull trout spawning's each hold one (`mad>=0.15|g<=0.0549|none` and
+`width>=1.5|g<=0.13|none`), which departs from `default` as often as the recommended rule and scores worse.
 
 ## What the exception is, and how the pick treats it
 
 A habitat definition can carry an allowance for small streams near a large river: a stream too small or too steep for
 the rule still counts when a river of some size is within some distance downstream (`Q3@D1000` is a 3 m³/s river within
 1 km). The tuning scores every rule on held-out watershed groups and keeps those within one standard error of the best,
-the region. Inside the region it recommends the rule with the fewest departures from `link`’s `default`, and the
-exception counts as one departure; between rules with as many departures, the better score wins. So unless `default`
-itself carries the exception, the recommendation drops it wherever the region holds a rule without it that departs from
-`default` less often, even when the best-scoring rule has it, and keeps it where every such rule departs more often or as
-often and scores worse. That is the tie-break this file is about.
+the region. Inside the region `.tune_pick()` (`R/tune_score.R`) orders the converged rules by their departures from `link`’s
+`default`, the exception counting as one, then by score; it recommends the first, unless that rule's exception reaches
+less than 200 m (`d_floor`), when it recommends the first in that order with no exception or one reaching at least
+200 m. So the best-scoring rule's exception need not reach the recommendation. That is the tie-break this file is about.
 
 ## The two readings
 
 **The grid.** For each key, the best rule with no exception is set beside the best rule, in held-out deviance (lower is
-better), with that difference's standard error (the scorer's `se_diff`, with the watershed group as the unit). A gap of
+better), with that difference's standard error (the scorer's `se_diff`, with the watershed group as the unit). The best
+rule is the best of every rule scored, one whose exception reaches less than 200 m included. A gap of
 0 means the best rule has no exception; a gap well over its standard error means no rule without the exception comes
 close.
 
@@ -53,8 +55,10 @@ data set or era its training folds lack is now read at the zero contrast (#203).
 
 ## What sat on the other side of the tie-break
 
-The tie-break dropped an exception the best rule carried for two keys only, bull trout rearing and grayling rearing,
-and both gaps are well inside one standard error. Their curves do not test the exceptions dropped: both picks carry
+The best rule carries an exception and the recommendation does not for two keys only, bull trout rearing and grayling
+rearing, and both gaps are well inside one standard error. Bull trout rearing's best rule reaches 100 m, under the
+200 m floor, so it could not have been recommended whatever its departures; grayling's reaches 500 m and lost on
+departures. Their curves do not test the exceptions dropped: both picks carry
 none, so each curve reads distance to a 10 m³/s river, not to the 20 or 50 m³/s river of the exception the best rule
 carried. Read that way, bull trout rearing's curve predicts held-out groups worse with distance than without, and
 grayling's gains 1.1, which one summed deviance cannot tell from nothing. So on the published run neither reading argues

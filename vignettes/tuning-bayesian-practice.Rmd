@@ -389,7 +389,7 @@ The two sides of the publishing test also differ at one kind of site. Where a le
 fit never saw, the no-habitat-definition side, which runs through the scorer, gives it the reference level, the
 prior's centre; in the published tables the curve gave it the most common level in the fit, so the two sides treated
 that site differently. From knowledge 0.18.0 the curve gives it the reference level too, and counts such sites; on the
-published run there is one, in westslope cutthroat trout rearing, and it moves that curve's score by about a hundredth.
+published run there is one, in westslope cutthroat trout rearing, and it moves that curve's held-out deviance by 0.013, of 1,546.
 
 ## What else differs? {#else}
 

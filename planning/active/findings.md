@@ -225,3 +225,13 @@ Issue bodies edited 2026-12-20: #72 (what landed, `0322` left), #63 (measured ta
 the retune), #148 (task 1 ticked, task 2 rewritten for link modelling RB and KO again), #177 ("Left unplaced at the
 gate"), #348 and #349 (rewritten, with the shared owed list, the gate's decisions, the open questions and the grade
 gate's reading). Batch 46's member check (`--skip 348,349`) printed nothing, rc 0.
+
+## Code-check rounds, 2026-12-20
+
+- Round 1: six prose findings (the tie-break's statement, the control's precision, the curve's river size for a pick
+  with no exception, the nested check still called not nested, "remeasured at each promotion", the spec list). Fixed
+  in 4ef183ce; the grayling +1.1 copies in #63's, #348's and #349's bodies corrected the same day.
+- Round 2: four findings, two inside round 1's fixes (the tie-break statement left out `d_floor`; bull trout
+  spawning lumped with the keys with no case), plus the methodology article and the research README still calling the
+  #203 fixes owed, and "about a hundredth" with no unit. The tie-break statement, found short twice, is cut to
+  `.tune_pick()`'s own steps rather than reworded a third time.
