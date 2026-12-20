@@ -214,23 +214,23 @@ cache's `spec` gains a field; "the reference" is defined; the alignment check mo
 Changed by the review: `0322` declined; `0325` and the chinook bundle read the curve; the thresholds table gains no
 column; the gap is a package helper; the direct test is a one-off; the measurement has a control.
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 177 177-backlog-move-8-rides-the-next-retune-and --batch 13` (T from `soul_published_tree`). Any line but `FREE`, or a non-zero exit: build nothing of this batch, write the line under `## Open decisions` and stop.
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 177 177-backlog-move-8-rides-the-next-retune-and --batch 13` (T from `soul_published_tree`). Any line but `FREE`, or a non-zero exit: build nothing of this batch, write the line under `## Open decisions` and stop.
 
 ### #72: the readers check how a grade was made
 
-- [ ] Test first (`tests/testthat/test-grade_record.R`): one checker in `R/grade_record.R` that takes a grade table's
+- [x] Test first (`tests/testthat/test-grade_record.R`): one checker in `R/grade_record.R` that takes a grade table's
       head (or its record row) and the key's curve, and passes only when the recorded `ref_edge` is the curve's
       `edge_stream`. A row with `ref_population = "stream_branch"` and other edge types must refuse: today's gates
       pass it.
-- [ ] `scripts/0330-compare.R:307`: it holds the curves already (`:171`); call the checker in place of the literal.
-- [ ] `scripts/0325-publish.R:113`: in full mode read each `<key>_curve.rds` from the tuning directory, as `0330` does,
+- [x] `scripts/0330-compare.R:307`: it holds the curves already (`:171`); call the checker in place of the literal.
+- [x] `scripts/0325-publish.R:113`: in full mode read each `<key>_curve.rds` from the tuning directory, as `0330` does,
       and call the checker; the agreement across tables (`:153-154`) stays. Under `ONLY=thresholds` the heads are the
       records themselves (`:105-106`) and no curve need be on disk: keep the agreement across records and say in the
       run's output that the edge types were not held to a curve.
-- [ ] `data-raw/vignette_chinook.R:104`: move the curve read (`:276-277`) above it and call the checker.
-- [ ] `scripts/0320-tune-run.R:718-723` keeps writing `ref_population`; its comment says what now reads it.
+- [x] `data-raw/vignette_chinook.R:104`: move the curve read (`:276-277`) above it and call the checker.
+- [x] `scripts/0320-tune-run.R:718-723` keeps writing `ref_population`; its comment says what now reads it.
       `scripts/0322-tune-grad-extend.R` is not edited.
-- [ ] Prove it without a database: a short script or logged `Rscript` call applies the checker, exactly as each of
+- [x] Prove it without a database: a short script or logged `Rscript` call applies the checker, exactly as each of
       the three readers calls it, to the seven published keys' heads or records with their curves (all pass; the
       chinook bundle is one key) and to copies whose `ref_edge` is altered while the literal stays (each refuses). Log
       it under `scripts/logs/habitat/`. `git status` shows no tracked table changed.

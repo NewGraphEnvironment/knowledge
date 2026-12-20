@@ -107,14 +107,26 @@ if (thr_only) {
   heads <- lapply(gfiles, function(f) read_csv(f, n_max = 1, show_col_types = FALSE, col_types = cols(.default = "c")))
 }
 names(heads) <- gnames
-stale <- names(heads)[!vapply(heads, function(h) {
-  all(c("ref_population", "ref_edge", "walk", "walk_md5", "discharge_load", "grade_withheld", "null_heldout_curve",
+# the reference edge types are held to the curve each table was graded from (#72), read from the tuning directory as 0330
+# reads them; ONLY=thresholds may run where no curve is on disk, so there the records are held to each other alone
+# (ref_edges below) and the output says so
+curves <- if (thr_only) NULL else lapply(names(heads), function(f) {
+  cf <- file.path(tune_dir, sub("_grades\\.csv$", "_curve.rds", f))
+  if (file.exists(cf)) readRDS(cf) else NULL
+})
+if (!thr_only) names(curves) <- names(heads)
+if (thr_only) message("ONLY=thresholds: the grade records' reference edge types are held to each other, not to a curve (#72)")
+stale <- names(heads)[!vapply(names(heads), function(f) {
+  h <- heads[[f]]
+  all(c("ref_edge", "walk", "walk_md5", "discharge_load", "grade_withheld", "null_heldout_curve",
         "evidence_md5", "rule", "run_uid") %in% names(h)) &&
-    identical(h$ref_population, "stream_branch") && identical(h$walk, "bank") && identical(h$walk_md5, walk_md5) &&
+    (thr_only || .knw_grade_edge_ok(h, curves[[f]])) &&
+    identical(h$walk, "bank") && identical(h$walk_md5, walk_md5) &&
     # graded from a curve fitted on link's segment gradient, the one the segments carry (#92)
     .knw_grade_grad_ok(h)
 }, logical(1))]
-if (length(stale)) stop("grade tables made before #73 (no record of the bank walk, the reference edge types and the flow build), walked by ",
+if (length(stale)) stop("grade tables made before #73 (no record of the bank walk, the reference edge types and the flow build), graded over other ",
+                        "edge types than their curve's or with no curve in ", tune_dir, " (#72), walked by ",
                         "another walk than this tree's (walk_md5, #87), graded from a curve fitted on another gradient than link's segment gradient ",
                         "(no curve_grad = segment_gradient, #92), or graded ",
                         "before the gate scored no rule on the curve's own visits (no null_heldout_curve; the branch review of 2026-10-25); rerun 0320: ",
