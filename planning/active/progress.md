@@ -111,3 +111,24 @@ mandate; the merge stays with me.
   081ef5be). Nothing in this plan reads it, so it was removed from both worktrees and the file's tests then pass. The
   `R/known_spawning.R` predicate md5 pinned under fresh 0.57.1 holds on 0.61.2. fresh 0.61.2 then installed to the
   shared library on m4.
+
+## Phases 2 to 4 so far, 2026-12-20 (m4)
+
+- Phase 2 (#203), commit 38028a6e: unseen level at the zero contrast with `unseen_level_visits` and per-fold
+  `heldout_fold` (`R/tune_curve.R`), the summary's `curve_unseen_level_visits` (`0320`), the fallback stop under a
+  finite prior (`R/tune_score.R`, `fallback_cols`), the nested check on the other four folds (`.tune_score_wsg(fold_of=)`,
+  `spec$nested`, `knw_tune_run()`'s cache rescores a cache without it). Each test red first; mutations red.
+  Harness "before" (scratchpad worktree of ea29d632, 12 workers, machine shared with another session's socket workers,
+  load ~40 on 16 cores): 26.5 min for the seven keys; every key's nested-check totals equal the published
+  `<key>_honest.csv` (control). Logs `scripts/logs/habitat/20261220_tune_score_nested_check-before.{txt,csv}`.
+  "After" started 05:39 UTC in the background into `-after`; its numbers and the 3x cost rule are still to read.
+- Phase 3: #72 (3182dd1c, `.knw_grade_edge_ok()`, the three readers, `data-raw/grade_edge_check.R`: 7 keys pass, every
+  altered copy refused), #148 (b1fe786a, return and retirement tests; return red when the summary is kept), #63
+  (560f2017 helper and `dist`; 9aec358d the measurement, research file, NEWS, CLAUDE.md, scripts/README).
+  `data/tune/exception/` was written by a trial at b1fe786a+dirty: rerun at the final code before the PR.
+- Phase 4: Bayesian review rows and article (388e1b46; check PASS on both files); backlog hand edit (this commit).
+- Next: read the after-run; DEV=1 0320 from the ea29d632 worktree and the branch, each with
+  `EVIDENCE_DIR=data/fdis/derived_minimal DEV_DIR=data/tune/dev_<name> PGSERVICE=fresh_local LINK_REPO=<link at 193cb8aa>`
+  (copies staged in both trees); then the issue bodies (#348, #349, #63, #148, #72, #177); `git merge origin/main`
+  (v0.17.1 landed; keep this branch's NEWS bullets under the development heading); rerun
+  `data-raw/exception_evidence_check.R`; full suite; /code-check branch; archive; PR.

@@ -177,3 +177,13 @@ on departures (2) and scores worse, so the tie goes to the rule with the excepti
 
 The curve tests use `tests/testthat/test-tune_curve.R`'s own `sim()`, given `b_dist` and a centring `dist_ref`
 (defaults leave its draws unchanged), not `helper-tune_sim.R`'s `sim_build()`, whose use does not follow distance.
+
+## Phase 2, 2026-12-20: what the tests met
+
+- `.tune_glm_fe()` drops a column only where the projection leaves it exactly zero: a per-group constant that is not a
+  power of two survives as rounding noise, gets a coefficient and never triggers `fallback`. So the fallback for
+  `log_area` is all but unreachable on real areas; the test forces it with powers of two. The guard stays, for the
+  case it names.
+- The nested check's test cannot use the curve-style "rule leads only through fold k" construction (no simulated
+  pattern discriminated); it holds instead that fold 1's pick is unchanged when fold 1's responses are shuffled within
+  its groups, while the other folds' main scores move, and that each inner scoring sees only the other folds' groups.

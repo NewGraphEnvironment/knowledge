@@ -326,7 +326,7 @@ once; the owed list is completed; the backlog edit follows the precedent exactly
       first task ticked, the second rewritten for link modelling rainbow trout and kokanee again. Each says it was
       left unplaced at move 8's gate (#177).
 - [ ] #177's body gains "Left unplaced at the gate": #348, #349, #63's and #148's remainders, with the reason.
-- [ ] `planning/backlog.md`, a hand edit in the form move 25's split took. Move 8's row: the batches cell becomes
+- [x] `planning/backlog.md`, a hand edit in the form move 25's split took. Move 8's row: the batches cell becomes
       `13, 23, 50:` with its issue count corrected and "(batch 46, and the remainders of #63 and #148, left unplaced
       at the gate, recorded in #177's body)", because the merge ticks the first checkbox of every batch the cell
       names. Batch 46's carry line: "Carried by move 8, #177; not done there: left unplaced at its gate (date), which
