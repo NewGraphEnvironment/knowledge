@@ -32,7 +32,8 @@ knw_tune_curve(
   q_default = 10,
   k = c(size = 6, dist = 6, grad = 6),
   edge_stream = NULL,
-  prior_sd = 2.5
+  prior_sd = 2.5,
+  dist = TRUE
 )
 ```
 
@@ -87,6 +88,13 @@ knw_tune_curve(
   a fixed penalty `b^2 / prior_sd^2` per coefficient. `Inf` for none
   (the curve before \#73's Phase 7).
 
+- dist:
+
+  `logical(1)` fit the surface of size and distance (`TRUE`, the
+  tuning's curve) or size alone (`FALSE`), on the same visits and folds,
+  so the two held-out deviances say what distance to a river adds (#63;
+  `data-raw/exception_evidence_check.R`).
+
 ## Value
 
 A list: `model` (the
@@ -95,14 +103,20 @@ fitted, with `log_size`, `log_dist`, `grad`), `ref` (the reference
 nuisance values a segment is predicted at: median `log_area`, modal
 `data_set`, latest `era`), `dropped` (visits with no size or gradient),
 `capped` (visits kept at the distance cap: no walk, or no river found),
-`heldout` (summed held-out deviance), `edf` (the smooths' effective
-degrees of freedom), and `curves`, a `tibble` of marginal curves
-(`curve`, `x`, `rate`, `rel_rate`, `rel_lo`, `rel_hi`, `threshold`)
-relative to the pick's thresholds, each other variable held at its
-reference; `edge_stream`, as given; `dist_in_model`, `FALSE` when the
-distances were too few to carry a smooth and size stood alone;
-`prior_sd` and `cols`, as given (`cols[["grad"]]` is the gradient the
-curve was fitted on, which a grade table records, \#92).
+`heldout` (summed held-out deviance; a held-out visit whose data set or
+era no training fold holds is read at the training factor's first level,
+the zero contrast, as
+[`knw_tune_score()`](https://newgraphenvironment.github.io/knowledge/reference/knw_tune_score.md)
+reads it), `heldout_fold` (the same per fold, named by fold),
+`unseen_level_visits` (how many such visits, summed over the folds),
+`edf` (the smooths' effective degrees of freedom), and `curves`, a
+`tibble` of marginal curves (`curve`, `x`, `rate`, `rel_rate`, `rel_lo`,
+`rel_hi`, `threshold`) relative to the pick's thresholds, each other
+variable held at its reference; `edge_stream`, as given;
+`dist_in_model`, `FALSE` when the distances were too few to carry a
+smooth and size stood alone; `prior_sd` and `cols`, as given
+(`cols[["grad"]]` is the gradient the curve was fitted on, which a grade
+table records, \#92).
 
 ## Details
 

@@ -96,12 +96,13 @@ watershed group, not how often the species turns up in a new one; the
 prior (an assumption about a value made before seeing the data) is used
 as a penalty that finds one best value, not a full posterior (the spread
 of values the data and prior together allow); and the thresholds are
-reported as one choice and a range, not a distribution. Two things
-should change: a check on how the choice is made does not fully hold its
-test data out, and the two models the publishing test compares treat a
-site from an unfamiliar data set or period differently. A third, stream
-slopes that depended on where fish were caught, is answered: the habitat
-definitions are tuned on <a href="https://newgraphenvironment.github.io/link/" class="external-link"><code>link</code></a>’s
+reported as one choice and a range, not a distribution. Two things in
+the published tables are fixed in the code from knowledge 0.18.0 and
+reach the tables at the next retune: a check on how the choice is made
+did not fully hold its test data out, and the two models the publishing
+test compares treated a site from an unfamiliar data set or period
+differently. A third, stream slopes that depended on where fish were
+caught, is answered: the habitat definitions are tuned on <a href="https://newgraphenvironment.github.io/link/" class="external-link"><code>link</code></a>’s
 minimal network, which does not cut streams at fish records. The terms
 are gathered in a <a href="#terms">glossary</a> at the end.</p>
 <div class="section level2">
@@ -147,9 +148,9 @@ where that leaves it. The sections below take them in turn.</p>
 <caption>Where the tuning stands against the two books, one row per
 question.</caption>
 <colgroup>
-<col width="38%">
-<col width="52%">
-<col width="8%">
+<col width="37%">
+<col width="51%">
+<col width="11%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">question</th>
@@ -187,9 +188,9 @@ near-river exceptions</td>
 <tr class="odd">
 <td align="left">Does the check on the choosing hold its test data
 out?</td>
-<td align="left">Not fully: the scores it chooses from were fitted with
-its test groups in</td>
-<td align="left">should change</td>
+<td align="left">Not fully in the published tables, whose scores were
+fitted with its test groups in; fully from knowledge 0.18.0</td>
+<td align="left">fixed for the next retune</td>
 </tr>
 <tr class="even">
 <td align="left">Is the prior a regularising prior at Bayesian Data
@@ -229,9 +230,9 @@ no standard error</td>
 <tr class="even">
 <td align="left">Is an unfamiliar data set or period read the same on
 both sides of the publishing test?</td>
-<td align="left">No: the scorer takes the reference level, the curve the
-most common one</td>
-<td align="left">should change</td>
+<td align="left">Not in the published tables, where the curve took the
+most common level; both take the reference from knowledge 0.18.0</td>
+<td align="left">fixed for the next retune</td>
 </tr>
 <tr class="odd">
 <td align="left">Is the catch rate per square metre the same however
@@ -317,10 +318,13 @@ estimate of the selected model is biased due to the selection process”
 <span class="citation">(<a href="#ref-gelman_etal2013Bayesiandata">Gelman et al. 2013,
 182</a>)</span>, and names the remedy, a second level of left-out data.
 The tuning’s check on the choosing (choosing on four folds and scoring
-the choice on the fifth) was meant to be that, but the scores it chooses
-from came from fits that included the fifth fold, so its test data were
-not fully left out. The check reports on the choosing only; it moves no
-choice and no grade.</p>
+the choice on the fifth) was meant to be that, but in the published
+tables the scores it chose from came from fits that included the fifth
+fold, so its test data were not fully left out. From knowledge 0.18.0
+each fold’s choice is made by rescoring every habitat definition on the
+other four folds alone, on fits that never saw it, and the published
+tables take that at the next retune. The check reports on the choosing
+only; it moves no choice and no grade.</p>
 </div>
 <div class="section level2">
 <h2 id="prior">What does the prior do?<a class="anchor" aria-label="anchor" href="#prior"></a>
@@ -365,8 +369,9 @@ and no simulation of what the prior implies for the catch has been run
 <span class="citation">(<a href="#ref-mcelreath2020StatisticalRethinking">McElreath 2020,
 328</a>)</span>. The scorer also keeps a fallback, a fit without the
 prior, for a fold whose usual fit would lose a term; by the way the
-prior is built the sampling terms cannot send a fold there, but that
-rests on an argument, not a check.</p>
+prior is built the sampling terms cannot send a fold there, and from
+knowledge 0.18.0 a run stops if a fold under the prior would be sent
+there, so that rests on a check (the published tables predate it).</p>
 </div>
 <div class="section level2">
 <h2 id="pooling">Are watershed groups pooled?<a class="anchor" aria-label="anchor" href="#pooling"></a>
@@ -443,9 +448,12 @@ withheld.
 <p>The two sides of the publishing test also differ at one kind of site.
 Where a left-out site comes from a data set or period the fit never saw,
 the no-habitat-definition side, which runs through the scorer, gives it
-the reference level, the prior’s centre; the curve gives it the most
-common level in the fit. So the two sides treat that site
-differently.</p>
+the reference level, the prior’s centre; in the published tables the
+curve gave it the most common level in the fit, so the two sides treated
+that site differently. From knowledge 0.18.0 the curve gives it the
+reference level too, and counts such sites; on the published run there
+is one, in westslope cutthroat trout rearing, and it moves that curve’s
+held-out deviance by 0.013, of 1,546.</p>
 </div>
 <div class="section level2">
 <h2 id="else">What else differs?<a class="anchor" aria-label="anchor" href="#else"></a>
@@ -518,12 +526,13 @@ in full.</p>
 </h2>
 <ul>
 <li>
-<strong>Three fixes to the tuning</strong> (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/203" class="external-link">#203</a>):
+<strong>Three fixes to the tuning, in the code from knowledge
+0.18.0</strong> (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/203" class="external-link">#203</a>):
 the curve gives a site from an unfamiliar data set or period the
-reference level, as the scorer does; a run stops if the scorer ever fits
-a fold without its prior, so that rests on a check; and the check on the
-choosing is either nested, each fold’s choice made from fits that never
-saw it, or described as what it is.</li>
+reference level, as the scorer does; a run stops if the scorer would fit
+a fold without its prior; and the check on the choosing is nested, each
+fold’s choice made from fits that never saw it. The published tables
+predate them and take them at the next retune.</li>
 <li>
 <strong>A pooled curve, scored both ways</strong> (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/186" class="external-link">#186</a>),
 for chinook and westslope cutthroat trout rearing: a full posterior with

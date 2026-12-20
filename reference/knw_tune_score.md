@@ -82,7 +82,9 @@ knw_tune_score(
   per group ([`stats::glm.fit()`](https://rdrr.io/r/stats/glm.html)).
   They give the same coefficients and deviances to numerical tolerance;
   `"fe"` falls back to `"dense"` on a fold where a nuisance level is a
-  combination of groups.
+  combination of groups, with no prior only: under a finite `prior_sd`
+  such a fold stops, naming the fold and the column, because the dense
+  fit takes no prior (#203).
 
 - prior_sd:
 
@@ -136,12 +138,15 @@ the same pick is made from that starting point too (`pick_flow`,
 depend on the start, only which of its rules is nearest. With
 `extra = TRUE` the call also runs `n_boot` bootstrap resamples of groups
 (each rule's share in the region, and the share of resamples
-recommending each rule), a nested selection (the pick chosen on the
-other folds' held-out deviance and scored on each fold, against
-`default` and against the no-rule model) and the grid on `seeds_more`
-more fold seeds (each reporting its best, pick and recommended rule,
-whether `default` and the main reading's recommended rule are in its
-region, and the region's size).
+recommending each rule), a nested selection (for each fold, every rule
+rescored on the other folds alone, each fit trained on all but one of
+them, the pick made on those scores and then scored on the fold from the
+main reading's fit, which was trained without it, against `default` and
+against the no-rule model; so no fit behind a fold's pick was trained on
+that fold, from \#203) and the grid on `seeds_more` more fold seeds
+(each reporting its best, pick and recommended rule, whether `default`
+and the main reading's recommended rule are in its region, and the
+region's size).
 
 Groups where the response never or always occurs are left out (they
 inform no contrast) and counted.

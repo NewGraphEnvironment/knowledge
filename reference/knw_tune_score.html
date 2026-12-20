@@ -142,7 +142,9 @@ per group found by projection, so a fit's cost grows with the nuisance
 columns, not the groups; #83), <code>"dense"</code> with one model-matrix column per
 group (<code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">stats::glm.fit()</a></code>). They give the same coefficients and deviances to
 numerical tolerance; <code>"fe"</code> falls back to <code>"dense"</code> on a fold where a
-nuisance level is a combination of groups.</p></dd>
+nuisance level is a combination of groups, with no prior only: under a
+finite <code>prior_sd</code> such a fold stops, naming the fold and the column,
+because the dense fit takes no prior (#203).</p></dd>
 
 
 <dt id="arg-prior-sd">prior_sd<a class="anchor" aria-label="anchor" href="#arg-prior-sd"></a></dt>
@@ -190,9 +192,12 @@ exception; otherwise it is the pick. Where the grid carries
 (<code>pick_flow</code>, <code>recommended_flow</code>; #80), on the same region: the region does
 not depend on the start, only which of its rules is nearest. With <code>extra = TRUE</code> the call also runs
 <code>n_boot</code> bootstrap resamples of groups (each rule's share in the region, and
-the share of resamples recommending each rule), a nested selection (the pick
-chosen on the other folds' held-out deviance and scored on each fold, against
-<code>default</code> and against the no-rule model) and the grid on <code>seeds_more</code> more
+the share of resamples recommending each rule), a nested selection (for
+each fold, every rule rescored on the other folds alone, each fit trained on
+all but one of them, the pick made on those scores and then scored on the
+fold from the main reading's fit, which was trained without it, against
+<code>default</code> and against the no-rule model; so no fit behind a fold's pick was
+trained on that fold, from #203) and the grid on <code>seeds_more</code> more
 fold seeds (each reporting its best, pick and recommended rule, whether
 <code>default</code> and the main reading's recommended rule are in its region, and the
 region's size).</p>

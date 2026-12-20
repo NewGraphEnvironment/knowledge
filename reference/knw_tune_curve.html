@@ -100,7 +100,8 @@ twice.</p>
 <span>  q_default <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  k <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fl">6</span>, dist <span class="op">=</span> <span class="fl">6</span>, grad <span class="op">=</span> <span class="fl">6</span><span class="op">)</span>,</span>
 <span>  edge_stream <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  prior_sd <span class="op">=</span> <span class="fl">2.5</span></span>
+<span>  prior_sd <span class="op">=</span> <span class="fl">2.5</span>,</span>
+<span>  dist <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -149,6 +150,13 @@ of a normal prior on the <code>data_set</code> and <code>era</code> coefficients
 <code><a href="knw_tune_score.html">knw_tune_score()</a></code>: a fixed penalty <code>b^2 / prior_sd^2</code> per coefficient.
 <code>Inf</code> for none (the curve before #73's Phase 7).</p></dd>
 
+
+<dt id="arg-dist">dist<a class="anchor" aria-label="anchor" href="#arg-dist"></a></dt>
+<dd><p><code>logical(1)</code> fit the surface of size and distance (<code>TRUE</code>, the
+tuning's curve) or size alone (<code>FALSE</code>), on the same visits and folds, so
+the two held-out deviances say what distance to a river adds (#63;
+<code>data-raw/exception_evidence_check.R</code>).</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -157,7 +165,11 @@ of a normal prior on the <code>data_set</code> and <code>era</code> coefficients
 segment is predicted at: median <code>log_area</code>, modal <code>data_set</code>, latest <code>era</code>),
 <code>dropped</code> (visits with no size or gradient), <code>capped</code> (visits kept at the
 distance cap: no walk, or no river found), <code>heldout</code> (summed
-held-out deviance), <code>edf</code> (the smooths' effective degrees of freedom), and
+held-out deviance; a held-out visit whose data set or era no training
+fold holds is read at the training factor's first level, the zero
+contrast, as <code><a href="knw_tune_score.html">knw_tune_score()</a></code> reads it), <code>heldout_fold</code> (the same per
+fold, named by fold), <code>unseen_level_visits</code> (how many such visits, summed
+over the folds), <code>edf</code> (the smooths' effective degrees of freedom), and
 <code>curves</code>, a <code>tibble</code> of marginal curves (<code>curve</code>, <code>x</code>, <code>rate</code>, <code>rel_rate</code>,
 <code>rel_lo</code>, <code>rel_hi</code>, <code>threshold</code>) relative to the pick's thresholds, each
 other variable held at its reference; <code>edge_stream</code>, as given; <code>dist_in_model</code>, <code>FALSE</code> when the
