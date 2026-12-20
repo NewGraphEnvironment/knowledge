@@ -209,3 +209,17 @@ inner fit of the seven keys. The before-run reproduces every published `<key>_ho
 picks changed. Against `default`, the check now points away from the pick for GR, ST and BT spawning (BT spawning
 flipped, by 0.34) and toward it for WCT (flipped, by 9.46); BT rear, CH and CO point toward it as before. No published
 pick moves; these columns change at the next promotion.
+
+## Phase 4, 2026-12-20: the cargo moves no published pick
+
+`DEV=1 0320` on the published evidence from the `ea29d632` worktree and from the branch
+(`scripts/logs/habitat/20261220_dev_cargo_check.txt`). Control: the before-run's `pick_report.csv` reads `same_pick`
+for all seven fitted keys. The branch's run picks the same rule for every key. The grade gate does not move: the
+curve's held-out deviance is identical for six keys and westslope cutthroat's falls by 0.013 (its one held-out visit at
+an unseen level, read at the zero contrast); every `grade_withheld` holds (CO and WCT withheld). The summary's
+`exception_gap` columns reproduce `research/exception_evidence.md`'s table. Written into #348's and #349's bodies.
+
+Issue bodies edited 2026-12-20: #72 (what landed, `0322` left), #63 (measured table, tasks 2 to 4 ticked, 1 and 5 to
+the retune), #148 (task 1 ticked, task 2 rewritten for link modelling RB and KO again), #177 ("Left unplaced at the
+gate"), #348 and #349 (rewritten, with the shared owed list, the gate's decisions, the open questions and the grade
+gate's reading). Batch 46's member check (`--skip 348,349`) printed nothing, rc 0.

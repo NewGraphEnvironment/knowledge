@@ -1,0 +1,31 @@
+DEV=1 scripts/0320-tune-run.R before and after backlog move 8's code (#177), 2026-12-20, on the published evidence
+(data/fdis/derived_minimal, md5s c746c582/6a2e28f1/2e0f0f41), PGSERVICE to the database holding fresh_default_minimal, link at 193cb8aa.
+Before: knowledge ea29d632 (DEV_DIR data/tune/dev_before). After: this branch at 00ea5504 (DEV_DIR data/tune/dev_after).
+
+== pick_report.csv: key, same_pick (before), same_pick (after), pick (after)
+key,same_pick,rule_run,same_pick
+BT_rear,TRUE,mad>=0.35|g<=0.1049|none,TRUE
+BT_spawn,TRUE,width>=2|g<=0.25|Q1@D500,TRUE
+CH_rear,TRUE,mad>=0.75|g<=0.09|Q3@D1000,TRUE
+CO_rear,TRUE,mad>=0.1|g<=0.0549|Q3@D2000,TRUE
+GR_rear,TRUE,width>=1.5|g<=0.0549|none,TRUE
+ST_rear,TRUE,mad>=0.5|g<=0.0849|Q1@D250,TRUE
+WCT_rear,TRUE,mad>=0.03|g<=0.25|none,TRUE
+
+== grade gate per fitted key: curve held-out deviance, margin of the no-predictor curve over it, grade_withheld, and (after) unseen-level visits and the exception gap
+         key dev_curve.b dev_curve.a  margin.b  margin.a withheld.b withheld.a
+1    BT_rear   6031.8474   6031.8474  382.9709  382.9709      FALSE      FALSE
+2   BT_spawn    400.4256    400.4256    3.4268    3.4268      FALSE      FALSE
+3    CH_rear   1167.6211   1167.6211  334.9894  334.9894      FALSE      FALSE
+7    CO_rear   4583.3720   4583.3720 -166.5366 -166.5366       TRUE       TRUE
+9    GR_rear    806.4120    806.4120   16.2251   16.2251      FALSE      FALSE
+19   ST_rear    401.6247    401.6247   31.0840   31.0840      FALSE      FALSE
+21  WCT_rear   1546.0507   1546.0380 -115.6877 -115.6750       TRUE       TRUE
+   unseen.a    gap.a gap_se.a
+1         0   0.7256   9.9146
+2         0   4.1861   4.0541
+3         0 177.6027  78.8800
+7         0  59.2960  26.8036
+9         0   3.9223   5.2549
+19        0  24.5152  27.6116
+21        1   0.0000   0.0000

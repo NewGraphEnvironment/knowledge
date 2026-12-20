@@ -234,7 +234,7 @@ column; the gap is a package helper; the direct test is a one-off; the measureme
       the three readers calls it, to the seven published keys' heads or records with their curves (all pass; the
       chinook bundle is one key) and to copies whose `ref_edge` is altered while the literal stays (each refuses). Log
       it under `scripts/logs/habitat/`. `git status` shows no tracked table changed.
-- [ ] #72's body: what landed, and that `0322` is left as #67's record, with the reason.
+- [x] #72's body: what landed, and that `0322` is left as #67's record, with the reason.
 
 ### #148: a key returns from `not_modelled`
 
@@ -284,14 +284,14 @@ column; the gap is a package helper; the direct test is a one-off; the measureme
 Changed by the review: the DEV comparison has a control and carries the gate proof; the alignment check runs here,
 once; the owed list is completed; the backlog edit follows the precedent exactly.
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 177 177-backlog-move-8-rides-the-next-retune-and --batch 46 --skip 348,349` (T from `soul_published_tree`). Both members are left to the retune, so it prints nothing; a non-zero exit stops the phase.
-- [ ] Prove the cargo moves no published pick: `DEV=1 scripts/0320-tune-run.R` on the published evidence, once from the
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 177 177-backlog-move-8-rides-the-next-retune-and --batch 46 --skip 348,349` (T from `soul_published_tree`). Both members are left to the retune, so it prints nothing; a non-zero exit stops the phase.
+- [x] Prove the cargo moves no published pick: `DEV=1 scripts/0320-tune-run.R` on the published evidence, once from the
       detached worktree of `ea29d632` and once on the branch, each into its own `DEV_DIR` (`data/tune/dev_<name>`).
       Control: the `ea29d632` run's `pick_report.csv` must read `same_pick` for every key, or the comparison proves
       nothing and that is what is reported. Then every key's pick agrees between the two runs. A DEV run scores the
       main seed only, with no bootstrap, nested check or extra seeds: it says nothing about the nested check, which
       Phase 2's harness covers.
-- [ ] The grade gate, from the same two DEV runs' summaries: `dev_curve`, `null_heldout_curve` and `grade_withheld`
+- [x] The grade gate, from the same two DEV runs' summaries: `dev_curve`, `null_heldout_curve` and `grade_withheld`
       per key, and the curve's unseen count on the branch. The scorer counts one unseen visit, in westslope cutthroat
       rearing; the curve fits a subset and may count others. A gate that flips (bull trout spawning's published margin
       is 3.43, grayling's 16.23, and one visit can move 55.3) does not stop the build: it is reported in the PR and
@@ -303,14 +303,14 @@ once; the owed list is completed; the backlog edit follows the precedent exactly
       keeps exactly one of the table's verdicts, and the three code anchors (`:66-73` of the script) are rewritten.
       Grep `vignettes/tuning-bayesian-practice.Rmd` for the three findings and reword any sentence that says they are
       open, with the version the fix holds from; rerun its quote check only if a quote moved.
-- [ ] #348's body, rewritten top to bottom for today's state: link's bundle exists and names its method table (the
+- [x] #348's body, rewritten top to bottom for today's state: link's bundle exists and names its method table (the
       owner's answer of 2026-12-14); its provincial run is still owed; the network is `cut-min-2 acc-v10`, so the
       retune moves network, access and flow together; wet's blended build is live, so the flow load is reloaded before
       `0310`; whether the evidence must apply the main-stem fill itself is measured first (how many visits sit on lines
       only the fill values). It says it was left unplaced at move 8's gate (#177).
-- [ ] #349's body the same way: it waits on link's province-wide builds; rainbow trout and kokanee are modelled again,
+- [x] #349's body the same way: it waits on link's province-wide builds; rainbow trout and kokanee are modelled again,
       so #148's read of their outcomes comes with its evidence build.
-- [ ] Both bodies carry one list, word for word, "Owed by the first promotion after move 8's cargo": the evidence
+- [x] Both bodies carry one list, word for word, "Owed by the first promotion after move 8's cargo": the evidence
       rebuild carries the workbook effort, area and seen-fish fixes (#346, #386, #403); the thresholds table gains
       #63's columns there, its published set becomes a new version, and `inst/receipt/thresholds.yaml`'s statement
       that every value is a pick or a count is revised; the summary's new columns appear; the method and chinook
@@ -321,11 +321,11 @@ once; the owed list is completed; the backlog edit follows the precedent exactly
       drop "the published tables predate it"; #148's outcome read; the link the build was made with is installed
       first. Both also carry batch 46's unanswered gate questions, decision 2's provisional answer with the curve
       test's numbers, decision 4's answer, and any gate flip found above.
-- [ ] #63's body: tasks one to three ticked with where each landed (the thresholds-table half of task one named as
+- [x] #63's body: tasks one to three ticked with where each landed (the thresholds-table half of task one named as
       waiting for the retune), decision 2's answer, and that the fifth task waits for the retune. #148's body: the
       first task ticked, the second rewritten for link modelling rainbow trout and kokanee again. Each says it was
       left unplaced at move 8's gate (#177).
-- [ ] #177's body gains "Left unplaced at the gate": #348, #349, #63's and #148's remainders, with the reason.
+- [x] #177's body gains "Left unplaced at the gate": #348, #349, #63's and #148's remainders, with the reason.
 - [x] `planning/backlog.md`, a hand edit in the form move 25's split took. Move 8's row: the batches cell becomes
       `13, 23, 50:` with its issue count corrected and "(batch 46, and the remainders of #63 and #148, left unplaced
       at the gate, recorded in #177's body)", because the merge ticks the first checkbox of every batch the cell
