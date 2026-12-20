@@ -238,14 +238,14 @@ column; the gap is a package helper; the direct test is a one-off; the measureme
 
 ### #148: a key returns from `not_modelled`
 
-- [ ] `tests/testthat/test-tune_promote.R`: the tracked tables hold a key as `not_modelled` (summary and curve record
+- [x] `tests/testthat/test-tune_promote.R`: the tracked tables hold a key as `not_modelled` (summary and curve record
       only, as the fixture near `:382` writes one), a candidate run holds it fitted. Promote the whole run, since a
       returning key always arrives on a new build. After `knw_tune_promote()` the fitted files are in place, the key's
       rows are in the combined comparison table, the `not_modelled` summary is replaced and nothing of the retired
       state remains. The file's fixture writes no receipt (`:33-45`): add one as the test at `:470` does, or leave the
       receipt out of what the test claims. The reverse (fitted to `not_modelled`) is pinned beside the
       `too_few_groups` test (`:285`).
-- [ ] Mutation: make the promotion keep the `not_modelled` summary and the test goes red. If the return fails as the
+- [x] Mutation: make the promotion keep the `not_modelled` summary and the test goes red. If the return fails as the
       code stands, fix `R/tune_promote.R` (`.knw_no_fit`, `:464`, and the code that reads it), test first.
 
 ### #63: the exception's evidence, measured

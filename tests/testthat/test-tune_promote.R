@@ -534,3 +534,49 @@ test_that("a run's figures from before #173 are not promoted, and the promotion 
   expect_false(any(grepl("\\.png$", p$written)))
   expect_true(any(grepl("fig/: 1 figure\\(s\\) from before #173 left in", p$notes)))
 })
+
+test_that("a key returns from not_modelled with the run that fits it again, and leaves nothing of its retirement (#148)", {
+  fx <- promote_fx()
+  # the tracked tables hold CH rearing as not_modelled: a summary and a curve record, and no row in the comparison
+  unlink(c(list.files(fx$tune, "^CH_rear_", full.names = TRUE), list.files(fx$compare, "^CH_rear_", full.names = TRUE)))
+  utils::write.csv(data.frame(species_code = "CH", stage = "rear", status = "not_modelled", rule_recommended = NA),
+                   file.path(fx$tune, "CH_rear_summary.csv"), row.names = FALSE, na = "")
+  saveRDS(list(species_code = "CH", stage = "rear", status = "not_modelled"), file.path(fx$tune, "CH_rear_curve.rds"))
+  x <- utils::read.csv(file.path(fx$compare, "compare.csv"))
+  utils::write.csv(x[x$species_code != "CH", ], file.path(fx$compare, "compare.csv"), row.names = FALSE)
+  ct <- file.path(fx$tune, "candidate", "r1"); cc <- file.path(fx$compare, "candidate", "r1")
+  run_tune <- sort(list.files(ct, "^CH_rear_")); run_cmp <- sort(list.files(cc, "^CH_rear_"))
+  # a returning key arrives on a new build, so the whole run is promoted
+  p <- promote(fx)
+  expect_identical(sort(list.files(fx$tune, "^CH_rear_")), run_tune)
+  expect_identical(sort(list.files(fx$compare, "^CH_rear_")), run_cmp)
+  expect_identical(readRDS(file.path(fx$tune, "CH_rear_curve.rds"))$tag, "new")
+  s <- utils::read.csv(file.path(fx$tune, "CH_rear_summary.csv"))
+  expect_identical(s$status, "fitted")
+  expect_identical(s$rule_recommended, "mad>=0.5|g<=0.07|none")
+  expect_true("CH" %in% utils::read.csv(file.path(fx$compare, "compare.csv"))$species_code)
+  expect_true(file.exists(file.path(fx$gpkg, "CH_rear.gpkg")))
+  expect_identical(knw_grade_record_read(file.path(fx$tune, "CH_rear_grades_record.csv"))$grades_md5,
+                   unname(tools::md5sum(file.path(fx$tune, "CH_rear_grades.csv"))))
+  expect_false(any(grepl("not_modelled", unlist(lapply(list.files(fx$tune, "^CH_rear_.*\\.csv$", full.names = TRUE),
+                                                         readLines)))))
+})
+
+test_that("a fitted key the run no longer models leaves its summary and curve record alone (#148)", {
+  fx <- promote_fx()
+  ct <- file.path(fx$tune, "candidate", "r1"); cc <- file.path(fx$compare, "candidate", "r1")
+  unlink(c(list.files(ct, "^CH_rear_", full.names = TRUE), list.files(cc, "^CH_rear_", full.names = TRUE),
+           file.path(cc, "gpkg", "CH_rear.gpkg")))
+  utils::write.csv(data.frame(species_code = "CH", stage = "rear", status = "not_modelled", rule_recommended = NA),
+                   file.path(ct, "CH_rear_summary.csv"), row.names = FALSE, na = "")
+  saveRDS(list(status = "not_modelled"), file.path(ct, "CH_rear_curve.rds"))
+  x <- utils::read.csv(file.path(cc, "compare.csv"))
+  utils::write.csv(x[x$species_code != "CH", ], file.path(cc, "compare.csv"), row.names = FALSE)
+  writeLines("old gpkg", file.path(fx$gpkg, "CH_rear.gpkg"))
+  promote(fx)
+  expect_identical(sort(list.files(fx$tune, "^CH_rear_")), c("CH_rear_curve.rds", "CH_rear_summary.csv"))
+  expect_identical(utils::read.csv(file.path(fx$tune, "CH_rear_summary.csv"))$status, "not_modelled")
+  expect_length(list.files(fx$compare, "^CH_rear_"), 0)
+  expect_false(file.exists(file.path(fx$gpkg, "CH_rear.gpkg")))
+  expect_false("CH" %in% utils::read.csv(file.path(fx$compare, "compare.csv"))$species_code)
+})
