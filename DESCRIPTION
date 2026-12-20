@@ -65,6 +65,7 @@ Suggests:
     png,
     rmarkdown,
     RPostgres,
+    RSQLite,
     stars,
     terra,
     testthat (>= 3.2.0),
