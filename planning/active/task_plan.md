@@ -52,7 +52,7 @@ waited on has merged (12, 13, 19, 27, 32, 38, 43). The register row #112 owed la
 
 No plan gate in this pane: the park is for the coordinator's plan gate. These are the plan's own decisions (mechanism),
 2026-12-19, several of them changed by the Plan review (`planning/active/review-plan.md`); the forks that are the
-owner's are under `## Open decisions`.
+owner's were answered at the plan gate, below.
 
 - **The plan is written for decision 1's recommended answer:** this PR carries the cargo's code and its proof on the
   published evidence, and leaves the two retunes (#348, #349), with what the cargo owes the next promotion, unplaced for
@@ -108,37 +108,24 @@ owner's are under `## Open decisions`.
   method-table question, the blended build's timing) is answered above and written into #348's body in Phase 4. #177's
   one comment is its claim.
 
-## Open decisions
+### Answered at the plan gate, 2026-12-20 (owner, in #177's body)
 
-1. **Build the cargo's code now and leave the two retunes for when link's builds exist?** Neither retune can start: link has not run the provincial builds they read.
-   - (a) Recommended: yes. This PR lands the fixes and tests (the comparison runs on current fresh again, the readers check how a grade was made, rainbow trout's return is tested, the exception's evidence is measured on the published run). The published tables do not change. #348, #349 and what remains of #63 and #148 stay open for the next backlog pass to place.
-   - (b) wait: build nothing until link's builds exist, so code and retune land together. The comparison stays broken on current fresh, and the first retune is also the first run of every fix.
-   If not answered: the build goes ahead as (a).
-2. **Does the near-a-river exception keep counting as a departure from `default` when the recommendation is chosen?** On the published tables the tie-break drops a pair only for bull trout rearing and grayling, both with gaps inside one standard error. The answer is provisional: the PR reports the curve test's numbers and the question is put again with them, before the retune.
-   - (a) Recommended: keep it. The rule is stated in the research file with each key's measured evidence beside it; no published threshold changes.
-   - (b) recommend the exception wherever a key's best rule carries it and the curve with distance scores better on held-out groups than the curve without. Only bull trout rearing's and grayling's published rows could change, at the next promotion, and link reads those rows. The change to the pick is written with the retune, not in this PR, and can be reversed at a later promotion.
-   If not answered: the tie-break stays, as (a).
-3. **Make the check called nested selection truly nested, or keep the computation and reword what it is called?** Today fold k's pick reads scores from fits that trained on fold k.
-   - (a) Recommended: nest it. The check becomes what the articles already call it, file and column names stay, and its published numbers change at the next promotion. A full retune's scoring is estimated to take about 1.8 times as long (25 fits per rule pattern today, 20 more nested); the build measures it on all seven keys and does not land it if it comes out above three times, reporting instead.
-   - (b) keep the computation and reword. No extra compute. The methodology article, the pipeline and check registers and one generated page's block say "a check on the choosing, given the scores"; that rewording needs the method bundle rebuilt, so it rides the next promotion.
-   If not answered: the build nests it, as (a).
-4. **Should the fix for the walk's untied landing (#162) land before the retune's runs, so one regrade carries it?** It changes the walk, so every key regrades when it lands; the retune regrades every key anyway. #85 (one walk pass per river size) is speed only.
-   - (a) Recommended: #162 first, #85 not. The retune's grades then come out the same on any database holding the build, so a promotion may take keys from two databases. The retune waits for one more PR.
-   - (b) neither. The retune runs on today's walk, and #162 later costs a full regrade and a promotion of its own.
-   - (c) both first. The retune's grading is also faster, and it waits for two more PRs.
-   If not answered: #348's and #349's bodies name #162 as landing first, as (a).
-5. **May this PR add one tracked table and three columns to the tuning summary, under these names?** The table is `data/tune/exception/exception_evidence.csv` with its run table (each key's gap, its standard error, and the curve with and without distance). The columns are `exception_gap`, `exception_gap_se` and `curve_unseen_level_visits`; they are written by the next tuning run, so they first reach a tracked summary at the next promotion.
-   - (a) Recommended: yes, under those names. A name can still change until the next promotion publishes it; after that a rename is a new version of whatever reads it.
-   - (b) the table only. The summary gains no column, the curve's count of unseen levels is logged and not stored, and #63's first task stays open for the retune.
-   If not answered: the table and the three columns, as (a).
+Each recommended option, (a), so the plan below stands as written:
+
+- 1, build the cargo's code now and leave the two retunes: (a), yes.
+- 2, the near-a-river exception keeps counting as a departure: (a), keep it (provisional; put again with the curve
+  test's numbers before the retune).
+- 3, nested selection: (a), nest it, under the three-times cost rule.
+- 4, the walk's untied landing (#162): (a), #162 lands before the retune's runs, #85 not.
+- 5, the tracked table and the summary's three columns: (a), yes, under those names.
 
 ## Phase 1: Batch 50, the comparison on current fresh (#355)
 
 Changed by the review: the baseline is fresh 0.53.0, not 0.57.1; three more fresh calls are read; the live comparison
 is the acceptance; the setup the later phases need is done here.
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 177 177-backlog-move-8-rides-the-next-retune-and --batch 50` (T from `soul_published_tree`). Any line but `FREE`, or a non-zero exit: build nothing of this batch, write the line under `## Open decisions` and stop.
-- [ ] Setup for Phases 1 to 4: this worktree's ignored `data/` gets the published evidence (`data/fdis/derived`), the
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 177 177-backlog-move-8-rides-the-next-retune-and --batch 50` (T from `soul_published_tree`). Any line but `FREE`, or a non-zero exit: build nothing of this batch, write the line under `## Open decisions` and stop.
+- [x] Setup for Phases 1 to 4: this worktree's ignored `data/` gets the published evidence (`data/fdis/derived`), the
       seven fitted keys' curves and score caches and their grade tables, copied from the main checkout where it holds
       them or restored with `PULL=TRUE scripts/0336-archive.R`. Hold every copy's md5 to the tracked records and each
       summary's `evidence_md5`. Make a detached worktree of `ea29d632` with the same copies for the before-runs, and
@@ -148,7 +135,7 @@ is the acceptance; the setup the later phases need is done here.
       is green on it) and run the full suite against it. `R/known_spawning.R:124-125` pins a predicate md5 "under fresh
       0.57.1"; the files it compiles from are unchanged to 0.61.2, so it should hold: report what its test does. Then
       install to the shared library and say so in the report.
-- [ ] Read fresh from 0.53.0, the version the last comparison ran on, to the installed one against every call
+- [x] Read fresh from 0.53.0, the version the last comparison ran on, to the installed one against every call
       `R/compare_rules.R` makes into it: `frs_params()` (`:140`), the private `.frs_near_river_specs()` (`:162`),
       `frs_habitat_predicates()` (`:165`), the private `.frs_run_connectivity()` (`:589`), `frs_near_river()` (`:640`;
       0.60.0 adds a unique key on the near-river table, and the worker keeps one table across a bin's groups, `:593`),
@@ -157,19 +144,19 @@ is the acceptance; the setup the later phases need is done here.
       read and needing no change unless the read says otherwise: `R/known_spawning.R:104-112` (already passes the
       argument), `scripts/0298-ch-rule-compare.R` (frozen; passes no table) and `data-raw/walk_bank_check.R` (calls
       `frs_near_river()` and a private walk function).
-- [ ] Test first, in `tests/testthat/test-compare_rules.R`, with no database and no link config: the new helper compiles
+- [x] Test first, in `tests/testthat/test-compare_rules.R`, with no database and no link config: the new helper compiles
       the predicates for a parameter list the test builds itself that resolves a near-river pair, under `cw` and `mad`.
       On `origin/main` it fails because the helper does not exist; the red that matters is the mutation below. Assert
       the predicate names the near-river table and joins it on `linear_feature_id`; a second case with no pair
       compiles with no table.
-- [ ] `R/compare_rules.R`: move the `pred_of` closure (`:164-168`) into a helper in the file's naming style, passing
+- [x] `R/compare_rules.R`: move the `pred_of` closure (`:164-168`) into a helper in the file's naming style, passing
       `near_river_lfid = TRUE`. In `.knw_compare_bin()`, inside `if (nrow(specs[[model]]))` after
       `fresh::frs_near_river()` writes the table (`:640`), stop unless the table and the scratch `streams` copy both
       carry `linear_feature_id`. The assertion uses `DBI::` calls only: `test-compare_rules.R:86-92` fails if the
       worker function names anything of this package.
-- [ ] `DESCRIPTION`: a floor on `fresh` in `Suggests` (0.54.0, from which the argument exists; higher if the read above
+- [x] `DESCRIPTION`: a floor on `fresh` in `Suggests` (0.54.0, from which the argument exists; higher if the read above
       finds a call that needs it).
-- [ ] Mutation: drop the argument from the helper and the new test goes red with fresh's stop. Put the fix back.
+- [x] Mutation: drop the argument from the helper and the new test goes red with fresh's stop. Put the fix back.
 - [ ] The acceptance, live: chinook rearing through `knw_compare_rules()` on two groups in one bin (`workers = 1`), on
       a database holding the published build, with the installed fresh; `data-raw/compare_parallel_check.R` is the
       existing check of each worker's near-river table and may carry it. Its `default` km for those groups equal the

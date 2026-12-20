@@ -131,3 +131,25 @@ Produced by an ad hoc read of `data/tune/<key>_tune.csv` (columns `exc_q`, `dev_
 - `DEV=1 0320` scores the main seed with no bootstrap, nested check or extra seeds.
 - The score cache is validated on `spec` alone (`R/tune_run.R:233-258`).
 - `data-raw/bayesian_alignment_check.R` holds every row of the choices table to its file and line.
+
+## Phase 1, 2026-12-20: fresh 0.53.0 to 0.61.2 against `R/compare_rules.R`
+
+Read with `git diff v0.53.0 v0.61.2` in fresh's checkout, call by call:
+
+- `frs_habitat_predicates()`: 0.54.0 requires `near_river_lfid` with `near_river_table` (no default; `FALSE` is
+  0.53.0's key). The one change needed; the helper passes `TRUE`, and fresh 0.61.2 then matches
+  `n.linear_feature_id = s.linear_feature_id` beside `(id_segment, watershed_group_code)`. Since 0.61.0 an L rule's
+  `lake_rear` reads reservoirs too (fresh#250), which can move `default`'s lake km.
+- `frs_near_river()`: gains `wsg_code` (default `NULL`, the per-ground delete); since 0.54.0 the delete is scoped to
+  the ground `table` holds and the call's own pairs, in one transaction, and the table carries `linear_feature_id`
+  where `table` does. 0.60.0's unique key is `(linear_feature_id, id_segment, measure, threshold, distance_max)`, so
+  the worker's one table across a bin's groups cannot collide (a feature lies in one group). 0.56.0 refuses a streams
+  table with a NULL group; the scratch copy is one group's rows.
+- `frs_habitat_overlay()`: `range_mode` defaults to `"contain"`, the old join; a bridged join adds the parent key only
+  where `to` and `bridge` both carry it (the habitat table does not), so the key is the old one.
+- `.frs_run_connectivity()` now calls `frs_habitat_connect()` with the same arguments; with no `known` table it sends
+  the old SQL (fresh 0.59.0 NEWS). 0.57.0's "no 200 ha floor on waterbody-connected spawning when the rule declares
+  none" applies to link's rules as passed, and can move `default`'s km.
+- `frs_params()`, `.frs_near_river_specs()`, `frs_edge_types()`: signatures and outputs unchanged for these calls.
+  The bundled-default changes (0.59.0's `parameters_fresh.csv`, 0.61.0's rules YAML) do not reach this file, which
+  passes link's own files.
