@@ -234,8 +234,9 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `data/archive_index.csv` saying where, #119, `research/run_archive.md`), `data/compare/` the comparison
   tables (its catalog cache and interactive maps ignored), `data/publish/` the Parquet sets (ignored).
   `data/tune/exception/` (tracked, #63) holds `data-raw/exception_evidence_check.R`'s reading of the near-a-river
-  exception on the published run (each key's gap on its grid and its curve with and without distance), remeasured at
-  each promotion; `0325`, `0330` and `knw_thresholds_table()` do not read it.
+  exception on the run its run table names (each key's gap on its grid and its curve with and without distance); a
+  promotion does not rerun the script, so it is rerun by hand after one; `0325`, `0330` and `knw_thresholds_table()` do
+  not read it.
   `data/tune/grad_ext/` and `data/compare/grad_ext/` hold `0322`'s CH rearing run on a gradient ladder extended to
   30 % (#67, on the evidence build before #73; the main run carries that ladder for every species since #68);
   `0325`, `0330` and `knw_thresholds_table()` do not read them, because they list their directories non-recursively;
@@ -696,8 +697,8 @@ Every `data/tune/<key>_grades.csv` row carries the run that made it: `rule`, `ru
 `discharge_load`, `curve_prior_sd`, `grade_withheld`, `null_heldout_curve` (the gate's own number), `evidence_md5`
 (the md5s of the three derived tables) and `curve_grad` (the gradient the curve was fitted on, #92); the summary and
 `<key>_curve.rds` carry `evidence_md5`, `run_uid` and the gradient, and the score cache its settings (`spec`: fit,
-prior, seed, folds, d_floor, extra, evidence, grad, the three columns `cols` names and `src`: since #260 a cache of another
-reading, or one from before those two were kept, is rescored). `0320`'s keep-check compares every one of those fields with the
+prior, seed, folds, d_floor, extra, evidence, grad, the three columns `cols` names, `src` and `nested`: since #260 a cache of another
+reading, or one from before those two were kept, is rescored, and since #203 one from before the nested check was nested). `0320`'s keep-check compares every one of those fields with the
 run's own values (`null_heldout_curve` by presence). The readers after it compare what they can hold a field to and
 refuse a table that fails: `0325` and `0330` the rule, run, walk, evidence, gradient and flow load (the live table's),
 and `0325` the reference edge types across tables; `data-raw/vignette_chinook.R` the rule, walk, evidence and gradient;

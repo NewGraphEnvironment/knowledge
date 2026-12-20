@@ -170,7 +170,9 @@ the plan's table. The curve test (held-out deviance, size alone minus size and d
 CH +189.8, ST +31.7, GR +1.1, BT spawn −4.4, WCT −71.4, BT rear −156.7, CO −166.8. CO's step rule favours the
 exception (gap 59.3, SE 26.8; none in the region without it) while its curve predicts held-out groups better without
 distance: the one disagreement. Decision 2 option (b) would change grayling's published row only (BT rearing's curve
-loses with distance), on a gain of 1.1.
+loses with distance), on a gain of 1.1. Round 1 of the branch review (2026-12-20): for the keys whose pick has no
+exception (BT rear, GR, WCT) the curve reads distance to a 10 m³/s river (`q_default`), so those gains do not test
+the Q20 or Q50 exception the tie-break dropped; the research file says so.
 
 Steelhead's and bull trout spawning's regions each hold one rule without the exception; it ties the recommended rule
 on departures (2) and scores worse, so the tie goes to the rule with the exception.

@@ -20,8 +20,10 @@ A habitat definition can carry an allowance for small streams near a large river
 the rule still counts when a river of some size is within some distance downstream (`Q3@D1000` is a 3 m³/s river within
 1 km). The tuning scores every rule on held-out watershed groups and keeps those within one standard error of the best,
 the region. Inside the region it recommends the rule with the fewest departures from `link`’s `default`, and the
-exception counts as one departure. So where the region holds a rule without it, the recommendation drops the exception
-unless `default` itself carries it, even when the best-scoring rule has it. That is the tie-break this file is about.
+exception counts as one departure; between rules with as many departures, the better score wins. So unless `default`
+itself carries the exception, the recommendation drops it wherever the region holds a rule without it that departs from
+`default` less often, even when the best-scoring rule has it, and keeps it where every such rule departs more often or as
+often and scores worse. That is the tie-break this file is about.
 
 ## The two readings
 
@@ -32,9 +34,11 @@ close.
 
 **The curve.** The key's use curve, which the grade is drawn from, is fitted once with distance to a river (the tuning's
 surface of size and distance together) and once with size alone, on the same visits and folds, and each scores its
-held-out groups. A positive gain means knowing the distance predicts unseen groups better. It is one summed deviance per
-curve, with no standard error, so a small gain says little. The refit with distance reproduces each summary's
-`dev_curve` to a relative 2 × 10⁻⁸ or better, except westslope cutthroat's (8 × 10⁻⁶), whose one held-out visit at a
+held-out groups. The distance is to a river of the key's pick's exception size, or of 10 m³/s where the pick carries no
+exception (the curve's default), as it does for bull trout rearing, grayling and westslope cutthroat. A positive gain
+means knowing the distance predicts unseen groups better. It is one summed deviance per curve, with no standard error,
+so a small gain says little. The refit with distance reproduces each summary's `dev_curve` to a relative 1.1 × 10⁻⁷ or
+better, except westslope cutthroat's (8 × 10⁻⁶), whose one held-out visit at a
 data set or era its training folds lack is now read at the zero contrast (#203).
 
 | key | best rule | best with no exception | gap (SE) | no-exception rules in the region | recommended carries it | curve gain from distance |
@@ -50,9 +54,11 @@ data set or era its training folds lack is now read at the zero contrast (#203).
 ## What sat on the other side of the tie-break
 
 The tie-break dropped an exception the best rule carried for two keys only, bull trout rearing and grayling rearing,
-and both gaps are well inside one standard error. Neither curve backs the exception: bull trout rearing's curve predicts
-held-out groups worse with distance than without, and grayling's gains 1.1, which one summed deviance cannot tell from
-nothing. So on the published run the tie-break hides no exception the evidence supports.
+and both gaps are well inside one standard error. Their curves do not test the exceptions dropped: both picks carry
+none, so each curve reads distance to a 10 m³/s river, not to the 20 or 50 m³/s river of the exception the best rule
+carried. Read that way, bull trout rearing's curve predicts held-out groups worse with distance than without, and
+grayling's gains 1.1, which one summed deviance cannot tell from nothing. So on the published run neither reading argues
+for the exceptions the tie-break dropped, though no curve was fitted to their own river sizes.
 
 The other direction is the one to watch. Coho's recommendation carries the exception because its region holds no rule
 without one, yet its curve predicts held-out groups better without distance, by 166.8. The step rule and the smooth
@@ -60,9 +66,10 @@ surface disagree there, and the next retune should read coho's exception against
 
 ## What these numbers are, and are not
 
-They are the published run's, on the minimal network and the evidence it was scored on, and they move at the next
-promotion, which remeasures them. The grid's gap is a difference of held-out deviances with a standard error; the
+They are the published run's, on the minimal network and the evidence it was scored on (the run table in
+`data/tune/exception/` names the run). A promotion does not rerun `data-raw/exception_evidence_check.R`, so after the next
+one they describe the run before it until the script is rerun, which that promotion owes (#348, #349). The grid's gap is a difference of held-out deviances with a standard error; the
 curve's gain is not, and a gain of a few units either way is no evidence. Neither reading is a test of the exception's
 size or distance: the grid's pairs are its ladder's (`exc_q`, `exc_d`), and the curve reads distance to the river size
-of each key's own pick. The tuning summary carries the grid's gap from the next run (`exception_gap`,
+of each key's own pick, or to 10 m³/s where the pick has no exception. The tuning summary carries the grid's gap from the next run (`exception_gap`,
 `exception_gap_se`); the thresholds table does not yet.
