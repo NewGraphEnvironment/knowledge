@@ -1,0 +1,10 @@
+Compare on current fresh (#355), CH_rear on VICT, LKEL in one bin; build: schema fresh_default_minimal, run 20261102_203300-60ab009d; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.61.2; tokens cut-min.acc-v5.grad-seg.q-fwapg
+fresh 0.61.2 here; the tracked rows were written on fresh 0.53.0 (scripts/logs/habitat/20261103_compare-20261103_0838.txt).
+link configs/default at 193cb8aa401376d4278b6c5ee5b24cb57deab8e3; pick mad>=0.75|g<=0.09|Q3@D1000.
+knw_compare_rules(): 0.1 min, one worker.
+  Classify, overlay and connect: 2 groups x 2 rules on 1 worker, 0.1 min (near-river walks 0.0 min summed over workers).
+  Rules whose predicate reads the near-river table: default.
+  Bins: 0.1 timed worker-min; without default's own and the walk the slowest bin would take 0.0 where the slowest took 0.1, a projected 0.0 min off a rerun that reads default's flags.
+LKEL: default 200.2542 km now, 200.2542 tracked (+0.0000); tuned 218.0350 now, 218.0350 tracked (+0.0000).
+VICT: default 134.4697 km now, 134.4697 tracked (+0.0000); tuned 29.7610 now, 29.7610 tracked (+0.0000).
+Verdict: every group's default and tuned km equal the tracked rows (relative 1e-9).

@@ -153,3 +153,10 @@ Read with `git diff v0.53.0 v0.61.2` in fresh's checkout, call by call:
 - `frs_params()`, `.frs_near_river_specs()`, `frs_edge_types()`: signatures and outputs unchanged for these calls.
   The bundled-default changes (0.59.0's `parameters_fresh.csv`, 0.61.0's rules YAML) do not reach this file, which
   passes link's own files.
+
+## Errors Encountered (Phase 1)
+
+| Error | Resolution |
+|-------|------------|
+| `test-vignette-data.R:131` fails: `fdis_sites.csv` 2de46c60, pinned 081ef5be | m4's main checkout holds the pre-#231 copy; remove it from the worktree (no step here reads it) |
+| `compare_fresh_check.R` first run compared the `ALL` row too | compare the named groups' rows only |

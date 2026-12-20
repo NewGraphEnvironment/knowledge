@@ -131,7 +131,7 @@ is the acceptance; the setup the later phases need is done here.
       summary's `evidence_md5`. Make a detached worktree of `ea29d632` with the same copies for the before-runs, and
       set `LINK_REPO` to a link checkout at the published run's commit for both trees. Record what was copied from
       where (repo-relative paths only) in `progress.md`.
-- [ ] Install fresh at its newest release into a scratch library first (never over the shared library before the suite
+- [x] Install fresh at its newest release into a scratch library first (never over the shared library before the suite
       is green on it) and run the full suite against it. `R/known_spawning.R:124-125` pins a predicate md5 "under fresh
       0.57.1"; the files it compiles from are unchanged to 0.61.2, so it should hold: report what its test does. Then
       install to the shared library and say so in the report.
@@ -157,13 +157,13 @@ is the acceptance; the setup the later phases need is done here.
 - [x] `DESCRIPTION`: a floor on `fresh` in `Suggests` (0.54.0, from which the argument exists; higher if the read above
       finds a call that needs it).
 - [x] Mutation: drop the argument from the helper and the new test goes red with fresh's stop. Put the fix back.
-- [ ] The acceptance, live: chinook rearing through `knw_compare_rules()` on two groups in one bin (`workers = 1`), on
+- [x] The acceptance, live: chinook rearing through `knw_compare_rules()` on two groups in one bin (`workers = 1`), on
       a database holding the published build, with the installed fresh; `data-raw/compare_parallel_check.R` is the
       existing check of each worker's near-river table and may carry it. Its `default` km for those groups equal the
       tracked `data/compare/` rows, or the difference is reported with the fresh versions either side. If no reachable
       database holds the build, say so: #355 then stays open as "compile fixed, worker path unproved", and the PR does
       not close it.
-- [ ] `NEWS.md` bullet under the development heading.
+- [x] `NEWS.md` bullet under the development heading.
 
 ## Phase 2: Batch 23, tuning-code fixes (#203)
 

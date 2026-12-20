@@ -87,3 +87,27 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-20 (resumed on m4)
+
+- Resume: nothing on `origin/main` moved since the park; the five gate answers in #177's body (2026-12-20, all (a))
+  recorded in `task_plan.md`. Members check: batches 50, 23, 13 all `FREE`; batch 46 with `--skip 348,349` printed
+  nothing, exit 0.
+- Setup, this worktree and a detached worktree of `ea29d632` (scratchpad, for the before-runs): copied from the main
+  checkout `data/fdis/derived/*.csv`, `data/fdis/build/fish.rds`, every `data/tune/*_curve.rds` and the seven fitted
+  keys' `data/tune/<key>_score.rds`; the seven `data/tune/<key>_grades.csv` linked, not copied (1.2 to 2.3 GB each,
+  read only). Held: the three visit tables' md5s equal every summary's, record's and curve's `evidence_md5`; every grade
+  table's md5 equals its record's `grades_md5`; `fish.rds` 8cf27351. `LINK_REPO` is a detached link worktree at
+  193cb8aa (the published run's `link_sha` and the tracked comparison's `config_sha`).
+- fresh 0.61.2 in a scratch library; the read from 0.53.0 is in `findings.md`: one call needs a change.
+- #355: helper `.knw_compare_predicates()` passing `near_river_lfid = TRUE`; the worker checks both tables carry
+  `linear_feature_id`; `fresh (>= 0.54.0)`. Test red before the helper, green after; red again with the argument
+  dropped (fresh's own stop). Live: `data-raw/compare_fresh_check.R` on this machine's database (the published build,
+  run 20261102_203300-60ab009d, wet's 2026-10-24 load), CH rearing on VICT and LKEL in one bin, fresh 0.61.2: both
+  groups' `default` and tuned km equal the tracked rows (log `scripts/logs/habitat/20261219_compare_fresh_check.txt`).
+- Commits: 1ee01507
+- Full suite on fresh 0.61.2 (scratch library): 3,472 passed, 3 skipped, 1 failed: `test-vignette-data.R:131`, the copied
+  `data/fdis/derived/fdis_sites.csv` (2de46c60, this machine's main checkout's stale copy; the method bundle pins
+  081ef5be). Nothing in this plan reads it, so it was removed from both worktrees and the file's tests then pass. The
+  `R/known_spawning.R` predicate md5 pinned under fresh 0.57.1 holds on 0.61.2. fresh 0.61.2 then installed to the
+  shared library on m4.
