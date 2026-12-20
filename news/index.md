@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.18.0
 
 - The comparison runs on current fresh again
   ([\#355](https://github.com/NewGraphEnvironment/knowledge/issues/355),
