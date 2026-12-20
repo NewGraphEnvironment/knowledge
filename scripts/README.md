@@ -217,7 +217,8 @@ data-raw/store_key_map.R  read fraser's documents from its item record, with eac
 0150  ACTION=build STORE=fraser COLLECTIONS="XC9H2B6Q,KVAZMDU9,8PE924W9,TD384BBA,6MAEDJJK,9GE8WK2K,E8SC2MAW,JVPHQ8KK,UKKDUN7W,977GE58E"
       (regions/fraser and its nine extent collections, 0153's, by key, #374; then data-raw/store_key_map.R and
        0154)                                                                                  then ACTION=push
-      (its 68 scans with no text layer are skipped until they are OCRed, #437)
+      (67 of its 68 scans with no text layer were OCRed and replaced in the group library by 0275 replace rows, #437; the
+       68th, a vector map whose labels are strokes, is still skipped)
 0150  ACTION=build STORE=statistics COLLECTIONS="LP4R4VYR,73PNRGJF,Z7JP8UN2,K2P7XGFG"         then ACTION=push
       (the statistics tree: statistics, detection, survey_design and model_selection, by key; McElreath 2020, BDA3,
       the detection, removal, eDNA, camera and diversity methods and the works their documentation cites (simulation
@@ -349,6 +350,15 @@ A report is reachable from more than one place; using only one axis misses repor
   any the current reader finds no text in, which an update keeps (#194's dropped 1 and 10 image-only scans, #217).
   cred names those only in a warning R cuts at 1,000 characters, so `0150` prints a rebuild's whole dropped list, as
   it does an update's: read it before the push.
+- **A `build` or `update` stops on a PDF whose file has not downloaded** (#440). Before cred reads anything, `0150`
+  names every build-list PDF whose current file is not on this machine (attachment key, citation key, file), an older
+  copy of a file replaced elsewhere included, and stops if Zotero expects any of them there: let it finish syncing, then
+  run again. A stub left by a failed upload (no file hash,
+  `syncState` 0 or 2) is named and passed, as is a linked file. `ALLOW_MISSING_FILES=TRUE` goes on without the rest
+  (a machine set to download files only as needed). After a Web API write (`0153`, `0270`, `0275`) this does not cover a
+  row that has not synced, or one synced before its upload finished (it passes as a stub), so check the new attachment
+  keys themselves (#217). `ZOTERO_DIR=<dir>` reads
+  another Zotero data directory than `~/Zotero`, for both the check and cred.
 - **Push after every local write** (a rebuild or an update). The next verified
   connect replaces a local file whose md5 no longer matches the manifest with the bucket copy —
   an unpushed ingest is simply gone
@@ -684,7 +694,7 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   `-wal`, because Zotero locks the live file, an `immutable` read during a sync sees half-written pages, and
   in Zotero 10's WAL mode the main file alone lacks commits not yet checkpointed (#127). Re-runs are no-ops.
 - The store is built from that collection plus the species, temperature, hydrology and Wedzin Kwa collections,
-  by `0150`. Wait for Zotero to sync `0270`'s writes, and check that the files are on disk, before building.
+  by `0150`. Wait for Zotero to sync `0270`'s writes before building; `0150` stops on a file that has not downloaded.
   The `temperature` store is built from `Fisheries/temperature` alone (`COLLECTIONS=SW2RXUJC`), and the `flow`
   store from `Fisheries/flow` alone (`COLLECTIONS=FWTJDD8Z`). `Fisheries/flow` does not feed `habitat_modelling`
   (the temperature collection does). The `fish_passage` store is built from `Fisheries/Fish Passage/passage_limits` alone

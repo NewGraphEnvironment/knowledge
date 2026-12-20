@@ -272,7 +272,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 50 | #430 | 69: store logs written sanitized, the cred-built stores' checks read ok (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/446 | W | 39 | sonnet |
 | - [x] 51 | #451 | 70: `research/chinook_stream_size.md` and `research/thermal_requirements.md` re-verified (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/461 | AC | — | sonnet |
 | - [x] 52 | #431 | 71: `research/fdis_export.md` consolidated (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/460 | Y | 43 | sonnet |
-| - [ ] 53 | #452 | 72, 73: a build checks an upload's file is on disk; `fraser`'s 68 scans OCRed (2 issues) | open | W | 50 | sonnet |
+| - [x] 53 | #452 | 72, 73: a build checks an upload's file is on disk; `fraser`'s 68 scans OCRed (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/472 | W | 50 | sonnet |
 | - [ ] 54 | #453 | 36: upper Fraser coho records (2 issues; left unplaced at move 25's gate) | open | P | 26, 27, 28 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
@@ -1570,7 +1570,7 @@ move is its own umbrella: one issue, no umbrella filed.
 
 ### 72. A build checks an upload's file is on disk
 
-- [ ] Carried by move 53, #452
+- [x] Carried by move 53, #452 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/472)
 
 #440 (filed 2026-12-15 from #374's rebuild of `fraser`): a PDF attached through the Web API (`0153`'s `attach()`) reached
 the local Zotero as an attachment row with no file for over an hour, and the cred build run in between left it out with
@@ -1587,7 +1587,7 @@ words.
 
 ### 73. `fraser`'s 68 scans OCRed
 
-- [ ] Carried by move 53, #452
+- [x] Carried by move 53, #452 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/472)
 
 #437 (filed 2026-12-15 from #374's rebuild): 68 PDFs of `fraser`'s build list carry no text, so cred skips them; 62
 are the only PDF of their item. OCR each with `ocrmypdf --deskew` and replace it in the group library by `0275` `replace`

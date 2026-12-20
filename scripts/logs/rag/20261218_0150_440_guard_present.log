@@ -1,0 +1,4 @@
+5 keys across 1 collections
+Ingesting 5 PDF(s) into data/rag/proof440_present.duckdb
+Store built: data/rag/proof440_present.duckdb | docs: 5 | chunks: 2273 | model: nomic-embed-text
+Built data/rag/proof440_present.duckdb. It is not in the bucket until ACTION=push.
