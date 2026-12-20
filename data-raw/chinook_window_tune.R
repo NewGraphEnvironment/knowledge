@@ -214,7 +214,7 @@ ctl_summ <- c(honest = sum(runs$control$score$honest$dev_rec),
 pub_summ <- c(honest = summ$honest_dev_rec, seeds = summ$seeds_same_rec, boot = summ$boot_rec_share)
 if (any(abs(ctl_summ - pub_summ) > 1e-3)) {
   stop("the control's nested selection, seeds or bootstrap share are not the published summary's: ",
-       paste(names(ctl_summ), signif(ctl_summ, 7), collapse = ", "), call. = FALSE)
+       paste(names(ctl_summ), signif(ctl_summ, 7), collapse = ", "), " (from knowledge 0.18.0 the nested check is nested, #203, so a run published before it is given back only from a checkout of an earlier commit, until the next chinook promotion)", call. = FALSE)
 }
 cat(sprintf(paste("\ncontrol = published run %s: %d rules' held-out deviance equal to 1e-6, the same pick,",
                   "recommended rule and region; nested selection %.3f, %d of %d seeds on the same rule,",

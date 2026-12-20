@@ -235,3 +235,9 @@ gate's reading). Batch 46's member check (`--skip 348,349`) printed nothing, rc 
   spawning lumped with the keys with no case), plus the methodology article and the research README still calling the
   #203 fixes owed, and "about a hundredth" with no unit. The tie-break statement, found short twice, is cut to
   `.tune_pick()`'s own steps rather than reworded a third time.
+- Round 3: six findings (no code defect). Five are the one mechanism the reviewer named, a sentence written from
+  belief rather than from the code or the table, or a changed fact edited in only some of its copies: the roxygen and
+  0320's header list of the cache spec, CLAUDE.md's readers paragraph, "A third" that became the fourth, and an
+  `unseen_reference` row that called the minimal network's run uncounted. The sixth: `data-raw/parameter_sets_score.R`
+  and `data-raw/chinook_window_tune.R` hold a rescore to the published nested check, which the new code no longer
+  gives back; both now say why when they refuse, and NEWS says they refuse until the next chinook promotion.

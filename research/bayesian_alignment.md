@@ -33,7 +33,7 @@ not a posterior, and thresholds are reported as a pick and a range, not a distri
 
 **What changed.** From knowledge 0.18.0 the curve reads a sampling level unseen in training at the scorer's reference,
 the "nested" selection check is nested, and a run stops if the scorer would drop its prior (#203); none moves a
-published pick, and the published tables predate all three until the next retune. A third, the rules reading a gradient that depended on where fish were caught, was answered by
+published pick, and the published tables predate all three until the next retune. A fourth, the rules reading a gradient that depended on where fish were caught, was answered by
 the move to link's minimal network (#120). #186's pooled curve could use the groups the scorer drops for holding one
 outcome (66 of the 111 groups chinook rearing's visits fall in).
 
@@ -292,8 +292,8 @@ when that line no longer holds the code it names or the code appears elsewhere i
 
 | choice | where | what it does, against the books | verdict |
 |---|---|---|---|
-| `response_presence` | `R/tune_run.R:321` | The rearing response is whether the species was caught at the visit; a miss reads as an absence (Rethinking p. 499). | differs |
-| `population_gate` | `R/tune_run.R:318` | Visits outside link's range for the species (a fixed table per group) or with a blocked absence are left out (the barrier filter on the next line is `barrier_natural`). Only the blocked absence turns on the catch: it drops recorded zeros only, some of which may be the species under a looser name (Rethinking pp. 499, 503). | differs |
+| `response_presence` | `R/tune_run.R:322` | The rearing response is whether the species was caught at the visit; a miss reads as an absence (Rethinking p. 499). | differs |
+| `population_gate` | `R/tune_run.R:319` | Visits outside link's range for the species (a fixed table per group) or with a blocked absence are left out (the barrier filter on the next line is `barrier_natural`). Only the blocked absence turns on the catch: it drops recorded zeros only, some of which may be the species under a looser name (Rethinking pp. 499, 503). | differs |
 | `cloglog_link` | `R/tune_score.R:278` | A binomial GLM with a complementary log-log link: a hazard reading, natural for detection with effort. BDA3 names it a standard link (p. 407); neither book fits it. The GLM frame is Rethinking ch. 10's. | aligned |
 | `log_area_free` | `R/tune_score.R:246` | Effort as a free, unpenalised coefficient, not an offset: the hypothesis that the catch rate per square metre changes with the area fished (Rethinking p. 357). | differs |
 | `one_outcome_groups` | `R/tune_score.R:223` | Groups whose visits all caught the species, or none did, are dropped before scoring and before the curve: under fixed intercepts they inform nothing, under pooling they would. | differs |
@@ -301,7 +301,7 @@ when that line no longer holds the code it names or the code appears elsewhere i
 | `heldout_intercept` | `R/tune_score.R:454` | Each held-out group refits its intercept on its own outcomes before its deviance is taken: a score conditional on the group's base rate (Rethinking p. 426). | differs |
 | `prob_clamp` | `R/tune_score.R:441` | Probabilities held inside 10⁻¹² of 0 and 1, capping one visit's deviance: a numerical guard, and the smoke run stops a key with any visit at the cap. | no bearing |
 | `fallback_no_prior` | `R/tune_score.R:291` | A fold where the absorbed fit drops a column the dense fit keeps would be refit by `glm.fit`, without the prior; under the prior only an unpenalised column aliased with the groups can send it there. From knowledge 0.18.0 such a fold stops the run with the fold and column named, so the method never scores a fold without its prior (#203); the published tables predate the guard. | aligned |
-| `unseen_reference` | `R/tune_score.R:256` | In the scorer a held-out visit whose data set or era training lacked takes the reference level: a zero contrast, the mean of the zero-centred prior on that contrast. One such visit in the scorer's population on the full-network run before the promotion (westslope cutthroat rearing), none in the other six keys; not recounted on the minimal network's run. | aligned |
+| `unseen_reference` | `R/tune_score.R:256` | In the scorer a held-out visit whose data set or era training lacked takes the reference level: a zero contrast, the mean of the zero-centred prior on that contrast. One such visit in the scorer's population on the full-network run before the promotion (westslope cutthroat rearing), none in the other six keys; the same on the minimal network's run, the published one (`unseen_level_visits` in each `data/tune/<key>_tune.csv`). | aligned |
 | `curve_unseen_mode` | `R/tune_curve.R:155` | From knowledge 0.18.0 the curve reads a held-out visit at a level training lacked at the training factor's first level, the zero contrast the scorer gives it, and counts such visits (`curve_unseen_level_visits` in the summary); before, it took training's commonest level, so the gate's two sides treated it differently. It matters only where a held-out group mixes seen and unseen levels. The published tables predate it (#203). | aligned |
 | `se_formula` | `R/tune_score.R:487` | √(groups) × the sd of per-group differences from the best: Rethinking's SE of a difference (p. 227) with the group as unit. | aligned |
 | `pick_nearest_default` | `R/tune_score.R:494` | Inside the region, the rule with the fewest departures from `default`: a preference the scores do not make (#141). | differs |
@@ -309,7 +309,7 @@ when that line no longer holds the code it names or the code appears elsewhere i
 | `boot_no_refit` | `R/tune_score.R:179` | Resamples groups of the fixed score matrix and re-picks, refitting nothing. | differs |
 | `curve_group_effect` | `R/tune_curve.R:114` | The group as a random effect by REML: partial pooling with its variance estimated, not integrated (Rethinking ch. 13; BDA3 ch. 5). | aligned |
 | `curve_reference` | `R/tune_curve.R:124` | The curve and grade are read at the median effort, the commonest data set and the latest era: a reference point, a convention. | no bearing |
-| `grade_gate` | `R/tune_run.R:292` | Grades withheld when the curve's held-out deviance is no lower than no rule's on the same visits: a point comparison, a tie withholds. | differs |
+| `grade_gate` | `R/tune_run.R:293` | Grades withheld when the curve's held-out deviance is no lower than no rule's on the same visits: a point comparison, a tie withholds. | differs |
 | `grade_average_group` | `R/grade.R:64` | The grade leaves the group effect out: Rethinking's average actor (p. 428), an average cluster, right for comparing segments across groups. | aligned |
 
 

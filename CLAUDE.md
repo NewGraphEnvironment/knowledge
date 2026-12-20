@@ -702,6 +702,7 @@ reading, or one from before those two were kept, is rescored, and since #203 one
 run's own values (`null_heldout_curve` by presence). The readers after it compare what they can hold a field to and
 refuse a table that fails: `0325` and `0330` the rule, run, walk, evidence, gradient and flow load (the live table's),
 and `0325` the reference edge types across tables; `data-raw/vignette_chinook.R` the rule, walk, evidence and gradient;
+`0330`, `0325` (bar `ONLY=thresholds`) and `vignette_chinook.R` the reference edge types against the curve's (#72);
 `data-raw/vignette_method.R` the gradient, the evidence and one flow load. The gate's fields (`curve_prior_sd`,
 `grade_withheld`, `null_heldout_curve`) `0330` and `vignette_chinook.R` check by presence, `0325` all but the prior, and
 `vignette_method.R` only the flag's presence (#204's `scope`). `0325` refuses before it writes anything. So a change to the gate, the prior, the walk or the evidence
