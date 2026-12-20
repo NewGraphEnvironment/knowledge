@@ -269,7 +269,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 24 | #308 | 34: the evidence gate passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/316 | O | — | sonnet |
 | - [x] 25 | #309 | 35: coho life history (1 issue; batch 36 left unplaced at the gate, recorded in #309's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/445 | P | 13, 20, 22, 23, 24, 29, 30, 31, 32, 34, 39 | opus |
 | - [x] 26 | #310 | 37: low flow in life-stage windows (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/450 | Q | 13, 20, 22, 23, 25, 29, 30, 31, 32, 47 | opus |
-| - [ ] 27 | #312 | 38, 39, 41: articles as hubs and spokes, the planning-method article, the terms a readability pass finds, where each network cuts (4 issues) | open | R | 13, 20, 22, 23, 25, 26, 29, 32 | fable then opus |
+| - [x] 27 | #312 | 38, 39, 41: articles as hubs and spokes, the planning-method article, the terms a readability pass finds, where each network cuts (4 issues; #1 of batch 38 left unplaced at the gate, recorded in #1's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/457 | R | 13, 20, 22, 23, 25, 26, 29, 32 | fable then opus |
 | - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34, 35, 36, 39, 40, 42, 45, 53 | opus |
 | - [x] 29 | #343 | 42: research files folded, the second PR (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/364 | I | 31 | sonnet |
 | - [x] 30 | #344 | 43: research files folded, the last PR (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/378 | T | 29, 31 | sonnet |
@@ -293,9 +293,9 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 48 | #411 | 67: the public sweep's tree hits triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/434 | AB | — | sonnet |
 | - [ ] 49 | #414 | 68: one data bundle per key, a readiness test, example groups ranked from the data (1 issue) | open | E | 8, 27, 38, 44, 46 | fable then opus |
 | - [x] 50 | #430 | 69: store logs written sanitized, the cred-built stores' checks read ok (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/446 | W | 39 | sonnet |
-| - [ ] 51 | #451 | 70: `research/chinook_stream_size.md` and `research/thermal_requirements.md` re-verified (2 issues) | open | AC | — | sonnet |
+| - [x] 51 | #451 | 70: `research/chinook_stream_size.md` and `research/thermal_requirements.md` re-verified (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/461 | AC | — | sonnet |
 | - [x] 52 | #431 | 71: `research/fdis_export.md` consolidated (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/460 | Y | 43 | sonnet |
-| - [ ] 53 | #452 | 72, 73: a build checks an upload's file is on disk; `fraser`'s 68 scans OCRed (2 issues) | open | W | 50 | sonnet |
+| - [x] 53 | #452 | 72, 73: a build checks an upload's file is on disk; `fraser`'s 68 scans OCRed (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/472 | W | 50 | sonnet |
 | - [ ] 54 | #453 | 36: upper Fraser coho records (2 issues; left unplaced at move 25's gate) | open | P | 26, 27, 28 | opus |
 | - [ ] 55 | #465 | 74: evidence rows: row 1027's note and the coho follow-ups (2 issues) | open | AD | — | opus |
 | - [ ] 56 | #449 | 76: `0220`'s stamp on the parser's own files (1 issue) | open | Y | — | sonnet |
@@ -871,7 +871,7 @@ this move waits on move 47 (the 2026-12-14 pass).
 
 ### 38. Articles as hubs and spokes, the planning-method article
 
-- [ ] Carried by move 27, #312
+- [x] Carried by move 27, #312; #1 not done there: left unplaced at its gate (2026-12-17), which the next `/backlog-sweep` places (merged in https://github.com/NewGraphEnvironment/knowledge/pull/457)
 
 #291 (try the method and the outcomes as hubs, each spoke complete on its own, and report what it took) and #1 (the
 planning-method article reports port as an appendix, left out of move 17 for a move of its own). Both change the
@@ -886,7 +886,7 @@ new `vignettes/planning-method.bib`, `data-raw/vignette_bib.R`, `CLAUDE.md`
 
 ### 39. Terms the second readability pass finds
 
-- [ ] Carried by move 27, #312
+- [x] Carried by move 27, #312 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/457)
 
 #299: the codes, abbreviations and internal names move 12's second blind pass found in the settings lists, step lists
 and captions, each defined or replaced in the article that uses it, settings labels included, with one method-bundle
@@ -913,7 +913,7 @@ Web API writes need Al present.
 
 ### 41. Where each network cuts, in the stream-splits article
 
-- [ ] Carried by move 27, #312
+- [x] Carried by move 27, #312 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/457)
 
 #315: the stream-splits article says in prose where `link`'s two networks cut a stream. A short table in "Why does a cut
 at a catch matter?" sets each kind of cut (Atlas line ends, the 15, 20 and 25 % gradient barriers, falls, user-definite
@@ -1568,7 +1568,7 @@ every later update read true; and which stores are rebuilt, the two #420 names o
 
 ### 70. `research/chinook_stream_size.md` and `research/thermal_requirements.md` re-verified
 
-- [ ] Carried by move 51, #451
+- [x] Carried by move 51, #451 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/461)
 
 #432 and #433 (filed by the first 2026-12-15 pass from the research-file check), both verified 2026-10-15 and flagged for
 age. #432: 1,877 prose words; its figures come from `scripts/0294-ch-mad-build.R` as it stood before #57 and
@@ -1602,7 +1602,7 @@ move is its own umbrella: one issue, no umbrella filed.
 
 ### 72. A build checks an upload's file is on disk
 
-- [ ] Carried by move 53, #452
+- [x] Carried by move 53, #452 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/472)
 
 #440 (filed 2026-12-15 from #374's rebuild of `fraser`): a PDF attached through the Web API (`0153`'s `attach()`) reached
 the local Zotero as an attachment row with no file for over an hour, and the cred build run in between left it out with
@@ -1619,7 +1619,7 @@ words.
 
 ### 73. `fraser`'s 68 scans OCRed
 
-- [ ] Carried by move 53, #452
+- [x] Carried by move 53, #452 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/472)
 
 #437 (filed 2026-12-15 from #374's rebuild): 68 PDFs of `fraser`'s build list carry no text, so cred skips them; 62
 are the only PDF of their item. OCR each with `ocrmypdf --deskew` and replace it in the group library by `0275` `replace`

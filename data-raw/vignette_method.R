@@ -35,13 +35,18 @@
 #         (ignored; 0230, 0310); data/fdis_species_codes.csv (with fish.rds, the spawner evidence 0320 reads); data/thresholds.csv (#121's limits); data/tune/<key>_{summary,tune,grades_record}.csv (a grade table's record, #119; the
 #         table itself, ignored, is checked against it where present); data/tune/grad_fwa/<key>_{summary,tune}.csv
 #         (0320 with GRADIENT=fwa_gradient, the Atlas-gradient sensitivity, #92); data/compare/<key>_compare.csv;
+#         for outcomes, every data/tune/<key>_summary.csv, each tuned key's data/tune/<key>_{honest,smoke}.csv and
+#         data/compare/<key>_checks.csv, data/compare/compare.csv and inst/method/checks.csv (read, not pinned, so a
+#         note edited there does not stale the bundle; a changed verdict does, through the tables it reads);
 #         inst/vignette-data/bulk_segments.rds; ../link and ../wet checkouts holding the run's commits; the fwapg
 #         database (PG* environment variables) for the snap example.
 # OUTPUT: inst/vignette-data/method.rds   one named list: pipeline, settings (with each where's resolved value),
 #         funnel, funnel_species, steps, picks, gradient_sensitivity, segment_at_site, site_gradient (#121: the measured
 #         site gradient against link's segment gradient, and the flips at every published gradient limit), examples,
 #         svg (flow, lineage), scope (#204: each published key's watershed groups, those with both outcomes, all
-#         caught and none caught, and its grade gate), meta (md5 of every source, written date, commit)
+#         caught and none caught, and its grade gate), outcomes (#291: one row per key with a summary, what the
+#         tuning found, from the helper behind research/tuning/README.md's table), meta (md5 of every source, written
+#         date, commit)
 # RUN:    Rscript data-raw/vignette_method.R   (from the repo root, after any rerun of 0230, 0310, 0320 or 0330, and
 #         after any change to the registers)
 # ---------------------------------------------------------------------------
@@ -557,13 +562,26 @@ if (!setequal(scope$key, thr_keys)) {
        paste(sort(thr_keys), collapse = ", "), ")")
 }
 
+# ---- what the tuning found, per key (#291) -------------------------------------------------------------------
+# the rows research/tuning/README.md's table formats, from the same helper, so the outcomes article and the research
+# pages read one source; the checks' verdicts are read from the tables they name, whose md5s the bundle pins below
+outcomes <- .knw_report_outcomes(".")
+tuned_keys <- outcomes$key[outcomes$tuned]
+f_outcomes <- c(file.path("data/tune", paste0(outcomes$key, "_summary.csv")),
+                file.path("data/tune", paste0(tuned_keys, "_tune.csv")),
+                file.path("data/tune", paste0(tuned_keys, "_grades_record.csv")),
+                file.path("data/tune", paste0(tuned_keys, "_honest.csv")),
+                file.path("data/tune", paste0(tuned_keys, "_smoke.csv")),
+                file.path("data/compare", paste0(tuned_keys, "_checks.csv")),
+                "data/compare/compare.csv")
+
 # ---- write ------------------------------------------------------------------------------------------------
 # git, not a list here, says which sources a clone has: an ignored one is checked only where it is present
-sources <- c(f_pipeline, f_settings, ledger, f_tune, f_records, f_compare, f_thr,
-             file.path("data/tune", paste0(setdiff(lim_sg$key, keys), "_tune.csv")),
-             file.path("data/tune", paste0(union(keys, scope$key), "_summary.csv")), f_fwa_tune, f_fwa_summ,
-             file.path(dir_out, "bulk_segments.rds"),
-             f_reconcile, unname(derived), f_sites, f_codes, f_fish)
+sources <- unique(c(f_pipeline, f_settings, ledger, f_tune, f_records, f_compare, f_thr,
+                    file.path("data/tune", paste0(setdiff(lim_sg$key, keys), "_tune.csv")),
+                    file.path("data/tune", paste0(union(keys, scope$key), "_summary.csv")), f_fwa_tune, f_fwa_summ,
+                    f_outcomes, file.path(dir_out, "bulk_segments.rds"),
+                    f_reconcile, unname(derived), f_sites, f_codes, f_fish))
 is_tracked <- vapply(sources, function(f) {
   is.null(attr(suppressWarnings(system2("git", c("ls-files", "--error-unmatch", f), stdout = TRUE, stderr = TRUE)),
                "status"))
@@ -577,6 +595,7 @@ out <- list(
   stability = fitted[, c("species_code", "stage", "seeds_n", "seeds_same_rec", "seeds_rec_in_region",
                          "honest_dev_rec", "honest_dev_default", "boot_rec_share")],
   scope = scope,
+  outcomes = outcomes,
   examples = list(kept = ex_kept, moved = ex_moved, far = ex_far, wsg = example_wsg, stages = stages),
   svg = svg,
   meta = list(written = format(Sys.Date()),

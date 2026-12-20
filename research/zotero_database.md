@@ -1,6 +1,6 @@
 # Reading Zotero's local database while Zotero runs
 
-**Verified:** 2026-10-31; cred's guard 2026-12-03; where the guard lives 2026-12-06 · **Issues:** #127 (built here),
+**Verified:** 2026-10-31; cred's guard 2026-12-03; where the guard lives 2026-12-06; rows before their files 2026-12-19 · **Issues:** #127 (built here), #440,
 #122 (where WAL mode was met), NewGraphEnvironment/cred#45 (cred's reads), #306 (`0150` moved to cred's guard), #337
 (`0280` moved to cred's guard) · **Produced by:** `data-raw/zotero_copy_check.R` (fixtures, interference, stress, live
 reads), on SQLite 3.53.3 through RSQLite and Python's `sqlite3`; cred 0.17.0
@@ -68,6 +68,25 @@ Each piece below was measured by removing it from the three scripts' guards as t
   rows where the database holds 10, still passing `quick_check`.
 - **The header change counter is no guard:** SQLite did not bump it per commit in Zotero's exclusive mode, and need
   not in WAL mode.
+
+## An attachment row can be there before its file
+
+Metadata sync brings an attachment's row; the file downloads separately, and was over an hour behind once (#374). Read
+from Zotero 10's sync code, and on the group library on 2026-12-18 and 2026-12-19:
+
+- `itemAttachments.storageHash` is **not** set from the server's metadata (`fromJSON` skips `md5`); it is written when
+  this client downloads or uploads the file. So a row waiting for its first download has no hash.
+- `syncState` is 1 (to download) or 4 (forced, a replaced file) while a download is owed, 2 (in sync) once done. A
+  download that finds no file on the server also ends at 2 (`zfs.js`), and a row never uploaded stays at 0.
+- Every hashless stored-file row then in the database (`linkMode` 0 or 1; 18, live or trashed) read `syncState` 2 with
+  no `md5` in the server JSON Zotero had cached: stubs from uploads that never finished. The 2,202 live PDFs of the group
+  library all had a hash and a file.
+
+So "Zotero expects no file here" is `storageHash IS NULL AND syncState IN (0, 2)`, which is what `0150` passes
+(`R/zot_check_files.R`, #440). A file replaced elsewhere is the other case: its row goes to 4 while the old file is still
+on disk, so `0150` stops on a row at 1 or 4 whether or not a file is there. Observed on 2026-12-19, during a run that uploaded 67 attachments: a row whose file had not arrived read hashless with
+`syncState` 1, and those whose files had arrived read hashed with 2. A row synced between an upload's item creation and
+its file's registration would read as a stub until the next sync.
 
 ## What a guarded copy cannot see
 
