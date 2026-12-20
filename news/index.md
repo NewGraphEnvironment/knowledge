@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.17.1
 
 - `fraser`’s scanned reports are searchable
   ([\#437](https://github.com/NewGraphEnvironment/knowledge/issues/437),

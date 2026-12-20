@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">knowledge</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.17.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -43,7 +43,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="knowledge-development-version">knowledge (development version)<a class="anchor" aria-label="anchor" href="#knowledge-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.17.1" id="knowledge-0171">knowledge 0.17.1<a class="anchor" aria-label="anchor" href="#knowledge-0171"></a></h2>
 <ul><li>
 <code>fraser</code>’s scanned reports are searchable (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/437" class="external-link">#437</a>, move 53 of <a href="https://github.com/NewGraphEnvironment/knowledge/issues/452" class="external-link">#452</a>): 67 PDFs with no text layer were OCRed and replaced in the group library, and the store is updated and pushed with 322 documents (was 255), every item record <code>ok</code>. They add 62 items no search of <code>fraser</code> reached, and <code>data/zotero_key_map.csv</code> and <code>data/corpus_tags.csv</code> gain their rows. Ten were OCRed without <code>--deskew</code>, with which each came out at 2 to 12 times the size (1,027 MB against 106 MB in all). One vector map (<code>GRMM2EGV</code>) gets no text and stays out.</li>
 <li>A store build or update stops on a PDF whose file has not downloaded (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/440" class="external-link">#440</a>, move 53 of <a href="https://github.com/NewGraphEnvironment/knowledge/issues/452" class="external-link">#452</a>). <code>scripts/0150-store.R</code> names every build-list PDF whose current file is not on the machine before cred reads any (<code>R/zot_check_files.R</code>). A stub left by a failed upload is named and passed, <code>ALLOW_MISSING_FILES=TRUE</code> passes the rest, and <code>ZOTERO_DIR</code> reads another Zotero data directory. Zotero writes an attachment’s hash only when the file is downloaded or uploaded, so the stub test reads <code>syncState</code> too.</li>
