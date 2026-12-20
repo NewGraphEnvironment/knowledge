@@ -261,7 +261,7 @@ column; the gap is a package helper; the direct test is a one-off; the measureme
       assert a contrast, not a verdict: with a distance effect added to `tests/testthat/helper-tune_sim.R` (as an
       option that leaves its default draws unchanged) the full curve's advantage over the no-distance curve is larger
       than with none.
-- [ ] `data-raw/exception_evidence_check.R`, run once at the branch's final code: for the seven fitted keys it reads
+- [x] `data-raw/exception_evidence_check.R`, run once at the branch's final code: for the seven fitted keys it reads
       the tune tables through the helper and refits each curve with and without distance on the published evidence
       (md5s held to each summary's `evidence_md5`), main fold seed. Control first: the with-distance refit must equal
       the summary's `dev_curve` to a relative 1e-6 for every key whose curve counts no unseen-level visit, and for a
