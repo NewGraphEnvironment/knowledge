@@ -25,9 +25,12 @@
 #' (`pick_flow`, `recommended_flow`; #80), on the same region: the region does
 #' not depend on the start, only which of its rules is nearest. With `extra = TRUE` the call also runs
 #' `n_boot` bootstrap resamples of groups (each rule's share in the region, and
-#' the share of resamples recommending each rule), a nested selection (the pick
-#' chosen on the other folds' held-out deviance and scored on each fold, against
-#' `default` and against the no-rule model) and the grid on `seeds_more` more
+#' the share of resamples recommending each rule), a nested selection (for
+#' each fold, every rule rescored on the other folds alone, each fit trained on
+#' all but one of them, the pick made on those scores and then scored on the
+#' fold from the main reading's fit, which was trained without it, against
+#' `default` and against the no-rule model; so no fit behind a fold's pick was
+#' trained on that fold, from #203) and the grid on `seeds_more` more
 #' fold seeds (each reporting its best, pick and recommended rule, whether
 #' `default` and the main reading's recommended rule are in its region, and the
 #' region's size).
@@ -51,7 +54,9 @@
 #'   columns, not the groups; #83), `"dense"` with one model-matrix column per
 #'   group (`stats::glm.fit()`). They give the same coefficients and deviances to
 #'   numerical tolerance; `"fe"` falls back to `"dense"` on a fold where a
-#'   nuisance level is a combination of groups.
+#'   nuisance level is a combination of groups, with no prior only: under a
+#'   finite `prior_sd` such a fold stops, naming the fold and the column,
+#'   because the dense fit takes no prior (#203).
 #' @param prior_sd `numeric(1)` the standard deviation, on the cloglog scale,
 #'   of a normal prior on every training fit's `data_set` and `era`
 #'   coefficients, `Inf` for none. The fit adds `b^2 / prior_sd^2` per
@@ -160,7 +165,8 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
   dimnames(group_dev) <- list(rownames(sw$Sw), grid$rule)
   out <- list(rules = res, folds = sw$fold, group_dev = group_dev, group_null = sw$null[rownames(sw$Sw)],
               # the settings the score depends on, compared by knw_tune_run() before a cache is read back
-              spec = list(fit = fit, prior_sd = prior_sd, seed = seed, folds = folds, d_floor = d_floor, extra = extra),
+              spec = list(fit = fit, prior_sd = prior_sd, seed = seed, folds = folds, d_floor = d_floor, extra = extra,
+                          nested = .tune_nested),
               population = c(visits_in = n_all, visits_modelled = nrow(d), detections = sum(y),
                              groups = nlevels(d$wsg), patterns = sum(u), not_converged = sum(!sw$conv)))
   if (extra) {
@@ -181,10 +187,20 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
     out$rules$boot_rec_share <- tabulate(recs, nrow(grid)) / n_boot
     out$rules$boot_rec_share_flow <- if (flow_start) tabulate(recs_flow, nrow(grid)) / n_boot else NA_real_
     out$boot_recs <- grid[recs, , drop = FALSE]
+    # nested selection (#203): fold k's rule is picked on the other folds alone, every rule rescored on their groups
+    # with each fit trained on all but one of them (the main fold map's other folds, not dealt again), its region,
+    # standard errors and convergence from those fits; it is then scored on fold k from the main reading's fit, which
+    # was trained without fold k. Before #203 the pick read the main reading's scores of the other folds, whose fits
+    # had been trained on fold k
     out$honest <- do.call(rbind, lapply(seq_len(folds), function(k) {
-      out_k <- which(sw$fold != k)
       in_k <- which(sw$fold == k)
-      pk_k <- .tune_pick(.tune_sel(sw$Sw, out_k), col, sw$conv, grid, d_floor)
+      fo_k <- sw$fold[sw$fold != k]
+      fo_k[] <- match(fo_k, sort(unique(fo_k)))
+      keep <- as.character(d$wsg) %in% names(fo_k)
+      d_k <- d[keep, , drop = FALSE]
+      d_k$wsg <- droplevels(d_k$wsg)
+      sw_k <- .tune_score_wsg(d_k, resp, lapply(pats, `[`, keep), seed, folds - 1L, cl, fit, prior_sd, fold_of = fo_k)
+      pk_k <- .tune_pick(.tune_sel(sw_k$Sw, seq_len(nrow(sw_k$Sw))), col, sw_k$conv, grid, d_floor)
       data.frame(fold = k, rule = grid$rule[pk_k[["recommended"]]], n_wsg = length(in_k),
                  dev_rec = sum(sw$Sw[in_k, col[pk_k[["recommended"]]]]),
                  dev_default = sum(sw$Sw[in_k, col[default_ix]]), dev_null = sum(sw$null[in_k]))
@@ -255,7 +271,7 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
 # held-out deviance per visit for one in/out pattern, with each fold's non-group training coefficients
 # (the nuisance terms and the rule; `NA` where aliased), which the smoke run's coefficient gate reads (#84).
 # `fit = "fe"` absorbs the groups (`.tune_glm_fe()`, #83) and falls back to the dense `glm.fit()` on a fold where
-# the two would drop different columns; `"dense"` is the model matrix with one column per group. `prior_sd` is the
+# the two would drop different columns, with no prior only (under one it stops, #203); `"dense"` is the model matrix with one column per group. `prior_sd` is the
 # normal prior on the `data_set` and `era` coefficients (a ridge inside the fit; `Inf` for none), which the dense fit
 # does not take.
 .tune_score_one <- function(x, folds, fit = "fe", prior_sd = 2.5) {
@@ -270,6 +286,13 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
     xt <- as.numeric(x[f$tr])
     ridge <- if (is.finite(prior_sd)) c(ifelse(f$pen, 1 / prior_sd^2, 0), 0) else NULL
     m <- if (fit == "fe") .tune_glm_fe(cbind(f$Xn, rule = xt), f$g, f$y, fam, ridge = ridge) else NULL
+    # the dense fit takes no prior, so a fold handed to it under one would be scored by another model than the
+    # method's: stop rather than score it (#203)
+    if (!is.null(m) && m$fallback && is.finite(prior_sd)) {
+      stop(sprintf(paste("fold %d: %s is a combination of the groups, which the fit that absorbs them drops and the",
+                         "dense fit keeps; the dense fit takes no prior, so the fold would be scored with no prior on",
+                         "the data-set and era terms"), k, paste(m$fallback_cols, collapse = ", ")), call. = FALSE)
+    }
     if (is.null(m) || m$fallback) {
       m <- suppressWarnings(stats::glm.fit(cbind(f$X, rule = xt), f$y, family = fam,
                                            control = stats::glm.control(maxit = 100)))
@@ -389,14 +412,16 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
   # the reference era is, and the fall-back on it cost chinook every fit twice over (2026-10-23)
   cand <- (dropped & !zero)[-p]
   fallback <- FALSE
+  fallback_cols <- character()
   if (any(cand)) {
     q <- qr(cbind(1, X[, -p, drop = FALSE]), tol = 1e-11)
     dense_drop <- logical(p - 1L)
     if (q$rank < p) dense_drop[q$pivot[-seq_len(q$rank)] - 1L] <- TRUE
-    fallback <- any(cand & !dense_drop)
+    fallback_cols <- colnames(X)[-p][cand & !dense_drop]
+    fallback <- length(fallback_cols) > 0L
   }
   list(coefficients = b, alpha = a, converged = conv, iter = iter, deviance = dev, penalty = penalty(ifelse(is.na(b), 0, b)),
-       fallback = fallback)
+       fallback = fallback, fallback_cols = fallback_cols)
 }
 
 # a held-out group's deviance per visit, its own intercept fitted over the visits' offsets. The
@@ -431,8 +456,9 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
 }
 
 # per-group held-out deviance for every distinct pattern, plus the no-rule model
-.tune_score_wsg <- function(d, resp, pats, seed, folds, cl, fit = "fe", prior_sd = 2.5) {
-  fold_of <- .tune_fold_of_wsg(d, resp, seed, folds)
+.tune_score_wsg <- function(d, resp, pats, seed, folds, cl, fit = "fe", prior_sd = 2.5, fold_of = NULL) {
+  # the folds dealt from the seed, or a given map (the nested check's other folds, #203)
+  if (is.null(fold_of)) fold_of <- .tune_fold_of_wsg(d, resp, seed, folds)
   fs <- .tune_fold_setup(d, resp, fold_of, folds)
   sc <- if (is.null(cl)) {
     lapply(pats, .tune_score_one, folds = fs, fit = fit, prior_sd = prior_sd)
@@ -448,6 +474,10 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
        unseen = sum(vapply(fs, `[[`, numeric(1), "unseen")),
        fold = fold_of[rownames(Sw)])
 }
+
+# how the nested check is made, recorded in the score's settings so a cache scored before #203, whose check read
+# scores from fits trained on the fold it scored, is rescored rather than read back
+.tune_nested <- "inner_folds"
 
 # best, SE and region over a set of groups (rows of Sw)
 .tune_sel <- function(Sw, ix) {

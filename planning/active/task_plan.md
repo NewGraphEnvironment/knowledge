@@ -170,27 +170,27 @@ is the acceptance; the setup the later phases need is done here.
 Changed by the review: moved ahead of batch 13; the nested design, its cost rule and its harness are stated; the score
 cache's `spec` gains a field; "the reference" is defined; the alignment check moves to Phase 4.
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 177 177-backlog-move-8-rides-the-next-retune-and --batch 23` (T from `soul_published_tree`). Any line but `FREE`, or a non-zero exit: build nothing of this batch, write the line under `## Open decisions` and stop.
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 177 177-backlog-move-8-rides-the-next-retune-and --batch 23` (T from `soul_published_tree`). Any line but `FREE`, or a non-zero exit: build nothing of this batch, write the line under `## Open decisions` and stop.
 - [ ] Before any edit, from the detached worktree: `data-raw/tune_score_nested_check.R` (new; it calls
       `knw_tune_run(extra = TRUE, smoke = FALSE)` with no grading, so it needs no database) scores the seven fitted
       keys on the published evidence and writes each key's scoring minutes and its `honest` rows to a log under
       `scripts/logs/habitat/`. This is the "before".
-- [ ] Unseen level, test first (`tests/testthat/test-tune_curve.R`): a held-out fold holding a data set or era the
+- [x] Unseen level, test first (`tests/testthat/test-tune_curve.R`): a held-out fold holding a data set or era the
       training folds lack gives those visits a zero contrast, as the scorer's held-out matrix does: the training
       factor's first level as the model codes it, not the curve's `ref` (the commonest data set and the latest era,
       `R/tune_curve.R:114-116`), which is close to today's behaviour under another name. Confirm against how the
       scorer builds its held-out matrix before writing the test. The result counts such visits
       (`unseen_level_visits`). Then `R/tune_curve.R:135-141`. The `code:` phrases `inst/method/settings.csv:59-60`
       holds in this file must each stay whole on one line.
-- [ ] `scripts/0320-tune-run.R` writes the curve's count to the summary as `curve_unseen_level_visits` (decision 5;
+- [x] `scripts/0320-tune-run.R` writes the curve's count to the summary as `curve_unseen_level_visits` (decision 5;
       under (b) it goes to the log line only). The scorer's own count is a column of `<key>_tune.csv`, not of the
       summary.
-- [ ] The fallback, test first (`tests/testthat/test-tune_score.R`): a forced fallback under a finite `prior_sd` stops
+- [x] The fallback, test first (`tests/testthat/test-tune_score.R`): a forced fallback under a finite `prior_sd` stops
       `.tune_score_one()` (`R/tune_score.R:273`) with the fold and column named. Force it with an unpenalised column
       aliased with the groups (for example `log_area` constant within each group). `prior_sd = Inf` keeps the dense
       refit. The companion case, a level carried by one group not setting `fallback`, is already tested
       (`test-tune_score.R:319-323`) and stays.
-- [ ] The nested check (decision 3; unanswered, nest), test first. For fold k: every rule is rescored on the other four
+- [x] The nested check (decision 3; unanswered, nest), test first. For fold k: every rule is rescored on the other four
       folds of the main fold map alone, each inner fit trained on three of them; the pick is made on those scores with
       `.tune_pick()`, its region, standard errors and convergence from the inner fits; the pick is then scored on fold
       k from the fit trained without it (`R/tune_score.R:184-191`). Tests: on simulated visits, a rule that leads only

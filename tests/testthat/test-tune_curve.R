@@ -100,3 +100,31 @@ test_that("the data-set and era terms carry the scorer's prior, so aliased level
   expect_lt(with_prior$heldout, none$heldout)
   expect_error(knw_tune_curve(s$d, pick, s$walks, folds, prior_sd = 0), "positive")
 })
+
+test_that("a held-out data set the training folds lack takes the zero contrast, as the scorer's, and is counted (#203)", {
+  s <- sim(seed = 5)
+  # the training mode (FDS) is not the first level (FDIS), and the data set moves use, so the two readings differ
+  set.seed(9)
+  s$d$data_set <- factor(ifelse(stats::runif(nrow(s$d)) < 0.75, "FDS", "FDIS"))
+  s$d$U[s$d$data_set == "FDS" & stats::runif(nrow(s$d)) < 0.3] <- 1L
+  pick <- data.frame(size_var = "mad", size_min = 0.5, grad_max = 0.07, exc_q = 3, exc_d = 1000)
+  folds <- knowledge:::.tune_fold_of_wsg(s$d, "U", 1, 5)
+  # half the visits of fold 1's groups were recorded under a data set no other fold holds
+  in1 <- which(folds[as.character(s$d$wsg)] == 1 & seq_len(nrow(s$d)) %% 2 == 0)
+  as_level <- function(lv) {
+    d <- s$d
+    x <- as.character(d$data_set)
+    x[in1] <- lv
+    d$data_set <- factor(x)
+    d
+  }
+  cv <- knw_tune_curve(as_level("NEW"), pick, s$walks, folds)
+  expect_identical(cv$unseen_level_visits, length(in1))
+  # fold 1's held-out score is the one with those visits read at the first level, not at the training mode (the
+  # other folds' scores move with the relabelling, since fold 1's visits train them)
+  expect_equal(sum(cv$heldout_fold), cv$heldout, tolerance = 1e-12)
+  at <- function(lv) knw_tune_curve(as_level(lv), pick, s$walks, folds)$heldout_fold[["1"]]
+  expect_equal(cv$heldout_fold[["1"]], at("FDIS"), tolerance = 1e-9)
+  expect_false(isTRUE(all.equal(cv$heldout_fold[["1"]], at("FDS"), tolerance = 1e-9)))
+  expect_identical(knw_tune_curve(s$d, pick, s$walks, folds)$unseen_level_visits, 0L)
+})

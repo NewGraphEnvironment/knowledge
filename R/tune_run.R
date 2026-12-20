@@ -230,9 +230,11 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
     # gradient, and a cache from before the record was scored on the Atlas line's, so it is rescored. The size
     # column (`cols[["mad"]]`), the width column and the walk's flow source (`src`) join it (#260): two readings
     # of one grid are two scores, and a cache from before the record names neither, so it is rescored
+    # and how the nested check is made (#203): a cache from before it records none, and its check read scores from fits
+    # trained on the fold it scored, so it is rescored
     spec <- list(fit = fit, prior_sd = prior_sd, seed = seed, folds = folds, d_floor = d_floor, extra = extra,
                  evidence = if (is.null(evidence_id)) NA_character_ else evidence_id, grad = cols[["grad"]],
-                 cols = cols[c("grad", "width", "mad")], src = src)
+                 cols = cols[c("grad", "width", "mad")], src = src, nested = .tune_nested)
     sc <- NULL
     if (!is.null(cache) && file.exists(cache)) {
       sc <- readRDS(cache)
