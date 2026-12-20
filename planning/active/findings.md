@@ -245,3 +245,5 @@ gate's reading). Batch 46's member check (`--skip 348,349`) printed nothing, rc 
   rescoring scripts blamed #203 for any failed check, where only the nested sum can move; it now prints only when that
   is the one difference (checked on three made-up failures). The `cache_dir` roxygen also lacked `evidence`; and
   `scripts/README.md` said every key is held to its `dev_curve`, where a key with an unseen-level visit is reported.
+- Round 5: clean, closing on an enumeration of 52 items (round 4's 46, re-verified where da406c74 touched their
+  source, and six new members). Verdict written: ended by enumeration, 5 rounds, inside a fix yes, reviewed da406c74.
