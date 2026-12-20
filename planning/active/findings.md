@@ -187,3 +187,25 @@ The curve tests use `tests/testthat/test-tune_curve.R`'s own `sim()`, given `b_d
 - The nested check's test cannot use the curve-style "rule leads only through fold k" construction (no simulated
   pattern discriminated); it holds instead that fold 1's pick is unchanged when fold 1's responses are shuffled within
   its groups, while the other folds' main scores move, and that each inner scoring sees only the other folds' groups.
+
+## Phase 2, 2026-12-20: the nested check before and after (#203)
+
+`data-raw/tune_score_nested_check.R`, 12 workers, both runs on a machine another session loaded (load 40 to 59 on 16
+cores), so the minutes carry that noise; the structural count is 25 fits per rule pattern before and 45 after (1.8x).
+
+| key | minutes before | after | recommended before | after | `default` | no rule |
+|---|---|---|---|---|---|---|
+| BT rear | 11.7 | 21.7 | 6174.93 | 6178.97 | 6296.59 | 6421.21 |
+| BT spawn | 0.6 | 1.1 | 420.15 | 428.83 | 428.49 | 424.58 |
+| CH rear | 4.9 | 9.6 | 1322.68 | 1329.22 | 1460.45 | 1509.26 |
+| CO rear | 4.1 | 7.9 | 4218.72 | 4203.96 | 4318.62 | 4418.29 |
+| GR rear | 1.4 | 2.5 | 915.12 | 918.64 | 897.86 | 906.44 |
+| ST rear | 2.4 | 3.9 | 447.82 | 460.40 | 397.50 | 439.25 |
+| WCT rear | 1.5 | 2.4 | 1451.98 | 1419.30 | 1428.76 | 1431.25 |
+| all keys | 26.5 | 49.2 | | | | |
+
+1.86x the before-minutes, under the plan's 3x: the nesting lands. The fallback guard stayed silent on every seed and
+inner fit of the seven keys. The before-run reproduces every published `<key>_honest.csv` total. 19 of the 35 fold
+picks changed. Against `default`, the check now points away from the pick for GR, ST and BT spawning (BT spawning
+flipped, by 0.34) and toward it for WCT (flipped, by 9.46); BT rear, CH and CO point toward it as before. No published
+pick moves; these columns change at the next promotion.

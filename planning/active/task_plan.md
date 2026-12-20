@@ -171,7 +171,7 @@ Changed by the review: moved ahead of batch 13; the nested design, its cost rule
 cache's `spec` gains a field; "the reference" is defined; the alignment check moves to Phase 4.
 
 - [x] Before building: `bash "$T/skills/_shared/members_check.sh" "$(git remote get-url origin)" 177 177-backlog-move-8-rides-the-next-retune-and --batch 23` (T from `soul_published_tree`). Any line but `FREE`, or a non-zero exit: build nothing of this batch, write the line under `## Open decisions` and stop.
-- [ ] Before any edit, from the detached worktree: `data-raw/tune_score_nested_check.R` (new; it calls
+- [x] Before any edit, from the detached worktree: `data-raw/tune_score_nested_check.R` (new; it calls
       `knw_tune_run(extra = TRUE, smoke = FALSE)` with no grading, so it needs no database) scores the seven fitted
       keys on the published evidence and writes each key's scoring minutes and its `honest` rows to a log under
       `scripts/logs/habitat/`. This is the "before".
@@ -199,15 +199,15 @@ cache's `spec` gains a field; "the reference" is defined; the alignment check mo
       check is nested, and `knw_tune_run()`'s cache check (`R/tune_run.R:233-258`) rescores a cache without it, with a
       test beside the existing cache tests in `test-tune_run.R`. `scripts/0320-tune-run.R:82-83`'s note on removing
       caches is corrected.
-- [ ] The "after": the same harness on the branch. Report per-key minutes before and after and the old against the new
+- [x] The "after": the same harness on the branch. Report per-key minutes before and after and the old against the new
       `honest` totals (grayling, steelhead and westslope cutthroat point away from the pick today). The fallback stop
       must stay silent on every seed and inner fit of the seven keys, or the key and fold are reported and the stop is
       not landed as written. Above three times the before-minutes summed over the keys: take the nesting back out,
       keep the measurement, write it under `## Open decisions` and go on with the other tasks.
-- [ ] Under decision 3 (b) instead: no change to the computation; `knw_tune_score()`'s documentation says what the
+- [x] Under decision 3 (b) instead: no change to the computation; `knw_tune_score()`'s documentation says what the
       check is, and the rewording of the article and the registers is written into #348's and #349's bodies as owed at
       the promotion (it stales `method.rds`).
-- [ ] `devtools::document()`; `NEWS.md` bullet.
+- [x] `devtools::document()`; `NEWS.md` bullet.
 
 ## Phase 3: Batch 13, promotion cargo (#72, #148, #63)
 
