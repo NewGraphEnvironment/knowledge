@@ -27,7 +27,7 @@ workers <- as.integer(Sys.getenv("WORKERS", max(1L, min(12L, parallel::detectCor
 link_repo <- Sys.getenv("LINK_REPO", "../link")
 keys <- strsplit(Sys.getenv("KEYS", "BT_rear,BT_spawn,CH_rear,CO_rear,GR_rear,ST_rear,WCT_rear"), ",")[[1]]
 stopifnot(grepl("^[a-z0-9_]+$", label), workers > 0)
-stamp <- format(Sys.Date(), "%Y%m%d")
+stamp <- format(Sys.time(), "%Y%m%d", tz = "UTC")
 path_txt <- file.path("scripts/logs/habitat", sprintf("%s_tune_score_nested_check-%s.txt", stamp, label))
 path_csv <- sub("\\.txt$", ".csv", path_txt)
 log_lines <- character()

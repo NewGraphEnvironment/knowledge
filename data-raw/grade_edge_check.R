@@ -14,7 +14,7 @@
 suppressMessages(library(readr))
 pkgload::load_all(quiet = TRUE)
 
-path_txt <- file.path("scripts/logs/habitat", paste0(format(Sys.Date(), "%Y%m%d"), "_grade_edge_check.txt"))
+path_txt <- file.path("scripts/logs/habitat", paste0(format(Sys.time(), "%Y%m%d", tz = "UTC"), "_grade_edge_check.txt"))
 log_lines <- character()
 say <- function(...) { log_lines <<- c(log_lines, sprintf(...)); message(sprintf(...)) }
 old_gate <- function(h) "ref_population" %in% names(h) && identical(h$ref_population, "stream_branch")

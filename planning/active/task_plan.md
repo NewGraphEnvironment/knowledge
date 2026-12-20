@@ -296,7 +296,7 @@ once; the owed list is completed; the backlog edit follows the precedent exactly
       rearing; the curve fits a subset and may count others. A gate that flips (bull trout spawning's published margin
       is 3.43, grayling's 16.23, and one visit can move 55.3) does not stop the build: it is reported in the PR and
       written into #348's and #349's bodies, since the published tables keep their verdicts until the regrade.
-- [ ] `research/bayesian_alignment.md` and `data-raw/bayesian_alignment_check.R`, after the last edit to any file under
+- [x] `research/bayesian_alignment.md` and `data-raw/bayesian_alignment_check.R`, after the last edit to any file under
       `R/`: the script holds every row of the choices table to its file and line, so run it and update every row it
       reports, not three. The rows `curve_unseen_mode`, `fallback_no_prior` and `honest_nesting` (`:302-307`) and the
       summary line (`:320`) say what the code does from this version and that the published tables predate it; each

@@ -25,7 +25,7 @@ schema <- Sys.getenv("SCHEMA", "fresh_default_minimal")
 groups <- strsplit(Sys.getenv("GROUPS", "VICT,LKEL"), ",")[[1]]
 link_repo <- Sys.getenv("LINK_REPO", "../link")
 stopifnot(grepl("^[a-z_0-9]+$", schema), all(grepl("^[A-Z]{4}$", groups)), length(groups) >= 2)
-path_txt <- file.path("scripts/logs/habitat", paste0(format(Sys.Date(), "%Y%m%d"), "_compare_fresh_check.txt"))
+path_txt <- file.path("scripts/logs/habitat", paste0(format(Sys.time(), "%Y%m%d", tz = "UTC"), "_compare_fresh_check.txt"))
 log_lines <- character()
 say <- function(...) { log_lines <<- c(log_lines, sprintf(...)); message(sprintf(...)) }
 pg <- function() DBI::dbConnect(RPostgres::Postgres(), bigint = "numeric")

@@ -27,7 +27,7 @@ pkgload::load_all(quiet = TRUE)
 options(warn = 1)
 
 dir_out <- "data/tune/exception"
-path_txt <- file.path("scripts/logs/habitat", paste0(format(Sys.Date(), "%Y%m%d"), "_exception_evidence_check.txt"))
+path_txt <- file.path("scripts/logs/habitat", paste0(format(Sys.time(), "%Y%m%d", tz = "UTC"), "_exception_evidence_check.txt"))
 log_lines <- character()
 say <- function(...) { log_lines <<- c(log_lines, sprintf(...)); message(sprintf(...)) }
 
