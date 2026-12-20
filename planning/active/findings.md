@@ -1,0 +1,38 @@
+# Findings — 0150: build and update take the PDF reader constraint only when the caller passes it (#447)
+
+## Issue context
+
+**If we do it:** a store built or updated without remembering the environment variable still reads its PDFs with the reader we checked. **If we never do:** the next build or update that omits it can run the words of two-column pages together, and nothing reports it.
+
+Since #430 every `0150` build and update needs `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"` (`research/pdf_reader.md`). No script sets it, because the version is meant to be held by `cred` (its open issue on the reader's version).
+
+### To decide
+
+- `scripts/0150-store.R` sets the constraint itself for `build` and `update` when the caller has not, and says so in its output; removed when cred's issue is done.
+- Or leave it to the command line and wait for cred.
+
+The one comment on the issue is the in-flight claim.
+
+## Exploration, 2026-12-20 (origin/main fcacff72)
+
+- `scripts/0150-store.R` sources `R/run_ledger.R`, `R/env_flag.R` and `R/zot_check_files.R`; `build` and `update` share one
+  block that calls `collection_keys()`, then `crd_store_build()` or `crd_store_update()`. No line names `UV_CONSTRAINT`.
+- No other script, test or package file calls `0150`.
+- cred's `main` sets no constraint: its `R/store.R` names `markitdown` only in documentation and in the message for
+  its `pdftools` fallback. Installed here: cred 0.17.0 (current), ragnar 0.4.0, uv 0.12.5.
+- cred reads a PDF `markitdown` cannot read with `pdftools::pdf_text()` and carries on, printing a message. So a
+  constraint that breaks `markitdown` does not stop a build.
+- `research/pdf_reader.md`: `ragnar` converts in `mirai` workers, which inherit the environment variable and do not see
+  a `reticulate::py_require()` in the calling script.
+
+## uv and the variable (probed 2026-12-20, uv 0.12.5, `uv pip compile`)
+
+- `UV_CONSTRAINT=<dir>/c.txt` resolves under the constraint.
+- A path holding a space fails: `error: File not found: <first part>`, so the variable is split on spaces.
+- A missing file fails: `error: File not found: <name>`.
+- `uv tool run`, which reticulate calls, gives the same answers (probed 2026-12-20): resolves under a good file, and
+  `File not found` for a missing file or a path holding a space.
+
+## Plan review, 2026-12-20
+
+`review-plan.md`: 0 blockers, 1 owner fork (open decision 1).
