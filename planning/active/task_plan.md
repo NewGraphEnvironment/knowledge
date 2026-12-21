@@ -88,13 +88,13 @@ revised after the Plan review (`review-plan.md`). The two content forks the owne
 - [x] `/code-check` on the helper diff now, before part E (review finding 4).
 
 **C. The outcomes article (#455)**
-- [ ] Rewrite the three `fdis_inside` sentences (bull trout, grayling, westslope cutthroat rearing) to name the half
+- [x] Rewrite the three `fdis_inside` sentences (bull trout, grayling, westslope cutthroat rearing) to name the half
   that failed, from `t7$checks`; guard each with a `stopifnot()` over both halves at the precision written.
-- [ ] Give the westslope cutthroat rearing section its life-history sentence citing the new row's key and page (or,
+- [x] Give the westslope cutthroat rearing section its life-history sentence citing the new row's key and page (or,
   on decision 2 (b), the sentence that none was found). Its numbers are typed, as the sibling sections' are, since
   `data/` is not in the built package and the article cannot read the evidence table; audit each against the row and
   the PDF page.
-- [ ] Check every other sentence the edit moves against `writing.md` (a number says what it is of; a sentence beside
+- [x] Check every other sentence the edit moves against `writing.md` (a number says what it is of; a sentence beside
   a value says the pattern).
 
 **D. The bibliography (#454) and one rerun**
