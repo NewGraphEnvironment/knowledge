@@ -250,7 +250,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 5 | #174 | 8, 9: timing table and NuSEDS, flow in windows (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/229 | — | — | — |
 | - [x] 6 | #175 | 10, 18: location error against flow resolution, the FDIS load's outputs (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/247 | A | — | opus |
 | - [x] 7 | #176 | 11: FISS parser, gradient and PINE (3 issues; batches 12 and 27 left unplaced at the gate, recorded in #176's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/249 | B | — | opus |
-| - [ ] 8 | #177 | 13, 23, 50: promotion cargo, tuning-code fixes, the comparison on current fresh (5 issues; batch 46, and the remainders of #63 and #148, left unplaced at the gate, recorded in #177's body) | open: the owner's word for the next full retune came at the 2026-12-04 pass's gate; #348's run waits on a link bundle that reads wet's discharge with the main-stem fill on the minimal network, #349's on link's re-model of its full build, and the promotion on the owner's word after the candidates | E | 12, 13, 19, 27, 32, 38, 43 | fable then opus |
+| - [x] 8 | #177 | 13, 23, 50: promotion cargo, tuning-code fixes, the comparison on current fresh (5 issues; batch 46, and the remainders of #63 and #148, left unplaced at the gate, recorded in #177's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/473 | E | 12, 13, 19, 27, 32, 38, 43 | fable then opus |
 | - [x] 9 | #178 | 14: fish-passage literature, the access track's first piece (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/237 | C | — | fable then opus |
 | - [x] 10 | #179 | 16, 22: library, keys and our own prose; OCR of the scanned PDFs (2 issues; two of batch 16's members and the rest of #13 left unplaced at the gate, recorded in #179's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/252 | C | 9 | opus |
 | - [ ] 11 | #180 | 17: report-priority pipeline for any group (3 issues) | **waiting** on Al's word to resume the report-priority work, parked 2026-09-04 | C | 10, 34, 36 | opus |
@@ -550,7 +550,7 @@ planning-method vignette if #1 is kept
 
 ### 13. Promotion cargo
 
-- [ ] Carried by move 8, #177; the remainders of #63 (the thresholds table's columns, and the evidence read against each species' prior) and #148 (the read of rainbow trout's and kokanee's outcomes) not done there: left unplaced at its gate (2026-12-20), which the next `/backlog-sweep` places
+- [x] Carried by move 8, #177; the remainders of #63 (the thresholds table's columns, and the evidence read against each species' prior) and #148 (the read of rainbow trout's and kokanee's outcomes) not done there: left unplaced at its gate (2026-12-20), which the next `/backlog-sweep` places (merged in https://github.com/NewGraphEnvironment/knowledge/pull/473)
 
 #63 (distance to a river: its evidence per species and the tie-break) and #148 (a test of a key's return from `not_modelled`; its second half waits on link un-pausing
 rainbow trout). #72 (reopened 2026-11-09: four readers still gate on the `ref_population` literal rather than the curve's
@@ -676,7 +676,7 @@ so they are rebuilt rather than updated. `peace`, a key-named store of local cop
 
 ### 23. Tuning-code fixes
 
-- [ ] Carried by move 8, #177
+- [x] Carried by move 8, #177 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/473)
 
 #203 (from #185's review): the curve gives a held-out visit's unseen data set or era the reference level, as the scorer
 does; `honest` is nested or renamed; a run stops when the scorer's no-prior fallback fires. None moves a published pick,
@@ -1128,7 +1128,7 @@ a new `data-raw/store_key_map.R`
 
 ### 50. The comparison on current fresh
 
-- [ ] Carried by move 8, #177
+- [x] Carried by move 8, #177 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/473)
 
 #355 (found by the Plan review of #323's plan, 2026-12-04): `knw_compare_rules()` builds each predicate through
 `fresh::frs_habitat_predicates(near_river_table = )` and passes no `near_river_lfid`, which fresh 0.54.0 and later
