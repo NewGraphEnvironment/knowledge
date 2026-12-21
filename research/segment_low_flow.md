@@ -3,7 +3,7 @@
 **Verified:** 2026-12-21 · **Issues:** #448 (this), #227 (the gauge table it reads), #42 (window flows on segments) ·
 **Produced by:** `data-raw/segment_low_flow_flag.R` → `data/segment_low_flow_gauges.csv`,
 `data/segment_low_flow_reach.csv`, `data/segment_low_flow_run.csv` and the log
-`scripts/logs/flow_window/20261221_segment_low_flow_flag.txt` (knowledge 4f4801b, wet 0.13.7 at 593877b with its
+`scripts/logs/flow_window/20261221_segment_low_flow_flag.txt` (knowledge 52d6e6e, wet 0.13.7 at 593877b with its
 catalogue of 2026-12-05 and catchment tree of 2026-12-04, HYDAT 2026-10-19; a second run gave byte-identical data tables and run record,
 `-rerun.txt`)
 

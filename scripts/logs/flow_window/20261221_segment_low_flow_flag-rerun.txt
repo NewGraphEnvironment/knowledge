@@ -1,5 +1,5 @@
-started: 2026-12-21T06:36:37Z 
-knowledge commit: 4f4801b406d89636955e4580490ed21b0b8d20fa 
+started: 2026-12-21T06:47:04Z 
+knowledge commit: 52d6e6e2c719d0300492f315981be5ee67d39e2f 
 wet: 0.13.7 593877b3ff07a8a005dd39aaf842461529ded52e 
   monthly flows: https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json built 2026-12-05T01:46:19Z ; 43 parts, digest 0f2f8a258b6a514c99f7dadace6c6135 
   catchment tree: https://fresh-bc.s3.us-west-2.amazonaws.com/catchment/fwa/v1/manifest.json built 2026-12-04T22:59:28Z ; BULK part, digest 9220187436a25ead3b353801f8db67c0 ; every part read matches its manifest 
@@ -170,7 +170,7 @@ segments whose trait_status is not own (their size class reads wet's area as giv
 
 model against the gauge at 08EE003's segment: September flow over the gauge's normal September mean, pcic_routed 1.60; wet_balance 5.11
   the gauge's normal is over its 19 normal Septembers; the model's over 1981-2010
-  beside wet's research/monthly_error.md at 593877b3ff07a8a005dd39aaf842461529ded52e (province-wide, at wet's calibration gauges): routed PCIC +17 % in July-August, high there in every size class (+11 to +33 %), and its lowest September a median 21 % above the observed one; the balance +14 to +33 % by season under 100 km2; it gives no September mean error
+  beside wet's research/monthly_error.md at 593877b3ff07a8a005dd39aaf842461529ded52e (province-wide, at wet's calibration gauges): routed PCIC +17 % in July-August, high there in every size class (+11 to +33 %); the balance +14 to +33 % by season under 100 km2; it gives no September mean error
 
 the class function passes its made-up frame (one row per outcome, a flow of 1, products of 1, NA flow, NA ratios)
 
@@ -220,4 +220,4 @@ km that change class between the gauge and size-class ratios (a class against no
   wet_balance, scaled flow: 18.996 km
 
 wrote data/segment_low_flow_gauges.csv 31 rows; data/segment_low_flow_reach.csv 32 rows; data/segment_low_flow_run.csv; data/flow_window/segment_low_flow.parquet 590 rows
-finished: 2026-12-21T06:37:05Z 
+finished: 2026-12-21T06:47:34Z 
