@@ -393,11 +393,15 @@ A report is reachable from more than one place; using only one axis misses repor
   refuses a `LOG` that exists, and writes none where a home or per-user temp path would survive, keeping the raw output
   and naming the line (#419). A log piped by hand is not sanitized; `tests/testthat/test-run_ledger.R` holds every log
   under `scripts/logs/rag/` from 20261016 to it
-- **Hold the PDF reader on every `build` and `update`:** `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"` before the
-  command. `ragnar` converts each PDF with the newest `markitdown`, and from 0.1.6 that runs the words of a two-column
-  page together (measured 2026-12-15, 0.1.6 to 0.1.10: one paper read as 4,863 words for 10,790). Nothing reports it:
-  the document count, the drops and `ACTION=check` all look right. A `query`, `check` or `push` reads no PDF. The
-  variable reaches `ragnar`'s worker processes, which a `py_require()` in the calling script does not
+- **`0150` holds the PDF reader for a `build` or `update`** (#447). `ragnar` converts each PDF with the newest
+  `markitdown`, and from 0.1.6 that runs the words of a two-column page together (measured 2026-12-15, 0.1.6 to 0.1.10:
+  one paper read as 4,863 words for 10,790). Nothing reports it: the document count, the drops and `ACTION=check` all
+  look right. With `UV_CONSTRAINT` unset, `0150` sets it to `scripts/uv_constraints.txt` and says so; the variable
+  reaches `ragnar`'s worker processes, which a `py_require()` in the calling script does not. A value you set is left as
+  it is, and the output says where no local file of it has a `markitdown` line. It stops where an entry of it,
+  `http(s)` URLs aside, is not a file at that path (split on spaces only; no `~`, no `file:` URL), or, with it unset,
+  where the checkout's path holds a space. A `query`, `check` or `push` reads no PDF. A build that calls `cred` another
+  way needs `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"` itself
 - Replaced `0150`/`0151` (build), `0155` (query) and `0157` (sync) in September 2026; `cred` 0.3.0. Every action needs
   cred 0.13.0 and refuses an older one (the item record; the read with the `-wal`, 0.12.0; the push, 0.9.0; the
   compacting update, 0.8.1; a key resolved inside one library, 0.5.0)
@@ -637,6 +641,13 @@ Seeds `data/life_history_timing.csv` from the fish-passage reporting template's
   NuSEDS date is made of and tests the candidate edge rules; both read the set through `data-raw/nuseds_dates_read.R`.
 - `data-raw/segment_window_flow.R` reads every complete window onto every FWA segment of its group (#42; ignored
   `data/flow_window/`); rerun it after a timing change.
+- `data-raw/segment_low_flow_flag.R` (#448) holds the upper Bulkley mainstem above the Morice to its 1 m³/s September
+  migration need: September at every BULK gauge of `data/window_low_flow_gauges.csv`, how often it runs under the need
+  at the Bulkley near Houston (08EE003), and each reach segment's class in a normal, typical and dry year on both of
+  wet's flows, as published and scaled to the gauge. It needs the database, HYDAT at the release
+  `data/window_low_flow_run.csv` names (`HYDAT=`), and stops unless it reproduces the window-mean figures of the
+  tracked chinook spawning rows of BULK's gauges; `LOG=` writes its log. `research/segment_low_flow.md` is the
+  write-up.
 - `data-raw/chinook_window_evidence.R`, then `data-raw/chinook_window_tune.R` (#226): the published evidence copied
   into ignored `data/fdis/derived_window/` with the rearing window's flow on every visit and a walk to the first
   river by its spawning-window flow (the first needs the database; `0310` is not run), then chinook rearing tuned on
