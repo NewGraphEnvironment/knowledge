@@ -53,6 +53,8 @@ pkgload::load_all(quiet = TRUE)
 options(warn = 1, width = 250)
 
 need_m3s <- 1
+# the commit of wet's research/monthly_error.md whose figures the log quotes beside the model's error at the gauge
+wet_monthly_error_sha <- "593877b3ff07a8a005dd39aaf842461529ded52e"
 gauge_id <- "08EE003"
 bulkley_blk <- 360873822
 morice_blk <- 360885316
@@ -92,7 +94,12 @@ wet_commit <- utils::packageDescription("wet")$RemoteSha
 if (is.null(wet_commit)) wet_commit <- ""
 catalog <- wet::wet_catalog()
 wet_built <- attr(catalog, "built")
-cat("wet:", wet_version, wet_commit, "; catalogue built", wet_built, "\nHYDAT release:", hydat_release,
+# the catchment tree wet::wet_segment_traits() reads by default (its URL is not exported); read here, passed to it and
+# recorded, since its upstream areas set every segment's size class
+traits_catalog <- wet::wet_catalog(getOption("wet.traits_catalog_url", wet:::wet_traits_catalog_url))
+traits_built <- attr(traits_catalog, "built")
+cat("wet:", wet_version, wet_commit, "; catalogue built", wet_built, "; catchment tree built", traits_built,
+    "\nHYDAT release:", hydat_release,
     "\nconstants from data/window_low_flow_run.csv: normal", run227$normal, "; min_normal", min_normal, "; min_p10",
     min_p10, "; min_frac", min_frac, "\n\n")
 
@@ -167,7 +174,7 @@ if (!isTRUE(st$on_reach[st$station_number == gauge_id])) {
   stop(gauge_id, "'s snap is not accepted on a reach segment", call. = FALSE)
 }
 gauge_area <- st$drainage_area_gross_km2[st$station_number == gauge_id]
-traits <- wet::wet_segment_traits(reach$linear_feature_id, groups = "BULK")
+traits <- wet::wet_segment_traits(reach$linear_feature_id, groups = "BULK", catalog = traits_catalog)
 if (!identical(as.integer(traits$linear_feature_id), reach$linear_feature_id)) {
   stop("wet's traits are not in the reach's order", call. = FALSE)
 }
@@ -354,9 +361,10 @@ factor_s <- gs$normal_mean / at_gauge
 cat(sprintf("\nmodel against the gauge at %s's segment: September flow over the gauge's normal September mean, %s\n",
             gauge_id, paste(sprintf("%s %.2f", sources, at_gauge / gs$normal_mean), collapse = "; ")))
 cat(sprintf("  the gauge's normal is over its %d normal Septembers; the model's over 1981-2010\n", gs$n_normal))
-cat("  beside wet's research/monthly_error.md at", wet_commit, "(province-wide, at wet's calibration gauges): routed",
-    "PCIC +17 % in July-August, high there in every size class (+11 to +33 %), and its lowest September a median 21 %",
-    "above the observed one; the balance +14 to +33 % by season under 100 km2; it gives no September mean error\n")
+cat("  beside wet's research/monthly_error.md at", wet_monthly_error_sha,
+    "(province-wide, at wet's calibration gauges): routed PCIC +17 % in July-August, high there in every size class",
+    "(+11 to +33 %), and its lowest September a median 21 % above the observed one; the balance +14 to +33 % by",
+    "season under 100 km2; it gives no September mean error\n")
 
 # --- the flag ------------------------------------------------------------------------------------------------------
 # a ratio is a fraction of normal; outcomes in order, each read only when the one before it is not met
@@ -465,7 +473,8 @@ for (k in grep("_pct_of_", names(gauge_out), value = TRUE)) gauge_out[[k]] <- ro
 utils::write.csv(gauge_out, "data/segment_low_flow_gauges.csv", row.names = FALSE, na = "")
 utils::write.csv(reach_tab, "data/segment_low_flow_reach.csv", row.names = FALSE, na = "")
 utils::write.csv(data.frame(knowledge_commit = commit, wet_version = wet_version, wet_commit = wet_commit,
-                            wet_catalog_built = wet_built, hydat_release = hydat_release, need_m3s = need_m3s,
+                            wet_catalog_built = wet_built, wet_traits_catalog_built = traits_built,
+                            hydat_release = hydat_release, need_m3s = need_m3s,
                             window = "09-01..09-30", gauge = gauge_id, reach_blue_line_key = bulkley_blk,
                             above_blue_line_key = morice_blk, reach_segments = nrow(reach),
                             reach_km = round(reach_km, 3), normal = run227$normal, min_normal = min_normal,

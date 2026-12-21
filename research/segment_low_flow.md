@@ -53,7 +53,7 @@ driest tenth every day does.
 ## Where along the reach the model puts it
 
 The reach is the Bulkley's blue line from the Morice's mouth to its top: 295 segments, 117 km, of which 102 km are
-river lines, 9 km lake and 6 km wetland. wet carries two modelled flows on every segment, PCIC's routed flow and its
+river lines, 9 km lake and 6 km wetland. wet carries two modelled flows on 293 of these segments, PCIC's routed flow and its
 own water balance, each a 1981–2010 mean of each month. A segment's September flow is held to the need in three
 years:
 
@@ -78,8 +78,9 @@ runs from there to about 43 km, and above that the reach is under 1 m³/s in a n
 the stretch below Buck Creek carries the gauge's own flow, so it reads as the gauge does (a typical September over
 1 m³/s, a dry one under), and everything above Buck Creek is under 1 m³/s in a normal September on routed flow and
 in at least a typical one on the balance. On the 102 km of river lines alone, routed flow as published puts 58.8 km
-under 1 m³/s in a normal September, 32.0 km in a typical one and 10.6 km only in a dry one. The 15 km of lake and
-wetland lines are under it in a normal September in every reading, bar 0.5 km of lake on the balance as published.
+under 1 m³/s in a normal September, 32.0 km in a typical one and 10.6 km only in a dry one. Of the 15 km of lake and
+wetland lines, 14.7 km are under it in a normal September in every reading but the balance as published, which puts
+0.5 km of lake under it only in a dry one; the other 0.3 km of lake has no flow.
 
 ## Why a dry year comes from the gauge, not from basin size
 
@@ -100,7 +101,8 @@ the gap can be years. Province-wide, wet's `research/monthly_error.md` gives rou
 August, high in every size class (11 to 33 %), and its lowest September 21 % above the observed one; it gives no
 September mean error. Here routed reads high by more than that, and the balance far more. So the published flows put
 less of the reach under the need than the gauge would: the scaled rows are the closer reading, and the balance as
-published, the one reading that leaves 43 km clear, is the furthest from the gauge.
+published, the only reading on the gauge's ratios that leaves any of the reach clear (42.7 km), is the furthest from
+the gauge.
 
 ## How it is built
 

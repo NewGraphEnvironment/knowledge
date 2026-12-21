@@ -641,7 +641,7 @@ Seeds `data/life_history_timing.csv` from the fish-passage reporting template's
   migration need: September at every BULK gauge of `data/window_low_flow_gauges.csv`, how often it runs under the need
   at the Bulkley near Houston (08EE003), and each reach segment's class in a normal, typical and dry year on both of
   wet's flows, as published and scaled to the gauge. It needs the database, HYDAT at the release
-  `data/window_low_flow_run.csv` names (`HYDAT=`), and stops unless it reproduces the tracked chinook spawning rows;
+  `data/window_low_flow_run.csv` names (`HYDAT=`), and stops unless it reproduces the tracked chinook spawning rows of BULK's gauges;
   `LOG=` writes its log. `research/segment_low_flow.md` is the write-up.
 - `data-raw/chinook_window_evidence.R`, then `data-raw/chinook_window_tune.R` (#226): the published evidence copied
   into ignored `data/fdis/derived_window/` with the rearing window's flow on every visit and a walk to the first

@@ -241,7 +241,7 @@ listed, and the wet issue of (b) and (c) moved past the merge.
 - [x] `NEWS.md`: one bullet under the development heading; no version change
 - [x] Added while writing: the new file's quotes are in `0280`'s checked form and the file joins its `QUOTED`
       list; all four verified against the PDF (`findings.md`)
-- [ ] Edit #448's body: tick the choice with what was decided and by whom, tick the monthly-error task with where it
+- [x] Edit #448's body: tick the choice with what was decided and by whom, tick the monthly-error task with where it
       was read, and link `research/segment_low_flow.md`
 
 ## Validation
