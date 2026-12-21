@@ -178,6 +178,10 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   timing group, approved days only; the summary per gauge and window against the 1981–2010 normal, with the group the
   gauge lies in and wet's lake-outlet flag; and the run record naming the HYDAT release and wet's commit;
   `data-raw/window_low_flow.R`, `research/window_low_flow.md`, #227),
+  `segment_low_flow_gauges.csv`, `segment_low_flow_reach.csv` and `segment_low_flow_run.csv` (September at every
+  gauge `window_low_flow_gauges.csv` lists under BULK; the km and segments of the upper Bulkley mainstem above the
+  Morice in each class against its 1 m³/s September need, per flow source and reading, never a flow per segment; and
+  the run record; `data-raw/segment_low_flow_flag.R`, `research/segment_low_flow.md`, #448),
   `gr_use.csv` (GR detection by gradient, channel width and MAD class on the tuning's own GR rearing population,
   effort-corrected, with stream-bootstrap intervals; `data-raw/grayling_use.R`, `research/grayling_habitat.md`, #140),
   `ch_rule_{tune,curves,flips,compare,checks,change}.csv` (the tuned CH rearing rule: every rule's held-out
@@ -264,7 +268,9 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `data/nuseds_reach_groups.csv` (tracked, keyed by `gfe_id`) names the group its reach lies in. Add a reach there
   when a review places it.
 - `data/flow_window/` — ignored: the window flow per FWA segment for every complete timing window
-  (`data-raw/segment_window_flow.R`, #42), both of wet's sources from one published build. `data/tune/flow_window/`
+  (`data-raw/segment_window_flow.R`, #42), both of wet's sources from one published build; and
+  `segment_low_flow.parquet`, the upper Bulkley's September flow and class per segment, source and reading
+  (`data-raw/segment_low_flow_flag.R`, #448). `data/tune/flow_window/`
   (tracked) holds #105's Phase 1 tables (`data-raw/chinook_window_flow.R`) and #226's Phase 2 (chinook rearing tuned
   on late-summer flow beside MAD: `ch_rear_{readings,pairs,verdict,tune_run}.csv` and a directory per reading, from
   `data-raw/chinook_window_tune.R`), which `0325`, `0330` and `knw_thresholds_table()` never read;
@@ -333,9 +339,10 @@ writes the store into a fresh file, the size a fresh build would be (NewGraphEnv
 updates left 32 to 76 % of their blocks free, `habitat_modelling` 3.6 GiB holding 0.9, and an updated store was rebuilt
 before its push); `scripts/README.md`'s `ACTION=update` bullet says what a rebuild reads that an update does not.
 
-Every build and update needs the PDF reader held, `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"`: from 0.1.6
-`markitdown`, which `ragnar` takes unpinned, runs the words of a two-column page together, and nothing reports it
-(#420; `scripts/README.md`).
+Every build and update needs the PDF reader held: from 0.1.6 `markitdown`, which `ragnar` takes unpinned, runs the
+words of a two-column page together, and nothing reports it (#420). `0150` holds it for `build` and `update`, setting
+`UV_CONSTRAINT` to `scripts/uv_constraints.txt` where the caller has not (#447, until cred holds the reader's version);
+a build that calls cred another way needs the variable itself (`scripts/README.md`).
 
 `crd_store_build()` reads the local `~/Zotero/zotero.sqlite`, takes the Better BibTeX citation keys it is given, and
 names each document by its attachment's path (`storage/<attachment key>/<file>`), which `crd_search()` resolves back to
