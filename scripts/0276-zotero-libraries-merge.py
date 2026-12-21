@@ -122,6 +122,13 @@ def sat_files(con, item_id):
                             fname=os.path.basename(p)))
         else:
             missing.append(akey)
+    # A stored attachment with no hash: a file still to download, or a stub Zotero holds no file for. Either way this
+    # run cannot carry it, so a row that would is refused (chosen()) rather than done short of it.
+    missing += [k for (k,) in con.execute("""
+            SELECT a.key FROM itemAttachments ia
+            JOIN items a ON a.itemID = ia.itemID LEFT JOIN deletedItems d ON d.itemID = a.itemID
+            WHERE (ia.parentItemID = ? OR ia.itemID = ?) AND d.itemID IS NULL
+              AND ia.linkMode IN (0, 1) AND ia.storageHash IS NULL ORDER BY a.key""", (item_id, item_id))]
     for akey, ctype, md5, path in con.execute("""
             SELECT a.key, ia.contentType, ia.storageHash, ia.path FROM itemAttachments ia
             JOIN items a ON a.itemID = ia.itemID LEFT JOIN deletedItems d ON d.itemID = a.itemID
@@ -144,8 +151,9 @@ def chosen(found, cell):
     want = [k for k in (cell or "").split(";") if k.strip()]
     gone = [k for k in missing if not want or k in want]
     if gone:
-        raise RuntimeError(f"linked file(s) {', '.join(gone)} resolve nowhere: find them under the base attachment "
-                           "folder, or name in `files` only those to carry, with `why`")
+        raise RuntimeError(f"file(s) {', '.join(gone)} are not on disk (a linked file found nowhere, or a stored one "
+                           "not downloaded or a stub): let Zotero download it, or name in `files` only those to "
+                           "carry, with `why`")
     if not want:
         return files
     have = {f["key"] for f in files}
@@ -340,10 +348,11 @@ def check(merges, triage):
             elif standalone:
                 try:
                     f = json.loads(r["fields"])
-                    if not (isinstance(f, dict) and f.get("itemType") and f.get("title")):
+                    if not (isinstance(f, dict) and f.get("itemType") and f.get("title")
+                            and all(isinstance(v, str) for v in f.values())):
                         raise ValueError
                 except ValueError:
-                    errs.append(f"{' '.join(k)}: `fields` is not a JSON object with itemType and title")
+                    errs.append(f"{' '.join(k)}: `fields` is not a JSON object of strings with itemType and title")
         elif r["action"] == "file":
             if t["verdict"] != "present" or not t["library9_key"]:
                 errs.append(f"{' '.join(k)}: file row, but the triage row is not a present naming its copy")

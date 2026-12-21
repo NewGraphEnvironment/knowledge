@@ -110,6 +110,10 @@ mandate; the merge stays with me.
 - Round 2 (`review-round2.md`): 2 findings, both inside round 1's fix: the key check's live side counted trashed
   items (now `items()`'s population; a fully trashed library stops), and a stale 0276 comment. Inside-a-fix found:
   the loop now ends only by an enumeration of the guards.
-- Next: round 3 asks for the mechanism and the enumeration of every guard the branch adds, then step 4b's verdict block,
+- Round 3 (`review-round3.md`): mechanism "absent reads as no file, and so as held"; a 23-row enumeration of every
+  guard, 4 rows whose populations differed, two findings: stored personal files with no hash (to download, or stubs)
+  read as no file; `check()` passed `fields` values `record()` cannot read. Fixed: the #440 stub rule in both scripts,
+  string-only `fields`. Both shown firing.
+- Next: round 4 re-walks the enumeration over the fixed code; it ends the loop if every row reads one population, then step 4b's verdict block,
   `/planning-archive`, `/gh-pr-push` (Closes #313; PR says why `0153` and `0275` stay group-only).
 

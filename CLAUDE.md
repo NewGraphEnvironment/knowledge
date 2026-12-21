@@ -429,7 +429,8 @@ still reads it, so an item added there that the central library does not hold co
 The personal library is triaged in the same file (#295, #313) and never retired: what our documents cite, its fish
 passage collection and its reports on BC freshwater fish were carried, and its reading stays where it is (`keep`).
 The triage refuses a personal library holding fewer than half the item keys it records (another account signed in),
-and a linked file found nowhere unless its `KNOWN_ABSENT` lists it.
+a linked file found nowhere unless its `KNOWN_ABSENT` lists it, and a stored file still to download (a stub, which
+Zotero holds no file for, is named and passed).
 `research/zotero_libraries.md` has the counts.
 
 ### Zotero access is local, except for filing

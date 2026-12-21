@@ -131,13 +131,15 @@ def doi(s):
     return re.sub(r"^(https?://(dx\.)?doi\.org/|doi:\s*)", "", s)
 
 
-def items(con, lib, unfound=None):
+def items(con, lib, unfound=None, stubs=None):
     """Live top-level items of one library: key, type, title, DOI, the md5 of each live PDF, and
     the md5 of each live stored file of any type.
 
     A standalone attachment is its own row, and its own file is its PDF (or its file). A linked
     file (linkMode 2) counts as a file when 0270's attachment_file() finds it, by the md5 of its
-    bytes; the key of each one found nowhere is appended to `unfound`."""
+    bytes; the key of each one found nowhere is appended to `unfound`. Given `stubs`, a stored file with no hash is
+    read too, as the store builds read it (R/zot_check_files.R, #440): one on disk is hashed, one still to download
+    (syncState 1 or 4) is appended to `unfound`, and a stub (syncState 0 or 2: Zotero holds no file) to `stubs`."""
     rows = con.execute("""
         SELECT i.itemID, i.key, t.typeName,
           (SELECT v.value FROM itemData d JOIN itemDataValues v ON v.valueID = d.valueID
@@ -179,6 +181,25 @@ def items(con, lib, unfound=None):
         files.setdefault(item_id, set()).add(h)
         if ctype == "application/pdf":
             pdf.setdefault(item_id, set()).add(h)
+    if stubs is not None:
+        for item_id, akey, path, ctype, sync in con.execute("""
+            SELECT COALESCE(ia.parentItemID, ia.itemID), a.key, ia.path, ia.contentType, ia.syncState
+            FROM itemAttachments ia
+            JOIN items a ON a.itemID = ia.itemID
+            LEFT JOIN deletedItems da ON da.itemID = ia.itemID
+            WHERE a.libraryID = ? AND da.itemID IS NULL AND ia.linkMode IN (0, 1) AND ia.storageHash IS NULL
+            ORDER BY a.key""", (lib,)):
+            p = z.attachment_file(path, akey, base)
+            if p:
+                h = md5_file(p)
+                files.setdefault(item_id, set()).add(h)
+                if ctype == "application/pdf":
+                    pdf.setdefault(item_id, set()).add(h)
+            elif sync in (1, 4):
+                if unfound is not None:
+                    unfound.append(akey)
+            else:
+                stubs.append(akey)
     return [dict(key=k, type=t, title=ti, doi=doi(d), pdf=sorted(pdf.get(i, ())), files=sorted(files.get(i, ())))
             for i, k, t, ti, d in rows]
 
@@ -350,11 +371,11 @@ def main():
             print(f"WARNING: retired {r['group_id']} {r['item_key']}: its central copy {r['library9_key']} no longer "
                   "holds a stored file", file=sys.stderr)
 
-    rows, titles, unfound = [], [], []
+    rows, titles, unfound, stubs = [], [], [], []
     for gid, lib in libs:
         if gid == CENTRAL:
             continue
-        for it in items(con, lib, unfound):
+        for it in items(con, lib, unfound, stubs if gid == USER else None):
             kind, k9, cands = match(it, idx)
             old = prior.get((str(gid), it["key"]), {})
             who = old.get("decided_by", "script") or "script"
@@ -394,7 +415,7 @@ def main():
 
     lost = sorted(set(unfound) - set(KNOWN_ABSENT))
     if lost:
-        sys.exit(f"{len(lost)} linked file(s) resolve nowhere ({', '.join(lost[:10])}): their items would read as "
+        sys.exit(f"{len(lost)} linked or still-to-download file(s) resolve nowhere ({', '.join(lost[:10])}): their items would read as "
                  "holding no file, and so as held; find them under the base attachment folder (0270's "
                  "base_attachment_path()), or list each in KNOWN_ABSENT with where it was looked for")
     out = render(rows)
@@ -409,7 +430,8 @@ def main():
           "holds no stored file")
     for line in readiness(rows, idx["with_file"]):
         print(line)
-    print(f"{len(unfound)} linked file(s) resolve nowhere, each listed in KNOWN_ABSENT")
+    print(f"{len(unfound)} linked file(s) resolve nowhere, each listed in KNOWN_ABSENT; {len(stubs)} stored "
+          f"attachment(s) of the personal library are stubs with no file ({', '.join(stubs)})")
     print(f"{len(rows)} items in {len(libs) - 1} live libraries (the personal library among them) and "
           f"{len({r['group_id'] for r in carried})} retired libraries; "
           f"{sum(r['match_kind'] == 'none' for r in rows)} unmatched, "
