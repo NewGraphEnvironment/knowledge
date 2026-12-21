@@ -128,7 +128,7 @@ revised after the Plan review (`review-plan.md`). The two content forks the owne
   checkout)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: the helper test fails with the column removed; `test-vignette-data.R` holds the bundle's
 `outcomes` to a fresh helper run; `test-tuning-report.R` holds the pages to a fresh run; the article's `stopifnot()`s
