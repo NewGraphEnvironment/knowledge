@@ -264,9 +264,9 @@ stopifnot(identical(part(t7["ST_rear", "rule_tuned"], 2), part(t7["ST_rear", "ru
 
 ## Westslope cutthroat trout rearing {#westslope-cutthroat}
 
-In the upper Kootenay, a monitoring program for young bull trout found gentle reaches of 0 to 2 % slope the commonest
-stream type where westslope cutthroat trout and bull trout rear, and judged moderately steep reaches of 2 to 4 % ideal
-for their juveniles [@cope2007UpperKootenay, p. 43].
+In the upper Kootenay, a monitoring program for young bull trout found that gentle reaches of 0 to 2 % slope were the
+commonest stream type where westslope cutthroat trout and bull trout rear, and judged moderately steep reaches of 2 to
+4 % ideal for their juveniles [@cope2007UpperKootenay, p. 43].
 
 The tuning sizes a stream by its flow (at least `r sub("^mad>=", "", part(t7["WCT_rear", "rule_tuned"], 1))` m³/s)
 instead of its width and raises the slope limit from
