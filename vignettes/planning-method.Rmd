@@ -50,7 +50,7 @@ nw <- function(v) if (v >= 1 && v <= 9 && v == round(v)) words[v] else n0(v)
 stopifnot(
   r$groups == 9, setequal(g$watershed_group_code, names(group_names)),
   matched + tried_unmatched + oc[["not-tried"]] == r$rows,
-  st$rows == sum(pl$standouts), st$rows == sum(pri), pri[["high"]] > pri[["moderate"]], st$other_table_ranked > 0,
+  st$rows == sum(pl$standouts), st$rows == sum(pri), pri[["high"]] > pri[["moderate"]], st$other_table_ranked > 0, st$crossing_rank_by_note == 0,
   g[top, "standouts"] > st$rows / 2
 )
 ```
@@ -77,8 +77,7 @@ A priority here is one row of such a report's crossing table that the report rec
 `r n0(st$rows)` on the map, `r n0(pri[["high"]])` are high and `r n0(pri[["moderate"]])` moderate. Each is the
 report's judgement, carried as the report gave it with only its wording made common. It is not a new assessment, and
 not a ranking of ours. Some reports also rate rows of their other tables high or moderate; only a crossing table's
-rows are priorities here, so we leave those off the priority layer, and a crossing table's row stays on it whatever
-work it recommends.
+rows are priorities here, so we leave those off the priority layer.
 
 The map is a GeoPackage, [`data/rag_priorities.gpkg`](https://github.com/NewGraphEnvironment/knowledge/blob/main/data/rag_priorities.gpkg)
 in this package's repository, in WGS 84 longitude and latitude. Its layer `rag_priorities` holds the priority rows and

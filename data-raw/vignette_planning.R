@@ -56,6 +56,13 @@ git <- function(...) {
 dirty <- git("status", "--porcelain", "--", f_self, f_rows, f_gpkg, f_code, f_recon)
 if (length(dirty)) stop("commit these first, so the bundle's commit is the code and data it ran: ",
                         paste(dirty, collapse = "; "))
+# the layer was written from this table: 0162 rewrites the GeoPackage on every run, so a table committed after the
+# layer's last commit (rows added, removed or changed) has not been through 0162, and every count of rows off the
+# layer would count what 0162 never saw
+last_commit <- function(f) git("log", "-1", "--format=%H", "--", f)
+if (system2("git", c("merge-base", "--is-ancestor", last_commit(f_rows), last_commit(f_gpkg))) != 0) {
+  stop(f_rows, " was committed after ", f_gpkg, ": rerun 0162 on it, commit its layer, then this script")
+}
 
 # ---- 0162's own functions, from its text ----
 code_env <- new.env()
@@ -91,6 +98,7 @@ d$rank <- rank_priority(d$priority)
 d$candidate <- !is.na(d$rank) & d$rank <= 2 & d$crossing_table
 if (any(d$matched & !d$tried)) stop("a skipped row is matched: 0161's skip and its output disagree")
 
+identical_rank <- function(a, b) (is.na(a) & is.na(b)) | (!is.na(a) & !is.na(b) & a == b)
 readings <- distinct(d, report_id, code)
 reread <- count(readings, report_id) |> filter(n > 1)
 
@@ -263,6 +271,10 @@ res <- list(
   unplaced = nrow(d) - nrow(sites),
   standouts = list(rows = nrow(stand), candidates = sum(d$candidate),
                    other_table_ranked = sum(!is.na(d$rank) & d$rank <= 2 & !d$crossing_table),
+                   # crossing-table rows whose rank a parenthetical note in the priority sets (rank_priority() reads
+                   # "(deactivation)" as low), which "recorded as high or moderate" would misdescribe
+                   crossing_rank_by_note = sum(d$crossing_table & grepl("\\(", d$priority) &
+                                                 !identical_rank(d$rank, rank_priority(trimws(sub("\\s*\\(.*$", "", d$priority))))),
                    candidates_not_placed = sum(d$candidate) - nrow(stand),
                    points = as.integer(n_distinct(xy_key(stand))),
                    by_priority = tibble(priority = c("high", "moderate"),
