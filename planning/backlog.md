@@ -301,7 +301,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 56 | #449 | 76: `0220`'s stamp on the parser's own files (1 issue) | open | Y | — | sonnet |
 | - [x] 57 | #447 | 77: `0150` holds the PDF reader on build and update (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/479 | W | — | sonnet |
 | - [x] 58 | #448 | 78: low flow on segments (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/481 | Q | — | fable then opus |
-| - [ ] 59 | #1 | 79: the planning-method article (1 issue) | open | R | 27 | opus |
+| - [x] 59 | #1 | 79: the planning-method article (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/488 | R | 27 | opus |
 | - [ ] 60 | #466 | 75: the articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article (2 issues) | open | R | 27 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
@@ -1747,7 +1747,7 @@ and August. Members: #448.
 
 ### 79. The planning-method article
 
-- [ ] Carried by move 59, #1
+- [x] Carried by move 59, #1 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/488)
 
 #1 (filed 2026-09-03; split from move 7, left out of move 17, carried in batch 38 of move 27 until that move's gate left
 it for this pass on 2026-12-17, as move 27's open pull request records): one public article,
