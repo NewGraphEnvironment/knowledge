@@ -10,11 +10,11 @@
 ### Resume
 
 ```
-Continue knowledge#1 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `1-planning-method-article-for-reports-to-p`,
+Continue knowledge#1 from its parked PWF baseline. Repo knowledge, branch `1-planning-method-article-for-reports-to-p`,
 parked 2026-12-20 by `/planning-init knowledge#1 park review`, branched from origin/main at fcacff7.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd <the knowledge checkout> && git fetch -q origin
 git worktree list | grep -F '[1-planning-method-article-for-reports-to-p]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-1 1-planning-method-article-for-reports-to-p and cd there
 git checkout 1-planning-method-article-for-reports-to-p   # fails: the branch is not on origin

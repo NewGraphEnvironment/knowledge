@@ -11,10 +11,13 @@ test_that("the planning bundle ships with the package", {
   expect_true(nzchar(vd("planning_method.rds")))
 })
 
-test_that("every source the planning bundle came from is unchanged since it was saved", {
+test_that("every source and script the planning bundle came from is unchanged since it was saved", {
   skip_if_not(has_src, "no source-tree data/ (installed package)")
   x <- readRDS(vd("planning_method.rds"))
-  expect_setequal(names(x$meta$md5), c("data/priority_farmed_all.csv", "data/rag_priorities.gpkg"))
+  # the two tables, the two scripts whose code it runs, and the bundle script itself
+  expect_setequal(names(x$meta$md5), c("data/priority_farmed_all.csv", "data/rag_priorities.gpkg",
+                                       "scripts/0161-priority-farm-reconcile.R", "scripts/0162-priority-spatialize.R",
+                                       "data-raw/vignette_planning.R"))
   for (f in names(x$meta$md5)) {
     expect_identical(unname(tools::md5sum(file.path(root, f))), unname(x$meta$md5[[f]]),
                      info = paste(f, "changed: rerun Rscript data-raw/vignette_planning.R"))
