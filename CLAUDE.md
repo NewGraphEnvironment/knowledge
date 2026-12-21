@@ -623,9 +623,9 @@ meaning per row, not a sample. Settled conventions:
   two rows sharing one quote, each noting the other. Copy a sibling's fields only after checking them: #36
   copied a wrong `region` from a sibling and fixed all three rows that share the sentence.
 
-A research file's quotes check in seconds with no evidence run: `EVIDENCE=` and `REGISTRY=` pointing at copies of
-the two tables cut to their header and first row, `QUOTED=<file> LOG=<scratch>`. It exits 1 on coverage; its `_research`
-log is the verdict (#309).
+A research file's quotes check in seconds with no evidence run: `ONLY=research QUOTED=<file> LOG=<scratch>` (#444)
+checks its quotes alone, writes only the `_research` log and exits 1 only on a quote. It refuses with no `LOG` (the day's
+committed log would be overwritten) and with `QUOTED` set but empty.
 
 The #29 archive holds the drafter brief and the two helper scripts (`scratch_keytext.py` extracts a
 group-library key's PDF text; `scratch_merge_drafts.py` merges family drafts onto the committed tables).

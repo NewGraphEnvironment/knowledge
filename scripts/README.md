@@ -228,7 +228,7 @@ data-raw/store_key_map.R  read fraser's documents from its item record, with eac
       (a rebuild over an existing local store needs OVERWRITE=TRUE; ACTION=push needs CONFIRM=TRUE to upload)
 0280  verify data/literature_evidence.csv and data/ip_model_registry.csv against their PDFs, and the
       model_id link between them (gate; read with knw_literature_read() / knw_ip_read()), and the quotes in
-      the research files QUOTED lists
+      the research files QUOTED lists (ONLY=research LOG=<csv>: the research quotes alone)
 ```
 
 ## Report discovery — four axes
@@ -804,7 +804,9 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   registry quote is. The file is read through cmark-gfm (`commonmark`), as GitHub renders it, and a quotation
   mark or an HTML quote outside that form, text in a blockquote outside a quote, code, a link or emphasis
   inside a quote, or a file with no quote fails (`<LOG>_research.csv`). `EVIDENCE=`, `REGISTRY=`, `QUOTED=` and `LOG=` check drafts
-  without touching the committed logs.
+  without touching the committed logs. `ONLY=research` with `LOG=` checks the research files' quotes alone (#444):
+  it skips the evidence rows, the registry quotes, the model links, the timing sources and the four grids, writes only
+  `<LOG>_research.csv`, and refuses with no `LOG` and with `QUOTED` set but empty.
 - Logs: `scripts/logs/habitat/`.
 
 <br>

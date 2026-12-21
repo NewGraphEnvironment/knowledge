@@ -71,7 +71,7 @@ decisions, 2026-12-20, open to the owner at that gate.
 
 **`0280`'s research-only mode (#444)**
 
-- [ ] `scripts/0280-literature-verify.R`: `ONLY=research` as decided above; header comment and its usage line say
+- [x] `scripts/0280-literature-verify.R`: `ONLY=research` as decided above; header comment and its usage line say
   what it checks and skips; an unknown `ONLY` stops before any work.
 - [ ] Prove it, each run's exit status and the files it wrote recorded in `findings.md`:
   - `ONLY=research QUOTED=research/coho_incubation.md LOG=<scratch>` exits 0 in seconds (timed with `date -u`;
@@ -80,7 +80,7 @@ decisions, 2026-12-20, open to the owner at that gate.
   - `ONLY=bogus`, `ONLY=research` with no `LOG`, and `ONLY=research QUOTED=` each exit non-zero and write no log;
   - the full mode is unchanged: the full run (below) diffed against the 20261215 logs differs only at row 1027's
     and the new row's lines, and at what the research-file edits changed.
-- [ ] The instructions file's stub-table paragraph and both of `scripts/README.md`'s `0280` entries (the run-order
+- [x] The instructions file's stub-table paragraph and both of `scripts/README.md`'s `0280` entries (the run-order
   listing and the "0270 / 0280" section's gate bullet) describe `ONLY=research`.
 
 **Row 1027's note (#442)**

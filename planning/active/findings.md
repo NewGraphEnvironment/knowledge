@@ -40,3 +40,18 @@ move, with a person present, or left to a later store sitting.
 - Rows 1027 and 1036 are cited only in research/flow_requirements.md (by row); neither tests nor the baselines register pin them.
 - 0280 OCRs with ocrmypdf --force-ocr, so a garbled text layer is no bar to an ocr row.
 - Stale installs relevant here: link 0.78.1 (0.112.4 released), kept; cred current.
+
+## `0280 ONLY=research` proofs (2026-12-21)
+
+Scratch dir: the session scratchpad's `p1/`. Each run from the repo root.
+
+| run | exit | wrote |
+|---|---|---|
+| `ONLY=research QUOTED=research/coho_incubation.md LOG=p1/inc.csv` | 0 (15:19:24 to 15:19:32 UTC, 8 s; 43 quotes `verified_text`) | `p1/inc_research.csv` only |
+| same, on a copy with line 35's "dependent on temperature" changed to "dependent on oxygen" | 1, naming line 35 `sandercock1991LifeHistory` `quote_not_found` | `p1/broken_research.csv` only |
+| `ONLY=bogus LOG=p1/bogus.csv` | 1, "ONLY=bogus is not a mode" | nothing |
+| `ONLY=research` (no `LOG`) | 1, "needs LOG=<csv>" | nothing |
+| `ONLY=research QUOTED= LOG=p1/empty.csv` | 1, "QUOTED set but empty" | nothing |
+
+`git status scripts/logs` was clean after all five. The full mode's proof (its logs against the 20261215 ones) waits
+for the full run at the end of the phase.
