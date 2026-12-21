@@ -1,7 +1,8 @@
 # How the tuning method stands against Bayesian practice
 
-**Verified:** 2026-12-05 (folded, #263: the code re-read at this commit and the unkeyed choices' lines brought current;
-the gate's figures are the minimal network's run, read 2026-11-14) · **Issues:** #185 (this review), #263 (fold); the
+**Verified:** 2026-12-20 (#203 in move 8, #177: the three choices it changed re-read and every unkeyed choice's line
+brought current; the rest as folded 2026-12-05, #263; the gate's figures are the minimal network's run, read
+2026-11-14) · **Issues:** #185 (this review), #263 (fold); the
 store is #95's; it scopes #186 and #203 and feeds the methodology article (#93) and the article on Bayesian practice
 (#204) · **Produced by:** the code at this commit, read line by line; the `statistics` store (McElreath 2020 and Gelman
 et al. 2013, searched through cred); every quote that cites a page checked on that page by
@@ -30,9 +31,9 @@ own visits, so the score asks "within a group, does the rule put fish where they
 a new group hold?": the right question for a rule that ranks streams. The prior is a penalty that finds one best value,
 not a posterior, and thresholds are reported as a pick and a range, not a distribution.
 
-**What to change.** The curve treats a sampling level unseen in training differently from the scorer, and the
-"nested" selection check is not nested; neither moves a published pick, and a guard would make sure the scorer never
-drops its prior (#203). A third, the rules reading a gradient that depended on where fish were caught, was answered by
+**What changed.** From knowledge 0.18.0 the curve reads a sampling level unseen in training at the scorer's reference,
+the "nested" selection check is nested, and a run stops if the scorer would drop its prior (#203); none moves a
+published pick, and the published tables predate all three until the next retune. A fourth, the rules reading a gradient that depended on where fish were caught, was answered by
 the move to link's minimal network (#120). #186's pooled curve could use the groups the scorer drops for holding one
 outcome (66 of the 111 groups chinook rearing's visits fall in).
 
@@ -73,9 +74,8 @@ flatters the winner:
 
 > "when these methods are used to choose a model selection, the predictive performance estimate of the selected model is biased due to the selection process." (gelman_etal2013Bayesiandata, p. 182)
 
-The nested check (`honest`) was meant to measure that and is not nested: fold *k*'s pick reads scores from fits that
-trained on fold *k*. BDA3's remedy is "another level of cross-validation" (gelman_etal2013Bayesiandata, p. 182). **Should change**: nest it or
-describe it as what it is; only the check moves. The bootstrap resamples groups of the fixed scores and refits nothing,
+The nested check (`honest`) was meant to measure that and, until knowledge 0.18.0, was not nested: fold *k*'s pick read
+scores from fits that trained on fold *k*. BDA3's remedy is "another level of cross-validation" (gelman_etal2013Bayesiandata, p. 182). From 0.18.0 each fold's pick is made from the other four folds' scores alone, scored on inner folds (**aligned**); the published tables predate it. The bootstrap resamples groups of the fixed scores and refits nothing,
 so it measures the choice's stability given the scores (**differs**).
 
 ### Is the prior a prior? (Rethinking ch. 4, 7, 11; BDA3 ch. 13, 16)
@@ -104,7 +104,8 @@ constant). A prior on a link scale is best checked on the outcome scale, since
 
 and no such check was run (#186 takes it). The scorer's fallback to `stats::glm.fit`, which takes no prior, is out of
 reach of the penalised terms, because the ridge gives each data-set or era column a pseudo-row of its own; only an
-unpenalised column aliased with the groups could reach it. A guard would make that a check (#203).
+unpenalised column aliased with the groups could reach it. From knowledge 0.18.0 that is a check: under the prior such a
+fold stops the run, naming the fold and the column (#203).
 
 ### Fixed or pooled groups? (Rethinking ch. 13; BDA3 ch. 5, 15)
 
@@ -201,9 +202,9 @@ is named in its text, and its settings and unkeyed choices carry their own verdi
 | 4 | How much water each stream carries | A modelled flow read as measured (Rethinking ch. 15). | differs |
 | 5 | Joining each site to its segment | Joins the inputs and each species' presence where link expects it. Access reads barriers before observation overrides and range is link's table per group, so neither is decided by the visit's catch; an absence blocked by another code is dropped, which removes recorded zeros only, some of which may be the species under a looser name: complete-case analysis (Rethinking pp. 499, 503). | differs |
 | 6 | Candidate habitat definitions | A set of candidate models compared out of sample, as Rethinking ch. 7 asks; the larger the set, the more the winner's score flatters it (BDA3 p. 182), and the grid is that set (the bias of choosing among it is step 7's). | aligned |
-| 7 | Scoring and choosing | Whole groups held out and the SE of a difference taken over groups (aligned); a plug-in deviance with each held-out group's intercept refit on its own outcomes, fixed group intercepts, a one-SE width, and a pick by nearness to `default` inside the region (differs, each defensible), with the region anchored on the best score, which choosing among thousands of rules flatters (BDA3 p. 182; step 8's nested check would measure it, and is not nested); since the tuning moved to the minimal network no cut the rules' gradient reads is made at a fish record, though a visit with fish still sits at a cut slightly more often (3.4 % against 3.0 %; `gradient_col`, #120). | differs |
-| 8 | Checking the choice is not luck | Other fold seeds (aligned); a bootstrap of fixed scores, which measures stability, not estimation uncertainty (differs); and a nested check that is not nested (should change, `honest_nesting`). | differs |
-| 9 | A curve and a grade | Groups pooled as a REML random effect and smooths penalised (aligned), graded at the average group (aligned); scored by refit intercepts on an outcome-selected set of groups, and gated by a point comparison on the folds that chose its variables (differs); an unseen sampling level handled unlike the scorer (should change, `curve_unseen_mode`). | differs |
+| 7 | Scoring and choosing | Whole groups held out and the SE of a difference taken over groups (aligned); a plug-in deviance with each held-out group's intercept refit on its own outcomes, fixed group intercepts, a one-SE width, and a pick by nearness to `default` inside the region (differs, each defensible), with the region anchored on the best score, which choosing among thousands of rules flatters (BDA3 p. 182; step 8's nested check measures it from knowledge 0.18.0, and the published tables' check was not nested); since the tuning moved to the minimal network no cut the rules' gradient reads is made at a fish record, though a visit with fish still sits at a cut slightly more often (3.4 % against 3.0 %; `gradient_col`, #120). | differs |
+| 8 | Checking the choice is not luck | Other fold seeds (aligned); a bootstrap of fixed scores, which measures stability, not estimation uncertainty (differs); and a nested check, nested from knowledge 0.18.0 (aligned, `honest_nesting`; the published tables predate it). | differs |
+| 9 | A curve and a grade | Groups pooled as a REML random effect and smooths penalised (aligned), graded at the average group (aligned); scored by refit intercepts on an outcome-selected set of groups, and gated by a point comparison on the folds that chose its variables (differs); an unseen sampling level read as the scorer reads it from knowledge 0.18.0 (aligned, `curve_unseen_mode`; the published tables predate it). | differs |
 | 10 | Running the habitat definitions on `link`’s streams | Regenerates link's flags under each rule: no inference, apart from the lift's bootstrap of placed record locations (`cmp_n_boot`). | no bearing |
 | 11 | Publishing | Publishes a pick, its region's range and a 1.96 reading, not a distribution of thresholds (Rethinking ch. 3's summaries of a posterior). | differs |
 
@@ -291,24 +292,24 @@ when that line no longer holds the code it names or the code appears elsewhere i
 
 | choice | where | what it does, against the books | verdict |
 |---|---|---|---|
-| `response_presence` | `R/tune_run.R:319` | The rearing response is whether the species was caught at the visit; a miss reads as an absence (Rethinking p. 499). | differs |
-| `population_gate` | `R/tune_run.R:316` | Visits outside link's range for the species (a fixed table per group) or with a blocked absence are left out (the barrier filter on the next line is `barrier_natural`). Only the blocked absence turns on the catch: it drops recorded zeros only, some of which may be the species under a looser name (Rethinking pp. 499, 503). | differs |
-| `cloglog_link` | `R/tune_score.R:262` | A binomial GLM with a complementary log-log link: a hazard reading, natural for detection with effort. BDA3 names it a standard link (p. 407); neither book fits it. The GLM frame is Rethinking ch. 10's. | aligned |
-| `log_area_free` | `R/tune_score.R:230` | Effort as a free, unpenalised coefficient, not an offset: the hypothesis that the catch rate per square metre changes with the area fished (Rethinking p. 357). | differs |
-| `one_outcome_groups` | `R/tune_score.R:207` | Groups whose visits all caught the species, or none did, are dropped before scoring and before the curve: under fixed intercepts they inform nothing, under pooling they would. | differs |
-| `stratified_folds` | `R/tune_score.R:217` | Groups are ranked by detections and dealt to folds in shuffled blocks, so the folds hold similar numbers of detections: a design choice for the score's variance. | no bearing |
-| `heldout_intercept` | `R/tune_score.R:429` | Each held-out group refits its intercept on its own outcomes before its deviance is taken: a score conditional on the group's base rate (Rethinking p. 426). | differs |
-| `prob_clamp` | `R/tune_score.R:416` | Probabilities held inside 10⁻¹² of 0 and 1, capping one visit's deviance: a numerical guard, and the smoke run stops a key with any visit at the cap. | no bearing |
-| `fallback_no_prior` | `R/tune_score.R:273` | A fold where the absorbed fit drops a column the dense fit keeps is refit by `glm.fit`, without the prior; under the prior only an unpenalised column aliased with the groups can send it there, so in the published configuration it does not fire through the data-set or era terms. A guard would make that checked (#203). | no bearing |
-| `unseen_reference` | `R/tune_score.R:240` | In the scorer a held-out visit whose data set or era training lacked takes the reference level: a zero contrast, the mean of the zero-centred prior on that contrast. One such visit in the scorer's population on the full-network run before the promotion (westslope cutthroat rearing), none in the other six keys; not recounted on the minimal network's run. | aligned |
-| `curve_unseen_mode` | `R/tune_curve.R:139` | In the curve the same visit takes training's commonest level, so the gate's two sides treat it differently; the scorer's reference is the prior's mean (#203). The curve's own count of such visits is not recorded. It matters only where a held-out group mixes seen and unseen levels (a level constant within a group is absorbed by its intercept). | should change |
-| `se_formula` | `R/tune_score.R:457` | √(groups) × the sd of per-group differences from the best: Rethinking's SE of a difference (p. 227) with the group as unit. | aligned |
-| `pick_nearest_default` | `R/tune_score.R:464` | Inside the region, the rule with the fewest departures from `default`: a preference the scores do not make (#141). | differs |
-| `honest_nesting` | `R/tune_score.R:187` | Fold *k*'s pick reads scores from fits that trained on fold *k*, so the check is not nested: nest it, or describe it as what it is (#203). | should change |
-| `boot_no_refit` | `R/tune_score.R:173` | Resamples groups of the fixed score matrix and re-picks, refitting nothing. | differs |
-| `curve_group_effect` | `R/tune_curve.R:104` | The group as a random effect by REML: partial pooling with its variance estimated, not integrated (Rethinking ch. 13; BDA3 ch. 5). | aligned |
-| `curve_reference` | `R/tune_curve.R:114` | The curve and grade are read at the median effort, the commonest data set and the latest era: a reference point, a convention. | no bearing |
-| `grade_gate` | `R/tune_run.R:290` | Grades withheld when the curve's held-out deviance is no lower than no rule's on the same visits: a point comparison, a tie withholds. | differs |
+| `response_presence` | `R/tune_run.R:323` | The rearing response is whether the species was caught at the visit; a miss reads as an absence (Rethinking p. 499). | differs |
+| `population_gate` | `R/tune_run.R:320` | Visits outside link's range for the species (a fixed table per group) or with a blocked absence are left out (the barrier filter on the next line is `barrier_natural`). Only the blocked absence turns on the catch: it drops recorded zeros only, some of which may be the species under a looser name (Rethinking pp. 499, 503). | differs |
+| `cloglog_link` | `R/tune_score.R:278` | A binomial GLM with a complementary log-log link: a hazard reading, natural for detection with effort. BDA3 names it a standard link (p. 407); neither book fits it. The GLM frame is Rethinking ch. 10's. | aligned |
+| `log_area_free` | `R/tune_score.R:246` | Effort as a free, unpenalised coefficient, not an offset: the hypothesis that the catch rate per square metre changes with the area fished (Rethinking p. 357). | differs |
+| `one_outcome_groups` | `R/tune_score.R:223` | Groups whose visits all caught the species, or none did, are dropped before scoring and before the curve: under fixed intercepts they inform nothing, under pooling they would. | differs |
+| `stratified_folds` | `R/tune_score.R:233` | Groups are ranked by detections and dealt to folds in shuffled blocks, so the folds hold similar numbers of detections: a design choice for the score's variance. | no bearing |
+| `heldout_intercept` | `R/tune_score.R:454` | Each held-out group refits its intercept on its own outcomes before its deviance is taken: a score conditional on the group's base rate (Rethinking p. 426). | differs |
+| `prob_clamp` | `R/tune_score.R:441` | Probabilities held inside 10⁻¹² of 0 and 1, capping one visit's deviance: a numerical guard, and the smoke run stops a key with any visit at the cap. | no bearing |
+| `fallback_no_prior` | `R/tune_score.R:291` | A fold where the absorbed fit drops a column the dense fit keeps would be refit by `glm.fit`, without the prior; under the prior only an unpenalised column aliased with the groups can send it there. From knowledge 0.18.0 such a fold stops the run with the fold and column named, so the method never scores a fold without its prior (#203); the published tables predate the guard. | aligned |
+| `unseen_reference` | `R/tune_score.R:256` | In the scorer a held-out visit whose data set or era training lacked takes the reference level: a zero contrast, the mean of the zero-centred prior on that contrast. One such visit in the scorer's population on the full-network run before the promotion (westslope cutthroat rearing), none in the other six keys; the same on the minimal network's run, the published one (`unseen_level_visits` in each `data/tune/<key>_tune.csv`). | aligned |
+| `curve_unseen_mode` | `R/tune_curve.R:155` | From knowledge 0.18.0 the curve reads a held-out visit at a level training lacked at the training factor's first level, the zero contrast the scorer gives it, and counts such visits (`curve_unseen_level_visits` in the summary); before, it took training's commonest level, so the gate's two sides treated it differently. It matters only where a held-out group mixes seen and unseen levels. The published tables predate it (#203). | aligned |
+| `se_formula` | `R/tune_score.R:487` | √(groups) × the sd of per-group differences from the best: Rethinking's SE of a difference (p. 227) with the group as unit. | aligned |
+| `pick_nearest_default` | `R/tune_score.R:494` | Inside the region, the rule with the fewest departures from `default`: a preference the scores do not make (#141). | differs |
+| `honest_nesting` | `R/tune_score.R:203` | From knowledge 0.18.0 fold *k*'s pick is made on the other folds alone, every rule rescored there on fits that never saw fold *k*, and scored on fold *k* from a fit trained without it: the check is nested (#203). The published tables' nested-check columns predate it. | aligned |
+| `boot_no_refit` | `R/tune_score.R:179` | Resamples groups of the fixed score matrix and re-picks, refitting nothing. | differs |
+| `curve_group_effect` | `R/tune_curve.R:114` | The group as a random effect by REML: partial pooling with its variance estimated, not integrated (Rethinking ch. 13; BDA3 ch. 5). | aligned |
+| `curve_reference` | `R/tune_curve.R:124` | The curve and grade are read at the median effort, the commonest data set and the latest era: a reference point, a convention. | no bearing |
+| `grade_gate` | `R/tune_run.R:294` | Grades withheld when the curve's held-out deviance is no lower than no rule's on the same visits: a point comparison, a tie withholds. | differs |
 | `grade_average_group` | `R/grade.R:64` | The grade leaves the group effect out: Rethinking's average actor (p. 428), an average cluster, right for comparing segments across groups. | aligned |
 
 
@@ -316,12 +317,12 @@ when that line no longer holds the code it names or the code appears elsewhere i
 
 Each item is an issue, planned and reviewed on its own.
 
-- **Make the curve take the reference for an unseen level, guard the fallback, and nest the nested check or describe
-  it as what it is** (`curve_unseen_mode`, `fallback_no_prior`, `honest_nesting`): #203. None moves a published pick.
-  The unseen level could move only a gate, and the curve's count of such visits is recorded for no key: on the
-  full-network run one visit could move a gate by at most 55.3 in deviance, enough then to flip bull trout spawning
-  (withheld by 0.56) or grayling rearing (published by 14.4). On the minimal network's run the closest gates are bull
-  trout spawning (published by 3.4) and grayling rearing (published by 16.2); the bound is not measured there.
+- **Done in knowledge 0.18.0, published at the next retune: the curve takes the reference for an unseen level, the
+  fallback is guarded and the nested check is nested** (`curve_unseen_mode`, `fallback_no_prior`, `honest_nesting`):
+  #203. None moves a published pick. The unseen level could move only a gate; on the published run the curve reads one
+  such visit, in westslope cutthroat rearing, and its held-out deviance moves by 0.013 (#63's control,
+  `data-raw/exception_evidence_check.R`). The closest gates are bull trout spawning (published by 3.4) and grayling
+  rearing (published by 16.2).
 - **Score rules on slopes over fixed lengths of stream, and check modelled slopes against measured ones**
   (`gradient_col`): #70.
 - **A pooled curve, scored both ways** (#186): a full posterior rather than REML plug-ins, priors on the smooths, the

@@ -80,7 +80,9 @@
 #         the candidate, a UTC stamp YYYYMMDD_HHMM (the default, and the only form taken))
 #         Scored grids (<key>_score.rds) and grade tables already in the run directory are kept, so RUN=<name> resumes
 #         a run, and a run over a subset of species on another host, with the caches copied, grades only what is missing. The cache is keyed on the
-#         population and the grid, not the scorer's code: remove <key>_score.rds after a change to R/tune_score.R.
+#         population, the grid and the settings the scorer records (knw_tune_run()'s `spec`: the fit, prior, seed,
+#         folds, d_floor, extras, evidence, gradient, size columns, flow source and, from #203, how the nested check is made), not on
+#         the scorer's code: a change to R/tune_score.R that none of those names needs the <key>_score.rds removed.
 #         DEV=1 is the development setting (#84): the smoke run and the full grid on the main fold seed only (no
 #         bootstrap, nested selection or extra seeds), the curve and the summary, no grades, every output under
 #         DEV_DIR (default data/tune/dev/; ignored), log included, so a scorer change is proved on every species before a
@@ -524,6 +526,13 @@ for (k in names(out)) {
       region_n = sum(rules$in_region), patterns = r$score$population[["patterns"]],
       dev_default = dflt$dev_heldout, dev_best = best$dev_heldout, dev_null = best$dev_heldout - best$ddev_null,
       dev_curve = r$curve$heldout, null_heldout_curve = r$null_heldout_curve, curve_prior_sd = r$curve$prior_sd,
+      # the curve's held-out visits whose data set or era no training fold held, read at the zero contrast (#203); the
+      # scorer's own count is the tune table's unseen_level_visits
+      curve_unseen_level_visits = r$curve$unseen_level_visits,
+      # the near-a-river exception's evidence on the grid (#63): how far the best rule with no exception sits behind the
+      # best rule, and that rule's SE of the difference; NA where the grid holds no rule without one
+      exception_gap = .knw_exception_gap(rules)$exception_gap,
+      exception_gap_se = .knw_exception_gap(rules)$exception_gap_se,
       # the gradient the rule and the curve read (#92), which every grade table records and 0320's keep-check, 0325,
       # 0330 and the two data-raw/vignette_*.R scripts compare
       curve_grad = r$curve$cols[["grad"]],
@@ -715,8 +724,10 @@ for (k in names(out)) {
   if (!identical(as.integer(g$ref_edge), as.integer(ref_edge_curve))) stop(k, ": the grade's reference edge types are not the curve's")
   if (!identical(g$walk_md5, walk_md5)) stop(k, ": the grade was walked by another walk than this run's")
   if (isTRUE(r$grade_withheld)) g$grades <- g$grades |> mutate(rate = NA_real_, grade = NA_real_, grade_class = NA_character_)
-  # ref_population is kept as the name 0325, 0330 and the article read; ref_edge, q_walk, walk and discharge_load
-  # are the record (#72), written from what knw_grade_species() returns, not from a literal beside the call
+  # ref_population names the population for the tracked records, the receipt and the generated pages, which print it;
+  # no reader gates on it: 0325, 0330 and data-raw/vignette_chinook.R hold ref_edge to the curve's edge types
+  # (.knw_grade_edge_ok(), #72). ref_edge, q_walk, walk and discharge_load are the record, written from what
+  # knw_grade_species() returns, not from a literal beside the call
   # written whole (a sibling renamed into place): a pass killed mid-write leaves no grade table that reads as one
   # the frame as written, built once: the receipt's summaries describe the table on disk, rounding included
   g_written <- g$grades |> mutate(species_code = r$species_code, stage = r$stage, rule = r$pick$rule, run_uid = run_uid,

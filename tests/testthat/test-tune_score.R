@@ -361,3 +361,60 @@ test_that("the scorer gives the same table with the groups absorbed as with one 
   expect_equal(sm_p$rules$coef_max_term, sm_b$rules$coef_max_term)
   expect_equal(sm_p$rules$coef_max, sm_b$rules$coef_max, tolerance = 1e-2)
 })
+
+test_that("a fold the absorbing fit would hand to the dense fit, which takes no prior, stops and is named (#203)", {
+  set.seed(4)
+  n_wsg <- 10
+  per <- 40
+  n <- n_wsg * per
+  d <- data.frame(wsg = factor(rep(sprintf("W%02d", seq_len(n_wsg)), each = per)),
+                  data_set = factor(sample(c("FDS", "FDIS"), n, TRUE)),
+                  era = factor(sample(c("to1994", "2005on"), n, TRUE)))
+  # area constant within each group: an unpenalised column that is a combination of the groups (powers of two, so
+  # the projection leaves it exactly zero rather than a column of rounding error)
+  d$log_area <- rep(2^sample(0:3, n_wsg, TRUE), each = per)
+  d$U <- stats::rbinom(n, 1, 0.3)
+  fs <- knowledge:::.tune_fold_setup(d, "U", knowledge:::.tune_fold_of_wsg(d, "U", 1, 5), 5)
+  x <- stats::runif(n) < 0.5
+  expect_true(knowledge:::.tune_glm_fe(cbind(fs[[1]]$Xn, rule = as.numeric(x[fs[[1]]$tr])), fs[[1]]$g, fs[[1]]$y,
+                                       ridge = c(ifelse(fs[[1]]$pen, 1 / 2.5^2, 0), 0))$fallback)
+  expect_error(knowledge:::.tune_score_one(x, fs, prior_sd = 2.5), "fold 1: log_area .*no prior")
+  # with no prior the dense fit is the same model, and scores the fold
+  expect_true(all(is.finite(knowledge:::.tune_score_one(x, fs, prior_sd = Inf)$dev)))
+})
+
+test_that("the nested check picks each fold's rule on the other folds alone, on fits never trained on it (#203)", {
+  d <- pop(n_wsg = 10, per = 40, seed = 2)
+  real <- knowledge:::.tune_score_wsg
+  seen <- list()
+  local_mocked_bindings(.tune_score_wsg = function(d, resp, pats, seed, folds, ...) {
+    seen[[length(seen) + 1L]] <<- list(groups = levels(droplevels(d$wsg)), folds = folds, n = nrow(d))
+    real(d, resp, pats, seed, folds, ...)
+  })
+  s <- knw_tune_score(d, rin, grid3, "U", seed = 1, n_boot = 5, extra = TRUE)
+  all_groups <- names(s$folds)
+  # the main reading, then one inner reading per fold on the other four folds' groups alone, on four folds
+  expect_identical(seen[[1]]$groups, sort(all_groups))
+  inner <- Filter(function(x) x$folds == 4L, seen)
+  expect_length(inner, 5L)
+  for (k in 1:5) {
+    expect_identical(inner[[k]]$groups, sort(all_groups[s$folds != k]), info = k)
+    expect_identical(inner[[k]]$n, sum(d$wsg %in% all_groups[s$folds != k]), info = k)
+  }
+  # so fold 1's responses cannot move fold 1's pick: shuffled within each of its groups (the folds, dealt by each
+  # group's detections, stay put) they move the main scores of the other folds' groups, which were trained on them
+  d2 <- d
+  for (w in all_groups[s$folds == 1]) {
+    i <- which(d2$wsg == w)
+    d2$U[i] <- d2$U[i][c(length(i), seq_len(length(i) - 1L))]
+  }
+  s2 <- knw_tune_score(d2, rin, grid3, "U", seed = 1, n_boot = 5, extra = TRUE)
+  expect_identical(s2$folds, s$folds)
+  expect_false(isTRUE(all.equal(s2$group_dev[s$folds != 1, ], s$group_dev[s$folds != 1, ])))
+  expect_identical(s2$honest$rule[s2$honest$fold == 1], s$honest$rule[s$honest$fold == 1])
+  # the pick is scored on the fold from the main reading's fit, which was trained without it
+  for (k in 1:5) {
+    h <- s$honest[s$honest$fold == k, ]
+    expect_equal(h$dev_rec, sum(s$group_dev[s$folds == k, h$rule]), info = k)
+  }
+})

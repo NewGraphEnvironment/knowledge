@@ -1,4 +1,6 @@
-sim <- function(seed = 3, n_wsg = 10, per = 60) {
+# b_dist is use against log distance to the river, centred at dist_ref (log metres), which keeps the catch rate near
+# where it is with no effect; the defaults are the draws every test before #63's used
+sim <- function(seed = 3, n_wsg = 10, per = 60, b_dist = -0.3, dist_ref = 0) {
   set.seed(seed)
   n <- n_wsg * per
   d <- data.frame(wsg = factor(rep(sprintf("W%02d", seq_len(n_wsg)), each = per)),
@@ -8,7 +10,8 @@ sim <- function(seed = 3, n_wsg = 10, per = 60) {
                   edge_type = 1000, mad_pick = exp(stats::runif(n, log(0.02), log(20))),
                   cw_deploy = exp(stats::runif(n, log(0.5), log(20))), segment_gradient = stats::runif(n, 0, 0.15))
   dist <- exp(stats::runif(n, log(20), log(40000)))
-  d$U <- stats::rbinom(n, 1, stats::plogis(-2 + 0.8 * log(d$mad_pick) - 10 * d$segment_gradient - 0.3 * log(dist)))
+  d$U <- stats::rbinom(n, 1, stats::plogis(-2 + 0.8 * log(d$mad_pick) - 10 * d$segment_gradient +
+                                              b_dist * (log(dist) - dist_ref)))
   w <- data.frame(blue_line_key = 1, downstream_route_measure = seq_len(n), src = "pick", qmin = 3,
                   status = ifelse(dist > 30000, "none", "found"), dist_m = ifelse(dist > 30000, NA, dist))
   list(d = d, walks = knw_walk_index(w))
@@ -99,4 +102,49 @@ test_that("the data-set and era terms carry the scorer's prior, so aliased level
   expect_gt(max(abs(nuis_coef(none))), 10)
   expect_lt(with_prior$heldout, none$heldout)
   expect_error(knw_tune_curve(s$d, pick, s$walks, folds, prior_sd = 0), "positive")
+})
+
+test_that("a held-out data set the training folds lack takes the zero contrast and is counted (#203)", {
+  s <- sim(seed = 5)
+  # the training mode (FDS) is not the first level (FDIS), and the data set moves use, so the two readings differ
+  set.seed(9)
+  s$d$data_set <- factor(ifelse(stats::runif(nrow(s$d)) < 0.75, "FDS", "FDIS"))
+  s$d$U[s$d$data_set == "FDS" & stats::runif(nrow(s$d)) < 0.3] <- 1L
+  pick <- data.frame(size_var = "mad", size_min = 0.5, grad_max = 0.07, exc_q = 3, exc_d = 1000)
+  folds <- knowledge:::.tune_fold_of_wsg(s$d, "U", 1, 5)
+  # half the visits of fold 1's groups were recorded under a data set no other fold holds
+  in1 <- which(folds[as.character(s$d$wsg)] == 1 & seq_len(nrow(s$d)) %% 2 == 0)
+  as_level <- function(lv) {
+    d <- s$d
+    x <- as.character(d$data_set)
+    x[in1] <- lv
+    d$data_set <- factor(x)
+    d
+  }
+  cv <- knw_tune_curve(as_level("NEW"), pick, s$walks, folds)
+  expect_identical(cv$unseen_level_visits, length(in1))
+  # fold 1's held-out score is the one with those visits read at the first level, not at the training mode (the
+  # other folds' scores move with the relabelling, since fold 1's visits train them)
+  expect_equal(sum(cv$heldout_fold), cv$heldout, tolerance = 1e-12)
+  at <- function(lv) knw_tune_curve(as_level(lv), pick, s$walks, folds)$heldout_fold[["1"]]
+  expect_equal(cv$heldout_fold[["1"]], at("FDIS"), tolerance = 1e-9)
+  expect_false(isTRUE(all.equal(cv$heldout_fold[["1"]], at("FDS"), tolerance = 1e-9)))
+  expect_identical(knw_tune_curve(s$d, pick, s$walks, folds)$unseen_level_visits, 0L)
+})
+
+test_that("dist = FALSE fits size alone, and distance earns more where use follows distance (#63)", {
+  pick <- data.frame(size_var = "mad", size_min = 0.5, grad_max = 0.07, exc_q = 3, exc_d = 1000)
+  gain <- function(b) {
+    s <- sim(seed = 7, n_wsg = 12, per = 80, b_dist = b, dist_ref = log(1000))
+    folds <- knowledge:::.tune_fold_of_wsg(s$d, "U", 1, 5)
+    with_d <- knw_tune_curve(s$d, pick, s$walks, folds)
+    without <- knw_tune_curve(s$d, pick, s$walks, folds, dist = FALSE)
+    expect_true(with_d$dist_in_model)
+    expect_false(without$dist_in_model)
+    expect_identical(names(with_d$heldout_fold), names(without$heldout_fold))
+    without$heldout - with_d$heldout
+  }
+  expect_gt(gain(-0.6), gain(0) + 50)
+  # the default is today's fit: every caller that passes nothing gets the surface with distance
+  expect_true(formals(knw_tune_curve)$dist)
 })

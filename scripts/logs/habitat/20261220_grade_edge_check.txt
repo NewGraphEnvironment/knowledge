@@ -1,0 +1,16 @@
+Grade edge-type check (#72): 7 keys with a grade record: BT_rear, BT_spawn, CH_rear, CO_rear, GR_rear, ST_rear, WCT_rear.
+BT_rear record: ref_edge 1000;1100;2000;2300, curve 1000;1100;2000;2300: passes; altered to 1000;1100;2000;1050 with ref_population stream_branch: refused (the literal gate passed it).
+BT_rear head: ref_edge 1000;1100;2000;2300, curve 1000;1100;2000;2300: passes; altered to 1000;1100;2000;1050 with ref_population stream_branch: refused (the literal gate passed it).
+BT_spawn record: ref_edge 1000;1100;2000;2300, curve 1000;1100;2000;2300: passes; altered to 1000;1100;2000;1050 with ref_population stream_branch: refused (the literal gate passed it).
+BT_spawn head: ref_edge 1000;1100;2000;2300, curve 1000;1100;2000;2300: passes; altered to 1000;1100;2000;1050 with ref_population stream_branch: refused (the literal gate passed it).
+CH_rear record: ref_edge 1000;1100;2000;2300, curve 1000;1100;2000;2300: passes; altered to 1000;1100;2000;1050 with ref_population stream_branch: refused (the literal gate passed it).
+CH_rear head: ref_edge 1000;1100;2000;2300, curve 1000;1100;2000;2300: passes; altered to 1000;1100;2000;1050 with ref_population stream_branch: refused (the literal gate passed it).
+CO_rear record: ref_edge 1000;1100;2000;2300, curve 1000;1100;2000;2300: passes; altered to 1000;1100;2000;1050 with ref_population stream_branch: refused (the literal gate passed it).
+CO_rear head: ref_edge 1000;1100;2000;2300, curve 1000;1100;2000;2300: passes; altered to 1000;1100;2000;1050 with ref_population stream_branch: refused (the literal gate passed it).
+GR_rear record: ref_edge 1000;1100;2000;2300, curve 1000;1100;2000;2300: passes; altered to 1000;1100;2000;1050 with ref_population stream_branch: refused (the literal gate passed it).
+GR_rear head: ref_edge 1000;1100;2000;2300, curve 1000;1100;2000;2300: passes; altered to 1000;1100;2000;1050 with ref_population stream_branch: refused (the literal gate passed it).
+ST_rear record: ref_edge 1000;1100;2000;2300, curve 1000;1100;2000;2300: passes; altered to 1000;1100;2000;1050 with ref_population stream_branch: refused (the literal gate passed it).
+ST_rear head: ref_edge 1000;1100;2000;2300, curve 1000;1100;2000;2300: passes; altered to 1000;1100;2000;1050 with ref_population stream_branch: refused (the literal gate passed it).
+WCT_rear record: ref_edge 1000;1100;2000;2300, curve 1000;1100;2000;2300: passes; altered to 1000;1100;2000;1050 with ref_population stream_branch: refused (the literal gate passed it).
+WCT_rear head: ref_edge 1000;1100;2000;2300, curve 1000;1100;2000;2300: passes; altered to 1000;1100;2000;1050 with ref_population stream_branch: refused (the literal gate passed it).
+Verdict: every published grade passes and every altered copy is refused.

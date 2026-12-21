@@ -150,9 +150,10 @@ one it chooses rather than a single winner alone. Its three main departures are 
 rank streams. The score measures how well a habitat definition ranks streams within a watershed group, not how often
 the species turns up in a new one; the prior (an assumption about a value made before seeing the data) is used as a
 penalty that finds one best value, not a full posterior (the spread of values the data and prior together allow); and
-the thresholds are reported as one choice and a range, not a distribution. Two things should change: a check on how
-the choice is made does not fully hold its test data out, and the two models the publishing test compares treat a site
-from an unfamiliar data set or period differently. A third, stream slopes that depended on where fish were caught, is
+the thresholds are reported as one choice and a range, not a distribution. Two things in the published tables are fixed in the code
+from knowledge 0.18.0 and reach the tables at the next retune: a check on how the choice is made did not fully hold its
+test data out, and the two models the publishing test compares treated a site from an unfamiliar data set or period
+differently. A third, stream slopes that depended on where fish were caught, is
 answered: the habitat definitions are tuned on [`link`](https://newgraphenvironment.github.io/link/)’s minimal network, which does not cut streams at fish records.
 The terms are gathered in a [glossary](#terms) at the end.
 
@@ -209,21 +210,21 @@ knitr::kable(data.frame(
     "Yes: the standard error of each difference, over watershed groups",
     "No: each left-out group's base rate is refitted first",
     "One standard error; the close call nearest `link`’s current habitat definition, passing over short near-river exceptions",
-    "Not fully: the scores it chooses from were fitted with its test groups in",
+    "Not fully in the published tables, whose scores were fitted with its test groups in; fully from knowledge 0.18.0",
     "Yes, scale 2.5, but normal not Cauchy, complementary log-log not logit, and on the sampling terms only",
     "No: it is fitted as a penalty, which finds one best value",
     "No: as one choice and the range of close calls",
     "Fixed in the scorer, with groups of one outcome dropped; pooled in the curve",
     "An average group",
     "A point comparison against no habitat definition, with no standard error",
-    "No: the scorer takes the reference level, the curve the most common one",
+    "Not in the published tables, where the curve took the most common level; both take the reference from knowledge 0.18.0",
     "Not necessarily: the area fished has a fitted slope, so the rate per square metre can change with area",
     "A miss is read as no catch at that visit",
     "No: placement, slope and flow are estimates read as exact",
     "Nearly: the tuning reads `link`’s minimal network, which does not cut streams at fish records"),
-  verdict = c("follows the books", "follows the books", "departs, defensibly", "departs", "should change",
+  verdict = c("follows the books", "follows the books", "departs, defensibly", "departs", "fixed for the next retune",
               "follows the books", "departs, defensibly", "departs, defensibly", "departs", "follows the books",
-              "departs", "should change", "departs, defensibly", "departs", "departs", "follows the books"),
+              "departs", "fixed for the next retune", "departs, defensibly", "departs", "departs", "follows the books"),
   check.names = FALSE),
   caption = "Where the tuning stands against the two books, one row per question.", row.names = FALSE)
 ```
@@ -261,9 +262,10 @@ habitat definition is a decision the scores do not make.
 Choosing among thousands of habitat definitions also flatters the winner's score. *Bayesian Data Analysis* warns that
 when scores like these are used to choose a model, "the predictive performance estimate of the selected model is biased due to the selection process" [@gelman_etal2013Bayesiandata, p. 182],
 and names the remedy, a second level of left-out data. The tuning's check on the choosing (choosing on four folds and
-scoring the choice on the fifth) was meant to be that, but the scores it chooses from came from fits that included
-the fifth fold, so its test data were not fully left out. The check reports on the choosing only; it moves no choice
-and no grade.
+scoring the choice on the fifth) was meant to be that, but in the published tables the scores it chose from came from fits that
+included the fifth fold, so its test data were not fully left out. From knowledge 0.18.0 each fold's choice is made by
+rescoring every habitat definition on the other four folds alone, on fits that never saw it, and the published tables
+take that at the next retune. The check reports on the choosing only; it moves no choice and no grade.
 
 ## What does the prior do? {#prior}
 
@@ -306,8 +308,9 @@ The prior is fitted as a penalty, which finds the single most probable value and
 So the tuning carries no uncertainty from the prior into its thresholds, which it reports as one choice and the range
 of close calls, and no simulation of what the prior implies for the catch has been run
 [@mcelreath2020StatisticalRethinking, p. 328]. The scorer also keeps a fallback, a fit without the prior, for a
-fold whose usual fit would lose a term; by the way the prior is built the sampling terms cannot send a fold there, but
-that rests on an argument, not a check.
+fold whose usual fit would lose a term; by the way the prior is built the sampling terms cannot send a fold there, and
+from knowledge 0.18.0 a run stops if a fold under the prior would be sent there, so that rests on a check (the
+published tables predate it).
 
 ## Are watershed groups pooled? {#pooling}
 
@@ -384,7 +387,9 @@ ggplot(pt, aes(diff, label, colour = grade)) +
 
 The two sides of the publishing test also differ at one kind of site. Where a left-out site comes from a data set or period the
 fit never saw, the no-habitat-definition side, which runs through the scorer, gives it the reference level, the
-prior's centre; the curve gives it the most common level in the fit. So the two sides treat that site differently.
+prior's centre; in the published tables the curve gave it the most common level in the fit, so the two sides treated
+that site differently. From knowledge 0.18.0 the curve gives it the reference level too, and counts such sites; on the
+published run there is one, in westslope cutthroat trout rearing, and it moves that curve's held-out deviance by 0.013, of 1,546.
 
 ## What else differs? {#else}
 
@@ -443,10 +448,10 @@ full.
 
 ## What do we test next? {#next}
 
-- **Three fixes to the tuning** (`r issue(203)`): the curve gives a site from an unfamiliar data set or period the
-  reference level, as the scorer does; a run stops if the scorer ever fits a fold without its prior, so that rests on
-  a check; and the check on the choosing is either nested, each fold's choice made from fits that never saw it, or
-  described as what it is.
+- **Three fixes to the tuning, in the code from knowledge 0.18.0** (`r issue(203)`): the curve gives a site from an
+  unfamiliar data set or period the reference level, as the scorer does; a run stops if the scorer would fit a fold
+  without its prior; and the check on the choosing is nested, each fold's choice made from fits that never saw it. The
+  published tables predate them and take them at the next retune.
 - **A pooled curve, scored both ways** (`r issue(186)`), for chinook and westslope cutthroat trout rearing: a full
   posterior with priors on the smooths, and the groups with only catches or only misses kept. Today's curve and the
   pooled one are each scored both by every left-out group's own refitted base rate and as a new group drawn from the

@@ -56,8 +56,10 @@
 #'   the same order (every [knw_tune_grid()] column, so a moved `default`
 #'   counts), and the settings the score was made with match (`fit`, `prior_sd`,
 #'   `seed`, `folds`, `d_floor` and `extra`, recorded as `spec` by
-#'   [knw_tune_score()], the gradient column, `grad`, the three columns `cols` names, and the walk's flow source,
-#'   `src`); a cache whose record lacks `grad`, `cols` or `src` is rescored, and one
+#'   [knw_tune_score()], the evidence build, `evidence`, the gradient column, `grad`, the three columns `cols` names,
+#'   and the walk's flow source,
+#'   `src`, and how the nested check is made, `nested`); a cache whose record lacks `grad`, `cols`, `src` or
+#'   `nested` is rescored, and one
 #'   written before any record is rescored unless `cols[["grad"]]` is `fwa_gradient`, `cols[["mad"]]` is `mad_pick`
 #'   and `src` is `pick`, the reading every such cache was scored on, when it is read back with a message naming the settings it is taken as. `n_boot`, `seed_boot` and
 #'   `seeds_more` are not checked: a cache's bootstrap and extra-seed tables are
@@ -230,9 +232,11 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
     # gradient, and a cache from before the record was scored on the Atlas line's, so it is rescored. The size
     # column (`cols[["mad"]]`), the width column and the walk's flow source (`src`) join it (#260): two readings
     # of one grid are two scores, and a cache from before the record names neither, so it is rescored
+    # and how the nested check is made (#203): a cache from before it records none, and its check read scores from fits
+    # trained on the fold it scored, so it is rescored
     spec <- list(fit = fit, prior_sd = prior_sd, seed = seed, folds = folds, d_floor = d_floor, extra = extra,
                  evidence = if (is.null(evidence_id)) NA_character_ else evidence_id, grad = cols[["grad"]],
-                 cols = cols[c("grad", "width", "mad")], src = src)
+                 cols = cols[c("grad", "width", "mad")], src = src, nested = .tune_nested)
     sc <- NULL
     if (!is.null(cache) && file.exists(cache)) {
       sc <- readRDS(cache)
