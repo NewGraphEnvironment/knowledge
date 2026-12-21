@@ -56,12 +56,17 @@ decisions, 2026-12-20, open to the owner at that gate.
 - **Pess et al. 2002's CrossRef abstract has lost a dash ("1.53.5 times")**: if filed abstract-only, no figure is
   quoted from it.
 
+- **Open decision 1, answered at the plan gate (owner, 2026-12-21, issue body): (b).** File all four coho works
+  (Fraser et al. 1983, Brett 1952, Konecki et al. 1995, Pess et al. 2002) into `species/coho`, write the degree-day
+  row, and update and push both search stores that read `species/coho`, `coho` and `habitat_modelling`, in this
+  move, with the owner present for each push. Each push replaces that store's bucket copy.
+
 ## Phase 1: Batch 74: Evidence table: row 1027's note, the coho follow-ups
 
-- [ ] Before building: the batch's members check on batch 74 (each
+- [x] Before building: the batch's members check on batch 74 (each
   member must read `FREE`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write
   the line under `## Open decisions` and stop.
-- [ ] Read the owner's answers first: the issue body's last `### Answered at the plan gate` subsection, if any;
+- [x] Read the owner's answers first: the issue body's last `### Answered at the plan gate` subsection, if any;
   record them under "Decided at the gate" and take them out of `## Open decisions`.
 
 **`0280`'s research-only mode (#444)**
@@ -146,8 +151,11 @@ decisions, 2026-12-20, open to the owner at that gate.
 - [ ] One full `Rscript scripts/0280-literature-verify.R` run: exits 0; its dated logs in `scripts/logs/habitat/`
   committed; the new row `verified_ocr`, row 1027 still `verified_text`.
 - [ ] `ONLY=research LOG=<scratch>` on every edited research file passes.
+- [ ] `0150 ACTION=update` of `coho` and `habitat_modelling` with each store's whole build list (`0150` holds the PDF
+  reader), `ACTION=check`, then `ACTION=push CONFIRM=TRUE` with the owner present, each push's result read before
+  any verified connect, push logs written with `LOG=`.
 - [ ] File the new issues this phase found (a value Brett, Konecki or Pess prints; a Fraser relay that Fraser does
-  not bear out; the `coho` and `habitat_modelling` store updates, if open decision 1 leaves them for later), each
+  not bear out), each
   naming move 55 and placed nowhere in `planning/backlog.md`.
 
 ## Validation
@@ -164,21 +172,3 @@ mode unchanged); row 1027 and the new row by their page images and the full `028
 `ONLY=research` on each and the word check. Move 60 also appends evidence rows and move 51 re-verifies
 `research/thermal_requirements.md`: whichever merges second brings `main` in and renumbers its new rows and their
 citations.
-
-## Open decisions
-
-1. **File the four coho works now, and update the search stores now or at a later store sitting?** Filing
-   (Fraser et al. 1983, Brett 1952, Konecki et al. 1995, Pess et al. 2002 into the group library's `species/coho`)
-   is what lets the degree-day row and the coho files cite them. `species/coho` feeds two search stores, `coho`
-   and `habitat_modelling`.
-   - (a) Recommended: file all four and write the degree-day row in this move; leave both stores' update and push
-     to a later store sitting, filed as its own issue. The shared library gains four items; they can be trashed
-     later, but once this move's files cite their keys those keys stay in use. Searches of both stores miss the
-     four works until that sitting.
-   - (b) file all four and also update and push both stores in this move, with you present for each push. Both
-     stores are current at merge; each push replaces that store's copy in the bucket, and the replaced copy is
-     not kept.
-   - (c) file nothing here: this move keeps row 1027, row 1036, the research-only mode and the drafting notes, and
-     the works and the degree-day row go to a new issue. The coho files keep listing the works as not held until
-     then; nothing in the library or the bucket changes.
-   If not answered: the build files the four works and leaves both stores, as (a).
