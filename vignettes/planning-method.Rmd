@@ -159,7 +159,7 @@ stopifnot(tried_unmatched > matched, oc[["unmatched-other-table"]] > oc[["unmatc
 tab <- data.frame(
   what = c("Matched by the provincial number", "Matched by the report's own number",
            "Matched by the report's number by its letters and last number",
-           "Tried, not matched: from a crossing table", "Tried, not matched: from another table",
+           "Tried, not matched: from a fish passage crossing table", "Tried, not matched: from another table",
            "Not tried: habitat inventory"),
   rows = n0(c(oc[["pscis-id"]], oc[["external-ref"]], oc[["normalized-ref"]], oc[["unmatched-crossing-table"]],
               oc[["unmatched-other-table"]], oc[["not-tried"]])))
@@ -169,9 +169,10 @@ knitr::kable(tab, format = "html", col.names = c("What became of the row", "Rows
 ```
 
 Of the `r n0(r$rows - oc[["not-tried"]])` rows we tried, `r n0(matched)` matched a crossing. Of the
-`r n0(tried_unmatched)` that did not, `r n0(oc[["unmatched-other-table"]])` come from tables that do not list
-crossings, such as road deactivation prescriptions, habitat assessments and sediment hazard inventories, and
-`r n0(oc[["unmatched-crossing-table"]])` from crossing tables.
+`r n0(tried_unmatched)` that did not, `r n0(oc[["unmatched-other-table"]])` come from tables that are not fish passage
+crossing tables, such as road deactivation prescriptions, habitat assessments and sediment hazard inventories, some of
+which list crossings for other reasons, and `r n0(oc[["unmatched-crossing-table"]])` from fish passage crossing
+tables.
 
 ## How is each row placed on the map?
 
@@ -221,7 +222,7 @@ stopifnot(k$near_100m == k$near, k$far_20km == k$far, nrow(k$far_by_method) == 1
           k$far_by_method$method == "external-ref", k$standouts_far > 0,
           k$standouts_compared + k$standouts_not_compared == pl["pscis", "standouts"],
           w$rows == k$worked_not_compared, k$worked_not_compared <= k$standouts_not_compared,
-          p$read_other_zone_standouts == 0, p$read_other_zone_placed > 0, p$not_read > p$read / 2,
+          p$read_other_zone_standouts == 0, p$read_zone_unread_11 == 0, p$read_other_zone_placed > 0, p$not_read > p$read / 2,
           p$read_unmatched == p$read - k$matched_read, pl["report-utm", "sites"] <= p$read_unmatched)
 ```
 
@@ -245,9 +246,10 @@ latitude and longitude written as packed digits, or, on a few, another number su
 crossing or its stream, or not at all. Of the positions we read, `r n0(k$matched_read)` belong to matched rows, which
 are placed on their crossing; of the other `r n0(p$read_unmatched)`, `r n0(pl["report-utm", "sites"])` are placed at
 the printed position and the rest fall well outside the nine groups. We read every position on the WGS 84 datum in UTM
-zone 10: `r n0(p$read_zone_printed)` state that zone, and `r n0(p$read_zone_assumed)` state no zone we read. Of those
-`r n0(p$read_zone_assumed)`, `r n0(p$read_other_zone)` state zone 9 in a form we do not read: `r n0(p$read_other_zone_placed)`
-of them sit on the layer of every placed row far east of their site, and the other
+zone 10. Of the positions we read, `r n0(p$read_zone_printed)` state that zone in a form we read; the other
+`r n0(p$read_zone_assumed)` state their zone in a form we do not, `r n0(p$read_zone_unread_10)` of them zone 10 and
+`r n0(p$read_other_zone)` zone 9. Of those `r n0(p$read_other_zone)`, `r n0(p$read_other_zone_placed)`
+sit on the layer of every placed row far east of their site, and the other
 `r n0(p$read_other_zone - p$read_other_zone_placed)` fall well outside the nine groups. None of them is a priority row.
 
 A point halfway along a named stream says which stream the report meant, not where on it the crossing is.

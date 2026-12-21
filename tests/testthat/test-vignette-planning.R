@@ -47,7 +47,8 @@ test_that("the planning bundle's counts add up", {
   p <- x$positions
   expect_identical(p$read + p$not_read, p$printed)
   expect_identical(p$read_zone_printed + p$read_zone_assumed, p$read)
-  expect_true(p$read_other_zone <= p$read_zone_assumed)
+  # every read field with no zone the code reads states one zone: 10, or another
+  expect_identical(p$read_zone_unread_10 + p$read_other_zone, p$read_zone_assumed)
   # the match check
   k <- x$check
   expect_identical(k$near + k$far, k$compared)
