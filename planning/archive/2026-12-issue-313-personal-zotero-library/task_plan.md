@@ -144,7 +144,7 @@ No plan gate in this pane: drafted for the coordinator's plan gate. Mechanism de
 - [x] Tests pass (no test covers the two scripts; their check is the group rows unchanged byte for byte: `head -169` of the triage file unchanged, `--check` current, 0276 `check()` passes)
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Verification: the group rows unchanged byte for byte (Phase 1); `--check` current after the final run; `0276
 --dry-run` names every merge before the live run and the live run's lines are kept as a log; after the sync, no
