@@ -58,8 +58,8 @@ decisions, 2026-12-20, open to the owner at that gate.
 
 ## Phase 1: Batch 74: Evidence table: row 1027's note, the coho follow-ups
 
-- [ ] Before building: bash "$T/skills/_shared/members_check.sh" origin 465 465-backlog-move-55-evidence-rows-row-1027-s --batch 74
-  (T from `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write
+- [ ] Before building: the batch's members check on batch 74 (each
+  member must read `FREE`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write
   the line under `## Open decisions` and stop.
 - [ ] Read the owner's answers first: the issue body's last `### Answered at the plan gate` subsection, if any;
   record them under "Decided at the gate" and take them out of `## Open decisions`.
@@ -126,7 +126,7 @@ decisions, 2026-12-20, open to the owner at that gate.
 - [ ] `research/coho_spawning.md`: line 236's "None of the works the coho files list as not held bears on spawning"
   rewritten for Pess et al. 2002 (Snohomish spawner abundance and land use), saying only what it is and why it is
   not quoted.
-- [ ] Every edited coho file stays at or under 3,000 prose words (soul's `research_check.sh`; measured 2026-12-20:
+- [ ] Every edited coho file stays at or under 3,000 prose words (the research files' word check; measured 2026-12-20:
   `coho_rearing` 2,987, `coho_spawning` 2,992, `coho_incubation` 2,883). A clause added is paid for by cutting whole
   sentences of the same file, each re-read for meaning; a quoted passage is never reworded, only removed whole.
   `coho_incubation.md` takes an OCR Fraser quote only if its budget holds.
@@ -161,7 +161,7 @@ decisions, 2026-12-20, open to the owner at that gate.
 
 How each change is proved: the research-only mode by its three runs above (pass, a broken quote fails, the full
 mode unchanged); row 1027 and the new row by their page images and the full `0280` run; the research files by
-`ONLY=research` on each and `research_check.sh`. Move 60 also appends evidence rows and move 51 re-verifies
+`ONLY=research` on each and the word check. Move 60 also appends evidence rows and move 51 re-verifies
 `research/thermal_requirements.md`: whichever merges second brings `main` in and renumbers its new rows and their
 citations.
 

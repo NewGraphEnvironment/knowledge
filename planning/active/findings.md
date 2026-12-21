@@ -35,7 +35,7 @@ move, with a person present, or left to a later store sitting.
 
 ## Exploration (2026-12-20)
 
-- Prose words (soul research_check.sh): coho_rearing 2987, coho_incubation 2883, coho_spawning 2992, thermal_requirements 2587; the limit is 3,000, quotes counted.
+- Prose words (the research files' word check): coho_rearing 2987, coho_incubation 2883, coho_spawning 2992, thermal_requirements 2587; the limit is 3,000, quotes counted.
 - No research file names Pess et al. 2002; coho_spawning.md says no not-held work bears on spawning, which Pess 2002 would change.
 - Rows 1027 and 1036 are cited only in research/flow_requirements.md (by row); neither tests nor the baselines register pin them.
 - 0280 OCRs with ocrmypdf --force-ocr, so a garbled text layer is no bar to an ocr row.

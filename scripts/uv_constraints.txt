@@ -1,4 +1,6 @@
 # The PDF reader `0150` builds and updates a store with (ragnar converts each PDF with markitdown, which it takes
 # unpinned). From 0.1.6 markitdown runs the words of a two-column page together (measured 0.1.6 to 0.1.10); 0.1.5 does
-# not. Pass it to a build or update: UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt" (scripts/README.md).
+# not. scripts/0150-store.R sets UV_CONSTRAINT to this file for a build or update where the caller has not
+# (R/pdf_reader.R, #447). A build that calls cred another way passes it itself:
+# UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt" (scripts/README.md).
 markitdown==0.1.5
