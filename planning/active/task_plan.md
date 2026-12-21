@@ -151,7 +151,7 @@ piece and files each other piece as its own issue naming move 62, and places it 
 
 ## Batch 81: `research/flow_requirements.md` consolidated, `research/fdis_export.md`'s pass range
 
-**Why here:** two research-file edits, one sonnet session and one pull request; no open move edits either file. The
+**Why here:** two research-file edits, one sonnet session and one pull request; no open move edits either file, though `research/segment_low_flow.md` (move 58's write-up, merged) cites the flow file's percent-of-MAD needs, so the consolidation keeps them or updates that citation. The
 gradient track's #322 and the single #277 add to `research/fdis_export.md` after this, which stands at 2,980 of its
 3,000 prose words, so #470's added sentence is paid for by a cut in the same file.
 

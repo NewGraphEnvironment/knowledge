@@ -145,7 +145,9 @@ placed through open batches 63 and 68), and #476, this pass's own issue, which i
 ## The build (2026-12-21, after merging `origin/main` 41428abe)
 
 - Since the park `main` ticked moves 57 and 58 (PR #479, PR #481) and added `research/segment_low_flow.md` to `0280`'s
-  `QUOTED_DEFAULT`; neither touches an anchor of `backlog_pass.py` or a sentence of the pass, which applied unchanged.
+  `QUOTED_DEFAULT`; neither touches an anchor of `backlog_pass.py`, which applied unchanged. The merged write-up,
+  `research/segment_low_flow.md`, made one sentence of the pass stale (batch 81's pointer to move 58's plan), which
+  code-check round 1 found and round 2 carried into #490's body and its draft.
 - Step 5's re-list against the 76 frozen: `GO-CLOSED` #447 and #448 (their moves merged), written to `## Closed and
   transferred`; `GO-NEW` #477, #482, #483, #484, #486 and #487, filed since the report, left for the next pass; no
   `GO-MERGED`.

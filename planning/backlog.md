@@ -578,7 +578,7 @@ planning-method vignette if #1 is kept
 
 ### 13. Promotion cargo
 
-- [x] Carried by move 8, #177; the remainders of #63 (the thresholds table's columns, and the evidence read against each species' prior) and #148 (the read of rainbow trout's and kokanee's outcomes) not done there: left unplaced at its gate (2026-12-20), which the next `/backlog-sweep` places (merged in https://github.com/NewGraphEnvironment/knowledge/pull/473)
+- [x] Carried by move 8, #177; the remainders of #63 (the thresholds table's columns, and the evidence read against each species' prior) and #148 (the read of rainbow trout's and kokanee's outcomes) not done there: left unplaced at its gate (2026-12-20), and placed in move 65 by the 2026-12-21 pass (merged in https://github.com/NewGraphEnvironment/knowledge/pull/473)
 
 #63 (distance to a river: its evidence per species and the tie-break) and #148 (a test of a key's return from `not_modelled`; its second half waits on link un-pausing
 rainbow trout). #72 (reopened 2026-11-09: four readers still gate on the `ref_population` literal rather than the curve's
