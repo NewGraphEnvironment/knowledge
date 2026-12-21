@@ -77,6 +77,43 @@ MAD under 1 m3/s. The Plan review's September figures at 08EE003 (normal mean 1.
 20 of 45 Septembers under 1 m3/s, 7 of the 13 in 1986 to 1998) are from the 2025-10-14 release and are recomputed
 by the build on the published one.
 
+## Phase 1 (2026-12-20)
+
+**wet.** Installed 0.13.1 (3600344a) before; `pak::pak("NewGraphEnvironment/wet")` installed 0.13.7 (593877b3), one
+release past the 0.13.6 the plan named. GitHub's compare of the two commits lists 175 files and none under `R/`,
+`inst/sql/` or `NAMESPACE`, so the install moves no number. The catalogue's build is unchanged,
+`2026-12-05T01:46:19Z`.
+
+**HYDAT.** `tidyhydat:::hy_remote()` gave `20261019` on 2026-12-20, the release `data/window_low_flow_run.csv`
+records, so the gauge side goes ahead. Fetched with `tidyhydat::download_hydat(dl_hydat_here = )` into
+`~/.cache/knowledge/hydat/20261019/` (1.30 GB, `hy_version()` 2026-10-19 07:27:03); tidyhydat's default copy left
+alone.
+
+**The source** (`gottesfeld_rabnett2007SkeenaFish`, group item ZVQW88AW, attachment IQ89I7BK; printed pages 6 and 7
+are PDF pages 24 and 25). Figure 4, "Upper Bulkley and Exchamsiks Rivers – September mean flow", plots one September
+mean flow a year for "Upper Bulkley" on a 0 to 7 axis ("Upper Bulkley Mean Q") from 1980 to 1998, 19 points, beside
+the Exchamsiks on its own axis. Its caption: "In the Upper Bulkley River, flows of less than 1m3/sec often prevent
+upstream migration by salmon." Page 7: "The decrease in late summer and early fall flows is a particularly strong
+trend in the most interior portions, the Babine River and the Bulkley River east of Houston. In the upper Bulkley, 7
+of the past 13 years have had average September flows of less than 1m3/sec, and 9 out of the 13 years have had
+average September flows equal to or less than 1.1m3/sec."
+
+- **Outcome: the 1 m3/s is a reading at a gauge.** Figure 4 is one series of annual September means, the shape a
+  gauge's record gives; it names no station. The write-up therefore says the km by class apply a gauge figure as
+  local flow along the reach.
+- **The 13 years are 1986 to 1998, read off the figure, not inferred.** Read by eye from the rendered page, the last
+  13 points are about 0.95, 0.8, 1.4, 1.1, 0.5, 0.4, 0.45, 2.8, 1.05, 0.45, 6.1, 1.65 and 0.6 m3/s: under 1 in 1986,
+  1987, 1990, 1991, 1992, 1995 and 1998 (7), and at or under 1.1 in those and 1989 and 1994 (9), the text's two
+  counts. Phase 2 counts 08EE003's Septembers over 1986 to 1998 and prints its 1980 to 1998 Septembers beside the
+  figure's shape (lows near 0.4 in 1981, 1991, 1992 and 1995; highs near 5 in 1984 and 6.1 in 1996) as the check
+  that the figure's series is that gauge.
+- **The reach stands.** "The Bulkley River east of Houston" is the mainstem above the Morice confluence at Houston,
+  the reach the plan names.
+
+**Davidson Creek** (rows 989, 990). Every `Davidson Creek` in `whse_basemapping.fwa_stream_networks_sp` lies in
+GRAI, HARR, LNRS or OKAN, none of BULK, MORR, UFRA or COTR, so no second need. The Bulkley's blue line 360873822
+runs through BULK and KISP; the Morice's 360885316 through BULK and MORR, watershed code `400-431358-585806`.
+
 ## Errors Encountered
 
 | Error | Resolution |

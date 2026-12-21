@@ -13,7 +13,7 @@ has no comment that asks for anything (its one comment is the claim).
 
 No plan gate ran in this pane: the phases below were drafted by the planning session on 2026-12-20, reviewed by a
 Plan review the same day (`review-plan.md`), and parked for the coordinator's plan gate. The route is the owner's and
-is under `## Open decisions`; the phases are written for its recommended option, which narrows the issue's first
+was under `## Open decisions` (answered below); the phases are written for its recommended option, which narrows the issue's first
 route to one need on one reach. That narrowing is scope, and decision 1 is where the owner accepts or refuses it. "If
 decision 1 is answered (b) or (c)" below says what changes otherwise.
 
@@ -79,29 +79,21 @@ What the planning session decided inside that, each measured or read on 2026-12-
   tables, the new research file, `research/README.md`, `scripts/README.md`, `CLAUDE.md`, `inst/NOTICE.md`,
   `NEWS.md`). `review-plan.md` lists them.
 
-## Open decisions
+## Decisions answered at the plan gate (Al, #448's body, 2026-12-21)
 
-1. **Flag the upper Bulkley need here, ask wet to carry a dry year to every segment, or both?** The issue's first
-   route, a flag on every segment by basin size, is not offered: within one size class the gauges' dry year runs
-   from 27 to 85 % of normal, and at the Bulkley near Houston the size reading says the 1 m3/s need is met in a dry
-   year where the gauge says it is not. wet's monthly error points the same way: its routed flow reads high in late
-   summer, so a normal flow near a need is likely already too high.
-   - (a) Recommended: flag here, on that reach only. The research files gain how often September runs under 1 m3/s
-     at the gauge on the upper Bulkley, and which stretch of the mainstem the model puts under it in a normal, a
-     typical and a dry year. Every other segment still carries only its normal flow, and #448 closes with no issue
-     left for them. Nothing is asked of wet and nothing published changes; reverting the pull request removes it.
-   - (b) ask wet only. A new issue is filed in wet asking for a dry-year ratio on segments by its donor method,
-     with the gauge table as the evidence. Here only the write-up of why is built, and #448 closes on that
-     pointer; segments carry a dry year only once wet builds it. The wet issue can be closed again.
-   - (c) both. (a) is built here and the wet issue of (b) is filed after the merge, so the reach is answered now
-     and the other segments wait on wet.
-   If not answered: the build follows (a) and files nothing in wet.
-2. **File an issue for the percent-of-MAD flow needs on segments?** The 20 % of MAD standards and the Province's
-   2022 classes apply to every stream, not one reach, and are a second analysis that this plan leaves out.
-   - (a) Recommended: no issue now. The new research file says these needs are not set against segments, and a
-     later sweep can raise it.
-   - (b) file it now, in this repository, for the next sweep to place. Nothing is built; the issue can be closed.
-   If not answered: no issue is filed, as (a).
+1. **Flag the upper Bulkley need here, ask wet to carry a dry year to every segment, or both?** Answered **(c), both**:
+   every phase below is built here, and after the merge a new issue in wet asks for a dry-year ratio on segments by
+   its donor method (see `## Owed at the end`).
+2. **File an issue for the percent-of-MAD flow needs on segments?** Answered **(a), no issue now**: the new research
+   file says these needs are not set against segments.
+
+## Owed at the end
+
+- [ ] After the merge, file a new issue in wet (not a comment) asking for a dry-year ratio on segments by its donor
+      method, citing the merged `research/segment_low_flow.md`, naming wet's open issue on donor departures at
+      ungauged sites, and giving the spread within a size class, wet's own scores for carrying a window mean and a
+      lowest week, and what knowledge would read. The merge is Al's, so this is filed after it, and #448's body
+      carries it as a task.
 
 ## If decision 1 is answered (b) or (c)
 
@@ -120,14 +112,14 @@ under `## Owed at the end` when the decision is recorded.
 Changed by the review: the HYDAT box is new (the review's blocker), the source box names its route and its outcomes,
 and the reach and snap moved into the script (Phase 2).
 
-- [ ] Install wet's current release (`pak::pak("NewGraphEnvironment/wet")`) and write the version before and after,
+- [x] Install wet's current release (`pak::pak("NewGraphEnvironment/wet")`) and write the version before and after,
       and the catalogue's build (`attr(wet::wet_catalog(), "built")`), to `findings.md`
-- [ ] Fetch HYDAT's 2026-10-19 release into a directory outside the repository
+- [x] Fetch HYDAT's 2026-10-19 release into a directory outside the repository
       (`tidyhydat::download_hydat(dl_hydat_here = )`, leaving tidyhydat's default copy alone) and run every HYDAT
       step with `HYDAT=` naming it. If ECCC now serves a newer release, stop the gauge side there: the tracked
       gauge tables cannot be reproduced, and whether to rebuild them on the new release is written under
       `## Open decisions`, in the owner's terms, before anything else is built on HYDAT
-- [ ] Read the source, citation key `gottesfeld_rabnett2007SkeenaFish` (in `data/flow_members.csv`; its PDF text
+- [x] Read the source, citation key `gottesfeld_rabnett2007SkeenaFish` (in `data/flow_members.csv`; its PDF text
       through the `flow` store or the group library's file), pages 6 and 7 and Figure 4, for evidence rows 121, 865
       and 866: what reach "Upper Bulkley River" names, which gauge the September flows are from, and which 13 years
       "7 of the past 13 years" counts. Write what the pages say to `findings.md` before any code reads the need,
@@ -136,7 +128,7 @@ and the reach and snap moved into the script (Phase 2).
       names no years, Phase 2 reports the 13-year run of the gauge's record that returns 7 and says it is inferred.
       If the reach the source names is not the mainstem above the Morice, the reach changes with it and the change
       is recorded there
-- [ ] Confirm from `data/literature_evidence.csv` that rows 989 and 990 (Davidson Creek) lie outside BULK, MORR,
+- [x] Confirm from `data/literature_evidence.csv` that rows 989 and 990 (Davidson Creek) lie outside BULK, MORR,
       UFRA and COTR; if one lies inside, write it under `## Open decisions` as a second need, and build the first
 
 ## Phase 2: `data-raw/segment_low_flow_flag.R`, the reach and the gauge side
