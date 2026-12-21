@@ -102,3 +102,28 @@ day)". For chum the fry-migration date "was also the median date of fry emergenc
 migrated immediately upon emerging"; the coho passage says no such thing, so the window stays fry migration.
 `kind` `dist`: the river's broods, not a channel or hatchery (`lab` is a laboratory or hatchery measurement).
 OCR of the 218 pages: 71 s into `data/rag/ocr/` (seeded with the main checkout's 23 cached files).
+
+## Fraser et al. 1983's other relays, read against Fraser (OCR, 2026-12-21)
+
+- `coho_spawning.md` flow relay (Sandercock p. 403): Fraser, printed p. 99, "Major daily influxes of coho adults at the
+  fence also usually coincided with flow increases ... in several years, relatively large secondary peaks in coho
+  numbers occurred during steady or decreasing discharge periods ... Therefore, factors other than river flow are also
+  important in coho migration timing." Stands.
+- `coho_smolts.md` line 113 relay (Sandercock p. 423, "119 ± 28 days", midpoint 26 May): Table 33 (p. 66), smolt
+  migration duration 119±28 days, date of 50 % migration May 26±5. Stands.
+- `coho_spawning.md` return relay (Sandercock p. 402, "in British Columbia the normal timing is September/October
+  (Fraser et al. 1983)"): Fraser, printed p. 61, mean dates of commencement, 50 % and completion of the Big Qualicum
+  coho run were September 16 ± 10 days, October 28 ± 9 days and December 30 ± 17 days, a run of 106 ± 21 days. The
+  relay holds the start and the median, not the run's second half (November and December). A new issue carries it.
+- Brett 1952 and Konecki et al. 1995 are relayed in evidence rows 595, 599, 603-606, 610, 630, 634, 646 and 648
+  (Richter & Kolmes 2005, Bjornn & Reiser 1991, Lusardi et al. 2020 citing them). The originals are now held: a new
+  issue reads those rows against them.
+
+## Research file edits (2026-12-21)
+
+Prose words after the edits (the research files' word check): `coho_incubation` 2,916, `coho_rearing` 2,988,
+`coho_spawning` 2,996, `thermal_requirements` 2,597. `coho_rearing` paid for row 1036's clause by cutting two whole
+pointer sentences that made no claim (Sharma and Hilborn's pointer to `coho_smolts.md`; the list of rearing-velocity
+data rows, which the header's pointer to the values rows covers) and by shortening the new clauses. Brett 1952 moved
+from "no file, or not held" to "Read and not quoted", since it now has a file. `ONLY=research` on the four files:
+134 quotes, 133 `verified_text`, 1 `verified_ocr`, exit 0.

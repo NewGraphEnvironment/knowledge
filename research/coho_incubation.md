@@ -35,14 +35,15 @@ Through the winter: months, set by temperature. Sandercock's review:
 > "The length of time required for eggs to incubate in the gravel is largely dependent on temperature. The colder the temperature (down to almost freezing), the slower the developmental rate of the embryo and the longer the time to hatching." (sandercock1991LifeHistory, p. 414)
 
 In the Big Qualicum River (east Vancouver Island), Fraser et al. 1983 measured the time in the gravel and the heat it
-took, from spawning to emergence:
+took. Sandercock relays the total as spawning to emergence:
 
 > "For coho of the Big Qualicum River, Fraser et al. (1983) found that the total heat requirement for incubation in gravel (spawning to emergence) was 1036 ± 138 degree (°C) days accumulated temperature units, which is the sum of the number of degrees (°C) over zero (of the incubation water) accumulated on a daily basis." (sandercock1991LifeHistory, p. 414)
 
 > "The Big Qualicum River coho eggs and alevins were in the gravel ... from December until May for an average of 167 days (range 149-188 d)." (sandercock1991LifeHistory, p. 414)
 
-That degree-day total is not a row: data rows 664 and 665 record that the temperature collection searched for them
-held no coho degree-days to hatch or to emergence. Data row 1122 is Carnation Creek's model of emergence date from
+Fraser et al.'s period runs from the median spawning date to the median date of fry migration past a
+counting site (data row 1305). That is not emergence, so the row fills no to-emergence cell, and data rows 664 and 665
+still record no coho degree-days to hatch or to emergence. Data row 1122 is Carnation Creek's model of emergence date from
 February and March stream temperatures, and rows 1127 and 1138 tie earlier emergence there to warmer water.
 
 Further south the time is shorter. In three Oregon coastal streams, Koski 1966, relayed by Sandercock:
@@ -225,8 +226,8 @@ up. Sandercock, citing Semko 1954 in Kamchatka:
 - **Incubation in the interior.** No document read gives time to hatch, time to emergence or egg survival measured in
   an interior Fraser stream; the interior status documents relay coastal and US figures, and the recovery team says
   there are no data. The Coho Response Team's natural-spawning figure names no place.
-- **Degree-days in the evidence table.** The Big Qualicum total quoted here is the only coho spawning-to-emergence
-  degree-day value found in the store, and data rows 664 and 665 record none.
+- **Degree-days to emergence.** No document read gives coho degree-days to emergence: the Big Qualicum total (data
+  row 1305) runs to fry migration past a counting site, and data rows 664 and 665 record none.
 - **Fines measured in BC for coho.** The fine-sediment figures are from Oregon, the laboratory and a study the
   review does not place (Tagart 1984), and the Carnation Creek gravel effect was estimated for chum.
 - **Works held without a PDF that bear on it:** Holtby 1988, on earlier emergence after logging at Carnation Creek

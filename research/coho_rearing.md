@@ -75,8 +75,7 @@ For western Oregon and Washington, Reeves and others define early rearing habita
 
 ## Where do juveniles rear in summer?
 
-In summer, juveniles hold in pools and slow water, in small streams more than large rivers. The values rows on
-rearing velocity are data rows 717–719, 778, 779 and 787.
+In summer, juveniles hold in pools and slow water, in small streams more than large rivers.
 
 **Small coastal BC streams.** Across 119 sites in coastal BC, Rosenfeld and others found coho densest in very small
 streams, and in pools within a channel:
@@ -102,9 +101,6 @@ In Oregon coastal streams, juveniles were densest in pools in every season, thou
 For western Oregon and Washington, Reeves and others name pools and beaver ponds:
 
 > "Summer rearing habitat: Pools of all types and beaver ponds are the preferred habitats. Glides and boulder-cobble riffles are also included but are much less preferred habitats." (reeves_etal1989Identificationphysical, p. 3)
-
-In western Washington streams, pool and pond density predicted smolt density (Sharma and Hilborn, quoted in
-`coho_smolts.md`).
 
 **Side channels, beaver ponds and off-channel ponds.** DFO's 1998 Coho Response Team report (BC) puts juveniles of
 large rivers in side water, and names beaver ponds for interior streams:
@@ -190,6 +186,8 @@ Tripp and McCart 1983 on fry outplants:
 
 > "Low summer flows reduce potential rearing areas (less wetted area), cause stranding in isolated pools, and increase vulnerability to predators (Cederholm and Scarlett 1981)." (sandercock1991LifeHistory, p. 420)
 
+McMahon's US review adds that higher rearing flows appear to give more suitable habitat (data row 1036).
+
 > "Based on fry outplants, Tripp and McCart (1983) concluded that summer mortality of coho fry was density-independent." (sandercock1991LifeHistory, p. 421)
 
 ## Do juveniles move among habitats during the growing season?
@@ -245,9 +243,10 @@ Sandercock reports Foerster and Ricker's residuals in Cultus Lake (BC), and none
 - **How far fry disperse in BC.** The measured dispersal distances are from the Cedar River (Washington).
 - **Works with no file, or not held, that bear on rearing:** Bisson et al. 1988 (habitat use in Washington
   streams), Beechie et al. 1994 (Skagit River rearing habitat lost) and Bramblett et al. 2002 (seasonal habitat use
-  in southeast Alaska) are held without a file; Brett 1952 (temperature preference) and Konecki et al. 1995 are not
-  held.
+  in southeast Alaska) are held without a file, and Konecki et al. 1995 (coho critical thermal maxima) as its abstract.
 - **Read and not quoted:**
+  - brett1952TemperatureTolerance, laboratory lethal and preferred temperatures of young salmon: temperature limits,
+    which `thermal_requirements.md` covers;
   - sheffieldREARINGCOHO, summer trap surveys of 16 southeast Alaska watersheds, whose text layer spaces many words
     letter by letter;
   - roni_etal2002ReviewStreama, a restoration review that restates the held studies (it carries the Skagit finding

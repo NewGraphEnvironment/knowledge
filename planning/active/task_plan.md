@@ -118,24 +118,24 @@ decisions, 2026-12-20, open to the owner at that gate.
 
 **The research files**
 
-- [ ] `research/coho_incubation.md`: the Big Qualicum sentence says what Fraser et al. measured (to median fry
+- [x] `research/coho_incubation.md`: the Big Qualicum sentence says what Fraser et al. measured (to median fry
   migration past a counting site, not emergence), Sandercock's passage kept as his relay; the "not a row"
   paragraph and the degree-day gap bullet cite the new row and say why it fills no to-emergence cell.
-- [ ] `research/thermal_requirements.md`: the degree-day table gains the CO `unstated` row; the header (lines 8-12)
+- [x] `research/thermal_requirements.md`: the degree-day table gains the CO `unstated` row; the header (lines 8-12)
   extends its row list with the new row and its counts ("296 of its 1,304 rows", "passed all 296" and the log it
   names) to the full run's; the "No source read gives degree-days to emergence for ... CO" sentence still holds,
   and says so only if it needs to. Its `**Verified:**` date stays.
-- [ ] `research/coho_rearing.md`: data row 1036 (McMahon: higher rearing flows appear to give more suitable
+- [x] `research/coho_rearing.md`: data row 1036 (McMahon: higher rearing flows appear to give more suitable
   habitat) cited by row in one clause where flow is discussed; the "not held" clause for Brett 1952 and Konecki
   et al. 1995 rewritten for what was filed and read.
-- [ ] `research/coho_spawning.md`: line 236's "None of the works the coho files list as not held bears on spawning"
+- [x] `research/coho_spawning.md`: line 236's "None of the works the coho files list as not held bears on spawning"
   rewritten for Pess et al. 2002 (Snohomish spawner abundance and land use), saying only what it is and why it is
   not quoted.
-- [ ] Every edited coho file stays at or under 3,000 prose words (the research files' word check; measured 2026-12-20:
+- [x] Every edited coho file stays at or under 3,000 prose words (the research files' word check; measured 2026-12-20:
   `coho_rearing` 2,987, `coho_spawning` 2,992, `coho_incubation` 2,883). A clause added is paid for by cutting whole
   sentences of the same file, each re-read for meaning; a quoted passage is never reworded, only removed whole.
   `coho_incubation.md` takes an OCR Fraser quote only if its budget holds.
-- [ ] Every new or changed sentence about a source is read against its page before it is written (meaning, not
+- [x] Every new or changed sentence about a source is read against its page before it is written (meaning, not
   only words: the gate checks words).
 
 **Drafting notes (#444)**
