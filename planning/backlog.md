@@ -203,6 +203,29 @@ and the single #277 come after move 52's fold, and #365 and move 50 one after th
 and 28, with which it shares `inst/NOTICE.md`, the instructions file and `scripts/README.md` (the owner's order,
 2026-12-17); #442, #444, #447, #448 and #449, filed since the report, are left for the next pass
 
+**Verified:** 2026-12-18 against 80 open issues · **Produced by:** a read of the eight open issues the file did not place
+or that move 27's gate left for this pass (#442, #444, #447, #448, #449, #454, #455, and #1, which move 27's open pull
+request, PR #457, records as left at its gate on 2026-12-17) and their comments (none); each premise checked against
+`origin/main` 786f5290 (data row 1027's note gives Q50's coefficient of variation as about 36 %; data rows 664 and 665
+record no coho degree-days; none of the 34 westslope cutthroat rearing rows is a gradient, channel-width or discharge
+row; `scripts/0150-store.R` sets no `UV_CONSTRAINT`; `scripts/0220-fiss-xls-parse-nfc.R` stamps on all of `R/`, and the
+stamp has moved again since #449 was filed, to the merge of #365's branch, which touches no parser file;
+`scripts/0280-literature-verify.R` checks research files alone only beside stub copies of its two tables) and against
+move 27's open pull request, which adds `vignettes/tuning-outcomes.Rmd` and edits `data-raw/vignette_bib.R`, the files
+#455 and #454 change, and leaves the Bayesian-practice bibliography's `link` version at 0.78.2; the open work of cred
+and wet on the new moves' subjects (cred's open issue on the PDF reader's version, which #447 names, searched
+`repo:NewGraphEnvironment/cred is:open markitdown`; wet's open issue on donor departures at ungauged sites and its
+open move on the departure scripts, which #448's second route would ask of, searched
+`repo:NewGraphEnvironment/wet is:open departure`) · the research-file check, which flagged six files: five carried as
+before, `research/chinook_stream_size.md` and `research/thermal_requirements.md` by #432 and #433 (move 51),
+`research/fdis_export.md` by #431 (move 52), `research/grayling_rearing_tuned.md` by #427 (the tuning-pages track) and
+`research/field_gradient.md` by #329, and one new issue, #467, filed for the next pass to place: `research/flow_requirements.md`,
+over the length limit at 3,026 prose words since move 26's write-up of the gauge table (PR #450) · the pass's own
+issue, #458 · moves 55 to 60; moves 59 and 60 wait on move 27; batch 46's Touches names the files a promotion rewrites
+in place of `inst/vignette-data/`; #449 ranked first, a recurrence; no closures · at the go (re-listed 2026-12-19, 83 open), #431 closed since
+the report, done in PR #460 (move 52); the owner chose two moves for batches 74 and 75 at the plan gate (2026-12-19);
+#459, #462, #463 and #464, filed since the report, are left for the next pass
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and
@@ -227,7 +250,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 5 | #174 | 8, 9: timing table and NuSEDS, flow in windows (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/229 | — | — | — |
 | - [x] 6 | #175 | 10, 18: location error against flow resolution, the FDIS load's outputs (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/247 | A | — | opus |
 | - [x] 7 | #176 | 11: FISS parser, gradient and PINE (3 issues; batches 12 and 27 left unplaced at the gate, recorded in #176's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/249 | B | — | opus |
-| - [ ] 8 | #177 | 13, 23, 46, 50: promotion cargo, tuning-code fixes, retunes on wet's discharge and link's full network, the comparison on current fresh (7 issues) | open: the owner's word for the next full retune came at the 2026-12-04 pass's gate; #348's run waits on a link bundle that reads wet's discharge with the main-stem fill on the minimal network, #349's on link's re-model of its full build, and the promotion on the owner's word after the candidates | E | 12, 13, 19, 27, 32, 38, 43 | fable then opus |
+| - [x] 8 | #177 | 13, 23, 50: promotion cargo, tuning-code fixes, the comparison on current fresh (5 issues; batch 46, and the remainders of #63 and #148, left unplaced at the gate, recorded in #177's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/473 | E | 12, 13, 19, 27, 32, 38, 43 | fable then opus |
 | - [x] 9 | #178 | 14: fish-passage literature, the access track's first piece (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/237 | C | — | fable then opus |
 | - [x] 10 | #179 | 16, 22: library, keys and our own prose; OCR of the scanned PDFs (2 issues; two of batch 16's members and the rest of #13 left unplaced at the gate, recorded in #179's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/252 | C | 9 | opus |
 | - [ ] 11 | #180 | 17: report-priority pipeline for any group (3 issues) | **waiting** on Al's word to resume the report-priority work, parked 2026-09-04 | C | 10, 34, 36 | opus |
@@ -274,6 +297,12 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 52 | #431 | 71: `research/fdis_export.md` consolidated (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/460 | Y | 43 | sonnet |
 | - [x] 53 | #452 | 72, 73: a build checks an upload's file is on disk; `fraser`'s 68 scans OCRed (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/472 | W | 50 | sonnet |
 | - [ ] 54 | #453 | 36: upper Fraser coho records (2 issues; left unplaced at move 25's gate) | open | P | 26, 27, 28 | opus |
+| - [ ] 55 | #465 | 74: evidence rows: row 1027's note and the coho follow-ups (2 issues) | open | AD | — | opus |
+| - [ ] 56 | #449 | 76: `0220`'s stamp on the parser's own files (1 issue) | open | Y | — | sonnet |
+| - [ ] 57 | #447 | 77: `0150` holds the PDF reader on build and update (1 issue) | open | W | — | sonnet |
+| - [ ] 58 | #448 | 78: low flow on segments (1 issue) | open | Q | — | fable then opus |
+| - [ ] 59 | #1 | 79: the planning-method article (1 issue) | open | R | 27 | opus |
+| - [ ] 60 | #466 | 75: the articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article (2 issues) | open | R | 27 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283), speed (`track:speed`: #85,
@@ -313,6 +342,13 @@ decision, against the header's rule that split pieces wait for the next sweep
 **Verified:** 2026-11-20, a hand edit at move 7's gate (#176), not a sweep · **Produced by:** the plan's measure of batch 11
 (#7, #34, #10) as one PR's work · batches 12 and 27 were left out of this file so the next sweep places them; #176's
 body names the issues
+
+**Verified:** 2026-12-20, a hand edit at move 8's gate (#177), not a sweep · **Produced by:** the plan's finding that
+neither retune can start (link has not run the provincial builds #348 and #349 read), answered (a) at the gate · move 8
+carries batches 13, 23 and 50's code and proof on the published run; batch 46 (#348, #349) and the remainders of #63 and
+#148 are left for the next sweep, and #177's, #348's and #349's bodies name what the first promotion after move 8
+owes. Elsewhere in this file "move 8's promotion" and "move 8's evidence rebuild" now mean the move that will carry
+#348 and #349
 
 link's own pass: link#468, a backlog pass for link that carries the link issues moves 8 and 9 and the baselines and minimal-run tracks wait on, so link's backlog can place them knowing what they hold up.
 
@@ -365,7 +401,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 43 | #344 | research files folded, the last PR: #264, #292 | 2 | — | likely | the last of #272's three PRs; both are quoted literature reviews, so one `0280` quote check covers both |
 | 44 | #342 | research files re-verified: #311, #326, #327, #328 | 4 | — | likely | four files past the research-file check's age limit, each re-read against the rows, tables and `0280` logs it cites; one `0280` run, now that the gate passes (PR #316) |
 | 45 | #345 | the workbook second source, its effort read: #346, #333 | 2 | the date and distance tolerances of the match; whether the classes are a tracked table or a research file only; which new bcfishobs load the class-3 rate is read against; whether boat electrofishing's effort is comparable | — | split from #245 at move 18's gate; reads the workbooks and the database's bcfishobs snapshot in one sitting on the database's host; #346's effort read is #333's first task |
-| 46 | #177 | retunes on wet's discharge and link's full network: #348, #349 | 2 | which method table #348's retune reads, `default`'s or `default_tuned`'s; one candidate run or two, and whether #349's full-network run also reads wet's discharge; whether the published table moves to the full network; whether #219's `knowledge/fdis/v3` upload waits for this batch's evidence rebuild, one of #219's two routes, or goes up first from the published build | — | each is a full regrade and a promotion, which batches 13 and 23 ride: one regrade and one promotion carry all three |
+| 46 | #177 | retunes on wet's discharge and link's full network: #348, #349 (left unplaced at move 8's gate) | 2 | which method table #348's retune reads, `default`'s or `default_tuned`'s; one candidate run or two, and whether #349's full-network run also reads wet's discharge; whether the published table moves to the full network; whether #219's `knowledge/fdis/v3` upload waits for this batch's evidence rebuild, one of #219's two routes, or goes up first from the published build | — | each is a full regrade and a promotion, which batches 13 and 23 ride: one regrade and one promotion carry all three |
 | 47 | #357 | kokanee and sockeye items: duplicates merged, scans OCRed: #353, #352, #318 | 3 | which item each merge keeps; whether the two Fraser sockeye maps are worth a document each; which of #318's six catalogue captures is kept | — | one sitting with Zotero and the Web API key, one sync, one update and push of each store that held a dropped copy or a scan |
 | 48 | #358 | Zotero tooling after move 22: #337, #334 | 2 | — | likely | one review of the repo's Zotero read and write code; #334's re-file is the filing batch 49 may run |
 | 49 | #358 | every store document joined to its Zotero item: #338 | 1 | whether the unfiled harvest reports go into Zotero first; whether `peace` is rebuilt, renaming every document | — | after batch 48's re-file fix, through which the harvest reports would be filed |
@@ -393,6 +429,12 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 71 | #431 | `research/fdis_export.md` consolidated: #431 | 1 | — | likely | after move 43, which added to the file (PR #439); the gradient track's #322 and the single #277 add to the folded file after it |
 | 72 | #452 | a build checks an upload's file is on disk: #440 | 1 | whether `0150` lists the build-list attachments with no file on disk before a build or update, or only the instructions file's sentence changes, the listing left to cred's open issue on naming a skipped missing file | — | one edit to `0150`, on move 50's edit of it (PR #446); the check batch 73's update is the first to need |
 | 73 | #452 | `fraser`'s 68 scans OCRed: #437 | 1 | none of the work's own; a person present for the live `0275` writes and the push, as batch 58 had | — | one sitting with Zotero and the Web API key: OCR, `0275` replace rows, then `fraser`'s update through batch 72's check and move 50's sanitized logs |
+| 74 | #465 | evidence table, row 1027's note and the coho follow-ups: #442, #444 | 2 | whether the coho works found are filed and the `coho` store updated and pushed in this move, with a person present, or left to a later store sitting | — | one `0280` run once every row has changed, each row read against its PDF; move 60 appends a row too, and neither waits on the other |
+| 75 | #466 | articles after move 27: #454, #455 | 2 | which `link` version the Bayesian-practice article cites, the tuning run's or the full build's; if no source states a westslope cutthroat rearing gradient or stream size, whether that section keeps no life-history sentence or cites a source from outside the region | — | one bibliography rerun, one method-bundle rebuild and one regeneration of the tuning pages, on move 27's merged articles |
+| 76 | #449 | `0220`'s stamp on the parser's own files: #449 | 1 | whether the committed group GeoPackages match a rerun byte for byte (the issue's option 1) or are documented to match only at their stamp commit (option 2); whether the five groups' committed GeoPackages are rewritten at the new stamp | — | recurred since it was filed: the stamp moved again with a commit that touches no parser file |
+| 77 | #447 | `0150` holds the PDF reader on build and update: #447 | 1 | a store build that forgets the setting garbles two-column PDFs with no warning: fix that here now, or leave it to the command line until cred holds the reader | — | one edit to `0150`'s build and update path; a build that omits the variable garbles two-column text and nothing reports it |
+| 78 | #448 | low flow on segments: #448 | 1 | flag segments near a need here, or ask wet for a dry-year ratio by region | — | the gauge table move 26 landed is the input either way, read beside wet's monthly error |
+| 79 | #1 | the planning-method article: #1 | 1 | — | likely | its plan was drafted and reviewed at move 27; it takes its place in the menu move 27 restructures |
 
 ### 1. Evidence-build and test fixes
 
@@ -508,7 +550,7 @@ planning-method vignette if #1 is kept
 
 ### 13. Promotion cargo
 
-- [ ] Carried by move 8, #177
+- [x] Carried by move 8, #177; the remainders of #63 (the thresholds table's columns, and the evidence read against each species' prior) and #148 (the read of rainbow trout's and kokanee's outcomes) not done there: left unplaced at its gate (2026-12-20), which the next `/backlog-sweep` places (merged in https://github.com/NewGraphEnvironment/knowledge/pull/473)
 
 #63 (distance to a river: its evidence per species and the tie-break) and #148 (a test of a key's return from `not_modelled`; its second half waits on link un-pausing
 rainbow trout). #72 (reopened 2026-11-09: four readers still gate on the `ref_population` literal rather than the curve's
@@ -634,7 +676,7 @@ so they are rebuilt rather than updated. `peace`, a key-named store of local cop
 
 ### 23. Tuning-code fixes
 
-- [ ] Carried by move 8, #177
+- [x] Carried by move 8, #177 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/473)
 
 #203 (from #185's review): the curve gives a held-out visit's unseen data set or era the reference level, as the scorer
 does; `honest` is nested or renamed; a run stops when the scorer's no-prior fallback fires. None moves a published pick,
@@ -985,7 +1027,7 @@ comparable (#346 leaves it open).
 
 ### 46. Retunes on wet's discharge and link's full network
 
-- [ ] Carried by move 8, #177
+- [ ] Carried by move 8, #177; not done there: left unplaced at its gate (2026-12-20), which the next `/backlog-sweep` places
 
 #348 and #349, both filed at the owner's ask at the plan gate of link's move that reads this repo's published
 thresholds (2026-12-04). #348 rebuilds the evidence's flows from wet's discharge on the minimal network, with the main-stem fill
@@ -1016,7 +1058,11 @@ discharge: `default`'s (every group on channel width) or `default_tuned`'s (ever
 network once #349's picks are in; whether #219's `knowledge/fdis/v3` upload waits for this batch's evidence rebuild, one of #219's two routes, or goes up first from the published build: every published threshold row names `knowledge/fdis/v3` as its evidence.
 
 **Touches:** `R/link_flow.R`, `tests/testthat/test-link_flow.R`, `scripts/0320-tune-run.R`, `data/archive_index.csv`, `data/thresholds.csv`, `data/thresholds_groups.csv`,
-`data/tune/`, `data/compare/`, `inst/vignette-data/`, `inst/method/settings.csv`
+`data/tune/`, `data/compare/`, `inst/vignette-data/chinook_rearing.rds`, `inst/vignette-data/method.rds`,
+`inst/vignette-data/bulk_context.rds`, `inst/vignette-data/bulk_segments.rds`, `inst/vignette-data/bulk_water.rds`,
+`man/figures/readme-bulk.png`, `vignettes/tuning-chinook-rearing.bib`, `vignettes/tuning-method.bib`,
+`vignettes/tuning-stream-splits.bib`, `vignettes/tuning-bayesian-practice.bib`, `vignettes/tuning-outcomes.bib`,
+`inst/method/settings.csv`, `research/tuning/`
 
 ### 47. Kokanee and sockeye items: duplicates merged, scans OCRed
 
@@ -1082,7 +1128,7 @@ a new `data-raw/store_key_map.R`
 
 ### 50. The comparison on current fresh
 
-- [ ] Carried by move 8, #177
+- [x] Carried by move 8, #177 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/473)
 
 #355 (found by the Plan review of #323's plan, 2026-12-04): `knw_compare_rules()` builds each predicate through
 `fresh::frs_habitat_predicates(near_river_table = )` and passes no `near_river_lfid`, which fresh 0.54.0 and later
@@ -1594,6 +1640,133 @@ and the push want a person present, as batch 58's did. `fraser`'s document count
 **Touches:** `data/zotero_attachment_verdicts.csv`, `data/zotero_key_map.csv`, `data/corpus_tags.csv`, `NEWS.md`, and,
 named here in words, the run logs
 
+### 74. Evidence table: row 1027's note, the coho follow-ups
+
+- [ ] Carried by move 55, #465
+
+#442 (filed 2026-12-15 by the review of #412): data row 1027's note (Bradford and Heinonen 2008) gives Q50's
+coefficient of variation from ten years of gauging as about 36 %, where the page prints 3 to 6 % across a line break;
+correct the note, the research file needing no edit. #444 (filed 2026-12-15 from move 25): the works it names as not
+read (Brett 1952 and Konecki et al. 1995, which `research/coho_rearing.md` lists as not held, and Pess et
+al. 2002, never searched for and named in no coho file's gaps section, most likely the Snohomish spawner-abundance
+paper, which would bear on `research/coho_spawning.md`'s topic), searched for and filed through `0270
+--collection coho` where found; Sandercock's relayed coho spawning-to-emergence total as a numeric `degree_days` row
+once its original (Fraser et al. 1983) is read, by the relayed-value rule (the eight coho `degree_days` rows hold no
+such total: four record none found, four are qualitative; the plan says whether data row 665's "none" row stays beside
+it, since `0280` counts degree-day totals by species and stage); a research-only mode of `0280` in place of the
+instructions file's stub-table recipe; and its drafting notes, which go where the instructions file keeps the drafting
+conventions. Its item on data row 1036 asks for no change unless the plan finds room for it in
+`research/coho_rearing.md`. The new row makes `research/coho_incubation.md`'s "data rows 664 and 665 record none" and
+`research/thermal_requirements.md`'s "No source read gives degree-days to emergence for ... CO" false, so both change
+with it; move 51 re-verifies `research/thermal_requirements.md`, and whichever merges second brings `main` in. The
+shared cost is one `0280` run once every row has changed, each new or edited row read against its PDF first. Move 60
+appends a row to the evidence table too (#455's westslope cutthroat rearing row); neither needs the other's, so this
+move starts now, and whichever merges second brings `main` in and renumbers its new rows and their citations. Gate: whether the works found are filed and the `coho` store
+updated and pushed in this move, with a person present, or left to a later store sitting (a store update is also
+where a build that omits #447's setting would bite). The instructions file's and `scripts/README.md`'s lines on `0280`
+and on drafting rows change with it, named here in words. Members: #442, #444.
+
+**Touches:** `data/literature_evidence.csv`, `data/coho_additions.csv`, `data/coho_members.csv`,
+`scripts/0280-literature-verify.R`, `research/coho_rearing.md`, `research/coho_incubation.md`, `research/coho_spawning.md`,
+`research/thermal_requirements.md`
+
+### 75. Articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article
+
+- [ ] Carried by move 60, #466
+
+#454 and #455 (both filed 2026-12-17 from move 27, whose pull request adds the outcomes article and edits the
+bibliography script, open at this pass). #454: `data-raw/vignette_bib.R` sets every article's software versions from the
+chinook bundle's run ledger (`link` 0.78.1), while the Bayesian-practice article's bibliography has cited 0.78.2 since
+#204, so each rerun rewrites it; decide which the article cites, then make the script write that and nothing else.
+#455: the method bundle's `outcomes` carries the names of each key's checks pointing away, not their values; carry the
+values from the check register's evaluated rows, so the outcomes article can say which half of a check failed (on
+move 27's branch the bundle takes them from the report helper in `R/tuning_report.R`, whose md5 each key's
+generated page pins and which writes their README's table, so an edit regenerates every page under
+`research/tuning/`); and a westslope cutthroat rearing row on gradient or stream size, read against its PDF by #331's
+rule, so that key's section gets a cited life-history sentence (move 55 appends rows to the evidence table too:
+whichever merges second brings `main` in and renumbers its new rows and their citations). Both need move 27's merged articles, so the move waits
+on move 27; split from it, they join another move. One bibliography rerun, one method-bundle rebuild and one regeneration of the tuning pages serve both;
+the new row needs one `0280` run. A promotion also reruns the bibliography script, so this move is best landed before
+move 8's promotion, which would otherwise rewrite the Bayesian-practice bibliography's version again (an order of
+preference, not a wait). Gate: which `link` version the Bayesian-practice article cites (the tuning run's 0.78.1, or
+the full build's 0.78.2, which its full-network discussion names); if no source states a westslope cutthroat rearing
+gradient or stream size, whether that section keeps no life-history sentence or cites a source from outside the
+region. Members: #454, #455.
+
+**Touches:** `data-raw/vignette_bib.R`, `vignettes/tuning-bayesian-practice.bib`, `vignettes/tuning-outcomes.Rmd`,
+`vignettes/tuning-outcomes.bib`, `data-raw/vignette_method.R`, `inst/vignette-data/method.rds`,
+`tests/testthat/test-vignette-data.R`, `R/tuning_report.R`, `tests/testthat/test-tuning-report.R`,
+`research/tuning/`, `data/literature_evidence.csv`
+
+### 76. `0220`'s stamp on the parser's own files
+
+- [ ] Carried by move 56, #449
+
+#449 (filed 2026-12-16 from move 43): `0220` stamps a group's GeoPackage with the last commit touching the script, all
+of `R/`, the codes table, the seen list and the group's fetch files, so any commit under `R/` moves the stamp and the
+committed GeoPackages stop matching a rerun by one field (`gpkg_contents.last_change`), the rows unchanged. It has
+recurred since it was filed: the stamp on `main` has moved again, to the merge of #365's branch, which touches no
+parser file, so it ranks first. Gate: whether the committed group GeoPackages match a rerun byte for byte (the
+issue's option 1: stamp on the `R/` files the parser reaches, with a test holding that list to what the script calls)
+or are documented to match only at their stamp commit (option 2: keep all of `R/` and say so in the script header and
+the FDIS research file; it edits `research/fdis_export.md`, which move 52 folds, so on option 2 it follows move 52);
+and whether the five groups' committed GeoPackages are rewritten at the new stamp, by a rerun of `0220` and `0225` on
+the machine holding the workbooks (stored data, named here in words). Members: #449.
+
+**Touches:** `scripts/0220-fiss-xls-parse-nfc.R`, a new `tests/testthat/test-fiss_stamp.R`
+
+### 77. `0150` holds the PDF reader on build and update
+
+- [ ] Carried by move 57, #447
+
+#447 (filed 2026-12-16 from move 50): since #430 every `0150` build and update needs `UV_CONSTRAINT` set to
+`scripts/uv_constraints.txt`, and no script sets it, so a build or update that omits it can run the words of two-column
+pages together and nothing reports it. Gate: fix that here now (`0150` sets it for `build` and `update` when the
+caller has not, says so in its output and drops it once cred's open issue on the reader's version is done), or leave
+it to the command line and wait on cred. It shares `scripts/0150-store.R` with move 53, whose branch already edits the
+build and update path (a check for files not on disk): whichever merges second brings `main` in. The instructions file's and `scripts/README.md`'s lines that give the variable change with it, named
+here in words. Members: #447.
+
+**Touches:** `scripts/0150-store.R`, `research/pdf_reader.md`
+
+### 78. Low flow on segments
+
+- [ ] Carried by move 58, #448
+
+#448 (filed 2026-12-16 by move 26, the segment piece of #227): segments carry only normal window flows, which overstate
+a dry year's low week most on small streams (in the gauge table, a dry year's window mean in BULK and MORR's June to
+September windows is 24 to 34 % of normal under 100 km², against 62 to 76 % at 1,000 km² and more). Gate: flag
+segments whose normal window flow lies near a need in `research/flow_requirements.md`, reading a dry year's departure by
+basin size from the gauge table (knowledge's to build, the window flows rerun first, since their output is ignored); or
+ask wet for a dry-year ratio carried to segments by region, which is wet's donor method (wet's open issue on donor
+departures at ungauged sites carries a window mean's departure well and a 7-day minimum poorly), a request to wet and
+not a second method here. Either way wet's monthly error is read first: routed PCIC reads a median 17 % high in July
+and August. Members: #448.
+
+**Touches:** `data-raw/segment_window_flow.R`, `research/window_low_flow.md`, a new `data-raw/segment_low_flow_flag.R`
+
+### 79. The planning-method article
+
+- [ ] Carried by move 59, #1
+
+#1 (filed 2026-09-03; split from move 7, left out of move 17, carried in batch 38 of move 27 until that move's gate left
+it for this pass on 2026-12-17, as move 27's open pull request records): one public article,
+`vignettes/planning-method.Rmd`, on how the watershed-group priorities are built, for reports to port as an appendix.
+Its body carries the plan drafted and reviewed at move 27: a bundle script writing counts with each source's md5, the
+article in the reader's order with one worked case before the counts, limits read from the code, references through
+the bibliography script, and its own `_pkgdown.yml` section and menu entry. It shares `_pkgdown.yml`, the navbar test
+and the bibliography script with move 27, which restructures the articles menu into hubs and spokes, so it waits on
+move 27's merge; split from move 27, it joins another move. It shares `inst/NOTICE.md` with move 54 and the
+bibliography script with batch 75 (move 60): whichever merges second brings `main` in. Members: #1.
+
+The instructions file's paragraphs on the articles and their bundles gain the new article's, named here in words.
+
+**Touches:** a new `vignettes/planning-method.Rmd`, a new `vignettes/planning-method.bib`, a new
+`data-raw/vignette_planning.R`, a new `inst/vignette-data/planning_method.rds`, a new
+`tests/testthat/test-vignette-planning.R`, `inst/NOTICE.md`, `_pkgdown.yml`, `tests/testthat/test-pkgdown-navbar.R`,
+`data-raw/vignette_bib.R`, `data-raw/README.md`, `tests/testthat/test-vignette-data.R`
+
+
 ## Singles
 
 - #51: age-0 length against degree-days, its own analysis of FDIS lengths and station temperatures
@@ -1670,3 +1843,4 @@ named here in words, the run logs
 - #430: closed since the report, move 50's umbrella, done in PR #446
 - #227: closed since the report, done in PR #450 (move 26)
 - #310: closed since the report, move 26's umbrella, done in PR #450
+- #431: closed since the report, move 52's umbrella and its one member, done in PR #460

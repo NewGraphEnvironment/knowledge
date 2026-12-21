@@ -46,7 +46,9 @@ per group found by projection, so a fit's cost grows with the nuisance
 columns, not the groups; #83), \code{"dense"} with one model-matrix column per
 group (\code{stats::glm.fit()}). They give the same coefficients and deviances to
 numerical tolerance; \code{"fe"} falls back to \code{"dense"} on a fold where a
-nuisance level is a combination of groups.}
+nuisance level is a combination of groups, with no prior only: under a
+finite \code{prior_sd} such a fold stops, naming the fold and the column,
+because the dense fit takes no prior (#203).}
 
 \item{prior_sd}{\code{numeric(1)} the standard deviation, on the cloglog scale,
 of a normal prior on every training fit's \code{data_set} and \code{era}
@@ -102,9 +104,12 @@ exception; otherwise it is the pick. Where the grid carries
 (\code{pick_flow}, \code{recommended_flow}; #80), on the same region: the region does
 not depend on the start, only which of its rules is nearest. With \code{extra = TRUE} the call also runs
 \code{n_boot} bootstrap resamples of groups (each rule's share in the region, and
-the share of resamples recommending each rule), a nested selection (the pick
-chosen on the other folds' held-out deviance and scored on each fold, against
-\code{default} and against the no-rule model) and the grid on \code{seeds_more} more
+the share of resamples recommending each rule), a nested selection (for
+each fold, every rule rescored on the other folds alone, each fit trained on
+all but one of them, the pick made on those scores and then scored on the
+fold from the main reading's fit, which was trained without it, against
+\code{default} and against the no-rule model; so no fit behind a fold's pick was
+trained on that fold, from #203) and the grid on \code{seeds_more} more
 fold seeds (each reporting its best, pick and recommended rule, whether
 \code{default} and the main reading's recommended rule are in its region, and the
 region's size).

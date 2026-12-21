@@ -66,7 +66,7 @@ table below is this file's reading of the same run.
   is not. On the Atlas line's gradient (`data/tune/grad_fwa/`, never graded) all seven keys pick #145's sensitivity
   picks again.
 - **Readings across the table.** Most keys size streams by flow (a MAD floor) rather than `default`'s 1.5 m width. Where a
-  region holds rules with and without the near-river exception, the exception is a tie-break, not a finding. ST and BT spawning are thin rows, WCT (6 groups) is
+  region holds rules with and without the near-river exception, the exception is a tie-break, not a finding; `exception_evidence.md` measures each key's evidence for it (#63). ST and BT spawning are thin rows, WCT (6 groups) is
   underpowered.
 - **Nested selection** (pick on four folds, score the fifth; lower is better):
 

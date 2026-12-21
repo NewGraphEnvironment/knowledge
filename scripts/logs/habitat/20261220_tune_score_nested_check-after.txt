@@ -1,0 +1,9 @@
+Nested-check harness (#203), after: knowledge 388e1b46, 12 workers, evidence c746c5829c605fb7711feba0ec9d4d93;6a2e28f1afb46a02c357ac044f8d09e3;2e0f0f419022da0f5ac51a3869486a80, link 193cb8aa401376d4278b6c5ee5b24cb57deab8e3.
+BT_rear: 21.7 min; nested check scored on 5 folds: recommended 6178.97, default 6296.59, no rule 6421.21; pick mad>=0.35|g<=0.1049|none.
+BT_spawn: 1.1 min; nested check scored on 5 folds: recommended 428.83, default 428.49, no rule 424.58; pick width>=2|g<=0.25|Q1@D500.
+CH_rear: 9.6 min; nested check scored on 5 folds: recommended 1329.22, default 1460.45, no rule 1509.26; pick mad>=0.75|g<=0.09|Q3@D1000.
+CO_rear: 7.9 min; nested check scored on 5 folds: recommended 4203.96, default 4318.62, no rule 4418.29; pick mad>=0.1|g<=0.0549|Q3@D2000.
+GR_rear: 2.5 min; nested check scored on 5 folds: recommended 918.64, default 897.86, no rule 906.44; pick width>=1.5|g<=0.0549|none.
+ST_rear: 3.9 min; nested check scored on 5 folds: recommended 460.40, default 397.50, no rule 439.25; pick mad>=0.5|g<=0.0849|Q1@D250.
+WCT_rear: 2.4 min; nested check scored on 5 folds: recommended 1419.30, default 1428.76, no rule 1431.25; pick mad>=0.03|g<=0.25|none.
+All keys: 49.2 min.
