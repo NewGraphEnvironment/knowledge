@@ -46,3 +46,12 @@ The one comment on the issue is the in-flight claim.
 - `env -u UV_CONSTRAINT ACTION=build STORE=probe447 COLLECTIONS=545K8HP4 Rscript scripts/0150-store.R` printed that it
   set the constraint and built one document.
 - Nothing was pushed; the three stores were deleted.
+
+## /code-check round 1: how uv reads `UV_CONSTRAINT` (probed 2026-12-20, uv 0.12.5, `uv pip compile`)
+
+The first helper read a caller's value by R's rules, so values uv cannot open passed it. uv:
+- splits on spaces only (runs and leading or trailing spaces are fine); a tab or newline stays in the name and fails;
+- expands neither `~` nor `${HOME}`;
+- reads `file://` (also `file://localhost`) as a local file, percent-decoded; `FILE://` and `file:/` are taken as paths
+  and fail;
+- follows a `-c` include inside a constraint file, which the helper does not.

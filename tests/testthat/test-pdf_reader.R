@@ -21,22 +21,44 @@ test_that("a caller's UV_CONSTRAINT is left as it is, and the output says whose 
   held <- constraint_file("markitdown[pdf] == 0.1.5", name = "mine.txt")
   other <- constraint_file(c("# markitdown is not held here", "markitdown-mcp==1.0", "pdfminer.six==1"),
                            name = "other.txt")
-  for (v in c(held, paste(other, held), paste0("  ", held, "  https://example.org/c.txt "))) {
+  spaced <- constraint_file(name = "a b.txt")
+  # uv reads a file:// entry as a local file, percent-decoded, and splits the value on spaces.
+  url <- paste0("file://", sub(" ", "%20", spaced, fixed = TRUE))
+  for (v in c(held, url, paste(other, held), paste0("  ", held, "  https://example.org/c.txt "))) {
     withr::local_envvar(UV_CONSTRAINT = v)
     msg <- testthat::capture_messages(.knw_pdf_reader_constraint("not/read"))
     expect_identical(Sys.getenv("UV_CONSTRAINT"), v)
     expect_length(msg, 1)
     expect_match(msg, "caller", fixed = TRUE)
-    expect_false(grepl("not held", msg, fixed = TRUE))
+    expect_false(grepl("may not be held", msg, fixed = TRUE))
     expect_false(grepl(dirname(held), msg, fixed = TRUE))
   }
-  for (v in c(other, "https://example.org/c.txt", " ")) {
+  for (v in c(other, paste0("file://", other), "https://example.org/c.txt", " ")) {
     withr::local_envvar(UV_CONSTRAINT = v)
     msg <- testthat::capture_messages(.knw_pdf_reader_constraint("not/read"))
     expect_identical(Sys.getenv("UV_CONSTRAINT"), v)
     expect_match(msg, "caller", fixed = TRUE)
-    expect_match(msg, "not held", fixed = TRUE)
+    expect_match(msg, "may not be held", fixed = TRUE)
   }
+})
+
+test_that("a value uv would not open as written stops, though R would find the files (#447)", {
+  f <- constraint_file()
+  g <- constraint_file(name = "second.txt")
+  # uv splits on spaces only, and reads only a lower-case file:// as a URL (probed, uv 0.12.5).
+  for (v in c(paste0(f, "\t", g), paste0(f, "\n", g), paste0(f, "\n"), paste0("FILE://", f),
+              paste0("file://", f, ".gone"))) {
+    withr::local_envvar(UV_CONSTRAINT = v)
+    expect_error(.knw_pdf_reader_constraint("not/read"), "UV_CONSTRAINT", fixed = TRUE)
+  }
+})
+
+test_that("a ~ in UV_CONSTRAINT stops: R expands it and uv does not (#447)", {
+  home <- list.files("~", all.files = TRUE)
+  home <- home[file.exists(file.path("~", home)) & !dir.exists(file.path("~", home)) & !grepl(" ", home)]
+  skip_if_not(length(home) > 0, "no file in the home directory to name")
+  withr::local_envvar(UV_CONSTRAINT = paste0("~/", home[1]))
+  expect_error(.knw_pdf_reader_constraint("not/read"), "UV_CONSTRAINT", fixed = TRUE)
 })
 
 test_that("a constraint uv could not apply stops, naming the file without its directory (#447)", {

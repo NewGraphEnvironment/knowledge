@@ -1,6 +1,6 @@
 # knowledge (development version)
 
-* A store build or update reads its PDFs with the checked reader even when the command does not ask for it (#447). `scripts/0150-store.R` sets `UV_CONSTRAINT` to `scripts/uv_constraints.txt` where the caller has not, and says so: without it `ragnar` takes the newest `markitdown`, which from 0.1.6 runs the words of two-column pages together, and nothing reports it. A value the caller set is left as it is, and the output says where none of its files names `markitdown`. It stops before reading anything where a file the variable names is not there, or the checkout's path holds a space and so cannot be named in it. A build that calls `cred` another way still needs the variable.
+* A store build or update reads its PDFs with the checked reader even when the command does not ask for it (#447). `scripts/0150-store.R` sets `UV_CONSTRAINT` to `scripts/uv_constraints.txt` where the caller has not, and says so: without it `ragnar` takes the newest `markitdown`, which from 0.1.6 runs the words of two-column pages together, and nothing reports it. A value the caller set is left as it is, and the output says where no local file of it has a `markitdown` line. It stops before reading anything where `uv` could not open an entry of it as written, or the checkout's path holds a space and so cannot be named in it. A build that calls `cred` another way still needs the variable.
 
 # knowledge 0.18.0
 
