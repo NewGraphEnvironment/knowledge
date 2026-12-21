@@ -7,8 +7,9 @@
 #
 # WHY / DESIGN NOTES:
 #   - THE CODE'S OWN DEFINITIONS. parse_utm(), rank_priority() and is_crossing_domain() are taken from
-#     scripts/0162-priority-spatialize.R's text, and the "habitat-inventory" skip from 0161's recon_row(), so a count
-#     here is what that code does, not a copy of it.
+#     scripts/0162-priority-spatialize.R's text, and the pattern of the skip in 0161's recon_row() from that script's
+#     parse tree, so a count here is what that code does, not a copy of it. meta$md5 holds both scripts, this one and
+#     the two sources, and tests/testthat/test-vignette-planning.R holds each to its file.
 #   - TWO SOURCES, NO DATABASE. data/priority_farmed_all.csv (0161) and data/rag_priorities.gpkg (0162, both layers).
 #     The placed layer carries no row number, so a row's fate is counted from the table and a point's route from the
 #     layer; where the two must meet (a printed zone the code ignores), a row is joined to the layer by its report and
@@ -17,10 +18,15 @@
 #   - THE MATCH CHECK compares a matched crossing with the position its row printed, where 0162 reads that position.
 #     A position printed northing first (its first number over 1,000,000) is left out and counted, since 0162 reads it
 #     as an easting.
-#   - A PRINTED POSITION is a row whose position field holds a number of four or more digits (a UTM easting or
-#     northing; a position in degrees and minutes has none, and is counted apart).
+#   - A PRINTED POSITION is a row whose position field holds a number of four or more digits, the shape of a UTM
+#     easting or northing. Not every such field holds a UTM position: some hold a packed latitude and longitude, and a
+#     few another number (a watershed code, a road km). A position written in degrees and minutes with no such number
+#     is counted apart.
+#   - A ZONE THE CODE DOES NOT READ is any "zone 9", "Z9", "9U" (or 11) in a field 0162 reads without a printed zone,
+#     the digit not followed by another digit ("Zone 9N" counts).
 #
-# INPUT:  data/priority_farmed_all.csv, data/rag_priorities.gpkg, scripts/0162-priority-spatialize.R
+# INPUT:  data/priority_farmed_all.csv, data/rag_priorities.gpkg, scripts/0161-priority-farm-reconcile.R,
+#         scripts/0162-priority-spatialize.R
 # OUTPUT: inst/vignette-data/planning_method.rds
 # RUN:    Rscript data-raw/vignette_planning.R   (from the repo root)
 # ---------------------------------------------------------------------------
@@ -31,6 +37,8 @@ sf::sf_use_s2(FALSE)
 f_rows <- "data/priority_farmed_all.csv"
 f_gpkg <- "data/rag_priorities.gpkg"
 f_code <- "scripts/0162-priority-spatialize.R"
+f_recon <- "scripts/0161-priority-farm-reconcile.R"
+f_self <- "data-raw/vignette_planning.R"
 f_out <- "inst/vignette-data/planning_method.rds"
 worked_report <- "50797"   # the report the article's worked case follows, cited as hooft2015Fishpassage
 near_km <- 1               # a matched crossing this close to its row's printed position agrees with it
@@ -40,7 +48,7 @@ git <- function(...) {
   if (!is.null(attr(out, "status"))) stop("git ", paste(c(...), collapse = " "), " failed: ", out[1])
   out
 }
-dirty <- git("status", "--porcelain", "--", "data-raw/vignette_planning.R", f_rows, f_gpkg, f_code)
+dirty <- git("status", "--porcelain", "--", f_self, f_rows, f_gpkg, f_code, f_recon)
 if (length(dirty)) stop("commit these first, so the bundle's commit is the code and data it ran: ",
                         paste(dirty, collapse = "; "))
 
@@ -53,6 +61,18 @@ for (e in as.list(parse(f_code))) {
 }
 if (!all(want %in% ls(code_env, all.names = TRUE))) stop("not found in ", f_code, ": ",
                                                          paste(setdiff(want, ls(code_env)), collapse = ", "))
+# 0161's skip: the pattern of the one grepl() call in recon_row(), read from its parse tree
+calls_in <- function(e) {
+  if (!is.call(e)) return(list())
+  c(list(e), unlist(lapply(as.list(e)[-1], calls_in), recursive = FALSE))
+}
+recon <- Filter(function(e) is.call(e) && identical(e[[1]], as.name("<-")) && identical(e[[2]], as.name("recon_row")),
+                as.list(parse(f_recon)))
+if (length(recon) != 1) stop("expected one recon_row() in ", f_recon)
+greps <- Filter(function(e) identical(e[[1]], as.name("grepl")), calls_in(recon[[1]][[3]]))
+if (length(greps) != 1 || !is.character(greps[[1]][[2]])) stop("expected one grepl() with a literal pattern in recon_row()")
+skip_pattern <- greps[[1]][[2]]
+skip_ignore_case <- isTRUE(eval(greps[[1]]$ignore.case))
 parse_utm <- code_env$parse_utm
 rank_priority <- code_env$rank_priority
 is_crossing_domain <- code_env$is_crossing_domain
@@ -60,12 +80,12 @@ is_crossing_domain <- code_env$is_crossing_domain
 # ---- the rows ----
 d <- utils::read.csv(f_rows, colClasses = "character", na.strings = "NA")
 d[is.na(d)] <- ""
-d$tried <- !grepl("habitat-inventory", d$table_source, ignore.case = TRUE)   # 0161's recon_row() skip
+d$tried <- !grepl(skip_pattern, d$table_source, ignore.case = skip_ignore_case)   # 0161's recon_row() skip
 d$matched <- d$reconcile_method != "unmatched"
 d$crossing_table <- is_crossing_domain(d$table_source)
 d$rank <- rank_priority(d$priority)
 d$candidate <- !is.na(d$rank) & d$rank <= 2 & d$crossing_table
-if (any(d$matched & !d$tried)) stop("a habitat-inventory row is matched: 0161's skip has moved")
+if (any(d$matched & !d$tried)) stop("a skipped row is matched: 0161's skip and its output disagree")
 
 readings <- distinct(d, report_id, code)
 reread <- count(readings, report_id) |> filter(n > 1)
@@ -83,9 +103,9 @@ if (any(read & !utm_shaped)) stop("a position was read from a field with no four
 zone_printed <- grepl("UTM\\s*[0-9]{1,2}\\.", d$coords) |
   !is.na(stringr::str_match(d$coords, "\\b(\\d{5,7})\\s+(\\d{6,7})\\b(?:\\s*(\\d{1,2}))?")[, 4])
 other_zone <- read & !zone_printed &
-  grepl("zone\\s*(9|11)\\b|\\bz\\s*(9|11)\\b|\\b(9|11)\\s*u\\b", d$coords, ignore.case = TRUE)
+  grepl("(?i)(\\bzone|\\bz)\\s*0?(9|11)(?![0-9])|\\b(9|11)\\s*u\\b", d$coords, perl = TRUE)
 degrees <- !utm_shaped & grepl("°|\\bdeg|\\blat", d$coords, ignore.case = TRUE)
-if (any(u[read, 3] != 10 & !zone_printed[read])) stop("a position with no printed zone was read as other than zone 10")
+if (any(u[read, 3] != 10)) stop("a position was read as other than zone 10: the article says every one is")
 
 # ---- the placed layers ----
 sites <- sf::st_read(f_gpkg, "rag_sites_all", quiet = TRUE)
@@ -180,8 +200,8 @@ res <- list(
   groups = groups,
   worked = worked,
   meta = list(written = format(Sys.Date()), commit = git("rev-parse", "--short", "HEAD"),
-              md5 = vapply(c(f_rows, f_gpkg), function(f) unname(tools::md5sum(f)), character(1)),
-              code_md5 = unname(tools::md5sum(f_code)), near_km = near_km)
+              md5 = vapply(c(f_rows, f_gpkg, f_code, f_recon, f_self), function(f) unname(tools::md5sum(f)), character(1)),
+              skip_pattern = skip_pattern, near_km = near_km)
 )
 if (sum(res$placed$sites) + res$unplaced != res$reports$rows) stop("placed and unplaced do not add to the rows")
 saveRDS(res, f_out, compress = "xz")
