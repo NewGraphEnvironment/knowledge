@@ -101,3 +101,17 @@ mandate; the merge stays with me.
   still fails it); stale text; the branch installed and the article built with pkgdown (five references, two tables);
   the transfer pre-flight; a blind readability pass and its fixes; CLAUDE.md, NEWS, README.
 - Next: full tests, R CMD check, site build, public sweep; `/code-check branch`
+
+## Code-check, 2026-12-20 (in progress)
+
+- Rounds 1-5 run (`review-round1.md` to `review-round5.md`); every round found real defects; rounds 2 and 4 found
+  defects inside earlier fixes (the zone regex; "well outside"), so the loop ends only by enumeration. Round 3 named
+  the mechanism (a hand-written stand-in for a set the code defines); rounds 4 and 5 walked its places (31, then 40).
+- Round 5's open findings, to fix next: (A) "the rest are dropped" and "the other 61 are dropped" assert what the layer
+  cannot show: say "not on the map" (count from the layer); (B) guard each sentence at its own precision: the caption's
+  `>=` to `>`, a bundle count that the worked case's rows print no position, a count that no zone 9 row is a high or
+  moderate crossing row; (D) the test message's "keep 0161 as the table was written": say to check the change cannot
+  alter `recon_row()` or `choose()`, then rerun only the bundle. Accepted, not fixed: (C) "about a kilometre" and
+  "WGS 84" describe 0162's constants as read; the tables' provenance is not recorded by their producers.
+- After those: round 6 over the fixes and the 40 places; then the full tests, R CMD check, site build, sweep; the
+  verdict (`/code-check` step 4b), `/planning-archive`, `/gh-pr-push`.
