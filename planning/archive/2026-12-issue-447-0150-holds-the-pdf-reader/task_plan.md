@@ -71,9 +71,9 @@ collection.
 ## Validation
 
 - [x] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Verification: the new tests fail before the helper and pass after; `test-run_ledger.R` and `test-zot_check_files.R`
 still pass; Phase 2's two probes show both answers; `lintr` adds nothing in the files touched; the public sweep
