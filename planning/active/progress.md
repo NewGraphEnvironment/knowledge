@@ -160,6 +160,11 @@ mandate; the merge stays with me.
 - The loop ends by enumeration: the ten wordings (the guard is their list), the mechanism-1 and mechanism-2 members
   round 8 enumerated (all hold after rounds 8-9), and the 60 places rounds 6-7 walked. Ten reviewer rounds, plus the
   plan review and a blind reader: twelve agents, past the bound of about five per task.
-- Next: merge origin/main, the full tests, R CMD check, site build and sweep; the verdict; `/planning-archive`;
-  `/gh-pr-push`. then the full tests, R CMD check, site build, sweep; the
+- Merged origin/main (v0.18.1, v0.19.0; `c4daf3bf`): `NEWS.md` conflicted only on the headings, resolved with the
+  development heading above 0.19.0; the merge touches none of the bundle's sources.
+- Validation on the merged tree, 2026-12-21, run together with no edits meanwhile: `devtools::test()` 3,653 passed,
+  0 failed, 0 errors, 4 skipped; R CMD check 0 errors, 0 warnings, 2 notes (future file timestamps, the machine's
+  clock check; Rd line widths in `knw_archive_setup.Rd`, which the branch does not touch); `pkgdown::build_site()`
+  built the site with the article in the menu, 5 references and 2 tables, no unresolved citation;
+  `data-raw/public_sweep.py tree` no hits. then the full tests, R CMD check, site build, sweep; the
   verdict (`/code-check` step 4b), `/planning-archive`, `/gh-pr-push`.
