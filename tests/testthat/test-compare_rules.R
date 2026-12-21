@@ -120,3 +120,22 @@ test_that("a bin without default's own minutes keeps the shared ones, and drops 
   expect_identical(y$bin, 1:2)
   expect_error(.knw_bin_minutes(list(list(flags = NULL)), "default"), "no bin")
 })
+
+test_that("the predicates compile with the near-river table keyed on the parent segment, as fresh requires (#355)", {
+  skip_if_not_installed("fresh", "0.54.0")
+  p <- fresh::frs_params(csv = system.file("extdata", "parameters_habitat_thresholds.csv", package = "fresh"))
+  ps <- p$CH
+  ps$rules$rear <- list(list(edge_types_explicit = c(1000, 1100),
+                             near_river = list(discharge_min = 3, distance_max = 1000)))
+  for (model in c("cw", "mad")) {
+    pr <- .knw_compare_predicates("CH", ps, model, "w.near_river", near = TRUE)
+    expect_match(pr$rear, "FROM w.near_river n", fixed = TRUE)
+    expect_match(pr$rear, "n.linear_feature_id = s.linear_feature_id", fixed = TRUE)
+    expect_match(pr$rear, "n.threshold = 3 AND n.distance_max = 1000", fixed = TRUE)
+  }
+  # a rule list that resolves no pair compiles with no table, whatever table name it is handed
+  ps0 <- ps
+  ps0$rules$rear <- list(list(edge_types_explicit = c(1000, 1100)))
+  pr0 <- .knw_compare_predicates("CH", ps0, "mad", "w.near_river", near = FALSE)
+  expect_no_match(pr0$rear, "near_river", fixed = TRUE)
+})

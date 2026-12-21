@@ -1,0 +1,8 @@
+species_code,stage,rule_best,rule_no_exception,exception_gap,exception_gap_se,rule_recommended,recommended_exception,region_no_exception,region_n,dev_curve_published,dev_curve_dist,dev_curve_no_dist,curve_dist_gain,curve_unseen_level_visits
+BT,rear,mad>=0.1|g<=0.2|Q20@D100,mad>=0.1|g<=0.2|none,0.725625,9.914591,mad>=0.35|g<=0.1049|none,FALSE,30,241,6031.8474,6031.847392,5875.116021,-156.731371,0
+BT,spawn,width>=2|g<=0.25|Q1@D500,width>=2|g<=0.13|none,4.186117,4.054129,width>=2|g<=0.25|Q1@D500,TRUE,1,97,400.4256,400.425645,396.046656,-4.378989,0
+CH,rear,mad>=0.75|g<=0.09|Q3@D1000,mad>=0.1|g<=0.07|none,177.602737,78.879997,mad>=0.75|g<=0.09|Q3@D1000,TRUE,0,102,1167.6211,1167.621102,1357.384773,189.763672,0
+CO,rear,mad>=0.1|g<=0.04|Q3@D2000,mad>=0.03|g<=0.04|none,59.295989,26.803632,mad>=0.1|g<=0.0549|Q3@D2000,TRUE,0,13,4583.372,4583.372002,4416.576518,-166.795485,0
+GR,rear,width>=2|g<=0.0549|Q50@D500,width>=2|g<=0.0549|none,3.922344,5.254916,width>=1.5|g<=0.0549|none,FALSE,14,843,806.412,806.411985,807.486891,1.074906,0
+ST,rear,mad>=0.5|g<=0.0549|Q1@D250,mad>=0.15|g<=0.0549|none,24.515248,27.611586,mad>=0.5|g<=0.0849|Q1@D250,TRUE,1,89,401.6247,401.624728,433.310973,31.686245,0
+WCT,rear,mad>=0.03|g<=0.25|none,mad>=0.03|g<=0.25|none,0,0,mad>=0.03|g<=0.25|none,FALSE,3,104,1546.0507,1546.037964,1474.669854,-71.36811,1

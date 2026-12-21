@@ -152,3 +152,15 @@ knw_grade_record_check <- function(record, grades_path) {
   if (isTRUE(grepl("^cut-full", token_cut))) return("full network")
   stop("no words for link's cut token ", token_cut, ": add it to .knw_network_words()", call. = FALSE)
 }
+
+# whether a grade table was graded over the edge types its curve records (#72): `h` is the table's first row or its
+# record (both carry `ref_edge`, the edge types the grade's reference rate was taken over, `;`-joined as 0320 writes
+# them), `cv` the key's curve record (`<key>_curve.rds`), whose `curve$edge_stream` names the edge types the visits
+# were filtered on. The readers (0325, 0330, data-raw/vignette_chinook.R) call this rather than compare the literal
+# `ref_population`, which names the population and says nothing of which edge types it held. FALSE where either side
+# records none: a grade cannot be held to a curve that does not say
+.knw_grade_edge_ok <- function(h, cv) {
+  es <- if (is.list(cv) && is.list(cv$curve)) cv$curve$edge_stream else NULL
+  "ref_edge" %in% names(h) && length(h$ref_edge) == 1L && !is.na(h$ref_edge) && length(es) > 0L &&
+    identical(as.character(h$ref_edge), paste(as.integer(es), collapse = ";"))
+}

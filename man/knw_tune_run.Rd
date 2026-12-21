@@ -73,8 +73,10 @@ population has the same number of visits and the grid the same rows, in
 the same order (every \code{\link[=knw_tune_grid]{knw_tune_grid()}} column, so a moved \code{default}
 counts), and the settings the score was made with match (\code{fit}, \code{prior_sd},
 \code{seed}, \code{folds}, \code{d_floor} and \code{extra}, recorded as \code{spec} by
-\code{\link[=knw_tune_score]{knw_tune_score()}}, the gradient column, \code{grad}, the three columns \code{cols} names, and the walk's flow source,
-\code{src}); a cache whose record lacks \code{grad}, \code{cols} or \code{src} is rescored, and one
+\code{\link[=knw_tune_score]{knw_tune_score()}}, the evidence build, \code{evidence}, the gradient column, \code{grad}, the three columns \code{cols} names,
+and the walk's flow source,
+\code{src}, and how the nested check is made, \code{nested}); a cache whose record lacks \code{grad}, \code{cols}, \code{src} or
+\code{nested} is rescored, and one
 written before any record is rescored unless \code{cols[["grad"]]} is \code{fwa_gradient}, \code{cols[["mad"]]} is \code{mad_pick}
 and \code{src} is \code{pick}, the reading every such cache was scored on, when it is read back with a message naming the settings it is taken as. \code{n_boot}, \code{seed_boot} and
 \code{seeds_more} are not checked: a cache's bootstrap and extra-seed tables are
