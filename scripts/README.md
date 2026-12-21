@@ -512,8 +512,9 @@ fishless. Run on five groups (PINE, COTR, UNTH, LNTH, UPCE; #5).
   were seen is NFC, with `nfc_source = "seen"` unless a no-fish entry was also made there ("submitted"), and `fish_seen`
   marks every site where fish were seen. `0220` refuses
   uncommitted changes to its script, the package code under `R/` (all of it: `load_all()` sources it), the codes table, the seen list and the group's fetch
-  log, manifest and reports file, and pins the GeoPackage's `last_change` to the last commit touching them, so a rerun on
-  unchanged workbooks writes the same bytes (#402); commit parser work before running it.
+  log, manifest and reports file (#402); commit parser work before running it. The GeoPackage's `last_change` is one
+  fixed date (#449), so no commit moves it and a rerun that builds the same rows writes the same bytes on one
+  sf/GDAL/SQLite build and one database. The date says nothing about which code built the file; git history does.
   Writes `fiss_xls_parse_log.csv` (one row per workbook × step, with a `status` naming why a step
   yielded nothing: no_sheet_match for tissue-data and summary workbooks, no_header, no_rows …,
   plus `header_row` and the edition `banner`), then the site tables, then `fiss_xls_reconcile.csv`.

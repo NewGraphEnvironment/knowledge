@@ -79,3 +79,12 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-20
+
+- Resumed: merged origin/main (0.18.0); `scripts/README.md`, `CLAUDE.md` and `NEWS.md` had moved, none of it at the
+  passages this phase edits. Owner answered decision 1 in the issue body: (a)
+- `test-fiss_stamp.R` run red first, then the literal in `0220`. Mutations red: another date, the `git log` stamp
+  restored, an expression after the literal. `lintr` clean; `devtools::test()` no failures
+- Commits: this one
+- Next: Phase 2, the five groups' rerun

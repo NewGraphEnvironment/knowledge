@@ -1,3 +1,7 @@
+# knowledge (development version)
+
+* The workbook parser's site GeoPackages keep matching a rerun (#449). `0220` dated each one's `gpkg_contents.last_change` from the last commit touching the script, its inputs or any file under `R/`, so a commit that changed no row left the committed files a date field apart from a rerun. It now writes one fixed date, the one the committed files already carry, so no stored file changes; the date no longer says which code built a file. `0225` is unchanged.
+
 # knowledge 0.18.0
 
 * The comparison runs on current fresh again (#355, move 8 of #177). From fresh 0.54.0 `frs_habitat_predicates()` refuses a near-river table without `near_river_lfid`, so `knw_compare_rules()`, and with it `0330`, stopped on chinook before comparing anything. The predicates now compile in one helper that passes it, the bin worker stops unless the walk's table and its scratch copy of the streams both carry `linear_feature_id`, and `fresh` is suggested at 0.54.0 or later. `data-raw/compare_fresh_check.R` runs chinook rearing on two groups in one bin on fresh 0.61.2: both groups' `default` and tuned km equal the published comparison's, which ran on fresh 0.53.0.

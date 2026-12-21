@@ -37,11 +37,13 @@
 #     row) and fish recorded by an observation method (snorkel, visual observation) are left out of total_fish and are
 #     not caught; fish_seen marks the site, and a site whose only fish were seen is nfc ("seen", or "submitted" where
 #     a no-fish entry was also made).
-#   - SAME BYTES FROM TWO RUNS (#402): the GeoPackage's gpkg_contents.last_change is GDAL's OGR_CURRENT_DATE, set to
-#     the commit date of the stamp, the last commit touching this script, the package code under R/ it loads, the
-#     species codes, the seen list or the group's fetch log, manifest and reports file (0225's rule). The run refuses
-#     uncommitted or untracked changes to any of them, so package work is committed before 0220 runs. Sorts that build
-#     a cell are radix (C locale), so the bytes do not depend on the machine's collation.
+#   - SAME BYTES FROM TWO RUNS (#402, #449): the GeoPackage's gpkg_contents.last_change is GDAL's OGR_CURRENT_DATE,
+#     set to one fixed date. The date says nothing about which code built the file (git history does) and does not move
+#     with a commit, so a rerun that builds the same rows writes the same bytes, on one sf/GDAL/SQLite build and one
+#     database. The run refuses uncommitted or untracked changes to this script, the package code under R/ it loads, the
+#     species codes, the seen list and the group's fetch log, manifest and reports file, so package work is committed
+#     before 0220 runs. Sorts that build a cell are radix (C locale), so the bytes do not depend on the machine's
+#     collation.
 #
 # INPUT:  data/<wsg>/fiss_xls_fetch_log.csv (from 0210; uses parse_path), and
 #         data/<wsg>/fiss_xls_manifest.csv for the reconciliation at the end.
@@ -90,15 +92,14 @@ out_dir       <- file.path("data", wsg_lower)
 log_path      <- file.path(out_dir, "fiss_xls_fetch_log.csv")
 manifest_path <- file.path(out_dir, "fiss_xls_manifest.csv")
 
-# ---- the stamp: the commit whose code and tracked inputs build the group's GeoPackage (#402) ----
-# 0225's rule: the last commit touching this script, the parser it loads or a tracked file it reads; its commit date,
-# in UTC, is GDAL's OGR_CURRENT_DATE for the GeoPackage, so gpkg_contents.last_change moves only when what builds the
-# file moves and a rerun on unchanged workbooks writes the same bytes. The workbooks are ignored and carry no stamp: a
-# change to them shows in the content, never in the date. Checked before anything is written.
+# ---- the code and tracked inputs are committed (#402) -----------------------
+# A GeoPackage is built from this script, the parser it loads and the tracked files it reads, so a run refuses an
+# uncommitted or untracked change to any of them, before anything is written. The workbooks are ignored, so a change to
+# them shows in the content alone.
 script <- "scripts/0220-fiss-xls-parse-nfc.R"
 stopifnot("run from the repo root" = file.exists(script))
 # all of R/, which pkgload::load_all() sources, untracked files included, not only the parser's files
-stamp_paths <- c(script, "R", "data/fdis_species_codes.csv", "data/fiss_seen_rows.csv", log_path, manifest_path,
+input_paths <- c(script, "R", "data/fdis_species_codes.csv", "data/fiss_seen_rows.csv", log_path, manifest_path,
                  file.path(out_dir, "fiss_xls_reports.csv"))
 git <- function(...) {
   # quoted: system2 goes through the shell, which would expand a pathspec glob to the files present
@@ -109,16 +110,9 @@ git <- function(...) {
 }
 # --glob-pathspecs: an inherited GIT_LITERAL_PATHSPECS or GIT_NOGLOB_PATHSPECS makes git refuse rather than read the
 # paths another way
-dirty <- git("--glob-pathspecs", "status", "--porcelain", "--untracked-files=all", "--", stamp_paths)
+dirty <- git("--glob-pathspecs", "status", "--porcelain", "--untracked-files=all", "--", input_paths)
 if (length(dirty)) stop("uncommitted or untracked changes to files 0220 reads; commit them first:\n",
                         paste(dirty, collapse = "\n"), call. = FALSE)
-stamp <- git("--glob-pathspecs", "log", "-1", "--format=%H", "--", stamp_paths)
-stopifnot("no commit touches 0220 or its inputs" = length(stamp) == 1 && grepl("^[0-9a-f]{40}$", stamp))
-stamp_date <- withr::with_envvar(
-  c(TZ = "UTC"),
-  git("log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%dT%H:%M:%S.000Z", stamp)
-)
-message(sprintf("%s: stamp %s (%s)", wsg_target, substr(stamp, 1, 12), stamp_date))
 
 # a reconcile table from an earlier run must not outlive an aborted one
 unlink(file.path(out_dir, "fiss_xls_reconcile.csv"))
@@ -403,9 +397,9 @@ if (nrow(geo)) {
          "re-run; the full unclipped parse is in fiss_sites_", wsg_lower, "_all.csv.")
   }
   gpkg <- file.path(out_dir, paste0("fiss_sites_", wsg_lower, ".gpkg"))
-  # OGR_CURRENT_DATE pins gpkg_contents.last_change to the stamp's date (#402)
+  # one fixed date for gpkg_contents.last_change, so no commit moves it (#449, tests/testthat/test-fiss_stamp.R)
   st_write(sites_sf, gpkg, layer = "fiss_sites", delete_dsn = TRUE, quiet = TRUE,
-           config_options = c(OGR_CURRENT_DATE = stamp_date))
+           config_options = c(OGR_CURRENT_DATE = "2026-12-15T15:14:46.000Z"))
   # CSV mirrors the clipped spatial layer (same WSG sites)
   readr::write_csv(st_drop_geometry(sites_sf), sites_csv)
   message(sprintf("Wrote %s + .gpkg (%d sites; %d NFC)",
