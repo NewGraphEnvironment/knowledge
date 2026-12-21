@@ -114,7 +114,22 @@ average September flows equal to or less than 1.1m3/sec."
 GRAI, HARR, LNRS or OKAN, none of BULK, MORR, UFRA or COTR, so no second need. The Bulkley's blue line 360873822
 runs through BULK and KISP; the Morice's 360885316 through BULK and MORR, watershed code `400-431358-585806`.
 
+## Phase 2 and 3, while building (2026-12-21)
+
+- **The area stop, corrected.** The plan held the reach's lowest segment's upstream area (wet's, from the Atlas) to
+  08EE003's 2,319 km2 (HYDAT's gross area). The Atlas gives 2,315 km2 there, and 2,315 at the gauge's own segment, 1.1
+  km above the Morice: the two measures differ by 0.2 %, so the stop fired with no defect present. It now holds the
+  lowest segment's area to the area of the gauge's snapped segment, both wet's.
+- **duckdb's notice.** wet reads its parts through duckdb, whose tempdir notice prints a per-user temp path; the
+  script writes its log with `LOG=` through `R/run_ledger.R` (`.knw_log_relaunch()`), as `data-raw/store_key_map.R`
+  does, which drops the notice.
+- **The known answer fires.** A scratch copy outside the repository with the 10th percentile changed to the 11th
+  stopped with "chinook spawning does not reproduce data/window_low_flow_gauges.csv: p10".
+- **The snap reproduces the tracked placement**: the script stops unless `wet::wet_station_snap()` gives every BULK
+  gauge the tracked table's snap and lake flags; it did. Only 08EE003 snaps to the reach.
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| Area stop: "the reach's lowest segment drains 2315 km2, under 08EE003's 2319" | HYDAT's gross area against the Atlas's; compare wet's area at the gauge's segment |
