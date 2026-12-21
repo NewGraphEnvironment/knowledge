@@ -113,5 +113,11 @@ mandate; the merge stays with me.
   moderate crossing row; (D) the test message's "keep 0161 as the table was written": say to check the change cannot
   alter `recon_row()` or `choose()`, then rerun only the bundle. Accepted, not fixed: (C) "about a kilometre" and
   "WGS 84" describe 0162's constants as read; the tables' provenance is not recorded by their producers.
+- Round 5's A, B and D fixed (2026-12-21): the read, unmatched rows off the layer and the 61 zone 9 rows are "not on the
+  map", counted from the layer (a new stop: every point on a crossing is a matched row, so such a row is on the layer
+  only by its printed position); the bundle carries `read_other_zone_matched`, `read_other_zone_candidates` and
+  `worked$coords_printed`, each guarded at 0, and the caption's guard is `>`; the test message names when a bundle
+  rerun suffices. Each new article guard stops the build when its value is mutated; the bundle's other values are
+  `all.equal` to before.
 - After those: round 6 over the fixes and the 40 places; then the full tests, R CMD check, site build, sweep; the
   verdict (`/code-check` step 4b), `/planning-archive`, `/gh-pr-push`.
