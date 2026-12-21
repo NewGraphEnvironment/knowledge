@@ -140,7 +140,9 @@ if (sum(km > 0.1 & km <= 20) != 0) warning("some matched crossings lie between 0
 # ---- groups ----
 groups <- tibble(watershed_group_code = sort(unique(d$watershed_group_code))) |>
   mutate(rows = vapply(watershed_group_code, function(g) sum(d$watershed_group_code == g), integer(1), USE.NAMES = FALSE),
-         standouts = vapply(watershed_group_code, function(g) sum(stand$watershed_group_code == g), integer(1), USE.NAMES = FALSE))
+         standouts = vapply(watershed_group_code, function(g) sum(stand$watershed_group_code == g), integer(1), USE.NAMES = FALSE),
+         habitat_inventory = vapply(watershed_group_code, function(g) sum(d$watershed_group_code == g & !d$tried), integer(1),
+                                    USE.NAMES = FALSE))
 
 # ---- the worked case ----
 w <- d[d$report_id == worked_report & d$candidate, ]
@@ -153,7 +155,7 @@ worked <- list(
 if (length(worked$read_under) != 1) stop("the worked case's report was read under more than one group")
 
 res <- list(
-  reports = list(reports = n_distinct(d$report_id), readings = nrow(readings), reread = nrow(reread),
+  reports = list(reports = n_distinct(d$report_id), readings = nrow(readings), reread = nrow(reread), reread_max = max(reread$n),
                  reread_rows = sum(d$report_id %in% reread$report_id), rows = nrow(d),
                  groups = n_distinct(d$watershed_group_code),
                  standout_reports = n_distinct(stand$report_id)),
