@@ -148,6 +148,8 @@ placed through open batches 63 and 68), and #476, this pass's own issue, which i
   `QUOTED_DEFAULT`; neither touches an anchor of `backlog_pass.py`, which applied unchanged. The merged write-up,
   `research/segment_low_flow.md`, made one sentence of the pass stale (batch 81's pointer to move 58's plan), which
   code-check round 1 found and round 2 carried into #490's body and its draft.
+- A second merge of `origin/main` during the review brought move 59's tick (PR #488), closing #1, one of the 76
+  frozen; written to `## Closed and transferred` like #447 and #448.
 - Step 5's re-list against the 76 frozen: `GO-CLOSED` #447 and #448 (their moves merged), written to `## Closed and
   transferred`; `GO-NEW` #477, #482, #483, #484, #486 and #487, filed since the report, left for the next pass; no
   `GO-MERGED`.

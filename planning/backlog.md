@@ -1964,3 +1964,4 @@ Members: #463.
 - #431: closed since the report, move 52's umbrella and its one member, done in PR #460
 - #447: closed since the 2026-12-21 report, move 57's umbrella and its one member, done in PR #479
 - #448: closed since the 2026-12-21 report, move 58's umbrella and its one member, done in PR #481
+- #1: closed since the 2026-12-21 report, move 59's umbrella and its one member, done in PR #488
