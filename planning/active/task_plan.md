@@ -126,8 +126,8 @@ revised after the Plan review (`review-plan.md`). The two content forks the owne
 
 - [x] Tests pass (`devtools::test()`, with `EVIDENCE_DIR` pointed at the restored evidence, not a symlink to another
   checkout)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: the helper test fails with the column removed; `test-vignette-data.R` holds the bundle's
