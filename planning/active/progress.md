@@ -91,3 +91,10 @@ mandate; the merge stays with me.
   percentile fires, the snap reproduces the tracked placement, two runs byte-identical; the area stop corrected
   (`findings.md`)
 - Next: Phase 4, the write-up and its index files
+- Phase 4: `research/segment_low_flow.md` (quotes on `0280`'s checked list, all four verified), `research/window_low_flow.md`
+  revised, the indexes, NOTICE and NEWS; #448's body edited (94d918cb)
+- Validation: `NOT_CRAN=true devtools::test()` 636 test blocks, 0 failed, 0 errors, 4 skipped (machine-local inputs);
+  public sweep (tree) clean; lintr only the file-name header line, as on `data-raw/window_low_flow.R`
+- `/code-check branch`: four rounds (5, 5, 5, 0 findings); rounds 2 and 3 found defects inside earlier fixes (the run
+  record's inputs, prose quantifiers), so it ended on round 4's enumeration of the run's 18 inputs and the diff's 52
+  claims; each round's fixes rerun the script, the data tables byte-identical every time (verdict at 9fe5105a)
