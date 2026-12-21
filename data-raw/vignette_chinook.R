@@ -93,7 +93,8 @@ if (identical(ledger, log1) || !file.exists(ledger)) stop("the tuning log's firs
 src <- c(src, ledger = ledger)
 missing <- src[!file.exists(src)]
 if (length(missing)) stop("missing inputs: ", paste(missing, collapse = ", "))
-# the grade the compare tables read must be the one #65 made (ref_population), not #57's or the first CH regrade's
+# the grade the compare tables read must be the one #65 made, over the curve's edge types (#72), not #57's or the first
+# CH regrade's
 # the grade table's record (#119), tracked, not the ignored table: the bundle pins the record, and a table that is here
 # must be the one it describes
 f_record <- sprintf("data/tune/%s_grades_record.csv", key)
@@ -101,7 +102,13 @@ g1 <- knw_grade_record_read(f_record)
 if (file.exists(f_grades <- sprintf("data/tune/%s_grades.csv", key))) knw_grade_record_check(g1, f_grades)
 if (!identical(g1$evidence_ledger, ledger)) stop(f_record, " names the ledger ", g1$evidence_ledger, ", the tuning log ", ledger)
 src <- c(src, record = f_record)
-if (!identical(g1$ref_population, "stream_branch")) stop("data/tune/", key, "_grades.csv was graded before #65; rerun 0320")
+# graded over the edge types the curve records (#72): the curve is read here, before the surface below needs it
+f_curve <- sprintf("data/tune/%s_curve.rds", key)
+cv_rec <- readRDS(f_curve)
+if (!.knw_grade_edge_ok(g1, cv_rec)) {
+  stop("data/tune/", key, "_grades.csv was graded over other edge types than its curve's (ref_edge ", g1$ref_edge,
+       "; #72), or before #65; rerun 0320")
+}
 if (!"walk" %in% names(g1) || !identical(g1$walk, "bank")) stop("data/tune/", key, "_grades.csv was walked before #73 (not to the bank); rerun 0320")
 if (!"walk_md5" %in% names(g1) || !identical(g1$walk_md5, knw_walk_md5())) {
   stop("data/tune/", key, "_grades.csv was walked by another walk than this tree's (walk_md5, #87); rerun 0320")
@@ -273,8 +280,7 @@ if (!identical(out$meta$grade$groups, nrow(out$compare) - 1)) {
 # ---- the fitted surface: the chance of a catch by flow and distance together --------------------------
 # the curves table holds one variable at a time with the others at reference values (distance at the 50 km
 # cap); the surface shows how flow and distance act together, at the curves' reference gradient
-f_curve <- sprintf("data/tune/%s_curve.rds", key)
-cr <- readRDS(f_curve)$curve
+cr <- cv_rec$curve
 rec_row <- out$tune[out$tune$recommended %in% TRUE, ]
 if (any(c(0.1, 0.3, 0.75, 2) >= cr$q)) stop("the surface's flows must stay below the river size ", cr$q)
 grad_ref <- min(rec_row$grad_max, 0.2) / 2   # knw_tune_curve()'s reference gradient
