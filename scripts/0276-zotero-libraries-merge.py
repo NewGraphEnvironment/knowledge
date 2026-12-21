@@ -122,13 +122,22 @@ def sat_files(con, item_id):
                             fname=os.path.basename(p)))
         else:
             missing.append(akey)
-    # A stored attachment with no hash: a file still to download, or a stub Zotero holds no file for. Either way this
-    # run cannot carry it, so a row that would is refused (chosen()) rather than done short of it.
-    missing += [k for (k,) in con.execute("""
-            SELECT a.key FROM itemAttachments ia
+    # A stored attachment with no hash reads as the triage reads it (0270's hashless_file()): its file on disk is
+    # carried by the md5 of its bytes; a stub or a file still to download cannot be, so a row that would carry one is
+    # refused (chosen()) rather than done short of it.
+    for akey, ctype, path, sync in con.execute("""
+            SELECT a.key, ia.contentType, ia.path, ia.syncState FROM itemAttachments ia
             JOIN items a ON a.itemID = ia.itemID LEFT JOIN deletedItems d ON d.itemID = a.itemID
             WHERE (ia.parentItemID = ? OR ia.itemID = ?) AND d.itemID IS NULL
-              AND ia.linkMode IN (0, 1) AND ia.storageHash IS NULL ORDER BY a.key""", (item_id, item_id))]
+              AND ia.linkMode IN (0, 1) AND ia.storageHash IS NULL ORDER BY a.key""", (item_id, item_id)):
+        state, p = z70.hashless_file(path, akey, base, sync)
+        if state == "file":
+            with open(p, "rb") as fh:
+                md5 = hashlib.md5(fh.read()).hexdigest()
+            out.append(dict(key=akey, ctype=ctype or "application/octet-stream", md5=md5, path=p,
+                            fname=os.path.basename(p)))
+        else:
+            missing.append(akey)
     for akey, ctype, md5, path in con.execute("""
             SELECT a.key, ia.contentType, ia.storageHash, ia.path FROM itemAttachments ia
             JOIN items a ON a.itemID = ia.itemID LEFT JOIN deletedItems d ON d.itemID = a.itemID

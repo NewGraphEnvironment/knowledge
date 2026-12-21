@@ -185,6 +185,19 @@ def attachment_file(path, akey, base):
     return p if os.path.isfile(p) else None
 
 
+def hashless_file(path, akey, base, sync):
+    """How a stored attachment with no storageHash reads, in R/zot_check_files.R's order (#440):
+    ("pending", None) when Zotero has a file still to download, or an older one on disk (syncState 1 or 4);
+    ("file", path) when its file is on disk; ("stub", None) when Zotero holds no file (syncState 0 or 2);
+    ("pending", None) for any other state. data-raw/zotero_library_triage.py and 0276 both read it here."""
+    if sync in (1, 4):
+        return "pending", None
+    p = attachment_file(path, akey, base)
+    if p:
+        return "file", p
+    return ("stub", None) if sync in (0, 2) else ("pending", None)
+
+
 def personal_library(con):
     """libraryID of the personal library: whoever is signed in on the machine. The triage checks that it is the library
     its rows describe (data-raw/zotero_library_triage.py, by the item keys it records); 0276 acts only on item keys

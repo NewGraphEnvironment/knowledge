@@ -138,8 +138,8 @@ def items(con, lib, unfound=None, stubs=None):
     A standalone attachment is its own row, and its own file is its PDF (or its file). A linked
     file (linkMode 2) counts as a file when 0270's attachment_file() finds it, by the md5 of its
     bytes; the key of each one found nowhere is appended to `unfound`. Given `stubs`, a stored file with no hash is
-    read too, as the store builds read it (R/zot_check_files.R, #440): one on disk is hashed, one still to download
-    (syncState 1 or 4) is appended to `unfound`, and a stub (syncState 0 or 2: Zotero holds no file) to `stubs`."""
+    read too, by 0270's hashless_file() (R/zot_check_files.R's order, #440): one on disk is hashed, a stub (Zotero
+    holds no file) is appended to `stubs`, and any other (a file still to download) to `unfound`."""
     rows = con.execute("""
         SELECT i.itemID, i.key, t.typeName,
           (SELECT v.value FROM itemData d JOIN itemDataValues v ON v.valueID = d.valueID
@@ -189,17 +189,16 @@ def items(con, lib, unfound=None, stubs=None):
             LEFT JOIN deletedItems da ON da.itemID = ia.itemID
             WHERE a.libraryID = ? AND da.itemID IS NULL AND ia.linkMode IN (0, 1) AND ia.storageHash IS NULL
             ORDER BY a.key""", (lib,)):
-            p = z.attachment_file(path, akey, base)
-            if p:
+            state, p = z.hashless_file(path, akey, base, sync)
+            if state == "file":
                 h = md5_file(p)
                 files.setdefault(item_id, set()).add(h)
                 if ctype == "application/pdf":
                     pdf.setdefault(item_id, set()).add(h)
-            elif sync in (1, 4):
-                if unfound is not None:
-                    unfound.append(akey)
-            else:
+            elif state == "stub":
                 stubs.append(akey)
+            elif unfound is not None:
+                unfound.append(akey)
     return [dict(key=k, type=t, title=ti, doi=doi(d), pdf=sorted(pdf.get(i, ())), files=sorted(files.get(i, ())))
             for i, k, t, ti, d in rows]
 
