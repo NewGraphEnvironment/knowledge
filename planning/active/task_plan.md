@@ -71,26 +71,26 @@ No comment on #1 asks for anything (its one comment is the claim).
 
 ## Phase 2: The sources and the article
 
-- [ ] First check that Zotero answers (`rbbt` from R); the bibliography script needs it
-- [ ] Read each source's PDF before citing it: `moe2011Fieldassessment` (the key reports already cite, of three copies),
+- [x] First check that Zotero answers (`rbbt` from R); the bibliography script needs it
+- [x] Read each source's PDF before citing it: `moe2011Fieldassessment` (the key reports already cite, of three copies),
       `hooft2015Fishpassage` (report 50797), `provinceofbritishcolumbia2017PSCISUser`, one of the four reconnaissance
       inventory standards (2001; take the RISC edition with the fullest record), and the 2014 protocol if found. Any new
       PDF goes to the group library item through `/zotero-api`
-- [ ] `vignettes/planning-method.Rmd`, headings as the reader's questions, in this order, opening with the answer:
+- [x] `vignettes/planning-method.Rmd`, headings as the reader's questions, in this order, opening with the answer:
       what a priority here is (a road crossing a past report rated for fish passage, recorded as
       high or moderate) and is
       not (a new assessment, a ranking by us, or a road, riparian or sediment priority); where the past reports come
       from; how a report's table becomes rows; how a row is matched to a surveyed crossing; how far to trust a point;
       what it misses
-- [ ] One worked case before the counts: the report covering three watershed groups, its 15 priority crossings, five in
+- [x] One worked case before the counts: the report covering three watershed groups, its 15 priority crossings, five in
       each, and why matching per crossing rather than per report keeps the ten outside its filed group
-- [ ] Each claim read against what it describes. How reports are found: `scripts/README.md`, "Report discovery — four
+- [x] Each claim read against what it describes. How reports are found: `scripts/README.md`, "Report discovery — four
       axes" (the fish-record links and the PSCIS project numbers have no search code), `0100`, `0110`,
       `wf_report_harvest.js`, `wf_bowr_mcgr_harvest.js` and `wf_keyword_backfill.js`. `wf_peace_report_harvest.js` is the
       Peace groups' and screens nothing by title, so it is not this method; `0153` files reports and finds none. Then
       `wf_farm_priority.js`; `0161` (`choose()`, `recon_row()`); `0162` (`parse_utm()`, `rank_priority()`,
       `is_crossing_domain()`, the snap, the clip)
-- [ ] Limits, one sentence each:
+- [x] Limits, one sentence each:
       - only reports chosen for their tables were read (no count: `corpus_tags.csv` is not a source), and one document of
         each
       - rows are transcribed by a language model and not checked row by row; some reports were read more than once, so the
@@ -102,9 +102,9 @@ No comment on #1 asks for anything (its one comment is the claim).
         site falls back to its named stream or gets no point; where a position is read and its zone is not, zone 10 is
         assumed
       - a stream-level point says which stream, not where; nine groups
-- [ ] Every number inline from the bundle, with a `stopifnot()` for each sentence that states a pattern; "we" voice, no
+- [x] Every number inline from the bundle, with a `stopifnot()` for each sentence that states a pattern; "we" voice, no
       function, file or package name as an actor, no project or client
-- [ ] `data-raw/vignette_bib.R` gains the article and writes `vignettes/planning-method.bib` (Zotero running; a `wet`
+- [x] `data-raw/vignette_bib.R` gains the article and writes `vignettes/planning-method.bib` (Zotero running; a `wet`
       checkout at `WET_REPO`). The run also rewrites the Bayesian-practice bibliography's `link` version (#454, another
       move's): restore that `.bib` after reading that the diff is only the version; if another `.bib`
       differs, or by anything else, stop and report it

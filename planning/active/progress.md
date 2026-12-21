@@ -87,3 +87,10 @@ mandate; the merge stays with me.
 - Completed: the bundle script, its test (27 passing; four mutations each fail one), the bundle, NOTICE and data-raw README.
 - Commits: 242e265e (script, test, decision), next commit (bundle, NOTICE, README)
 - Next: Phase 2, sources and the article
+
+## Phase 2, 2026-12-20
+
+- Completed: sources read against their PDFs (claim-by-evidence table in findings); the 2014 protocol attached in
+  the group library; `vignettes/planning-method.Rmd` and its bibliography; `vignette_bib.R` gains the article.
+- Commits: next commit
+- Next: Phase 3, the menu, the build and the docs

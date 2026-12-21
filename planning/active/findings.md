@@ -101,8 +101,37 @@ The installed `knowledge` is 0.16.0 and `main` is 0.17.1, so the branch is insta
   distance code) agreed on every number; four mutated bundles (an md5, a stream name, a fractional number, a count
   that does not add) each fail one test.
 
+## Phase 2: sources and the article's claims (2026-12-20)
+
+- The 2014 protocol's free copy is the Province's PDF at the URL its Zotero record already held; attached to
+  `RHKW5Y3X` as `E95AWSP9` through the Web API (S3 answered `exists`, and the attachment resolves to its file).
+- The RISC edition cited is `bcfisheriesinformationservicesbranch2001Reconnaissance1`, the one with month, version and
+  institution.
+- `data-raw/vignette_bib.R` also rewrote four other bibliographies: the Bayesian-practice one's `link` version (#454,
+  expected) and, in three tuning articles, a URL the FDIS extract's Zotero item has gained since 2026-12-17. Neither is
+  this branch's; all four restored, so they move at those articles' next bibliography run.
+
+Claim by evidence, every sentence about the method:
+
+| claim | evidence |
+|---|---|
+| score from length, slope, outlet drop, embedment, width; passable/potential/barrier | moe2011 PDF p. 18 (printed 16): 0–14, 15–19, 20+ |
+| assessment reports name recommended priority sites; confirmation concludes high, moderate, low or nil | strategic 2014 pp. 13–14 |
+| PSCIS gives a system crossing id at submission; keeps the assessors' "My Crossing Reference" | PSCIS guide pp. 19, 32 |
+| reconnaissance site number is within a project | RISC 2001 p. 4-4 (pdf 86) |
+| worked case: 787 culverts, 15 sites, five a watershed; Table 4 by "My Crossing Reference" | hooft 2015 pp. 1, 7 |
+| worked case read under BOWR, 15 high, all by own number, 5/5/5, prints no position | bundle `worked`, `check$worked_not_compared`; CSV coords empty for all 15 |
+| four ways in; title screen | `scripts/README.md` "Report discovery"; `wf_report_harvest.js` l. 45–53 (title/context, regex on title) |
+| one document per report; told to copy, not infer; priority normalised | `wf_farm_priority.js` (one agent per PDF; RULES; priority line) |
+| habitat-inventory rows never tried | `0161` `recon_row()` |
+| match ladder, tie rules, first listed | `0161` `choose()`, `recon_row()`, `norm_key()` |
+| short numbers repeat across groups | crossings.csv: every reference held by 3+ groups is 1–3 digits (19) |
+| placement order; halfway along first piece; parent stream; clip | `0162` sections 1–3 and the clip |
+| every count | the bundle, with a `stopifnot()` for each pattern |
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| `ls` printed colour codes into paths in a loop | globs into an array instead of `ls` |
 | A Zotero query returned no rows | double-quoted strings read as column names in SQLite; single quotes |
