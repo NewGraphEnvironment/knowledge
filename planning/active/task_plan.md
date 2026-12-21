@@ -111,18 +111,18 @@ No comment on #1 asks for anything (its one comment is the claim).
 
 ## Phase 3: The menu, the build and the docs
 
-- [ ] `_pkgdown.yml`: a section of its own after the two tuning sections, and its menu heading and entry. Watch
+- [x] `_pkgdown.yml`: a section of its own after the two tuning sections, and its menu heading and entry. Watch
       `test-pkgdown-navbar.R` error on it, then change the test: a section with one article has no spokes and needs no hub
       link. Show the test still fails when a tuning spoke's back link is removed
-- [ ] Text the new article makes stale: the "two hubs" comment in `_pkgdown.yml`, the hub-and-spoke comment in
+- [x] Text the new article makes stale: the "two hubs" comment in `_pkgdown.yml`, the hub-and-spoke comment in
       `test-pkgdown-navbar.R`, the "five articles" header and OUTPUT lines of `vignette_bib.R`, and `CLAUDE.md`'s "The
       articles are one series"
-- [ ] Install the branch, then build the article with pkgdown (articles read the installed bundle; the installed copy
+- [x] Install the branch, then build the article with pkgdown (articles read the installed bundle; the installed copy
       on this machine is older than `main`). Read the built page: references listed, no unresolved citation, tables whole
-- [ ] `/vignette-to-appendix`, report-only, against the template report repository (the sibling checkout whose
+- [x] `/vignette-to-appendix`, report-only, against the template report repository (the sibling checkout whose
       name `data-raw/public_sweep.py`'s `template_name` pattern spells; do not write the name here); fix its warnings in the article
-- [ ] A blind readability pass on the built page's text by a reader with no repo context; fix what it finds undefined
-- [ ] `CLAUDE.md` (the layout list: the article, its bundle, script and test, and what stales it), `NEWS.md`, and the
+- [x] A blind readability pass on the built page's text by a reader with no repo context; fix what it finds undefined
+- [x] `CLAUDE.md` (the layout list: the article, its bundle, script and test, and what stales it), `NEWS.md`, and the
       README's list of articles. `planning/backlog.md` is left to the merge
 
 ## Owed at the end (reported, done after merge)

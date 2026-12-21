@@ -94,3 +94,10 @@ mandate; the merge stays with me.
   the group library; `vignettes/planning-method.Rmd` and its bibliography; `vignette_bib.R` gains the article.
 - Commits: next commit
 - Next: Phase 3, the menu, the build and the docs
+
+## Phase 3, 2026-12-20
+
+- Completed: the "Past reports" menu section and the navbar test (errored as predicted, fixed; a removed back link
+  still fails it); stale text; the branch installed and the article built with pkgdown (five references, two tables);
+  the transfer pre-flight; a blind readability pass and its fixes; CLAUDE.md, NEWS, README.
+- Next: full tests, R CMD check, site build, public sweep; `/code-check branch`

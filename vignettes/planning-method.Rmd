@@ -45,6 +45,8 @@ tried_unmatched <- oc[["unmatched-crossing-table"]] + oc[["unmatched-other-table
 matched <- oc[["external-ref"]] + oc[["normalized-ref"]] + oc[["pscis-id"]]
 with_priority <- g$watershed_group_code[g$standouts > 0]
 top <- g$watershed_group_code[which.max(g$standouts)]
+words <- c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+nw <- function(v) if (v >= 1 && v <= 9 && v == round(v)) words[v] else n0(v)
 stopifnot(
   r$groups == 9, setequal(g$watershed_group_code, names(group_names)),
   matched + tried_unmatched + oc[["not-tried"]] == r$rows,
@@ -53,54 +55,63 @@ stopifnot(
 )
 ```
 
-The priority map holds `r n0(st$rows)` rows that past reports recorded as high or moderate priority for fish passage work
-at a road crossing, in `r length(with_priority)` of the nine watershed groups we read. We did not assess these
-crossings ourselves: we read each report's tables, matched each row to the crossing the Province's crossing inventory
-records, and placed the row there, at the position the report printed, or on the stream it named. Where both a
-surveyed crossing and the report's own position are known, they agree for most rows; for a few the report's crossing
-number led to another crossing of the same number, tens to hundreds of kilometres away. A point placed on a stream
-says which stream, not where on it.
+The priority map holds `r n0(st$rows)` rows that past fish passage reports recorded as high or moderate priority for
+work at a road crossing, in `r nw(length(with_priority))` of the nine watershed groups we read (a watershed group is
+the Province's unit of land draining to one river or lake). We did not assess these crossings ourselves. We read each
+report's tables and placed each row on the crossing it matches in the Province's inventory of assessed crossings, or,
+where it matches none, at the position the report printed, or else on the stream it named. Where we can compare a
+matched crossing with the position its report printed, the two agree for most rows; for `r n0(k$far)` of the
+`r n0(k$compared)` we can compare, the report's crossing number led to another crossing of the same number, more than
+20 km away. A point placed on a stream says which stream, not where on it.
 
 ## What is a priority on the map?
 
-Fish passage work in British Columbia runs in phases. Crews first assess the culverts where roads cross fish streams,
-scoring each from its length, slope, outlet drop, embedment and width against the stream, so that it reads as passable,
-a potential barrier or a barrier [@moe2011Fieldassessment, p. 16]. Each assessment comes with a report that names the
+Fish passage work in British Columbia runs in phases. Crews first assess the culverts where roads cross fish streams
+with a field protocol of the Ministry of Environment (MoE), scoring each from the culvert's length, its slope, the drop
+at its outlet, how deep it sits in the streambed and its width against the stream's, so that it reads as passable, a
+potential barrier or a barrier [@moe2011Fieldassessment, p. 16]. Each assessment comes with a report that names the
 assessors' recommended priority sites, and a later visit to those sites concludes how much fixing each crossing is
 worth: high, moderate, low or nil [@fishpassagetechnicalworkinggroup2014FishPassage, pp. 13--14].
 
-A priority here is one row of such a report's crossing table that the report recorded as high or moderate:
-`r n0(pri[["high"]])` high and `r n0(pri[["moderate"]])` moderate. It is the report's judgement, carried as the report
-gave it. It is not a new assessment, and not a ranking of ours. Some reports also call a road to deactivate, a stretch
-of bank to replant or a crossing that sheds sediment "high priority"; those are not fish passage priorities, and we
-leave them off the map.
+A priority here is one row of such a report's crossing table that the report recorded as high or moderate. Of the
+`r n0(st$rows)` on the map, `r n0(pri[["high"]])` are high and `r n0(pri[["moderate"]])` moderate. Each is the
+report's judgement, carried as the report gave it with only its wording made common. It is not a new assessment, and
+not a ranking of ours. Some reports also call a road to deactivate, a stretch of bank to replant or a crossing that
+sheds sediment "high priority"; those are not fish passage priorities, and we leave them off the priority layer.
+
+The map is a GeoPackage, [`data/rag_priorities.gpkg`](https://github.com/NewGraphEnvironment/knowledge/blob/main/data/rag_priorities.gpkg)
+in this package's repository, in WGS 84 longitude and latitude. Its layer `rag_priorities` holds the priority rows and
+`rag_sites_all` every placed row, low and no-fix priorities and rows with no priority included. Each point carries the
+fields read from its row, its report's EcoCat number, the crossing it matched and how it was placed.
 
 ## Which reports did we read?
 
 We read reports filed in EcoCat, the Province's catalogue of environmental reports, for nine watershed groups of the
 upper Fraser River basin, in the central interior around Prince George: `r paste(paste0(group_names[-9], collapse = ", "), "and", group_names[9])`.
-A watershed group is the Province's unit of land draining to one river or lake. We found the reports four ways: from the links the Province's fish records carry to the reports behind them;
-from the reports the Province's crossing records name, by report or by assessment project; by searching EcoCat for
-stream names no other region shares; and by searching for topic phrases such as "fish passage" with the group's
-name. A search by name or phrase finds reports from all over the province, so we kept a hit only when its title or
-listing placed it in the group.
+We found the reports four ways: from the links the Province's fish observation, sampling and obstacle records carry to
+the reports behind them; from the reports the Province's crossing records name, either directly or through the
+assessment project a crossing was submitted under; by searching EcoCat for stream names no other region shares; and
+by searching for topic phrases such as "fish passage" with the group's name. A search by name or phrase finds reports
+from all over the province, so we kept a hit only when its title or catalogue entry placed it in the group.
 
-From what we found, we chose the reports with priority, crossing or habitat tables to read: `r n0(r$reports)`
-reports. We read one document of each, though a report can hold several. Of these reports, `r n0(r$reread)` are filed
-under more than one group and were read once for each, so the `r n0(r$reports)` reports are `r n0(r$readings)` readings.
+From what we found, we chose `r n0(r$reports)` reports that have priority, crossing or habitat tables to read. We read
+one PDF of each, the first the catalogue lists, which is not always the main report where a report holds several
+files. Of these reports, `r nw(r$reread)` are filed under two to `r nw(r$reread_max)` groups and were read once for each,
+so the `r n0(r$reports)` reports are `r n0(r$readings)` readings.
 
 ## How does a report's table become rows?
 
-A language model read the text of each report, found its priority, crossing and habitat tables, and copied each row:
-the report's own number for the crossing or site, the crossing's provincial number where the report prints it, the
-stream, the priority, the barrier result and score, the habitat value, the position as printed and the recommendation.
-It was told to copy and not to infer, and to write the priority in a few common words (high, moderate, low, no fix)
-where a report worded it otherwise. The `r n0(r$readings)` readings gave `r n0(r$rows)` rows. Because some reports
-were read more than once, a row is not a site, and we count rows throughout.
+A language model (Anthropic's Claude, one report at a time) read the text of each report, found its priority, crossing
+and habitat tables, and copied each row: the report's own number for the crossing or site, the crossing's provincial
+number where the report prints it, the stream, the priority, the barrier result and score, the habitat value, the
+position as printed and the recommendation. It was told to copy and not to infer, and to write a priority in a few
+common words (high, moderate, low, no fix) where a report worded it otherwise. The `r n0(r$readings)` readings gave
+`r n0(r$rows)` rows. Because some reports were read more than once, a row is not a site, and we count rows throughout.
 
-Most rows come from habitat inventories rather than crossing tables. A reconnaissance fish and habitat inventory
-numbers its sites within its own project [@bcfisheriesinformationservicesbranch2001Reconnaissance1, p. 4-4], so a site
-number there is not a crossing's number, and we never try to match those rows to a crossing.
+Most rows come from reconnaissance fish and habitat inventories, surveys of fish and habitat stream by stream at a
+scale of 1:20,000, rather than from crossing tables. Such an inventory numbers its sites within its own project
+[@bcfisheriesinformationservicesbranch2001Reconnaissance1, sec. 4.2.1], so a site number there is not a crossing's
+number, and we never try to match those rows to a crossing. Rows from other habitat and riparian assessments are tried.
 
 ### One report across three groups
 
@@ -110,30 +121,35 @@ stopifnot(w$rows == 15, length(wg) == 3, all(wg == 5), w$read_under == "BOWR", w
 ```
 
 One report shows why we match each row and not each report. Its assessors inspected 787 culverts in the Willow,
-Tabor and Bowron watersheds and recommended 15 priority sites for replacement or removal, five in each [@hooft2015Fishpassage, p. 1], listed by the assessors' own crossing numbers [@hooft2015Fishpassage, p. 7].
-The report is filed under the `r group_names[[w$read_under]]` group, and we read it there. Matched only against that
-group's crossings, the ten sites in the Tabor and Willow watersheds would have had no crossing of their own to match.
-We match every row against the crossings of all nine groups, so each of the `r w$rows` rows matched a crossing by its
-own number and took that crossing's group: `r wg[["BOWR"]]` in `r group_names[["BOWR"]]`, `r wg[["TABR"]]` in
-`r group_names[["TABR"]]` and `r wg[["WILL"]]` in `r group_names[["WILL"]]`. Across all reports, `r n0(x$moved)` of
-the `r n0(matched)` matched rows moved this way to a group other than the one their report was read under, which is
-why a row's group on the map is its crossing's group, or, for a row with no crossing, the group its report was read
-under.
+Tabor and Bowron watersheds and recommended 15 priority sites for replacement or removal, five in each
+[@hooft2015Fishpassage, p. 1], listed by the assessors' own crossing numbers [@hooft2015Fishpassage, p. 7]. The report
+is filed under the `r group_names[[w$read_under]]` group, and we read it there. Had we matched it only against the
+`r group_names[[w$read_under]]` group's crossings, its ten sites in the Tabor and Willow watersheds would have found no
+match, or a wrong one. We match every row against the crossings of all nine groups, so each of its `r w$rows` rows
+matched a crossing by its own number and took that crossing's group: `r nw(wg[["BOWR"]])` in
+`r group_names[["BOWR"]]`, `r nw(wg[["TABR"]])` in `r group_names[["TABR"]]` and `r nw(wg[["WILL"]])` in
+`r group_names[["WILL"]]`.
+
+A row's group on the map is the group of the crossing it matched, or, for a row with no crossing, the group its report
+was read under. By this rule `r n0(x$moved)` of the `r n0(matched)` matched rows sit in another group than the one
+their report was read under.
 
 ## How is a row matched to a surveyed crossing?
 
-The Province's crossing inventory, PSCIS, gives every assessed crossing a number of its own when the assessment is
-submitted, and keeps the assessors' own reference for it beside that number [@provinceofbritishcolumbia2017PSCISUser,
-pp. 19, 32]. A report usually prints only the assessors' reference. We try three matches in turn, against the inventory's
-crossings in all nine groups:
+The Province's crossing inventory, the Provincial Stream Crossing Information System (PSCIS), records the crossings
+crews have assessed. It gives each a number of its own when the assessment is submitted, and keeps the assessors' own
+reference for it beside that number [@provinceofbritishcolumbia2017PSCISUser, pp. 19, 32]. We call a crossing in it a
+surveyed crossing. A report usually prints only the assessors' reference. We try three matches in turn, against the
+surveyed crossings in all nine groups:
 
 1. **The provincial number**, where the report prints it. It names one crossing.
 2. **The report's own number**, against the assessors' references. If the group the report was read under holds that
    reference, we take that group's crossing. If not, and exactly one other group holds it, we take that group's. If
-   several other groups hold it, we leave the row unmatched: short numbers such as 2 repeat across groups. A
-   group can hold one reference on more than one crossing, and then the first crossing listed is taken.
-3. **The report's number by its letters and its last number**, so that a reference written two ways (a project name
-   with or without the year, and the site number) still meets.
+   several other groups hold it, we leave the row unmatched: short numbers such as 2 repeat across groups. A group can
+   hold one reference on more than one crossing, and then we take the first in the inventory's listing, which may be
+   the wrong one.
+3. **The report's number by its leading letters and its last number**, so that a reference written two ways meets:
+   a project name with or without the survey year, as in "CREEK-12" and "CREEK_2008_12", reads as the name and 12.
 
 ```{r outcomes}
 stopifnot(tried_unmatched > matched, oc[["unmatched-other-table"]] > oc[["unmatched-crossing-table"]],
@@ -142,7 +158,7 @@ tab <- data.frame(
   what = c("Matched by the provincial number", "Matched by the report's own number",
            "Matched by the report's number by its letters and last number",
            "Tried, not matched: from a crossing table", "Tried, not matched: from another table",
-           "Not tried: habitat inventory"),
+           "Not tried: reconnaissance inventory"),
   rows = n0(c(oc[["pscis-id"]], oc[["external-ref"]], oc[["normalized-ref"]], oc[["unmatched-crossing-table"]],
               oc[["unmatched-other-table"]], oc[["not-tried"]])))
 knitr::kable(tab, format = "html", col.names = c("What became of the row", "Rows"), align = "lr",
@@ -150,94 +166,105 @@ knitr::kable(tab, format = "html", col.names = c("What became of the row", "Rows
   kableExtra::kable_styling(full_width = FALSE)
 ```
 
-Of the `r n0(r$rows - oc[["not-tried"]])` rows we tried, `r n0(matched)` matched a crossing. Most of the
-`r n0(tried_unmatched)` that did not come from tables that are not lists of crossings, such as road deactivation
-prescriptions, habitat assessments and sediment hazard inventories: `r n0(oc[["unmatched-other-table"]])`, against
+Of the `r n0(r$rows - oc[["not-tried"]])` rows we tried, `r n0(matched)` matched a crossing. Of the
+`r n0(tried_unmatched)` that did not, `r n0(oc[["unmatched-other-table"]])` come from tables that do not list
+crossings, such as road deactivation prescriptions, habitat assessments and sediment hazard inventories, and
 `r n0(oc[["unmatched-crossing-table"]])` from crossing tables.
 
 ## How is each row placed on the map?
 
-A row takes the first position it has of three:
+Each row is placed by the first of these that applies:
 
-- **The surveyed crossing** it matched, at the position the inventory records.
+- **The surveyed crossing it matched**, at the position the inventory records.
 - **The position the report printed**, where it is in a form we read: a UTM easting and northing.
-- **The stream the report named**, as a point halfway along that stream's line in the row's group (along its first
-  piece, where the line is broken). A row that names its stream
-  only as a tributary of another stream can only be placed on the stream it joins.
+- **The stream the report named**, as a point halfway along that stream's line in the Freshwater Atlas, the
+  Province's stream map, within the row's group (halfway along the first part of the line where the stream's line is
+  in several parts). A row that names its stream only as a tributary of another stream can only be placed on the
+  stream it joins.
 
-A row with none of these has no point. A point outside the nine groups is dropped; none on a surveyed crossing is, since
-every crossing we match lies in them. The map has two layers: one of every placed row, and one
-of the priority rows alone.
+A row with none of these has no point. A point that falls outside the nine groups is dropped. This never happens to a
+point on a matched crossing, since every surveyed crossing we match against lies inside the groups.
 
 ```{r placed}
 stopifnot(pl["pscis", "sites"] == matched, x$unplaced > r$rows / 2, st$candidates_not_placed > 0,
-          pl["pscis", "standouts"] > st$rows / 2)
+          pl["pscis", "standouts"] > st$rows / 2, sum(pl$standout_points) >= st$points,
+          pl["pscis", "standouts"] - pl["pscis", "standout_crossings"] == st$multi_report_crossings)
 tab <- data.frame(
   route = c("On the surveyed crossing", "At the report's printed position", "Halfway along the named stream",
             "On the stream a named tributary joins"),
   sites = n0(pl$sites), standouts = n0(pl$standouts), points = n0(pl$standout_points))
 knitr::kable(tab, format = "html", col.names = c("How the row was placed", "Every placed row", "Priority rows",
-                                                 "Points under the priority rows"),
+                                                 "Map points under the priority rows"),
              align = "lrrr",
              caption = paste0("How each placed row was placed, of the ", n0(r$rows), " rows read; ",
-                              n0(x$unplaced), " rows have no point.")) |>
+                              n0(x$unplaced), " rows have no point. A point can carry rows placed two ways, so the ",
+                              "last column sums to more than the ", n0(st$points), " points under all the priority ",
+                              "rows.")) |>
   kableExtra::kable_styling(full_width = FALSE)
 ```
 
 Of the `r n0(st$candidates)` rows recorded as high or moderate in a crossing table, `r n0(st$rows)` are placed and
 `r n0(st$candidates_not_placed)` have no point. The `r n0(pl["pscis", "standouts"])` priority rows on a surveyed
-crossing sit on `r n0(pl["pscis", "standout_crossings"])` crossings: `r n0(st$multi_report_crossings)` crossings are
-each named by more than one report. Rows on one crossing or one stream share a point, so all `r n0(st$rows)` priority
-rows sit on `r n0(st$points)` points. `r group_names[[top]]` holds
-`r n0(g[top, "standouts"])` of them.
+crossing sit on `r n0(pl["pscis", "standout_crossings"])` crossings, because `r n0(st$multi_report_crossings)` of
+those crossings are each named in two reports. Rows on one crossing or one stream share a point, so all
+`r n0(st$rows)` priority rows sit on `r n0(st$points)` points. When two reports rate one crossing, each keeps its own
+row on that point, with its own priority. `r group_names[[top]]` holds `r n0(g[top, "standouts"])` of the
+`r n0(st$rows)` priority rows.
 
 ## How far can a point be trusted?
 
 ```{r check}
 stopifnot(k$near_100m == k$near, k$far_20km == k$far, nrow(k$far_by_method) == 1,
           k$far_by_method$method == "external-ref", k$standouts_far > 0,
+          k$standouts_compared + k$standouts_not_compared == pl["pscis", "standouts"],
           w$rows == k$worked_not_compared, k$worked_not_compared <= k$standouts_not_compared,
-          p$read_other_zone_standouts == 0, p$read_other_zone_placed > 0, p$not_read > p$read / 2)
+          p$read_other_zone_standouts == 0, p$read_other_zone_placed > 0, p$not_read > p$read / 2,
+          p$read_unmatched == p$read - k$matched_read, pl["report-utm", "sites"] <= p$read_unmatched)
 ```
 
-A point on a surveyed crossing is where the inventory records the crossing. For `r n0(k$compared)` matched rows we can also read the position
-the report itself printed, and compare the two. Of these, `r n0(k$near)` lie within 100 m of each other. The other
-`r n0(k$far)` lie more than 20 km apart, none in between: every one was matched by the report's own number, in
-`r n0(k$far_reports)` reports, and none by a provincial number. Such a match is by the number alone, and where another
-crossing carries the same number the row lands on it. Among the priority rows, `r n0(k$standouts_compared)` can be
-compared this way and `r n0(k$standouts_far)`, from `r n0(k$standouts_far_reports)` reports, sit on the wrong
-crossing, `r n0(k$standouts_far_km[1])` to `r n0(k$standouts_far_km[2])` km from where their report put them. The
-other `r n0(k$standouts_not_compared)` cannot be checked this way, among them all `r n0(k$worked_not_compared)` of the
-report across three groups, which prints no position for them. (We left out of this comparison
-`r n0(k$northing_first)` rows whose report prints the northing before the easting.)
+A point on a surveyed crossing is where the inventory records the crossing. Where the report also printed a position
+we read, we can compare the two: `r n0(k$compared)` matched rows. (We leave out `r n0(k$northing_first)` matched rows
+whose report prints the northing before the easting; they are placed on their crossing.) Of the `r n0(k$compared)`,
+`r n0(k$near)` lie within 100 m of each other and `r n0(k$far)` more than 20 km apart, none in between. Every one of
+the `r n0(k$far)` was matched by the report's own number, in `r nw(k$far_reports)` reports, and none by a provincial
+number. Such a match is by the number alone, and where another crossing carries the same number the row lands on it.
+Of the `r n0(pl["pscis", "standouts"])` priority rows on a surveyed crossing, `r n0(k$standouts_compared)` can be
+compared this way, and `r nw(k$standouts_far)` of them, from `r nw(k$standouts_far_reports)` reports, sit on the wrong
+crossing, `r n0(k$standouts_far_km[1])` to `r n0(k$standouts_far_km[2])` km from where their report put them. We have
+not moved or removed them. The other `r n0(k$standouts_not_compared)` cannot be checked this way, among them all
+`r n0(k$worked_not_compared)` of the report across three groups, which prints no position for them.
 
 A point at the report's printed position is as good as the report's position and our reading of it. Of the
 `r n0(p$printed)` rows whose position holds a number of four or more digits, as a UTM coordinate does, we read
-`r n0(p$read)`; the other `r n0(p$not_read)` print it in a form we do not read, and are placed by their crossing or
-their stream, or not at all. Positions in
-degrees and minutes, on `r n0(p$degrees)` rows, are never read. Every position we read is in UTM zone 10:
-`r n0(p$read_zone_printed)` state it, and `r n0(p$read_zone_assumed)` state no zone we read and
-are taken as zone 10. Among those, `r n0(p$read_other_zone)` state zone 9 in a form we do not read, so
-`r n0(p$read_other_zone_placed)` of them sit on the layer of every placed row far east of their site. None of them is
-a priority row.
+`r n0(p$read)`, and the other `r n0(p$not_read)` print it in a form we do not read. Another `r n0(p$degrees)` rows
+print a position in degrees and minutes, which we never read. A row whose position we do not read is placed by its
+crossing or its stream, or not at all. Of the positions we read, `r n0(k$matched_read)` belong to matched rows, which
+are placed on their crossing; of the other `r n0(p$read_unmatched)`, `r n0(pl["report-utm", "sites"])` are placed at
+the printed position and the rest fall outside the nine groups. We read every position on the WGS 84 datum in UTM
+zone 10: `r n0(p$read_zone_printed)` state that zone, and `r n0(p$read_zone_assumed)` state no zone we read. Of those
+`r n0(p$read_zone_assumed)`, `r n0(p$read_other_zone)` state zone 9 in a form we do not read: `r n0(p$read_other_zone_placed)`
+of them sit on the layer of every placed row far east of their site, and the other
+`r n0(p$read_other_zone - p$read_other_zone_placed)` fall outside the nine groups. None of them is a priority row.
 
 A point halfway along a named stream says which stream the report meant, not where on it the crossing is.
 
 ## What does the map miss?
 
-- It holds only the reports we chose for their tables, from what four kinds of search found, and one document of each.
-- A language model copied the rows, and we have not checked them one by one against the reports.
+```{r misses}
+stopifnot(g["FRAN", "standouts"] == 0, g["FRAN", "rows"] > 0, length(with_priority) == 8,
+          g["FRAN", "habitat_inventory"] > g["FRAN", "rows"] * 0.9)
+```
+
+- It holds only the reports we chose for their tables, from what four kinds of search found, and one PDF of each.
+- A language model copied the rows, and we have not checked them, or a sample of them, against the reports.
 - A match by the report's own number is not checked against the stream or the printed position, so a row can sit on
   another crossing of the same number.
 - Positions are read in a few printed forms only, and a zone printed in another form is taken as zone 10.
 - A row with no match, no position we read and no named stream we find, or whose point falls outside the nine
-  groups, has no point:
-  `r n0(x$unplaced)` of the `r n0(r$rows)` rows.
-- It covers nine watershed groups; `r group_names[["FRAN"]]` has `r n0(g["FRAN", "rows"])` rows and no priority row.
-
-```{r misses}
-stopifnot(g["FRAN", "standouts"] == 0, g["FRAN", "rows"] > 0, length(with_priority) == 8)
-```
+  groups, has no point: `r n0(x$unplaced)` of the `r n0(r$rows)` rows.
+- It does not say whether a crossing has been fixed since its report.
+- It covers nine watershed groups. `r group_names[["FRAN"]]` has `r n0(g["FRAN", "rows"])` rows and no priority row:
+  `r n0(g["FRAN", "habitat_inventory"])` of its rows come from reconnaissance inventories.
 
 ## References
 

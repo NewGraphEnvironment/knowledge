@@ -129,6 +129,29 @@ Claim by evidence, every sentence about the method:
 | placement order; halfway along first piece; parent stream; clip | `0162` sections 1–3 and the clip |
 | every count | the bundle, with a `stopifnot()` for each pattern |
 
+## Phase 3: transfer pre-flight and blind readability pass (2026-12-20)
+
+- `/vignette-to-appendix`, report only, against the template report repository: render-time packages are knitr and
+  kableExtra, both already loaded there; `knowledge` is build-script-only; no reserved names, no file collision. One
+  warning acted on: a typed area range (km²) the bundle does not hold, removed. Three of the five keys are not in the
+  template's `references.bib` yet (it builds them with `update_bib`); the article's `## References` block is for
+  pkgdown and is dropped in a port. The report stays in the scratchpad, since it names the template and a home path.
+- A blind reader (Plan agent, no project context, page text only) listed 13 undefined terms, 10 hard sentences, 12
+  unclear numbers and 13 unanswered questions. Fixed: watershed group and PSCIS defined at first use, "surveyed
+  crossing" defined, MoE expanded, the culvert score in plain words, which fish records, "by assessment project",
+  "one PDF, the first listed", which model, the reconnaissance inventory and why it is not tried, the Freshwater
+  Atlas line, the datum, the RISC locator (`sec. 4.2.1`, since `p. 4-4` printed as a range), the first paragraph's
+  order of placement, the worked case's hypothetical, the group rule stated before its count, the garden-path
+  sentence, an invented example for the letters-and-number match, the first-listed crossing as a possible wrong
+  match, the base of every count the reader questioned (high and moderate of the placed rows; 191 = 165 + 26; reads
+  of 1,119 split into 487 matched and 632, of which 500 placed; the 29 zone 9 rows as 18 kept and 11 dropped; degrees
+  apart from the 2,370; points column against 196), the map's file, layers, datum and fields, two reports on one
+  crossing, the six not corrected, fixed crossings not shown, and why Francois Lake has none (2,366 of 2,498 rows from
+  reconnaissance inventories). The bundle gains each group's reconnaissance rows and the most readings of one report.
+- Not taken: the reports' years and the search date, the number of reports found before choosing (no tracked source
+  holds them), and whether older reports' "high" means what the 2014 protocol's does (a question of the reports, not
+  of the method).
+
 ## Errors Encountered
 
 | Error | Resolution |
