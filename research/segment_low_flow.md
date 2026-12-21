@@ -13,8 +13,8 @@ typical September there runs 1.12 m³/s and a dry one (one year in ten) 0.42 m³
 mainstem above the Morice, wet's routed flow as published puts 74 km under 1 m³/s in a normal September, 32 km more
 in a typical one, and the lowest 11 km, between the Morice and Buck Creek, only in a dry one. Routed flow reads 1.6
 times the gauge there; scaled to the gauge, every segment above Buck Creek with a flow (105.6 km) is under 1 m³/s in
-a normal September. Basin size would not have shown this: within the gauges of the same size, a dry September keeps from 25 to
-77 % of normal, and 08EE003 is the lowest.
+a normal September. Basin size would not have shown this: among the BULK box's gauges of 1,000 km² and more, lake
+outlets left out, a dry September keeps from 25 to 77 % of normal, and 08EE003 is the lowest.
 
 ## What the need says, and where
 

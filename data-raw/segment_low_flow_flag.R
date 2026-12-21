@@ -16,9 +16,9 @@
 #     (08EE003), over its record, 1981-2010 and the 13 years the source counts (1986-1998, the last 13 points of its
 #     Figure 4).
 #   - A DRY YEAR FROM THE REACH'S GAUGE, NOT BY BASIN SIZE. Within a size class the gauges' dry year runs from about a
-#     quarter to most of normal, and at 08EE003 the size class's median says the need is met in a dry year where the
-#     gauge says it is not. So the flag reads the dry year at 08EE003 and reports the by-size reading beside it, as a
-#     measured check of that carrier.
+#     quarter to most of normal, and at 08EE003 the size class's median dry year is 60 % of normal where the gauge's
+#     own is 25 % (on wet's routed flow as published, the two class 43 km of the reach differently). So the flag reads
+#     the dry year at 08EE003 and reports the by-size reading beside it, as a measured check of that carrier.
 #   - THE PUBLISHED GAUGE METHOD, PROVED. The stations are those data/window_low_flow_gauges.csv lists under BULK
 #     (wet's box around the group), the constants come from data/window_low_flow_run.csv, the release must be its
 #     HYDAT release, and one published window (chinook spawning) is recomputed and must equal the tracked rows before
@@ -91,14 +91,36 @@ if (hydat_release != run227$hydat_release) {
 }
 wet_version <- as.character(utils::packageVersion("wet"))
 wet_commit <- utils::packageDescription("wet")$RemoteSha
-if (is.null(wet_commit)) wet_commit <- ""
+if (is.null(wet_commit) || !grepl("^[0-9a-f]{40}$", wet_commit)) {
+  stop("the installed wet names no commit (install it from GitHub with pak), so the run record could not name its code",
+       call. = FALSE)
+}
+# what the run reads from wet's published products, each named by its manifest and a digest of the parts read, and
+# held to the manifest's md5s before the reads and unchanged after them: the monthly flows (wet::wet_segment_monthly()
+# picks parts by drainage, so every historical part of the dataset) and the catchment tree's BULK traits, whose
+# upstream areas set every segment's size class (its URL is not exported; wet_segment_traits()'s own default)
 catalog <- wet::wet_catalog()
-wet_built <- attr(catalog, "built")
-# the catchment tree wet::wet_segment_traits() reads by default (its URL is not exported); read here, passed to it and
-# recorded, since its upstream areas set every segment's size class
 traits_catalog <- wet::wet_catalog(getOption("wet.traits_catalog_url", wet:::wet_traits_catalog_url))
+read_parts <- function(cat_monthly, cat_traits) {
+  list(monthly = cat_monthly[cat_monthly$dataset == "discharge/fwa/v1/segment_monthly" &
+                               cat_monthly$scenario == "historical", , drop = FALSE],
+       traits = cat_traits[cat_traits$dataset == "catchment/fwa/v1/segment_traits" &
+                             cat_traits$scenario == "historical" & cat_traits$code %in% "BULK", , drop = FALSE])
+}
+parts <- read_parts(catalog, traits_catalog)
+if (nrow(parts$monthly) == 0L || nrow(parts$traits) != 1L) stop("the catalogues do not list the parts read",
+                                                                call. = FALSE)
+for (k in names(parts)) {
+  v <- wet:::wet_catalog_verify(parts[[k]])
+  if (!all(v$ok)) stop(k, ": a part does not match its manifest: ", paste(v$key[!v$ok], v$reason[!v$ok],
+                                                                          collapse = "; "), call. = FALSE)
+}
+digest <- vapply(parts, wet:::wet_catalog_digest, character(1))
+wet_built <- attr(catalog, "built")
 traits_built <- attr(traits_catalog, "built")
-cat("wet:", wet_version, wet_commit, "; catalogue built", wet_built, "; catchment tree built", traits_built,
+cat("wet:", wet_version, wet_commit, "\n  monthly flows:", attr(catalog, "manifest"), "built", wet_built, ";",
+    nrow(parts$monthly), "parts, digest", digest[["monthly"]], "\n  catchment tree:", attr(traits_catalog, "manifest"),
+    "built", traits_built, "; BULK part, digest", digest[["traits"]], "; every part read matches its manifest",
     "\nHYDAT release:", hydat_release,
     "\nconstants from data/window_low_flow_run.csv: normal", run227$normal, "; min_normal", min_normal, "; min_p10",
     min_p10, "; min_frac", min_frac, "\n\n")
@@ -337,6 +359,10 @@ print(size_ratio, row.names = FALSE)
 # --- the segment side: September on every reach segment -----------------------------------------------------------
 sm <- wet::wet_segment_monthly(NULL, reach$linear_feature_id, groups = "BULK", catalog = catalog)
 sm <- sm[sm$month == 9L, , drop = FALSE]
+after <- read_parts(wet::wet_catalog(attr(catalog, "manifest")), wet::wet_catalog(attr(traits_catalog, "manifest")))
+if (!identical(vapply(after, wet:::wet_catalog_digest, character(1)), digest)) {
+  stop("wet republished a product while this run read it; run it again", call. = FALSE)
+}
 sources <- c("pcic_routed", "wet_balance")
 if (nrow(sm) != nrow(reach) * length(sources) || !setequal(unique(sm$source), sources)) {
   stop("September rows are not the reach's segments times two sources", call. = FALSE)
@@ -473,7 +499,10 @@ for (k in grep("_pct_of_", names(gauge_out), value = TRUE)) gauge_out[[k]] <- ro
 utils::write.csv(gauge_out, "data/segment_low_flow_gauges.csv", row.names = FALSE, na = "")
 utils::write.csv(reach_tab, "data/segment_low_flow_reach.csv", row.names = FALSE, na = "")
 utils::write.csv(data.frame(knowledge_commit = commit, wet_version = wet_version, wet_commit = wet_commit,
-                            wet_catalog_built = wet_built, wet_traits_catalog_built = traits_built,
+                            wet_catalog = attr(catalog, "manifest"), wet_catalog_built = wet_built,
+                            wet_monthly_parts_digest = digest[["monthly"]],
+                            wet_traits_catalog = attr(traits_catalog, "manifest"),
+                            wet_traits_catalog_built = traits_built, wet_traits_part_digest = digest[["traits"]],
                             hydat_release = hydat_release, need_m3s = need_m3s,
                             window = "09-01..09-30", gauge = gauge_id, reach_blue_line_key = bulkley_blk,
                             above_blue_line_key = morice_blk, reach_segments = nrow(reach),
