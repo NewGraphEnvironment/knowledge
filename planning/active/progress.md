@@ -10,11 +10,11 @@
 ### Resume
 
 ```
-Continue knowledge#448 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `448-low-flow-on-segments-flag-window-flows-n`,
+Continue knowledge#448 from its parked PWF baseline. Repo knowledge (the main checkout), branch `448-low-flow-on-segments-flag-window-flows-n`,
 parked 2026-12-20 by `/planning-init knowledge#448 park review`, branched from origin/main at a6c6086.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd <the main knowledge checkout> && git fetch -q origin
 git worktree list | grep -F '[448-low-flow-on-segments-flag-window-flows-n]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-448 448-low-flow-on-segments-flag-window-flows-n and cd there
 git checkout 448-low-flow-on-segments-flag-window-flows-n   # fails: the branch is not on origin

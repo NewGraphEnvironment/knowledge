@@ -128,6 +128,22 @@ runs through BULK and KISP; the Morice's 360885316 through BULK and MORR, waters
 - **The snap reproduces the tracked placement**: the script stops unless `wet::wet_station_snap()` gives every BULK
   gauge the tracked table's snap and lake flags; it did. Only 08EE003 snaps to the reach.
 
+## Phase 4 (2026-12-21)
+
+- **Buck Creek** (blue line 360886221, 567 km2) joins the Bulkley 10.63 km above the Morice, so the stretch every
+  reading but the balance as published leaves under the need only in a dry year is the stretch below Buck Creek.
+- **The quotes are checked.** `research/segment_low_flow.md` writes its four quotes as `"<passage>" (<key>, p. N)` and
+  joins `0280`'s `QUOTED` list; with stub tables (`EVIDENCE=`, `REGISTRY=` cut to one row) all four read
+  `verified_text` on PDF pages 24 and 25 (the last also on 35). The run exits 1 on the stubs' coverage, as expected.
+- **Claims checked against the tables** before commit: two of the first draft's sentences were wrong and were fixed
+  (08EE003's 27 % is above, not below, the small streams' 26 % median; the lakes are not under the need in every
+  reading, 0.5 km of lake on the balance as published is dry-only), and two were narrowed (the size-class agreement
+  holds for routed flow only; a spawning-window comparison is stated by its numbers, 1.48 against 0.58 m3/s, not as
+  "over the need").
+- **Research-file check:** `window_low_flow.md` 2,294 words, `segment_low_flow.md` 1,662, both OK.
+- **Public sweep (tree):** two home-relative paths in the parked resume block of `progress.md` were redacted; then
+  no hits.
+
 ## Errors Encountered
 
 | Error | Resolution |

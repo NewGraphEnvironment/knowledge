@@ -218,7 +218,7 @@ has a bucket; the crossing distance is dropped, since a located 1 m3/s is a flow
 Changed by the review: the NOTICE box is definite, the ignored-directory bullet and the gauge write-up's header are
 listed, and the wet issue of (b) and (c) moved past the merge.
 
-- [ ] `research/segment_low_flow.md`, new: the header line (Verified, Issues #448, #227, #42, Produced by the script,
+- [x] `research/segment_low_flow.md`, new: the header line (Verified, Issues #448, #227, #42, Produced by the script,
       the three tables and the log); the answer first, with its numbers, the gauge's count of Septembers under
       1 m3/s leading; then a plain-language walk (what a segment's flow is, what the need says and where, how a dry
       year was read and why not by basin size, what was found), the one case at the gauge before the km by class,
@@ -227,18 +227,20 @@ listed, and the wet issue of (b) and (c) moved past the merge.
       mean and sits above a typical year; the percent-of-MAD needs are not set against segments; other segments
       still carry only normal flows; the model's error at the reach; and carrying a dry year to ungauged segments
       is wet's donor method, named in words. Every number is one the log or a table prints
-- [ ] Revise `research/window_low_flow.md` in place, adding no section: its header line (Verified, Produced by) for
+- [x] Revise `research/window_low_flow.md` in place, adding no section: its header line (Verified, Produced by) for
       the figures it gains; the answer's last sentence, the second bullet of "Reading a segment's window flow
       beside this" and the first of "What it does not say" each say what #448 found and link the new file; the
       spread within a size class goes beside the size table's medians. Run the published research-file check on
       both research files and quote its word counts
-- [ ] `research/README.md` gains the new file's row; `scripts/README.md` a bullet for the script beside
+- [x] `research/README.md` gains the new file's row; `scripts/README.md` a bullet for the script beside
       `data-raw/segment_window_flow.R`'s; `CLAUDE.md` the three tables in its `data/` root list beside the
       `window_low_flow_*` ones and the parquet in its `data/flow_window/` bullet, in the words those lists use
-- [ ] `inst/NOTICE.md`: the HYDAT section names `data/segment_low_flow_gauges.csv`; the "Modelled flows" bullet of
+- [x] `inst/NOTICE.md`: the HYDAT section names `data/segment_low_flow_gauges.csv`; the "Modelled flows" bullet of
       "Terms not yet settled" gains `data/segment_low_flow_reach.csv`, the log and the write-up's ratio of
       modelled to gauged flow; the Freshwater Atlas is credited for the reach as that file credits it elsewhere
-- [ ] `NEWS.md`: one bullet under the development heading; no version change
+- [x] `NEWS.md`: one bullet under the development heading; no version change
+- [x] Added while writing: the new file's quotes are in `0280`'s checked form and the file joins its `QUOTED`
+      list; all four verified against the PDF (`findings.md`)
 - [ ] Edit #448's body: tick the choice with what was decided and by whom, tick the monthly-error task with where it
       was read, and link `research/segment_low_flow.md`
 
