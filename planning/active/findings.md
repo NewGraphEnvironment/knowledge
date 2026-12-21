@@ -67,3 +67,38 @@ only "36 %" is Warkentin et al. 2022's Nicola MAD share, unrelated.
 
 The plan cited data row 515 as the single-value `range` model; 515 is a WCT temperature `min` row. The model is data
 row 534 (BT incubation, `range` 350 to 350 degC-day, `to_hatch`). The table holds two such `range` rows.
+
+## The coho works filed (2026-12-21)
+
+Searched again for open copies (web search; author, USGS and hearing-exhibit pages; ResearchGate answers a scripted
+fetch with 403 and this session had no browser tools):
+
+- **Pess et al. 2002**: the published PDF (11 pages, 613-623, readable text layer) is file 504427.pdf of the govdocs1
+  corpus, a crawl of US government sites. Its first host (corpora.tika.apache.org) no longer resolves; the corpus's
+  zip 504 on digitalcorpora's S3 holds it. Filed from the ignored `data/rag/pdf/coho/pess_etal2002_snohomish.pdf`.
+- **Konecki et al. 1995**: no open copy (the two other Marble Mountain exhibits the search returned are other
+  papers). Filed abstract-only (`pdf` `none`).
+- CrossRef's title and creators match each DOI work's title page (Konecki's against USGS's record): no `override`.
+
+`0270 --collection coho --parent 9U54XAND`: the dry run would create exactly the four; live created them, synced by
+15:29 UTC, Better BibTeX keys:
+
+| work | item | citation key | file |
+|---|---|---|---|
+| Fraser, Perry and Lightly 1983 (Can. Tech. Rep. 1189) | 7CB2VS7D | `fraser_etal1983BigQualicum` | PDF (md5 8f146d5c…) |
+| Brett 1952 | M2BM6EZK | `brett1952TemperatureTolerance` | PDF |
+| Konecki et al. 1995 | X2D7MRTB | `konecki_etal1995Criticalthermal` | abstract only |
+| Pess et al. 2002 | INT9EUB7 | `pess_etal2002Landscapecharacteristics` | PDF |
+
+## Fraser et al. 1983 read for the degree-day row
+
+On the page images: printed p. 65 (PDF 85), "The incubation period of coho was calculated as for chum, from median
+spawning date (32 days after peak adult migration past hub 290) until the median date of fry migration past hub 290
+... A.T.U.'s averaged 1,036°C-days (range 834 - 1,402°C-days) (Fig. 24, Table 33)", and before and after flow
+control 1,118 and 1,004. Table 33 (p. 66), "Coho egg incubation ... in Big Qualicum River, 1958 - 1972 broods":
+1036±138 as mean ± 1 S.D.; 834 is the 1966 brood, 1,402 the 1960 brood. The base, from the chum method (printed
+p. 36, PDF 56, on the OCR): "accumulated thermal units (A.T.U., calculated as one unit for every degree over 0°C each
+day)". For chum the fry-migration date "was also the median date of fry emergence because the majority of chum fry
+migrated immediately upon emerging"; the coho passage says no such thing, so the window stays fry migration.
+`kind` `dist`: the river's broods, not a channel or hatchery (`lab` is a laboratory or hatchery measurement).
+OCR of the 218 pages: 71 s into `data/rag/ocr/` (seeded with the main checkout's 23 cached files).

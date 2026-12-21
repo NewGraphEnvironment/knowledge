@@ -92,22 +92,22 @@ decisions, 2026-12-20, open to the owner at that gate.
 
 **The coho works (#444), as open decision 1 settles**
 
-- [ ] Search once more for open copies of Konecki et al. 1995 (10.1139/z95-117) and Pess et al. 2002
+- [x] Search once more for open copies of Konecki et al. 1995 (10.1139/z95-117) and Pess et al. 2002
   (10.1139/f02-035): "<title> pdf", author and institution pages, ResearchGate through the browser. A work with
   none is filed abstract-only (`pdf` `none`).
-- [ ] `data/coho_additions.csv`: rows for Fraser, Perry and Lightly 1983 (report, Can. Tech. Rep. Fish. Aquat. Sci.
+- [x] `data/coho_additions.csv`: rows for Fraser, Perry and Lightly 1983 (report, Can. Tech. Rep. Fish. Aquat. Sci.
   1189, the open PDF in #444), Brett 1952 (DOI, the open PDF in #444), Konecki et al. 1995 and Pess et al. 2002
   (DOI). Check each DOI row's built title and creators against its PDF or the publisher's page before the live
   run, with `override` where CrossRef is wrong.
-- [ ] `0270 --collection coho --parent 9U54XAND --dry-run`, read, then live; wait until Zotero has synced the items
+- [x] `0270 --collection coho --parent 9U54XAND --dry-run`, read, then live; wait until Zotero has synced the items
   and their files and Better BibTeX has keyed them (a `0280` or research-file citation before then reads the old
   state); record each new citation key in `findings.md`.
 
 **Fraser et al. 1983's degree-day row (#444)**
 
-- [ ] Read on the page images: printed p. 65 (PDF page 85), Table 33 (p. 66), the methods' base temperature for
+- [x] Read on the page images: printed p. 65 (PDF page 85), Table 33 (p. 66), the methods' base temperature for
   accumulated temperature units, and whether the eggs were in the natural river, a spawning channel or a hatchery.
-- [ ] Append one `degree_days` / `CO` row (data row 1305 on today's table): `life_stage` `fry_migration` (the
+- [x] Append one `degree_days` / `CO` row (data row 1305 on today's table): `life_stage` `fry_migration` (the
   `unstated` siblings, rows 1117 and 1129, take the stage where their window ends, and Fraser's ends at fry
   migration); value 1036 coded as row 515's single value is (`bound` `range`, 1036 to 1036), `unit` `degC-day`,
   `metric` `unstated`, `kind` by what p. 65 says (`lab` only for a channel or hatchery, with the reason in the
