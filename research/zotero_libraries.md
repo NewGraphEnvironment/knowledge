@@ -86,7 +86,7 @@ as last read, were not all ready, warns when the central copy a carried row name
 same-document row, loses its stored file, and refuses any other group missing from the database. 2517476 stays live
 in the triage, so an item its owner adds later that the central library does not hold comes back undecided.
 
-## The personal library (#295, #313)
+## The personal library
 
 The personal library is read as one more library, `user` in `group_id`, with the same matching, and is never retired:
 an item it keeps stays where it is, with its notes and highlights. The script refuses a personal library holding fewer
