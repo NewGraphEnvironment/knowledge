@@ -77,6 +77,9 @@ Access and link's other steps then apply as they do to `default`.
   what the tuning found, species by species. Chinook rearing has an article of its own,
   [Tuning habitat: chinook rearing](https://www.newgraphenvironment.com/knowledge/articles/tuning-chinook-rearing.html):
   the answer and the map first, why a nearby river matters, how sure we are, and how it was done.
+- [How the fish passage priorities in past reports are mapped](https://www.newgraphenvironment.com/knowledge/articles/planning-method.html):
+  how the high and moderate priorities in past fish passage reports become points on a map, and how far each can be
+  trusted.
 - [What is known](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/README.md): one file per topic, from the FDIS export and the cited literature
   to the tuned habitat definitions.
 - [Function reference](https://www.newgraphenvironment.com/knowledge/reference/index.html)
