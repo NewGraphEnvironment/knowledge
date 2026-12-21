@@ -267,8 +267,12 @@ cat(sprintf("control: largest held-out difference from the published table %.3g;
             diff_dev, ctl_summ[["honest"]], as.integer(ctl_summ[["seeds"]]), ctl_summ[["boot"]]))
 print(guard)
 if (!all(guard)) {
+  # only the nested check's sum can differ because of #203; the other checks and the summary's seeds and bootstrap
+  # share read the main scoring, which #203 left as it was
+  only_nested <- identical(names(guard)[!guard], "summary") &&
+    all(abs(ctl_summ[c("seeds", "boot")] - pub_summ[c("seeds", "boot")]) <= 1e-3)
   stop("the control does not give the published run back: ", paste(names(guard)[!guard], collapse = ", "),
-       call. = FALSE)
+       if (only_nested) " (from knowledge 0.18.0 the nested check is nested, #203, so a run published before it is given back only from a checkout of an earlier commit, until the next chinook promotion)" else "", call. = FALSE)
 }
 
 # ---- the joint call, and each extra seed ----
@@ -345,7 +349,7 @@ row_nested <- data.frame(
   dev_fold4 = ctl$honest$dev_rec[4], dev_fold5 = ctl$honest$dev_rec[5], verdict = NA
 )
 scores <- rbind(scores, row_null, row_nested)
-if (max(abs(ctl$honest$dev_rec - hon_pub$dev_rec)) > 1e-3) stop("the nested selection moved", call. = FALSE)
+if (max(abs(ctl$honest$dev_rec - hon_pub$dev_rec)) > 1e-3) stop("the nested selection moved (from knowledge 0.18.0 the nested check is nested, #203, so a run published before it is given back only from a checkout of an earlier commit, until the next chinook promotion)", call. = FALSE)
 num <- vapply(scores, is.double, logical(1))
 scores[num] <- lapply(scores[num], round, 6)
 cat(sprintf("\njoint call: best %s (%.3f), %d rules in the region; joint region holds the published pick: %s\n",

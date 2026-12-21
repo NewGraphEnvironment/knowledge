@@ -233,6 +233,10 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `<key>_grades_record.csv`, is tracked, and `0336` keeps the tables in the bucket's private `archive/knowledge/`, with
   `data/archive_index.csv` saying where, #119, `research/run_archive.md`), `data/compare/` the comparison
   tables (its catalog cache and interactive maps ignored), `data/publish/` the Parquet sets (ignored).
+  `data/tune/exception/` (tracked, #63) holds `data-raw/exception_evidence_check.R`'s reading of the near-a-river
+  exception on the run its run table names (each key's gap on its grid and its curve with and without distance); a
+  promotion does not rerun the script, so it is rerun by hand after one; `0325`, `0330` and `knw_thresholds_table()` do
+  not read it.
   `data/tune/grad_ext/` and `data/compare/grad_ext/` hold `0322`'s CH rearing run on a gradient ladder extended to
   30 % (#67, on the evidence build before #73; the main run carries that ladder for every species since #68);
   `0325`, `0330` and `knw_thresholds_table()` do not read them, because they list their directories non-recursively;
@@ -371,9 +375,12 @@ header's journal mode are unchanged across the copy, no rollback journal is open
 and need not in WAL mode. `data-raw/zotero_copy_check.R` runs cred's snapshot and read path and `0270`'s guard
 on fixtures whose `-wal` holds rows the main file lacks; what each piece of the guard is for, measured by removing it
 from the three scripts' guards as they stood on 2026-10-31, and cred's guard measured on the same fixtures, interference and stress, are
-`research/zotero_database.md`. After a Web API write (`0275`, `0270`),
-build only once Zotero has synced it: a `replace` keeps the citation key, so a build before the sync takes the old
-attachment again and gives no sign (#217, 2026-11-21). From cred 0.9.0 a push's dry run prints only the pushed store's
+`research/zotero_database.md`. After a Web API write (`0275`, `0270`, `0153`),
+build only once Zotero has synced it, the file as well as the item: a `replace` keeps the citation key, so a build before the sync takes the old
+attachment again and gives no sign (#217, 2026-11-21). A synced row whose file has not downloaded, or whose older
+file is still on disk (`syncState` 1 or 4), stops `0150 ACTION=build|update`, which names it (`R/zot_check_files.R`, #440). A stub (no file hash and `syncState` 0 or 2) is named and
+passed, and `ALLOW_MISSING_FILES=TRUE` passes the rest. Zotero writes a row's hash only when the file is downloaded or
+uploaded, so a hash alone does not tell a stub from a file still to come. From cred 0.9.0 a push's dry run prints only the pushed store's
 manifest entry and the names of the others, and the push itself only the names; `0150 ACTION=push CONFIRM=TRUE` prints
 its dry run first, so each push log holds its own store's entry and names no other repository (#290). The entry's `branch` and `head_sha` are read with `git -C` on the store file's directory, so push
 from a checkout or worktree of the issue's branch holding a real `data/rag/` (a symlinked one resolves to the checkout
@@ -426,7 +433,7 @@ and no key. `0153` and `0270` write to the group library through the Web API wit
 `0153`'s `api_key()`, which `0270` reaches through its load of `0153`), and exit at once when neither gives a key,
 because an empty key otherwise reads as a JSON parse error three calls later. Items `0270` creates through the Web API sync and
 get Better BibTeX keys without a Zotero restart (measured 2026-10-02), so `0270` → `0150` build →
-`0280` runs end to end in one sitting, once Zotero has synced `0270`'s writes (cred reads what Zotero has not yet
+`0280` runs end to end in one sitting, once Zotero has synced `0270`'s writes and their files (cred reads what Zotero has not yet
 checkpointed from 0.12.0, NewGraphEnvironment/cred#45).
 
 CrossRef's record can be wrong against the work's title page, and a Better BibTeX key is set from what 0270 files,
@@ -690,11 +697,12 @@ Every `data/tune/<key>_grades.csv` row carries the run that made it: `rule`, `ru
 `discharge_load`, `curve_prior_sd`, `grade_withheld`, `null_heldout_curve` (the gate's own number), `evidence_md5`
 (the md5s of the three derived tables) and `curve_grad` (the gradient the curve was fitted on, #92); the summary and
 `<key>_curve.rds` carry `evidence_md5`, `run_uid` and the gradient, and the score cache its settings (`spec`: fit,
-prior, seed, folds, d_floor, extra, evidence, grad, the three columns `cols` names and `src`: since #260 a cache of another
-reading, or one from before those two were kept, is rescored). `0320`'s keep-check compares every one of those fields with the
+prior, seed, folds, d_floor, extra, evidence, grad, the three columns `cols` names, `src` and `nested`: since #260 a cache of another
+reading, or one from before those two were kept, is rescored, and since #203 one from before the nested check was nested). `0320`'s keep-check compares every one of those fields with the
 run's own values (`null_heldout_curve` by presence). The readers after it compare what they can hold a field to and
 refuse a table that fails: `0325` and `0330` the rule, run, walk, evidence, gradient and flow load (the live table's),
 and `0325` the reference edge types across tables; `data-raw/vignette_chinook.R` the rule, walk, evidence and gradient;
+`0330`, `0325` (bar `ONLY=thresholds`) and `vignette_chinook.R` the reference edge types against the curve's (#72);
 `data-raw/vignette_method.R` the gradient, the evidence and one flow load. The gate's fields (`curve_prior_sd`,
 `grade_withheld`, `null_heldout_curve`) `0330` and `vignette_chinook.R` check by presence, `0325` all but the prior, and
 `vignette_method.R` only the flag's presence (#204's `scope`). `0325` refuses before it writes anything. So a change to the gate, the prior, the walk or the evidence
@@ -1585,12 +1593,12 @@ Install: `pak::pak("NewGraphEnvironment/gq")`
 - **Ask Wayback, not the map, for newer Esri imagery** — call `dft_wayback_captures(zoom = z)` once per zoom, 10 to 22, and compare: one call keeps one zoom per feature
 - **Give a web map hex colours, never R colour names** — MapLibre (mapgl) cannot parse `grey80` and drops the whole layer. Convert with `m <- grDevices::col2rgb(x, alpha = TRUE); grDevices::rgb(t(m[1:3, ]), alpha = m[4, ], maxColorValue = 255)`, refusing `NA` first: it converts to transparent
 - **Choose the window by measuring** — grid the area and draw the part where the story separates; the first window tried rarely shows it
-- **Every map places its reader** — town labels on every map, from `gns_geographical_names_sp` (the source gq's `town` style names), and the river named on the map and in the caption. An article's static map also gets Esri World Topographic Map blended with World Shaded Relief (`gq_basemap_tiles()`, `gq_basemap_blend()`), Freshwater Atlas stream names, and data colours that stand off its blue water
+- **Every map places its reader** — town labels on every map (from `gns_geographical_names_sp`, gq's `town`, or, on a web map, a basemap naming them), and the river named on the map and in the caption. An article's static map also gets Esri World Topographic Map blended with World Shaded Relief (`gq_basemap_tiles()`, `gq_basemap_blend()`), Freshwater Atlas stream names, and data colours that stand off its blue water
 - **Labels follow the registry, with a halo, never a box**
 - **Compare two rules side by side** — a pair across the page, each map showing what that rule alone holds
 - **Draw in BC Albers with tiles warped to it** (`crs = 3005`), and rasterize a large polygon onto the window rather than `st_crop()` it: both failures cut the layer silently
 
-*26 lines of evidence for this rule are in `conventions/cartography.md`.*
+*29 lines of evidence for this rule are in `conventions/cartography.md`.*
 
 ## Self-Review (after every render)
 
@@ -4255,7 +4263,7 @@ exclusions: list(
    - Don't list every function; the pkgdown reference page is the single
      source of truth for what's in the package.
 2. **Leave the version to the merge:** add the bullet under the development heading, change no
-   version, and put `Bump: major|minor|patch` on its own line in the PR body; `/gh-pr-merge`
+   version, and put `Bump: major|minor|patch|none` on its own line in the PR body; `/gh-pr-merge`
    releases (the first: `first-release=0.1.0`).
 3. With no merge: commit "Release vX.Y.Z", then `git tag vX.Y.Z && git push && git push --tags`.
 
@@ -4263,7 +4271,7 @@ exclusions: list(
 
 ### Scaffold checklist
 
-- Right after `gh repo create`, the repo's `ecosystem.yml` row, with a tagline, in its own soul PR with soul's README re-rendered (`uv run --script scripts/ecosystem/ecosystem_registry.py render --readme README.md`), merged before the next daily registry check at 13:17 UTC, which fails a repo with no row
+- Right after `gh repo create`, the repo's `ecosystem.yml` row, with a tagline, in its own soul PR with soul's README re-rendered (`uv run --script scripts/ecosystem/ecosystem_registry.py render --readme README.md`), merged within 7 days, when the daily registry check starts failing a repo with no row
 - `usethis::create_package(".")`
 - `usethis::use_mit_license("New Graph Environment Ltd.")`; `Authors@R` as in `/citation-cff`
 - `usethis::use_testthat(edition = 3)`, with one real test: git keeps no empty `tests/testthat/`, and testthat aborts on one with `No test files found.`

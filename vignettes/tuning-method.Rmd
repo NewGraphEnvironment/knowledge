@@ -433,8 +433,9 @@ in three ways: it judges habitat definitions on watershed groups left out of the
 of their difference, and, closer to what that book asks than a single answer, reports the close calls beside the one it
 chooses. Its prior is used as a penalty that finds one best value, not a
 full spread of values, and its score leaves out the groups where a species was caught at every site or at none. Two
-things should change: the check on the choosing does not fully hold its test data out, and the two models the
-publishing test compares treat a site from an unfamiliar data set or period differently.
+things differed until knowledge 0.18.0, which the published tables predate: the check on the choosing did not fully
+hold its test data out, and the two models the publishing test compares treated a site from an unfamiliar data set or
+period differently.
 [Checking the tuning of fish habitat definitions against Bayesian practice](tuning-bayesian-practice.html) takes each
 in turn.
 
