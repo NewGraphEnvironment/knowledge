@@ -398,9 +398,10 @@ A report is reachable from more than one place; using only one axis misses repor
   one paper read as 4,863 words for 10,790). Nothing reports it: the document count, the drops and `ACTION=check` all
   look right. With `UV_CONSTRAINT` unset, `0150` sets it to `scripts/uv_constraints.txt` and says so; the variable
   reaches `ragnar`'s worker processes, which a `py_require()` in the calling script does not. A value you set is left as
-  it is, and the output says where no local file of it has a `markitdown` line. It stops where an entry of it, `http(s)` URLs
-  aside, is not a file at that path (split on spaces only; no `~`, no `file:` URL), or where the checkout's path holds a space. A `query`, `check` or `push` reads no PDF. A build that
-  calls `cred` another way needs `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"` itself
+  it is, and the output says where no local file of it has a `markitdown` line. It stops where an entry of it,
+  `http(s)` URLs aside, is not a file at that path (split on spaces only; no `~`, no `file:` URL), or, with it unset,
+  where the checkout's path holds a space. A `query`, `check` or `push` reads no PDF. A build that calls `cred` another
+  way needs `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"` itself
 - Replaced `0150`/`0151` (build), `0155` (query) and `0157` (sync) in September 2026; `cred` 0.3.0. Every action needs
   cred 0.13.0 and refuses an older one (the item record; the read with the `-wal`, 0.12.0; the push, 0.9.0; the
   compacting update, 0.8.1; a key resolved inside one library, 0.5.0)

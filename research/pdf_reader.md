@@ -14,7 +14,7 @@ gets the newest release. An update keeps unchanged documents unread, so one stor
 passes `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"` itself. `ragnar_store_ingest()` converts in `mirai` worker
 processes, which inherit the variable and do not see a `reticulate::py_require()` made in the calling script. Measured
 2026-12-20 on one two-column article built into two scratch stores: 0.047 % of tokens over 25 characters with the
-variable set by `R/pdf_reader.R`, and 15.476 % without it (`markitdown` 0.1.10).
+variable set by `R/pdf_reader.R`, and 15.476 % without it (a worker without the variable got `markitdown` 0.1.10).
 
 ## Neither version reads every page well
 

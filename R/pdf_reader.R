@@ -6,12 +6,11 @@
 # (a URL is not fetched and a file's -c include not followed, so it says "may"). Unset, it is set to the absolute path
 # of `path`.
 #
-# Both stop on an entry uv could not open: the conversion then fails in every worker, and cred reads each PDF with
+# Both stop on a local file uv could not open: the conversion then fails in every worker, and cred reads each PDF with
 # another reader and carries on. A caller's value is split on spaces only, as uv splits it (probed, uv 0.12.5), so a
 # tab or newline stays in the name. Each entry but an http(s):// URL, which uv fetches, must be a file at exactly that
 # path: no `~`, which R would expand and uv does not, and no file: URL, which uv reads as a URL parser does (a path
-# says the same, with nothing to copy). Output names files without their directory, so a LOG= log is never refused for
-# a path.
+# says the same, with nothing to copy). The messages name files without their directory, for a LOG= log.
 .knw_pdf_reader_constraint <- function(path = file.path("scripts", "uv_constraints.txt")) {
   set <- Sys.getenv("UV_CONSTRAINT")
   if (nzchar(set)) {

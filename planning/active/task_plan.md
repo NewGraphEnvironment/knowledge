@@ -14,14 +14,23 @@ The scope choice was answered by the owner at the plan gate (issue #447, "Answer
 
 Mechanism, decided by the planning session:
 
+- The logic is a helper in `R/`, sourced by `scripts/0150-store.R` as `R/zot_check_files.R` is, so it can be tested.
+- A `UV_CONSTRAINT` the caller set (non-empty) is left exactly as it is: the output says it is the caller's and `0150`
+  adds nothing, and says the reader may not be held where no local file of it has a `markitdown` line.
+- The script sets an absolute path, and stops before reading anything where the constraint file is missing or its path
+  holds a space: `uv` splits the variable on spaces and fails on a path it cannot find (findings.md), and cred reads
+  a PDF with another reader when the first one fails.
+- Output names constraint files without their directory, for a `LOG=` log.
+- Output says what was set, not what was read: no preflight reads the version that resolved.
+
 ## Phase 1: The script holds the reader
 
 Changed by the plan review: a caller's value is checked and reported for what it holds, and the call site is tested.
 
 - [x] `tests/testthat/test-pdf_reader.R`, failing first:
   - unset (and empty) `UV_CONSTRAINT` is set to the absolute path of the constraint file, and the output says so
-  - a caller's value is unchanged; the output says it is the caller's, and that the reader is not held where none of
-    its files has a `markitdown` line
+  - a caller's value is unchanged; the output says it is the caller's, and that the reader may not be held where no
+    local file of it has a `markitdown` line
   - stops: a missing constraint file, a repo path with a space, and an entry of a caller's value, `http(s)://` URLs
     aside, that is not a file at that path (changed by /code-check rounds 1 and 2: split on spaces only, `~` and
     `file:` URLs stop)
