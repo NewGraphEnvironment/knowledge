@@ -119,5 +119,14 @@ mandate; the merge stays with me.
   `worked$coords_printed`, each guarded at 0, and the caption's guard is `>`; the test message names when a bundle
   rerun suffices. Each new article guard stops the build when its value is mutated; the bundle's other values are
   `all.equal` to before.
-- After those: round 6 over the fixes and the 40 places; then the full tests, R CMD check, site build, sweep; the
+- Round 6 (`review-round6.md`, 50 places walked): three findings, one inside round 5's fix (the mechanism of (A): the
+  layer held to the code but not to this table, so a table count less a layer count was unguarded). Fixed: a stop unless
+  the layer's rows, keyed on the 20 columns they share with the table, are rows of the table (proved by a scratch
+  mutation that drops 20 rows from the table: it stops; the same rewrite with nothing dropped passes); "What does the
+  map miss?" gives the unplaced count without assigning reasons (the drop's reason found twice, so cut); the
+  priority set described by the table's label, guarded by `other_table_ranked` (295) > 0; the test's bundle-only
+  shortcut keyed to the table 0161 writes and the rules the article states of it. Accepted, not fixed: a layer
+  stale against an edited 0162 for rows it never placed is visible only to a 0162 rerun with a database (0162's
+  last commit is newer than the layer's, so no commit-order check can stand in for one); the test message says to rerun 0162.
+- After those: round 7 over the fixes and the 50 places; then the full tests, R CMD check, site build, sweep; the
   verdict (`/code-check` step 4b), `/planning-archive`, `/gh-pr-push`.
