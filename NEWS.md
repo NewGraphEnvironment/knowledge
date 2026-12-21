@@ -1,3 +1,8 @@
+# knowledge (development version)
+
+* The outcomes article says which half of a failing check failed, and gives westslope cutthroat trout rearing a cited life-history sentence (#455, move 60 of #466). The helper behind it and `research/tuning/README.md`'s table, `.knw_report_outcomes()`, carries each tuned key's checks with their values, limits and directions, so the article reads that bull trout rearing's catch rate is higher inside the tuned habitat but higher outside it too, and grayling's and westslope cutthroat trout's lower outside but lower inside too. Two evidence rows (1305, 1306) quote Cope 2007's upper Kootenay summary: gentle reaches of 0 to 2 % the commonest stream type where young westslope cutthroat and bull trout rear, and 2 to 4 % reaches judged ideal for their juveniles.
+* `data-raw/vignette_bib.R` no longer changes the Bayesian-practice article's bibliography on every run (#454): the article's `link` entry now gives 0.78.1, the version the tuning ran on, as the other articles do, and two runs leave every bibliography byte-identical.
+
 # knowledge 0.18.0
 
 * The comparison runs on current fresh again (#355, move 8 of #177). From fresh 0.54.0 `frs_habitat_predicates()` refuses a near-river table without `near_river_lfid`, so `knw_compare_rules()`, and with it `0330`, stopped on chinook before comparing anything. The predicates now compile in one helper that passes it, the bin worker stops unless the walk's table and its scratch copy of the streams both carry `linear_feature_id`, and `fresh` is suggested at 0.54.0 or later. `data-raw/compare_fresh_check.R` runs chinook rearing on two groups in one bin on fresh 0.61.2: both groups' `default` and tuned km equal the published comparison's, which ran on fresh 0.53.0.

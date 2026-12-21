@@ -112,15 +112,15 @@ revised after the Plan review (`review-plan.md`). The two content forks the owne
   slot of the new `method.rds` with the old: only `outcomes` (the new column) and `meta` move.
 - [x] Run `Rscript data-raw/tuning_reports.R` once; the pages change only in their pin of `R/tuning_report.R`, and the
   README not at all.
-- [ ] Install the branch, then build the outcomes and Bayesian-practice articles with pkgdown and read the rendered
+- [x] Install the branch, then build the outcomes and Bayesian-practice articles with pkgdown and read the rendered
   sentences and reference lists (the `link` version, the new reference).
 
 **F. Text that describes it**
-- [ ] `CLAUDE.md`'s two lines on `method.rds`'s `outcomes` (the check register paragraph and the outcomes-article
+- [x] `CLAUDE.md`'s two lines on `method.rds`'s `outcomes` (the check register paragraph and the outcomes-article
   bullet), the helper's header comment (`R/tuning_report.R`) and `data-raw/vignette_method.R`'s OUTPUT header say it
   carries each check's values too.
-- [ ] `planning/backlog.md`: tick nothing by hand beyond what the merge's bookkeeping ticks.
-- [ ] NEWS bullet under a development heading.
+- [x] `planning/backlog.md`: tick nothing by hand beyond what the merge's bookkeeping ticks.
+- [x] NEWS bullet under a development heading.
 
 ## Validation
 
