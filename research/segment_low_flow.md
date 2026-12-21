@@ -3,7 +3,7 @@
 **Verified:** 2026-12-21 · **Issues:** #448 (this), #227 (the gauge table it reads), #42 (window flows on segments) ·
 **Produced by:** `data-raw/segment_low_flow_flag.R` → `data/segment_low_flow_gauges.csv`,
 `data/segment_low_flow_reach.csv`, `data/segment_low_flow_run.csv` and the log
-`scripts/logs/flow_window/20261221_segment_low_flow_flag.txt` (knowledge 2733676, wet 0.13.7 at 593877b with its
+`scripts/logs/flow_window/20261221_segment_low_flow_flag.txt` (knowledge 4f4801b, wet 0.13.7 at 593877b with its
 catalogue of 2026-12-05 and catchment tree of 2026-12-04, HYDAT 2026-10-19; a second run gave byte-identical data tables and run record,
 `-rerun.txt`)
 
@@ -120,6 +120,9 @@ the gauge.
 - **September.** The same summary at the 31 gauges (`data/segment_low_flow_gauges.csv`), and wet's September monthly
   mean on each reach segment from its published parts (`wet::wet_segment_monthly()`). Upstream area for the size
   class is wet's (`wet::wet_segment_traits()`).
+- **wet's products.** Every part the run reads (the monthly flows' 43 historical parts and the catchment tree's BULK
+  part) is held to its manifest's size and md5 before the reads, and both manifests must be unchanged after them;
+  the run record names each manifest, its build and a digest of the parts read.
 - **The classes.** `data/segment_low_flow_reach.csv` holds km and segments by class per source, reading and kind of
   water, and how often the class changes going upstream; the per-segment table stays in ignored `data/flow_window/`.
 
