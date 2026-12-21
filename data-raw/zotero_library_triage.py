@@ -131,15 +131,16 @@ def doi(s):
     return re.sub(r"^(https?://(dx\.)?doi\.org/|doi:\s*)", "", s)
 
 
-def items(con, lib, unfound=None, stubs=None):
+def items(con, lib, unfound=None, stubs=None, pending=None):
     """Live top-level items of one library: key, type, title, DOI, the md5 of each live PDF, and
     the md5 of each live stored file of any type.
 
     A standalone attachment is its own row, and its own file is its PDF (or its file). A linked
     file (linkMode 2) counts as a file when 0270's attachment_file() finds it, by the md5 of its
-    bytes; the key of each one found nowhere is appended to `unfound`. Given `stubs`, a stored file with no hash is
-    read too, by 0270's hashless_file() (R/zot_check_files.R's order, #440): one on disk is hashed, a stub (Zotero
-    holds no file) is appended to `stubs`, and any other (a file still to download) to `unfound`."""
+    bytes; the key of each one found nowhere is appended to `unfound`. Given `stubs` (the personal library), every
+    attachment of a live row is read by 0270's file_state(), by its bytes on disk: a stub Zotero holds no file for is
+    appended to `stubs`, a linked file found nowhere to `unfound`, and a stored file not readable here (a download
+    owed, or not on disk) to `pending`. A group library is read as before, by the hash Zotero recorded."""
     rows = con.execute("""
         SELECT i.itemID, i.key, t.typeName,
           (SELECT v.value FROM itemData d JOIN itemDataValues v ON v.valueID = d.valueID
@@ -155,55 +156,33 @@ def items(con, lib, unfound=None, stubs=None):
           AND (t.typeName <> 'attachment' OR self.parentItemID IS NULL)
         ORDER BY i.key""", (lib,)).fetchall()
     pdf, files = {}, {}
-    for item_id, h, ctype, akey, sync in con.execute("""
-        SELECT COALESCE(ia.parentItemID, ia.itemID), ia.storageHash, ia.contentType, a.key, ia.syncState
-        FROM itemAttachments ia
-        JOIN items a ON a.itemID = ia.itemID
-        LEFT JOIN deletedItems da ON da.itemID = ia.itemID
-        WHERE a.libraryID = ? AND da.itemID IS NULL AND ia.storageHash IS NOT NULL""", (lib,)):
-        if stubs is not None and sync in (1, 4):
-            # A download owed (#440): the hash is the superseded file's, so it stops the run like a missing file.
-            if unfound is not None:
-                unfound.append(akey)
-            continue
+    def add(item_id, h, ctype):
         files.setdefault(item_id, set()).add(h)
         if ctype == "application/pdf":
             pdf.setdefault(item_id, set()).add(h)
-    base = z.base_attachment_path()
-    for item_id, akey, path, ctype in con.execute("""
-        SELECT COALESCE(ia.parentItemID, ia.itemID), a.key, ia.path, ia.contentType
-        FROM itemAttachments ia
-        JOIN items a ON a.itemID = ia.itemID
-        LEFT JOIN deletedItems da ON da.itemID = ia.itemID
-        WHERE a.libraryID = ? AND da.itemID IS NULL AND ia.linkMode = 2
-        ORDER BY a.key""", (lib,)):
-        p = z.attachment_file(path, akey, base)
-        if not p:
-            if unfound is not None:
-                unfound.append(akey)
-            continue
-        h = md5_file(p)
-        files.setdefault(item_id, set()).add(h)
-        if ctype == "application/pdf":
-            pdf.setdefault(item_id, set()).add(h)
-    if stubs is not None:
-        for item_id, akey, path, ctype, sync in con.execute("""
-            SELECT COALESCE(ia.parentItemID, ia.itemID), a.key, ia.path, ia.contentType, ia.syncState
+    if stubs is None:
+        # A group library, read as before this branch: each live stored file by the hash Zotero recorded.
+        for item_id, h, ctype in con.execute("""
+            SELECT COALESCE(ia.parentItemID, ia.itemID), ia.storageHash, ia.contentType
             FROM itemAttachments ia
             JOIN items a ON a.itemID = ia.itemID
             LEFT JOIN deletedItems da ON da.itemID = ia.itemID
-            WHERE a.libraryID = ? AND da.itemID IS NULL AND ia.linkMode IN (0, 1) AND ia.storageHash IS NULL
-            ORDER BY a.key""", (lib,)):
-            state, p = z.hashless_file(path, akey, base, sync)
+            WHERE a.libraryID = ? AND da.itemID IS NULL AND ia.storageHash IS NOT NULL""", (lib,)):
+            add(item_id, h, ctype)
+    else:
+        # The personal library: every attachment of a live row, by its bytes on disk (0270's file_state()).
+        base = z.base_attachment_path()
+        for item_id, akey, mode, path, ctype, sync, h in con.execute(z.ROW_FILES + " AND a.libraryID = ? ORDER BY a.key",
+                                                                     (lib,)):
+            state, p = z.file_state(akey, mode, path, sync, base)
             if state == "file":
-                h = md5_file(p)
-                files.setdefault(item_id, set()).add(h)
-                if ctype == "application/pdf":
-                    pdf.setdefault(item_id, set()).add(h)
-            elif state == "stub":
+                add(item_id, md5_file(p), ctype)
+            elif state == "stub" and not h:
                 stubs.append(akey)
-            elif unfound is not None:
+            elif state == "absent":
                 unfound.append(akey)
+            else:
+                pending.append(akey)
     return [dict(key=k, type=t, title=ti, doi=doi(d), pdf=sorted(pdf.get(i, ())), files=sorted(files.get(i, ())))
             for i, k, t, ti, d in rows]
 
@@ -341,7 +320,7 @@ def main():
     # The personal library is whoever is signed in: hold it to the item keys this file records for it.
     mine = {k for g, k in prior if g == USER}
     if mine:
-        live = {it["key"] for it in items(con, libs[-1][1])}   # the population the rows come from: trashed items out
+        live = {it["key"] for it in items(con, libs[-1][1], [], [], [])}   # the population the rows come from: trashed items out
         if len(mine & live) * 2 < len(mine):
             sys.exit(f"this Zotero's personal library holds {len(mine & live)} of the {len(mine)} personal items "
                      f"{os.path.relpath(OUT, ROOT)} records: another account is signed in, or the library was emptied")
@@ -375,11 +354,11 @@ def main():
             print(f"WARNING: retired {r['group_id']} {r['item_key']}: its central copy {r['library9_key']} no longer "
                   "holds a stored file", file=sys.stderr)
 
-    rows, titles, unfound, stubs = [], [], [], []
+    rows, titles, unfound, stubs, pending = [], [], [], [], []
     for gid, lib in libs:
         if gid == CENTRAL:
             continue
-        for it in items(con, lib, unfound, stubs if gid == USER else None):
+        for it in items(con, lib, unfound, stubs if gid == USER else None, pending):
             kind, k9, cands = match(it, idx)
             old = prior.get((str(gid), it["key"]), {})
             who = old.get("decided_by", "script") or "script"
@@ -417,9 +396,15 @@ def main():
     rows += [{**{c: r[c] for c in COLS}, "group_id": int(r["group_id"])} for r in carried]   # as the live rows hold it
     rows.sort(key=lambda r: (gsort(r["group_id"]), r["item_key"]))
 
+    stray = sorted(set(KNOWN_ABSENT) - set(unfound))
+    if stray:
+        sys.exit(f"KNOWN_ABSENT lists {', '.join(stray)}, which is not a linked file found nowhere: take it out")
+    if pending:
+        sys.exit(f"{len(pending)} stored file(s) of the personal library are not readable here ({', '.join(pending[:10])}): "
+                 "a download is owed or the file is not on disk; let Zotero download them, then run again")
     lost = sorted(set(unfound) - set(KNOWN_ABSENT))
     if lost:
-        sys.exit(f"{len(lost)} linked or still-to-download file(s) resolve nowhere ({', '.join(lost[:10])}): their items would read as "
+        sys.exit(f"{len(lost)} linked file(s) resolve nowhere ({', '.join(lost[:10])}): their items would read as "
                  "holding no file, and so as held; find them under the base attachment folder (0270's "
                  "base_attachment_path()), or list each in KNOWN_ABSENT with where it was looked for")
     out = render(rows)

@@ -185,11 +185,32 @@ def attachment_file(path, akey, base):
     return p if os.path.isfile(p) else None
 
 
-def hashless_file(path, akey, base, sync):
-    """How a stored attachment with no storageHash reads, in R/zot_check_files.R's order (#440):
-    ("pending", None) when Zotero has a file still to download, or an older one on disk (syncState 1 or 4);
-    ("file", path) when its file is on disk; ("stub", None) when Zotero holds no file (syncState 0 or 2);
-    ("pending", None) for any other state. data-raw/zotero_library_triage.py and 0276 both read it here."""
+# The attachments of live rows, linked or stored (an embedded image under a note, linkMode 4, and a child of a
+# trashed item are no row's): read by file_state() in data-raw/zotero_library_triage.py and 0276 alike.
+ROW_FILES = """
+    SELECT COALESCE(ia.parentItemID, ia.itemID), a.key, ia.linkMode, ia.path, ia.contentType, ia.syncState,
+           ia.storageHash
+    FROM itemAttachments ia
+    JOIN items a ON a.itemID = ia.itemID
+    LEFT JOIN deletedItems da ON da.itemID = ia.itemID
+    LEFT JOIN items p ON p.itemID = ia.parentItemID
+    LEFT JOIN deletedItems dp ON dp.itemID = ia.parentItemID
+    WHERE da.itemID IS NULL AND dp.itemID IS NULL AND ia.linkMode IN (0, 1, 2)
+      AND (ia.parentItemID IS NULL OR p.itemTypeID <> (SELECT itemTypeID FROM itemTypes WHERE typeName = 'note'))"""
+
+
+def file_state(akey, link_mode, path, sync, base):
+    """How one attachment's file reads, by its bytes on disk (Zotero's storageHash is the last synced file's, not
+    necessarily the one on disk). -> (state, local path):
+      ("file", path)    on disk, and no download owed: its md5 is the md5 of these bytes;
+      ("pending", None) a stored file with a download owed (syncState 1 or 4: what is on disk, if anything, is
+                        superseded), or one not on disk that Zotero may hold: let Zotero download it;
+      ("stub", None)    a stored attachment Zotero holds no file for (not on disk, syncState 0 or 2, no hash:
+                        R/zot_check_files.R's stub, #440; the caller checks the hash);
+      ("absent", None)  a linked file found nowhere."""
+    if link_mode == 2:
+        p = attachment_file(path, akey, base)
+        return ("file", p) if p else ("absent", None)
     if sync in (1, 4):
         return "pending", None
     p = attachment_file(path, akey, base)

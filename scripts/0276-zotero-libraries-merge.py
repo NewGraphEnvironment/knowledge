@@ -102,58 +102,23 @@ def sat_item(con, lib, key):
 
 
 def sat_files(con, item_id):
-    """Every live stored file of the item (its children's, or its own for a standalone
-    attachment): attachment key, content type, md5, local path and file name. The bytes
-    are checked against the md5 Zotero recorded, so a file changed on disk is refused. A
-    linked file (linkMode 2) that 0270's attachment_file() finds counts too, its md5 the
-    bytes read (Zotero records none). -> (files, keys of linked files found nowhere)."""
+    """Every file of the item (its children's, or its own for a standalone attachment), read as the triage reads the
+    personal library: 0270's ROW_FILES and file_state(), by the bytes on disk. -> (files, missing): each file's
+    attachment key, content type, md5 of its bytes, local path and file name; and the keys of attachments that are
+    not readable here (a linked file found nowhere, a stub, a download owed or a stored file not on disk)."""
     out, missing = [], []
     base = z70.base_attachment_path()
-    for akey, ctype, path in con.execute("""
-            SELECT a.key, ia.contentType, ia.path FROM itemAttachments ia
-            JOIN items a ON a.itemID = ia.itemID LEFT JOIN deletedItems d ON d.itemID = a.itemID
-            WHERE (ia.parentItemID = ? OR ia.itemID = ?) AND d.itemID IS NULL
-              AND ia.linkMode = 2 ORDER BY a.key""", (item_id, item_id)):
-        p = z70.attachment_file(path, akey, base)
-        if p:
-            with open(p, "rb") as fh:
-                md5 = hashlib.md5(fh.read()).hexdigest()
-            out.append(dict(key=akey, ctype=ctype or "application/octet-stream", md5=md5, path=p,
-                            fname=os.path.basename(p)))
-        else:
-            missing.append(akey)
-    # A stored attachment with no hash reads as the triage reads it (0270's hashless_file()): its file on disk is
-    # carried by the md5 of its bytes; a stub or a file still to download cannot be, so a row that would carry one is
-    # refused (chosen()) rather than done short of it.
-    for akey, ctype, path, sync in con.execute("""
-            SELECT a.key, ia.contentType, ia.path, ia.syncState FROM itemAttachments ia
-            JOIN items a ON a.itemID = ia.itemID LEFT JOIN deletedItems d ON d.itemID = a.itemID
-            WHERE (ia.parentItemID = ? OR ia.itemID = ?) AND d.itemID IS NULL
-              AND ia.linkMode IN (0, 1) AND ia.storageHash IS NULL ORDER BY a.key""", (item_id, item_id)):
-        state, p = z70.hashless_file(path, akey, base, sync)
-        if state == "file":
-            with open(p, "rb") as fh:
-                md5 = hashlib.md5(fh.read()).hexdigest()
-            out.append(dict(key=akey, ctype=ctype or "application/octet-stream", md5=md5, path=p,
-                            fname=os.path.basename(p)))
-        else:
-            missing.append(akey)
-    for akey, ctype, md5, path, sync in con.execute("""
-            SELECT a.key, ia.contentType, ia.storageHash, ia.path, ia.syncState FROM itemAttachments ia
-            JOIN items a ON a.itemID = ia.itemID LEFT JOIN deletedItems d ON d.itemID = a.itemID
-            WHERE (ia.parentItemID = ? OR ia.itemID = ?) AND d.itemID IS NULL
-              AND ia.linkMode IN (0, 1) AND ia.storageHash IS NOT NULL ORDER BY a.key""", (item_id, item_id)):
-        if sync in (1, 4):               # a download owed (#440): the hash and the bytes on disk are the old file's
+    for _, akey, mode, path, ctype, sync, _h in con.execute(
+            z70.ROW_FILES + " AND COALESCE(ia.parentItemID, ia.itemID) = ? ORDER BY a.key", (item_id,)):
+        state, p = z70.file_state(akey, mode, path, sync, base)
+        if state != "file":
             missing.append(akey)
             continue
-        if not (path or "").startswith("storage:"):
-            raise RuntimeError(f"{akey}: stored file with path {path!r}, not storage:")
-        fname = path[len("storage:"):]
-        p = os.path.join(z70.ZDIR, "storage", akey, fname)
-        if not os.path.isfile(p):
-            raise RuntimeError(f"{akey}: its file is not on disk; let Zotero download it, then re-run")
-        out.append(dict(key=akey, ctype=ctype or "application/octet-stream", md5=md5, path=p, fname=fname))
-    return sorted(out, key=lambda f: f["key"]), missing
+        with open(p, "rb") as fh:
+            md5 = hashlib.md5(fh.read()).hexdigest()
+        out.append(dict(key=akey, ctype=ctype or "application/octet-stream", md5=md5, path=p,
+                        fname=os.path.basename(p)))
+    return out, missing
 
 
 def chosen(found, cell):

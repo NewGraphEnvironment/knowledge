@@ -120,7 +120,12 @@ mandate; the merge stays with me.
 - Round 5 (`review-round5.md`): 33-row enumeration; 1 finding inside round 4's fix: a hashed stored file with a
   download owed (syncState 1/4) was read by its superseded hash. Both hashed arms now stop on it (personal library in
   the triage; every row in 0276); shown at 1, 4 and the control 2.
-- Next: round 6 re-walks the enumeration (past the five-reviewer bound: say so in the report); it ends the loop if
+- Round 6 (`review-round6.md`): 36-row enumeration and a 19-row attachment-state table; 3 findings, all in the
+  attachment arms patched since round 3 (KNOWN_ABSENT could pass an owed download; an edited file read by its old
+  hash; attachments of no row read). Rebuilt rather than patched (step 3b): 0270's ROW_FILES and file_state() read
+  every attachment of a live row by its bytes on disk, and both scripts read through them; KNOWN_ABSENT passes only
+  a linked file found nowhere. Each state shown in both scripts.
+- Next: round 7 reviews the rebuilt reader against the state table (seventh reviewer: say so); it ends the loop if
   every row reads one population, then step 4b's verdict block,
   `/planning-archive`, `/gh-pr-push` (Closes #313; PR says why `0153` and `0275` stay group-only).
 
