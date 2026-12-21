@@ -11,6 +11,7 @@
 - Phase 1: `R/pdf_reader.R`, its tests (failing first) and the call in `0150` (265f10fa).
 - Phase 2: both answers shown in a `mirai` worker and on one article (findings.md).
 - Phase 3: the statements of "pass it yourself", `NEWS.md`; full suite 3610 passed, 0 failed, 4 skipped.
+- Public sweep: two home paths dropped from the park's resume block; commit messages clean.
 - Next: `/code-check branch`, archive, PR.
 
 ### Resume into a fresh session
@@ -18,11 +19,11 @@
 ### Resume
 
 ```
-Continue knowledge#447 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `447-0150-build-and-update-take-the-pdf-reade`,
+Continue knowledge#447 from its parked PWF baseline. Repo knowledge (the main checkout), branch `447-0150-build-and-update-take-the-pdf-reade`,
 parked 2026-12-20 by `/planning-init knowledge#447 park review`, branched from origin/main at fcacff7.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd <the main knowledge checkout> && git fetch -q origin
 git worktree list | grep -F '[447-0150-build-and-update-take-the-pdf-reade]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-447 447-0150-build-and-update-take-the-pdf-reade and cd there
 git checkout 447-0150-build-and-update-take-the-pdf-reade   # fails: the branch is not on origin
