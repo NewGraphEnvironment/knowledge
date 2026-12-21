@@ -6,30 +6,19 @@ together, and nothing reports it.
 
 ## Decided at the gate
 
-No owner has approved this plan: it was drafted for the coordinator's plan gate (2026-12-20). The scope choice is
-under `## Open decisions`; the phases below are drafted for its option (a). Mechanism, decided by the planning session:
+The scope choice was answered by the owner at the plan gate (issue #447, "Answered at the plan gate, 2026-12-21"):
 
-- The logic is a helper in `R/`, sourced by `scripts/0150-store.R` as `R/zot_check_files.R` is, so it can be tested.
-- A `UV_CONSTRAINT` the caller set (non-empty) is left exactly as it is: the output says it is the caller's and `0150`
-  adds nothing, and says the reader is not held where no file of it has a `markitdown` line.
-- The script sets an absolute path, and stops before reading anything where the constraint file is missing or its path
-  holds whitespace: `uv` splits the variable on spaces and fails on a path it cannot find (findings.md), and cred reads
-  a PDF with another reader when the first one fails.
-- Output names constraint files without their directory, so a `LOG=` log is never refused for a path.
-- Output says what was set, not what was read: no preflight reads the version that resolved.
+- **1, should the store script hold the checked PDF reader itself now: (a).** The script holds it now; a build or
+  update reads PDFs with the checked reader even when the command forgets, and the lines are removed once cred holds
+  it.
 
-## Open decisions
-
-1. **Should the store script hold the checked PDF reader itself now, or should this wait for cred to hold it?** Today a build or update holds it only when the command line says so.
-   - (a) Recommended: the script holds it now. A build or update reads PDFs with the checked reader even when the command forgets; the lines are removed once cred holds it. No store, bucket or live data changes by itself.
-   - (b) wait for cred and change nothing here. A command that forgets can still run the words of two-column pages together with no warning, and this issue stays open. A store built that way can be rebuilt.
-   If not answered: the script holds it, as (a).
+Mechanism, decided by the planning session:
 
 ## Phase 1: The script holds the reader
 
 Changed by the plan review: a caller's value is checked and reported for what it holds, and the call site is tested.
 
-- [ ] `tests/testthat/test-pdf_reader.R`, failing first:
+- [x] `tests/testthat/test-pdf_reader.R`, failing first:
   - unset (and empty) `UV_CONSTRAINT` is set to the absolute path of the constraint file, and the output says so
   - a caller's value is unchanged; the output says it is the caller's, and that the reader is not held where none of
     its files has a `markitdown` line
@@ -38,9 +27,9 @@ Changed by the plan review: a caller's value is checked and reported for what it
   - the repo's `scripts/uv_constraints.txt` holds a `markitdown==` line
   - `scripts/0150-store.R` calls the helper inside the `build`/`update` branch and before `collection_keys()` (read the
     source, as `test-env_flag.R` does); both repo-file tests skip where `scripts/` is absent
-- [ ] `R/pdf_reader.R`: `.knw_pdf_reader_constraint(path = file.path("scripts", "uv_constraints.txt"))`, its comment
+- [x] `R/pdf_reader.R`: `.knw_pdf_reader_constraint(path = file.path("scripts", "uv_constraints.txt"))`, its comment
   saying it goes when cred holds the reader's version
-- [ ] `scripts/0150-store.R`: source it and call it for `build` and `update` only, before `collection_keys()` and so
+- [x] `scripts/0150-store.R`: source it and call it for `build` and `update` only, before `collection_keys()` and so
   before cred starts any worker process; `query`, `check` and `push` read no PDF and are untouched
 
 ## Phase 2: Prove the reader is held, both answers
