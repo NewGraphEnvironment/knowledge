@@ -105,7 +105,7 @@ mandate; the merge stays with me.
   from it) replaced by a check on the recorded personal item keys; a linked file found nowhere stops the triage
   unless `KNOWN_ABSENT` lists it, and stops a `0276` row that would carry it. The hash was in unpushed commits only;
   `git filter-branch` over this branch's own six commits (`32020679..HEAD`) removed it; final tree unchanged.
-- Round inputs: checklist from soul's `filter_conventions.sh` loop (python, r, shell, spatial, code-check), diff and
+- Round inputs: the review checklist's loop (python, r, shell, spatial, code-check), diff and
   changed files passed by path (over the inline ceiling).
 - Round 2 (`review-round2.md`): 2 findings, both inside round 1's fix: the key check's live side counted trashed
   items (now `items()`'s population; a fully trashed library stops), and a stale 0276 comment. Inside-a-fix found:

@@ -66,8 +66,8 @@ No plan gate in this pane: drafted for the coordinator's plan gate. Mechanism de
 
 ## Phase 1: The triage script reads the personal library
 
-- [x] Before building: `bash "$T/skills/_shared/members_check.sh" origin 313 313-backlog-move-28-personal-zotero-library --batch 40`
-  (T from `soul_published_tree`); on a non-zero exit or any line but `FREE`, build nothing: write the line under
+- [x] Before building: the members check on #313's branch (`313-backlog-move-28-personal-zotero-library`, batch 40);
+  on a non-zero exit or any line but `FREE`, build nothing: write the line under
   `## Open decisions` and stop
 - [x] Read the owner's answers first, in #313's body, the last `### Answered at the plan gate` subsection: record them
   under "Decided at the gate" and take each out of `## Open decisions`
