@@ -138,11 +138,14 @@ def sat_files(con, item_id):
                             fname=os.path.basename(p)))
         else:
             missing.append(akey)
-    for akey, ctype, md5, path in con.execute("""
-            SELECT a.key, ia.contentType, ia.storageHash, ia.path FROM itemAttachments ia
+    for akey, ctype, md5, path, sync in con.execute("""
+            SELECT a.key, ia.contentType, ia.storageHash, ia.path, ia.syncState FROM itemAttachments ia
             JOIN items a ON a.itemID = ia.itemID LEFT JOIN deletedItems d ON d.itemID = a.itemID
             WHERE (ia.parentItemID = ? OR ia.itemID = ?) AND d.itemID IS NULL
               AND ia.linkMode IN (0, 1) AND ia.storageHash IS NOT NULL ORDER BY a.key""", (item_id, item_id)):
+        if sync in (1, 4):               # a download owed (#440): the hash and the bytes on disk are the old file's
+            missing.append(akey)
+            continue
         if not (path or "").startswith("storage:"):
             raise RuntimeError(f"{akey}: stored file with path {path!r}, not storage:")
         fname = path[len("storage:"):]

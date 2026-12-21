@@ -117,6 +117,10 @@ mandate; the merge stays with me.
 - Round 4 (`review-round4.md`): 28-row enumeration; 2 findings inside round 3's fix: the stub arm's order differed
   from #440 (absent at syncState 3/5 passed; an old file at 1/4 was hashed), and 0276 was wider than the triage for
   a hashless file on disk. Fixed with one rule, 0270's hashless_file(), read by both; each state shown.
-- Next: round 5 re-walks the enumeration; it ends the loop if every row reads one population, then step 4b's verdict block,
+- Round 5 (`review-round5.md`): 33-row enumeration; 1 finding inside round 4's fix: a hashed stored file with a
+  download owed (syncState 1/4) was read by its superseded hash. Both hashed arms now stop on it (personal library in
+  the triage; every row in 0276); shown at 1, 4 and the control 2.
+- Next: round 6 re-walks the enumeration (past the five-reviewer bound: say so in the report); it ends the loop if
+  every row reads one population, then step 4b's verdict block,
   `/planning-archive`, `/gh-pr-push` (Closes #313; PR says why `0153` and `0275` stay group-only).
 

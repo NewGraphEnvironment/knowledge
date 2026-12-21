@@ -155,12 +155,17 @@ def items(con, lib, unfound=None, stubs=None):
           AND (t.typeName <> 'attachment' OR self.parentItemID IS NULL)
         ORDER BY i.key""", (lib,)).fetchall()
     pdf, files = {}, {}
-    for item_id, h, ctype in con.execute("""
-        SELECT COALESCE(ia.parentItemID, ia.itemID), ia.storageHash, ia.contentType
+    for item_id, h, ctype, akey, sync in con.execute("""
+        SELECT COALESCE(ia.parentItemID, ia.itemID), ia.storageHash, ia.contentType, a.key, ia.syncState
         FROM itemAttachments ia
         JOIN items a ON a.itemID = ia.itemID
         LEFT JOIN deletedItems da ON da.itemID = ia.itemID
         WHERE a.libraryID = ? AND da.itemID IS NULL AND ia.storageHash IS NOT NULL""", (lib,)):
+        if stubs is not None and sync in (1, 4):
+            # A download owed (#440): the hash is the superseded file's, so it stops the run like a missing file.
+            if unfound is not None:
+                unfound.append(akey)
+            continue
         files.setdefault(item_id, set()).add(h)
         if ctype == "application/pdf":
             pdf.setdefault(item_id, set()).add(h)
