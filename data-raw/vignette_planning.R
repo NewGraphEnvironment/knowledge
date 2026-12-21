@@ -99,12 +99,15 @@ d$candidate <- !is.na(d$rank) & d$rank <= 2 & d$crossing_table
 if (any(d$matched & !d$tried)) stop("a skipped row is matched: 0161's skip and its output disagree")
 
 identical_rank <- function(a, b) (is.na(a) & is.na(b)) | (!is.na(a) & !is.na(b) & a == b)
-pri_text <- tolower(trimws(d$priority))
-lead_level <- ifelse(grepl("^high\\b", pri_text), 1L, ifelse(grepl("^(moderate|medium)\\b", pri_text), 2L, NA_integer_))
-# every crossing-table wording that leads with neither level, read by hand on 2026-12-21 as recording neither high nor
-# moderate; a wording not on this list ("h", "mod") is counted, so a new one stops the article until it is read here
-not_priority_wording <- c("", "low", "no-fix", "none", "not-assessed", "removed-from-analysis",
-                          "removed from priority restoration analysis")
+pri_text <- str_trim(str_to_lower(d$priority))   # as rank_priority() normalizes it
+# the level every crossing-table priority wording records, each read by hand on 2026-12-21 against its rows (code-check
+# rounds 9 and 10 of #1): 1 high, 2 moderate, NA neither. A wording not listed ("h", "mod", "high-but-low") is counted
+# as unread, so a new one stops the article until it is read and added here
+recorded_level <- setNames(c(1L, 1L, 2L, rep(NA_integer_, 7)),
+                           c("high", "high-known-fish", "moderate", "", "low", "no-fix", "none", "not-assessed",
+                             "removed-from-analysis", "removed from priority restoration analysis"))
+wording_read <- pri_text %in% names(recorded_level)
+lead_level <- unname(recorded_level[pri_text])
 readings <- distinct(d, report_id, code)
 reread <- count(readings, report_id) |> filter(n > 1)
 
@@ -277,13 +280,13 @@ res <- list(
   unplaced = nrow(d) - nrow(sites),
   standouts = list(rows = nrow(stand), candidates = sum(d$candidate),
                    other_table_ranked = sum(!is.na(d$rank) & d$rank <= 2 & !d$crossing_table),
-                   # crossing-table rows where rank_priority()'s high or moderate is not the level the priority's
-                   # wording leads with (high; moderate or medium), either way: the article calls a priority a row
+                   # crossing-table rows whose wording is not yet read, and read rows where rank_priority()'s high
+                   # or moderate is not the level the wording records, either way: the article calls a priority a row
                    # "recorded as high or moderate", so any such row makes that false
-                   crossing_rank_not_recorded = sum(d$crossing_table & (d$rank %in% 1:2 | !is.na(lead_level)) &
+                   crossing_wording_unread = sum(d$crossing_table & !wording_read),
+                   crossing_rank_not_recorded = sum(d$crossing_table & wording_read &
+                                                      (d$rank %in% 1:2 | !is.na(lead_level)) &
                                                       !identical_rank(d$rank, lead_level)),
-                   crossing_wording_unread = sum(d$crossing_table & is.na(lead_level) &
-                                                   !(pri_text %in% not_priority_wording)),
                    candidates_not_placed = sum(d$candidate) - nrow(stand),
                    points = as.integer(n_distinct(xy_key(stand))),
                    by_priority = tibble(priority = c("high", "moderate"),
