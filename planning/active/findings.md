@@ -1,0 +1,42 @@
+# Findings — Backlog move 55: evidence rows, row 1027's note and the coho follow-ups (#465)
+
+## Issue context
+
+**If we do it:** data row 1027's note states what its page prints, and the coho files gain the works and the
+degree-day row they list as missing, with `0280` able to check a research file alone. **If we never do:** a public
+table keeps a wrong coefficient of variation, the coho files keep listing those works as not read, and each drafting
+round checks its quotes through stub tables.
+
+Move 55 of `planning/backlog.md`. Start it with `/planning-init <this issue>`: one phase per batch, one pull request.
+When the plan finds that a batch, or one of its members, is more than one pull request's work, it carries the first
+piece and files each other piece as its own issue naming move 55, and places it nowhere in the backlog file.
+
+## Batch 74: Evidence table: row 1027's note, the coho follow-ups
+
+**Why here:** one `0280` run once every row of `data/literature_evidence.csv` has changed, each new or edited row read
+against its PDF first. Move 60 appends a row to the evidence table too; neither needs the other's, so this move waits
+on none, and whichever merges second brings `main` in and renumbers its new rows and their citations.
+
+**Touches:** `data/literature_evidence.csv`, `data/coho_additions.csv`, `data/coho_members.csv`,
+`scripts/0280-literature-verify.R`, `research/coho_rearing.md`, `research/coho_incubation.md`, `research/coho_spawning.md`,
+`research/thermal_requirements.md`; the instructions file's and `scripts/README.md`'s lines on `0280` and on drafting
+rows. Move 51 re-verifies `research/thermal_requirements.md`: whichever merges second brings `main` in.
+
+**To decide at the plan gate:** whether the coho works found are filed and the `coho` store updated and pushed in this
+move, with a person present, or left to a later store sitting.
+
+| issue | title |
+|---|---|
+| #442 | literature_evidence.csv row 1027: the note's coefficient of variation reads 36 %, the page prints 3-6 % |
+| #444 | Coho life history follow-ups: missing works, a degree-day row, and drafting notes |
+
+
+
+
+## Exploration (2026-12-20)
+
+- Prose words (soul research_check.sh): coho_rearing 2987, coho_incubation 2883, coho_spawning 2992, thermal_requirements 2587; the limit is 3,000, quotes counted.
+- No research file names Pess et al. 2002; coho_spawning.md says no not-held work bears on spawning, which Pess 2002 would change.
+- Rows 1027 and 1036 are cited only in research/flow_requirements.md (by row); neither tests nor the baselines register pin them.
+- 0280 OCRs with ocrmypdf --force-ocr, so a garbled text layer is no bar to an ocr row.
+- Stale installs relevant here: link 0.78.1 (0.112.4 released), kept; cred current.
