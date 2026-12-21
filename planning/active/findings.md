@@ -143,3 +143,11 @@ edits changed (the edits added none). So the full mode is unchanged.
   (15:35:30 to 15:36:22 UTC): 3 added (Fraser, Brett, Pess), 0 replaced or removed, 55 kept, 58 documents, 11,664
   chunks; Konecki left out as "no live PDF", as the other six abstract-only members are.
   Log `scripts/logs/rag/20261221_update_coho_465.log`.
+- `habitat_modelling`: pulled (md5 708d1343… = the manifest's). `ACTION=update` with its whole build list (15:38:51 to
+  15:40:20 UTC): 4 added, 0 replaced or removed, 514 kept, 518 documents, 90,250 chunks. The fourth is
+  `fishpassagetechnicalworkinggroup2014FishPassage` (item RHKW5Y3X, in `habitat_modelling` since 2023), whose PDF
+  attachment was added to the group at 05:49 UTC the same day by other work; the update takes the library as it
+  stands. Log `scripts/logs/rag/20261221_update_habitat_modelling_465.log`.
+- `ACTION=check`: `coho` 58 ok; `habitat_modelling` 516 ok, 2 `changed` (`beamer_etal2013JUVENILECHINOOK`,
+  `shrimpton_heath2003Censusvs`): kept documents whose items were edited after they were read, which an update does
+  not re-read (CLAUDE.md, #357, #382); not this update's doing. Logs `scripts/logs/rag/20261221_check_*_465.log`.
