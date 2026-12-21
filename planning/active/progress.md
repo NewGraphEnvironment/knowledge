@@ -128,5 +128,12 @@ mandate; the merge stays with me.
   shortcut keyed to the table 0161 writes and the rules the article states of it. Accepted, not fixed: a layer
   stale against an edited 0162 for rows it never placed is visible only to a 0162 rerun with a database (0162's
   last commit is newer than the layer's, so no commit-order check can stand in for one); the test message says to rerun 0162.
-- After those: round 7 over the fixes and the 50 places; then the full tests, R CMD check, site build, sweep; the
+- Round 7 (`review-round7.md`, 60 places walked): two findings, both inside round 6's fixes. (1) The layer-in-table
+  stop sees rows the layer holds, not rows the table gained: a stop now refuses a table whose last commit is not an
+  ancestor of the layer's (0162 rewrites the layer on every run), proved by appending 20 rows in a scratch worktree.
+  (2) "a crossing table's row stays on it whatever work it recommends" contradicted `rank_priority()`'s
+  "(deactivation)" arm: cut; and line 76's "recorded as high or moderate" is guarded by `crossing_rank_by_note` == 0,
+  crossing-table rows whose rank a parenthetical note sets (26 such rows exist, none in a crossing table; an appended
+  crossing row noted "(deactivation)" moves it to 1).
+- After those: round 8 over the fixes and the 60 places; then the full tests, R CMD check, site build, sweep; the
   verdict (`/code-check` step 4b), `/planning-archive`, `/gh-pr-push`.
