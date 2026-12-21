@@ -78,3 +78,25 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-21
+- Completed: the triage script reads the personal library (`user`), hashes its linked files, takes `keep`, refuses
+  another account; group rows unchanged byte for byte
+- Commits: bcd85840
+
+## Phase 2, 2026-12-21
+- Completed: every personal row decided (579 present, 273 keep, 16 merge); the cited set across every organisation
+  repository; the 65 matched rows not held read file against file; the linked-file rule extended; #477 filed for the
+  central Missinka record
+- Commits: a891fe9b
+
+## Phase 3, 2026-12-21
+- Completed: `0276` carries personal rows (linked files, records from standalone files, `file` rows); live run of 56
+  rows, none failed; after the sync every personal row held; decision 3's keys compared, the list kept privately
+- Commits: 953a2f81, this one
+
+## Phase 4, 2026-12-21
+- Completed: `CLAUDE.md`, `scripts/README.md`, `research/zotero_libraries.md`; public sweep clean on tree and commits
+- Commits: 2051b1fe, this one
+- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
+

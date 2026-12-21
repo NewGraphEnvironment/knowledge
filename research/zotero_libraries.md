@@ -1,7 +1,9 @@
-# What the dormant Zotero group libraries held, and where it went
+# What the dormant Zotero group libraries and the personal library held, and where it went
 
-**Verified:** 2026-11-29 · **Issues:** #13 (the triage), #251 (the merges and the retirement, carried by #273, backlog
-move 21), #295 (the personal library's triage, split off), #14 (store identity, which waits on one library) ·
+**Verified:** 2026-11-29 (the groups), 2026-12-21 (the personal library) · **Issues:** #13 (the triage), #251 (the
+merges and the retirement, carried by #273, backlog move 21), #295 (the personal library's triage, carried by #313,
+backlog move 28), #477 (one central record's wrong file, found by #313), #14 (store identity, which waits on one
+library) ·
 **Produced by:** `data-raw/zotero_library_triage.py` on the local `zotero.sqlite` (read through `0270`'s guarded copy),
 writing `data/zotero_library_triage.csv`; `scripts/0276-zotero-libraries-merge.py` from
 `data/zotero_library_merges.csv`; `scripts/0275-zotero-attachments-tidy.py` for three file replacements and one record
@@ -13,8 +15,8 @@ library (group 4733734) with every file worth keeping, or was let go: 164 `prese
 `0276` on 2026-11-29, each with its files and a note naming the group and item it came from; 12 central copies that
 held no file took the satellite's; 3 took a better copy of their file; and 15 rows record that a satellite file need
 not be kept, being the same document as one the central library holds. Four of the five groups are retired; the fifth, shared with us by a collaborator who
-owns it, is kept. The personal library is a separate triage (#295), so until it lands the personal library still
-answers for some of the group's keys.
+owns it, is kept. The personal library's 868 items are triaged too (2026-12-21, below): 595 are held by the central
+library, 16 of them copied in, and 273 stay where they are.
 
 | group | items | present (already held) | merged | discard | now |
 |---|---|---|---|---|---|
@@ -83,3 +85,47 @@ in `RETIRED` and carries their rows; it refuses a listed group the database stil
 as last read, were not all ready, warns when the central copy a carried row names later goes, or, for a
 same-document row, loses its stored file, and refuses any other group missing from the database. 2517476 stays live
 in the triage, so an item its owner adds later that the central library does not hold comes back undecided.
+
+## The personal library (#295, #313)
+
+The personal library is read as one more library, `user` in `group_id`, with the same matching, and is never retired:
+an item it keeps stays where it is, with its notes and highlights. Its rows describe the account signed in when they
+were written; `0270`'s `personal_library()` refuses another, by a slow hash of the account id, which no tracked file
+holds. Of its 868 live items on 2026-12-21, 595 are `present` and 273 `keep`; none is left to merge or undecided, and
+the central library holds every file of every `present` row that is worth keeping.
+
+Most of its PDFs are linked files, recorded as paths on an old Windows machine. `0270`'s `attachment_file()` rebases
+them onto Zotero's base attachment folder, where 176 of the 177 are on disk; Windows drops a trailing dot from a
+folder name ("Ltd." is "Ltd" there), which hid six until the rule read it. Hashing them moved 93 items from a DOI or
+title match, or none, to a byte match. The matches, before the copies: 386 by bytes, 18 by DOI, 171 by title, 2 by
+title prefix and 291 none; a second pass found four more by hand (a central title found in the item's own file text, or a
+misspelt central title), and two leads that read as matches were not (another volume of a guide; another document of
+the same project, below).
+
+- **What was carried (#313's decisions 2 and 4).** Every item a committed document of ours cites, every item in the
+  personal fish passage collection, and reports on BC freshwater fish and their habitat. 16 were copied in by `0276`,
+  each with its file and a note naming the personal library and item key: 7 cited, 3 fish passage and 6 BC reports.
+  Three were standalone files, so each got a record read from its title page. 35 central copies that held no file (34)
+  or only a web snapshot (1) took the personal one. Two items carried their main report only, one copied and one
+  uploaded (one PDF per item, as #126 settled; an appendix table and a map sheet stay). Five central copies of
+  personal fish passage items joined `Fisheries/Fish Passage/references` beside where they sat. No store reads a
+  collection that changed.
+- **What was the same document (34).** Read file against file, as the groups' were: identical text in other bytes, the
+  central file holding all of this one's text and more, the same typeset paper, a scan with no text whose OCR of a page
+  matches the central text on that page, another snapshot of one web page, an earlier revision or another version, or
+  the merged PDF #126 made from the several files the item still holds. No personal file was a better copy than the central one.
+- **What stays (273).** 123 are R packages' citations, which a document cites from the package's own `citation()`
+  through knitr's `packages.bib`, never from Zotero (most were imported twice: the 50 duplicate key pairs). 146 are
+  reading: not cited, not fish passage and not a BC fish report, which covers personal and project working files too.
+  Four more stay for a reason of their own, two of them until #477 puts the report they hold on the central record
+  that holds another document of the same project.
+- **Who cites what.** A key is cited where a repository's `.bib` (other than knitr's `packages.bib`) holds it and its
+  documents cite it: every organisation repository was searched, the 39 with no local checkout through shallow clones.
+  14 personal keys the central library lacked were cited. The 7 carried came out with the same key; the other 7 name
+  works the central library already held under another key, so the reports citing them change those keys at their
+  next bibliography rebuild (#313's decision 3). Each report and its keys are listed for that rebuild outside this
+  repository.
+
+Not carried: child notes, highlights, tags and relations; `0276` copies fields, creators and files. The 11 items with
+several PDFs that #126 left to this triage are each settled against the central record, in #295's body.
+

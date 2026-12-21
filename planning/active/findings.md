@@ -131,6 +131,24 @@ in the terminal and in scratch files outside the tree.
 - **Keep reasons.** 123 software citations; 146 reading (decision 1), which covers personal and project working files
   as well; 4 specific (`U7CY93QK`, `PTKR4B85`, and #477's two).
 
+## Phase 3: the merges carried, m4, 2026-12-21
+
+- `0276 --dry-run --only <the 56 personal rows>`: every row named, none failed. Live, first one row of each kind never
+  run before (a standalone file with a record made from it, a web page copy, a linked-file upload, a `file` row), read
+  back through the Web API (record, children, note, collections), then all 56: 35 uploads, 16 copies, 5 filings,
+  none failed, 6.4 min (06:11 to 06:17 UTC). The logs are `scripts/logs/zotero/20261221_0276_personal_live*.txt`
+  (ids only). No book section, video or program was among the carried items.
+- The sync brought every new item and file to m4 within about 5 minutes of the run's end (checked against the local
+  database, every central item the log names holding a downloaded stored file).
+- The rerun: every personal row held, none to merge, the 16 copies now matched by bytes; the group rows unchanged byte
+  for byte; `--check` current; a second run writes nothing.
+- Decision 3: the 7 carried cited items came out with the personal library's own key (Better BibTeX derives it from
+  the same fields), so their citing reports need nothing. The 7 cited keys on works the central library already held
+  change at their reports' next bibliography rebuild; two of them change year too (the central record is a later
+  snapshot of a web catalogue). The list of reports and keys is kept privately (report names can name a client);
+  `xciter` was not needed, since the comparison reads the local database and the citing repositories directly.
+- No store update: no collection a store reads changed.
+
 ## Errors Encountered
 
 | Error | Resolution |

@@ -122,20 +122,20 @@ No plan gate in this pane: drafted for the coordinator's plan gate. Mechanism de
 - [x] Keys of items merged into a collection a `data/*_members.csv` lists are appended to it, and each store fed by a
   collection that gained items is updated (`0150 ACTION=update` with its whole build list and `UV_CONSTRAINT`, then
   pushed) and queried once for a carried document
-- [ ] After Zotero syncs: each cited key compared with its central copy's (title, year and DOI as well as the key);
+- [x] After Zotero syncs: each cited key compared with its central copy's (title, year and DOI as well as the key);
   the outcome under decision 3
-- [ ] Rerun the triage script: every carried row reads a hand `present`; no `merge` is left
-- [ ] Only under decision 1's (b): a script that trashes the `keep` rows in the personal library through the Web API,
+- [x] Rerun the triage script: every carried row reads a hand `present`; no `merge` is left
+- [x] (Not run: decision 1 was (a).) Only under decision 1's (b): a script that trashes the `keep` rows in the personal library through the Web API,
   its account path read from the key (`/keys/current`), never typed into code; listed by item key in `findings.md`
 
 ## Phase 4: The record
 
-- [ ] `research/zotero_libraries.md`: a section on the personal library (counts, rules, what was carried, what stays,
+- [x] `research/zotero_libraries.md`: a section on the personal library (counts, rules, what was carried, what stays,
   the linked files, the keys), and its `**Verified:**` line
 - [x] `CLAUDE.md` ("One Zotero library is the source", the triage file's description) and `scripts/README.md`
   (`0276`, the triage script) say the personal library is triaged, in place of "triaged separately (#295)"
 - [x] `0153` and `0275` left group-only; the PR says why (no personal item is fixed in place)
-- [ ] `python3 data-raw/public_sweep.py` over the tree and the branch's commits, and a read of every added line of
+- [x] `python3 data-raw/public_sweep.py` over the tree and the branch's commits, and a read of every added line of
   the tracked tables and `findings.md` for a title, collection name, account name or id (the sweep has no pattern for
   those)
 
