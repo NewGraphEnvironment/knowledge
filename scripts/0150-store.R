@@ -25,6 +25,9 @@
 #   ACTION=push  STORE=peace                                              Rscript scripts/0150-store.R
 #   (push prints a dry run, then uploads and merges the manifest with CONFIRM=TRUE.)
 #
+# build and update hold the PDF reader (R/pdf_reader.R, #447): with UV_CONSTRAINT unset they set it to
+# scripts/uv_constraints.txt, and say so; a value the caller set is left as it is (research/pdf_reader.md).
+#
 # build and update first list the build-list PDFs whose current file is not on this machine, and stop on any Zotero
 # expects there (R/zot_check_files.R, #440): let Zotero finish
 # syncing and run it again. ALLOW_MISSING_FILES=TRUE goes on without them. ZOTERO_DIR=<dir> names another Zotero data
@@ -70,6 +73,7 @@
 source(file.path("R", "run_ledger.R"))
 source(file.path("R", "env_flag.R"))
 source(file.path("R", "zot_check_files.R"))
+source(file.path("R", "pdf_reader.R"))
 .knw_log_relaunch()   # with LOG=, runs this script again and writes its output, sanitized, to LOG
 suppressPackageStartupMessages(library(cred))
 
@@ -196,6 +200,8 @@ collection_keys <- function(collections, zotero_dir = "~/Zotero",
 }
 
 if (action %in% c("build", "update")) {
+  # Before anything is read: cred's ragnar workers inherit what is set here (R/pdf_reader.R, #447).
+  .knw_pdf_reader_constraint()
   colls <- trimws(strsplit(Sys.getenv("COLLECTIONS"), ",")[[1]])
   stopifnot("COLLECTIONS=<name>[,<name>] is required for build and update" =
               length(colls) > 0 && all(nzchar(colls)))
