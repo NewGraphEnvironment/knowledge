@@ -29,8 +29,9 @@ test_that("the hand-written Articles menu lists exactly the navbar sections' art
   }
 })
 
-# the articles are hubs and spokes (#291): each shown section's first article is its hub, the rest its spokes, and the
-# internal article is a spoke of the method hub. A hub links each of its spokes and each spoke links its hub back
+# the tuning articles are hubs and spokes (#291): each shown section's first article is its hub, the rest its spokes,
+# and the internal article is a spoke of the method hub. A hub links each of its spokes and each spoke links its hub
+# back. A section of one article (the past reports' priorities, #1) has no spokes, so nothing to link
 test_that("each hub links its spokes and each spoke links its hub", {
   skip_if_not_installed("yaml")
   root <- testthat::test_path("..", "..")
@@ -40,7 +41,7 @@ test_that("each hub links its spokes and each spoke links its hub", {
   y <- yaml::read_yaml(f)
   shown <- Filter(function(s) !is.null(s$navbar), y$articles)
   internal <- unlist(lapply(Filter(function(s) is.null(s$navbar), y$articles), function(s) s$contents))
-  pairs <- do.call(rbind, lapply(shown, function(s) {
+  pairs <- do.call(rbind, lapply(Filter(function(s) length(s$contents) > 1, shown), function(s) {
     data.frame(hub = s$contents[1], spoke = s$contents[-1], stringsAsFactors = FALSE)
   }))
   pairs <- rbind(pairs, data.frame(hub = "tuning-method", spoke = internal, stringsAsFactors = FALSE))

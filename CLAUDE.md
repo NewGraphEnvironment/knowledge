@@ -21,12 +21,13 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `planning/` and `research/` out of the build, and `tests/testthat/test-data-dir.R` keeps `.R` and
   `.rda` files off the top of `data/`, where `pkgload::load_all()` would source or load them.
 - `vignettes/tuning-chinook-rearing.Rmd` — "Tuning habitat: chinook rearing", the case study of chinook rearing (#62). The
-  articles are one series, `tuning-<name>` (#118), laid out as hubs and spokes (#291): `_pkgdown.yml` groups them as
+  tuning articles are one series, `tuning-<name>` (#118), laid out as hubs and spokes (#291): `_pkgdown.yml` groups them as
   "How the tuning works" (the methodology article, the hub, then the stream-splits article) and "What the tuning found"
   (the outcomes article, the hub, then each case study, `tuning-<species>-<stage>`), with one internal article, a spoke
   of the method hub, and redirects their earlier names. A hub section answers its question in a few sentences (three to five so far)
   and links the spoke; the spoke opens with a line linking that section back and defines its own terms;
-  `test-pkgdown-navbar.R` holds each section's order, hub first, and every hub-spoke link. Their prose says "fish
+  `test-pkgdown-navbar.R` holds each section's order, hub first, and every hub-spoke link (a section of one article,
+  "Past reports", has no spokes). Their prose says "fish
   habitat definition" at first mention and "habitat definition" after, never "rule" (#156). A package or lower-case
   tool name (`link`, `wet`, `bcfishpass`) is in code font at every mention and linked at its first only (#258; the
   methodology article's "Software and citation" links four again, and the text it prints from its bundle is #201's).
@@ -122,6 +123,15 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   md5s differ (a promotion onto a new evidence build) or when their key sets differ. Its glossary closes it. Its book quotes are checked against the PDF
   pages by `MD=vignettes/tuning-bayesian-practice.Rmd Rscript data-raw/bayesian_alignment_check.R`; rerun that after
   any change to its quotes.
+- `vignettes/planning-method.Rmd` — "How the fish passage priorities in past reports are mapped" (#1), the menu's
+  "Past reports" section on its own: what a priority on `data/rag_priorities.gpkg` is, which reports were read, how a
+  table becomes rows, how a row is matched to a PSCIS crossing and placed, how far a point can be trusted and what the
+  map misses, written for reports to port as a methods appendix (`/vignette-to-appendix`). It reads
+  `inst/vignette-data/planning_method.rds`, counts only (no crossing, stream or position, since the report text's terms
+  are open, #361), which `data-raw/vignette_planning.R` writes from `data/priority_farmed_all.csv` and both layers of
+  the GeoPackage with `0162`'s own functions taken from its text; `tests/testthat/test-vignette-planning.R` fails when
+  either source's md5 moves, so a rerun of `0161` or `0162` stales the bundle, and the article's prose and guards
+  follow it by hand. Its references come from `data-raw/vignette_bib.R` with the tuning articles'.
 - `research/tuning/` — one generated research page per tuned key, `<species>_<stage>.md` (chinook rearing and bull
   trout's two so far; the other tuned keys follow, #211, #232, #413), and `README.md`, the table across every key with a summary. `data-raw/tuning_reports.R`
   (`KEYS=`) writes them through `R/tuning_report.R` from the tracked tables and a hand-written block per page,
