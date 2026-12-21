@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.20.0
 
 - A new article, [How the fish passage priorities in past reports are
   mapped](https://newgraphenvironment.github.io/knowledge/articles/planning-method.html),
