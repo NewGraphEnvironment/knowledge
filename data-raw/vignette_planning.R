@@ -99,6 +99,8 @@ d$candidate <- !is.na(d$rank) & d$rank <= 2 & d$crossing_table
 if (any(d$matched & !d$tried)) stop("a skipped row is matched: 0161's skip and its output disagree")
 
 identical_rank <- function(a, b) (is.na(a) & is.na(b)) | (!is.na(a) & !is.na(b) & a == b)
+pri_text <- tolower(trimws(d$priority))
+lead_level <- ifelse(grepl("^high\\b", pri_text), 1L, ifelse(grepl("^(moderate|medium)\\b", pri_text), 2L, NA_integer_))
 readings <- distinct(d, report_id, code)
 reread <- count(readings, report_id) |> filter(n > 1)
 
@@ -271,10 +273,11 @@ res <- list(
   unplaced = nrow(d) - nrow(sites),
   standouts = list(rows = nrow(stand), candidates = sum(d$candidate),
                    other_table_ranked = sum(!is.na(d$rank) & d$rank <= 2 & !d$crossing_table),
-                   # crossing-table rows whose rank a parenthetical note in the priority sets (rank_priority() reads
-                   # "(deactivation)" as low), which "recorded as high or moderate" would misdescribe
-                   crossing_rank_by_note = sum(d$crossing_table & grepl("\\(", d$priority) &
-                                                 !identical_rank(d$rank, rank_priority(trimws(sub("\\s*\\(.*$", "", d$priority))))),
+                   # crossing-table rows where rank_priority()'s high or moderate is not the level the priority's
+                   # wording leads with (high; moderate or medium), either way: the article calls a priority a row
+                   # "recorded as high or moderate", so any such row makes that false
+                   crossing_rank_not_recorded = sum(d$crossing_table & (d$rank %in% 1:2 | !is.na(lead_level)) &
+                                                      !identical_rank(d$rank, lead_level)),
                    candidates_not_placed = sum(d$candidate) - nrow(stand),
                    points = as.integer(n_distinct(xy_key(stand))),
                    by_priority = tibble(priority = c("high", "moderate"),

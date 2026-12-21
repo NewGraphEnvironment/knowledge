@@ -50,7 +50,8 @@ nw <- function(v) if (v >= 1 && v <= 9 && v == round(v)) words[v] else n0(v)
 stopifnot(
   r$groups == 9, setequal(g$watershed_group_code, names(group_names)),
   matched + tried_unmatched + oc[["not-tried"]] == r$rows,
-  st$rows == sum(pl$standouts), st$rows == sum(pri), pri[["high"]] > pri[["moderate"]], st$other_table_ranked > 0, st$crossing_rank_by_note == 0,
+  st$rows == sum(pl$standouts), st$rows == sum(pri), pri[["high"]] > pri[["moderate"]],
+  st$other_table_ranked > 0, st$crossing_rank_not_recorded == 0,
   g[top, "standouts"] > st$rows / 2
 )
 ```
@@ -58,10 +59,10 @@ stopifnot(
 The priority map holds `r n0(st$rows)` rows that past fish passage reports recorded as high or moderate priority for
 work at a road crossing, in `r nw(length(with_priority))` of the nine watershed groups we read (a watershed group is
 the Province's unit of land draining to one river or lake). We did not assess these crossings ourselves. We read each
-report's tables and placed each row on the crossing it matches in the Province's inventory of assessed crossings, or,
-where it matches none, at the position the report printed, or else on the stream it named. Where we can compare a
-matched crossing with the position its report printed, the two agree for most rows; for `r n0(k$far)` of the
-`r n0(k$compared)` we can compare, the report's crossing number led to another crossing of the same number, more than
+report's tables and placed a row on the crossing it matches in the Province's inventory of assessed crossings, or,
+where it matches none, at the position the report printed, or else on the stream it named; most rows have no point.
+Where we can compare a matched crossing with the position its report printed, the two agree for most rows; for
+`r n0(k$far)` of the `r n0(k$compared)` we can compare, the report's crossing number led to another crossing of the same number, more than
 20 km away. A point placed on a stream says which stream, not where on it.
 
 ## What is a priority on the map?
@@ -221,6 +222,7 @@ row on that point, with its own priority. `r group_names[[top]]` holds `r n0(g[t
 ```{r check}
 stopifnot(k$near_100m == k$near, k$far_20km == k$far, nrow(k$far_by_method) == 1,
           k$far_by_method$method == "external-ref", k$standouts_far > 0,
+          k$near > k$compared / 2,
           k$standouts_compared + k$standouts_not_compared == pl["pscis", "standouts"],
           w$rows == k$worked_not_compared, w$coords_printed == 0, k$worked_not_compared <= k$standouts_not_compared,
           p$read_other_zone_candidates == 0, p$read_other_zone_matched == 0,
@@ -272,7 +274,7 @@ stopifnot(g["FRAN", "standouts"] == 0, g["FRAN", "rows"] > 0, length(with_priori
 - Positions are read in a few printed forms only, and a zone printed in another form is taken as zone 10.
 - `r n0(x$unplaced)` of the `r n0(r$rows)` rows have no point.
 - It does not say whether a crossing has been fixed since its report.
-- It covers nine watershed groups. `r group_names[["FRAN"]]` has `r n0(g["FRAN", "rows"])` rows and no priority row:
+- It covers nine watershed groups. `r group_names[["FRAN"]]` has `r n0(g["FRAN", "rows"])` rows and none on the priority map:
   `r n0(g["FRAN", "habitat_inventory"])` of its rows come from habitat inventories.
 
 ## References
