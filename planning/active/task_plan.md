@@ -52,62 +52,37 @@ No plan gate in this pane: drafted for the coordinator's plan gate. Mechanism de
 - **Ids only in tracked files**: the personal items' titles and collection names stay in the terminal, as the group
   libraries' did (`CLAUDE.md`, "One discipline").
 
-## Open decisions
+## Answered at the plan gate, 2026-12-20 (#313's body)
 
-1. **A personal item that is only reading (not cited by our work, not in a subject the central library collects):
-   leave it in the personal library, or delete it there?**
-   - (a) Recommended: leave it where it is. The triage records it as kept in the personal library; nothing in Zotero
-     changes, and it stays yours to read and cite, with its notes and highlights.
-   - (b) delete it from the personal library once the merges are carried. The personal library then holds only what
-     the central library also holds. The items go to Zotero's trash, which you can restore from until it is emptied
-     (Zotero empties it after 30 days by default); after that the items, their files, and the notes and highlights on
-     them (111 notes, 81 highlights) are gone.
-   If not answered: the build leaves them where they are, as (a).
-2. **Which of the 294 items the central library lacks are carried into it?**
-   - (a) Recommended: those a committed document of ours cites (81 of the 190 keys among them appear in a tracked
-     `.bib` of a local checkout, to be confirmed across the organisation), those in the personal fish passage
-     collection (4), and reports on BC freshwater fish and their habitat; the rest is reading, under decision 1. The
-     central library gains about 100 to 150 items, each with a note saying where it came from.
-   - (b) only those a committed document cites. The central library gains about 80 items; fisheries reports no report
-     cites yet stay personal.
-   - (c) every item that holds a file (about 150). The central library gains web clippings and general reading too.
-   A carried copy can be undone by deleting it from the central library; the personal item is untouched either way.
-   If not answered: the build carries (a)'s set.
-3. **What happens to a report that cites a personal key the central copy does not carry?** Better BibTeX keys each
-   library's items on its own, so a carried copy's key can come out different; 33 items the central library already
-   holds also carry a personal key it does not, and 1 personal key already names a different central work.
-   - (a) Recommended: the central copy keeps the key Better BibTeX gives it, and the build lists each citing report
-     with the old key and the new, for the report's next bibliography rebuild. A report keeps building from its
-     committed `.bib` until then; at that rebuild its citations are changed to the new keys, by hand, in that repo.
-   - (b) the central copy is given the cited key by hand. Reports never change, but that key no longer follows the
-     formula every other key does, and a later key refresh could move it.
-   If not answered: the build lists them, as (a), and sets no key by hand.
-4. **3 items of the personal fish passage collection have a central copy outside the central Fish Passage
-   collection. File those central copies under Fish Passage as well?**
-   - (a) Recommended: yes, added to `Fisheries/Fish Passage/references` beside where they are. Nothing is removed
-     from where they sit now, and no store changes (the `fish_passage` store reads only `passage_limits`).
-   - (b) no: they stay where they are, and the fish passage collection holds only what it holds now.
-   If not answered: they are added, as (a).
+1. A personal item that is only reading: **(a)**, left in the personal library and recorded `keep`; nothing in
+   Zotero changes.
+2. Which of the 294 unmatched items are carried: **(a)**, those a committed document cites, those in the personal fish
+   passage collection, and reports on BC freshwater fish and their habitat; the rest is reading, `keep`.
+3. A report citing a personal key the central copy does not carry: **(a)**, the central copy keeps Better BibTeX's
+   key, and the build lists each citing report with the old key and the new; the build may use the `xciter` package
+   where it helps check the carried citations.
+4. The 3 fish passage items with a central copy outside Fish Passage: **(a)**, added to
+   `Fisheries/Fish Passage/references` beside where they are.
 
 ## Phase 1: The triage script reads the personal library
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" origin 313 313-backlog-move-28-personal-zotero-library --batch 40`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" origin 313 313-backlog-move-28-personal-zotero-library --batch 40`
   (T from `soul_published_tree`); on a non-zero exit or any line but `FREE`, build nothing: write the line under
   `## Open decisions` and stop
-- [ ] Read the owner's answers first, in #313's body, the last `### Answered at the plan gate` subsection: record them
+- [x] Read the owner's answers first, in #313's body, the last `### Answered at the plan gate` subsection: record them
   under "Decided at the gate" and take each out of `## Open decisions`
-- [ ] `data-raw/zotero_library_triage.py` reads the user library (`libraries.type = 'user'`) as `user`, beside the
+- [x] `data-raw/zotero_library_triage.py` reads the user library (`libraries.type = 'user'`) as `user`, beside the
   live groups. Every site that assumes an integer group id takes the word: the `int()` calls on `group_id` (sort keys,
   `RETIRED`/`KEPT` lookups, `readiness()`), the sort of the summary counts, the `gone` refusal (which must not refuse
   `user`), the loop over `libs` and the closing count; the docstring's header and OUTPUT
-- [ ] It hashes linked files (`linkMode` 2) through `0270`'s rebasing (`base_attachment_path()`, the `local_pdf()`
+- [x] It hashes linked files (`linkMode` 2) through `0270`'s rebasing (`base_attachment_path()`, the `local_pdf()`
   rule, factored so both read one function) and counts them as the item's files; the summary prints the linked files
   that resolve nowhere
-- [ ] The `keep` verdict (personal rows only) and the signed-in account check (a hash of the account id, refused on
+- [x] The `keep` verdict (personal rows only) and the signed-in account check (a hash of the account id, refused on
   any other)
-- [ ] Run it: the 168 group rows come out unchanged (`git diff` adds rows only), `--check` reads current, and a second
+- [x] Run it: the 168 group rows come out unchanged (`git diff` adds rows only), `--check` reads current, and a second
   run writes nothing
-- [ ] `findings.md`: the counts by match kind and `central_file`, against the probe of 2026-12-19 (868 items; 293 by
+- [x] `findings.md`: the counts by match kind and `central_file`, against the probe of 2026-12-19 (868 items; 293 by
   bytes, 56 by DOI, 223 by title, 2 by prefix, 294 none: before linked files were hashed)
 
 ## Phase 2: Verdicts for the personal rows

@@ -56,6 +56,24 @@ Read through `0270`'s guarded copy with the triage script's own `items()`, `inde
   `~/Projects/repo`; Phase 2 confirms by whole key and across the organisation.
 - The Web API key reads and writes the personal library as well as the groups (`/keys/current`).
 
+## Phase 1: the triage script reads the personal library, m4, 2026-12-21
+
+`data-raw/zotero_library_triage.py` now reads the user library as `user`, its linked files hashed through `0270`'s
+`attachment_file()` (factored out of `local_pdf()`, unchanged in behaviour). The 168 group rows come out byte for byte
+as before (`cmp` of the file's first 169 lines with the copy taken before the run), `--check` reads current, a second
+run writes nothing. Run time 1.7 s (hashing the linked files).
+
+- No group library holds a linked file (`linkMode` 2), so hashing them cannot move a group row. No personal linked
+  file carries a `storageHash`; every personal stored file but 2 does.
+- 868 personal rows: 385 by bytes, 18 by DOI, 172 by title, 2 by title prefix, 291 none. Against the probe of
+  2026-12-19 (before linked files were hashed: 293, 56, 223, 2, 294): 92 more by bytes.
+- `central_file` over the 868: `same` 471 (380 bytes, 87 title, 3 DOI, 1 unmatched), `part` 6, `other` 28, `none` 181
+  (150 of them unmatched), blank 182 (140 unmatched). 151 unmatched rows hold a file.
+- 65 `present` rows are not held: 31 `none`, 28 `other`, 6 `part` (Phase 2 reads each).
+- 7 linked files resolve nowhere on m4 (the plan review's count).
+- The account check: a plain sha256 of the account id (a short integer) is reversed by trying every value, so the
+  script holds PBKDF2-SHA256 of it, 600,000 rounds (0.16 s on m4), salt `knowledge#313 personal library`.
+
 ## Errors Encountered
 
 | Error | Resolution |

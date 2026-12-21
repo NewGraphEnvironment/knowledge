@@ -153,12 +153,37 @@ def base_attachment_path():
     return None
 
 
-def local_pdf(con, item_ids):
-    """Path of the first local PDF file attached to any of the items, or None.
+def attachment_file(path, akey, base):
+    """Local path of an attachment's file from its `itemAttachments.path`, or None (not found).
 
     Stored files (`storage:`) live under ~/Zotero/storage/<attachment key>/; linked files
     are absolute, `attachments:` relative to the base attachment path, or absolute Windows
-    paths from the old machine, rebased onto the base path. A file not found is skipped.
+    paths from the old machine, rebased onto the base path. `base` is
+    base_attachment_path()'s value, read once by the caller.
+    """
+    if not path:
+        return None
+    if path.startswith("storage:"):
+        p = os.path.join(ZDIR, "storage", akey, path[len("storage:"):])
+    elif path.startswith("attachments:"):
+        if not base:
+            return None
+        p = os.path.join(base, path[len("attachments:"):])
+    elif base and "\\storage\\" in path.lower():
+        # A link recorded on the old Windows machine (D:\...\storage\<Author>\<file>).
+        # The linked-file tree was carried over under the base attachment path, so
+        # rebase the part after `storage\` (152 of 158 such PDFs resolve that way).
+        rel = path[path.lower().index("\\storage\\") + len("\\storage\\"):]
+        p = os.path.join(base, *rel.split("\\"))
+    else:
+        p = path
+    return p if os.path.isfile(p) else None
+
+
+def local_pdf(con, item_ids):
+    """Path of the first local PDF file attached to any of the items, or None.
+
+    Each attachment's file is found by attachment_file(); a file not found is skipped.
     """
     base = base_attachment_path()
     for iid in item_ids:
@@ -167,23 +192,8 @@ def local_pdf(con, item_ids):
                 LEFT JOIN deletedItems d ON d.itemID = a.itemID
                 WHERE ia.parentItemID = ? AND ia.contentType = 'application/pdf' AND d.itemID IS NULL""",
                 (iid,)):
-            if not path:
-                continue
-            if path.startswith("storage:"):
-                p = os.path.join(ZDIR, "storage", akey, path[len("storage:"):])
-            elif path.startswith("attachments:"):
-                if not base:
-                    continue
-                p = os.path.join(base, path[len("attachments:"):])
-            elif base and "\\storage\\" in path.lower():
-                # A link recorded on the old Windows machine (D:\...\storage\<Author>\<file>).
-                # The linked-file tree was carried over under the base attachment path, so
-                # rebase the part after `storage\` (152 of 158 such PDFs resolve that way).
-                rel = path[path.lower().index("\\storage\\") + len("\\storage\\"):]
-                p = os.path.join(base, *rel.split("\\"))
-            else:
-                p = path
-            if os.path.isfile(p):
+            p = attachment_file(path, akey, base)
+            if p:
                 return p
     return None
 

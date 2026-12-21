@@ -167,3 +167,871 @@ group_id,item_key,item_type,pdfs,match_kind,library9_key,central_file,decided_by
 4573988,Z8I734GQ,book,0,title,2Z29646F,,hand,present,merged into the central library 2026-11-29 (#251)
 4573988,ZQMFRZC6,journalArticle,0,doi,X7ZF9PWW,,script,present,matched by doi
 4573988,ZWN8DTNT,document,0,title,YBVSLNX5,,script,present,matched by title
+user,26VC4JEJ,attachment,1,none,,none,script,,
+user,27UCIDMP,journalArticle,1,none,,none,script,,
+user,29UCFSI5,journalArticle,1,pdf_md5,9ZU9P92W,same,script,present,matched by pdf_md5
+user,29YJ4KK7,journalArticle,0,doi,SUQUL998,,script,present,matched by doi
+user,2AWWZGGI,report,0,none,,,script,,
+user,2B2D8UHF,attachment,1,none,,none,script,,
+user,2C3CCAM4,webpage,1,pdf_md5,WITKH2K5,same,script,present,matched by pdf_md5
+user,2CBMEFBJ,journalArticle,0,doi,7ZZ434VW,same,script,present,matched by doi
+user,2D4YVIPL,attachment,1,none,,none,script,,
+user,2FLZ2NG4,document,1,pdf_md5,ZVQW88AW,same,script,present,matched by pdf_md5
+user,2HTHDK54,attachment,1,none,,none,script,,
+user,2HX5UZWT,webpage,0,title,U6LEDW6P,,script,present,matched by title
+user,2J9PURUG,report,0,none,,,script,,
+user,2JM7758W,webpage,0,none,,same,script,,
+user,2MJ5KBSP,document,1,none,,none,script,,
+user,2NBS6M8H,report,0,title,IR6WVGXI,,script,present,matched by title
+user,2NJVLVVJ,journalArticle,1,pdf_md5,7VSIIGK7,same,script,present,matched by pdf_md5
+user,2PDNEWHF,journalArticle,1,pdf_md5,U5M7AXVB,same,script,present,matched by pdf_md5
+user,2SDPMNGA,report,0,none,,,script,,
+user,2SEJ2QYS,journalArticle,1,pdf_md5,5LJMT4AX,same,script,present,matched by pdf_md5
+user,2SKQZWXC,book,1,pdf_md5,HNUI9PKQ,same,script,present,matched by pdf_md5
+user,2SSUBIYV,report,0,none,,,script,,
+user,2UI437LY,journalArticle,1,pdf_md5,ZSFG4368,same,script,present,matched by pdf_md5
+user,2VWVSLLM,book,1,pdf_md5,2XWNH9QF,same,script,present,matched by pdf_md5
+user,2W8XYXD3,journalArticle,1,pdf_md5,8UZ5JSBB,same,script,present,matched by pdf_md5
+user,2WI6N7XX,journalArticle,1,pdf_md5,4A28KJWS,same,script,present,matched by pdf_md5
+user,337LQ822,journalArticle,1,pdf_md5,8TTQDGMV,same,script,present,matched by pdf_md5
+user,3447KNVS,journalArticle,0,title,742KXRZC,same,script,present,matched by title
+user,35BG93Y8,document,1,title,ENVRJ3DM,other,script,present,matched by title
+user,36635XVG,journalArticle,1,pdf_md5,LDWFDTHI,same,script,present,matched by pdf_md5
+user,374PJXM8,journalArticle,1,pdf_md5,5AUDDRAR,same,script,present,matched by pdf_md5
+user,39JAE7LM,attachment,1,none,,none,script,,
+user,3I6HX4SD,bookSection,0,none,,,script,,
+user,3ISWCLXJ,bookSection,0,none,,,script,,
+user,3J7CTQDS,journalArticle,1,pdf_md5,RHKF7F7C,same,script,present,matched by pdf_md5
+user,3NVD28XV,attachment,1,pdf_md5,ZVQW88AW,same,script,present,matched by pdf_md5
+user,3QV99VX2,attachment,1,pdf_md5,4NG236RK,same,script,present,matched by pdf_md5
+user,3R4EKLUF,book,1,none,,none,script,,
+user,3S8SF6YN,journalArticle,1,pdf_md5,7A35SPQI,same,script,present,matched by pdf_md5
+user,3U9KLBXM,journalArticle,1,pdf_md5,DPW9FVDE,same,script,present,matched by pdf_md5
+user,3UZ4PR9A,journalArticle,1,pdf_md5,YJP7YLLD,same,script,present,matched by pdf_md5
+user,3V2CGXYQ,book,0,none,,,script,,
+user,3Y4BHB8Q,document,1,none,,none,script,,
+user,3Z5BCTGW,attachment,0,title,I9Z3UTGA,same,script,present,matched by title
+user,43B878IW,attachment,1,pdf_md5,2962CTPS,same,script,present,matched by pdf_md5
+user,45855U2V,webpage,0,none,,,script,,
+user,46J3YY39,book,1,none,,none,script,,
+user,47WEV76E,report,0,none,,,script,,
+user,4AJWHJKV,document,1,none,,none,script,,
+user,4B8QPUF8,journalArticle,1,none,,none,script,,
+user,4DSGNMK7,attachment,1,pdf_md5,T9ZN2P2E,same,script,present,matched by pdf_md5
+user,4E4W7GHQ,attachment,1,pdf_md5,ZLZMWEVF,same,script,present,matched by pdf_md5
+user,4I2TCBBB,journalArticle,1,none,,none,script,,
+user,4J96NS4S,report,0,none,,,script,,
+user,4JH78XNS,report,0,none,,,script,,
+user,4L595HQW,journalArticle,1,pdf_md5,68NCXWR3,same,script,present,matched by pdf_md5
+user,4MVC2AIR,webpage,0,none,,none,script,,
+user,4P8LY7KR,attachment,1,none,,none,script,,
+user,4TL8NASY,journalArticle,1,pdf_md5,TFV2BAKG,same,script,present,matched by pdf_md5
+user,4TRV8KM5,journalArticle,1,pdf_md5,DMTWNN6U,same,script,present,matched by pdf_md5
+user,4W7DQCBC,journalArticle,0,doi,MCSB2K6Q,,script,present,matched by doi
+user,4WBF5LK5,document,1,pdf_md5,LX862AAT,same,script,present,matched by pdf_md5
+user,4XBXUVGL,attachment,0,title,UKWH3WHR,same,script,present,matched by title
+user,4XMEL5ST,journalArticle,1,pdf_md5,5HSJFRP4,same,script,present,matched by pdf_md5
+user,52542RGW,document,1,title,DJICRXNN,other,script,present,matched by title
+user,52HD5LRI,attachment,0,title,3ZTSEPQN,same,script,present,matched by title
+user,54K4NTCH,report,1,title,2V3TEVBN,none,script,present,matched by title
+user,575WXAPQ,attachment,0,title,EYHTDZE7,same,script,present,matched by title
+user,58DAFYFL,journalArticle,1,pdf_md5,RDA73LG2,same,script,present,matched by pdf_md5
+user,59KEH5BN,webpage,1,none,,none,script,,
+user,5B6K7B3I,journalArticle,0,title,CK9UQJ2C,,script,present,matched by title
+user,5CLLF3GB,webpage,1,pdf_md5,6SUFRMIP,same,script,present,matched by pdf_md5
+user,5ERR4XBQ,attachment,1,none,,none,script,,
+user,5ETNGTS6,report,0,none,,,script,,
+user,5FXNF7TK,journalArticle,1,pdf_md5,G467XDX6,same,script,present,matched by pdf_md5
+user,5GV8VLNW,journalArticle,1,none,,none,script,,
+user,5KQL75S7,report,1,pdf_md5,JRIYD74Q,same,script,present,matched by pdf_md5
+user,5SBQCGXQ,report,0,none,,,script,,
+user,5SUKGJSU,videoRecording,0,title,RDC8WLTI,,script,present,matched by title
+user,5SX6QXCS,attachment,1,pdf_md5,PS8SPI23,same,script,present,matched by pdf_md5
+user,5UFWHQ7K,journalArticle,1,pdf_md5,EPBDEU5K,same,script,present,matched by pdf_md5
+user,5VEDVTEI,journalArticle,1,pdf_md5,AW8NQIHB,same,script,present,matched by pdf_md5
+user,5VNXKF48,journalArticle,1,title,ND6GRN8K,none,script,present,matched by title
+user,5VYWA6XA,webpage,1,pdf_md5,RIGKT9KA,same,script,present,matched by pdf_md5
+user,5W6UIQQY,attachment,1,none,,none,script,,
+user,5WBH3GSY,document,1,pdf_md5,8VESC3YR,same,script,present,matched by pdf_md5
+user,5WR4PZKV,attachment,1,none,,none,script,,
+user,5WV5RUEK,journalArticle,1,pdf_md5,SCYSWAGG,same,script,present,matched by pdf_md5
+user,5XJCU9DB,report,1,title,PXB5F9Z4,none,script,present,matched by title
+user,5Y89G4I6,journalArticle,1,pdf_md5,MZV4TX6M,same,script,present,matched by pdf_md5
+user,5YW3WSC3,journalArticle,0,doi,UXI3ARYT,,script,present,matched by doi
+user,6ACFQVI6,report,0,none,,,script,,
+user,6AHZBJKT,journalArticle,1,pdf_md5,35ZPIGV3,same,script,present,matched by pdf_md5
+user,6ARPUANL,book,0,none,,,script,,
+user,6BC46987,report,1,pdf_md5,CU69EF8L,same,script,present,matched by pdf_md5
+user,6CXMLQ6Z,blogPost,0,title,8EDFPKKH,same,script,present,matched by title
+user,6DQIEZ8F,book,1,pdf_md5,NTCDJ37E,same,script,present,matched by pdf_md5
+user,6KBPXK5P,attachment,0,title,K9FF3DR7,same,script,present,matched by title
+user,6LEEMSAK,webpage,0,title,ETLCF9XS,other,script,present,matched by title
+user,6LEWW2KW,document,0,title,TL3H33EU,,script,present,matched by title
+user,6LZNJ9IP,journalArticle,1,none,,none,script,,
+user,6PCNTXUP,journalArticle,1,pdf_md5,DTIN22SC,same,script,present,matched by pdf_md5
+user,6PJ6ZEIB,attachment,0,title,K9TFI4PD,same,script,present,matched by title
+user,6RXLY7M3,attachment,0,title,NXLIIZL8,same,script,present,matched by title
+user,6TB2RC8K,document,1,pdf_md5,JTHLE2XI,same,script,present,matched by pdf_md5
+user,6ZIDLD4D,journalArticle,1,pdf_md5,KIWJSBYW,same,script,present,matched by pdf_md5
+user,6ZWPL4AI,journalArticle,1,none,,none,script,,
+user,733T5ZJV,attachment,1,pdf_md5,B2UZ32FE,same,script,present,matched by pdf_md5
+user,73MCBB5S,attachment,1,pdf_md5,MUCHWAPH,same,script,present,matched by pdf_md5
+user,753DI6RM,webpage,1,pdf_md5,X5EES96U,same,script,present,matched by pdf_md5
+user,75YKWWMS,journalArticle,1,pdf_md5,HMTK2CJE,same,script,present,matched by pdf_md5
+user,76BXZIIA,webpage,0,title,TKEBCC24,same,script,present,matched by title
+user,76E2YYEU,journalArticle,1,pdf_md5,HG9GBTKW,same,script,present,matched by pdf_md5
+user,76RNSVCU,report,1,pdf_md5,IMB9JXHP,same,script,present,matched by pdf_md5
+user,77AZB9KU,attachment,1,none,,none,script,,
+user,7AY78L66,journalArticle,1,pdf_md5,XWJJ98NA,same,script,present,matched by pdf_md5
+user,7AZK4CGJ,report,0,none,,,script,,
+user,7C9KVBWR,journalArticle,1,none,,none,script,,
+user,7EWWKQX5,report,0,title,F9V4WDAD,,script,present,matched by title
+user,7EX9YSVR,journalArticle,1,pdf_md5,F9F4TH2I,same,script,present,matched by pdf_md5
+user,7G8RG8PJ,report,0,none,,,script,,
+user,7I5CPL93,attachment,1,pdf_md5,YEAMT7SM,same,script,present,matched by pdf_md5
+user,7IF83G8N,attachment,1,none,,none,script,,
+user,7KGJH4JB,document,1,title,CUD8AJEH,none,script,present,matched by title
+user,7QS43V8P,attachment,1,pdf_md5,II93TWZL,same,script,present,matched by pdf_md5
+user,7USVKFC7,report,0,none,,,script,,
+user,7UTCL474,journalArticle,1,pdf_md5,LYRPSU7Z,same,script,present,matched by pdf_md5
+user,7VTYMGFQ,report,0,none,,,script,,
+user,7W76I6G5,attachment,1,pdf_md5,TZL2TGHC,same,script,present,matched by pdf_md5
+user,7XED5J6L,attachment,1,pdf_md5,HJBCE2RE,same,script,present,matched by pdf_md5
+user,7YWVEPJ5,attachment,1,none,,none,script,,
+user,7ZLWQRJ2,attachment,1,pdf_md5,FYP5X6VS,same,script,present,matched by pdf_md5
+user,83QM39X4,journalArticle,1,none,,none,script,,
+user,85VKW4Q6,attachment,0,title,HTG3QTS5,same,script,present,matched by title
+user,86HMNZUG,journalArticle,0,title,BV2K7LJI,,script,present,matched by title
+user,88DVJMGW,document,1,title,7KQ8U2U9,none,script,present,matched by title
+user,88EVW799,report,0,none,,,script,,
+user,89F5NJIV,journalArticle,1,title,HUNGBJ97,none,script,present,matched by title
+user,89GETMZB,book,1,pdf_md5,CBDKDPST,same,script,present,matched by pdf_md5
+user,89JJW23C,book,0,none,,,script,,
+user,8A4GHGKN,report,0,none,,,script,,
+user,8BJBDSRE,attachment,0,title,VI9R6CS7,same,script,present,matched by title
+user,8CB38362,attachment,1,pdf_md5,CT494RZY,same,script,present,matched by pdf_md5
+user,8CGGGB3V,attachment,1,pdf_md5,7SXFCPGY,same,script,present,matched by pdf_md5
+user,8D6IEC4I,document,1,none,,none,script,,
+user,8ET5IAV7,attachment,1,pdf_md5,7UX9T7RQ,same,script,present,matched by pdf_md5
+user,8FS38XCF,document,1,title,446Y3ZT9,none,script,present,matched by title
+user,8IEW3CSD,webpage,0,none,,none,script,,
+user,8KURESQE,attachment,0,title,IK5UPGBJ,same,script,present,matched by title
+user,8MHRCXJN,document,0,title,VR5WJ6R8,,script,present,matched by title
+user,8QGG4FTC,attachment,1,pdf_md5,P2P6UQHI,same,script,present,matched by pdf_md5
+user,8QNTR5CZ,report,1,pdf_md5,QCHYDXGV,same,script,present,matched by pdf_md5
+user,8QSKZCIC,attachment,1,pdf_md5,7STIJZ7P,same,script,present,matched by pdf_md5
+user,8R3NZS5D,journalArticle,1,pdf_md5,FN8NWKGV,same,script,present,matched by pdf_md5
+user,8SAL5YU2,journalArticle,0,none,,,script,,
+user,8T8FAHVL,report,0,none,,,script,,
+user,8TEYEX63,attachment,1,pdf_md5,NJK9ST5W,same,script,present,matched by pdf_md5
+user,8XZ46349,journalArticle,1,pdf_md5,GCYGS3YL,same,script,present,matched by pdf_md5
+user,8Z7FTACE,document,1,pdf_md5,5FBSHQBX,same,script,present,matched by pdf_md5
+user,92AECBNS,attachment,1,pdf_md5,GNJTSP4W,same,script,present,matched by pdf_md5
+user,92S54UTI,report,1,pdf_md5,V7M9PX3S,same,script,present,matched by pdf_md5
+user,92SYP2XB,journalArticle,1,pdf_md5,CMRCQG77,same,script,present,matched by pdf_md5
+user,936TQQG6,report,0,none,,,script,,
+user,93KLBUB7,attachment,0,title,E27KHFTF,same,script,present,matched by title
+user,96CVRIJ5,journalArticle,0,none,,,script,,
+user,96M79HAL,webpage,0,title,8X4HQCZI,same,script,present,matched by title
+user,99I7MUVP,webpage,0,none,,none,script,,
+user,9DNWY4LA,journalArticle,1,pdf_md5,TTV53WE3,same,script,present,matched by pdf_md5
+user,9EDTVAS5,webpage,1,pdf_md5,7ALJ6L8E,same,script,present,matched by pdf_md5
+user,9EQVI5PS,report,0,none,,,script,,
+user,9EV488ZZ,document,1,title,W3UNAINZ,none,script,present,matched by title
+user,9HNITKP6,webpage,0,title,CNFCKRHA,same,script,present,matched by title
+user,9IHUT8P3,document,1,pdf_md5,7YDZQQ5J,same,script,present,matched by pdf_md5
+user,9LCDUKQ3,report,0,none,,,script,,
+user,9MHHKY3V,attachment,1,pdf_md5,7V5J4D4Q,same,script,present,matched by pdf_md5
+user,9PBP83CD,document,1,pdf_md5,6KJ2LSSZ,same,script,present,matched by pdf_md5
+user,9QIJM229,document,1,pdf_md5,UDAP2JK5,same,script,present,matched by pdf_md5
+user,9QUQZWVP,attachment,0,title,XZUBG2JT,same,script,present,matched by title
+user,9S3RVXMZ,attachment,1,pdf_md5,5ZD5WXBD,same,script,present,matched by pdf_md5
+user,9S75JHV9,report,0,title,IR6WVGXI,,script,present,matched by title
+user,9UI47V5D,webpage,0,title,BGVWWBV6,,script,present,matched by title
+user,9UPXC92G,webpage,0,none,,,script,,
+user,9W99B8Y7,attachment,0,title,EYHTDZE7,same,script,present,matched by title
+user,9YT2ATBZ,attachment,1,pdf_md5,JHPBDBQW,same,script,present,matched by pdf_md5
+user,A2KWR5KZ,attachment,0,title,HQVC5QI4,same,script,present,matched by title
+user,A2TXWLQT,report,0,none,,,script,,
+user,A2VN9UY9,journalArticle,1,pdf_md5,KN976MGF,same,script,present,matched by pdf_md5
+user,A3FIRABU,journalArticle,1,none,,none,script,,
+user,A4HE9NPP,journalArticle,1,title,RBZ6PTW6,none,script,present,matched by title
+user,A652JGEM,report,0,none,,,script,,
+user,A7I9M874,report,1,pdf_md5,CDNU56TG,same,script,present,matched by pdf_md5
+user,A7KGXUPJ,journalArticle,1,pdf_md5,KZDSCIQD,same,script,present,matched by pdf_md5
+user,A7S3ZUY5,videoRecording,0,title,W7GTY5AJ,,script,present,matched by title
+user,A8H9PAMW,attachment,1,pdf_md5,6EAP5NZN,same,script,present,matched by pdf_md5
+user,AB43W9TQ,webpage,0,none,,,script,,
+user,ABXSG95R,journalArticle,1,none,,none,script,,
+user,AFRRBZWH,journalArticle,1,pdf_md5,CU69EF8L,same,script,present,matched by pdf_md5
+user,AG2R28Q3,document,0,title,URYXZEUP,,script,present,matched by title
+user,AG8R24QS,attachment,1,pdf_md5,QHC5UAUW,same,script,present,matched by pdf_md5
+user,AIINDSJG,journalArticle,1,pdf_md5,CK9UQJ2C,same,script,present,matched by pdf_md5
+user,AJ4EL7VM,webpage,0,title,7STI6YTF,same,script,present,matched by title
+user,AJ8V9CKB,attachment,1,pdf_md5,FDK9W3RC,same,script,present,matched by pdf_md5
+user,AKMDENH2,attachment,0,title,JKW5ERXD,same,script,present,matched by title
+user,AMKJ6CBB,journalArticle,1,none,,none,script,,
+user,AMZU5WD6,journalArticle,1,pdf_md5,HJV5JMGM,same,script,present,matched by pdf_md5
+user,AN8XYCTT,journalArticle,1,none,,none,script,,
+user,APSY3YHE,journalArticle,1,none,,none,script,,
+user,ASKHZNU4,journalArticle,1,pdf_md5,V3IBJDLU,same,script,present,matched by pdf_md5
+user,AUID7AU3,report,0,none,,,script,,
+user,AUYTP85C,book,1,none,,none,script,,
+user,AV8HLZ98,journalArticle,1,pdf_md5,EFMK83G5,same,script,present,matched by pdf_md5
+user,AWQ4PUVF,document,0,title,RHKW5Y3X,,script,present,matched by title
+user,AY6G52YC,journalArticle,1,none,,none,script,,
+user,AYMSMMIJ,journalArticle,1,pdf_md5,VC7ZMLJ9,same,script,present,matched by pdf_md5
+user,AZ245YG3,attachment,1,none,,none,script,,
+user,AZUUTF5Y,report,0,none,,,script,,
+user,B4JGVSDQ,attachment,1,pdf_md5,XNMLMHTZ,same,script,present,matched by pdf_md5
+user,B4XCRF2Z,presentation,1,pdf_md5,3237KHR4,same,script,present,matched by pdf_md5
+user,B53ZUMH2,webpage,0,title,RCP7NLVF,same,script,present,matched by title
+user,B6KEXXCP,attachment,1,pdf_md5,CK9UQJ2C,same,script,present,matched by pdf_md5
+user,BEJJDP2M,attachment,1,pdf_md5,NYIS3KRM,same,script,present,matched by pdf_md5
+user,BENFUPAQ,journalArticle,0,none,,,script,,
+user,BETPXXUQ,attachment,0,title,28TCTSUZ,same,script,present,matched by title
+user,BFWC3K3J,attachment,1,pdf_md5,FVQ9IA2X,same,script,present,matched by pdf_md5
+user,BG28E64P,webpage,0,none,,none,script,,
+user,BGVG5CQ8,attachment,1,none,,none,script,,
+user,BH4JEL2B,attachment,1,pdf_md5,2QZGAVHV,same,script,present,matched by pdf_md5
+user,BI6LQ6BE,report,0,none,,,script,,
+user,BIVILCPR,attachment,1,pdf_md5,V8IQ3FL4,same,script,present,matched by pdf_md5
+user,BNQS4Y7C,report,1,pdf_md5,XBE7INCG,same,script,present,matched by pdf_md5
+user,BRHDQWKK,document,1,pdf_md5,RJ7RM4CR,same,script,present,matched by pdf_md5
+user,BRLBCEDQ,journalArticle,1,pdf_md5,CVD77Q2R,same,script,present,matched by pdf_md5
+user,BSHXGC6U,journalArticle,1,pdf_md5,WY6HPU36,same,script,present,matched by pdf_md5
+user,BTUTPBZW,attachment,0,title,GE7NEM7Y,same,script,present,matched by title
+user,BVVTQ5R2,journalArticle,1,none,,none,script,,
+user,C28NEEZW,document,1,pdf_md5,FU3ZTHSA,same,script,present,matched by pdf_md5
+user,C2Q2PS3Z,thesis,1,pdf_md5,GTFZ46MR,same,script,present,matched by pdf_md5
+user,C49X47T6,attachment,0,title,38C52JMV,same,script,present,matched by title
+user,C5UNU4UN,journalArticle,1,pdf_md5,E9RHT5QQ,same,script,present,matched by pdf_md5
+user,C5YYKNIV,book,0,none,,,script,,
+user,C6VRPVE9,report,0,none,,,script,,
+user,C7BB9H5K,journalArticle,1,pdf_md5,8UZ5JSBB,same,script,present,matched by pdf_md5
+user,C7DHE68W,attachment,1,pdf_md5,8RSJ78WZ,same,script,present,matched by pdf_md5
+user,C7U3A8GD,journalArticle,1,pdf_md5,CN479Y9A,same,script,present,matched by pdf_md5
+user,C7Z6PS28,webpage,0,title,I23995UK,same,script,present,matched by title
+user,C8DE5SIZ,document,1,none,,none,script,,
+user,C9K6H49H,report,0,none,,,script,,
+user,CADPKAB2,attachment,1,pdf_md5,ALZYVLLY,same,script,present,matched by pdf_md5
+user,CB9D7H8N,journalArticle,1,pdf_md5,CBY49EGP,same,script,present,matched by pdf_md5
+user,CBL2WV35,journalArticle,1,pdf_md5,PTJ5TVN4,same,script,present,matched by pdf_md5
+user,CBRX27FG,journalArticle,1,none,,none,script,,
+user,CDD54W8F,attachment,1,pdf_md5,AE64STL7,same,script,present,matched by pdf_md5
+user,CDW5XQ7D,report,0,none,,,script,,
+user,CEGJDWRQ,journalArticle,0,doi,GFZDPM4J,same,script,present,matched by doi
+user,CH2MML7Z,attachment,1,none,,none,script,,
+user,CHC24CF4,journalArticle,1,none,,none,script,,
+user,CHJ7JMMH,webpage,0,title,U73GPRLM,,script,present,matched by title
+user,CILXNSGA,document,1,pdf_md5,C4M3BW9S,same,script,present,matched by pdf_md5
+user,CKXYR8ZX,webpage,0,none,,none,script,,
+user,CN36XCSV,document,1,pdf_md5,9EMY6W2D,same,script,present,matched by pdf_md5
+user,CPFYUVKI,journalArticle,1,pdf_md5,IP49TKSY,same,script,present,matched by pdf_md5
+user,CPKDWGTP,report,1,pdf_md5,EE97YVZ3,same,script,present,matched by pdf_md5
+user,CPU7MUB2,journalArticle,1,pdf_md5,TZCGIFPR,same,script,present,matched by pdf_md5
+user,CQ9JRWSL,journalArticle,1,pdf_md5,5MDDIF4S,same,script,present,matched by pdf_md5
+user,CQB9HXTH,attachment,1,none,,none,script,,
+user,CSD6SJHL,webpage,1,pdf_md5,JU5FBRGS,same,script,present,matched by pdf_md5
+user,CT834DFW,report,1,pdf_md5,UVBMU94P,same,script,present,matched by pdf_md5
+user,CTZWH3RL,webpage,0,title,88WPEGW9,same,script,present,matched by title
+user,CUJLT2DN,webpage,1,pdf_md5,DJICRXNN,same,script,present,matched by pdf_md5
+user,CV3ERUAK,report,1,pdf_md5,2HUQE85R,same,script,present,matched by pdf_md5
+user,CVRN9955,webpage,0,title,3SCZJLGW,,script,present,matched by title
+user,CWFXRQRJ,journalArticle,1,pdf_md5,F6ZXUZUK,same,script,present,matched by pdf_md5
+user,CXLIV9UL,computerProgram,0,none,,,script,,
+user,CXUZFV97,attachment,1,pdf_md5,HUJ7GN7N,same,script,present,matched by pdf_md5
+user,CYK9LDYE,report,0,none,,,script,,
+user,CZH444SW,webpage,0,title,6CRM75L3,,script,present,matched by title
+user,D2IR8S2D,attachment,1,none,,none,script,,
+user,D354CPWL,document,1,title,55V3HGK9,none,script,present,matched by title
+user,D8945ED6,webpage,0,title,PFZ9SMJ4,same,script,present,matched by title
+user,DAQS8JU5,journalArticle,0,none,,,script,,
+user,DAZVVSPL,journalArticle,1,pdf_md5,98GJP8SS,same,script,present,matched by pdf_md5
+user,DCKEB79S,attachment,1,pdf_md5,3JWCQFI9,same,script,present,matched by pdf_md5
+user,DF6VJK54,document,3,pdf_md5,HWTDXTQA,part,script,present,matched by pdf_md5
+user,DFNN8LFS,journalArticle,1,none,,none,script,,
+user,DH2BFAIX,webpage,0,title,L9W4YBY9,other,script,present,matched by title
+user,DI2F4QWD,attachment,1,pdf_md5,RCDSI358,same,script,present,matched by pdf_md5
+user,DJGWHEAL,journalArticle,1,pdf_md5,KWQSNDVE,same,script,present,matched by pdf_md5
+user,DLR4ZPAU,report,1,pdf_md5,NCS2F8F8,same,script,present,matched by pdf_md5
+user,DMN4UQQE,journalArticle,1,pdf_md5,W5GP2S65,same,script,present,matched by pdf_md5
+user,DPEPGBV6,journalArticle,1,pdf_md5,JQDL6TGE,same,script,present,matched by pdf_md5
+user,DRJK6SCK,journalArticle,1,pdf_md5,SH2Q29LF,same,script,present,matched by pdf_md5
+user,DSDKQKED,book,0,none,,,script,,
+user,DUACK58L,document,1,none,,none,script,,
+user,DVFTNGL3,journalArticle,1,none,,none,script,,
+user,DVRWUZUY,attachment,0,title,HHKZUBII,same,script,present,matched by title
+user,DX3EDCDZ,report,0,none,,,script,,
+user,DZNB6TWE,journalArticle,1,pdf_md5,KVBB5YHK,same,script,present,matched by pdf_md5
+user,E2H87NTD,attachment,1,none,,none,script,,
+user,E2TW9UDJ,journalArticle,1,none,,none,script,,
+user,E8ALVY93,attachment,0,title,GUPNGQIF,same,script,present,matched by title
+user,E8MIKITP,document,1,pdf_md5,7UX9T7RQ,same,script,present,matched by pdf_md5
+user,E9SUJTCT,attachment,1,pdf_md5,MYHDLARR,same,script,present,matched by pdf_md5
+user,E9VBJ36B,journalArticle,1,pdf_md5,UDMV7N4V,same,script,present,matched by pdf_md5
+user,EB7PQW8H,conferencePaper,1,pdf_md5,MWMTV4UZ,same,script,present,matched by pdf_md5
+user,EB8PNP45,webpage,0,title,TCPJC9LK,same,script,present,matched by title
+user,ECSJ6ATK,journalArticle,1,none,,none,script,,
+user,EFTJY9EX,journalArticle,1,none,,none,script,,
+user,EGMKUKGU,presentation,1,pdf_md5,BVARNETS,same,script,present,matched by pdf_md5
+user,EJTDEMEI,book,1,pdf_md5,SBF6YKSV,same,script,present,matched by pdf_md5
+user,ELEVATQ8,journalArticle,1,title,C6T4RPBK,other,script,present,matched by title
+user,ENK4FRVX,document,1,pdf_md5,DJICRXNN,same,script,present,matched by pdf_md5
+user,EQ4YXWWS,journalArticle,1,pdf_md5,BD8JM2JR,same,script,present,matched by pdf_md5
+user,EQGMK56W,attachment,0,title,ZTBTKYB3,same,script,present,matched by title
+user,ERTAY5Y8,journalArticle,1,none,,none,script,,
+user,EU4I7PJF,attachment,1,none,,none,script,,
+user,EU69TEH8,journalArticle,0,doi,CV326TJS,same,script,present,matched by doi
+user,EYPHU9E9,journalArticle,1,none,,none,script,,
+user,F24FHL8E,journalArticle,1,none,,none,script,,
+user,F3MWEJMW,webpage,1,pdf_md5,4SC32VNM,same,script,present,matched by pdf_md5
+user,F47GRCSK,document,1,pdf_md5,YN95Z6EU,same,script,present,matched by pdf_md5
+user,F6BX8FMF,journalArticle,1,doi,XT8HKKYW,other,script,present,matched by doi
+user,F93MF2V8,attachment,1,none,,none,script,,
+user,F9FA9ZCV,attachment,1,pdf_md5,TXLDGMVI,same,script,present,matched by pdf_md5
+user,FAAD7QZF,journalArticle,1,pdf_md5,97ZNBXZH,same,script,present,matched by pdf_md5
+user,FBKKU8I7,attachment,1,none,,none,script,,
+user,FBNGNDPS,report,0,none,,,script,,
+user,FBX3PM5W,webpage,0,none,,,script,,
+user,FDFZGBL7,journalArticle,1,pdf_md5,LDWFDTHI,same,script,present,matched by pdf_md5
+user,FDNQSXGX,journalArticle,1,pdf_md5,ABIVBUBS,same,script,present,matched by pdf_md5
+user,FISW2PTR,journalArticle,1,none,,none,script,,
+user,FKABGJCA,journalArticle,1,pdf_md5,IQD6MYNM,same,script,present,matched by pdf_md5
+user,FKD6YVXN,webpage,0,title,UEX54VUS,same,script,present,matched by title
+user,FKZDQ79G,attachment,1,none,,none,script,,
+user,FPWC99YI,document,1,pdf_md5,FG7SAHV7,same,script,present,matched by pdf_md5
+user,FQAEQN6B,attachment,0,title,B493PK83,same,script,present,matched by title
+user,FQZGV92A,attachment,1,pdf_md5,GYLHLL2E,same,script,present,matched by pdf_md5
+user,FT3Q563K,journalArticle,1,title,RPTU3R9U,none,script,present,matched by title
+user,FT6DBVH6,document,1,pdf_md5,G47BESSB,same,script,present,matched by pdf_md5
+user,FUB8I6M3,document,1,title,72X5V4XA,part,script,present,matched by title
+user,FUVXEFCW,journalArticle,1,pdf_md5,GE6GXQ8Q,same,script,present,matched by pdf_md5
+user,FV6V2RLH,attachment,1,pdf_md5,NXRNLED4,same,script,present,matched by pdf_md5
+user,FVJ3I5WA,webpage,1,none,,none,script,,
+user,FVKZ4Q88,attachment,1,none,,none,script,,
+user,FWNNGMRS,attachment,0,title,NL9FH8AW,same,script,present,matched by title
+user,FZCC8DUL,journalArticle,1,pdf_md5,MN57YIWC,same,script,present,matched by pdf_md5
+user,FZQILKHL,journalArticle,1,pdf_md5,G2QCCR4X,same,script,present,matched by pdf_md5
+user,G23PWR7Z,journalArticle,2,none,,none,script,,
+user,G3A2QJ5K,webpage,0,none,,,script,,
+user,G3BF5FS5,attachment,0,title,65XKGQUX,same,script,present,matched by title
+user,G52SAY4L,journalArticle,1,pdf_md5,2MEBJ6QF,same,script,present,matched by pdf_md5
+user,G6Q9YIJD,attachment,1,none,,none,script,,
+user,G8CX37MM,book,0,none,,,script,,
+user,G8HS2JKV,webpage,0,title,M8TEEW65,,script,present,matched by title
+user,G9TPLUKE,report,0,none,,,script,,
+user,GAME7YTJ,webpage,0,none,,,script,,
+user,GEGZLQ2B,attachment,1,pdf_md5,7346GZXL,same,script,present,matched by pdf_md5
+user,GIW6A8KI,journalArticle,1,pdf_md5,AENMCUT2,same,script,present,matched by pdf_md5
+user,GJ6BUU7K,report,0,none,,,script,,
+user,GJ8FNI9S,journalArticle,1,pdf_md5,FUB9DG65,same,script,present,matched by pdf_md5
+user,GJYVTP74,webpage,0,title,45A2KH32,same,script,present,matched by title
+user,GKD85IDA,webpage,1,pdf_md5,YGAIL5YD,same,script,present,matched by pdf_md5
+user,GLSI87EQ,journalArticle,1,pdf_md5,HNKJMZDZ,same,script,present,matched by pdf_md5
+user,GMV3PP27,attachment,1,none,,none,script,,
+user,GPBWBTKG,report,0,none,,,script,,
+user,GPQWRYX7,document,1,pdf_md5,VDT8YQJT,same,script,present,matched by pdf_md5
+user,GQA9T49E,attachment,1,none,,none,script,,
+user,GRT4GGHM,attachment,1,pdf_md5,8F47V5LQ,same,script,present,matched by pdf_md5
+user,GSCKKLMC,attachment,1,pdf_md5,FYP5X6VS,same,script,present,matched by pdf_md5
+user,GSLRGWNG,journalArticle,1,pdf_md5,TBREH2PW,same,script,present,matched by pdf_md5
+user,GTMUAT73,attachment,0,title,VP68X2RU,same,script,present,matched by title
+user,GUDKRFUL,journalArticle,1,pdf_md5,PV9B3WPN,same,script,present,matched by pdf_md5
+user,GUXQDZJ4,webpage,0,title,7FCMQLLM,same,script,present,matched by title
+user,GVJIU4AW,journalArticle,0,none,,,script,,
+user,GW6L8JLV,journalArticle,0,none,,,script,,
+user,GWAITVER,webpage,0,title,UT6P9JGR,same,script,present,matched by title
+user,GYB2CZQU,book,0,none,,,script,,
+user,GZ9MMC9W,attachment,1,pdf_md5,2YZHSGEZ,same,script,present,matched by pdf_md5
+user,GZ9N5PWS,videoRecording,0,none,,,script,,
+user,GZFMZ7JT,journalArticle,1,pdf_md5,SPM2C4XS,same,script,present,matched by pdf_md5
+user,GZQJ6A43,document,1,pdf_md5,A4GGAMUF,same,script,present,matched by pdf_md5
+user,H3HJEHVG,attachment,1,none,,none,script,,
+user,H53J8XS7,webpage,0,none,,,script,,
+user,H5P58VD4,report,0,none,,,script,,
+user,H69HFSVK,report,0,none,,,script,,
+user,H6LAXHGL,attachment,1,pdf_md5,VVKKPSWG,same,script,present,matched by pdf_md5
+user,H7E4ZM2C,attachment,0,none,,none,script,,
+user,HADYRVY4,journalArticle,1,title,SQZTWR97,none,script,present,matched by title
+user,HAWSVIZN,attachment,1,pdf_md5,FWLGF7HM,same,script,present,matched by pdf_md5
+user,HAWW7G56,document,1,title,IU42WVBF,other,script,present,matched by title
+user,HBEC6PP5,attachment,1,none,,none,script,,
+user,HDBC83VY,report,0,none,,,script,,
+user,HEK5NZ7W,attachment,1,pdf_md5,WBNHSFSJ,same,script,present,matched by pdf_md5
+user,HFEL9B4Y,journalArticle,1,pdf_md5,YR9NQH5J,same,script,present,matched by pdf_md5
+user,HFG6RNIL,book,0,none,,,script,,
+user,HGZE32KQ,webpage,1,pdf_md5,2EME4R4G,same,script,present,matched by pdf_md5
+user,HHA43HL8,journalArticle,1,none,,none,script,,
+user,HHHG5ZVY,document,1,pdf_md5,QHXUHDB8,same,script,present,matched by pdf_md5
+user,HKEBN9WA,report,0,none,,,script,,
+user,HNNGYAXZ,webpage,0,none,,none,script,,
+user,HPVII22D,journalArticle,1,pdf_md5,MZERNA3N,same,script,present,matched by pdf_md5
+user,HR9U3Q9U,journalArticle,1,pdf_md5,J35XH4AH,same,script,present,matched by pdf_md5
+user,HTRXLMML,journalArticle,1,pdf_md5,GDIJBGB8,same,script,present,matched by pdf_md5
+user,HV6BIWMI,attachment,0,title,AC6SL5RC,same,script,present,matched by title
+user,HV9ZYKK4,journalArticle,1,none,,none,script,,
+user,HWISQPJE,attachment,1,none,,none,script,,
+user,HY4Z3X46,document,1,pdf_md5,P4ZI2T3R,same,script,present,matched by pdf_md5
+user,I24BNLZW,attachment,1,none,,none,script,,
+user,I4T2C7IT,journalArticle,1,pdf_md5,73MUGJDT,same,script,present,matched by pdf_md5
+user,I5AKDDEA,attachment,1,none,,none,script,,
+user,I779DHZT,journalArticle,1,none,,none,script,,
+user,I7T2AEIN,journalArticle,1,pdf_md5,XIGKHSTT,same,script,present,matched by pdf_md5
+user,I8AJQEKR,report,0,none,,,script,,
+user,I93Q6N3F,journalArticle,1,pdf_md5,Y2RNV5B8,same,script,present,matched by pdf_md5
+user,I9E8KT2S,journalArticle,1,pdf_md5,4DD7RSW2,same,script,present,matched by pdf_md5
+user,IAMDMLEG,book,0,none,,,script,,
+user,ICPG8YVA,attachment,1,pdf_md5,MUEUKAJ4,same,script,present,matched by pdf_md5
+user,ID6E65EH,journalArticle,1,pdf_md5,83BZGZ7R,same,script,present,matched by pdf_md5
+user,IDGHTGQ9,attachment,1,pdf_md5,ESVVNCX6,same,script,present,matched by pdf_md5
+user,IEL3BBXF,attachment,1,pdf_md5,DA6WIULQ,same,script,present,matched by pdf_md5
+user,IELY92EP,report,0,none,,,script,,
+user,IFQJT4NN,attachment,0,title,CVKV7VTZ,same,script,present,matched by title
+user,IKI3HSX3,report,1,pdf_md5,BGSJY8N2,same,script,present,matched by pdf_md5
+user,ILPWNXA5,report,0,none,,,script,,
+user,IN2FJ37R,document,0,title,ETANNNFY,,script,present,matched by title
+user,IN52N959,attachment,0,title,YBA62K4N,same,script,present,matched by title
+user,ITPPVWGS,document,1,pdf_md5,IIDJ9N8M,same,script,present,matched by pdf_md5
+user,IVH2MUN4,journalArticle,1,pdf_md5,PS64VIQI,same,script,present,matched by pdf_md5
+user,IWDSC5IE,report,0,title,A3VR5X2P,,script,present,matched by title
+user,IZLMGSFG,journalArticle,1,pdf_md5,9AVPA8AI,same,script,present,matched by pdf_md5
+user,J3LGWN4W,report,0,none,,,script,,
+user,J4LQURQP,journalArticle,2,pdf_md5,GCYGS3YL,same,script,present,matched by pdf_md5
+user,J4RLAD28,report,0,none,,,script,,
+user,J4UETJXL,journalArticle,1,none,,none,script,,
+user,J8PMUC6I,attachment,1,pdf_md5,JLUWLL8U,same,script,present,matched by pdf_md5
+user,J9LDLLH2,webpage,0,title,JYIWSX6E,same,script,present,matched by title
+user,JAMY6QBC,attachment,1,pdf_md5,9H774EQ4,same,script,present,matched by pdf_md5
+user,JBGT9WVR,document,1,title,ZSVGE29T,none,script,present,matched by title
+user,JECCI66E,attachment,1,pdf_md5,7N96YPPA,same,script,present,matched by pdf_md5
+user,JFFAJWDW,document,1,pdf_md5,9X2YUIGR,same,script,present,matched by pdf_md5
+user,JFP4RSVI,attachment,0,title,8RGY99HV,same,script,present,matched by title
+user,JJSGVVUV,document,1,pdf_md5,Z344ZXTD,same,script,present,matched by pdf_md5
+user,JJUZ5S6I,journalArticle,1,pdf_md5,BD8JM2JR,same,script,present,matched by pdf_md5
+user,JLXXTV7R,report,0,none,,,script,,
+user,JLYQ73BM,attachment,1,pdf_md5,QTZ4WCIU,same,script,present,matched by pdf_md5
+user,JNECYIFB,journalArticle,1,pdf_md5,97ZNBXZH,same,script,present,matched by pdf_md5
+user,JPAG2DQI,report,0,none,,,script,,
+user,JQDQQJDL,report,1,pdf_md5,9CKC9KTU,same,script,present,matched by pdf_md5
+user,JQNX4AZZ,report,0,none,,,script,,
+user,JRD6KT4W,journalArticle,1,doi,CUVWXS9Q,other,script,present,matched by doi
+user,JSBMEFWQ,journalArticle,1,pdf_md5,I2NQHH2N,same,script,present,matched by pdf_md5
+user,JV7KQBFT,attachment,1,pdf_md5,LHDYM8NU,same,script,present,matched by pdf_md5
+user,JY6ZN9RI,journalArticle,0,doi,975KKEYV,,script,present,matched by doi
+user,K5HXEXV9,attachment,0,title,99WVHD8Q,same,script,present,matched by title
+user,K7BIKHDY,report,0,none,,,script,,
+user,K7KM7YAH,attachment,0,title,779W5PZH,same,script,present,matched by title
+user,K7RTS7SN,journalArticle,1,doi,TQ7H44WG,other,script,present,matched by doi
+user,K92QXM9A,attachment,0,title,3JVZ84HY,same,script,present,matched by title
+user,K948ASZQ,attachment,0,title,6W63GNGN,same,script,present,matched by title
+user,K9NU45NB,journalArticle,1,pdf_md5,CTA6HRH4,same,script,present,matched by pdf_md5
+user,KB845CXQ,journalArticle,0,none,,,script,,
+user,KCWXFDWX,webpage,0,title,KYIAGHEM,,script,present,matched by title
+user,KD4NRF3P,attachment,0,title,D7Y6UB5A,same,script,present,matched by title
+user,KDG32ZW4,attachment,0,title,LTVG4E62,same,script,present,matched by title
+user,KE6EWVJA,report,0,none,,,script,,
+user,KERWB2DP,journalArticle,1,pdf_md5,3XFEFP3L,same,script,present,matched by pdf_md5
+user,KF22KNWA,report,0,none,,,script,,
+user,KGH8MM54,document,0,title,5EWXSR9X,other,script,present,matched by title
+user,KGZ2RUYI,journalArticle,1,none,,none,script,,
+user,KHFFKJ23,attachment,1,pdf_md5,AIPHGBBN,same,script,present,matched by pdf_md5
+user,KHRI3JZZ,journalArticle,1,none,,none,script,,
+user,KK8R88SY,attachment,1,pdf_md5,4FTIMHVQ,same,script,present,matched by pdf_md5
+user,KLK78XXT,journalArticle,5,pdf_md5,5MDDIF4S,part,script,present,matched by pdf_md5
+user,KM393YCR,journalArticle,1,pdf_md5,5ZCGHZVA,same,script,present,matched by pdf_md5
+user,KM3FM377,journalArticle,1,pdf_md5,VUZ54HYP,same,script,present,matched by pdf_md5
+user,KMFZ3ZU2,journalArticle,1,pdf_md5,9P3PKWBA,same,script,present,matched by pdf_md5
+user,KPS5BVES,journalArticle,0,none,,,script,,
+user,KPXKB929,attachment,1,pdf_md5,QWESQAUP,same,script,present,matched by pdf_md5
+user,KRGB7AYU,attachment,0,none,,none,script,,
+user,KRI3S2X6,webpage,0,none,,none,script,,
+user,KS2IV6PC,document,1,title,I44TTT4S,other,script,present,matched by title
+user,KU9H3I24,attachment,1,pdf_md5,UR2BUM7I,same,script,present,matched by pdf_md5
+user,KUT88YVA,journalArticle,1,none,,none,script,,
+user,KVJURC74,attachment,1,pdf_md5,5Y5LC9FJ,same,script,present,matched by pdf_md5
+user,KYH7N9VM,attachment,1,pdf_md5,RKXJJB56,same,script,present,matched by pdf_md5
+user,KZ2JRGDC,document,1,pdf_md5,PB8T4E4I,same,script,present,matched by pdf_md5
+user,L4H95T4E,journalArticle,1,pdf_md5,ZB8AQFH5,same,script,present,matched by pdf_md5
+user,L4VWL7DI,webpage,1,none,,none,script,,
+user,L63H3SXH,webpage,1,pdf_md5,YQE6M3TZ,same,script,present,matched by pdf_md5
+user,L6QGTNC3,attachment,1,pdf_md5,5EVDU5DA,same,script,present,matched by pdf_md5
+user,L7AA2Z8Y,attachment,1,pdf_md5,RBHP4I2N,same,script,present,matched by pdf_md5
+user,L7SMVF9C,webpage,1,pdf_md5,EXU6RSVG,same,script,present,matched by pdf_md5
+user,LCZJLFQY,journalArticle,1,pdf_md5,ZKAL7WYT,same,script,present,matched by pdf_md5
+user,LDEH9YMD,report,0,none,,,script,,
+user,LDGUG6K3,webpage,0,title,2YD43L8B,,script,present,matched by title
+user,LDUVJ9E4,journalArticle,1,pdf_md5,JUNBXVZ8,same,script,present,matched by pdf_md5
+user,LFG7DHQB,attachment,1,pdf_md5,A7N3MH9P,same,script,present,matched by pdf_md5
+user,LFHVN2XX,attachment,1,pdf_md5,FBN8LWJ3,same,script,present,matched by pdf_md5
+user,LGTNLGTI,document,2,pdf_md5,RKXJJB56,part,script,present,matched by pdf_md5
+user,LL2KVAEE,journalArticle,1,pdf_md5,ACMGHUUJ,same,script,present,matched by pdf_md5
+user,LMLQ27U6,attachment,1,pdf_md5,A4A9E8HD,same,script,present,matched by pdf_md5
+user,LS726JG5,book,1,pdf_md5,3Z72BJKM,same,script,present,matched by pdf_md5
+user,LSA5IRJX,journalArticle,1,pdf_md5,33HSHT3E,same,script,present,matched by pdf_md5
+user,LVSM4B6X,attachment,1,pdf_md5,3BUTF2YJ,same,script,present,matched by pdf_md5
+user,LWLYS9XT,webpage,1,none,,none,script,,
+user,LX8KPB2E,journalArticle,1,pdf_md5,AH7D2399,same,script,present,matched by pdf_md5
+user,LXYHU3GL,journalArticle,1,pdf_md5,IDPW9C9S,same,script,present,matched by pdf_md5
+user,LZ6CSRYV,journalArticle,1,pdf_md5,82ZCVWIW,same,script,present,matched by pdf_md5
+user,M362D2NY,journalArticle,1,none,,none,script,,
+user,M3JUL6K3,journalArticle,1,none,,none,script,,
+user,M3NATUMP,report,1,title,8UFBMC3S,none,script,present,matched by title
+user,M4K25Z5F,attachment,0,title,F4KBB4Z3,same,script,present,matched by title
+user,M7ZT9JQ8,report,0,none,,,script,,
+user,M98PCJ5H,attachment,1,pdf_md5,FA2BLTY4,same,script,present,matched by pdf_md5
+user,M9D2879S,journalArticle,1,pdf_md5,FENLQMJC,same,script,present,matched by pdf_md5
+user,MCG2SVVI,attachment,1,none,,none,script,,
+user,MCJ4MWNV,webpage,0,none,,none,script,,
+user,MCWYXC6G,attachment,1,pdf_md5,S44GJ3IL,same,script,present,matched by pdf_md5
+user,MD27ZWBB,attachment,0,title,GY2YXSMW,same,script,present,matched by title
+user,MDNYS47V,book,0,none,,,script,,
+user,MG7D9AT6,document,0,none,,,script,,
+user,MGMTRWFP,journalArticle,1,pdf_md5,KR6GI76C,same,script,present,matched by pdf_md5
+user,MH32WGDQ,journalArticle,1,none,,none,script,,
+user,MHA36XHM,report,0,none,,,script,,
+user,MIP3ZSEV,attachment,1,pdf_md5,DVGDYV3I,same,script,present,matched by pdf_md5
+user,MJ6RNGMG,report,0,none,,,script,,
+user,MJZDFTJB,attachment,1,pdf_md5,5YY6AS36,same,script,present,matched by pdf_md5
+user,MKNQK7VL,journalArticle,0,title,MCQSWFFV,same,script,present,matched by title
+user,MLIQA6SG,attachment,1,pdf_md5,X3DNAHYF,same,script,present,matched by pdf_md5
+user,MMTJEDJI,journalArticle,1,none,,none,script,,
+user,MNCDGSNN,attachment,1,pdf_md5,Y9DR242I,same,script,present,matched by pdf_md5
+user,MQ4FS3BS,journalArticle,1,pdf_md5,JQAEUJDF,same,script,present,matched by pdf_md5
+user,MQ79HL2D,journalArticle,1,title,3WIHBEAT,none,script,present,matched by title
+user,MQLJYVY4,journalArticle,0,none,,,script,,
+user,MRAJSIXA,report,0,none,,,script,,
+user,MS9LA2IY,attachment,0,none,,,script,,
+user,MTIW3SK4,journalArticle,1,doi,MD7D8CDK,none,script,present,matched by doi
+user,MUEQ6Z5M,attachment,0,title,ZJGRFQ4K,same,script,present,matched by title
+user,MWX2TRLF,journalArticle,1,pdf_md5,8JAKYYMY,same,script,present,matched by pdf_md5
+user,N37WWW4G,report,0,none,,,script,,
+user,N3FIFYV9,attachment,0,title,4GSMRVB3,same,script,present,matched by title
+user,N4WNUKSX,attachment,0,title,J8NPZ53F,same,script,present,matched by title
+user,N7QNZVCY,journalArticle,1,pdf_md5,AXSUBBYH,same,script,present,matched by pdf_md5
+user,N8L3TUWG,attachment,1,none,,none,script,,
+user,N8QBBKVL,webpage,0,title,S5LHNWAW,,script,present,matched by title
+user,NALWQR4E,journalArticle,1,pdf_md5,UV42GRW3,same,script,present,matched by pdf_md5
+user,NB6IBZUK,journalArticle,1,none,,none,script,,
+user,NBT6KBRH,attachment,0,title,6KNBG5IG,same,script,present,matched by title
+user,NCHA4TM8,journalArticle,1,none,,none,script,,
+user,NCIEQJAF,journalArticle,1,none,,none,script,,
+user,NCL9YIXB,webpage,2,pdf_md5,XYITAWFC,same,script,present,matched by pdf_md5
+user,NGD3432J,webpage,0,none,,,script,,
+user,NK7UC87J,document,1,none,,none,script,,
+user,NKHA4TAB,attachment,1,pdf_md5,4LHVVFZT,same,script,present,matched by pdf_md5
+user,NN5AH3GH,journalArticle,1,pdf_md5,9KCF25QL,same,script,present,matched by pdf_md5
+user,NNIXQSSZ,webpage,0,title,F3VR3UYT,same,script,present,matched by title
+user,NPEIKTZJ,report,0,none,,,script,,
+user,NPKFMCD6,document,1,pdf_md5,6NS679SX,same,script,present,matched by pdf_md5
+user,NRLRJ2PJ,journalArticle,1,pdf_md5,WYGYVUD5,same,script,present,matched by pdf_md5
+user,NTGNXYKE,journalArticle,1,none,,none,script,,
+user,NV2LXPJA,document,1,pdf_md5,4NG236RK,same,script,present,matched by pdf_md5
+user,NVSVM68U,attachment,1,pdf_md5,YMDRL9E5,same,script,present,matched by pdf_md5
+user,NWWKIYKE,webpage,0,none,,,script,,
+user,NXSE5SP8,report,0,title,S2Z6BYQB,,script,present,matched by title
+user,P2BW4CZ8,journalArticle,1,pdf_md5,D5WP9N45,same,script,present,matched by pdf_md5
+user,P42EDUS4,journalArticle,1,pdf_md5,7NT8KRKN,same,script,present,matched by pdf_md5
+user,P57F8TMR,journalArticle,1,pdf_md5,EQYHP564,same,script,present,matched by pdf_md5
+user,P5AJ2RRG,journalArticle,1,pdf_md5,V99NSE84,same,script,present,matched by pdf_md5
+user,P6YRDZDN,journalArticle,1,pdf_md5,7JEFD442,same,script,present,matched by pdf_md5
+user,P7TCWCXH,attachment,1,pdf_md5,WDM7FSZE,same,script,present,matched by pdf_md5
+user,P838I7ZS,bookSection,0,none,,none,script,,
+user,P9F6PNEE,book,1,none,,none,script,,
+user,P9NY4FF3,journalArticle,1,doi,8NWZU2SD,other,script,present,matched by doi
+user,PA8F8RSG,journalArticle,1,pdf_md5,CFQ8DMLR,same,script,present,matched by pdf_md5
+user,PC5R643G,attachment,0,title,JG7CU2V2,same,script,present,matched by title
+user,PCJ89RF4,journalArticle,0,title,DGALA8B5,same,script,present,matched by title
+user,PCR6G7RA,document,1,pdf_md5,B6BSYDZ9,same,script,present,matched by pdf_md5
+user,PDMMKMFS,journalArticle,1,title,VXL5QAQX,none,script,present,matched by title
+user,PEKN6VLJ,document,1,none,,none,script,,
+user,PFFYRXIU,report,0,none,,,script,,
+user,PJ77FUEA,report,1,title,D57TFF82,none,script,present,matched by title
+user,PMR22VW6,journalArticle,1,pdf_md5,SALHZ8QL,same,script,present,matched by pdf_md5
+user,PRMFWUZM,journalArticle,1,pdf_md5,TSDA4KVV,same,script,present,matched by pdf_md5
+user,PTKR4B85,attachment,1,none,,none,script,,
+user,PU6JLH2T,conferencePaper,1,pdf_md5,DU9BE4IM,same,script,present,matched by pdf_md5
+user,PU8KU7UZ,report,0,none,,,script,,
+user,PVINE62N,journalArticle,1,pdf_md5,XNC5A95B,same,script,present,matched by pdf_md5
+user,PWXFAXLA,document,1,pdf_md5,PT2JWMRW,same,script,present,matched by pdf_md5
+user,PXV8NRCJ,journalArticle,1,none,,none,script,,
+user,PY89GSJR,document,1,pdf_md5,4E5AQED3,same,script,present,matched by pdf_md5
+user,PYJYL6ER,attachment,0,title_prefix,6KNBG5IG,other,script,present,matched by title_prefix
+user,Q3DYA4K9,webpage,0,title,WZ8K96D7,,script,present,matched by title
+user,Q5IVB2GL,document,1,pdf_md5,KTR2YYN2,same,script,present,matched by pdf_md5
+user,Q5WA6N2M,journalArticle,1,none,,none,script,,
+user,Q5X5W3NX,report,0,none,,,script,,
+user,Q692J56D,attachment,1,none,,none,script,,
+user,Q6CNLUP9,document,1,pdf_md5,YP5W29DJ,same,script,present,matched by pdf_md5
+user,Q8QU757P,attachment,1,pdf_md5,P7URVARM,same,script,present,matched by pdf_md5
+user,Q9G65DBU,journalArticle,0,none,,,script,,
+user,QAR4BR8R,attachment,0,title,GE7NEM7Y,same,script,present,matched by title
+user,QBQ9WSD3,attachment,1,pdf_md5,ESQHRDNG,same,script,present,matched by pdf_md5
+user,QBQIPLCF,book,1,pdf_md5,3QVAYLMY,same,script,present,matched by pdf_md5
+user,QF25ZCWA,journalArticle,1,pdf_md5,AS7F7T6I,same,script,present,matched by pdf_md5
+user,QHHYAAFJ,attachment,1,none,,none,script,,
+user,QIJEDW3C,report,0,none,,,script,,
+user,QKLHBFV2,journalArticle,1,pdf_md5,PCRKX9ZC,same,script,present,matched by pdf_md5
+user,QKPATY52,attachment,0,title,XUHIYY9S,same,script,present,matched by title
+user,QKYPVYU8,report,0,none,,,script,,
+user,QM2RYZGS,document,0,title,E6KIASWB,,script,present,matched by title
+user,QM5DUYUX,attachment,1,pdf_md5,8VESC3YR,same,script,present,matched by pdf_md5
+user,QN4Z64DW,journalArticle,1,pdf_md5,35H6XHAP,same,script,present,matched by pdf_md5
+user,QNHJDIYE,webpage,1,title,AHE9BFQQ,other,script,present,matched by title
+user,QR6WTF96,attachment,1,none,,none,script,,
+user,QS7RYH7Q,document,1,title,FT474WYD,none,script,present,matched by title
+user,QSEBALUA,journalArticle,1,pdf_md5,93GQHBGL,same,script,present,matched by pdf_md5
+user,QSXPARGM,journalArticle,1,pdf_md5,QCUTCKS7,same,script,present,matched by pdf_md5
+user,QTIS93RB,attachment,1,pdf_md5,9CKC9KTU,same,script,present,matched by pdf_md5
+user,QUPPA35H,book,1,pdf_md5,A9MAQ3ZL,same,script,present,matched by pdf_md5
+user,QVU2ISR6,journalArticle,1,title,HKNUCIQA,none,script,present,matched by title
+user,QWW2ZMYJ,webpage,0,title,JXHRU58C,same,script,present,matched by title
+user,QXQ2FAQ5,attachment,0,title,VAETZMIV,same,script,present,matched by title
+user,QY93C3WQ,journalArticle,1,pdf_md5,VIR8K4QM,same,script,present,matched by pdf_md5
+user,R27Q2CRG,report,0,none,,,script,,
+user,R2R7MNWR,journalArticle,1,pdf_md5,5RK97MSL,same,script,present,matched by pdf_md5
+user,R3HE3N53,attachment,0,title,K36IZGA4,same,script,present,matched by title
+user,R52APY2J,report,0,none,,,script,,
+user,R6NTAWP7,videoRecording,0,title,QM5MPWK2,,script,present,matched by title
+user,R7GJBUWI,report,0,none,,,script,,
+user,R7XT5U7C,attachment,1,pdf_md5,5XDT6WE8,same,script,present,matched by pdf_md5
+user,R8UHF4QK,journalArticle,1,pdf_md5,LQHK97UA,same,script,present,matched by pdf_md5
+user,R9AF74PZ,journalArticle,1,pdf_md5,LDKEGLGR,same,script,present,matched by pdf_md5
+user,RC3DFR66,attachment,1,pdf_md5,92VN9YLW,same,script,present,matched by pdf_md5
+user,RCTEYLHY,webpage,0,none,,,script,,
+user,RE4WPXYN,report,0,none,,,script,,
+user,RHU85EZE,journalArticle,1,pdf_md5,C3JZ2A8T,same,script,present,matched by pdf_md5
+user,RHYM6ZPE,book,0,none,,,script,,
+user,RKMYJ4KH,attachment,1,pdf_md5,S483IIUY,same,script,present,matched by pdf_md5
+user,RLQ3V5DN,attachment,1,pdf_md5,TE8CT29G,same,script,present,matched by pdf_md5
+user,RMRR5FTT,book,1,title,Z8QAMA2U,other,script,present,matched by title
+user,RN2Z24SM,attachment,0,title,YPFL8V7D,same,script,present,matched by title
+user,RQV6F8EX,document,1,pdf_md5,9SBGJZYD,same,script,present,matched by pdf_md5
+user,RSK8HWT3,webpage,1,title,82YPVUUW,none,script,present,matched by title
+user,RT3DN2N2,document,1,title,2DFMCG9L,other,script,present,matched by title
+user,RW28S6FK,document,1,none,,none,script,,
+user,RXL4K3V3,document,1,pdf_md5,FAZDJFTL,same,script,present,matched by pdf_md5
+user,RXTTGWZP,attachment,1,pdf_md5,MKW8H5A9,same,script,present,matched by pdf_md5
+user,RXYXRZ2K,document,1,title,CHH7VZR9,none,script,present,matched by title
+user,RZ4AH385,document,1,title,AQQGPKSX,other,script,present,matched by title
+user,RZYJBD67,document,1,none,,none,script,,
+user,S2BM2C9H,journalArticle,1,pdf_md5,HH8MCD98,same,script,present,matched by pdf_md5
+user,S4FTS4TR,attachment,0,title,5AMA8ZTQ,same,script,present,matched by title
+user,S4GPLWR4,webpage,1,pdf_md5,CCGBDHSN,same,script,present,matched by pdf_md5
+user,S4L7KK5N,report,0,none,,,script,,
+user,S4X8ATYT,document,1,pdf_md5,QGSXINVA,same,script,present,matched by pdf_md5
+user,S6ZH3X6M,book,1,title,HNUI9PKQ,other,script,present,matched by title
+user,S7J8QHZB,journalArticle,1,none,,none,script,,
+user,S89LTGGM,document,1,pdf_md5,YLVBU4ZF,same,script,present,matched by pdf_md5
+user,S9SRTELS,journalArticle,1,pdf_md5,K6TKXDMJ,same,script,present,matched by pdf_md5
+user,SBR2JAPE,attachment,1,pdf_md5,YDEGM3DD,same,script,present,matched by pdf_md5
+user,SJPLRIHG,attachment,1,pdf_md5,TYSISUBN,same,script,present,matched by pdf_md5
+user,SKBRGSZN,attachment,1,none,,none,script,,
+user,SKHWWN59,report,0,none,,,script,,
+user,SM76FBLM,report,0,none,,,script,,
+user,SMY44NC8,journalArticle,1,pdf_md5,TK4PDDE2,same,script,present,matched by pdf_md5
+user,SRWK9K4X,journalArticle,1,none,,none,script,,
+user,SSYALXLN,journalArticle,1,doi,MD7D8CDK,none,script,present,matched by doi
+user,SV7E75H5,attachment,1,pdf_md5,CK9IWYUW,same,script,present,matched by pdf_md5
+user,SVUD4JWM,journalArticle,1,pdf_md5,B389Y2M5,same,script,present,matched by pdf_md5
+user,SWA3977P,attachment,0,title,8Q4JIT8J,same,script,present,matched by title
+user,SWG2AITX,attachment,1,pdf_md5,ZY4HI3PW,same,script,present,matched by pdf_md5
+user,SY3MJ5Y3,report,0,none,,,script,,
+user,SY4LH77U,journalArticle,1,title,YDHYE9V9,other,script,present,matched by title
+user,SYJ4ZMYG,report,0,none,,,script,,
+user,SYZXIDJQ,document,1,pdf_md5,MH6NNSIJ,same,script,present,matched by pdf_md5
+user,SZ69JM2H,attachment,0,title,UPGNBLL5,same,script,present,matched by title
+user,T2FI2J3R,attachment,1,pdf_md5,NBJ6V7AE,same,script,present,matched by pdf_md5
+user,T3D7288J,film,0,title,XZQXIDEU,,script,present,matched by title
+user,T4FXXCIX,report,0,none,,,script,,
+user,T5J9U2XX,journalArticle,0,none,,,script,,
+user,T5L9YGAY,journalArticle,1,none,,none,script,,
+user,TALGABRA,journalArticle,1,pdf_md5,AUXINE2N,same,script,present,matched by pdf_md5
+user,TBNDZFIN,journalArticle,1,pdf_md5,7LVQTXQY,same,script,present,matched by pdf_md5
+user,TDIK4CTT,report,0,none,,,script,,
+user,TDXMFMIY,attachment,1,pdf_md5,JDBISW5S,same,script,present,matched by pdf_md5
+user,TFKYJGJT,journalArticle,1,pdf_md5,RUAL8L5I,same,script,present,matched by pdf_md5
+user,TGCQZ2DB,document,0,title,HV6E4QGD,,script,present,matched by title
+user,TGHTM9G7,report,0,none,,,script,,
+user,TGRQB6HA,book,1,pdf_md5,MYHDLARR,same,script,present,matched by pdf_md5
+user,TMDLAW6Y,attachment,1,none,,none,script,,
+user,TMIWFNNG,journalArticle,0,none,,,script,,
+user,TMJEQH8K,journalArticle,1,none,,none,script,,
+user,TNPHLGFN,journalArticle,1,pdf_md5,5X6VF6GJ,same,script,present,matched by pdf_md5
+user,TPLAL4DE,report,1,pdf_md5,KMHYEB7N,same,script,present,matched by pdf_md5
+user,TQVQTTPW,attachment,1,pdf_md5,6LB5K6R7,same,script,present,matched by pdf_md5
+user,TRUXQK2S,book,1,title,6VNHHJQ3,other,script,present,matched by title
+user,TS5J6G4E,document,0,title,JXHRU58C,other,script,present,matched by title
+user,TSGBCV4X,report,0,none,,,script,,
+user,TTFMAYID,journalArticle,1,pdf_md5,BAB7M8A8,same,script,present,matched by pdf_md5
+user,TTP9UHJ8,attachment,1,pdf_md5,F4AKK2SD,same,script,present,matched by pdf_md5
+user,TUCMRSQ5,report,0,none,,,script,,
+user,TVX6238H,attachment,1,pdf_md5,ESQHRDNG,same,script,present,matched by pdf_md5
+user,TXJWLZXR,book,0,none,,,script,,
+user,TZBJ556D,report,0,none,,,script,,
+user,U3FJD79N,journalArticle,1,pdf_md5,UCK6U8C3,same,script,present,matched by pdf_md5
+user,U4SIPH88,webpage,0,title,UUSV24NA,same,script,present,matched by title
+user,U5I7DVYJ,report,0,none,,,script,,
+user,U5SB4CVN,attachment,0,title,9SSLX8PL,same,script,present,matched by title
+user,U6B3MX8Y,journalArticle,1,none,,none,script,,
+user,U72BSV8V,journalArticle,1,pdf_md5,WSA2PL4I,same,script,present,matched by pdf_md5
+user,U77274GB,journalArticle,1,pdf_md5,S3IPNXIN,same,script,present,matched by pdf_md5
+user,U7CY93QK,journalArticle,1,doi,AKH7L3Z3,other,script,present,matched by doi
+user,U9WJX386,report,0,none,,,script,,
+user,UA2FL9ID,webpage,0,title,HNSCFNMT,,script,present,matched by title
+user,UBCTSEXI,attachment,1,pdf_md5,67CGRUAW,same,script,present,matched by pdf_md5
+user,UC8DBL2D,webpage,1,none,,none,script,,
+user,UCLJS3H7,attachment,0,none,,none,script,,
+user,UCLQLPKL,report,1,pdf_md5,WI6W9SBX,same,script,present,matched by pdf_md5
+user,UD9E6JQX,journalArticle,1,pdf_md5,T4V2VX25,same,script,present,matched by pdf_md5
+user,UDAN43NV,journalArticle,1,pdf_md5,EH9K7FHA,same,script,present,matched by pdf_md5
+user,UFDSW9II,journalArticle,1,pdf_md5,2E2URII8,same,script,present,matched by pdf_md5
+user,UFVXBKEW,journalArticle,1,none,,none,script,,
+user,UI9I2HVW,webpage,0,title,CNFCKRHA,other,script,present,matched by title
+user,UJHRXIUR,report,0,none,,,script,,
+user,UL2KBNGZ,document,1,pdf_md5,3UNU9UVQ,same,script,present,matched by pdf_md5
+user,UM6MGCLS,report,0,none,,,script,,
+user,UQMXMDUY,document,1,pdf_md5,DBCL9Z9X,same,script,present,matched by pdf_md5
+user,UR2FK9I7,attachment,1,pdf_md5,YL93PGXN,same,script,present,matched by pdf_md5
+user,URJEZLKG,document,1,pdf_md5,7WZ5JQ7J,same,script,present,matched by pdf_md5
+user,USNY3QQL,journalArticle,1,pdf_md5,EAD89Y93,same,script,present,matched by pdf_md5
+user,USXB4CYW,report,1,title_prefix,42PRL6XM,none,script,present,matched by title_prefix
+user,USYIX8JH,document,0,none,,none,script,,
+user,UTESSGWH,journalArticle,1,pdf_md5,BID734MC,same,script,present,matched by pdf_md5
+user,UU8IXA9Q,report,0,none,,,script,,
+user,UV9TQKUV,attachment,1,none,,none,script,,
+user,UVDUFPAY,journalArticle,1,pdf_md5,WSSX8VS7,same,script,present,matched by pdf_md5
+user,UY4EJHBP,journalArticle,1,pdf_md5,GTLC7FG5,same,script,present,matched by pdf_md5
+user,V23GS2H7,journalArticle,1,pdf_md5,FPUAV5R7,same,script,present,matched by pdf_md5
+user,V83Q7DLE,report,0,none,,,script,,
+user,V9CY8CTG,journalArticle,0,none,,none,script,,
+user,V9P4U6AF,attachment,1,none,,none,script,,
+user,VAQQFMZM,journalArticle,1,none,,none,script,,
+user,VARMF2A9,webpage,0,title,HAPMRRQR,same,script,present,matched by title
+user,VAWR5JI7,webpage,0,none,,none,script,,
+user,VD7NZ9J3,journalArticle,1,pdf_md5,AER4JWWP,same,script,present,matched by pdf_md5
+user,VDYYWEUT,report,0,none,,,script,,
+user,VEN2ZAL9,journalArticle,1,none,,none,script,,
+user,VEYMSXG8,attachment,1,none,,none,script,,
+user,VFP6NNEI,report,0,title,TTLYDMXS,,script,present,matched by title
+user,VG9R5H2I,attachment,1,pdf_md5,DHL6BKP9,same,script,present,matched by pdf_md5
+user,VGQ4MG67,report,0,none,,,script,,
+user,VGUNLWWX,attachment,1,pdf_md5,7HGTH2DA,same,script,present,matched by pdf_md5
+user,VL2GEGP6,webpage,0,title,AYGDDMVM,same,script,present,matched by title
+user,VMKGYSKD,document,1,title,92ZPSREY,other,script,present,matched by title
+user,VP4CKQF7,report,0,none,,,script,,
+user,VPABZRAG,document,1,title,2UWL7I7R,none,script,present,matched by title
+user,VPWBGEY2,attachment,1,none,,none,script,,
+user,VPYEW7JY,webpage,0,none,,none,script,,
+user,VQUCNYPP,webpage,0,title,9FSDYDFC,,script,present,matched by title
+user,VSJ7BZD9,attachment,1,pdf_md5,63PW9L78,same,script,present,matched by pdf_md5
+user,VUQSTBW4,journalArticle,1,pdf_md5,LR5HZSYX,same,script,present,matched by pdf_md5
+user,VW6VWKZH,attachment,1,pdf_md5,MUCHWAPH,same,script,present,matched by pdf_md5
+user,VXRYU3CA,journalArticle,1,title,QCPY6YWJ,none,script,present,matched by title
+user,VYBXX8YD,attachment,1,none,,none,script,,
+user,VZAG7HFZ,report,0,none,,,script,,
+user,VZL87VJ3,attachment,0,title,A5YXLRFV,same,script,present,matched by title
+user,W23CRCWW,document,1,pdf_md5,RNR726EF,same,script,present,matched by pdf_md5
+user,W2U5YGQA,journalArticle,1,doi,5TBDTFIZ,other,script,present,matched by doi
+user,W3R7WT3P,attachment,0,title,C7G29ICC,same,script,present,matched by title
+user,W5QQBXH3,document,1,title,DC35E89R,none,script,present,matched by title
+user,W5VTN4JW,journalArticle,0,none,,none,script,,
+user,W7E8G5XZ,webpage,1,pdf_md5,VEELFCVQ,same,script,present,matched by pdf_md5
+user,W7S6UGA2,webpage,0,none,,none,script,,
+user,W83AZXM4,report,0,none,,,script,,
+user,W8EPUHGP,report,0,title,THRY4WL3,,script,present,matched by title
+user,W8ME625G,attachment,0,none,,none,script,,
+user,WACAZXVS,book,0,none,,,script,,
+user,WAW96M6M,journalArticle,0,title,K6AHHM8V,,script,present,matched by title
+user,WCWKSAL9,webpage,1,pdf_md5,NRT5NV2I,same,script,present,matched by pdf_md5
+user,WE5TKJEP,webpage,1,pdf_md5,RRCGQFYX,same,script,present,matched by pdf_md5
+user,WM8BUDXG,journalArticle,1,none,,none,script,,
+user,WMGVR64H,document,1,pdf_md5,847Q2RVR,same,script,present,matched by pdf_md5
+user,WPD9FDUH,journalArticle,1,pdf_md5,LWXZL4LP,same,script,present,matched by pdf_md5
+user,WQ9ADMS9,attachment,1,pdf_md5,92XPGTKW,same,script,present,matched by pdf_md5
+user,WQDBKLA9,webpage,0,none,,none,script,,
+user,WR33C2US,webpage,1,pdf_md5,7N96YPPA,same,script,present,matched by pdf_md5
+user,WS7EIP58,attachment,0,title,5X8SUSGC,same,script,present,matched by title
+user,WS7UDVQ6,journalArticle,1,none,,none,script,,
+user,WT5BBGQV,journalArticle,1,none,,none,script,,
+user,WYIX6DC3,document,1,pdf_md5,CJZUAKCP,same,script,present,matched by pdf_md5
+user,WYTL3BPC,attachment,0,title,GEGSFC95,same,script,present,matched by title
+user,X3CMRUG2,journalArticle,1,pdf_md5,UVBBU9X7,same,script,present,matched by pdf_md5
+user,X8DX62LL,report,1,pdf_md5,5HEQDHMC,same,script,present,matched by pdf_md5
+user,XB9QCIJ4,report,0,none,,,script,,
+user,XBGS2IR8,journalArticle,1,pdf_md5,LD9SD9A4,same,script,present,matched by pdf_md5
+user,XBSEPWBG,attachment,0,title,ALZ84967,same,script,present,matched by title
+user,XD8TEF4T,journalArticle,1,pdf_md5,FES2USNS,same,script,present,matched by pdf_md5
+user,XFH5777C,document,1,none,,none,script,,
+user,XIZHSZBH,report,0,none,,,script,,
+user,XL262NUP,journalArticle,1,pdf_md5,CM3BMW8H,same,script,present,matched by pdf_md5
+user,XL4B9LZQ,report,0,none,,,script,,
+user,XQHDICQM,attachment,1,none,,none,script,,
+user,XRC4XUIQ,attachment,0,title,SA6EFLV6,same,script,present,matched by title
+user,XS8RKD3D,attachment,1,none,,none,script,,
+user,XSSBI9DS,journalArticle,0,doi,FAIC7HTL,,script,present,matched by doi
+user,XSSDTPYE,document,1,pdf_md5,DLU23XE9,same,script,present,matched by pdf_md5
+user,XTPGUBEY,journalArticle,1,pdf_md5,KTE89EDH,same,script,present,matched by pdf_md5
+user,XTPNAC9Q,journalArticle,1,pdf_md5,TPUSVX99,same,script,present,matched by pdf_md5
+user,XTS5FCZZ,report,0,none,,,script,,
+user,XUPNNI7U,journalArticle,1,pdf_md5,DK4QW9B7,same,script,present,matched by pdf_md5
+user,XWWW2YQ8,attachment,1,none,,none,script,,
+user,XXNIUG4G,report,1,title,GEP5IMSY,none,script,present,matched by title
+user,XYTLUBVT,webpage,0,none,,,script,,
+user,XZBEE7WV,document,0,title,DXHGHCB6,same,script,present,matched by title
+user,Y2RWLG9W,attachment,1,pdf_md5,RNK37IM8,same,script,present,matched by pdf_md5
+user,Y4X5QEBF,bookSection,1,pdf_md5,ALSDQPI2,same,script,present,matched by pdf_md5
+user,Y5VCEBR6,journalArticle,2,pdf_md5,GMXJRP4U,part,script,present,matched by pdf_md5
+user,Y6EKJ5K9,document,0,title,E9BA5V93,,script,present,matched by title
+user,Y7D2P34V,attachment,1,pdf_md5,ZCRDPKCG,same,script,present,matched by pdf_md5
+user,Y7Q5FFKJ,attachment,0,title,VS4M37CW,same,script,present,matched by title
+user,Y8MN9RXZ,webpage,1,pdf_md5,D5LZTNR2,same,script,present,matched by pdf_md5
+user,Y8MSBXIB,document,1,pdf_md5,SE6L4U75,same,script,present,matched by pdf_md5
+user,Y94PT2WG,webpage,0,title,88WPEGW9,same,script,present,matched by title
+user,Y9RP76TI,journalArticle,0,doi,K7B7B8RF,,script,present,matched by doi
+user,YACBRZ5H,journalArticle,1,none,,none,script,,
+user,YCD42V5E,webpage,1,title,38CGNU5U,none,script,present,matched by title
+user,YCEL4SI6,report,0,none,,,script,,
+user,YCTY9E2X,webpage,1,title,VA697Y9V,none,script,present,matched by title
+user,YEKDYJF6,attachment,1,pdf_md5,92VN9YLW,same,script,present,matched by pdf_md5
+user,YETARB9I,journalArticle,1,pdf_md5,ARA82DEW,same,script,present,matched by pdf_md5
+user,YFXEUN73,webpage,0,title,XAFJAHYP,other,script,present,matched by title
+user,YGNCPN75,document,1,title,IYB22C6W,none,script,present,matched by title
+user,YHUC3XDR,attachment,1,pdf_md5,X2ZLT9YB,same,script,present,matched by pdf_md5
+user,YHXA9ILB,journalArticle,1,pdf_md5,XT8HKKYW,same,script,present,matched by pdf_md5
+user,YI332GAA,attachment,1,none,,none,script,,
+user,YIP5HKD6,book,1,pdf_md5,NTCDJ37E,same,script,present,matched by pdf_md5
+user,YKGH9ZQ7,book,1,doi,KP2LCVHF,other,script,present,matched by doi
+user,YMI2PX7S,journalArticle,0,title,FYGJYGG7,other,script,present,matched by title
+user,YQXC8Z5G,attachment,1,pdf_md5,N45FKGIN,same,script,present,matched by pdf_md5
+user,YRISP679,report,0,none,,,script,,
+user,YUDU2B76,report,0,none,,,script,,
+user,YWWDJZMF,document,1,pdf_md5,MW9343BT,same,script,present,matched by pdf_md5
+user,YXYWR34K,report,1,pdf_md5,4Y733AIX,same,script,present,matched by pdf_md5
+user,Z2AJZQNV,attachment,1,pdf_md5,R7AZ7NQ7,same,script,present,matched by pdf_md5
+user,Z2DXLVP7,report,0,title,3MZIKQMB,,script,present,matched by title
+user,Z57BP47A,report,0,none,,,script,,
+user,Z6TPRRRM,journalArticle,1,pdf_md5,6T3K9ZBY,same,script,present,matched by pdf_md5
+user,Z84NA33M,report,0,none,,,script,,
+user,Z8RFIESS,book,1,none,,none,script,,
+user,ZA3YITJK,journalArticle,1,pdf_md5,KVBB5YHK,same,script,present,matched by pdf_md5
+user,ZAG4T775,attachment,0,title,EKPI37B6,same,script,present,matched by title
+user,ZB9C3W25,journalArticle,1,none,,none,script,,
+user,ZBWPGGJV,journalArticle,1,none,,none,script,,
+user,ZCZPPCJF,book,0,none,,,script,,
+user,ZDJXEP25,attachment,1,pdf_md5,WWREEXDR,same,script,present,matched by pdf_md5
+user,ZEYGD2JR,journalArticle,1,none,,none,script,,
+user,ZICXBHSB,webpage,0,none,,,script,,
+user,ZIP9DJU7,document,1,pdf_md5,IKPC6T7H,same,script,present,matched by pdf_md5
+user,ZKYGQTYB,attachment,1,pdf_md5,62JHFDWU,same,script,present,matched by pdf_md5
+user,ZN4S8NWY,journalArticle,2,pdf_md5,EMX8DUDZ,part,script,present,matched by pdf_md5
+user,ZNFYJN2U,attachment,0,title,H7BRP69J,same,script,present,matched by title
+user,ZNSESJ5W,journalArticle,1,pdf_md5,VEAQIITD,same,script,present,matched by pdf_md5
+user,ZNXQNWA2,attachment,1,none,,none,script,,
+user,ZPL2UE7F,attachment,0,title,IHBN975A,same,script,present,matched by title
+user,ZPQJIMB3,report,0,title,S2Z6BYQB,,script,present,matched by title
+user,ZQPFLFM4,webpage,0,none,,none,script,,
+user,ZTVMNTMC,journalArticle,1,pdf_md5,BVARNETS,same,script,present,matched by pdf_md5
+user,ZWFMESY9,webpage,0,title,76ETXH2B,same,script,present,matched by title
+user,ZX3NJKU2,attachment,1,pdf_md5,6LB5K6R7,same,script,present,matched by pdf_md5
+user,ZXS7Z3V3,journalArticle,1,pdf_md5,EGQUNMHI,same,script,present,matched by pdf_md5
