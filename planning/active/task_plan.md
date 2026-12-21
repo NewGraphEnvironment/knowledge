@@ -137,42 +137,42 @@ Changed by the review: the reach and the snap are the script's first section, wi
 not fail; the edge types and the SQL predicate are named; the known answer compares on the published release with the
 published rounding; the share of days under the need takes the dry tail; blank rows are stated.
 
-- [ ] Start the script in the shape of `data-raw/window_low_flow.R`: the header (why, inputs with the database
+- [x] Start the script in the shape of `data-raw/window_low_flow.R`: the header (why, inputs with the database
       holding the Freshwater Atlas named as that script names it, outputs, run line), the refusal on uncommitted
       changes to itself, `R/` and the files it reads, the constants read from `data/window_low_flow_run.csv`, and a
       stop, naming the two releases and no path, unless `tidyhydat::hy_version()` is the run record's
       `hydat_release`
-- [ ] The reach, in SQL, as the script's first section: the segments of blue line 360873822 whose
+- [x] The reach, in SQL, as the script's first section: the segments of blue line 360873822 whose
       `localcode_ltree` sorts above the Morice River's watershed code, read from blue line 360885316 and never
       typed; every edge type the blue line holds is kept (1000, 1050, 1200, 1250) and each segment carries whether
       it is river, lake (1200) or wetland (1050). Stops: the lowest segment kept lies within 1 m of the Morice's
       mouth; the segments are contiguous by route measure; the reach is 105 to 130 km (the tracked BULK segments
       give about 117)
-- [ ] Snap every gauge the tracked table lists under BULK with `wet::wet_station_snap()` (it needs the database and
+- [x] Snap every gauge the tracked table lists under BULK with `wet::wet_station_snap()` (it needs the database and
       writes a temporary table there) and mark those whose accepted snap is a reach segment. Stops: 08EE003's snap
       is accepted and on the reach, and the reach's lowest segment has an upstream area
       (`wet::wet_segment_traits()`, `10^log_area`) at or above the gauge's 2,319 km2
-- [ ] Known answer: for the gauges the tracked table lists under BULK, recompute chinook spawning (08-01 to 09-15)
+- [x] Known answer: for the gauges the tracked table lists under BULK, recompute chinook spawning (08-01 to 09-15)
       from approved HYDAT days (`wet::wet_station_daily(sources = "hydat")`, then
       `wet::wet_window_stats(stats = c("mean", "min7"), min_frac = )`) with the script's own summary code, rounded
       as the published script rounds (`signif(x, 6)` for the normal, `round(x, 2)` for the percents), and stop
       unless `n_years`, `last_year`, `n_normal`, `normal_mean`, `mean_pct_of_normal_mean_median` and
       `mean_pct_of_normal_mean_p10` equal the tracked rows, a blank equal to a blank (5 of the 31 rows have no dry
       year). Prove the check fires: change the percentile in a scratch copy outside the repository and see it stop
-- [ ] The September window (09-01 to 09-30) at the same gauges, by the same code: per gauge the normal September
+- [x] The September window (09-01 to 09-30) at the same gauges, by the same code: per gauge the normal September
       mean, the median year and the dry year (10th percentile over all its window-years, which needs `min_p10` of
       them) as a percent of normal, and the dry year over the normal window-years alone for every gauge kept, as
       the published script computes it
-- [ ] The need at the gauge on the reach: at 08EE003, the number of Septembers whose mean is under 1 m3/s, over the
+- [x] The need at the gauge on the reach: at 08EE003, the number of Septembers whose mean is under 1 m3/s, over the
       whole record, over 1981 to 2010 and over the 13 years the source counts (or the inferred run), beside the
       source's 7; and the share of September days under 1 m3/s (`stats = "frac_below"`, `threshold = 1`) in a
       median year and at its 90th percentile, the dry tail of that statistic
-- [ ] The by-size reading and its spread, from `data/window_low_flow_gauges.csv` alone, lake outlets left out and a
+- [x] The by-size reading and its spread, from `data/window_low_flow_gauges.csv` alone, lake outlets left out and a
       gauge with no lake flag kept: per group, window and size class the gauges, and the lowest, first quartile,
       median, third quartile and highest dry-year percent. Stop unless the chinook spawning medians are the six
       `research/window_low_flow.md` prints (BULK 26, 61, 71; MORR 34, 56, 62). Then the same for September in
       BULK's box, from the rows just computed
-- [ ] Write `data/segment_low_flow_gauges.csv`: one row per gauge the tracked table lists under BULK, with
+- [x] Write `data/segment_low_flow_gauges.csv`: one row per gauge the tracked table lists under BULK, with
       September's figures, the gauge's area and lake flag and whether it is on the reach; a gauge with fewer than
       `min_normal` normal Septembers keeps its row with blank figures; `na = ""`, rows ordered by station number
 
@@ -182,34 +182,34 @@ Changed by the review: September alone is classed; a typical year is its own out
 above one; the ratio's unit, the `NA` cases, the size-class ratio and the scaled reading are defined; km not classed
 has a bucket; the crossing distance is dropped, since a located 1 m3/s is a flow on a segment.
 
-- [ ] Read September's monthly mean (`month == 9`) on every reach segment from
+- [x] Read September's monthly mean (`month == 9`) on every reach segment from
       `wet::wet_segment_monthly(NULL, seg, groups = "BULK")`, each source on its own. A segment has flow when a
       source gives it a value, as `data-raw/segment_window_flow.R` defines it per segment; a segment and source
       with none is kept with `NA`. Stop unless rows equal reach segments times two sources
-- [ ] Model against the gauge, the issue's "read wet's monthly error first" at the reach: at 08EE003's segment,
+- [x] Model against the gauge, the issue's "read wet's monthly error first" at the reach: at 08EE003's segment,
       each source's September flow over the gauge's normal September mean, printed beside the province-wide
       figures of wet's `research/monthly_error.md` (quoted with wet's commit; that file gives July to August, not
       September) and with the years each side covers (the gauge's normal Septembers are fewer than the model's 30)
-- [ ] One class function with four ordered outcomes and `NA`, where a ratio is the table's percent over 100: under
+- [x] One class function with four ordered outcomes and `NA`, where a ratio is the table's percent over 100: under
       1 m3/s in a normal year (flow under 1); under it in a typical year (flow at or over 1, flow times the median
       ratio under 1); under it only in a one-in-ten dry year (flow times the median ratio at or over 1, flow times
       the dry ratio under 1); clear in all three. `NA` flow gives `NA`, and so does a flow at or over 1 with an `NA`
       ratio it needs. Assert it first on a made-up frame: one row per outcome, a flow of exactly 1, a product of
       exactly 1, an `NA` flow and an `NA` ratio
-- [ ] Class every reach segment and source under four readings, never folded: ratios from the reach's gauge, or
+- [x] Class every reach segment and source under four readings, never folded: ratios from the reach's gauge, or
       from the segment's size class (area from `wet::wet_segment_traits()`; the class's median over all years; a
       segment whose `trait_status` is not `own` named in the log); and the flow as published, or scaled by one
       factor per source (the gauge's normal September mean over that source's September flow at the gauge's
       segment, applied to the whole reach; the reading is `NA` for a source with no flow there)
-- [ ] Write the per-segment table to ignored `data/flow_window/segment_low_flow.parquet`;
+- [x] Write the per-segment table to ignored `data/flow_window/segment_low_flow.parquet`;
       `data/segment_low_flow_reach.csv`, per source, reading and kind of water (river, lake, wetland): km and
       segments in each class and km not classed, and how many times the class changes going upstream; and
       `data/segment_low_flow_run.csv` (knowledge commit, wet version, commit and catalogue build, HYDAT release,
       the constants, the reach's segments and km). Stop unless each source and reading's km sum to the reach's
       length
-- [ ] Print to the log, per 10 km of river above the Morice, the km in each class (never a flow), the four readings
+- [x] Print to the log, per 10 km of river above the Morice, the km in each class (never a flow), the four readings
       side by side, and the km that change class between the reach-gauge and by-size readings
-- [ ] Run it from a clean tree, the log to `scripts/logs/flow_window/<yyyymmdd>_segment_low_flow_flag.txt`. Copy the
+- [x] Run it from a clean tree, the log to `scripts/logs/flow_window/<yyyymmdd>_segment_low_flow_flag.txt`. Copy the
       three tables outside the repository, run it again with the log named `-rerun`, and confirm with `command cmp`
       that the two data tables are byte-identical and the run record is too unless a commit lies between
 

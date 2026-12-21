@@ -79,3 +79,15 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-21
+
+- Resumed from the park: merged origin/main (v0.18.0, a CLAUDE.md sync; no plan file moved that a phase edits);
+  recorded Al's plan-gate answers from #448's body (decision 1 (c), decision 2 (a)) and the owed wet issue
+- Phase 1: wet 0.13.7 installed (no `R/` change from 0.13.1); HYDAT 2026-10-19 fetched outside the repo; the source's
+  Figure 4 read: the 1 m3/s is a gauge reading and its 13 years are 1986 to 1998; Davidson Creek outside the four
+  groups (16043292)
+- Phases 2 and 3: `data-raw/segment_low_flow_flag.R` (efabf89e) and its run: known answer equal, the planted
+  percentile fires, the snap reproduces the tracked placement, two runs byte-identical; the area stop corrected
+  (`findings.md`)
+- Next: Phase 4, the write-up and its index files
