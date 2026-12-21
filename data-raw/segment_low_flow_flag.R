@@ -47,8 +47,10 @@
 # RUN:    LOG=scripts/logs/flow_window/<yyyymmdd>_segment_low_flow_flag.txt Rscript data-raw/segment_low_flow_flag.R
 #         (repo root, with this script committed; HYDAT= names the release's copy)
 # ---------------------------------------------------------------------------
-source(file.path("R", "run_ledger.R"))
-.knw_log_relaunch()   # with LOG=, runs this script again and writes its output, sanitized, to LOG
+ledger <- new.env()   # its own environment, so load_all() below finds nothing it masks
+sys.source(file.path("R", "run_ledger.R"), envir = ledger)
+ledger$.knw_log_relaunch()   # with LOG=, runs this script again and writes its output, sanitized, to LOG
+rm(ledger)
 pkgload::load_all(quiet = TRUE)
 options(warn = 1, width = 250)
 
