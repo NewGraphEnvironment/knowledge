@@ -56,7 +56,7 @@
   `data-raw/vignette_method.R`'s INPUT and OUTPUT headers, and NEWS's "bar those only reported" all match the code:
   `.knw_report_outcomes()` keeps `e[!e$reported, ]`. In the bundle as rebuilt, every tuned key carries 9 checks, without
   `seeds_exact` and `boot_exact`, which are the register's two `reported` rows. The resume block holds no home path. No
-  other `/Users/` or `~/` path appears anywhere in the diff.
+  other home-directory path appears anywhere in the diff.
 - The article's six `fdis_inside` halves, read from `inst/vignette-data/method.rds`: BT rear inside 0.2143 > 0.1690,
   outside 0.0796 > 0.0626; GR rear 0.1474 < 0.1540, 0.0379 < 0.0467; WCT rear 0.3077 < 0.3152, 0.1984 < 0.2413. The
   value and limit are `n_detect / n` for the tuned structure and for `default` on `rearing` and
