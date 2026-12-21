@@ -22,8 +22,10 @@
 #     easting or northing. Not every such field holds a UTM position: some hold a packed latitude and longitude, and a
 #     few another number (a watershed code, a road km). A position written in degrees and minutes with no such number
 #     is counted apart.
-#   - A ZONE THE CODE DOES NOT READ is any "zone 9", "Z9", "9U" (or 11) in a field 0162 reads without a printed zone,
-#     the digit not followed by another digit ("Zone 9N" counts).
+#   - THE ZONE A FIELD STATES, where 0162 reads its position but no zone: every number of one or two digits that opens
+#     the field or follows "zone", "Z" or "UTM", not followed by another digit or a point ("10 ...", "09U ...",
+#     "UTM10", "Zone 9N"). The script stops unless each such field states exactly one zone, so a spelling this misses
+#     stops the run instead of reading as no zone (round 2 of #1's review found a second spelling the first net missed).
 #
 # INPUT:  data/priority_farmed_all.csv, data/rag_priorities.gpkg, scripts/0161-priority-farm-reconcile.R,
 #         scripts/0162-priority-spatialize.R
@@ -54,8 +56,7 @@ if (length(dirty)) stop("commit these first, so the bundle's commit is the code 
 
 # ---- 0162's own functions, from its text ----
 code_env <- new.env()
-code_env$num <- function(x) suppressWarnings(as.numeric(x))
-want <- c("parse_utm", "rank_priority", "is_crossing_domain", "%||%")
+want <- c("num", "parse_utm", "rank_priority", "is_crossing_domain", "%||%")
 for (e in as.list(parse(f_code))) {
   if (is.call(e) && identical(e[[1]], as.name("<-")) && as.character(e[[2]]) %in% want) eval(e, code_env)
 }
@@ -102,8 +103,19 @@ utm_shaped <- grepl("[0-9]{4,}", d$coords)
 if (any(read & !utm_shaped)) stop("a position was read from a field with no four-digit number")
 zone_printed <- grepl("UTM\\s*[0-9]{1,2}\\.", d$coords) |
   !is.na(stringr::str_match(d$coords, "\\b(\\d{5,7})\\s+(\\d{6,7})\\b(?:\\s*(\\d{1,2}))?")[, 4])
-other_zone <- read & !zone_printed &
-  grepl("(?i)(\\bzone|\\bz)\\s*0?(9|11)(?![0-9])|\\b(9|11)\\s*u\\b", d$coords, perl = TRUE)
+# the zone each read field with no zone 0162 reads states, by construction over that population (header)
+no_zone <- which(read & !zone_printed)
+stated <- lapply(regmatches(d$coords[no_zone],
+                            gregexpr("(?i)(?:^\\s*~?|zone\\s*|\\bz\\s*|utm\\s*)0?[0-9]{1,2}(?![0-9.])",
+                                     d$coords[no_zone], perl = TRUE)),
+                 function(m) unique(as.integer(sub("^.*?([0-9]{1,2})$", "\\1", m, perl = TRUE))))
+if (any(lengths(stated) != 1)) {
+  stop(sum(lengths(stated) == 0), " read fields state no zone and ", sum(lengths(stated) > 1),
+       " state several: read them and extend the zone construction")
+}
+stated <- unlist(stated)
+if (!all(stated %in% c(9L, 10L, 11L))) stop("a read field states a zone outside 9 to 11")
+other_zone <- seq_len(nrow(d)) %in% no_zone[stated != 10L]
 degrees <- !utm_shaped & grepl("°|\\bdeg|\\blat", d$coords, ignore.case = TRUE)
 if (any(u[read, 3] != 10)) stop("a position was read as other than zone 10: the article says every one is")
 
@@ -183,6 +195,7 @@ res <- list(
   moved = sum(d$matched & d$watershed_group_code != d$code),
   positions = list(printed = sum(utm_shaped), read = sum(read), not_read = sum(utm_shaped & !read),
                    read_zone_printed = sum(read & zone_printed), read_zone_assumed = sum(read & !zone_printed),
+                   read_zone_unread_10 = sum(stated == 10L), read_zone_unread_11 = sum(stated == 11L),
                    read_other_zone = sum(other_zone),
                    read_other_zone_placed = sum(paste(sites$report_id, sites$coords) %in% other_zone_key),
                    read_other_zone_standouts = sum(paste(stand$report_id, stand$coords) %in% other_zone_key),
