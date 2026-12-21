@@ -36,23 +36,11 @@ Nobody approved this draft in a pane: it is parked for the coordinator's plan ga
   article carry no crossing id, stream name or coordinate, the worked case included. The report itself is cited.
 - **No map or figure.** The nine groups are named and placed in a sentence. The pipeline is told in prose and two small
   tables (how each point was placed; what became of each row).
-- **Which field layer the article describes** is the owner's: `## Open decisions`.
+- **Publish while the map holds some wrong locations** (owner, plan gate 2026-12-21: (a)). The article is published
+  with the weakness stated and counted (at least 6 of 256 standouts on the wrong crossing, 75 to 248 km off; 26 not
+  checkable), and the map is left as it is.
 
 No comment on #1 asks for anything (its one comment is the claim).
-
-## Open decisions
-
-1. **Publish the article while the priority map holds some wrong locations, or correct the map first?** At least 6 of the
-   256 priority sites sit on the wrong crossing, 75 to 248 km from where their report puts them, because a report's own
-   crossing number was matched to another crossing with the same number. Another 26 could not be checked this way.
-   - (a) Recommended: publish now, with the weakness stated and counted. Reports get their methods section soonest. The
-     map is unchanged, so anyone using it in the field is still sent to the wrong place for those six until the
-     report-priority work (#180) resumes. The article can be edited later; copies already in reports will not follow.
-   - (b) publish now, and take the six sites off the map in the same pull request. The map then shows 250 sites. Git can
-     restore them; copies of the map already on field devices do not change.
-   - (c) correct the matching and the reading of positions first. This resumes part of #180, changes the stored priority
-     table and the map (Git can restore both), and the article waits for it.
-   If not answered: the article is published with the weakness stated and the map is left as it is, as (a).
 
 ## Phase 1: The bundle and its test
 
