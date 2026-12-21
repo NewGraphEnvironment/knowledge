@@ -2,9 +2,10 @@
 """
 scripts/0276-zotero-libraries-merge.py
 ---------------------------------------------------------------------------
-Carry what the five satellite group libraries hold, and the central library
-(the NewGraphEnvironment group, 4733734) lacks, into the central library, so
-the satellite groups can be retired (#251, backlog move 21, #273).
+Carry what the five satellite group libraries and the personal library hold,
+and the central library (the NewGraphEnvironment group, 4733734) lacks, into the
+central library, so the satellite groups can be retired (#251, backlog move 21,
+#273) and no group key answers from the personal library (#295, #313).
 
 WHY: `data/zotero_library_triage.csv` records, per satellite item, whether the
 central library holds it (`present`), should take a copy (`merge`) or lets it go
@@ -17,16 +18,26 @@ every stored file with its own content type, and no tags.
 
 ACTIONS (data/zotero_library_merges.csv, one row per item, applied in file order)
   copy    a `merge` row: copy the item's fields and creators into the central
-          library, in `collection_key`, then upload its stored files
+          library, in `collection_key`, then upload its stored files. A standalone
+          attachment has no record to copy: `fields` gives the record to make (JSON,
+          0275's split convention: itemType, title, creators "Last, First; ...",
+          creatorType when not author, date and any other field), read from the file,
+          and the file is uploaded as its child. `fields` is blank on every other row.
   upload  a `present` row: upload the item's stored files to its central copy
           (the triage row's `library9_key`)
+  file    a `present` row: add its central copy to `collection_key` (#313's
+          decision 4); nothing is uploaded and no note is added
 `files` is blank (every stored file of the item) or the attachment keys to carry,
 `;`-separated; a row that carries only some gives `why` the others need not be
 kept, and its triage reason then starts `same document:`. A PDF is never uploaded
-to a central item that already holds a stored PDF with other bytes (#126).
+to a central item that already holds a stored PDF with other bytes (#126). The
+personal library's rows (`user` in group_id) carry its linked files (linkMode 2)
+too, found by 0270's attachment_file() and checked against nothing Zotero recorded
+(it records no md5 for a linked file), so the md5 is the bytes read.
 
-Each item it touches gets a child note naming the satellite group by id, the item
-key and the date (never a group's name: one names a client project). A copy found
+Each item it touches gets a child note naming the satellite group by id (or "the
+personal library"), the item key and the date (never a group's name: one names a
+client project; never the account). A copy found
 already made (by the triage row, or by its title, creators and year as 0270's
 group_copy() reads them) is finished rather than skipped: collection, files and
 note are checked and whatever is missing is done. An attachment with no file on
@@ -34,14 +45,15 @@ the server (an upload that stopped) is refused: trash it and re-run.
 
 The triage row is written after the item's files are held: a copied `merge` row
 becomes a `hand` `present` naming the copy, reason `merged into the central
-library <date> (#251)`; an `upload` row that carries only some files becomes a
+library <date> (#251)` (#295 for a personal row); an `upload` row that carries only some files becomes a
 `hand` `present` whose reason starts `same document:`. data-raw/zotero_library_triage.py
 refuses a `present` key the local database lacks, so run it after Zotero syncs.
 
-INPUT   data/zotero_library_merges.csv (group_id, item_key, action, collection_key, files, why)
+INPUT   data/zotero_library_merges.csv (group_id, item_key, action, collection_key, files, why, fields)
         data/zotero_library_triage.csv
         ~/Zotero/zotero.sqlite, read through 0270's guarded copy (db()), and the
-        stored files under ~/Zotero/storage/: run where Zotero holds every satellite group
+        stored files under ~/Zotero/storage/ and the linked files: run where Zotero holds every
+        satellite group named in the rows acted on, signed in to the account the personal rows describe
         ZOTERO_API_KEY, or the file ZOTERO_API_KEY_FILE names (0153's api_key()); group 4733734
 OUTPUT  Zotero writes; data/zotero_library_triage.csv, row by row as each item lands;
         one status line per row. --dry-run does every read and no write.
@@ -59,7 +71,8 @@ z = z70.z                            # 0153: api(), upload(), tok(), BASE, GROUP
 CENTRAL = int(z.GROUP)
 TRIAGE = os.path.join(ROOT, "data", "zotero_library_triage.csv")
 MERGES = os.path.join(ROOT, "data", "zotero_library_merges.csv")
-MERGES_COLS = ["group_id", "item_key", "action", "collection_key", "files", "why"]
+MERGES_COLS = ["group_id", "item_key", "action", "collection_key", "files", "why", "fields"]
+USER = "user"                        # the personal library's group_id (#295)
 MERGED = "merged into the central library"
 SAME = "same document:"
 
@@ -91,8 +104,22 @@ def sat_item(con, lib, key):
 def sat_files(con, item_id):
     """Every live stored file of the item (its children's, or its own for a standalone
     attachment): attachment key, content type, md5, local path and file name. The bytes
-    are checked against the md5 Zotero recorded, so a file changed on disk is refused."""
+    are checked against the md5 Zotero recorded, so a file changed on disk is refused. A
+    linked file (linkMode 2) that 0270's attachment_file() finds counts too, its md5 the
+    bytes read (Zotero records none); one found nowhere is left out, as the triage reads it."""
     out = []
+    base = z70.base_attachment_path()
+    for akey, ctype, path in con.execute("""
+            SELECT a.key, ia.contentType, ia.path FROM itemAttachments ia
+            JOIN items a ON a.itemID = ia.itemID LEFT JOIN deletedItems d ON d.itemID = a.itemID
+            WHERE (ia.parentItemID = ? OR ia.itemID = ?) AND d.itemID IS NULL
+              AND ia.linkMode = 2 ORDER BY a.key""", (item_id, item_id)):
+        p = z70.attachment_file(path, akey, base)
+        if p:
+            with open(p, "rb") as fh:
+                md5 = hashlib.md5(fh.read()).hexdigest()
+            out.append(dict(key=akey, ctype=ctype or "application/octet-stream", md5=md5, path=p,
+                            fname=os.path.basename(p)))
     for akey, ctype, md5, path in con.execute("""
             SELECT a.key, ia.contentType, ia.storageHash, ia.path FROM itemAttachments ia
             JOIN items a ON a.itemID = ia.itemID LEFT JOIN deletedItems d ON d.itemID = a.itemID
@@ -105,7 +132,7 @@ def sat_files(con, item_id):
         if not os.path.isfile(p):
             raise RuntimeError(f"{akey}: its file is not on disk; let Zotero download it, then re-run")
         out.append(dict(key=akey, ctype=ctype or "application/octet-stream", md5=md5, path=p, fname=fname))
-    return out
+    return sorted(out, key=lambda f: f["key"])
 
 
 def chosen(files, cell):
@@ -166,8 +193,9 @@ def carry(gkey, files, dry, steps):
 
 
 def note(gkey, gid, ikey, date, what, dry, steps):
-    """A child note on the central item naming where it came from, by ids only."""
-    mark = f"Zotero group library {gid}, item {ikey}"
+    """A child note on the central item naming where it came from, by ids only (the personal library by that name,
+    never its account)."""
+    mark = f"the personal Zotero library, item {ikey}" if gid == USER else f"Zotero group library {gid}, item {ikey}"
     if any(c.get("itemType") == "note" and mark in (c.get("note") or "") for c in children(gkey)):
         steps.append("note present")
         return
@@ -176,13 +204,35 @@ def note(gkey, gid, ikey, date, what, dry, steps):
         return
     st, bd = z.api("POST", f"{z.BASE}/items",
                    data=[{"itemType": "note", "parentItem": gkey,
-                          "note": f"<p>{what} from {mark}, on {date} (knowledge#251).</p>"}],
+                          "note": f"<p>{what} from {mark}, on {date} (knowledge#{issue(gid)}).</p>"}],
                    headers={"Content-Type": "application/json", "Zotero-Write-Token": z.tok()})
     try:
         json.loads(bd)["successful"]["0"]["key"]
     except Exception:
         raise RuntimeError(f"note on {gkey}: {st} {bd[:160]!r}")
     steps.append("note added")
+
+
+def issue(gid):
+    """The issue a row's carrying is recorded under: #295 for the personal library, #251 for the groups."""
+    return "295" if gid == USER else "251"
+
+
+def record(fields, coll):
+    """Web API JSON for a record made from `fields` (a standalone attachment's parent), 0275's split convention."""
+    body = dict(fields)
+    role = body.pop("creatorType", "author")
+    out = []
+    for name in filter(None, (x.strip() for x in body.get("creators", "").split(";"))):
+        if name.startswith("{") and name.endswith("}"):
+            out.append({"creatorType": role, "name": name[1:-1].strip()})
+        elif "," in name:
+            last, first = (p.strip() for p in name.split(",", 1))
+            out.append({"creatorType": role, "lastName": last, "firstName": first})
+        else:
+            out.append({"creatorType": role, "name": name})
+    body.update(creators=out, collections=[coll], tags=[])
+    return body
 
 
 def in_collection(gkey, coll, dry, steps):
@@ -212,8 +262,11 @@ def do_copy(con, row, trow, lib, date, dry):
         gkey = trow["library9_key"]
         steps.append("copy exists")
     else:
-        body = z70.item_json(con, iid, row["collection_key"])
-        body["tags"] = []                # 0270's item_json() tags every copy with its collection name
+        if row["fields"].strip():        # a standalone attachment: the record is made from the file (check())
+            body = record(json.loads(row["fields"]), row["collection_key"])
+        else:
+            body = z70.item_json(con, iid, row["collection_key"])
+            body["tags"] = []            # 0270's item_json() tags every copy with its collection name
         gkey = z70.group_copy(body)
         if gkey:
             steps.append("copy exists")
@@ -232,6 +285,15 @@ def do_copy(con, row, trow, lib, date, dry):
     done = carry(gkey, files, dry, steps)
     note(gkey, row["group_id"], row["item_key"], date, "Merged", dry, steps)
     return gkey, steps, done
+
+
+def do_file(con, row, trow, lib, date, dry):
+    """Add a present row's central copy to `collection_key`; every file it holds already counts as held."""
+    steps = []
+    gkey = trow["library9_key"]
+    sat_item(con, lib, row["item_key"])
+    in_collection(gkey, row["collection_key"], dry, steps)
+    return gkey, steps, True
 
 
 def do_upload(con, row, trow, lib, date, dry):
@@ -259,18 +321,37 @@ def check(merges, triage):
         if not t:
             errs.append(f"{' '.join(k)}: no triage row")
             continue
+        standalone = t["item_type"] == "attachment"
         if r["action"] == "copy":
             if not (t["verdict"] == "merge" or (t["verdict"] == "present" and MERGED in t["reason"])):
                 errs.append(f"{' '.join(k)}: copy row, but the triage verdict is {t['verdict'] or 'undecided'}")
             if not r["collection_key"]:
                 errs.append(f"{' '.join(k)}: copy row with no collection_key")
+            if standalone != bool(r["fields"].strip()):
+                errs.append(f"{' '.join(k)}: a copy row has `fields` exactly when its item is a standalone attachment")
+            elif standalone:
+                try:
+                    f = json.loads(r["fields"])
+                    if not (isinstance(f, dict) and f.get("itemType") and f.get("title")):
+                        raise ValueError
+                except ValueError:
+                    errs.append(f"{' '.join(k)}: `fields` is not a JSON object with itemType and title")
+        elif r["action"] == "file":
+            if t["verdict"] != "present" or not t["library9_key"]:
+                errs.append(f"{' '.join(k)}: file row, but the triage row is not a present naming its copy")
+            if not r["collection_key"]:
+                errs.append(f"{' '.join(k)}: file row with no collection_key")
+            if r["files"].strip() or r["why"].strip():
+                errs.append(f"{' '.join(k)}: a file row carries no files")
         elif r["action"] == "upload":
             if t["verdict"] != "present" or not t["library9_key"]:
                 errs.append(f"{' '.join(k)}: upload row, but the triage row is not a present naming its copy")
             if r["collection_key"]:
                 errs.append(f"{' '.join(k)}: upload row with a collection_key")
         else:
-            errs.append(f"{' '.join(k)}: action '{r['action']}' is not copy or upload")
+            errs.append(f"{' '.join(k)}: action '{r['action']}' is not copy, upload or file")
+        if r["action"] != "copy" and r["fields"].strip():
+            errs.append(f"{' '.join(k)}: `fields` on a {r['action']} row")
         if bool(r["files"].strip()) != bool(r["why"].strip()):
             errs.append(f"{' '.join(k)}: `files` and `why` go together (a row carrying only some files says why)")
     for k, t in tri.items():
@@ -296,6 +377,8 @@ def main():
 
     con = z70.db()
     lib_of = {str(g): l for g, l in con.execute("SELECT groupID, libraryID FROM groups")}
+    if any(r["group_id"] == USER for r in merges if not only or r["item_key"] in only):
+        lib_of[USER] = z70.personal_library(con)      # stops on another signed-in account
     date = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     n, fails = 0, 0
     for row in merges:
@@ -307,7 +390,7 @@ def main():
         try:
             if row["group_id"] not in lib_of:
                 raise RuntimeError("its group is not in this Zotero database")
-            act = do_copy if row["action"] == "copy" else do_upload
+            act = {"copy": do_copy, "upload": do_upload, "file": do_file}[row["action"]]
             gkey, steps, done = act(con, row, t, lib_of[row["group_id"]], date, args.dry_run)
         except RuntimeError as e:
             fails += 1
@@ -320,9 +403,10 @@ def main():
         why = row["why"].strip()
         if row["action"] == "copy" and t["verdict"] == "merge":
             t.update(decided_by="hand", verdict="present", library9_key=gkey,
-                     reason=(f"{SAME} {why}; " if why else "") + f"{MERGED} {date} (#251)")
+                     reason=(f"{SAME} {why}; " if why else "") + f"{MERGED} {date} (#{issue(row['group_id'])})")
         elif row["action"] == "upload" and why and not t["reason"].startswith(SAME):
-            t.update(decided_by="hand", verdict="present", reason=f"{SAME} {why}; carried {date} (#251)")
+            t.update(decided_by="hand", verdict="present",
+                     reason=f"{SAME} {why}; carried {date} (#{issue(row['group_id'])})")
         else:
             continue
         write_triage(triage, tcols)
