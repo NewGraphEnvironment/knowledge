@@ -21,10 +21,11 @@ test_that("every source and script the planning bundle came from is unchanged si
   for (f in names(x$meta$md5)) {
     expect_identical(unname(tools::md5sum(file.path(root, f))), unname(x$meta$md5[[f]]),
                      info = paste(f, "changed. If only its bytes moved (QGIS rewrites a GeoPackage it opens), restore",
-                                  "it with git checkout. Otherwise rerun what it feeds, in order: scripts/0161 if 0161",
-                                  "moved (its FARM_JSON input is not tracked; without it, keep 0161 as the table was",
-                                  "written), scripts/0162 with a database (its clip and stream snap need one) if 0161's",
-                                  "table or 0162 moved, then Rscript data-raw/vignette_planning.R"))
+                                  "it with git checkout. If 0161 moved: where the change cannot alter what recon_row() skips",
+                                  "or how choose() matches, rerun only Rscript data-raw/vignette_planning.R; otherwise",
+                                  "rerun scripts/0161 (its FARM_JSON input is not tracked), then the steps below. If",
+                                  "0161's table or 0162 moved, rerun scripts/0162 with a database (its clip and stream",
+                                  "snap need one), then Rscript data-raw/vignette_planning.R"))
   }
 })
 

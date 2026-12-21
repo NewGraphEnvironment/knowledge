@@ -156,13 +156,17 @@ placed <- tibble(route = routes) |>
 if (placed$sites[placed$route == "pscis"] != sum(d$matched)) stop("matched rows and crossing-placed points differ")
 # the layer must be what this copy of 0162's functions writes, or the counts describe code that did not write it
 # (an edit to 0162 committed and only this script rerun): every point placed by its printed position is a read,
-# unmatched row at the position parse_utm() gives it; no point placed on a stream holds a position parse_utm() reads;
+# unmatched row at the position parse_utm() gives it; every point on a crossing is a matched row; no point placed on a
+# stream holds a position parse_utm() reads; so a read, unmatched row is on the layer only by its printed position;
 # and each point's rank and the priority layer's membership are rank_priority()'s and is_crossing_domain()'s
 lay <- sf::st_drop_geometry(sites)
 u_lay <- t(vapply(lay$coords, parse_utm, numeric(3), USE.NAMES = FALSE))
 on_utm <- lay$coord_source == "report-utm"
 if (any(is.na(u_lay[on_utm, 1])) || any(lay$reconcile_method[on_utm] != "unmatched")) {
   stop("a point placed by its printed position is not a read, unmatched row: rerun 0162 before this script")
+}
+if (any(lay$reconcile_method[lay$coord_source == "pscis"] == "unmatched")) {
+  stop("a point placed on a crossing is an unmatched row: rerun 0162 before this script")
 }
 if (any(!is.na(u_lay[grepl("^stream-snap", lay$coord_source), 1]))) {
   stop("a point placed on a stream holds a position parse_utm() reads: rerun 0162 before this script")
@@ -223,7 +227,7 @@ groups <- tibble(watershed_group_code = sort(unique(d$watershed_group_code))) |>
 w <- d[d$report_id == worked_report & d$candidate, ]
 worked <- list(
   key = "hooft2015Fishpassage", read_under = unique(d$code[d$report_id == worked_report]),
-  rows = nrow(w), all_high = all(w$rank == 1), all_matched_by_own_number = all(w$reconcile_method == "external-ref"),
+  rows = nrow(w), coords_printed = sum(nzchar(trimws(w$coords))), all_high = all(w$rank == 1), all_matched_by_own_number = all(w$reconcile_method == "external-ref"),
   by_group = count(w, watershed_group_code, name = "rows") |> mutate(rows = as.integer(rows)),
   standouts = sum(stand$report_id == worked_report)
 )
@@ -241,7 +245,8 @@ res <- list(
                    read_zone_unread_10 = sum(stated == 10L), read_zone_unread_11 = sum(stated == 11L),
                    read_other_zone = sum(other_zone),
                    read_other_zone_placed = sum(paste(sites$report_id, sites$coords) %in% other_zone_key),
-                   read_other_zone_standouts = sum(paste(stand$report_id, stand$coords) %in% other_zone_key),
+                   read_other_zone_matched = sum(other_zone & d$matched),
+                   read_other_zone_candidates = sum(other_zone & d$candidate),
                    degrees = sum(degrees),
                    read_unmatched = sum(read & !d$matched)),
   placed = placed,
