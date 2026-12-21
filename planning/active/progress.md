@@ -5,7 +5,15 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `447-0150-build-and-update-take-the-pdf-reade` off origin/main
 - Scaffolded PWF baseline from issue #447 with the drafted phases
-- Next: parked 2026-12-20; paste the block under ### Resume into a fresh session
+- Next: parked 2026-12-20; paste the block under ## Session 2026-12-20, run to PR
+
+- Merged origin/main (0.18.0); recorded the gate answer, 1: (a), from the issue.
+- Phase 1: `R/pdf_reader.R`, its tests (failing first) and the call in `0150` (265f10fa).
+- Phase 2: both answers shown in a `mirai` worker and on one article (findings.md).
+- Phase 3: the statements of "pass it yourself", `NEWS.md`; full suite 3610 passed, 0 failed, 4 skipped.
+- Next: `/code-check branch`, archive, PR.
+
+### Resume into a fresh session
 
 ### Resume
 

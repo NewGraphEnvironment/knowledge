@@ -37,30 +37,30 @@ Changed by the plan review: a caller's value is checked and reported for what it
 Changed by the plan review: separate processes, a loaded ragnar in the worker, and one document rather than a
 collection.
 
-- [ ] Worker probe, each answer its own `Rscript` run from the repo root: with `UV_CONSTRAINT` unset (`env -u`), a
+- [x] Worker probe, each answer its own `Rscript` run from the repo root: with `UV_CONSTRAINT` unset (`env -u`), a
   `mirai` worker that has loaded ragnar reports `markitdown` 0.1.5 after the helper, and a later version without it
-- [ ] End to end on one document, on this machine's Zotero and embedder: `crd_store_build()` on one citation key of the
+- [x] End to end on one document, on this machine's Zotero and embedder: `crd_store_build()` on one citation key of the
   group library (try `lusardi_etal2020Oversummergrowth`, a two-column article) into two scratch stores, after the
   helper and without it: words kept apart, then run together (share of tokens over 25 characters). If the control does
   not run them together, the article is the wrong one: take another
-- [ ] `env -u UV_CONSTRAINT ACTION=build STORE=probe447` on a small collection runs `0150` itself and prints that it set
+- [x] `env -u UV_CONSTRAINT ACTION=build STORE=probe447` on a small collection runs `0150` itself and prints that it set
   the constraint
-- [ ] Nothing is pushed; every scratch and probe store is deleted. If Zotero or the embedder is not available, say so
+- [x] Nothing is pushed; every scratch and probe store is deleted. If Zotero or the embedder is not available, say so
   in findings.md and rest on the worker probe
 
 ## Phase 3: Every statement of "pass it yourself"
 
-- [ ] `scripts/0150-store.R` header, `scripts/uv_constraints.txt` header, `scripts/README.md`'s reader bullet,
+- [x] `scripts/0150-store.R` header, `scripts/uv_constraints.txt` header, `scripts/README.md`'s reader bullet,
   `CLAUDE.md`'s reader paragraph and `research/pdf_reader.md` (with its `Verified` line): `0150` holds the reader for
   `build` and `update`; a build that calls cred another way still needs the variable
-- [ ] `grep -rn "UV_CONSTRAINT\|uv_constraints"` outside `planning/` and `scripts/logs/`, and read every hit against the
+- [x] `grep -rn "UV_CONSTRAINT\|uv_constraints"` outside `planning/` and `scripts/logs/`, and read every hit against the
   new behaviour
-- [ ] `NEWS.md`: a bullet under a new `# knowledge (development version)` heading; no version change; the PR body carries
+- [x] `NEWS.md`: a bullet under a new `# knowledge (development version)` heading; no version change; the PR body carries
   `Bump: patch`
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

@@ -36,3 +36,13 @@ The one comment on the issue is the in-flight claim.
 ## Plan review, 2026-12-20
 
 `review-plan.md`: 0 blockers, 1 owner fork (open decision 1).
+
+## Phase 2: the reader is held, both answers (2026-12-20, m4, cred 0.17.0, ragnar 0.4.0, uv 0.12.5)
+
+- `mirai` worker that had loaded ragnar, one `Rscript` per answer, `UV_CONSTRAINT` unset: `markitdown` 0.1.5 after the
+  helper (the worker saw `uv_constraints.txt`), 0.1.10 without it (the worker saw no constraint).
+- `crd_store_build()` of `lusardi_etal2020Oversummergrowth` into two scratch stores, share of tokens over 25 characters
+  (URLs and DOIs dropped): 0.047 % of 10,727 tokens after the helper, 15.476 % of 4,801 tokens without it.
+- `env -u UV_CONSTRAINT ACTION=build STORE=probe447 COLLECTIONS=545K8HP4 Rscript scripts/0150-store.R` printed that it
+  set the constraint and built one document.
+- Nothing was pushed; the three stores were deleted.
