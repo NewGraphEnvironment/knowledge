@@ -85,7 +85,7 @@ decisions, 2026-12-20, open to the owner at that gate.
 
 **Row 1027's note (#442)**
 
-- [ ] Read Bradford & Heinonen 2008, printed p. 171 (PDF page 7), on the page image; correct the note's "a CV of
+- [x] Read Bradford & Heinonen 2008, printed p. 171 (PDF page 7), on the page image; correct the note's "a CV of
   about 36 %" to the range the page prints (3 to 6 %, dropping "about", keeping "(Caissie et al. 2007)"). No other
   field moves; `research/flow_requirements.md`
   needs no edit (it does not repeat the figure).

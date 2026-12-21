@@ -55,3 +55,15 @@ Scratch dir: the session scratchpad's `p1/`. Each run from the repo root.
 
 `git status scripts/logs` was clean after all five. The full mode's proof (its logs against the 20261215 ones) waits
 for the full run at the end of the phase.
+
+## Row 1027 (#442), 2026-12-21
+
+Read on the page image of Bradford & Heinonen 2008, PDF page 7 (printed p. 171): "Caissie et al. (2007) show that
+coefficients of variation (CV) of 3-6% are associated with estimates of Q50 with 10 years of gauging data." The note
+now reads "carries a CV of 3 to 6 % (Caissie et al. 2007)"; no other field moved. `research/flow_requirements.md`'s
+only "36 %" is Warkentin et al. 2022's Nicola MAD share, unrelated.
+
+## The degree-day row's model row
+
+The plan cited data row 515 as the single-value `range` model; 515 is a WCT temperature `min` row. The model is data
+row 534 (BT incubation, `range` 350 to 350 degC-day, `to_hatch`). The table holds two such `range` rows.
