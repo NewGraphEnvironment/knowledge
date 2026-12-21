@@ -55,3 +55,16 @@ The first helper read a caller's value by R's rules, so values uv cannot open pa
 - reads `file://` (also `file://localhost`) as a local file, percent-decoded; `FILE://` and `file:/` are taken as paths
   and fail;
 - follows a `-c` include inside a constraint file, which the helper does not.
+
+## /code-check round 2 and the rebuilt check (2026-12-20)
+
+Round 2 found two `file://` forms the decoding passed and `uv` refused, inside round 1's fix. The check was rebuilt
+rather than widened: it reads no URL, so a local entry must be a file at its literal path. Compared with `uv pip
+compile --offline` on 457 constructed values (13 file names holding `#`, `?`, `%`, spaces, quotes, backslashes, `;`,
+`:`, `&` and a non-ASCII letter; separators, `~`, `${HOME}`, quoted paths; nine `file:` spellings and percent-encoded
+forms):
+- before the rebuild: 5 values passed that `uv` could not open, and 3 were called held that `uv` did not pin, all
+  `file:` URLs (a backslash read as `/`, `%00`, a bad escape);
+- after it: 0 and 0; 30 values pass and all 30 pin 0.1.5 in `uv`; 69 stop that `uv` would open, every one a `file:` URL.
+Not covered: `http(s)://` entries (passed over) and `-c` includes (not followed).
+

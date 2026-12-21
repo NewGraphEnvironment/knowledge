@@ -22,9 +22,9 @@ Changed by the plan review: a caller's value is checked and reported for what it
   - unset (and empty) `UV_CONSTRAINT` is set to the absolute path of the constraint file, and the output says so
   - a caller's value is unchanged; the output says it is the caller's, and that the reader is not held where none of
     its files has a `markitdown` line
-  - stops: a missing constraint file, a repo path with a space, and an entry of a caller's value that uv could not
-    open as written (changed by /code-check round 1: split on spaces only, `~` not expanded, `file://` read as a
-    file, `http(s)://` passed over)
+  - stops: a missing constraint file, a repo path with a space, and an entry of a caller's value, `http(s)://` URLs
+    aside, that is not a file at that path (changed by /code-check rounds 1 and 2: split on spaces only, `~` and
+    `file:` URLs stop)
   - the repo's `scripts/uv_constraints.txt` holds a `markitdown==` line
   - `scripts/0150-store.R` calls the helper inside the `build`/`update` branch and before `collection_keys()` (read the
     source, as `test-env_flag.R` does); both repo-file tests skip where `scripts/` is absent

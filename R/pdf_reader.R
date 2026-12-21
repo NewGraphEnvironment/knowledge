@@ -7,21 +7,20 @@
 # of `path`.
 #
 # Both stop on an entry uv could not open: the conversion then fails in every worker, and cred reads each PDF with
-# another reader and carries on. A caller's value is read as uv 0.12.5 reads it (probed): split on spaces only, so a
-# tab or newline stays in the name; `~` not expanded, though R would expand it; a lower-case file:// a local file,
-# percent-decoded; http(s):// fetched; anything else a path as written. Output names files without their directory, so
-# a LOG= log is never refused for a path.
+# another reader and carries on. A caller's value is split on spaces only, as uv splits it (probed, uv 0.12.5), so a
+# tab or newline stays in the name. Each entry but an http(s):// URL, which uv fetches, must be a file at exactly that
+# path: no `~`, which R would expand and uv does not, and no file: URL, which uv reads as a URL parser does (a path
+# says the same, with nothing to copy). Output names files without their directory, so a LOG= log is never refused for
+# a path.
 .knw_pdf_reader_constraint <- function(path = file.path("scripts", "uv_constraints.txt")) {
   set <- Sys.getenv("UV_CONSTRAINT")
   if (nzchar(set)) {
     entries <- strsplit(set, " ", fixed = TRUE)[[1]]
     files <- entries[nzchar(entries) & !grepl("^https?://", entries)]
-    url <- grepl("^file://", files)
-    files[url] <- vapply(sub("^file://(localhost)?", "", files[url]), utils::URLdecode, "", USE.NAMES = FALSE)
     gone <- files[startsWith(files, "~") | !file.exists(files) | dir.exists(files)]
     if (length(gone)) {
-      stop("UV_CONSTRAINT names ", paste(basename(gone), collapse = ", "), ", which uv cannot open as written (it ",
-           "splits the value on spaces only and expands no ~): fix it, or unset it", call. = FALSE)
+      stop("UV_CONSTRAINT names ", paste(basename(gone), collapse = ", "), ", not a file at that path: give each ",
+           "file as a path (split on spaces only, no ~, no file: URL), or unset it", call. = FALSE)
     }
     named <- vapply(files, function(f) {
       any(grepl("^[[:space:]]*markitdown([^A-Za-z0-9._-]|$)", readLines(f, warn = FALSE), ignore.case = TRUE))
