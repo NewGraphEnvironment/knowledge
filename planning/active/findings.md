@@ -53,7 +53,7 @@ Read through `0270`'s guarded copy with the triage script's own `items()`, `inde
   (3 with a file the central library lacks).
 - Citation keys: 588 distinct keys (640 items: 52 keys are each held by two personal items), 216 of them keys the
   group library does not hold; 190 distinct keys (240 items) among the 294 unmatched. 81 of those 190 appear (substring match) in a tracked `.bib` of a local checkout under
-  `~/Projects/repo`; Phase 2 confirms by whole key and across the organisation.
+  the workstation's checkouts directory; Phase 2 confirms by whole key and across the organisation.
 - The Web API key reads and writes the personal library as well as the groups (`/keys/current`).
 
 ## Phase 1: the triage script reads the personal library, m4, 2026-12-21

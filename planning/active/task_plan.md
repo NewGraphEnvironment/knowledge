@@ -91,7 +91,7 @@ No plan gate in this pane: drafted for the coordinator's plan gate. Mechanism de
 - [x] Each matched row whose `central_file` is `part`, `other` or `none`: read its files against the central copy's,
   as #251 did (text, pages, words, shared 5-word runs): a same-document `present` (hand, reason `same document:`), a
   better copy (a `0275` replace row in `data/zotero_attachment_verdicts.csv`), or an upload row for `0276`
-- [ ] The 11 several-PDF items of #126 (listed in #295): settled by the above where the central copy is the record;
+- [x] The 11 several-PDF items of #126 (listed in #295): settled by the above where the central copy is the record;
   tick each in #295's body with its outcome; one that stays in the personal library with several PDFs is left as it
   is (it is reading, not the record), and one carried gets a #126 verdict kind (merge, keep one, split) on its central
   copy
@@ -106,20 +106,20 @@ No plan gate in this pane: drafted for the coordinator's plan gate. Mechanism de
 
 ## Phase 3: Carry the merges (Web API writes, with Al present)
 
-- [ ] `scripts/0276-zotero-libraries-merge.py` reads `user` rows: its library from `libraries.type`, linked files in
+- [x] `scripts/0276-zotero-libraries-merge.py` reads `user` rows: its library from `libraries.type`, linked files in
   `sat_files()`, the note naming "the personal library" and the item key (no account name or id), the issue reference
   in the note and the reasons `#295` for personal rows; docstring updated
-- [ ] `0276` carries a standalone file as a parent record plus its child file (`copy` with the record's fields from
+- [x] `0276` carries a standalone file as a parent record plus its child file (`copy` with the record's fields from
   the file, read against the PDF; never `item_json()` of the attachment itself)
-- [ ] Under decision 4's (a): an action, or a `0270 zotero:<key>` addition, that adds an existing central copy to a
+- [x] Under decision 4's (a): an action, or a `0270 zotero:<key>` addition, that adds an existing central copy to a
   collection; `check()` refuses a `collection_key` on `upload` today
-- [ ] `data/zotero_library_merges.csv`: a `copy` row per `merge` verdict, an `upload` row per `present` that needs a
+- [x] `data/zotero_library_merges.csv`: a `copy` row per `merge` verdict, an `upload` row per `present` that needs a
   file; run with `--only` naming the personal rows (the 30 retired groups' rows fail as "not in this Zotero database",
   and the kept group's would be walked again)
-- [ ] `--dry-run`, then live: first one item of each type #273 never copied (web page, book section, standalone file,
+- [x] `--dry-run`, then live: first one item of each type #273 never copied (web page, book section, standalone file,
   video, program) with `--only`, read back in the web library, then the rest
-- [ ] Any `0275` replace rows from Phase 2 run (`--dry-run`, then live)
-- [ ] Keys of items merged into a collection a `data/*_members.csv` lists are appended to it, and each store fed by a
+- [x] Any `0275` replace rows from Phase 2 run (`--dry-run`, then live)
+- [x] Keys of items merged into a collection a `data/*_members.csv` lists are appended to it, and each store fed by a
   collection that gained items is updated (`0150 ACTION=update` with its whole build list and `UV_CONSTRAINT`, then
   pushed) and queried once for a carried document
 - [ ] After Zotero syncs: each cited key compared with its central copy's (title, year and DOI as well as the key);
@@ -132,9 +132,9 @@ No plan gate in this pane: drafted for the coordinator's plan gate. Mechanism de
 
 - [ ] `research/zotero_libraries.md`: a section on the personal library (counts, rules, what was carried, what stays,
   the linked files, the keys), and its `**Verified:**` line
-- [ ] `CLAUDE.md` ("One Zotero library is the source", the triage file's description) and `scripts/README.md`
+- [x] `CLAUDE.md` ("One Zotero library is the source", the triage file's description) and `scripts/README.md`
   (`0276`, the triage script) say the personal library is triaged, in place of "triaged separately (#295)"
-- [ ] `0153` and `0275` left group-only; the PR says why (no personal item is fixed in place)
+- [x] `0153` and `0275` left group-only; the PR says why (no personal item is fixed in place)
 - [ ] `python3 data-raw/public_sweep.py` over the tree and the branch's commits, and a read of every added line of
   the tracked tables and `findings.md` for a title, collection name, account name or id (the sweep has no pattern for
   those)

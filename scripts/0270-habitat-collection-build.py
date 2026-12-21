@@ -175,7 +175,7 @@ def attachment_file(path, akey, base):
         # was carried over under the base attachment path, so rebase the part after the first
         # `storage` folder. Windows drops a trailing dot or space from a folder name ("Ltd."
         # is "Ltd" on disk), so each part is read without them (of the personal library's 177
-        # linked PDFs, 170 resolve on m4 without these two cases and 176 with them, 2026-12-21).
+        # linked PDFs, 170 resolved without these two cases and 176 with them, 2026-12-21).
         low = path.lower()
         i = low.index("\\storage\\") if "\\storage\\" in low else low.index("/storage/")
         rel = path[i + len("/storage/"):]
