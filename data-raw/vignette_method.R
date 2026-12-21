@@ -37,7 +37,8 @@
 #         (0320 with GRADIENT=fwa_gradient, the Atlas-gradient sensitivity, #92); data/compare/<key>_compare.csv;
 #         for outcomes, every data/tune/<key>_summary.csv, each tuned key's data/tune/<key>_{honest,smoke}.csv and
 #         data/compare/<key>_checks.csv, data/compare/compare.csv and inst/method/checks.csv (read, not pinned, so a
-#         note edited there does not stale the bundle; a changed verdict does, through the tables it reads);
+#         note edited there does not stale the bundle; a changed verdict, value or limit does, through the tables
+#         it reads and outcomes' checks column);
 #         inst/vignette-data/bulk_segments.rds; ../link and ../wet checkouts holding the run's commits; the fwapg
 #         database (PG* environment variables) for the snap example.
 # OUTPUT: inst/vignette-data/method.rds   one named list: pipeline, settings (with each where's resolved value),

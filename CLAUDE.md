@@ -72,9 +72,9 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   research page prints them, each with the tables and columns it reads, what it counts, its question and its value,
   limit and direction as R expressions over the tracked tables and existing `settings.csv` keys (a check with no
   comparator is `reported`, and a stage the comparison does not run, BT spawning's catch rates, is `NA`). It adds no
-  setting, so an edit to it does not stale `method.rds`, but a changed verdict does: `method.rds`’s `outcomes` (#291)
-  carries each key's checks pointing away and every check's value, limit and direction (#455), and pins the tables they
-  read; `R/checks_register.R` reads, checks and evaluates it, and
+  setting, so an edit to its prose does not stale `method.rds`, but one that moves a check's value, limit or verdict
+  does: `method.rds`’s `outcomes` (#291) carries each key's checks pointing away and the value, limit and direction of
+  every check not `reported` (#455), and pins the tables they read; `R/checks_register.R` reads, checks and evaluates it, and
   `test-checks-register.R` holds it on its own, on made-up tables and on the seven keys' real ones.
   `test-vignette-data.R` holds `settings.csv` to the copy in `method.rds` on every column the article prints
   (all but `where` and `note`), so a changed value, label, unit, step, source, tested or issue, or a row added or
@@ -104,7 +104,7 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
 - `vignettes/tuning-outcomes.Rmd` — "What the tuning changed in each fish habitat definition" (#291), the hub of what
   the tuning found: one table of the tuned keys beside `link`’s `default` at the version the tuning ran against (dated,
   since `link` has moved since), and a section per species, each life-history sentence cited to a literature row read
-  against its PDF. It reads `method.rds`’s `outcomes`, one row per key with a summary and its checks' values (so a
+  against its PDF. It reads `method.rds`’s `outcomes`, one row per key with a summary and its checks' values (bar the `reported` ones, so a
   sentence can say which half of a check pointed away, #455), which `data-raw/vignette_method.R`
   builds with `.knw_report_outcomes()`, the helper behind `research/tuning/README.md`’s table, so the article and the
   research pages cannot differ; `test-vignette-data.R` holds `outcomes` to a fresh run of the helper and to the chinook

@@ -10,11 +10,11 @@
 ### Resume
 
 ```
-Continue knowledge#466 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `466-backlog-move-60-the-articles-after-move`,
+Continue knowledge#466 from its parked PWF baseline. Repo knowledge (its main checkout), branch `466-backlog-move-60-the-articles-after-move`,
 parked 2026-12-20 by `/planning-init knowledge#466 park review`, branched from origin/main at fcacff7.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd <the knowledge checkout> && git fetch -q origin
 git worktree list | grep -F '[466-backlog-move-60-the-articles-after-move]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-466 466-backlog-move-60-the-articles-after-move and cd there
 git checkout 466-backlog-move-60-the-articles-after-move   # fails: the branch is not on origin
@@ -82,3 +82,19 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-21 (resumed from the park)
+
+- Merged origin/main (7f3f1c80); main's moves since the park (the Bayesian-practice article's #203 prose, a CLAUDE.md
+  sync) touch nothing the plan edits. Owner's answers read from the issue body (OWNER, 2026-12-21): decisions 1 (a)
+  and 2 (a). `members_check.sh`: FREE #454, FREE #455.
+- A: two westslope cutthroat rearing gradient rows from Cope 2007 (BC, upper Kootenay), verified by 0280 (8d52783d).
+- B: `checks` list column on `.knw_report_outcomes()`, test first (fails with the column removed); staged
+  /code-check three rounds, all clean (f205ce1c, d52419be).
+- C: outcomes article names fdis_inside's failing half for BT, GR and WCT rearing; WCT gets a cited sentence (48a6d8ac,
+  3942cbc7).
+- D: one bibliography rerun, then a second byte-identical (e4536c38).
+- E: 0336 restore (evidence md5s = the bundle's pins), bundle rebuilt (only outcomes and meta moved), pages
+  regenerated (only the helper pin moved), both articles built from an installed copy (64582d88).
+- F: CLAUDE.md, the bundle script's header, NEWS (a45844f6). Tests: 3564 pass, 0 fail, 3 unrelated skips.
+- Next: /code-check branch, /planning-archive, /gh-pr-push.
