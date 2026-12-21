@@ -144,5 +144,10 @@ mandate; the merge stays with me.
   "none on the priority map", the set its guard counts. Accepted by name, not fixed: a priority point deleted by hand
   from both layers and committed, and a GeoPackage rewritten and committed without a 0162 run after a table change
   (the commit-order stop's proxy limit); neither can be told from a 0162 clip without the database.
-- After those: round 9 over round 8's fixes and the members they touch; then the full tests, R CMD check, site build, sweep; the
+- Round 9 (`review-round9.md`): round 8's fixes hold, but the rank-against-wording guard (inside round 8's fix)
+  skipped a crossing-table wording that leads with neither level its regexes read ("h"). Rebuilt from its population
+  (code-check step 3b): every crossing-table priority wording that leads with neither level is one of seven read by
+  hand (blank, low, no-fix, none, not-assessed and two "removed" wordings), and `crossing_wording_unread` counts any
+  other, guarded == 0; a row reworded "h" moves it to 1, a control stays 0.
+- After those: round 10 over the rebuilt guard; then the full tests, R CMD check, site build, sweep; the
   verdict (`/code-check` step 4b), `/planning-archive`, `/gh-pr-push`.
