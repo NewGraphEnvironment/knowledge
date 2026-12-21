@@ -33,8 +33,8 @@ The personal library (#295) is read as one more library, `user` in group_id, its
 the groups'. It is never retired: its summary line reads as a kept library's. Its verdicts are
 `present`, `merge` and `keep` (left where it is, as reading: decision 1 of #313), never
 `discard`, and `keep` is refused on a group row. Its library is whoever is signed in to this
-Zotero, so the script refuses an account other than the one it was written for (checked by a
-slow hash of the account id, so the id itself is not in the code). Most of its PDFs are linked
+Zotero, so the script refuses an account other than the one it was written for (0270's
+personal_library(), by a slow hash of the account id, which is in no tracked file). Most of its PDFs are linked
 files (linkMode 2), found by 0270's attachment_file(); a linked file found nowhere reads as no
 file, and the summary counts them.
 
@@ -96,10 +96,6 @@ PREFIX_MIN = 20
 VERDICTS = {"present", "merge", "discard"}
 USER = "user"                        # the personal library's group_id (#295)
 USER_VERDICTS = {"present", "merge", "keep"}
-# The signed-in account the personal rows were written for: PBKDF2-SHA256 of its user id, salt below, 600,000
-# rounds. A slow hash, since a plain one of a short integer is reversed by trying every value.
-ACCOUNT_SALT = b"knowledge#313 personal library"
-ACCOUNT = "<removed by code-check round 1, #313>"
 SAME = "same document:"
 # group id -> the date (UTC) it was retired (#251): 2796581 deleted; the account was already out of the other three,
 # whose local copies were removed that day. 2517476, a collaborator's shared group, is kept.
@@ -115,17 +111,6 @@ def gsort(g):
 def gnum(g):
     """A group's number, or None for the personal library (never in RETIRED or KEPT)."""
     return None if str(g) == USER else int(g)
-
-
-def account_check(con):
-    """Stop unless this Zotero is signed in to the account the personal rows describe."""
-    import hashlib
-    r = con.execute("SELECT value FROM settings WHERE setting = 'account' AND key = 'userID'").fetchone()
-    if not r:
-        sys.exit("no Zotero account is signed in here, so the personal library is not the one the triage describes")
-    if hashlib.pbkdf2_hmac("sha256", str(r[0]).encode(), ACCOUNT_SALT, 600000).hex() != ACCOUNT:
-        sys.exit("this Zotero is signed in to another account: its personal library is not the one the triage "
-                 "describes (data-raw/zotero_library_triage.py, ACCOUNT)")
 
 
 def norm(s):
@@ -323,11 +308,7 @@ def main():
 
     con = z.db()
     libs = con.execute("SELECT groupID, libraryID FROM groups ORDER BY groupID").fetchall()
-    user = con.execute("SELECT libraryID FROM libraries WHERE type = 'user'").fetchall()
-    if len(user) != 1:
-        sys.exit(f"this Zotero database holds {len(user)} user libraries, not 1")
-    account_check(con)
-    libs.append((USER, user[0][0]))
+    libs.append((USER, z.personal_library(con)))   # stops on another signed-in account
     lib_of = dict(libs)
     if CENTRAL not in lib_of:
         sys.exit(f"group {CENTRAL} is not in this Zotero database")

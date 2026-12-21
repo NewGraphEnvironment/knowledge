@@ -169,15 +169,44 @@ def attachment_file(path, akey, base):
         if not base:
             return None
         p = os.path.join(base, path[len("attachments:"):])
-    elif base and "\\storage\\" in path.lower():
-        # A link recorded on the old Windows machine (D:\...\storage\<Author>\<file>).
-        # The linked-file tree was carried over under the base attachment path, so
-        # rebase the part after `storage\` (152 of 158 such PDFs resolve that way).
-        rel = path[path.lower().index("\\storage\\") + len("\\storage\\"):]
-        p = os.path.join(base, *rel.split("\\"))
+    elif base and ("\\storage\\" in path.lower() or (not os.path.isabs(path) and "/storage/" in path.lower())):
+        # A link recorded on the old Windows machine (D:\...\storage\<Author>\<file>), or a
+        # path that lost its leading / (Users/.../storage/<Author>/<file>). The linked-file tree
+        # was carried over under the base attachment path, so rebase the part after the first
+        # `storage` folder. Windows drops a trailing dot or space from a folder name ("Ltd."
+        # is "Ltd" on disk), so each part is read without them (of the personal library's 177
+        # linked PDFs, 170 resolve on m4 without these two cases and 176 with them, 2026-12-21).
+        low = path.lower()
+        i = low.index("\\storage\\") if "\\storage\\" in low else low.index("/storage/")
+        rel = path[i + len("/storage/"):]
+        p = os.path.join(base, *[part.rstrip(" .") for part in re.split(r"[\\/]", rel)])
     else:
         p = path
     return p if os.path.isfile(p) else None
+
+
+# The signed-in account whose personal library data/zotero_library_triage.csv describes (#295, #313): PBKDF2-SHA256 of
+# its Zotero user id, salt below, 600,000 rounds. A slow hash, since a plain one of a short integer is reversed by
+# trying every value; the id itself is in no tracked file.
+ACCOUNT_SALT = b"knowledge#313 personal library"
+ACCOUNT = "<removed by code-check round 1, #313>"
+
+
+def personal_library(con):
+    """libraryID of the personal library, once this Zotero is found signed in to the account the triage describes.
+
+    libraryID 1 is whoever is signed in on the machine, so another account's personal library is refused."""
+    import hashlib
+    r = con.execute("SELECT value FROM settings WHERE setting = 'account' AND key = 'userID'").fetchone()
+    if not r:
+        sys.exit("no Zotero account is signed in here, so the personal library is not the one the triage describes")
+    if hashlib.pbkdf2_hmac("sha256", str(r[0]).encode(), ACCOUNT_SALT, 600000).hex() != ACCOUNT:
+        sys.exit("this Zotero is signed in to another account: its personal library is not the one the triage "
+                 "describes (scripts/0270-habitat-collection-build.py, ACCOUNT)")
+    libs = con.execute("SELECT libraryID FROM libraries WHERE type = 'user'").fetchall()
+    if len(libs) != 1:
+        sys.exit(f"this Zotero database holds {len(libs)} user libraries, not 1")
+    return libs[0][0]
 
 
 def local_pdf(con, item_ids):

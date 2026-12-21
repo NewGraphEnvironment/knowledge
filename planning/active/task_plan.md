@@ -87,22 +87,22 @@ No plan gate in this pane: drafted for the coordinator's plan gate. Mechanism de
 
 ## Phase 2: Verdicts for the personal rows
 
-- [ ] The duplicate pairs (52 keys held twice): one item per pair decided, the other recorded `present` or `keep`
-- [ ] Each matched row whose `central_file` is `part`, `other` or `none`: read its files against the central copy's,
+- [x] The duplicate pairs (52 keys held twice): one item per pair decided, the other recorded `present` or `keep`
+- [x] Each matched row whose `central_file` is `part`, `other` or `none`: read its files against the central copy's,
   as #251 did (text, pages, words, shared 5-word runs): a same-document `present` (hand, reason `same document:`), a
   better copy (a `0275` replace row in `data/zotero_attachment_verdicts.csv`), or an upload row for `0276`
 - [ ] The 11 several-PDF items of #126 (listed in #295): settled by the above where the central copy is the record;
   tick each in #295's body with its outcome; one that stays in the personal library with several PDFs is left as it
   is (it is reading, not the record), and one carried gets a #126 verdict kind (merge, keep one, split) on its central
   copy
-- [ ] The cited set: every personal key the central library lacks, matched rows included (the 33 above), searched in
+- [x] The cited set: every personal key the central library lacks, matched rows included (the 33 above), searched in
   the organisation's repositories by whole key: a grep of every local checkout's tracked files, then
   `gh api search/code` for the rest (about 10 requests a minute: budget about 30 minutes); `findings.md` lists them
   by item key and repository count, not by key
-- [ ] The 294 unmatched rows decided under decisions 1 and 2: `merge` with a collection key, or `keep`; every reason
+- [x] The 294 unmatched rows decided under decisions 1 and 2: `merge` with a collection key, or `keep`; every reason
   says which rule decided it
-- [ ] If the reading of files and the verdicts outgrow one review, carry the cited items here and file the rest as
-  its own issue naming move 28
+- [x] If the reading of files and the verdicts outgrow one review, carry the cited items here and file the rest as
+  its own issue naming move 28 (one piece did: the central Missinka record, #477)
 
 ## Phase 3: Carry the merges (Web API writes, with Al present)
 

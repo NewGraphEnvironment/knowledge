@@ -74,8 +74,66 @@ run writes nothing. Run time 1.7 s (hashing the linked files).
 - The account check: a plain sha256 of the account id (a short integer) is reversed by trying every value, so the
   script holds PBKDF2-SHA256 of it, 600,000 rounds (0.16 s on m4), salt `knowledge#313 personal library`.
 
+## Phase 2: verdicts for the personal rows, m4, 2026-12-21
+
+All 868 personal rows are decided: 579 `present`, 273 `keep`, 16 `merge`. Item keys only below; the titles were read
+in the terminal and in scratch files outside the tree.
+
+- **Linked files, second pass.** Six of the seven linked files the plan review found nowhere are on m4: Windows drops
+  a trailing dot from a folder name (`...Ltd.\` is `...Ltd/` on disk), and one path had lost its leading `/`.
+  `0270`'s `attachment_file()` now reads both; one linked file is found nowhere (`DBFD76TB`, not on disk; its item
+  `AWQ4PUVF` is `present`). Four rows gained a file their central copy lacks (`AG2R28Q3`, `IN2FJ37R`, `TGCQZ2DB`,
+  `WAW96M6M`), each an upload; one other moved from a title match to a byte match. The group rows are unchanged.
+- **The cited set is 14 keys, not 81.** Every local checkout's tracked `.bib`, `.Rmd`, `.qmd` and `.md` files were
+  searched by whole key (`git grep -w -F`), and the 39 organisation repositories with no local checkout were cloned
+  shallow, documents only (one is empty), and searched the same way. A key counts as cited where a repository holds it
+  in a `.bib` other than knitr's `packages.bib` and cites it in a document; mentions in knowledge's own planning text
+  and in two private coordination repositories are not citations. Software keys are apart: `R-*` and the second keys
+  knitr's `write_bib()` writes from a package's `citation()` (`knitr2014`, `sf2018`, ...), which a document cites
+  through `packages.bib`, never Zotero. The probe's 81 were substring matches in any `.bib`.
+  - 8 cited keys sit on unmatched items: 7 carried (`merge`), and 1 found held under a longer title (`Z8RFIESS`).
+  - 7 sit on items the central library holds under another key: decision 3's list (Phase 3), 6 of them matched by the
+    script and 1 found by hand (`Z8RFIESS`).
+- **Duplicate pairs.** All 50 unmatched pairs are software citations (R packages' `citation()` entries imported twice):
+  both items of each are `keep`. The 2 matched pairs each name one central copy.
+- **Found under another title (by hand).** A second pass matched central titles inside the unmatched items' file text
+  (the first three pages), and a fuzzy pass compared titles (`difflib` ratio at least 0.85; it found only other
+  versions of project working files). `KHRI3JZZ`, `Z8RFIESS` (same text, other bytes), `2JM7758W` (the same web
+  snapshot byte for byte; bytes are matched for PDFs only) and `NK7UC87J` (the central title is misspelt) are
+  `present`. `8D6IEC4I` and `RZ4AH385` hold the report the central record `AQQGPKSX` should hold (it holds another
+  document of the same project, and is in the `peace` store's collection): both `keep`, filed as #477. `ABXSG95R`
+  matched volume II of a two-volume guide whose volume I it is: reading.
+- **The 65 matched rows not held**, read file against file (pages, words, the share of 5-word runs each way; an OCR of
+  one page against the central text for a scan with no text; embedded images for scans and map sheets):
+  - 31 `none`: the central copy holds no file: an `upload` row each (`SSYALXLN` is the same paper as `MTIW3SK4`, so it
+    is a same-document row and only `MTIW3SK4` uploads).
+  - 34 rows the same document: identical text in other bytes (9), the central file holding all of this one's text and
+    more (4), the same typeset paper (2), a scan with no text whose OCR of a page matches the central text on that page
+    (4: 0.95, 0.82, 0.75, 0.71 of 4-word runs), another snapshot of one web page (4), the journal's web page of a
+    paper the central copy holds as PDF (1), an earlier revision of the central copy's office file (2), a part row whose
+    extra file is another version (2), and three of #126's items whose central record is the merged PDF (`LGTNLGTI`
+    re-pointed to `TPHPJQN7`, `DF6VJK54` to `I2VNABDE`, `KLK78XXT` to `QSU68BDU`; every page image byte for byte).
+  - `U7CY93QK`: its file is another work filed under the paper the central copy holds: `keep`.
+  - `FUB8I6M3`: the central copy holds only its web snapshot: an `upload` (its PDF).
+  - No personal file was a better copy than the central one, so no `0275` replace row.
+- **#295's 11 several-PDF items**, against the central record: 7 `present` whose files the central copy holds, by
+  bytes (4) or in #126's merged PDF (3); 2 same document with another version; 1 carried as its main report only
+  (`G23PWR7Z`; its appendix table and the table filed as `PTKR4B85` stay); 1 `present` whose two linked files resolve
+  only on the new rule and whose report is uploaded (`TGCQZ2DB`; the map sheet stays).
+- **Decision 2's carried set (16):** 7 cited, 3 from the personal fish passage collection and 6 reports on BC
+  freshwater fish and their habitat; the 3 standalone attachments among them get a record read from the file
+  (`fields`). Collections are in Phase 3.
+- **Decision 4 counts 5 items, not 3.** Hashing the linked files matched two more items of the personal fish passage
+  collection to central copies outside the central Fish Passage tree. The answer (file them under
+  `Fisheries/Fish Passage/references` too; nothing removed, no store reads that collection) holds for all five.
+- **No store changes.** No carried copy, upload or filing lands in a collection a store reads (checked against every
+  `COLLECTIONS=` list in `scripts/README.md`); the one reader of the wrong central file is #477's.
+- **Keep reasons.** 123 software citations; 146 reading (decision 1), which covers personal and project working files
+  as well; 4 specific (`U7CY93QK`, `PTKR4B85`, and #477's two).
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
 | A grep over every file of every checkout ran past 300 s and wrote nothing | Grep the tracked `.bib` files of each checkout (`git ls-files '*.bib'`), under a minute |
+| `pdfimages -all` on a 137 MB one-page map sheet ran past the 120 s tool limit | Let it finish in the background (about 4 min); the images were removed after |
