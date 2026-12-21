@@ -77,6 +77,14 @@ region.
   al. 2009 (Alberta; "small streams", no number); Ford et al. 1995 (a review: CLAUDE.md says read the original).
 - Data rows 1305 and 1306 verified by `0280` (PDF pages 3 and 50); every gate passed.
 
+## Part D: the bibliography, 2026-12-21
+
+- First run: the Bayesian-practice bib's `link` moved 0.78.2 to 0.78.1 (decision 1 (a)); the outcomes bib gained
+  `cope2007UpperKootenay`; the FDIS data entry gained `url = {https://fresh-bc.s3.amazonaws.com/fdis/README.md}` in the
+  chinook, method and stream-splits bibs, a Zotero correction (the item now carries its own link), kept and named in
+  the PR. No `file =` path in any bib.
+- Second run: all five bibs byte-identical to the first (`cmp`), the issue's acceptance for #454.
+
 ## Errors Encountered
 
 | Error | Resolution |

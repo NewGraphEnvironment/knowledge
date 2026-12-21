@@ -98,12 +98,12 @@ revised after the Plan review (`review-plan.md`). The two content forks the owne
   a value says the pattern).
 
 **D. The bibliography (#454) and one rerun**
-- [ ] Per open decision 1: (a) no script change; (b) the per-article version, read from the stream-splits bundle,
+- [x] Per open decision 1: (a) no script change; (b) the per-article version, read from the stream-splits bundle,
   with a stop where the bundle and the article disagree.
-- [ ] Commit, then run `Rscript data-raw/vignette_bib.R` once, with Zotero running (outside the agent sandbox where
+- [x] Commit, then run `Rscript data-raw/vignette_bib.R` once, with Zotero running (outside the agent sandbox where
   its local port is blocked). Diff all five `.bib` files: only the Bayesian-practice `link` version (on (a)) and the
   outcomes article's new key may change; any other change is read before it is kept.
-- [ ] Rerun the script a second time and `cmp` every `.bib` against the first run: no change (the issue's acceptance).
+- [x] Rerun the script a second time and `cmp` every `.bib` against the first run: no change (the issue's acceptance).
 
 **E. One method-bundle rebuild and one page regeneration**
 - [ ] Restore the ignored inputs in this worktree with `PULL=TRUE scripts/0336-archive.R` (the run the records name),
