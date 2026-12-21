@@ -94,8 +94,8 @@ assessment project a crossing was submitted under; by searching EcoCat for strea
 by searching for topic phrases such as "fish passage" with the group's name. A search by name or phrase finds reports
 from all over the province, so we kept a hit only when its title or catalogue entry placed it in the group.
 
-From what we found, we chose `r n0(r$reports)` reports that have priority, crossing or habitat tables to read. We read
-one PDF of each, the first the catalogue lists, which is not always the main report where a report holds several
+From what we found, we read the reports that have priority, crossing or habitat tables, and `r n0(r$reports)` of them
+gave rows. We read one PDF of each, the first the catalogue lists, which is not always the main report where a report holds several
 files. Of these reports, `r nw(r$reread)` are filed under two to `r nw(r$reread_max)` groups and were read once for each,
 so the `r n0(r$reports)` reports are `r n0(r$readings)` readings.
 
@@ -159,7 +159,8 @@ stopifnot(tried_unmatched > matched, oc[["unmatched-other-table"]] > oc[["unmatc
 tab <- data.frame(
   what = c("Matched by the provincial number", "Matched by the report's own number",
            "Matched by the report's number by its letters and last number",
-           "Tried, not matched: from a fish passage crossing table", "Tried, not matched: from another table",
+           "Tried, not matched: table labelled a fish passage crossing table",
+           "Tried, not matched: table labelled otherwise",
            "Not tried: habitat inventory"),
   rows = n0(c(oc[["pscis-id"]], oc[["external-ref"]], oc[["normalized-ref"]], oc[["unmatched-crossing-table"]],
               oc[["unmatched-other-table"]], oc[["not-tried"]])))
@@ -168,11 +169,11 @@ knitr::kable(tab, format = "html", col.names = c("What became of the row", "Rows
   kableExtra::kable_styling(full_width = FALSE)
 ```
 
-Of the `r n0(r$rows - oc[["not-tried"]])` rows we tried, `r n0(matched)` matched a crossing. Of the
-`r n0(tried_unmatched)` that did not, `r n0(oc[["unmatched-other-table"]])` come from tables that are not fish passage
-crossing tables, such as road deactivation prescriptions, habitat assessments and sediment hazard inventories, some of
-which list crossings for other reasons, and `r n0(oc[["unmatched-crossing-table"]])` from fish passage crossing
-tables.
+Of the `r n0(r$rows - oc[["not-tried"]])` rows we tried, `r n0(matched)` matched a crossing. Each reading's
+rows carry one label for the table they came from, the language model's own words. Of the `r n0(tried_unmatched)` rows
+that did not match, `r n0(oc[["unmatched-other-table"]])` come from tables whose label we do not count as a fish passage
+crossing table, such as road deactivation prescriptions, habitat assessments and sediment hazard inventories, some of
+which list crossings for other reasons, and `r n0(oc[["unmatched-crossing-table"]])` from tables whose label we do.
 
 ## How is each row placed on the map?
 
@@ -223,7 +224,8 @@ stopifnot(k$near_100m == k$near, k$far_20km == k$far, nrow(k$far_by_method) == 1
           k$standouts_compared + k$standouts_not_compared == pl["pscis", "standouts"],
           w$rows == k$worked_not_compared, k$worked_not_compared <= k$standouts_not_compared,
           p$read_other_zone_standouts == 0, p$read_zone_unread_11 == 0, p$read_other_zone_placed > 0, p$not_read > p$read / 2,
-          p$read_unmatched == p$read - k$matched_read, pl["report-utm", "sites"] <= p$read_unmatched)
+          p$read_unmatched == p$read - k$matched_read, pl["report-utm", "sites"] < p$read_unmatched,
+          pl["stream-snap", "sites"] > 0, p$read_other_zone_placed < p$read_other_zone)
 ```
 
 A point on a surveyed crossing is where the inventory records the crossing. Where the report also printed a position
@@ -252,7 +254,8 @@ zone 10. Of the positions we read, `r n0(p$read_zone_printed)` state that zone i
 sit on the layer of every placed row far east of their site, and the other
 `r n0(p$read_other_zone - p$read_other_zone_placed)` fall well outside the nine groups. None of them is a priority row.
 
-A point halfway along a named stream says which stream the report meant, not where on it the crossing is.
+A point halfway along a named stream says which stream the report named, not where on it the crossing is, and where a
+group holds two streams of that name it can sit on either.
 
 ## What does the map miss?
 

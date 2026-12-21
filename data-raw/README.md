@@ -108,8 +108,10 @@ the nearest town (Freshwater Atlas, BC Geographical Names), pinned to that bundl
 `data/rag_priorities.gpkg`, with no database: what became of each transcribed row, how each point was placed, and how
 far a matched crossing lies from the position its row printed. It takes `0162`'s own `parse_utm()`, `rank_priority()`
 and `is_crossing_domain()` from that script's text, holds counts only (no crossing, stream or position), and refuses to
-run while it, `0162` or a source is uncommitted. `tests/testthat/test-vignette-planning.R` fails when a source's md5
-moves, so a rerun of `0161` or `0162` means rerunning it.
+run while it, `0161`, `0162` or a source is uncommitted. `tests/testthat/test-vignette-planning.R` fails when any of
+those five files' md5 moves. The bundle describes the code as it is and the tables as they were last written, so a
+change to `0161` or `0162` means rerunning them first (`0162` with a database, which its clip and stream snap need),
+then this script.
 
 
 `store_key_map.R` writes `data/zotero_key_map.csv` (#338, #374): one row per document of `fraser`, read from cred's

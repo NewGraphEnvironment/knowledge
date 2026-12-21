@@ -20,7 +20,9 @@ test_that("every source and script the planning bundle came from is unchanged si
                                        "data-raw/vignette_planning.R"))
   for (f in names(x$meta$md5)) {
     expect_identical(unname(tools::md5sum(file.path(root, f))), unname(x$meta$md5[[f]]),
-                     info = paste(f, "changed: rerun Rscript data-raw/vignette_planning.R"))
+                     info = paste(f, "changed: rerun what it feeds, in order: scripts/0161 (FARM_JSON) if 0161 or",
+                                  "its input moved, scripts/0162 with a database (the clip and the stream snap need",
+                                  "one) if 0161's table or 0162 moved, then Rscript data-raw/vignette_planning.R"))
   }
 })
 
