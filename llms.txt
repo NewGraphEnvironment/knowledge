@@ -105,6 +105,10 @@ do to `default`.
   rearing](https://www.newgraphenvironment.com/knowledge/articles/tuning-chinook-rearing.html):
   the answer and the map first, why a nearby river matters, how sure we
   are, and how it was done.
+- [How the fish passage priorities in past reports are
+  mapped](https://www.newgraphenvironment.com/knowledge/articles/planning-method.html):
+  how the high and moderate priorities in past fish passage reports
+  become points on a map, and how far each can be trusted.
 - [What is
   known](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/README.md):
   one file per topic, from the FDIS export and the cited literature to
@@ -465,3 +469,8 @@ and past-report tables; check stream names before searching by name.
   definition](https://newgraphenvironment.github.io/knowledge/articles/tuning-outcomes.md):
 - [Tuning habitat: chinook
   rearing](https://newgraphenvironment.github.io/knowledge/articles/tuning-chinook-rearing.md):
+
+### Past reports
+
+- [How the fish passage priorities in past reports are
+  mapped](https://newgraphenvironment.github.io/knowledge/articles/planning-method.md):
