@@ -48,9 +48,9 @@ planning and after the Plan review, 2026-12-20. The fork that was the owner's is
 ## Validation
 
 - [x] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification: the test is red without the constant and under each mutation; a rerun of all five groups changes no
-tracked file, before and after an unrelated commit under `R/`.
+tracked file, and after an unrelated commit under `R/` a rerun of `PINE` changes none.
