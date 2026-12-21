@@ -386,7 +386,7 @@ def main():
     con = z70.db()
     lib_of = {str(g): l for g, l in con.execute("SELECT groupID, libraryID FROM groups")}
     if any(r["group_id"] == USER for r in merges if not only or r["item_key"] in only):
-        lib_of[USER] = z70.personal_library(con)      # stops on another signed-in account
+        lib_of[USER] = z70.personal_library(con)      # whoever is signed in: sat_item() refuses a key it lacks
     date = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     n, fails = 0, 0
     for row in merges:

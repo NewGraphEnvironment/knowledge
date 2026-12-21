@@ -316,7 +316,7 @@ def main():
     # The personal library is whoever is signed in: hold it to the item keys this file records for it.
     mine = {k for g, k in prior if g == USER}
     if mine:
-        live = {r[0] for r in con.execute("SELECT key FROM items WHERE libraryID = ?", (libs[-1][1],))}
+        live = {it["key"] for it in items(con, libs[-1][1])}   # the population the rows come from: trashed items out
         if len(mine & live) * 2 < len(mine):
             sys.exit(f"this Zotero's personal library holds {len(mine & live)} of the {len(mine)} personal items "
                      f"{os.path.relpath(OUT, ROOT)} records: another account is signed in, or the library was emptied")

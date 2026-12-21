@@ -107,6 +107,9 @@ mandate; the merge stays with me.
   `git filter-branch` over this branch's own six commits (`32020679..HEAD`) removed it; final tree unchanged.
 - Round inputs: checklist from soul's `filter_conventions.sh` loop (python, r, shell, spatial, code-check), diff and
   changed files passed by path (over the inline ceiling).
-- Next: round 2 (findings to `planning/active/review-round2.md`), round 3 at least, then step 4b's verdict block,
+- Round 2 (`review-round2.md`): 2 findings, both inside round 1's fix: the key check's live side counted trashed
+  items (now `items()`'s population; a fully trashed library stops), and a stale 0276 comment. Inside-a-fix found:
+  the loop now ends only by an enumeration of the guards.
+- Next: round 3 asks for the mechanism and the enumeration of every guard the branch adds, then step 4b's verdict block,
   `/planning-archive`, `/gh-pr-push` (Closes #313; PR says why `0153` and `0275` stay group-only).
 
