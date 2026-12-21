@@ -50,7 +50,7 @@ nw <- function(v) if (v >= 1 && v <= 9 && v == round(v)) words[v] else n0(v)
 stopifnot(
   r$groups == 9, setequal(g$watershed_group_code, names(group_names)),
   matched + tried_unmatched + oc[["not-tried"]] == r$rows,
-  st$rows == sum(pl$standouts), st$rows == sum(pri), pri[["high"]] > pri[["moderate"]],
+  st$rows == sum(pl$standouts), st$rows == sum(pri), pri[["high"]] > pri[["moderate"]], st$other_table_ranked > 0,
   g[top, "standouts"] > st$rows / 2
 )
 ```
@@ -76,8 +76,9 @@ worth: high, moderate, low or nil [@fishpassagetechnicalworkinggroup2014FishPass
 A priority here is one row of such a report's crossing table that the report recorded as high or moderate. Of the
 `r n0(st$rows)` on the map, `r n0(pri[["high"]])` are high and `r n0(pri[["moderate"]])` moderate. Each is the
 report's judgement, carried as the report gave it with only its wording made common. It is not a new assessment, and
-not a ranking of ours. Some reports also call a road to deactivate, a stretch of bank to replant or a crossing that
-sheds sediment "high priority"; those are not fish passage priorities, and we leave them off the priority layer.
+not a ranking of ours. Some reports also rate rows of their other tables high or moderate; only a crossing table's
+rows are priorities here, so we leave those off the priority layer, and a crossing table's row stays on it whatever
+work it recommends.
 
 The map is a GeoPackage, [`data/rag_priorities.gpkg`](https://github.com/NewGraphEnvironment/knowledge/blob/main/data/rag_priorities.gpkg)
 in this package's repository, in WGS 84 longitude and latitude. Its layer `rag_priorities` holds the priority rows and
@@ -270,8 +271,7 @@ stopifnot(g["FRAN", "standouts"] == 0, g["FRAN", "rows"] > 0, length(with_priori
 - A match by the report's own number is not checked against the stream or the printed position, so a row can sit on
   another crossing of the same number.
 - Positions are read in a few printed forms only, and a zone printed in another form is taken as zone 10.
-- A row with no match, no position we read and no named stream we find, or whose point falls outside the nine
-  groups, has no point: `r n0(x$unplaced)` of the `r n0(r$rows)` rows.
+- `r n0(x$unplaced)` of the `r n0(r$rows)` rows have no point.
 - It does not say whether a crossing has been fixed since its report.
 - It covers nine watershed groups. `r group_names[["FRAN"]]` has `r n0(g["FRAN", "rows"])` rows and no priority row:
   `r n0(g["FRAN", "habitat_inventory"])` of its rows come from habitat inventories.

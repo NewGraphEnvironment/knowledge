@@ -160,6 +160,16 @@ if (placed$sites[placed$route == "pscis"] != sum(d$matched)) stop("matched rows 
 # stream holds a position parse_utm() reads; so a read, unmatched row is on the layer only by its printed position;
 # and each point's rank and the priority layer's membership are rank_priority()'s and is_crossing_domain()'s
 lay <- sf::st_drop_geometry(sites)
+# every point is a row of this table: keyed on the columns the two share, the layer holds no row the table lacks and
+# none more often than the table holds it, so a table count less a layer count counts the table's rows off the map
+shared <- intersect(names(d), names(lay))
+lay_txt <- lay[shared]
+lay_txt[] <- lapply(lay_txt, function(v) { v <- as.character(v); v[is.na(v)] <- ""; v })
+n_tab <- table(do.call(paste, c(d[shared], sep = "\r")))
+n_lay <- table(do.call(paste, c(lay_txt, sep = "\r")))
+if (length(shared) < 10 || !all(names(n_lay) %in% names(n_tab)) || any(n_lay > n_tab[names(n_lay)])) {
+  stop("a point on the layer is not a row of ", f_rows, ": rerun 0162 on this table before this script")
+}
 u_lay <- t(vapply(lay$coords, parse_utm, numeric(3), USE.NAMES = FALSE))
 on_utm <- lay$coord_source == "report-utm"
 if (any(is.na(u_lay[on_utm, 1])) || any(lay$reconcile_method[on_utm] != "unmatched")) {
@@ -252,6 +262,7 @@ res <- list(
   placed = placed,
   unplaced = nrow(d) - nrow(sites),
   standouts = list(rows = nrow(stand), candidates = sum(d$candidate),
+                   other_table_ranked = sum(!is.na(d$rank) & d$rank <= 2 & !d$crossing_table),
                    candidates_not_placed = sum(d$candidate) - nrow(stand),
                    points = as.integer(n_distinct(xy_key(stand))),
                    by_priority = tibble(priority = c("high", "moderate"),
