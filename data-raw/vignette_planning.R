@@ -10,6 +10,9 @@
 #     scripts/0162-priority-spatialize.R's text, and the pattern of the skip in 0161's recon_row() from that script's
 #     parse tree, so a count here is what that code does, not a copy of it. meta$md5 holds both scripts, this one and
 #     the two sources, and tests/testthat/test-vignette-planning.R holds each to its file.
+#   - THE LAYER IS HELD TO THIS COPY OF 0162'S FUNCTIONS: each point placed by its printed position sits where
+#     parse_utm() puts it, no point on a stream holds a position it reads, and ranks and the priority layer are
+#     rank_priority()'s and is_crossing_domain()'s; the script stops otherwise, since an edit to 0162 must be rerun first.
 #   - TWO SOURCES, NO DATABASE. data/priority_farmed_all.csv (0161) and data/rag_priorities.gpkg (0162, both layers).
 #     The placed layer carries no row number, so a row's fate is counted from the table and a point's route from the
 #     layer; where the two must meet (a printed zone the code ignores), a row is joined to the layer by its report and
@@ -151,6 +154,31 @@ placed <- tibble(route = routes) |>
                                   integer(1), USE.NAMES = FALSE))
 # a placed row matched to a crossing is placed on it, and only such a row is
 if (placed$sites[placed$route == "pscis"] != sum(d$matched)) stop("matched rows and crossing-placed points differ")
+# the layer must be what this copy of 0162's functions writes, or the counts describe code that did not write it
+# (an edit to 0162 committed and only this script rerun): every point placed by its printed position is a read,
+# unmatched row at the position parse_utm() gives it; no point placed on a stream holds a position parse_utm() reads;
+# and each point's rank and the priority layer's membership are rank_priority()'s and is_crossing_domain()'s
+lay <- sf::st_drop_geometry(sites)
+u_lay <- t(vapply(lay$coords, parse_utm, numeric(3), USE.NAMES = FALSE))
+on_utm <- lay$coord_source == "report-utm"
+if (any(is.na(u_lay[on_utm, 1])) || any(lay$reconcile_method[on_utm] != "unmatched")) {
+  stop("a point placed by its printed position is not a read, unmatched row: rerun 0162 before this script")
+}
+if (any(!is.na(u_lay[grepl("^stream-snap", lay$coord_source), 1]))) {
+  stop("a point placed on a stream holds a position parse_utm() reads: rerun 0162 before this script")
+}
+xy_utm <- sf::st_coordinates(sites[on_utm, ])
+xy_new <- do.call(rbind, lapply(which(on_utm), function(i) {
+  sf::st_coordinates(sf::st_transform(sf::st_sfc(sf::st_point(u_lay[i, 1:2]), crs = 32600 + u_lay[i, 3]), 4326))
+}))
+if (max(abs(xy_utm - xy_new)) > 1e-7) stop("a point placed by its printed position is not where parse_utm() puts it")
+rank_now <- rank_priority(lay$priority)
+if (!identical(as.integer(lay$priority_rank), rank_now)) stop("the layer's ranks are not rank_priority()'s")
+in_priority <- !is.na(rank_now) & rank_now <= 2 & is_crossing_domain(lay$table_source)
+if (sum(in_priority) != nrow(stand) || !identical(sort(stand$coords[stand$coord_source == "report-utm"]),
+                                                  sort(lay$coords[in_priority & on_utm]))) {
+  stop("the priority layer is not the rows rank_priority() and is_crossing_domain() choose")
+}
 other_zone_key <- paste(d$report_id, d$coords)[other_zone & !d$matched]
 
 # a crossing flagged by more than one report
