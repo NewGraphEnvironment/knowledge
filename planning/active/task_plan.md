@@ -106,11 +106,11 @@ revised after the Plan review (`review-plan.md`). The two content forks the owne
 - [x] Rerun the script a second time and `cmp` every `.bib` against the first run: no change (the issue's acceptance).
 
 **E. One method-bundle rebuild and one page regeneration**
-- [ ] Restore the ignored inputs in this worktree with `PULL=TRUE scripts/0336-archive.R` (the run the records name),
+- [x] Restore the ignored inputs in this worktree with `PULL=TRUE scripts/0336-archive.R` (the run the records name),
   and check `data/fdis/derived`'s md5s against `method.rds`'s `meta$md5_local` before the rebuild.
-- [ ] Commit, then run `PGSERVICE=fresh_local Rscript data-raw/vignette_method.R` once; compare every
+- [x] Commit, then run `PGSERVICE=fresh_local Rscript data-raw/vignette_method.R` once; compare every
   slot of the new `method.rds` with the old: only `outcomes` (the new column) and `meta` move.
-- [ ] Run `Rscript data-raw/tuning_reports.R` once; the pages change only in their pin of `R/tuning_report.R`, and the
+- [x] Run `Rscript data-raw/tuning_reports.R` once; the pages change only in their pin of `R/tuning_report.R`, and the
   README not at all.
 - [ ] Install the branch, then build the outcomes and Bayesian-practice articles with pkgdown and read the rendered
   sentences and reference lists (the `link` version, the new reference).
