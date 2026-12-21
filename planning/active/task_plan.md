@@ -141,9 +141,9 @@ No plan gate in this pane: drafted for the coordinator's plan gate. Mechanism de
 
 ## Validation
 
-- [ ] Tests pass (no test covers the two scripts; their check is the group rows unchanged byte for byte)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (no test covers the two scripts; their check is the group rows unchanged byte for byte: `head -169` of the triage file unchanged, `--check` current, 0276 `check()` passes)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification: the group rows unchanged byte for byte (Phase 1); `--check` current after the final run; `0276
