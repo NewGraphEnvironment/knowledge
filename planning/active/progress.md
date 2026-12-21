@@ -80,3 +80,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-20
+
+- Merged origin/main (0.18.0; nothing the phases touch moved). Recorded decision 1 (a) from #1's plan-gate subsection.
+- Completed: the bundle script, its test (27 passing; four mutations each fail one), the bundle, NOTICE and data-raw README.
+- Commits: 242e265e (script, test, decision), next commit (bundle, NOTICE, README)
+- Next: Phase 2, sources and the article

@@ -88,6 +88,19 @@ What move 27's exploration found (2026-12-16):
 
 The installed `knowledge` is 0.16.0 and `main` is 0.17.1, so the branch is installed before the article is built.
 
+## Phase 1, measured by the bundle at 242e265e (2026-12-20)
+
+- Every count the plan names reproduces. The match check counts 27 matched rows more than 1 km from their printed
+  position (all over 20 km, none between 0.1 and 20), all matched by the report's own number, in four reports. The plan's
+  26 left out one row thought misprinted; the bundle claims no misprint and counts it.
+- A zone the code does not read is not only assumed: 29 read rows of one report print "Zone 9" in a form `parse_utm()`
+  does not take, so they are read as zone 10. 18 of them are in the all-sites layer, placed far east of their site;
+  none is a standout. Counted in the bundle (`positions$read_other_zone*`) for the limits section.
+- 47 rows print a position in degrees and minutes, which is never read.
+- A count recomputed outside the script (scratch scripts taking `0162`'s functions by brace count, and their own
+  distance code) agreed on every number; four mutated bundles (an md5, a stream name, a fractional number, a count
+  that does not add) each fail one test.
+
 ## Errors Encountered
 
 | Error | Resolution |

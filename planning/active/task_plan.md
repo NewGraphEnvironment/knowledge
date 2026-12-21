@@ -44,10 +44,10 @@ No comment on #1 asks for anything (its one comment is the claim).
 
 ## Phase 1: The bundle and its test
 
-- [ ] `data-raw/vignette_planning.R` writes `inst/vignette-data/planning_method.rds` from `data/priority_farmed_all.csv`
+- [x] `data-raw/vignette_planning.R` writes `inst/vignette-data/planning_method.rds` from `data/priority_farmed_all.csv`
       and `data/rag_priorities.gpkg` (both layers), with no database. Refuses to run while it or a source is
       uncommitted; `meta` holds each source's md5, the commit and the date.
-- [ ] Contents, counts only:
+- [x] Contents, counts only:
       - reports (163) and readings (175: eight reports were read once per group they are filed under); rows
       - rows matched by method; tried and not matched, split into crossing tables and other tables
         (`is_crossing_domain()`: 293 and 841); never tried (habitat inventory)
@@ -61,12 +61,12 @@ No comment on #1 asks for anything (its one comment is the claim).
         by more than one report; placed sites by how placed
       - rows and standouts by group, where a row's group is its matched crossing's, else the one its report was filed
         under (nine groups; FRAN has no standout); EcoCat report 50797's priority rows by group
-- [ ] The script takes `parse_utm()`, `rank_priority()` and `is_crossing_domain()` from `scripts/0162`'s own text, so its
+- [x] The script takes `parse_utm()`, `rank_priority()` and `is_crossing_domain()` from `scripts/0162`'s own text, so its
       counts are that code's and not a copy's
-- [ ] `tests/testthat/test-vignette-planning.R`, written first: the md5s match the tracked sources (skipped where
+- [x] `tests/testthat/test-vignette-planning.R`, written first: the md5s match the tracked sources (skipped where
       `data/` is absent); methods add to rows, placements to standouts, groups to both, placed and unplaced to rows, read
       and unread to printed positions; no element holds a crossing id, stream name or coordinate
-- [ ] `inst/NOTICE.md`: the file under "Terms not yet settled" (EcoCat report text, #361) and under PSCIS, as counts.
+- [x] `inst/NOTICE.md`: the file under "Terms not yet settled" (EcoCat report text, #361) and under PSCIS, as counts.
       `data-raw/README.md`: the script's paragraph
 
 ## Phase 2: The sources and the article
