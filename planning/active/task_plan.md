@@ -140,7 +140,7 @@ decisions, 2026-12-20, open to the owner at that gate.
 
 **Drafting notes (#444)**
 
-- [ ] The instructions file's drafting section: one bullet for quoted research files: gap and "read and not quoted"
+- [x] The instructions file's drafting section: one bullet for quoted research files: gap and "read and not quoted"
   bullets say only what a document is and why it was not quoted; quote the original, not a document that repeats
   it unacknowledged (Decker and Irvine 2013 repeats COSEWIC 2002; Sandercock's 15 cm nest depth is Burner's); text
   layers that defeat the gate (Sandercock 1991 reads "smolts" as "smelts"; Swales and Levings 1989 garbled; Donas

@@ -622,6 +622,12 @@ meaning per row, not a sample. Settled conventions:
   N + 1 (#36's plan named file lines and called them data rows). A statement that bears on two variables is
   two rows sharing one quote, each noting the other. Copy a sibling's fields only after checking them: #36
   copied a wrong `region` from a sibling and fixed all three rows that share the sentence.
+- A quoted research file (`QUOTED`) is held to the same reading (#444). Its gap and "read and not quoted" bullets
+  summarise a document without quoting it, which is where #309's audit found its last errors: say only what the
+  document is and why it was not quoted. Quote the original, not a document that repeats it unacknowledged: Decker
+  and Irvine 2013's habitat sentences are COSEWIC 2002's word for word, and Sandercock 1991's 15 cm nest depth is
+  Burner's Washington figure. Some text layers defeat the gate: Sandercock 1991 reads "smolts" as "smelts" in its BC
+  smolt-size sentences, Swales and Levings 1989's is garbled, and Donas and Newman 2010's scan cuts off the right edge.
 
 A research file's quotes check in seconds with no evidence run: `ONLY=research QUOTED=<file> LOG=<scratch>` (#444)
 checks its quotes alone, writes only the `_research` log and exits 1 only on a quote. It refuses with no `LOG` (the day's
