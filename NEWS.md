@@ -1,3 +1,7 @@
+# knowledge 0.18.1
+
+* A store build or update reads its PDFs with the checked reader even when the command does not ask for it (#447). `scripts/0150-store.R` sets `UV_CONSTRAINT` to `scripts/uv_constraints.txt` where the caller has not, and says so: without it `ragnar` takes the newest `markitdown`, which from 0.1.6 runs the words of two-column pages together, and nothing reports it. A value the caller set is left as it is, and the output says where no local file of it has a `markitdown` line. It stops before reading anything where an entry of it, `http(s)` URLs aside, is not a file at that path (no `~`, no `file:` URL), or, with it unset, where the checkout's path holds a space and so cannot be named in it. A build that calls `cred` another way still needs the variable.
+
 # knowledge 0.18.0
 
 * The comparison runs on current fresh again (#355, move 8 of #177). From fresh 0.54.0 `frs_habitat_predicates()` refuses a near-river table without `near_river_lfid`, so `knw_compare_rules()`, and with it `0330`, stopped on chinook before comparing anything. The predicates now compile in one helper that passes it, the bin worker stops unless the walk's table and its scratch copy of the streams both carry `linear_feature_id`, and `fresh` is suggested at 0.54.0 or later. `data-raw/compare_fresh_check.R` runs chinook rearing on two groups in one bin on fresh 0.61.2: both groups' `default` and tuned km equal the published comparison's, which ran on fresh 0.53.0.
