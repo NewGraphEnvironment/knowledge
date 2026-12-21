@@ -47,3 +47,12 @@
   file under `R/` that redefined a parser function, and said the stamp could keep its named files
   (`planning/archive/2026-12-issue-405-seen-fish-reproducible-gpkg/review-round1.md`). Both were widened to all of `R/`.
 - No code in this repo reads `gpkg_contents.last_change`.
+
+## Acceptance on the workbooks, 2026-12-20
+
+- With the fixed date (`984001bc`), `0220` for `COTR`, `LNTH`, `PINE`, `UNTH`, `UPCE` with `PGSERVICE=fresh_local`
+  rewrote every GeoPackage and changed no tracked file.
+- After a comment-only commit to `R/tuning_report.R` in a scratch worktree, `PINE`'s rerun was clean; with
+  origin/main's script committed after the same change, the GeoPackage differed and took the commit's date. So the
+  comparison can fail, and the new script is what keeps it clean.
+- Run logs are in the ignored `scripts/logs/fiss/runs/`.

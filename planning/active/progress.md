@@ -10,11 +10,11 @@
 ### Resume
 
 ```
-Continue knowledge#449 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `449-0220-s-geopackage-stamp-moves-with-every`,
+Continue knowledge#449 from its parked PWF baseline. In the main knowledge checkout, branch `449-0220-s-geopackage-stamp-moves-with-every`,
 parked 2026-12-20 by `/planning-init knowledge#449 park review`, branched from origin/main at fcacff7.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd <main knowledge checkout> && git fetch -q origin
 git worktree list | grep -F '[449-0220-s-geopackage-stamp-moves-with-every]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-449 449-0220-s-geopackage-stamp-moves-with-every and cd there
 git checkout 449-0220-s-geopackage-stamp-moves-with-every   # fails: the branch is not on origin
@@ -88,3 +88,11 @@ mandate; the merge stays with me.
   restored, an expression after the literal. `lintr` clean; `devtools::test()` no failures
 - Commits: this one
 - Next: Phase 2, the five groups' rerun
+
+## Phase 2, 2026-12-20
+
+- All five groups rerun at `984001bc` with the workbooks symlinked: exit 0, 24 reconcile checks each, every
+  GeoPackage rewritten, `git status` clean after each
+- Unrelated `R/` commit in a scratch worktree, `PINE` rerun: clean. Control, the old script after the same commit:
+  `fiss_sites_pine.gpkg` modified, `last_change` 2026-12-21T05:53:51.000Z
+- `0225` not rerun: `git diff origin/main` over its script and `data/` is empty

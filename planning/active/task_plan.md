@@ -38,16 +38,16 @@ planning and after the Plan review, 2026-12-20. The fork that was the owner's is
 
 ## Phase 2: acceptance on the workbooks
 
-- [ ] With Phase 1 committed, symlink each group's `fiss_xls` from the main checkout and run `0220` once each with
+- [x] With Phase 1 committed, symlink each group's `fiss_xls` from the main checkout and run `0220` once each with
       `WSG_TARGET=` `COTR`, `LNTH`, `PINE`, `UNTH`, `UPCE` (upper case; `PGSERVICE=fresh_local`), output into the ignored
       `scripts/logs/fiss/runs/`: `git status` is clean, so no tracked file moved. Any difference is a finding: stop
-- [ ] In a scratch worktree, commit a change to an `R/` file the parser does not reach, run one group, and `git status`
+- [x] In a scratch worktree, commit a change to an `R/` file the parser does not reach, run one group, and `git status`
       is clean. The old rule fails this
-- [ ] `0225` is not rerun: `git diff origin/main` over its script and inputs is empty
+- [x] `0225` is not rerun: `git diff origin/main` over its script and inputs is empty
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

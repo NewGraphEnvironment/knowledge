@@ -1,5 +1,5 @@
-# 0220 writes each group's GeoPackage with one fixed date (#449), so its gpkg_contents.last_change is the same at any
-# commit and a rerun on unchanged workbooks writes the committed bytes. Skips where there is no source tree.
+# 0220 writes each group's GeoPackage with one fixed date (#449), so no commit moves its gpkg_contents.last_change.
+# This holds the date alone, not whether a rerun builds the same rows. Skips where there is no source tree.
 
 test_that("0220 gives OGR_CURRENT_DATE a literal, and every committed site GeoPackage carries it", {
   root <- testthat::test_path("..", "..")
