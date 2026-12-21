@@ -162,9 +162,7 @@ knw_compare_rules <- function(connector, schema, species, stage, tuned, groups, 
   specs_of <- utils::getFromNamespace(".frs_near_river_specs", "fresh")
   specs <- list(cw = specs_of(params, sp, "cw"), mad = specs_of(params, sp, "mad"))
   pred_of <- function(ps, model, near_tbl) {
-    fresh::frs_habitat_predicates(list(species_code = sp, params_sp = ps, spawn_gradient_min = 0,
-                                       spawn_gradient_max = ps$ranges$spawn$gradient[2]), model,
-                                  near_river_table = if (nrow(specs[[model]])) near_tbl else NULL)
+    .knw_compare_predicates(sp, ps, model, near_tbl, near = nrow(specs[[model]]) > 0L)
   }
   # the tuned rule's base: fresh's predicate with the tuned gradient (and width), and the through-wetland rule
   # taken out, because every structure writes that branch itself
@@ -639,6 +637,12 @@ knw_compare_rules <- function(connector, schema, species, stage, tuned, groups, 
         sx <- specs[[model]]
         fresh::frs_near_river(conn, paste0(scratch_w, ".streams"), near_tbl, threshold = sx$threshold,
                               distance_max = sx$distance_max, measure = sx$measure, verbose = FALSE)
+        # the predicates match the walk's rows on the parent segment (#355), so both tables must carry it
+        for (tb in c(near_tbl, paste0(scratch_w, ".streams"))) {
+          if (!"linear_feature_id" %in% names(DBI::dbGetQuery(conn, sprintf("SELECT * FROM %s LIMIT 0", tb)))) {
+            stop(tb, " has no linear_feature_id, which the near-river predicates match on", call. = FALSE)
+          }
+        }
         walk_s <- walk_s + as.numeric(difftime(Sys.time(), t1, units = "secs"))
       }
       if (assert_default && !nrow(specs[[model]])) {
@@ -685,6 +689,17 @@ knw_compare_rules <- function(connector, schema, species, stage, tuned, groups, 
     if (!is.null(err)) return(list(flags = NULL, walk_s = walk_s, setup_s = setup_s, rule_s = rule_s, error = err))
   }
   list(flags = flags, walk_s = walk_s, setup_s = setup_s, rule_s = rule_s, error = NULL)
+}
+
+# fresh's predicates for one species' parameters under one model. Where default's rules resolve a near-river pair
+# under the model (`near`), they read the walk's table, matched on the parent segment as well as the segment: fresh
+# 0.54.0 and later require the key with the table, and the scratch copy and the walk's table both carry
+# linear_feature_id, which .knw_compare_bin() checks after the walk (#355). Otherwise they read no table.
+.knw_compare_predicates <- function(sp, ps, model, near_tbl, near) {
+  fresh::frs_habitat_predicates(list(species_code = sp, params_sp = ps, spawn_gradient_min = 0,
+                                     spawn_gradient_max = ps$ranges$spawn$gradient[2]), model,
+                                near_river_table = if (near) near_tbl else NULL,
+                                near_river_lfid = if (near) TRUE else NULL)
 }
 
 # groups into at most `workers` bins balanced by segment count: largest first, each to the lightest bin (ties to the

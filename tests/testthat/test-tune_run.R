@@ -93,6 +93,13 @@ test_that("a cached score is read back only for the grid it was scored on", {
   expect_error(knw_tune_run(s$v, s$sp, s$walks, s$thr, species = "CH", stages = "rear", n_boot = 5L, seeds_more = integer(),
                             grid_args = small, cache_dir = dir,
                             cols = c(grad = "fwa_gradient", width = "cw_deploy", mad = "mad_pick")), "rescored")
+  # a cache scored before the nested check was nested (#203) records no `nested`, so it is rescored
+  expect_identical(first$CH_rear$score$spec$nested, knowledge:::.tune_nested)
+  pre203 <- readRDS(file.path(dir, "CH_rear_score.rds"))
+  pre203$spec$nested <- NULL
+  saveRDS(pre203, file.path(dir, "CH_rear_score.rds"))
+  expect_error(run(small), "rescored")
+  saveRDS(first$CH_rear$score, file.path(dir, "CH_rear_score.rds"))
   # a cache from before the gradient was recorded was scored on the Atlas line's, so it is rescored too
   pre92 <- readRDS(file.path(dir, "CH_rear_score.rds"))
   pre92$spec$grad <- NULL

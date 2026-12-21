@@ -16,7 +16,8 @@ knw_tune_curve(
   q_default = 10,
   k = c(size = 6, dist = 6, grad = 6),
   edge_stream = NULL,
-  prior_sd = 2.5
+  prior_sd = 2.5,
+  dist = TRUE
 )
 }
 \arguments{
@@ -45,6 +46,11 @@ reference population can be taken from the curve (#72).}
 of a normal prior on the \code{data_set} and \code{era} coefficients, as in
 \code{\link[=knw_tune_score]{knw_tune_score()}}: a fixed penalty \code{b^2 / prior_sd^2} per coefficient.
 \code{Inf} for none (the curve before #73's Phase 7).}
+
+\item{dist}{\code{logical(1)} fit the surface of size and distance (\code{TRUE}, the
+tuning's curve) or size alone (\code{FALSE}), on the same visits and folds, so
+the two held-out deviances say what distance to a river adds (#63;
+\code{data-raw/exception_evidence_check.R}).}
 }
 \value{
 A list: \code{model} (the \code{mgcv::gam}), \code{data} (the rows fitted, with
@@ -52,7 +58,11 @@ A list: \code{model} (the \code{mgcv::gam}), \code{data} (the rows fitted, with
 segment is predicted at: median \code{log_area}, modal \code{data_set}, latest \code{era}),
 \code{dropped} (visits with no size or gradient), \code{capped} (visits kept at the
 distance cap: no walk, or no river found), \code{heldout} (summed
-held-out deviance), \code{edf} (the smooths' effective degrees of freedom), and
+held-out deviance; a held-out visit whose data set or era no training
+fold holds is read at the training factor's first level, the zero
+contrast, as \code{\link[=knw_tune_score]{knw_tune_score()}} reads it), \code{heldout_fold} (the same per
+fold, named by fold), \code{unseen_level_visits} (how many such visits, summed
+over the folds), \code{edf} (the smooths' effective degrees of freedom), and
 \code{curves}, a \code{tibble} of marginal curves (\code{curve}, \code{x}, \code{rate}, \code{rel_rate},
 \code{rel_lo}, \code{rel_hi}, \code{threshold}) relative to the pick's thresholds, each
 other variable held at its reference; \code{edge_stream}, as given; \code{dist_in_model}, \code{FALSE} when the

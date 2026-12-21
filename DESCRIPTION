@@ -1,7 +1,7 @@
 Package: knowledge
 Title: Tests Fish Habitat Definitions Against What is Known About Where Fish
     Live, and Tunes Them from the Fish Records
-Version: 0.17.1
+Version: 0.18.0
 Date: 2026-12-20
 Authors@R: c(
     person("Allan", "Irvine", , "al@newgraphenvironment.com", role = c("aut", "cre"),
@@ -52,7 +52,7 @@ Suggests:
     curl,
     duckdb,
     flooded,
-    fresh,
+    fresh (>= 0.54.0),
     ggplot2,
     gq (>= 0.22.0),
     htmlwidgets,

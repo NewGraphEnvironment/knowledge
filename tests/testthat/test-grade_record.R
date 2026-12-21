@@ -91,3 +91,17 @@ test_that("the cut token names the network in words, and an unknown one stops", 
   expect_error(.knw_network_words("cut-other"), "no words for link's cut token")
   expect_error(.knw_network_words(NA_character_), "no words for link's cut token")
 })
+
+test_that("a grade is held to the edge types its curve recorded, not to the population's name (#72)", {
+  cv <- list(curve = list(edge_stream = c(1000L, 1100L, 2000L, 2300L)))
+  h <- data.frame(ref_population = "stream_branch", ref_edge = "1000;1100;2000;2300")
+  expect_true(.knw_grade_edge_ok(h, cv))
+  # the literal every reader gated on passes a grade whose reference was taken over other edge types; this does not
+  expect_false(.knw_grade_edge_ok(transform(h, ref_edge = "1000;1100"), cv))
+  expect_false(.knw_grade_edge_ok(transform(h, ref_edge = "1100;1000;2000;2300"), cv))
+  expect_false(.knw_grade_edge_ok(h["ref_population"], cv))
+  # a curve that records no edge types, or no curve, cannot hold a grade to anything
+  expect_false(.knw_grade_edge_ok(h, list(curve = list())))
+  expect_false(.knw_grade_edge_ok(h, list(curve = NULL)))
+  expect_false(.knw_grade_edge_ok(h, NULL))
+})
