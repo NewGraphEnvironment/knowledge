@@ -33,10 +33,11 @@ The personal library (#295) is read as one more library, `user` in group_id, its
 the groups'. It is never retired: its summary line reads as a kept library's. Its verdicts are
 `present`, `merge` and `keep` (left where it is, as reading: decision 1 of #313), never
 `discard`, and `keep` is refused on a group row. Its library is whoever is signed in to this
-Zotero, so the script refuses an account other than the one it was written for (0270's
-personal_library(), by a slow hash of the account id, which is in no tracked file). Most of its PDFs are linked
-files (linkMode 2), found by 0270's attachment_file(); a linked file found nowhere reads as no
-file, and the summary counts them.
+Zotero, so the script refuses a personal library holding fewer than half the personal item
+keys the file records (item keys are random, so another account's library shares none). Most
+of its PDFs are linked files (linkMode 2), found by 0270's attachment_file(). A linked file
+found nowhere would read as no file, and so a row as held, so the script stops on one unless
+KNOWN_ABSENT lists it with the reason it is absent.
 
 `present` says the central library holds a record of the work, not that it holds the
 satellite's file. central_file says that, over every stored file of the item (any type):
@@ -96,6 +97,9 @@ PREFIX_MIN = 20
 VERDICTS = {"present", "merge", "discard"}
 USER = "user"                        # the personal library's group_id (#295)
 USER_VERDICTS = {"present", "merge", "keep"}
+# Linked files of the personal library that are on no disk checked, with where they were looked for (#313). Any
+# other linked file found nowhere stops the run.
+KNOWN_ABSENT = {"DBFD76TB": "not under the base attachment folder on either Mac, 2026-12-21 (#313)"}
 SAME = "same document:"
 # group id -> the date (UTC) it was retired (#251): 2796581 deleted; the account was already out of the other three,
 # whose local copies were removed that day. 2517476, a collaborator's shared group, is kept.
@@ -308,7 +312,14 @@ def main():
 
     con = z.db()
     libs = con.execute("SELECT groupID, libraryID FROM groups ORDER BY groupID").fetchall()
-    libs.append((USER, z.personal_library(con)))   # stops on another signed-in account
+    libs.append((USER, z.personal_library(con)))
+    # The personal library is whoever is signed in: hold it to the item keys this file records for it.
+    mine = {k for g, k in prior if g == USER}
+    if mine:
+        live = {r[0] for r in con.execute("SELECT key FROM items WHERE libraryID = ?", (libs[-1][1],))}
+        if len(mine & live) * 2 < len(mine):
+            sys.exit(f"this Zotero's personal library holds {len(mine & live)} of the {len(mine)} personal items "
+                     f"{os.path.relpath(OUT, ROOT)} records: another account is signed in, or the library was emptied")
     lib_of = dict(libs)
     if CENTRAL not in lib_of:
         sys.exit(f"group {CENTRAL} is not in this Zotero database")
@@ -381,6 +392,11 @@ def main():
     rows += [{**{c: r[c] for c in COLS}, "group_id": int(r["group_id"])} for r in carried]   # as the live rows hold it
     rows.sort(key=lambda r: (gsort(r["group_id"]), r["item_key"]))
 
+    lost = sorted(set(unfound) - set(KNOWN_ABSENT))
+    if lost:
+        sys.exit(f"{len(lost)} linked file(s) resolve nowhere ({', '.join(lost[:10])}): their items would read as "
+                 "holding no file, and so as held; find them under the base attachment folder (0270's "
+                 "base_attachment_path()), or list each in KNOWN_ABSENT with where it was looked for")
     out = render(rows)
     counts = {}
     for r in rows:
@@ -393,7 +409,7 @@ def main():
           "holds no stored file")
     for line in readiness(rows, idx["with_file"]):
         print(line)
-    print(f"{len(unfound)} linked files resolve nowhere on this machine: their items read them as no file")
+    print(f"{len(unfound)} linked file(s) resolve nowhere, each listed in KNOWN_ABSENT")
     print(f"{len(rows)} items in {len(libs) - 1} live libraries (the personal library among them) and "
           f"{len({r['group_id'] for r in carried})} retired libraries; "
           f"{sum(r['match_kind'] == 'none' for r in rows)} unmatched, "

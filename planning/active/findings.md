@@ -71,8 +71,10 @@ run writes nothing. Run time 1.7 s (hashing the linked files).
   (150 of them unmatched), blank 182 (140 unmatched). 151 unmatched rows hold a file.
 - 65 `present` rows are not held: 31 `none`, 28 `other`, 6 `part` (Phase 2 reads each).
 - 7 linked files resolve nowhere on m4 (the plan review's count).
-- The account check: a plain sha256 of the account id (a short integer) is reversed by trying every value, so the
-  script holds PBKDF2-SHA256 of it, 600,000 rounds (0.16 s on m4), salt `knowledge#313 personal library`.
+- The account check: a first version held a slow hash (PBKDF2) of the signed-in account id; code-check round 1 showed a
+  sequential id is recovered from it by trying every value in about a day, so it was dropped before any push and
+  taken out of the branch's history. The script now holds the personal library to the item keys the file records
+  (refused when fewer than half are live), which needs no secret: item keys are random.
 
 ## Phase 2: verdicts for the personal rows, m4, 2026-12-21
 

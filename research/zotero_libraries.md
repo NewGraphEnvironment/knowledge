@@ -89,13 +89,14 @@ in the triage, so an item its owner adds later that the central library does not
 ## The personal library (#295, #313)
 
 The personal library is read as one more library, `user` in `group_id`, with the same matching, and is never retired:
-an item it keeps stays where it is, with its notes and highlights. Its rows describe the account signed in when they
-were written; `0270`'s `personal_library()` refuses another, by a slow hash of the account id, which no tracked file
-holds. Of its 868 live items on 2026-12-21, 595 are `present` and 273 `keep`; none is left to merge or undecided, and
+an item it keeps stays where it is, with its notes and highlights. The script refuses a personal library holding fewer
+than half the item keys it records, since item keys are random and another account's library shares none. Of its 868
+live items on 2026-12-21, 595 are `present` and 273 `keep`; none is left to merge or undecided, and
 the central library holds every file of every `present` row that is worth keeping.
 
 Most of its PDFs are linked files, recorded as paths on an old Windows machine. `0270`'s `attachment_file()` rebases
-them onto Zotero's base attachment folder, where 176 of the 177 are on disk; Windows drops a trailing dot from a
+them onto Zotero's base attachment folder, where 176 of the 177 are on disk (the last is on no disk checked, and the
+script stops on any other it cannot find); Windows drops a trailing dot from a
 folder name ("Ltd." is "Ltd" there), which hid six until the rule read it. Hashing them moved 93 items from a DOI or
 title match, or none, to a byte match. The matches, before the copies: 386 by bytes, 18 by DOI, 171 by title, 2 by
 title prefix and 291 none; a second pass found four more by hand (a central title found in the item's own file text, or a

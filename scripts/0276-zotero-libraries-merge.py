@@ -106,8 +106,8 @@ def sat_files(con, item_id):
     attachment): attachment key, content type, md5, local path and file name. The bytes
     are checked against the md5 Zotero recorded, so a file changed on disk is refused. A
     linked file (linkMode 2) that 0270's attachment_file() finds counts too, its md5 the
-    bytes read (Zotero records none); one found nowhere is left out, as the triage reads it."""
-    out = []
+    bytes read (Zotero records none). -> (files, keys of linked files found nowhere)."""
+    out, missing = [], []
     base = z70.base_attachment_path()
     for akey, ctype, path in con.execute("""
             SELECT a.key, ia.contentType, ia.path FROM itemAttachments ia
@@ -120,6 +120,8 @@ def sat_files(con, item_id):
                 md5 = hashlib.md5(fh.read()).hexdigest()
             out.append(dict(key=akey, ctype=ctype or "application/octet-stream", md5=md5, path=p,
                             fname=os.path.basename(p)))
+        else:
+            missing.append(akey)
     for akey, ctype, md5, path in con.execute("""
             SELECT a.key, ia.contentType, ia.storageHash, ia.path FROM itemAttachments ia
             JOIN items a ON a.itemID = ia.itemID LEFT JOIN deletedItems d ON d.itemID = a.itemID
@@ -132,12 +134,18 @@ def sat_files(con, item_id):
         if not os.path.isfile(p):
             raise RuntimeError(f"{akey}: its file is not on disk; let Zotero download it, then re-run")
         out.append(dict(key=akey, ctype=ctype or "application/octet-stream", md5=md5, path=p, fname=fname))
-    return sorted(out, key=lambda f: f["key"])
+    return sorted(out, key=lambda f: f["key"]), missing
 
 
-def chosen(files, cell):
-    """The files a row carries: every one when `cell` is blank, else the keys it names."""
+def chosen(found, cell):
+    """The files a row carries: every one when `cell` is blank, else the keys it names. A linked file found nowhere
+    is refused when the row would carry it, so a row is never done short of a file."""
+    files, missing = found
     want = [k for k in (cell or "").split(";") if k.strip()]
+    gone = [k for k in missing if not want or k in want]
+    if gone:
+        raise RuntimeError(f"linked file(s) {', '.join(gone)} resolve nowhere: find them under the base attachment "
+                           "folder, or name in `files` only those to carry, with `why`")
     if not want:
         return files
     have = {f["key"] for f in files}

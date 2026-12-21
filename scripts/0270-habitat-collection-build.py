@@ -185,24 +185,10 @@ def attachment_file(path, akey, base):
     return p if os.path.isfile(p) else None
 
 
-# The signed-in account whose personal library data/zotero_library_triage.csv describes (#295, #313): PBKDF2-SHA256 of
-# its Zotero user id, salt below, 600,000 rounds. A slow hash, since a plain one of a short integer is reversed by
-# trying every value; the id itself is in no tracked file.
-ACCOUNT_SALT = b"knowledge#313 personal library"
-ACCOUNT = "<removed by code-check round 1, #313>"
-
-
 def personal_library(con):
-    """libraryID of the personal library, once this Zotero is found signed in to the account the triage describes.
-
-    libraryID 1 is whoever is signed in on the machine, so another account's personal library is refused."""
-    import hashlib
-    r = con.execute("SELECT value FROM settings WHERE setting = 'account' AND key = 'userID'").fetchone()
-    if not r:
-        sys.exit("no Zotero account is signed in here, so the personal library is not the one the triage describes")
-    if hashlib.pbkdf2_hmac("sha256", str(r[0]).encode(), ACCOUNT_SALT, 600000).hex() != ACCOUNT:
-        sys.exit("this Zotero is signed in to another account: its personal library is not the one the triage "
-                 "describes (scripts/0270-habitat-collection-build.py, ACCOUNT)")
+    """libraryID of the personal library: whoever is signed in on the machine. The triage checks that it is the library
+    its rows describe (data-raw/zotero_library_triage.py, by the item keys it records); 0276 acts only on item keys
+    the triage records, and refuses one this library lacks."""
     libs = con.execute("SELECT libraryID FROM libraries WHERE type = 'user'").fetchall()
     if len(libs) != 1:
         sys.exit(f"this Zotero database holds {len(libs)} user libraries, not 1")
