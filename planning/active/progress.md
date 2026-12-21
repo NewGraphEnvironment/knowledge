@@ -135,5 +135,14 @@ mandate; the merge stays with me.
   "(deactivation)" arm: cut; and line 76's "recorded as high or moderate" is guarded by `crossing_rank_by_note` == 0,
   crossing-table rows whose rank a parenthetical note sets (26 such rows exist, none in a crossing table; an appended
   crossing row noted "(deactivation)" moves it to 1).
-- After those: round 8 over the fixes and the 60 places; then the full tests, R CMD check, site build, sweep; the
+- Round 8 (`review-round8.md`): enumerated both mechanisms whole (mechanism 1, counts about rows off the layer;
+  mechanism 2, sentences naming a set the code defines) and found four members short, one inside round 7's fix 3.
+  Fixed: `crossing_rank_by_note` replaced by `crossing_rank_not_recorded`, keyed to the outcome (a crossing-table row
+  whose high/moderate rank is not the level its wording leads with, either way; a "high (deactivation)" row and a
+  "no follow-up required" row each move it to 1, a control stays 0); the opening says "placed a row ... ; most rows
+  have no point"; "the two agree for most rows" guarded by `k$near > k$compared / 2`; the Francois Lake line says
+  "none on the priority map", the set its guard counts. Accepted by name, not fixed: a priority point deleted by hand
+  from both layers and committed, and a GeoPackage rewritten and committed without a 0162 run after a table change
+  (the commit-order stop's proxy limit); neither can be told from a 0162 clip without the database.
+- After those: round 9 over round 8's fixes and the members they touch; then the full tests, R CMD check, site build, sweep; the
   verdict (`/code-check` step 4b), `/planning-archive`, `/gh-pr-push`.
