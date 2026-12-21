@@ -149,5 +149,17 @@ mandate; the merge stays with me.
   (code-check step 3b): every crossing-table priority wording that leads with neither level is one of seven read by
   hand (blank, low, no-fix, none, not-assessed and two "removed" wordings), and `crossing_wording_unread` counts any
   other, guarded == 0; a row reworded "h" moves it to 1, a control stays 0.
-- After those: round 10 over the rebuilt guard; then the full tests, R CMD check, site build, sweep; the
+- Round 10 (`review-round10.md`): enumerated the guard's whole population, the ten distinct crossing-table priority
+  wordings (879 rows), each read by hand; found the side leading with a level still a regex (a suffixed wording passed)
+  and the normalization not 0162's (a non-breaking space). Fixed by making the guard the enumeration: `recorded_level`
+  maps each of the ten wordings to the level it records, normalized by `str_trim(str_to_lower())` as
+  `rank_priority()` does; `crossing_wording_unread` counts any crossing-table wording not in it, and
+  `crossing_rank_not_recorded` any read row whose rank disagrees. Mutations, each appended to the table in a scratch
+  worktree beside a control: `high-habitat-low-priority` and `h` stop (unread 1), a non-breaking-space or upper-case
+  `low` passes (0162 reads it as low), the control passes.
+- The loop ends by enumeration: the ten wordings (the guard is their list), the mechanism-1 and mechanism-2 members
+  round 8 enumerated (all hold after rounds 8-9), and the 60 places rounds 6-7 walked. Ten reviewer rounds, plus the
+  plan review and a blind reader: twelve agents, past the bound of about five per task.
+- Next: merge origin/main, the full tests, R CMD check, site build and sweep; the verdict; `/planning-archive`;
+  `/gh-pr-push`. then the full tests, R CMD check, site build, sweep; the
   verdict (`/code-check` step 4b), `/planning-archive`, `/gh-pr-push`.
