@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.18.1
 
 - A store build or update reads its PDFs with the checked reader even
   when the command does not ask for it
