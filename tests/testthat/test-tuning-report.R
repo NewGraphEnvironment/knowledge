@@ -470,8 +470,9 @@ test_that("the outcomes article links every research page and no other", {
   expect_setequal(linked, pages)
 })
 
-# the outcomes article quotes each check's values (#455): the helper carries, per tuned key, every check that is not
-# reported, with its value, limit and direction as the register evaluates them, and NULL for a key with no tune table
+# the outcomes article words a check by its values (which half of fdis_inside pointed away, #455): the helper carries,
+# per tuned key, every check that is not reported, with its value, limit and direction as the register evaluates them,
+# and NULL for a key with no tune table
 test_that("the outcomes carry each tuned key's checks with their values, and NULL for an untuned key", {
   dir <- fixture_root()
   w(data.frame(species_code = "RB", stage = "rear", status = "not_modelled"),

@@ -1,8 +1,8 @@
 # Westslope cutthroat rearing rule tuned on the province-wide run (underpowered)
 
 **Verified:** 2026-10-24 (retuned on the evidence rebuilt on wet's 2026-10-19 flows, with the walk ending at the river's
-bank and the gradient ladder to 30 %, #73; first tuned 2026-10-17, #57; regraded 2026-10-19, #65) · **Issues:** #57,
-#65, #73; link's own WCT calibration is NewGraphEnvironment/link#322 · **Produced by:** `scripts/0310` (evidence build),
+bank and the gradient ladder to 30 %, #73; first tuned 2026-10-17, #57; regraded 2026-10-19, #65; the literature paragraph
+re-read 2026-12-21, #455) · **Issues:** #57, #65, #73, #455; link's own WCT calibration is NewGraphEnvironment/link#322 · **Produced by:** `scripts/0310` (evidence build),
 `scripts/0320` (`data/tune/WCT_rear_*`; the grade table is there, with its rates withheld), `scripts/0330`
 (`data/compare/WCT_rear_*`), `scripts/0325` (`data/thresholds.csv` row `WCT_rear_v1`, `power = underpowered`, this rule since
 the run of 2026-10-25; it leaves this key out of the published grades) · **Status:** measured; nothing applied in link. The method and the
@@ -12,8 +12,12 @@ cross-species table are `habitat_thresholds_tuned.md`.
 
 The literature rows say little that bears on a size floor or a gradient limit, and this file does not invent one. For
 westslope cutthroat rearing the library holds temperature (25 rows), velocity (5 rows), degree-day entries (3, one of them a
-searched absence) and one more search that found nothing: **no gradient, channel-width, discharge or stream-order row, and no flow need** (data
-row 1003 records a search of the flow collection that found no westslope cutthroat rearing flow need). What the rows do
+searched absence), two gradient rows (since #455) and one more search that found nothing: **no channel-width, discharge
+or stream-order row, and no flow need** (data row 1003 records a search of the flow collection that found no westslope
+cutthroat rearing flow need). The two gradient rows (1305 and 1306, Cope 2007) give an upper Kootenay program's
+judgement that gentle reaches of 0 to 2 % are the commonest stream type where young westslope cutthroat and bull trout
+rear, and that 2 to 4 % reaches are ideal for their juveniles; the percentages are the Rosgen stream types' gradient
+classes at 13 sites chosen for bull trout fry, not a limit. What the rows do
 say is cool, slow water: a preferred 9–12 °C (rows 518 and 520), upper lethal limits near 19.6–20 °C in the laboratory
 (rows 521 and 1075), and fry and parr in water of 0.01–0.4 m/s (row 931; fry at 7–10 cm/s in row 935, juveniles
 preferring 10–12.5 cm/s in row 937). Those are conditions at a site, not a rule for which segments to call rearing

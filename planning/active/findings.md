@@ -68,9 +68,12 @@ region.
   to be the dominant stream type for spawning, incubation and juvenile rearing bull trout and Westslope cutthroat
   trout"; conclusions p. 43 (and p. iii in digits): B3 reaches, 2 to 4 %, "appear to be ideal habitat for bull trout and
   Westslope cutthroat trout juveniles".
-- Meaning caveats written into the notes: the gradients are the Rosgen types' classes, not measured site gradients;
-  the 13 index sites were chosen for bull trout fry; westslope cutthroat were incidental (no density estimate at 5 of
-  13, p. 35), and their density analysis found only pool area significant.
+- Meaning caveats written into the notes: the gradients are the Rosgen types' classes, not measured site gradients
+  (Table 15's measured slopes are 0.21 to 1.51 % at the C sites and 1.79 and 0.77 % at the two B3 sites, printed p. 40);
+  the 13 index sites were chosen for bull trout fry (p. 35); westslope cutthroat were incidental captures (p. i), with
+  no density estimate at 5 of 13 (p. 35), and the one westslope cutthroat density relation the report gives is with
+  pool area (p = 0.05, p. 35). Both statements are the author's judgement ("appear to be"), so both rows are `expert`
+  (round 1 of the branch review recoded row 1305 from `dist`).
 - p. ii is quoted for the 0 to 2 % row because 0280's number words have no "zero" (p. 43 says "zero to two percent").
 - Rejected: D'Angelo 2010 (Montana thesis; occurrence and density by width, fish >= 55 mm, not a rearing stage);
   the BC 2004 Identified Wildlife account (adult habitat "low to moderate gradients", no juvenile gradient); Cleator et
