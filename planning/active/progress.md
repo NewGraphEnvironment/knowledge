@@ -82,21 +82,31 @@ mandate; the merge stays with me.
 ## Phase 1, 2026-12-21
 - Completed: the triage script reads the personal library (`user`), hashes its linked files, takes `keep`, refuses
   another account; group rows unchanged byte for byte
-- Commits: bcd85840
+- Commits: 046473d5
 
 ## Phase 2, 2026-12-21
 - Completed: every personal row decided (579 present, 273 keep, 16 merge); the cited set across every organisation
   repository; the 65 matched rows not held read file against file; the linked-file rule extended; #477 filed for the
   central Missinka record
-- Commits: a891fe9b
+- Commits: 8dd2b0d2
 
 ## Phase 3, 2026-12-21
 - Completed: `0276` carries personal rows (linked files, records from standalone files, `file` rows); live run of 56
   rows, none failed; after the sync every personal row held; decision 3's keys compared, the list kept privately
-- Commits: 953a2f81, this one
+- Commits: d5dafaf2, 2e6013a4
 
 ## Phase 4, 2026-12-21
 - Completed: `CLAUDE.md`, `scripts/README.md`, `research/zotero_libraries.md`; public sweep clean on tree and commits
-- Commits: 2051b1fe, this one
-- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
+- Commits: b2c6a570, 2e6013a4
+- Next: see Code-check below
+
+## Code-check (branch), 2026-12-21
+- Round 1 (`review-round1.md`): 3 findings, all fixed in 048c1541: the account hash (a sequential id is recovered
+  from it) replaced by a check on the recorded personal item keys; a linked file found nowhere stops the triage
+  unless `KNOWN_ABSENT` lists it, and stops a `0276` row that would carry it. The hash was in unpushed commits only;
+  `git filter-branch` over this branch's own six commits (`32020679..HEAD`) removed it; final tree unchanged.
+- Round inputs: checklist from soul's `filter_conventions.sh` loop (python, r, shell, spatial, code-check), diff and
+  changed files passed by path (over the inline ceiling).
+- Next: round 2 (findings to `planning/active/review-round2.md`), round 3 at least, then step 4b's verdict block,
+  `/planning-archive`, `/gh-pr-push` (Closes #313; PR says why `0153` and `0275` stay group-only).
 
