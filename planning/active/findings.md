@@ -142,6 +142,17 @@ nothing.
 32 in moves (27 members, 5 umbrellas that are not members), #64 and #90 (named first in ticked batches 7 and 20, read as
 placed through open batches 63 and 68), and #476, this pass's own issue, which its pull request closes.
 
+## The build (2026-12-21, after merging `origin/main` 41428abe)
+
+- Since the park `main` ticked moves 57 and 58 (PR #479, PR #481) and added `research/segment_low_flow.md` to `0280`'s
+  `QUOTED_DEFAULT`; neither touches an anchor of `backlog_pass.py` or a sentence of the pass, which applied unchanged.
+- Step 5's re-list against the 76 frozen: `GO-CLOSED` #447 and #448 (their moves merged), written to `## Closed and
+  transferred`; `GO-NEW` #477, #482, #483, #484, #486 and #487, filed since the report, left for the next pass; no
+  `GO-MERGED`.
+- Coverage: all 76 frozen placed (#476 exempt). Scan clean over the file and three drafts. Umbrellas filed: move 61
+  #489, move 62 #490, move 65 #491. Tick check clean; `lanes` prints the six planned new clash pairs and no `UNKNOWN`;
+  every model cell in the rubric; no `prwaits` row; `next` names a free move.
+
 ## Errors Encountered
 
 | Error | Resolution |

@@ -223,19 +223,19 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 1: Write the pass and file the umbrellas
 
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
   `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or
   empty
-- [ ] `/backlog-sweep` step 5: its re-list and go stamp, then
+- [x] `/backlog-sweep` step 5: its re-list and go stamp, then
   `python3 planning/active/backlog_pass.py planning/backlog.md planning/backlog.md`; a `GO-CLOSED` or `GO-MERGED`
   line is applied by hand as step 5 says, and an anchor the script refuses is edited by hand to the same text; then its
   coverage block with `SWEEP_ISSUE=476`
-- [ ] `/backlog-sweep` step 6 with `UMBRELLAS=3`: the three bodies above drafted to `$GD/umbrella_61.md`,
+- [x] `/backlog-sweep` step 6 with `UMBRELLAS=3`: the three bodies above drafted to `$GD/umbrella_61.md`,
   `umbrella_62.md` and `umbrella_65.md` after the go stamp, then the scan over the file and the drafts
-- [ ] Step 7: file the three umbrellas; replace the stand-ins `#9061`, `#9062` and `#9065` in the Moves table, the
+- [x] Step 7: file the three umbrellas; replace the stand-ins `#9061`, `#9062` and `#9065` in the Moves table, the
   `## Order` table and the carry lines with the filed numbers; the tick check on a copy, the lanes check, the model
   check. No closure is commented: the pass has none
-- [ ] Step 8 on this branch, never the default branch: `prwaits` and `unwait`, then commit `planning/backlog.md`
+- [x] Step 8 on this branch, never the default branch: `prwaits` and `unwait`, then commit `planning/backlog.md`
   ("Backlog pass: 5 moves, 5 batches, 0 closures"); the push is the branch's, through `/gh-pr-push`
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #476`, outside any code span
