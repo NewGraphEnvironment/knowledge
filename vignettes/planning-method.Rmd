@@ -96,7 +96,7 @@ from all over the province, so we kept a hit only when its title or catalogue en
 
 From what we found, we read the reports that have priority, crossing or habitat tables, and `r n0(r$reports)` of them
 gave rows. We read one PDF of each, the first the catalogue lists, which is not always the main report where a report holds several
-files. Of these reports, `r nw(r$reread)` are filed under two to `r nw(r$reread_max)` groups and were read once for each,
+files. Of these reports, `r nw(r$reread)` were read under two to `r nw(r$reread_max)` groups, once for each,
 so the `r n0(r$reports)` reports are `r n0(r$readings)` readings.
 
 ## How does a report's table become rows?
@@ -124,8 +124,8 @@ stopifnot(w$rows == 15, length(wg) == 3, all(wg == 5), w$read_under == "BOWR", w
 
 One report shows why we match each row and not each report. Its assessors inspected 787 culverts in the Willow,
 Tabor and Bowron watersheds and recommended 15 priority sites for replacement or removal, five in each
-[@hooft2015Fishpassage, p. 1], listed by the assessors' own crossing numbers [@hooft2015Fishpassage, p. 7]. The report
-is filed under the `r group_names[[w$read_under]]` group, and we read it there. Had we matched it only against the
+[@hooft2015Fishpassage, p. 1], listed by the assessors' own crossing numbers [@hooft2015Fishpassage, p. 7]. We read
+the report under the `r group_names[[w$read_under]]` group. Had we matched it only against the
 `r group_names[[w$read_under]]` group's crossings, its ten sites in the Tabor and Willow watersheds would have found no
 match, or a wrong one. We match every row we try against the crossings of all nine groups, so each of its `r w$rows` rows
 matched a crossing by its own number and took that crossing's group: `r nw(wg[["BOWR"]])` in
@@ -247,12 +247,12 @@ latitude and longitude written as packed digits, or, on a few, another number su
 `r n0(p$degrees)` rows print a position in degrees and minutes alone, and we never read latitude and longitude. A row whose position we do not read is placed by its
 crossing or its stream, or not at all. Of the positions we read, `r n0(k$matched_read)` belong to matched rows, which
 are placed on their crossing; of the other `r n0(p$read_unmatched)`, `r n0(pl["report-utm", "sites"])` are placed at
-the printed position and the rest fall well outside the nine groups. We read every position on the WGS 84 datum in UTM
+the printed position and the rest are dropped, lying more than about a kilometre outside the nine groups. We read every position on the WGS 84 datum in UTM
 zone 10. Of the positions we read, `r n0(p$read_zone_printed)` state that zone in a form we read; the other
 `r n0(p$read_zone_assumed)` state their zone in a form we do not, `r n0(p$read_zone_unread_10)` of them zone 10 and
 `r n0(p$read_other_zone)` zone 9. Of those `r n0(p$read_other_zone)`, `r n0(p$read_other_zone_placed)`
 sit on the layer of every placed row far east of their site, and the other
-`r n0(p$read_other_zone - p$read_other_zone_placed)` fall well outside the nine groups. None of them is a priority row.
+`r n0(p$read_other_zone - p$read_other_zone_placed)` are dropped the same way. None of them is a priority row.
 
 A point halfway along a named stream says which stream the report named, not where on it the crossing is, and where a
 group holds two streams of that name it can sit on either.
