@@ -79,8 +79,7 @@ leave them off the map.
 
 We read reports filed in EcoCat, the Province's catalogue of environmental reports, for nine watershed groups of the
 upper Fraser River basin, in the central interior around Prince George: `r paste(paste0(group_names[-9], collapse = ", "), "and", group_names[9])`.
-A watershed group is the Province's unit of land draining to one river or lake; these nine are 2,000 to 7,000 km²
-each. We found the reports four ways: from the links the Province's fish records carry to the reports behind them;
+A watershed group is the Province's unit of land draining to one river or lake. We found the reports four ways: from the links the Province's fish records carry to the reports behind them;
 from the reports the Province's crossing records name, by report or by assessment project; by searching EcoCat for
 stream names no other region shares; and by searching for topic phrases such as "fish passage" with the group's
 name. A search by name or phrase finds reports from all over the province, so we kept a hit only when its title or
@@ -110,8 +109,8 @@ stopifnot(w$rows == 15, length(wg) == 3, all(wg == 5), w$read_under == "BOWR", w
           w$all_matched_by_own_number, w$standouts == w$rows, w$rows - wg[[w$read_under]] == 10)
 ```
 
-One report shows why we match each row and not each report. Its assessors inspected 787 culverts in the Willow, Tabor and Bowron watersheds and recommended 15 priority sites for replacement or removal,
-five in each [@hooft2015Fishpassage, p. 1], listed by the assessors' own crossing numbers [@hooft2015Fishpassage, p. 7].
+One report shows why we match each row and not each report. Its assessors inspected 787 culverts in the Willow,
+Tabor and Bowron watersheds and recommended 15 priority sites for replacement or removal, five in each [@hooft2015Fishpassage, p. 1], listed by the assessors' own crossing numbers [@hooft2015Fishpassage, p. 7].
 The report is filed under the `r group_names[[w$read_under]]` group, and we read it there. Matched only against that
 group's crossings, the ten sites in the Tabor and Willow watersheds would have had no crossing of their own to match.
 We match every row against the crossings of all nine groups, so each of the `r w$rows` rows matched a crossing by its
