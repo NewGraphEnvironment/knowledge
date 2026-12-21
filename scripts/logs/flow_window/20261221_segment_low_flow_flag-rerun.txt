@@ -4,9 +4,9 @@ Warning message:
 ✖ `knw_run_ledger` masks `knowledge::knw_run_ledger()`.
 ℹ Did you accidentally source a file rather than using `load_all()`?
   Run `rm(list = c("knw_run_ledger"))` to remove the conflicts. 
-started: 2026-12-21T05:53:54Z 
-knowledge commit: efabf89e46c1e458fdd57f6525900ec26aafef20 
-wet: 0.13.7 593877b3ff07a8a005dd39aaf842461529ded52e ; catalogue built 2026-12-05T01:46:19Z 
+started: 2026-12-21T06:26:37Z 
+knowledge commit: 27336769a1ec264f04cb66f593827fcf757c42e8 
+wet: 0.13.7 593877b3ff07a8a005dd39aaf842461529ded52e ; catalogue built 2026-12-05T01:46:19Z ; catchment tree built 2026-12-04T22:59:28Z 
 HYDAT release: 2026-10-19 
 constants from data/window_low_flow_run.csv: normal 1981-2010 ; min_normal 10 ; min_p10 20 ; min_frac 0.8 
 
@@ -224,4 +224,4 @@ km that change class between the gauge and size-class ratios (a class against no
   wet_balance, scaled flow: 18.996 km
 
 wrote data/segment_low_flow_gauges.csv 31 rows; data/segment_low_flow_reach.csv 32 rows; data/segment_low_flow_run.csv; data/flow_window/segment_low_flow.parquet 590 rows
-finished: 2026-12-21T05:54:19Z 
+finished: 2026-12-21T06:27:02Z 

@@ -3,8 +3,8 @@
 **Verified:** 2026-12-21 · **Issues:** #448 (this), #227 (the gauge table it reads), #42 (window flows on segments) ·
 **Produced by:** `data-raw/segment_low_flow_flag.R` → `data/segment_low_flow_gauges.csv`,
 `data/segment_low_flow_reach.csv`, `data/segment_low_flow_run.csv` and the log
-`scripts/logs/flow_window/20261221_segment_low_flow_flag.txt` (knowledge efabf89, wet 0.13.7 at 593877b with its
-catalogue of 2026-12-05, HYDAT 2026-10-19; a second run gave byte-identical data tables and run record,
+`scripts/logs/flow_window/20261221_segment_low_flow_flag.txt` (knowledge 2733676, wet 0.13.7 at 593877b with its
+catalogue of 2026-12-05 and catchment tree of 2026-12-04, HYDAT 2026-10-19; a second run gave byte-identical data tables and run record,
 `-rerun.txt`)
 
 **The answer.** At the Bulkley near Houston (08EE003), the gauge on the reach, September's mean flow was under
