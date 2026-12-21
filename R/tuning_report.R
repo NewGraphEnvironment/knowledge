@@ -788,13 +788,13 @@
 # one row per key with a summary in `data/tune/`, its values typed: what the tuning found for each species and stage.
 # The README table formats these rows and `data-raw/vignette_method.R` bundles them as the methodology bundle's
 # `outcomes` (#291), so the research pages and the outcomes article read one source. A key with no tune table (`tuned`
-# FALSE) has NA in every column after `rule_tuned` (`checks` is `NULL`). `rule_default` is `link`'s rule as the grid writes it (the tune
-# table's `is_default` row); `rule_default_compare` is the rule the comparison drew for `default`, which for chinook
-# rearing adds an allowance on wetland lines the grid cannot write. The checks are `inst/method/checks.csv`'s names,
-# joined by "; ", "" for none. `checks` (#455) is a list column holding, for a tuned key, a data frame of every check
-# that is not `reported`, in the register's order, with the `value`, `limit` (list cells) and `direction`
-# `.knw_checks_eval()` gives it, so the outcomes article can say which part of a check pointed away; `NULL` for a key
-# with no tune table.
+# FALSE) has NA in every column after `rule_tuned`, and `NULL` in `checks`. `rule_default` is `link`'s rule as the
+# grid writes it (the tune table's `is_default` row); `rule_default_compare` is the rule the comparison drew for
+# `default`, which for chinook rearing adds an allowance on wetland lines the grid cannot write. The checks are
+# `inst/method/checks.csv`'s names, joined by "; ", "" for none. `checks` (#455) is a list column holding, for a tuned
+# key, a data frame of every check that is not `reported`, in the register's order, with the `value`, `limit` (list
+# cells) and `direction` `.knw_checks_eval()` gives it, so the outcomes article can say which part of a check pointed
+# away; `NULL` for a key with no tune table.
 .knw_report_outcomes <- function(root) {
   p <- function(...) file.path(root, ...)
   files <- sort(list.files(p("data", "tune"), pattern = "_summary\\.csv$"), method = "radix")
