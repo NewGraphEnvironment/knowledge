@@ -1849,7 +1849,7 @@ header line. #470 (filed 2026-12-19): `research/fdis_export.md` gives the FDIS e
 passes, while 53 visits have more, up to 24, since a pass is one method × haul row; change the range and the weight, and
 add the sentence the issue gives, paid for by a cut in the same file, which stands at 2,980 prose words against the
 3,000 limit. One sonnet session and one pull request serve both; no open move edits either file,
-though move 58's plan reads the flow needs (#448), and the gradient track's #322 and the single #277 add to
+though `research/segment_low_flow.md` (move 58's write-up, merged) cites the flow file's percent-of-MAD needs, so the consolidation keeps them or updates that citation, and the gradient track's #322 and the single #277 add to
 `research/fdis_export.md` after this. The flow file's row of the research README says what it covers today, a line
 edit named here in words. Members: #467, #470.
 
