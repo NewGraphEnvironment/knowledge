@@ -101,8 +101,23 @@ u <- t(vapply(d$coords, parse_utm, numeric(3), USE.NAMES = FALSE))
 read <- !is.na(u[, 1]) & !is.na(u[, 2])
 utm_shaped <- grepl("[0-9]{4,}", d$coords)
 if (any(read & !utm_shaped)) stop("a position was read from a field with no four-digit number")
-zone_printed <- grepl("UTM\\s*[0-9]{1,2}\\.", d$coords) |
-  !is.na(stringr::str_match(d$coords, "\\b(\\d{5,7})\\s+(\\d{6,7})\\b(?:\\s*(\\d{1,2}))?")[, 4])
+# whether 0162 read a zone from the field: parse_utm() itself, with the zone it assumes when it reads none (the 10 in
+# its one ifelse(is.na(z), 10, z)) replaced by NA, found in its parse tree
+n_swapped <- 0L
+swap <- function(e) {
+  if (!is.call(e)) return(e)
+  if (identical(e[[1]], as.name("ifelse")) && length(e) == 4 && identical(e[[3]], 10)) {
+    n_swapped <<- n_swapped + 1L
+    e[[3]] <- NA_real_
+    return(e)
+  }
+  as.call(lapply(as.list(e), swap))
+}
+parse_utm_zone <- parse_utm
+body(parse_utm_zone) <- swap(body(parse_utm))
+if (n_swapped != 1) stop("expected one assumed zone in parse_utm(), found ", n_swapped)
+zone_read <- vapply(d$coords, function(x) parse_utm_zone(x)[3], numeric(1), USE.NAMES = FALSE)
+zone_printed <- read & !is.na(zone_read)
 # the zone each read field with no zone 0162 reads states, by construction over that population (header)
 no_zone <- which(read & !zone_printed)
 stated <- lapply(regmatches(d$coords[no_zone],
