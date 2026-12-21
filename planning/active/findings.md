@@ -127,3 +127,19 @@ pointer sentences that made no claim (Sharma and Hilborn's pointer to `coho_smol
 data rows, which the header's pointer to the values rows covers) and by shortening the new clauses. Brett 1952 moved
 from "no file, or not held" to "Read and not quoted", since it now has a file. `ONLY=research` on the four files:
 134 quotes, 133 `verified_text`, 1 `verified_ocr`, exit 0.
+
+## The full `0280` run (2026-12-21, 15:34:22 to 15:35:42 UTC, exit 0)
+
+1305 rows: none_row 60, verified_abstract 7, verified_ocr 118, verified_table 337, verified_text 783; registry 117
+quotes verified_text; research 19 files, 695 quotes; every grid full. Against the 20261215 logs: the registry log is
+byte-identical (`cmp`); the evidence log's lines for rows 1-1304 are identical (row 1027 still `verified_text`, page
+7), and row 1305 is new, `verified_ocr` on PDF page 85 of `64474.pdf`; the research log gains only
+`research/segment_low_flow.md`'s 4 quotes (main added that file to `QUOTED_DEFAULT`), and no quote of this branch's
+edits changed (the edits added none). So the full mode is unchanged.
+
+## Store updates (2026-12-21)
+
+- `coho`: pulled with `ACTION=query VERIFY=TRUE` (md5 5291ad57… = the manifest's). `ACTION=update COLLECTIONS=ZPUIT73I`
+  (15:35:30 to 15:36:22 UTC): 3 added (Fraser, Brett, Pess), 0 replaced or removed, 55 kept, 58 documents, 11,664
+  chunks; Konecki left out as "no live PDF", as the other six abstract-only members are.
+  Log `scripts/logs/rag/20261221_update_coho_465.log`.

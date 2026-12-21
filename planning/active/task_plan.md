@@ -73,7 +73,7 @@ decisions, 2026-12-20, open to the owner at that gate.
 
 - [x] `scripts/0280-literature-verify.R`: `ONLY=research` as decided above; header comment and its usage line say
   what it checks and skips; an unknown `ONLY` stops before any work.
-- [ ] Prove it, each run's exit status and the files it wrote recorded in `findings.md`:
+- [x] Prove it, each run's exit status and the files it wrote recorded in `findings.md`:
   - `ONLY=research QUOTED=research/coho_incubation.md LOG=<scratch>` exits 0 in seconds (timed with `date -u`;
     a file quoting an uncached `, OCR` PDF is slower once) and writes only `<scratch>_research.csv`;
   - a scratch copy of the file with one quote's word changed exits 1 naming that line;
@@ -148,13 +148,13 @@ decisions, 2026-12-20, open to the owner at that gate.
 
 **The gate, once every row has changed**
 
-- [ ] One full `Rscript scripts/0280-literature-verify.R` run: exits 0; its dated logs in `scripts/logs/habitat/`
+- [x] One full `Rscript scripts/0280-literature-verify.R` run: exits 0; its dated logs in `scripts/logs/habitat/`
   committed; the new row `verified_ocr`, row 1027 still `verified_text`.
-- [ ] `ONLY=research LOG=<scratch>` on every edited research file passes.
+- [x] `ONLY=research LOG=<scratch>` on every edited research file passes.
 - [ ] `0150 ACTION=update` of `coho` and `habitat_modelling` with each store's whole build list (`0150` holds the PDF
   reader), `ACTION=check`, then `ACTION=push CONFIRM=TRUE` with the owner present, each push's result read before
   any verified connect, push logs written with `LOG=`.
-- [ ] File the new issues this phase found (a value Brett, Konecki or Pess prints; a Fraser relay that Fraser does
+- [x] File the new issues this phase found (a value Brett, Konecki or Pess prints; a Fraser relay that Fraser does
   not bear out), each
   naming move 55 and placed nowhere in `planning/backlog.md`.
 
