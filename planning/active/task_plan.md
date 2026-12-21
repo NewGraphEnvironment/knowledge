@@ -12,7 +12,7 @@ free to build.
 
 Drafted 2026-12-20 with no plan gate in this pane: parked for the coordinator's plan gate. Nothing below was decided
 by the owner: these are the plan's own mechanism choices (mechanism is decided in the plan, not put to the owner),
-revised after the Plan review (`review-plan.md`); the two content forks are under `## Open decisions`.
+revised after the Plan review (`review-plan.md`). The two content forks the owner answered (last two bullets).
 
 - **Check values travel on the report helper, not beside it.** `.knw_report_outcomes()` (`R/tuning_report.R`) already
   evaluates every check per key (`.knw_checks_eval()`) and keeps only the names pointing away. It gains one list
@@ -47,52 +47,33 @@ revised after the Plan review (`review-plan.md`); the two content forks are unde
   `R/tuning_report.R` reruns part E, since every page pins its md5 and the bundle's `outcomes` must equal a fresh
   helper run. (Review finding 4.)
 - **Release:** a NEWS bullet under a development heading and `Bump: patch` in the PR body; the merge releases.
-
-## Open decisions
-
-1. **Which `link` version does the Bayesian-practice article's reference list give: 0.78.1 or 0.78.2?** The article
-   cites `link` once, as "the R package that maps habitat on BC's streams", beside the tuning it describes, which ran
-   on 0.78.1; the article's text names no `link` version anywhere (its full-network section says "current build").
-   The four sibling articles cite 0.78.1; 0.78.2 is the full build the stream-splits article compares.
-   - (a) Recommended: 0.78.1, the version the tuning ran on. The bibliography script already writes it, so it needs
-     no change; one rerun changes the committed file from 0.78.2 to 0.78.1, and every later rerun leaves it alone.
-     The reader sees the same `link` version in every article's references.
-   - (b) 0.78.2, the full build. The bibliography script keeps a separate version for this one article, and later
-     reruns keep it. The reference list then names a `link` release other than the one the tuning ran on, and other
-     than every sibling article's.
-   Undoable either way: one line of a generated file, rewritten by the next rerun.
-   If not answered: the build cites 0.78.1, as (a).
-2. **If no source from westslope cutthroat's BC range states a rearing slope or stream size, what does that section
-   say?** Searches run first over the `westslope_cutthroat` and `habitat_modelling` stores and the group library.
-   - (a) Recommended: cite the best source from elsewhere in the species' range (Montana, Idaho, Alberta), naming
-     where in the sentence, as the chinook section (Alaska) and steelhead section (the interior Columbia basin)
-     already do. One new evidence row, read against its PDF, and where the source is not yet held, one new item in
-     the shared group library. Not fully undoable: the evidence table only gains rows (a wrong row is superseded by a
-     later one, never deleted), and an item filed to the group library stays unless trashed by hand.
-   - (b) keep no life-history sentence; the section says that none of the sources read states one for the species'
-     BC range. No evidence row is added. Undoable: a later move can add the row and sentence.
-   If not answered: the build cites the best source from elsewhere in the range, as (a).
+- **Owner, 2026-12-21 (issue body, "Answered at the plan gate"): decision 1 (a).** The Bayesian-practice article's
+  reference list gives `link` 0.78.1, the version the tuning ran on; the bibliography script needs no change, and one
+  rerun moves the committed file from 0.78.2 to 0.78.1.
+- **Owner, 2026-12-21: decision 2 (a).** If no source from westslope cutthroat's BC range states a rearing slope or
+  stream size, cite the best source from elsewhere in the species' range (Montana, Idaho, Alberta), naming where in
+  the sentence, with one new evidence row read against its PDF.
 
 ## Phase 1: Batch 75, the articles after move 27 (#454, #455)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" origin 466 466-backlog-move-60-the-articles-after-move --batch 75`
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" origin 466 466-backlog-move-60-the-articles-after-move --batch 75`
   (T from `soul_published_tree`). On a non-zero exit or any line but `FREE`, build nothing of this batch: write the
   line under `## Open decisions` and stop.
-- [ ] Read the owner's answers first, in the issue body's last `### Answered at the plan gate` subsection; record them
+- [x] Read the owner's answers first, in the issue body's last `### Answered at the plan gate` subsection; record them
   under "Decided at the gate" and take them out of `## Open decisions`.
 
 **A. The westslope cutthroat rearing evidence row (#455, second gap)**
-- [ ] Search the `westslope_cutthroat` and `habitat_modelling` stores (`cred::crd_search()`, hybrid; a `bm25` row is a
+- [x] Search the `westslope_cutthroat` and `habitat_modelling` stores (`cred::crd_search()`, hybrid; a `bm25` row is a
   failed search) and the group library for a westslope cutthroat juvenile rearing statement on slope, channel width,
   discharge or stream order; read each candidate's passage in its PDF.
-- [ ] Choose by open decision 2; where the chosen source is not in the group library, add its row to
+- [x] Choose by open decision 2; where the chosen source is not in the group library, add its row to
   `data/westslope_cutthroat_additions.csv` (with the `members` row 0270 ensures), check CrossRef's title and creators
   against the PDF, file it with `0270 --collection westslope_cutthroat --parent 9U54XAND`, and wait for Zotero's sync
   of item and file.
-- [ ] Append the row(s) to `data/literature_evidence.csv` by the drafting conventions (append only; species, stage
+- [x] Append the row(s) to `data/literature_evidence.csv` by the drafting conventions (append only; species, stage
   `rearing`, the variable the source measured, `region` as written, verbatim `quote`, page); a statement bearing on
   two variables is two rows sharing one quote.
-- [ ] Run `0280` (copy the main checkout's `data/rag/ocr/` first so it does not re-OCR); read its log for the new row
+- [x] Run `0280` (copy the main checkout's `data/rag/ocr/` first so it does not re-OCR); read its log for the new row
   and commit the dated logs it writes to `scripts/logs/habitat/` (tracked). Audit the row's meaning against the PDF,
   not only its quote.
 

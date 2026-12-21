@@ -57,6 +57,26 @@ region.
 - The three "not both higher inside ... and lower outside" sentences are at `vignettes/tuning-outcomes.Rmd` lines 160,
   226 and 263; `research/tuning/` blocks carry no such wording.
 
+## Part A: the westslope cutthroat rearing source, 2026-12-21
+
+- `members_check.sh` (soul published tree 3a6a743c): `FREE #454`, `FREE #455`.
+- Hybrid searches (six queries, every row `hybrid`) over `westslope_cutthroat` (bucket md5 8722762d) and
+  `habitat_modelling` (708d1343; the main checkout's copy was stale, so both were pulled into this worktree's `data/rag/`).
+- BC source found, so decision 2's fallback was not needed: Cope 2007, *Upper Kootenay Juvenile Bull Trout and Fish
+  Habitat Monitoring Program: 2000-2005 Summary* (`cope2007UpperKootenay`, group item RKTSFF7G, attachment 7TAMJ58B,
+  collection `bull_trout` only; already held, so no `0270`). Executive summary p. ii: the C3/C4 reaches, 0 to 2 %, "appear
+  to be the dominant stream type for spawning, incubation and juvenile rearing bull trout and Westslope cutthroat
+  trout"; conclusions p. 43 (and p. iii in digits): B3 reaches, 2 to 4 %, "appear to be ideal habitat for bull trout and
+  Westslope cutthroat trout juveniles".
+- Meaning caveats written into the notes: the gradients are the Rosgen types' classes, not measured site gradients;
+  the 13 index sites were chosen for bull trout fry; westslope cutthroat were incidental (no density estimate at 5 of
+  13, p. 35), and their density analysis found only pool area significant.
+- p. ii is quoted for the 0 to 2 % row because 0280's number words have no "zero" (p. 43 says "zero to two percent").
+- Rejected: D'Angelo 2010 (Montana thesis; occurrence and density by width, fish >= 55 mm, not a rearing stage);
+  the BC 2004 Identified Wildlife account (adult habitat "low to moderate gradients", no juvenile gradient); Cleator et
+  al. 2009 (Alberta; "small streams", no number); Ford et al. 1995 (a review: CLAUDE.md says read the original).
+- Data rows 1305 and 1306 verified by `0280` (PDF pages 3 and 50); every gate passed.
+
 ## Errors Encountered
 
 | Error | Resolution |
