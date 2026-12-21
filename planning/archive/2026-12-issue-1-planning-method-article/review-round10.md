@@ -9,7 +9,7 @@
   "Spreadsheets and PDFs" not read.
 - **code-check-r.md, -shell.md, -spatial.md, -python.md:** no heading read in full; the diff uses `tolower()`,
   `trimws()`, `%in%` and `grepl()` with `\\b`, which I checked by running them on the table and on mutations.
-- **writing.md (soul):** "Check that each guard covers the set its sentence names" and "State each claim by the
+- **writing.md:** "Check that each guard covers the set its sentence names" and "State each claim by the
   code's definition", in full.
 - index, diff and changed files read from file; `review-round9.md` read first.
 
