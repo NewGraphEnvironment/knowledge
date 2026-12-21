@@ -78,14 +78,14 @@ revised after the Plan review (`review-plan.md`). The two content forks the owne
   not only its quote.
 
 **B. Check values on the helper (#455, first gap)**
-- [ ] Test first in `tests/testthat/test-tuning-report.R`, on its fixture (which already writes `compare.csv`), with a
+- [x] Test first in `tests/testthat/test-tuning-report.R`, on its fixture (which already writes `compare.csv`), with a
   second summary file that has no tune table: the helper's `checks` column holds, per tuned key, every non-reported
   check with its value, limit and direction, and agrees with `.knw_checks_eval()`; the untuned key holds `NULL`.
   Restore the bug (drop the column) and watch it fail.
-- [ ] Add the `checks` list column to `.knw_report_outcomes()`, its roxygen-free header comment updated; `checks_away`
+- [x] Add the `checks` list column to `.knw_report_outcomes()`, its roxygen-free header comment updated; `checks_away`
   and `checks_not_run` keep their meaning, so `research/tuning/README.md`'s table does not change.
-- [ ] `lintr` on the touched files, per file against `origin/main`.
-- [ ] `/code-check` on the helper diff now, before part E (review finding 4).
+- [x] `lintr` on the touched files, per file against `origin/main`.
+- [x] `/code-check` on the helper diff now, before part E (review finding 4).
 
 **C. The outcomes article (#455)**
 - [ ] Rewrite the three `fdis_inside` sentences (bull trout, grayling, westslope cutthroat rearing) to name the half
