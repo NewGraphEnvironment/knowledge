@@ -125,7 +125,11 @@ mandate; the merge stays with me.
   hash; attachments of no row read). Rebuilt rather than patched (step 3b): 0270's ROW_FILES and file_state() read
   every attachment of a live row by its bytes on disk, and both scripts read through them; KNOWN_ABSENT passes only
   a linked file found nowhere. Each state shown in both scripts.
-- Next: round 7 reviews the rebuilt reader against the state table (seventh reviewer: say so); it ends the loop if
-  every row reads one population, then step 4b's verdict block,
-  `/planning-archive`, `/gh-pr-push` (Closes #313; PR says why `0153` and `0275` stay group-only).
+- Round 7 (`review-round7.md`): 840 synthetic attachment states through both readers and 37 guards walked; 1 finding
+  inside round 6's rebuild: 0276 read group files by their bytes only, dropping main's check against Zotero's md5
+  while the triage reads group files by it. Restored for group libraries; message and docstring corrected. Ended by
+  enumeration: round 7's 840-state harness rerun on the fixed code reads all 840 states as round 7 did (the stub
+  split by design), and the restored check fires on a group attachment whose recorded md5 was changed in a copy.
+- Next: verdict, merge origin/main, `/planning-archive`, `/gh-pr-push` (Closes #313; why `0153` and `0275` stay
+  group-only).
 

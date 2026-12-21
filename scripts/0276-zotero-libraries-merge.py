@@ -32,8 +32,9 @@ ACTIONS (data/zotero_library_merges.csv, one row per item, applied in file order
 kept, and its triage reason then starts `same document:`. A PDF is never uploaded
 to a central item that already holds a stored PDF with other bytes (#126). The
 personal library's rows (`user` in group_id) carry its linked files (linkMode 2)
-too, found by 0270's attachment_file() and checked against nothing Zotero recorded
-(it records no md5 for a linked file), so the md5 is the bytes read.
+too. Every file is read by 0270's file_state() and carried by the md5 of its bytes;
+a group library's stored file must also match the md5 Zotero recorded, as the
+triage reads group files by it, so a file changed on disk there is refused.
 
 Each item it touches gets a child note naming the satellite group by id (or "the
 personal library"), the item key and the date (never a group's name: one names a
@@ -108,7 +109,9 @@ def sat_files(con, item_id):
     not readable here (a linked file found nowhere, a stub, a download owed or a stored file not on disk)."""
     out, missing = [], []
     base = z70.base_attachment_path()
-    for _, akey, mode, path, ctype, sync, _h in con.execute(
+    group = con.execute("""SELECT l.type FROM items i JOIN libraries l ON l.libraryID = i.libraryID
+                           WHERE i.itemID = ?""", (item_id,)).fetchone()[0] == "group"
+    for _, akey, mode, path, ctype, sync, h in con.execute(
             z70.ROW_FILES + " AND COALESCE(ia.parentItemID, ia.itemID) = ? ORDER BY a.key", (item_id,)):
         state, p = z70.file_state(akey, mode, path, sync, base)
         if state != "file":
@@ -116,6 +119,8 @@ def sat_files(con, item_id):
             continue
         with open(p, "rb") as fh:
             md5 = hashlib.md5(fh.read()).hexdigest()
+        if group and h and md5 != h:   # the triage reads a group's files by Zotero's md5: hold the bytes to it
+            raise RuntimeError(f"{akey}: the file on disk is not the md5 Zotero recorded")
         out.append(dict(key=akey, ctype=ctype or "application/octet-stream", md5=md5, path=p,
                         fname=os.path.basename(p)))
     return out, missing
@@ -174,7 +179,7 @@ def carry(gkey, files, dry, steps):
         with open(f["path"], "rb") as fh:
             data = fh.read()
         if hashlib.md5(data).hexdigest() != f["md5"]:
-            raise RuntimeError(f"{f['key']}: the file on disk is not the md5 Zotero recorded")
+            raise RuntimeError(f"{f['key']}: the file on disk changed while this row ran")
         res = z.upload(gkey, data, f["fname"], f["ctype"])
         if res not in ("uploaded", "exists"):
             raise RuntimeError(f"upload of {f['key']} to {gkey}: {res}")
