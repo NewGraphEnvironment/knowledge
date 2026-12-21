@@ -180,6 +180,10 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   timing group, approved days only; the summary per gauge and window against the 1981–2010 normal, with the group the
   gauge lies in and wet's lake-outlet flag; and the run record naming the HYDAT release and wet's commit;
   `data-raw/window_low_flow.R`, `research/window_low_flow.md`, #227),
+  `segment_low_flow_gauges.csv`, `segment_low_flow_reach.csv` and `segment_low_flow_run.csv` (September at every
+  gauge `window_low_flow_gauges.csv` lists under BULK; the km and segments of the upper Bulkley mainstem above the
+  Morice in each class against its 1 m³/s September need, per flow source and reading, never a flow per segment; and
+  the run record; `data-raw/segment_low_flow_flag.R`, `research/segment_low_flow.md`, #448),
   `gr_use.csv` (GR detection by gradient, channel width and MAD class on the tuning's own GR rearing population,
   effort-corrected, with stream-bootstrap intervals; `data-raw/grayling_use.R`, `research/grayling_habitat.md`, #140),
   `ch_rule_{tune,curves,flips,compare,checks,change}.csv` (the tuned CH rearing rule: every rule's held-out
@@ -266,7 +270,9 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `data/nuseds_reach_groups.csv` (tracked, keyed by `gfe_id`) names the group its reach lies in. Add a reach there
   when a review places it.
 - `data/flow_window/` — ignored: the window flow per FWA segment for every complete timing window
-  (`data-raw/segment_window_flow.R`, #42), both of wet's sources from one published build. `data/tune/flow_window/`
+  (`data-raw/segment_window_flow.R`, #42), both of wet's sources from one published build; and
+  `segment_low_flow.parquet`, the upper Bulkley's September flow and class per segment, source and reading
+  (`data-raw/segment_low_flow_flag.R`, #448). `data/tune/flow_window/`
   (tracked) holds #105's Phase 1 tables (`data-raw/chinook_window_flow.R`) and #226's Phase 2 (chinook rearing tuned
   on late-summer flow beside MAD: `ch_rear_{readings,pairs,verdict,tune_run}.csv` and a directory per reading, from
   `data-raw/chinook_window_tune.R`), which `0325`, `0330` and `knw_thresholds_table()` never read;

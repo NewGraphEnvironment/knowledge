@@ -300,7 +300,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 55 | #465 | 74: evidence rows: row 1027's note and the coho follow-ups (2 issues) | open | AD | — | opus |
 | - [ ] 56 | #449 | 76: `0220`'s stamp on the parser's own files (1 issue) | open | Y | — | sonnet |
 | - [x] 57 | #447 | 77: `0150` holds the PDF reader on build and update (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/479 | W | — | sonnet |
-| - [ ] 58 | #448 | 78: low flow on segments (1 issue) | open | Q | — | fable then opus |
+| - [x] 58 | #448 | 78: low flow on segments (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/481 | Q | — | fable then opus |
 | - [ ] 59 | #1 | 79: the planning-method article (1 issue) | open | R | 27 | opus |
 | - [ ] 60 | #466 | 75: the articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article (2 issues) | open | R | 27 | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
@@ -1731,7 +1731,7 @@ here in words. Members: #447.
 
 ### 78. Low flow on segments
 
-- [ ] Carried by move 58, #448
+- [x] Carried by move 58, #448 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/481)
 
 #448 (filed 2026-12-16 by move 26, the segment piece of #227): segments carry only normal window flows, which overstate
 a dry year's low week most on small streams (in the gauge table, a dry year's window mean in BULK and MORR's June to

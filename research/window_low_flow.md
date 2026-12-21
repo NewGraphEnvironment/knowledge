@@ -1,11 +1,13 @@
 # Low flow in life-stage windows, at the gauges
 
-**Verified:** 2026-12-16 · **Issues:** #227 (this), #310 (backlog move 26), #42 (window flows on segments); the
-segment piece is #448 · **Produced by:** `data-raw/window_low_flow.R` →
+**Verified:** 2026-12-16; the size table's range over the gauges 2026-12-21 (#448) · **Issues:** #227 (this), #310
+(backlog move 26), #42 (window flows on segments); the segment piece is #448 (`research/segment_low_flow.md`) ·
+**Produced by:** `data-raw/window_low_flow.R` →
 `data/window_low_flow_gauge_years.csv`, `data/window_low_flow_gauges.csv`, `data/window_low_flow_run.csv` and the log
 `scripts/logs/flow_window/20261216_window_low_flow.txt` (knowledge cd140b5, wet 0.13.1 at 3600344, wet's site boxes at
 the same commit, HYDAT 2026-10-19; a second run with the same script gave byte-identical data tables, and the same
-log and run record bar their times and commit)
+log and run record bar their times and commit); the size table's range from `data/window_low_flow_gauges.csv` by
+`data-raw/segment_low_flow_flag.R` (log `scripts/logs/flow_window/20261221_segment_low_flow_flag.txt`)
 
 **The answer.** At the natural gauges around BULK (Bulkley), MORR (Morice), UFRA (upper Fraser) and COTR (Cottonwood),
 a dry year (the driest year in ten) brings a life-stage window's mean flow down to 46 to 84 % of normal, depending on
@@ -14,8 +16,10 @@ box). Small streams fall much further. In the 15 BULK and MORR windows that lie 
 dry year's window mean on streams under 100 km² is 24 to 34 % of normal, against 62 to 76 % on rivers of 1,000 km² and
 more (lake outlets left out). Part of that gap is that the small gauges were mostly started in the late 1990s and
 have seen the recent dry years: over 1981–2010 alone it narrows to 44 to 58 % against 63 to 77 %. Below a large lake,
-low flows are damped. None of this is on segments yet: wet's segment flows are 30-year means of mean days, and how to
-carry a dry year onto them is #448.
+low flows are damped. Basin size does not carry a dry year well at one gauge: in BULK's chinook spawning window the
+large gauges' dry year runs from 27 to 85 % of normal. So #448 read a dry year at the gauge on one reach, the upper Bulkley, against its 1 m³/s
+September migration need (`research/segment_low_flow.md`); every other segment still carries only its normal window
+flows.
 
 ## Why a window's mean flow is not its low flow
 
@@ -92,17 +96,19 @@ These are chinook salmon's windows; the log gives all 41. Read across them:
 
 Lake outlets left out, by each gauge's gross drainage area (from the log's size table). Chinook spawning:
 
-| group | area | gauges (with a dry year) | dry year, % of normal | over 1981–2010 alone | dry year's lowest week, % of the normal lowest week | median first year |
-|---|---|---|---|---|---|---|
-| BULK | under 100 km² | 14 (9) | 26 | 51 | 29 | 1997 |
-| BULK | 100 to 1,000 km² | 6 (6) | 61 | 65 | 62 | 1966 |
-| BULK | 1,000 km² and over | 8 (8) | 71 | 73 | 69 | 1947 |
-| MORR | under 100 km² | 14 (10) | 34 | 43 | 33 | 1997 |
-| MORR | 100 to 1,000 km² | 7 (7) | 56 | 55 | 53 | 1966 |
-| MORR | 1,000 km² and over | 6 (6) | 62 | 64 | 64 | 1931 |
+| group | area | gauges (with a dry year) | dry year, % of normal | its range over the gauges | over 1981–2010 alone | dry year's lowest week, % of the normal lowest week | median first year |
+|---|---|---|---|---|---|---|---|
+| BULK | under 100 km² | 14 (9) | 26 | 0.5 to 64 | 51 | 29 | 1997 |
+| BULK | 100 to 1,000 km² | 6 (6) | 61 | 32 to 87 | 65 | 62 | 1966 |
+| BULK | 1,000 km² and over | 8 (8) | 71 | 27 to 85 | 73 | 69 | 1947 |
+| MORR | under 100 km² | 14 (10) | 34 | 0.6 to 66 | 43 | 33 | 1997 |
+| MORR | 100 to 1,000 km² | 7 (7) | 56 | 27 to 74 | 55 | 53 | 1966 |
+| MORR | 1,000 km² and over | 6 (6) | 62 | 26 to 74 | 64 | 64 | 1931 |
 
 In a dry year a small stream's spawning window keeps about a quarter to a third of its normal flow, and its lowest
-week about a third of the normal lowest week; a large river keeps three-fifths or more of both. The same holds in all
+week about a third of the normal lowest week; a large river keeps three-fifths or more of both. Those are medians: the
+gauges of one class spread widely around them, and the lowest of BULK's large gauges, the Bulkley near Houston
+(08EE003, 27 %), sits about as low as the small streams' median (26 %). The same holds in all
 15 BULK and MORR windows that lie within June to September (the figures in the answer above). UFRA and COTR hold one
 and three small gauges, too few to read.
 
@@ -142,11 +148,13 @@ under ice, not a measurement.
   `research/monthly_error.md`, verified 2026-12-15). Its water balance is within 7 % by season but 14 to 33 % high
   under 100 km². So on a small stream a segment's normal late-summer window flow may read high before any dry year is
   taken off it, and the dry year takes most off small streams.
-- **What the segment piece decides (#448).** Either flag segments whose normal window flow lies near a threshold
-  of `research/flow_requirements.md` (e.g. 1 m³/s for upper Bulkley migration, evidence data row 121), knowing a dry
-  year can halve or quarter it; or ask wet for a dry-year ratio carried to segments by region. wet's donor method
-  carries a window mean's departure from nearby gauges well (median NSE 0.63 for the chinook migration window) but the
-  lowest week poorly (0.23).
+- **What the segment piece found (#448, `research/segment_low_flow.md`).** On the upper Bulkley above the Morice,
+  held to its 1 m³/s September need with the dry year read at 08EE003: routed flow as published puts 74 of the
+  reach's 117 km under the need in a normal September and 106 km in a typical one, and it reads 1.6 times the gauge
+  there. Basin size would have put that gauge's dry-year chinook spawning window mean at 1.48 m³/s where its own record
+  gives 0.58, so the dry year was read at the gauge. Carrying a
+  dry year to every other segment is wet's donor method, which carries a window mean's departure from nearby gauges
+  well (median NSE 0.63 for the chinook migration window) but the lowest week poorly (0.23).
 
 ## What wet already measured, and what this adds
 
@@ -184,7 +192,8 @@ one of theirs can differ by the three months of approval between the releases.
 
 ## What it does not say
 
-- **Gauges only, natural ones.** No segment carries a low flow yet (#448), and a regulated river is not in it.
+- **Gauges only, natural ones.** Only the upper Bulkley's mainstem is held to a low flow, against one need (#448,
+  `research/segment_low_flow.md`); no other segment carries one, and a regulated river is not in it.
 - **The normal is a mean**, as wet's is, so the median year sits under it; the 10th percentile is over the gauge's
   whole record, which mixes eras.
 - **The windows are the timing table's**, fixed per group; a window's low flow moves with its dates.
