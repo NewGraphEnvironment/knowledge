@@ -52,6 +52,7 @@ stopifnot(
   matched + tried_unmatched + oc[["not-tried"]] == r$rows,
   st$rows == sum(pl$standouts), st$rows == sum(pri), pri[["high"]] > pri[["moderate"]],
   st$other_table_ranked > 0, st$crossing_rank_not_recorded == 0,
+  st$crossing_wording_unread == 0,
   g[top, "standouts"] > st$rows / 2
 )
 ```

@@ -101,6 +101,10 @@ if (any(d$matched & !d$tried)) stop("a skipped row is matched: 0161's skip and i
 identical_rank <- function(a, b) (is.na(a) & is.na(b)) | (!is.na(a) & !is.na(b) & a == b)
 pri_text <- tolower(trimws(d$priority))
 lead_level <- ifelse(grepl("^high\\b", pri_text), 1L, ifelse(grepl("^(moderate|medium)\\b", pri_text), 2L, NA_integer_))
+# every crossing-table wording that leads with neither level, read by hand on 2026-12-21 as recording neither high nor
+# moderate; a wording not on this list ("h", "mod") is counted, so a new one stops the article until it is read here
+not_priority_wording <- c("", "low", "no-fix", "none", "not-assessed", "removed-from-analysis",
+                          "removed from priority restoration analysis")
 readings <- distinct(d, report_id, code)
 reread <- count(readings, report_id) |> filter(n > 1)
 
@@ -278,6 +282,8 @@ res <- list(
                    # "recorded as high or moderate", so any such row makes that false
                    crossing_rank_not_recorded = sum(d$crossing_table & (d$rank %in% 1:2 | !is.na(lead_level)) &
                                                       !identical_rank(d$rank, lead_level)),
+                   crossing_wording_unread = sum(d$crossing_table & is.na(lead_level) &
+                                                   !(pri_text %in% not_priority_wording)),
                    candidates_not_placed = sum(d$candidate) - nrow(stand),
                    points = as.integer(n_distinct(xy_key(stand))),
                    by_priority = tibble(priority = c("high", "moderate"),
