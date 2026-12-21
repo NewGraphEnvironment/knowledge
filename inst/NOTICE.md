@@ -135,7 +135,8 @@ The terms for redistributing these files are open in
 - **Modelled flows** (PCIC's, through wet) carried on the segments in `inst/vignette-data/bulk_segments.rds`; and
   wet's two September flows on the upper Bulkley's Atlas segments behind the km by class in
   `data/segment_low_flow_reach.csv`, the log `scripts/logs/flow_window/*_segment_low_flow_flag.txt` and
-  `research/segment_low_flow.md`, which also give the ratio of each modelled flow to the gauge's at one segment (#448).
+  `research/segment_low_flow.md`, which also give the ratio of each modelled flow to the gauge's at one segment, and
+  the figures from them that `research/window_low_flow.md` and `NEWS.md` repeat (#448).
 - **EcoCat spatial data**: Hagen et al. 2026's Arctic grayling critical-habitat segments (EcoCat report 65150), read by
   `data-raw/grayling_segments.R` into the aggregates in `scripts/logs/habitat/*_grayling_segments.txt` and
   `research/grayling_habitat.md`; the layer itself is not tracked.

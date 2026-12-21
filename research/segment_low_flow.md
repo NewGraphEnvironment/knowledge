@@ -98,8 +98,7 @@ routed flow as published and none scaled to the gauge; on the balance, 23.4 km a
 At 08EE003's segment, routed September flow is 1.60 times the gauge's normal September mean, and the balance's 5.11
 times. The gauge's normal is over its 19 normal Septembers and the model's over all 30 years of 1981–2010, so part of
 the gap can be years. Province-wide, wet's `research/monthly_error.md` gives routed flow a median 17 % high in July and
-August, high in every size class (11 to 33 %), and its lowest September 21 % above the observed one; it gives no
-September mean error. Here routed reads high by more than that, and the balance far more. So the published flows put
+August, high in every size class (11 to 33 %); it gives no September mean error. Here routed reads high by more than that, and the balance far more. So the published flows put
 less of the reach under the need than the gauge would: the scaled rows are the closer reading, and the balance as
 published, the only reading on the gauge's ratios that leaves any of the reach clear (42.7 km), is the furthest from
 the gauge.
@@ -121,8 +120,8 @@ the gauge.
   mean on each reach segment from its published parts (`wet::wet_segment_monthly()`). Upstream area for the size
   class is wet's (`wet::wet_segment_traits()`).
 - **wet's products.** Every part the run reads (the monthly flows' 43 historical parts and the catchment tree's BULK
-  part) is held to its manifest's size and md5 before the reads, and both manifests must be unchanged after them;
-  the run record names each manifest, its build and a digest of the parts read.
+  part) is held to its manifest's size and md5 before and after the reads, and the manifests must list the same parts
+  after them; the run record names each manifest, its build and a digest of the parts read.
 - **The classes.** `data/segment_low_flow_reach.csv` holds km and segments by class per source, reading and kind of
   water, and how often the class changes going upstream; the per-segment table stays in ignored `data/flow_window/`.
 

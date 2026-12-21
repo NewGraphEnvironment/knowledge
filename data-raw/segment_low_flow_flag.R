@@ -15,10 +15,11 @@
 #   - THE GAUGE LEADS. The first result is how often September's mean runs under 1 m3/s at the Bulkley near Houston
 #     (08EE003), over its record, 1981-2010 and the 13 years the source counts (1986-1998, the last 13 points of its
 #     Figure 4).
-#   - A DRY YEAR FROM THE REACH'S GAUGE, NOT BY BASIN SIZE. Within a size class the gauges' dry year runs from about a
-#     quarter to most of normal, and at 08EE003 the size class's median dry year is 60 % of normal where the gauge's
-#     own is 25 % (on wet's routed flow as published, the two class 43 km of the reach differently). So the flag reads
-#     the dry year at 08EE003 and reports the by-size reading beside it, as a measured check of that carrier.
+#   - A DRY YEAR FROM THE REACH'S GAUGE, NOT BY BASIN SIZE. Among the BULK box's gauges of 1,000 km2 and more (lake
+#     outlets left out) a dry September runs from 25 to 77 % of normal, and at 08EE003 the size class's median dry
+#     year is 60 % of normal where the gauge's own is 25 % (on wet's routed flow as published, the two class 43 km of
+#     the reach differently). So the flag reads the dry year at 08EE003 and reports the by-size reading beside it, as
+#     a measured check of that carrier.
 #   - THE PUBLISHED GAUGE METHOD, PROVED. The stations are those data/window_low_flow_gauges.csv lists under BULK
 #     (wet's box around the group), the constants come from data/window_low_flow_run.csv, the release must be its
 #     HYDAT release, and one published window (chinook spawning) is recomputed and must equal the tracked rows before
@@ -361,6 +362,12 @@ print(size_ratio, row.names = FALSE)
 # --- the segment side: September on every reach segment -----------------------------------------------------------
 sm <- wet::wet_segment_monthly(NULL, reach$linear_feature_id, groups = "BULK", catalog = catalog)
 sm <- sm[sm$month == 9L, , drop = FALSE]
+# after the reads: the parts still match the manifest read first (a republish overwrites them in place, under the
+# same keys), and the manifests list the same parts
+for (k in names(parts)) {
+  v <- wet:::wet_catalog_verify(parts[[k]])
+  if (!all(v$ok)) stop(k, ": a part changed while this run read it; run it again", call. = FALSE)
+}
 after <- read_parts(wet::wet_catalog(attr(catalog, "manifest")), wet::wet_catalog(attr(traits_catalog, "manifest")))
 if (!identical(vapply(after, wet:::wet_catalog_digest, character(1)), digest)) {
   stop("wet republished a product while this run read it; run it again", call. = FALSE)
@@ -391,8 +398,7 @@ cat(sprintf("\nmodel against the gauge at %s's segment: September flow over the 
 cat(sprintf("  the gauge's normal is over its %d normal Septembers; the model's over 1981-2010\n", gs$n_normal))
 cat("  beside wet's research/monthly_error.md at", wet_monthly_error_sha,
     "(province-wide, at wet's calibration gauges): routed PCIC +17 % in July-August, high there in every size class",
-    "(+11 to +33 %), and its lowest September a median 21 % above the observed one; the balance +14 to +33 % by",
-    "season under 100 km2; it gives no September mean error\n")
+    "(+11 to +33 %); the balance +14 to +33 % by season under 100 km2; it gives no September mean error\n")
 
 # --- the flag ------------------------------------------------------------------------------------------------------
 # a ratio is a fraction of normal; outcomes in order, each read only when the one before it is not met
