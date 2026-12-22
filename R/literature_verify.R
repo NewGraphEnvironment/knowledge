@@ -11,7 +11,9 @@
 #
 # Only a hyphen that ends a line of text and has a number (".5" too) starting the next line is put back. Before a letter
 # it is a broken word's, or one like "10-" / "fold" that reads "10fold"; before any other sign, "3-" / "<6" reads "3<6".
-# Neither makes a false number. A hyphen alone on its line is an axis tick or an empty cell, not the next number's sign.
+# Neither makes a false number, unless the sign is a fraction's: "1-" / the one-half sign reads as one and a half. No
+# PDF cited on 2026-12-21 has one there. A hyphen alone on its line is an axis tick or an empty cell, not the next
+# number's sign.
 
 # Dashes other than "-", and the soft hyphen, as escapes. In a character class "-" goes after them, last: first, it
 # reads as the start of a range.
