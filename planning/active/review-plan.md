@@ -21,8 +21,8 @@ items. Each finding was probed against the saved data before it was folded.
 8. **Gap: two lines on #75 name a repository bare.** Confirmed. Folded into Phase 2.
 9. **Gap: recreating had no steps, and one option was not a real choice.** Folded: a conditional Phase 2 box; the
    "accept nothing" option is dropped.
-10. **Scope: the committed file said what is still readable and where.** Folded: that detail is not in the plan, and
-    the deletion list stays out of the repo.
+10. **Scope: the committed file said what is still readable and where.** Folded: the deletion list stays out of the
+    repo.
 11. **Assumption: `--jq .body > file` adds a newline.** Folded into the edit method.
 12. **Assumption: issue 20 could show a new hit.** Probed: it holds two matches, both the formula term. Folded: the
     exemption covers every one.

@@ -32,7 +32,7 @@ Counts only; the matched text is not repeated here.
   project-name lines are the sweep branch's own name (two more than the issue counted, from items written since).
 - The other 13 lines sit on the 12 items the issue names.
 - The mode prints one match per pattern per item. Reading every match in the flagged items' bodies and comments (one
-  GraphQL query) shows more on #4, #62, #75, #417 and PRs #9, #66, #78, #125, #215, #418; `task_plan.md` Phase 2 gives
+  GraphQL query) shows more on #4, #62, #75, #417 and PRs #9, #66, #78, #125, #418; `task_plan.md` Phase 2 gives
   the lines. Every item flagged for the branch name alone holds no other match.
 - No pattern matches three of the lines to reword: #75 lines 10 and 34, #417 line 12.
 - `history` mode exits 1: 149 lines on 44 items. 16 of those items are listed only for the sweep branch's name, so 28
