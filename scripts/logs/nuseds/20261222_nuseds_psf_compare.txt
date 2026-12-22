@@ -1,7 +1,8 @@
-The Foundation's script at 4d42d544: 23 cited lines hold their text
+The Foundation's script at 4d42d544: 21 cited lines hold their text
 NuSEDS knowledge/nuseds/v1 release 20260601 published from knowledge 3e4e83f 
  nuseds_records.parquet sha256 ecc4716f46d85e7625a2e98e0bfbc677962fba83fdb52c5e0419a2fc0dfeaee4 (the manifest's), 421001 rows
 The Foundation's: 2_nuseds_cuid_streamid_2026-02-20.csv md5 039b398e580e52c4f0612a251edcbf6e, 315501 rows, years 1920 to 2024
+removed by the Foundation: 397, which is its 315898 rows with a number less the 315501 it published
 
 Every one of our 421001 records, by class
  class         n     
@@ -9,150 +10,194 @@ Every one of our 421001 records, by class
  moved           4901
  changed           56
  dfo_update        24
- removed         1130
- no_number     102069
- after_release   1330
+ removed          397
+ absent           567
+ no_number     102123
+ after_release   1442
  other_species    980
 of the five species: 420021 records, 315492 there and 104529 absent
 theirs only, by record: 9 (LANG CREEK)
 matched on population, place and year instead: 104926 ours only, 406 theirs only
 DFO created 1442 after 2025-11-03; it only updated 118
-absent and dated 2025: 339 of the removed; the Foundation's set ends at 2024
+absent and dated 2025: 339 of those with no reason; the Foundation's set ends at 2024
 
 By species
- species   same  moved changed dfo_update removed no_number after_release other_species
- Atlantic      0    0   0       0           0         0       0           300          
- Chinook   29800  511  14       3         119     26607     200             0          
- Chum      84885  953  26      12         505     14241     349             0          
- Coho      95156 1422  13       5         352     11816     341             0          
- Kokanee       0    0   0       0           0         0       0             9          
- Pink      59563  922   0       2          85     23860     269             0          
- Sockeye   41107 1093   3       2          69     25545     171             0          
- Steelhead     0    0   0       0           0         0       0           671          
+ species   same  moved changed dfo_update removed absent no_number after_release other_species
+ Atlantic      0    0   0       0           0       0        0       0           300          
+ Chinook   29800  511  14       3          72      40    26593     221             0          
+ Chum      84885  953  26      12         140     236    14351     368             0          
+ Coho      95156 1422  13       5         152     200    11801     356             0          
+ Kokanee       0    0   0       0           0       0        0       0             9          
+ Pink      59563  922   0       2           0      62    23839     313             0          
+ Sockeye   41107 1093   3       2          33      29    25539     184             0          
+ Steelhead     0    0   0       0           0       0        0       0           671          
 
 By DFO area, the five species
- area same  moved changed dfo_update removed no_number after_release other_species
- 1     3701  19    0       0           0      1570      13           0            
- 10    1768   0    0       0           8      1956      15           0            
- 11    2616   0    5       0          53      1527       5           0            
- 110    543  57    0       0           0         0     102           0            
- 12   13520 233    9       0         184      5437      18           0            
- 120    656   0    0       0           0         0       0           0            
- 13   10850 315   11       0          80      2733       0           0            
- 130    804  51    0       0           9         0       0           0            
- 14N   4569  39    0       0         226      2188      19           0            
- 14S   1682   0    0       0          15       428       7           0            
- 15    3756  32   13       4          34      1227      17           0            
- 16    4726  18    0       0          36      2862      38           0            
- 17    3273  41   10       0          58      1181       3           0            
- 18    1132  51    0       0          25       215       3           0            
- 19     878  11    0       0          13       765       1           0            
- 20    3690   0    0       0          70      2109      29           0            
- 21     381   0    0       0           0       147       4           0            
- 22    1064   0    0       0           6       367      12           0            
- 23    8243  47    0      12           1      2517      48           0            
- 24    7237 605    0       0           0      3847      60           0            
- 25   10459  96    0       7          92      2888      42           0            
- 26    5297   0    0       1           1       781      21           0            
- 27    6559  21    0       0           8      1664      20           0            
- 28A   3191  21    0       0          19      2581       6           0            
- 28B   3330 149    0       0           3      1825       0           0            
- 29A    843  48    0       0           8       208      14           0            
- 29B    625   0    0       0           0         0       0           0            
- 29C   1907  94    0       0           8         5       0           0            
- 29D   5670  48    0       0          28       167       0           0            
- 29E   4334  24    0       0          12        26       0           0            
- 29F   2027  33    5       0          19        17       0           0            
- 29G   2486 108    0       0          14        10       0           0            
- 29H    530  25    0       0           2         5       0           0            
- 29I   5702 110    0       0           2         1       0           0            
- 29J   3959 213    2       0           6         4       0           0            
- 29K   4804  91    1       0           8        10       0           0            
- 2E   23295 319    0       0           0     12047     132           0            
- 2W   11777  63    0       0           0      4187      83           0            
- 3A   10020 190    0       0           0      5378      59           0            
- 3B    8253  88    0       0           0      2638      51           0            
- 4A    5695   0    0       0           1      1828      21           0            
- 4B   12640  79    0       0           0      6879      25           0            
- 4C    7918   2    0       0           0      7115       6           0            
- 4D   10196  75    0       0          11      4286      72           0            
- 5    13889  54    0       0           0      1399      51           0            
- 6    38447 746    0       0           0      7349      41           0            
- 7    14976 286    0       0           0      3431     141           0            
- 8    10314 398    0       0          70      2219     127           0            
- 9     6279   0    0       0           0      2045      24           0            
+ area same  moved changed dfo_update removed absent no_number after_release other_species
+ 1     3701  19    0       0           0       0     1570      13           0            
+ 10    1768   0    0       0           0       0     1959      20           0            
+ 11    2616   0    5       0          35       0     1545       5           0            
+ 110    543  57    0       0           0       0        0     102           0            
+ 12   13520 233    9       0         166      18     5437      18           0            
+ 120    656   0    0       0           0       0        0       0           0            
+ 13   10850 315   11       0          80       0     2733       0           0            
+ 130    804  51    0       0           9       0        0       0           0            
+ 14N   4569  39    0       0           1     225     2188      19           0            
+ 14S   1682   0    0       0           0      15      428       7           0            
+ 15    3756  32   13       4          21      13     1227      17           0            
+ 16    4726  18    0       0           0      36     2862      38           0            
+ 17    3273  41   10       0          17      41     1181       3           0            
+ 18    1132  51    0       0           0      25      215       3           0            
+ 19     878  11    0       0           0      13      765       1           0            
+ 20    3690   0    0       0           0       7     2171      30           0            
+ 21     381   0    0       0           0       0      147       4           0            
+ 22    1064   0    0       0           0       6      367      12           0            
+ 23    8243  47    0      12           1       0     2517      48           0            
+ 24    7237 605    0       0           0       0     3847      60           0            
+ 25   10459  96    0       7           0      92     2888      42           0            
+ 26    5297   0    0       1           0       1      781      21           0            
+ 27    6559  21    0       0           8       0     1664      20           0            
+ 28A   3191  21    0       0           0      19     2580       7           0            
+ 28B   3330 149    0       0           3       0     1825       0           0            
+ 29A    843  48    0       0           0       8      207      15           0            
+ 29B    625   0    0       0           0       0        0       0           0            
+ 29C   1907  94    0       0           0       8        5       0           0            
+ 29D   5670  48    0       0           0      28      167       0           0            
+ 29E   4334  24    0       0           0      12       26       0           0            
+ 29F   2027  33    5       0          19       0       17       0           0            
+ 29G   2486 108    0       0          14       0       10       0           0            
+ 29H    530  25    0       0           2       0        5       0           0            
+ 29I   5702 110    0       0           2       0        1       0           0            
+ 29J   3959 213    2       0           6       0        4       0           0            
+ 29K   4804  91    1       0           8       0       10       0           0            
+ 2E   23295 319    0       0           0       0    12035     144           0            
+ 2W   11777  63    0       0           0       0     4169     101           0            
+ 3A   10020 190    0       0           0       0     5371      66           0            
+ 3B    8253  88    0       0           0       0     2633      56           0            
+ 4A    5695   0    0       0           0       0     1825      25           0            
+ 4B   12640  79    0       0           0       0     6876      28           0            
+ 4C    7918   2    0       0           0       0     7114       7           0            
+ 4D   10196  75    0       0           0       0     4265     104           0            
+ 5    13889  54    0       0           0       0     1398      52           0            
+ 6    38447 746    0       0           0       0     7348      42           0            
+ 7    14976 286    0       0           0       0     3428     144           0            
+ 8    10314 398    0       0           5       0     2268     143           0            
+ 9     6279   0    0       0           0       0     2044      25           0            
 
 The records whose series never had a number, by what DFO wrote
  evidence_kind       n    
- not_inspected       91716
- none_observed        9350
- presence_unrecorded   414
- presence_survey       335
- unknown               140
- presence_expert       114
-fish recorded present: 863 records in 320 populations at a place
+ not_inspected       91760
+ none_observed        9368
+ presence_unrecorded   416
+ presence_survey       319
+ unknown               139
+ presence_expert       121
+fish recorded present: 856 records in 314 populations at a place
 
-data/nuseds_psf_changes.csv: 6087 records removed, moved or changed, and why
- action  reason                                                                                       source                      n   
- changed two series of one unit at one place: merged, summed, or dropped where it repeats the other   1_nuseds_collation.rmd:2953   56
- moved   no unit in DFO's record: filled from DFO's list of census sites, or from where the site lies 1_nuseds_collation.rmd:2896 3820
- moved   unknown                                                                                      <NA>                         656
- moved   two series of one unit at one place: merged, summed, or dropped where it repeats the other   1_nuseds_collation.rmd:2953  231
- moved   population recorded at two places: moved to the other                                        1_nuseds_collation.rmd:4067   65
- moved   population recorded at two places: moved to the other                                        1_nuseds_collation.rmd:3974   36
- moved   two series of one unit at one place: merged, summed, or dropped where it repeats the other   1_nuseds_collation.rmd:3102   31
- moved   population recorded at two places: moved to the other                                        1_nuseds_collation.rmd:3202   24
- moved   to 1994 moved to another population and place                                                1_nuseds_collation.rmd:4396   10
- moved   to 1994 moved to another population, later years removed                                     1_nuseds_collation.rmd:4275   10
- moved   place recorded under two ids: moved to the other                                             1_nuseds_collation.rmd:1353    8
- moved   population recorded at two places: moved to the other                                        1_nuseds_collation.rmd:3910    5
- moved   population recorded at two places: moved to the other, its repeats dropped                   1_nuseds_collation.rmd:3862    2
- moved   one record moved to the other run of the same river                                          1_nuseds_collation.rmd:4434    1
- moved   population recorded at two places: moved to the other                                        1_nuseds_collation.rmd:3742    1
- moved   population's name does not match the place: moved to the population that does                1_nuseds_collation.rmd:4025    1
- removed unknown                                                                                      <NA>                         750
- removed two series of one unit at one place: merged, summed, or dropped where it repeats the other   1_nuseds_collation.rmd:2953  346
- removed population recorded at two places: moved to the other, its repeats dropped                   1_nuseds_collation.rmd:3862    7
- removed replaced by the series moved to this population and place                                    1_nuseds_collation.rmd:4398    7
- removed repeats another population's series at the same place                                        1_nuseds_collation.rmd:4151    5
- removed repeats the same population's series at another place                                        1_nuseds_collation.rmd:3883    5
- removed two series of one unit at one place: merged, summed, or dropped where it repeats the other   1_nuseds_collation.rmd:3102    5
- removed its one estimate conflicts with the series it repeats                                        1_nuseds_collation.rmd:3212    2
- removed to 1994 moved to another population, later years removed                                     1_nuseds_collation.rmd:4275    2
- removed its one estimate conflicts with the series it repeats                                        1_nuseds_collation.rmd:3945    1
+data/nuseds_psf_changes.csv: 5921 records removed, absent, moved or changed, and why
+ action  reason                                                                                                       source                     
+ absent  unknown                                                                                                      <NA>                       
+ changed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate 1_nuseds_collation.rmd:2953
+ moved   no unit in DFO's record: filled from DFO's list of census sites, or from where the site lies                 1_nuseds_collation.rmd:2896
+ moved   unknown                                                                                                      <NA>                       
+ moved   two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate 1_nuseds_collation.rmd:2953
+ moved   population recorded at two places: moved to the other                                                        1_nuseds_collation.rmd:4067
+ moved   two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate 1_nuseds_collation.rmd:3102
+ moved   population recorded at two places: moved to the other                                                        1_nuseds_collation.rmd:3974
+ moved   population recorded at two places: moved to the other                                                        1_nuseds_collation.rmd:3202
+ moved   to 1994 moved to another population and place                                                                1_nuseds_collation.rmd:4396
+ moved   to 1994 moved to another population, later years removed                                                     1_nuseds_collation.rmd:4275
+ moved   place recorded under two ids: moved to the other                                                             1_nuseds_collation.rmd:1353
+ moved   two series of one unit at one place: merged into the other, which was then moved to another place            1_nuseds_collation.rmd:2953
+ moved   population recorded at two places: moved to the other                                                        1_nuseds_collation.rmd:3910
+ moved   population recorded at two places: moved to the other, its repeats dropped                                   1_nuseds_collation.rmd:3862
+ moved   one record moved to the other run of the same river                                                          1_nuseds_collation.rmd:4434
+ moved   population recorded at two places: moved to the other                                                        1_nuseds_collation.rmd:3742
+ moved   population's name does not match the place: moved to the population that does                                1_nuseds_collation.rmd:4025
+ removed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate 1_nuseds_collation.rmd:2953
+ removed no number, and the series merged into this one has a record for the year                                     1_nuseds_collation.rmd:3277
+ removed population recorded at two places: moved to the other, its repeats dropped                                   1_nuseds_collation.rmd:3862
+ removed replaced by the series moved to this population and place                                                    1_nuseds_collation.rmd:4398
+ removed repeats another population's series at the same place                                                        1_nuseds_collation.rmd:4151
+ removed repeats the same population's series at another place                                                        1_nuseds_collation.rmd:3883
+ removed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate 1_nuseds_collation.rmd:3102
+ removed its one estimate conflicts with the series it repeats                                                        1_nuseds_collation.rmd:3212
+ removed to 1994 moved to another population, later years removed                                                     1_nuseds_collation.rmd:4275
+ removed its one estimate conflicts with the series it repeats                                                        1_nuseds_collation.rmd:3945
+ n   
+  567
+   56
+ 3820
+  656
+  231
+   65
+   31
+   30
+   24
+   10
+   10
+    8
+    6
+    5
+    2
+    1
+    1
+    1
+  351
+   12
+    7
+    7
+    5
+    5
+    5
+    2
+    2
+    1
 what moved: population 290, place 151, unit filled 3853, unit another 677, unit blank there 0 (a record can do more than one)
 estimate not the largest of its own counts: 56, of them 0 also moved
 
 The unknown ones
- class   species dated_2025 has_number n  
- moved   Chinook FALSE       TRUE       42
- moved   Chum    FALSE      FALSE       84
- moved   Chum    FALSE       TRUE       54
- moved   Coho    FALSE      FALSE      214
- moved   Coho    FALSE       TRUE      145
- moved   Pink    FALSE      FALSE       53
- moved   Pink    FALSE       TRUE       45
- moved   Sockeye FALSE      FALSE       18
- moved   Sockeye FALSE       TRUE        1
- removed Chinook FALSE      FALSE       15
- removed Chinook  TRUE      FALSE       28
- removed Chinook  TRUE       TRUE        7
- removed Chum    FALSE      FALSE      203
- removed Chum    FALSE       TRUE       48
- removed Chum     TRUE      FALSE      107
- removed Chum     TRUE       TRUE        8
- removed Coho    FALSE      FALSE       76
- removed Coho    FALSE       TRUE        8
- removed Coho     TRUE      FALSE      113
- removed Coho     TRUE       TRUE       13
- removed Pink    FALSE      FALSE       48
- removed Pink    FALSE       TRUE        2
- removed Pink     TRUE      FALSE       26
- removed Pink     TRUE       TRUE        9
- removed Sockeye FALSE      FALSE       11
- removed Sockeye  TRUE      FALSE       23
- removed Sockeye  TRUE       TRUE        5
-series with an unknown removal before 2025: 114
+ class  species dated_2025 has_number n  
+ absent Chinook FALSE      FALSE        5
+ absent Chinook  TRUE      FALSE       28
+ absent Chinook  TRUE       TRUE        7
+ absent Chum    FALSE      FALSE       73
+ absent Chum    FALSE       TRUE       48
+ absent Chum     TRUE      FALSE      107
+ absent Chum     TRUE       TRUE        8
+ absent Coho    FALSE      FALSE       71
+ absent Coho    FALSE       TRUE        3
+ absent Coho     TRUE      FALSE      113
+ absent Coho     TRUE       TRUE       13
+ absent Pink    FALSE      FALSE       25
+ absent Pink    FALSE       TRUE        2
+ absent Pink     TRUE      FALSE       26
+ absent Pink     TRUE       TRUE        9
+ absent Sockeye FALSE      FALSE        1
+ absent Sockeye  TRUE      FALSE       23
+ absent Sockeye  TRUE       TRUE        5
+ moved  Chinook FALSE       TRUE       42
+ moved  Chum    FALSE      FALSE       84
+ moved  Chum    FALSE       TRUE       54
+ moved  Coho    FALSE      FALSE      214
+ moved  Coho    FALSE       TRUE      145
+ moved  Pink    FALSE      FALSE       53
+ moved  Pink    FALSE       TRUE       45
+ moved  Sockeye FALSE      FALSE       18
+ moved  Sockeye FALSE       TRUE        1
+series with an absent record before 2025: 94
+removed records whose number differs from the one kept for the unit, place and year, which is not a sum: 34 (28 by the one-series rule)
+ act_id   species year waterbody      removed kept  line
+ 66069278 Coho    1998 KINGCOME RIVER 12850    3150 2953
+ 785944   Sockeye 1985 TATSATUA CREEK 12700   13093 4398
+ 785945   Sockeye 1986 TATSATUA CREEK 11368   11446 4398
+ 785950   Sockeye 1991 TATSATUA CREEK  8231    8381 4398
+ 98101575 Chum    1998 KINGCOME RIVER  7000    1000 2953
+ 785949   Sockeye 1990 TATSATUA CREEK  5706    5736 4398
+ 10016878 Chum    1996 CAYUSE CREEK    3250     150 2953
+ 785946   Sockeye 1987 TATSATUA CREEK  2649    2794 4398
+ 20783704 Chum    1995 TAALTZ CREEK    2000    8000 2953
+ 55888524 Coho    1996 SEYMOUR RIVER   1000    4000 2953
 units that differ with no move of population or place
  species full_cu_in psf_unit waterbody                  n 
  Coho    CO-27      CO-30    KISKOSH CREEK              99
@@ -182,14 +227,15 @@ Fraser coho (an FWA watershed code on the Fraser): 8658 records in 267 populatio
  changed      1   
  removed      6   
  no_number   10   
- class   reason                                                                                       n 
- moved   no unit in DFO's record: filled from DFO's list of census sites, or from where the site lies 69
- moved   population recorded at two places: moved to the other                                        41
- moved   two series of one unit at one place: merged, summed, or dropped where it repeats the other   13
- removed two series of one unit at one place: merged, summed, or dropped where it repeats the other    5
- moved   unknown                                                                                       4
- changed two series of one unit at one place: merged, summed, or dropped where it repeats the other    1
- removed unknown                                                                                       1
+ class   reason                                                                                                       n 
+ moved   no unit in DFO's record: filled from DFO's list of census sites, or from where the site lies                 69
+ moved   population recorded at two places: moved to the other                                                        35
+ moved   two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate 13
+ moved   two series of one unit at one place: merged into the other, which was then moved to another place             6
+ removed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate  5
+ moved   unknown                                                                                                       4
+ changed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate  1
+ removed no number, and the series merged into this one has a record for the year                                      1
 
 The five upper Fraser populations of research/coho_upper_fraser.md
  pop_id waterbody                    year full_cu_in evidence_kind   estimate class     psf_estimate psf_quality

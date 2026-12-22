@@ -14,17 +14,23 @@
 #
 # Each of our records gets one class:
 #   other_species   steelhead, Atlantic salmon and kokanee, which the Foundation leaves out
-#   no_number       absent there; its series never had a number. A series is a population at a place, and for pink its
-#                   even and its odd years apart, as the Foundation splits them
 #   after_release   absent there; DFO created it after the release the Foundation read
-#   removed         absent there for any other reason
+#   no_number       absent there; its series had no number in that release (a record DFO created since does not count).
+#                   A series is a population at a place, and for pink its even and its odd years apart, as the
+#                   Foundation splits them
+#   removed         absent there, for a reason its script states
+#   absent          absent there, for none
 #   moved           there, under another population, place or unit
 #   changed         there, with an estimate that is not the largest of its own counts: another series' was put into it
 #   dfo_update      there, with a count DFO changed after that release: DFO's change, not the Foundation's
 #   same            there, with the same population, place, unit and counts
 #
-# Writes data/nuseds_psf_changes.csv (removed, moved and changed, one row per record; #453's decision 1) and prints the
-# rest. Log it from outside the repo and copy it in after a run that succeeded:
+# The script's own row counts check `removed`: a comment gives the rows left once the series with no number are out, and
+# the dataset holds what is left at the end, so the difference is what the steps between dropped. The run stops unless
+# `removed` is that many, which is why `absent` can be read as rows the older release did not hold.
+#
+# Writes data/nuseds_psf_changes.csv (removed, absent, moved and changed, one row per record; #453's decision 1) and prints
+# the rest. Log it from outside the repo and copy it in after a run that succeeded:
 #   L=scripts/logs/nuseds/<yyyymmdd>_nuseds_psf_compare.txt
 #   Rscript data-raw/nuseds_psf_compare.R > "$TMPDIR/x.txt" 2>&1 && cp "$TMPDIR/x.txt" "$L"
 # ---------------------------------------------------------------------------
@@ -58,8 +64,9 @@ get_file <- function(url, dest) {
 md5 <- function(f) unname(tools::md5sum(f))
 
 # --- the Foundation's reasons ----------------------------------------------------------------------------------------
-# One row per correction its script names for a series, or a record: our population and place, the line, words that line
-# must hold, and the reason in our words. `year` limits a row to one year.
+# One row per correction its script names for a series: our population and place, the line, words that line must hold,
+# and the reason in our words. The population (or the place, where the row is every population's) must also be named
+# within `near` lines above, so a line about another population cannot be cited.
 why <- c(
   two_ids = "place recorded under two ids: moved to the other",
   two_places = "population recorded at two places: moved to the other",
@@ -72,40 +79,39 @@ why <- c(
   to_1994_place = "to 1994 moved to another population and place",
   replaced = "replaced by the series moved to this population and place",
   other_run = "one record moved to the other run of the same river",
-  same_place = "two series of one unit at one place: merged, summed, or dropped where it repeats the other",
-  better_method = "two estimates for one year: the one by the better method kept",
-  later_entry = "two estimates for one year: the later entry kept",
-  repeated_row = "repeats another record",
+  same_place = paste("two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting",
+                     "single estimate"),
+  same_place_moved = paste("two series of one unit at one place: merged into the other, which was then moved to",
+                           "another place"),
+  empty_year = "no number, and the series merged into this one has a record for the year",
   unit_filled = "no unit in DFO's record: filled from DFO's list of census sites, or from where the site lies"
 )
 named <- tibble::tribble(
-  ~pop_id, ~gfe_id, ~year, ~line, ~reason, ~text,
-  NA, "446068199", NA, 1353L, "two_ids", "GFE_ID = 2618",
-  "47277", "142", NA, 3202L, "two_places", "CN_47277 & GFE_ID = 2464",
-  "47278", "142", NA, 3212L, "one_conflict", "not merged to alternative series CN_47277",
-  "51094", "489440637", NA, 3742L, "two_places", "PKO_51094 & GFE_ID = 872",
-  "46892", "290", NA, 3862L, "two_places_repeats", "Merged to series CN_46892 & GFE_ID = 2466",
-  "46891", "2467", NA, 3883L, "repeats_place", "Duplicates of series IndexId = CN_46891",
-  "46835", "285", NA, 3910L, "two_places", "CO_46835",
-  "46801", "33103", NA, 3945L, "one_conflict", "Series not merged to alternative series",
-  "46632", "2746", NA, 3974L, "two_places", "same POP_ID and locations have the same coordinates",
-  "46602", "2746", NA, 3974L, "two_places", "same POP_ID and locations have the same coordinates",
-  "3416", "2746", NA, 4067L, "two_places", "merged to series SX_3416 & GFE_ID = 261",
-  "44577", "2518", NA, 4025L, "name", "mismatch in POPULATION vs. WATERBODY",
-  "2178", "129", NA, 4151L, "repeats_population", "Duplicates of series IndexId = CN_47189",
-  "45152", "2211", NA, 4275L, "to_1994", "CO_45152 & 2211 --> CO_45154 & 2211",
-  "45151", "2211", NA, 4396L, "to_1994_place", "For years <= 1994",
-  "45153", "2212", NA, 4398L, "replaced", "Delete the existing series",
-  "45165", NA, NA, 4434L, "other_run", "One record with `POP_ID = 45165`",
-  "3334", "1194", NA, 3102L, "same_place", "CN_3334",
-  "45164", "2224", 2023L, 770L, "better_method", "CN_45164",
-  "46447", "241", 2016L, 795L, "later_entry", "CN_46447"
+  ~pop_id, ~gfe_id, ~line, ~reason, ~text,
+  NA, "446068199", 1353L, "two_ids", "GFE_ID = 2618",
+  "47277", "142", 3202L, "two_places", "CN_47277 & GFE_ID = 2464",
+  "47278", "142", 3212L, "one_conflict", "not merged to alternative series CN_47277",
+  "51094", "489440637", 3742L, "two_places", "PKO_51094 & GFE_ID = 872",
+  "46892", "290", 3862L, "two_places_repeats", "Merged to series CN_46892 & GFE_ID = 2466",
+  "46891", "2467", 3883L, "repeats_place", "Duplicates of series IndexId = CN_46891",
+  "46835", "285", 3910L, "two_places", "CO_46835",
+  "46801", "33103", 3945L, "one_conflict", "Series not merged to alternative series",
+  "46632", "2746", 3974L, "two_places", "same POP_ID and locations have the same coordinates",
+  "3416", "2746", 4067L, "two_places", "merged to series SX_3416 & GFE_ID = 261",
+  "44577", "2518", 4025L, "name", "mismatch in POPULATION vs. WATERBODY",
+  "2178", "129", 4151L, "repeats_population", "Duplicates of series IndexId = CN_47189",
+  "45152", "2211", 4275L, "to_1994", "CO_45152 & 2211 --> CO_45154 & 2211",
+  "45151", "2211", 4396L, "to_1994_place", "For years <= 1994",
+  "45153", "2212", 4398L, "replaced", "Delete the existing series",
+  "45165", NA, 4434L, "other_run", "One record with `POP_ID = 45165`",
+  "3334", "1194", 3102L, "same_place", "CN_3334"
 )
 # the rules, by the reason each gives; no_number is the class of that name
 rule <- tibble::tribble(
   ~reason, ~line, ~text,
   "same_place", 2953L, "CUs with multiple time series in a single location",
-  "repeated_row", 702L, "duplicated(all_areas_nuseds[,cols_NuSEDS])",
+  "same_place_moved", 2953L, "CUs with multiple time series in a single location",
+  "empty_year", 3277L, "cond_delete <- cond & cond_yr & cond_NA",
   "unit_filled", 2896L, "all_areas_nuseds$FULL_CU_IN[cond] <- FULL_CU_IN",
   "no_number", 149L, "remove_timeSeries_zeros_too <- F"
 )
@@ -117,6 +123,13 @@ if (any(bad)) {
   stop("the Foundation's script does not hold the cited text at line ", paste(cited$line[bad], collapse = ", "),
        call. = FALSE)
 }
+near <- 60L
+who <- ifelse(is.na(named$pop_id), named$gfe_id, named$pop_id)
+lost <- !mapply(\(w, l) any(grepl(paste0("(^|[^0-9])", w, "([^0-9]|$)"), code[max(1L, l - near):l])), who, named$line)
+if (any(lost)) stop("the cited line is not about ", paste(who[lost], collapse = ", "), call. = FALSE)
+rows_numbered <- 1050L   # "# 315898 newer": the rows left once the series with no number are out
+stopifnot(grepl("^# [0-9]+ newer$", code[rows_numbered]))
+rows_numbered <- as.integer(gsub("[^0-9]", "", code[rows_numbered]))
 say("The Foundation's script at ", substr(psf_commit, 1, 8), ": ", n_distinct(cited$line),
     " cited lines hold their text")
 src <- function(line) ifelse(is.na(line), NA_character_, paste0(basename(psf_code), ":", line))
@@ -159,7 +172,7 @@ o <- ours |>
   left_join(psf |> transmute(act_id, there = TRUE, psf_pop = pop_id, psf_gfe = gfe_id, psf_unit = full_cu_in, psf_max,
                              psf_own = largest(psf), quality = stream_survey_quality), by = "act_id")
 o$there <- !is.na(o$there)
-o <- o |> group_by(species, pop_id, gfe_id, half) |> mutate(numbered = any(!is.na(max))) |> ungroup()
+o <- o |> group_by(species, pop_id, gfe_id, half) |> mutate(numbered = any(!is.na(max) & !late)) |> ungroup()
 differs <- function(x, y) xor(is.na(x), is.na(y)) | (!is.na(x) & !is.na(y) & x != y)
 i <- match(o$act_id, psf$act_id)
 o$count_differs <- o$there & Reduce(`|`, lapply(counts, \(v) differs(o[[v]], psf[[v]][i])))
@@ -169,18 +182,60 @@ o$m_unit <- o$there & differs(unit(o$full_cu_in), unit(o$psf_unit))
 o$combined <- o$there & differs(o$psf_own, o$psf_max)
 o <- o |> mutate(class = case_when(
   !species %in% five ~ "other_species",
-  !there & !numbered ~ "no_number",
   !there & late ~ "after_release",
-  !there ~ "removed",
+  !there & !numbered ~ "no_number",
+  !there ~ "absent",          # or "removed", once a reason is found below
   m_pop | m_gfe | m_unit ~ "moved",
   combined ~ "changed",
   count_differs ~ "dfo_update",
   TRUE ~ "same"
 ))
-classes <- c("same", "moved", "changed", "dfo_update", "removed", "no_number", "after_release", "other_species")
+classes <- c("same", "moved", "changed", "dfo_update", "removed", "absent", "no_number", "after_release",
+             "other_species")
 stopifnot(all(o$class %in% classes), nrow(o) == nrow(ours),
           # nothing whose series never had a number is in the Foundation's set, and no count differs but by DFO's hand
           !any(o$there & !o$numbered & o$species %in% five), all(o$late_update[o$count_differs]))
+# --- why -------------------------------------------------------------------------------------------------------------
+x <- o |> filter(class %in% c("absent", "moved", "changed"))
+x$line <- NA_integer_
+x$reason <- NA_character_
+fill <- function(x, hit, line, reason) {
+  hit <- hit & is.na(x$reason)
+  x$line[hit] <- line
+  x$reason[hit] <- why[[reason]]
+  x
+}
+by_rule <- function(x, hit, name) fill(x, hit, rule$line[rule$reason == name], name)
+placed <- x$m_pop | x$m_gfe | x$class == "absent"
+for (r in seq_len(nrow(named))) {
+  n <- named[r, ]
+  hit <- placed & (is.na(n$pop_id) | x$pop_id %in% n$pop_id) & (is.na(n$gfe_id) | x$gfe_id %in% n$gfe_id)
+  x <- fill(x, hit, n$line, n$reason)
+}
+# the rule: one series per unit at a place. A moved record went to another population at its own place, or on from there;
+# an absent one's series is gone whole and another of its unit is there (of its species, where DFO names no unit), or it
+# is an empty record whose year the merged series filled
+at <- function(d, u = unit(d$full_cu_in)) paste(d$species, d$half, d$gfe_id, u)
+series <- function(d, pop = d$pop_id) paste(d$species, d$half, pop, d$gfe_id)
+gone <- x$class == "absent" & !series(x) %in% series(psf)
+beside <- ifelse(is.na(x$full_cu_in), at(x, "") %in% at(psf, ""), at(x) %in% at(psf))
+x <- by_rule(x, (x$m_pop & !x$m_gfe) | (gone & beside) | x$class == "changed", "same_place")
+x <- by_rule(x, x$m_pop & x$m_gfe & series(x, x$psf_pop) %in% series(o), "same_place_moved")
+moved_in <- o[o$there & (o$m_pop | o$m_gfe), ]
+x <- by_rule(x, x$class == "absent" & is.na(x$max) & paste(x$species, x$pop_id, x$gfe_id, x$year) %in%
+               paste(moved_in$species, moved_in$psf_pop, moved_in$psf_gfe, moved_in$year), "empty_year")
+x <- by_rule(x, x$class == "moved" & is.na(x$full_cu_in), "unit_filled")
+x$class[x$class == "absent" & !is.na(x$reason)] <- "removed"
+x$reason[is.na(x$reason)] <- "unknown"
+o$class[match(x$act_id, o$act_id)] <- x$class
+n_removed <- sum(o$class == "removed")
+if (rows_numbered - nrow(psf) != n_removed) {
+  stop(n_removed, " records have a stated removal; the Foundation's row counts give ", rows_numbered - nrow(psf),
+       call. = FALSE)
+}
+say("removed by the Foundation: ", n_removed, ", which is its ", rows_numbered, " rows with a number less the ",
+    nrow(psf), " it published")
+
 say("\nEvery one of our ", nrow(o), " records, by class")
 show(count(o, class) |> arrange(match(class, classes)))
 five_n <- sum(o$species %in% five)
@@ -192,7 +247,7 @@ say("matched on population, place and year instead: ", sum(!key(o[o$species %in%
     " ours only, ", sum(!key(psf) %in% key(o)), " theirs only")
 say("DFO created ", sum(o$late & o$species %in% five), " after ", format(psf_release), "; it only updated ",
     sum(o$late_update & !o$late & o$species %in% five))
-say("absent and dated 2025: ", sum(o$class == "removed" & o$year == 2025), " of the removed; the Foundation's set ",
+say("absent and dated 2025: ", sum(o$class == "absent" & o$year == 2025), " of those with no reason; the Foundation's set ",
     "ends at ", max(psf$year))
 
 say("\nBy species")
@@ -208,47 +263,16 @@ seen <- filter(nn, grepl("^presence", evidence_kind))
 say("fish recorded present: ", nrow(seen), " records in ", nrow(distinct(seen, species, pop_id, gfe_id)),
     " populations at a place")
 
-# --- why -------------------------------------------------------------------------------------------------------------
-x <- o |> filter(class %in% c("removed", "moved", "changed"))
-x$line <- NA_integer_
-x$reason <- NA_character_
-fill <- function(x, hit, line, reason) {
-  hit <- hit & is.na(x$reason)
-  x$line[hit] <- line
-  x$reason[hit] <- why[[reason]]
-  x
-}
-by_rule <- function(x, hit, name) fill(x, hit, rule$line[rule$reason == name], name)
-placed <- x$m_pop | x$m_gfe | x$class == "removed"
-for (r in seq_len(nrow(named))) {
-  n <- named[r, ]
-  hit <- placed & (is.na(n$pop_id) | x$pop_id %in% n$pop_id) & (is.na(n$gfe_id) | x$gfe_id %in% n$gfe_id) &
-    (is.na(n$year) | x$year %in% n$year)
-  x <- fill(x, hit, n$line, n$reason)
-}
-# the rule: one series per unit at a place. A moved record went to another population at its own place; a removed one's
-# series is gone whole and another of its unit is there
-at_place <- paste(psf$species, psf$half, psf$gfe_id, unit(psf$full_cu_in))
-series_left <- paste(psf$species, psf$half, psf$pop_id, psf$gfe_id)
-gone <- x$class == "removed" & !paste(x$species, x$half, x$pop_id, x$gfe_id) %in% series_left
-beside <- !is.na(x$full_cu_in) & paste(x$species, x$half, x$gfe_id, unit(x$full_cu_in)) %in% at_place
-x <- by_rule(x, (x$m_pop & !x$m_gfe) | (gone & beside) | x$class == "changed", "same_place")
-same_row <- c("species", "pop_id", "gfe_id", "year", counts, "enumeration_methods", "estimate_classification")
-k <- do.call(paste, c(unname(as.list(o[same_row])), sep = "|"))
-x <- by_rule(x, x$class == "removed" & x$act_id %in% o$act_id[k %in% k[o$there]], "repeated_row")
-x <- by_rule(x, x$class == "moved" & is.na(x$full_cu_in), "unit_filled")
-x$reason[is.na(x$reason)] <- "unknown"
-
 out <- x |>
   transmute(act_id, action = class, species, year, pop_id, gfe_id, full_cu_in, psf_pop_id = psf_pop,
             psf_gfe_id = psf_gfe, psf_full_cu_in = psf_unit, own_max = ifelse(combined, psf_own, NA),
             psf_max = ifelse(combined, psf_max, NA),
             reason, source = src(line)) |>
-  arrange(match(action, c("removed", "moved", "changed")), species, as.numeric(pop_id), as.numeric(gfe_id), year,
-          as.numeric(act_id))
+  arrange(match(action, c("removed", "absent", "moved", "changed")), species, as.numeric(pop_id), as.numeric(gfe_id),
+          year, as.numeric(act_id))
 stopifnot(!anyDuplicated(out$act_id), all(is.na(out$source) == (out$reason == "unknown")))
 readr::write_csv(out, "data/nuseds_psf_changes.csv", na = "")
-say("\ndata/nuseds_psf_changes.csv: ", nrow(out), " records removed, moved or changed, and why")
+say("\ndata/nuseds_psf_changes.csv: ", nrow(out), " records removed, absent, moved or changed, and why")
 show(count(out, action, reason, source) |> arrange(action, desc(n)))
 say("what moved: population ", sum(x$m_pop), ", place ", sum(x$m_gfe), ", unit filled ",
     sum(x$m_unit & is.na(x$full_cu_in)), ", unit another ", sum(x$m_unit & !is.na(x$full_cu_in) & !is.na(x$psf_unit)),
@@ -258,8 +282,18 @@ say("estimate not the largest of its own counts: ", sum(o$combined), ", of them 
 unknown <- x[x$reason == "unknown", ]
 say("\nThe unknown ones")
 show(unknown |> count(class, species, dated_2025 = year == 2025, has_number = !is.na(max)))
-say("series with an unknown removal before 2025: ",
-    nrow(distinct(unknown[unknown$class == "removed" & unknown$year < 2025, ], species, pop_id, gfe_id)))
+say("series with an absent record before 2025: ",
+    nrow(distinct(unknown[unknown$class == "absent" & unknown$year < 2025, ], species, pop_id, gfe_id)))
+k <- match(paste(at(x), x$year), paste(at(psf), psf$year))
+kept <- psf$psf_max[k]
+lost <- x$class == "removed" & !is.na(x$max) & !is.na(kept) & x$max != kept & kept == largest(psf)[k]
+say("removed records whose number differs from the one kept for the unit, place and year, which is not a sum: ",
+    sum(lost), " (", sum(lost & x$line == 2953), " by the one-series rule)")
+show(x[lost, ] |>
+       mutate(kept = kept[lost]) |>
+       arrange(desc(max)) |>
+       select(act_id, species, year, waterbody, removed = max, kept, line) |>
+       head(10))
 say("units that differ with no move of population or place")
 show(unknown |> filter(class == "moved") |> count(species, full_cu_in, psf_unit, waterbody, sort = TRUE))
 

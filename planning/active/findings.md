@@ -90,12 +90,15 @@ Measured 2026-12-22 while planning. The probes were throwaway; each number is me
   10.5281/zenodo.19959144, CC BY 4.0, one CSV of 300,313,230 bytes, md5 `039b398e580e52c4f0612a251edcbf6e`, 315,501 rows, `act_id`
   kept. Built from DFO's 2025-11-03 release, which the portal no longer lists; ours is 2026-06-01.
 - On population, stream and year: 315,095 in both, 104,926 ours only, 406 theirs only.
-- By `act_id`, which the script uses: 315,492 in both, 104,529 ours only, 9 theirs only (all Lang Creek). Ours only is 102,069 in
-  series that never had a number, 1,330 DFO created after 2025-11-03, and 1,130 others, 339 of them dated 2025 where the dataset
-  ends at 2024.
+- By `act_id`, which the script uses: 315,492 in both, 104,529 ours only, 9 theirs only (all Lang Creek). Ours only is 102,123 in
+  series with no number in the older release, 1,442 DFO created after it, 397 the Foundation removed and 567 absent for no stated
+  reason, 339 of them dated 2025 where the dataset ends at 2024.
+- **The Foundation's own row counts close the removals.** 315,898 rows are left once the series with no number are out, and 315,501
+  are published: 397. The first build counted 1,130 as removed, 750 unknown. Review round 1 found that it counted numbers DFO added
+  after that release, and missed 17 removals the code does explain; with both fixed the stated removals are exactly 397.
 - Planning counted 96,740 with no number because it took a pink population as one series. The Foundation splits even and odd
-  years, so the count is per half: 102,069.
-- 863 of the no-number records say fish were present, in 320 populations at a place, the Nechako's coho among them.
+  years, so the count is per half.
+- 856 of the no-number records say fish were present, in 314 populations at a place, the Nechako's coho among them.
 - **The Foundation changed no count in DFO's own fields.** The 24 records whose counts differ were all updated by DFO after that
   release. A merged or summed count sits only in its `max_estimate`, on 56 records; on 51 of them it is the record's own largest
   count plus the other populations' at that place and year, and the other 5 are one chinook series (51518 at 1194).
@@ -120,7 +123,7 @@ Measured 2026-12-22 while planning. The probes were throwaway; each number is me
   unit, 431 distinct units with leading zeros dropped, 18 of them in more than one designatable unit (chum, pink, river sockeye).
 - The file is `tables/all_regions_cu_du_smu_decoder.csv` (97,512 bytes, md5 `ac3f8ae8fb0509efd9e227689361bca8`), its columns
   defined in `tables/all_regions_cu_du_smu_decoder_definitions.csv`.
-- `CO-48` is COSEWIC's Middle Fraser unit, one to one. Four of the five upper Fraser populations carry it; the Swift's is blank.
+- `CO-48` joins to the crosswalk's Middle Fraser unit, one to one; COSEWIC itself keeps interior Fraser coho as one unit (2016). Four of the five upper Fraser populations carry it; the Swift's is blank.
 - NuSEDS writes some units with a leading zero (`CO-09`). With zeros dropped every coho population that names a unit joins.
 
 ## Errors Encountered

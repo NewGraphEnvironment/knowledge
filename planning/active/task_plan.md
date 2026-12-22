@@ -91,7 +91,7 @@ No plan gate ran in this pane. These are mechanism, decided while planning (2026
       updated after that release (`updated_dtt`) is DFO's change, not the Foundation's
 - [x] Hold the classes to add up to the set, with counts by species and area, and the Fraser coho records shown apart. Planning
       measured 420,021 records of the five species, 104,926 absent, 96,740 of them in series that never had a number
-      (corrected in the build: by `act_id` 104,529 absent, 102,069 of them with no number, pink judged per even and odd half)
+      (corrected in the build: by `act_id` 104,529 absent, 102,123 of them with no number, pink judged per even and odd half)
 - [x] Read the five upper Fraser populations: Ahbau, Nazko and West Road are kept unchanged; the Nechako (1812, present in 2004)
       and the Swift (2487, not inspected) are absent because neither has a number. Say plainly that absence there is not
       doubt about the sighting. Give the Foundation's survey quality for the kept years

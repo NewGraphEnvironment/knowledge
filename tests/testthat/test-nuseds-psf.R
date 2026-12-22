@@ -12,7 +12,7 @@ test_that("each changed record has one row, a known action and a reason with its
                     "psf_full_cu_in", "own_max", "psf_max", "reason", "source"))
   expect_gt(nrow(x), 0)
   expect_false(anyNA(x$act_id) || anyDuplicated(x$act_id) > 0)
-  expect_setequal(unique(x$action), c("removed", "moved", "changed"))
+  expect_setequal(unique(x$action), c("removed", "absent", "moved", "changed"))
   expect_true(all(x$species %in% c("Chinook", "Chum", "Coho", "Pink", "Sockeye")))
   # a reason the Foundation's code does not state is "unknown", and only that has no source
   expect_false(anyNA(x$reason))
@@ -22,7 +22,11 @@ test_that("each changed record has one row, a known action and a reason with its
 
 test_that("a row's columns agree with its action", {
   x <- utils::read.csv(tracked("nuseds_psf_changes.csv"), colClasses = "character", na.strings = "")
-  gone <- x$action == "removed"
+  gone <- x$action %in% c("removed", "absent")
+  # a removal is one whose reason the code states; the 397 are what its own row counts say it dropped
+  expect_true(all(x$reason[x$action == "absent"] == "unknown"))
+  expect_false(any(x$reason[x$action == "removed"] == "unknown"))
+  expect_identical(sum(x$action == "removed"), 397L)
   expect_true(all(is.na(x$psf_pop_id) == gone))
   expect_true(all(is.na(x$psf_gfe_id) == gone))
   unit <- function(v) ifelse(is.na(v), "", sub("-0+", "-", v))
