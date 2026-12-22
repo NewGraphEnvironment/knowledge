@@ -107,7 +107,8 @@ consolidation.
 - [ ] Guard, against the branch point: the flow file gains no value it lacked there bar #467, #448, the pointer's date
   and what the replacement sentence holds; every extra occurrence of an existing token and every REMOVED token is
   explained. The export file adds only 2–24, 24×, the header date and #470
-- [ ] `python3 -I data-raw/public_sweep.py tree` exits 0 once the planning files are tracked
+- [ ] `python3 -I data-raw/public_sweep.py tree`, run after `/planning-archive`, exits 0. Before the archive its only
+  `local_path` hits are the parked resume block's checkout path in `planning/active/progress.md`
 - [ ] `git diff --stat origin/main...HEAD` touches only the two research files, `research/README.md`, `planning/` and, unless Open decision 1 is answered (b), the two
   comment lines of `scripts/0230-fdis-load.R`
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
