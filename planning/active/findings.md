@@ -64,6 +64,22 @@ the projection. 4,000 visits in 10 groups; the ratio is the projected weighted n
   the old `dropped` line 6. `<` for `<=` changes nothing, since a zero column stays zero.
 - **Suite:** 67 files, 3,721 expectations, 0 failed, 3 skipped for data not on this machine.
 
+## No published fold holds a constant column (2026-12-22, `data/fdis/derived_minimal`)
+
+The tuning's own population (`.tune_population()`, `.tune_modelled()`; group counts equal the summaries'), unweighted:
+
+| key | modelled groups | one area throughout | smallest ratio, main folds |
+|---|---|---|---|
+| BT rear | 76 | 0 | 0.188 |
+| BT spawn | 22 | 0 | 0.141 |
+| CH rear | 45 | 0 | 0.192 |
+| CO rear | 63 | 1 | 0.201 |
+| GR rear | 27 | 0 | 0.177 |
+| ST rear | 11 | 0 | 0.227 |
+| WCT rear | 6 | 0 | 0.181 |
+
+A fold of any seed, or of the nested check, trains on more than one group, so none can hold a constant area.
+
 ## What the code and records say
 
 - `.lm.fit(Xd, zd, tol = 1e-11)` compares a column's remaining norm with its norm on entry, and `Xd` is already projected.

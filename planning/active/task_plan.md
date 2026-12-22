@@ -67,10 +67,10 @@ No plan gate in this pane: these are mechanism choices made while planning (2026
 What this can show: that nothing is dropped wrongly on the published evidence. No column there comes near the tolerance,
 so it says nothing of whether the guard fires; Phase 1's tests show that (review C1).
 
-- [ ] Copy `data/fdis/derived_minimal/` and `data/fdis/build/fish.rds` from the main checkout (clone copies, not
+- [x] Copy `data/fdis/derived_minimal/` and `data/fdis/build/fish.rds` from the main checkout (clone copies, not
   symlinks), and hold their md5s to the summaries' `evidence_md5` before running. Not `data/fdis/derived`: its
   `fdis_sites.csv` in that checkout is an older copy that `test-vignette-data.R` refuses.
-- [ ] **Make the workers run the branch** (review B1, #496). From the Phase 1 commit, `git archive HEAD` into a scratch
+- [x] **Make the workers run the branch** (review B1, #496). From the Phase 1 commit, `git archive HEAD` into a scratch
   directory, `R CMD INSTALL --no-docs --library=<scratch lib>` it, and run everything below with `R_LIBS=<scratch lib>`.
   Prove it first, and log the proof: on a one-worker cluster started from a session that ran `pkgload::load_all()`,
   `getNamespaceInfo("knowledge", "path")` is in the scratch library and the worker's `.tune_glm_fe` body is identical to
@@ -103,16 +103,16 @@ so it says nothing of whether the guard fires; Phase 1's tests show that (review
 
 ## Phase 3: The records that describe it
 
-- [ ] `research/bayesian_alignment.md`: the `fallback_no_prior` row and the paragraph on the scorer's fallback say the
+- [x] `research/bayesian_alignment.md`: the `fallback_no_prior` row and the paragraph on the scorer's fallback say the
   guard fires for any column constant within the groups from this change, and before it only where the projection was
   exactly zero; move the `R/tune_score.R:<line>` anchors the edit shifts (`heldout_intercept`, `prob_clamp`,
   `se_formula`, `pick_nearest_default`; the check names any other).
-- [ ] `vignettes/tuning-bayesian-practice.Rmd`, "What does the prior do?", the sentence on the fallback ("from knowledge
+- [x] `vignettes/tuning-bayesian-practice.Rmd`, "What does the prior do?", the sentence on the fallback ("from knowledge
   0.18.0 a run stops if a fold under the prior would be sent there"): true of 0.18.0 to 0.20.1 only where the projection
   was exactly zero, so it names #203 and #474 with `issue()` in place of the version (review, Scope).
-- [ ] `NEWS.md`: add a `# knowledge (development version)` heading at the top, which the file lacks (review G6), and the
+- [x] `NEWS.md`: add a `# knowledge (development version)` heading at the top, which the file lacks (review G6), and the
   bullet under it; `DESCRIPTION` is left alone and the PR body carries `Bump: patch`.
-- [ ] Issue #474's body corrected: the kept coefficient is arbitrary, not tiny, and it would move a held-out score where
+- [x] Issue #474's body corrected: the kept coefficient is arbitrary, not tiny, and it would move a held-out score where
   a fold's training groups all hold a constant and a held-out group does not. No published fold is one.
 - [ ] Last, after every edit to `R/tune_score.R`, code-check fixes included, since each moves the anchors:
   `Rscript data-raw/bayesian_alignment_check.R`, then again with `MD=vignettes/tuning-bayesian-practice.Rmd`; both exit 0,
