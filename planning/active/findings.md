@@ -1,0 +1,70 @@
+# Findings — Tuning: the fixed-effects fit keeps a column constant within groups when its values are not dyadic (#474)
+
+## Issue context
+
+**If we do it:** the prior's fallback fires when the fixed-effects fit meets a column that is constant within every group, rather than the fit keeping that column with a coefficient of rounding noise. **If we never do:** the fe fit carries an unidentified near-zero coefficient now and then; the scores are unaffected at the precision reported, and the guard added in #203 stays silent because the fallback rarely fires.
+
+## What was seen
+
+`.tune_glm_fe()` (`R/tune_score.R`) projects each column onto the within-group space and treats a column as constant when the projected column is zero. A column constant within each group projects to zero exactly only when its values are dyadic (representable without rounding); otherwise the projection leaves rounding noise, so the column is kept and fitted with a tiny coefficient instead of being dropped, and the dense `glm.fit` fallback is not taken. Found while measuring #203's fallback guard (move 8, #177): on the published run the guard never fired.
+
+## Plan
+
+- [ ] Compare the projected column's norm with the original's (a relative tolerance), not with zero, and add a test with a non-dyadic per-group constant.
+- [ ] Check on a DEV run that no key's pick or score moves.
+
+
+The issue's one comment is the claim; it asks for nothing.
+
+## Probes while planning (2026-12-21, made-up data, no database)
+
+Each compares today's `.tune_glm_fe()` with a copy that zeroes a projected column at or below 1e-11 of its norm before
+the projection. 4,000 visits in 10 groups; the ratio is the projected weighted norm over the weighted norm.
+
+| column | today | with the tolerance | smallest ratio |
+|---|---|---|---|
+| `log_area`, a power of two per group | dropped, falls back | the same | 0 |
+| `log_area`, `log(runif())` per group, no prior | kept, coefficient -0.175 | dropped, falls back | 1.9e-15 |
+| the same under the prior | kept, coefficient -0.144 | dropped, falls back | 3.0e-15 |
+| rule in for whole groups | dropped | the same | 0 |
+| rule in for whole groups and one other visit | kept, -10.498 | the same | 3.5e-4 |
+
+- On ordinary data the two fits are `identical()`. The other coefficients of the constant-column fits agree to 1e-15.
+- 200 fits took 0.66 s today and 0.75 s with the tolerance, in a form that makes an extra pass over the rows.
+- **The kept coefficient is not near zero.** It is one rounding error over another, so its size is arbitrary.
+- **It can reach a score.** A held-out group refits its own intercept, which takes up a coefficient on a column constant in
+  that group, so the scores agree there (721.2135 both ways). With `log_area` varying in the two held-out groups and
+  constant in every training group, the absorbed fit scored 720.7154 and the dense fit 720.6325.
+- **No published fold is such a case.** The published evidence holds 219 watershed groups; `area_m2` takes one value in 5
+  of them, one of which has more than one visit. The review found 4 of 206 in the tuning's own population, one of them
+  among coho's 63 modelled groups (5 visits, all 400 m2); the other 62 vary, so no training set is all constant. Of the
+  scorer's columns only `log_area` can be affected: the rule and the data-set and era columns are 0 or 1, which project
+  exactly.
+
+## Reproduced from the plan review (2026-12-21)
+
+- **The scorer's workers run the installed package** (#496). With `load_all()` on this checkout and 0.19.0 installed, a
+  worker did not see a replaced `.tune_glm_fe()`; with the checkout installed in a library named by `R_LIBS`, it loaded
+  that copy.
+- **At rank 0 nothing is marked dropped.** With a constant `log_area` and a rule that is empty or in for whole groups, and
+  no ridge, `fallback` is `FALSE` with the tolerance alone and `TRUE` with the `dropped` line changed. Today's code does
+  the same for powers of two.
+- **A tolerance that is not squared passes the first set of planned tests.** With `log_area` off by 1e-4 at one visit, the
+  squared form keeps the column and the unsquared one drops it.
+
+## What the code and records say
+
+- `.lm.fit(Xd, zd, tol = 1e-11)` compares a column's remaining norm with its norm on entry, and `Xd` is already projected.
+- The caller stops under a finite prior and refits with the dense fit under none (`.tune_score_one()`, #203). The smoke run
+  scores through the same function on the main seed's five folds, so it would stop a run on one of those; a fold of the
+  nested check or of another seed could still stop a full run later.
+- `research/bayesian_alignment.md` names lines of `R/tune_score.R`, and `data-raw/bayesian_alignment_check.R` holds them. No
+  test does, so only running the check shows a moved line.
+- The published evidence's md5s match the main checkout's `data/fdis/derived_minimal/`, and link's commit from the grade
+  records is in `../link`, so the DEV run can be made on this machine.
+- No open issue or pull request names `tune_score`.
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
