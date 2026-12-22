@@ -30,7 +30,7 @@ research README.
 
 ## Exploration, 2026-12-21
 
-- `research_check.sh`: `flow_requirements.md` 3,026 prose words (FLAG words); `fdis_export.md` 2,980 (OK).
+- Research-file check: `flow_requirements.md` 3,026 prose words (FLAG words); `fdis_export.md` 2,980 (OK).
 - `visits.csv` (2020-11-16 extract): 62,892 rows, no duplicate KEY, 53,018 visits, 47,270 with one row, 5,748 with
   more, 53 with more than 8, maximum 24. Multi-method visits: 2,569 (the #470 text says 2,539), all sharing one UTM,
   2,459 one `IN_DATE`. The range and the two headline counts match #470.
@@ -49,7 +49,7 @@ research README.
 
 ## Build, 2026-12-22
 
-- Before building: `members_check.sh` read `FREE #467`, `FREE #470`. Since the park two rows of `research/README.md`
+- Before building: the member-claim check read `FREE #467`, `FREE #470`. Since the park two rows of `research/README.md`
   moved among the plan's files (`zotero_libraries.md` and `thermal_requirements.md`), neither one a phase edits.
 - #470 re-read of `2020-11-16/visits.csv` (md5 matches the extract's `MANIFEST.md5`): 62,892 rows, no duplicate KEY,
   53,018 visits, 47,270 with one row, 5,748 with more, 53 with more than 8, maximum 24. The 24-row visit is one method
@@ -70,7 +70,7 @@ research README.
 
 ## #467, built 2026-12-22
 
-- Prose words: 3,026 at the branch point, 2,873 at 3cb92130; `research_check.sh` reads OK. That is over the aim of
+- Prose words: 3,026 at the branch point, 2,873 at 3cb92130; the research-file check reads OK. That is over the aim of
   2,750: what is left is claims, caveats and row accounting.
 - Held where the reader is sent, checked before cutting: the audit counts by round, the causes and the 34 same-page
   groups (#44 archive README); the 40 edited rows, the respelled keys on 497, 498 and 876–880 and row 698 (#412

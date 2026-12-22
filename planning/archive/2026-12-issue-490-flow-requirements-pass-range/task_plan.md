@@ -32,16 +32,13 @@ No plan gate in this pane (parked for the coordinator's plan gate). These are me
 
 ## Phase 1: Batch 81 (#470, #467)
 
-- [x] Before building: `bash "$T/skills/_shared/members_check.sh" origin 490 490-backlog-move-62-research-flow-requiremen --batch 81`.
-  Any line but `FREE`, or a non-zero exit: build nothing, write the line under `## Open decisions` and stop. Set `T`
-  first, from the repo root: `SOUL=$(cd ../soul && pwd -P) && source "$SOUL/skills/_shared/soul_shared.sh" &&
-  T=$(soul_published_tree "$SOUL" --offline-falls-back-to-head)`. The research check is
-  `$T/skills/_shared/research_check.sh`.
+- [x] Before building: run the shared member-claim check for this move (batch 81). Any line but `FREE`, or a non-zero
+  exit: build nothing, write the line under the open-decisions heading and stop.
 - [x] Guard script in the scratchpad (not committed). For each of the two files, the working copy against the branch
   point, `git show $(git merge-base origin/main HEAD):<path>` (never `HEAD`, which hides whatever is already committed),
   print ADDED and REMOVED multisets of: numeric tokens (with `,` `.` `%`, en-dash ranges, the true minus), row numbers,
   `#N` and `repo#N` references, paths, and backticked tokens; plus the heading-list diff. Record the baseline prose
-  words from `research_check.sh`: 3,026 (flow) and 2,980 (export). The sentence enumeration below uses the same base.
+  words from the research-file check: 3,026 (flow) and 2,980 (export). The sentence enumeration below uses the same base.
 
 ### #470: `research/fdis_export.md`
 
@@ -104,7 +101,7 @@ consolidation.
 
 ## Validation
 
-- [x] `research_check.sh research/flow_requirements.md research/fdis_export.md` reads OK for both; record both word
+- [x] The research-file check on `research/flow_requirements.md` and `research/fdis_export.md` reads OK for both; record both word
   counts. `fdis_export.md` is 2,980 or fewer
   Done: flow 3,026 to 2,873, export 2,980 to 2,980.
 - [x] In `fdis_export.md`: `grep -c '2–8'` is 0, and "2–24", "up to 24×" and "sweeps count as passes" are each present
@@ -113,12 +110,12 @@ consolidation.
   explained. The export file adds only 2–24, 24×, the header date and #470
   Done, with what code-check round 4 added beyond this list: the export file also gains the re-measured medians 4 and
   2.6, and the flow file the 2026-12-21 date, row 937 and the 2026-12-21 gate log.
-- [ ] `python3 -I data-raw/public_sweep.py tree`, run after `/planning-archive`, exits 0. Before the archive its only
+- [x] `python3 -I data-raw/public_sweep.py tree`, run after `/planning-archive`, exits 0. Before the archive its only
   `local_path` hits are the parked resume block's checkout path in `planning/active/progress.md`
 - [x] `git diff --stat origin/main...HEAD` touches only the two research files, `research/README.md`, `planning/` and the two
   comment lines of `scripts/0230-fdis-load.R`
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 PR: `Bump: none`, and the body closes #467, #470 and #490. `planning/backlog.md` is left to the next sweep.
