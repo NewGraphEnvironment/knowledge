@@ -70,8 +70,8 @@ research README.
 
 ## #467, built 2026-12-22
 
-- Prose words: 3,026 before, 2,865 after (code-check round 1's fix added four); `research_check.sh` reads OK. The aim
-  of 2,750 is missed by 115: what is left is claims, caveats and row accounting.
+- Prose words: 3,026 at the branch point, 2,873 at 3cb92130; `research_check.sh` reads OK. That is over the aim of
+  2,750: what is left is claims, caveats and row accounting.
 - Held where the reader is sent, checked before cutting: the audit counts by round, the causes and the 34 same-page
   groups (#44 archive README); the 40 edited rows, the respelled keys on 497, 498 and 876–880 and row 698 (#412
   archive). Outside `planning/`, none of the cut figures is quoted except in the flow file itself.
@@ -117,3 +117,8 @@ research README.
   other row since 2026-12-05). The flow header now says so and cites the 2026-12-21 gate log, read 2026-12-22: 429 flow
   rows, 408 verified and 21 `none`. The park's file list did not include the data table.
 - `research/README.md`'s flow row still promised what could not be obtained; the file holds what was left out.
+
+## Code-check round 5, 2026-12-22
+
+- Round 4's three fixes hold. One copy was stale again (the flow file's word count, moved by round 4's header fix), so
+  it is now pinned to a commit.
