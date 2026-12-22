@@ -11,14 +11,14 @@ to look.
 - Closed: #339 and #365 (here), and link's thresholds-read move, link's study-area runs move and link's PMTiles
   member. #276 was done in PR #325. link's PMTiles member closed on 2026-12-01 before the habitat export it waited
   on. It delivered province-wide tiles per configuration, built from published parts. It did not deliver the
-  target-group tiles carrying grades and status that the umbrella row describes (Open decision 2).
+  target-group tiles carrying grades and status that the umbrella row describes (the open decision below).
 - Open and waiting on link: link's target-group tuned build, then #302, then link's habitat export member. The
   target-group build's two waits are both closed, so it is free in link. Its piece text still says link's runs stop
   at recompute, and that is out of date. The habitat export's issue title says GeoPackage, while the umbrella row
   says GeoParquet. #303 waits on link's province-wide `default_parent` build.
 - Open and free here: one item, #219's last box, the `knowledge/fdis/v3` upload. Its code wait (#365 merged) is met.
   Its route is not settled: #491's plan gate and #277's gate both hold whether v3 goes up now from the published
-  build or after #491's evidence rebuild (Open decision 1).
+  build or after #491's evidence rebuild. Al answered on 2026-12-22: now, from the published build.
 
 So this plan builds that one item, and brings the umbrella's member table level with the member states.
 
@@ -40,9 +40,13 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
   current. crate writes the receipt, and an outdated first-party package counts as a missing one. The install is
   reported. If 0.26.0 fails `test-receipt.R` or changes the receipt's form, nothing is written: the build stops and
   writes the question under the Open decisions section.
-- **The version is left to the merge.** No version changes. The PR body carries `Bump: patch`, or `Bump: none` on the
-  first open decision's (c). `NEWS.md` gains a development heading for the bullet. The PR body says `Relates to #301`
+- **The version is left to the merge.** No version changes. The PR body carries `Bump: patch`. `NEWS.md` gains a development heading for the bullet. The PR body says `Relates to #301`
   and never closes the umbrella.
+- **`knowledge/fdis/v3` is published now, from the published build** (Al, 2026-12-22, answering the plan's
+  first open decision in the plan session: option (a)). The already-public thresholds name this set as their evidence, so the
+  upload makes that pointer true. #491's evidence rebuild publishes as a later version. This answer is Al's word for
+  Phase 3's `PUBLISH=TRUE`, which still waits on Phases 1 and 2 reading clean: a difference they stop on goes back to
+  Al before anything is uploaded.
 - **The bucket's `fdis/README.md` is not edited by this branch.** It is the provenance note the Province asked for,
   and `0299` uploads it from the run worktree's `data/fdis_README.md`. So `data/fdis_README.md` stays as `main` has
   it, before and after the upload. A wording change to it would be work of its own.
@@ -50,8 +54,7 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
 ## Phase 1: Check the bucket, then restore the published build and rebuild v3's inputs
 
 - [ ] Before building: read the owner's answers in #301's body, in its last `### Answered at the plan gate`
-      subsection. Record them, and move them out of the Open decisions section. On Open decision 1's (c), build nothing of
-      Phases 1 to 3: go to Phase 4.
+      subsection. Record them, and move them out of the Open decisions section.
 - [ ] Check `knowledge/fdis/v3/` in the bucket first, unsigned, with a HEAD request or HTTPS GET of its
       `manifest.json`. On 2026-12-22 the GET answered 403, against 200 for v2's. The bucket grants exact-key reads
       but no listing, so a 403 means no such object. If anything is there, stop, and put the question under
@@ -101,10 +104,8 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
   - the receipt's evidence and `recipe_id`
   - the README comparison
 
-## Phase 3: Upload v3, on Open decision 1's (a)
+## Phase 3: Upload v3 (Al's word, 2026-12-22)
 
-- [ ] On (b), skip this phase: #219's box stays owed in its body. On (c), Phase 1's first box has already sent the
-      build to Phase 4.
 - [ ] `PUBLISH=TRUE Rscript scripts/0299-fdis-publish.R` from the run worktree, with nothing changed since Phase 2. It
       writes the set again, and so rewrites the local manifest's build time, before it uploads. If auto mode refuses
       it as a production write, say so once and offer the owner both routes: leave auto mode for that step, or run
@@ -122,18 +123,17 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
 
 ## Phase 4: The text and the umbrella follow the decisions
 
-- [ ] On (a), update the text that says v3 is unpublished:
+- [ ] Update the text that says v3 is unpublished:
   - `CLAUDE.md`'s `data/fdis/` paragraph, which says v3 "is not yet uploaded" and that `PULL=TRUE` restores only
     `VERSION=v2`
   - `CLAUDE.md`'s FDIS section, which says the visit tables are published under `knowledge/fdis/v2/`
   - `scripts/0299-fdis-publish.R`'s header, which says "v3, unpublished … has not been published"
   - `research/fdis_export.md`
   - any other copy a grep of `research/` and `README.md` finds
-  On (b), leave them all as they are.
-- [ ] Add a `NEWS.md` development heading and a bullet (on (b), a bullet only if the branch changes code).
+- [ ] Add a `NEWS.md` development heading and a bullet.
 - [ ] Edit #219's body: tick its box and record the upload there (date, commit, 16 tables, sha256s matched); the PR
-      closes #219. On (b), record the local write's reading under the box and leave it open.
-- [ ] Settle the route question everywhere it is held, per Open decision 1's answer:
+      closes #219.
+- [ ] Record Al's answer on the route (v3 goes up first, from the published build) everywhere the question is held:
   - #491's body
   - `planning/backlog.md` lines 428, 1085 and 1909 (row 46, its batch and #277's gate)
   - the habitat-map sentence in the backlog's tracks paragraph
@@ -141,29 +141,14 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
       "uploaded <date>; closes with PR #N"), and keep each `waits on` cell in the grammar `umbrella.sh` reads
       (`<member> merged`, `owner: …`, `release`, `public` or `-`). Rows:
   - #339, #365, #276 and link's thresholds-read move: done
-  - #219: uploaded, closes with this PR (on (a))
+  - #219: uploaded, closes with this PR
   - link's target-group build: piece text refreshed now that link's study-area runs move has closed
-  - link's PMTiles member: per Open decision 2
+  - link's PMTiles member: per the open decision below
   - link's habitat export: its issue's title says GeoPackage where the row says GeoParquet; note the mismatch
 
 ## Open decisions
 
-1. **Publish the fish record set (`knowledge/fdis/v3`) now, from the build the tuning was published on, or wait for
-   #491's rebuild?** The thresholds already public (`knowledge/thresholds/v1`) name this set, and the exact copy of
-   it, as the fish records they were tuned on. Nothing is there yet, so that pointer currently leads nowhere. #491
-   and #277 left this route open at their gates.
-   - (a) Recommended: publish it now, from the published build. The thresholds' pointer becomes true, and anyone can
-     read the 16 tables. A published version is kept for good. Once up it is not overwritten without a deliberate
-     override, so a correction becomes a new version. The public note the Province asked to accompany the FDIS
-     extract is replaced by the repo's current copy; Phase 2 lists any differences before anything goes up. #491's
-     rebuild would then publish as a later version.
-   - (b) Rebuild and check it, but do not upload in this build. Nothing public changes. The thresholds keep pointing
-     at a set that is not there, and the upload stays owed in #219, by the same route.
-   - (c) Wait for #491's evidence rebuild. Nothing is built here. v3 is published from the new build after #491's
-     regrade and promotion, and the published thresholds name evidence that then differs from it until they are
-     republished.
-   If not answered: the build rebuilds and checks the set but uploads nothing, as (b).
-2. **link's PMTiles member closed on 2026-12-01 with province-wide tiles per configuration, not the target-group
+1. **link's PMTiles member closed on 2026-12-01 with province-wide tiles per configuration, not the target-group
    tiles carrying grades and status that #301 describes. How should the umbrella count it?**
    - (a) Recommended: record it as closed with what it delivered, and add the grade-bearing target-group tiles to
      #301's "To file when reached". Nothing is lost, and the review map's tile piece shows as still to come.
