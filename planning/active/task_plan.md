@@ -26,59 +26,37 @@ No plan gate ran in this pane. These are mechanism, decided while planning (2026
   Zenodo (10.5281/zenodo.19959144, CC BY 4.0, built from the 2025-11-03 release); its code supplies
   the reasons, pinned at the commit that names this dataset's 315,501 rows (`4d42d54497bedfc38212de77dd59b875301dad50`,
   2026-03-03). Corrections it added later (Skeena sockeye among them) are not in the dataset. The comparison is on `act_id`, then on population, stream and year.
-- **`knowledge/nuseds/v1` is not rebuilt or republished** unless open decision 1 is answered (c).
+- **`knowledge/nuseds/v1` is not rebuilt or republished**.
 
-## Open decisions
+### Answered by the owner on the issue, 2026-12-22
 
-1. **Where should the Pacific Salmon Foundation's changes to DFO's salmon counts be kept?** They removed or moved some
-   records; ours stay exactly as DFO wrote them whichever you choose.
-   - (a) Recommended: a small separate table in this repo, one row per record they removed, moved or changed for a reason
-     other than "never had a number". It gives the reason where their code states one and says "unknown" for the rest, which
-     will be most. Anyone can join it to our published counts; nothing published changes, and it can be deleted later.
-   - (b) only a write-up with totals. Nothing to maintain, but nobody can look up a single record. The table can still be added later.
-   - (c) a new column in a new published version (v2). Users see the flag without a join, but we upload a new public
-     dataset beside v1 and must refresh it each time the Foundation or DFO updates. An upload can be deleted later, though
-     copies people took cannot be recalled.
-   If not answered: the build makes the separate table, as (a).
-2. **Should we keep our own copy of the Foundation's table linking DFO's conservation units to COSEWIC's designatable units?**
-   It is openly licensed (Apache 2.0) and was last updated in January 2023.
-   - (a) Recommended: yes, an exact copy with its source and licence noted. The link keeps working if they move or change
-     the file; ours goes out of date until someone refreshes it. It can be
-     refreshed or removed at any time.
-   - (b) no, read it from their site each time. Always their latest, but it breaks if they move it. We can take a copy later.
-   If not answered: the build keeps a copy, as (a).
-3. **How should an eDNA result with no coho be read when the lab did not report its control?** The control shows that the
-   test could have worked. It was reported for 2 of our 21 Fraser samples, both in the Nechako. Rainbow trout DNA was found in
-   12 of the other 19, so those samples held readable DNA, though that does not show the coho test itself worked. Our published
-   report calls all of these "not detected", with a caution. Whichever you choose can be changed later.
-   - (a) Recommended: call it "untested", as #289 is written, and show the rainbow result beside it. The file then says our 2025
-     eDNA gives no evidence either way above the Nechako, and 2 real negatives in the Nechako. It explains why its word differs
-     from the report's.
-   - (b) call it "not detected, control not reported", close to the report's wording. The file can then say 19 samples found no
-     coho, with the caution beside it, but not that coho are absent.
-   - (c) count the 12 with rainbow trout as weak negatives and the other 7 as untested. The file then has some evidence of
-     absence above the Nechako, resting on a different test from the coho one.
-   If not answered: the build calls it untested, as (a).
+- **1, the Foundation's changes: (a).** A small separate table in this repo, `data/nuseds_psf_changes.csv`: one row per record
+  they removed, moved or changed for a reason other than "never had a number", with the reason where their code states one and
+  "unknown" for the rest. Nothing published changes.
+- **2, the crosswalk: (a).** We keep an exact copy, `data/cu_du_decoder.csv`, with its source and licence noted.
+- **3, an eDNA result with no coho and no reported control: (a).** It is "untested", with the rainbow result beside it. The file says
+  our 2025 eDNA gives no evidence either way above the Nechako and 2 real negatives in the Nechako, and why its word differs
+  from the published report's.
 
 ## Phase 1: Our eDNA as a fourth record set (#289)
 
-- [ ] Before building: the backlog's members re-check for batch 36, as /planning-init step 4 gives it
-- [ ] `data-raw/coho_upper_fraser_records.R`: read `EDNA=`, keep `target` COHO, drop field and office blanks (print how many),
+- [x] Before building: the backlog's members re-check for batch 36, as /planning-init step 4 gives it
+- [x] `data-raw/coho_upper_fraser_records.R`: read `EDNA=`, keep `target` COHO, drop field and office blanks (print how many),
       place each sample on its nearest Atlas stream (ties broken on the lowest id) and its watershed group, and keep those
       `upstream()` of the Quesnel's mouth. Refuse a file lacking a needed column
-- [ ] One row per sample, `edna:<lab id>`, `record_set` `edna`. `detail` carries the coho droplets summed over the sample's wells and
+- [x] One row per sample, `edna:<lab id>`, `record_set` `edna`. `detail` carries the coho droplets summed over the sample's wells and
       the most in one well, the call by the lab's rule (4 or more summed, retest included, as its PDF states; the table's own
       call column is blank for these wells, so ours is computed and says so), the control's status, and rainbow as detected, not
       detected or not tested (six were never tested). Name the stream from the Atlas, with the form's name beside it where they
       differ, and print each sample's distance to that stream (the two with a passed control are the farthest, 89 and 44 m)
-- [ ] Say beside 199173 ds that the lab's PDF prints no coho copies where our table has one droplet
-- [ ] A new column `edna_call` (`detection`, `negative`, `untested`, by decision 3; blank for the other sets). A detection stands
+- [x] Say beside 199173 ds that the lab's PDF prints no coho copies where our table has one droplet
+- [x] A new column `edna_call` (`detection`, `negative`, `untested`, by decision 3; blank for the other sets). A detection stands
       whatever the control says; a negative needs the control passed. The header's "judges nothing" is narrowed to match
-- [ ] Stop unless the set holds 21 samples, 0 detections, 14 above the Nechako's mouth, 5 in NECR and 2 below it, and the
+- [x] Stop unless the set holds 21 samples, 0 detections, 14 above the Nechako's mouth, 5 in NECR and 2 below it, and the
       control passed on 2. The three existing sets' stops (25, 1 and 5) stay as they are
-- [ ] The no-local-code stop, for all three placed sets, with a `stopifnot()` case that a bare `100` with no local code is
+- [x] The no-local-code stop, for all three placed sets, with a `stopifnot()` case that a bare `100` with no local code is
       caught and one that a coded one is not
-- [ ] Run it with `EVIDENCE_DIR` naming the published evidence (this checkout has no `data/fdis/`, the script's default), and
+- [x] Run it with `EVIDENCE_DIR` naming the published evidence (this checkout has no `data/fdis/`, the script's default), and
       commit the log and CSV under `scripts/logs/coho/`. The 31 earlier rows must equal the 2026-11-27 log on its 12 columns but for the observation point ids in `detail`, which the Province has since renumbered (20 rows)
 
 ## Phase 2: The records behind FRAN, NAZR, STUL and the Stuart system (#289)

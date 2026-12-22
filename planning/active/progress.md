@@ -80,3 +80,17 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Resumed 2026-12-22
+
+- Merged `main` (0.20.2: `NEWS.md` and `research/README.md` moved, neither against the plan). The owner answered the three open
+  decisions on the issue: (a) for each.
+
+## Phase 1, 2026-12-22
+
+- Completed: our eDNA as the fourth record set. 21 samples at 19 places: 0 detections, 2 negatives, 19 untested; 14 above the
+  Nechako's mouth, 5 in NECR, 2 below. No Fraser-coded point lacks a local code (0 of 5,488 observations, 45,529 visits, 40
+  samples), and one arriving now stops the script.
+- The 31 earlier records equal the 2026-11-27 log but for the Province's renumbered point ids (20 rows)
+- Log: `scripts/logs/coho/20261222_coho_upper_fraser_records.*`
+- Next: Phase 2
