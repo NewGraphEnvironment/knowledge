@@ -81,3 +81,10 @@ mandate; the merge stays with me.
 ```
 
 built on 2026-12-22 by the plan session: PLAN-GATE pass 489-backlog-move-61-the-evidence-gate-reads base=main sha=87d7d538d95cb3d42199f62fa4f683fdaf99f146 n=489
+
+## Phase 1, 2026-12-21
+
+- Completed: `R/literature_verify.R`, its tests (9 failing before, 29 expectations passing after), `0280` reading
+  through it, both guards shown on the script before and after
+- The member re-check waited for GitHub's hourly API limit; the three read `FREE`
+- Next: Phase 2

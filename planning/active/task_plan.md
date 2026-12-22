@@ -39,8 +39,8 @@ All mechanism, decided in the plan on 2026-12-21; the move's body leaves nothing
 
 ## Phase 1: The range and the attachment rule (#475, #471)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" origin 489 489-backlog-move-61-the-evidence-gate-reads --batch 80` (T from `soul_published_tree`)
-- [ ] Tests first, `tests/testthat/test-literature_verify.R`, failing before the functions exist:
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" origin 489 489-backlog-move-61-the-evidence-gate-reads --batch 80` (T from `soul_published_tree`)
+- [x] Tests first, `tests/testthat/test-literature_verify.R`, failing before the functions exist:
   - on plain strings, so CI runs them with no `pdftotext`: "3-" / "6%" comes back as `3-6%`, "1.5-" / "2.5", "1994-" /
     "1996", the spaced "10 -" / "12.5" and a soft hyphen; a real "36%" on the same page is untouched; a hyphen the
     default text kept is not doubled, but a soft hyphen it kept does not count as one (the script's `clean()` deletes
@@ -52,16 +52,16 @@ All mechanism, decided in the plan on 2026-12-21; the move's body leaves nothing
     test fails if poppler's behaviour changes and the fix is no longer needed, with a message saying so; the restored
     text reads `3-6%`. The shared workflow installs no `pdftotext`, so expect a skip in CI: the string tests carry it
   - the attachment rule, one row per state: hash; no hash at 0, 1, 2, 4 and NA; no hash but on disk
-- [ ] `R/literature_verify.R`: `.knw_pdf_text(file)` (default text, hyphens restored), `.knw_range_restore(text, box)`
+- [x] `R/literature_verify.R`: `.knw_pdf_text(file)` (default text, hyphens restored), `.knw_range_restore(text, box)`
   (pure, on strings), `.knw_box_text(lines)`, `.knw_zot_pdf_held(hash, sync_state, on_disk)`. Header says why, in the
   style of `R/zot_check_files.R`, and names the attachment rule's blind spot: a row synced between an upload's item
   creation and its file's registration reads as a stub until the next sync. Base R only (`xml2` is in Suggests), and
   dashes as `\u` escapes, so the file stays ASCII. The prototype and its trap (a `-` inside a character class goes
   last) are in `findings.md`
-- [ ] `scripts/0280-literature-verify.R`: `pdf_pages()` takes the plain-text reading from `.knw_pdf_text()` (`-layout`
+- [x] `scripts/0280-literature-verify.R`: `pdf_pages()` takes the plain-text reading from `.knw_pdf_text()` (`-layout`
   and OCR unchanged); `group_pdfs` also selects `ia.syncState`; `pdf_items` uses `.knw_zot_pdf_held()`; the comment
   above `pdf_items`, the header's `text` and `abstract` lines and the "Pages of a PDF" comment say the new reading
-- [ ] Prove both guards on the script itself, before and after, with stubs in the scratchpad: `EVIDENCE=`,
+- [x] Prove both guards on the script itself, before and after, with stubs in the scratchpad: `EVIDENCE=`,
   `REGISTRY=` a one-row stub, `QUOTED=` empty and `LOG=`. Such a run always exits 1 on coverage, so read the row's
   `status` in its log. A Bradford and Heinonen 2008 row quoting "of 36% are associated" is `verified_text` on `main`'s
   script and `quote_not_found` on this one, and "of 3-6% are associated" the reverse. For #471, a scratch copy of each

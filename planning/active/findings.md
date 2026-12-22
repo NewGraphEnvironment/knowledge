@@ -93,6 +93,22 @@ script's `clean()` deletes. Reproduced on a string (`3<soft hyphen>` / `6` is le
 `strsplit()` drops trailing empty pages, so compare page counts by form feeds and `<page>` tags: they agree in all nine
 PDFs where the prototype's counts did not.
 
+## Both guards on the script, before and after (Phase 1, 2026-12-21)
+
+Three stub evidence rows, a one-row registry and no research file; the row's `status` in the log. "Added row" is a
+hashless attachment with no file, put on the abstract row's item in a scratch copy of the script.
+
+| row | added row | 87d7d538 | this branch |
+|---|---|---|---|
+| Bradford and Heinonen 2008, "of 36% are associated" | none | `verified_text` | `quote_not_found` |
+| the same, "of 3-6% are associated" | none | `quote_not_found` | `verified_text` |
+| Holtby 1988, `abstract` | none | `verified_abstract` | `verified_abstract` |
+| Holtby 1988, `abstract` | `syncState` 1, to download | `verified_abstract` | `abstract_but_pdf_held` |
+| Holtby 1988, `abstract` | `syncState` 2, a stub | `verified_abstract` | `verified_abstract` |
+
+`.knw_pdf_text()` equals the prototype on the 114 PDFs of the `text` and registry rows, spaces aside, and takes about
+40 s more than the default output over them, one after another.
+
 ## Neighbours
 
 - Move 55 (#465, parked, not started) adds a research-only mode to the same script and moves `quote_row()` above the

@@ -20,16 +20,18 @@
 #     How depends on `quote_source`:
 #       text  - the quote's tokens occur contiguously in the text (fragments split
 #               at an ellipsis or a [bracketed insert] must occur in order, close
-#               together), and it does not stop inside a number or a range;
+#               together), and it does not stop inside a number or a range. The text is
+#               pdftotext's reading order with the hyphens it drops from a number range
+#               broken across a line put back (.knw_pdf_text(), #475);
 #       table - on the -layout text, the row's tokens in order and close together,
 #               within a few lines of one page (reading order emits tables by column);
 #       ocr   - as `text`, against an OCR of the PDF (a scan with no text layer).
 #               There is no fuzzy tier: a garbled word is quoted around with "...".
 #       abstract - as `text`, against the item's abstract (Zotero's abstractNote,
 #               which 0270 takes from CrossRef), for a work whose PDF cannot be had.
-#               The key resolves as above but needs no PDF; an item that HAS a PDF
-#               fails (`abstract_but_pdf_held`), so a row is re-quoted from the paper
-#               once the paper arrives.
+#               The key resolves as above but needs no PDF; an item that HAS a PDF,
+#               one still to download here included, fails (`abstract_but_pdf_held`),
+#               so a row is re-quoted from the paper once the paper arrives.
 #   - every value is stated by the quote itself (see value_in_quote()).
 # Research files that quote sources (QUOTED, #198) are checked too: each
 # "<passage>" (<citekey>, p. N) as a registry quote is (see "quotes in research files").
@@ -167,7 +169,7 @@ group_items <- DBI::dbGetQuery(con, "
   WHERE f.fieldName = 'citationKey' AND i.libraryID = ? AND d.itemID IS NULL",
   params = list(lib))
 group_pdfs <- DBI::dbGetQuery(con, "
-  SELECT ia.parentItemID AS itemID, a.key AS att_key, ia.path, ia.storageHash
+  SELECT ia.parentItemID AS itemID, a.key AS att_key, ia.path, ia.storageHash, ia.syncState
   FROM itemAttachments ia JOIN items a ON a.itemID = ia.itemID
   LEFT JOIN deletedItems d ON d.itemID = a.itemID
   WHERE a.libraryID = ? AND d.itemID IS NULL AND ia.contentType = 'application/pdf'
@@ -175,10 +177,13 @@ group_pdfs <- DBI::dbGetQuery(con, "
 group_pdfs$file <- file.path(path.expand("~/Zotero/storage"), group_pdfs$att_key,
                              sub("^storage:", "", group_pdfs$path))
 # An item whose PDF is in the group but not yet downloaded here still has a PDF: an abstract
-# row for it must be re-quoted from the paper, whatever this machine holds. A stored file has
-# a hash; a row without one is a stub left by a failed upload (0270's has_pdf() rule, md5).
-pdf_items <- unique(group_pdfs$itemID[!is.na(group_pdfs$itemID) & !is.na(group_pdfs$storageHash)])
-group_pdfs <- group_pdfs[file.exists(group_pdfs$file), ]
+# row for it must be re-quoted from the paper, whatever this machine holds. Zotero writes a
+# row's hash only once the file is here, so a row with none is either waiting for its file or a
+# stub left by a failed upload, and its syncState tells the two apart (.knw_zot_pdf_held(), #471).
+on_disk <- file.exists(group_pdfs$file)
+held <- .knw_zot_pdf_held(group_pdfs$storageHash, group_pdfs$syncState, on_disk)
+pdf_items <- unique(group_pdfs$itemID[!is.na(group_pdfs$itemID) & held])
+group_pdfs <- group_pdfs[on_disk, ]
 group_abstracts <- DBI::dbGetQuery(con, "
   SELECT id.itemID, idv.value AS abstract
   FROM itemData id JOIN itemDataValues idv ON idv.valueID = id.valueID
@@ -236,15 +241,15 @@ is_num <- function(t) grepl("^[0-9]", t)
 
 # Pages of a PDF as token streams, in two variants: a line-end hyphen between two
 # letters joined ("habi-\ntat" -> "habitat") and every hyphen kept. Each token carries
-# its page and, for layout text, its line.
+# its page and, for layout text, its line. A hyphen pdftotext dropped between two digits is
+# already back in .knw_pdf_text()'s text; -layout and an OCR keep theirs.
 pdf_pages <- local({
   cache <- new.env()
   function(file, ocr = FALSE, layout = FALSE) {
     id <- paste0(if (ocr) "ocr:" else if (layout) "layout:" else "", file)
     if (!is.null(cache[[id]])) return(cache[[id]])
-    raw <- if (ocr) ocr_text(file) else
-      paste(system2("pdftotext", c("-q", "-enc", "UTF-8", if (layout) "-layout", shQuote(file), "-"),
-                    stdout = TRUE, stderr = FALSE), collapse = "\n")
+    raw <- if (ocr) ocr_text(file) else if (layout) paste(.knw_pdftotext(file, "-layout"), collapse = "\n") else
+      .knw_pdf_text(file)
     cache[[id]] <- text_pages(raw)
     cache[[id]]
   }
