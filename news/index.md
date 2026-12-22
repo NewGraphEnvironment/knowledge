@@ -1,5 +1,20 @@
 # Changelog
 
+## knowledge 0.20.2
+
+- The baselines register names `link` 0.107.0 on its three rows that
+  still read `proposed`
+  ([\#462](https://github.com/NewGraphEnvironment/knowledge/issues/462)):
+  grayling rearing to 5.49 % and spawning from 3 m, and chinook rearing
+  from a mean annual discharge of 0.5 m³/s, which `link`’s `default` has
+  held since that release. `tests/testthat/test-baselines-register.R`
+  now holds them to `link`’s `default` at that tag. The chinook rearing
+  page (`research/tuning/chinook_rearing.md`) says `link` holds the
+  floor and still sizes rearing by width, and the research files that
+  called the three values proposed or gave the earlier values as
+  `link`’s say so too, bar `research/chinook_stream_size.md`, which
+  another change rewrites; the retune results stay as dated records.
+
 ## knowledge 0.20.1
 
 - The evidence gate reads a number range or a minus sign broken across a

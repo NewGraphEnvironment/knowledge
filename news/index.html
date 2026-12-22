@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">knowledge</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.20.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,9 +42,13 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/v0.20.2/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.20.2" id="knowledge-0202">knowledge 0.20.2<a class="anchor" aria-label="anchor" href="#knowledge-0202"></a></h2>
+<ul><li>The baselines register names <code>link</code> 0.107.0 on its three rows that still read <code>proposed</code> (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/462" class="external-link">#462</a>): grayling rearing to 5.49 % and spawning from 3 m, and chinook rearing from a mean annual discharge of 0.5 m³/s, which <code>link</code>’s <code>default</code> has held since that release. <code>tests/testthat/test-baselines-register.R</code> now holds them to <code>link</code>’s <code>default</code> at that tag. The chinook rearing page (<code>research/tuning/chinook_rearing.md</code>) says <code>link</code> holds the floor and still sizes rearing by width, and the research files that called the three values proposed or gave the earlier values as <code>link</code>’s say so too, bar <code>research/chinook_stream_size.md</code>, which another change rewrites; the retune results stay as dated records.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.20.1" id="knowledge-0201">knowledge 0.20.1<a class="anchor" aria-label="anchor" href="#knowledge-0201"></a></h2>
 <ul><li>The evidence gate reads a number range or a minus sign broken across a line as the page prints it (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/489" class="external-link">#489</a>: <a href="https://github.com/NewGraphEnvironment/knowledge/issues/475" class="external-link">#475</a>, <a href="https://github.com/NewGraphEnvironment/knowledge/issues/471" class="external-link">#471</a>, <a href="https://github.com/NewGraphEnvironment/knowledge/issues/459" class="external-link">#459</a>). <code>pdftotext</code> drops a hyphen that ends a line, so a page printing “3-” and, on the next line, “6%” read as “36%”: a quote with the joined number passed <code>scripts/0280-literature-verify.R</code> and one with the range failed. The gate now puts the hyphen back where a number starts the next line. Data row 937 of <code>data/literature_evidence.csv</code> now reads “10 - 12.5 cm/s”, as its page does, its values unchanged. The gate also refuses an abstract-only row whose paper is still to download on the machine, and checks the seven passages <code>research/thermal_requirements.md</code> quotes on every run.</li>
