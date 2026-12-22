@@ -8,6 +8,10 @@
 - Plan review folded (`review-plan.md`): two blockers and six gaps; the scorer's workers filed as #496
 - Next: parked 2026-12-21; resumed 2026-12-22
 
+### Resume
+
+Parked by `/planning-init` with `park review`; resumed 2026-12-22 from the block that stood here, now spent.
+
 ## Phase 1, 2026-12-22
 
 - Resumed; `origin/main` merged (0.20.1). Of the plan's files only `NEWS.md` had moved, so the plan stands

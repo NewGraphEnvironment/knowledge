@@ -121,8 +121,8 @@ so it says nothing of whether the guard fires; Phase 1's tests show that (review
 
 - [x] Tests pass
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Proof of each change: that the guard fires, by Phase 1's tests alone, each failing on the code it rejects; that nothing
 else moves, by Phase 2's published tables reproduced rule by rule on workers shown to run the branch; Phase 3 by the
