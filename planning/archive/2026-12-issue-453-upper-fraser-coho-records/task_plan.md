@@ -130,7 +130,7 @@ No plan gate ran in this pane. These are mechanism, decided while planning (2026
 - [x] Tests pass
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 - [x] Every quote of `research/coho_upper_fraser.md` verbatim in its PDF: `scripts/0280-literature-verify.R` with the two tables cut to
       their header and first row
 - [x] Each number in the two research files read back from a committed log
