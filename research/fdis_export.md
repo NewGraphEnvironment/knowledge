@@ -1,6 +1,6 @@
 # FDIS electrofishing export: contents, defects, and what it adds
 
-**Verified:** 2026-12-22 (pass range); 2026-12-15 (seen fish, classes and no-fish sites, #403); 2026-12-13 (fresh
+**Verified:** 2026-12-22 (passes, medians); 2026-12-15 (seen fish, classes and no-fish sites, #403); 2026-12-13 (fresh
 bcfishobs load, #384); 2026-12-07 (workbook catch, effort, labels, #394); 2026-12-06 (workbooks, #346, #333);
 2026-12-05 (code and tables, #266). · **Issues:** #18 (built from), #56 (published), #35,
 #91, #121, #225, #23, #231, #214, #245, #266, #346, #333, #345, #381, #384, #386, #387, #391, #402, #403, #431, #470,
@@ -99,8 +99,8 @@ length bounds in one class. Neither age nor size class is assigned from the othe
 - Fish `LENGTH`: millimetres, "forked or total" (FDIS data dictionary), not said per fish: type unknown.
 - `MATURITY_CODE` in BT/CH rows: blank, `IM`, `U`, `MT`, `M`, `SP`, `ST`. The code table was not exported, so their
   meanings (immature, unknown, maturing, mature, spawning, spent) are **inferred** from the RISC codes.
-- Gradient: percent. Of 25,692 `GRADIENT11` values: median 3, 95th percentile 22, maximum 990.
-- Channel width: metres. Of 25,835 `CHANNELWIDTH1` values: median 2.2, 95th percentile 24.
+- Gradient: percent. Of 25,692 `GRADIENT11` values: median 4, 95th percentile 22, maximum 990.
+- Channel width: metres. Of 25,835 `CHANNELWIDTH1` values: median 2.6, 95th percentile 24.
 
 ## Known defects (flagged in the build, never silently dropped)
 

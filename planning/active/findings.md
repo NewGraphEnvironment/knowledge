@@ -55,7 +55,8 @@ research README.
   53,018 visits, 47,270 with one row, 5,748 with more, 53 with more than 8, maximum 24. The 24-row visit is one method
   over 24 hauls; 39 of the 53 visits above 8 rows are multi-method.
 - Word count after #470's edit was 2,994; 14 words came out of sentence wording (the two "Of N values" bullets, "By
-  species", "nearest such", "748 moved", "ledgers of"), giving 2,980.
+  species", "nearest such", "748 moved", "ledgers of"), giving 2,980. The two "Of N values" bullets carried wrong
+  medians, found in code-check round 4: "same values" below was checked against the old text only.
 - Enumeration for `fdis_export.md` (each changed sentence against the branch point): header date (pass range re-read
   today); the 2026-12-18 sentence dropped (named exception, #431 stays on `Issues:`); 2–24, 24× and the added sentence
   (measured today); "By species", the `GRADIENT11` and `CHANNELWIDTH1` bullets, "748 moved", "nearest such" and
@@ -101,7 +102,18 @@ research README.
   says "multi-pass visits". Visit `151746_1_1`, which sets the maximum, has 24 rows of one method with one species each
   and 11 distinct fishing times, so it reads as hauls entered once per species. Its rows sum to 21,491 s of fishing
   time against 10,919 s over the distinct times; the evidence build sums effort over rows. Measured from `visits.csv`
-  and `counts.csv` (2020-11-16). Not examined: how many other visits are entered that way. No data or code is changed
-  here.
+  and `counts.csv` (2020-11-16). How far the pattern goes is measured in knowledge#499, filed for it. No data or code
+  is changed here.
 - The header comment of `scripts/0230-fdis-load.R` still says "depletion passes": decision 1 limited that edit to the
   two numbers.
+
+## Code-check round 4 (enumeration), 2026-12-22
+
+- 30 changed units, 8 removed statements, 6 copy checks and the planning figures; three failed.
+- `fdis_export.md`'s medians were wrong since the file's first version: `GRADIENT11` is 4 (not 3) and `CHANNELWIDTH1`
+  2.6 (not 2.2) on `2020-11-16/habitat.csv`, md5 as the extract's manifest (25,692 and 25,835 values). Only the two
+  medians were re-measured; the rest of that section was not.
+- `data/literature_evidence.csv` moved on main after the park (62dda9aa, row 937's quote and note; no value, and no
+  other row since 2026-12-05). The flow header now says so and cites the 2026-12-21 gate log, read 2026-12-22: 429 flow
+  rows, 408 verified and 21 `none`. The park's file list did not include the data table.
+- `research/README.md`'s flow row still promised what could not be obtained; the file holds what was left out.
