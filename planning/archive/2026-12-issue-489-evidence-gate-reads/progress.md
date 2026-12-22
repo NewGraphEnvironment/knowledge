@@ -98,3 +98,12 @@ built on 2026-12-22 by the plan session: PLAN-GATE pass 489-backlog-move-61-the-
 - Tests: 67 files, 3,686 expectations, none failing, 4 skipped (none in the new file)
 - `origin/main` had not moved; moves 55 and 60 were unmerged
 - Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
+
+## Review, 2026-12-21
+
+- Completed: `/code-check branch`, 4 rounds (5 findings, clean, 1, 1), ended by an enumeration of the branch's 79 claims
+- What it changed: the hyphen rule widened from digit-hyphen-digit to every hyphen that ends a line of text before a
+  number; one NEWS count and one claim in the header cut
+- Tests on the branch after round 2: 67 files, 3,681 expectations, none failing; the code has not changed since
+- Commits: ab9002e3, d6c85287, 5588b664, ef113ba8
+- Next: `/gh-pr-push`

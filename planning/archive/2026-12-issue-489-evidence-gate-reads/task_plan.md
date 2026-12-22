@@ -102,9 +102,9 @@ All mechanism, decided in the plan on 2026-12-21; the move's body leaves nothing
 ## Validation
 
 - [x] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: #475 by the string and PDF tests, the two Bradford quotes through the script, and row 937
 against its page image; #471 by the state table and the scratch run; #459 by the thermal file's 7 rows in the committed
