@@ -805,8 +805,8 @@ packages [`link`](https://newgraphenvironment.github.io/link/)
 [`fresh`](https://newgraphenvironment.github.io/fresh/) (the habitat
 tests) and
 [`knowledge`](https://newgraphenvironment.github.io/knowledge/) (the
-evidence and the tuning). This article’s data were written on 2026-12-17
-at commit 3bc43273. To cite this package:
+evidence and the tuning). This article’s data were written on 2026-12-20
+at commit e4536c38. To cite this package:
 
 Irvine A (2026). *knowledge: Tests Fish Habitat Definitions Against What
 is Known About Where Fish Live, and Tunes Them from the Fish Records*.
@@ -889,6 +889,7 @@ fork*. Version 7c30f58. New Graph Environment Ltd.
 Province of British Columbia. 2022. “Fisheries Data Information System
 (FDIS) Electrofishing Extract.” Electrofishing extract, exports of
 2020-11-16 and 2022-03-22.
+<https://fresh-bc.s3.amazonaws.com/fdis/README.md>.
 
 Schnorbus, Markus A. 2018. *VIC-Glacier (VIC-GL): Description of VIC
 Model Changes and Upgrades*. Pacific Climate Impacts Consortium,

@@ -80,14 +80,15 @@ Spawning is scored on spawner evidence, fish the crew coded as spawning
 or spent, or as mature from August to October, on 22 watershed groups
 where such evidence was both found and not found.
 
-What weakens it: on `link`’s segments, the rearing catch rate is not
-both higher inside the tuned habitat and lower outside it than under
-`link`’s; and for spawning, the province’s other fish observations,
-gathered in [`bcfishobs`](https://github.com/smnorris/bcfishobs), which
-record where fish were seen rather than where crews fished, are not more
-frequent per km in the tuned habitat than in `link`’s. The tuned
-spawning slope limit is much steeper than the low slopes where spawning
-sites have been described.
+What weakens it: on `link`’s segments, the rearing catch rate is higher
+inside the tuned habitat than inside `link`’s, but higher outside it
+too, where it should be lower; and for spawning, the province’s other
+fish observations, gathered in
+[`bcfishobs`](https://github.com/smnorris/bcfishobs), which record where
+fish were seen rather than where crews fished, are not more frequent per
+km in the tuned habitat than in `link`’s. The tuned spawning slope limit
+is much steeper than the low slopes where spawning sites have been
+described.
 
 The research pages hold every check:
 [rearing](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/tuning/bull_trout_rearing.md)
@@ -127,9 +128,10 @@ fry rearing areas in the low-slope middle reaches of larger tributaries
 tuning keeps `link`’s width floor and raises its slope limit from 3.49 %
 to 5.49 %, which maps 11 % more habitat. What weakens it: choosing from
 the records did not beat `link`’s definition on groups left out; on
-`link`’s segments the catch rate is not both higher inside the tuned
-habitat and lower outside it than under `link`’s; and the `bcfishobs`
-observations are not more frequent per km in it than in `link`’s.
+`link`’s segments the catch rate is lower outside the tuned habitat than
+outside `link`’s, but lower inside it too, where it should be higher;
+and the `bcfishobs` observations are not more frequent per km in it than
+in `link`’s.
 
 ## Steelhead rearing
 
@@ -147,15 +149,23 @@ sampled in.
 
 ## Westslope cutthroat trout rearing
 
+In the upper Kootenay, a monitoring program for young bull trout judged
+gentle reaches of 0 to 2 % slope to be the commonest stream type where
+westslope cutthroat trout and bull trout rear, and moderately steep
+reaches of 2 to 4 % ideal for their juveniles ([Cope 2007,
+43](#ref-cope2007UpperKootenay)).
+
 The tuning sizes a stream by its flow (at least 0.03 m³/s) instead of
 its width and raises the slope limit from 8.49 % to 25 %, which maps 18
 % more habitat. It rests on 6 watershed groups where the species was
 both caught and missed, fewer than the 10 the tuning asks for before it
 trusts a choice. Four more checks point against it: the choosing did not
 beat `link`’s definition on groups left out, no grade is published, the
-catch rate on `link`’s segments is not both higher inside the tuned
-habitat and lower outside it, and the `bcfishobs` observations are not
-more frequent per km in it than in `link`’s.
+catch rate on `link`’s segments is lower outside the tuned habitat than
+outside `link`’s but lower inside it too, and the `bcfishobs`
+observations are not more frequent per km in it than in `link`’s. The
+tuned slope limit is much steeper than the reaches the upper Kootenay
+program describes.
 
 ## Why do the other species and stages have none?
 
@@ -174,7 +184,7 @@ more frequent per km in it than in `link`’s.
 
 ## Software and citation
 
-This article’s data were written on 2026-12-17 at commit 3bc43273. To
+This article’s data were written on 2026-12-20 at commit e4536c38. To
 cite this package:
 
 Irvine A (2026). *knowledge: Tests Fish Habitat Definitions Against What
@@ -193,6 +203,11 @@ Corporation of Nadina.
 Cooney, Thomas, and Damon Holzer. 2006. *Appendix C: Interior Columbia
 Basin Stream Type Chinook Salmon and Steelhead Populations: Habitat
 Intrinsic Potential Analysis*. 21.
+
+Cope, R. S. 2007. *Upper Kootenay Juvenile Bull Trout and Fish Habitat
+Monitoring Program: 2000-2005 Summary*. Prepared for the Ministry of
+Environment, Cranbrook, B.C. Westslope Fisheries Ltd.
+<https://a100.gov.bc.ca/pub/acat/public/viewReport.do?reportId=10534>.
 
 Irvine, Allan. 2026. *link: Develop, Test and Communicate Intrinsic
 Habitat and Connectivity Models for the BC Freshwater Atlas Stream

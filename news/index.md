@@ -1,5 +1,29 @@
 # Changelog
 
+## knowledge (development version)
+
+- The outcomes article says which half of a failing check failed, and
+  gives westslope cutthroat trout rearing a cited life-history sentence
+  ([\#455](https://github.com/NewGraphEnvironment/knowledge/issues/455),
+  move 60 of
+  [\#466](https://github.com/NewGraphEnvironment/knowledge/issues/466)).
+  The helper behind it and `research/tuning/README.md`’s table,
+  `.knw_report_outcomes()`, carries each tuned key’s checks, bar those
+  only reported, with their values, limits and directions, so the
+  article reads that bull trout rearing’s catch rate is higher inside
+  the tuned habitat but higher outside it too, and grayling’s and
+  westslope cutthroat trout’s lower outside but lower inside too. Two
+  evidence rows (1305, 1306) quote Cope 2007’s upper Kootenay summary,
+  which judges gentle reaches of 0 to 2 % to be the commonest stream
+  type where young westslope cutthroat and bull trout rear, and 2 to 4 %
+  reaches ideal for their juveniles.
+- `data-raw/vignette_bib.R` no longer changes the Bayesian-practice
+  article’s bibliography on every run
+  ([\#454](https://github.com/NewGraphEnvironment/knowledge/issues/454)):
+  the article’s `link` entry now gives 0.78.1, the version the tuning
+  ran on, as the other articles do, and two runs leave every
+  bibliography byte-identical.
+
 ## knowledge 0.20.3
 
 - A commit that changes no row no longer puts the workbook parser’s site

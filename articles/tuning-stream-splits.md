@@ -398,3 +398,4 @@ fork*. Version 7c30f58. New Graph Environment Ltd.
 Province of British Columbia. 2022. “Fisheries Data Information System
 (FDIS) Electrofishing Extract.” Electrofishing extract, exports of
 2020-11-16 and 2022-03-22.
+<https://fresh-bc.s3.amazonaws.com/fdis/README.md>.

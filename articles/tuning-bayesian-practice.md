@@ -405,8 +405,8 @@ shows this in full.
   penalised splines are named in *Bayesian Data Analysis* without the
   smoothing library’s penalty scale, so this review stops at what the
   books say.
-- It describes the code at commit 3bc43273 and the run whose summaries
-  this article’s data, written on 2026-12-17, read.
+- It describes the code at commit e4536c38 and the run whose summaries
+  this article’s data, written on 2026-12-20, read.
 
 ## Terms
 
@@ -488,7 +488,7 @@ Chapman and Hall/CRC. <https://sites.stat.columbia.edu/gelman/book/>.
 
 Irvine, Allan. 2026. *link: Develop, Test and Communicate Intrinsic
 Habitat and Connectivity Models for the BC Freshwater Atlas Stream
-Network*. Version 0.78.2. New Graph Environment Ltd.
+Network*. Version 0.78.1. New Graph Environment Ltd.
 <https://doi.org/10.5281/zenodo.23264990>.
 
 McElreath, Richard. 2020. *Statistical Rethinking: A Bayesian Course
