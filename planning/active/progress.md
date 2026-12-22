@@ -85,3 +85,10 @@ mandate; the merge stays with me.
   3,000 prose words); guard, word counts and sentence enumeration in `findings.md`
 - Commits: e84d9f1e (#470), c7f48763 (#467)
 - Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
+
+## Code-check, 2026-12-22
+
+- `/code-check branch`, five rounds. Round 4 enumerated 30 changed units and found two wrong medians in the export
+  file, a stale evidence-table date and a stale index row; round 5 checked those fixes.
+- Commits: 5a6819fd, 4aaf6338, 3cb92130, e478f05c, ba112ff2. Filed knowledge#499 from round 3's finding.
+- Next: the verdict file, `/planning-archive`, `/gh-pr-push`

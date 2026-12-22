@@ -104,15 +104,18 @@ consolidation.
 
 ## Validation
 
-- [ ] `research_check.sh research/flow_requirements.md research/fdis_export.md` reads OK for both; record both word
+- [x] `research_check.sh research/flow_requirements.md research/fdis_export.md` reads OK for both; record both word
   counts. `fdis_export.md` is 2,980 or fewer
-- [ ] In `fdis_export.md`: `grep -c '2–8'` is 0, and "2–24", "up to 24×" and "sweeps count as passes" are each present
-- [ ] Guard, against the branch point: the flow file gains no value it lacked there bar #467, #448, the pointer's date
+  Done: flow 3,026 to 2,873, export 2,980 to 2,980.
+- [x] In `fdis_export.md`: `grep -c '2–8'` is 0, and "2–24", "up to 24×" and "sweeps count as passes" are each present
+- [x] Guard, against the branch point: the flow file gains no value it lacked there bar #467, #448, the pointer's date
   and what the replacement sentence holds; every extra occurrence of an existing token and every REMOVED token is
   explained. The export file adds only 2–24, 24×, the header date and #470
+  Done, with what code-check round 4 added beyond this list: the export file also gains the re-measured medians 4 and
+  2.6, and the flow file the 2026-12-21 date, row 937 and the 2026-12-21 gate log.
 - [ ] `python3 -I data-raw/public_sweep.py tree`, run after `/planning-archive`, exits 0. Before the archive its only
   `local_path` hits are the parked resume block's checkout path in `planning/active/progress.md`
-- [ ] `git diff --stat origin/main...HEAD` touches only the two research files, `research/README.md`, `planning/` and the two
+- [x] `git diff --stat origin/main...HEAD` touches only the two research files, `research/README.md`, `planning/` and the two
   comment lines of `scripts/0230-fdis-load.R`
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
