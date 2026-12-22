@@ -117,8 +117,8 @@ consolidation.
   `local_path` hits are the parked resume block's checkout path in `planning/active/progress.md`
 - [x] `git diff --stat origin/main...HEAD` touches only the two research files, `research/README.md`, `planning/` and the two
   comment lines of `scripts/0230-fdis-load.R`
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 PR: `Bump: none`, and the body closes #467, #470 and #490. `planning/backlog.md` is left to the next sweep.
