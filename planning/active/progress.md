@@ -10,11 +10,11 @@
 ### Resume
 
 ```
-Continue knowledge#463 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `463-older-issue-and-pr-text-trips-the-public`,
+Continue knowledge#463 from its parked PWF baseline. In the knowledge checkout, branch `463-older-issue-and-pr-text-trips-the-public`,
 parked 2026-12-22 by `/planning-init knowledge#463 park review`, branched from origin/main at 87d7d53.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+git fetch -q origin
 git worktree list | grep -F '[463-older-issue-and-pr-text-trips-the-public]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-463 463-older-issue-and-pr-text-trips-the-public and cd there
 git checkout 463-older-issue-and-pr-text-trips-the-public   # fails: the branch is not on origin
@@ -76,3 +76,18 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-22
+
+- Resumed; merged origin/main. The plan stands (`CLAUDE.md` and `planning/backlog.md` moved elsewhere than the parts
+  this plan edits). Recorded the gate's answers: 1 (a), 2 (a)
+
+## Phase 1, 2026-12-22
+
+- Completed: the sweep branch's name no longer matches the project-name pattern; `github`, `commits` and `history`
+  report every distinct match; one retitle entry accepted by event and matched text; both instruction sentences added
+- Proof: a scratch harness of 10 cases failed 8 against the unchanged script and passes 10 of 10 against the new one;
+  each of seven reintroduced defects (old pattern, first match only, no allowance, allowance for any event, no
+  de-duplication, either exemption dropped) turns its case red
+- Commits: this one
+- Next: Phase 2

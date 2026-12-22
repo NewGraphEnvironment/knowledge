@@ -5,8 +5,10 @@ Usage: python3 -I data-raw/public_sweep.py [tree|github|commits|all|history]
 (history is separate: earlier revisions that need deleting in the web UI)
 
 Tree: every tracked file except the exemptions. GitHub: issue and PR bodies,
-issue/PR conversation comments and PR review comments. Prints one line per
-hit and a count per pattern; exits 1 when anything is found.
+issue/PR conversation comments and PR review comments. The tree prints one line
+per pattern per file line; the other modes one per distinct matched text in an
+item (in history, a revision), so every one of them shows at once (#463). Then a
+count per pattern; exits 1 when anything is found.
 """
 import json
 import re
@@ -27,8 +29,9 @@ PATTERNS = {
     "password_manager": r"1Password|op://|\bop read\b",
     "host": r"\b(m1|M1|m4|M4|cypher|openclaw)\b|tailnet|Tailscale|Dropbox|OneDrive",
     "private_repo": rf"NewGraphEnvironment/({PRIVATE_REPOS})\b|\b(template|{PRIVATE_REPOS})#\d+",
-    # Repo-shaped names, and the client/project slug class <client>_<region>_<year> (or hyphenated).
-    "project_repo": r"\b[a-z]+_[a-z_]*\d{4}_(reporting|planning)\b|fish_passage_[a-z]+_\d{4}|\b(?!et[-_]al[-_])[a-z]+[-_][a-z]+[-_]20\d{2}\b",
+    # Repo-shaped names, and the client/project slug class <client>_<region>_<year> (or hyphenated). The backlog
+    # sweep's branch name has that shape and is not one (#463).
+    "project_repo": r"\b[a-z]+_[a-z_]*\d{4}_(reporting|planning)\b|fish_passage_[a-z]+_\d{4}|\b(?!et[-_]al[-_]|backlog-sweep-20\d{2}\b)[a-z]+[-_][a-z]+[-_]20\d{2}\b",
     "internal_ref": r"\bdb-newgraph\b|\bcomms/|\bpoisreport\b",
     "local_path": r"airvine|/Users/|claude-50\d|~/Projects|Projects/repo",
     "template_name": r"fish[-_]passage[-_]template[-_]reporting",
@@ -139,6 +142,26 @@ def gh(args):
     return items
 
 
+def matches(rx, text):
+    """Each distinct matched text, in the order it first appears."""
+    return list(dict.fromkeys(m.group(0) for m in rx.finditer(text)))
+
+
+def exempt(url, matched):
+    """The exceptions in issue and PR text, tried on each match."""
+    # The R&D tracking cross-reference in PR bodies is the one private pointer
+    # a public repo carries (feature-workflow.md); /gh-pr-push writes it.
+    if "/pull/" in url and matched == "NewGraphEnvironment/sred":
+        return True
+    # issue 20 writes a formula with a term m1 (mean precipitation), not a host
+    return url.endswith("/issues/20") and matched == "m1"
+
+
+# A retitle entry accepted as it stands (#463): issue 4's earlier title stays on its page and GitHub offers no edit of
+# it. Keyed on the event, since every retitle of an issue shares one URL, and on the matched text.
+ALLOW_RENAME = {(33486712946, "M1")}
+
+
 def github():
     hits = []
     sources = [
@@ -154,7 +177,7 @@ def github():
     for it in sources[0][0]:
         for ev in gh([f"repos/{REPO}/issues/{it['number']}/timeline?per_page=100"]):
             if ev.get("event") == "renamed":
-                renames.append({"html_url": it["html_url"] + " (rename)",
+                renames.append({"html_url": it["html_url"] + " (rename)", "rename_id": ev["id"],
                                 "body": ev["rename"]["from"] + "\n" + ev["rename"]["to"]})
     sources.append((renames, "body"))
     for items, field in sources:
@@ -163,16 +186,10 @@ def github():
             title = it.get("title") or ""
             for k, rx in RX.items():
                 for text, where in ((title, "title"), (body, "body")):
-                    m = rx.search(text)
-                    # The R&D tracking cross-reference in PR bodies is the one private pointer
-                    # a public repo carries (feature-workflow.md); /gh-pr-push writes it.
-                    if m and "/pull/" in it["html_url"] and m.group(0) == "NewGraphEnvironment/sred":
-                        m = rx.search(text.replace("NewGraphEnvironment/sred", ""))
-                    # issue 20 writes a formula with a term m1 (mean precipitation), not a host
-                    if m and it["html_url"].endswith("/issues/20") and m.group(0) == "m1":
-                        m = None
-                    if m:
-                        hits.append((k, f"{it['html_url']} ({where})", m.group(0)))
+                    for matched in matches(rx, text):
+                        if exempt(it["html_url"], matched) or (it.get("rename_id"), matched) in ALLOW_RENAME:
+                            continue
+                        hits.append((k, f"{it['html_url']} ({where})", matched))
     return hits
 
 
@@ -188,9 +205,9 @@ def commits():
     for rec in filter(None, (r.strip() for r in out.split("\x01"))):
         sha, msg = rec.split("\x00", 1)
         for k, rx in RX.items():
-            m = rx.search(msg)
-            if m and (f"commit {sha}", m.group(0)) not in ALLOW:
-                hits.append((k, f"commit {sha}", m.group(0)))
+            for matched in matches(rx, msg):
+                if (f"commit {sha}", matched) not in ALLOW:
+                    hits.append((k, f"commit {sha}", matched))
     return hits
 
 
@@ -233,10 +250,9 @@ def history():
                 for obj in objs:
                     for ed in full(obj["userContentEdits"], "edits", obj["url"]):
                         for k, rx in RX.items():
-                            m = rx.search(ed.get("diff") or "")
-                            if m and not ("/pull/" in obj["url"] and m.group(0) == "NewGraphEnvironment/sred") \
-                                    and not (obj["url"].endswith("/issues/20") and m.group(0) == "m1"):
-                                hits.append((k, f"{obj['url']} (revision {ed['editedAt']})", m.group(0)))
+                            for matched in matches(rx, ed.get("diff") or ""):
+                                if not exempt(obj["url"], matched):
+                                    hits.append((k, f"{obj['url']} (revision {ed['editedAt']})", matched))
             if not page["pageInfo"]["hasNextPage"]:
                 break
             cursor = page["pageInfo"]["endCursor"]
