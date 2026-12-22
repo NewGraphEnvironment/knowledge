@@ -1,5 +1,23 @@
 # Changelog
 
+## knowledge (development version)
+
+- The evidence gate reads a number range or a minus sign broken across a
+  line as the page prints it
+  ([\#489](https://github.com/NewGraphEnvironment/knowledge/issues/489):
+  [\#475](https://github.com/NewGraphEnvironment/knowledge/issues/475),
+  [\#471](https://github.com/NewGraphEnvironment/knowledge/issues/471),
+  [\#459](https://github.com/NewGraphEnvironment/knowledge/issues/459)).
+  `pdftotext` drops a hyphen that ends a line, so a page printing “3-”
+  and, on the next line, “6%” read as “36%”: a quote with the joined
+  number passed `scripts/0280-literature-verify.R` and one with the
+  range failed. The gate now puts the hyphen back where a number starts
+  the next line. Data row 937 of `data/literature_evidence.csv` now
+  reads “10 - 12.5 cm/s”, as its page does, its values unchanged. The
+  gate also refuses an abstract-only row whose paper is still to
+  download on the machine, and checks the seven passages
+  `research/thermal_requirements.md` quotes on every run.
+
 ## knowledge 0.20.0
 
 - A new article, [How the fish passage priorities in past reports are
