@@ -2,17 +2,18 @@
 """
 data-raw/zotero_library_triage.py
 ---------------------------------------------------------------------------
-Record, for each item the five satellite group libraries hold, whether the central
-NewGraphEnvironment group library (group 4733734) already has it, and what was decided
-for each one it does not (#13).
+Record, for each item the five satellite group libraries and the personal library hold,
+whether the central NewGraphEnvironment group library (group 4733734) already has it, and
+what was decided for each one it does not (#13, #295).
 
 WHY: the central library is the single source (CLAUDE.md, "One Zotero library is the
 source"). Five other group libraries are dormant, and before they can be retired every
 item in them that the central library lacks has to be merged into it or let go. #13's
 first count matched titles only, which reads case, punctuation and subtitle drift as
 "missing"; this script matches on the strongest evidence first:
-  pdf_md5       a live PDF of the item has the same bytes (storageHash) as a live
-                central PDF, the item's own or a standalone one
+  pdf_md5       a live PDF of the item has the same bytes (storageHash, or for a linked
+                file the md5 of the file it links to) as a live central PDF, the item's
+                own or a standalone one
   doi           the same DOI (case and any https://doi.org/ prefix ignored)
   title         the same title, lower case with everything but letters and digits removed
   title_prefix  the same title before its first colon, or its first 60 such characters,
@@ -27,6 +28,16 @@ wrong match can be overridden. Hand verdicts: `present` (under another title; li
 must name the copy, a live central item), `merge` (copy it into the central library) or
 `discard` (let it go with the library); on a hand `merge` or `discard` row library9_key is
 the script's current match, for reference. A row no longer in the libraries drops out.
+
+The personal library (#295) is read as one more library, `user` in group_id, its rows after
+the groups'. It is never retired: its summary line reads as a kept library's. Its verdicts are
+`present`, `merge` and `keep` (left where it is, as reading: decision 1 of #313), never
+`discard`, and `keep` is refused on a group row. Its library is whoever is signed in to this
+Zotero, so the script refuses a personal library holding fewer than half the personal item
+keys the file records (item keys are random, so another account's library shares none). Most
+of its PDFs are linked files (linkMode 2), found by 0270's attachment_file(). A linked file
+found nowhere would read as no file, and so a row as held, so the script stops on one unless
+KNOWN_ABSENT lists it with the reason it is absent.
 
 `present` says the central library holds a record of the work, not that it holds the
 satellite's file. central_file says that, over every stored file of the item (any type):
@@ -59,7 +70,7 @@ INPUT   ~/Zotero/zotero.sqlite, read through 0270's guarded copy (db()), so a co
         data/zotero_library_triage.csv, for the verdicts already decided, if it exists
 OUTPUT  data/zotero_library_triage.csv: group_id, item_key, item_type, pdfs, match_kind,
         library9_key, central_file, decided_by, verdict, reason; one row per live top-level item (notes and
-        annotations aside), sorted by group_id and item_key
+        annotations aside), sorted by group_id (the groups by number, then `user`) and item_key
         a count per library, match kind and verdict on stdout
         --check writes nothing and exits 1 when the file differs from what a run would write
 ---------------------------------------------------------------------------
@@ -84,11 +95,26 @@ COLS = ["group_id", "item_key", "item_type", "pdfs", "match_kind", "library9_key
 AUTO = re.compile(r"matched by (pdf_md5|doi|title|title_prefix)")
 PREFIX_MIN = 20
 VERDICTS = {"present", "merge", "discard"}
+USER = "user"                        # the personal library's group_id (#295)
+USER_VERDICTS = {"present", "merge", "keep"}
+# Linked files of the personal library that are on no disk checked, with where they were looked for (#313). Any
+# other linked file found nowhere stops the run.
+KNOWN_ABSENT = {"DBFD76TB": "not under the base attachment folder on either Mac, 2026-12-21 (#313)"}
 SAME = "same document:"
 # group id -> the date (UTC) it was retired (#251): 2796581 deleted; the account was already out of the other three,
 # whose local copies were removed that day. 2517476, a collaborator's shared group, is kept.
 RETIRED = {2769586: "2026-11-29", 2796581: "2026-11-29", 2796596: "2026-11-29", 4573988: "2026-11-29"}
 KEPT = {2517476}                     # a satellite group kept, not retired: its summary line says so (#251)
+
+
+def gsort(g):
+    """Sort key for a group_id: the groups by number, then the personal library."""
+    return (1, 0) if str(g) == USER else (0, int(g))
+
+
+def gnum(g):
+    """A group's number, or None for the personal library (never in RETIRED or KEPT)."""
+    return None if str(g) == USER else int(g)
 
 
 def norm(s):
@@ -105,11 +131,16 @@ def doi(s):
     return re.sub(r"^(https?://(dx\.)?doi\.org/|doi:\s*)", "", s)
 
 
-def items(con, lib):
+def items(con, lib, unfound=None, stubs=None, pending=None):
     """Live top-level items of one library: key, type, title, DOI, the md5 of each live PDF, and
     the md5 of each live stored file of any type.
 
-    A standalone attachment is its own row, and its own file is its PDF (or its file)."""
+    A standalone attachment is its own row, and its own file is its PDF (or its file). A linked
+    file (linkMode 2) counts as a file when 0270's attachment_file() finds it, by the md5 of its
+    bytes; the key of each one found nowhere is appended to `unfound`. Given `stubs` (the personal library), every
+    attachment of a live row is read by 0270's file_state(), by its bytes on disk: a stub Zotero holds no file for is
+    appended to `stubs`, a linked file found nowhere to `unfound`, and a stored file not readable here (a download
+    owed, or not on disk) to `pending`. A group library is read as before, by the hash Zotero recorded."""
     rows = con.execute("""
         SELECT i.itemID, i.key, t.typeName,
           (SELECT v.value FROM itemData d JOIN itemDataValues v ON v.valueID = d.valueID
@@ -125,17 +156,44 @@ def items(con, lib):
           AND (t.typeName <> 'attachment' OR self.parentItemID IS NULL)
         ORDER BY i.key""", (lib,)).fetchall()
     pdf, files = {}, {}
-    for item_id, h, ctype in con.execute("""
-        SELECT COALESCE(ia.parentItemID, ia.itemID), ia.storageHash, ia.contentType
-        FROM itemAttachments ia
-        JOIN items a ON a.itemID = ia.itemID
-        LEFT JOIN deletedItems da ON da.itemID = ia.itemID
-        WHERE a.libraryID = ? AND da.itemID IS NULL AND ia.storageHash IS NOT NULL""", (lib,)):
+    def add(item_id, h, ctype):
         files.setdefault(item_id, set()).add(h)
         if ctype == "application/pdf":
             pdf.setdefault(item_id, set()).add(h)
+    if stubs is None:
+        # A group library, read as before this branch: each live stored file by the hash Zotero recorded.
+        for item_id, h, ctype in con.execute("""
+            SELECT COALESCE(ia.parentItemID, ia.itemID), ia.storageHash, ia.contentType
+            FROM itemAttachments ia
+            JOIN items a ON a.itemID = ia.itemID
+            LEFT JOIN deletedItems da ON da.itemID = ia.itemID
+            WHERE a.libraryID = ? AND da.itemID IS NULL AND ia.storageHash IS NOT NULL""", (lib,)):
+            add(item_id, h, ctype)
+    else:
+        # The personal library: every attachment of a live row, by its bytes on disk (0270's file_state()).
+        base = z.base_attachment_path()
+        for item_id, akey, mode, path, ctype, sync, h in con.execute(z.ROW_FILES + " AND a.libraryID = ? ORDER BY a.key",
+                                                                     (lib,)):
+            state, p = z.file_state(akey, mode, path, sync, base)
+            if state == "file":
+                add(item_id, md5_file(p), ctype)
+            elif state == "stub" and not h:
+                stubs.append(akey)
+            elif state == "absent":
+                unfound.append(akey)
+            else:
+                pending.append(akey)
     return [dict(key=k, type=t, title=ti, doi=doi(d), pdf=sorted(pdf.get(i, ())), files=sorted(files.get(i, ())))
             for i, k, t, ti, d in rows]
+
+
+def md5_file(path):
+    import hashlib
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def index(central):
@@ -214,18 +272,19 @@ def ready_at_retirement(r):
 
 
 def readiness(rows, with_file):
-    """One line per group: ready to retire, or what it still holds back."""
+    """One line per group: ready to retire, or what it still holds back. The personal library is never retired, and a
+    `keep` row in it is settled."""
     out = []
-    for gid in sorted({r["group_id"] for r in rows}, key=int):
+    for gid in sorted({r["group_id"] for r in rows}, key=gsort):
         g = [r for r in rows if r["group_id"] == gid]
         back = {"to merge": sum(r["verdict"] == "merge" for r in g),
                 "with a file to carry or decide": sum(r["verdict"] == "present" and not held(r, with_file) for r in g),
                 "undecided": sum(not r["verdict"] for r in g)}
-        if int(gid) in RETIRED:
-            out.append(f"group {gid}: retired {RETIRED[int(gid)]}")
+        if gnum(gid) in RETIRED:
+            out.append(f"group {gid}: retired {RETIRED[gnum(gid)]}")
             continue
-        kept = "kept, " if int(gid) in KEPT else ""
-        out.append(f"group {gid}: " + kept + (("every row held" if kept else "ready to retire") if not any(back.values())
+        kept = "kept, " if gnum(gid) in KEPT or str(gid) == USER else ""
+        out.append(("personal library: " if str(gid) == USER else f"group {gid}: ") + kept + (("every row held" if kept else "ready to retire") if not any(back.values())
                                               else "holds back " + ", ".join(f"{n} {k}" for k, n in back.items() if n)))
     return out
 
@@ -257,6 +316,14 @@ def main():
 
     con = z.db()
     libs = con.execute("SELECT groupID, libraryID FROM groups ORDER BY groupID").fetchall()
+    libs.append((USER, z.personal_library(con)))
+    # The personal library is whoever is signed in: hold it to the item keys this file records for it.
+    mine = {k for g, k in prior if g == USER}
+    if mine:
+        live = {it["key"] for it in items(con, libs[-1][1], [], [], [])}   # the population the rows come from: trashed items out
+        if len(mine & live) * 2 < len(mine):
+            sys.exit(f"this Zotero's personal library holds {len(mine & live)} of the {len(mine)} personal items "
+                     f"{os.path.relpath(OUT, ROOT)} records: another account is signed in, or the library was emptied")
     lib_of = dict(libs)
     if CENTRAL not in lib_of:
         sys.exit(f"group {CENTRAL} is not in this Zotero database")
@@ -265,7 +332,7 @@ def main():
     if still:
         sys.exit(f"group(s) {', '.join(map(str, still))} are listed in RETIRED but this Zotero database still holds "
                  "them: retire them in Zotero and let it sync, or take them out of RETIRED")
-    carried = [r for (g, _), r in prior.items() if int(g) in RETIRED]
+    carried = [r for (g, _), r in prior.items() if gnum(g) in RETIRED]
     # Any other satellite group this database lacks (not synced here, or left) would drop every row and hand
     # verdict of it from the file; refuse instead.
     gone = sorted({g for g, _ in prior} - {str(g) for g in lib_of} - {str(g) for g in RETIRED})
@@ -287,11 +354,11 @@ def main():
             print(f"WARNING: retired {r['group_id']} {r['item_key']}: its central copy {r['library9_key']} no longer "
                   "holds a stored file", file=sys.stderr)
 
-    rows, titles = [], []
+    rows, titles, unfound, stubs, pending = [], [], [], [], []
     for gid, lib in libs:
         if gid == CENTRAL:
             continue
-        for it in items(con, lib):
+        for it in items(con, lib, unfound, stubs if gid == USER else None, pending):
             kind, k9, cands = match(it, idx)
             old = prior.get((str(gid), it["key"]), {})
             who = old.get("decided_by", "script") or "script"
@@ -320,27 +387,42 @@ def main():
                 verdict, reason = ("present", f"matched by {kind}") if kind != "none" else ("", "")
             if kind == "none":
                 titles.append((gid, it["key"], it["type"], len(it["pdf"]), it["title"] or ""))
-            if verdict and verdict not in VERDICTS:
-                sys.exit(f"{gid} {it['key']}: verdict '{verdict}' is not one of {sorted(VERDICTS)}")
+            allowed = USER_VERDICTS if gid == USER else VERDICTS
+            if verdict and verdict not in allowed:
+                sys.exit(f"{gid} {it['key']}: verdict '{verdict}' is not one of {sorted(allowed)}")
             rows.append(dict(group_id=gid, item_key=it["key"], item_type=it["type"], pdfs=len(it["pdf"]),
                              match_kind=kind, library9_key=k9, central_file=central_file(it, cands, idx),
                              decided_by=who, verdict=verdict, reason=reason))
     rows += [{**{c: r[c] for c in COLS}, "group_id": int(r["group_id"])} for r in carried]   # as the live rows hold it
-    rows.sort(key=lambda r: (int(r["group_id"]), r["item_key"]))
+    rows.sort(key=lambda r: (gsort(r["group_id"]), r["item_key"]))
 
+    stray = sorted(set(KNOWN_ABSENT) - set(unfound))
+    if stray:
+        sys.exit(f"KNOWN_ABSENT lists {', '.join(stray)}, which is not a linked file found nowhere: take it out")
+    if pending:
+        sys.exit(f"{len(pending)} stored file(s) of the personal library are not readable here ({', '.join(pending[:10])}): "
+                 "a download is owed or the file is not on disk; let Zotero download them, then run again")
+    lost = sorted(set(unfound) - set(KNOWN_ABSENT))
+    if lost:
+        sys.exit(f"{len(lost)} linked file(s) resolve nowhere ({', '.join(lost[:10])}): their items would read as "
+                 "holding no file, and so as held; find them under the base attachment folder (0270's "
+                 "base_attachment_path()), or list each in KNOWN_ABSENT with where it was looked for")
     out = render(rows)
     counts = {}
     for r in rows:
         k = (r["group_id"], r["match_kind"], r["verdict"] or "undecided")
         counts[k] = counts.get(k, 0) + 1
-    for (gid, kind, verdict), n in sorted(counts.items()):
+    for (gid, kind, verdict), n in sorted(counts.items(), key=lambda kv: (gsort(kv[0][0]), kv[0][1:])):
         print(f"{gid}\t{kind}\t{verdict}\t{n}")
     print(f"{sum(r['verdict'] == 'present' and not held(r, idx['with_file']) for r in rows)} `present` items are not held: a file the "
           "central library has no copy of and no same-document verdict, or a same-document verdict whose central copy "
           "holds no stored file")
     for line in readiness(rows, idx["with_file"]):
         print(line)
-    print(f"{len(rows)} items in {len(libs) - 1} live and {len({r['group_id'] for r in carried})} retired libraries; "
+    print(f"{len(unfound)} linked file(s) resolve nowhere, each listed in KNOWN_ABSENT; {len(stubs)} stored "
+          f"attachment(s) of the personal library are stubs with no file ({', '.join(stubs)})")
+    print(f"{len(rows)} items in {len(libs) - 1} live libraries (the personal library among them) and "
+          f"{len({r['group_id'] for r in carried})} retired libraries; "
           f"{sum(r['match_kind'] == 'none' for r in rows)} unmatched, "
           f"{sum(not r['verdict'] for r in rows)} undecided")
     if args.titles:
