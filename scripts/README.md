@@ -642,6 +642,13 @@ Seeds `data/life_history_timing.csv` from the fish-passage reporting template's
   NuSEDS date is made of and tests the candidate edge rules; both read the set through `data-raw/nuseds_dates_read.R`.
 - `data-raw/segment_window_flow.R` reads every complete window onto every FWA segment of its group (#42; ignored
   `data/flow_window/`); rerun it after a timing change.
+- `data-raw/segment_low_flow_flag.R` (#448) holds the upper Bulkley mainstem above the Morice to its 1 m³/s September
+  migration need: September at every BULK gauge of `data/window_low_flow_gauges.csv`, how often it runs under the need
+  at the Bulkley near Houston (08EE003), and each reach segment's class in a normal, typical and dry year on both of
+  wet's flows, as published and scaled to the gauge. It needs the database, HYDAT at the release
+  `data/window_low_flow_run.csv` names (`HYDAT=`), and stops unless it reproduces the window-mean figures of the
+  tracked chinook spawning rows of BULK's gauges; `LOG=` writes its log. `research/segment_low_flow.md` is the
+  write-up.
 - `data-raw/chinook_window_evidence.R`, then `data-raw/chinook_window_tune.R` (#226): the published evidence copied
   into ignored `data/fdis/derived_window/` with the rearing window's flow on every visit and a walk to the first
   river by its spawning-window flow (the first needs the database; `0310` is not run), then chinook rearing tuned on
@@ -786,9 +793,11 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   variable, and its validation; its flow claim and any validation claimed are each quoted. It holds no
   threshold values: a model's thresholds are the evidence rows carrying its `model_id`.
 - `0280` is the gate. Every key must name one live item in the group library with a PDF on disk. Every quote
-  must be found in that PDF: normalized text, the numbers of a table cell on one page, or an OCR of a scan,
+  must be found in that PDF: normalized text (`pdftotext`'s reading order, with the hyphens it drops at a line's end put
+  back where a number starts the next line, #475), the numbers of a table cell on one page, or an OCR of a scan,
   cached in `data/rag/ocr/` and keyed to the PDF's md5, so an `ocr` row is bound to the file it was quoted
-  against. Registry quotes (flow and validation) are checked the same way. The `model_id`
+  against. An abstract-only row fails once its item has a PDF, one still to download on this machine included (#471).
+  Registry quotes (flow and validation) are checked the same way. The `model_id`
   link must hold both ways on model × species × stage × life-history form: no tagged evidence row without a registry row, and no
   registry row without a tagged evidence row. Every timing-table source must resolve, and every species ×
   parameter cell in its `COVERAGE` list must have a row, and every species × cell of its `THERMAL` grid

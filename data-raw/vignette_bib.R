@@ -1,8 +1,8 @@
 # data-raw/vignette_bib.R
 # ---------------------------------------------------------------------------
 # The references of `vignettes/tuning-chinook-rearing.Rmd`, `vignettes/tuning-method.Rmd` (#93),
-# `vignettes/tuning-stream-splits.Rmd` (#149), `vignettes/tuning-bayesian-practice.Rmd` (#204) and
-# `vignettes/tuning-outcomes.Rmd` (#291), written from Zotero so
+# `vignettes/tuning-stream-splits.Rmd` (#149), `vignettes/tuning-bayesian-practice.Rmd` (#204),
+# `vignettes/tuning-outcomes.Rmd` (#291) and `vignettes/planning-method.Rmd` (#1), written from Zotero so
 # each article builds where Zotero is not
 # (pkgdown in CI). Issue #79.
 #
@@ -31,10 +31,10 @@
 #     abstract, keywords, access and original dates; the committed file keeps none of them. A timestamp date
 #     (`2024-01-01T12:42:29Z`) is cut to its day.
 #
-# INPUT:  the five articles, inst/vignette-data/chinook_rearing.rds (meta$versions), and Zotero running
+# INPUT:  the six articles, inst/vignette-data/chinook_rearing.rds (meta$versions), and Zotero running
 #         with Better BibTeX, synced with the group library
 # OUTPUT: vignettes/tuning-chinook-rearing.bib, vignettes/tuning-method.bib, vignettes/tuning-stream-splits.bib,
-#         vignettes/tuning-bayesian-practice.bib, vignettes/tuning-outcomes.bib
+#         vignettes/tuning-bayesian-practice.bib, vignettes/tuning-outcomes.bib, vignettes/planning-method.bib
 # RUN:    Rscript data-raw/vignette_bib.R   (from the repo root, after any change to the article's citations)
 # ---------------------------------------------------------------------------
 library_id <- 9   # Zotero's local id of the NewGraphEnvironment group library (group 4733734)
@@ -149,3 +149,5 @@ bib_write("vignettes/tuning-stream-splits.Rmd", "vignettes/tuning-stream-splits.
 bib_write("vignettes/tuning-bayesian-practice.Rmd", "vignettes/tuning-bayesian-practice.bib", all_tools = FALSE)
 # the outcomes article, the hub of what the tuning found (#291)
 bib_write("vignettes/tuning-outcomes.Rmd", "vignettes/tuning-outcomes.bib", all_tools = FALSE)
+# the planning-method article (#1), which cites no tool
+bib_write("vignettes/planning-method.Rmd", "vignettes/planning-method.bib", all_tools = FALSE)

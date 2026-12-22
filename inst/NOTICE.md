@@ -49,13 +49,16 @@ The daily flows behind `data/window_low_flow_gauge_years.csv` and `data/window_l
 and each gauge's summary, with the station's name, location and drainage area), the log
 `scripts/logs/flow_window/*_window_low_flow.txt` and the figures in `research/window_low_flow.md` are Environment and
 Climate Change Canada's National Water Data Archive (HYDAT, the release named in `data/window_low_flow_run.csv`), read
-by `data-raw/window_low_flow.R` (#227). The archive's historical station data are the Water Survey of Canada's, whose
+by `data-raw/window_low_flow.R` (#227); and the September figures in `data/segment_low_flow_gauges.csv`, the log
+`scripts/logs/flow_window/*_segment_low_flow_flag.txt` and the gauge figures in `research/segment_low_flow.md`, read
+by `data-raw/segment_low_flow_flag.R` (#448). The archive's historical station data are the Water Survey of Canada's, whose
 [catalogue record](https://open.canada.ca/data/en/dataset/ef2161a8-b01d-4dfb-ad00-1a70f7c4073b) covers its historical
 data at over 7,600 stations. Contains information licensed under the
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada). Where each gauge sits in
 `data/window_low_flow_gauges.csv` (`gauge_wsg` and `in_group`, from the watershed groups; `snap_accepted` and `lake`,
 from the stream network, watersheds and lakes, by `wet::wet_station_snap()`) is derived from the BC Freshwater Atlas,
-under the Open Government Licence - British Columbia (above).
+under the Open Government Licence - British Columbia (above), as are `on_reach` in `data/segment_low_flow_gauges.csv`
+and the upper Bulkley reach `data/segment_low_flow_reach.csv` measures (the Bulkley's and the Morice's blue lines).
 
 ## BC Geographical Names
 
@@ -88,7 +91,8 @@ work under this repository's licence.
 
 `data/literature_evidence.csv` and `data/ip_model_registry.csv` quote short passages from the papers and reports
 each row cites, and the bull trout, grayling and coho life history files of `research/` (`research/README.md` lists them),
-`research/coho_upper_fraser.md` and `research/kokanee_sockeye.md` the passages each statement cites, so that every value and statement can be checked against its source. The quoted
+`research/coho_upper_fraser.md`, `research/kokanee_sockeye.md`, `research/segment_low_flow.md` and
+`research/thermal_requirements.md` the passages they quote, so that every value and statement can be checked against its source. The quoted
 text remains its authors'.
 
 ## Provincial Stream Crossing Information System (PSCIS)
@@ -100,7 +104,9 @@ report-corpus scripts ran (`scripts/0100`). They are incidental, not a distribut
 licence is "Access Only", and the current layers come from the catalogue. The package does not ship them, and
 `knw_pscis_pull()` reads PSCIS from the user's own database. `data-raw/pscis_gradient_check.R` reads the assessments
 from the same database and tracks aggregates only (`scripts/logs/habitat/*_pscis_gradient_check.txt`,
-`research/field_gradient.md`); its per-crossing table stays in the ignored `data/pscis_gradient/`.
+`research/field_gradient.md`); its per-crossing table stays in the ignored `data/pscis_gradient/`. The planning-method
+article's bundle, `inst/vignette-data/planning_method.rds`, carries counts of rows matched to PSCIS crossings and how
+far they lie from the positions their reports printed, never a crossing's id or position.
 
 ## Fish Data Submission template labels
 
@@ -119,7 +125,8 @@ The terms for redistributing these files are open in
 - **EcoCat fish data submissions**: `data/<wsg>/fiss_*` and the tables built from them, `data/fiss_*.csv`,
   `data/gr_use_workbook.csv`, `data/nfc.gpkg` and the counts in `data/nfc_coverage.gpkg`.
 - **EcoCat report text**: the `priority_*` files, `data/priority_farmed_all.csv`, `data/rag_priorities.*`,
-  `data/corpus_tags.csv`, the `context_*.md` files and `data/pine/reports_found.md`.
+  `data/corpus_tags.csv`, the `context_*.md` files and `data/pine/reports_found.md`; and the counts of the first two
+  in `inst/vignette-data/planning_method.rds`, which name no crossing, stream or position.
 - **bcfishpass**: `data/pine/gnis_seed_ambiguity.csv` and `data/pine/priority_pine_enriched.csv`; and the example
   parameter sets' chinook thresholds and per-group methods in `data/tune/parameter_sets/`, which
   `data-raw/parameter_sets_read.R` copies from bcfishpass's `parameters/` and the tables scored from them (#276).
@@ -129,7 +136,11 @@ The terms for redistributing these files are open in
   counts by group and source, never the reaches, beside each group's chinook presence from bcfishpass's
   `data/wsg_species_presence.csv` (#323). The file is bcfishpass database content, and most of its
   chinook length is the Pacific Salmon Foundation's spawning lines, whose own terms were not found.
-- **Modelled flows** (PCIC's, through wet) carried on the segments in `inst/vignette-data/bulk_segments.rds`.
+- **Modelled flows** (PCIC's, through wet) carried on the segments in `inst/vignette-data/bulk_segments.rds`; and
+  wet's two September flows on the upper Bulkley's Atlas segments behind the km by class in
+  `data/segment_low_flow_reach.csv`, the log `scripts/logs/flow_window/*_segment_low_flow_flag.txt` and
+  `research/segment_low_flow.md`, which also give the ratio of each modelled flow to the gauge's at one segment, and
+  the figures from them that `research/window_low_flow.md` and `NEWS.md` repeat (#448).
 - **EcoCat spatial data**: Hagen et al. 2026's Arctic grayling critical-habitat segments (EcoCat report 65150), read by
   `data-raw/grayling_segments.R` into the aggregates in `scripts/logs/habitat/*_grayling_segments.txt` and
   `research/grayling_habitat.md`; the layer itself is not tracked.
