@@ -42,9 +42,13 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/v0.20.2/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="knowledge-development-version">knowledge (development version)<a class="anchor" aria-label="anchor" href="#knowledge-development-version"></a></h2>
+<ul><li>A commit that changes no row no longer puts the workbook parser’s site GeoPackages out of step with a rerun (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/449" class="external-link">#449</a>). <code>0220</code> dated each one’s <code>gpkg_contents.last_change</code> from the last commit touching the script, its inputs or any file under <code>R/</code>, so such a commit left the committed files a date field apart from a rerun. It now writes one fixed date, the one the committed files already carry, so no stored file changes; the date no longer says which code built a file. <code>0225</code> is unchanged.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.20.2" id="knowledge-0202">knowledge 0.20.2<a class="anchor" aria-label="anchor" href="#knowledge-0202"></a></h2>
 <ul><li>The baselines register names <code>link</code> 0.107.0 on its three rows that still read <code>proposed</code> (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/462" class="external-link">#462</a>): grayling rearing to 5.49 % and spawning from 3 m, and chinook rearing from a mean annual discharge of 0.5 m³/s, which <code>link</code>’s <code>default</code> has held since that release. <code>tests/testthat/test-baselines-register.R</code> now holds them to <code>link</code>’s <code>default</code> at that tag. The chinook rearing page (<code>research/tuning/chinook_rearing.md</code>) says <code>link</code> holds the floor and still sizes rearing by width, and the research files that called the three values proposed or gave the earlier values as <code>link</code>’s say so too, bar <code>research/chinook_stream_size.md</code>, which another change rewrites; the retune results stay as dated records.</li>
