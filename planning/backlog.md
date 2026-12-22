@@ -289,7 +289,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 25 | #309 | 35: coho life history (1 issue; batch 36 left unplaced at the gate, recorded in #309's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/445 | P | 13, 20, 22, 23, 24, 29, 30, 31, 32, 34, 39 | opus |
 | - [x] 26 | #310 | 37: low flow in life-stage windows (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/450 | Q | 13, 20, 22, 23, 25, 29, 30, 31, 32, 47 | opus |
 | - [x] 27 | #312 | 38, 39, 41: articles as hubs and spokes, the planning-method article, the terms a readability pass finds, where each network cuts (4 issues; #1 of batch 38 left unplaced at the gate, recorded in #1's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/457 | R | 13, 20, 22, 23, 25, 26, 29, 32 | fable then opus |
-| - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34, 35, 36, 39, 40, 42, 45, 53 | opus |
+| - [x] 28 | #313 | 40: personal Zotero library triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/485 | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34, 35, 36, 39, 40, 42, 45, 53 | opus |
 | - [x] 29 | #343 | 42: research files folded, the second PR (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/364 | I | 31 | sonnet |
 | - [x] 30 | #344 | 43: research files folded, the last PR (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/378 | T | 29, 31 | sonnet |
 | - [x] 31 | #342 | 44: research files re-verified (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/356 | U | — | sonnet |
@@ -317,7 +317,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 53 | #452 | 72, 73: a build checks an upload's file is on disk; `fraser`'s 68 scans OCRed (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/472 | W | 50 | sonnet |
 | - [ ] 54 | #453 | 36: upper Fraser coho records (2 issues; left unplaced at move 25's gate) | open | P | 26, 27, 28 | opus |
 | - [ ] 55 | #465 | 74: evidence rows: row 1027's note and the coho follow-ups (2 issues) | open | AD | — | opus |
-| - [ ] 56 | #449 | 76: `0220`'s stamp on the parser's own files (1 issue) | open | Y | — | sonnet |
+| - [x] 56 | #449 | 76: `0220`'s stamp on the parser's own files (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/478 | Y | — | sonnet |
 | - [x] 57 | #447 | 77: `0150` holds the PDF reader on build and update (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/479 | W | — | sonnet |
 | - [x] 58 | #448 | 78: low flow on segments (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/481 | Q | — | fable then opus |
 | - [x] 59 | #1 | 79: the planning-method article (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/488 | R | 27 | opus |
@@ -935,7 +935,7 @@ Gate: rebuild the bundle with this move, on the database's host against the publ
 
 ### 40. Personal Zotero library triaged
 
-- [ ] Carried by move 28, #313
+- [x] Carried by move 28, #313 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/485)
 
 #295 (split from move 21): triage the personal library's items against the central library as the group libraries
 were, its 11 several-PDF items from #126 and its fish passage collection among them, then carry out the `merge`
@@ -1747,7 +1747,7 @@ region. Members: #454, #455.
 
 ### 76. `0220`'s stamp on the parser's own files
 
-- [ ] Carried by move 56, #449
+- [x] Carried by move 56, #449 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/478)
 
 #449 (filed 2026-12-16 from move 43): `0220` stamps a group's GeoPackage with the last commit touching the script, all
 of `R/`, the codes table, the seen list and the group's fetch files, so any commit under `R/` moves the stamp and the

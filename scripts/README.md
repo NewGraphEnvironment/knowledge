@@ -190,9 +190,10 @@ data-raw/store_key_map.R  read fraser's documents from its item record, with eac
        removing an override leaves the held value, #216)
 0275  carry out data/zotero_attachment_verdicts.csv on the group's attachments   --dry-run first, then live
       (merge an item's report parts into one PDF, keep one copy, split a separate document to its own item, #126, #151)
-0276  carry data/zotero_library_merges.csv out of the satellite libraries into the group   --dry-run first, then live
-      (copy each `merge` item, upload the files a `present` item's central copy lacks, #251; run where Zotero holds
-       every satellite group, then data-raw/zotero_library_triage.py once Zotero has synced)
+0276  carry data/zotero_library_merges.csv out of the satellite and personal libraries into the group   --dry-run first, then live
+      (copy each `merge` item, upload the files a `present` item's central copy lacks, file a central copy in a
+       collection, #251, #313; --only naming the rows to run, since the retired groups' rows fail here; run where
+       Zotero holds their libraries, then data-raw/zotero_library_triage.py once Zotero has synced)
 0150  ACTION=build STORE=habitat_modelling COLLECTIONS="U9ZCZ6RN,RXNFPBPH,VHWEK6RE,GELFSUTU,9U54XAND,SW2RXUJC,DQP29KU7,X29BX4U8,W4425VK5,545K8HP4,ZPUIT73I,RFMHD7P5"
       (habitat_modelling, chinook, bull_trout, grayling, species, temperature, wedzin_kwa_chinook, hydrology, the
       two salmon collections, coho (#284) and sockeye_kokanee (#304), by key)            then ACTION=push
@@ -516,8 +517,9 @@ fishless. Run on five groups (PINE, COTR, UNTH, LNTH, UPCE; #5).
   were seen is NFC, with `nfc_source = "seen"` unless a no-fish entry was also made there ("submitted"), and `fish_seen`
   marks every site where fish were seen. `0220` refuses
   uncommitted changes to its script, the package code under `R/` (all of it: `load_all()` sources it), the codes table, the seen list and the group's fetch
-  log, manifest and reports file, and pins the GeoPackage's `last_change` to the last commit touching them, so a rerun on
-  unchanged workbooks writes the same bytes (#402); commit parser work before running it.
+  log, manifest and reports file (#402); commit parser work before running it. The GeoPackage's `last_change` is one
+  fixed date (#449), so no commit moves it and a rerun that builds the same rows writes the same bytes on one
+  sf/GDAL/SQLite build and one database. The date says nothing about which code built the file; git history does.
   Writes `fiss_xls_parse_log.csv` (one row per workbook × step, with a `status` naming why a step
   yielded nothing: no_sheet_match for tissue-data and summary workbooks, no_header, no_rows …,
   plus `header_row` and the edition `banner`), then the site tables, then `fiss_xls_reconcile.csv`.
@@ -759,17 +761,22 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   A `replace` of a scan that an evidence row quotes is followed by a `0280` run, because the replacement is other
   bytes and an `ocr` row's text is the OCR of that file (#308: three OCRed replacements failed 42 rows until each
   was re-quoted to what the new file prints).
-- `0276` empties the five satellite group libraries into the central one, so they can be retired (#251, #273). It
+- `0276` empties the five satellite group libraries into the central one, so they can be retired (#251, #273), and
+  carries what the personal library holds that the central library should (#295, #313). It
   reads `data/zotero_library_merges.csv`, one row per satellite item: `copy` takes a `merge` verdict of
   `data/zotero_library_triage.csv` into the central collection `collection_key`, by its library and item key (never
   its citation key, which is not unique across libraries), with no tags; `upload` carries the files a `present`
-  item's central copy (`library9_key`) lacks. Each uploads every stored file of the item with its own content type,
+  item's central copy (`library9_key`) lacks; `file` adds a `present` item's central copy to `collection_key`. A
+  standalone attachment has no record to copy, so its `copy` row's `fields` (JSON, `0275`'s `split` convention) gives
+  the record, read from the file, and the file becomes its child. A personal row's linked files count as stored files,
+  found by `0270`'s `attachment_file()`. Each uploads every stored file of the item with its own content type,
   or the attachment keys `files` names, with `why` saying the rest need not be kept; it never puts a second PDF on a
-  central item. Each item it touches gets a child note naming the satellite group and item by id. It refuses a
+  central item. Each item it touches gets a child note naming the satellite group (or the personal library) and item by
+  id, never an account. It refuses a
   `merge` verdict with no row. A copy already made is finished, not skipped, and the triage row is written only once
   the item's files are held: a copied row becomes a `hand` `present` naming the copy, and a row carrying only some
   files one whose reason starts `same document:`. Run `data-raw/zotero_library_triage.py` after Zotero has synced:
-  its summary prints, per group, whether it is ready to retire.
+  its summary prints, per group, whether it is ready to retire, and for the personal library what it still holds back.
 - `data/literature_evidence.csv` has one row per value a source gives: species, stage, form, variable, the
   model parameter it bears on, bound, value, unit, `metric`, kind, region, key, page, verbatim quote,
   `quote_source`, scale, cited source and `model_id`. `kind = none` records a search that found nothing.
