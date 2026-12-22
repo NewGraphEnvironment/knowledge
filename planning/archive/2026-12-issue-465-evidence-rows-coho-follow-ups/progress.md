@@ -81,12 +81,12 @@ mandate; the merge stays with me.
 ```
 
 ## Phase 1, 2026-12-21 to 2026-12-22
-- Completed: the plan-gate answer (b) recorded; members FREE; `0280 ONLY=research` and its proofs (cea7b3e8); row 1027's
-  note (698911e3); four coho works filed and row 1305 (810351c8); the research files (978bf4de); drafting notes
-  (926a8882); the full gate (8c692478); both stores updated (a01ead96) and, on the owner's word, pushed (93921f67); main
-  merged (bdf8d5c3) and the gate rerun on it (a720f63e); NEWS (1a1ad28b); tests and the public sweep (56000ad7);
-  CRLF kept in data/coho_additions.csv (72919d0d); `/code-check branch`, four rounds ending on an enumeration of 46
-  places (421cc91d, 23f8f11e, 6154c87b, verdict 8524ffa8).
+- Completed: the plan-gate answer (b) recorded; members FREE; `0280 ONLY=research` and its proofs (b7214af5); row 1027's
+  note (43c985f4); four coho works filed and row 1305 (20ddcb56); the research files (f4c68c53); drafting notes
+  (eb122804); the full gate (cace4b59); both stores updated (fb7f6080) and, on the owner's word, pushed (a8bdde10); main
+  merged (e30eae49) and the gate rerun on it (69feb02d); NEWS (a70482dd); tests and the public sweep (349fe49d);
+  CRLF kept in data/coho_additions.csv (2313c32f); `/code-check branch`, four rounds ending on an enumeration of 46
+  places (886943b4, 8b5c1dc7, e4faaab8, verdict 3973fb74).
 - Issues filed: #492 (evidence rows relaying Brett 1952 and Konecki et al. 1995), #493 (coho_spawning's return timing
   against Fraser et al. 1983).
 - Next: archive, then the PR.
