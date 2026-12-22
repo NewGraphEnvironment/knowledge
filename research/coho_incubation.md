@@ -34,15 +34,15 @@ Through the winter: months, set by temperature. Sandercock's review:
 
 > "The length of time required for eggs to incubate in the gravel is largely dependent on temperature. The colder the temperature (down to almost freezing), the slower the developmental rate of the embryo and the longer the time to hatching." (sandercock1991LifeHistory, p. 414)
 
-In the Big Qualicum River (east Vancouver Island), Fraser et al. 1983 measured the time in the gravel and the heat it
-took. Sandercock relays the total as spawning to emergence:
+In the Big Qualicum River (east Vancouver Island), Fraser et al. 1983 reported how long the eggs incubated and the heat it
+took. Sandercock relays both as time in the gravel, the total as spawning to emergence:
 
 > "For coho of the Big Qualicum River, Fraser et al. (1983) found that the total heat requirement for incubation in gravel (spawning to emergence) was 1036 ± 138 degree (°C) days accumulated temperature units, which is the sum of the number of degrees (°C) over zero (of the incubation water) accumulated on a daily basis." (sandercock1991LifeHistory, p. 414)
 
 > "The Big Qualicum River coho eggs and alevins were in the gravel ... from December until May for an average of 167 days (range 149-188 d)." (sandercock1991LifeHistory, p. 414)
 
-Fraser et al.'s period runs from the median spawning date to the median date of fry migration past a
-counting site (data row 1305). That is not emergence, so the row fills no to-emergence cell, and data rows 664 and 665
+Fraser et al.'s period, for both figures, runs from the median spawning date to the median date of fry migration
+past a counting site (data row 1305). That is not emergence, so the row fills no to-emergence cell, and data rows 664 and 665
 still record no coho degree-days to hatch or to emergence. Data row 1122 is Carnation Creek's model of emergence date from
 February and March stream temperatures, and rows 1127 and 1138 tie earlier emergence there to warmer water.
 
