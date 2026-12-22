@@ -127,7 +127,7 @@ No plan gate ran in this pane. These are mechanism, decided while planning (2026
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
@@ -136,4 +136,4 @@ No plan gate ran in this pane. These are mechanism, decided while planning (2026
 - [ ] Each number in the two research files read back from a committed log
 - [ ] The public sweep (`data-raw/public_sweep.py`) clean on the tree and the branch's commit messages. It skips
       `scripts/logs/`, so search the new files there for home paths, host names and project names as well
-- [ ] `lintr` adds nothing against `origin/main`; `R CMD build` ships none of the new `data/` files
+- [x] `lintr` adds nothing against `origin/main`; `R CMD build` ships none of the new `data/` files

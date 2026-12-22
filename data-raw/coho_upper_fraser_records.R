@@ -229,24 +229,28 @@ if (anyDuplicated(smp$id_lab)) stop("a sample's coho wells disagree on its site,
 smp <- smp[order(smp$id_lab), , drop = FALSE]
 stopifnot(!anyNA(smp$utm_zone), !anyNA(smp$easting), !anyNA(smp$northing), all(smp$utm_zone %in% 7:11))
 # the nearest mapped stream (999 codes are unplaced lines); the 20 nearest by the index, then the exact order
-near <- do.call(rbind, lapply(seq_len(nrow(smp)), function(i) DBI::dbGetQuery(con, "
+nearest <- "
   WITH p AS (SELECT ST_Transform(ST_SetSRID(ST_MakePoint($1, $2), $3::int), 3005) AS geom),
   k AS (SELECT s.linear_feature_id, s.watershed_group_code, s.gnis_name, s.wscode_ltree::text AS wscode,
                s.localcode_ltree::text AS localcode, ST_Distance(s.geom, p.geom) AS distance_m
         FROM whse_basemapping.fwa_stream_networks_sp s, p
         WHERE NOT s.wscode_ltree <@ '999'::ltree
         ORDER BY s.geom <-> p.geom LIMIT 20)
-  SELECT * FROM k ORDER BY distance_m, linear_feature_id LIMIT 1",
-  params = list(smp$easting[i], smp$northing[i], 26900L + as.integer(smp$utm_zone[i])))))
+  SELECT * FROM k ORDER BY distance_m, linear_feature_id LIMIT 1"
+near <- do.call(rbind, lapply(seq_len(nrow(smp)), function(i) {
+  DBI::dbGetQuery(con, nearest, params = list(smp$easting[i], smp$northing[i], 26900L + as.integer(smp$utm_zone[i])))
+}))
 DBI::dbDisconnect(con)
 stopifnot(nrow(near) == nrow(smp))
 smp <- cbind(smp, near)
 check_placed("eDNA samples", smp$id_lab, smp$wscode, smp$localcode)
 smp <- smp[upstream(smp$wscode, smp$localcode), , drop = FALSE]
-droplets <- function(target, f) vapply(smp$id_lab, function(i) {
-  n <- e$positives[e$id_lab == i & e$target %in% target]
-  if (length(n)) as.integer(f(n)) else NA_integer_
-}, integer(1), USE.NAMES = FALSE)
+droplets <- function(target, f) {
+  vapply(smp$id_lab, function(i) {
+    n <- e$positives[e$id_lab == i & e$target %in% target]
+    if (length(n)) as.integer(f(n)) else NA_integer_
+  }, integer(1), USE.NAMES = FALSE)
+}
 detect_min <- 4L   # the lab's rule: positive droplets summed over a sample's wells, retest included
 smp$n_co <- droplets("COHO", sum)
 smp$max_co <- droplets("COHO", max)
