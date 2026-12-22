@@ -3,14 +3,15 @@
 # tests/testthat/test-literature_verify.R can reach them.
 #
 # WHY THE TEXT IS REPAIRED (#475). pdftotext's default output, the reading order a `text` quote is matched on, drops a
-# hyphen that ends a line and joins the next line to it, so a page that prints "3-" and, on the next line, "6%" reads
-# "36%". The hyphen is gone before the gate sees it, so a quote carrying the joined number passed and one carrying the
-# range failed. pdftotext's -bbox-layout output prints the same characters in the same order and keeps the hyphen, so it
-# says where one belongs. It is not read in place of the default, because it splits words at a superscript ("oC") and
-# orders the cells of some tables differently.
+# hyphen that ends a line, and where no space came before it joins the next line on. So a page that prints "3-" and, on
+# the next line, "6%" reads "36%", and one that prints "as low as -" and "40" reads "as low as 40". The hyphen is gone
+# before the gate sees the text, so a quote with the false number passed and one with the page's failed. pdftotext's
+# -bbox-layout output prints the same characters in the same order and keeps the hyphen, so it says where one belongs.
+# It is not read in place of the default, because it splits words elsewhere, at a superscript for one ("oC").
 #
-# Only a hyphen between two digits is put back. A word's is left to the gate's own two readings, and so is one after a
-# unit: "49%-" and "58%" still read "49%58%", which makes no false number.
+# Only a hyphen that ends a line of text and has a number (".5" too) starting the next line is put back. Before a letter
+# it is a broken word's, or one like "10-" / "fold" that reads "10fold"; before any other sign, "3-" / "<6" reads "3<6".
+# Neither makes a false number. A hyphen alone on its line is an axis tick or an empty cell, not the next number's sign.
 
 # Dashes other than "-", and the soft hyphen, as escapes. In a character class "-" goes after them, last: first, it
 # reads as the start of a range.
@@ -44,35 +45,37 @@
   out
 }
 
-# `pages`, the default output one string per page, with the hyphens it dropped between two digits put back where `box`,
-# the same pages from .knw_box_text(), has them at a line's end. A place is found by counting the characters that are
-# neither a space nor a dash, which the two outputs share. Where a page holds such a hyphen and those characters differ,
-# the place cannot be found: the page is emptied, so no quote on it passes, and a message names it. `label` names the
-# file in messages.
-.knw_range_restore <- function(pages, box, label = "the PDF") {
+# `pages`, the default output one string per page, with each hyphen put back that `box`, the same pages from
+# .knw_box_text(), has at the end of a line of text with a number starting the next. A place is found by counting
+# the characters that are neither a space nor a dash, which the two outputs share: the hyphen goes just before the
+# number, unless a dash is already there. Where a page holds such a hyphen and those characters differ, the place cannot
+# be found: the page is emptied, so no quote on it passes, and a message names it. `label` names the file in messages.
+.knw_hyphen_restore <- function(pages, box, label = "the PDF") {
   if (length(pages) != length(box)) {
     stop(label, ": pdftotext gives ", length(pages), " page(s) of text and ", length(box), " of boxes", call. = FALSE)
   }
   skipped <- paste0("[[:space:]\u00a0", .knw_soft_hyphen, .knw_dashes, "-]")
+  text <- sub("[", "[^", skipped, fixed = TRUE)
   dash <- paste0("[", .knw_dashes, "-]")
-  any_dash <- paste0("[", .knw_soft_hyphen, .knw_dashes, "-]")
-  split_range <- paste0("[0-9][ \t]*", any_dash, "[ \t", .knw_soft_hyphen, .knw_dashes, "-]*\n\\s*(?=[0-9])")
+  at_line_end <- paste0(text, "[ \t]*[", .knw_soft_hyphen, .knw_dashes, "-][ \t", .knw_soft_hyphen, .knw_dashes,
+                        "-]*\n\\s*(?=[.]?[0-9])")
   kept <- function(x) gsub(skipped, "", x)
   for (p in seq_along(pages)) {
-    at <- gregexpr(split_range, box[p], perl = TRUE)[[1]]
+    at <- gregexpr(at_line_end, box[p], perl = TRUE)[[1]]
     if (at[1] < 0) next
     if (kept(pages[p]) != kept(box[p])) {
-      message(label, ", PDF page ", p, ": a number range is broken across a line and could not be placed, ",
+      message(label, ", PDF page ", p, ": a hyphen that ends a line before a number could not be placed, ",
               "so the page is not read")
       pages[p] <- ""
       next
     }
     ch <- strsplit(pages[p], "")[[1]]
     place <- which(!grepl(skipped, ch))
-    for (i in vapply(at, function(a) nchar(kept(substr(box[p], 1, a))), 0L)) {
-      # A soft hyphen between the two digits is not counted as the hyphen: the gate deletes it.
-      if (!any(grepl(dash, ch[place[i]:place[i + 1]]))) ch[place[i]] <- paste0(ch[place[i]], "-")
-    }
+    before <- vapply(at, function(a) nchar(kept(substr(box[p], 1, a))), 0L)
+    number <- place[before + 1]
+    # A soft hyphen there is not counted as the hyphen: the gate deletes it.
+    dropped <- !vapply(before, function(b) any(grepl(dash, ch[place[b]:place[b + 1]])), TRUE)
+    ch[number[dropped]] <- paste0("-", ch[number[dropped]])
     pages[p] <- paste(ch, collapse = "")
   }
   pages
@@ -82,7 +85,7 @@
 .knw_pdf_text <- function(file) {
   text <- paste(.knw_pdftotext(file), collapse = "\n")
   pages <- strsplit(text, "\f", fixed = TRUE)[[1]]
-  pages <- .knw_range_restore(pages, .knw_box_text(.knw_pdftotext(file, "-bbox-layout")), basename(file))
+  pages <- .knw_hyphen_restore(pages, .knw_box_text(.knw_pdftotext(file, "-bbox-layout")), basename(file))
   paste0(pages, "\f", collapse = "")
 }
 

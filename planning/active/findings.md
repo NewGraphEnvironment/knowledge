@@ -109,6 +109,25 @@ hashless attachment with no file, put on the abstract row's item in a scratch co
 `.knw_pdf_text()` equals the prototype on the 114 PDFs of the `text` and registry rows, spaces aside, and takes about
 40 s more than the default output over them, one after another.
 
+## The rule after code-check round 1 (2026-12-21)
+
+The rule this plan drafted, a hyphen between two digits, left out a minus sign that ends a line and a range such as
+"0-" / ".5 ft", which both still read as false numbers. It is now every hyphen that ends a line of text with a number
+starting the next, which also covers the unit case ("49%-" / "58%") the plan had left out.
+
+| quote, through `0280` | 87d7d538 | the drafted rule | now |
+|---|---|---|---|
+| "as low as 40°C" (house2021Interdisciplinaryapproaches) | `verified_text` | `verified_text` | `quote_not_found` |
+| "as low as -40°C" | `quote_not_found` | `quote_not_found` | `verified_text` |
+| "regression = 14.2%" (arbeider_etal2020InteriorFraser) | `verified_text` | `verified_text` | `quote_not_found` |
+| "regression = -14.2%" | `quote_not_found` | `quote_not_found` | `verified_text` |
+
+- A first form, any hyphen before a number, failed data rows 763 to 765: on two pages of Beecher and Caldwell 2022 an
+  axis tick sits alone on its line above a label, and read as a minus sign. So a hyphen alone on its line is left out.
+- 1,519 hyphens go back in 152 of the 204 PDFs the quotes cite (1,143 in 130 under the drafted rule); no page is emptied.
+  Three full gate logs came out byte-identical to the first run's.
+- `-bbox-layout` holds the default's characters in the same order, tables included; it differs in where words split.
+
 ## Neighbours
 
 - Move 55 (#465, parked, not started) adds a research-only mode to the same script and moves `quote_row()` above the

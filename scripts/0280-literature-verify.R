@@ -21,8 +21,8 @@
 #       text  - the quote's tokens occur contiguously in the text (fragments split
 #               at an ellipsis or a [bracketed insert] must occur in order, close
 #               together), and it does not stop inside a number or a range. The text is
-#               pdftotext's reading order with the hyphens it drops from a number range
-#               broken across a line put back (.knw_pdf_text(), #475);
+#               pdftotext's reading order with the hyphens it drops at a line's end put
+#               back where a number starts the next line (.knw_pdf_text(), #475);
 #       table - on the -layout text, the row's tokens in order and close together,
 #               within a few lines of one page (reading order emits tables by column);
 #       ocr   - as `text`, against an OCR of the PDF (a scan with no text layer).
@@ -242,7 +242,7 @@ is_num <- function(t) grepl("^[0-9]", t)
 
 # Pages of a PDF as token streams, in two variants: a line-end hyphen between two
 # letters joined ("habi-\ntat" -> "habitat") and every hyphen kept. Each token carries
-# its page and, for layout text, its line. A hyphen pdftotext dropped between two digits is
+# its page and, for layout text, its line. A hyphen pdftotext dropped before a number is
 # already back in .knw_pdf_text()'s text; -layout and an OCR keep theirs.
 pdf_pages <- local({
   cache <- new.env()

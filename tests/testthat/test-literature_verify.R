@@ -1,12 +1,12 @@
 # Each case is one page: what pdftotext's default output gives, and what the lines of -bbox-layout give.
-restore <- function(text, box) .knw_range_restore(text, box)
+restore <- function(text, box) .knw_hyphen_restore(text, box)
 
 test_that("a hyphen dropped between two digits at a line's end is put back", {
   expect_identical(restore("a (CV) of 36% are", "a (CV) of 3-\n6% are\n"), "a (CV) of 3-6% are")
   expect_identical(restore("slope of 1.52.5 percent", "slope of 1.5-\n2.5 percent\n"), "slope of 1.5-2.5 percent")
   expect_identical(restore("in 19941996 at", "in 1994-\n1996 at\n"), "in 1994-1996 at")
   # a space before the hyphen leaves two numbers, not one joined
-  expect_identical(restore("between 10 12.5 cm/s", "between 10 -\n12.5 cm/s\n"), "between 10- 12.5 cm/s")
+  expect_identical(restore("between 10 12.5 cm/s", "between 10 -\n12.5 cm/s\n"), "between 10 -12.5 cm/s")
   # a dash or a soft hyphen that ends the line is the same range
   expect_identical(restore("of 36% are", "of 3\u2013\n6% are\n"), "of 3-6% are")
   expect_identical(restore("of 36% are", "of 3\u00ad\n6% are\n"), "of 3-6% are")
@@ -23,22 +23,34 @@ test_that("a hyphen the default text kept is not doubled, and a soft hyphen is n
   expect_identical(restore("of 3-\n6% are", "of 3-\n6% are\n"), "of 3-\n6% are")
   expect_identical(restore("of 3\u2212\n6% are", "of 3\u2212\n6% are\n"), "of 3\u2212\n6% are")
   # the gate deletes a soft hyphen, which would leave "3 6"
-  expect_identical(restore("of 3\u00ad\n6% are", "of 3\u00ad\n6% are\n"), "of 3-\u00ad\n6% are")
+  expect_identical(restore("of 3\u00ad\n6% are", "of 3\u00ad\n6% are\n"), "of 3\u00ad\n-6% are")
 })
 
-test_that("only a hyphen between two digits is put back", {
-  expect_identical(restore("the habitat of 49%58%", "the habi-\ntat of 49%-\n58%\n"), "the habitat of 49%58%")
-  expect_identical(restore("no range", "no range\n"), "no range")
+test_that("a sign, a unit or a word before the hyphen makes no difference, nor a decimal point after it", {
+  expect_identical(restore("as low as 40 C", "as low as -\n40 C\n"), "as low as -40 C")
+  expect_identical(restore("regression =14.2%", "regression =-\n14.2%\n"), "regression =-14.2%")
+  expect_identical(restore("depths of 0.5 ft", "depths of 0-\n.5 ft\n"), "depths of 0-.5 ft")
+  expect_identical(restore("habitat of 49%58%", "habitat of 49%-\n58%\n"), "habitat of 49%-58%")
+  expect_identical(restore("the pH8 site", "the pH-\n8 site\n"), "the pH-8 site")
+})
+
+test_that("a hyphen alone on its line, before a letter or before another sign is left out", {
+  # an axis tick above its label, or an empty cell above a number
+  expect_identical(restore("Depth\n\n1.00\n", "Depth\n-\n1.00\n"), "Depth\n\n1.00\n")
+  expect_identical(restore("40 C", "-\n40 C\n"), "40 C")
+  expect_identical(restore("the habitat 10fold", "the habi-\ntat 10-\nfold\n"), "the habitat 10fold")
+  expect_identical(restore("of 3<6", "of 3-\n<6\n"), "of 3<6")
+  expect_identical(restore("no hyphen", "no hyphen\n"), "no hyphen")
   expect_identical(restore("", ""), "")
   expect_identical(restore(character(), character()), character())
 })
 
-test_that("a page whose range cannot be placed is emptied and named; one with no range is left alone", {
-  text <- c("of 36% are", "of 36% were", "no range here")
+test_that("a page whose hyphen cannot be placed is emptied and named; one with none is left alone", {
+  text <- c("of 36% are", "of 36% were", "no hyphen here")
   box <- c("of 3-\n6% are\n", "of 3-\n6% was\n", "other words\n")
-  expect_message(out <- .knw_range_restore(text, box, "paper.pdf"), "paper.pdf, PDF page 2: ", fixed = TRUE)
-  expect_identical(out, c("of 3-6% are", "", "no range here"))
-  expect_error(.knw_range_restore(text, box[1:2], "paper.pdf"), "paper.pdf: pdftotext gives 3 page.* and 2 of boxes")
+  expect_message(out <- .knw_hyphen_restore(text, box, "paper.pdf"), "paper.pdf, PDF page 2: ", fixed = TRUE)
+  expect_identical(out, c("of 3-6% are", "", "no hyphen here"))
+  expect_error(.knw_hyphen_restore(text, box[1:2], "paper.pdf"), "paper.pdf: pdftotext gives 3 page.* and 2 of boxes")
 })
 
 test_that("the box output is read by page and line, its entities decoded", {
@@ -82,15 +94,19 @@ pdf_of <- function(pages, file) {
 test_that("a PDF page that breaks a range across a line is read as it prints", {
   skip_if(!nzchar(Sys.which("pdftotext")), "pdftotext is not installed")
   file <- withr::local_tempfile(fileext = ".pdf")
-  pdf_of(list(c("Coefficients of variation of the count, with a (CV) of 3-", "6% are associated with the habi-",
-                "tat survey, and 36% elsewhere"), "", c("a velocity between 10 -", "12.5 cm/s was preferred")), file)
+  pages <- list(c("Coefficients of variation of the count, with a (CV) of 3-", "6% are associated with the habi-",
+                  "tat survey, and 36% elsewhere"),
+                "",
+                c("a velocity between 10 -", "12.5 cm/s, in air as low as -", "40 C"))
+  pdf_of(pages, file)
   default <- paste(.knw_pdftotext(file), collapse = "\n")
   expect_match(default, "(CV) of 36% are", fixed = TRUE,
                info = "poppler no longer drops a line-end hyphen: R/literature_verify.R may not be needed")
   text <- .knw_pdf_text(file)
   expect_match(text, "(CV) of 3-6% are associated with the habitat", fixed = TRUE)
   expect_match(text, "and 36% elsewhere", fixed = TRUE)
-  expect_match(text, "between 10- 12.5 cm/s", fixed = TRUE)
+  expect_match(text, "between 10 -12.5 cm/s", fixed = TRUE)
+  expect_match(text, "as low as -40 C", fixed = TRUE)
   # the pages keep their breaks, an empty one too
   expect_identical(lengths(regmatches(text, gregexpr("\f", text))), 3L)
 })

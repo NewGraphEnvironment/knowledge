@@ -23,7 +23,8 @@ All mechanism, decided in the plan on 2026-12-21; the move's body leaves nothing
   today. (Settled by the Plan review.)
 - **A dropped hyphen with a space before it counts too** ("10 -" / "12.5"), as does a soft hyphen at a line's end:
   both sit between two digits, which is what #475 asks for.
-- **Only digit-hyphen-digit is restored.** Words keep the script's existing two readings. A unit before the hyphen
+- **Only digit-hyphen-digit is restored** (superseded by code-check round 1: every hyphen that ends a line of text before
+  a number is, since a lost minus sign makes a false number too; `findings.md`). Words keep the script's existing two readings. A unit before the hyphen
   ("49%-" / "58%", read as "49%58%") stays as it is: it makes no false number, and #475 asks for a hyphen between two
   digits. The function's header says so.
 - **An attachment counts as a held PDF** when its file is on disk, or it has a hash, or its `syncState` is not 0 or 2
@@ -52,7 +53,7 @@ All mechanism, decided in the plan on 2026-12-21; the move's body leaves nothing
     test fails if poppler's behaviour changes and the fix is no longer needed, with a message saying so; the restored
     text reads `3-6%`. The shared workflow installs no `pdftotext`, so expect a skip in CI: the string tests carry it
   - the attachment rule, one row per state: hash; no hash at 0, 1, 2, 4 and NA; no hash but on disk
-- [x] `R/literature_verify.R`: `.knw_pdf_text(file)` (default text, hyphens restored), `.knw_range_restore(text, box)`
+- [x] `R/literature_verify.R`: `.knw_pdf_text(file)` (default text, hyphens restored), `.knw_hyphen_restore(text, box)` (`.knw_range_restore()` until code-check round 1)
   (pure, on strings), `.knw_box_text(lines)`, `.knw_zot_pdf_held(hash, sync_state, on_disk)`. Header says why, in the
   style of `R/zot_check_files.R`, and names the attachment rule's blind spot: a row synced between an upload's item
   creation and its file's registration reads as a stub until the next sync. Base R only (`xml2` is in Suggests), and

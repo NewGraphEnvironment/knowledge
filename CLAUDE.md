@@ -583,9 +583,9 @@ out. `research/fdis_export.md` has the overlap figures.
 
 `0280` proves a quote is verbatim in its PDF and a value sits in its quote (and, since #198, that each quote in a
 research file its `QUOTED` list names is verbatim). A `text` quote is matched on `pdftotext`'s reading order with the
-hyphens it drops from a number range broken across a line put back (`R/literature_verify.R`, #475: "3-" and "6%" had
-read "36%"), so quote a range as the page prints it, not as plain `pdftotext` does. The gate cannot see a row that says
-the wrong thing around a true quote. On #29, every quote verified and a full row-by-row audit against the
+hyphens it drops at a line's end put back where a number starts the next line (`R/literature_verify.R`, #475: "3-" and
+"6%" had read "36%"), so quote a range or a negative number as the page prints it, not as plain
+`pdftotext` does. The gate cannot see a row that says the wrong thing around a true quote. On #29, every quote verified and a full row-by-row audit against the
 PDFs still found 22 errors of meaning over three rounds, several of them inside earlier fixes. Audit
 meaning per row, not a sample. Settled conventions:
 - `validation` is a comparison with fish records the model was not fitted to; one that set the model's

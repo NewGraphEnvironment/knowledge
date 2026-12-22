@@ -787,8 +787,8 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   variable, and its validation; its flow claim and any validation claimed are each quoted. It holds no
   threshold values: a model's thresholds are the evidence rows carrying its `model_id`.
 - `0280` is the gate. Every key must name one live item in the group library with a PDF on disk. Every quote
-  must be found in that PDF: normalized text (`pdftotext`'s reading order, with the hyphens it drops from a number
-  range broken across a line put back, #475), the numbers of a table cell on one page, or an OCR of a scan,
+  must be found in that PDF: normalized text (`pdftotext`'s reading order, with the hyphens it drops at a line's end put
+  back where a number starts the next line, #475), the numbers of a table cell on one page, or an OCR of a scan,
   cached in `data/rag/ocr/` and keyed to the PDF's md5, so an `ocr` row is bound to the file it was quoted
   against. An abstract-only row fails once its item has a PDF, one still to download on this machine included (#471).
   Registry quotes (flow and validation) are checked the same way. The `model_id`
