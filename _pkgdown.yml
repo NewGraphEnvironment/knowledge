@@ -21,8 +21,13 @@ navbar:
           href: articles/tuning-outcomes.html
         - text: "Tuning habitat: chinook rearing"
           href: articles/tuning-chinook-rearing.html
+        - text: -------
+        - text: Past reports
+        - text: How the fish passage priorities in past reports are mapped
+          href: articles/planning-method.html
 
-# two hubs, each first in its section with its spokes after it (#291): the method, and what the tuning found
+# the tuning's two hubs, each first in its section with its spokes after it (#291): the method, and what the tuning
+# found; then the past reports' priorities (#1), an article on its own
 articles:
   - title: How the tuning works
     navbar: How the tuning works
@@ -34,6 +39,11 @@ articles:
     contents:
       - tuning-outcomes
       - tuning-chinook-rearing
+  # the priorities past reports name, read from their tables (#1): one article, so no spokes
+  - title: Past reports
+    navbar: Past reports
+    contents:
+      - planning-method
   # built at its own URL and left out of the index and navbar; tuning-method's #bayes links it (#204), as a spoke of the
   # method hub (#291)
   - title: internal
