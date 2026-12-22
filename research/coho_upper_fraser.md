@@ -22,7 +22,7 @@ Pages are the printed ones, except the Westworth inventory's, which has no print
 - **Our own eDNA found no coho, and mostly cannot say they were absent.** In 2025 our crews filtered 21 water samples in
   this area. None detected coho, but the lab reported its control for only two of them, both on the Nechako's
   tributaries. So the other 19, and all 14 above the Nechako confluence, are untested rather than negative.
-- **So link's `default` coho range takes in two groups on compilations alone, and leaves out two with surveys.**
+- **So link's `default` coho range takes in two groups with no survey behind them, and leaves out two with surveys.**
   BOWR and WILL are in it. NAZR, where DFO counted Nazko River spawners, and FRAN, with fry trapped on a 2018 survey,
   are out of it.
 

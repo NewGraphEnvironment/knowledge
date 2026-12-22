@@ -108,9 +108,9 @@ mandate; the merge stays with me.
 ## Phase 3, 2026-12-22
 
 - Members re-check for batch 36: #289 and #285 free
-- Completed: `data-raw/nuseds_psf_compare.R` classes all 421,001 records: 310,511 the same, 4,901 moved, 56 changed, 24 updated by
+- Completed: `data-raw/nuseds_psf_compare.R` classes all 421,001 records: 310,511 the same, 4,245 moved, 656 under another unit for no stated reason, 56 changed, 24 updated by
   DFO since, 397 removed, 567 absent for no stated reason, 102,123 never with a number, 1,442 created since, 980 other species
-  (as corrected by review round 1). `data/nuseds_psf_changes.csv` holds the 5,921 that differ, 1,223 with the reason unknown. The crosswalk is `data/cu_du_decoder.csv`
+  (as corrected by the review). `data/nuseds_psf_changes.csv` holds the 5,921 that differ, 1,223 with the reason unknown. The crosswalk is `data/cu_du_decoder.csv`
 - The upper Fraser's 12 records at Ahbau, Nazko and West Road are the same in both; the Nechako's and the Swift's are absent because
   neither has a number
 - Log: `scripts/logs/nuseds/20261222_nuseds_psf_compare.txt`

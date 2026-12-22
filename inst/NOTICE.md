@@ -51,8 +51,9 @@ information licensed under the
 `research/nuseds_psf.md` and `research/coho_upper_fraser.md` compare NuSEDS with Bruno Carturan and Stephanie Peacock's
 *Cleaned spawner survey data* (Pacific Salmon Foundation, 2026-02-20,
 [10.5281/zenodo.19959144](https://doi.org/10.5281/zenodo.19959144)), licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). From it they carry the population, place, unit, estimate and
-quality rating of the records that differ; the classes and the reasons, in our words, are ours (#285).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). From it they carry the population, place,
+unit and estimate of the records that differ, and the estimate and quality rating of the upper Fraser coho records; the
+classes and the reasons, in our words, are ours (#285).
 
 `data/cu_du_decoder.csv` is `tables/all_regions_cu_du_smu_decoder.csv` of the Foundation's
 [decoders](https://github.com/salmonwatersheds/decoders/tree/0aa68d83dbede5cceaf1bdf037223149fb7d9ab9), unmodified, under

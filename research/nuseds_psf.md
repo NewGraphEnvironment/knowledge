@@ -13,9 +13,9 @@ side, record by record.
 - **The Foundation changed no count in DFO's own fields.** Where it merged or summed two series, the result sits in a
   column of its own (`max_estimate`), on 56 records.
 - **Most of what it leaves out never had a number.** Of the 420,021 records of the five species it covers, 104,529 are
-  absent there, and 102,123 of those belong to a series with no number in any year.
+  absent there, and 102,123 of those belong to a series that had no number in any year when the Foundation read it.
 - **Of the records in a series with a number, we found 397 it removed.** Its code gives the reason for each. It moved
-  4,901, mostly to fill in a conservation unit DFO left blank (3,820 records).
+  4,245, mostly to fill in a conservation unit DFO left blank (3,820 records).
 - **Fraser coho are nearly untouched:** 8,514 of 8,658 records are the same in both.
 - **Absent there does not mean doubted.** 856 of the records it leaves out for having no number say fish were present,
   the Nechako River's coho in 2004 among them.
@@ -40,11 +40,12 @@ place and the conservation unit are compared.
 | class | records | meaning |
 |---|---|---|
 | same | 310,511 | same population, place, unit and counts |
-| moved | 4,901 | under another population, place or unit |
-| changed | 56 | same place, with an estimate that takes in another series |
-| updated by DFO since | 24 | a count differs, and DFO updated the record after the older release |
 | removed | 397 | absent, for a reason the Foundation's code states |
+| moved | 4,245 | under another population, place or unit, for a reason its code states |
+| changed | 56 | same place, with an estimate that takes in another series |
 | absent, no reason | 567 | absent, and most likely never in the older release (below) |
+| another unit, no reason | 656 | same population and place, under another unit, and probably DFO's change (below) |
+| updated by DFO since | 24 | a count differs, and DFO updated the record after the older release |
 | never had a number | 102,123 | absent; no count in any year of its series in the older release |
 | created by DFO since | 1,442 | absent; not yet in the older release |
 | other species | 980 | steelhead, Atlantic salmon and kokanee, which the Foundation leaves out |
@@ -54,13 +55,13 @@ A series is one population at one place. The Foundation splits a pink population
 
 By species, the records that differ:
 
-| species | removed | absent, no reason | moved | changed |
-|---|---|---|---|---|
-| chinook | 72 | 40 | 511 | 14 |
-| chum | 140 | 236 | 953 | 26 |
-| coho | 152 | 200 | 1,422 | 13 |
-| pink | 0 | 62 | 922 | 0 |
-| sockeye | 33 | 29 | 1,093 | 3 |
+| species | removed | moved | changed | absent, no reason | another unit, no reason |
+|---|---|---|---|---|---|
+| chinook | 72 | 469 | 14 | 40 | 42 |
+| chum | 140 | 815 | 26 | 236 | 138 |
+| coho | 152 | 1,063 | 13 | 200 | 359 |
+| pink | 0 | 824 | 0 | 62 | 98 |
+| sockeye | 33 | 1,074 | 3 | 29 | 19 |
 
 The log gives the same split by DFO area.
 
@@ -71,13 +72,14 @@ words and the line of the Foundation's
 [collation script](https://github.com/salmonwatersheds/population-indicators/blob/4d42d54497bedfc38212de77dd59b875301dad50/spawner-surveys/code/1_nuseds_collation.rmd)
 it comes from. Three reasons cover most of them:
 
-- **No unit in DFO's record** (3,820 moved). It is filled from DFO's list of census sites, or from where the site lies.
+- **No unit in DFO's record** (3,820 moved). The Foundation filled it in. Its sources include DFO's list of census sites
+  and the mapped areas of the units.
 - **Two series of one unit at one place** (351 removed, 231 moved, 56 changed, and 36 more for one chinook population
-  the script names). The rule is one series per unit at a place. The shorter is merged or summed into the other, or
-  dropped where it repeats the other. It is also dropped where it conflicts, if it is a series of one estimate or one of
-  two chinook series the script names. We gave this reason to a record when its series is gone and another of its unit is
-  at the same place; the script does not list the records.
-- **A population recorded at two places** (127 moved, 7 removed). It is kept at one.
+  the script names). The rule is one series per unit at a place: one is merged or summed into the other, or dropped as a
+  repeat or a conflict. Apart from that chinook population the script does not list the records, so we gave them this
+  reason from what the two sets show.
+- **A population recorded at two places** (127 moved, 7 removed). The script corrects these one population at a
+  time, by name, and leaves others at two places or more.
 
 **The Foundation's own row counts agree.** The script's comments give 315,898 rows left once the series with no number are
 out, then the rows left after each of three later steps, ending at the 315,501 it published. Those steps dropped 368, 20
@@ -91,7 +93,7 @@ unit, place and year, in a series the Foundation did not sum. The largest is Kin
 
 **The reason is "unknown" for 1,223 records**, because the code states none:
 
-- 656 moved records carry a different unit in each set, with no change of population or place. They come from 15 creeks,
+- 656 records carry a different unit in each set, with no change of population or place. They come from 15 creeks,
   rivers and lakes, which the log names. The Foundation's code stops where DFO's own two files disagree on a unit, so
   these are probably DFO's own changes between the releases.
 - 567 absent records: 339 dated 2025, a year the Foundation's set does not reach, and 228 earlier ones in 94 series. The
@@ -101,8 +103,8 @@ unit, place and year, in a series the Foundation did not sum. The largest is Kin
 
 ## Fraser coho
 
-Of 8,658 coho records on streams of the Fraser drainage, 8,514 are the same in both, 127 moved, 1 changed, 6 removed and
-10 never had a number. More than half the moves (69) fill in a blank unit.
+Of 8,658 coho records on streams of the Fraser drainage, 8,514 are the same in both, 123 moved, 1 changed, 6 removed,
+4 carry another unit for no stated reason and 10 never had a number. More than half the moves (69) fill in a blank unit.
 
 The five upper Fraser populations of `research/coho_upper_fraser.md`:
 
@@ -124,19 +126,20 @@ unit.
 
 Records, by what the join finds:
 
-| species | one designatable unit | several | unit not in the crosswalk | no unit in NuSEDS |
-|---|---|---|---|---|
-| chinook | 30,693 | 0 | 469 | 26,092 |
-| chum | 73,768 | 12,541 | 672 | 13,990 |
-| coho | 98,501 | 0 | 0 | 10,604 |
-| pink | 33,093 | 28,063 | 5 | 23,540 |
-| sockeye | 33,453 | 5,980 | 3,450 | 25,107 |
+| species | one designatable unit | several | none | unit not in the crosswalk | no unit in NuSEDS |
+|---|---|---|---|---|---|
+| chinook | 30,693 | 0 | 0 | 469 | 26,092 |
+| chum | 73,768 | 12,541 | 0 | 672 | 13,990 |
+| coho | 98,501 | 0 | 0 | 0 | 10,604 |
+| pink | 32,840 | 28,063 | 253 | 5 | 23,540 |
+| sockeye | 33,453 | 5,980 | 0 | 3,450 | 25,107 |
 
 - **Every coho record that names a unit joins to exactly one in the crosswalk.** 294 of the 2,082 coho populations name none.
 - **18 units span more than one designatable unit**, all chum, pink or river-type sockeye. The log lists them; the unit
   alone cannot say which applies.
 - **Join by record, not by population,** because a pink population carries an even-year and an odd-year unit.
-- The crosswalk carries each unit's COSEWIC status as of early 2023, so read a current status from COSEWIC.
+- The crosswalk gives a COSEWIC status for 65 of its 431 units, as of early 2023. A blank there is not a finding, so read
+  a unit's status from COSEWIC.
 - `CO-48`, the unit of the four upper Fraser populations that name one, joins to a unit the crosswalk calls Middle
   Fraser (`CO05`). COSEWIC did not assess that unit on its own: in 2016 it kept interior Fraser coho as one designatable
   unit, Threatened (`research/coho_interior_fraser.md`). So for these fish the crosswalk's units are finer than COSEWIC's.

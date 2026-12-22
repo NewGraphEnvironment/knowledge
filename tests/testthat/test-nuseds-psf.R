@@ -12,7 +12,7 @@ test_that("each changed record has one row, a known action and a reason with its
                     "psf_full_cu_in", "own_max", "psf_max", "reason", "source"))
   expect_gt(nrow(x), 0)
   expect_false(anyNA(x$act_id) || anyDuplicated(x$act_id) > 0)
-  expect_setequal(unique(x$action), c("removed", "absent", "moved", "changed"))
+  expect_setequal(unique(x$action), c("removed", "moved", "changed", "absent", "unit_differs"))
   expect_true(all(x$species %in% c("Chinook", "Chum", "Coho", "Pink", "Sockeye")))
   # a reason the Foundation's code does not state is "unknown", and only that has no source
   expect_false(anyNA(x$reason))
@@ -23,9 +23,8 @@ test_that("each changed record has one row, a known action and a reason with its
 test_that("a row's columns agree with its action", {
   x <- utils::read.csv(tracked("nuseds_psf_changes.csv"), colClasses = "character", na.strings = "")
   gone <- x$action %in% c("removed", "absent")
-  # a removal is one whose reason the code states; the 397 are what its own row counts say it dropped
-  expect_true(all(x$reason[x$action == "absent"] == "unknown"))
-  expect_false(any(x$reason[x$action == "removed"] == "unknown"))
+  # what the Foundation did has a reason its code states; the 397 removals are what its own row counts say it dropped
+  expect_identical(x$reason == "unknown", x$action %in% c("absent", "unit_differs"))
   expect_identical(sum(x$action == "removed"), 397L)
   expect_true(all(is.na(x$psf_pop_id) == gone))
   expect_true(all(is.na(x$psf_gfe_id) == gone))
@@ -33,6 +32,8 @@ test_that("a row's columns agree with its action", {
   same_place <- x$psf_pop_id == x$pop_id & x$psf_gfe_id == x$gfe_id & unit(x$psf_full_cu_in) == unit(x$full_cu_in)
   expect_false(any(same_place[x$action == "moved"]))
   expect_true(all(same_place[x$action == "changed"]))
+  elsewhere <- x$psf_pop_id != x$pop_id | x$psf_gfe_id != x$gfe_id
+  expect_false(any(elsewhere[x$action == "unit_differs"]))
   # an estimate is written only where it is not the record's own
   expect_true(all(!is.na(x$psf_max[x$action == "changed"])))
   expect_true(all(is.na(x$psf_max[gone])))

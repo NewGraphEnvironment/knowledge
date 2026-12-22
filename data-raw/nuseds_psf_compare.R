@@ -20,7 +20,8 @@
 #                   Foundation splits them
 #   removed         absent there, for a reason its script states
 #   absent          absent there, for none
-#   moved           there, under another population, place or unit
+#   moved           there, under another population, place or unit, for a reason its script states
+#   unit_differs    there, under another unit, for none
 #   changed         there, with an estimate that is not the largest of its own counts: another series' was put into it
 #   dfo_update      there, with a count DFO changed after that release: DFO's change, not the Foundation's
 #   same            there, with the same population, place, unit and counts
@@ -29,8 +30,8 @@
 # after each later step, the last being the rows it published. The run stops unless each step dropped as many rows as the
 # `removed` whose cited line lies in it, which is why `absent` can be read as rows the older release did not hold.
 #
-# Writes data/nuseds_psf_changes.csv (removed, absent, moved and changed, one row per record; #453's decision 1) and prints
-# the rest. Log it from outside the repo and copy it in after a run that succeeded:
+# Writes data/nuseds_psf_changes.csv (removed, moved and changed, then absent and unit_differs, whose reason is unknown;
+# one row per record, #453's decision 1) and prints the rest. Log it from outside the repo and copy it in after a run that succeeded:
 #   L=scripts/logs/nuseds/<yyyymmdd>_nuseds_psf_compare.txt
 #   Rscript data-raw/nuseds_psf_compare.R > "$TMPDIR/x.txt" 2>&1 && cp "$TMPDIR/x.txt" "$L"
 # ---------------------------------------------------------------------------
@@ -83,7 +84,7 @@ why <- c(
   same_place_moved = paste("two series of one unit at one place: merged into the other, which was then moved to",
                            "another place"),
   empty_year = "no number, and the series merged into this one has a record for the year",
-  unit_filled = "no unit in DFO's record: filled from DFO's list of census sites, or from where the site lies"
+  unit_filled = "no unit in DFO's record: filled in"
 )
 named <- tibble::tribble(
   ~pop_id, ~gfe_id, ~line, ~reason, ~text,
@@ -187,13 +188,13 @@ o <- o |> mutate(class = case_when(
   !there & late ~ "after_release",
   !there & !numbered ~ "no_number",
   !there ~ "absent",          # or "removed", once a reason is found below
-  m_pop | m_gfe | m_unit ~ "moved",
+  m_pop | m_gfe | m_unit ~ "moved",   # or "unit_differs", where no reason is found below
   combined ~ "changed",
   count_differs ~ "dfo_update",
   TRUE ~ "same"
 ))
-classes <- c("same", "moved", "changed", "dfo_update", "removed", "absent", "no_number", "after_release",
-             "other_species")
+classes <- c("same", "removed", "moved", "changed", "absent", "unit_differs", "dfo_update", "no_number",
+             "after_release", "other_species")
 stopifnot(all(o$class %in% classes), nrow(o) == nrow(ours),
           # nothing whose series never had a number is in the Foundation's set, and no count differs but by DFO's hand
           !any(o$there & !o$numbered & o$species %in% five), all(o$late_update[o$count_differs]))
@@ -230,7 +231,13 @@ x <- by_rule(x, empty & x$pop_id == "46892", "empty_year_46892", "empty_year")  
 x <- by_rule(x, empty, "empty_year")
 x <- by_rule(x, x$class == "moved" & is.na(x$full_cu_in), "unit_filled")
 x$class[x$class == "absent" & !is.na(x$reason)] <- "removed"
+x$class[x$class == "moved" & is.na(x$reason)] <- "unit_differs"
 x$reason[is.na(x$reason)] <- "unknown"
+unknown <- x[x$reason == "unknown", ]
+# what no reason covers is absent, or differs in its unit alone
+stopifnot(all(unknown$class %in% c("absent", "unit_differs")),
+          !any(unknown$m_pop | unknown$m_gfe | is.na(unknown$full_cu_in) & unknown$class == "unit_differs"),
+          all(xor(x$class %in% c("removed", "moved", "changed"), x$reason == "unknown")))
 o$class[match(x$act_id, o$act_id)] <- x$class
 n_removed <- sum(o$class == "removed")
 steps$removed <- c(NA, as.vector(table(cut(x$line[x$class == "removed"], steps$line))))
@@ -274,18 +281,18 @@ out <- x |>
             psf_gfe_id = psf_gfe, psf_full_cu_in = psf_unit, own_max = ifelse(combined, psf_own, NA),
             psf_max = ifelse(combined, psf_max, NA),
             reason, source = src(line)) |>
-  arrange(match(action, c("removed", "absent", "moved", "changed")), species, as.numeric(pop_id), as.numeric(gfe_id),
+  arrange(match(action, c("removed", "moved", "changed", "absent", "unit_differs")), species, as.numeric(pop_id), as.numeric(gfe_id),
           year, as.numeric(act_id))
 stopifnot(!anyDuplicated(out$act_id), all(is.na(out$source) == (out$reason == "unknown")))
 readr::write_csv(out, "data/nuseds_psf_changes.csv", na = "")
-say("\ndata/nuseds_psf_changes.csv: ", nrow(out), " records removed, absent, moved or changed, and why")
+say("\ndata/nuseds_psf_changes.csv: ", nrow(out), " records: ", sum(out$reason != "unknown"), " the Foundation removed, ",
+    "moved or changed, and why, and ", sum(out$reason == "unknown"), " that differ for no stated reason")
 show(count(out, action, reason, source) |> arrange(action, desc(n)))
 say("what moved: population ", sum(x$m_pop), ", place ", sum(x$m_gfe), ", unit filled ",
     sum(x$m_unit & is.na(x$full_cu_in)), ", unit another ", sum(x$m_unit & !is.na(x$full_cu_in) & !is.na(x$psf_unit)),
     ", unit blank there ", sum(x$m_unit & is.na(x$psf_unit)), " (a record can do more than one)")
 say("estimate not the largest of its own counts: ", sum(o$combined), ", of them ",
-    sum(o$combined & o$class == "moved"), " also moved")
-unknown <- x[x$reason == "unknown", ]
+    sum(o$combined & o$class != "changed"), " in another class")
 say("\nThe unknown ones")
 show(unknown |> count(class, species, dated_2025 = year == 2025, has_number = !is.na(max)))
 say("series with an absent record before 2025: ",
@@ -310,7 +317,7 @@ show(x[lost, ] |>
        select(act_id, species, year, waterbody, removed = max, kept, line) |>
        head(10))
 say("units that differ with no move of population or place")
-show(unknown |> filter(class == "moved") |> count(species, full_cu_in, psf_unit, waterbody, sort = TRUE))
+show(unknown |> filter(class == "unit_differs") |> count(species, full_cu_in, psf_unit, waterbody, sort = TRUE))
 
 # --- the Fraser's coho -----------------------------------------------------------------------------------------------
 fr <- o |> filter(species == "Coho", grepl("^100-", fwa_watershed_cde))
@@ -335,7 +342,9 @@ dec <- readr::read_csv("data/cu_du_decoder.csv", col_types = readr::cols(.defaul
   mutate(u = unit(FULL_CU_IN))
 say("\nThe crosswalk (salmonwatersheds/decoders at ", substr(decoder_commit, 1, 8), "): ", nrow(dec),
     " rows with a unit, ", n_distinct(dec$u), " units")
-du <- distinct(dec, u, du_number)
+du <- distinct(dec, u, du_number) |> filter(!is.na(du_number))
+say("units with no designatable unit: ", paste(setdiff(dec$u, du$u), collapse = ", "))
+say("units with a COSEWIC status: ", n_distinct(dec$u[!is.na(dec$COSEWIC_status)]))
 many <- du |>
   group_by(u) |>
   filter(n() > 1) |>
@@ -348,10 +357,12 @@ j <- o |>
   mutate(u = unit(full_cu_in), joined = case_when(
     is.na(u) ~ "no unit in NuSEDS",
     !u %in% dec$u ~ "unit not in the crosswalk",
+    !u %in% du$u ~ "no designatable unit",
     u %in% many$u ~ "several designatable units",
     TRUE ~ "one designatable unit"
   ))
-kinds <- c("one designatable unit", "several designatable units", "unit not in the crosswalk", "no unit in NuSEDS")
+kinds <- c("one designatable unit", "several designatable units", "no designatable unit", "unit not in the crosswalk",
+           "no unit in NuSEDS")
 stopifnot(all(j$joined %in% kinds))
 say("\nRecords by species")
 show(wide(j$species, factor(j$joined, kinds), "species"))

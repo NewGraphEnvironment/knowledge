@@ -280,7 +280,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   crosses several groups (a mainstem) joins no group's window and is listed "apart" under each group, unless
   `data/nuseds_reach_groups.csv` (tracked, keyed by `gfe_id`) names the group its reach lies in. Add a reach there
   when a review places it. `data/nuseds_psf_changes.csv` (tracked) lists each record the Pacific Salmon Foundation's
-  cleaned NuSEDS removed, moved or changed, or lacks for no stated reason, with the reason where its code gives one, and `data/cu_du_decoder.csv` is
+  cleaned NuSEDS removed, moved or changed, with the reason from its code, and each that differs for no stated reason
+  (`absent`, `unit_differs`), and `data/cu_du_decoder.csv` is
   its crosswalk from conservation unit to designatable unit, its bytes unaltered (join on `full_cu_in` with leading zeros
   dropped, per record); `data-raw/nuseds_psf_compare.R`, #285, `research/nuseds_psf.md`. A record absent from the
   Foundation's set is usually one with no number, not a doubted one.

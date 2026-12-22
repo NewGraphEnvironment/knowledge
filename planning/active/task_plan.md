@@ -131,9 +131,9 @@ No plan gate ran in this pane. These are mechanism, decided while planning (2026
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
-- [ ] Every quote of `research/coho_upper_fraser.md` verbatim in its PDF: `scripts/0280-literature-verify.R` with the two tables cut to
+- [x] Every quote of `research/coho_upper_fraser.md` verbatim in its PDF: `scripts/0280-literature-verify.R` with the two tables cut to
       their header and first row
-- [ ] Each number in the two research files read back from a committed log
-- [ ] The public sweep (`data-raw/public_sweep.py`) clean on the tree and the branch's commit messages. It skips
+- [x] Each number in the two research files read back from a committed log
+- [x] The public sweep (`data-raw/public_sweep.py`) clean on the tree and the branch's commit messages. It skips
       `scripts/logs/`, so search the new files there for home paths, host names and project names as well
 - [x] `lintr` adds nothing against `origin/main`; `R CMD build` ships none of the new `data/` files
