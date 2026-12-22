@@ -1,7 +1,8 @@
 # Field gradient: how link's segment gradient compares with slopes crews measured
 
-**Verified:** 2026-12-02 · **Issues:** #121 (FDIS), #235 and #236 (PSCIS), #317 (sample sites), #70 (the gradient
-track); link's side link#529 · **Produced by:** `data-raw/pscis_gradient_check.R` (log
+**Verified:** 2026-12-02 (the grayling limit's link version 2026-12-19, #462) · **Issues:** #121 (FDIS), #235 and #236
+(PSCIS), #317 (sample sites), #70 (the gradient track), #462; link's side link#529 · **Produced by:**
+`data-raw/pscis_gradient_check.R` (log
 `scripts/logs/habitat/20261129_pscis_gradient_check.txt`), `data-raw/sample_site_gradient_check.R` (log
 `scripts/logs/habitat/20261202_sample_site_gradient_check.txt`) and `data-raw/sample_site_class_check.R` (log
 `scripts/logs/habitat/20261202_sample_site_class_check.txt`), on link's published builds (`fresh_default_minimal` run
@@ -62,8 +63,8 @@ closely two visits to one place agree is #320. Nothing here changes a rule.
 - **Flip**: a site on the other side of a published limit by the field slope from where the model puts it. A **step**
   is the gap to the next limit the tuning tries for that rule: 3, 4, 5.49, 7, 9, 11, 13, 15, 20, 25 and 30 %, plus
   link's default limit for the rule where it is not one of them (rearing: 10.49 % for bull trout, 8.49 % for
-  steelhead and westslope cutthroat, 3.49 % for grayling), and for bull trout rearing also the 13.49 % of link's
-  tuned variant.
+  steelhead and westslope cutthroat, 3.49 % for grayling, its limit before link 0.107.0), and for bull trout rearing
+  also the 13.49 % of link's tuned variant.
 - **Median difference** and **p90 difference**: the gap between the two readings, in points, that half and 90 % of
   sites are within. **Model higher**: the share of sites where the published gradient is above the field slope.
   The logs also give a log correlation and the spread of the field/model ratio.
