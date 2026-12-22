@@ -124,3 +124,11 @@ mandate; the merge stays with me.
 - The Foundation's second script gives no reason for the unit differences either, so they stay "unknown"
 - `main` had not moved when the shared files were edited
 - Next: validation, `/code-check branch`
+
+## Review, 2026-12-22
+
+- `/code-check branch`, four rounds, `review-round1.md` to `review-round4.md`. Rounds 1 to 3 found 5, 6 and 10 defects, most of them in what
+  the Foundation comparison's counts were said to mean; rounds 2 and 3 each found some inside the round before's fixes, so the loop ended on
+  an enumeration, round 4, which found none
+- Commits: `5877fafe`, `cc854671`, `121a4249`; whole suite after round 3's fixes: 3,721 expectations, none failed, 4 skipped for data absent here
+- Next: `/planning-archive`, then the PR
