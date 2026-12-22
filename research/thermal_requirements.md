@@ -9,8 +9,8 @@ PDF could be had), #433 (re-verified); background in `stream_temperature.md`. Wr
 models' air-temperature proxies), 511–674 (#38), 1071–1102 (#40), 1103–1136 (#47), 1137–1145 (#48) and 1151 (DFO
 2025/013's August mean metric, no threshold, added 2026-11-10). Since 2026-10-15 that one row was added and none
 dropped or changed in value; a few were re-keyed or re-quoted. `scripts/0280-literature-verify.R` passed all 296
-(log `scripts/logs/habitat/20261215_literature_verify.csv`), and this file's own quoted passages with
-`QUOTED=research/thermal_requirements.md` on 2026-12-18. Sources: the group's `Fisheries/temperature` collection (55 of
+(log `scripts/logs/habitat/20261221_literature_verify.csv`), and checks this file's own quoted passages on every run
+since 2026-12-21 (#459; `20261221_literature_verify_research.csv`). Sources: the group's `Fisheries/temperature` collection (55 of
 its items had a PDF in the local library on 2026-12-18; `data/temperature_members.csv` lists 48 members the collection
 build (`0270`) ensures, `data/temperature_additions.csv` 8 works #47 added and 7 #48 added) and the `temperature` store (55
 documents, built 2026-12-04). #47's search log and the sources it dropped are in

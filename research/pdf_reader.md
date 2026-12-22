@@ -1,6 +1,6 @@
 # The PDF reader under the ragnar stores
 
-**Verified:** 2026-12-15 · **Issues:** #420 (#430), NewGraphEnvironment/cred#82 · **Produced by:** per-document
+**Verified:** 2026-12-15 (the hold on a build, 2026-12-20) · **Issues:** #420 (#430), #447, NewGraphEnvironment/cred#82 · **Produced by:** per-document
 comparison of the stores `scripts/0150-store.R` built with `markitdown` 0.1.5 and 0.1.10, and single-file conversions
 with 0.1.3 to 0.1.10. cred 0.17.0, ragnar 0.4.0.
 
@@ -9,9 +9,12 @@ with 0.1.3 to 0.1.10. cred 0.17.0, ragnar 0.4.0.
 `cred` reads each PDF with `ragnar::read_as_markdown()`, and `ragnar` takes `markitdown` unpinned, so a build or update
 gets the newest release. An update keeps unchanged documents unread, so one store can hold text from several versions.
 
-**Hold it on every build and update:** `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"`, which holds
-`markitdown==0.1.5`. `ragnar_store_ingest()` converts in `mirai` worker processes, which inherit the variable and do not
-see a `reticulate::py_require()` made in the calling script.
+**Hold it on every build and update.** `scripts/uv_constraints.txt` holds `markitdown==0.1.5`, and `0150` sets
+`UV_CONSTRAINT` to it for a `build` or `update` where the caller has not (#447); a build that calls `cred` another way
+passes `UV_CONSTRAINT="$PWD/scripts/uv_constraints.txt"` itself. `ragnar_store_ingest()` converts in `mirai` worker
+processes, which inherit the variable and do not see a `reticulate::py_require()` made in the calling script. Measured
+2026-12-20 on one two-column article built into two scratch stores: 0.047 % of tokens over 25 characters with the
+variable set by `R/pdf_reader.R`, and 15.476 % without it (a worker without the variable got `markitdown` 0.1.10).
 
 ## Neither version reads every page well
 
