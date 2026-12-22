@@ -91,3 +91,18 @@ mandate; the merge stays with me.
   de-duplication, either exemption dropped) turns its case red
 - Commits: this one
 - Next: Phase 2
+
+## Phase 2, 2026-12-22
+
+- Completed: tightened descriptions on the 12 listed issues and PRs; each was unchanged since it was fetched, patched,
+  and read back identical. Titles and states unchanged; nothing deleted
+- Two further lines on #108 (13 and 15) were tightened under the same rule as the listed ones
+- Two cross-references on #4 carried the wrong repository; they now point at #6 and #5 here, matched by title
+- Next: Phase 3
+
+## Phase 3, 2026-12-22
+
+- Completed: `github`, `tree` and `commits` each exit 0 with no hits. The `github` run took 8 minutes
+- `history` (run once): 33 items have an earlier version that still matches, 29 of them in a version dated before
+  2026-11-01. Left readable, per decision 1 (a)
+- Next: branch review, archive, PR

@@ -60,20 +60,20 @@ read-back with what was sent. Change every occurrence, not one per line of sweep
 thing was for (a downstream repository's pull request, a convention, the report template, the other machine) and never
 that anything was taken out. Line numbers are as read on 2026-12-21; go by the match, not the number.
 
-- [ ] Issues #4 (lines 1, 42), #5 (line 10), #62 (line 185), #75 (lines 5, 10, 34, 41, 44; lines 10 and 34 name a
+- [x] Issues #4 (lines 1, 42), #5 (line 10), #62 (line 185), #75 (lines 5, 10, 34, 41, 44; lines 10 and 34 name a
       repository bare, which no pattern matches). #4 is open and carries parked work: keep what it says
-- [ ] Issues #108 (line 14) and #417 (lines 7 to 10: drop the repository column, since the report title column already
+- [x] Issues #108 (line 14) and #417 (lines 7 to 10: drop the repository column, since the report title column already
       says which report; line 12 names one more report repository, which no pattern matches)
-- [ ] PRs #9 (lines 5, 9), #66 (lines 15, 21), #78 (lines 8, 22), #125 (line 28), #215 (line 22), #418 (line 29). Leave
+- [x] PRs #9 (lines 5, 9), #66 (lines 15, 21), #78 (lines 8, 22), #125 (line 28), #215 (line 22), #418 (line 29). Leave
       each tracking cross-reference line as it is
 
 ## Phase 3: Read it clean
 
-- [ ] One `github` run, alone (never beside `history`: the two together hit GitHub's secondary rate limit; on a 403,
+- [x] One `github` run, alone (never beside `history`: the two together hit GitHub's secondary rate limit; on a 403,
       wait at least 10 minutes). Read it line by line; expected exit 0. A new hit on an item not listed above (per-match
       reporting can show one) is read and handled under the same rule
-- [ ] `tree` and `commits` exit 0
-- [ ] One `history` run; record how many items have a real hit in an earlier version, and no matched text
+- [x] `tree` and `commits` exit 0
+- [x] One `history` run; record how many items have a real hit in an earlier version, and no matched text
 - [ ] PR body says `Bump: none` (`data-raw/` is outside the package) and describes the change as tightening
       descriptions; it quotes none of the matched text
 

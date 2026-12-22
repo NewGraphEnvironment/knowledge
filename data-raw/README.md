@@ -26,7 +26,8 @@ positive is an allowance in `ALLOWED`: a (file, text) pair. A file name or URL a
 on an allowed slug still shows; a text allowance (a model object's name, one record id) covers every occurrence of that
 text in its file. The other modes read no `ALLOWED`: issue, PR and commit text must not spell an allowed token, so say
 such a hit in words. `github` accepts one retitle entry instead, which GitHub offers no edit of (`ALLOW_RENAME`, keyed
-on the timeline event and the matched text; #463).
+on the timeline event and the matched text; #463). The project-name pattern itself passes over the backlog sweep's
+branch name (`backlog-sweep-` and a year, with no word joined in front), in every mode.
 
 Four scripts are checks, not data: each proves that a faster or different path returns what the reference path
 returns, and writes its verdict to `scripts/logs/habitat/`. `walk_bank_check.R` holds the walk's bank rule to fresh's

@@ -30,8 +30,8 @@ PATTERNS = {
     "host": r"\b(m1|M1|m4|M4|cypher|openclaw)\b|tailnet|Tailscale|Dropbox|OneDrive",
     "private_repo": rf"NewGraphEnvironment/({PRIVATE_REPOS})\b|\b(template|{PRIVATE_REPOS})#\d+",
     # Repo-shaped names, and the client/project slug class <client>_<region>_<year> (or hyphenated). The backlog
-    # sweep's branch name has that shape and is not one (#463).
-    "project_repo": r"\b[a-z]+_[a-z_]*\d{4}_(reporting|planning)\b|fish_passage_[a-z]+_\d{4}|\b(?!et[-_]al[-_]|backlog-sweep-20\d{2}\b)[a-z]+[-_][a-z]+[-_]20\d{2}\b",
+    # sweep's branch name has that shape and is not one (#463); with a word joined in front it is, and reports.
+    "project_repo": r"\b[a-z]+_[a-z_]*\d{4}_(reporting|planning)\b|fish_passage_[a-z]+_\d{4}|\b(?!et[-_]al[-_]|(?<![a-z][-_])backlog-sweep-20\d{2}\b)[a-z]+[-_][a-z]+[-_]20\d{2}\b",
     "internal_ref": r"\bdb-newgraph\b|\bcomms/|\bpoisreport\b",
     "local_path": r"airvine|/Users/|claude-50\d|~/Projects|Projects/repo",
     "template_name": r"fish[-_]passage[-_]template[-_]reporting",

@@ -36,8 +36,8 @@ Counts only; the matched text is not repeated here.
   the lines. Every item flagged for the branch name alone holds no other match.
 - No pattern matches three of the lines to reword: #75 lines 10 and 34, #417 line 12.
 - `history` mode exits 1: 149 lines on 44 items. 16 of those items are listed only for the sweep branch's name, so 28
-  hold a real hit in an earlier version, 26 of them in a version dated before 2026-11-01. After the edits, #417 and PRs
-  #9, #78, #125 and #215 gain their first, so about 33. A floor: `history` takes the first match only and then drops
+  hold a real hit in an earlier version, 26 of them in a version dated before 2026-11-01. The edits add to them, so
+  about 33. A floor: `history` takes the first match only and then drops
   the tracking pointer, which can hide a later hit in a PR revision.
 - All flagged bodies are LF-only.
 - A `github` run costs some hundreds of REST calls (a timeline per issue and a review list per PR). Run beside
