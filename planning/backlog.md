@@ -322,7 +322,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 58 | #448 | 78: low flow on segments (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/481 | Q | — | fable then opus |
 | - [x] 59 | #1 | 79: the planning-method article (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/488 | R | 27 | opus |
 | - [ ] 60 | #466 | 75: the articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article (2 issues) | open | R | 27 | opus |
-| - [ ] 61 | #489 | 80: the evidence gate reads ranges across a line, files still to download and the thermal file (3 issues) | open | AD | — | opus |
+| - [x] 61 | #489 | 80: the evidence gate reads ranges across a line, files still to download and the thermal file (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/497 | AD | — | opus |
 | - [ ] 62 | #490 | 81: `research/flow_requirements.md` consolidated, `research/fdis_export.md`'s pass range (2 issues) | open | AE | — | sonnet |
 | - [ ] 63 | #474 | 82: the fixed-effects fit drops a constant column by tolerance (1 issue) | open | AF | — | opus |
 | - [ ] 64 | #463 | 83: the public sweep's GitHub hits (1 issue) | open | AB | — | sonnet |
@@ -1816,7 +1816,7 @@ The instructions file's paragraphs on the articles and their bundles gain the ne
 
 ### 80. The evidence gate reads ranges across a line, files still to download and the thermal file
 
-- [ ] Carried by move 61, #489
+- [x] Carried by move 61, #489 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/497)
 
 #475 (filed 2026-12-20 while planning move 55): `0280` reads a `text` quote against `pdftotext`'s default output, which
 drops a hyphen at a line's end and joins what follows, so Bradford and Heinonen 2008's "3-" and "6%" read as "36%", the
