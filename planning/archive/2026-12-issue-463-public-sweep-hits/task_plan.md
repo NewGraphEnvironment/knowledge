@@ -82,7 +82,7 @@ that anything was taken out. Line numbers are as read on 2026-12-21; go by the m
 - [x] Tests pass
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 The script change is proved by the harness cases above, including the restored old pattern; the edits by the `github`
 run's output.
