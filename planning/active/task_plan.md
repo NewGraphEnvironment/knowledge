@@ -78,31 +78,32 @@ No plan gate ran in this pane. These are mechanism, decided while planning (2026
 
 ## Phase 3: NuSEDS beside the Foundation's version, and the crosswalk (#285)
 
-- [ ] Before building: the backlog's members re-check for batch 36, as /planning-init step 4 gives it
-- [ ] New `data-raw/nuseds_psf_compare.R`: fetch the Zenodo CSV (300 MB) into the ignored `data/nuseds/`, refuse it unless its md5 is
+- [x] Before building: the backlog's members re-check for batch 36, as /planning-init step 4 gives it
+- [x] New `data-raw/nuseds_psf_compare.R`: fetch the Zenodo CSV (300 MB) into the ignored `data/nuseds/`, refuse it unless its md5 is
       `039b398e580e52c4f0612a251edcbf6e`, read `knowledge/nuseds/v1` over HTTPS, and class all 421,001 records of ours:
       a species they do not cover (980: steelhead, Atlantic salmon, kokanee), same, changed, moved, or absent. "Moved" is a
       change of `pop_id`, `gfe_id` or `full_cu_in`; "changed" is a change in a count field, the list of them named in the script
-- [ ] First list the code's corrections from the pinned commit: each named one (17 places set a reason in its collation script)
+- [x] First list the code's corrections from the pinned commit: each named one (17 places set a reason in its collation script)
       and each rule. Give the reasons in our words; the comments around them point to the Foundation's internal discussions
-- [ ] Split the absent ones: series with no number in any year; records DFO created after the 2025-11-03 release (`created_dtt`;
+- [x] Split the absent ones: series with no number in any year; records DFO created after the 2025-11-03 release (`created_dtt`;
       1,442 of the five species); the code's named corrections, each cited by file and line at the pinned commit; and the
       rest, counted as unattributed and never given a guessed reason. A changed record DFO
       updated after that release (`updated_dtt`) is DFO's change, not the Foundation's
-- [ ] Hold the classes to add up to the set, with counts by species and area, and the Fraser coho records shown apart. Planning
+- [x] Hold the classes to add up to the set, with counts by species and area, and the Fraser coho records shown apart. Planning
       measured 420,021 records of the five species, 104,926 absent, 96,740 of them in series that never had a number
-- [ ] Read the five upper Fraser populations: Ahbau, Nazko and West Road are kept unchanged; the Nechako (1812, present in 2004)
+      (corrected in the build: by `act_id` 104,529 absent, 102,069 of them with no number, pink judged per even and odd half)
+- [x] Read the five upper Fraser populations: Ahbau, Nazko and West Road are kept unchanged; the Nechako (1812, present in 2004)
       and the Swift (2487, not inspected) are absent because neither has a number. Say plainly that absence there is not
       doubt about the sighting. Give the Foundation's survey quality for the kept years
-- [ ] The flags, by decision 1. On (a): `data/nuseds_psf_changes.csv`, keyed on `act_id`, with the action, the reason and its
+- [x] The flags, by decision 1. On (a): `data/nuseds_psf_changes.csv`, keyed on `act_id`, with the action, the reason and its
       source, and `tests/testthat/test-nuseds-psf.R` for its key and vocabulary, skipped where `data/` is absent. On (c) the published-set files listed in #453 change too, and the upload
       waits on the owner's word
-- [ ] The crosswalk, by decision 2. On (a): `data/cu_du_decoder.csv`, the file's bytes at the pinned commit. Join it to NuSEDS by
+- [x] The crosswalk, by decision 2. On (a): `data/cu_du_decoder.csv`, the file's bytes at the pinned commit. Join it to NuSEDS by
       `full_cu_in`, which v1 already carries, after dropping leading zeros (`CO-09` and `CO-9` are one unit)
-- [ ] Join per record, not per population: a pink population carries an even-year and an odd-year unit
-- [ ] Report the join by species: matched, no unit in NuSEDS (294 of 2,082 coho populations), and unit not in the crosswalk. 18
+- [x] Join per record, not per population: a pink population carries an even-year and an odd-year unit
+- [x] Report the join by species: matched, no unit in NuSEDS (294 of 2,082 coho populations), and unit not in the crosswalk. 18
       units span more than one designatable unit, none of them coho, so the join lists those rather than picking one
-- [ ] Log under `scripts/logs/nuseds/`, written outside the repo and copied in after a run that succeeded
+- [x] Log under `scripts/logs/nuseds/`, written outside the repo and copied in after a run that succeeded
 
 ## Phase 4: Write-up, indexes and the split issue
 

@@ -64,6 +64,8 @@ Measured 2026-12-22 while planning. The probes were throwaway; each number is me
   no coho; the 1974, 1977 and 1995 to 2007 stream inventories read (EcoCat 55408, 15043, 15042, 211, 195, 194, 183, 3144, 3152,
   14732, 243) name coho nowhere but on a blank printed checklist. The Province's layer holds no coho on either stream.
 - Many of those reports are scans read by OCR, so a missed handwritten word is possible.
+- EcoCat's own catalogue entry for the Ocock report lists seven species, coho not among them. EcoCat 51881 (p. 17) says salmon
+  use of Kuzkwa and Kazchek is "limited to the downstream-most portions"; EcoCat 15926 records small chinook populations in both.
 - The UNBC archive's catalogue refuses automated requests; its record of the 1984 sampling was not read again.
 - The Interior Fraser Coho Recovery Team's strategy (2006, p. 24): "Anecdotal information suggests the occasional presence of coho
   salmon in the Stuart River and coho salmon are known to be present in the Bowron River drainage." DFO's 2013 and 2020
@@ -88,8 +90,22 @@ Measured 2026-12-22 while planning. The probes were throwaway; each number is me
   10.5281/zenodo.19959144, CC BY 4.0, one CSV of 300,313,230 bytes, md5 `039b398e580e52c4f0612a251edcbf6e`, 315,501 rows, `act_id`
   kept. Built from DFO's 2025-11-03 release, which the portal no longer lists; ours is 2026-06-01.
 - On population, stream and year: 315,095 in both, 104,926 ours only, 406 theirs only.
-- Ours only: 96,740 in series with no number in any year (the code removes those), 8,186 others.
-- 285 series with adults recorded present in some year have no number at all, the Nechako's coho among them.
+- By `act_id`, which the script uses: 315,492 in both, 104,529 ours only, 9 theirs only (all Lang Creek). Ours only is 102,069 in
+  series that never had a number, 1,330 DFO created after 2025-11-03, and 1,130 others, 339 of them dated 2025 where the dataset
+  ends at 2024.
+- Planning counted 96,740 with no number because it took a pink population as one series. The Foundation splits even and odd
+  years, so the count is per half: 102,069.
+- 863 of the no-number records say fish were present, in 320 populations at a place, the Nechako's coho among them.
+- **The Foundation changed no count in DFO's own fields.** The 24 records whose counts differ were all updated by DFO after that
+  release. A merged or summed count sits only in its `max_estimate`, on 56 records; on 51 of them it is the record's own largest
+  count plus the other populations' at that place and year, and the other 5 are one chinook series (51518 at 1194).
+- The unit differs on 4,530 records: blank in ours and filled in theirs on 3,853, named differently on 677. The code stops where
+  DFO's two files disagree on a unit, so a different name with no move was probably DFO's own in that release; the table says
+  "unknown".
+- A quoted blank in the dataset reads as an empty string, not as missing: read plainly it added 220 false unit changes.
+- The lines behind each reason are in `data-raw/nuseds_psf_compare.R` (`named`, `rule`), which checks each against the file.
+- The Zenodo record names Bruno Carturan and Stephanie Peacock (Pacific Salmon Foundation) as creators, and Open Data Canada, read
+  2026-01-01, as the source.
 - The code's inputs and its list of hand corrections sit outside the repository, so a reason can be read only where the code
   or its comments give one. At the matching commit its collation script sets a reason in 17 places, most of them merges of
   duplicated series and one Transboundary correction. The Skeena sockeye corrections are not in it, and all three series
@@ -101,7 +117,9 @@ Measured 2026-12-22 while planning. The probes were throwaway; each number is me
 ## The crosswalk
 
 - `salmonwatersheds/decoders` at `0aa68d83dbede5cceaf1bdf037223149fb7d9ab9` (Apache 2.0, last pushed 2023-01-25): 522 rows, 495 with a
-  unit, 432 distinct units, 18 of them in more than one designatable unit (chum, pink, river sockeye).
+  unit, 431 distinct units with leading zeros dropped, 18 of them in more than one designatable unit (chum, pink, river sockeye).
+- The file is `tables/all_regions_cu_du_smu_decoder.csv` (97,512 bytes, md5 `ac3f8ae8fb0509efd9e227689361bca8`), its columns
+  defined in `tables/all_regions_cu_du_smu_decoder_definitions.csv`.
 - `CO-48` is COSEWIC's Middle Fraser unit, one to one. Four of the five upper Fraser populations carry it; the Swift's is blank.
 - NuSEDS writes some units with a leading zero (`CO-09`). With zeros dropped every coho population that names a unit joins.
 
@@ -111,6 +129,10 @@ Measured 2026-12-22 while planning. The probes were throwaway; each number is me
 |-------|------------|
 | The Zenodo file stopped at 88 of 300 MB on a 100 s limit, and the comparison ran on the part | Fetch in ranges and hold the md5 before reading |
 | The `coho` and `fraser` store copies in the main checkout were older than the bucket's | Pull a copy into a scratch directory with `crd_store_connect(dir =)` |
+
+## For the closing report
+
+- #289 says the lab has been asked for its control on every well. The plan review read otherwise in a note that was not found.
 
 ## Issue context
 

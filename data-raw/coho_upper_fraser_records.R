@@ -22,30 +22,31 @@
 #               the population that caught coho, one row per visit.
 #       nuseds  knowledge/nuseds/<VERSION> over HTTPS: one row per coho population whose stream lies in the
 #               population, its estimates by year in one field.
-#       edna    our own eDNA (EDNA, required): one row per filtered water sample of 2025 that the University of Northern
-#               British Columbia's lab ran for coho, field and office blanks left out (#289). EDNA is our newer copy of the
-#               lab's results table; our published 2025 Fraser report holds an earlier copy of the same coho wells, and the
-#               lab's own report. The lab's sample id is the record's id, because five samples carry another site id in the
-#               published report (`published_site`, below). A sample is placed on its nearest Atlas stream, the lowest
-#               linear_feature_id on a tie, and the distance is printed. The row leaves out coordinates, crews and field
-#               comments, and only the input's base name is printed.
-#   - HOW AN eDNA SAMPLE IS READ (`edna_call`; the owner's decision, #453). The lab calls a species present at 4 or more
-#     positive droplets summed over a sample's wells, a retest included (its report, Methods). `detection` is that, whatever
-#     the control says; `negative` is fewer with the amplification control reported and passed, which shows the reaction could
-#     have worked; `untested` is fewer with no control reported, or one that failed. The table's own call column is blank for
-#     these wells, so the call here is ours by the lab's rule. The published report calls the untested ones "not detected",
-#     with the same caution. Rainbow trout on the same sample is shown and never used: it shows the sample held readable DNA,
-#     not that the coho reaction worked.
-#   - A FRASER POINT WITH NO LOCAL CODE STOPS THE SCRIPT. A bare `100` is placed by its local code, and many side-channel
-#     segments have none, so such a point cannot be put above or below the Quesnel and would drop out unseen. None exists
-#     today in the three sets placed on segments; the first to arrive has to be placed by hand (#289).
+#       edna    our own eDNA (EDNA, required): one row per filtered water sample of 2025 that the University of
+#               Northern British Columbia's lab ran for coho, field and office blanks left out (#289). EDNA is our
+#               newer copy of the lab's results table; our published 2025 Fraser report holds an earlier copy of the
+#               same coho wells, and the lab's own report. The lab's sample id is the record's id, because five
+#               samples carry another site id in the published report (`published_site`, below). A sample is placed on
+#               its nearest Atlas stream, the lowest linear_feature_id on a tie, and the distance is printed. The row
+#               leaves out coordinates, crews and field comments, and only the input's base name is printed.
+#   - HOW AN eDNA SAMPLE IS READ (`edna_call`; the owner's decision, #453). The lab calls a species present at 4 or
+#     more positive droplets summed over a sample's wells, a retest included (its report, Methods). `detection` is
+#     that, whatever the control says; `negative` is fewer with the amplification control reported and passed, which
+#     shows the reaction could have worked; `untested` is fewer with no control reported, or one that failed. The
+#     table's own call column is blank for these wells, so the call here is ours by the lab's rule. The published
+#     report calls the untested ones "not detected", with the same caution. Rainbow trout on the same sample is shown
+#     and never used: it shows the sample held readable DNA, not that the coho reaction worked.
+#   - A FRASER POINT WITH NO LOCAL CODE STOPS THE SCRIPT. A bare `100` is placed by its local code, and many
+#     side-channel segments have none, so such a point cannot be put above or below the Quesnel and would drop out
+#     unseen. None exists today in the three sets placed on segments; the first to arrive has to be placed by hand
+#     (#289).
 #     link's coho range is not written here: its presence table is sourced from bcfishpass (inst/NOTICE.md, #76).
 #   - IT CHECKS ITS OWN COUNTS. The script stops unless it finds 25 bcfishobs records in 10 groups, the coho visit
-#     in FDIS and five NuSEDS populations, the counts it was written against (2026-11-27; #284's body named three, missing
-#     the Nazko River's and the Swift River's, whose one record was not inspected), and 21 eDNA samples with no detection,
-#     2 of them with a passed control (2026-12-22). A change in any of the four inputs then shows as a stop, not as a
-#     quietly different table. The Province renumbers `fish_observation_point_id` (in `detail`) between loads, so that
-#     number identifies nothing across runs: `observation_key` does.
+#     in FDIS and five NuSEDS populations, the counts it was written against (2026-11-27; #284's body named three,
+#     missing the Nazko River's and the Swift River's, whose one record was not inspected), and 21 eDNA samples with no
+#     detection, 2 of them with a passed control (2026-12-22). A change in any of the four inputs then shows as a stop,
+#     not as a quietly different table. The Province renumbers `fish_observation_point_id` (in `detail`) between loads,
+#     so that number identifies nothing across runs: `observation_key` does.
 #
 # INPUT:  a database holding bcfishobs.observations and whse_basemapping.fwa_stream_networks_sp (PG*);
 #         EVIDENCE_DIR/visits_link.csv and visits_species.csv; knowledge/nuseds/<VERSION> over HTTPS;
@@ -279,8 +280,8 @@ print(data.frame(sample = smp$id_lab, site = smp$site_id, group = smp$watershed_
 reach_n <- table(factor(smp$reach, c("above the Nechako's mouth", "Nechako", "below the Nechako's mouth")))
 if (nrow(smp) != 21L || any(smp$edna_call == "detection") || !identical(as.integer(reach_n), c(14L, 5L, 2L)) ||
       sum(smp$watershed_group_code == "NECR") != 5L || sum(smp$sample_inhib_status == "pass") != 2L) {
-  stop("expected 21 eDNA samples, none a detection, 14 above the Nechako's mouth, 5 in NECR and 2 below, 2 with a passed ",
-       "control (2026-12-22): the lab table or the placement has moved", call. = FALSE)
+  stop("expected 21 eDNA samples, none a detection, 14 above the Nechako's mouth, 5 in NECR and 2 below, 2 with a ",
+       "passed control (2026-12-22): the lab table or the placement has moved", call. = FALSE)
 }
 rec_edna <- data.frame(
   record_id = paste0("edna:", smp$id_lab),
