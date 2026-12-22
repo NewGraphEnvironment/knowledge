@@ -2,6 +2,10 @@
 
 * A commit that changes no row no longer puts the workbook parser's site GeoPackages out of step with a rerun (#449). `0220` dated each one's `gpkg_contents.last_change` from the last commit touching the script, its inputs or any file under `R/`, so such a commit left the committed files a date field apart from a rerun. It now writes one fixed date, the one the committed files already carry, so no stored file changes; the date no longer says which code built a file. `0225` is unchanged.
 
+# knowledge 0.20.2
+
+* The baselines register names `link` 0.107.0 on its three rows that still read `proposed` (#462): grayling rearing to 5.49 % and spawning from 3 m, and chinook rearing from a mean annual discharge of 0.5 m³/s, which `link`'s `default` has held since that release. `tests/testthat/test-baselines-register.R` now holds them to `link`'s `default` at that tag. The chinook rearing page (`research/tuning/chinook_rearing.md`) says `link` holds the floor and still sizes rearing by width, and the research files that called the three values proposed or gave the earlier values as `link`'s say so too, bar `research/chinook_stream_size.md`, which another change rewrites; the retune results stay as dated records.
+
 # knowledge 0.20.1
 
 * The evidence gate reads a number range or a minus sign broken across a line as the page prints it (#489: #475, #471, #459). `pdftotext` drops a hyphen that ends a line, so a page printing "3-" and, on the next line, "6%" read as "36%": a quote with the joined number passed `scripts/0280-literature-verify.R` and one with the range failed. The gate now puts the hyphen back where a number starts the next line. Data row 937 of `data/literature_evidence.csv` now reads "10 - 12.5 cm/s", as its page does, its values unchanged. The gate also refuses an abstract-only row whose paper is still to download on the machine, and checks the seven passages `research/thermal_requirements.md` quotes on every run.

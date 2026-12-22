@@ -230,14 +230,17 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   whole `statistics` tree: those two collections, `survey_design` and `model_selection`), and
   `zotero_attachment_verdicts.csv` (what `0275` did to each group item with several PDFs or wrong fields, one decided
   row per item, kept as the record; #126, #151), and
-  `zotero_library_triage.csv` (each item of the five satellite group libraries, whether the central library holds it
+  `zotero_library_triage.csv` (each item of the five satellite group libraries and of the personal library, `user` in
+  `group_id` (#295, #313), whether the central library holds it
   and by what evidence, whether it holds the item's file (`central_file`), and the verdict on each it does not, `present`,
-  `merge` or `discard`, with who decided each row (`decided_by`: the script rewrites every column of its own rows each run and refuses one
+  `merge` or `discard` (a personal row's are `present`, `merge` or `keep`, left where it is), with who decided each row (`decided_by`: the script rewrites every column of its own rows each run and refuses one
   whose verdict or reason was edited; a `hand` row keeps its verdict and reason, and a hand `present` its key); Zotero ids only, since a
   satellite library's name or titles can name a client; `data-raw/zotero_library_triage.py`, #13; a hand `present` whose
   reason starts `same document:` counts its files as held while its central copy holds a file), and `zotero_library_merges.csv` (what `0276` carries into the
-  central library: a `copy` row per `merge` verdict with its collection, an `upload` row per `present` item whose central
-  copy held no file (`central_file` `none`), and the files a row carries where not all; Zotero ids only; #251), and
+  central library: a `copy` row per `merge` verdict with its collection (and, for a standalone attachment, the record made
+  from its file, `fields`), an `upload` row per `present` item whose central copy held no file (`central_file` `none`),
+  a `file` row per central copy that joins a collection, and the files a row carries where not all; Zotero ids only;
+  #251, #313), and
   `thresholds.csv` and `thresholds_groups.csv` (the tuned thresholds per species × stage × component in link's
   parameter names, with the near-river pair's scope where a rule has one (`near_river_scope`, from the comparison's
   tuned structure), and link's build the rule was scored on in link's own tokens (`link_tokens`, from the grade
@@ -440,7 +443,12 @@ A share library holds copies only, and a copy gets a key of its own, so nothing 
 satellite group libraries were retired on 2026-11-29 (#251) once `0276` had carried their merges and files into the
 central library; the fifth, which a collaborator owns and shares with us, is kept, and `data/zotero_library_triage.csv`
 still reads it, so an item added there that the central library does not hold comes back undecided. The triage script lists the retired groups in `RETIRED`.
-The personal library is triaged separately (#295). `research/zotero_libraries.md` has the counts.
+The personal library is triaged in the same file (#295, #313) and never retired: what our documents cite, its fish
+passage collection and its reports on BC freshwater fish were carried, and its reading stays where it is (`keep`).
+The triage refuses a personal library holding fewer than half the item keys it records (another account signed in),
+a linked file found nowhere unless its `KNOWN_ABSENT` lists it, and a stored file still to download (a stub, which
+Zotero holds no file for, is named and passed).
+`research/zotero_libraries.md` has the counts.
 
 ### Zotero access is local, except for filing
 
