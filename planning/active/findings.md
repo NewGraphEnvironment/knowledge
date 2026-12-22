@@ -69,8 +69,8 @@ research README.
 
 ## #467, built 2026-12-22
 
-- Prose words: 3,026 before, 2,861 after; `research_check.sh` reads OK. The aim of 2,750 is missed by 111: what is
-  left is claims, caveats and row accounting.
+- Prose words: 3,026 before, 2,865 after (code-check round 1's fix added four); `research_check.sh` reads OK. The aim
+  of 2,750 is missed by 115: what is left is claims, caveats and row accounting.
 - Held where the reader is sent, checked before cutting: the audit counts by round, the causes and the 34 same-page
   groups (#44 archive README); the 40 edited rows, the respelled keys on 497, 498 and 876–880 and row 698 (#412
   archive). Outside `planning/`, none of the cut figures is quoted except in the flow file itself.
@@ -94,3 +94,14 @@ research README.
 | The two Scans bullets merged | same sentences |
 | Audit rounds, causes and same-page groups cut to two sentences and a pointer | same scope: #44's new rows, and the 56 late rows with the review rows citing the same originals |
 | Re-verification sentence | same population and result; row numbers of the respelled keys cut to the archive |
+
+## Code-check round 3, 2026-12-22
+
+- "weight depletion sites up to 24×" was carried over from the old 8× sentence with only the number re-measured; it now
+  says "multi-pass visits". Visit `151746_1_1`, which sets the maximum, has 24 rows of one method with one species each
+  and 11 distinct fishing times, so it reads as hauls entered once per species. Its rows sum to 21,491 s of fishing
+  time against 10,919 s over the distinct times; the evidence build sums effort over rows. Measured from `visits.csv`
+  and `counts.csv` (2020-11-16). Not examined: how many other visits are entered that way. No data or code is changed
+  here.
+- The header comment of `scripts/0230-fdis-load.R` still says "depletion passes": decision 1 limited that edit to the
+  two numbers.
