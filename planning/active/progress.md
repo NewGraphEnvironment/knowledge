@@ -85,3 +85,14 @@ mandate; the merge stays with me.
 - Resumed; `origin/main` merged (0.20.1). Of the plan's files only `NEWS.md` had moved, so the plan stands
 - Completed: the tolerance on the projected columns, the `dropped` line at rank 0, their tests and the comment
 - Next: Phase 2, the DEV runs on workers shown to run the branch
+
+## Phase 2, 2026-12-22
+
+- Completed: both DEV runs on commit 823bf2eb installed in a library of its own; seven of seven tables the same as the
+  published ones (`scripts/logs/habitat/20261222_tune_table_compare-474-*`, `20261222_tune_run-*-dev-474.txt`,
+  `20261222_tune_worker_proof-474.txt`)
+
+## Phase 3, 2026-12-22
+
+- Completed: `research/bayesian_alignment.md`, the article's sentence, `NEWS.md`, the issue's body (commit 8e82bce8)
+- Next: the branch review, then the alignment check once more after its fixes

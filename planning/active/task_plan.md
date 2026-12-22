@@ -76,7 +76,7 @@ so it says nothing of whether the guard fires; Phase 1's tests show that (review
   `getNamespaceInfo("knowledge", "path")` is in the scratch library and the worker's `.tune_glm_fe` body is identical to
   the checkout's. If it cannot be shown, use `WORKERS=1` with one process per species (about 15 min for bull trout).
   Install again after any later edit to `R/`. Nothing is installed over the shared library.
-- [ ] Two runs side by side, sharing the cores, each with its own `DEV_DIR` (review B2: without `EVIDENCE_DIR` the run
+- [x] Two runs side by side, sharing the cores, each with its own `DEV_DIR` (review B2: without `EVIDENCE_DIR` the run
   looks in `data/fdis/derived`; `DEV_DIR` must be `data/tune/dev_<name>`). No grades; nothing tracked is written:
 
   ```bash
@@ -87,7 +87,7 @@ so it says nothing of whether the guard fires; Phase 1's tests show that (review
 
   A rerun after an edit takes a new `DEV_DIR`: the score cache is not keyed on the scorer's code, so the old directory
   would hand back the old scores (review G3).
-- [ ] Compare each of the seven keys with its published table through `data-raw/tune_table_compare.R` (review G4), one call
+- [x] Compare each of the seven keys with its published table through `data-raw/tune_table_compare.R` (review G4), one call
   per key with its own `LABEL` (`474-<key>`), and require seven logs that find the tables the same:
 
   ```bash
@@ -98,7 +98,7 @@ so it says nothing of whether the guard fires; Phase 1's tests show that (review
 
   The `boot_*` columns stay out: a DEV run does not fill them. A key that differs is run on `origin/main` too, in a
   worktree, a library and a `DEV_DIR` of its own, before anything is concluded.
-- [ ] Read the pick reports (7 of 7 picks kept) and the smoke tables (no key stops on the fallback guard), and commit the
+- [x] Read the pick reports (7 of 7 picks kept) and the smoke tables (no key stops on the fallback guard), and commit the
   two run logs with the comparison logs under `scripts/logs/habitat/` (home paths out).
 
 ## Phase 3: The records that describe it

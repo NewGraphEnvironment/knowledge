@@ -80,6 +80,12 @@ The tuning's own population (`.tune_population()`, `.tune_modelled()`; group cou
 
 A fold of any seed, or of the nested check, trains on more than one group, so none can hold a constant area.
 
+## Phase 2: the published scores come back exactly (2026-12-22)
+
+DEV runs on six workers each, side by side, bull trout 4.7 min and the other five species 5.4 min, the workers shown to
+run the branch. Over 50,439 rules in seven keys every compared column agrees with the published table with a largest
+difference of 0, and the pick and the recommended rule are the same from both starts. No key stopped at the smoke run.
+
 ## What the code and records say
 
 - `.lm.fit(Xd, zd, tol = 1e-11)` compares a column's remaining norm with its norm on entry, and `Xd` is already projected.
