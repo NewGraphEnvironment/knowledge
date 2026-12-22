@@ -66,3 +66,31 @@ research README.
 | Error | Resolution |
 |-------|------------|
 | Recording decision 1 cut `task_plan.md` at the first mention of `## Open decisions`, which is inside a task | restored from the parent commit, cut at the heading line, amended before any push |
+
+## #467, built 2026-12-22
+
+- Prose words: 3,026 before, 2,861 after; `research_check.sh` reads OK. The aim of 2,750 is missed by 111: what is
+  left is claims, caveats and row accounting.
+- Held where the reader is sent, checked before cutting: the audit counts by round, the causes and the 34 same-page
+  groups (#44 archive README); the 40 edited rows, the respelled keys on 497, 498 and 876–880 and row 698 (#412
+  archive). Outside `planning/`, none of the cut figures is quoted except in the flow file itself.
+- One change from the plan's wording: "a month that clears a need clears it in a normal year only" would say it fails
+  in other years, so the file reads "is shown to clear it in a normal year only". The `segment_low_flow.md` pointer
+  names its reach, the Bulkley mainstem above the Morice, not all of the upper Bulkley.
+
+### Enumeration for `flow_requirements.md` (sentence diff against the branch point)
+
+| change | verdict |
+|---|---|
+| Header: pointer date, `consolidated in #467`, the `segment_low_flow.md` pointer (#448) | added; the date covers only the two new passages |
+| Header: "#44 recoded all but 407" cut | history, held in the #44 archive README; which rows are from earlier issues is unchanged |
+| Status: the six late sources sentence reworded | same claim; "read after the first draft" stays on the header |
+| "Of the 45 discharge rows before #44 … moved" cut; "they stay" to "those are" | history of row 121, which the metric bullet and the comparison still name |
+| "`0280` no longer rescales" to "does not rescale" | same claim, checked against the script's scale table |
+| "see the #42 join below" to "see the comparison below"; section retitled | same target |
+| `segment_low_flow.md` sentence | new; checked against that file (1.60 and 5.11 times at 08EE003's segment) |
+| "#42 found that the model overstates drought low flows …" replaced by the 30-year-means sentences | superseded per `modelled_discharge.md`, "These are normal-year flows" |
+| "Read after the PR opened, with the same rules and two audit rounds" cut | history; "two" was wrong (three) |
+| The two Scans bullets merged | same sentences |
+| Audit rounds, causes and same-page groups cut to two sentences and a pointer | same scope: #44's new rows, and the 56 late rows with the review rows citing the same originals |
+| Re-verification sentence | same population and result; row numbers of the respelled keys cut to the archive |

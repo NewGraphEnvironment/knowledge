@@ -72,33 +72,33 @@ checked, confirm it is held where the reader is sent (the #44 or #412 planning a
 the repo outside `planning/archive/` for a file that quotes it. Moving prose into tables to pass the counter is not
 consolidation.
 
-- [ ] "How the rows were checked": keep what holds now (every quote verifies, with the log and its read date; #44's
+- [x] "How the rows were checked": keep what holds now (every quote verifies, with the log and its read date; #44's
   rows went through meaning audits; of the 38 rows after 1070, 13 were read against their pages, namely the five `FISH`
   rows, the seven grayling rows that fill a cell and row 1250, and 25 are gate-verified only). Never write that all 429
   were read for meaning, and widen no scope the file states today. Cut the round-by-round account and point at the #44
   and #412 planning archives, which hold it.
-- [ ] "The six late sources (rows 1015–1070)": say what each source gives, not when it was read, and delete "with the
+- [x] "The six late sources (rows 1015–1070)": say what each source gives, not when it was read, and delete "with the
   same rules and two audit rounds" outright (there were three). Keep every row range
   and value, and the point that a secondary source's number is not the original's, with the five restated rows.
-- [ ] "Left out, and why": merge the two `**Scans:**` bullets into one; keep every excluded class and row number.
-- [ ] "How to read the rows", the generic floor, and the header's provenance: cut history a later state superseded (the
+- [x] "Left out, and why": merge the two `**Scans:**` bullets into one; keep every excluded class and row number.
+- [x] "How to read the rows", the generic floor, and the header's provenance: cut history a later state superseded (the
   `discharge` row that moved, the rescale `0280` "no longer" does) and state what holds. Keep the header's dates, issues,
   producers and row accounting.
-- [ ] "Comparing a need with #42's monthly flows": retitle it "Comparing a need with modelled monthly flows". Its
+- [x] "Comparing a need with #42's monthly flows": retitle it "Comparing a need with modelled monthly flows". Its
   sentence "#42 found that the model overstates drought low flows, so a modelled month that clears a need in a dry year
   is weak evidence that the need was met" is superseded (`modelled_discharge.md`, "These are normal-year flows").
   Replace it with: "The published monthly flows are 30-year means (`modelled_discharge.md`), so no single dry year is in
   them: a month that clears a need clears it in a normal year only. How far a dry year falls comes from gauges
   (`window_low_flow.md`)."
-- [ ] Same section, after "Compare them with the same month's modelled mean.": add that `segment_low_flow.md` (#448)
+- [x] Same section, after "Compare them with the same month's modelled mean.": add that `segment_low_flow.md` (#448)
   sets the upper Bulkley's September need against the reach's segments and finds both modelled sources read high there
   against the gauge. Read it first; copy none of its numbers.
-- [ ] Header: add `segment_low_flow.md` (#448) and #467 to the `Issues:` line, and date the new pointer on the
+- [x] Header: add `segment_low_flow.md` (#448) and #467 to the `Issues:` line, and date the new pointer on the
   `Verified:` line after the full date, as the `window_low_flow.md` pointer is.
-- [ ] Keep the percent-of-MAD needs `segment_low_flow.md` cites (20 % of MAD and the 2022 policy's classes), so its
+- [x] Keep the percent-of-MAD needs `segment_low_flow.md` cites (20 % of MAD and the 2022 policy's classes), so its
   citation needs no edit, and the comparison of each kind of row with monthly flows that `modelled_discharge.md` cites.
-- [ ] `research/README.md`: the flow file's row says what the file covers after the edit, with #467.
-- [ ] Enumerate every sentence, bullet and table cell the diff wrote or changed, each with the old text it replaces and a
+- [x] `research/README.md`: the flow file's row says what the file covers after the edit, with #467.
+- [x] Enumerate every sentence, bullet and table cell the diff wrote or changed, each with the old text it replaces and a
   verdict: same claim, same population, same qualifier. A set diff of numbers passes while a qualifier moves, so read
   both directions (what the new text adds, what the old text said that is now nowhere).
 
