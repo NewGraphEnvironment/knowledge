@@ -158,3 +158,12 @@ edits changed (the edits added none). So the full mode is unchanged.
   `habitat_modelling` 17:08:00 to 17:09:01 UTC, manifest md5 65e60c04…, 518 documents. Each manifest md5 equals the
   local file's, and each bucket object's size equals the local file's (161,755,136 and 1,424,764,928 bytes). Logs
   `scripts/logs/rag/20261222_push_*_465.log`.
+
+## After merging main (2026-12-22)
+
+Main's #475/#459 work had run the gate the same day and committed its own `20261221_literature_verify*.csv`; the merge
+keeps main's, so this branch's first run (above) is superseded in the tree. The gate was rerun on the merged tree
+(17:09:42 to 17:11:59 UTC, exit 0): against main's 20261221 logs, the registry log is byte-identical, evidence rows
+1-1304 are identical and row 1305 is new (`verified_ocr`, PDF page 85), and the research log's 702 quotes match main's
+one for one (main put `thermal_requirements.md` in `QUOTED_DEFAULT`). The 297 thermal rows all pass.
+`thermal_requirements.md`'s header names the 20261222 logs.
