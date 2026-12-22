@@ -52,6 +52,18 @@ the projection. 4,000 visits in 10 groups; the ratio is the projected weighted n
 - **A tolerance that is not squared passes the first set of planned tests.** With `log_area` off by 1e-4 at one visit, the
   squared form keeps the column and the unsquared one drops it.
 
+## Phase 1 measurements (2026-12-22, made-up data)
+
+- **The fit's cost:** medians of 7 rounds of 40 fits, 6,000 visits 0.291 s to 0.300 s (+3.1 %), 15,000 visits 0.874 s to
+  0.857 s (-1.9 %): inside the noise. On both, the two fits are `identical()`.
+- **Rounding noise of a column constant within groups**, over its weighted norm, the largest of 12 draws in each of six
+  settings (2, 10 or 80 groups; narrow or wide weights): 4e-15 at 4,000 visits, 7e-15 at 40,000, 3e-14 at 400,000. The
+  review's 6e-15 and 1.3e-12 were not reproduced, so the comment in the code carries these.
+- **What varies is far above it:** a log area 1e-4 off its group's at one visit of 4,000 leaves 4e-7.
+- **Each part of the change is needed:** with `Xd` untouched 15 expectations fail, with the tolerance not squared 4, with
+  the old `dropped` line 6. `<` for `<=` changes nothing, since a zero column stays zero.
+- **Suite:** 67 files, 3,721 expectations, 0 failed, 3 skipped for data not on this machine.
+
 ## What the code and records say
 
 - `.lm.fit(Xd, zd, tol = 1e-11)` compares a column's remaining norm with its norm on entry, and `Xd` is already projected.

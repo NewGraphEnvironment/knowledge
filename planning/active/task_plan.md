@@ -29,10 +29,10 @@ No plan gate in this pane: these are mechanism choices made while planning (2026
 
 ## Phase 1: The tolerance, test first
 
-- [ ] In `tests/testthat/test-tune_score.R`, make the #203 test's `log_area` a non-dyadic constant per group
+- [x] In `tests/testthat/test-tune_score.R`, make the #203 test's `log_area` a non-dyadic constant per group
   (`log(runif())`), keep the powers of two as a second case, and correct its comment. Watch the non-dyadic case fail on
   the present code: `fallback` is `FALSE` and `.tune_score_one()` does not stop.
-- [ ] In the same file, on the direct fit (never with `workers`, which would run the installed package, #496):
+- [x] In the same file, on the direct fit (never with `workers`, which would run the installed package, #496):
   - the non-dyadic constant column is `NA` with `fallback_cols` naming it, with and without the ridge;
   - with no prior its scores equal the dense fit's where the held-out groups' `log_area` varies (`findings.md`);
   - a rule that differs at one visit of one group is kept;
@@ -40,7 +40,7 @@ No plan gate in this pane: these are mechanism choices made while planning (2026
     tolerance that was not squared; do not go down to 1e-7, where the correct form drops the column too;
   - (review G1) one data set and one era, so no ridge row, with a constant `log_area` and a rule that is empty, then a rule
     in for whole groups: every column projects to zero, and `fallback` must be `TRUE` naming `log_area`.
-- [ ] `R/tune_score.R`, `.tune_glm_fe()`, on `Xd` before the ridge rows are bound, in squares and as a product, so a zero
+- [x] `R/tune_score.R`, `.tune_glm_fe()`, on `Xd` before the ridge rows are bound, in squares and as a product, so a zero
   column gives no 0/0 (review G2):
 
   ```r
@@ -51,15 +51,15 @@ No plan gate in this pane: these are mechanism choices made while planning (2026
 
   `tol <- 1e-11` is a local of the function, for this and both QRs, and not a package-level object, which a worker would
   not find (review G5). Leave the lines above the function at their count, so `fallback_no_prior`'s anchor stays.
-- [ ] The same function, the dropped columns: `dropped[ls$pivot[seq_len(p) > ls$rank]] <- TRUE`. The present
+- [x] The same function, the dropped columns: `dropped[ls$pivot[seq_len(p) > ls$rank]] <- TRUE`. The present
   `-seq_len(ls$rank)` selects nothing at rank 0, so a fit whose every column projects to zero marks none dropped and the
   guard stays silent (review G1).
-- [ ] Update the comment above the function ("A column that is zero, ..."), with why the tolerance is not tightened:
-  rounding noise grows with the visits (review A3: 6e-15 at 4,000, 1.3e-12 at 400,000).
-- [ ] Prove the tests guard it: put back, one at a time, the untouched `Xd`, the unsquared tolerance and the old `dropped`
+- [x] Update the comment above the function ("A column that is zero, ..."), with why the tolerance is not tightened:
+  rounding noise grows with the visits (measured in Phase 1; `findings.md`).
+- [x] Prove the tests guard it: put back, one at a time, the untouched `Xd`, the unsquared tolerance and the old `dropped`
   line, see a case fail for each, restore.
-- [ ] Time the fit before and after on made-up data the size of a real fold, and record it (review: 2 to 5 % on real folds).
-- [ ] Run the test suite in shards, several files at a time in separate processes, and `lintr` on the two files against
+- [x] Time the fit before and after on made-up data the size of a real fold, and record it (review: 2 to 5 % on real folds).
+- [x] Run the test suite in shards, several files at a time in separate processes, and `lintr` on the two files against
   `origin/main`.
 
 ## Phase 2: No pick or score moves
@@ -108,7 +108,7 @@ so it says nothing of whether the guard fires; Phase 1's tests show that (review
   exactly zero; move the `R/tune_score.R:<line>` anchors the edit shifts (`heldout_intercept`, `prob_clamp`,
   `se_formula`, `pick_nearest_default`; the check names any other).
 - [ ] `vignettes/tuning-bayesian-practice.Rmd`, "What does the prior do?", the sentence on the fallback ("from knowledge
-  0.18.0 a run stops if a fold under the prior would be sent there"): true of 0.18.0 to 0.20.0 only where the projection
+  0.18.0 a run stops if a fold under the prior would be sent there"): true of 0.18.0 to 0.20.1 only where the projection
   was exactly zero, so it names #203 and #474 with `issue()` in place of the version (review, Scope).
 - [ ] `NEWS.md`: add a `# knowledge (development version)` heading at the top, which the file lacks (review G6), and the
   bullet under it; `DESCRIPTION` is left alone and the PR body carries `Bump: patch`.

@@ -79,3 +79,9 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-22
+
+- Resumed; `origin/main` merged (0.20.1). Of the plan's files only `NEWS.md` had moved, so the plan stands
+- Completed: the tolerance on the projected columns, the `dropped` line at rank 0, their tests and the comment
+- Next: Phase 2, the DEV runs on workers shown to run the branch
