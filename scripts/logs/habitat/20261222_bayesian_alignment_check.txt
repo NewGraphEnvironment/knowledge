@@ -7,14 +7,14 @@ ok   line 86 mcelreath2020StatisticalRethinking p. 216
 ok   line 92 gelman_etal2013Bayesiandata p. 412
 ok   line 96 gelman_etal2013Bayesiandata p. 415
 ok   line 103 mcelreath2020StatisticalRethinking p. 328
-ok   line 117 gelman_etal2013Bayesiandata p. 383
-ok   line 138 gelman_etal2013Bayesiandata p. 490
-ok   line 147 mcelreath2020StatisticalRethinking p. 357
-ok   line 156 mcelreath2020StatisticalRethinking p. 499
-ok   line 167 mcelreath2020StatisticalRethinking p. 228
-ok   line 177 mcelreath2020StatisticalRethinking p. 499
-ok   line 180 mcelreath2020StatisticalRethinking p. 503
-ok   line 190 mcelreath2020StatisticalRethinking p. 495
+ok   line 119 gelman_etal2013Bayesiandata p. 383
+ok   line 140 gelman_etal2013Bayesiandata p. 490
+ok   line 149 mcelreath2020StatisticalRethinking p. 357
+ok   line 158 mcelreath2020StatisticalRethinking p. 499
+ok   line 169 mcelreath2020StatisticalRethinking p. 228
+ok   line 179 mcelreath2020StatisticalRethinking p. 499
+ok   line 182 mcelreath2020StatisticalRethinking p. 503
+ok   line 192 mcelreath2020StatisticalRethinking p. 495
 quotes: 17 checked in research/bayesian_alignment.md
 The steps: 11 rows for 11; aligned 2, differs 7, no bearing 2
 The settings: 70 rows for 70; aligned 13, differs 12, no bearing 45

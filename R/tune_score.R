@@ -322,14 +322,15 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
 # QR drops it (`NA`); a nuisance column that is a combination of the groups, but not of the intercept and the
 # nuisance columns before it, is dropped here but kept by the dense fit, which drops a group column instead, so
 # `fallback` says the caller should use the dense fit. A column constant within every group is one of these, and
-# taking the group means out of it leaves rounding error rather than zero unless its values are dyadic, so a column
-# is taken as zero when what is left is no more than `tol` of its weighted norm before (#474); the QR alone cannot
-# tell, because it judges a column against its norm on entry, here the one already projected. `tol` is not to be
-# tightened: the rounding error grows with the visits (in made-up data up to 4e-15 of the norm at 4,000 and 3e-14 at
-# 400,000), while a log area 1e-4 off its group's at one visit of 4,000 leaves 4e-7. `ridge`, a weight per column (0
-# for none), adds sum(ridge * b^2) to the deviance, a normal prior with SD 1/sqrt(ridge) on each coefficient: each
-# least-squares step carries one pseudo-observation per penalised column, sqrt(ridge) in that column with response 0
-# (the penalty's contribution to the quadratic the step minimises), and the convergence test is on the penalised
+# taking the group means out of it leaves rounding error rather than zero unless every value is zero or a power of
+# two, so a column is taken as zero when what is left is no more than `tol` of its weighted norm before (#474); the
+# QR alone cannot tell, because it judges a column against its norm on entry, here the one already projected. `tol`
+# is not to be tightened: the rounding error grows with the visits and is largest in few groups (over the steps of
+# fits to made-up data in two groups, up to 5e-14 of the norm at 4,000 visits and 5e-12 at 400,000), while a log
+# area 1e-4 off its group's at one visit of 4,000 leaves 4e-7. `ridge`, a weight per column (0 for none), adds
+# sum(ridge * b^2) to the deviance, a normal prior with SD 1/sqrt(ridge) on each coefficient: each least-squares
+# step carries one pseudo-observation per penalised column, sqrt(ridge) in that column with response 0 (the
+# penalty's contribution to the quadratic the step minimises), and the convergence test is on the penalised
 # deviance. A penalised column is never aliased, so a level the groups carry gets 0 and the groups take it.
 .tune_glm_fe <- function(X, g, y, fam = stats::binomial(link = "cloglog"), maxit = 100L, epsilon = 1e-8,
                          ridge = NULL) {

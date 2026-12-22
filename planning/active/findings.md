@@ -56,9 +56,12 @@ the projection. 4,000 visits in 10 groups; the ratio is the projected weighted n
 
 - **The fit's cost:** medians of 7 rounds of 40 fits, 6,000 visits 0.291 s to 0.300 s (+3.1 %), 15,000 visits 0.874 s to
   0.857 s (-1.9 %): inside the noise. On both, the two fits are `identical()`.
-- **Rounding noise of a column constant within groups**, over its weighted norm, the largest of 12 draws in each of six
-  settings (2, 10 or 80 groups; narrow or wide weights): 4e-15 at 4,000 visits, 7e-15 at 40,000, 3e-14 at 400,000. The
-  review's 6e-15 and 1.3e-12 were not reproduced, so the comment in the code carries these.
+- **Rounding noise of a column constant within groups**, over its weighted norm. Over the fit's own steps, the largest of 6
+  draws: 8e-15 at 4,000 visits in 10 groups, 4.8e-14 at 4,000 in 2, 3.8e-14 at 10,000 in 5, 5.1e-12 at 400,000 in 2.
+  A first probe drew the weights at random, not from a fit, and gave 3e-14 at most: too low, and corrected after review
+  round 1. The review's larger figures were the nearer ones, and the tolerance must not be tightened.
+- **Which constants the old code dropped:** those whose every value is zero or a power of two. Values 1 to 10, or 0.75, 1.5,
+  3, 5 and 6, were kept (coefficients -0.13 and -0.17), though they are dyadic, the issue's word.
 - **What varies is far above it:** a log area 1e-4 off its group's at one visit of 4,000 leaves 4e-7.
 - **Each part of the change is needed:** with `Xd` untouched 15 expectations fail, with the tolerance not squared 4, with
   the old `dropped` line 6. `<` for `<=` changes nothing, since a zero column stays zero.
@@ -68,7 +71,7 @@ the projection. 4,000 visits in 10 groups; the ratio is the projected weighted n
 
 The tuning's own population (`.tune_population()`, `.tune_modelled()`; group counts equal the summaries'), unweighted:
 
-| key | modelled groups | one area throughout | smallest ratio, main folds |
+| key | modelled groups | one area throughout | smallest ratio of the log-area, data-set and era columns, main folds |
 |---|---|---|---|
 | BT rear | 76 | 0 | 0.188 |
 | BT spawn | 22 | 0 | 0.141 |
@@ -77,6 +80,8 @@ The tuning's own population (`.tune_population()`, `.tune_modelled()`; group cou
 | GR rear | 27 | 0 | 0.177 |
 | ST rear | 11 | 0 | 0.227 |
 | WCT rear | 6 | 0 | 0.181 |
+
+The rule's column is not in it: a rule in for whole groups goes to 0, which both fits drop alike.
 
 A fold of any seed, or of the nested check, trains on more than one group, so none can hold a constant area.
 
