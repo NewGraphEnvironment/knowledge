@@ -83,7 +83,8 @@ from Zotero 10's sync code, and on the group library on 2026-12-18 and 2026-12-1
   library all had a hash and a file.
 
 So "Zotero expects no file here" is `storageHash IS NULL AND syncState IN (0, 2)`, which is what `0150` passes
-(`R/zot_check_files.R`, #440). A file replaced elsewhere is the other case: its row goes to 4 while the old file is still
+(`R/zot_check_files.R`, #440), and what `0280` reads as an item with no PDF when it holds an abstract-only row to its
+abstract (`.knw_zot_pdf_held()`, #471). A file replaced elsewhere is the other case: its row goes to 4 while the old file is still
 on disk, so `0150` stops on a row at 1 or 4 whether or not a file is there. Observed on 2026-12-19, during a run that uploaded 67 attachments: a row whose file had not arrived read hashless with
 `syncState` 1, and those whose files had arrived read hashed with 2. A row synced between an upload's item creation and
 its file's registration would read as a stub until the next sync.

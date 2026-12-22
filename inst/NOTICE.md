@@ -91,7 +91,8 @@ work under this repository's licence.
 
 `data/literature_evidence.csv` and `data/ip_model_registry.csv` quote short passages from the papers and reports
 each row cites, and the bull trout, grayling and coho life history files of `research/` (`research/README.md` lists them),
-`research/coho_upper_fraser.md` and `research/kokanee_sockeye.md` the passages each statement cites, so that every value and statement can be checked against its source. The quoted
+`research/coho_upper_fraser.md`, `research/kokanee_sockeye.md`, `research/segment_low_flow.md` and
+`research/thermal_requirements.md` the passages they quote, so that every value and statement can be checked against its source. The quoted
 text remains its authors'.
 
 ## Provincial Stream Crossing Information System (PSCIS)
@@ -103,7 +104,9 @@ report-corpus scripts ran (`scripts/0100`). They are incidental, not a distribut
 licence is "Access Only", and the current layers come from the catalogue. The package does not ship them, and
 `knw_pscis_pull()` reads PSCIS from the user's own database. `data-raw/pscis_gradient_check.R` reads the assessments
 from the same database and tracks aggregates only (`scripts/logs/habitat/*_pscis_gradient_check.txt`,
-`research/field_gradient.md`); its per-crossing table stays in the ignored `data/pscis_gradient/`.
+`research/field_gradient.md`); its per-crossing table stays in the ignored `data/pscis_gradient/`. The planning-method
+article's bundle, `inst/vignette-data/planning_method.rds`, carries counts of rows matched to PSCIS crossings and how
+far they lie from the positions their reports printed, never a crossing's id or position.
 
 ## Fish Data Submission template labels
 
@@ -122,7 +125,8 @@ The terms for redistributing these files are open in
 - **EcoCat fish data submissions**: `data/<wsg>/fiss_*` and the tables built from them, `data/fiss_*.csv`,
   `data/gr_use_workbook.csv`, `data/nfc.gpkg` and the counts in `data/nfc_coverage.gpkg`.
 - **EcoCat report text**: the `priority_*` files, `data/priority_farmed_all.csv`, `data/rag_priorities.*`,
-  `data/corpus_tags.csv`, the `context_*.md` files and `data/pine/reports_found.md`.
+  `data/corpus_tags.csv`, the `context_*.md` files and `data/pine/reports_found.md`; and the counts of the first two
+  in `inst/vignette-data/planning_method.rds`, which name no crossing, stream or position.
 - **bcfishpass**: `data/pine/gnis_seed_ambiguity.csv` and `data/pine/priority_pine_enriched.csv`; and the example
   parameter sets' chinook thresholds and per-group methods in `data/tune/parameter_sets/`, which
   `data-raw/parameter_sets_read.R` copies from bcfishpass's `parameters/` and the tables scored from them (#276).
