@@ -226,8 +226,9 @@ up. Sandercock, citing Semko 1954 in Kamchatka:
 - **Incubation in the interior.** No document read gives time to hatch, time to emergence or egg survival measured in
   an interior Fraser stream; the interior status documents relay coastal and US figures, and the recovery team says
   there are no data. The Coho Response Team's natural-spawning figure names no place.
-- **Degree-days to emergence.** No document read gives coho degree-days to emergence: the Big Qualicum total (data
-  row 1305) runs to fry migration past a counting site, and data rows 664 and 665 record none.
+- **Degree-days to emergence.** No document read measures coho degree-days to emergence: Sandercock's
+  spawning-to-emergence total is Fraser et al.'s, which runs to fry migration past a counting site (data row 1305),
+  and data rows 664 and 665 record none.
 - **Fines measured in BC for coho.** The fine-sediment figures are from Oregon, the laboratory and a study the
   review does not place (Tagart 1984), and the Carnation Creek gravel effect was estimated for chum.
 - **Works held without a PDF that bear on it:** Holtby 1988, on earlier emergence after logging at Carnation Creek

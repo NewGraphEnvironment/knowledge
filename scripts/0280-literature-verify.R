@@ -10,8 +10,8 @@
 #   ONLY=research LOG=<csv> [QUOTED="<md> ..."] checks the research files' quotes alone (#444):
 #   it reads the tables and resolves keys as the full run does, and skips the evidence rows,
 #   the registry quotes, the model links, the timing sources, link's species and the coverage,
-#   thermal, flow and access grids. It writes only the research log and exits 1 when a quote
-#   fails. It refuses before any work with no LOG (the day's committed _research log would be
+#   thermal, flow and access grids. It writes only the research log and exits 1 when a research
+#   file fails (a quote, or the file's form: a stray quotation mark, no quotes, a missing file). It refuses before any work with no LOG (the day's committed _research log would be
 #   overwritten with a subset) and with QUOTED set but empty (it would check nothing); QUOTED
 #   unset checks the default list. Any ONLY but research refuses (ONLY= empty reads as unset).
 #

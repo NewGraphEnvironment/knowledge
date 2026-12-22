@@ -175,3 +175,10 @@ one for one (main put `thermal_requirements.md` in `QUOTED_DEFAULT`). The 297 th
 - `data-raw/public_sweep.py`: `tree` flagged the parked resume block's two home paths in `progress.md`, now generic
   (as #447 did); then no hits. `commits` no hits. `github` (exit 1) hits only other PRs' comments, none of this
   move's issues (#465, #442, #444, #492, #493).
+
+## Code-check rounds (2026-12-22)
+
+Round 2 moved `coho_rearing.md`'s McMahon sentence below the Tripp and McCart quote (it had split a lead-in from its
+second quote), so that quote's line in the committed 20261222 research log is two lines above where it now sits; the
+log records the run at its commit, and the quote's status is unchanged (`ONLY=research` on both edited files: 90
+quotes `verified_text`).

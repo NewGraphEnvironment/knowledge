@@ -186,9 +186,9 @@ Tripp and McCart 1983 on fry outplants:
 
 > "Low summer flows reduce potential rearing areas (less wetted area), cause stranding in isolated pools, and increase vulnerability to predators (Cederholm and Scarlett 1981)." (sandercock1991LifeHistory, p. 420)
 
-McMahon's US review adds that higher rearing flows appear to give more suitable habitat (data row 1036).
-
 > "Based on fry outplants, Tripp and McCart (1983) concluded that summer mortality of coho fry was density-independent." (sandercock1991LifeHistory, p. 421)
+
+McMahon's US review adds that higher rearing flows appear to give more suitable habitat (data row 1036).
 
 ## Do juveniles move among habitats during the growing season?
 
