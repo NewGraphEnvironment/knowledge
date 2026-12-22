@@ -289,7 +289,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 25 | #309 | 35: coho life history (1 issue; batch 36 left unplaced at the gate, recorded in #309's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/445 | P | 13, 20, 22, 23, 24, 29, 30, 31, 32, 34, 39 | opus |
 | - [x] 26 | #310 | 37: low flow in life-stage windows (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/450 | Q | 13, 20, 22, 23, 25, 29, 30, 31, 32, 47 | opus |
 | - [x] 27 | #312 | 38, 39, 41: articles as hubs and spokes, the planning-method article, the terms a readability pass finds, where each network cuts (4 issues; #1 of batch 38 left unplaced at the gate, recorded in #1's body) | done: https://github.com/NewGraphEnvironment/knowledge/pull/457 | R | 13, 20, 22, 23, 25, 26, 29, 32 | fable then opus |
-| - [ ] 28 | #313 | 40: personal Zotero library triaged (1 issue) | open | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34, 35, 36, 39, 40, 42, 45, 53 | opus |
+| - [x] 28 | #313 | 40: personal Zotero library triaged (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/485 | S | 13, 20, 22, 23, 25, 26, 27, 32, 33, 34, 35, 36, 39, 40, 42, 45, 53 | opus |
 | - [x] 29 | #343 | 42: research files folded, the second PR (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/364 | I | 31 | sonnet |
 | - [x] 30 | #344 | 43: research files folded, the last PR (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/378 | T | 29, 31 | sonnet |
 | - [x] 31 | #342 | 44: research files re-verified (4 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/356 | U | — | sonnet |
@@ -322,7 +322,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 58 | #448 | 78: low flow on segments (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/481 | Q | — | fable then opus |
 | - [x] 59 | #1 | 79: the planning-method article (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/488 | R | 27 | opus |
 | - [ ] 60 | #466 | 75: the articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article (2 issues) | open | R | 27 | opus |
-| - [ ] 61 | #489 | 80: the evidence gate reads ranges across a line, files still to download and the thermal file (3 issues) | open | AD | — | opus |
+| - [x] 61 | #489 | 80: the evidence gate reads ranges across a line, files still to download and the thermal file (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/497 | AD | — | opus |
 | - [ ] 62 | #490 | 81: `research/flow_requirements.md` consolidated, `research/fdis_export.md`'s pass range (2 issues) | open | AE | — | sonnet |
 | - [ ] 63 | #474 | 82: the fixed-effects fit drops a constant column by tolerance (1 issue) | open | AF | — | opus |
 | - [ ] 64 | #463 | 83: the public sweep's GitHub hits (1 issue) | open | AB | — | sonnet |
@@ -935,7 +935,7 @@ Gate: rebuild the bundle with this move, on the database's host against the publ
 
 ### 40. Personal Zotero library triaged
 
-- [ ] Carried by move 28, #313
+- [x] Carried by move 28, #313 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/485)
 
 #295 (split from move 21): triage the personal library's items against the central library as the group libraries
 were, its 11 several-PDF items from #126 and its fish passage collection among them, then carry out the `merge`
@@ -1816,7 +1816,7 @@ The instructions file's paragraphs on the articles and their bundles gain the ne
 
 ### 80. The evidence gate reads ranges across a line, files still to download and the thermal file
 
-- [ ] Carried by move 61, #489
+- [x] Carried by move 61, #489 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/497)
 
 #475 (filed 2026-12-20 while planning move 55): `0280` reads a `text` quote against `pdftotext`'s default output, which
 drops a hyphen at a line's end and joins what follows, so Bradford and Heinonen 2008's "3-" and "6%" read as "36%", the
