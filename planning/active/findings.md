@@ -128,6 +128,10 @@ starting the next, which also covers the unit case ("49%-" / "58%") the plan had
   Three full gate logs came out byte-identical to the first run's.
 - `-bbox-layout` holds the default's characters in the same order, tables included; it differs in where words split.
 
+**Hyphens dropped before a letter stay out of the text, and seven evidence quotes carry it so** (code-check round 3):
+data rows 111 ("fourthorder"), 194, 195, 199 and 200 ("fielddetermined"), 888 and 1274 ("young-ofthe-year"). They pass
+as they read in pdftotext's text, no number is touched, and this plan leaves them.
+
 ## Neighbours
 
 - Move 55 (#465, parked, not started) adds a research-only mode to the same script and moves `quote_row()` above the
