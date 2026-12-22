@@ -6,7 +6,9 @@
 - Created branch `474-tuning-the-fixed-effects-fit-keeps-a-col` off origin/main
 - Scaffolded PWF baseline from issue #474 with the drafted phases
 - Plan review folded (`review-plan.md`): two blockers and six gaps; the scorer's workers filed as #496
-- Next: parked 2026-12-21; paste the block under ## Phase 1, 2026-12-22
+- Next: parked 2026-12-21; resumed 2026-12-22
+
+## Phase 1, 2026-12-22
 
 - Resumed; `origin/main` merged (0.20.1). Of the plan's files only `NEWS.md` had moved, so the plan stands
 - Completed: the tolerance on the projected columns, the `dropped` line at rank 0, their tests and the comment

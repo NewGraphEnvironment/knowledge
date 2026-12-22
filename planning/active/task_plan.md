@@ -114,7 +114,7 @@ so it says nothing of whether the guard fires; Phase 1's tests show that (review
   bullet under it; `DESCRIPTION` is left alone and the PR body carries `Bump: patch`.
 - [x] Issue #474's body corrected: the kept coefficient is arbitrary, not tiny, and it would move a held-out score where
   a fold's training groups all hold a constant and a held-out group does not. No published fold is one.
-- [ ] Last, after every edit to `R/tune_score.R`, code-check fixes included, since each moves the anchors:
+- [x] Last, after every edit to `R/tune_score.R`, code-check fixes included, since each moves the anchors:
   `Rscript data-raw/bayesian_alignment_check.R`, then again with `MD=vignettes/tuning-bayesian-practice.Rmd`; both exit 0,
   their logs committed.
 
