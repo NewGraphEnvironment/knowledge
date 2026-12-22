@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.20.3
 
 * A commit that changes no row no longer puts the workbook parser's site GeoPackages out of step with a rerun (#449). `0220` dated each one's `gpkg_contents.last_change` from the last commit touching the script, its inputs or any file under `R/`, so such a commit left the committed files a date field apart from a rerun. It now writes one fixed date, the one the committed files already carry, so no stored file changes; the date no longer says which code built a file. `0225` is unchanged.
 
