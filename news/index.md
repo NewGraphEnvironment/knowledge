@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.20.3
 
 - A commit that changes no row no longer puts the workbook parser’s site
   GeoPackages out of step with a rerun
