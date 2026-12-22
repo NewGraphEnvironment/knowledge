@@ -585,8 +585,9 @@ fish were seen is no-fish with `fish_seen` TRUE (its `nfc_source` reads "submitt
 there, else "seen"), and seen fish never reach the evidence. A new
 workbook means rerunning `data-raw/fiss_seen_candidates.R` and reading its new rows into the list: `0220` and `0250`
 stop on a line that matches no form row, but cannot see an unlisted one. `0220` refuses uncommitted changes to its
-script, the package code under `R/`, the codes table, the seen list and the group's fetch log, manifest and reports file, and pins
-the GeoPackage's date to the last commit touching them (#402), so commit package work before running it. The
+script, the package code under `R/`, the codes table, the seen list and the group's fetch log, manifest and reports file
+(#402), so commit package work before running it. Its GeoPackages carry one fixed `last_change` date (#449), which says
+nothing about the code that built them, so no commit moves it. The
 FDIS export was built from these submissions, so `0250` dedupes against it before counting
 anything as new. The harvest records no submitter, so NGE-authored workbooks cannot be picked
 out. `research/fdis_export.md` has the overlap figures.

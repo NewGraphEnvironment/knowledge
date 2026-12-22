@@ -119,7 +119,7 @@ No plan gate ran in this pane. These are mechanism, decided while planning (2026
 - [x] `research/README.md`, `scripts/README.md`, `data-raw/README.md`, `CLAUDE.md`'s data list and a NEWS bullet; `data/nuseds_README.md`
       only on (c)
 - [x] File the two split issues (the 2026 rerun; the rule for link's coho range) and point #289's body at both
-- [ ] Merge `main` in before the pull request: open pull requests touch `CLAUDE.md`, `research/README.md` and `scripts/README.md`
+- [x] Merge `main` in before the pull request: open pull requests touch `CLAUDE.md`, `research/README.md` and `scripts/README.md`
 
 ## Owed at the end (reported, done after merge)
 
