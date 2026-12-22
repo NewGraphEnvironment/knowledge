@@ -79,3 +79,14 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-21 to 2026-12-22
+- Completed: the plan-gate answer (b) recorded; members FREE; `0280 ONLY=research` and its proofs (9a875fe8); row 1027's
+  note (979b309d); four coho works filed and row 1305 (c8745352); the research files (9dc6c307); drafting notes
+  (7672cd6a); the full gate (7aea209f); both stores updated (758cdfec) and, on the owner's word, pushed (295b75c5); main
+  merged (4c20b6c2) and the gate rerun on it (65780bf5); NEWS (c6f26d54); tests and the public sweep (0820fe7a);
+  CRLF kept in data/coho_additions.csv (b17fb9c1); `/code-check branch`, four rounds ending on an enumeration of 46
+  places (77d79d55, 6b8a21e3, e4e3331f, verdict 4dbd0e88).
+- Issues filed: #492 (evidence rows relaying Brett 1952 and Konecki et al. 1995), #493 (coho_spawning's return timing
+  against Fraser et al. 1983).
+- Next: archive, then the PR.

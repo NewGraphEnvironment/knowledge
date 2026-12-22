@@ -165,8 +165,8 @@ decisions, 2026-12-20, open to the owner at that gate.
   table, and neither cites row 1027, 1036 or a new row)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [x] The #56 public sweep (`data-raw/public_sweep.py`) clean on the branch
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: the research-only mode by its three runs above (pass, a broken quote fails, the full
 mode unchanged); row 1027 and the new row by their page images and the full `0280` run; the research files by
