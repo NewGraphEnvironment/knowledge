@@ -6,7 +6,7 @@
 - Created branch `489-backlog-move-61-the-evidence-gate-reads` off origin/main
 - Scaffolded PWF baseline from issue #489 with the drafted phases
 - Plan review run before the baseline: 12 findings, no blocker, folded into the plan (`review-plan.md`)
-- Next: parked 2026-12-21; paste the block under ### Resume into a fresh session
+- Next: the plan gate passed; the build goes on in this session
 
 ### Resume
 
@@ -79,3 +79,5 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+built on 2026-12-22 by the plan session: PLAN-GATE pass 489-backlog-move-61-the-evidence-gate-reads base=main sha=87d7d538d95cb3d42199f62fa4f683fdaf99f146 n=489
