@@ -18,8 +18,8 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
 
 ## In brief
 
-- **Eggs spend the winter in the gravel.** In the Big Qualicum River (Vancouver Island) eggs and alevins stayed in
-  the gravel from December to May. The colder the water, the longer they take.
+- **Eggs spend the winter in the gravel.** In the Big Qualicum River (Vancouver Island) incubation, counted to fry
+  migration, ran from December to May. The colder the water, the longer they take.
 - **Fry come out in spring.** Fraser fry usually emerge from late April to late May; in the interior Fraser,
   emergence falls in the spring freshet.
 - **Most eggs die before emergence.** Under average conditions a review puts survival to emergence at probably 15 to

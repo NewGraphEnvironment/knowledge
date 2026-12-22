@@ -79,9 +79,9 @@ limit.
 | ST | unstated (base 7 °C) | 450 to smolt | Riley et al. 1998 p. 5 | Mid-Fraser model parameter; a smolting rule, not a first-winter one |
 | CO | unstated (median spawning to median fry migration past a counting site) | 1,036 ± 138 | Fraser et al. 1983 p. 65, Table 33 p. 66 | Big Qualicum River, BC; base 0 °C; Sandercock 1991 relays it as spawning to emergence |
 
-**No source read** gives degree-days to emergence for BT, CH, CO or ST, to hatch for WCT, CO or ST, or a
+**No source read** gives degree-days to emergence for BT, CH or ST, to hatch for WCT, CO or ST, or a
 growing-season degree-day requirement for any BC species (#38 read the members that had a PDF then; #47 searched
-beyond them). Several give days to hatch or emerge at a stated temperature (Bjornn & Reiser 1991 p. 106–107, Roberge et al. 2002
+beyond them). CO's one total, the row above, runs to fry migration, not to the emergence Sandercock relays it as. Several give days to hatch or emerge at a stated temperature (Bjornn & Reiser 1991 p. 106–107, Roberge et al. 2002
 p. 64, McPhail & Baxter 1996 p. 9). Their products were not computed: the table holds what a source prints.
 The `none` rows say what was searched.
 

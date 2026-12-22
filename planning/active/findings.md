@@ -182,3 +182,47 @@ Round 2 moved `coho_rearing.md`'s McMahon sentence below the Tripp and McCart qu
 second quote), so that quote's line in the committed 20261222 research log is two lines above where it now sits; the
 log records the run at its commit, and the quote's status is unchanged (`ONLY=research` on both edited files: 90
 quotes `verified_text`).
+## Enumeration after round 3 (2026-12-22)
+
+Mechanism (round 3): one fact stated in several places, each copy written from a description of the thing (a relay,
+a list of filed works, a model of the code) rather than the thing, and each fix changing only the copy a reviewer
+named. Candidate set, by construction: every line of a tracked text file outside `scripts/logs/`, `planning/archive/`
+and the round files that names Fraser et al. 1983 or its total (`grep -E "fraser_etal1983|Fraser et al.? (1983|\(1983\))|Fraser, Perry|Big Qualicum|1,036|1036|row 1305|fry_migration"`,
+56 lines), any of the four filed works (`Konecki|konecki|Brett 1952|brett1952|Pess et al.? 2002|pess_etal2002`, 25
+lines), or `0280`'s research mode (`ONLY=research|ONLY=|research_only|stub-table`, 76 lines), plus the CSV rows that
+cite the four keys (data/coho_additions.csv's four, the evidence table's rows 595-648 relaying Brett and Konecki, and
+row 1305). Lines about another script's `ONLY` (`0240`, `0325`, `0336`, `data-raw/`), another Big Qualicum fact (smolt
+yield, smolt size, the Cowichan comparison) or another row 1036 (Warkentin's MAD table and McMahon's list in
+`flow_requirements.md`, and an unrelated KML's coordinates) state none of the three facts and were set aside after
+reading each.
+
+| place | fact | verdict |
+|---|---|---|
+| data/literature_evidence.csv row 1305 | stage, window | was `fry_migration` (R/timing.R: upstream movement of fry); now `incubation`, metric `unstated`, note's window as p. 65 |
+| data/coho_additions.csv Fraser's `why` | what the total is | "incubation degree-day total ... that Sandercock 1991 relays": holds |
+| research/coho_incubation.md:21 (In brief) | time in the gravel | was Sandercock's "in the gravel" as fact; now "incubation, counted to fry migration" |
+| research/coho_incubation.md:37-38 | what Fraser reported | round 1's fix: holds |
+| research/coho_incubation.md:40, 42 | Sandercock's relays (quotes) | verbatim; framed as relays at 38: holds |
+| research/coho_incubation.md:44-46 | window, cell | round 1's fix: holds |
+| research/coho_incubation.md:229-231 (gap) | degree-days to emergence | round 2's fix: holds |
+| research/thermal_requirements.md:5, 10 | row 1305 named | "coho degree-days": holds |
+| research/thermal_requirements.md:80 (table) | window | "median spawning to median fry migration past a counting site": holds |
+| research/thermal_requirements.md:82 | none to emergence for CO | was "gives ... CO"; now CO left out and its total's window said |
+| research/coho_spawning.md:35-38 | return timing relay | knowledge#493 |
+| research/coho_spawning.md:85-89 | flow relay | read against Fraser p. 99: holds |
+| research/coho_smolts.md:113 | smolt relay | Table 33: holds |
+| NEWS.md:3 | window; stores; the mode | window as p. 65; "three ... with PDFs" join the stores (round 1's fix); mode's checks, skips, refusals: hold; no exit claim |
+| research/coho_rearing.md:246 | Konecki held as abstract | holds (0270: X2D7MRTB, abstract only) |
+| research/coho_rearing.md:248 | Brett read, not quoted | holds |
+| research/coho_spawning.md:246 | Pess read, not quoted | holds |
+| evidence rows 595-648 (Brett, Konecki relays) | relays | knowledge#492 |
+| CLAUDE.md:653-655 | the mode's exits | round 2's "only" was wrong (a table or Zotero read stops it too); now says both, never an evidence row, coverage or a grid |
+| scripts/0280-literature-verify.R:10-19 (header) | the mode's exits | round 2's list read as the whole set; now "any status but verified_text or verified_ocr", and a table or Zotero read |
+| scripts/0280-literature-verify.R:78-91, 810 | refusals, the closing line | match the code: hold |
+| scripts/README.md:232, 815-817 | the mode | checks, skips, refusals; no exit claim: hold |
+| planning/active/task_plan.md:110 | row 1305's stage | annotated with the change |
+| planning/active/findings.md | runs and counts | round 2 checked them against the logs; the stage is not named there |
+
+After round 3's fixes the gate ran again in full (17:48:24 to 17:50:42 UTC, exit 0): the evidence and registry logs are
+unchanged (the evidence log carries no `life_stage`), and the research log's one change is the Tripp and McCart
+quote's line in `coho_rearing.md`, so the 20261222 logs now match the tree.

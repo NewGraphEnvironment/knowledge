@@ -11,8 +11,10 @@
 #   it reads the tables and resolves keys as the full run does, and skips the evidence rows,
 #   the registry quotes, the model links, the timing sources, link's species and the coverage,
 #   thermal, flow and access grids. It writes only the research log and exits 1 when a research
-#   file fails (a quote, or the file's form: a stray quotation mark, no quotes, a missing file). It refuses before any work with no LOG (the day's committed _research log would be
-#   overwritten with a subset) and with QUOTED set but empty (it would check nothing); QUOTED
+#   file fails (any status but verified_text or verified_ocr, its form's included), or when the
+#   tables or Zotero cannot be read, as the full run would. It refuses before any work with no
+#   LOG (the day's committed _research log would be overwritten with a subset) and with QUOTED
+#   set but empty (it would check nothing); QUOTED
 #   unset checks the default list. Any ONLY but research refuses (ONLY= empty reads as unset).
 #
 # WHY: the table is hand-built, much of it ported from another review, and a

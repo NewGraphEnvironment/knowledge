@@ -651,8 +651,8 @@ earlier fixes. Audit meaning per row, not a sample. Settled conventions:
   smolt-size sentences, Swales and Levings 1989's is garbled, and Donas and Newman 2010's scan cuts off the right edge.
 
 A research file's quotes check in seconds with no evidence run: `ONLY=research QUOTED=<file> LOG=<scratch>` (#444)
-checks its quotes alone, writes only the `_research` log and fails only on the research files (a quote or a file's
-form), never on coverage. It refuses with no `LOG` (the day's
+checks its quotes alone and writes only the `_research` log. It exits 1 on a research file's quote or form, or where it
+cannot read the tables or Zotero, never on an evidence row's quote, coverage or a grid. It refuses with no `LOG` (the day's
 committed log would be overwritten) and with `QUOTED` set but empty.
 
 The #29 archive holds the drafter brief and the two helper scripts (`scratch_keytext.py` extracts a

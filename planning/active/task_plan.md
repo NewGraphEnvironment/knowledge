@@ -107,7 +107,8 @@ decisions, 2026-12-20, open to the owner at that gate.
 
 - [x] Read on the page images: printed p. 65 (PDF page 85), Table 33 (p. 66), the methods' base temperature for
   accumulated temperature units, and whether the eggs were in the natural river, a spawning channel or a hatchery.
-- [x] Append one `degree_days` / `CO` row (data row 1305 on today's table): `life_stage` `fry_migration` (the
+- [x] Append one `degree_days` / `CO` row (data row 1305 on today's table; its stage became `incubation` at code-check round 3, because `R/timing.R`
+  defines `fry_migration` as the upstream movement of fry): `life_stage` `fry_migration` (the
   `unstated` siblings, rows 1117 and 1129, take the stage where their window ends, and Fraser's ends at fry
   migration); value 1036 coded as row 515's single value is (`bound` `range`, 1036 to 1036), `unit` `degC-day`,
   `metric` `unstated`, `kind` by what p. 65 says (`lab` only for a channel or hatchery, with the reason in the
