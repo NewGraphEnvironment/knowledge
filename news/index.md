@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.20.4
 
 - The outcomes article says which half of a failing check failed, and
   gives westslope cutthroat trout rearing a cited life-history sentence
