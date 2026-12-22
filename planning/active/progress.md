@@ -10,11 +10,11 @@
 ### Resume
 
 ```
-Continue knowledge#490 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `490-backlog-move-62-research-flow-requiremen`,
+Continue knowledge#490 from its parked PWF baseline. In the knowledge checkout, branch `490-backlog-move-62-research-flow-requiremen`,
 parked 2026-12-22 by `/planning-init knowledge#490 park review`, branched from origin/main at 87d7d53.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+git fetch -q origin   # from the knowledge checkout
 git worktree list | grep -F '[490-backlog-move-62-research-flow-requiremen]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-490 490-backlog-move-62-research-flow-requiremen and cd there
 git checkout 490-backlog-move-62-research-flow-requiremen   # fails: the branch is not on origin
@@ -78,3 +78,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-22
+
+- Completed: #470 (pass range, and the load script's header comment) and #467 (flow file consolidated, 3,026 to under
+  3,000 prose words); guard, word counts and sentence enumeration in `findings.md`
+- Commits: e84d9f1e (#470), c7f48763 (#467)
+- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`

@@ -49,8 +49,8 @@ research README.
 
 ## Build, 2026-12-22
 
-- Before building: `members_check.sh` read `FREE #467`, `FREE #470`. Since the park only `research/README.md`'s
-  `zotero_libraries.md` row moved among the plan's files.
+- Before building: `members_check.sh` read `FREE #467`, `FREE #470`. Since the park two rows of `research/README.md`
+  moved among the plan's files (`zotero_libraries.md` and `thermal_requirements.md`), neither one a phase edits.
 - #470 re-read of `2020-11-16/visits.csv` (md5 matches the extract's `MANIFEST.md5`): 62,892 rows, no duplicate KEY,
   53,018 visits, 47,270 with one row, 5,748 with more, 53 with more than 8, maximum 24. The 24-row visit is one method
   over 24 hauls; 39 of the 53 visits above 8 rows are multi-method.
@@ -74,8 +74,8 @@ research README.
 - Held where the reader is sent, checked before cutting: the audit counts by round, the causes and the 34 same-page
   groups (#44 archive README); the 40 edited rows, the respelled keys on 497, 498 and 876–880 and row 698 (#412
   archive). Outside `planning/`, none of the cut figures is quoted except in the flow file itself.
-- One change from the plan's wording: "a month that clears a need clears it in a normal year only" would say it fails
-  in other years, so the file reads "is shown to clear it in a normal year only". The `segment_low_flow.md` pointer
+- A change from the plan's wording: a month that clears a need is not shown to clear it even in a normal year, since
+  the model's error is in the mean (code-check round 1), and the file says so. The `segment_low_flow.md` pointer
   names its reach, the Bulkley mainstem above the Morice, not all of the upper Bulkley.
 
 ### Enumeration for `flow_requirements.md` (sentence diff against the branch point)

@@ -153,8 +153,8 @@ coho rows but names no species, so it is cited in the coho `none` notes, not cod
   year: nearer the `instantaneous` rows than a monthly mean, though not the same statistic.
 
   The published monthly flows are 30-year means (`modelled_discharge.md`), so no single dry year is in them: a month
-  that clears a need is shown to clear it in a normal year only. How far a dry year falls comes from gauges
-  (`window_low_flow.md`).
+  that clears a need does so only as a modelled normal-year mean, with the model's error in it. How far a dry year
+  falls comes from gauges (`window_low_flow.md`).
 - **The timing table is the limit.** `life_history_timing.csv` has no `rearing` rows, no GR, and writes cutthroat
   as `CT` where this table writes `WCT`. It covers BULK and MORR for several species, and UFRA and COTR for CH alone
   (read 2026-12-15). Until it grows, a stage's months come from
