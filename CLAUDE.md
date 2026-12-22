@@ -21,12 +21,13 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   `planning/` and `research/` out of the build, and `tests/testthat/test-data-dir.R` keeps `.R` and
   `.rda` files off the top of `data/`, where `pkgload::load_all()` would source or load them.
 - `vignettes/tuning-chinook-rearing.Rmd` — "Tuning habitat: chinook rearing", the case study of chinook rearing (#62). The
-  articles are one series, `tuning-<name>` (#118), laid out as hubs and spokes (#291): `_pkgdown.yml` groups them as
+  tuning articles are one series, `tuning-<name>` (#118), laid out as hubs and spokes (#291): `_pkgdown.yml` groups them as
   "How the tuning works" (the methodology article, the hub, then the stream-splits article) and "What the tuning found"
   (the outcomes article, the hub, then each case study, `tuning-<species>-<stage>`), with one internal article, a spoke
   of the method hub, and redirects their earlier names. A hub section answers its question in a few sentences (three to five so far)
   and links the spoke; the spoke opens with a line linking that section back and defines its own terms;
-  `test-pkgdown-navbar.R` holds each section's order, hub first, and every hub-spoke link. Their prose says "fish
+  `test-pkgdown-navbar.R` holds each section's order, hub first, and every hub-spoke link (a section of one article,
+  "Past reports", has no spokes). Their prose says "fish
   habitat definition" at first mention and "habitat definition" after, never "rule" (#156). A package or lower-case
   tool name (`link`, `wet`, `bcfishpass`) is in code font at every mention and linked at its first only (#258; the
   methodology article's "Software and citation" links four again, and the text it prints from its bundle is #201's).
@@ -122,6 +123,15 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   md5s differ (a promotion onto a new evidence build) or when their key sets differ. Its glossary closes it. Its book quotes are checked against the PDF
   pages by `MD=vignettes/tuning-bayesian-practice.Rmd Rscript data-raw/bayesian_alignment_check.R`; rerun that after
   any change to its quotes.
+- `vignettes/planning-method.Rmd` — "How the fish passage priorities in past reports are mapped" (#1), the menu's
+  "Past reports" section on its own: what a priority on `data/rag_priorities.gpkg` is, which reports were read, how a
+  table becomes rows, how a row is matched to a PSCIS crossing and placed, how far a point can be trusted and what the
+  map misses, written for reports to port as a methods appendix (`/vignette-to-appendix`). It reads
+  `inst/vignette-data/planning_method.rds`, counts only (no crossing, stream or position, since the report text's terms
+  are open, #361), which `data-raw/vignette_planning.R` writes from `data/priority_farmed_all.csv` and both layers of
+  the GeoPackage with `0162`'s own functions taken from its text; `tests/testthat/test-vignette-planning.R` fails when
+  either source's md5 moves, so a rerun of `0161` or `0162` stales the bundle, and the article's prose and guards
+  follow it by hand. Its references come from `data-raw/vignette_bib.R` with the tuning articles'.
 - `research/tuning/` — one generated research page per tuned key, `<species>_<stage>.md` (chinook rearing and bull
   trout's two so far; the other tuned keys follow, #211, #232, #413), and `README.md`, the table across every key with a summary. `data-raw/tuning_reports.R`
   (`KEYS=`) writes them through `R/tuning_report.R` from the tracked tables and a hand-written block per page,
@@ -220,14 +230,17 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   whole `statistics` tree: those two collections, `survey_design` and `model_selection`), and
   `zotero_attachment_verdicts.csv` (what `0275` did to each group item with several PDFs or wrong fields, one decided
   row per item, kept as the record; #126, #151), and
-  `zotero_library_triage.csv` (each item of the five satellite group libraries, whether the central library holds it
+  `zotero_library_triage.csv` (each item of the five satellite group libraries and of the personal library, `user` in
+  `group_id` (#295, #313), whether the central library holds it
   and by what evidence, whether it holds the item's file (`central_file`), and the verdict on each it does not, `present`,
-  `merge` or `discard`, with who decided each row (`decided_by`: the script rewrites every column of its own rows each run and refuses one
+  `merge` or `discard` (a personal row's are `present`, `merge` or `keep`, left where it is), with who decided each row (`decided_by`: the script rewrites every column of its own rows each run and refuses one
   whose verdict or reason was edited; a `hand` row keeps its verdict and reason, and a hand `present` its key); Zotero ids only, since a
   satellite library's name or titles can name a client; `data-raw/zotero_library_triage.py`, #13; a hand `present` whose
   reason starts `same document:` counts its files as held while its central copy holds a file), and `zotero_library_merges.csv` (what `0276` carries into the
-  central library: a `copy` row per `merge` verdict with its collection, an `upload` row per `present` item whose central
-  copy held no file (`central_file` `none`), and the files a row carries where not all; Zotero ids only; #251), and
+  central library: a `copy` row per `merge` verdict with its collection (and, for a standalone attachment, the record made
+  from its file, `fields`), an `upload` row per `present` item whose central copy held no file (`central_file` `none`),
+  a `file` row per central copy that joins a collection, and the files a row carries where not all; Zotero ids only;
+  #251, #313), and
   `thresholds.csv` and `thresholds_groups.csv` (the tuned thresholds per species × stage × component in link's
   parameter names, with the near-river pair's scope where a rule has one (`near_river_scope`, from the comparison's
   tuned structure), and link's build the rule was scored on in link's own tokens (`link_tokens`, from the grade
@@ -430,7 +443,12 @@ A share library holds copies only, and a copy gets a key of its own, so nothing 
 satellite group libraries were retired on 2026-11-29 (#251) once `0276` had carried their merges and files into the
 central library; the fifth, which a collaborator owns and shares with us, is kept, and `data/zotero_library_triage.csv`
 still reads it, so an item added there that the central library does not hold comes back undecided. The triage script lists the retired groups in `RETIRED`.
-The personal library is triaged separately (#295). `research/zotero_libraries.md` has the counts.
+The personal library is triaged in the same file (#295, #313) and never retired: what our documents cite, its fish
+passage collection and its reports on BC freshwater fish were carried, and its reading stays where it is (`keep`).
+The triage refuses a personal library holding fewer than half the item keys it records (another account signed in),
+a linked file found nowhere unless its `KNOWN_ABSENT` lists it, and a stored file still to download (a stub, which
+Zotero holds no file for, is named and passed).
+`research/zotero_libraries.md` has the counts.
 
 ### Zotero access is local, except for filing
 
@@ -572,10 +590,12 @@ out. `research/fdis_export.md` has the overlap figures.
 ### Drafting evidence or registry rows: the gate checks words, not meaning
 
 `0280` proves a quote is verbatim in its PDF and a value sits in its quote (and, since #198, that each quote in a
-research file its `QUOTED` list names is verbatim). It cannot see a row that says
-the wrong thing around a true quote. On #29, every quote verified and a full row-by-row audit against the
-PDFs still found 22 errors of meaning over three rounds, several of them inside earlier fixes. Audit
-meaning per row, not a sample. Settled conventions:
+research file its `QUOTED` list names is verbatim). A `text` quote is matched on `pdftotext`'s reading order with the
+hyphens it drops at a line's end put back where a number starts the next line (`R/literature_verify.R`, #475: "3-" and
+"6%" had read "36%"), so quote a range or a negative number as the page prints it, not as plain
+`pdftotext` does. The gate cannot see a row that says the wrong thing around a true quote. On #29, every quote verified
+and a full row-by-row audit against the PDFs still found 22 errors of meaning over three rounds, several of them inside
+earlier fixes. Audit meaning per row, not a sample. Settled conventions:
 - `validation` is a comparison with fish records the model was not fitted to; one that set the model's
   classes is calibration (`none`).
 - An interior curve breakpoint (a non-zero score, a curve switch) has a blank `bound`; `min`/`max` is a
@@ -617,7 +637,8 @@ meaning per row, not a sample. Settled conventions:
 - Where a paper cannot be had, a row may quote its publisher abstract: `quote_source = abstract`, no page, checked
   against the Zotero item's abstract (`0270` takes it from CrossRef for an additions row with `pdf = none`; never
   typed by hand). It says only what the abstract says, so a length type the abstract omits is `unstated`, and its
-  note opens "Abstract only". `0280` refuses it once the item has a PDF: re-quote it from the paper then (#48).
+  note opens "Abstract only". `0280` refuses it once the item has a PDF, one still to download on this machine included
+  (#471): re-quote it from the paper then (#48).
 - Append new rows; never insert. `research/` files cite evidence by data row, and data row N is file line
   N + 1 (#36's plan named file lines and called them data rows). A statement that bears on two variables is
   two rows sharing one quote, each noting the other. Copy a sibling's fields only after checking them: #36

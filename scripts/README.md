@@ -190,9 +190,10 @@ data-raw/store_key_map.R  read fraser's documents from its item record, with eac
        removing an override leaves the held value, #216)
 0275  carry out data/zotero_attachment_verdicts.csv on the group's attachments   --dry-run first, then live
       (merge an item's report parts into one PDF, keep one copy, split a separate document to its own item, #126, #151)
-0276  carry data/zotero_library_merges.csv out of the satellite libraries into the group   --dry-run first, then live
-      (copy each `merge` item, upload the files a `present` item's central copy lacks, #251; run where Zotero holds
-       every satellite group, then data-raw/zotero_library_triage.py once Zotero has synced)
+0276  carry data/zotero_library_merges.csv out of the satellite and personal libraries into the group   --dry-run first, then live
+      (copy each `merge` item, upload the files a `present` item's central copy lacks, file a central copy in a
+       collection, #251, #313; --only naming the rows to run, since the retired groups' rows fail here; run where
+       Zotero holds their libraries, then data-raw/zotero_library_triage.py once Zotero has synced)
 0150  ACTION=build STORE=habitat_modelling COLLECTIONS="U9ZCZ6RN,RXNFPBPH,VHWEK6RE,GELFSUTU,9U54XAND,SW2RXUJC,DQP29KU7,X29BX4U8,W4425VK5,545K8HP4,ZPUIT73I,RFMHD7P5"
       (habitat_modelling, chinook, bull_trout, grayling, species, temperature, wedzin_kwa_chinook, hydrology, the
       two salmon collections, coho (#284) and sockeye_kokanee (#304), by key)            then ACTION=push
@@ -759,17 +760,22 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   A `replace` of a scan that an evidence row quotes is followed by a `0280` run, because the replacement is other
   bytes and an `ocr` row's text is the OCR of that file (#308: three OCRed replacements failed 42 rows until each
   was re-quoted to what the new file prints).
-- `0276` empties the five satellite group libraries into the central one, so they can be retired (#251, #273). It
+- `0276` empties the five satellite group libraries into the central one, so they can be retired (#251, #273), and
+  carries what the personal library holds that the central library should (#295, #313). It
   reads `data/zotero_library_merges.csv`, one row per satellite item: `copy` takes a `merge` verdict of
   `data/zotero_library_triage.csv` into the central collection `collection_key`, by its library and item key (never
   its citation key, which is not unique across libraries), with no tags; `upload` carries the files a `present`
-  item's central copy (`library9_key`) lacks. Each uploads every stored file of the item with its own content type,
+  item's central copy (`library9_key`) lacks; `file` adds a `present` item's central copy to `collection_key`. A
+  standalone attachment has no record to copy, so its `copy` row's `fields` (JSON, `0275`'s `split` convention) gives
+  the record, read from the file, and the file becomes its child. A personal row's linked files count as stored files,
+  found by `0270`'s `attachment_file()`. Each uploads every stored file of the item with its own content type,
   or the attachment keys `files` names, with `why` saying the rest need not be kept; it never puts a second PDF on a
-  central item. Each item it touches gets a child note naming the satellite group and item by id. It refuses a
+  central item. Each item it touches gets a child note naming the satellite group (or the personal library) and item by
+  id, never an account. It refuses a
   `merge` verdict with no row. A copy already made is finished, not skipped, and the triage row is written only once
   the item's files are held: a copied row becomes a `hand` `present` naming the copy, and a row carrying only some
   files one whose reason starts `same document:`. Run `data-raw/zotero_library_triage.py` after Zotero has synced:
-  its summary prints, per group, whether it is ready to retire.
+  its summary prints, per group, whether it is ready to retire, and for the personal library what it still holds back.
 - `data/literature_evidence.csv` has one row per value a source gives: species, stage, form, variable, the
   model parameter it bears on, bound, value, unit, `metric`, kind, region, key, page, verbatim quote,
   `quote_source`, scale, cited source and `model_id`. `kind = none` records a search that found nothing.
@@ -787,9 +793,11 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   variable, and its validation; its flow claim and any validation claimed are each quoted. It holds no
   threshold values: a model's thresholds are the evidence rows carrying its `model_id`.
 - `0280` is the gate. Every key must name one live item in the group library with a PDF on disk. Every quote
-  must be found in that PDF: normalized text, the numbers of a table cell on one page, or an OCR of a scan,
+  must be found in that PDF: normalized text (`pdftotext`'s reading order, with the hyphens it drops at a line's end put
+  back where a number starts the next line, #475), the numbers of a table cell on one page, or an OCR of a scan,
   cached in `data/rag/ocr/` and keyed to the PDF's md5, so an `ocr` row is bound to the file it was quoted
-  against. Registry quotes (flow and validation) are checked the same way. The `model_id`
+  against. An abstract-only row fails once its item has a PDF, one still to download on this machine included (#471).
+  Registry quotes (flow and validation) are checked the same way. The `model_id`
   link must hold both ways on model × species × stage × life-history form: no tagged evidence row without a registry row, and no
   registry row without a tagged evidence row. Every timing-table source must resolve, and every species ×
   parameter cell in its `COVERAGE` list must have a row, and every species × cell of its `THERMAL` grid

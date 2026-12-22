@@ -8,9 +8,10 @@ PDF could be had), #433 (re-verified), #444 (Fraser et al. 1983's coho degree-da
 `degree_days` or `fish_length`, 297 of its 1,305 rows: data rows before 511 (earlier evidence, among them the IP
 models' air-temperature proxies), 511–674 (#38), 1071–1102 (#40), 1103–1136 (#47), 1137–1145 (#48), 1151 (DFO
 2025/013's August mean metric, no threshold, added 2026-11-10) and 1305 (Fraser et al. 1983's coho degree-days, #444,
-added 2026-12-21). Since 2026-10-15 those two rows were added and none dropped or changed in value; a few were re-keyed or re-quoted. `scripts/0280-literature-verify.R` passed all 297
-(log `scripts/logs/habitat/20261221_literature_verify.csv`), and this file's own quoted passages with
-`QUOTED=research/thermal_requirements.md` on 2026-12-18. Sources: the group's `Fisheries/temperature` collection (55 of
+added 2026-12-21). Since 2026-10-15 those two rows were added and none dropped or changed in value; a few were
+re-keyed or re-quoted. `scripts/0280-literature-verify.R` passed all 297
+(log `scripts/logs/habitat/20261222_literature_verify.csv`), and checks this file's own quoted passages on every run
+since 2026-12-21 (#459; `20261222_literature_verify_research.csv`). Sources: the group's `Fisheries/temperature` collection (55 of
 its items had a PDF in the local library on 2026-12-18; `data/temperature_members.csv` lists 48 members the collection
 build (`0270`) ensures, `data/temperature_additions.csv` 8 works #47 added and 7 #48 added) and the `temperature` store (55
 documents, built 2026-12-04). #47's search log and the sources it dropped are in
