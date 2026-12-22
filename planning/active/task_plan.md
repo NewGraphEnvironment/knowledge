@@ -61,20 +61,20 @@ No plan gate ran in this pane. These are mechanism, decided while planning (2026
 
 ## Phase 2: The records behind FRAN, NAZR, STUL and the Stuart system (#289)
 
-- [ ] Before building: the backlog's members re-check for batch 36, as /planning-init step 4 gives it
-- [ ] FRAN: read EcoCat 57613 and 59215, whose submission workbooks hold collections 233885 and 245547. Row 24 of each: two coho
+- [x] Before building: the backlog's members re-check for batch 36, as /planning-init step 4 gives it
+- [x] FRAN: read EcoCat 57613 and 59215, whose submission workbooks hold collections 233885 and 245547. Row 24 of each: two coho
       fry, 55 to 60 mm, one minnow trap, and six fry of about 25 mm scooped up; no identification method, photo or
       genetic sample. State what that supports: a consultant's field identification, one event filed twice. Correct the
       file's "why 233885 is missing is not known": the fish were trapped and the extracts hold electrofishing only
-- [ ] Read the 59215 PDF for site 245 km (it is the culvert memo) and say whether it mentions the fish
-- [ ] NAZR: look for DFO's inspection records behind 1999 and 2001: the inspection fields of those two NuSEDS records, DFO's
+- [x] Read the 59215 PDF for site 245 km (it is the culvert memo) and say whether it mentions the fish
+- [x] NAZR: look for DFO's inspection records behind 1999 and 2001: the inspection fields of those two NuSEDS records, DFO's
       library, the `coho` and `fraser` stores, and the Fraser coho escapement reports of those years
-- [ ] STUL and the Stuart system: the same for the 1976 Ocock Lake survey (EcoCat, the Province's lake files, the UNBC
+- [x] STUL and the Stuart system: the same for the 1976 Ocock Lake survey (EcoCat, the Province's lake files, the UNBC
       archive's catalogue) and for DFO's 2020 note of coho in Kuzkwa River and Kazchek Creek. The Province's layer holds
       observations of other species on both streams and no coho on either
-- [ ] For each not found, write where was looked and on what date, and who would hold it. Draft no request to anyone outside:
+- [x] For each not found, write where was looked and on what date, and who would hold it. Draft no request to anyone outside:
       name it in the report for the owner. Stop at those places; an open-ended search is not this phase
-- [ ] File any document found in `species/coho` only if a sentence of the file cites it, by the store's own route
+- [x] File any document found in `species/coho` only if a sentence of the file cites it, by the store's own route
 
 ## Phase 3: NuSEDS beside the Foundation's version, and the crosswalk (#285)
 

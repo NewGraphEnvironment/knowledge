@@ -11,16 +11,16 @@ Pages are the printed ones, except the Westworth inventory's, which has no print
 
 ## In brief
 
-- **Coho are confirmed by survey through the Nechako system and no further up the Fraser.** Every one of the 15
+- **Coho are confirmed by survey through the Nechako system and no further up the Fraser.** Every one of the 14
   survey records lies at or below the Nechako confluence: the Fraser near Quesnel, Ahbau Creek, the West Road
-  (Blackwater) and the Nazko, the Nechako mainstem and Greer Creek, Dahl Creek on the Chilako, the Francois Lake
-  group, and Ocock Lake in the Stuart system.
+  (Blackwater) and the Nazko, the Nechako mainstem and Greer Creek, Dahl Creek on the Chilako, and the Francois Lake
+  group. None is in the Stuart system: the report behind its one survey record, Ocock Lake in 1976, lists no coho.
 - **Above the Nechako confluence there are two records, and neither rests on a survey.** The Bowron River's is a 2004
   entry carried from a draft recovery strategy, and DFO itself calls coho there unconfirmed. Willow River's (Slade
   Creek, 1995) comes from a community advisor's quarterly report.
-- **So link's `default` coho range takes in two groups on compilations alone, and leaves out three with surveys.**
-  BOWR and WILL are in it. NAZR, where DFO counted Nazko River spawners, FRAN, with fry caught on a 2018 survey, and
-  STUL, with a 1976 survey of Ocock Lake whose report is not held, are out of it.
+- **So link's `default` coho range takes in two groups on compilations alone, and leaves out two with surveys.**
+  BOWR and WILL are in it. NAZR, where DFO counted Nazko River spawners, and FRAN, with fry trapped on a 2018 survey,
+  are out of it.
 
 ## How the records were judged
 
@@ -36,7 +36,7 @@ records. Each is given one of four verdicts from its own source:
 - **doubtful**: its source, place or date conflicts with other sources, or it has none.
 - **no observation**: the record holds no sighting at all.
 
-Of the 31 records, 15 are surveys, 13 compilations, 2 doubtful and 1 holds no observation.
+Of the 31 records, 14 are surveys, 13 compilations, 3 doubtful and 1 holds no observation.
 
 ## What DFO says about the upper limit
 
@@ -55,6 +55,11 @@ Salmon presence is probable but has not been confirmed." (arbeider_etal2020Inter
 adds two Stuart system streams that no record here holds: "Coho Salmon have been observed in some of these systems,
 such as Westroad River and tributaries, Nechako River, Kuzkwa River, Kazchek Creek, and Bowron River (unconfirmed)"
 (arbeider_etal2020InteriorFraser, p. 28). Kuzkwa River lies in LTRE and Kazchek Creek in MIDR.
+
+DFO's earlier recovery strategy reads the other way on the Bowron: "Anecdotal information suggests the occasional
+presence of coho salmon in the Stuart River and coho salmon are known to be present in the Bowron River drainage."
+(interiorfrasercohorecoveryteamcanada_departmentoffisheriesandoceans2007Conservationstrategy, p. 24). It cites no survey
+for either, and the two later documents call the Bowron unconfirmed.
 
 ## The records, by place
 
@@ -93,7 +98,7 @@ network order.
 | `obs:026afad5a5` | FRAN | unnamed stream | 2018-07-26 | FDIS, 200 FSR Culvert Replacement Inventory 2018 (Marlim): coho fry | survey |
 | `obs:785aff6b11` | FRAN | unnamed stream | 2018-07-26 | the same site and date under a second collection id | survey (the same event) |
 | `obs:d578bf599c` | STUR | Stuart River | 2004 | 2004 draft recovery strategy | compilation |
-| `obs:7a98d34717` | STUL | Ocock Lake | 1976-06-16 | a reconnaissance survey of Ocock Lake (lakes database) | survey, report not held |
+| `obs:7a98d34717` | STUL | Ocock Lake | 1976-06-16 | a reconnaissance survey of Ocock Lake (lakes database) | doubtful: its report lists no coho |
 | `obs:ad92d4930e` | WILL | Slade Creek | 1995 | Community Advisors' quarterly reports, 1995 | compilation |
 | `obs:59bce25800` | BOWR | Bowron River | 2004 | 2004 draft recovery strategy | doubtful |
 
@@ -102,19 +107,36 @@ Notes on single records:
 - **The 2004 entries** (`obs:c51f92359e`, `obs:93f8af4399`, `obs:f1f6bf3008`, `obs:d578bf599c`, `obs:59bce25800`)
   cite the consultative draft of the national recovery strategy for Interior Fraser coho, which is not public. Two
   also cite Irvine et al.'s 2001 stock status assessment. Each is dated 1 January 2004, the draft's year, not a survey
-  date. The West Road and Nechako entries agree with surveys. The Swift River entry has no survey of the Swift beside
-  it, and the Stuart River entry has only the 1976 Ocock Lake survey elsewhere in the Stuart system. The
+  date. The West Road and Nechako entries agree with surveys. Neither the Swift River entry nor the Stuart River entry has a survey of its own system beside it. The
   Swift River entry lies on a Fraser side channel at the Cottonwood's mouth, which carries the Fraser's watershed
   code. The Bowron entry is doubtful,
   because DFO's own later assessments (2013 and 2020, quoted above) still call coho there unconfirmed.
 - **Dahl Creek.** The inventory caught coho in the creek's lowest reach: "Also numerous coho salmon ranging in size
   from 67 to 85 mm were sampled." (westworthassociatesenvironmentalltd_20011996Reconnaissance, p. 40). The Province
   dates both records December 1998, the report's date; the sampling was in 1996.
-- **The 2018 FRAN fry** are one site and date under two FDIS collection ids. Neither is in the published FDIS
-  evidence, because neither is in the two extracts it was built from: 245547 is above every collection id in both,
-  so it was loaded after them, and 233885 falls inside their range but is not there. The extracts hold
-  electrofishing only, and the observation records no method, so why 233885 is missing is not known.
-- **Ocock Lake** is a lake record, which bcfishobs places 1.26 km from a mapped stream.
+- **The 2018 FRAN fry** are one event filed twice, by the consultant that made it, under two collection ids (EcoCat
+  57613 and 59215; read 2026-12-22). Three minnow traps were set at 245 km of the road on 26 July and lifted the next
+  day. One held two fish recorded as coho fry, 55 to 60 mm, and the crew scooped up six more fry of about 25 mm. The
+  identification is the crew's, in the field: the form gives no method for it, and neither submission holds a photo or a
+  genetic sample. The crew recorded rainbow trout parr at other sites, so it did tell the two apart. The report filed
+  with one of them was written before the trapping. The FDIS extracts hold neither collection because they hold
+  electrofishing only and these fish were trapped.
+- **The Nazko River counts** (read 2026-12-22) are one bank walk between 27 August and 22 October 1999, coho present
+  with no count, reliability low; and one inspection on 1 November 2001, 6 spawners from a peak live count expanded.
+  No inspection record was found behind either: two web searches, eight DFO research documents of 2000 and 2001, the
+  D6-08 stock status report, the Federal Science Library and EcoCat were searched. Earlier, DFO's summary for the West Road
+  River, whose counts take in the Nazko's, gives no coho in 1960, 1961, 1964 to 1985 and 1987
+  (imhof_sutherland1996FishHabitat, appendices 3-3 and 3-4), without saying when in the year anyone looked.
+- **Ocock Lake.** The survey's own report (burns_stratis1976ReconnaissanceSurvey, EcoCat 21147; read 2026-12-22)
+  records no coho. Its species checklist leaves coho blank (PDF p. 6) and its catch sheet (PDF p. 14) lists mountain
+  whitefish, rainbow trout, two suckers, squawfish, redside shiner, peamouth and one ling. The Province's layer gives
+  that survey 11 species, three of which, coho, cutthroat and Dolly Varden, are not in the report. Why is not known.
+  It is a lake record, which bcfishobs places 1.26 km from a mapped stream.
+- **Kuzkwa River and Kazchek Creek** (looked for 2026-12-22). No source was found behind DFO's 2020 caption. A 1997
+  DFO-commissioned profile of the Stuart and Takla streams lists sockeye and chinook, and no coho, for each
+  (hickey_etal1997SalmonWatershed, pp. 40 and 59), and a 1995 analysis of salmon in the Fort St. James district names no coho at all
+  (EcoCat 51881). Eleven stream inventories from 1974 to 2007 name none there either, though many are scans read by
+  text recognition, so a handwritten word could be missed. The Province's layer holds other species on both and no coho.
 - **Willow River.** The Slade Creek record lands on Tregillus Creek, the stream Slade Creek flows into.
 
 ## What this means for link's coho range
@@ -122,16 +144,17 @@ Notes on single records:
 link's `default` coho range takes in BOWR and WILL and leaves out CHES, FRAN, NAZR, STUL and STUR, the five groups
 here that hold coho records and are outside it (its `wsg_species_presence` table, 2026-11-27). Against the records:
 
-- **BOWR** rests on one doubtful 2004 entry. Nothing here confirms coho in the Bowron.
+- **BOWR** rests on one doubtful 2004 entry and a sentence of DFO's recovery strategy that names no survey. Nothing here
+  confirms coho in the Bowron.
 - **WILL** rests on one compilation, the 1995 community advisor's report.
-- **NAZR** holds the Nazko River's NuSEDS population (adults present in 1999, 6 spawners in 2001), a survey in the
-  West Road system. NuSEDS records carry no watershed group here, but 370 of the Nazko River's 371 named stream lines
+- **NAZR** holds the Nazko River's NuSEDS population (adults present in 1999, 6 spawners in 2001), surveys in the
+  West Road system whose inspection records were not found. NuSEDS records carry no watershed group here, but 370 of the Nazko River's 371 named stream lines
   lie in NAZR.
-- **FRAN** holds the most recent survey in the upper Nechako, fry caught in 2018, and is outside the range.
+- **FRAN** holds the most recent survey in the upper Nechako, two fry trapped in 2018 and named in the field only.
 - **CHES** holds one compilation, an unnamed stream from a 1994 draft report.
-- **STUL** holds the 1976 Ocock Lake survey, whose report is not held, and **STUR** a 2004 compilation. DFO's 2020
-  map names coho seen in two other Stuart system streams, Kuzkwa River (LTRE) and Kazchek Creek (MIDR), with no
-  record behind them here; both groups are outside link's range too.
+- **STUL** holds only the 1976 Ocock Lake record, which its own report does not support, and **STUR** a 2004
+  compilation. DFO's 2020 map names coho seen in two other Stuart system streams, Kuzkwa River (LTRE) and Kazchek Creek
+  (MIDR), with no source found behind them; both groups are outside link's range too.
 
 The records say the range's upper edge on the Fraser itself is not supported, and its edge within the Nechako system
 is drawn tighter than the surveys reach, in the West Road system as well. Whether link's range should change is not
@@ -139,13 +162,13 @@ decided here.
 
 ## Gaps
 
-- Four survey records rest on a citation or a bare database entry, with neither the report nor a field record held: the 1984
-  reconnaissance sampling (a paper copy at the UNBC archive), the 1996 Upper Fraser EEM report, the Ocock Lake survey
-  and the RAB Greer Creek survey. Five more rest on FDIS field records whose reports are not held: Triton's 2014
-  Ahbau report (two records, one event), Marlim's 2018 culvert inventory (two records, one event) and Triton's 2010
-  fry emergence report, which is on the
+- Three survey records rest on a citation or a bare database entry, with neither the report nor a field record held: the 1984
+  reconnaissance sampling (a paper copy at the UNBC archive), the 1996 Upper Fraser EEM report and the RAB Greer Creek
+  survey. Three more rest on FDIS field records whose reports are not held: Triton's 2014
+  Ahbau report (two records, one event) and Triton's 2010 fry emergence report, which is on the
   Nechako Fisheries Conservation Program's site but was not retrieved.
 - The 2004 draft recovery strategy is not public.
 - The Pacific Salmon Foundation's corrections to NuSEDS (#285) carry flags on Fraser coho populations; they are not
   read here yet.
-- No record was sought for Kuzkwa River or Kazchek Creek beyond the three sets above.
+- The inspection logs behind NuSEDS' Nazko, West Road, Nechako and Ahbau entries were not found. DFO's Fraser stock
+  assessment office would hold them, and whatever its 2020 caption rests on for Kuzkwa River and Kazchek Creek.

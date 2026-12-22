@@ -22,17 +22,63 @@ Measured 2026-12-22 while planning. The probes were throwaway; each number is me
   differ, only in `fish_observation_point_id`.
 - Fraser-coded points with no local code: 0 of 45,529 FDIS visits, 0 bcfishobs records.
 
-## FRAN
+## FRAN (read 2026-12-22)
 
-- The Province's live layer gives a report for each collection: EcoCat 57613 (233885) and 59215 (245547).
-- Both submission workbooks, reference 24, local name 245 km: minnow trap, set 2018-07-26, 21.5 h; Coho Salmon, fry, 2 fish,
-  55 to 60 mm, rearing; comment "6 fry scooped up in net/bucket ~25mm". Step 3 (individual fish) is empty in both.
+- EcoCat 57613 (collection 233885, permit SM18-329475) and 59215 (245547, SM18-345256), both Marlim Ecological Consulting,
+  hold the same 30 Step 2 rows. One event filed twice.
+- At 245 km three minnow traps (references 22 to 24) were set 2018-07-26 and lifted the next day, about 21.5 to 21.9 h.
+  Two caught nothing. Reference 24: Coho Salmon, fry, 2 fish, 55 to 60 mm, rearing, 10.5 °C; comment "6 fry scooped up in
+  net/bucket ~25mm". Step 3 (individual fish) and Step 4 are empty in both. No identification method, photo or genetic sample.
+- Elsewhere the crew recorded rainbow parr at 261, 268 and 268.5 km, so the form does separate species. 25 of the 29 trap rows
+  caught nothing.
+- The PDF filed with 59215 is the culvert memo of 2018-06-13, before the trapping: it cannot describe the catch. For 245 km it
+  records "several fish observations both upstream and downstream of the culvert" (p. 20) with no species, and assumes RB, SO,
+  BB and WG present. WG is not in the Province's species codes we hold, so its species is not named.
 - The extracts hold electrofishing only, which is why neither collection could be in them.
 
-## NAZR, STUL, the Stuart system
+## NAZR (read 2026-12-22)
 
-- One web search each found no inspection record, no Ocock Lake report and no coho source for Kuzkwa or Kazchek.
-- The Province's layer has 56 records on Ocock, Kuzkwa and Kazchek waters; the one coho is Ocock Lake's, with no report link.
+- NuSEDS, Nazko coho: 1999, one bank walk, 27 Aug to 22 Oct; present, natural adults 0; presence-absence, reliability low;
+  `act_id` 30281657. 2001, one inspection, 1 Nov; 6 by "Peak Live * Expansion"; type 4; `act_id` 1737038781. 2000, 2003 and 2004
+  not inspected.
+- Beside it: West Road 1996, 100, method unknown, reliability low, no inspection dates; 1999, boat, present; Nechako 2004, one
+  inspection 16 Nov, present; Ahbau 2001, 8 Nov, 6 by the same method as the Nazko.
+- No inspection record found. Looked on 2026-12-22: two web searches; DFO research documents 2000/125, 2000/127, 2000/158,
+  2000/160, 2001/083, 2001/088, 2001/107 and 2001/134; stock status report D6-08; the Federal Science Library ("nazko coho", no
+  entries); EcoCat ("Nazko coho", one lake survey; "Nazko River", 17 reports, three of them read). DFO's Fraser stock
+  assessment office would hold the inspection logs.
+- Found beside it: the 1995 Nazko inventory (EcoCat 7459) reprints DFO's stream summary for the West Road River, whose
+  escapement data include the Nazko's (App. 3-3). Coho read 0 in 1960, 1961, 1964 to 1985 and 1987, and not inspected or no
+  estimate in the other years from 1953 to 1986 (App. 3-4). It does not say when in the year the stream was inspected.
+- The published electrofishing and the Province's layer hold no Nazko River coho; the layer holds chinook there.
+
+## STUL and the Stuart system (read 2026-12-22)
+
+- **The Ocock Lake report is found, and it records no coho.** EcoCat 21147, "A Reconnaissance Survey of Ocock Lake", Burns and
+  Stratis, 16 and 17 June 1976. Three gillnets and one minnow trap. Its printed species checklist leaves coho blank (PDF p. 6), and the
+  catch sheet (PDF p. 14) lists mountain whitefish, rainbow, two suckers, squawfish, redside shiner, peamouth and one ling.
+- The Province's layer lists 11 species for that survey. Eight are in the sheets; coho, cutthroat and Dolly Varden are not. So the
+  record has no support in its own source. Why the layer lists them is not known.
+- Kuzkwa and Kazchek: no coho source found behind DFO's 2020 note. The Fraser salmon profiles for the Stuart/Takla area (EcoCat
+  15926, 1997) list sockeye and chinook only for each (pp. 40, 59); the Fort St. James salmon analysis (EcoCat 51881, 1995) names
+  no coho; the 1974, 1977 and 1995 to 2007 stream inventories read (EcoCat 55408, 15043, 15042, 211, 195, 194, 183, 3144, 3152,
+  14732, 243) name coho nowhere but on a blank printed checklist. The Province's layer holds no coho on either stream.
+- Many of those reports are scans read by OCR, so a missed handwritten word is possible.
+- The UNBC archive's catalogue refuses automated requests; its record of the 1984 sampling was not read again.
+- The Interior Fraser Coho Recovery Team's strategy (2006, p. 24): "Anecdotal information suggests the occasional presence of coho
+  salmon in the Stuart River and coho salmon are known to be present in the Bowron River drainage." DFO's 2013 and 2020
+  documents call the Bowron unconfirmed. The research file did not cite it.
+
+## eDNA facts for the write-up
+
+- The lab's report prints 0.00 coho copies for F61126 (199173 ds), where our table has one positive droplet.
+- The lab's report describes ePlant as an assay of plant chloroplast DNA present in most water samples, a check on degradation, and
+  lambda as the DNA added. The published report calls both spike-ins; the write-up follows the lab.
+- In our table a control passes only when lambda and ePlant both reach their floors, and reads untested when both are absent.
+- The published 2025 Fraser report says the same as our word: where controls are absent, "Not detected" "should be read as untested
+  rather than negative".
+- The two samples with a passed control lie 88.8 m and 44.1 m from their nearest Atlas stream, the farthest of the 21.
+- The form's "Creek Creek" at 199190 is Clear Creek in the Atlas.
 
 ## The Foundation's version of NuSEDS
 
@@ -64,6 +110,7 @@ Measured 2026-12-22 while planning. The probes were throwaway; each number is me
 | Error | Resolution |
 |-------|------------|
 | The Zenodo file stopped at 88 of 300 MB on a 100 s limit, and the comparison ran on the part | Fetch in ranges and hold the md5 before reading |
+| The `coho` and `fraser` store copies in the main checkout were older than the bucket's | Pull a copy into a scratch directory with `crd_store_connect(dir =)` |
 
 ## Issue context
 
@@ -94,4 +141,3 @@ to track the CU-DU decoder with its NOTICE row; the eDNA verdict definitions.
 |---|---|
 | #289 | Upper Fraser coho: add our eDNA to the records, and check the records behind NAZR, FRAN and STUL |
 | #285 | NuSEDS beside the Pacific Salmon Foundation's corrections, and their CU-DU crosswalk |
-

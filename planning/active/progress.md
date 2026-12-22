@@ -94,3 +94,13 @@ mandate; the merge stays with me.
 - The 31 earlier records equal the 2026-11-27 log but for the Province's renumbered point ids (20 rows)
 - Log: `scripts/logs/coho/20261222_coho_upper_fraser_records.*`
 - Next: Phase 2
+
+## Phase 2, 2026-12-22
+
+- Members re-check for batch 36: #289 and #285 free
+- Completed: the FRAN, NAZR and Stuart records read against their sources. The Ocock Lake record becomes doubtful, because its
+  own report lists no coho: 14 surveys, 13 compilations, 3 doubtful, 1 no observation. FRAN and NAZR stay surveys, their
+  limits stated. No source found behind DFO's Kuzkwa and Kazchek note, nor the inspection records behind NuSEDS' Nazko entries
+- Filed in `species/coho`: EcoCat 21147, 15926 and 7459 (`data/coho_additions.csv`), and the `coho` and `habitat_modelling`
+  stores updated and pushed (logs `scripts/logs/rag/20261222_*_453.log`)
+- Next: Phase 3
