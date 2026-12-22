@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.20.1
 
 - The evidence gate reads a number range or a minus sign broken across a
   line as the page prints it
