@@ -1,7 +1,8 @@
 # How much the starting point chooses the published rule
 
-**Verified:** 2026-11-04; grayling rearing's "after" 2026-12-04; chinook rearing's 2026-12-05 · **Issues:** #141 (this measure), for #139 (the
-baseline review), #280 (grayling's baseline from #140's evidence, read against the "before" below) and #331 (chinook's); the second start is #80, where the anchoring showed is #120 ·
+**Verified:** 2026-11-04; grayling rearing's "after" 2026-12-04; chinook rearing's 2026-12-05; the link version holding
+each baseline 2026-12-19 (#462) · **Issues:** #141 (this measure), for #139 (the
+baseline review), #280 (grayling's baseline from #140's evidence, read against the "before" below) and #331 (chinook's); the second start is #80, where the anchoring showed is #120; #462 ·
 **Produced by:** `data-raw/tune_anchor_check.R` over the saved tuning tables, through `knw_tune_anchor()`; logs
 `scripts/logs/habitat/20261104_tune_anchor_check-*` · **Status:** measured on #92's published tables (published until #145's promotion of 2026-11-04) and on the
 minimal-network candidate; every later run of `scripts/0320` writes the same columns into each summary and its pick
@@ -119,7 +120,8 @@ parts from the best. On the minimal network the new start is the pick and inside
 #92's tables it stays outside (10.0, SE 5.5), and the pick is one part from it, the size. The start now carries the
 one-SE picks' gradient, but it chooses no less: the width floor and the exception the best carries are still set by the
 start (logs `scripts/logs/habitat/20261204_tune_anchor_check-gr-{control,proposed}.*`,
-`20261204_baseline_repick-GR_rear.*`; the write-up is `research/grayling_habitat.md`).
+`20261204_baseline_repick-GR_rear.*`; the write-up is `research/grayling_habitat.md`). link's `default` has held this
+baseline since 0.107.0.
 
 ## Chinook rearing: a baseline from the literature
 
@@ -142,6 +144,7 @@ carries a near-river exception and a gradient of 7 % or more, and no start does 
 its own exception). The literature's floor brings the flow start's pick nearer the best,
 and the parts the start sets are the same: the size floor, between 0.5 and 0.75 (logs
 `scripts/logs/habitat/20261205_tune_anchor_check-ch-{control,proposed}.*`, `20261205_baseline_repick-CH_rear.*`).
+link's `default` has held the 0.5 m³/s floor since 0.107.0, and at that version still sizes rearing by width.
 
 ## What this is not
 
