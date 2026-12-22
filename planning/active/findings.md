@@ -151,3 +151,10 @@ edits changed (the edits added none). So the full mode is unchanged.
 - `ACTION=check`: `coho` 58 ok; `habitat_modelling` 516 ok, 2 `changed` (`beamer_etal2013JUVENILECHINOOK`,
   `shrimpton_heath2003Censusvs`): kept documents whose items were edited after they were read, which an update does
   not re-read (CLAUDE.md, #357, #382); not this update's doing. Logs `scripts/logs/rag/20261221_check_*_465.log`.
+- Pushes, owner's word at the time (2026-12-22). The answer came about a day after the question, so first the bucket
+  manifest was re-read (still the 2026-12-16 copies, 5291ad57… and 708d1343…) and both updates re-run against the
+  library as it then stood: 0 added, 0 dropped, md5s unchanged (`scripts/logs/rag/20261222_update_*_465.log`).
+  `ACTION=push CONFIRM=TRUE`: `coho` 17:07:40 to 17:07:53 UTC, manifest md5 b6ade0e6…, 58 documents; then
+  `habitat_modelling` 17:08:00 to 17:09:01 UTC, manifest md5 65e60c04…, 518 documents. Each manifest md5 equals the
+  local file's, and each bucket object's size equals the local file's (161,755,136 and 1,424,764,928 bytes). Logs
+  `scripts/logs/rag/20261222_push_*_465.log`.

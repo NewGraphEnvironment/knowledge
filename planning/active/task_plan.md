@@ -151,7 +151,7 @@ decisions, 2026-12-20, open to the owner at that gate.
 - [x] One full `Rscript scripts/0280-literature-verify.R` run: exits 0; its dated logs in `scripts/logs/habitat/`
   committed; the new row `verified_ocr`, row 1027 still `verified_text`.
 - [x] `ONLY=research LOG=<scratch>` on every edited research file passes.
-- [ ] `0150 ACTION=update` of `coho` and `habitat_modelling` with each store's whole build list (`0150` holds the PDF
+- [x] `0150 ACTION=update` of `coho` and `habitat_modelling` with each store's whole build list (`0150` holds the PDF
   reader), `ACTION=check`, then `ACTION=push CONFIRM=TRUE` with the owner present, each push's result read before
   any verified connect, push logs written with `LOG=`.
 - [x] File the new issues this phase found (a value Brett, Konecki or Pess prints; a Fraser relay that Fraser does
