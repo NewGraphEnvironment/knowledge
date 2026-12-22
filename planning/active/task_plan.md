@@ -12,11 +12,10 @@ No plan gate in this pane: these are mechanism choices made while planning (2026
 - **Where the test sits: on the projected column, inside the IRLS step, before the QR.** `.lm.fit()` judges a column
   against its own norm on entry, which here is already the projected one, so noise is measured against noise and kept.
   A column whose projected weighted norm is at or below `tol` times its norm before the projection is set to zero, and
-  the QR then drops it by the path a dyadic column takes today. A column above it is not touched, so a fit with no such
+  the QR then drops it by the path a constant power of two takes today. A column above it is not touched, so a fit with no such
   column is the same to the bit.
 - **The tolerance is the `1e-11` the function already passes to both its QRs** (and `glm.fit()`'s own at this
-  `epsilon`), named once. The probe in `findings.md` puts rounding noise near 1e-15 and a column that varies at one
-  visit of 4,000 at 3e-4, so nothing sits near it. It gets no `settings.csv` row: it is no new number, it is a numerical
+  `epsilon`), named once. Phase 1's measurements in `findings.md` say how near rounding noise comes to it. It gets no `settings.csv` row: it is no new number, it is a numerical
   guard that shapes no result, and a row would stale the methodology bundle.
 - **Not an exact "one value per group" test before the loop**, though it needs no tolerance: the issue asks for the
   relative norm, which is how the dense fit's QR judges a column and which sees the visits each step weights.
@@ -104,7 +103,7 @@ so it says nothing of whether the guard fires; Phase 1's tests show that (review
 ## Phase 3: The records that describe it
 
 - [x] `research/bayesian_alignment.md`: the `fallback_no_prior` row and the paragraph on the scorer's fallback say the
-  guard fires for any column constant within the groups from this change, and before it only where the projection was
+  guard fires for any log area constant within the groups from this change, and before it only where the projection was
   exactly zero; move the `R/tune_score.R:<line>` anchors the edit shifts (`heldout_intercept`, `prob_clamp`,
   `se_formula`, `pick_nearest_default`; the check names any other).
 - [x] `vignettes/tuning-bayesian-practice.Rmd`, "What does the prior do?", the sentence on the fallback ("from knowledge
@@ -120,8 +119,8 @@ so it says nothing of whether the guard fires; Phase 1's tests show that (review
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 

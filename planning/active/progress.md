@@ -23,4 +23,9 @@
 ## Phase 3, 2026-12-22
 
 - Completed: `research/bayesian_alignment.md`, the article's sentence, `NEWS.md`, the issue's body (commit 8e82bce8)
-- Next: the branch review, then the alignment check once more after its fixes
+- Branch review, four rounds: no defect in the code or its tests in any. Every finding was a sentence claiming more than
+  was measured (5, 2, 5 and 1 findings; rounds 2 and 3 each found some inside the round before's fixes), so rounds 3 and 4
+  enumerated the claims, 139 then 85
+- Fixes: cc300c79, 4000e13b, 7dcfa0f2 and the commit of this line; the alignment check and the suite pass after them (3,721
+  expectations, 0 failed)
+- Next: archive and the PR
