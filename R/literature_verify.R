@@ -10,10 +10,9 @@
 # It is not read in place of the default, because it splits words elsewhere, at a superscript for one ("oC").
 #
 # Only a hyphen that ends a line of text and has a number (".5" too) starting the next line is put back. Before a letter
-# it is a broken word's, or one like "10-" / "fold" that reads "10fold"; before any other sign, "3-" / "<6" reads "3<6".
-# Neither makes a false number, unless the sign is a fraction's: "1-" / the one-half sign reads as one and a half. No
-# PDF cited on 2026-12-21 has one there. A hyphen alone on its line is an axis tick or an empty cell, not the next
-# number's sign.
+# it stays out: a broken word's, or one like "10-" / "fold" that reads "10fold". Before another sign it stays out too,
+# and a number can still read wrong there: "1-" / the one-half sign as one and a half, "3-" / "-5" as "3-5", "0-" / ",5"
+# as "0,5". A hyphen alone on its line is an axis tick or an empty cell, not the next number's sign.
 
 # Dashes other than "-", and the soft hyphen, as escapes. In a character class "-" goes after them, last: first, it
 # reads as the start of a range.
