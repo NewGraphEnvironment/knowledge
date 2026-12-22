@@ -1,3 +1,8 @@
+# knowledge (development version)
+
+* The outcomes article says which half of a failing check failed, and gives westslope cutthroat trout rearing a cited life-history sentence (#455, move 60 of #466). The helper behind it and `research/tuning/README.md`'s table, `.knw_report_outcomes()`, carries each tuned key's checks, bar those only reported, with their values, limits and directions, so the article reads that bull trout rearing's catch rate is higher inside the tuned habitat but higher outside it too, and grayling's and westslope cutthroat trout's lower outside but lower inside too. Two evidence rows (1305, 1306) quote Cope 2007's upper Kootenay summary, which judges gentle reaches of 0 to 2 % to be the commonest stream type where young westslope cutthroat and bull trout rear, and 2 to 4 % reaches ideal for their juveniles.
+* `data-raw/vignette_bib.R` no longer changes the Bayesian-practice article's bibliography on every run (#454): the article's `link` entry now gives 0.78.1, the version the tuning ran on, as the other articles do, and two runs leave every bibliography byte-identical.
+
 # knowledge 0.20.3
 
 * A commit that changes no row no longer puts the workbook parser's site GeoPackages out of step with a rerun (#449). `0220` dated each one's `gpkg_contents.last_change` from the last commit touching the script, its inputs or any file under `R/`, so such a commit left the committed files a date field apart from a rerun. It now writes one fixed date, the one the committed files already carry, so no stored file changes; the date no longer says which code built a file. `0225` is unchanged.
