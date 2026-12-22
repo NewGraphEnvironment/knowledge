@@ -1,10 +1,11 @@
 # Coho in the upper Fraser: how far up the records reach, and what each rests on
 
-**Verified:** 2026-11-27 · **Issues:** #284 (this; the `coho` store it built); relates #228 (salmon records per stream)
-and #285 (NuSEDS beside the Pacific Salmon Foundation's corrections, whose Fraser coho flags are not read here yet) ·
-**Produced by:** `data-raw/coho_upper_fraser_records.R` (log `scripts/logs/coho/20261127_coho_upper_fraser_records.*`,
-31 records), each record's source read in the `coho` store's documents; every quote checked by
-`scripts/0280-literature-verify.R`, which lists this file in `QUOTED` · **Status:** complete for the 31 records; gaps
+**Verified:** 2026-12-22 for the record counts, our eDNA, the FRAN, NAZR and Stuart system records and the NuSEDS
+comparison; 2026-11-27 for the rest · **Issues:** #284 (the first 31 records and the `coho` store), #289 (our eDNA, and
+the checked records), #285 (the Pacific Salmon Foundation's reading); relates #228 (salmon records per stream) ·
+**Produced by:** `data-raw/coho_upper_fraser_records.R` (log `scripts/logs/coho/20261222_coho_upper_fraser_records.*`,
+52 records), each record's source read in the `coho` store's documents; every quote checked by
+`scripts/0280-literature-verify.R`, which lists this file in `QUOTED` · **Status:** complete for the 52 records; gaps
 at the end.
 
 Pages are the printed ones, except the Westworth inventory's, which has no printed numbers: its page is the PDF's.
@@ -15,9 +16,12 @@ Pages are the printed ones, except the Westworth inventory's, which has no print
   survey records lies at or below the Nechako confluence: the Fraser near Quesnel, Ahbau Creek, the West Road
   (Blackwater) and the Nazko, the Nechako mainstem and Greer Creek, Dahl Creek on the Chilako, and the Francois Lake
   group. None is in the Stuart system: the report behind its one survey record, Ocock Lake in 1976, lists no coho.
-- **Above the Nechako confluence there are two records, and neither rests on a survey.** The Bowron River's is a 2004
+- **Above the Nechako confluence there are two coho records, and neither rests on a survey.** The Bowron River's is a 2004
   entry carried from a draft recovery strategy, and DFO itself calls coho there unconfirmed. Willow River's (Slade
   Creek, 1995) comes from a community advisor's quarterly report.
+- **Our own eDNA found no coho, and mostly cannot say they were absent.** In 2025 our crews filtered 21 water samples in
+  this area. None detected coho, but the lab reported its control for only two of them, both on the Nechako's
+  tributaries. So the other 19, and all 14 above the Nechako confluence, are untested rather than negative.
 - **So link's `default` coho range takes in two groups on compilations alone, and leaves out two with surveys.**
   BOWR and WILL are in it. NAZR, where DFO counted Nazko River spawners, and FRAN, with fry trapped on a 2018 survey,
   are out of it.
@@ -25,8 +29,8 @@ Pages are the printed ones, except the Westworth inventory's, which has no print
 ## How the records were judged
 
 The records are every coho record in the Fraser drainage upstream of the Quesnel River's mouth: the Province's
-fish observations as bcfishobs places them, the published FDIS electrofishing evidence, and DFO's NuSEDS escapement
-records. Each is given one of four verdicts from its own source:
+fish observations as bcfishobs places them, the published FDIS electrofishing evidence, DFO's NuSEDS escapement
+records, and our own eDNA samples. Each of the first three kinds is given one of four verdicts from its own source:
 
 - **survey**: a field survey caught, measured or counted the fish, and its report or its field record says so. Where
   only a citation of the report is held, with neither the report nor a field record, the verdict adds that the report
@@ -36,7 +40,17 @@ records. Each is given one of four verdicts from its own source:
 - **doubtful**: its source, place or date conflicts with other sources, or it has none.
 - **no observation**: the record holds no sighting at all.
 
-Of the 31 records, 14 are surveys, 13 compilations, 3 doubtful and 1 holds no observation.
+Of those 31 records, 14 are surveys, 13 compilations, 3 doubtful and 1 holds no observation.
+
+An eDNA sample is water filtered for the DNA fish shed. It gets one of three verdicts, by the lab's rule that a species
+is present at 4 or more positive droplets summed over a sample's wells:
+
+- **detection**: 4 or more.
+- **negative**: fewer, and the lab's amplification control passed, which shows the reaction could have found coho.
+- **untested**: fewer, and the control was not reported or failed. Nothing shows the reaction worked, so the zero says
+  nothing about coho. Our published 2025 report prints these as not detected and gives the same caution.
+
+Of the 21 samples, none is a detection, 2 are negatives and 19 are untested.
 
 ## What DFO says about the upper limit
 
@@ -63,7 +77,7 @@ for either, and the two later documents call the Bowron unconfirmed.
 
 ## The records, by place
 
-Record ids are the log's (`obs:` the Province's observation key, `fdis:` the visit, `nuseds:` the population). Rows
+These are the 31 records from others; our eDNA samples have their own table below. Record ids are the log's (`obs:` the Province's observation key, `fdis:` the visit, `nuseds:` the population). Rows
 are grouped by the tributary they lie on, in order up the Fraser from the Quesnel's mouth (the Fraser itself, the
 Cottonwood, the West Road, Naver Creek, the Nechako, the Willow, the Bowron); within a tributary they are not in
 network order.
@@ -139,6 +153,36 @@ Notes on single records:
   text recognition, so a handwritten word could be missed. The Province's layer holds other species on both and no coho.
 - **Willow River.** The Slade Creek record lands on Tregillus Creek, the stream Slade Creek flows into.
 
+## Our eDNA, 2025
+
+The University of Northern British Columbia's lab ran these samples for coho. They were filtered between 12 September
+and 10 October 2025 at 19 places.
+
+| group | where | streams | samples | negative | untested | rainbow trout in the same water |
+|---|---|---|---|---|---|---|
+| MORK | above the Nechako's mouth | Snowshoe, Driscoll and Hankins creeks | 4 | 0 | 4 | not tested |
+| UFRA | above | Swift and Teepee creeks | 3 | 0 | 3 | detected in 2, 1 not tested |
+| WILL | above | tributaries of Stony Lake and the Willow River | 3 | 0 | 3 | detected in 3 |
+| TABR | 4 above, 2 below | Tabor and Bittner creeks, a tributary of the Fraser | 6 | 0 | 6 | detected in 5, 1 not tested |
+| NECR | the Nechako | Clear Creek, tributaries of the Nechako | 5 | 2 | 3 | detected in 4, not detected in 1 |
+
+- **The two negatives** (`edna:F61126`, `edna:F61127`) are the downstream and upstream samples at one crossing of a
+  Nechako tributary. One of them had a single positive droplet, below the lab's 4.
+- **A rainbow trout detection does not make a coho zero a negative.** It shows the sample held readable DNA, not that
+  the coho reaction worked, so it is shown and never used.
+- **None of the samples lies in BOWR, NAZR, FRAN, STUL, LTRE or MIDR**, the groups whose records are in question below.
+- The 2026 samples are run for coho at every upper Fraser crossing we sampled. Their results are not in yet (#505), and none
+  lies in those six groups either.
+
+## The Pacific Salmon Foundation's reading of the NuSEDS populations
+
+The Foundation publishes a cleaned version of NuSEDS (`research/nuseds_psf.md`). It keeps every record of Ahbau Creek,
+the Nazko River and the West Road River unchanged. It rates the quality of the 2001 counts at Ahbau Creek and the Nazko
+(6 spawners each) medium-low, the 1999 records of the Nazko and the West Road low, and the West Road's 100 spawners of
+1996 unknown. The Nechako River's
+2004 record and the Swift River's are absent there because neither has a number, which casts no doubt on the coho seen in
+the Nechako.
+
 ## What this means for link's coho range
 
 link's `default` coho range takes in BOWR and WILL and leaves out CHES, FRAN, NAZR, STUL and STUR, the five groups
@@ -157,8 +201,8 @@ here that hold coho records and are outside it (its `wsg_species_presence` table
   (MIDR), with no source found behind them; both groups are outside link's range too.
 
 The records say the range's upper edge on the Fraser itself is not supported, and its edge within the Nechako system
-is drawn tighter than the surveys reach, in the West Road system as well. Whether link's range should change is not
-decided here.
+is drawn tighter than the surveys reach, in the West Road system as well. Our eDNA moves neither reading: above the
+Nechako confluence it holds no detection and no negative. Whether link's range should change is not decided here (#506).
 
 ## Gaps
 
@@ -168,7 +212,7 @@ decided here.
   Ahbau report (two records, one event) and Triton's 2010 fry emergence report, which is on the
   Nechako Fisheries Conservation Program's site but was not retrieved.
 - The 2004 draft recovery strategy is not public.
-- The Pacific Salmon Foundation's corrections to NuSEDS (#285) carry flags on Fraser coho populations; they are not
-  read here yet.
+- The lab's amplification control was not reported for 19 of our 21 eDNA samples, and the 2026 results are not in
+  (#505).
 - The inspection logs behind NuSEDS' Nazko, West Road, Nechako and Ahbau entries were not found. DFO's Fraser stock
   assessment office would hold them, and whatever its 2020 caption rests on for Kuzkwa River and Kazchek Creek.

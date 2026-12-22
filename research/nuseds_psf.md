@@ -1,0 +1,134 @@
+# NuSEDS beside the Pacific Salmon Foundation's version, and the crosswalk to designatable units
+
+**Verified:** 2026-12-22 · **Issues:** #285 (this), #108 (our published set), #289 (the upper Fraser coho) · **Produced
+by:** `data-raw/nuseds_psf_compare.R`, log `scripts/logs/nuseds/20261222_nuseds_psf_compare.txt` · **Tables:**
+`data/nuseds_psf_changes.csv`, `data/cu_du_decoder.csv` · **Status:** complete for the two releases compared
+
+NuSEDS is DFO's database of salmon spawner estimates, one record per population, stream and year. We publish it as DFO
+wrote it (`knowledge/nuseds/v1`). The Pacific Salmon Foundation publishes a cleaned version. This sets the two side by
+side, record by record.
+
+## In brief
+
+- **The Foundation changed no count in DFO's own fields.** Where it merged or summed two series, the result sits in a
+  column of its own (`max_estimate`), on 56 records.
+- **Most of what it leaves out never had a number.** Of the 420,021 records of the five species it covers, 104,529 are
+  absent there, and 102,069 of those belong to a series with no number in any year.
+- **It removed 1,130 other records and moved 4,901.** Most moves fill in a conservation unit DFO left blank (3,820
+  records).
+- **Fraser coho are nearly untouched:** 8,514 of 8,658 records are the same in both.
+- **Absent there does not mean doubted.** 863 of the records it leaves out for having no number say fish were present,
+  the Nechako River's coho in 2004 among them.
+
+## What was compared
+
+| | ours | the Foundation's |
+|---|---|---|
+| set | `knowledge/nuseds/v1` | Cleaned spawner survey data, [10.5281/zenodo.19959144](https://doi.org/10.5281/zenodo.19959144) |
+| DFO's release | 2026-06-01 | 2025-11-03 |
+| records | 421,001 | 315,501, to 2024 |
+
+The two come from different DFO releases, and DFO's portal no longer lists the older one. So a difference can be the
+Foundation's or DFO's own. DFO dates each record's creation and last update, which settles it for a record created or
+updated after 2025-11-03, and for no other.
+
+Records are matched by DFO's record number, `act_id`, which both keep. Only the eight count fields, the population, the
+place and the conservation unit are compared.
+
+## What happened to each record
+
+| class | records | meaning |
+|---|---|---|
+| same | 310,511 | same population, place, unit and counts |
+| moved | 4,901 | under another population, place or unit |
+| changed | 56 | same place, with an estimate that takes in another series |
+| updated by DFO since | 24 | a count differs, and DFO updated the record after the older release |
+| removed | 1,130 | absent, for any reason not listed below |
+| never had a number | 102,069 | absent; no count in any year of its series |
+| created by DFO since | 1,330 | absent; not yet in the older release |
+| other species | 980 | steelhead, Atlantic salmon and kokanee, which the Foundation leaves out |
+
+A series is one population at one place. The Foundation splits a pink population into its even and its odd years, so
+"never had a number" is judged on each half. Nine records are only in the Foundation's set, all from Lang Creek.
+
+By species, the records removed, moved or changed:
+
+| species | removed | moved | changed |
+|---|---|---|---|
+| chinook | 119 | 511 | 14 |
+| chum | 505 | 953 | 26 |
+| coho | 352 | 1,422 | 13 |
+| pink | 85 | 922 | 0 |
+| sockeye | 69 | 1,093 | 3 |
+
+The log gives the same split by DFO area.
+
+## Why, where the code says
+
+`data/nuseds_psf_changes.csv` holds the 6,087 removed, moved or changed records, one row each, with the reason in our
+words and the line of the Foundation's
+[collation script](https://github.com/salmonwatersheds/population-indicators/blob/4d42d54497bedfc38212de77dd59b875301dad50/spawner-surveys/code/1_nuseds_collation.rmd)
+it comes from. Three reasons cover most of them:
+
+- **No unit in DFO's record** (3,820 moved). It is filled from DFO's list of census sites, or from where the site lies.
+- **Two series of one unit at one place** (346 removed, 231 moved, 56 changed, and 36 more for one chinook population
+  the script names). The rule is one series per unit at a place: the shorter is dropped where it repeats the other, else
+  merged or summed into it. We gave this reason to a record when its series is gone and another of its unit is at the
+  same place; the script does not list the records.
+- **A population recorded at two places** (133 moved, 7 removed). It is kept at one.
+
+**The reason is "unknown" for 1,406 records**, because the code states none:
+
+- 656 moved records carry a different unit in each set, with no change of population or place. They come from 15 creeks,
+  rivers and lakes, which the log names. The Foundation's code stops where DFO's own two files disagree on a unit, so
+  these are probably DFO's own changes between the releases.
+- 750 removed records. 339 are dated 2025, a year the Foundation's set does not reach. The other 411, in 114 series,
+  are mostly chum. Either the older release lacked them or the Foundation dropped them; the two sets cannot say which.
+
+## Fraser coho
+
+Of 8,658 coho records on streams of the Fraser drainage, 8,514 are the same in both, 127 moved, 1 changed, 6 removed and
+10 never had a number. More than half the moves (69) fill in a blank unit.
+
+The five upper Fraser populations of `research/coho_upper_fraser.md`:
+
+| population | in the Foundation's set | its quality rating |
+|---|---|---|
+| Ahbau Creek (287) | both records, unchanged | medium-low for 2001's 6 spawners |
+| Nazko River (44756) | all five, unchanged | low for 1999, medium-low for 2001's 6 spawners |
+| West Road River (45985) | all five, unchanged | unknown for 1996's 100 spawners, low for 1999 and 2001 |
+| Nechako River (1812) | absent: one record, present in 2004, with no number | none |
+| Swift River (2487) | absent: one record, not inspected | none |
+
+## From a conservation unit to a designatable unit
+
+DFO manages salmon by conservation unit, and COSEWIC assesses them by designatable unit. `data/cu_du_decoder.csv` is the
+Foundation's crosswalk between them, unaltered, from its
+[decoders](https://github.com/salmonwatersheds/decoders/tree/0aa68d83dbede5cceaf1bdf037223149fb7d9ab9) repository (last
+changed in January 2023). It joins to NuSEDS by `full_cu_in`, once leading zeros are dropped: `CO-09` and `CO-9` are one
+unit.
+
+Records, by what the join finds:
+
+| species | one designatable unit | several | unit not in the crosswalk | no unit in NuSEDS |
+|---|---|---|---|---|
+| chinook | 30,693 | 0 | 469 | 26,092 |
+| chum | 73,768 | 12,541 | 672 | 13,990 |
+| coho | 98,501 | 0 | 0 | 10,604 |
+| pink | 33,093 | 28,063 | 5 | 23,540 |
+| sockeye | 33,453 | 5,980 | 3,450 | 25,107 |
+
+- **Every coho record that names a unit joins to exactly one.** 294 of the 2,082 coho populations name none.
+- **18 units span more than one designatable unit**, all chum, pink or river-type sockeye. The log lists them; the unit
+  alone cannot say which applies.
+- **Join by record, not by population,** because a pink population carries an even-year and an odd-year unit.
+- The crosswalk carries each unit's COSEWIC status as of early 2023, so read a current status from COSEWIC.
+- `CO-48`, the unit of the four upper Fraser populations that name one, is COSEWIC's Middle Fraser unit, assessed
+  Threatened in 2016. The Swift River's record names no unit.
+
+## Limits
+
+- The Foundation's inputs, and its own list of hand corrections, are not in its repository. A reason is given only where
+  the code or its comments state one.
+- Whether the moves would shift a spawning window (`research/nuseds_timing.md`) was not measured.
+- A newer DFO release or a newer Foundation dataset needs the script's pins moved and a rerun.

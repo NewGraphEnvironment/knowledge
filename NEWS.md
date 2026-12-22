@@ -1,3 +1,8 @@
+# knowledge (development version)
+
+* The upper Fraser coho records hold our own 2025 eDNA, and the records behind three groups outside `link`'s coho range are read against their sources (#289). None of the 21 samples detected coho, and only two had a passed control, so the rest are called untested rather than negative. The 1976 Ocock Lake record is now doubtful, because its own report lists no coho. `research/coho_upper_fraser.md` has the detail; the range itself is not changed.
+* Our published NuSEDS records are compared with the Pacific Salmon Foundation's cleaned version (#285). The Foundation changed no count in DFO's own fields, and most of what it leaves out never had a number. `data/nuseds_psf_changes.csv` lists the 6,087 records it removed, moved or changed, with the reason where its code gives one, and `data/cu_du_decoder.csv` joins a conservation unit to COSEWIC's designatable unit. `research/nuseds_psf.md` is the write-up.
+
 # knowledge 0.20.2
 
 * The baselines register names `link` 0.107.0 on its three rows that still read `proposed` (#462): grayling rearing to 5.49 % and spawning from 3 m, and chinook rearing from a mean annual discharge of 0.5 m³/s, which `link`'s `default` has held since that release. `tests/testthat/test-baselines-register.R` now holds them to `link`'s `default` at that tag. The chinook rearing page (`research/tuning/chinook_rearing.md`) says `link` holds the floor and still sizes rearing by width, and the research files that called the three values proposed or gave the earlier values as `link`'s say so too, bar `research/chinook_stream_size.md`, which another change rewrites; the retune results stay as dated records.

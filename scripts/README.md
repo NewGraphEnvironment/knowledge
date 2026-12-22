@@ -640,6 +640,10 @@ Seeds `data/life_history_timing.csv` from the fish-passage reporting template's
   whose adults were present), the peak, and an edge only where 5 or more records had a survey of 3 or more visits
   beyond it; `research/nuseds_timing.md` says what each may claim. `data-raw/nuseds_dates_check.R` measures what each
   NuSEDS date is made of and tests the candidate edge rules; both read the set through `data-raw/nuseds_dates_read.R`.
+- `data-raw/nuseds_psf_compare.R` (#285) sets the published NuSEDS records beside the Pacific Salmon Foundation's cleaned
+  version and writes `data/nuseds_psf_changes.csv`; its first run downloads 300 MB into the ignored `data/nuseds/`. Both
+  sets, the Foundation's script and the crosswalk are pinned, so a newer release means moving the pins and rerunning
+  (`research/nuseds_psf.md`).
 - `data-raw/segment_window_flow.R` reads every complete window onto every FWA segment of its group (#42; ignored
   `data/flow_window/`); rerun it after a timing change.
 - `data-raw/segment_low_flow_flag.R` (#448) holds the upper Bulkley mainstem above the Morice to its 1 m³/s September

@@ -107,23 +107,23 @@ No plan gate ran in this pane. These are mechanism, decided while planning (2026
 
 ## Phase 4: Write-up, indexes and the split issue
 
-- [ ] Before building: the backlog's members re-check for batch 36, as /planning-init step 4 gives it
-- [ ] `research/coho_upper_fraser.md`: the eDNA rows and verdicts, the checked records, the Foundation's reading beside each
+- [x] Before building: the backlog's members re-check for batch 36, as /planning-init step 4 gives it
+- [x] `research/coho_upper_fraser.md`: the eDNA rows and verdicts, the checked records, the Foundation's reading beside each
       population, what changes for each group in question, and the gaps that closed. Revise in place; date what was re-read
-- [ ] Say what the eDNA does not show: with (a) of decision 3, nothing above the Nechako either way, and none of the samples
+- [x] Say what the eDNA does not show: with (a) of decision 3, nothing above the Nechako either way, and none of the samples
       lies in BOWR, NAZR, FRAN, STUL, LTRE or MIDR. Whether link's range should change stays undecided
-- [ ] New `research/nuseds_psf.md`: the comparison and the crosswalk, answer first, with the limits (two releases, reasons only
+- [x] New `research/nuseds_psf.md`: the comparison and the crosswalk, answer first, with the limits (two releases, reasons only
       where the code gives them)
-- [ ] `inst/NOTICE.md`: the Foundation's cleaned dataset (CC BY 4.0) and its crosswalk (Apache 2.0), each licence read from its
+- [x] `inst/NOTICE.md`: the Foundation's cleaned dataset (CC BY 4.0) and its crosswalk (Apache 2.0), each licence read from its
       own record; our eDNA rows; and the two EcoCat workbooks' facts under "Terms not yet settled" (#361), where such submissions sit
-- [ ] `research/README.md`, `scripts/README.md`, `data-raw/README.md`, `CLAUDE.md`'s data list and a NEWS bullet; `data/nuseds_README.md`
+- [x] `research/README.md`, `scripts/README.md`, `data-raw/README.md`, `CLAUDE.md`'s data list and a NEWS bullet; `data/nuseds_README.md`
       only on (c)
-- [ ] File the two split issues (the 2026 rerun; the rule for link's coho range) and point #289's body at both
+- [x] File the two split issues (the 2026 rerun; the rule for link's coho range) and point #289's body at both
 - [ ] Merge `main` in before the pull request: open pull requests touch `CLAUDE.md`, `research/README.md` and `scripts/README.md`
 
 ## Owed at the end (reported, done after merge)
 
-- [ ] Rerun the records when the lab's 2026 results are in (carried by its own issue)
+- [ ] Rerun the records when the lab's 2026 results are in (#505)
 
 ## Validation
 

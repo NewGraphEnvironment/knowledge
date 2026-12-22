@@ -40,8 +40,23 @@ read through crate with one column added; `data/nuseds_release.csv` records each
 `data/nuseds_README.md` is the published set's README. `data-raw/timing_nuseds.R` writes spawning windows computed from
 those records to `scripts/logs/timing/` (`*_timing_nuseds.txt`, `*_timing_nuseds_windows.csv`), and
 `data/nuseds_reach_groups.csv` names NuSEDS reaches by DFO's `gfe_id` and reach name. `data-raw/coho_upper_fraser_records.R`
-writes the upper Fraser coho populations' estimates to `scripts/logs/coho/` (#284). Contains information licensed under the
+writes the upper Fraser coho populations' estimates to `scripts/logs/coho/` (#284), and
+`data-raw/nuseds_psf_compare.R` the records in `data/nuseds_psf_changes.csv` and `scripts/logs/nuseds/` (#285). Contains
+information licensed under the
 [Open Government Licence - Canada](https://open.canada.ca/en/open-government-licence-canada).
+
+## Pacific Salmon Foundation
+
+`data/nuseds_psf_changes.csv`, the log `scripts/logs/nuseds/*_nuseds_psf_compare.txt` and the figures in
+`research/nuseds_psf.md` and `research/coho_upper_fraser.md` compare NuSEDS with Bruno Carturan and Stephanie Peacock's
+*Cleaned spawner survey data* (Pacific Salmon Foundation, 2026-02-20,
+[10.5281/zenodo.19959144](https://doi.org/10.5281/zenodo.19959144)), licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). From it they carry the population, place, unit, estimate and
+quality rating of the records that differ; the classes and the reasons, in our words, are ours (#285).
+
+`data/cu_du_decoder.csv` is `tables/all_regions_cu_du_smu_decoder.csv` of the Foundation's
+[decoders](https://github.com/salmonwatersheds/decoders/tree/0aa68d83dbede5cceaf1bdf037223149fb7d9ab9), unmodified, under
+the Apache License 2.0, whose text is beside it in `data/cu_du_decoder_LICENSE.txt`.
 
 ## HYDAT (Open Government Licence - Canada)
 
@@ -87,6 +102,12 @@ tables, `data/thresholds*.csv`, the site visits in `inst/vignette-data/cut_point
 `scripts/logs/coho/*_upper_fraser_records.csv`) are New Graph Environment's
 work under this repository's licence.
 
+## Our eDNA samples
+
+The eDNA rows of `scripts/logs/coho/*_upper_fraser_records.csv` and the table made from them in
+`research/coho_upper_fraser.md` are New Graph Environment's own 2025 water samples, analysed by the University of
+Northern British Columbia, under this repository's licence (#289).
+
 ## Quotes from published sources
 
 `data/literature_evidence.csv` and `data/ip_model_registry.csv` quote short passages from the papers and reports
@@ -123,7 +144,8 @@ The terms for redistributing these files are open in
 [#361](https://github.com/NewGraphEnvironment/knowledge/issues/361), and this notice does not cover them:
 
 - **EcoCat fish data submissions**: `data/<wsg>/fiss_*` and the tables built from them, `data/fiss_*.csv`,
-  `data/gr_use_workbook.csv`, `data/nfc.gpkg` and the counts in `data/nfc_coverage.gpkg`.
+  `data/gr_use_workbook.csv`, `data/nfc.gpkg` and the counts in `data/nfc_coverage.gpkg`; and the trap catch of two
+  submissions (EcoCat 57613 and 59215) described in `research/coho_upper_fraser.md` (#289).
 - **EcoCat report text**: the `priority_*` files, `data/priority_farmed_all.csv`, `data/rag_priorities.*`,
   `data/corpus_tags.csv`, the `context_*.md` files and `data/pine/reports_found.md`; and the counts of the first two
   in `inst/vignette-data/planning_method.rds`, which name no crossing, stream or position.

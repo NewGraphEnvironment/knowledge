@@ -115,3 +115,12 @@ mandate; the merge stays with me.
   neither has a number
 - Log: `scripts/logs/nuseds/20261222_nuseds_psf_compare.txt`
 - Next: Phase 4
+
+## Phase 4, 2026-12-22
+
+- Members re-check for batch 36: #289 and #285 free
+- Completed: `research/coho_upper_fraser.md` revised, `research/nuseds_psf.md` new, notices (the crosswalk's licence text beside
+  it), indexes and NEWS. Filed #505 (the 2026 eDNA rerun) and #506 (the rule for link's coho range); #289 and #285 say what was found
+- The Foundation's second script gives no reason for the unit differences either, so they stay "unknown"
+- `main` had not moved when the shared files were edited
+- Next: validation, `/code-check branch`
