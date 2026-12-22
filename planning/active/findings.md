@@ -96,6 +96,7 @@ Measured 2026-12-22 while planning. The probes were throwaway; each number is me
 - **The Foundation's own row counts close the removals.** 315,898 rows are left once the series with no number are out, and 315,501
   are published: 397. The first build counted 1,130 as removed, 750 unknown. Review round 1 found that it counted numbers DFO added
   after that release, and missed 17 removals the code does explain; with both fixed the stated removals are exactly 397.
+  Round 2 tied them to the script's steps: 368, 20 and 9 rows dropped, and the same removals found in each.
 - Planning counted 96,740 with no number because it took a pink population as one series. The Foundation splits even and odd
   years, so the count is per half.
 - 856 of the no-number records say fish were present, in 314 populations at a place, the Nechako's coho among them.

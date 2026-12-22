@@ -14,8 +14,8 @@ side, record by record.
   column of its own (`max_estimate`), on 56 records.
 - **Most of what it leaves out never had a number.** Of the 420,021 records of the five species it covers, 104,529 are
   absent there, and 102,123 of those belong to a series with no number in any year.
-- **It removed only 397 records that had, or sat beside, a number.** Its code gives the reason for each. It moved 4,901,
-  mostly to fill in a conservation unit DFO left blank (3,820 records).
+- **Of the records in a series with a number, we found 397 it removed.** Its code gives the reason for each. It moved
+  4,901, mostly to fill in a conservation unit DFO left blank (3,820 records).
 - **Fraser coho are nearly untouched:** 8,514 of 8,658 records are the same in both.
 - **Absent there does not mean doubted.** 856 of the records it leaves out for having no number say fish were present,
   the Nechako River's coho in 2004 among them.
@@ -74,16 +74,20 @@ it comes from. Three reasons cover most of them:
 - **No unit in DFO's record** (3,820 moved). It is filled from DFO's list of census sites, or from where the site lies.
 - **Two series of one unit at one place** (351 removed, 231 moved, 56 changed, and 36 more for one chinook population
   the script names). The rule is one series per unit at a place. The shorter is merged or summed into the other, or
-  dropped where it repeats the other or holds a single estimate that conflicts with it. We gave this reason to a record
-  when its series is gone and another of its unit is at the same place; the script does not list the records.
+  dropped where it repeats the other. It is also dropped where it conflicts, if it is a series of one estimate or one of
+  two chinook series the script names. We gave this reason to a record when its series is gone and another of its unit is
+  at the same place; the script does not list the records.
 - **A population recorded at two places** (127 moved, 7 removed). It is kept at one.
 
-**The 397 removals are all of them.** The script's comments give 315,898 rows left once the series with no number are out,
-and the published set holds 315,501. The difference is 397, the number of records we found a stated reason for.
+**The Foundation's own row counts agree.** The script's comments give 315,898 rows left once the series with no number are
+out, then the rows left after each of three later steps, ending at the 315,501 it published. Those steps dropped 368, 20
+and 9 rows. The removals we found a reason for in each step are the same 368, 20 and 9. Before the first count the
+script also drops duplicate rows, and one of two entries for a year in two chinook series. Our release holds one entry for
+each, so this comparison cannot see those.
 
-**Some removals drop a different number.** 34 removed records hold an estimate that differs from the one kept for that
-unit, place and year, and the kept one is not a sum. The largest is Kingcome River coho in 1998: 12,850 dropped, 3,150
-kept.
+**Some removals drop a different number.** 30 removed records hold an estimate that differs from the one kept for that
+unit, place and year, in a series the Foundation did not sum. The largest is Kingcome River coho in 1998: 12,850 dropped,
+3,150 kept.
 
 **The reason is "unknown" for 1,223 records**, because the code states none:
 
@@ -92,7 +96,8 @@ kept.
   these are probably DFO's own changes between the releases.
 - 567 absent records: 339 dated 2025, a year the Foundation's set does not reach, and 228 earlier ones in 94 series. The
   row counts above leave no room for them among the Foundation's removals, so most likely the older release did not hold
-  them.
+  them. For two, pink in Colvin Creek, it may have held them with no number in their series: DFO has updated the one record
+  there that has a number since.
 
 ## Fraser coho
 

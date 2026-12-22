@@ -1,8 +1,14 @@
-The Foundation's script at 4d42d544: 21 cited lines hold their text
+The Foundation's script at 4d42d544: 22 cited lines hold their text
 NuSEDS knowledge/nuseds/v1 release 20260601 published from knowledge 3e4e83f 
  nuseds_records.parquet sha256 ecc4716f46d85e7625a2e98e0bfbc677962fba83fdb52c5e0419a2fc0dfeaee4 (the manifest's), 421001 rows
 The Foundation's: 2_nuseds_cuid_streamid_2026-02-20.csv md5 039b398e580e52c4f0612a251edcbf6e, 315501 rows, years 1920 to 2024
-removed by the Foundation: 397, which is its 315898 rows with a number less the 315501 it published
+The rows its comments count, what each step dropped, and the removals found in that step
+ line rows   dropped removed
+ 2904 315898  NA      NA    
+ 3682 315530 368     368    
+ 4182 315510  20      20    
+ 4480 315501   9       9    
+removed by the Foundation: 397
 
 Every one of our 421001 records, by class
  class         n     
@@ -95,64 +101,36 @@ The records whose series never had a number, by what DFO wrote
 fish recorded present: 856 records in 314 populations at a place
 
 data/nuseds_psf_changes.csv: 5921 records removed, absent, moved or changed, and why
- action  reason                                                                                                       source                     
- absent  unknown                                                                                                      <NA>                       
- changed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate 1_nuseds_collation.rmd:2953
- moved   no unit in DFO's record: filled from DFO's list of census sites, or from where the site lies                 1_nuseds_collation.rmd:2896
- moved   unknown                                                                                                      <NA>                       
- moved   two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate 1_nuseds_collation.rmd:2953
- moved   population recorded at two places: moved to the other                                                        1_nuseds_collation.rmd:4067
- moved   two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate 1_nuseds_collation.rmd:3102
- moved   population recorded at two places: moved to the other                                                        1_nuseds_collation.rmd:3974
- moved   population recorded at two places: moved to the other                                                        1_nuseds_collation.rmd:3202
- moved   to 1994 moved to another population and place                                                                1_nuseds_collation.rmd:4396
- moved   to 1994 moved to another population, later years removed                                                     1_nuseds_collation.rmd:4275
- moved   place recorded under two ids: moved to the other                                                             1_nuseds_collation.rmd:1353
- moved   two series of one unit at one place: merged into the other, which was then moved to another place            1_nuseds_collation.rmd:2953
- moved   population recorded at two places: moved to the other                                                        1_nuseds_collation.rmd:3910
- moved   population recorded at two places: moved to the other, its repeats dropped                                   1_nuseds_collation.rmd:3862
- moved   one record moved to the other run of the same river                                                          1_nuseds_collation.rmd:4434
- moved   population recorded at two places: moved to the other                                                        1_nuseds_collation.rmd:3742
- moved   population's name does not match the place: moved to the population that does                                1_nuseds_collation.rmd:4025
- removed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate 1_nuseds_collation.rmd:2953
- removed no number, and the series merged into this one has a record for the year                                     1_nuseds_collation.rmd:3277
- removed population recorded at two places: moved to the other, its repeats dropped                                   1_nuseds_collation.rmd:3862
- removed replaced by the series moved to this population and place                                                    1_nuseds_collation.rmd:4398
- removed repeats another population's series at the same place                                                        1_nuseds_collation.rmd:4151
- removed repeats the same population's series at another place                                                        1_nuseds_collation.rmd:3883
- removed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate 1_nuseds_collation.rmd:3102
- removed its one estimate conflicts with the series it repeats                                                        1_nuseds_collation.rmd:3212
- removed to 1994 moved to another population, later years removed                                                     1_nuseds_collation.rmd:4275
- removed its one estimate conflicts with the series it repeats                                                        1_nuseds_collation.rmd:3945
- n   
-  567
-   56
- 3820
-  656
-  231
-   65
-   31
-   30
-   24
-   10
-   10
-    8
-    6
-    5
-    2
-    1
-    1
-    1
-  351
-   12
-    7
-    7
-    5
-    5
-    5
-    2
-    2
-    1
+ action  reason                                                                                            source                      n   
+ absent  unknown                                                                                           <NA>                         567
+ changed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict         1_nuseds_collation.rmd:2953   56
+ moved   no unit in DFO's record: filled from DFO's list of census sites, or from where the site lies      1_nuseds_collation.rmd:2896 3820
+ moved   unknown                                                                                           <NA>                         656
+ moved   two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict         1_nuseds_collation.rmd:2953  231
+ moved   population recorded at two places: moved to the other                                             1_nuseds_collation.rmd:4067   65
+ moved   two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict         1_nuseds_collation.rmd:3102   31
+ moved   population recorded at two places: moved to the other                                             1_nuseds_collation.rmd:3974   30
+ moved   population recorded at two places: moved to the other                                             1_nuseds_collation.rmd:3202   24
+ moved   to 1994 moved to another population and place                                                     1_nuseds_collation.rmd:4396   10
+ moved   to 1994 moved to another population, later years removed                                          1_nuseds_collation.rmd:4275   10
+ moved   place recorded under two ids: moved to the other                                                  1_nuseds_collation.rmd:1353    8
+ moved   two series of one unit at one place: merged into the other, which was then moved to another place 1_nuseds_collation.rmd:2953    6
+ moved   population recorded at two places: moved to the other                                             1_nuseds_collation.rmd:3910    5
+ moved   population recorded at two places: moved to the other, its repeats dropped                        1_nuseds_collation.rmd:3862    2
+ moved   one record moved to the other run of the same river                                               1_nuseds_collation.rmd:4434    1
+ moved   population recorded at two places: moved to the other                                             1_nuseds_collation.rmd:3742    1
+ moved   population's name does not match the place: moved to the population that does                     1_nuseds_collation.rmd:4025    1
+ removed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict         1_nuseds_collation.rmd:2953  351
+ removed no number, and the series merged into this one has a record for the year                          1_nuseds_collation.rmd:3277   10
+ removed population recorded at two places: moved to the other, its repeats dropped                        1_nuseds_collation.rmd:3862    7
+ removed replaced by the series moved to this population and place                                         1_nuseds_collation.rmd:4398    7
+ removed repeats another population's series at the same place                                             1_nuseds_collation.rmd:4151    5
+ removed repeats the same population's series at another place                                             1_nuseds_collation.rmd:3883    5
+ removed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict         1_nuseds_collation.rmd:3102    5
+ removed its one estimate conflicts with the series it repeats                                             1_nuseds_collation.rmd:3212    2
+ removed no number, and the series merged into this one has a record for the year                          1_nuseds_collation.rmd:3834    2
+ removed to 1994 moved to another population, later years removed                                          1_nuseds_collation.rmd:4275    2
+ removed its one estimate conflicts with the series it repeats                                             1_nuseds_collation.rmd:3945    1
 what moved: population 290, place 151, unit filled 3853, unit another 677, unit blank there 0 (a record can do more than one)
 estimate not the largest of its own counts: 56, of them 0 also moved
 
@@ -186,7 +164,8 @@ The unknown ones
  moved  Sockeye FALSE      FALSE       18
  moved  Sockeye FALSE       TRUE        1
 series with an absent record before 2025: 94
-removed records whose number differs from the one kept for the unit, place and year, which is not a sum: 34 (28 by the one-series rule)
+absent, in a series whose every number is in a record DFO has created or updated since: 2 (COLVIN CREEK)
+removed records whose number differs from the one kept for the unit, place and year, in a series not summed: 30 (24 by the one-series rule)
  act_id   species year waterbody      removed kept  line
  66069278 Coho    1998 KINGCOME RIVER 12850    3150 2953
  785944   Sockeye 1985 TATSATUA CREEK 12700   13093 4398
@@ -227,15 +206,15 @@ Fraser coho (an FWA watershed code on the Fraser): 8658 records in 267 populatio
  changed      1   
  removed      6   
  no_number   10   
- class   reason                                                                                                       n 
- moved   no unit in DFO's record: filled from DFO's list of census sites, or from where the site lies                 69
- moved   population recorded at two places: moved to the other                                                        35
- moved   two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate 13
- moved   two series of one unit at one place: merged into the other, which was then moved to another place             6
- removed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate  5
- moved   unknown                                                                                                       4
- changed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflicting single estimate  1
- removed no number, and the series merged into this one has a record for the year                                      1
+ class   reason                                                                                            n 
+ moved   no unit in DFO's record: filled from DFO's list of census sites, or from where the site lies      69
+ moved   population recorded at two places: moved to the other                                             35
+ moved   two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict         13
+ moved   two series of one unit at one place: merged into the other, which was then moved to another place  6
+ removed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict          5
+ moved   unknown                                                                                            4
+ changed two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict          1
+ removed no number, and the series merged into this one has a record for the year                           1
 
 The five upper Fraser populations of research/coho_upper_fraser.md
  pop_id waterbody                    year full_cu_in evidence_kind   estimate class     psf_estimate psf_quality
