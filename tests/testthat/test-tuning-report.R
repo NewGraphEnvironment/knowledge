@@ -469,3 +469,29 @@ test_that("the outcomes article links every research page and no other", {
   expect_gt(length(pages), 0)
   expect_setequal(linked, pages)
 })
+
+# the outcomes article words a check by its values (which half of fdis_inside pointed away, #455): the helper carries,
+# per tuned key, every check that is not reported, with its value, limit and direction as the register evaluates them,
+# and NULL for a key with no tune table
+test_that("the outcomes carry each tuned key's checks with their values, and NULL for an untuned key", {
+  dir <- fixture_root()
+  w(data.frame(species_code = "RB", stage = "rear", status = "not_modelled"),
+    file.path(dir, "data", "tune", "RB_rear_summary.csv"))
+  o <- .knw_report_outcomes(dir)
+  expect_identical(o$key, c("CH_rear", "RB_rear"))
+  expect_true(is.list(o$checks))
+  expect_null(o$checks[[2]])
+  ch <- o$checks[[1]]
+  e <- .knw_checks_eval("CH_rear", dir, reg = .knw_checks_read(file.path(dir, "inst", "method", "checks.csv")),
+                        settings = .knw_settings_read(file.path(dir, "inst", "method", "settings.csv")))
+  keep <- !e$reported
+  expect_gt(sum(keep), 0)
+  expect_identical(names(ch), c("check", "value", "limit", "direction"))
+  expect_identical(ch$check, e$check[keep])
+  expect_identical(unclass(ch$value), unclass(e$value[keep]))
+  expect_identical(unclass(ch$limit), unclass(e$limit[keep]))
+  expect_identical(ch$direction, e$direction[keep])
+  # the names in checks_away and checks_not_run are the ones the values say point away or went unrun
+  expect_identical(o$checks_away[1], paste(ch$check[ch$direction %in% FALSE], collapse = "; "))
+  expect_identical(o$checks_not_run[1], paste(ch$check[is.na(ch$direction)], collapse = "; "))
+})

@@ -1,0 +1,32 @@
+# Code-check round 8: the NEWS.md conflict resolution after merging main's v0.20.2 and v0.20.3 (#466)
+
+Range reviewed: `eb123166..HEAD`, HEAD = `2110f5e3` (merge of origin/main `57105278` into the branch; first parent `eb123166`, the last reviewed state; merge base `667ed900`). `git ls-remote` read at review time: origin's `main` is `57105278` and origin's branch is still `eb123166`, so the merge's second parent is main's current tip.
+
+## Checklist read
+
+- `code-check.md`: the prose of all 14 H3s under `## Mechanisms` (tables of evidence rows skipped), from "A guard that fails toward pass" to "One fact derived twice".
+- `code-check-shell.md`: read "`git diff a..b` compares TIPS; a change on `a` shows up as the branch's" and "Git plumbing calls whose default answers a different question".
+
+Rules that bore on the checks:
+- Two-dot against three-dot: the branch's own changes were taken against the merge base (`667ed900..eb123166`), main's against the merge base (`667ed900..origin/main`), and the resolution against main (`origin/main..HEAD`). No two-dot tip comparison was read as what a side changed.
+- Git plumbing defaults: every changed-path list used `git diff --no-renames --name-only -z`.
+- "A guard that fails toward pass" / "Before you believe a result": each search that expected zero (conflict markers, main's added lines naming the branch's invariants) was run against a known positive first.
+- "A fix lands in one of two callers that share a harness", its merge paragraph: main's added lines were grepped for the invariants the branch changes.
+- "A proxy is not the property", the remainder compare: sections were compared byte for byte, not by line counts alone.
+- "One fact derived twice": bullet and heading counts were taken from the same files the byte compares read.
+- The `diff` in this shell is a git wrapper, so every byte comparison used `command cmp`.
+
+## Checks
+
+1. **The development heading is on top, with the branch's two bullets byte-identical to the branch's.** Pass. Line 1 of HEAD's `NEWS.md` is `# knowledge (development version)`. Everything above the first released heading, blank lines included, is byte-identical (`cmp`) between `eb123166:NEWS.md` and `HEAD:NEWS.md`: the heading, a blank line, the #455 outcomes bullet, the #454 bibliography bullet and a blank line.
+2. **The 0.20.3 and 0.20.2 sections are byte-identical to main's, and so is every earlier section.** Pass. From the first released heading (`# knowledge 0.20.3`) to the end of the file, HEAD is byte-identical to `origin/main:NEWS.md`. Main has no development section, so that span is the whole of main's file. Main's file from `# knowledge 0.20.1` on is byte-identical to the merge base's whole file, and so is the branch's released part, so neither side changed any earlier section.
+3. **No conflict markers in any tracked file.** Pass. `git grep -nE '^(<<<<<<<|>>>>>>>|=======)( |$)' HEAD -- .` returns nothing. Positive control: the same pattern finds the 3 markers in the saved remerge diff. `git ls-files -u` is empty and the worktree is clean (`git --no-optional-locks status --porcelain --untracked-files=all`).
+4. **No dropped or duplicated bullets or headings.** Pass. The counts of `^\* ` / `^# ` / lines per side: base 117 / 96 / 609, branch 119 / 97 / 614 (+2 bullets, +1 heading), main 119 / 98 / 617 (+2, +2), HEAD 121 / 99 / 622. 121 = 117 + 2 + 2, 99 = 96 + 1 + 2 and 622 = 609 + 5 + 8. As sorted sets, HEAD's bullets equal the union of the branch's and main's, and so do its headings. No non-blank line appears twice in HEAD.
+5. **Blank-line spacing matches the file's convention.** Pass. Every `# ` heading is followed by a blank line, and every heading after line 1 has a blank line before it. There are no double blank lines, and the file ends with a single newline. The resolution's one added line, the blank between the #454 bullet and `# knowledge 0.20.3` that the remerge diff shows as `+`, is the separator the convention requires.
+6. **The files both sides changed that git merged automatically keep both sides' changes.** Pass. The branch changes 36 files against the merge base, and HEAD differs from main in exactly those 36 (`cmp` of the two sorted lists). For the 33 the branch changed and main did not, HEAD's blob equals the branch's blob. Three files changed on both sides:
+   - `CLAUDE.md` and `research/tuning/chinook_rearing.md`: `git merge-file -p` of branch, base and main gives 0 conflicts and output byte-identical to HEAD's file. Each file's delta against main equals the branch's delta against the base: the `-U0` `+`/`-` lines match, and the numstat is 5/3 and 1/1. Each file's delta against the branch equals main's delta against the base (16/7 and 4/4).
+   - `NEWS.md`: the delta against main equals the branch's delta against the base (5 lines, byte-identical). That delta is the hand resolution covered in checks 1 to 5.
+7. **`research/tuning/chinook_rearing.md`'s pins.** Not stale. The page has 22 md5 pins plus the `exists` row. Each of the 16 whole-file (`all`) pins matches the md5 of HEAD's file. Main changed two pinned inputs, `inst/method/baselines.csv` (`CH rear` rows) and `research/tuning/blocks/chinook_rearing.yml`. Main's side of the merge rewrote both pins (`705224ee…` and `d1df2cd1…`), the branch changed neither file, and HEAD holds main's blob for both. The branch changed two pinned inputs, `R/tuning_report.R`, whose pin `3b087461…` is the branch's and matches HEAD's file, and `data/literature_evidence.csv`. The branch's only change to that file appends file lines 1306 and 1307, and each of the pinned rows 12, 37, 40, 45, 50, 57, 120, 403 and 412 (file line N + 1) is unchanged from the base, so its subset pin holds. Main changed nothing else the page reads: no file under `R/`, and under `data/` only the Zotero triage and merge tables, which `R/tuning_report.R` and `data-raw/tuning_reports.R` never name. Main left the header line of `baselines.csv` unchanged, so the two bull trout pages' `header (no rows)` pins still hold. The test `tests/testthat/test-tuning-report.R` passed on HEAD (228 expectations, 0 failed), as the brief said.
+8. **Main's added lines against the branch's invariants** (the merge paragraph of "A fix lands in one of two callers"). Clean. None of main's 4,365 added lines names `knw_report_outcomes`, `outcomes`, `vignette_bib`, `link-0.78` or `tuning-bayesian`. Positive control: the same pattern matches 116 of the branch's added lines.
+
+Defects found: 0

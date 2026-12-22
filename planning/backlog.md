@@ -321,7 +321,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 57 | #447 | 77: `0150` holds the PDF reader on build and update (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/479 | W | — | sonnet |
 | - [x] 58 | #448 | 78: low flow on segments (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/481 | Q | — | fable then opus |
 | - [x] 59 | #1 | 79: the planning-method article (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/488 | R | 27 | opus |
-| - [ ] 60 | #466 | 75: the articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article (2 issues) | open | R | 27 | opus |
+| - [x] 60 | #466 | 75: the articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/480 | R | 27 | opus |
 | - [x] 61 | #489 | 80: the evidence gate reads ranges across a line, files still to download and the thermal file (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/497 | AD | — | opus |
 | - [ ] 62 | #490 | 81: `research/flow_requirements.md` consolidated, `research/fdis_export.md`'s pass range (2 issues) | open | AE | — | sonnet |
 | - [ ] 63 | #474 | 82: the fixed-effects fit drops a constant column by tolerance (1 issue) | open | AF | — | opus |
@@ -1719,7 +1719,7 @@ and on drafting rows change with it, named here in words. Members: #442, #444.
 
 ### 75. Articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article
 
-- [ ] Carried by move 60, #466
+- [x] Carried by move 60, #466 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/480)
 
 #454 and #455 (both filed 2026-12-17 from move 27, whose pull request adds the outcomes article and edits the
 bibliography script, open at this pass). #454: `data-raw/vignette_bib.R` sets every article's software versions from the
