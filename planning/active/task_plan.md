@@ -160,10 +160,10 @@ decisions, 2026-12-20, open to the owner at that gate.
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`: `test-tuning-report.R` and `test-baselines-register.R` read the evidence
+- [x] Tests pass (`devtools::test()`: `test-tuning-report.R` and `test-baselines-register.R` read the evidence
   table, and neither cites row 1027, 1036 or a new row)
 - [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] The #56 public sweep (`data-raw/public_sweep.py`) clean on the branch
+- [x] The #56 public sweep (`data-raw/public_sweep.py`) clean on the branch
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 

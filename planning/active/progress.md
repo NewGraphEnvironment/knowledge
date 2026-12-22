@@ -10,11 +10,11 @@
 ### Resume
 
 ```
-Continue knowledge#465 from its parked PWF baseline. Repo ~/Projects/repo/knowledge, branch `465-backlog-move-55-evidence-rows-row-1027-s`,
+Continue knowledge#465 from its parked PWF baseline. Repo knowledge (its main checkout), branch `465-backlog-move-55-evidence-rows-row-1027-s`,
 parked 2026-12-21 by `/planning-init knowledge#465 park review`, branched from origin/main at 7f3f1c8.
 Run these in order, and stop at the first that fails; each failure means what it says:
 
-cd ~/Projects/repo/knowledge && git fetch -q origin
+cd <the knowledge checkout> && git fetch -q origin
 git worktree list | grep -F '[465-backlog-move-55-evidence-rows-row-1027-s]' || echo none   # a path printed: that tree holds the branch; cd to it and skip the checkout
 git branch --show-current; git status --porcelain --untracked-files=no   # another branch with changes, or one another session may be on: do not check out here; git worktree add ../knowledge-465 465-backlog-move-55-evidence-rows-row-1027-s and cd there
 git checkout 465-backlog-move-55-evidence-rows-row-1027-s   # fails: the branch is not on origin

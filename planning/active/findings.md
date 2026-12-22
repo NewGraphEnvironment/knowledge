@@ -167,3 +167,11 @@ keeps main's, so this branch's first run (above) is superseded in the tree. The 
 1-1304 are identical and row 1305 is new (`verified_ocr`, PDF page 85), and the research log's 702 quotes match main's
 one for one (main put `thermal_requirements.md` in `QUOTED_DEFAULT`). The 297 thermal rows all pass.
 `thermal_requirements.md`'s header names the 20261222 logs.
+
+## Validation (2026-12-22)
+
+- `devtools::test()` on the merged tree (17:12:32 to 17:17:25 UTC): 67 files, 657 tests, 3,691 expectations passed,
+  0 failed, 0 errors, 4 skipped (data not on this machine).
+- `data-raw/public_sweep.py`: `tree` flagged the parked resume block's two home paths in `progress.md`, now generic
+  (as #447 did); then no hits. `commits` no hits. `github` (exit 1) hits only other PRs' comments, none of this
+  move's issues (#465, #442, #444, #492, #493).
