@@ -582,7 +582,9 @@ out. `research/fdis_export.md` has the overlap figures.
 ### Drafting evidence or registry rows: the gate checks words, not meaning
 
 `0280` proves a quote is verbatim in its PDF and a value sits in its quote (and, since #198, that each quote in a
-research file its `QUOTED` list names is verbatim). It cannot see a row that says
+research file its `QUOTED` list names is verbatim). A `text` quote is matched on `pdftotext`'s reading order with the
+hyphens it drops from a number range broken across a line put back (`R/literature_verify.R`, #475: "3-" and "6%" had
+read "36%"), so quote a range as the page prints it, not as plain `pdftotext` does. The gate cannot see a row that says
 the wrong thing around a true quote. On #29, every quote verified and a full row-by-row audit against the
 PDFs still found 22 errors of meaning over three rounds, several of them inside earlier fixes. Audit
 meaning per row, not a sample. Settled conventions:
@@ -627,7 +629,8 @@ meaning per row, not a sample. Settled conventions:
 - Where a paper cannot be had, a row may quote its publisher abstract: `quote_source = abstract`, no page, checked
   against the Zotero item's abstract (`0270` takes it from CrossRef for an additions row with `pdf = none`; never
   typed by hand). It says only what the abstract says, so a length type the abstract omits is `unstated`, and its
-  note opens "Abstract only". `0280` refuses it once the item has a PDF: re-quote it from the paper then (#48).
+  note opens "Abstract only". `0280` refuses it once the item has a PDF, one still to download on this machine included
+  (#471): re-quote it from the paper then (#48).
 - Append new rows; never insert. `research/` files cite evidence by data row, and data row N is file line
   N + 1 (#36's plan named file lines and called them data rows). A statement that bears on two variables is
   two rows sharing one quote, each noting the other. Copy a sibling's fields only after checking them: #36

@@ -88,3 +88,13 @@ built on 2026-12-22 by the plan session: PLAN-GATE pass 489-backlog-move-61-the-
   through it, both guards shown on the script before and after
 - The member re-check waited for GitHub's hourly API limit; the three read `FREE`
 - Next: Phase 2
+
+## Phase 2, 2026-12-21
+
+- Completed: row 937 as its page prints it, `research/thermal_requirements.md` in `QUOTED_DEFAULT`, the full gate run
+  (exit 0, 2 min 4 s against 80 s before), its logs, the docs and the `NEWS.md` bullet
+- Logs against 2026-12-15's: evidence and registry byte-identical. Research, without `line`, against the unmodified
+  script's run at 87d7d538: 695 quotes kept, 7 gained, all the thermal file's
+- Tests: 67 files, 3,686 expectations, none failing, 4 skipped (none in the new file)
+- `origin/main` had not moved; moves 55 and 60 were unmerged
+- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`

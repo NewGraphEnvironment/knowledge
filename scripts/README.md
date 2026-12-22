@@ -787,9 +787,11 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   variable, and its validation; its flow claim and any validation claimed are each quoted. It holds no
   threshold values: a model's thresholds are the evidence rows carrying its `model_id`.
 - `0280` is the gate. Every key must name one live item in the group library with a PDF on disk. Every quote
-  must be found in that PDF: normalized text, the numbers of a table cell on one page, or an OCR of a scan,
+  must be found in that PDF: normalized text (`pdftotext`'s reading order, with the hyphens it drops from a number
+  range broken across a line put back, #475), the numbers of a table cell on one page, or an OCR of a scan,
   cached in `data/rag/ocr/` and keyed to the PDF's md5, so an `ocr` row is bound to the file it was quoted
-  against. Registry quotes (flow and validation) are checked the same way. The `model_id`
+  against. An abstract-only row fails once its item has a PDF, one still to download on this machine included (#471).
+  Registry quotes (flow and validation) are checked the same way. The `model_id`
   link must hold both ways on model × species × stage × life-history form: no tagged evidence row without a registry row, and no
   registry row without a tagged evidence row. Every timing-table source must resolve, and every species ×
   parameter cell in its `COVERAGE` list must have a row, and every species × cell of its `THERMAL` grid

@@ -86,7 +86,7 @@ test_that("a PDF page that breaks a range across a line is read as it prints", {
                 "tat survey, and 36% elsewhere"), "", c("a velocity between 10 -", "12.5 cm/s was preferred")), file)
   default <- paste(.knw_pdftotext(file), collapse = "\n")
   expect_match(default, "(CV) of 36% are", fixed = TRUE,
-               info = "poppler no longer drops a line-end hyphen: the repair in R/literature_verify.R may not be needed")
+               info = "poppler no longer drops a line-end hyphen: R/literature_verify.R may not be needed")
   text <- .knw_pdf_text(file)
   expect_match(text, "(CV) of 3-6% are associated with the habitat", fixed = TRUE)
   expect_match(text, "and 36% elsewhere", fixed = TRUE)

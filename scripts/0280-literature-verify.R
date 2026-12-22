@@ -79,7 +79,8 @@ QUOTED_DEFAULT <- c(paste0("research/bull_trout_", c("forms", "migration", "redd
                     paste0("research/grayling_", c("forms", "movements", "spawning", "spawning_sites", "fry", "summer"), ".md"),
                     paste0("research/coho_", c("spawning", "incubation", "rearing", "overwintering", "smolts",
                                                "interior_fraser"), ".md"),
-                    "research/coho_upper_fraser.md", "research/kokanee_sockeye.md", "research/segment_low_flow.md")
+                    "research/coho_upper_fraser.md", "research/kokanee_sockeye.md", "research/segment_low_flow.md",
+                    "research/thermal_requirements.md")
 COVERAGE <- list(
   species = c("CH", "BT", "CO", "ST"),
   parameter = c("spawn_gradient_max", "spawn_gradient_min", "spawn_channel_width_min",

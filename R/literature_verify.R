@@ -91,8 +91,8 @@
 # none. As in R/zot_check_files.R, a row with no hash is a stub from a failed upload only at `syncState` 0 (never
 # uploaded) or 2 (in sync, with no file on the server); any other state, a missing one too, counts as held.
 #
-# Not seen: a row synced between an upload's creation of the item and its registration of the file, which reads as a stub
-# until the next sync.
+# Not seen: a row synced between an upload's creation of the item and its registration of the file, which reads as a
+# stub until the next sync.
 .knw_zot_pdf_held <- function(hash, sync_state, on_disk) {
   on_disk | !is.na(hash) | !(sync_state %in% c(0, 2))
 }

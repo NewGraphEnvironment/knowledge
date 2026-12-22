@@ -71,26 +71,26 @@ All mechanism, decided in the plan on 2026-12-21; the move's body leaves nothing
 
 ## Phase 2: Row 937, the thermal file, one full run (#475, #459)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" origin 489 489-backlog-move-61-the-evidence-gate-reads --batch 80` (T from `soul_published_tree`)
-- [ ] `data/literature_evidence.csv` data row 937 (file line 938): the quote reads "between 10 - 12.5 cm/s", and the
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" origin 489 489-backlog-move-61-the-evidence-gate-reads --batch 80` (T from `soul_published_tree`)
+- [x] `data/literature_evidence.csv` data row 937 (file line 938): the quote reads "between 10 - 12.5 cm/s", and the
   note drops "the text layer drops the dash". Its values (10 to 12.5 cm/s) and page (61) are right. Edit that one line
   only, and show `git diff --stat` as one line changed
-- [ ] `QUOTED_DEFAULT` gains `research/thermal_requirements.md` (#459)
-- [ ] `git fetch`; if move 55 or 60 has merged, merge `origin/main` before the run below
-- [ ] Before the run, every edit to a file the gate reads: `research/thermal_requirements.md`'s header says the gate now
+- [x] `QUOTED_DEFAULT` gains `research/thermal_requirements.md` (#459)
+- [x] `git fetch`; if move 55 or 60 has merged, merge `origin/main` before the run below
+- [x] Before the run, every edit to a file the gate reads: `research/thermal_requirements.md`'s header says the gate now
   checks its passages on every run, naming the log to come. The research log records line numbers, so an edit after the
   run makes it wrong. Its `Verified` date stays, since the file is not re-read whole
-- [ ] One full `Rscript scripts/0280-literature-verify.R`, exit 0, its three dated logs committed. Needs the OCR cache:
+- [x] One full `Rscript scripts/0280-literature-verify.R`, exit 0, its three dated logs committed. Needs the OCR cache:
   copy `data/rag/ocr/*.txt` (ignored) from the main checkout. The evidence and registry logs are byte-identical to
   `main`'s newest (row 937 stays `verified_text`, p. 76; 2026-12-15's now, move 60's 2026-12-20 ones once it merges).
   The research log, compared without its `line` column, holds the 695 quotes of the unmodified script plus the thermal
   file's 7: 702 in 20 files (`main`'s 2026-12-15 log has 691 in 18, from before `research/segment_low_flow.md` joined)
-- [ ] Docs the gate does not read: `CLAUDE.md`'s paragraph on what `0280` proves gains the text reading in one sentence,
+- [x] Docs the gate does not read: `CLAUDE.md`'s paragraph on what `0280` proves gains the text reading in one sentence,
   and its abstract line the still-downloading case; `scripts/README.md`'s `0280` bullet the same;
   `research/README.md`'s row for the thermal file; `inst/NOTICE.md`'s quotes section names the thermal file and
   `research/segment_low_flow.md`, which it already omits; `research/zotero_database.md`'s "An attachment row can be
   there before its file" says `0280` follows the rule too
-- [ ] `NEWS.md` bullet under a development heading; no version change
+- [x] `NEWS.md` bullet under a development heading; no version change
 
 ## Owed at the end (reported, done after merge)
 
@@ -100,7 +100,7 @@ All mechanism, decided in the plan on 2026-12-21; the move's body leaves nothing
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
