@@ -106,11 +106,10 @@ and no such check was run (#186 takes it). The scorer's fallback to `stats::glm.
 reach of the penalised terms, because the ridge gives each data-set or era column a pseudo-row of its own; only an
 unpenalised column aliased with the groups could reach it. That is a check: under the prior such a fold stops the run,
 naming the fold and the column (#203). The absorbed fit finds such a column by its size once the group means are taken
-out, against its size before (#474). From knowledge 0.18.0 until #474 it looked for exactly zero, which rounding leaves
-only where every group's value is zero or a power of two, so a log area constant within the groups was kept, with an arbitrary coefficient, and the check
+out, against its size before (#474). From knowledge 0.18.0 until #474 it looked for exactly zero, which rounding
+mostly prevents, so a log area constant within the groups could be kept, with an arbitrary coefficient, and the check
 said nothing. No fold of the published run holds one: of the groups the seven keys model, one coho group was fished over
-a single area throughout, and on the main folds the log-area, data-set and era columns keep at least 0.14 of their size
-(2026-12-22).
+a single area throughout (2026-12-22).
 
 ### Fixed or pooled groups? (Rethinking ch. 13; BDA3 ch. 5, 15)
 

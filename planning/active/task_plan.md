@@ -1,7 +1,7 @@
 # Task: Tuning: the fixed-effects fit keeps a column constant within groups when its values are not dyadic (#474)
 
 `.tune_glm_fe()` (`R/tune_score.R`) projects each column onto the within-group space and drops a column whose projection
-is zero. A column constant within every group projects to exactly zero only when its values are zero or powers of two (the title's "dyadic" is too wide); otherwise
+is zero. A column constant within every group projects to exactly zero only where rounding cancels, as it does for powers of two (the title's "dyadic" is too wide); otherwise
 rounding noise is left, the column is kept with an arbitrary coefficient, and #203's guard (under the prior, stop and
 name the fold and the column) does not fire.
 

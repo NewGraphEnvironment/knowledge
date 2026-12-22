@@ -322,15 +322,15 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
 # QR drops it (`NA`); a nuisance column that is a combination of the groups, but not of the intercept and the
 # nuisance columns before it, is dropped here but kept by the dense fit, which drops a group column instead, so
 # `fallback` says the caller should use the dense fit. A column constant within every group is one of these, and
-# taking the group means out of it leaves rounding error rather than zero unless every value is zero or a power of
-# two, so a column is taken as zero when what is left is no more than `tol` of its weighted norm before (#474); the
-# QR alone cannot tell, because it judges a column against its norm on entry, here the one already projected. `tol`
-# is not to be tightened: in fits to 400,000 made-up visits in two groups the rounding error reached 5e-12 of the
-# norm. `ridge`, a weight per column (0 for none), adds sum(ridge * b^2) to the deviance, a normal prior with SD
-# 1/sqrt(ridge) on each coefficient: each least-squares step carries one pseudo-observation per penalised column,
-# sqrt(ridge) in that column with response 0 (the penalty's contribution to the quadratic the step minimises), and
-# the convergence test is on the penalised deviance. A penalised column is never aliased, so a level the groups
-# carry gets 0 and the groups take it.
+# taking the group means out of it mostly leaves rounding error rather than zero, so a column is taken as zero when
+# what is left is no more than `tol` of its weighted norm before (#474); the QR alone cannot tell, because it
+# judges a column against its norm on entry, here the one already projected. `tol` is not to be tightened: in fits
+# to 400,000 made-up visits in two groups the rounding error reached 5e-12 of the norm. `ridge`, a weight per
+# column (0 for none), adds sum(ridge * b^2) to the deviance, a normal prior with SD 1/sqrt(ridge) on each
+# coefficient: each least-squares step carries one pseudo-observation per penalised column, sqrt(ridge) in that
+# column with response 0 (the penalty's contribution to the quadratic the step minimises), and the convergence test
+# is on the penalised deviance. A penalised column is never aliased, so a level the groups carry gets 0 and the
+# groups take it.
 .tune_glm_fe <- function(X, g, y, fam = stats::binomial(link = "cloglog"), maxit = 100L, epsilon = 1e-8,
                          ridge = NULL) {
   n <- length(y)
