@@ -106,3 +106,11 @@ mandate; the merge stays with me.
 - `history` (run once): 33 items have an earlier version that still matches, 29 of them in a version dated before
   2026-11-01. Left readable, per decision 1 (a)
 - Next: branch review, archive, PR
+
+## Review, 2026-12-22
+
+- `/code-check branch`: three rounds. Round 1 found two (a longer name ending in the branch name was hidden; one
+  planning sentence), round 2 one inside round 1's fix (two sentences said more than the pattern does), round 3
+  enumerated 46 members and cut two planning sentences
+- The pattern changed after the first `github` run, so the mode was run again on the final code: exit 0, no hits
+- Next: archive, PR

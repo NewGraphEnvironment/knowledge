@@ -74,14 +74,14 @@ that anything was taken out. Line numbers are as read on 2026-12-21; go by the m
       reporting can show one) is read and handled under the same rule
 - [x] `tree` and `commits` exit 0
 - [x] One `history` run; record how many items have a real hit in an earlier version, and no matched text
-- [ ] PR body says `Bump: none` (`data-raw/` is outside the package) and describes the change as tightening
+- [x] PR body says `Bump: none` (`data-raw/` is outside the package) and describes the change as tightening
       descriptions; it quotes none of the matched text
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 The script change is proved by the harness cases above, including the restored old pattern; the edits by the `github`
