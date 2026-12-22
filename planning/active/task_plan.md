@@ -27,14 +27,17 @@ No plan gate in this pane (parked for the coordinator's plan gate). These are me
 - Headings of `flow_requirements.md` may be merged or renamed: the live files that cite it (`CLAUDE.md`,
   `research/*.md`) name the file, not a section. `fdis_export.md`'s headings stay (other files cite them by name).
 
+- **Decision 1, answered at the plan gate (issue #490's body, OWNER, 2026-12-22): (a).** The two pass-range numbers in
+  the header comment of `scripts/0230-fdis-load.R` are fixed in this pull request.
+
 ## Phase 1: Batch 81 (#470, #467)
 
-- [ ] Before building: `bash "$T/skills/_shared/members_check.sh" origin 490 490-backlog-move-62-research-flow-requiremen --batch 81`.
+- [x] Before building: `bash "$T/skills/_shared/members_check.sh" origin 490 490-backlog-move-62-research-flow-requiremen --batch 81`.
   Any line but `FREE`, or a non-zero exit: build nothing, write the line under `## Open decisions` and stop. Set `T`
   first, from the repo root: `SOUL=$(cd ../soul && pwd -P) && source "$SOUL/skills/_shared/soul_shared.sh" &&
   T=$(soul_published_tree "$SOUL" --offline-falls-back-to-head)`. The research check is
   `$T/skills/_shared/research_check.sh`.
-- [ ] Guard script in the scratchpad (not committed). For each of the two files, the working copy against the branch
+- [x] Guard script in the scratchpad (not committed). For each of the two files, the working copy against the branch
   point, `git show $(git merge-base origin/main HEAD):<path>` (never `HEAD`, which hides whatever is already committed),
   print ADDED and REMOVED multisets of: numeric tokens (with `,` `.` `%`, en-dash ranges, the true minus), row numbers,
   `#N` and `repo#N` references, paths, and backticked tokens; plus the heading-list diff. Record the baseline prose
@@ -42,25 +45,25 @@ No plan gate in this pane (parked for the coordinator's plan gate). These are me
 
 ### #470: `research/fdis_export.md`
 
-- [ ] Re-read the pass counts from the export's `2020-11-16/visits.csv` (public under `s3://fresh-bc/fdis/`; the ignored
+- [x] Re-read the pass counts from the export's `2020-11-16/visits.csv` (public under `s3://fresh-bc/fdis/`; the ignored
   `data/fdis/` of a main checkout holds a copy): group by the first three `_` parts of `KEY`. Expect 62,892 rows,
   53,018 visits, 47,270 with one row, 5,748 with more, 53 with more than 8, maximum 24. A different result is reported,
   not written over.
-- [ ] In "Contents and join structure", change `2–8` to `2–24` and `up to 8×` to `up to 24×`, and add after the bullet's
+- [x] In "Contents and join structure", change `2–8` to `2–24` and `up to 8×` to `up to 24×`, and add after the bullet's
   sentence: "A pass is a method × haul row, so a multi-method visit's sweeps count as passes."
-- [ ] Header: put `<today> (pass range);` first on the `Verified:` line, and add #470 to `Issues:`.
-- [ ] Pay for the added words (about 20) with cuts in the same file: it ends at 2,980 prose words or fewer. Remove
+- [x] Header: put `<today> (pass range);` first on the `Verified:` line, and add #470 to `Issues:`.
+- [x] Pay for the added words (about 20) with cuts in the same file: it ends at 2,980 prose words or fewer. Remove
   "The 2026-12-18 consolidation (#431) re-measured nothing." (6 words). This one sentence is the only exception to the
   next rule: with no 2026-12-18 read on the `Verified:` line, nothing is claimed by dropping it, and #431 stays on the
   `Issues:` list. Take the rest from wording only, never a number, date, issue, path or caveat. If that cannot be done
   without changing a claim, stop at 3,000 or fewer and report the count.
-- [ ] Enumerate every sentence changed in this file against the base, as under #467's last box: same claim, same
+- [x] Enumerate every sentence changed in this file against the base, as under #467's last box: same claim, same
   population, same qualifier.
 
-### The script header (Open decision 1)
+### The script header (decision 1)
 
-- [ ] Unless the answer is (b): in the header comment of `scripts/0230-fdis-load.R`, lines 8–9, change `2-8` to `2-24`
-  and `8x` to `24x`; nothing else in the script. On (b), file the issue instead and leave the script alone.
+- [x] In the header comment of `scripts/0230-fdis-load.R`, lines 8–9, change `2-8` to `2-24`
+  and `8x` to `24x`; nothing else in the script.
 
 ### #467: `research/flow_requirements.md`
 
@@ -109,20 +112,10 @@ consolidation.
   explained. The export file adds only 2–24, 24×, the header date and #470
 - [ ] `python3 -I data-raw/public_sweep.py tree`, run after `/planning-archive`, exits 0. Before the archive its only
   `local_path` hits are the parked resume block's checkout path in `planning/active/progress.md`
-- [ ] `git diff --stat origin/main...HEAD` touches only the two research files, `research/README.md`, `planning/` and, unless Open decision 1 is answered (b), the two
+- [ ] `git diff --stat origin/main...HEAD` touches only the two research files, `research/README.md`, `planning/` and the two
   comment lines of `scripts/0230-fdis-load.R`
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 PR: `Bump: none`, and the body closes #467, #470 and #490. `planning/backlog.md` is left to the next sweep.
-
-## Open decisions
-
-1. **The FDIS load script's header has the same old pass range: fix it in this pull request too?** The comment at the
-   top of `scripts/0230-fdis-load.R` says multi-pass visits have 2-8 passes and weigh up to 8x. Neither issue names it.
-   - (a) Recommended: fix the two numbers here. Only a comment changes, nothing runs differently, and no open pull
-     request edits the file; `git diff --stat` then lists it too.
-   - (b) file it as its own issue. This pull request stays two research files and their index; the script's comment
-     stays wrong until that issue is built.
-   If not answered: the two numbers are fixed here, as (a).

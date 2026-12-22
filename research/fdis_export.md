@@ -1,9 +1,9 @@
 # FDIS electrofishing export: contents, defects, and what it adds
 
-**Verified:** 2026-12-15 (seen fish, classes and no-fish sites, #403); 2026-12-13 (fresh bcfishobs load, #384);
-2026-12-07 (workbook catch, effort, labels, #394); 2026-12-06 (workbooks, #346, #333); 2026-12-05 (code and tables,
-#266). The 2026-12-18 consolidation (#431) re-measured nothing. · **Issues:** #18 (built from), #56 (published), #35,
-#91, #121, #225, #23, #231, #214, #245, #266, #346, #333, #345, #381, #384, #386, #387, #391, #402, #403, #431,
+**Verified:** 2026-12-22 (pass range); 2026-12-15 (seen fish, classes and no-fish sites, #403); 2026-12-13 (fresh
+bcfishobs load, #384); 2026-12-07 (workbook catch, effort, labels, #394); 2026-12-06 (workbooks, #346, #333);
+2026-12-05 (code and tables, #266). · **Issues:** #18 (built from), #56 (published), #35,
+#91, #121, #225, #23, #231, #214, #245, #266, #346, #333, #345, #381, #384, #386, #387, #391, #402, #403, #431, #470,
 NewGraphEnvironment/link#284 (consumer) · **Produced by:** direct reads of `s3://fresh-bc/fdis/` and public BCGW layers;
 `scripts/0230`, `scripts/0240` (logs `scripts/logs/fdis/`), `scripts/0250` and the checks each section names ·
 **Status:** evidence built and published (`knowledge/fdis/v2`; v3 built, not yet uploaded).
@@ -53,7 +53,8 @@ electrofishing pass**. A **site visit** is the first three parts.
   adds 15,219), so they are the fish table; the 2020 files supply visits, effort and habitat.
 - 19,669 of the 19,817 2020 detail keys have a visit row; habitat covers 23,254 of the 62,892 passes.
 - **The evidence grain is the site visit**, effort summed over passes: 47,270 of the 53,018 visits have one pass, the
-  rest 2–8, so per-pass tables would weight depletion sites up to 8×.
+  rest 2–24, so per-pass tables would weight depletion sites up to 24×. A pass is a method × haul row, so a
+  multi-method visit's sweeps count as passes.
 - **The passes are kept too** (#225; `knw_fdis_passes()`, from `0230` and `0240`). Published build (2026-11-20,
   `scripts/logs/fdis/20261119_fdis_load-place-false.log`): 61,388 passes, 73,567 pass × species rows; 35,642 passes
   caught a fish, 25,279 recorded only "no fish caught", 467 have no catch record (unknown, never zero). Each kept
@@ -75,8 +76,8 @@ does not explain is unknown, never guessed. Ages 9 to 25 sit mostly on suckers, 
 measured fish) at lengths that fit; 27 to 30, 58 and 59 sit on small fish.
 
 **Little of the catch carries an age** (kept visits, sentinel counts excluded). Of 978,820 fish counted, 25.1 % carry an
-age code, 7.0 % one that reads as an age. The share read falls from 11.2 % in the 1990s to 4.3 % in the 2010s. By species
-it is 15.1 % of rainbow trout, 12.0 % of coho, 7.5 % of chinook, and under 2 % of mountain whitefish, sculpins, longnose
+age code, 7.0 % one that reads as an age. The share read falls from 11.2 % in the 1990s to 4.3 % in the 2010s. By species:
+15.1 % of rainbow trout, 12.0 % of coho, 7.5 % of chinook, and under 2 % of mountain whitefish, sculpins, longnose
 dace, threespine stickleback and redside shiner.
 
 **A size class is an age class only at the bottom.** Measured char with a single-year age (`data/fdis_size_breaks.csv`
@@ -98,8 +99,8 @@ length bounds in one class. Neither age nor size class is assigned from the othe
 - Fish `LENGTH`: millimetres, "forked or total" (FDIS data dictionary), not said per fish: type unknown.
 - `MATURITY_CODE` in BT/CH rows: blank, `IM`, `U`, `MT`, `M`, `SP`, `ST`. The code table was not exported, so their
   meanings (immature, unknown, maturing, mature, spawning, spent) are **inferred** from the RISC codes.
-- Gradient: percent. Of 25,692 `GRADIENT11` values the median is 3, the 95th percentile 22, the maximum 990.
-- Channel width: metres. Of 25,835 `CHANNELWIDTH1` values the median is 2.2 and the 95th percentile 24.
+- Gradient: percent. Of 25,692 `GRADIENT11` values: median 3, 95th percentile 22, maximum 990.
+- Channel width: metres. Of 25,835 `CHANNELWIDTH1` values: median 2.2, 95th percentile 24.
 
 ## Known defects (flagged in the build, never silently dropped)
 
@@ -146,7 +147,7 @@ snaps each visit's point twice within 500 m with `fresh::frs_point_snap()`: to t
 its FDIS 1:50k watershed code names (the code's `blue_line_key`s in `fwa_streams_20k_50k`, passed as a hint).
 `knw_fdis_place()` then picks:
 
-- **Confirmed:** the code names a stream within reach, and the visit goes on the nearest such one, even past a nearer
+- **Confirmed:** the code names a stream within reach, and the visit goes on the nearest such, even past a nearer
   stream ("moved"). It is *some* stream the code names: of 10,889 visits with a code the crosswalk knows, 4,045 name one
   20k key and the rest two or more (388 more than twenty), so the pick can be a tributary the surveyor did not mean.
 - **Unconfirmed:** no code the crosswalk knows; the nearest stream.
@@ -187,7 +188,7 @@ down, but the check is weak: the regions hold 51 to 244 rules, and CH rearing's 
 200/200, `g<=0.13`, outside the 500/500 cell's region); BT rearing's is the same rule in all six. The confirmed limit
 keeps 56 moved picks under 25 m from their nearest stream and 200–500 m from the coded one.
 
-**The evidence before and after** (the ledgers of 2026-10-22 and 2026-10-27, on one link schema and flow load):
+**The evidence before and after** (ledgers of 2026-10-22 and 2026-10-27, on one link schema and flow load):
 
 | step | before | after |
 |---|---|---|
@@ -197,7 +198,7 @@ keeps 56 moved picks under 25 m from their nearest stream and 200–500 m from t
 | no link segment | 1,491 | 178 |
 | kept | 40,552 | 45,529 |
 
-Of the 45,529 kept visits, 10,210 are confirmed and 748 were moved. The FISS workbook sites (`0250`) still snap with
+Of the 45,529 kept visits, 10,210 are confirmed, 748 moved. The FISS workbook sites (`0250`) still snap with
 `fwa_indexpoint()` and a 100 m flag, so `flag_far_snap` in `data/fdis_evidence.csv` and `data/fiss_evidence.csv` is not
 one placement.
 

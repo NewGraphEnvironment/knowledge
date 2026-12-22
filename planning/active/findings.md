@@ -46,3 +46,23 @@ research README.
   covers BULK, MORR, UFRA and COTR.
 - The earlier consolidation of `fdis_export.md` (#431 archive) found that cutting to a word count moves qualifiers and
   populations while a set diff of numbers and references passes; it took an enumeration of changed sentences to end.
+
+## Build, 2026-12-22
+
+- Before building: `members_check.sh` read `FREE #467`, `FREE #470`. Since the park only `research/README.md`'s
+  `zotero_libraries.md` row moved among the plan's files.
+- #470 re-read of `2020-11-16/visits.csv` (md5 matches the extract's `MANIFEST.md5`): 62,892 rows, no duplicate KEY,
+  53,018 visits, 47,270 with one row, 5,748 with more, 53 with more than 8, maximum 24. The 24-row visit is one method
+  over 24 hauls; 39 of the 53 visits above 8 rows are multi-method.
+- Word count after #470's edit was 2,994; 14 words came out of sentence wording (the two "Of N values" bullets, "By
+  species", "nearest such", "748 moved", "ledgers of"), giving 2,980.
+- Enumeration for `fdis_export.md` (each changed sentence against the branch point): header date (pass range re-read
+  today); the 2026-12-18 sentence dropped (named exception, #431 stays on `Issues:`); 2–24, 24× and the added sentence
+  (measured today); "By species", the `GRADIENT11` and `CHANNELWIDTH1` bullets, "748 moved", "nearest such" and
+  "ledgers of": same values, population and qualifier.
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
+| Recording decision 1 cut `task_plan.md` at the first mention of `## Open decisions`, which is inside a task | restored from the parent commit, cut at the heading line, amended before any push |

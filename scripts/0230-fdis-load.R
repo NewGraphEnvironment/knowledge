@@ -5,8 +5,8 @@
 # WHY / DESIGN NOTES (research/fdis_export.md has the measurements behind each):
 #   - Source is the province-supplied FDIS export at s3://fresh-bc/fdis/ (as received; see its README.md).
 #   - GRAIN IS THE SITE VISIT (first three KEY parts). KEY is one electrofishing pass,
-#     and 5,748 of 53,018 site visits have 2-8 depletion passes of the same population,
-#     so per-pass rows would weight those sites up to 8x. Catch and effort sum over passes.
+#     and 5,748 of 53,018 site visits have 2-24 depletion passes of the same population,
+#     so per-pass rows would weight those sites up to 24x. Catch and effort sum over passes.
 #     The passes are kept too (#225): passes.rds and pass_catch.rds, one row per pass of a kept visit and
 #     one per pass and species code caught (knw_fdis_passes()), for removal and repeat-survey models;
 #     nothing in the visit tables reads them.
