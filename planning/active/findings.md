@@ -158,6 +158,20 @@ The 83 issues open at step 4's re-list (2026-12-22), one a line; step 5 checks t
 Eleven new clashes, no `UNKNOWN`: 54–66, 54–71 (ordered), 55–66 (ordered), 60–66, 60–70 (ordered), 62–69, 63–65, 63–68,
 64–66, 65–68 (ordered), 65–70. The current file already has seven of its own. Every new move, and move 65, ticks cleanly on a copy of the draft.
 
+## At the go (2026-12-23, `origin/main` 5b800e12)
+
+- Re-listed 15:07 UTC: 78 open against the 83 frozen. Closed since the report: #285, #289, #453 (PR #508, move 54) and
+  #454, #455, #466 (PR #480, move 60), written into the file's closed list. Filed since: #509, left for the next pass.
+- `knowledge/fdis/` in the bucket holds v1 and v2 only, so move 69 stays waiting.
+- The 13 evidence rows quoting "zero" are the same after PR #480's two new rows, and none has a 0 for its value.
+- `research/coho_upper_fraser.md` as merged: three 2025 samples in the Willow group, all untested; no 2026 site in the
+  Bowron, Nazko, Francois Lake, Stuart, LTRE or MIDR groups. Both outcomes and methodology articles still print
+  `rule_words()` sentences in their tables.
+- Umbrellas filed: #510 (move 66), #511 (move 67), #512 (move 69). Bodies edited: #277, #491, #492, #493, #505, #506.
+- Checks on the written file: coverage places all 83 (#507 exempt); every open move ticks cleanly on a copy; no
+  `UNKNOWN`; the clashes are the eleven the report names, less the two with move 54 and the two with move 60, and
+  three of the earlier file's own (44–49, 44–65, 49–65); the scan of the file and the drafts is clean.
+
 ## Errors Encountered
 
 | Error | Resolution |

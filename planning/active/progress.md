@@ -78,3 +78,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-23
+
+- Completed: merged `origin/main` (moves 54 and 60 had landed); corrected the pass script and the plan where they said
+  either was open; wrote `planning/backlog.md`; filed #510, #511 and #512; edited six issue bodies
+- Commits: the merge, and "Backlog pass: 6 moves, 7 batches, 0 closures"
+- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`

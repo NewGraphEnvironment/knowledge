@@ -38,6 +38,10 @@ plan, each with its reason:
 - **The pass's edits are a script**, `planning/active/backlog_pass.py`, which wrote the draft the lanes check read and
   refuses if any text it edits has moved.
 
+- **At the go (2026-12-23):** moves 54 and 60 had merged (PRs #508 and #480), so #285, #289, #453, #454, #455 and #466
+  are written as closed, moves 70 and 71 are free, and the sentences below that say either move is open hold for the
+  report's date only. `knowledge/fdis/v3` was not up yet, so move 69 stays waiting. #509 is left for the next pass.
+
 ## The report
 
 ### Proposed closures
@@ -124,7 +128,7 @@ issue naming move 66, and places it nowhere in the backlog file.
 ## Batch 84: The evidence gate's number words, replaced PDFs and CI tests, with the rows one run checks
 
 **Why here:** one full `0280` run, its logs committed, serves the gate's changes and every row read against its PDF.
-Move 60 appends evidence rows and move 64 edits the public sweep: whichever merges second brings `main` in.
+Move 64 edits the public sweep: whichever merges second brings `main` in.
 
 **Touches:** `scripts/0280-literature-verify.R`, `R/literature_verify.R`, `tests/testthat/test-literature_verify.R`,
 `data/literature_evidence.csv`, `research/coho_spawning.md`, `research/thermal_requirements.md`,
@@ -243,34 +247,34 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 1: Write the pass and file the umbrellas
 
-- [ ] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there, and the script
+- [x] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there, and the script
   edits the file as it stands
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
   `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or
   empty
-- [ ] `/backlog-sweep` step 5: its re-list and go stamp, then
+- [x] `/backlog-sweep` step 5: its re-list and go stamp, then
   `python3 planning/active/backlog_pass.py planning/backlog.md planning/backlog.md`; a `GO-CLOSED` or `GO-MERGED` line is
   applied by hand as step 5 says, a `GO-NEW` issue (#509 is one already) is left for the next pass and named in
   the report, and an edit the script refuses is made by hand to the same text; then its coverage block with
   `SWEEP_ISSUE=507`. Where one of the moves' pull requests has merged since the park, or the `knowledge/fdis/v3` upload has
   gone up (move 69 is then `open`), correct the sentences that say otherwise
-- [ ] `/backlog-sweep` step 6 with `UMBRELLAS=3`: the three bodies above drafted to `$GD/umbrella_66.md`,
+- [x] `/backlog-sweep` step 6 with `UMBRELLAS=3`: the three bodies above drafted to `$GD/umbrella_66.md`,
   `umbrella_67.md` and `umbrella_69.md` after the go stamp, then the scan over the file and the drafts
-- [ ] Step 7: file the three umbrellas; replace the stand-ins `#9066`, `#9067` and `#9069` in the Moves table, the
+- [x] Step 7: file the three umbrellas; replace the stand-ins `#9066`, `#9067` and `#9069` in the Moves table, the
   `## Order` table and the carry lines with the filed numbers; the tick check on a copy, the lanes check, the model
   check. No closure is commented: the pass has none
-- [ ] Bring the placed issues' bodies in line, each edit drafted to a file and scanned as the umbrellas are: #491 says
+- [x] Bring the placed issues' bodies in line, each edit drafted to a file and scanned as the umbrellas are: #491 says
   move 65 also waits on moves 68 and 69; #492, #493, #505 and #506, whose bodies say they are placed in no move, name
   where they now sit; #506 no longer says none of our 2025 samples lies in the groups it lists (three lie in the Willow);
   #277's order paragraph names move 69
-- [ ] Step 8 on this branch, never the default branch: `prwaits` and `unwait`, then commit `planning/backlog.md`
+- [x] Step 8 on this branch, never the default branch: `prwaits` and `unwait`, then commit `planning/backlog.md`
   ("Backlog pass: 6 moves, 7 batches, 0 closures"); the push is the branch's, through `/gh-pr-push`
 - [ ] `/code-check` after the last edit to `planning/backlog.md`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #507`, outside any code span
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the coverage, tick, lanes and model checks of steps 5 and 7 are the tests)
+- [x] Tests pass (no code changes; the coverage, tick, lanes and model checks of steps 5 and 7 are the tests)
 - [ ] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

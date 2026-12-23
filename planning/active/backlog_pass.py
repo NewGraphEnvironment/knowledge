@@ -38,8 +38,7 @@ namespace is the installed package's; `scripts/README.md` has no bullet for `dat
 library's Hooft 2015 title is in sentence case; the articles print whole-sentence habitat definitions in their tables);
 a count of the central library's records from a snapshot of `zotero.sqlite` (2,580 titled records: 22 DOIs on more than
 one record, 82 title-and-year pairs on more than one, some of them different works) · the six pull requests, one
-per move open before this pass and not waiting (moves 54, 55, 60, 62, 63 and 64; move 60's, PR #480, merged while the
-pass was reviewed), so no new issue joins one of them ·
+per move open before this pass and not waiting (moves 54, 55, 60, 62, 63 and 64), so no new issue joins one of them ·
 link's open work the retune waits on (still waiting there; searched `repo:NewGraphEnvironment/link is:open
 province-wide`), link's on the coho range (none; searched `repo:NewGraphEnvironment/link is:open coho`) and chef's on
 pkgdown articles (none; searched `repo:NewGraphEnvironment/chef is:open pkgdown`) · the research-file check, which
@@ -48,7 +47,8 @@ flagged three files, all carried: `research/field_gradient.md` by #329, `researc
 issue, #507 · moves 66 to 71; the single #277 joins move 69; #505 is a single, waiting on the lab; move 65 waits on
 moves 68 and 69 as well; move 69 waits on #219's `knowledge/fdis/v3` upload, which the owner put first
 (2026-12-22); #64 and #90, read ask by ask, stay open while #398, #414 and #426 to #429 carry what is left
-of them; no closures
+of them; no closures · at the go (re-listed 2026-12-23, 78 open), six of the 83 had closed since the report (moves 54
+and 60 merged, in PRs #508 and #480), and #509, filed since, is left for the next pass
 
 How to use this file:""")
 
@@ -111,8 +111,7 @@ late December; the file stands at 2,996 of 3,000 prose words, so what is added i
 1.1 m³/s differs from the gauge record's; with two small documentation gaps, the public sweep's modes and their cost,
 and the run order's missing bullet for `data-raw/window_low_flow.R`. The shared cost is one full `0280` run after every
 row and rule has changed, its logs committed. It waits on move 55, whose pull request (PR #504) adds the research-only
-mode #493 runs. Move 60 appends evidence rows and move 64 edits the
-public sweep: shared files, so whichever merges second brings `main` in. The instructions file's lines on the sweep are
+mode #493 runs. Move 64 edits the public sweep: a shared file, so whichever merges second brings `main` in. The instructions file's lines on the sweep are
 named here in words. Members: #486, #498, #492, #493, #487.
 
 **Touches:** `scripts/0280-literature-verify.R`, `R/literature_verify.R`, `tests/testthat/test-literature_verify.R`,
@@ -212,7 +211,7 @@ line saying how to read it, build them with chef's `chf_kable()` and a minimum w
 methodology article's settings table with `chf_lt()` so a reader can filter it, each page looked at in desktop and phone
 width. chef's tables were built for bookdown reports, so check them in a pkgdown article first; anything chef lacks is
 an issue there. chef becomes a suggested package, installed from GitHub. The other articles' tables are left as they
-are. It waits on move 60, whose pull request (PR #480, merged 2026-12-22) edits the outcomes article. Move 65 edits both articles' inline checks: whichever merges second brings `main` in.
+are. It followed move 60, whose pull request (PR #480, merged 2026-12-22) edited the outcomes article. Move 65 edits both articles' inline checks: whichever merges second brings `main` in.
 The move is its own umbrella: one issue, no umbrella filed. Members: #500.
 
 **Touches:** `vignettes/tuning-outcomes.Rmd`, `vignettes/tuning-method.Rmd`, `DESCRIPTION`
@@ -225,7 +224,7 @@ The move is its own umbrella: one issue, no umbrella filed. Members: #500.
 entry and a compilation, and leaves out the Nazko and Francois Lake groups, where surveys recorded coho. Put the issue's
 three options to the owner, say whether the rule holds beyond upper Fraser coho, write the rule into
 `research/coho_upper_fraser.md`, and propose the change to link's `default` presence table in link. The records are
-judged in move 54's pull request (PR #508), so it waits on that move. The 2026 eDNA samples (#505) lie in none of the
+judged in move 54's pull request (PR #508, merged 2026-12-23), so it followed that move. The 2026 eDNA samples (#505) lie in none of the
 Bowron, Nazko, Francois Lake or Stuart groups; nothing says so of the Willow, where three of the 2025 samples lie, all
 untested, so a 2026 result there could bear on it. After a range change, the coho rearing pick report goes to
 the owner before any retune; that is filed when reached. The move is its own umbrella: one issue, no umbrella filed.
@@ -236,7 +235,8 @@ Gate: which option, the rule's scope, and whether the Willow is decided now or a
 ### Singles, tracks and closures, 2026-12-22
 
 - #505: rerun the upper Fraser coho records with the 2026 eDNA results; waits on the lab's results with the
-  amplification control reported for each well, and on move 54, whose script and write-up it reruns (model: opus)
+  amplification control reported for each well; it reruns the script and write-up of move 54, merged in PR #508
+  (model: opus)
 
 ## Singles
 """)
@@ -253,6 +253,14 @@ m = re.findall(r"^- #277: the code table's.*?(?=^- #)", t, re.M | re.S)
 if len(m) != 1:
     sys.exit(f"REFUSE: {len(m)} singles bullets for #277")
 t = t.replace(m[0], "")
+
+# closed between the report and the go (2026-12-23)
+t = t.rstrip("\n") + """
+- #285, #289: closed since the 2026-12-22 report, done in PR #508 (move 54)
+- #453: closed since the 2026-12-22 report, move 54's umbrella, done in PR #508
+- #454, #455: closed since the 2026-12-22 report, done in PR #480 (move 60)
+- #466: closed since the 2026-12-22 report, move 60's umbrella, done in PR #480
+"""
 
 open(dst, "w", encoding="utf-8").write(t)
 print("WROTE", dst)
