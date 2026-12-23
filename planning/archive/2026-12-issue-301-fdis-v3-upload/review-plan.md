@@ -19,7 +19,7 @@ untracked). Each finding below was probed before being folded or declined.
    `receipt.json`'s presence.
 4. **Acceptance: only three tables' counts were compared, and a ledger difference was recorded, not stopped on.**
    Folded: all 16 counts, ledgers diffed, stop on any difference.
-5. **Gap: the umbrella table edit did not respect `umbrella.sh`'s `waits on` grammar.** Folded: status goes in the
+5. **Gap: the umbrella table edit did not respect the umbrella script's `waits on` grammar.** Folded: status goes in the
    piece cell.
 6. **Scope: link's PMTiles member closed with province tiles, not the grade-bearing target-group tiles. The habitat
    export's title says GeoPackage. The target-group build's piece text is out of date.** Folded. The PMTiles count is

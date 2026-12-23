@@ -143,7 +143,7 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
   - `planning/backlog.md` lines 428, 1085 and 1909 (row 46, its batch and #277's gate)
   - the habitat-map sentence in the backlog's tracks paragraph
 - [x] Edit #301's `## Members` table. Put the status in each row's piece cell ("done in PR #N", "closed <date>",
-      "uploaded <date>; closes with PR #N"), and keep each `waits on` cell in the grammar `umbrella.sh` reads
+      "uploaded <date>; closes with PR #N"), and keep each `waits on` cell in the grammar the umbrella script reads
       (`<member> merged`, `owner: …`, `release`, `public` or `-`). Rows:
   - #339, #365, #276 and link's thresholds-read move: done
   - #219: uploaded, closes with this PR
