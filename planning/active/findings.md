@@ -151,3 +151,17 @@ from it": the tracked copy describes `<version>/`, adds the `v3` paragraph writt
 null age codes) and names `v2` and `v1` as the earlier releases. The provenance note above it, when and from where the
 extract was received, is the same. `PUBLISH=TRUE` uploads the tracked copy, as designed, so the bucket note gains the v3
 paragraph; this branch does not edit it.
+
+## Phase 3: v3 uploaded and verified (2026-12-23)
+
+- `PUBLISH=TRUE 0299` from the run worktree at `12f0bc2`, clean, 15:58:28 to 16:07:16 UTC: "uploaded 16 tables,
+  receipt.json and manifest.json to s3://fresh-bc/knowledge/fdis/v3/", then the bucket's `fdis/README.md`.
+- Checked against Phase 2's table above, not the rewritten local manifest: an unsigned GET of
+  `knowledge/fdis/v3/manifest.json` answered 200, and its 16 tables' sha256, bytes and rows all equal the record (0
+  differ); `published_from_commit` `12f0bc2`, `built` `2026-12-23T16:00:39Z`. `receipt.json` answered 200. The bucket's
+  `fdis/README.md` is byte-identical to `data/fdis_README.md`.
+- `PULL=TRUE NO_SIGN=TRUE VERSION=v3 0299` in a scratch worktree, AWS variables unset: rc 0, all 16 tables restored
+  with their sha256 and row counts checked against the bucket's manifest.
+- The detection package's pass reader (its pull request 77, merged before this) got a comment giving v3's manifest
+  address; no open issue there waited on the upload.
+- Both worktrees removed with `git worktree remove`.

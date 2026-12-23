@@ -109,20 +109,20 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
 
 ## Phase 3: Upload v3 (Al's word, 2026-12-22)
 
-- [ ] `PUBLISH=TRUE Rscript scripts/0299-fdis-publish.R` from the run worktree, with nothing changed since Phase 2. It
+- [x] `PUBLISH=TRUE Rscript scripts/0299-fdis-publish.R` from the run worktree, with nothing changed since Phase 2. It
       writes the set again, and so rewrites the local manifest's build time, before it uploads. If auto mode refuses
       it as a production write, say so once and offer the owner both routes: leave auto mode for that step, or run
       the bare command themselves.
-- [ ] Verify what landed against Phase 2's record in `findings.md`, never against the local manifest the publish just
+- [x] Verify what landed against Phase 2's record in `findings.md`, never against the local manifest the publish just
       rewrote:
   - read the bucket's `knowledge/fdis/v3/manifest.json` unsigned, and compare every table's sha256, bytes and rows
     with the record
   - check that `receipt.json` is in the bucket
   - run `PULL=TRUE NO_SIGN=TRUE VERSION=v3 Rscript scripts/0299-fdis-publish.R` in a scratch worktree; it checks each
     Parquet file's sha256 and row count against the bucket's manifest
-- [ ] Tell the private detection package's issue that the pass tables are up, with the version's path. That issue is
+- [x] Tell the private detection package's issue that the pass tables are up, with the version's path. That issue is
       named in no public text.
-- [ ] Remove the run worktree and the scratch worktree with `git worktree remove` once verified.
+- [x] Remove the run worktree and the scratch worktree with `git worktree remove` once verified.
 
 ## Phase 4: The text and the umbrella follow the decisions
 
