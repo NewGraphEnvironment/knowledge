@@ -328,7 +328,9 @@ Its patterns are a list, not the class: a new kind of identifier needs a new pat
 positive is a (file, text) pair in the script's `ALLOWED`, never a whole file or pattern: a file name or URL allowance covers
 that one token, and a text allowance (a model object's name in a test, one record id in a table) every occurrence of that
 text in its file, so anything else, in an allowed file or another, still shows. The other modes read no `ALLOWED`: issue,
-PR and commit text must not spell an allowed token.
+PR and commit text must not spell an allowed token. One retitle entry, which cannot be edited, is accepted by
+`ALLOW_RENAME`, keyed on its event and matched text, and the project-name pattern itself passes over the backlog
+sweep's branch name in every mode (#463).
 
 Tracked data from other sources carries their terms, and `inst/NOTICE.md` lists each source with its files (it
 installs with the package because `inst/vignette-data/` ships Freshwater Atlas geometry). A new tracked source
