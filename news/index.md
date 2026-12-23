@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.20.5
 
 - The upper Fraser coho records hold our own 2025 eDNA, and the records
   behind three groups outside `link`’s coho range are read against their
