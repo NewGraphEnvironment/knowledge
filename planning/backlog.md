@@ -323,7 +323,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 59 | #1 | 79: the planning-method article (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/488 | R | 27 | opus |
 | - [x] 60 | #466 | 75: the articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/480 | R | 27 | opus |
 | - [x] 61 | #489 | 80: the evidence gate reads ranges across a line, files still to download and the thermal file (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/497 | AD | — | opus |
-| - [ ] 62 | #490 | 81: `research/flow_requirements.md` consolidated, `research/fdis_export.md`'s pass range (2 issues) | open | AE | — | sonnet |
+| - [x] 62 | #490 | 81: `research/flow_requirements.md` consolidated, `research/fdis_export.md`'s pass range (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/501 | AE | — | sonnet |
 | - [ ] 63 | #474 | 82: the fixed-effects fit drops a constant column by tolerance (1 issue) | open | AF | — | opus |
 | - [ ] 64 | #463 | 83: the public sweep's GitHub hits (1 issue) | open | AB | — | sonnet |
 | - [ ] 65 | #491 | 46: the retune on link's current builds, with the exception and rainbow trout remainders (4 issues; left unplaced at move 8's gate) | **waiting** on link's province-wide builds at its current tokens (its minimal bundle on wet's filled discharge and its full `default` build) and on the provenance track's #162 landing | E | — | fable then opus |
@@ -1840,7 +1840,7 @@ breaks a range across a line
 
 ### 81. `research/flow_requirements.md` consolidated, `research/fdis_export.md`'s pass range
 
-- [ ] Carried by move 62, #490
+- [x] Carried by move 62, #490 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/501)
 
 #467 (filed 2026-12-19 by the 2026-12-18 pass's research-file check): `research/flow_requirements.md` holds 3,026 prose
 words, over the research-file limit since move 26's pointers to the gauge table (PR #450); consolidate it, revising each
