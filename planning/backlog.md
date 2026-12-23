@@ -315,7 +315,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 51 | #451 | 70: `research/chinook_stream_size.md` and `research/thermal_requirements.md` re-verified (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/461 | AC | — | sonnet |
 | - [x] 52 | #431 | 71: `research/fdis_export.md` consolidated (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/460 | Y | 43 | sonnet |
 | - [x] 53 | #452 | 72, 73: a build checks an upload's file is on disk; `fraser`'s 68 scans OCRed (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/472 | W | 50 | sonnet |
-| - [ ] 54 | #453 | 36: upper Fraser coho records (2 issues; left unplaced at move 25's gate) | open | P | 26, 27, 28 | opus |
+| - [x] 54 | #453 | 36: upper Fraser coho records (2 issues; left unplaced at move 25's gate) | done: https://github.com/NewGraphEnvironment/knowledge/pull/508 | P | 26, 27, 28 | opus |
 | - [ ] 55 | #465 | 74: evidence rows: row 1027's note and the coho follow-ups (2 issues) | open | AD | — | opus |
 | - [x] 56 | #449 | 76: `0220`'s stamp on the parser's own files (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/478 | Y | — | sonnet |
 | - [x] 57 | #447 | 77: `0150` holds the PDF reader on build and update (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/479 | W | — | sonnet |
@@ -875,7 +875,7 @@ gate batch 34 makes pass. Gate: the topics, BC first; whether the missing PDFs a
 
 ### 36. Upper Fraser coho records
 
-- [ ] Carried by move 54, #453
+- [x] Carried by move 54, #453 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/508)
 
 #289 (our eDNA results as a fourth record set, read from our capture store's open results, and the records behind
 NAZR, FRAN and STUL checked against their sources) and #285 (the Pacific Salmon Foundation's NuSEDS corrections and
