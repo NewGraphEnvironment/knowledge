@@ -270,8 +270,9 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
 - `data/rag/` — ignored local cache of the ragnar stores. Source of truth is `s3://fresh-bc/rag/` (not public).
 - `data/fdis/` — ignored cache of the FDIS export (`0230` syncs it) and of the visit tables built from it
   (`data/fdis/derived/`; `0299` publishes them as `knowledge/fdis/v3`, uploaded 2026-12-23 from the published
-  evidence build (#219). `PULL=TRUE` restores a published version: v3 by default, `VERSION=v2` the pre-#57 set that
-  `0291`–`0298` read).
+  evidence build (#219). `PULL=TRUE` writes a published version's tables to it as CSV: v3 by default, `VERSION=v2` the
+  pre-#57 set that `0291`–`0298` read. It rewrites them from the Parquet, so its evidence tables are not the bytes the
+  grade records pin; the published evidence itself comes back with `0336 PULL=TRUE`).
 - `data/nuseds/` — ignored: each release of DFO's NuSEDS All Areas zip (`knw_nuseds_fetch()`), the records `0340`
   builds from it through crate (`knw_nuseds_records()`, #108) and their published set. `data/nuseds_release.csv`
   (tracked) records each release built, and `data/nuseds_README.md` is the README of `knowledge/nuseds/v1`, which

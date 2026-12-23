@@ -35,7 +35,8 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
   branch and committed here.
 - **The database's host is the machine this session runs on.** Its default database holds the published minimal
   build: `fresh_default_minimal`, 4,987,761 segments, probed 2026-12-22. `0294` reads the schema from the evidence
-  ledger and refuses a schema built by any run other than `20261102_203300-60ab009d`. It takes no `SCHEMA`.
+  ledger and refuses a schema built by any run other than `20261102_203300-60ab009d`. `SCHEMA` is needed only where
+  that schema was renamed since; here it was not, so none is passed.
 - **crate is brought to its current release before `0299` writes the receipt.** 0.25.0 is installed and 0.26.0 is
   current. crate writes the receipt, and an outdated first-party package counts as a missing one. The install is
   reported. If 0.26.0 fails `test-receipt.R` or changes the receipt's form, nothing is written: the build stops and
@@ -120,8 +121,9 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
   - check that `receipt.json` is in the bucket
   - run `PULL=TRUE NO_SIGN=TRUE VERSION=v3 Rscript scripts/0299-fdis-publish.R` in a scratch worktree; it checks each
     Parquet file's sha256 and row count against the bucket's manifest
-- [x] Tell the private detection package's issue that the pass tables are up, with the version's path. That issue is
-      named in no public text.
+- [x] Tell the detection package that the pass tables are up, with the version's path. Done as a comment on the
+      merged pull request that added its pass reader: no open issue there waited on the upload, and the package's
+      repository is public now.
 - [x] Remove the run worktree and the scratch worktree with `git worktree remove` once verified.
 
 ## Phase 4: The text and the umbrella follow the decisions

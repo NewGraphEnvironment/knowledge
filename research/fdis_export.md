@@ -34,7 +34,8 @@ Checked 2026-11-01.
   Anything not part of the extract is in the bucket's private `archive/fdis/`.
 - `s3://fresh-bc/knowledge/fdis/v3/`: the visit tables built here, as Parquet, with a `manifest.json` of each table's
   rows, checksum, script, source CSV and commit, and a `receipt.json`. `scripts/0299` writes them, and `PULL=TRUE`
-  restores `data/fdis/derived/`. `v2/` is the set before #57's evidence, which the frozen `0291`–`0298` read; `v1/`
+  writes them back to `data/fdis/derived/` as CSV, rewritten from the Parquet, so not the md5s the grade records pin
+  (`0336 PULL=TRUE` restores those). `v2/` is the set before #57's evidence, which the frozen `0291`–`0298` read; `v1/`
   predates #35, counting repeated surveys once per copy, and `fdis_repeat_surveys` maps its ids to v2's.
 - Both prefixes read without credentials; the bucket does not list, so start from the manifest.
 
