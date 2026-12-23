@@ -154,9 +154,9 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`, with `test-receipt.R` read on its own after the crate install)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (`devtools::test()`, with `test-receipt.R` read on its own after the crate install)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved:
