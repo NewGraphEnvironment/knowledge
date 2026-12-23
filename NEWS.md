@@ -1,3 +1,7 @@
+# knowledge (development version)
+
+* The tuning's scorer drops a log fished area that takes one value within every watershed group, whatever those values are (#474). It took a term as constant only when removing the group averages left exactly zero, which rounding prevents for most values, so such a log area stayed in the fit with an arbitrary coefficient, and the check that stops a fold the prior cannot cover (#203) did not see it. The scorer now compares what is left with the term's size before. No published score or pick changes: no fold of the published run holds such a log area.
+
 # knowledge 0.20.5
 
 * The upper Fraser coho records hold our own 2025 eDNA, and the records behind three groups outside `link`'s coho range are read against their sources (#289). None of the 21 samples detected coho, and only two had a passed control, so the rest are called untested rather than negative. The 1976 Ocock Lake record is now doubtful, because its own report lists no coho. `research/coho_upper_fraser.md` has the detail; the range itself is not changed.

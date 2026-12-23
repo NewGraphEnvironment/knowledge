@@ -309,8 +309,8 @@ So the tuning carries no uncertainty from the prior into its thresholds, which i
 of close calls, and no simulation of what the prior implies for the catch has been run
 [@mcelreath2020StatisticalRethinking, p. 328]. The scorer also keeps a fallback, a fit without the prior, for a
 fold whose usual fit would lose a term; by the way the prior is built the sampling terms cannot send a fold there, and
-from knowledge 0.18.0 a run stops if a fold under the prior would be sent there, so that rests on a check (the
-published tables predate it).
+a run stops if a fold under the prior would be sent there (`r issue(203)`, `r issue(474)`), so that rests on a check
+(the published tables predate it).
 
 ## Are watershed groups pooled? {#pooling}
 
