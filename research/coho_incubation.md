@@ -42,7 +42,7 @@ took. Sandercock relays both as time in the gravel, the total as spawning to eme
 > "The Big Qualicum River coho eggs and alevins were in the gravel ... from December until May for an average of 167 days (range 149-188 d)." (sandercock1991LifeHistory, p. 414)
 
 Fraser et al.'s period, for both figures, runs from the median spawning date to the median date of fry migration
-past a counting site (data row 1305). That is not emergence, so the row fills no to-emergence cell, and data rows 664 and 665
+past a counting site (data row 1307). That is not emergence, so the row fills no to-emergence cell, and data rows 664 and 665
 still record no coho degree-days to hatch or to emergence. Data row 1122 is Carnation Creek's model of emergence date from
 February and March stream temperatures, and rows 1127 and 1138 tie earlier emergence there to warmer water.
 
@@ -227,7 +227,7 @@ up. Sandercock, citing Semko 1954 in Kamchatka:
   an interior Fraser stream; the interior status documents relay coastal and US figures, and the recovery team says
   there are no data. The Coho Response Team's natural-spawning figure names no place.
 - **Degree-days to emergence.** No document read measures coho degree-days to emergence: Sandercock's
-  spawning-to-emergence total is Fraser et al.'s, which runs to fry migration past a counting site (data row 1305),
+  spawning-to-emergence total is Fraser et al.'s, which runs to fry migration past a counting site (data row 1307),
   and data rows 664 and 665 record none.
 - **Fines measured in BC for coho.** The fine-sediment figures are from Oregon, the laboratory and a study the
   review does not place (Tagart 1984), and the Carnation Creek gravel effect was estimated for chum.
