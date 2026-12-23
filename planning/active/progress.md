@@ -88,11 +88,14 @@ mandate; the merge stays with me.
 
 - Merged origin/main (0.20.5) with no conflict; the plan files that moved on main changed comments and wording only.
 - #301's plan-gate answer recorded: link's PMTiles member, option (a).
-- Phase 1 (`078b31ee`): bucket empty at v3; crate 0.26.0 already installed, receipt tests clean; restore matched the
+- Phase 1 (`a21bdeb9`): bucket empty at v3; crate 0.26.0 already installed, receipt tests clean; restore matched the
   published build; three species ledgers byte-identical to 2026-12-05.
-- Phase 2 (`d05fce85`): v3 written locally, 16 tables with 2026-12-05's row counts; manifest, receipt and README read.
-- Phase 3 (`10eb3311`): `PUBLISH=TRUE` uploaded v3; the bucket's manifest matched the record on every table, and a
+- Phase 2 (`d62dd892`): v3 written locally, 16 tables with 2026-12-05's row counts; manifest, receipt and README read.
+- Phase 3 (`aced17b3`): `PUBLISH=TRUE` uploaded v3; the bucket's manifest matched the record on every table, and a
   credential-free pull checked every sha256. Note left on the detection package's pass-reader pull request.
-- Phase 4 (`acb959e1` and this commit): text says v3 is published; NEWS bullet; #219, #491 and #301's bodies edited;
+- Phase 4 (`25b88902` and `b628f8d6`): text says v3 is published; NEWS bullet; #219, #491 and #301's bodies edited;
   the backlog records the route answer.
-- Next: tests, `/code-check branch`, archive, PR.
+- The resume block above says to check that the PR body says "Closes #301". This PR does not close #301: #301 is the
+  umbrella and closes with its last member (task_plan's decisions), so the PR says "Closes #219" and "Relates to #301".
+- Tests (before code-check): 3,728 pass, 0 fail, 0 errors, 4 skipped.
+- Next: `/code-check branch`, archive, PR.

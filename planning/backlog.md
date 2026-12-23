@@ -332,11 +332,8 @@ spawning reaches, extending the parameter-set tables the habitat-map track's #27
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283; #462 in flight, its pull request (PR #469) naming link 0.107.0 on the register's three `proposed` rows), speed (`track:speed`: #85,
 #101, which when un-parked comes after move 8's batch 50, since both edit `R/compare_rules.R`; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and habitat-map (#301,
-`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and `knowledge/fdis/v3` uploaded 2026-12-23 from the published build (Al, 2026-12-22: before #491's evidence rebuild, which publishes a later version); #365, in
-flight, makes `0299` publish v3 from the restored published build (its open pull request also edits `R/run_ledger.R` and
-`tests/testthat/test-run_ledger.R`, which move 50 edited (PR #446), so it merges `main` in and runs that test before it
-merges), the route batch 46's gate names as going up
-first, so it comes before that upload; #361, the terms of
+`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and `knowledge/fdis/v3` uploaded 2026-12-23 from the published build (Al, 2026-12-22: before #491's evidence rebuild, which publishes a later version); #365
+made `0299` publish v3 from the restored published build (PR #366, merged 2026-12-18), which the upload ran on; #361, the terms of
 the sources `inst/NOTICE.md` lists as unsettled, in deleted #76's place, ordered against nothing but the moves that edit
 `inst/NOTICE.md` (move 54, now that moves 25 and 26 have merged), whichever merges second merging `main` in; a removal of any file it lists is a
 stored-data decision of its own, which becomes a batch at the next pass; #276
