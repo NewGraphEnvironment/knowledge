@@ -174,6 +174,10 @@ Eleven new clashes, no `UNKNOWN`: 54–66, 54–71 (ordered), 55–66 (ordered),
 
 - After the pass was written, move 62 merged too (PR #501, 15:14 UTC): #467, #470 and #490 are closed and its row ticked by
   the merge. The next pass lists them as closed, as it does for any move merged between passes; the clash 62–69 is over.
+- Code-check round 2: batch 88 edits `data/fdis_species_codes.csv`, whose md5 `inst/vignette-data/method.rds` pins, so the
+  bundle joins its Touches and 65–69 (ordered) becomes a clash. Every path in the Touches of batches 84 to 90 was then
+  compared with the md5 names in all the bundles (146 name lines): that is the only one. The generated research pages
+  pin evidence rows 12 to 412 by line; batch 84 edits none of them (its rows are 595 and up).
 
 ## Errors Encountered
 

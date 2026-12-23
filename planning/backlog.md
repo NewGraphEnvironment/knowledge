@@ -2020,7 +2020,9 @@ mountain whitefish. Both change what the evidence build reads and both are state
 build, move 65's, carries both, and that move waits on this one. As #277 is proposed it moves no tuned score; brook trout
 joining `char` would. A visit's effort and the species it blocks sit in the placed site table, which a full rerun of the
 load does not reproduce (the provenance track's #246), so the plan says how a change reaches that table without moving a
-placement, and where the corrected table is kept for move 65. It waits on #219's `knowledge/fdis/v3` upload, which the
+placement, and where the corrected table is kept for move 65. The methodology bundle pins the species-code table's md5, and its script refuses any
+site table but the published build's, so the bundle is rebuilt with the published site table in place, before a corrected one takes
+that path. It waits on #219's `knowledge/fdis/v3` upload, which the
 owner put first, from the published build (2026-12-22): that build reruns the load's pass tables beside the restored site
 table, so a change merged before it would publish old effort beside new passes with no check to catch it. The gradient track's #322 adds to that research file: whichever merges second
 brings `main` in. Gate: whether such a haul's effort is counted
@@ -2029,8 +2031,8 @@ would hide bull trout absences and count brook trout as char in the FDIS and wor
 trout rule holds for Dolly Varden too. Members: #499, #277.
 
 **Touches:** `scripts/0230-fdis-load.R`, `R/fdis_passes.R`, `tests/testthat/test-fdis_passes.R`,
-`data/fdis_species_codes.csv`, `R/fdis_species.R`, `tests/testthat/test-fdis_species.R`, `research/fdis_export.md`, and,
-if brook trout joins `char`, `data/fdis_evidence.csv`, `data/fdis_maturity_check.csv`, `data/fdis_summary_ch_bt.csv` and
+`data/fdis_species_codes.csv`, `R/fdis_species.R`, `tests/testthat/test-fdis_species.R`, `research/fdis_export.md`,
+`inst/vignette-data/method.rds`, and, if brook trout joins `char`, `data/fdis_evidence.csv`, `data/fdis_maturity_check.csv`, `data/fdis_summary_ch_bt.csv` and
 `data/fiss_evidence.csv`
 
 ### 89. Short habitat definitions in the article tables, through chef

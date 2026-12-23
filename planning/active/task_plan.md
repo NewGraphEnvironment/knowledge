@@ -97,8 +97,8 @@ fix). `UNORDERED`, so whichever merges second brings `main` in: 54–66 (`script
 (`data/literature_evidence.csv`), 62–69 (`research/fdis_export.md`, `scripts/0230-fdis-load.R`), 63–65
 (`research/bayesian_alignment.md` and its article), 63–68 (`R/tune_score.R`, its test, `research/bayesian_alignment.md`),
 64–66 (`data-raw/public_sweep.py`) and 65–70 (two articles). The pairs with move 60 end when it is ticked. One existing
-row changes its `waits on`: move 65, to 68 and 69 (69 shares no file with it; its changes alter what the evidence build
-reads). Two older Touches lines are widened to what their open pull requests edit: batches 81 and 82. Lanes: 66 AD,
+row changes its `waits on`: move 65, to 68 and 69 (69's changes alter what the evidence build
+reads; from code-check round 2 the two also share the methodology bundle, a twelfth pair, ordered). Two older Touches lines are widened to what their open pull requests edit: batches 81 and 82. Lanes: 66 AD,
 67 W, 68 AF, 69 Y, 70 R, 71 P.
 
 ### Research issues
@@ -218,11 +218,13 @@ piece as its own issue naming move 69, and places it nowhere in the backlog file
 reads fished area, which repeats on the same rows in 59 of the 67 visits (about 0.1 % of all area fished). A visit's
 effort and the species it blocks sit in the placed site table, which a full rerun of the load does not reproduce (#246),
 so the plan says how a change reaches that table without moving a placement, and where the corrected table is kept for
-move 65. The gradient track's #322 adds to that research file: whichever merges second brings `main` in.
+move 65. The methodology bundle pins the species-code table's md5, and its script refuses any
+site table but the published build's, so the bundle is rebuilt with the published site table in place, before a corrected one takes
+that path. The gradient track's #322 adds to that research file: whichever merges second brings `main` in.
 
 **Touches:** `scripts/0230-fdis-load.R`, `R/fdis_passes.R`, `tests/testthat/test-fdis_passes.R`,
-`data/fdis_species_codes.csv`, `R/fdis_species.R`, `tests/testthat/test-fdis_species.R`, `research/fdis_export.md`, and,
-if brook trout joins `char`, `data/fdis_evidence.csv`, `data/fdis_maturity_check.csv`, `data/fdis_summary_ch_bt.csv` and
+`data/fdis_species_codes.csv`, `R/fdis_species.R`, `tests/testthat/test-fdis_species.R`, `research/fdis_export.md`,
+`inst/vignette-data/method.rds`, and, if brook trout joins `char`, `data/fdis_evidence.csv`, `data/fdis_maturity_check.csv`, `data/fdis_summary_ch_bt.csv` and
 `data/fiss_evidence.csv`.
 
 **To decide at the plan gate:** whether a haul entered once per species has its effort counted once, after the 67 visits
