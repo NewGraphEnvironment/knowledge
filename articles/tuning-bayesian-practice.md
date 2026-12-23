@@ -213,9 +213,11 @@ simulation of what the prior implies for the catch has been run
 ([McElreath 2020, 328](#ref-mcelreath2020StatisticalRethinking)). The
 scorer also keeps a fallback, a fit without the prior, for a fold whose
 usual fit would lose a term; by the way the prior is built the sampling
-terms cannot send a fold there, and from knowledge 0.18.0 a run stops if
-a fold under the prior would be sent there, so that rests on a check
-(the published tables predate it).
+terms cannot send a fold there, and a run stops if a fold under the
+prior would be sent there
+([\#203](https://github.com/NewGraphEnvironment/knowledge/issues/203),
+[\#474](https://github.com/NewGraphEnvironment/knowledge/issues/474)),
+so that rests on a check (the published tables predate it).
 
 ## Are watershed groups pooled?
 
