@@ -153,12 +153,86 @@ def base_attachment_path():
     return None
 
 
-def local_pdf(con, item_ids):
-    """Path of the first local PDF file attached to any of the items, or None.
+def attachment_file(path, akey, base):
+    """Local path of an attachment's file from its `itemAttachments.path`, or None (not found).
 
     Stored files (`storage:`) live under ~/Zotero/storage/<attachment key>/; linked files
     are absolute, `attachments:` relative to the base attachment path, or absolute Windows
-    paths from the old machine, rebased onto the base path. A file not found is skipped.
+    paths from the old machine, rebased onto the base path. `base` is
+    base_attachment_path()'s value, read once by the caller.
+    """
+    if not path:
+        return None
+    if path.startswith("storage:"):
+        p = os.path.join(ZDIR, "storage", akey, path[len("storage:"):])
+    elif path.startswith("attachments:"):
+        if not base:
+            return None
+        p = os.path.join(base, path[len("attachments:"):])
+    elif base and ("\\storage\\" in path.lower() or (not os.path.isabs(path) and "/storage/" in path.lower())):
+        # A link recorded on the old Windows machine (D:\...\storage\<Author>\<file>), or a
+        # path that lost its leading / (Users/.../storage/<Author>/<file>). The linked-file tree
+        # was carried over under the base attachment path, so rebase the part after the first
+        # `storage` folder. Windows drops a trailing dot or space from a folder name ("Ltd."
+        # is "Ltd" on disk), so each part is read without them (of the personal library's 177
+        # linked PDFs, 170 resolved without these two cases and 176 with them, 2026-12-21).
+        low = path.lower()
+        i = low.index("\\storage\\") if "\\storage\\" in low else low.index("/storage/")
+        rel = path[i + len("/storage/"):]
+        p = os.path.join(base, *[part.rstrip(" .") for part in re.split(r"[\\/]", rel)])
+    else:
+        p = path
+    return p if os.path.isfile(p) else None
+
+
+# The attachments of live rows, linked or stored (an embedded image under a note, linkMode 4, and a child of a
+# trashed item are no row's): read by file_state() in data-raw/zotero_library_triage.py and 0276 alike.
+ROW_FILES = """
+    SELECT COALESCE(ia.parentItemID, ia.itemID), a.key, ia.linkMode, ia.path, ia.contentType, ia.syncState,
+           ia.storageHash
+    FROM itemAttachments ia
+    JOIN items a ON a.itemID = ia.itemID
+    LEFT JOIN deletedItems da ON da.itemID = ia.itemID
+    LEFT JOIN items p ON p.itemID = ia.parentItemID
+    LEFT JOIN deletedItems dp ON dp.itemID = ia.parentItemID
+    WHERE da.itemID IS NULL AND dp.itemID IS NULL AND ia.linkMode IN (0, 1, 2)
+      AND (ia.parentItemID IS NULL OR p.itemTypeID <> (SELECT itemTypeID FROM itemTypes WHERE typeName = 'note'))"""
+
+
+def file_state(akey, link_mode, path, sync, base):
+    """How one attachment's file reads, by its bytes on disk (Zotero's storageHash is the last synced file's, not
+    necessarily the one on disk). -> (state, local path):
+      ("file", path)    on disk, and no download owed: its md5 is the md5 of these bytes;
+      ("pending", None) a stored file with a download owed (syncState 1 or 4: what is on disk, if anything, is
+                        superseded), or one not on disk that Zotero may hold: let Zotero download it;
+      ("stub", None)    a stored attachment Zotero holds no file for (not on disk, syncState 0 or 2, no hash:
+                        R/zot_check_files.R's stub, #440; the caller checks the hash);
+      ("absent", None)  a linked file found nowhere."""
+    if link_mode == 2:
+        p = attachment_file(path, akey, base)
+        return ("file", p) if p else ("absent", None)
+    if sync in (1, 4):
+        return "pending", None
+    p = attachment_file(path, akey, base)
+    if p:
+        return "file", p
+    return ("stub", None) if sync in (0, 2) else ("pending", None)
+
+
+def personal_library(con):
+    """libraryID of the personal library: whoever is signed in on the machine. The triage checks that it is the library
+    its rows describe (data-raw/zotero_library_triage.py, by the item keys it records); 0276 acts only on item keys
+    the triage records, and refuses one this library lacks."""
+    libs = con.execute("SELECT libraryID FROM libraries WHERE type = 'user'").fetchall()
+    if len(libs) != 1:
+        sys.exit(f"this Zotero database holds {len(libs)} user libraries, not 1")
+    return libs[0][0]
+
+
+def local_pdf(con, item_ids):
+    """Path of the first local PDF file attached to any of the items, or None.
+
+    Each attachment's file is found by attachment_file(); a file not found is skipped.
     """
     base = base_attachment_path()
     for iid in item_ids:
@@ -167,23 +241,8 @@ def local_pdf(con, item_ids):
                 LEFT JOIN deletedItems d ON d.itemID = a.itemID
                 WHERE ia.parentItemID = ? AND ia.contentType = 'application/pdf' AND d.itemID IS NULL""",
                 (iid,)):
-            if not path:
-                continue
-            if path.startswith("storage:"):
-                p = os.path.join(ZDIR, "storage", akey, path[len("storage:"):])
-            elif path.startswith("attachments:"):
-                if not base:
-                    continue
-                p = os.path.join(base, path[len("attachments:"):])
-            elif base and "\\storage\\" in path.lower():
-                # A link recorded on the old Windows machine (D:\...\storage\<Author>\<file>).
-                # The linked-file tree was carried over under the base attachment path, so
-                # rebase the part after `storage\` (152 of 158 such PDFs resolve that way).
-                rel = path[path.lower().index("\\storage\\") + len("\\storage\\"):]
-                p = os.path.join(base, *rel.split("\\"))
-            else:
-                p = path
-            if os.path.isfile(p):
+            p = attachment_file(path, akey, base)
+            if p:
                 return p
     return None
 

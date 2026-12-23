@@ -73,8 +73,9 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   research page prints them, each with the tables and columns it reads, what it counts, its question and its value,
   limit and direction as R expressions over the tracked tables and existing `settings.csv` keys (a check with no
   comparator is `reported`, and a stage the comparison does not run, BT spawning's catch rates, is `NA`). It adds no
-  setting, so an edit to it does not stale `method.rds`, but a changed verdict does: `method.rds`’s `outcomes` (#291)
-  carries each key's checks pointing away, and pins the tables they read; `R/checks_register.R` reads, checks and evaluates it, and
+  setting, so an edit to its prose does not stale `method.rds`, but one that moves a check's value, limit or verdict
+  does: `method.rds`’s `outcomes` (#291) carries each key's checks pointing away and the value, limit and direction of
+  every check not `reported` (#455), and pins the tables they read; `R/checks_register.R` reads, checks and evaluates it, and
   `test-checks-register.R` holds it on its own, on made-up tables and on the seven keys' real ones.
   `test-vignette-data.R` holds `settings.csv` to the copy in `method.rds` on every column the article prints
   (all but `where` and `note`), so a changed value, label, unit, step, source, tested or issue, or a row added or
@@ -104,7 +105,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
 - `vignettes/tuning-outcomes.Rmd` — "What the tuning changed in each fish habitat definition" (#291), the hub of what
   the tuning found: one table of the tuned keys beside `link`’s `default` at the version the tuning ran against (dated,
   since `link` has moved since), and a section per species, each life-history sentence cited to a literature row read
-  against its PDF. It reads `method.rds`’s `outcomes`, one row per key with a summary, which `data-raw/vignette_method.R`
+  against its PDF. It reads `method.rds`’s `outcomes`, one row per key with a summary and its checks' values (bar the `reported` ones, so a
+  sentence can say which half of a check pointed away, #455), which `data-raw/vignette_method.R`
   builds with `.knw_report_outcomes()`, the helper behind `research/tuning/README.md`’s table, so the article and the
   research pages cannot differ; `test-vignette-data.R` holds `outcomes` to a fresh run of the helper and to the chinook
   bundle. Its links to the research pages are typed, and `test-tuning-report.R` holds them to `research/tuning/`, so a
@@ -230,14 +232,17 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   whole `statistics` tree: those two collections, `survey_design` and `model_selection`), and
   `zotero_attachment_verdicts.csv` (what `0275` did to each group item with several PDFs or wrong fields, one decided
   row per item, kept as the record; #126, #151), and
-  `zotero_library_triage.csv` (each item of the five satellite group libraries, whether the central library holds it
+  `zotero_library_triage.csv` (each item of the five satellite group libraries and of the personal library, `user` in
+  `group_id` (#295, #313), whether the central library holds it
   and by what evidence, whether it holds the item's file (`central_file`), and the verdict on each it does not, `present`,
-  `merge` or `discard`, with who decided each row (`decided_by`: the script rewrites every column of its own rows each run and refuses one
+  `merge` or `discard` (a personal row's are `present`, `merge` or `keep`, left where it is), with who decided each row (`decided_by`: the script rewrites every column of its own rows each run and refuses one
   whose verdict or reason was edited; a `hand` row keeps its verdict and reason, and a hand `present` its key); Zotero ids only, since a
   satellite library's name or titles can name a client; `data-raw/zotero_library_triage.py`, #13; a hand `present` whose
   reason starts `same document:` counts its files as held while its central copy holds a file), and `zotero_library_merges.csv` (what `0276` carries into the
-  central library: a `copy` row per `merge` verdict with its collection, an `upload` row per `present` item whose central
-  copy held no file (`central_file` `none`), and the files a row carries where not all; Zotero ids only; #251), and
+  central library: a `copy` row per `merge` verdict with its collection (and, for a standalone attachment, the record made
+  from its file, `fields`), an `upload` row per `present` item whose central copy held no file (`central_file` `none`),
+  a `file` row per central copy that joins a collection, and the files a row carries where not all; Zotero ids only;
+  #251, #313), and
   `thresholds.csv` and `thresholds_groups.csv` (the tuned thresholds per species × stage × component in link's
   parameter names, with the near-river pair's scope where a rule has one (`near_river_scope`, from the comparison's
   tuned structure), and link's build the rule was scored on in link's own tokens (`link_tokens`, from the grade
@@ -276,7 +281,12 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   spawning windows to `scripts/logs/timing/`, beside the timing table's rows. A population whose watershed code
   crosses several groups (a mainstem) joins no group's window and is listed "apart" under each group, unless
   `data/nuseds_reach_groups.csv` (tracked, keyed by `gfe_id`) names the group its reach lies in. Add a reach there
-  when a review places it.
+  when a review places it. `data/nuseds_psf_changes.csv` (tracked) lists each record the Pacific Salmon Foundation's
+  cleaned NuSEDS removed, moved or changed, with the reason from its code, and each that differs for no stated reason
+  (`absent`, `unit_differs`), and `data/cu_du_decoder.csv` is
+  its crosswalk from conservation unit to designatable unit, its bytes unaltered (join on `full_cu_in` with leading zeros
+  dropped, per record); `data-raw/nuseds_psf_compare.R`, #285, `research/nuseds_psf.md`. A record absent from the
+  Foundation's set is usually one with no number, not a doubted one.
 - `data/flow_window/` — ignored: the window flow per FWA segment for every complete timing window
   (`data-raw/segment_window_flow.R`, #42), both of wet's sources from one published build; and
   `segment_low_flow.parquet`, the upper Bulkley's September flow and class per segment, source and reading
@@ -440,7 +450,12 @@ A share library holds copies only, and a copy gets a key of its own, so nothing 
 satellite group libraries were retired on 2026-11-29 (#251) once `0276` had carried their merges and files into the
 central library; the fifth, which a collaborator owns and shares with us, is kept, and `data/zotero_library_triage.csv`
 still reads it, so an item added there that the central library does not hold comes back undecided. The triage script lists the retired groups in `RETIRED`.
-The personal library is triaged separately (#295). `research/zotero_libraries.md` has the counts.
+The personal library is triaged in the same file (#295, #313) and never retired: what our documents cite, its fish
+passage collection and its reports on BC freshwater fish were carried, and its reading stays where it is (`keep`).
+The triage refuses a personal library holding fewer than half the item keys it records (another account signed in),
+a linked file found nowhere unless its `KNOWN_ABSENT` lists it, and a stored file still to download (a stub, which
+Zotero holds no file for, is named and passed).
+`research/zotero_libraries.md` has the counts.
 
 ### Zotero access is local, except for filing
 
@@ -573,8 +588,9 @@ fish were seen is no-fish with `fish_seen` TRUE (its `nfc_source` reads "submitt
 there, else "seen"), and seen fish never reach the evidence. A new
 workbook means rerunning `data-raw/fiss_seen_candidates.R` and reading its new rows into the list: `0220` and `0250`
 stop on a line that matches no form row, but cannot see an unlisted one. `0220` refuses uncommitted changes to its
-script, the package code under `R/`, the codes table, the seen list and the group's fetch log, manifest and reports file, and pins
-the GeoPackage's date to the last commit touching them (#402), so commit package work before running it. The
+script, the package code under `R/`, the codes table, the seen list and the group's fetch log, manifest and reports file
+(#402), so commit package work before running it. Its GeoPackages carry one fixed `last_change` date (#449), which says
+nothing about the code that built them, so no commit moves it. The
 FDIS export was built from these submissions, so `0250` dedupes against it before counting
 anything as new. The harvest records no submitter, so NGE-authored workbooks cannot be picked
 out. `research/fdis_export.md` has the overlap figures.

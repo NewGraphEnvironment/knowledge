@@ -1,12 +1,14 @@
 # Flow needs by species and life stage
 
-**Verified:** 2026-12-15; the pointer to `window_low_flow.md` 2026-12-16 · **Issues:** #44 (this), re-verified in
-#412; flows to compare against in `modelled_discharge.md` (#42) and, at gauges, `window_low_flow.md` (#227); companion to `thermal_requirements.md` (#38) · **Produced by:** rows of
-`data/literature_evidence.csv` (1,304 data rows, last changed 2026-12-05) with `variable` `instream_flow`, `depth` or
+**Verified:** 2026-12-15; the pointer to `window_low_flow.md` 2026-12-16; the dry-year sentence, the gate log and the pointer
+to `segment_low_flow.md` 2026-12-22 · **Issues:** #44 (this), re-verified in #412, consolidated in #467; flows to compare
+against in `modelled_discharge.md` (#42), at gauges in `window_low_flow.md` (#227) and for the upper Bulkley's September
+in `segment_low_flow.md` (#448); companion to `thermal_requirements.md` (#38) · **Produced by:** rows of
+`data/literature_evidence.csv` (1,304 data rows, last changed 2026-12-21: row 937's quote and note) with `variable` `instream_flow`, `depth` or
 `velocity`, 429 rows: data rows 687–1070 are #44's (1015–1070 from six sources read after the first draft); 121, 250,
-257, 264, 407, 497 and 498 are from earlier issues, and #44 recoded all but 407; 1146–1304 hold 38 later rows, 33
+257, 264, 407, 497 and 498 are from earlier issues; 1146–1304 hold 38 later rows, 33
 grayling depth and velocity rows from 12 sources and 5 `instream_flow` rows coded `FISH` from two. They are gated by
-`scripts/0280-literature-verify.R` (log `scripts/logs/habitat/20261214_literature_verify.csv`, read 2026-12-15: all
+`scripts/0280-literature-verify.R` (log `scripts/logs/habitat/20261221_literature_verify.csv`, read 2026-12-22: all
 429 verify or are `none` rows).
 The sources are the group's `Fisheries/flow` collection (`FWTJDD8Z`; `data/flow_{members,additions}.csv`) and the
 `flow` store, and for most grayling rows the `species/grayling` collection. Read on 2026-12-15, the collection held 43
@@ -22,22 +24,20 @@ store. The earlier rows 250, 257, 264 and 407 rest on `Fisheries/habitat_modelli
 by the gate's own rule (`meets_flow`). Cited flow needs exist for CH and ST, and thinly for BT. CO and SK have only a
 September low flow from the upper Bulkley. GR and WCT have none in any source read. Spawning depth and spawning and
 rearing velocity have values for every species (SK has no rearing-velocity cell); passage depth is `none` for BT and
-WCT. Six sources that reached the collection late were read too (rows 1015–1070, below); none fills a cell that had
-only a `none` row. The 38 rows after 1070 move three cells, all grayling's: spawning depth (3 to 5 valued rows),
+WCT. None of the six late sources (rows 1015–1070, below) fills a cell that had only a `none` row. The 38 rows after 1070 move three cells, all grayling's: spawning depth (3 to 5 valued rows),
 spawning velocity (6 to 8) and rearing velocity (5 to 8). The five `FISH` rows among them fill no cell.
 
 ## How to read the rows
 
 - **`instream_flow` is a flow need: the water a life stage needs while it is in the stream.** `discharge` is
-  stream size: the MAD an intrinsic-potential model uses to say a stream is big enough. The two never mix. Of the
-  45 `discharge` rows before #44, one was a need (Gottesfeld & Rabnett's migration low flow, row 121) and moved.
-  Isaak 2015 and Boughton & Goslin 2006 give summer flows, but both use them to size streams, so they stay
+  stream size: the MAD an intrinsic-potential model uses to say a stream is big enough. The two never mix.
+  Isaak 2015 and Boughton & Goslin 2006 give summer flows, but both use them to size streams, so those are
   `discharge`. Boughton & Goslin's envelope (rows 310, 311, 318, 319) is still the nearest thing to an
   over-summer need for juvenile steelhead in a dry climate.
 - **The unit is as the source wrote it:** m3/s, cfs, `percent MAD`, a `percentile` of a flow distribution (the
   90th is a high flow), or a `percent exceedance` (Q95, exceeded 95 % of the time, is a low flow). Never
   convert. Depth is in m, cm or ft, and velocity in m/s, cm/s or ft/s. A bankfull depth is stream size, so it is
-  `m bankfull` and fills no cell. `0280` no longer rescales cm/s to m/s, and its m/km rescale is for bridge
+  `m bankfull` and fills no cell. `0280` does not rescale cm/s to m/s, and its m/km rescale is for bridge
   distance only.
 - **`metric` is the flow statistic the need is held to.** It is `unstated` unless the source names one, and it
   is `unstated` on most rows: the BC standards name none. The Province's 2022 policy classes long-term mean monthly discharge,
@@ -63,7 +63,7 @@ spawning velocity (6 to 8) and rearing velocity (5 to 8). The five `FISH` rows a
   - Generic cutthroat is `CT`, never `WCT`. Ford's fry velocity of <1 cm/s comes from a study of Cascade
     Mountain cutthroat whose subspecies is uncertain (row 928).
 - **The stage carries the season, and there is no month column.** A row's note names any months the source
-  gives. To place a need in the year, join its stage to `life_history_timing.csv` (see the #42 join below). A
+  gives. To place a need in the year, join its stage to `life_history_timing.csv` (see the comparison below). A
   year-round standard (DFO's 30 %, Hatfield 2003's lowest-month threshold) is coded `rearing` because the stage is
   required, and its note says it applies all year. That is a gap in the vocabulary. It costs no cell, because
   these are `FISH` rows.
@@ -132,10 +132,12 @@ nothing; read the rows. The `none` rows (data rows 870–875 and 992–1006) nam
 Hatfield's Appendix A without a standard of their own. The Ash River chart lists general standards under its
 coho rows but names no species, so it is cited in the coho `none` notes, not coded as coho.
 
-## Comparing a need with #42's monthly flows
+## Comparing a need with modelled monthly flows
 
 - **Directly comparable:** `monthly_mean` rows in m3/s. Warkentin's August 10.6 m3/s is for the Nicola, and
   Gottesfeld's September 1 m3/s for the upper Bulkley. Compare them with the same month's modelled mean.
+  `segment_low_flow.md` (#448) sets that September need against the segments of the Bulkley mainstem above the Morice,
+  and finds that at the gauge's segment both modelled sources read higher than the gauge.
 - **Comparable after scaling:** `percent MAD` rows. Multiply by the segment's MAD, then compare with the monthly
   mean of the stage's months. Most of these rows are `unstated`, so treating them as monthly means is an
   assumption, and a mild one only for the 20 % standards that run for months.
@@ -150,8 +152,9 @@ coho rows but names no species, so it is cited in the coho `none` notes, not cod
   At gauges, `window_low_flow.md` (#227) gives each life-stage window's lowest day and lowest week (7-day minimum) by
   year: nearer the `instantaneous` rows than a monthly mean, though not the same statistic.
 
-  #42 found that the model overstates drought low flows, so a modelled month that clears a need in a dry year is
-  weak evidence that the need was met.
+  The published monthly flows are 30-year means (`modelled_discharge.md`), so no single dry year is in them: a month
+  that clears a need does so only as a modelled normal-year mean, with the model's error in it. How far a dry year
+  falls comes from gauges (`window_low_flow.md`).
 - **The timing table is the limit.** `life_history_timing.csv` has no `rearing` rows, no GR, and writes cutthroat
   as `CT` where this table writes `WCT`. It covers BULK and MORR for several species, and UFRA and COTR for CH alone
   (read 2026-12-15). Until it grows, a stage's months come from
@@ -159,7 +162,6 @@ coho rows but names no species, so it is cited in the coho `none` notes, not cod
 
 ## The six late sources (rows 1015–1070)
 
-Read after the PR opened, with the same rules and two audit rounds:
 - **Hatfield & Bruce 2000 (1015–1026).** Optimum flow (the WUA peak) regressed on MAD, pooled from western North
   American PHABSIM studies, for chinook, rainbow, steelhead and salmonids pooled, by stage. The paper prints
   equations only, so these are `qual` rows with the coefficients in the note. To use one, evaluate it at a
@@ -192,8 +194,6 @@ original's number until someone reads both.
 
 ## Left out, and why
 
-- **Scans:** the store holds no text for the McMahon coho scan, and only a garbled layer for Raleigh 1984 and
-  Hickman & Raleigh, so a store search will not find their values; rows from them go through `0280`'s OCR path.
 - **Out of scope, not written:**
   - smolt (downstream) migration flows: `migration` is adult upstream passage;
   - adult holding;
@@ -205,35 +205,22 @@ original's number until someone reads both.
   - Baxter 1961, which is about Atlantic salmon.
 
   Both drafts' notes list the rest (`planning/archive/2026-10-issue-44-*/draft-*-notes.md`).
-- **Scans:** Neuman & Newcombe's appendix depth and velocity tables are rotated and unreadable by OCR.
+- **Scans:** the store holds no text for the McMahon coho scan, and only a garbled layer for Raleigh 1984 and
+  Hickman & Raleigh, so a store search will not find their values; rows from them go through `0280`'s OCR path.
+  Neuman & Newcombe's appendix depth and velocity tables are rotated and unreadable by OCR.
   Bjornn & Reiser's OCR garbles the "≥" depths, so those cells cite Levy & Slaney's text reproduction of the same
   tables, and the replacement PDF's text layer and OCR print its chinook ≥30 cm cell as "230", so row 698 is a `qual`
   row with no value.
 
 ## How the rows were checked
 
-Every quote verifies in its PDF (`0280`; the log of 2026-12-14 verifies all 429 rows but the 21 `none` rows, which
-quote nothing). Three rounds of meaning audit read every new row, or every row the
-previous round changed, against its page:
-- **Round 1:** 58 errors in 325 rows. The largest single cause was the drafter brief's own Tennant metric.
-- **Round 2:** 24 errors in the 77 rows round 1 touched, several inside round 1's fixes.
-- **Round 3:** 0 errors in the 44 rows round 2 changed, so the audit stopped there.
+Every quote verifies in its PDF (`0280`; the log of 2026-12-21 verifies all 429 rows but the 21 `none` rows, which
+quote nothing). Three rounds of meaning audit read every new row of #44's first draft, or every row the round before
+changed, against its page. The 56 late rows (1015–1070) went through three rounds of their own, which also read the
+review rows that cite the same originals. The counts and causes are in
+`planning/archive/2026-10-issue-44-flow-requirements/`.
 
-The 56 late rows (1015–1070) went through their own audit, which also read the review rows that cite the same
-originals:
-- **Round 1:** 5 errors in the 56 rows, plus 12 changes to second-hand rows (five Ford rows made `qual`).
-- **Round 2:** 6 errors in the 17 rows round 1 changed, all inside its fixes.
-- **Round 3:** 1 error in the 7 rows round 2 changed (row 954 again). Its fix was checked against the page, which
-  ended the audit.
-
-Every late error inside a fix had one cause: a note merged two nearly identical statements into one parenthesis.
-In one, the text's edges were given to a plotted curve. In another, a review's row was cited as if it were the
-original's.
-
-Same-page groups with mixed kind, metric or unit were enumerated, 34 of them. Each is explained by its own
-sentences or was fixed. Measurements and the full chain are in the #44 planning archive.
-
-Re-verified on 2026-12-15 (#412): rows 1–1070 against the 2026-10-09 table, where 40 of the 391 flow rows were edited
-in place (quote re-reads, and a respelled key on 497, 498 and 876–880) and only row 698 lost a value; and the 38 later
-rows, 13 of which (the five `FISH` rows, the seven grayling rows that fill a cell and 1250) were read against their PDF
-pages for meaning and match. The other 25 are gate-verified only.
+Re-verified on 2026-12-15 (#412, `planning/archive/2026-12-issue-412-flow-requirements-reverify/`): rows 1–1070 were
+compared with the 2026-10-09 table: 40 of the 391 flow rows had been edited in place since (quote re-reads and
+respelled keys), and only row 698 had lost a value. Of the 38 later rows, 13 (the five `FISH` rows, the seven grayling rows that fill a cell and 1250) were read
+against their PDF pages for meaning and match. The other 25 are gate-verified only.

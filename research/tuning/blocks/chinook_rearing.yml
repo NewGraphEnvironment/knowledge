@@ -47,10 +47,12 @@ draws: |-
 left_open: |-
   Which season of flow a rearing rule should read: the timing table sets no rearing window, and the late-summer
   windows tried beside MAD on chinook rearing did not beat it (#226; `data/tune/flow_window/ch_rear_verdict.csv` and
-  `research/chinook_window_flow.md`), so the rule stays on MAD. The baselines register proposes a MAD floor of
-  {num(facts$baselines$value[facts$baselines$link_parameter == "rear_mad_min"])} m³/s for link's `default` (#139),
-  below the tuned {num(facts$pick$size_min)}; moving `default` to MAD is link's decision, taken deliberately. The
-  figures this page lacks are #398; `README.md` lists every tuned key and links the pages generated so far.
+  `research/chinook_window_flow.md`), so the rule stays on MAD. link's `default` holds a MAD floor of
+  {num(facts$baselines$value[facts$baselines$link_parameter == "rear_mad_min"])} m³/s from link
+  {facts$baselines$link_version[facts$baselines$link_parameter == "rear_mad_min"]} (the baselines register, #139),
+  below the tuned {num(facts$pick$size_min)}, and at that version still sizes rearing by width; moving `default` to MAD
+  is link's decision, taken deliberately. The figures this page lacks are #398; `README.md` lists every tuned key and
+  links the pages generated so far.
 not: |-
   - **Not a gradient limit on where chinook rear.** The close calls run from {pct(min(facts$region$grad_max))} to
     {pct(max(facts$region$grad_max))}: the records put the limit above link's {pct(facts$default$grad_max)} but cannot
@@ -207,12 +209,12 @@ expect:
   - name: "default reads width and carries no near-a-river allowance"
     test: |-
       facts$default$size_var == "width" && is.na(facts$default$exc_q)
-  - name: "the MAD floor in the baselines register is proposed"
+  - name: "the MAD floor in the baselines register names a link version"
     test: |-
-      facts$baselines$link_version[facts$baselines$link_parameter == "rear_mad_min"] == "proposed"
+      grepl("^[0-9]+[.][0-9]+[.][0-9]+$", facts$baselines$link_version[facts$baselines$link_parameter == "rear_mad_min"])
   - name: "the comparison's tuned structure is the door"
     test: |-
       facts$draws$structure == "door"
-  - name: "the proposed MAD floor is below the tuned one"
+  - name: "the register's MAD floor is below the tuned one"
     test: |-
       facts$baselines$value[facts$baselines$link_parameter == "rear_mad_min"] < facts$pick$size_min

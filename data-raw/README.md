@@ -47,6 +47,12 @@ not the build `data/thresholds.csv` names unless `EVIDENCE_CHECK=FALSE`, and tak
 from link's `default` and from its flow version beside the best-scoring rule, with how far behind and how many parts
 apart (`knw_tune_anchor()`; #141, `research/baseline_anchoring.md`). It needs no database and rescores nothing.
 
+`coho_upper_fraser_records.R` lists every coho record upstream of the Quesnel River's mouth from four sources: the
+Province's observations, the FDIS evidence, NuSEDS and our own 2025 eDNA samples, whose lab table (`EDNA`) is not public
+(#284, #289; `research/coho_upper_fraser.md`). It needs a database with bcfishobs and the Freshwater Atlas, and stops when
+a count moves. `nuseds_psf_compare.R` sets each NuSEDS record beside the Pacific Salmon Foundation's version of it and joins
+conservation units to designatable units (#285; `research/nuseds_psf.md`); it needs no database.
+
 `grayling_use.R` and `grayling_segments.R` are the capture half of grayling's baseline evidence (#140,
 `research/grayling_habitat.md`). The first writes `data/gr_use.csv`: grayling detection by gradient, channel width
 and MAD class on the tuning's own GR rearing population, `0291`'s effort-corrected model with stream-bootstrap
