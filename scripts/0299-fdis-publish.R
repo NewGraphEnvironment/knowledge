@@ -47,9 +47,10 @@
 #   - The CSVs were built by earlier runs, so the manifest records each source CSV's sha256 and
 #     modification time, and the commit it was published from (`published_from_commit`), which
 #     needs a clean working tree.
-#   - PULL=TRUE is the way back: a machine without the CSVs (0230 no longer syncs them) fetches
-#     the Parquet, checks each sha256 against the manifest, and writes data/fdis/derived/*.csv
-#     for 0291-0298. NO_SIGN=TRUE reads without AWS credentials: the prefix is public.
+#   - PULL=TRUE fetches a version's Parquet, checks each sha256 against the manifest, and writes
+#     data/fdis/derived/*.csv rewritten from it: the way back to v2's tables for the frozen analyses
+#     (0291-0293, 0295, 0297, 0298). v3's evidence CSVs written so are not the bytes the grade records
+#     pin; 0336 PULL=TRUE restores those. NO_SIGN=TRUE reads without AWS credentials: the prefix is public.
 #
 # INPUT:  data/fdis/derived/{fdis_sites,bt_use_visits,ch_mad_visits,ch_rule_visits,ch_rule_walks}.csv
 #         and for v3 data/fdis/derived/{fdis_passes,fdis_pass_catch,fdis_catch_age,fdis_pass_catch_age}.csv (0240)

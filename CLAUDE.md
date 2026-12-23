@@ -271,7 +271,7 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
 - `data/fdis/` — ignored cache of the FDIS export (`0230` syncs it) and of the visit tables built from it
   (`data/fdis/derived/`; `0299` publishes them as `knowledge/fdis/v3`, uploaded 2026-12-23 from the published
   evidence build (#219). `PULL=TRUE` writes a published version's tables to it as CSV: v3 by default, `VERSION=v2` the
-  pre-#57 set that `0291`–`0298` read. It rewrites them from the Parquet, so its evidence tables are not the bytes the
+  pre-#57 set that the frozen one-species analyses (`0291`–`0293`, `0295`, `0297`, `0298`) read. It rewrites them from the Parquet, so its evidence tables are not the bytes the
   grade records pin; the published evidence itself comes back with `0336 PULL=TRUE`).
 - `data/nuseds/` — ignored: each release of DFO's NuSEDS All Areas zip (`knw_nuseds_fetch()`), the records `0340`
   builds from it through crate (`knw_nuseds_records()`, #108) and their published set. `data/nuseds_release.csv`
@@ -497,7 +497,7 @@ received: that note is `fdis/README.md`, whose source is `data/fdis_README.md`, 
 and publish with `0299`. Nothing that is not part of the extract goes under `fdis/`, because the
 whole prefix is public; working files go to the bucket's private `archive/`. The visit tables built
 from it are published under `knowledge/fdis/v3/` (a change of columns or meaning is a new version; v2 is the set
-before #57's evidence, which the frozen `0291`–`0298` read, and v1 predates #35).
+before #57's evidence, which the frozen one-species analyses (`0291`–`0293`, `0295`, `0297`, `0298`) read, and v1 predates #35).
 It is electrofishing only.
 The 2022 `Details*` files contain every 2020 fish row, and exact duplicate rows are distinct fish.
 `counts` is the abundance table; `details` is a length subsample. `scripts/0230`–`0240` build
