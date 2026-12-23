@@ -1,0 +1,97 @@
+bcfishobs coho records on the Fraser's own code with no local code: 0 of 5488
+bcfishobs coho in the Fraser drainage: 5488; north of 52.7 deg 41, of 52.8 deg 31 (#284's body: 36)
+bcfishobs coho upstream of the Quesnel's mouth: 25 in 10 groups (BLAR, BOWR, CHES, COTR, FRAN, LCHL, NECR, STUL, STUR, WILL)
+FDIS visits on the Fraser's own code with no local code: 0 of 45529
+FDIS visits upstream of the Quesnel's mouth: 7855 in 32 groups; 1 caught coho
+NuSEDS knowledge/nuseds/v1 release 20260601 published from knowledge 3e4e83f 
+ nuseds_records.parquet sha256 ecc4716f46d85e7625a2e98e0bfbc677962fba83fdb52c5e0419a2fc0dfeaee4 (the manifest's), 421001 rows
+NuSEDS coho records upstream of the Quesnel's mouth: 14, in 5 populations
+trp_edna_unbc_results_2025.parquet: 101 coho wells, 45 samples; 5 samples are field or office blanks, left out
+eDNA samples on the Fraser's own code with no local code: 0 of 40
+eDNA samples upstream of the Quesnel's mouth: 21 at 19 places; negative 2, untested 19
+                           group
+reach                       MORK NECR TABR UFRA WILL
+  above the Nechako's mouth    4    0    4    3    3
+  below the Nechako's mouth    0    0    2    0    0
+  Nechako                      0    5    0    0    0
+              control
+rainbow        not reported passed
+  detected               12      2
+  not detected            1      0
+  not tested              6      0
+ sample site             group atlas          form                       distance_m coho control      rainbow      call    
+ F60505 199190_ds_ed1    NECR  Clear Creek    Creek Creek                12.7       0    not reported detected     untested
+ F60506 203582_us_ed1a   TABR  Tabor Creek    Tabor Creek                20.1       0    not reported detected     untested
+ F60507 203582_us_ed1b   TABR  Tabor Creek    Tabor Creek                38.4       0    not reported detected     untested
+ F60808 196200_us_ed1    TABR  Bittner Creek  Bittner Creek               6.0       0    not reported not tested   untested
+ F60809 199237_ds_ed1    MORK  Snowshoe Creek Snowshoe Creek              6.4       0    not reported not tested   untested
+ F60810 199237_us_ed1    MORK  Snowshoe Creek Snowshoe Creek              5.5       0    not reported not tested   untested
+ F60811 199267_ds_ed1    MORK  Driscoll Creek Driscoll Creek              5.0       0    not reported not tested   untested
+ F60812 199273_ds_ed1    MORK  Hankins Creek  Hankins Creek               7.0       0    not reported not tested   untested
+ F60813 24725763_ds_ed1a UFRA  Swift Creek    Swift Creek                15.8       0    not reported not tested   untested
+ F61121 126158_ds_ed1    WILL  <NA>           Tributary To Stony Lake     9.5       0    not reported detected     untested
+ F61122 126158_us_ed1    WILL  <NA>           Tributary To Stony Lake     1.2       0    not reported detected     untested
+ F61123 196076_ds_ed1a   TABR  <NA>           Tributary To Fraser River   2.1       0    not reported detected     untested
+ F61124 196076_ds_ed1b   TABR  <NA>           Tributary To Fraser River   2.1       0    not reported detected     untested
+ F61125 196076_us_ed1    TABR  <NA>           Tributary To Fraser River   0.9       0    not reported detected     untested
+ F61126 199173_ds_ed1    NECR  <NA>           Tributary To Nechako River 88.8       1    passed       detected     negative
+ F61127 199173_us_ed1    NECR  <NA>           Tributary To Nechako River 44.1       0    passed       detected     negative
+ F61128 199332_us_ed1    NECR  <NA>           Tributary To Nechako River  2.8       0    not reported detected     untested
+ F61129 199190_us_ed1    NECR  Clear Creek    Creek Creek                 0.6       0    not reported not detected untested
+ F61131 199278_ds_ed1    UFRA  Teepee Creek   Teepee Creek               13.0       0    not reported detected     untested
+ F61132 199278_us_ed1    UFRA  Teepee Creek   Teepee Creek               10.2       0    not reported detected     untested
+ F61135 203578_ds_ed1    WILL  <NA>           Tributary To Willow River  22.2       0    not reported detected     untested
+   record_id       watershed_group_code waterbody                    date       source                                        
+1  obs:2a6ba27160  BLAR                 BAEZAEKO RIVER               1989-01-01 FISS Database: survey_id 160468               
+2  obs:354c34e58c  BLAR                 WEST ROAD (BLACKWATER) RIVER 1994-01-01 FISS Database: survey_id 103326               
+3  obs:d8994c8816  BLAR                 WEST ROAD (BLACKWATER) RIVER 1994-01-01 FISS Database: survey_id 98295                
+4  obs:75f445dfc9  BLAR                 WEST ROAD (BLACKWATER) RIVER 1995-01-01 FISS Database: survey_id 89251                
+5  obs:93f8af4399  BLAR                 WEST ROAD (BLACKWATER) RIVER 2004-01-01 FISS Database: survey_id 7501690              
+6  obs:59bce25800  BOWR                 BOWRON RIVER                 2004-01-01 FISS Database: survey_id 7503425              
+7  obs:ce739e353a  CHES                 (unnamed stream)             1994-01-01 FISS Database: survey_id 76470                
+8  obs:83623c516c  COTR                 SWIFT RIVER                  1986-01-01 FISS Database: survey_id 114911               
+9  obs:2739278381  COTR                 NAVER CREEK                  1994-01-01 FISS Database: survey_id 92821                
+10 obs:c1262aeb8a  COTR                 FRASER RIVER                 1996-06-01 FISS Database: survey_id 89154                
+11 obs:c51f92359e  COTR                 SWIFT RIVER                  2004-01-01 FISS Database: survey_id 7503424              
+12 obs:94e4f8d30d  COTR                 AHBAU CREEK                  2014-09-16 FDIS Database: fshclctn_id 172649             
+13 obs:026afad5a5  FRAN                 (unnamed stream)             2018-07-26 FDIS Database: fshclctn_id 245547             
+14 obs:785aff6b11  FRAN                 (unnamed stream)             2018-07-26 FDIS Database: fshclctn_id 233885             
+15 obs:c3caf22396  LCHL                 NECHAKO RIVER                1986-01-01 FISS Database: survey_id 92839                
+16 obs:2cd410cabc  LCHL                 DAHL CREEK                   1998-12-01 FISS Database: survey_id 166729               
+17 obs:75afbf2f4b  LCHL                 DAHL CREEK                   1998-12-01 FISS Database: survey_id 116023               
+18 obs:f1f6bf3008  LCHL                 NECHAKO RIVER                2004-01-01 FISS Database: survey_id 7501691              
+19 obs:bb1787d1bf  NECR                 GREER CREEK                  1978-08-25 RAB Database: survey_id 176771, date 25-AUG-78
+20 obs:8bdec2064b  NECR                 GREER CREEK                  1986-01-01 FISS Database: survey_id 76490                
+21 obs:02652e805d  NECR                 NECHAKO RIVER                2010-07-15 FDIS Database: fshclctn_id 205033             
+22 obs:50524cd88f  NECR                 MICKS CREEK                  <NA>       RAB Database: survey_id 176775, date          
+23 obs:7a98d34717  STUL                 OCOCK LAKE                   1976-06-16 BC Lakes Database: survey_id 5964             
+24 obs:d578bf599c  STUR                 STUART RIVER                 2004-01-01 FISS Database: survey_id 7503426              
+25 obs:ad92d4930e  WILL                 SLADE CREEK                  1995-03-01 FISS Database: survey_id 191230               
+26 fdis:172649_1_1 COTR                 Ahbau Creek                  2014-09-16 FDIS electrofishing extract, FDS              
+27 nuseds:1812     <NA>                 NECHAKO RIVER                2004-2004  NuSEDS knowledge/nuseds/v1                    
+28 nuseds:2487     <NA>                 SWIFT RIVER                  2000-2000  NuSEDS knowledge/nuseds/v1                    
+29 nuseds:287      <NA>                 AHBAU CREEK                  2001-2003  NuSEDS knowledge/nuseds/v1                    
+30 nuseds:44756    <NA>                 NAZKO RIVER                  1999-2004  NuSEDS knowledge/nuseds/v1                    
+31 nuseds:45985    <NA>                 WEST ROAD (BLACKWATER) RIVER 1996-2003  NuSEDS knowledge/nuseds/v1                    
+32 edna:F60505     NECR                 Clear Creek                  2025-09-26 our 2025 eDNA samples, droplet digital PCR    
+33 edna:F60506     TABR                 Tabor Creek                  2025-09-25 our 2025 eDNA samples, droplet digital PCR    
+34 edna:F60507     TABR                 Tabor Creek                  2025-10-10 our 2025 eDNA samples, droplet digital PCR    
+35 edna:F60808     TABR                 Bittner Creek                2025-10-04 our 2025 eDNA samples, droplet digital PCR    
+36 edna:F60809     MORK                 Snowshoe Creek               2025-09-12 our 2025 eDNA samples, droplet digital PCR    
+37 edna:F60810     MORK                 Snowshoe Creek               2025-09-12 our 2025 eDNA samples, droplet digital PCR    
+38 edna:F60811     MORK                 Driscoll Creek               2025-09-12 our 2025 eDNA samples, droplet digital PCR    
+39 edna:F60812     MORK                 Hankins Creek                2025-09-12 our 2025 eDNA samples, droplet digital PCR    
+40 edna:F60813     UFRA                 Swift Creek                  2025-09-12 our 2025 eDNA samples, droplet digital PCR    
+41 edna:F61121     WILL                 (unnamed stream)             2025-10-05 our 2025 eDNA samples, droplet digital PCR    
+42 edna:F61122     WILL                 (unnamed stream)             2025-10-05 our 2025 eDNA samples, droplet digital PCR    
+43 edna:F61123     TABR                 (unnamed stream)             2025-09-24 our 2025 eDNA samples, droplet digital PCR    
+44 edna:F61124     TABR                 (unnamed stream)             2025-09-24 our 2025 eDNA samples, droplet digital PCR    
+45 edna:F61125     TABR                 (unnamed stream)             2025-09-24 our 2025 eDNA samples, droplet digital PCR    
+46 edna:F61126     NECR                 (unnamed stream)             2025-09-26 our 2025 eDNA samples, droplet digital PCR    
+47 edna:F61127     NECR                 (unnamed stream)             2025-09-26 our 2025 eDNA samples, droplet digital PCR    
+48 edna:F61128     NECR                 (unnamed stream)             2025-09-26 our 2025 eDNA samples, droplet digital PCR    
+49 edna:F61129     NECR                 Clear Creek                  2025-09-26 our 2025 eDNA samples, droplet digital PCR    
+50 edna:F61131     UFRA                 Teepee Creek                 2025-09-12 our 2025 eDNA samples, droplet digital PCR    
+51 edna:F61132     UFRA                 Teepee Creek                 2025-09-12 our 2025 eDNA samples, droplet digital PCR    
+52 edna:F61135     WILL                 (unnamed stream)             2025-10-05 our 2025 eDNA samples, droplet digital PCR    
+wrote 52 records to 20261222_coho_upper_fraser_records.csv 

@@ -57,6 +57,16 @@ t7 <- o[o$tuned, ]
 rownames(t7) <- t7$key
 t7$beat <- t7$honest_dev_rec < t7$honest_dev_default
 has <- function(k, field, check) check %in% strsplit(t7[k, field], "; ", fixed = TRUE)[[1]]
+# a check's value or limit for a tuned key, as the register evaluates it (#455): `half` names a part of a two-part one,
+# so a sentence can say which part of fdis_inside pointed away
+ck <- function(k, check, what, half) {
+  d <- t7$checks[[match(k, t7$key)]]
+  stopifnot(is.data.frame(d), sum(d$check == check) == 1)
+  d[[what]][[which(d$check == check)]][[half]]
+}
+# fdis_inside's two halves for a key: the catch rate inside the tuned habitat is above default's, and outside below
+higher_in <- function(k) ck(k, "fdis_inside", "value", "inside") > ck(k, "fdis_inside", "limit", "inside")
+lower_out <- function(k) ck(k, "fdis_inside", "value", "outside") < ck(k, "fdis_inside", "limit", "outside")
 less <- t7$key[t7$change_pct < 0]
 more <- t7$key[t7$change_pct > 0]
 lost <- t7$key[!t7$beat]
@@ -157,8 +167,8 @@ count near a large river, which maps `r round(t7["BT_spawn", "change_pct"])` % m
 evidence, fish the crew coded as spawning or spent, or as mature from August to October, on
 `r t7["BT_spawn", "groups_both"]` watershed groups where such evidence was both found and not found.
 
-What weakens it: on `link`’s segments, the rearing catch rate is not both higher inside the tuned habitat and lower
-outside it than under `link`’s; and for spawning, the province's other fish observations, gathered in
+What weakens it: on `link`’s segments, the rearing catch rate is higher inside the tuned habitat than inside `link`’s,
+but higher outside it too, where it should be lower; and for spawning, the province's other fish observations, gathered in
 [`bcfishobs`](https://github.com/smnorris/bcfishobs), which record where fish were seen rather than where crews fished,
 are not more frequent per km in the tuned habitat than in `link`’s. The tuned spawning slope limit is much steeper than the low slopes where
 spawning sites have been described.
@@ -173,7 +183,7 @@ stopifnot(identical(part(t7["BT_rear", "rule_tuned"], 2), part(t7["BT_rear", "ru
             as.numeric(sub("^g<=", "", part(t7["BT_spawn", "rule_default"], 2))),
           part(t7["BT_spawn", "rule_default"], 3) == "none", part(t7["BT_spawn", "rule_tuned"], 3) != "none",
           identical(part(t7["BT_spawn", "rule_tuned"], 1), part(t7["BT_spawn", "rule_default"], 1)),
-          identical(t7["BT_rear", "checks_away"], "fdis_inside"),
+          identical(t7["BT_rear", "checks_away"], "fdis_inside"), higher_in("BT_rear"), !lower_out("BT_rear"),
           identical(t7["BT_spawn", "checks_away"], "bcfishobs_lift"))
 ```
 
@@ -223,8 +233,8 @@ larger tributaries [@stamford_etal2017FWCPArctic, p. 16]. The tuning keeps `link
 limit from `r signif(100 * as.numeric(sub("^g<=", "", part(t7["GR_rear", "rule_default"], 2))), 3)` % to
 `r signif(100 * as.numeric(sub("^g<=", "", part(t7["GR_rear", "rule_tuned"], 2))), 3)` %, which maps
 `r round(t7["GR_rear", "change_pct"])` % more habitat. What weakens it: choosing from the records did not beat
-`link`’s definition on groups left out; on `link`’s segments the catch rate is not both higher inside the tuned habitat
-and lower outside it than under `link`’s; and the `bcfishobs` observations are not more frequent
+`link`’s definition on groups left out; on `link`’s segments the catch rate is lower outside the tuned habitat than
+outside `link`’s, but lower inside it too, where it should be higher; and the `bcfishobs` observations are not more frequent
 per km in it than in `link`’s.
 
 ```{r gr-guard}
@@ -232,7 +242,8 @@ stopifnot(identical(part(t7["GR_rear", "rule_tuned"], 1), part(t7["GR_rear", "ru
           as.numeric(sub("^g<=", "", part(t7["GR_rear", "rule_tuned"], 2))) >
             as.numeric(sub("^g<=", "", part(t7["GR_rear", "rule_default"], 2))),
           part(t7["GR_rear", "rule_tuned"], 3) == "none",
-          identical(t7["GR_rear", "checks_away"], "nested; fdis_inside; bcfishobs_lift"))
+          identical(t7["GR_rear", "checks_away"], "nested; fdis_inside; bcfishobs_lift"),
+          !higher_in("GR_rear"), lower_out("GR_rear"))
 ```
 
 ## Steelhead rearing {#steelhead}
@@ -253,6 +264,10 @@ stopifnot(identical(part(t7["ST_rear", "rule_tuned"], 2), part(t7["ST_rear", "ru
 
 ## Westslope cutthroat trout rearing {#westslope-cutthroat}
 
+In the upper Kootenay, a monitoring program for young bull trout judged gentle reaches of 0 to 2 % slope to be the
+commonest stream type where westslope cutthroat trout and bull trout rear, and moderately steep reaches of 2 to 4 %
+ideal for their juveniles [@cope2007UpperKootenay, p. 43].
+
 The tuning sizes a stream by its flow (at least `r sub("^mad>=", "", part(t7["WCT_rear", "rule_tuned"], 1))` m³/s)
 instead of its width and raises the slope limit from
 `r signif(100 * as.numeric(sub("^g<=", "", part(t7["WCT_rear", "rule_default"], 2))), 3)` % to
@@ -260,15 +275,19 @@ instead of its width and raises the slope limit from
 `r round(t7["WCT_rear", "change_pct"])` % more habitat. It rests on `r t7["WCT_rear", "groups_both"]` watershed groups
 where the species was both caught and missed, fewer than the `r power_wsg` the tuning asks for before it trusts a
 choice. Four more checks point against it: the choosing did not beat `link`’s definition on groups left out, no grade
-is published, the catch rate on `link`’s segments is not both higher inside the tuned habitat and lower outside it, and
-the `bcfishobs` observations are not more frequent per km in it than in `link`’s.
+is published, the catch rate on `link`’s segments is lower outside the tuned habitat than outside `link`’s but lower
+inside it too, and the `bcfishobs` observations are not more frequent per km in it than in `link`’s. The tuned slope
+limit is much steeper than the reaches the upper Kootenay program describes.
 
 ```{r wct-guard}
 stopifnot(grepl("^mad>=", part(t7["WCT_rear", "rule_tuned"], 1)), grepl("^width>=", part(t7["WCT_rear", "rule_default"], 1)),
           as.numeric(sub("^g<=", "", part(t7["WCT_rear", "rule_tuned"], 2))) >
             as.numeric(sub("^g<=", "", part(t7["WCT_rear", "rule_default"], 2))),
           part(t7["WCT_rear", "rule_default"], 3) == "none", part(t7["WCT_rear", "rule_tuned"], 3) == "none",
-          identical(t7["WCT_rear", "checks_away"], "nested; curve_gate; power; fdis_inside; bcfishobs_lift"))
+          identical(t7["WCT_rear", "checks_away"], "nested; curve_gate; power; fdis_inside; bcfishobs_lift"),
+          !higher_in("WCT_rear"), lower_out("WCT_rear"),
+          # "much steeper" than the program's 2 to 4 % reaches: at least twice their top
+          as.numeric(sub("^g<=", "", part(t7["WCT_rear", "rule_tuned"], 2))) >= 2 * 0.04)
 ```
 
 ## Why do the other species and stages have none? {#none}

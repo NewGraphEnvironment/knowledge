@@ -1,0 +1,28 @@
+[dry run] would upload data/rag/habitat_modelling.duckdb -> s3://fresh-bc/rag/habitat_modelling.duckdb
+[dry run] merged manifest would hold: fraser, vca_refs, peace, pine, habitat_modelling, temperature, flow, bull_trout_grayling, sturgeon, statistics, westslope_cutthroat, bull_trout, fish_passage, coho, sockeye_kokanee
+{
+  "date_updated": "2026-12-22T17:08:04Z",
+  "manifest_note": "Provenance is per store. Push must merge into this file, never replace it.",
+  "chunking": "ragnar defaults (ragnar_store_ingest)",
+  "generating_script": "cred::crd_store_push()",
+  "stores": {
+    "habitat_modelling": {
+      "documents": 518,
+      "chunks": 90250,
+      "embedding_size": 768,
+      "embedding_model": "nomic-embed-text",
+      "ragnar_version": "0.4.0",
+      "store_schema": "0.4.0",
+      "store_name": "store_001",
+      "bytes": 1424764928,
+      "md5": "65e60c0443f6e073e07f5a13c2d064e1",
+      "repo": "NewGraphEnvironment/knowledge",
+      "branch": "465-backlog-move-55-evidence-rows-row-1027-s",
+      "head_sha": "758cdfec4da03310b2718a836822125fec26b68d",
+      "built_by": "cred::crd_store_push()",
+      "date_completed": "2026-12-22T17:08:04Z"
+    }
+  }
+} 
+Uploading habitat_modelling.duckdb (1359 MB)
+Manifest updated -- now holds: fraser, vca_refs, peace, pine, habitat_modelling, temperature, flow, bull_trout_grayling, sturgeon, statistics, westslope_cutthroat, bull_trout, fish_passage, coho, sockeye_kokanee

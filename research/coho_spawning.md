@@ -233,7 +233,6 @@ spawning are shallow and nonfunctional, and may guard the redd until too weak. S
 - **Values not in the evidence table.** Examples, not a complete list: Sandercock's spawning temperatures for
   Kamchatka and California, Burner's flow and width for Washington redds, and the Coho Response Team's gravel sizes
   and share of fines (p. 59).
-- **Works not held.** None of the works the coho files list as not held bears on spawning.
 - **Read and not quoted:**
   - arbeider_etal2020InteriorFraser, which repeats Decker and Irvine 2013's spawning habitat paragraphs, and
     fisheriesandoceanscanada2019RecoveryPotential, which restates their interior flow and groundwater part;
@@ -244,6 +243,8 @@ spawning are shallow and nonfunctional, and may guard the redd until too weak. S
     the methods of its Cedar River, Washington, study, not an observation;
   - decker_irvine2013PreCOSEWICAssessment's nest depth and gravel size (COSEWIC 2002's sentence), cited to Sandercock
     1991, whose review gives no 30 cm depth and whose 15 cm is Burner's figure for Washington redds;
+  - pess_etal2002Landscapecharacteristics, adult coho abundance in Snohomish basin (Washington) index reaches
+    against landscape and land use, not how coho choose a site;
   - sheffieldREARINGCOHO (southeast Alaska), whose spawning notes are incidental to rearing surveys;
   - zoellick_etalAdultCoho, redds in restored Oregon side channels.
 

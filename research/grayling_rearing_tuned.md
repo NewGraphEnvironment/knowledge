@@ -2,7 +2,8 @@
 
 **Verified:** 2026-10-24 (retuned on the evidence rebuilt on wet's 2026-10-19 flows, with the walk ending at the river's
 bank and the gradient ladder to 30 %, #73; first tuned 2026-10-17, #57; regraded 2026-10-19, #65; the one-SE wording
-2026-10-20, #79) · **Issues:** #57, #65, #73; link's own GR calibration is NewGraphEnvironment/link#343 ·
+2026-10-20, #79; link's limit since 0.107.0 noted 2026-12-19, #462) · **Issues:** #57, #65, #73, #462; link's own GR
+calibration is NewGraphEnvironment/link#343 ·
 **Produced by:** `scripts/0310` (evidence build, ledger `scripts/logs/habitat/20261022_evidence_build_ledger.csv`),
 `scripts/0320` (`data/tune/GR_rear_*`, with the curve prior and the grade gate; its log for 2026-10-24 is
 `planning/active/scratch/logs/20261024_0320_prior.log`), `scripts/0330` (`data/compare/GR_rear_*`; stdout
@@ -12,18 +13,19 @@ rewritten by `0325`'s run of 2026-10-25, so its region is #73's.
 
 ## In plain words
 
-link calls a stream segment rearing habitat for Arctic grayling when it is at least 1.5 m wide and no steeper than
-3.49 % (`default`). The question was whether any other test of the same kind, a different width or flow floor, a
-different gradient limit, or an exception that admits a narrow stream near a big river, does better at telling the
-electrofishing visits that caught grayling from those that did not, **on watershed groups the rule was never fitted
-to**. 7,740 such rules were scored that way. None can be shown to beat `default`, so `default` is the
-recommendation, and the comparison on link's segments shows no change.
+link's `default`, as this run read it, called a stream segment rearing habitat for Arctic grayling when it was at least
+1.5 m wide and no steeper than 3.49 %; since link 0.107.0 its limit is 5.49 % (`grayling_habitat.md`). The question was
+whether any other test of the same kind, a different width or flow floor, a different gradient limit, or an exception
+that admits a narrow stream near a big river, does better at telling the electrofishing visits that caught grayling from
+those that did not, **on watershed groups the rule was never fitted to**. 7,740 such rules were scored that way. None
+can be shown to beat `default`, so `default` is the recommendation, and the comparison on link's segments shows no
+change.
 
 That is a weaker statement than it sounds, and the rest of this file says how weak. "The tuning confirms `default`"
 means the data do not contradict it and cannot pick a better rule from the 1,231 that score about as well. It does
 not mean 1.5 m and 3.49 % are values the data located.
 
-| | link's `default` today | recommended | change |
+| | link's `default` as the run read it | recommended | change |
 |---|---|---|---|
 | size test | width ≥ 1.5 m | width ≥ 1.5 m | none |
 | gradient limit | ≤ 3.49 % | ≤ 3.49 % | none |

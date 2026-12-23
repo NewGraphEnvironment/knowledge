@@ -229,7 +229,7 @@ data-raw/store_key_map.R  read fraser's documents from its item record, with eac
       (a rebuild over an existing local store needs OVERWRITE=TRUE; ACTION=push needs CONFIRM=TRUE to upload)
 0280  verify data/literature_evidence.csv and data/ip_model_registry.csv against their PDFs, and the
       model_id link between them (gate; read with knw_literature_read() / knw_ip_read()), and the quotes in
-      the research files QUOTED lists
+      the research files QUOTED lists (ONLY=research LOG=<csv>: the research quotes alone)
 ```
 
 ## Report discovery — four axes
@@ -517,8 +517,9 @@ fishless. Run on five groups (PINE, COTR, UNTH, LNTH, UPCE; #5).
   were seen is NFC, with `nfc_source = "seen"` unless a no-fish entry was also made there ("submitted"), and `fish_seen`
   marks every site where fish were seen. `0220` refuses
   uncommitted changes to its script, the package code under `R/` (all of it: `load_all()` sources it), the codes table, the seen list and the group's fetch
-  log, manifest and reports file, and pins the GeoPackage's `last_change` to the last commit touching them, so a rerun on
-  unchanged workbooks writes the same bytes (#402); commit parser work before running it.
+  log, manifest and reports file (#402); commit parser work before running it. The GeoPackage's `last_change` is one
+  fixed date (#449), so no commit moves it and a rerun that builds the same rows writes the same bytes on one
+  sf/GDAL/SQLite build and one database. The date says nothing about which code built the file; git history does.
   Writes `fiss_xls_parse_log.csv` (one row per workbook × step, with a `status` naming why a step
   yielded nothing: no_sheet_match for tissue-data and summary workbooks, no_header, no_rows …,
   plus `header_row` and the edition `banner`), then the site tables, then `fiss_xls_reconcile.csv`.
@@ -640,6 +641,10 @@ Seeds `data/life_history_timing.csv` from the fish-passage reporting template's
   whose adults were present), the peak, and an edge only where 5 or more records had a survey of 3 or more visits
   beyond it; `research/nuseds_timing.md` says what each may claim. `data-raw/nuseds_dates_check.R` measures what each
   NuSEDS date is made of and tests the candidate edge rules; both read the set through `data-raw/nuseds_dates_read.R`.
+- `data-raw/nuseds_psf_compare.R` (#285) sets the published NuSEDS records beside the Pacific Salmon Foundation's cleaned
+  version and writes `data/nuseds_psf_changes.csv`; its first run downloads 300 MB into the ignored `data/nuseds/`. Both
+  sets, the Foundation's script and the crosswalk are pinned, so a newer release means moving the pins and rerunning
+  (`research/nuseds_psf.md`).
 - `data-raw/segment_window_flow.R` reads every complete window onto every FWA segment of its group (#42; ignored
   `data/flow_window/`); rerun it after a timing change.
 - `data-raw/segment_low_flow_flag.R` (#448) holds the upper Bulkley mainstem above the Morice to its 1 m³/s September
@@ -812,7 +817,9 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   registry quote is. The file is read through cmark-gfm (`commonmark`), as GitHub renders it, and a quotation
   mark or an HTML quote outside that form, text in a blockquote outside a quote, code, a link or emphasis
   inside a quote, or a file with no quote fails (`<LOG>_research.csv`). `EVIDENCE=`, `REGISTRY=`, `QUOTED=` and `LOG=` check drafts
-  without touching the committed logs.
+  without touching the committed logs. `ONLY=research` with `LOG=` checks the research files' quotes alone (#444):
+  it skips the evidence rows, the registry quotes, the model links, the timing sources and the four grids, writes only
+  `<LOG>_research.csv`, and refuses with no `LOG` and with `QUOTED` set but empty.
 - Logs: `scripts/logs/habitat/`.
 
 <br>

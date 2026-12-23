@@ -73,8 +73,9 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   research page prints them, each with the tables and columns it reads, what it counts, its question and its value,
   limit and direction as R expressions over the tracked tables and existing `settings.csv` keys (a check with no
   comparator is `reported`, and a stage the comparison does not run, BT spawning's catch rates, is `NA`). It adds no
-  setting, so an edit to it does not stale `method.rds`, but a changed verdict does: `method.rds`’s `outcomes` (#291)
-  carries each key's checks pointing away, and pins the tables they read; `R/checks_register.R` reads, checks and evaluates it, and
+  setting, so an edit to its prose does not stale `method.rds`, but one that moves a check's value, limit or verdict
+  does: `method.rds`’s `outcomes` (#291) carries each key's checks pointing away and the value, limit and direction of
+  every check not `reported` (#455), and pins the tables they read; `R/checks_register.R` reads, checks and evaluates it, and
   `test-checks-register.R` holds it on its own, on made-up tables and on the seven keys' real ones.
   `test-vignette-data.R` holds `settings.csv` to the copy in `method.rds` on every column the article prints
   (all but `where` and `note`), so a changed value, label, unit, step, source, tested or issue, or a row added or
@@ -104,7 +105,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
 - `vignettes/tuning-outcomes.Rmd` — "What the tuning changed in each fish habitat definition" (#291), the hub of what
   the tuning found: one table of the tuned keys beside `link`’s `default` at the version the tuning ran against (dated,
   since `link` has moved since), and a section per species, each life-history sentence cited to a literature row read
-  against its PDF. It reads `method.rds`’s `outcomes`, one row per key with a summary, which `data-raw/vignette_method.R`
+  against its PDF. It reads `method.rds`’s `outcomes`, one row per key with a summary and its checks' values (bar the `reported` ones, so a
+  sentence can say which half of a check pointed away, #455), which `data-raw/vignette_method.R`
   builds with `.knw_report_outcomes()`, the helper behind `research/tuning/README.md`’s table, so the article and the
   research pages cannot differ; `test-vignette-data.R` holds `outcomes` to a fresh run of the helper and to the chinook
   bundle. Its links to the research pages are typed, and `test-tuning-report.R` holds them to `research/tuning/`, so a
@@ -279,7 +281,12 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   spawning windows to `scripts/logs/timing/`, beside the timing table's rows. A population whose watershed code
   crosses several groups (a mainstem) joins no group's window and is listed "apart" under each group, unless
   `data/nuseds_reach_groups.csv` (tracked, keyed by `gfe_id`) names the group its reach lies in. Add a reach there
-  when a review places it.
+  when a review places it. `data/nuseds_psf_changes.csv` (tracked) lists each record the Pacific Salmon Foundation's
+  cleaned NuSEDS removed, moved or changed, with the reason from its code, and each that differs for no stated reason
+  (`absent`, `unit_differs`), and `data/cu_du_decoder.csv` is
+  its crosswalk from conservation unit to designatable unit, its bytes unaltered (join on `full_cu_in` with leading zeros
+  dropped, per record); `data-raw/nuseds_psf_compare.R`, #285, `research/nuseds_psf.md`. A record absent from the
+  Foundation's set is usually one with no number, not a doubted one.
 - `data/flow_window/` — ignored: the window flow per FWA segment for every complete timing window
   (`data-raw/segment_window_flow.R`, #42), both of wet's sources from one published build; and
   `segment_low_flow.parquet`, the upper Bulkley's September flow and class per segment, source and reading
@@ -583,8 +590,9 @@ fish were seen is no-fish with `fish_seen` TRUE (its `nfc_source` reads "submitt
 there, else "seen"), and seen fish never reach the evidence. A new
 workbook means rerunning `data-raw/fiss_seen_candidates.R` and reading its new rows into the list: `0220` and `0250`
 stop on a line that matches no form row, but cannot see an unlisted one. `0220` refuses uncommitted changes to its
-script, the package code under `R/`, the codes table, the seen list and the group's fetch log, manifest and reports file, and pins
-the GeoPackage's date to the last commit touching them (#402), so commit package work before running it. The
+script, the package code under `R/`, the codes table, the seen list and the group's fetch log, manifest and reports file
+(#402), so commit package work before running it. Its GeoPackages carry one fixed `last_change` date (#449), which says
+nothing about the code that built them, so no commit moves it. The
 FDIS export was built from these submissions, so `0250` dedupes against it before counting
 anything as new. The harvest records no submitter, so NGE-authored workbooks cannot be picked
 out. `research/fdis_export.md` has the overlap figures.
@@ -645,10 +653,17 @@ earlier fixes. Audit meaning per row, not a sample. Settled conventions:
   N + 1 (#36's plan named file lines and called them data rows). A statement that bears on two variables is
   two rows sharing one quote, each noting the other. Copy a sibling's fields only after checking them: #36
   copied a wrong `region` from a sibling and fixed all three rows that share the sentence.
+- A quoted research file (`QUOTED`) is held to the same reading (#444). Its gap and "read and not quoted" bullets
+  summarise a document without quoting it, which is where #309's audit found its last errors: say only what the
+  document is and why it was not quoted. Quote the original, not a document that repeats it unacknowledged: Decker
+  and Irvine 2013's habitat sentences are COSEWIC 2002's word for word, and Sandercock 1991's 15 cm nest depth is
+  Burner's Washington figure. Some text layers defeat the gate: Sandercock 1991 reads "smolts" as "smelts" in its BC
+  smolt-size sentences, Swales and Levings 1989's is garbled, and Donas and Newman 2010's scan cuts off the right edge.
 
-A research file's quotes check in seconds with no evidence run: `EVIDENCE=` and `REGISTRY=` pointing at copies of
-the two tables cut to their header and first row, `QUOTED=<file> LOG=<scratch>`. It exits 1 on coverage; its `_research`
-log is the verdict (#309).
+A research file's quotes check in seconds with no evidence run: `ONLY=research QUOTED=<file> LOG=<scratch>` (#444)
+checks its quotes alone and writes only the `_research` log. It exits 1 on a research file's quote or form, or where it
+cannot read the tables or Zotero, never on an evidence row's quote, coverage or a grid. It refuses with no `LOG` (the day's
+committed log would be overwritten) and with `QUOTED` set but empty.
 
 The #29 archive holds the drafter brief and the two helper scripts (`scratch_keytext.py` extracts a
 group-library key's PDF text; `scratch_merge_drafts.py` merges family drafts onto the committed tables).
