@@ -50,22 +50,25 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
 - **The bucket's `fdis/README.md` is not edited by this branch.** It is the provenance note the Province asked for,
   and `0299` uploads it from the run worktree's `data/fdis_README.md`. So `data/fdis_README.md` stays as `main` has
   it, before and after the upload. A wording change to it would be work of its own.
+- **link's PMTiles member is recorded as closed with what it delivered** (Al, answered at the plan gate in #301's
+  body, 2026-12-22: option (a); the answer line reads "link?s", an apostrophe garbled in transit). The row records
+  province-wide tiles per configuration, and the grade-bearing target-group tiles go to #301's "To file when reached".
 
 ## Phase 1: Check the bucket, then restore the published build and rebuild v3's inputs
 
-- [ ] Before building: read the owner's answers in #301's body, in its last `### Answered at the plan gate`
+- [x] Before building: read the owner's answers in #301's body, in its last `### Answered at the plan gate`
       subsection. Record them, and move them out of the Open decisions section.
-- [ ] Check `knowledge/fdis/v3/` in the bucket first, unsigned, with a HEAD request or HTTPS GET of its
+- [x] Check `knowledge/fdis/v3/` in the bucket first, unsigned, with a HEAD request or HTTPS GET of its
       `manifest.json`. On 2026-12-22 the GET answered 403, against 200 for v2's. The bucket grants exact-key reads
       but no listing, so a 403 means no such object. If anything is there, stop, and put the question under
       the Open decisions section: `knw_publish()` refuses an existing version whose tables differ.
-- [ ] Install crate 0.26.0 (`pak::pak("NewGraphEnvironment/crate")`). Read its NEWS between 0.25.0 and 0.26.0 for
+- [x] Install crate 0.26.0 (`pak::pak("NewGraphEnvironment/crate")`). Read its NEWS between 0.25.0 and 0.26.0 for
       changes to the receipt. Run `tests/testthat/test-receipt.R` with `NOT_CRAN=true` on this branch.
-- [ ] Add a detached worktree at `origin/main`'s tip beside this one. It holds the tracked `data/` files (grade
+- [x] Add a detached worktree at `origin/main`'s tip beside this one. It holds the tracked `data/` files (grade
       records, `data/archive_index.csv`, the FDIS READMEs and code tables) and none of the ignored ones. `0336` and
       `0230`'s sync read the bucket with the environment's AWS credentials. Run every command below from the
       worktree's root.
-- [ ] `PULL=TRUE Rscript scripts/0336-archive.R`. Check what it restores against the published build
+- [x] `PULL=TRUE Rscript scripts/0336-archive.R`. Check what it restores against the published build
       (`data/archive_index.csv`):
   - evidence build `cf4f0020…`
   - `visits_link`, `visits_species` and `walks` at `c746c582…`, `6a2e28f1…` and `2e0f0f41…`, which every
@@ -73,15 +76,15 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
   - `fdis_sites.csv` at `081ef5be…`, the copy decided for v3 on 2026-12-02
   - `bcfishobs_fdis_match.csv` at `e39563a1…` and `access_check.csv` at `29371f22…`
   `0336` prints absolute paths: record md5s and repo-relative paths only.
-- [ ] `PLACE=FALSE Rscript scripts/0230-fdis-load.R`, then `ONLY=passes Rscript scripts/0240-fdis-evidence.R`. This
+- [x] `PLACE=FALSE Rscript scripts/0230-fdis-load.R`, then `ONLY=passes Rscript scripts/0240-fdis-evidence.R`. This
       writes the pass and age tables before placement, with no database. `0230` refuses a `fish.rds` (and any
       catch, pass or age table present) whose contents differ, and never reads the restored `sites.rds`.
-- [ ] `Rscript scripts/0290-bt-use-build.R`, `Rscript scripts/0294-ch-mad-build.R` (reads the database),
+- [x] `Rscript scripts/0290-bt-use-build.R`, `Rscript scripts/0294-ch-mad-build.R` (reads the database),
       `Rscript scripts/0296-ch-rule-build.R`. Diff the three new ledgers against
       `scripts/logs/habitat/20261205_*_build_ledger.csv`, the run on #365's branch. `0294`'s `ambiguous` count reads
       the live flow table, which can move between runs. On any difference, stop and put it under
       the Open decisions section.
-- [ ] Copy the three new ledgers (`<date>_{bt_use,ch_mad,ch_rule}_build_ledger.csv`) into this branch's
+- [x] Copy the three new ledgers (`<date>_{bt_use,ch_mad,ch_rule}_build_ledger.csv`) into this branch's
       `scripts/logs/habitat/` and commit them.
 
 ## Phase 2: Write v3 locally and read it
@@ -143,19 +146,9 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
   - #339, #365, #276 and link's thresholds-read move: done
   - #219: uploaded, closes with this PR
   - link's target-group build: piece text refreshed now that link's study-area runs move has closed
-  - link's PMTiles member: per the open decision below
+  - link's PMTiles member: closed with what it delivered; the grade-bearing target-group tiles go to "To file
+    when reached" (decided above)
   - link's habitat export: its issue's title says GeoPackage where the row says GeoParquet; note the mismatch
-
-## Open decisions
-
-1. **link's PMTiles member closed on 2026-12-01 with province-wide tiles per configuration, not the target-group
-   tiles carrying grades and status that #301 describes. How should the umbrella count it?**
-   - (a) Recommended: record it as closed with what it delivered, and add the grade-bearing target-group tiles to
-     #301's "To file when reached". Nothing is lost, and the review map's tile piece shows as still to come.
-   - (b) Count it done as delivered. The umbrella then has no tile piece left, and grade-bearing tiles are nobody's
-     work until someone notices.
-   If not answered: it is recorded as closed with what it delivered, and the grade-bearing tiles are added to "To
-   file when reached", as (a).
 
 ## Validation
 

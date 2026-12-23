@@ -96,3 +96,21 @@ Rows 1 and 2 do not wait on each other. `link` issue 490 runs on link's own back
 
 
 
+
+## Phase 1 measurements (2026-12-23)
+
+- #301's answer line "1 link?s PMTiles member closed on: a" is decision 1, option (a); the "?" is an apostrophe lost in
+  transit. Recorded under the plan's decisions.
+- Bucket: an unsigned GET of `knowledge/fdis/v3/manifest.json` answered 403, and v2's answered 200, so no v3 is there.
+- crate 0.26.0 was already installed; its NEWS since 0.25.0 adds one optional column to link's habitat segment schema
+  and nothing to the receipt. `test-receipt.R` with `NOT_CRAN=true`: 0 failed, 0 errors, 0 skipped.
+- Database: the default database holds `fresh_default_minimal` with 4,987,761 segments, run `20261102_203300-60ab009d`,
+  and wet's 2026-10-24 historical load; one active session (the probe's own).
+- Run worktree detached at `origin/main` `12f0bc26`. `PULL=TRUE 0336` restored or kept 30 files. md5s:
+  `visits_link` `c746c582…`, `visits_species` `6a2e28f1…`, `walks` `2e0f0f41…` (each grade record's `evidence_md5`),
+  `fdis_sites.csv` `081ef5be…`, `bcfishobs_fdis_match.csv` `e39563a1…`, `access_check.csv` `29371f22…`,
+  `fish.rds` `8cf27351…`.
+- `PLACE=FALSE 0230`: the 26 extract files match `MANIFEST.md5`; 61,388 passes, 73,567 pass × species rows; `fish.rds`
+  kept (contents equal). `ONLY=passes 0240` wrote the four pass and age CSVs only.
+- `0290`, `0294` and `0296` ran clean; their ledgers (`scripts/logs/habitat/20261223_*_build_ledger.csv`) are
+  byte-identical to the 2026-12-05 run's (`command cmp`), including `0294`'s 132 ambiguous placements.
