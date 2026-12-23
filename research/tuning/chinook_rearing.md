@@ -167,7 +167,7 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `data/compare/CH_rear_checks.csv` | all | `dcf78338fc1285c38df188b7fd93c305` |
 | `inst/method/checks.csv` | all | `ed487a6ed0d7e40effed38b74afbe2de` |
 | `inst/method/settings.csv` | all | `ae2aeb8b966af6f543fb0466684dc6ec` |
-| `R/tuning_report.R` | all | `03da83f093fc8f373d5b02a693d42a2e` |
+| `R/tuning_report.R` | all | `3b087461b853f80e82f2cbaa9fdf94fd` |
 | `R/checks_register.R` | all | `40000c532d0c2b9c2fd66112458fd739` |
 | `R/rows_md5.R` | all | `6b6f03af4705a945a7e14ae305cd8ee8` |
 | `data/thresholds.csv` | CH rear | `9713d24bf73b19160f7bfa5f600b116f` |

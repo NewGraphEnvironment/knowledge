@@ -73,8 +73,9 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   research page prints them, each with the tables and columns it reads, what it counts, its question and its value,
   limit and direction as R expressions over the tracked tables and existing `settings.csv` keys (a check with no
   comparator is `reported`, and a stage the comparison does not run, BT spawning's catch rates, is `NA`). It adds no
-  setting, so an edit to it does not stale `method.rds`, but a changed verdict does: `method.rds`’s `outcomes` (#291)
-  carries each key's checks pointing away, and pins the tables they read; `R/checks_register.R` reads, checks and evaluates it, and
+  setting, so an edit to its prose does not stale `method.rds`, but one that moves a check's value, limit or verdict
+  does: `method.rds`’s `outcomes` (#291) carries each key's checks pointing away and the value, limit and direction of
+  every check not `reported` (#455), and pins the tables they read; `R/checks_register.R` reads, checks and evaluates it, and
   `test-checks-register.R` holds it on its own, on made-up tables and on the seven keys' real ones.
   `test-vignette-data.R` holds `settings.csv` to the copy in `method.rds` on every column the article prints
   (all but `where` and `note`), so a changed value, label, unit, step, source, tested or issue, or a row added or
@@ -104,7 +105,8 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
 - `vignettes/tuning-outcomes.Rmd` — "What the tuning changed in each fish habitat definition" (#291), the hub of what
   the tuning found: one table of the tuned keys beside `link`’s `default` at the version the tuning ran against (dated,
   since `link` has moved since), and a section per species, each life-history sentence cited to a literature row read
-  against its PDF. It reads `method.rds`’s `outcomes`, one row per key with a summary, which `data-raw/vignette_method.R`
+  against its PDF. It reads `method.rds`’s `outcomes`, one row per key with a summary and its checks' values (bar the `reported` ones, so a
+  sentence can say which half of a check pointed away, #455), which `data-raw/vignette_method.R`
   builds with `.knw_report_outcomes()`, the helper behind `research/tuning/README.md`’s table, so the article and the
   research pages cannot differ; `test-vignette-data.R` holds `outcomes` to a fresh run of the helper and to the chinook
   bundle. Its links to the research pages are typed, and `test-tuning-report.R` holds them to `research/tuning/`, so a
@@ -279,7 +281,12 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   spawning windows to `scripts/logs/timing/`, beside the timing table's rows. A population whose watershed code
   crosses several groups (a mainstem) joins no group's window and is listed "apart" under each group, unless
   `data/nuseds_reach_groups.csv` (tracked, keyed by `gfe_id`) names the group its reach lies in. Add a reach there
-  when a review places it.
+  when a review places it. `data/nuseds_psf_changes.csv` (tracked) lists each record the Pacific Salmon Foundation's
+  cleaned NuSEDS removed, moved or changed, with the reason from its code, and each that differs for no stated reason
+  (`absent`, `unit_differs`), and `data/cu_du_decoder.csv` is
+  its crosswalk from conservation unit to designatable unit, its bytes unaltered (join on `full_cu_in` with leading zeros
+  dropped, per record); `data-raw/nuseds_psf_compare.R`, #285, `research/nuseds_psf.md`. A record absent from the
+  Foundation's set is usually one with no number, not a doubted one.
 - `data/flow_window/` — ignored: the window flow per FWA segment for every complete timing window
   (`data-raw/segment_window_flow.R`, #42), both of wet's sources from one published build; and
   `segment_low_flow.parquet`, the upper Bulkley's September flow and class per segment, source and reading
