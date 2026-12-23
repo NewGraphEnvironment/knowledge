@@ -1,0 +1,285 @@
+The Foundation's script at 4d42d544: 22 cited lines hold their text
+NuSEDS knowledge/nuseds/v1 release 20260601 published from knowledge 3e4e83f 
+ nuseds_records.parquet sha256 ecc4716f46d85e7625a2e98e0bfbc677962fba83fdb52c5e0419a2fc0dfeaee4 (the manifest's), 421001 rows
+The Foundation's: 2_nuseds_cuid_streamid_2026-02-20.csv md5 039b398e580e52c4f0612a251edcbf6e, 315501 rows, years 1920 to 2024
+The rows its comments count, what each step dropped, and the removals found in that step
+ line rows   dropped removed
+ 2904 315898  NA      NA    
+ 3682 315530 368     368    
+ 4182 315510  20      20    
+ 4480 315501   9       9    
+removed by the Foundation: 397
+
+Every one of our 421001 records, by class
+ class         n     
+ same          310511
+ removed          397
+ moved           4245
+ changed           56
+ absent           567
+ unit_differs     656
+ dfo_update        24
+ no_number     102123
+ after_release   1442
+ other_species    980
+of the five species: 420021 records, 315492 there and 104529 absent
+theirs only, by record: 9 (LANG CREEK)
+matched on population, place and year instead: 104926 ours only, 406 theirs only
+DFO created 1442 after 2025-11-03; it only updated 118
+absent and dated 2025: 339 of those with no reason; the Foundation's set ends at 2024
+
+By species
+ species   same  removed moved changed absent unit_differs dfo_update no_number after_release other_species
+ Atlantic      0   0        0   0        0      0           0             0       0           300          
+ Chinook   29800  72      469  14       40     42           3         26593     221             0          
+ Chum      84885 140      815  26      236    138          12         14351     368             0          
+ Coho      95156 152     1063  13      200    359           5         11801     356             0          
+ Kokanee       0   0        0   0        0      0           0             0       0             9          
+ Pink      59563   0      824   0       62     98           2         23839     313             0          
+ Sockeye   41107  33     1074   3       29     19           2         25539     184             0          
+ Steelhead     0   0        0   0        0      0           0             0       0           671          
+
+By DFO area, the five species
+ area same  removed moved changed absent unit_differs dfo_update no_number after_release other_species
+ 1     3701   0      19    0        0      0           0          1570      13           0            
+ 10    1768   0       0    0        0      0           0          1959      20           0            
+ 11    2616  35       0    5        0      0           0          1545       5           0            
+ 110    543   0       1    0        0     56           0             0     102           0            
+ 12   13520 166     233    9       18      0           0          5437      18           0            
+ 120    656   0       0    0        0      0           0             0       0           0            
+ 13   10850  80     315   11        0      0           0          2733       0           0            
+ 130    804   9      21    0        0     30           0             0       0           0            
+ 14N   4569   1      39    0      225      0           0          2188      19           0            
+ 14S   1682   0       0    0       15      0           0           428       7           0            
+ 15    3756  21      32   13       13      0           4          1227      17           0            
+ 16    4726   0      18    0       36      0           0          2862      38           0            
+ 17    3273  17      41   10       41      0           0          1181       3           0            
+ 18    1132   0      51    0       25      0           0           215       3           0            
+ 19     878   0      11    0       13      0           0           765       1           0            
+ 20    3690   0       0    0        7      0           0          2171      30           0            
+ 21     381   0       0    0        0      0           0           147       4           0            
+ 22    1064   0       0    0        6      0           0           367      12           0            
+ 23    8243   1      47    0        0      0          12          2517      48           0            
+ 24    7237   0     583    0        0     22           0          3847      60           0            
+ 25   10459   0      96    0       92      0           7          2888      42           0            
+ 26    5297   0       0    0        1      0           1           781      21           0            
+ 27    6559   8      21    0        0      0           0          1664      20           0            
+ 28A   3191   0      21    0       19      0           0          2580       7           0            
+ 28B   3330   3     149    0        0      0           0          1825       0           0            
+ 29A    843   0      48    0        8      0           0           207      15           0            
+ 29B    625   0       0    0        0      0           0             0       0           0            
+ 29C   1907   0      94    0        8      0           0             5       0           0            
+ 29D   5670   0      48    0       28      0           0           167       0           0            
+ 29E   4334   0      20    0       12      4           0            26       0           0            
+ 29F   2027  19      33    5        0      0           0            17       0           0            
+ 29G   2486  14     108    0        0      0           0            10       0           0            
+ 29H    530   2      25    0        0      0           0             5       0           0            
+ 29I   5702   2     110    0        0      0           0             1       0           0            
+ 29J   3959   6     213    2        0      0           0             4       0           0            
+ 29K   4804   8      91    1        0      0           0            10       0           0            
+ 2E   23295   0      90    0        0    229           0         12035     144           0            
+ 2W   11777   0      63    0        0      0           0          4169     101           0            
+ 3A   10020   0     190    0        0      0           0          5371      66           0            
+ 3B    8253   0      88    0        0      0           0          2633      56           0            
+ 4A    5695   0       0    0        0      0           0          1825      25           0            
+ 4B   12640   0      79    0        0      0           0          6876      28           0            
+ 4C    7918   0       2    0        0      0           0          7114       7           0            
+ 4D   10196   0      75    0        0      0           0          4265     104           0            
+ 5    13889   0      54    0        0      0           0          1398      52           0            
+ 6    38447   0     431    0        0    315           0          7348      42           0            
+ 7    14976   0     286    0        0      0           0          3428     144           0            
+ 8    10314   5     398    0        0      0           0          2268     143           0            
+ 9     6279   0       0    0        0      0           0          2044      25           0            
+
+The records whose series never had a number, by what DFO wrote
+ evidence_kind       n    
+ not_inspected       91760
+ none_observed        9368
+ presence_unrecorded   416
+ presence_survey       319
+ unknown               139
+ presence_expert       121
+fish recorded present: 856 records in 314 populations at a place
+
+data/nuseds_psf_changes.csv: 5921 records: 4698 the Foundation removed, moved or changed, and why, and 1223 that differ for no stated reason
+ action       reason                                                                                            source                      n   
+ absent       unknown                                                                                           <NA>                         567
+ changed      two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict         1_nuseds_collation.rmd:2953   56
+ moved        no unit in DFO's record: filled in                                                                1_nuseds_collation.rmd:2896 3820
+ moved        two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict         1_nuseds_collation.rmd:2953  231
+ moved        population recorded at two places: moved to the other                                             1_nuseds_collation.rmd:4067   65
+ moved        two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict         1_nuseds_collation.rmd:3102   31
+ moved        population recorded at two places: moved to the other                                             1_nuseds_collation.rmd:3974   30
+ moved        population recorded at two places: moved to the other                                             1_nuseds_collation.rmd:3202   24
+ moved        to 1994 moved to another population and place                                                     1_nuseds_collation.rmd:4396   10
+ moved        to 1994 moved to another population, later years removed                                          1_nuseds_collation.rmd:4275   10
+ moved        place recorded under two ids: moved to the other                                                  1_nuseds_collation.rmd:1353    8
+ moved        two series of one unit at one place: merged into the other, which was then moved to another place 1_nuseds_collation.rmd:2953    6
+ moved        population recorded at two places: moved to the other                                             1_nuseds_collation.rmd:3910    5
+ moved        population recorded at two places: moved to the other, its repeats dropped                        1_nuseds_collation.rmd:3862    2
+ moved        one record moved to the other run of the same river                                               1_nuseds_collation.rmd:4434    1
+ moved        population recorded at two places: moved to the other                                             1_nuseds_collation.rmd:3742    1
+ moved        population's name does not match the place: moved to the population that does                     1_nuseds_collation.rmd:4025    1
+ removed      two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict         1_nuseds_collation.rmd:2953  351
+ removed      no number, and the series merged into this one has a record for the year                          1_nuseds_collation.rmd:3277   10
+ removed      population recorded at two places: moved to the other, its repeats dropped                        1_nuseds_collation.rmd:3862    7
+ removed      replaced by the series moved to this population and place                                         1_nuseds_collation.rmd:4398    7
+ removed      repeats another population's series at the same place                                             1_nuseds_collation.rmd:4151    5
+ removed      repeats the same population's series at another place                                             1_nuseds_collation.rmd:3883    5
+ removed      two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict         1_nuseds_collation.rmd:3102    5
+ removed      its one estimate conflicts with the series it repeats                                             1_nuseds_collation.rmd:3212    2
+ removed      no number, and the series merged into this one has a record for the year                          1_nuseds_collation.rmd:3834    2
+ removed      to 1994 moved to another population, later years removed                                          1_nuseds_collation.rmd:4275    2
+ removed      its one estimate conflicts with the series it repeats                                             1_nuseds_collation.rmd:3945    1
+ unit_differs unknown                                                                                           <NA>                         656
+what moved: population 290, place 151, unit filled 3853, unit another 677, unit blank there 0 (a record can do more than one)
+estimate not the largest of its own counts: 56, of them 0 in another class
+
+The unknown ones
+ class        species dated_2025 has_number n  
+ absent       Chinook FALSE      FALSE        5
+ absent       Chinook  TRUE      FALSE       28
+ absent       Chinook  TRUE       TRUE        7
+ absent       Chum    FALSE      FALSE       73
+ absent       Chum    FALSE       TRUE       48
+ absent       Chum     TRUE      FALSE      107
+ absent       Chum     TRUE       TRUE        8
+ absent       Coho    FALSE      FALSE       71
+ absent       Coho    FALSE       TRUE        3
+ absent       Coho     TRUE      FALSE      113
+ absent       Coho     TRUE       TRUE       13
+ absent       Pink    FALSE      FALSE       25
+ absent       Pink    FALSE       TRUE        2
+ absent       Pink     TRUE      FALSE       26
+ absent       Pink     TRUE       TRUE        9
+ absent       Sockeye FALSE      FALSE        1
+ absent       Sockeye  TRUE      FALSE       23
+ absent       Sockeye  TRUE       TRUE        5
+ unit_differs Chinook FALSE       TRUE       42
+ unit_differs Chum    FALSE      FALSE       84
+ unit_differs Chum    FALSE       TRUE       54
+ unit_differs Coho    FALSE      FALSE      214
+ unit_differs Coho    FALSE       TRUE      145
+ unit_differs Pink    FALSE      FALSE       53
+ unit_differs Pink    FALSE       TRUE       45
+ unit_differs Sockeye FALSE      FALSE       18
+ unit_differs Sockeye FALSE       TRUE        1
+series with an absent record before 2025: 94
+absent, in a series whose every number is in a record DFO has created or updated since: 2 (COLVIN CREEK)
+removed records whose number differs from the one kept for the unit, place and year, in a series not summed: 30 (24 by the one-series rule)
+ act_id   species year waterbody      removed kept  line
+ 66069278 Coho    1998 KINGCOME RIVER 12850    3150 2953
+ 785944   Sockeye 1985 TATSATUA CREEK 12700   13093 4398
+ 785945   Sockeye 1986 TATSATUA CREEK 11368   11446 4398
+ 785950   Sockeye 1991 TATSATUA CREEK  8231    8381 4398
+ 98101575 Chum    1998 KINGCOME RIVER  7000    1000 2953
+ 785949   Sockeye 1990 TATSATUA CREEK  5706    5736 4398
+ 10016878 Chum    1996 CAYUSE CREEK    3250     150 2953
+ 785946   Sockeye 1987 TATSATUA CREEK  2649    2794 4398
+ 20783704 Chum    1995 TAALTZ CREEK    2000    8000 2953
+ 55888524 Coho    1996 SEYMOUR RIVER   1000    4000 2953
+units that differ with no move of population or place
+ species full_cu_in psf_unit waterbody                  n 
+ Coho    CO-27      CO-30    KISKOSH CREEK              99
+ Coho    CO-27      CO-30    MISSED CREEK               73
+ Chum    CM-21      CM-23    COLLISON BAY CREEK         70
+ Coho    CO-23      CO-24    EAST NARROWS DOLPHIN CREEK 70
+ Coho    CO-23      CO-24    COLLISON BAY CREEK         61
+ Chum    CM-18      CM-19    OTTY CREEK                 54
+ Chinook CK-70      CK-73    BIG SALMON RIVER           42
+ Pink    PKE-05     PKE-06   FIFER COVE CREEK           35
+ Pink    PKO-12     PKO-13   FIFER COVE CREEK           35
+ Pink    PKE-10     PKE-11   COLLISON BAY CREEK         28
+ Coho    CO-17      CO-18    HESQUIAT HARBOUR #3 CREEKS 22
+ Sockeye SER-17     SER-16   FIFER COVE CREEK           19
+ Chum    CM-44      CM-45    KOIDERN RIVER              14
+ Coho    CO-43      CO-41    NAHLIN RIVER               11
+ Coho    CO-42      CO-41    TATSATUA CREEK              7
+ Coho    CO-43      CO-41    DUDIDONTU RIVER             6
+ Coho    CO-42      CO-41    HACKETT RIVER               4
+ Coho    CO-47      CO-05    ANDERSON CREEK CHANNEL      4
+ Coho    CO-42      CO-41    LITTLE TRAPPER LAKE         2
+
+Fraser coho (an FWA watershed code on the Fraser): 8658 records in 267 populations
+ class        records
+ same         8514   
+ removed         6   
+ moved         123   
+ changed         1   
+ unit_differs    4   
+ no_number      10   
+ class        reason                                                                                            n 
+ moved        no unit in DFO's record: filled in                                                                69
+ moved        population recorded at two places: moved to the other                                             35
+ moved        two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict         13
+ moved        two series of one unit at one place: merged into the other, which was then moved to another place  6
+ removed      two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict          5
+ unit_differs unknown                                                                                            4
+ changed      two series of one unit at one place: merged, summed, or dropped as a repeat or a conflict          1
+ removed      no number, and the series merged into this one has a record for the year                           1
+
+The five upper Fraser populations of research/coho_upper_fraser.md
+ pop_id waterbody                    year full_cu_in evidence_kind   estimate class     psf_estimate psf_quality
+ 1812   NECHAKO RIVER                2004 CO-48      presence_survey  NA      no_number  NA          <NA>       
+ 2487   SWIFT RIVER                  2000 <NA>       not_inspected    NA      no_number  NA          <NA>       
+ 287    AHBAU CREEK                  2001 CO-48      count             6      same        6          Medium-Low 
+ 287    AHBAU CREEK                  2003 CO-48      not_inspected    NA      same       NA          Unknown    
+ 44756  NAZKO RIVER                  1999 CO-48      presence_survey   0      same        0          Low        
+ 44756  NAZKO RIVER                  2000 CO-48      not_inspected    NA      same       NA          Unknown    
+ 44756  NAZKO RIVER                  2001 CO-48      count             6      same        6          Medium-Low 
+ 44756  NAZKO RIVER                  2003 CO-48      not_inspected    NA      same       NA          Unknown    
+ 44756  NAZKO RIVER                  2004 CO-48      not_inspected    NA      same       NA          Unknown    
+ 45985  WEST ROAD (BLACKWATER) RIVER 1996 CO-48      count           100      same      100          Unknown    
+ 45985  WEST ROAD (BLACKWATER) RIVER 1999 CO-48      presence_survey   0      same        0          Low        
+ 45985  WEST ROAD (BLACKWATER) RIVER 2000 CO-48      not_inspected    NA      same       NA          Unknown    
+ 45985  WEST ROAD (BLACKWATER) RIVER 2001 CO-48      none_observed    NA      same       NA          Low        
+ 45985  WEST ROAD (BLACKWATER) RIVER 2003 CO-48      not_inspected    NA      same       NA          Unknown    
+
+The crosswalk (salmonwatersheds/decoders at 0aa68d83): 495 rows with a unit, 431 units
+units with no designatable unit: CK-77, PKO-2, SEL-9-xx, SEL-18-10, SEL-21-2-LW, SEL-21-10
+units with a COSEWIC status: 65
+units in more than one designatable unit: 18
+ u      designatable_units                     
+ CM-22  CM12 CM15                              
+ CM-4   CM02 CM04 CM10                         
+ PKE-1  PE01 PE02                              
+ PKE-13 PE21 PE22 PE23 PE24 PE25               
+ PKE-4  PE03 PE04 PE05                         
+ PKE-5  PE11 PE13                              
+ PKE-6  PE12 PE14                              
+ PKE-7  PE15 PE16 PE19                         
+ PKE-8  PE17 PE18                              
+ PKO-1  PO01 PO02 PO03 PO04 PO05 PO06 PO07 PO08
+ PKO-16 PO25 PO26                              
+ PKO-19 PO29 PO30 PO31 PO32 PO33               
+ PKO-8  PO12 PO19 PO20                         
+ SER-16 SE036 SE037                            
+ SER-18 SE039 SE040                            
+ SER-22 SE044 SE045 SE046 SE047                
+ SER-8  SE025 SE026 SE028                      
+ SER-9  SE027 SE029                            
+
+Records by species
+ species one designatable unit several designatable units no designatable unit unit not in the crosswalk no unit in NuSEDS
+ Chinook 30693                     0                        0                   469                      26092            
+ Chum    73768                 12541                        0                   672                      13990            
+ Coho    98501                     0                        0                     0                      10604            
+ Pink    32840                 28063                      253                     5                      23540            
+ Sockeye 33453                  5980                        0                  3450                      25107            
+
+Populations by species (a population is counted under each unit it carries)
+ species one designatable unit several designatable units no designatable unit unit not in the crosswalk no unit in NuSEDS populations
+ Chinook  723                    0                         0                   12                        1133              1868       
+ Chum    1231                  201                         0                   21                         437              1890       
+ Coho    1788                    0                         0                    0                         294              2082       
+ Pink    1093                  951                        13                    1                         950              1831       
+ Sockeye  803                  205                         0                   86                         988              2082       
+units NuSEDS carries that the crosswalk lacks: CK-9002, CK-9004, CK-9005, CK-9006, CK-9007, CK-9008, CM-9004, PKE-9005, SEL-01-01, SEL-03-07, SEL-03-xx, SEL-06-04, SEL-06-05, SEL-06-06, SEL-06-18, SEL-07-02, SEL-13-xx, SEL-21-02, SEL-21-11, SEL-21-13, SEL-23-01, SEL-24-01, SEL-24-06, SER-05, SER-06
+
+The five upper Fraser populations' units
+ pop_id waterbody                    u     joined                cuname          du_number DU_name       COSEWIC_status last_assessed
+ 287    AHBAU CREEK                  CO-48 one designatable unit Interior Fraser CO05      Middle Fraser Threatened     2016         
+ 1812   NECHAKO RIVER                CO-48 one designatable unit Interior Fraser CO05      Middle Fraser Threatened     2016         
+ 2487   SWIFT RIVER                  <NA>  no unit in NuSEDS     <NA>            <NA>      <NA>          <NA>           <NA>         
+ 44756  NAZKO RIVER                  CO-48 one designatable unit Interior Fraser CO05      Middle Fraser Threatened     2016         
+ 45985  WEST ROAD (BLACKWATER) RIVER CO-48 one designatable unit Interior Fraser CO05      Middle Fraser Threatened     2016         
