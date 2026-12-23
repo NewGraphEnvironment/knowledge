@@ -1,5 +1,26 @@
 # Changelog
 
+## knowledge (development version)
+
+- The upper Fraser coho records hold our own 2025 eDNA, and the records
+  behind three groups outside `link`’s coho range are read against their
+  sources
+  ([\#289](https://github.com/NewGraphEnvironment/knowledge/issues/289)).
+  None of the 21 samples detected coho, and only two had a passed
+  control, so the rest are called untested rather than negative. The
+  1976 Ocock Lake record is now doubtful, because its own report lists
+  no coho. `research/coho_upper_fraser.md` has the detail; the range
+  itself is not changed.
+- Our published NuSEDS records are compared with the Pacific Salmon
+  Foundation’s cleaned version
+  ([\#285](https://github.com/NewGraphEnvironment/knowledge/issues/285)).
+  The Foundation changed no count in DFO’s own fields, and most of what
+  it leaves out never had a number. `data/nuseds_psf_changes.csv` lists
+  the 4,698 records it removed, moved or changed, each with the reason
+  from its code, and 1,223 that differ for no stated reason, and
+  `data/cu_du_decoder.csv` joins a conservation unit to a designatable
+  unit. `research/nuseds_psf.md` is the write-up.
+
 ## knowledge 0.20.4
 
 - The outcomes article says which half of a failing check failed, and
