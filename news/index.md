@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.20.6
 
 - The tuning’s scorer drops a log fished area that takes one value
   within every watershed group, whatever those values are
