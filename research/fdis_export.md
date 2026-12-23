@@ -1,12 +1,14 @@
 # FDIS electrofishing export: contents, defects, and what it adds
 
-**Verified:** 2026-12-22 (passes, medians); 2026-12-15 (seen fish, classes and no-fish sites, #403); 2026-12-13 (fresh
-bcfishobs load, #384); 2026-12-07 (workbook catch, effort, labels, #394); 2026-12-06 (workbooks, #346, #333);
-2026-12-05 (code and tables, #266). · **Issues:** #18 (built from), #56 (published), #35,
-#91, #121, #225, #23, #231, #214, #245, #266, #346, #333, #345, #381, #384, #386, #387, #391, #402, #403, #431, #470,
+**Verified:** 2026-12-23 (v3 uploaded, #219); 2026-12-22 (passes, medians); 2026-12-15 (seen fish, classes and
+no-fish sites, #403); 2026-12-13 (fresh bcfishobs load, #384); 2026-12-07 (workbook catch, effort, labels, #394);
+2026-12-06 (workbooks, #346, #333); 2026-12-05 (code and tables, #266). · **Issues:** #18 (built from), #56 (published),
+#35, #91, #121, #225, #23, #231, #214, #245, #266, #346, #333, #345, #381, #384, #386, #387, #391, #402, #403, #431, #470,
+#219,
 NewGraphEnvironment/link#284 (consumer) · **Produced by:** direct reads of `s3://fresh-bc/fdis/` and public BCGW layers;
 `scripts/0230`, `scripts/0240` (logs `scripts/logs/fdis/`), `scripts/0250` and the checks each section names ·
-**Status:** evidence built and published (`knowledge/fdis/v2`; v3 built, not yet uploaded).
+**Status:** evidence built and published (`knowledge/fdis/v3`, uploaded 2026-12-23, #219; `v2` kept for the frozen
+scripts).
 
 ## In brief
 
@@ -30,10 +32,10 @@ Checked 2026-11-01.
 - `s3://fresh-bc/fdis/`: the extract as received (`2020-11-16/`, `2022-03-22-ef-export/`), export queries, FDIS
   data-model documents, `MANIFEST.md5` and `README.md`, the provenance note (tracked source `data/fdis_README.md`).
   Anything not part of the extract is in the bucket's private `archive/fdis/`.
-- `s3://fresh-bc/knowledge/fdis/v2/`: the visit tables built here, as Parquet, with a `manifest.json` of each table's
-  rows, checksum, script, source CSV and commit. `scripts/0299` writes them, and `PULL=TRUE` restores
-  `data/fdis/derived/`. `v1/` predates #35, counting repeated surveys once per copy; `fdis_repeat_surveys` maps its ids
-  to v2's.
+- `s3://fresh-bc/knowledge/fdis/v3/`: the visit tables built here, as Parquet, with a `manifest.json` of each table's
+  rows, checksum, script, source CSV and commit, and a `receipt.json`. `scripts/0299` writes them, and `PULL=TRUE`
+  restores `data/fdis/derived/`. `v2/` is the set before #57's evidence, which the frozen `0291`–`0298` read; `v1/`
+  predates #35, counting repeated surveys once per copy, and `fdis_repeat_surveys` maps its ids to v2's.
 - Both prefixes read without credentials; the bucket does not list, so start from the manifest.
 
 ## Contents and join structure

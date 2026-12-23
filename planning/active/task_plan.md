@@ -126,14 +126,14 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
 
 ## Phase 4: The text and the umbrella follow the decisions
 
-- [ ] Update the text that says v3 is unpublished:
+- [x] Update the text that says v3 is unpublished:
   - `CLAUDE.md`'s `data/fdis/` paragraph, which says v3 "is not yet uploaded" and that `PULL=TRUE` restores only
     `VERSION=v2`
   - `CLAUDE.md`'s FDIS section, which says the visit tables are published under `knowledge/fdis/v2/`
   - `scripts/0299-fdis-publish.R`'s header, which says "v3, unpublished … has not been published"
   - `research/fdis_export.md`
   - any other copy a grep of `research/` and `README.md` finds
-- [ ] Add a `NEWS.md` development heading and a bullet.
+- [x] Add a `NEWS.md` development heading and a bullet.
 - [ ] Edit #219's body: tick its box and record the upload there (date, commit, 16 tables, sha256s matched); the PR
       closes #219.
 - [ ] Record Al's answer on the route (v3 goes up first, from the published build) everywhere the question is held:

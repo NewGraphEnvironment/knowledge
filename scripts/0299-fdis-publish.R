@@ -7,7 +7,7 @@
 #   - The Province agreed (2026-10-16) to the FDIS extract being public provided it carries a
 #     note of when and from where it was received. The extract stays as received under
 #     s3://fresh-bc/fdis/; data/fdis_README.md is the tracked source of its README.
-#   - The tables built from it are ours, so they go under s3://fresh-bc/knowledge/fdis/v2/ (named
+#   - The tables built from it are ours, so they go under s3://fresh-bc/knowledge/fdis/<version>/ (named
 #     by producer, versioned like discharge/fwa/v1/ so a consumer can pin one). The bucket does
 #     not list, so readers start from manifest.json. A change to a table's columns or meaning
 #     is a new version, never an overwrite of the last: the manifest records each table's schema, and
@@ -16,9 +16,9 @@
 #   - v2 (#35): 0230 keeps one copy of a survey loaded under several collection ids, so every table
 #     has fewer rows, and ch_mad_visits and ch_rule_visits lose `dup_of`. v1 stays as published.
 #     v2 also carries fdis_repeat_surveys, the crosswalk from a v1 site_visit to the copy kept.
-#   - v3, unpublished, also places the visits with fresh's snap and the 1:50k code (#91): fdis_sites
+#   - v3, uploaded 2026-12-23 (#219), also places the visits with fresh's snap and the 1:50k code (#91): fdis_sites
 #     gains snap_method, snap_confirmed, snap_moved and nearest_distance_m, and its blue_line_key,
-#     measure, distance and flags are the new placement's. v3 has not been published, so no bump.
+#     measure, distance and flags are the new placement's. A change to its tables is now a v4.
 #     fdis_sites also gains each visit's fished span, upstream_route_measure and flag_span_capped (#23, #231).
 #     It also carries the passes (#225): fdis_passes and fdis_pass_catch, one row per pass of a kept visit and one per
 #     pass and species code caught, written by 0240 from 0230's passes.rds and pass_catch.rds. And the counts by age
