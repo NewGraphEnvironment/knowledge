@@ -114,3 +114,40 @@ Rows 1 and 2 do not wait on each other. `link` issue 490 runs on link's own back
   kept (contents equal). `ONLY=passes 0240` wrote the four pass and age CSVs only.
 - `0290`, `0294` and `0296` ran clean; their ledgers (`scripts/logs/habitat/20261223_*_build_ledger.csv`) are
   byte-identical to the 2026-12-05 run's (`command cmp`), including `0294`'s 132 ambiguous placements.
+
+## Phase 2: v3 written locally (2026-12-23, the reference the upload is checked against)
+
+`0299` (local, `VERSION=v3`) wrote all 16 tables through `knw_publish()`'s column-by-column check, 15:46:53 to
+15:57:35 UTC (most of it the receipt's table fingerprints). Every row count equals the 2026-12-05 write (#365's archived
+`findings.md`). Manifest: `id` `knowledge/fdis/v3`, `supersedes` `knowledge/fdis/v2`, `published_from_commit` `12f0bc2`
+(a commit on `main`), each table with its schema, columns and source CSV's sha256.
+
+| table | rows | bytes | sha256 |
+|---|---|---|---|
+| fdis_sites | 51,587 | 3,168,044 | `813aecda2a6949538329d5ef7fd0d6c8190082e890503c6f1c84be02c81b0832` |
+| fdis_repeat_surveys | 1,517 | 23,679 | `7ae28f1d9cd70aadfa399182b97d48e0905355d545fdb50dccf06cb87c30bce4` |
+| visits_link | 45,529 | 6,460,102 | `148f344ceb10cec64123cd562a9d5b3cf38edd2e4160d0fa3464803c79c96c00` |
+| visits_species | 500,819 | 514,519 | `06d83b655ef6385e811e5b0742cad9d2c1b0cd87af02dd5413a7e921591e1d0c` |
+| walks | 775,488 | 6,026,130 | `01d115ff8cda18b50a7fd8b7198556b5804f56513904d3db6a39517c1319c53c` |
+| bcfishobs_fdis_match | 212,680 | 4,162,869 | `7d60d5aa686dff2a08b2f655374a391c1207641d1503ac9f36f50f6ad4543303` |
+| access_check | 2,193 | 31,425 | `1dca4ecff46616e3dcf6886ad13e8bf8f41679ccf4832914adf1011c0fcb50b9` |
+| bt_use_visits | 29,399 | 1,395,037 | `a0dc8533729c596dc70c1b6ab20b7ee368211ac54d9db0a25ebebeaf2a348f01` |
+| ch_mad_visits | 24,908 | 1,586,364 | `229f0c650e5e3b1d44f05d8134753a6837f6691c0c73f762d66c399e6bfd6cf8` |
+| ch_rule_visits | 24,908 | 2,242,055 | `1ef1f8686ee9d0a5a3d96f0d179dc12d2350016fa0f428e076f0673b03017870` |
+| ch_rule_walks | 439,509 | 2,069,887 | `df17e03f9f3e64407d6bcaa930a34146182880a56f4fc9bb1ff5703c2a7eaccb` |
+| fdis_passes | 61,388 | 1,057,643 | `7f94bbba6dea00c41c12f94fa396891d66ea7dca6a29b0bb5268cdd11903c2d6` |
+| fdis_pass_catch | 73,567 | 697,297 | `5c41b92b72443565c35e180dc116ca37d3d7cb402239ad9fa2037249345a11f7` |
+| fdis_catch_age | 66,015 | 433,880 | `898e4edd1531edfbfc275dd8bbf200aa59ccf6c159f77cacb7e0f4e37fdfb4f0` |
+| fdis_pass_catch_age | 75,273 | 718,502 | `a5ff8bcfc9503b2056d0e6432da6377c9ffe838b9bfe665c82c1e7f60cee2ff3` |
+| fdis_age_codes | 126 | 4,098 | `57a38d9d6f05aca3a45fb65084d36376d3d79f8dc6de4ee479fc8003ed22af7e` |
+
+Receipt (`receipt.json`): output `fdis`; `inputs.evidence.version_id`
+`c746c582…;6a2e28f1…;2e0f0f41…` (the visit tables' md5s, a build from before receipts); `inputs.fdis_export.sha256`
+`caf35eb3…` (`data/fdis/MANIFEST.md5`); `recipe_id` `466aada7…`. On 2026-12-05 it was `857e6150…`: the recipe carries the
+commit it was built at, so a write at another commit has another `recipe_id`.
+
+README: the bucket's `fdis/README.md` (synced to `data/fdis/README.md`) and `data/fdis_README.md` differ only in "Built
+from it": the tracked copy describes `<version>/`, adds the `v3` paragraph written for this upload (passes, age tables,
+null age codes) and names `v2` and `v1` as the earlier releases. The provenance note above it, when and from where the
+extract was received, is the same. `PUBLISH=TRUE` uploads the tracked copy, as designed, so the bucket note gains the v3
+paragraph; this branch does not edit it.

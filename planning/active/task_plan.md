@@ -89,20 +89,20 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
 
 ## Phase 2: Write v3 locally and read it
 
-- [ ] `Rscript scripts/0299-fdis-publish.R` (local, `VERSION=v3` by default). All 16 tables must pass `knw_publish()`'s
+- [x] `Rscript scripts/0299-fdis-publish.R` (local, `VERSION=v3` by default). All 16 tables must pass `knw_publish()`'s
       column-by-column check.
-- [ ] Compare all 16 tables' row counts with the 2026-12-05 write (#365's archived `findings.md`), from `fdis_sites`
+- [x] Compare all 16 tables' row counts with the 2026-12-05 write (#365's archived `findings.md`), from `fdis_sites`
       51,587 to `fdis_age_codes` 126. On any difference, stop and put it under the Open decisions section.
-- [ ] Read `data/fdis/publish/manifest.json`:
+- [x] Read `data/fdis/publish/manifest.json`:
   - 16 tables, each with its schema
   - `published_from_commit`, a commit on `main`
   - each source CSV's sha256
-- [ ] Read `receipt.json`:
+- [x] Read `receipt.json`:
   - the evidence is named by the visit tables' md5s, `c746c582…;6a2e28f1…;2e0f0f41…` (a build from before receipts)
   - the FDIS extract is named by its `MANIFEST.md5`
-- [ ] Compare the bucket's `fdis/README.md` (the copy `0230`'s sync puts at `data/fdis/README.md`) with
+- [x] Compare the bucket's `fdis/README.md` (the copy `0230`'s sync puts at `data/fdis/README.md`) with
       `data/fdis_README.md`, which `PUBLISH=TRUE` uploads in its place.
-- [ ] Record the reading in `findings.md`. It is the reference the upload is checked against:
+- [x] Record the reading in `findings.md`. It is the reference the upload is checked against:
   - each table's rows, bytes and sha256
   - the receipt's evidence and `recipe_id`
   - the README comparison
