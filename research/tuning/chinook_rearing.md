@@ -26,7 +26,7 @@ The baselines register (`inst/method/baselines.csv`) holds 3 rows for chinook re
 |---|---|---|---|---|---|---|
 | rear_gradient_max | 0.0549 | fraction | 0.106.0 | biological | grounded | literature_evidence:12; literature_evidence:40 |
 | rear_channel_width_min | 1.5 | m | 0.106.0 | screening | placeholder | literature_evidence:5; start |
-| rear_mad_min | 0.5 | m3/s | proposed | biological | grounded | literature_evidence:412 |
+| rear_mad_min | 0.5 | m3/s | 0.107.0 | biological | grounded | literature_evidence:412 |
 
 Where link's values appear on this page: `default` and `default_tuned` are link 0.78.1's, the build the tuning scored; a baselines row is link's `default` at the version it names, or `proposed`, in no release.
 
@@ -104,7 +104,7 @@ The timing table (`data/life_history_timing.csv`) holds 14 chinook rows, none of
 | UFRA | migration | 04-01 | 08-10 | bradford_taylor2023Diversityfreshwater; cosewic2018COSEWICAssessment; fisheriesandoceanscanadaNuSEDSNewSalmon |
 | UFRA | spawning | 08-11 | 09-05 | fisheriesandoceanscanadaNuSEDSNewSalmon; candy_etal2002discussionpaper |
 
-Which season of flow a rearing rule should read: the timing table sets no rearing window, and the late-summer windows tried beside MAD on chinook rearing did not beat it (#226; `data/tune/flow_window/ch_rear_verdict.csv` and `research/chinook_window_flow.md`), so the rule stays on MAD. The baselines register proposes a MAD floor of 0.5 m³/s for link's `default` (#139), below the tuned 0.75; moving `default` to MAD is link's decision, taken deliberately. The figures this page lacks are #398; `README.md` lists every tuned key and links the pages generated so far.
+Which season of flow a rearing rule should read: the timing table sets no rearing window, and the late-summer windows tried beside MAD on chinook rearing did not beat it (#226; `data/tune/flow_window/ch_rear_verdict.csv` and `research/chinook_window_flow.md`), so the rule stays on MAD. link's `default` holds a MAD floor of 0.5 m³/s from link 0.107.0 (the baselines register, #139), below the tuned 0.75, and at that version still sizes rearing by width; moving `default` to MAD is link's decision, taken deliberately. The figures this page lacks are #398; `README.md` lists every tuned key and links the pages generated so far.
 
 ## Specification
 
@@ -167,15 +167,15 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `data/compare/CH_rear_checks.csv` | all | `dcf78338fc1285c38df188b7fd93c305` |
 | `inst/method/checks.csv` | all | `ed487a6ed0d7e40effed38b74afbe2de` |
 | `inst/method/settings.csv` | all | `ae2aeb8b966af6f543fb0466684dc6ec` |
-| `R/tuning_report.R` | all | `03da83f093fc8f373d5b02a693d42a2e` |
+| `R/tuning_report.R` | all | `3b087461b853f80e82f2cbaa9fdf94fd` |
 | `R/checks_register.R` | all | `40000c532d0c2b9c2fd66112458fd739` |
 | `R/rows_md5.R` | all | `6b6f03af4705a945a7e14ae305cd8ee8` |
 | `data/thresholds.csv` | CH rear | `9713d24bf73b19160f7bfa5f600b116f` |
-| `inst/method/baselines.csv` | CH rear | `8d82bc94b803bb2334739d6061f99ae8` |
+| `inst/method/baselines.csv` | CH rear | `705224ee2853021ebbd420b6d44005cc` |
 | `data/compare/floodplain.csv` | all | `2633d66add63f3e145dd1d622f15e72b` |
 | `vignettes/tuning-chinook-rearing.Rmd` | exists | `yes` |
 | `data/life_history_timing.csv` | CH rows | `ee903be759e4cab67aaca35daad9f73f` |
 | `data/literature_evidence.csv` | rows 12, 37, 40, 45, 50, 57, 120, 403, 412 | `312613d177deecf743e43228bf4fe389` |
 | `data/tune/flow_window/ch_rear_verdict.csv` | all | `ff942ad2008dd214488a6fdffa1916ec` |
 | `inst/vignette-data/chinook_rearing.rds` | all | `0d55d3afe8a76fa685f111564ad76ea3` |
-| `research/tuning/blocks/chinook_rearing.yml` | all | `4492a5fcaa02b0b092d0bb02cf983441` |
+| `research/tuning/blocks/chinook_rearing.yml` | all | `d1df2cd198a8ea7be643ad14a06950d9` |

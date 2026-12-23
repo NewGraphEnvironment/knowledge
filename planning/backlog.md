@@ -315,13 +315,13 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 51 | #451 | 70: `research/chinook_stream_size.md` and `research/thermal_requirements.md` re-verified (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/461 | AC | — | sonnet |
 | - [x] 52 | #431 | 71: `research/fdis_export.md` consolidated (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/460 | Y | 43 | sonnet |
 | - [x] 53 | #452 | 72, 73: a build checks an upload's file is on disk; `fraser`'s 68 scans OCRed (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/472 | W | 50 | sonnet |
-| - [ ] 54 | #453 | 36: upper Fraser coho records (2 issues; left unplaced at move 25's gate) | open | P | 26, 27, 28 | opus |
+| - [x] 54 | #453 | 36: upper Fraser coho records (2 issues; left unplaced at move 25's gate) | done: https://github.com/NewGraphEnvironment/knowledge/pull/508 | P | 26, 27, 28 | opus |
 | - [ ] 55 | #465 | 74: evidence rows: row 1027's note and the coho follow-ups (2 issues) | open | AD | — | opus |
-| - [ ] 56 | #449 | 76: `0220`'s stamp on the parser's own files (1 issue) | open | Y | — | sonnet |
+| - [x] 56 | #449 | 76: `0220`'s stamp on the parser's own files (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/478 | Y | — | sonnet |
 | - [x] 57 | #447 | 77: `0150` holds the PDF reader on build and update (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/479 | W | — | sonnet |
 | - [x] 58 | #448 | 78: low flow on segments (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/481 | Q | — | fable then opus |
 | - [x] 59 | #1 | 79: the planning-method article (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/488 | R | 27 | opus |
-| - [ ] 60 | #466 | 75: the articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article (2 issues) | open | R | 27 | opus |
+| - [x] 60 | #466 | 75: the articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/480 | R | 27 | opus |
 | - [x] 61 | #489 | 80: the evidence gate reads ranges across a line, files still to download and the thermal file (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/497 | AD | — | opus |
 | - [ ] 62 | #490 | 81: `research/flow_requirements.md` consolidated, `research/fdis_export.md`'s pass range (2 issues) | open | AE | — | sonnet |
 | - [ ] 63 | #474 | 82: the fixed-effects fit drops a constant column by tolerance (1 issue) | open | AF | — | opus |
@@ -875,7 +875,7 @@ gate batch 34 makes pass. Gate: the topics, BC first; whether the missing PDFs a
 
 ### 36. Upper Fraser coho records
 
-- [ ] Carried by move 54, #453
+- [x] Carried by move 54, #453 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/508)
 
 #289 (our eDNA results as a fourth record set, read from our capture store's open results, and the records behind
 NAZR, FRAN and STUL checked against their sources) and #285 (the Pacific Salmon Foundation's NuSEDS corrections and
@@ -1719,7 +1719,7 @@ and on drafting rows change with it, named here in words. Members: #442, #444.
 
 ### 75. Articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article
 
-- [ ] Carried by move 60, #466
+- [x] Carried by move 60, #466 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/480)
 
 #454 and #455 (both filed 2026-12-17 from move 27, whose pull request adds the outcomes article and edits the
 bibliography script, open at this pass). #454: `data-raw/vignette_bib.R` sets every article's software versions from the
@@ -1747,7 +1747,7 @@ region. Members: #454, #455.
 
 ### 76. `0220`'s stamp on the parser's own files
 
-- [ ] Carried by move 56, #449
+- [x] Carried by move 56, #449 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/478)
 
 #449 (filed 2026-12-16 from move 43): `0220` stamps a group's GeoPackage with the last commit touching the script, all
 of `R/`, the codes table, the seen list and the group's fetch files, so any commit under `R/` moves the stamp and the
