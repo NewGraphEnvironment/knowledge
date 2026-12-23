@@ -172,6 +172,9 @@ Eleven new clashes, no `UNKNOWN`: 54–66, 54–71 (ordered), 55–66 (ordered),
   `UNKNOWN`; the clashes are the eleven the report names, less the two with move 54 and the two with move 60, and
   three of the earlier file's own (44–49, 44–65, 49–65); the scan of the file and the drafts is clean.
 
+- After the pass was written, move 62 merged too (PR #501, 15:14 UTC): #467, #470 and #490 are closed and its row ticked by
+  the merge. The next pass lists them as closed, as it does for any move merged between passes; the clash 62–69 is over.
+
 ## Errors Encountered
 
 | Error | Resolution |

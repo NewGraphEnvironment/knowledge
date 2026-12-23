@@ -2022,8 +2022,8 @@ joining `char` would. A visit's effort and the species it blocks sit in the plac
 load does not reproduce (the provenance track's #246), so the plan says how a change reaches that table without moving a
 placement, and where the corrected table is kept for move 65. It waits on #219's `knowledge/fdis/v3` upload, which the
 owner put first, from the published build (2026-12-22): that build reruns the load's pass tables beside the restored site
-table, so a change merged before it would publish old effort beside new passes with no check to catch it. Move 62 edits the same research file and the load's header comment, and the gradient
-track's #322 adds to that file: whichever merges second brings `main` in. Gate: whether such a haul's effort is counted
+table, so a change merged before it would publish old effort beside new passes with no check to catch it. The gradient track's #322 adds to that research file: whichever merges second
+brings `main` in. Gate: whether such a haul's effort is counted
 once, and whether its rows become one pass or stay as they are; whether "could be anything" blocks every fish species or a list; whether brook trout joins group `char`, which
 would hide bull trout absences and count brook trout as char in the FDIS and workbook evidence tables; whether the bull
 trout rule holds for Dolly Varden too. Members: #499, #277.

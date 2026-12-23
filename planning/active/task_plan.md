@@ -218,7 +218,7 @@ piece as its own issue naming move 69, and places it nowhere in the backlog file
 reads fished area, which repeats on the same rows in 59 of the 67 visits (about 0.1 % of all area fished). A visit's
 effort and the species it blocks sit in the placed site table, which a full rerun of the load does not reproduce (#246),
 so the plan says how a change reaches that table without moving a placement, and where the corrected table is kept for
-move 65. Move 62 edits the same research file and the load's header comment: whichever merges second brings `main` in.
+move 65. The gradient track's #322 adds to that research file: whichever merges second brings `main` in.
 
 **Touches:** `scripts/0230-fdis-load.R`, `R/fdis_passes.R`, `tests/testthat/test-fdis_passes.R`,
 `data/fdis_species_codes.csv`, `R/fdis_species.R`, `tests/testthat/test-fdis_species.R`, `research/fdis_export.md`, and,
