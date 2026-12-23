@@ -637,7 +637,7 @@ and the flag on table-dense reports that were skipped, which `0154` takes from t
 #225 (publish the per-pass electrofishing tables the load already builds: one row per pass, one per pass and species)
 and #214 (archive `fish.rds` with the build and restore it on `PULL=TRUE`, and check whether `0230` rewrites it
 byte-identically). Both act on `0230`'s outputs, which #23 in batch 10 rewrites: one rerun, one archive. Gate: whether
-the per-pass tables join `knowledge/fdis/v3`, which no upload has published yet (#219 owes it), or wait for a v4. A
+the per-pass tables join `knowledge/fdis/v3`, which no upload had published yet (#219 owed it; uploaded 2026-12-23), or wait for a v4. A
 private repo of ours has open work that would read the per-pass tables; the plan reads it before fixing their columns.
 
 **Touches:** `scripts/0230-fdis-load.R`, `R/archive.R`, `scripts/0336-archive.R`, `scripts/0299-fdis-publish.R`,

@@ -86,9 +86,7 @@ mandate; the merge stays with me.
 
 ## Session 2026-12-23, the resume
 
-- Merged origin/main (0.20.5) with no conflict. Of the plan files that moved on main, `0230`'s header and
-  `research/fdis_export.md` changed measured values (passes per visit 2–8 became 2–24; the gradient and width medians,
-  #470) and the rest wording; none touches the lines this branch edits.
+- Merged origin/main (0.20.5) with no conflict.
 - #301's plan-gate answer recorded: link's PMTiles member, option (a).
 - Phase 1 (`a21bdeb9`): bucket empty at v3; crate 0.26.0 already installed, receipt tests clean; restore matched the
   published build; three species ledgers byte-identical to 2026-12-05.
