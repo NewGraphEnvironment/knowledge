@@ -316,7 +316,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 52 | #431 | 71: `research/fdis_export.md` consolidated (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/460 | Y | 43 | sonnet |
 | - [x] 53 | #452 | 72, 73: a build checks an upload's file is on disk; `fraser`'s 68 scans OCRed (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/472 | W | 50 | sonnet |
 | - [x] 54 | #453 | 36: upper Fraser coho records (2 issues; left unplaced at move 25's gate) | done: https://github.com/NewGraphEnvironment/knowledge/pull/508 | P | 26, 27, 28 | opus |
-| - [ ] 55 | #465 | 74: evidence rows: row 1027's note and the coho follow-ups (2 issues) | open | AD | — | opus |
+| - [x] 55 | #465 | 74: evidence rows: row 1027's note and the coho follow-ups (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/504 | AD | — | opus |
 | - [x] 56 | #449 | 76: `0220`'s stamp on the parser's own files (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/478 | Y | — | sonnet |
 | - [x] 57 | #447 | 77: `0150` holds the PDF reader on build and update (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/479 | W | — | sonnet |
 | - [x] 58 | #448 | 78: low flow on segments (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/481 | Q | — | fable then opus |
@@ -325,7 +325,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 61 | #489 | 80: the evidence gate reads ranges across a line, files still to download and the thermal file (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/497 | AD | — | opus |
 | - [x] 62 | #490 | 81: `research/flow_requirements.md` consolidated, `research/fdis_export.md`'s pass range (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/501 | AE | — | sonnet |
 | - [x] 63 | #474 | 82: the fixed-effects fit drops a constant column by tolerance (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/502 | AF | — | opus |
-| - [ ] 64 | #463 | 83: the public sweep's GitHub hits (1 issue) | open | AB | — | sonnet |
+| - [x] 64 | #463 | 83: the public sweep's GitHub hits (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/503 | AB | — | sonnet |
 | - [ ] 65 | #491 | 46: the retune on link's current builds, with the exception and rainbow trout remainders (4 issues; left unplaced at move 8's gate) | **waiting** on link's province-wide builds at its current tokens (its minimal bundle on wet's filled discharge and its full `default` build) and on the provenance track's #162 landing | E | — | fable then opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
@@ -1686,7 +1686,7 @@ named here in words, the run logs
 
 ### 74. Evidence table: row 1027's note, the coho follow-ups
 
-- [ ] Carried by move 55, #465
+- [x] Carried by move 55, #465 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/504)
 
 #442 (filed 2026-12-15 by the review of #412): data row 1027's note (Bradford and Heinonen 2008) gives Q50's
 coefficient of variation from ten years of gauging as about 36 %, where the page prints 3 to 6 % across a line break;
@@ -1867,7 +1867,7 @@ umbrella: one issue, no umbrella filed. Members: #474.
 
 ### 83. The public sweep's GitHub hits
 
-- [ ] Carried by move 64, #463
+- [x] Carried by move 64, #463 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/503)
 
 #463 (filed 2026-12-18): the public sweep's GitHub mode exits 1 on older issue and pull request text, its real hits (a
 private repository, a report repository's project name, the report template's name, a machine name) among 15 false

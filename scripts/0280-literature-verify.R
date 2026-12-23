@@ -7,6 +7,15 @@
 #   EVIDENCE=<csv> REGISTRY=<csv> QUOTED="<md> ..." LOG=<csv> to check draft tables or
 #   research files without touching the committed logs (the registry log is LOG with
 #   "_ip_registry" before ".csv", the research log LOG with "_research")
+#   ONLY=research LOG=<csv> [QUOTED="<md> ..."] checks the research files' quotes alone (#444):
+#   it reads the tables and resolves keys as the full run does, and skips the evidence rows,
+#   the registry quotes, the model links, the timing sources, link's species and the coverage,
+#   thermal, flow and access grids. It writes only the research log and exits 1 when a research
+#   file fails (any status but verified_text or verified_ocr, its form's included), or when the
+#   tables or Zotero cannot be read, as the full run would. It refuses before any work with no
+#   LOG (the day's committed _research log would be overwritten with a subset) and with QUOTED
+#   set but empty (it would check nothing); QUOTED
+#   unset checks the default list. Any ONLY but research refuses (ONLY= empty reads as unset).
 #
 # WHY: the table is hand-built, much of it ported from another review, and a
 # quote that is not in its source is worse than no quote. A row passes only when:
@@ -67,6 +76,21 @@
 #         Exits non-zero when any row, registry quote, model link, timing source,
 #         coverage cell, thermal cell, flow cell or access cell fails.
 # ---------------------------------------------------------------------------
+only <- Sys.getenv("ONLY")
+if (!only %in% c("", "research")) {
+  stop("ONLY=", only, " is not a mode: ONLY=research checks the research files' quotes alone, ",
+       "and ONLY unset runs every check", call. = FALSE)
+}
+research_only <- identical(only, "research")
+if (research_only && !nzchar(Sys.getenv("LOG"))) {
+  stop("ONLY=research needs LOG=<csv>: without it the day's committed research log would be ",
+       "overwritten with a subset", call. = FALSE)
+}
+if (research_only && !is.na(Sys.getenv("QUOTED", unset = NA)) && !nzchar(trimws(Sys.getenv("QUOTED")))) {
+  stop("ONLY=research with QUOTED set but empty would check nothing: name the research files, ",
+       "or leave QUOTED unset for the default list", call. = FALSE)
+}
+
 pkgload::load_all(quiet = TRUE)   # the source tree, not an installed copy
 
 group_id <- Sys.getenv("GROUP_ID", "4733734")
@@ -93,10 +117,13 @@ COVERAGE <- list(
 # also holds species link does not model: the modelled ones and the paused ones, which keep their class and return. A
 # species' cell is met by any row bearing on that parameter: a value, a qualitative statement, or a `none` row
 # saying what was searched. A standard for FISH, SALMON or SALMONIDS fills no species' cell.
-link_cfg <- link::lnk_config("default")
-ACCESS <- list(species = unique(c(link_cfg[["species"]], link_cfg[["species_paused"]])), parameter = "access_gradient_max")
-if (!length(link_cfg[["species"]]) || anyNA(ACCESS$species) || any(!nzchar(ACCESS$species))) {
-  stop("link::lnk_config(\"default\") names no modelled species, or a blank one", call. = FALSE)
+if (!research_only) {
+  link_cfg <- link::lnk_config("default")
+  ACCESS <- list(species = unique(c(link_cfg[["species"]], link_cfg[["species_paused"]])),
+                 parameter = "access_gradient_max")
+  if (!length(link_cfg[["species"]]) || anyNA(ACCESS$species) || any(!nzchar(ACCESS$species))) {
+    stop("link::lnk_config(\"default\") names no modelled species, or a blank one", call. = FALSE)
+  }
 }
 
 # A cell is a water-temperature limit or a degree-day total for one life stage. A valued
@@ -493,46 +520,49 @@ check_row <- function(r) {
   fail("quote_not_found", paste(basename(res$files), collapse = "; "))
 }
 
-res <- lapply(seq_len(nrow(ev)), function(i) check_row(ev[i, ]))
-out <- data.frame(
-  data_row = seq_len(nrow(ev)), species_code = ev$species_code, parameter = ev$parameter,
-  variable = ev$variable, metric = ev$metric, citation_key = ev$citation_key, model_id = ev$model_id,
-  quote_source = ev$quote_source,
-  status = vapply(res, `[[`, "", "status"),
-  pdf_file = vapply(res, function(x) as.character(x$file), ""),
-  pdf_pages = vapply(res, function(x) as.character(x$pages), ""))
-PASS <- c("none_row", "verified_text", "verified_table", "verified_ocr", "verified_abstract")
-pass <- out$status %in% PASS
-
-# --- the IP model registry ----------------------------------------------------
-# A registry quote is checked as a cited evidence row with no value: same key
+# A registry or research quote is checked as a cited evidence row with no value: same key
 # resolution, same matcher, same statuses.
 quote_row <- function(key, quote, quote_source) {
   list(kind = "registry", citation_key = key, quote = quote, quote_source = quote_source,
        variable = NA, value_min = NA, value_max = NA)
 }
-reg_checks <- rbind(
-  data.frame(data_row = seq_len(nrow(reg)), quote_of = rep("flow", nrow(reg)), key = reg$citation_key,
-             quote = reg$quote, quote_source = reg$quote_source),
-  data.frame(data_row = seq_len(nrow(reg)), quote_of = rep("validation", nrow(reg)),
-             key = ifelse(is.na(reg$validation_citation_key), reg$citation_key,
-                          reg$validation_citation_key),
-             quote = reg$validation_quote, quote_source = reg$validation_quote_source)
-)
-reg_checks <- reg_checks[!is.na(reg_checks$quote), ]
-reg_res <- lapply(seq_len(nrow(reg_checks)), function(i) {
-  with(reg_checks[i, ], check_row(quote_row(key, quote, quote_source)))
-})
-reg_out <- data.frame(
-  data_row = reg_checks$data_row, model_id = reg$model_id[reg_checks$data_row],
-  species_code = reg$species_code[reg_checks$data_row],
-  life_stage = reg$life_stage[reg_checks$data_row], quote_of = reg_checks$quote_of,
-  citation_key = reg_checks$key, quote_source = reg_checks$quote_source,
-  status = vapply(reg_res, `[[`, "", "status"),
-  pdf_file = vapply(reg_res, function(x) as.character(x$file), ""),
-  pdf_pages = vapply(reg_res, function(x) as.character(x$pages), ""))
-reg_out <- reg_out[order(reg_out$data_row, reg_out$quote_of), ]
-reg_pass <- reg_out$status %in% PASS
+
+PASS <- c("none_row", "verified_text", "verified_table", "verified_ocr", "verified_abstract")
+if (!research_only) {
+  res <- lapply(seq_len(nrow(ev)), function(i) check_row(ev[i, ]))
+  out <- data.frame(
+    data_row = seq_len(nrow(ev)), species_code = ev$species_code, parameter = ev$parameter,
+    variable = ev$variable, metric = ev$metric, citation_key = ev$citation_key, model_id = ev$model_id,
+    quote_source = ev$quote_source,
+    status = vapply(res, `[[`, "", "status"),
+    pdf_file = vapply(res, function(x) as.character(x$file), ""),
+    pdf_pages = vapply(res, function(x) as.character(x$pages), ""))
+  pass <- out$status %in% PASS
+
+  # --- the IP model registry ----------------------------------------------------
+  reg_checks <- rbind(
+    data.frame(data_row = seq_len(nrow(reg)), quote_of = rep("flow", nrow(reg)), key = reg$citation_key,
+               quote = reg$quote, quote_source = reg$quote_source),
+    data.frame(data_row = seq_len(nrow(reg)), quote_of = rep("validation", nrow(reg)),
+               key = ifelse(is.na(reg$validation_citation_key), reg$citation_key,
+                            reg$validation_citation_key),
+               quote = reg$validation_quote, quote_source = reg$validation_quote_source)
+  )
+  reg_checks <- reg_checks[!is.na(reg_checks$quote), ]
+  reg_res <- lapply(seq_len(nrow(reg_checks)), function(i) {
+    with(reg_checks[i, ], check_row(quote_row(key, quote, quote_source)))
+  })
+  reg_out <- data.frame(
+    data_row = reg_checks$data_row, model_id = reg$model_id[reg_checks$data_row],
+    species_code = reg$species_code[reg_checks$data_row],
+    life_stage = reg$life_stage[reg_checks$data_row], quote_of = reg_checks$quote_of,
+    citation_key = reg_checks$key, quote_source = reg_checks$quote_source,
+    status = vapply(reg_res, `[[`, "", "status"),
+    pdf_file = vapply(reg_res, function(x) as.character(x$file), ""),
+    pdf_pages = vapply(reg_res, function(x) as.character(x$pages), ""))
+  reg_out <- reg_out[order(reg_out$data_row, reg_out$quote_of), ]
+  reg_pass <- reg_out$status %in% PASS
+}   # the evidence rows and the registry quotes: the full run only
 
 # --- quotes in research files ---------------------------------------------------
 # A research file that states what sources say (QUOTED) quotes them in one form,
@@ -702,75 +732,86 @@ for (i in which(is.na(res_out$status))) {
 res_out$several_pages <- grepl(";", res_out$pdf_pages)
 res_pass <- res_out$status %in% c("verified_text", "verified_ocr")
 
-# The link, both ways, on model_id x species x life stage x life-history form: the form is
-# part of a registry row's identity (knw_ip_read()), so a row for one form is not satisfied
-# by evidence for another. A blank form matches only a blank form.
-link_key <- function(x) {
-  paste(x$model_id, x$species_code, x$life_stage, ifelse(is.na(x$life_history_form), "-",
-                                                          x$life_history_form), sep = " / ")
-}
-ev_links <- unique(link_key(ev[!is.na(ev$model_id), ]))
-reg_links <- unique(link_key(reg))
-unregistered <- setdiff(ev_links, reg_links)   # evidence naming no registry row
-unread <- setdiff(reg_links, ev_links)         # registry rows with no thresholds
+if (!research_only) {
+  # The link, both ways, on model_id x species x life stage x life-history form: the form is
+  # part of a registry row's identity (knw_ip_read()), so a row for one form is not satisfied
+  # by evidence for another. A blank form matches only a blank form.
+  link_key <- function(x) {
+    paste(x$model_id, x$species_code, x$life_stage, ifelse(is.na(x$life_history_form), "-",
+                                                            x$life_history_form), sep = " / ")
+  }
+  ev_links <- unique(link_key(ev[!is.na(ev$model_id), ]))
+  reg_links <- unique(link_key(reg))
+  unregistered <- setdiff(ev_links, reg_links)   # evidence naming no registry row
+  unread <- setdiff(reg_links, ev_links)         # registry rows with no thresholds
 
-# --- timing sources and coverage ---------------------------------------------
-timing <- knw_timing_read("data/life_history_timing.csv")
-t_keys <- unique(trimws(unlist(strsplit(timing$source[!is.na(timing$source)], ";"))))
-t_bad <- t_keys[!t_keys %in% group_items$citation_key]
-cov <- expand.grid(species_code = COVERAGE$species, parameter = COVERAGE$parameter,
-                   stringsAsFactors = FALSE)
-cov$rows <- mapply(function(s, p) sum(ev$species_code == s & ev$parameter %in% p),
-                   cov$species_code, cov$parameter)
-access <- data.frame(species_code = ACCESS$species, stringsAsFactors = FALSE)
-access$rows <- vapply(access$species_code, function(s) sum(ev$species_code == s & ev$parameter %in% ACCESS$parameter),
+  # --- timing sources and coverage ---------------------------------------------
+  timing <- knw_timing_read("data/life_history_timing.csv")
+  t_keys <- unique(trimws(unlist(strsplit(timing$source[!is.na(timing$source)], ";"))))
+  t_bad <- t_keys[!t_keys %in% group_items$citation_key]
+  cov <- expand.grid(species_code = COVERAGE$species, parameter = COVERAGE$parameter,
+                     stringsAsFactors = FALSE)
+  cov$rows <- mapply(function(s, p) sum(ev$species_code == s & ev$parameter %in% p),
+                     cov$species_code, cov$parameter)
+  access <- data.frame(species_code = ACCESS$species, stringsAsFactors = FALSE)
+  access$rows <- vapply(access$species_code, function(s) sum(ev$species_code == s & ev$parameter %in% ACCESS$parameter),
+                        integer(1))
+
+  valued <- !is.na(ev$value_min) | !is.na(ev$value_max)
+  meets <- function(sp, cell) {
+    hit <- ev$species_code == sp & ev$variable == cell$variable & ev$life_stage == cell$life_stage &
+      (valued | ev$kind == "none")
+    if (cell$variable == "degree_days") return(sum(hit & ev$metric %in% cell$window))
+    b <- if (cell$side == "upper") "max" else "min"
+    sum(hit & ev$bound %in% c(b, "range"))
+  }
+  thermal <- merge(data.frame(species_code = THERMAL$species), THERMAL$cells, by = NULL)
+  thermal$rows <- vapply(seq_len(nrow(thermal)), function(i) meets(thermal$species_code[i], thermal[i, ]),
+                         integer(1))
+  meets_flow <- function(sp, cell) {
+    hit <- ev$species_code == sp & ev$variable == cell$variable & ev$life_stage == cell$life_stage &
+      (valued | ev$kind == "none") & !ev$unit %in% "m bankfull"
+    sum(hit & ev$bound %in% FLOW$bounds[[cell$side]])
+  }
+  flow <- merge(data.frame(species_code = FLOW$species), FLOW$cells, by = NULL)
+  skip_key <- function(d) paste(d$species_code, d$variable, d$life_stage)
+  flow <- flow[!skip_key(flow) %in% skip_key(FLOW$skip), ]
+  flow$rows <- vapply(seq_len(nrow(flow)), function(i) meets_flow(flow$species_code[i], flow[i, ]),
                       integer(1))
-
-valued <- !is.na(ev$value_min) | !is.na(ev$value_max)
-meets <- function(sp, cell) {
-  hit <- ev$species_code == sp & ev$variable == cell$variable & ev$life_stage == cell$life_stage &
-    (valued | ev$kind == "none")
-  if (cell$variable == "degree_days") return(sum(hit & ev$metric %in% cell$window))
-  b <- if (cell$side == "upper") "max" else "min"
-  sum(hit & ev$bound %in% c(b, "range"))
-}
-thermal <- merge(data.frame(species_code = THERMAL$species), THERMAL$cells, by = NULL)
-thermal$rows <- vapply(seq_len(nrow(thermal)), function(i) meets(thermal$species_code[i], thermal[i, ]),
-                       integer(1))
-meets_flow <- function(sp, cell) {
-  hit <- ev$species_code == sp & ev$variable == cell$variable & ev$life_stage == cell$life_stage &
-    (valued | ev$kind == "none") & !ev$unit %in% "m bankfull"
-  sum(hit & ev$bound %in% FLOW$bounds[[cell$side]])
-}
-flow <- merge(data.frame(species_code = FLOW$species), FLOW$cells, by = NULL)
-skip_key <- function(d) paste(d$species_code, d$variable, d$life_stage)
-flow <- flow[!skip_key(flow) %in% skip_key(FLOW$skip), ]
-flow$rows <- vapply(seq_len(nrow(flow)), function(i) meets_flow(flow$species_code[i], flow[i, ]),
-                    integer(1))
+}   # the model links, timing sources and grids: the full run only
 
 log_csv <- Sys.getenv("LOG", file.path("scripts", "logs", "habitat",
                                       paste0(format(Sys.Date(), "%Y%m%d"), "_literature_verify.csv")))
 dir.create(dirname(log_csv), recursive = TRUE, showWarnings = FALSE)
-utils::write.csv(out, log_csv, row.names = FALSE, na = "")
 reg_log <- file.path(dirname(log_csv), sub("(\\.csv)?$", "_ip_registry.csv", basename(log_csv)))
-utils::write.csv(reg_out, reg_log, row.names = FALSE, na = "")
 res_log <- file.path(dirname(log_csv), sub("(\\.csv)?$", "_research.csv", basename(log_csv)))
+if (!research_only) {
+  utils::write.csv(out, log_csv, row.names = FALSE, na = "")
+  utils::write.csv(reg_out, reg_log, row.names = FALSE, na = "")
+}
 utils::write.csv(res_out, res_log, row.names = FALSE, na = "")
 
-cat(sprintf("%d rows | %s\n", nrow(out),
-            paste(names(table(out$status)), table(out$status), sep = " ", collapse = " | ")))
-if (any(!pass)) print(out[!pass, c("data_row", "citation_key", "quote_source", "status", "pdf_file")],
-                      row.names = FALSE)
-cat(sprintf("registry: %d rows, %d quotes | %s\n", nrow(reg), nrow(reg_out),
-            paste(names(table(reg_out$status)), table(reg_out$status), sep = " ", collapse = " | ")))
-if (any(!reg_pass)) print(reg_out[!reg_pass, c("data_row", "model_id", "quote_of", "status", "pdf_file")],
-                          row.names = FALSE)
+if (!research_only) {
+  cat(sprintf("%d rows | %s\n", nrow(out),
+              paste(names(table(out$status)), table(out$status), sep = " ", collapse = " | ")))
+  if (any(!pass)) print(out[!pass, c("data_row", "citation_key", "quote_source", "status", "pdf_file")],
+                        row.names = FALSE)
+  cat(sprintf("registry: %d rows, %d quotes | %s\n", nrow(reg), nrow(reg_out),
+              paste(names(table(reg_out$status)), table(reg_out$status), sep = " ", collapse = " | ")))
+  if (any(!reg_pass)) print(reg_out[!reg_pass, c("data_row", "model_id", "quote_of", "status", "pdf_file")],
+                            row.names = FALSE)
+}
 cat(sprintf("research: %d files, %d quotes | %s\n", length(quoted), sum(!is.na(res_out$citation_key)),
             paste(names(table(res_out$status)), table(res_out$status), sep = " ", collapse = " | ")))
 if (any(!res_pass)) print(res_out[!res_pass, c("file", "line", "citation_key", "status", "pdf_file")],
                           row.names = FALSE)
 if (any(res_out$several_pages)) cat(sprintf("research: %d quotes match on more than one PDF page (see the log)\n",
                                             sum(res_out$several_pages)))
+if (research_only) {
+  cat("wrote", res_log, "(ONLY=research: no evidence, registry, link, timing or grid check ran)\n")
+  if (any(!res_pass)) quit(status = 1)
+  quit(status = 0)
+}
 cat(sprintf("model links: %d evidence rows name no registry row, %d registry rows have no evidence row\n",
             length(unregistered), length(unread)))
 for (u in unregistered) cat("  unregistered:", u, "\n")

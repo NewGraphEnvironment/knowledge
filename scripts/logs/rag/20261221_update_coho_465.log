@@ -1,0 +1,15 @@
+UV_CONSTRAINT was unset: set to uv_constraints.txt, to hold the PDF reader
+7 of 65 members left out:
+  5K2QTAN5  peterson1982ImmigrationJuvenile  (no live PDF)
+  A63MWVKE  bramblett_etal2002SeasonalUse  (no live PDF)
+  DCBDX5ZE  bradford_irvine2000Landuse  (no live PDF)
+  JQ7AXPKG  brakensiek_hankin2007EstimatingOverwinter  (no live PDF)
+  LL5M9VTC  swales_etal1986Winterhabitat  (no live PDF)
+  UEG4KUPQ  holtby1988EffectsLogging  (no live PDF)
+  X2D7MRTB  konecki_etal1995Criticalthermal  (no live PDF)
+58 keys across 1 collections
+Ingesting 3 PDF(s) into data/rag/coho.duckdb
+Store updated: data/rag/coho.duckdb | added: 3 | replaced: 0 | removed: 0 | kept: 55 | docs: 58 | chunks: 11664
+  Its md5 has changed: push it with crd_store_push(), or open it with crd_store_connect(verify = FALSE) until then, which would otherwise replace it with the copy the manifest describes. Reconnect any session that had it open.
+55 documents before, 58 after: 3 added, 0 dropped
+Updated data/rag/coho.duckdb. It is not in the bucket until ACTION=push.

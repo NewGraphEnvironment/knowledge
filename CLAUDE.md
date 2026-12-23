@@ -329,7 +329,9 @@ Its patterns are a list, not the class: a new kind of identifier needs a new pat
 positive is a (file, text) pair in the script's `ALLOWED`, never a whole file or pattern: a file name or URL allowance covers
 that one token, and a text allowance (a model object's name in a test, one record id in a table) every occurrence of that
 text in its file, so anything else, in an allowed file or another, still shows. The other modes read no `ALLOWED`: issue,
-PR and commit text must not spell an allowed token.
+PR and commit text must not spell an allowed token. One retitle entry, which cannot be edited, is accepted by
+`ALLOW_RENAME`, keyed on its event and matched text, and the project-name pattern itself passes over the backlog
+sweep's branch name in every mode (#463).
 
 Tracked data from other sources carries their terms, and `inst/NOTICE.md` lists each source with its files (it
 installs with the package because `inst/vignette-data/` ships Freshwater Atlas geometry). A new tracked source
@@ -652,10 +654,17 @@ earlier fixes. Audit meaning per row, not a sample. Settled conventions:
   N + 1 (#36's plan named file lines and called them data rows). A statement that bears on two variables is
   two rows sharing one quote, each noting the other. Copy a sibling's fields only after checking them: #36
   copied a wrong `region` from a sibling and fixed all three rows that share the sentence.
+- A quoted research file (`QUOTED`) is held to the same reading (#444). Its gap and "read and not quoted" bullets
+  summarise a document without quoting it, which is where #309's audit found its last errors: say only what the
+  document is and why it was not quoted. Quote the original, not a document that repeats it unacknowledged: Decker
+  and Irvine 2013's habitat sentences are COSEWIC 2002's word for word, and Sandercock 1991's 15 cm nest depth is
+  Burner's Washington figure. Some text layers defeat the gate: Sandercock 1991 reads "smolts" as "smelts" in its BC
+  smolt-size sentences, Swales and Levings 1989's is garbled, and Donas and Newman 2010's scan cuts off the right edge.
 
-A research file's quotes check in seconds with no evidence run: `EVIDENCE=` and `REGISTRY=` pointing at copies of
-the two tables cut to their header and first row, `QUOTED=<file> LOG=<scratch>`. It exits 1 on coverage; its `_research`
-log is the verdict (#309).
+A research file's quotes check in seconds with no evidence run: `ONLY=research QUOTED=<file> LOG=<scratch>` (#444)
+checks its quotes alone and writes only the `_research` log. It exits 1 on a research file's quote or form, or where it
+cannot read the tables or Zotero, never on an evidence row's quote, coverage or a grid. It refuses with no `LOG` (the day's
+committed log would be overwritten) and with `QUOTED` set but empty.
 
 The #29 archive holds the drafter brief and the two helper scripts (`scratch_keytext.py` extracts a
 group-library key's PDF text; `scratch_merge_drafts.py` merges family drafts onto the committed tables).
