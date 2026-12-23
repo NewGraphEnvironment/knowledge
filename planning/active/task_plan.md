@@ -134,13 +134,13 @@ mechanism choices were made while drafting (2026-12-22), and the Plan review's c
   - `research/fdis_export.md`
   - any other copy a grep of `research/` and `README.md` finds
 - [x] Add a `NEWS.md` development heading and a bullet.
-- [ ] Edit #219's body: tick its box and record the upload there (date, commit, 16 tables, sha256s matched); the PR
+- [x] Edit #219's body: tick its box and record the upload there (date, commit, 16 tables, sha256s matched); the PR
       closes #219.
-- [ ] Record Al's answer on the route (v3 goes up first, from the published build) everywhere the question is held:
+- [x] Record Al's answer on the route (v3 goes up first, from the published build) everywhere the question is held:
   - #491's body
   - `planning/backlog.md` lines 428, 1085 and 1909 (row 46, its batch and #277's gate)
   - the habitat-map sentence in the backlog's tracks paragraph
-- [ ] Edit #301's `## Members` table. Put the status in each row's piece cell ("done in PR #N", "closed <date>",
+- [x] Edit #301's `## Members` table. Put the status in each row's piece cell ("done in PR #N", "closed <date>",
       "uploaded <date>; closes with PR #N"), and keep each `waits on` cell in the grammar `umbrella.sh` reads
       (`<member> merged`, `owner: …`, `release`, `public` or `-`). Rows:
   - #339, #365, #276 and link's thresholds-read move: done

@@ -83,3 +83,16 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-23, the resume
+
+- Merged origin/main (0.20.5) with no conflict; the plan files that moved on main changed comments and wording only.
+- #301's plan-gate answer recorded: link's PMTiles member, option (a).
+- Phase 1 (`078b31ee`): bucket empty at v3; crate 0.26.0 already installed, receipt tests clean; restore matched the
+  published build; three species ledgers byte-identical to 2026-12-05.
+- Phase 2 (`d05fce85`): v3 written locally, 16 tables with 2026-12-05's row counts; manifest, receipt and README read.
+- Phase 3 (`10eb3311`): `PUBLISH=TRUE` uploaded v3; the bucket's manifest matched the record on every table, and a
+  credential-free pull checked every sha256. Note left on the detection package's pass-reader pull request.
+- Phase 4 (`acb959e1` and this commit): text says v3 is published; NEWS bullet; #219, #491 and #301's bodies edited;
+  the backlog records the route answer.
+- Next: tests, `/code-check branch`, archive, PR.
