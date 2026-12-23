@@ -1,0 +1,5 @@
+The scorer's worker (#474, #496): commit 823bf2ebdfb6577ca7d5fa4b493e2573e1f11803 installed in the library R_LIBS names.
+  worker loads knowledge from that library: TRUE
+  .tune_glm_fe body is the checkout's: TRUE
+  .tune_score_one body is the checkout's: TRUE
+  the worker's .tune_glm_fe holds the tolerance: TRUE

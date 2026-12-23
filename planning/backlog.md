@@ -324,7 +324,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 60 | #466 | 75: the articles after move 27: the Bayesian-practice bibliography's `link` version, check values in the outcomes article (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/480 | R | 27 | opus |
 | - [x] 61 | #489 | 80: the evidence gate reads ranges across a line, files still to download and the thermal file (3 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/497 | AD | — | opus |
 | - [x] 62 | #490 | 81: `research/flow_requirements.md` consolidated, `research/fdis_export.md`'s pass range (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/501 | AE | — | sonnet |
-| - [ ] 63 | #474 | 82: the fixed-effects fit drops a constant column by tolerance (1 issue) | open | AF | — | opus |
+| - [x] 63 | #474 | 82: the fixed-effects fit drops a constant column by tolerance (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/502 | AF | — | opus |
 | - [ ] 64 | #463 | 83: the public sweep's GitHub hits (1 issue) | open | AB | — | sonnet |
 | - [ ] 65 | #491 | 46: the retune on link's current builds, with the exception and rainbow trout remainders (4 issues; left unplaced at move 8's gate) | **waiting** on link's province-wide builds at its current tokens (its minimal bundle on wet's filled discharge and its full `default` build) and on the provenance track's #162 landing | E | — | fable then opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
@@ -1854,7 +1854,7 @@ edit named here in words. Members: #467, #470.
 
 ### 82. The fixed-effects fit drops a constant column by tolerance
 
-- [ ] Carried by move 63, #474
+- [x] Carried by move 63, #474 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/502)
 
 #474 (filed 2026-12-20 from move 8, measuring #203's fallback guard): `.tune_glm_fe()` leaves a column constant within groups to
 `.lm.fit()`'s pivoting, which drops it only where its projection is zero to the tolerance, as it is for dyadic values;

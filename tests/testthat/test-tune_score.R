@@ -367,20 +367,87 @@ test_that("a fold the absorbing fit would hand to the dense fit, which takes no 
   n_wsg <- 10
   per <- 40
   n <- n_wsg * per
+  d0 <- data.frame(wsg = factor(rep(sprintf("W%02d", seq_len(n_wsg)), each = per)),
+                   data_set = factor(sample(c("FDS", "FDIS"), n, TRUE)),
+                   era = factor(sample(c("to1994", "2005on"), n, TRUE)))
+  # area constant within each group: an unpenalised column that is a combination of the groups. Taking the group
+  # means out of the logs of areas leaves rounding error, not zero (#474); powers of two leave exactly zero
+  areas <- list(logs = log(stats::runif(n_wsg, 20, 400)), powers_of_two = 2^sample(0:3, n_wsg, TRUE))
+  d0$U <- stats::rbinom(n, 1, 0.3)
+  x <- stats::runif(n) < 0.5
+  for (nm in names(areas)) {
+    d <- d0
+    d$log_area <- rep(areas[[nm]], each = per)
+    fs <- knowledge:::.tune_fold_setup(d, "U", knowledge:::.tune_fold_of_wsg(d, "U", 1, 5), 5)
+    m <- knowledge:::.tune_glm_fe(cbind(fs[[1]]$Xn, rule = as.numeric(x[fs[[1]]$tr])), fs[[1]]$g, fs[[1]]$y,
+                                  ridge = c(ifelse(fs[[1]]$pen, 1 / 2.5^2, 0), 0))
+    expect_true(m$fallback, info = nm)
+    expect_error(knowledge:::.tune_score_one(x, fs, prior_sd = 2.5), "fold 1: log_area .*no prior", info = nm)
+    # with no prior the dense fit is the same model, and scores the fold
+    expect_true(all(is.finite(knowledge:::.tune_score_one(x, fs, prior_sd = Inf)$dev)), info = nm)
+  }
+})
+
+test_that("a column is constant within the groups by its size before the groups are taken out, not by zero (#474)", {
+  fam <- stats::binomial(link = "cloglog")
+  set.seed(21)
+  n_g <- 10
+  per <- 60
+  n <- n_g * per
+  g <- rep(seq_len(n_g), each = per)
+  y <- stats::rbinom(n, 1, 0.3)
+  const <- log(stats::runif(n_g, 20, 400))[g]
+  varied <- log(stats::runif(n, 20, 400))
+  fds <- as.numeric(stats::runif(n) < 0.5)
+  rule <- as.numeric(stats::runif(n) < 0.5)
+  fe <- function(la, rule, ridge = NULL) {
+    knowledge:::.tune_glm_fe(cbind(log_area = la, data_setFDS = fds, rule = rule), g, y, fam, ridge = ridge)
+  }
+  for (ridge in list(NULL, c(0, 1 / 2.5^2, 0))) {
+    m <- fe(const, rule, ridge)
+    expect_true(is.na(m$coefficients[["log_area"]]))
+    expect_false(anyNA(m$coefficients[c("data_setFDS", "rule")]))
+    expect_true(m$fallback)
+    expect_identical(m$fallback_cols, "log_area")
+    # one visit of one group off by 1e-4: the column says something within the groups, and is kept
+    off <- const
+    off[7] <- off[7] + 1e-4
+    m <- fe(off, rule, ridge)
+    expect_false(is.na(m$coefficients[["log_area"]]))
+    expect_false(m$fallback)
+    # a rule in for whole groups and one visit of another
+    whole <- as.numeric(g %in% c(3, 7))
+    one <- whole
+    one[1] <- 1
+    expect_false(is.na(fe(varied, one, ridge)$coefficients[["rule"]]))
+    expect_true(is.na(fe(varied, whole, ridge)$coefficients[["rule"]]))
+  }
+  # every column constant within the groups and no prior row: nothing is left to fit, and log_area is still named
+  for (r in list(rep(0, n), as.numeric(g %in% c(3, 7)))) {
+    m <- knowledge:::.tune_glm_fe(cbind(log_area = const, rule = r), g, y, fam)
+    expect_true(all(is.na(m$coefficients)))
+    expect_true(m$fallback)
+    expect_identical(m$fallback_cols, "log_area")
+  }
+})
+
+test_that("with area varying in held-out groups only, both fits score them the same (#474)", {
+  set.seed(22)
+  n_wsg <- 10
+  per <- 60
+  n <- n_wsg * per
   d <- data.frame(wsg = factor(rep(sprintf("W%02d", seq_len(n_wsg)), each = per)),
                   data_set = factor(sample(c("FDS", "FDIS"), n, TRUE)),
                   era = factor(sample(c("to1994", "2005on"), n, TRUE)))
-  # area constant within each group: an unpenalised column that is a combination of the groups (powers of two, so
-  # the projection leaves it exactly zero rather than a column of rounding error)
-  d$log_area <- rep(2^sample(0:3, n_wsg, TRUE), each = per)
   d$U <- stats::rbinom(n, 1, 0.3)
-  fs <- knowledge:::.tune_fold_setup(d, "U", knowledge:::.tune_fold_of_wsg(d, "U", 1, 5), 5)
+  fold_of <- knowledge:::.tune_fold_of_wsg(d, "U", 1, 5)
+  d$log_area <- rep(log(stats::runif(n_wsg, 20, 400)), each = per)
+  held <- fold_of[as.character(d$wsg)] == 1
+  d$log_area[held] <- log(stats::runif(sum(held), 20, 400))
+  fs <- knowledge:::.tune_fold_setup(d, "U", fold_of, 5)
   x <- stats::runif(n) < 0.5
-  expect_true(knowledge:::.tune_glm_fe(cbind(fs[[1]]$Xn, rule = as.numeric(x[fs[[1]]$tr])), fs[[1]]$g, fs[[1]]$y,
-                                       ridge = c(ifelse(fs[[1]]$pen, 1 / 2.5^2, 0), 0))$fallback)
-  expect_error(knowledge:::.tune_score_one(x, fs, prior_sd = 2.5), "fold 1: log_area .*no prior")
-  # with no prior the dense fit is the same model, and scores the fold
-  expect_true(all(is.finite(knowledge:::.tune_score_one(x, fs, prior_sd = Inf)$dev)))
+  dev <- function(fit) knowledge:::.tune_score_one(x, fs, fit = fit, prior_sd = Inf)$dev
+  expect_equal(dev("fe"), dev("dense"), tolerance = 1e-9)
 })
 
 test_that("the nested check picks each fold's rule on the other folds alone, on fits never trained on it (#203)", {
