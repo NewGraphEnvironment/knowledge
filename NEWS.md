@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.21.0
 
 * `scripts/0280-literature-verify.R` checks the research files' quotes alone with `ONLY=research` (#465: #444, #442), in seconds where a full run takes minutes. It reads the tables and resolves citation keys as a full run does, skips every other check, writes only the research log, and refuses with no `LOG` or with `QUOTED` set but empty; it replaces the stub-table recipe. Data row 1027's note now gives the coefficient of variation its page prints, 3 to 6 %, where it read 36 %. Four coho works join the group library's `species/coho`: Fraser, Perry and Lightly 1983, Brett 1952 and Pess et al. 2002 with their PDFs, which also join the `coho` and `habitat_modelling` stores, and Konecki et al. 1995 as its abstract. Fraser et al.'s Big Qualicum total of 1,036 degree-days is data row 1307: it runs to the median date of fry migration past a counting site, not to emergence as Sandercock 1991 relays it, so it fills no to-emergence cell. The coho research files say so, cite McMahon's rearing-flow row 1036, and say what each new work is.
 
