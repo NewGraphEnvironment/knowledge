@@ -84,4 +84,8 @@ mandate; the merge stays with me.
 - Completed: merged `origin/main` (moves 54 and 60 had landed); corrected the pass script and the plan where they said
   either was open; wrote `planning/backlog.md`; filed #510, #511 and #512; edited six issue bodies
 - Commits: the merge, and "Backlog pass: 6 moves, 7 batches, 0 closures"
-- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
+- Merged `origin/main` again after move 62 landed (PR #501)
+- `/code-check branch`: three rounds. Round 1, two findings (batch 87's cluster list, batch 90's eDNA groups); round 2,
+  one (batch 88's bundle); round 3, clean. None sat inside an earlier fix. For move 69's plan: once a corrected
+  `fdis_sites.csv` takes the published copy's path, the bundle's test for ignored sources fails there until move 65
+- Next: `/planning-archive`, `/gh-pr-push` (PR body `Closes #507`), then the checks; the merge is the owner's
