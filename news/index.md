@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.21.0
 
 - `scripts/0280-literature-verify.R` checks the research files’ quotes
   alone with `ONLY=research`
