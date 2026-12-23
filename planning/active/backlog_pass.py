@@ -164,7 +164,7 @@ helper functions from the installed package, not the checkout, so a parallel run
 and reports no difference; move 63 had to install its branch into a library of its own to prove #474. Make the workers run
 the loaded code, or stop when the two differ, with a test that fails on the present code; read the other clusters the
 issue names for the same thing; and say which past checks relied on one, rerunning any whose installed version cannot be
-shown to hold the code it tested. The other clusters (the comparison's and the gradient-ladder run's) are read, and edited
+shown to hold the code it tested. Those clusters are read, and edited
 only if one fails; the published run was itself scored on 14 workers, so it is one of the runs to account for. An edit
 above a line `research/bayesian_alignment.md` cites moves that citation, which its check refuses. Move 63 edits the same three files (PR #502): whichever merges second brings `main` in.
 The retune (move 65) waits on this move, since its scoring runs on these workers. Gate: if
@@ -224,9 +224,9 @@ The move is its own umbrella: one issue, no umbrella filed. Members: #500.
 entry and a compilation, and leaves out the Nazko and Francois Lake groups, where surveys recorded coho. Put the issue's
 three options to the owner, say whether the rule holds beyond upper Fraser coho, write the rule into
 `research/coho_upper_fraser.md`, and propose the change to link's `default` presence table in link. The records are
-judged in move 54's pull request (PR #508, merged 2026-12-23), so it followed that move. The 2026 eDNA samples (#505) lie in none of the
-Bowron, Nazko, Francois Lake or Stuart groups; nothing says so of the Willow, where three of the 2025 samples lie, all
-untested, so a 2026 result there could bear on it. After a range change, the coho rearing pick report goes to
+judged in move 54's pull request (PR #508, merged 2026-12-23), so it followed that move. None of the 2026 eDNA samples (#505) lies in the
+BOWR, NAZR, FRAN or STUL groups; nothing is recorded for WILL, CHES or STUR, so a 2026 result could bear on those. Three
+of the 2025 samples lie in WILL, all untested. After a range change, the coho rearing pick report goes to
 the owner before any retune; that is filed when reached. The move is its own umbrella: one issue, no umbrella filed.
 Gate: which option, the rule's scope, and whether the Willow is decided now or after #505. Members: #506.
 

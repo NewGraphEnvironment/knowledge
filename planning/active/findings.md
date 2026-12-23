@@ -164,8 +164,8 @@ Eleven new clashes, no `UNKNOWN`: 54–66, 54–71 (ordered), 55–66 (ordered),
   #454, #455, #466 (PR #480, move 60), written into the file's closed list. Filed since: #509, left for the next pass.
 - `knowledge/fdis/` in the bucket holds v1 and v2 only, so move 69 stays waiting.
 - The 13 evidence rows quoting "zero" are the same after PR #480's two new rows, and none has a 0 for its value.
-- `research/coho_upper_fraser.md` as merged: three 2025 samples in the Willow group, all untested; no 2026 site in the
-  Bowron, Nazko, Francois Lake, Stuart, LTRE or MIDR groups. Both outcomes and methodology articles still print
+- `research/coho_upper_fraser.md` as merged: three 2025 samples in the Willow group, all untested; no 2026 site in
+  BOWR, NAZR, FRAN, STUL, LTRE or MIDR, and nothing recorded for WILL, CHES or STUR. Both outcomes and methodology articles still print
   `rule_words()` sentences in their tables.
 - Umbrellas filed: #510 (move 66), #511 (move 67), #512 (move 69). Bodies edited: #277, #491, #492, #493, #505, #506.
 - Checks on the written file: coverage places all 83 (#507 exempt); every open move ticks cleanly on a copy; no
