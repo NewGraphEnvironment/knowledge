@@ -321,11 +321,16 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
 # fit's intercept. A column that is zero, or a combination of earlier columns, is dropped as the dense fit's
 # QR drops it (`NA`); a nuisance column that is a combination of the groups, but not of the intercept and the
 # nuisance columns before it, is dropped here but kept by the dense fit, which drops a group column instead, so
-# `fallback` says the caller should use the dense fit. `ridge`, a weight per column (0 for none), adds
-# sum(ridge * b^2) to the deviance, a normal prior with SD 1/sqrt(ridge) on each coefficient: each least-squares step
-# carries one pseudo-observation per penalised column, sqrt(ridge) in that column with response 0 (the penalty's
-# contribution to the quadratic the step minimises), and the convergence test is on the penalised deviance. A
-# penalised column is never aliased, so a level the groups carry gets 0 and the groups take it.
+# `fallback` says the caller should use the dense fit. A column constant within every group is one of these, and
+# taking the group means out of it mostly leaves rounding error rather than zero, so a column is taken as zero when
+# what is left is no more than `tol` of its weighted norm before (#474); the QR alone cannot tell, because it
+# judges a column against its norm on entry, here the one already projected. `tol` is not to be tightened: in fits
+# to 400,000 made-up visits in two groups the rounding error reached 5e-12 of the norm. `ridge`, a weight per
+# column (0 for none), adds sum(ridge * b^2) to the deviance, a normal prior with SD 1/sqrt(ridge) on each
+# coefficient: each least-squares step carries one pseudo-observation per penalised column, sqrt(ridge) in that
+# column with response 0 (the penalty's contribution to the quadratic the step minimises), and the convergence test
+# is on the penalised deviance. A penalised column is never aliased, so a level the groups carry gets 0 and the
+# groups take it.
 .tune_glm_fe <- function(X, g, y, fam = stats::binomial(link = "cloglog"), maxit = 100L, epsilon = 1e-8,
                          ridge = NULL) {
   n <- length(y)
@@ -350,6 +355,9 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
   conv <- FALSE
   iter <- 0L
   dropped <- rep(FALSE, p)
+  # the size at which a column is a combination of others, for both QRs (`glm.fit()`'s at this `epsilon`) and for the
+  # groups' projection
+  tol <- 1e-11
   valid <- function() is.finite(dev) && fam$valideta(eta) && fam$validmu(mu)
   for (iter in seq_len(maxit)) {
     mu_eta <- fam$mu.eta(eta)
@@ -366,14 +374,17 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
     mz <- as.vector(rowsum(z * w2, gg)) / sw
     Xd <- (Xg - mX[gi, , drop = FALSE]) * w
     zd <- (z - mz[gi]) * w
+    # the squared norm left and, with the group means' share added back, the one before
+    within <- colSums(Xd^2)
+    Xd[, within <= tol^2 * (within + colSums(sw * mX^2))] <- 0
     if (pen) {
       Xd <- rbind(Xd, R)
       zd <- c(zd, z0)
     }
-    ls <- stats::.lm.fit(Xd, zd, tol = 1e-11)
+    ls <- stats::.lm.fit(Xd, zd, tol = tol)
     b <- numeric(p)
     b[ls$pivot[seq_len(ls$rank)]] <- ls$coefficients[seq_len(ls$rank)]
-    if (ls$rank < p) dropped[ls$pivot[-seq_len(ls$rank)]] <- TRUE
+    dropped[ls$pivot[seq_len(p) > ls$rank]] <- TRUE
     a <- rep(NA_real_, G)
     a[grp] <- as.vector(mz - mX %*% b)
     a[is.na(a)] <- a[1]
@@ -414,7 +425,7 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
   fallback <- FALSE
   fallback_cols <- character()
   if (any(cand)) {
-    q <- qr(cbind(1, X[, -p, drop = FALSE]), tol = 1e-11)
+    q <- qr(cbind(1, X[, -p, drop = FALSE]), tol = tol)
     dense_drop <- logical(p - 1L)
     if (q$rank < p) dense_drop[q$pivot[-seq_len(q$rank)] - 1L] <- TRUE
     fallback_cols <- colnames(X)[-p][cand & !dense_drop]

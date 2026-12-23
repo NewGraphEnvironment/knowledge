@@ -1,0 +1,20 @@
+Tune tables compared (#280): A data/tune/ST_rear_tune.csv (md5 e6e5f522514565f17f741bcf198bcb15, 7224 rules), B data/tune/dev_474_rest/ST_rear_tune.csv (md5 0ca855b6599743b6feefc49c2fec4b64, 7224 rules).
+Columns compared: dev_heldout, ddev_best, se_diff, ddev_null, converged, in_region, n_visits, n_detect, n_wsg, unseen_level_visits, n_wsg_varies, n_in, n_detect_in (numeric within 1e-06, logical exactly); picks compared: pick, recommended, pick_flow, recommended_flow.
+  dev_heldout: largest difference 0 over 7224 rules; 0 past 1e-06.
+  ddev_best: largest difference 0 over 7224 rules; 0 past 1e-06.
+  se_diff: largest difference 0 over 7224 rules; 0 past 1e-06.
+  ddev_null: largest difference 0 over 7224 rules; 0 past 1e-06.
+  converged: 0 of 7224 rules differ.
+  in_region: 0 of 7224 rules differ.
+  n_visits: largest difference 0 over 7224 rules; 0 past 1e-06.
+  n_detect: largest difference 0 over 7224 rules; 0 past 1e-06.
+  n_wsg: largest difference 0 over 7224 rules; 0 past 1e-06.
+  unseen_level_visits: largest difference 0 over 7224 rules; 0 past 1e-06.
+  n_wsg_varies: largest difference 0 over 7224 rules; 0 past 1e-06.
+  n_in: largest difference 0 over 7224 rules; 0 past 1e-06.
+  n_detect_in: largest difference 0 over 7224 rules; 0 past 1e-06.
+  pick: A mad>=0.5|g<=0.0849|Q1@D250; B mad>=0.5|g<=0.0849|Q1@D250.
+  recommended: A mad>=0.5|g<=0.0849|Q1@D250; B mad>=0.5|g<=0.0849|Q1@D250.
+  pick_flow: A mad>=0.5|g<=0.0849|Q1@D250; B mad>=0.5|g<=0.0849|Q1@D250.
+  recommended_flow: A mad>=0.5|g<=0.0849|Q1@D250; B mad>=0.5|g<=0.0849|Q1@D250.
+Verdict: the same.

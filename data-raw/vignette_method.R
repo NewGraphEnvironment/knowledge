@@ -37,7 +37,8 @@
 #         (0320 with GRADIENT=fwa_gradient, the Atlas-gradient sensitivity, #92); data/compare/<key>_compare.csv;
 #         for outcomes, every data/tune/<key>_summary.csv, each tuned key's data/tune/<key>_{honest,smoke}.csv and
 #         data/compare/<key>_checks.csv, data/compare/compare.csv and inst/method/checks.csv (read, not pinned, so a
-#         note edited there does not stale the bundle; a changed verdict does, through the tables it reads);
+#         note edited there does not stale the bundle; a changed verdict, value or limit does, through the tables
+#         it reads and outcomes' checks column);
 #         inst/vignette-data/bulk_segments.rds; ../link and ../wet checkouts holding the run's commits; the fwapg
 #         database (PG* environment variables) for the snap example.
 # OUTPUT: inst/vignette-data/method.rds   one named list: pipeline, settings (with each where's resolved value),
@@ -45,8 +46,9 @@
 #         site gradient against link's segment gradient, and the flips at every published gradient limit), examples,
 #         svg (flow, lineage), scope (#204: each published key's watershed groups, those with both outcomes, all
 #         caught and none caught, and its grade gate), outcomes (#291: one row per key with a summary, what the
-#         tuning found, from the helper behind research/tuning/README.md's table), meta (md5 of every source, written
-#         date, commit)
+#         tuning found, from the helper behind research/tuning/README.md's table, with each tuned key's checks bar
+#         the `reported` ones, and their values, limits and directions, in its `checks` column, #455), meta (md5 of
+#         every source, written date, commit)
 # RUN:    Rscript data-raw/vignette_method.R   (from the repo root, after any rerun of 0230, 0310, 0320 or 0330, and
 #         after any change to the registers)
 # ---------------------------------------------------------------------------
