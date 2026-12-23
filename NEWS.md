@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.20.6
 
 * The tuning's scorer drops a log fished area that takes one value within every watershed group, whatever those values are (#474). It took a term as constant only when removing the group averages left exactly zero, which rounding prevents for most values, so such a log area stayed in the fit with an arbitrary coefficient, and the check that stops a fold the prior cannot cover (#203) did not see it. The scorer now compares what is left with the term's size before. No published score or pick changes: no fold of the published run holds such a log area.
 
