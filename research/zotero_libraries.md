@@ -17,8 +17,8 @@ library (group 4733734) with every file worth keeping, or was let go: 164 `prese
 `0276` on 2026-11-29, each with its files and a note naming the group and item it came from; 12 central copies that
 held no file took the satellite's; 3 took a better copy of their file; and 15 rows record that a satellite file need
 not be kept, being the same document as one the central library holds. Four of the five groups are retired; the fifth, shared with us by a collaborator who
-owns it, is kept. The personal library's 868 items are triaged too (2026-12-21, below): 595 are held by the central
-library, 16 of them copied in, and 273 stay where they are.
+owns it, is kept. The personal library's 868 items are triaged too (below): 597 are held by the central
+library, 16 of them copied in, and 271 stay where they are.
 
 | group | items | present (already held) | merged | discard | now |
 |---|---|---|---|---|---|
@@ -153,4 +153,4 @@ read, file against file; the other 67 are #521.
 - **The EcoCat report id moves with the record.** Where only the copy that went carried it, the kept record was given it,
   because `0153` finds a filed report by that id and would file the report again without it.
 - **What stays double is recorded.** `data/zotero_duplicate_groups.csv` holds every verdict and its reason, by Zotero key,
-  and the script stops on a new group a store reads that has no verdict.
+  and the script exits 1 on a new group a store reads that has no verdict.

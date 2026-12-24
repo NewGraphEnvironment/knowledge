@@ -234,7 +234,7 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   row per item, kept as the record; #126, #151), and
   `zotero_duplicate_groups.csv` (the verdict on each group of central records that look like one work and that a store
   reads: `merge`, `different` or `left`, with why, Zotero keys only; `data-raw/zotero_duplicate_groups.py` lists the groups and
-  exits 1 on one with no verdict, and its `--detail` prints titles, so its output is never committed; #482), and
+  exits 1 on one with no verdict or a merge not carried out, and its `--detail` prints titles, so its output is never committed; #482), and
   `zotero_library_triage.csv` (each item of the five satellite group libraries and of the personal library, `user` in
   `group_id` (#295, #313), whether the central library holds it
   and by what evidence, whether it holds the item's file (`central_file`), and the verdict on each it does not, `present`,

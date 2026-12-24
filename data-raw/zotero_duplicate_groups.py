@@ -22,13 +22,12 @@ VERDICTS (data/zotero_duplicate_groups.csv: items, verdict, kept, reason; item k
   left       one work, not merged, for the reason given; `kept` blank
         A group of several works takes several rows. A group in scope is settled when every
         two of its live records share a row (a merged one read as the record it gave way to),
-        and no `merge` row holds more than one live record.
+        and a `merge` row is carried out when `kept` is the one live record of its keys.
 
 INPUT   ~/Zotero/zotero.sqlite, read through 0270's guarded copy; the table; scripts/README.md;
         data/zotero_library_triage.csv
-OUTPUT  counts on stdout, then each in-scope group not settled and each merge not yet carried
-        out, by item key. Exits 1 while any group in scope has no verdict, 2 on a table it
-        refuses. --detail prints every group's records as JSON, titles included: terminal only.
+OUTPUT  counts on stdout, then each in-scope group not settled and each merge not carried out
+        as its row says, by item key. Exits 1 while there is either, 2 on a table it refuses. --detail prints every group's records as JSON, titles included: terminal only.
 ---------------------------------------------------------------------------
 """
 import argparse, csv, importlib.util, itertools, json, os, re, sys
@@ -160,15 +159,15 @@ def main():
     left = [g for g in scope if any(frozenset(p) not in pairs for p in
                                     itertools.combinations({into.get(r["key"], r["key"]) for r in g}, 2))]
     live = {r["key"] for r in recs}
-    todo = [r for r in rows if r["verdict"] == "merge" and len(live & set(r["keys"])) > 1]
+    todo = [r for r in rows if r["verdict"] == "merge" and live & set(r["keys"]) != {r["kept"]}]
     for g in left:
         print("no verdict:       " + ";".join(r["key"] for r in g))
     for r in todo:
-        print(f"merge not run:    {r['items']} -> {r['kept']}")
+        print(f"merge not as said: {r['items']} -> {r['kept']}; live: {';'.join(sorted(live & set(r['keys']))) or 'none'}")
     n = {v: sum(r["verdict"] == v for r in rows) for v in sorted(VERDICTS)}
-    print(f"{len(scope) - len(left)} of {len(scope)} groups in scope settled; {len(todo)} merges not yet carried out; "
+    print(f"{len(scope) - len(left)} of {len(scope)} groups in scope settled; {len(todo)} merges not carried out; "
           + ", ".join(f"{c} {v}" for v, c in n.items()))
-    sys.exit(1 if left else 0)
+    sys.exit(1 if left or todo else 0)
 
 
 if __name__ == "__main__":
