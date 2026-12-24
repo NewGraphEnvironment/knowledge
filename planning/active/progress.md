@@ -96,3 +96,7 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 510-backlog-move-66-the-
 ## Phase 2, 2026-12-23
 - The `pdf-tests` job is written. Its R step passes here with `pdftotext` and exits 1 with it off the path.
 - Next: push, run the workflow on the branch and read the job's log.
+
+## Phase 3, 2026-12-23
+- Notes of the relay rows edited, and three Brett rows appended: data rows 1308 (CH upper 25.1), 1309 and 1310 (CO lower 6.4 and 0.2).
+- Next: the audit of meaning over every row added or changed, and the full run, both before Phase 4.

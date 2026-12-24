@@ -69,23 +69,23 @@ Mechanism, decided while planning (2026-12-23); the issue leaves nothing for the
 
 ## Phase 3: The evidence rows (#492, #487, #498)
 
-- [ ] Before building: the backlog's members re-check for batch 84, as /planning-init step 4 gives it
-- [ ] Read Brett 1952 on its pages (tables and figures as images, the text layer garbles some digits) for each claim of
+- [x] Before building: the backlog's members re-check for batch 84, as /planning-init step 4 gives it
+- [x] Read Brett 1952 on its pages (tables and figures as images, the text layer garbles some digits) for each claim of
       data rows 595, 599, 603, 610, 630, 634 and 646, and Konecki et al. 1995's abstract for 604-606 and 648. A
       first look finds Brett measured lethal and preferred temperatures of young fish, and none of egg mortality at
       14 °C, growth ceasing at 20.3 °C or spawning at 4.4 to 9.4 °C; confirm by reading, not by search
-- [ ] Search the table for other rows whose quote or note relays either work without naming it in `cited_source`
-- [ ] Append, never insert, the rows the rule above calls for, decided per row after reading. Codes follow `CLAUDE.md`'s
+- [x] Search the table for other rows whose quote or note relays either work without naming it in `cited_source`
+- [x] Append, never insert, the rows the rule above calls for, decided per row after reading. Codes follow `CLAUDE.md`'s
       settled conventions, not a sibling row; Brett's "spring" is chinook, said in the note
-- [ ] Each relay row's note says what the original says: its page and figure, the row that holds it, or that Brett 1952
+- [x] Each relay row's note says what the original says: its page and figure, the row that holds it, or that Brett 1952
       does not report it. 630's 26.0 °C is another measure (half dead in 1,000 minutes at 20 °C acclimation) and not an
       error against 25.0; for 648's 27 °C the note says only that the abstract does not give it, the paper being unread
-- [ ] Row 672's note reworded as what #38's search found then, naming the row that now holds the limit, so that "no quotable
+- [x] Row 672's note reworded as what #38's search found then, naming the row that now holds the limit, so that "no quotable
       coho juvenile rearing lower limit" does not stand as true
-- [ ] Rows 865 and 866: read Gottesfeld & Rabnett 2007 p. 7 again, then add to both notes, as another
+- [x] Rows 865 and 866: read Gottesfeld & Rabnett 2007 p. 7 again, then add to both notes, as another
       sentence of that page and not part of the row's quote, that its "9 out of the 13 years" at or under 1.1 m³/s is 8 at the gauge (08EE003, 1989 reads 1.1007), as `research/segment_low_flow.md` says
-- [ ] The dropped-hyphen sentence in the notes of 194, 195, 199, 200 and 1274
-- [ ] Check no edited row is pinned: the baselines register and the tuning blocks cite none of them (read 2026-12-23)
+- [x] The dropped-hyphen sentence in the notes of 194, 195, 199, 200 and 1274
+- [x] Check no edited row is pinned: the baselines register and the tuning blocks cite none of them (read 2026-12-23)
 - [ ] An audit of meaning over every row added or changed, each against its page, before the commit
 - [ ] A full `0280` run on the changed table, `LOG=` in scratch, exit 0, before the commit
 

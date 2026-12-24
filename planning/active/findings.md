@@ -58,3 +58,16 @@ has a 0 for its value, so the logs before and after #486's change are its proof.
 
 | Error | Resolution |
 |-------|------------|
+
+## Brett 1952 and Fraser et al. 1983, read on the page images (2026-12-23)
+- Brett Tables XI and XII are printed p. 322 (PDF 58), not 323; the summary is pp. 305-306 (PDF 41-42), Table IV is PDF 52.
+- Table XII, lower lethal temperature (degrees C) at acclimation 23/20/15/10/5: spring 7.4, 4.5, 2.5, 0.8, none; sockeye 6.7, 4.7,
+  4.1, 3.1, 0.0; chum 7.3, 6.5, 4.7, 0.5, none; coho 6.4, 4.5, 3.5, 1.7, 0.2. Both the text layer and OCR garble the 1.7.
+- Brett held all eggs at 8.8 C and tested young fish only: he reports no egg, spawning or growth-ceasing limit.
+- No row's quote or note relays Brett or Konecki without naming them in `cited_source`. Reiser and Bjornn 1979 is not in the library.
+- Fraser's run timing is printed p. 60 (PDF 80), not 61; Table 31 is printed p. 63 (PDF 83). Mean dates, 1 S.D.: start September
+  16 +/- 10 days, half in October 28 +/- 9, end December 30 +/- 17; duration 106 +/- 21 days. Table 31's half-run dates run
+  October 10 to November 14. The run is past the counting fence, hub 290.
+- Not drafted as rows from Fraser p. 60: spawning places (section 1, Hunt's Creek, densest in section 4) and death about 33 days
+  after leaving the sea. Name this in the report.
+- The words of rows 194 and 1274 print with the hyphen at the line's end, on the pages the gate logged.
