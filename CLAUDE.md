@@ -325,6 +325,8 @@ AWS). The #56
 public sweep, `data-raw/public_sweep.py` (moved from the #56 archive by #411), is the check: it searches tracked files outside `planning/archive/` and
 `scripts/logs/` (`planning/active/` for client slugs and local paths only), issue and PR text,
 retitles and a branch's commit messages, and with `history` every earlier revision GitHub keeps.
+Name the mode: `tree` and `commits` read the checkout and git and take seconds, while no argument means `all`, which adds
+`github`, the API, and took over nine minutes on 2026-12-21 (#487).
 Its patterns are a list, not the class: a new kind of identifier needs a new pattern. In the tree scan a new allowance for a measured false
 positive is a (file, text) pair in the script's `ALLOWED`, never a whole file or pattern: a file name or URL allowance covers
 that one token, and a text allowance (a model object's name in a test, one record id in a table) every occurrence of that
@@ -604,7 +606,9 @@ out. `research/fdis_export.md` has the overlap figures.
 research file its `QUOTED` list names is verbatim). A `text` quote is matched on `pdftotext`'s reading order with the
 hyphens it drops at a line's end put back where a number starts the next line (`R/literature_verify.R`, #475: "3-" and
 "6%" had read "36%"), so quote a range or a negative number as the page prints it, not as plain
-`pdftotext` does. The gate cannot see a row that says the wrong thing around a true quote. On #29, every quote verified
+`pdftotext` does. It reads only the file Zotero holds as current: a quote in none of an item's current files fails as
+`pdf_out_of_date`, `pdf_not_downloaded` or `pdf_not_on_disk` where one was not read, so let Zotero sync before rewording
+a quote (#498). The gate cannot see a row that says the wrong thing around a true quote. On #29, every quote verified
 and a full row-by-row audit against the PDFs still found 22 errors of meaning over three rounds, several of them inside
 earlier fixes. Audit meaning per row, not a sample. Settled conventions:
 - `validation` is a comparison with fish records the model was not fitted to; one that set the model's
