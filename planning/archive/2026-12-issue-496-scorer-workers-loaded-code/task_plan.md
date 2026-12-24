@@ -78,7 +78,7 @@ Drafted 2026-12-23 with no plan gate in this pane; the mechanism choices are the
 - [x] `NEWS.md`: a bullet under the development heading, no version change; `Bump: patch` in the PR body.
 - [x] Full test suite in parallel processes, `lintr` on the changed files against `origin/main`, `devtools::document()`
   leaves no change, `/code-check branch`.
-- [ ] Before the pull request: #514 (open) edits `NEWS.md` and `scripts/README.md` too; whichever merges second brings
+- [x] Before the pull request: #514 (open) edits `NEWS.md` and `scripts/README.md` too; whichever merges second brings
   `main` in.
 
 ## Owed at the end (reported, done after merge)
@@ -91,7 +91,7 @@ Drafted 2026-12-23 with no plan gate in this pane; the mechanism choices are the
 - [x] Tests pass
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Phase 1 is proved by its tests failing on the code before it, loaded and installed; Phase 2 by the extended test; Phase 3
 by the check's log.
