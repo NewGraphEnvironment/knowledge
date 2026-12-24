@@ -21,7 +21,11 @@
 # quote that is not in its source is worse than no quote. A row passes only when:
 #   - it reads through knw_literature_read() (schema and vocabularies);
 #   - its citation key names exactly one live item in the group library, with a
-#     PDF on disk. The key is resolved HERE, inside the group, rather than through
+#     PDF on disk that is Zotero's current one. A quote found in none of the item's
+#     current files fails by what was not read (#498): `pdf_out_of_date` (Zotero has a
+#     newer file to download, and the old one on disk is not read), `pdf_not_downloaded`
+#     (its file has not arrived; let Zotero sync), `pdf_not_on_disk` (it was here and is
+#     gone), else `quote_not_found`; `no_pdf_in_group` is an item with no PDF. The key is resolved HERE, inside the group, rather than through
 #     cred::crd_zot_src_lookup(): before cred 0.5.0 that took the newest attachment
 #     for a key from any library (cred#40), and one citation key names different
 #     papers in two libraries;
@@ -208,10 +212,11 @@ group_pdfs$file <- file.path(path.expand("~/Zotero/storage"), group_pdfs$att_key
 # row for it must be re-quoted from the paper, whatever this machine holds. Zotero writes a
 # row's hash only once the file is here, so a row with none is either waiting for its file or a
 # stub left by a failed upload, and its syncState tells the two apart (.knw_zot_pdf_held(), #471).
+# Any other quote is read only from files that are here and current (.knw_zot_pdf_state(), #498).
 on_disk <- file.exists(group_pdfs$file)
 held <- .knw_zot_pdf_held(group_pdfs$storageHash, group_pdfs$syncState, on_disk)
 pdf_items <- unique(group_pdfs$itemID[!is.na(group_pdfs$itemID) & held])
-group_pdfs <- group_pdfs[on_disk, ]
+group_pdfs$state <- .knw_zot_pdf_state(group_pdfs$storageHash, group_pdfs$syncState, on_disk)
 group_abstracts <- DBI::dbGetQuery(con, "
   SELECT id.itemID, idv.value AS abstract
   FROM itemData id JOIN itemDataValues idv ON idv.valueID = id.valueID
@@ -226,15 +231,20 @@ resolve <- function(key, abstract = FALSE) {
   if (length(ids) > 1) return(list(status = "key_ambiguous_in_group"))
   # %in%, not ==: a standalone PDF has no parent (itemID NA), and == would put an NA in every
   # key's list (sort() used to drop it, so PDF rows never showed it).
-  files <- group_pdfs$file[group_pdfs$itemID %in% ids]
+  pdfs <- group_pdfs[group_pdfs$itemID %in% ids, ]
   if (abstract) {
     if (ids %in% pdf_items) return(list(status = "abstract_but_pdf_held"))
     a <- group_abstracts$abstract[group_abstracts$itemID %in% ids]
     if (length(a) != 1 || !nzchar(trimws(a))) return(list(status = "no_abstract_in_group"))
     return(list(status = "ok", abstract = a))
   }
-  if (length(files) == 0) return(list(status = "no_pdf_in_group"))
-  list(status = "ok", files = sort(files))
+  # What a quote in none of the current files reads as, and the files that says it of
+  missed <- .knw_zot_pdf_status(pdfs$state)
+  of <- switch(missed, pdf_out_of_date = "out_of_date", pdf_not_downloaded = "to_download", pdf_not_on_disk = "gone",
+               "current")
+  named <- paste(sort(basename(pdfs$file[pdfs$state == of])), collapse = "; ")
+  if (!any(pdfs$state == "current")) return(list(status = missed, named = if (nzchar(named)) named else NA))
+  list(status = "ok", files = sort(pdfs$file[pdfs$state == "current"]), missed = missed, named = named)
 }
 
 # --- text ---------------------------------------------------------------------
@@ -413,12 +423,12 @@ table_pages <- function(quote, pages) {
 # Each value must be stated by the quote itself. Numbers are read from the quote's
 # own fragments (a [bracketed insert] is the editor's, not the source's), as whole
 # tokens; a number after a "-" that does not follow a number may be read with either
-# sign; number words must be whole words. The only rescalings are the ones a unit
+# sign; number words must be whole words ("non-zero" is two, so it states a 0). The only rescalings are the ones a unit
 # can carry: percent (and percent MAD) from a proportion (x100), mm from cm (x10), and m and
 # km for a bridge distance (x1000; applied to no other variable, see value_in_quote()). Depth
 # and velocity are kept in the unit the source wrote (knw_literature_vocab()), so cm/s has no
 # rescale to m/s.
-NUMBER_WORDS <- c(one = 1, two = 2, three = 3, four = 4, five = 5, six = 6, seven = 7, eight = 8,
+NUMBER_WORDS <- c(zero = 0, one = 1, two = 2, three = 3, four = 4, five = 5, six = 6, seven = 7, eight = 8,
                   nine = 9, ten = 10, first = 1, second = 2, third = 3, fourth = 4, fifth = 5,
                   sixth = 6, seventh = 7, eighth = 8, ninth = 9, tenth = 10)
 # A unit with no entry here is read at scale 1: a new unit fails closed rather than inheriting a
@@ -500,7 +510,7 @@ check_row <- function(r) {
   fail <- function(status, file = NA) list(status = status, file = file, pages = NA)
   if (r$kind == "none") return(fail("none_row"))
   res <- resolve(r$citation_key, abstract = r$quote_source == "abstract")
-  if (res$status != "ok") return(fail(res$status))
+  if (res$status != "ok") return(fail(res$status, if (is.null(res$named)) NA else res$named))
   frags <- if (r$quote_source != "table") fragments(r$quote)
   if (r$quote_source != "table" && is.null(frags)) return(fail("quote_fragment_too_short"))
   if (!value_in_quote(r)) return(fail("value_not_in_quote"))
@@ -517,7 +527,7 @@ check_row <- function(r) {
     if (length(pg)) return(list(status = paste0("verified_", r$quote_source), file = basename(f),
                                 pages = paste(pg, collapse = ";")))
   }
-  fail("quote_not_found", paste(basename(res$files), collapse = "; "))
+  fail(res$missed, res$named)
 }
 
 # A registry or research quote is checked as a cited evidence row with no value: same key

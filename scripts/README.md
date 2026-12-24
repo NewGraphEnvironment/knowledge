@@ -802,6 +802,9 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   back where a number starts the next line, #475), the numbers of a table cell on one page, or an OCR of a scan,
   cached in `data/rag/ocr/` and keyed to the PDF's md5, so an `ocr` row is bound to the file it was quoted
   against. An abstract-only row fails once its item has a PDF, one still to download on this machine included (#471).
+  Only an item's current files are read (#498): a quote found in none of them fails as `pdf_out_of_date` where Zotero
+  has a newer file to download and the old one is still on disk, `pdf_not_downloaded` where the file has not arrived,
+  and `pdf_not_on_disk` where it was here and is gone. Let Zotero sync, then run it again.
   Registry quotes (flow and validation) are checked the same way. The `model_id`
   link must hold both ways on model × species × stage × life-history form: no tagged evidence row without a registry row, and no
   registry row without a tagged evidence row. Every timing-table source must resolve, and every species ×

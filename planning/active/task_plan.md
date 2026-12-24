@@ -37,22 +37,22 @@ Mechanism, decided while planning (2026-12-23); the issue leaves nothing for the
 
 ## Phase 1: The gate says which PDF it read, and reads "zero" (#486, #498)
 
-- [ ] Before building: the backlog's members re-check for batch 84, as /planning-init step 4 gives it
-- [ ] Copy the ignored OCR cache (`data/rag/ocr/`) from the main checkout, so runs do not OCR every scan again
-- [ ] Baseline: one full run of the unchanged `scripts/0280-literature-verify.R`, `LOG=` in scratch, in the background
-- [ ] Tests first, in `test-literature_verify.R`: helpers in `R/literature_verify.R` (base R only) that name each
+- [x] Before building: the backlog's members re-check for batch 84, as /planning-init step 4 gives it
+- [x] Copy the ignored OCR cache (`data/rag/ocr/`) from the main checkout, so runs do not OCR every scan again
+- [x] Baseline: one full run of the unchanged `scripts/0280-literature-verify.R`, `LOG=` in scratch, in the background
+- [x] Tests first, in `test-literature_verify.R`: helpers in `R/literature_verify.R` (base R only) that name each
       attachment row's state, and choose an item's status from all its files' states and whether a current one was read,
       by the order above; fixtures for every state, a missing `syncState`, and items with several PDFs in mixed states
-- [ ] `0280`'s `resolve()` (which returns the owed and gone states beside its current files) and `check_row()` use them, for evidence, registry and research quotes alike;
+- [x] `0280`'s `resolve()` (which returns the owed and gone states beside its current files) and `check_row()` use them, for evidence, registry and research quotes alike;
       `.knw_zot_pdf_held()` and the abstract rows' `abstract_but_pdf_held` keep their behaviour
-- [ ] `zero = 0` in `NUMBER_WORDS`; a draft row quoting Cope 2007 p. 43 ("zero to two percent", 0 to 2) verifies, and
+- [x] `zero = 0` in `NUMBER_WORDS`; a draft row quoting Cope 2007 p. 43 ("zero to two percent", 0 to 2) verifies, and
       the same row with a minimum of 1 fails
-- [ ] Prove "zero" by the table, not the logs, which cannot move on it: no row with a 0 value has "zero" in its quote (32
+- [x] Prove "zero" by the table, not the logs, which cannot move on it: no row with a 0 value has "zero" in its quote (32
       and 13 rows, none in both, 2026-12-23), asked again of the final table. "non-zero" would verify a 0: the header says so
-- [ ] Prove the PDF states: the full run's three logs equal the baseline's in every column; and a scratch copy of the
+- [x] Prove the PDF states: the full run's three logs equal the baseline's in every column; and a scratch copy of the
       script, overriding `syncState` and `on_disk` (never moving a file of Zotero's), gives each of the three new statuses
       and exit 1 (`ONLY=research`), and passes a quote held by a second, current PDF
-- [ ] The script's header, `R/literature_verify.R`'s opening comment and `scripts/README.md`'s `0280` bullet say the three
+- [x] The script's header, `R/literature_verify.R`'s opening comment and `scripts/README.md`'s `0280` bullet say the three
       new statuses
 
 ## Phase 2: The PDF tests run in CI (#498)

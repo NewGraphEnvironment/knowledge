@@ -83,3 +83,12 @@ mandate; the merge stays with me.
 ```
 
 built on 2026-12-24 by the plan session: PLAN-GATE pass 510-backlog-move-66-the-evidence-gate-s-numb base=main sha=2c213089d5b065ddf1f58e863ca96d9f2b80a12a n=510
+
+## Phase 1, 2026-12-23
+- The gate names the attachment state behind an unread PDF and reads "zero" as 0.
+- Full run of the unchanged script and of the new one: both exit 0, and the three logs are equal byte for byte.
+- Forced states (`ONLY=research`, a scratch copy): old file `pdf_out_of_date`, hidden `pdf_not_downloaded`, gone
+  `pdf_not_on_disk`, two old copies `pdf_out_of_date`, each exit 1; a second, current PDF holding the quote passes.
+- Draft rows on Cope 2007 p. 43 ("zero to two percent"): 0 to 2 verifies (`verified_text`, PDF page 50), a minimum of 1
+  fails `value_not_in_quote`. 32 rows hold a 0 value, 13 quotes say "zero", no row does both.
+- Tests: 12 in `test-literature_verify.R`, 0 failed or skipped.
