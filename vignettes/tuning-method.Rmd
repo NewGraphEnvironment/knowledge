@@ -407,8 +407,8 @@ picks <- data.frame(
   `chosen at 1.96 SE` = vapply(pk$pick_strict, knowledge:::.knw_rule_short, ""),
   check.names = FALSE)
 chef::chf_kable(picks, row.names = FALSE, scroll = FALSE, col_width_min = c(2, 4, 6), width_min = "195px",
-                caption_text = paste("`link`’s habitat definition and the one chosen at each width of close call, for each",
-                                     "species and stage tuned."))
+                caption_text = paste("`link`’s habitat definition and the one chosen at each width of close call,",
+                                     "for each species and stage tuned."))
 ```
 
 How to read a definition: a stream counts if it is at least the size given first and no steeper than the slope limit

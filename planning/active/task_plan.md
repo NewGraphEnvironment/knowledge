@@ -80,29 +80,29 @@ No plan gate in this pane; these are mechanism, decided in the plan on 2026-12-2
 
 ## Phase 4: Look at the pages
 
-- [ ] Install the branch into a second scratch library, then build both articles with it as pkgdown builds them: with the
+- [x] Install the branch into a second scratch library, then build both articles with it as pkgdown builds them: with the
       "before" library, `knowledge:::.knw_rule_short()` is not found
-- [ ] Measure each changed table at 1,300 px and 390 px beside the "before". At 1,300 px, the body rows alone: outcomes
+- [x] Measure each changed table at 1,300 px and 390 px beside the "before". At 1,300 px, the body rows alone: outcomes
       520 px or less for its seven rows (821 px as published, 509 px in the probe; the issue's 431 px was not reached),
       picks 430 px or less (966 px, 414 px); the table's own `scrollWidth` over its `clientWidth` 0 px for outcomes and at
       most 1 px for picks
-- [ ] Set every short definition beside the sentence in the same cell of the "before" page, 14 cells of the outcomes table
+- [x] Set every short definition beside the sentence in the same cell of the "before" page, 14 cells of the outcomes table
       and 18 of the picks table: each says the same
-- [ ] Look at a picture of each changed table at both widths, and fix what reads badly
-- [ ] Use the settings table: open the fold, filter a column, change the page, download the CSV. Check that a filter's box
+- [x] Look at a picture of each changed table at both widths, and fix what reads badly
+- [x] Use the settings table: open the fold, filter a column, change the page, download the CSV. Check that a filter's box
       is not cut off by the block pkgdown puts round every table (`main table` has `overflow: auto`), also when a filter
       leaves one or two rows, read the checklists' labels, and see what the CSV holds in the setting column. A defect in `chef` is filed there and reported, not patched here
-- [ ] Render both as installed vignettes (`rmarkdown::render()`): captions numbered, tables drawn
-- [ ] Compare each article's text and attributes before and after (`alt`, `title`, `aria-label`, `id`, `href`): only the
+- [x] Render both as installed vignettes (`rmarkdown::render()`): captions numbered, tables drawn
+- [x] Compare each article's text and attributes before and after (`alt`, `title`, `aria-label`, `id`, `href`): only the
       three tables and the sentences named above differ
 
 ## Phase 5: Record it
 
-- [ ] `CLAUDE.md`'s notes on the two articles: the tables are chef's, the short form is `.knw_rule_short()`, a note goes in
+- [x] `CLAUDE.md`'s notes on the two articles: the tables are chef's, the short form is `.knw_rule_short()`, a note goes in
       a paragraph under the table and not in its footnote, and why; that this overrides, for these tables, the shared rule
       below the marker that a table's note goes in a kableExtra footnote; and that a `chf_lt()` cell needs `<code>` where
       an HTML kable takes a backtick. Written above the marker; the shared rule itself is proposed for change at its source
-- [ ] `NEWS.md`: a development heading at the top, in the form the last one took (the file opens on a released version),
+- [x] `NEWS.md`: a development heading at the top, in the form the last one took (the file opens on a released version),
       and a bullet; `Bump: patch` for the pull request's body. An open pull request also edits `NEWS.md`: whichever merges
       second brings `main` in
 - [ ] `lintr` with a 120-character line limit (the repo has no `.lintr`) and against the branch's scratch install: no new
@@ -111,7 +111,7 @@ No plan gate in this pane; these are mechanism, decided in the plan on 2026-12-2
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

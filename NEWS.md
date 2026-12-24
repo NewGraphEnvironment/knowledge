@@ -1,6 +1,6 @@
 # knowledge (development version)
 
-* The outcomes article's table of tuned definitions and the methodology article's table of close calls print each habitat definition in a short form, such as "≥ 2 m wide, ≤ 25 %", with a paragraph under the table saying how to read it (#500). A definition used to run to many short lines: the outcomes table's rows now stand 509 px tall where they stood 821 px. The methodology article's table of settings can be filtered by any column and downloaded. All three are built with [`chef`](https://github.com/NewGraphEnvironment/chef), now a suggested package.
+* The outcomes article's table of tuned definitions and the methodology article's table of close calls print each habitat definition in a short form, such as "≥ 0.35 m³/s, ≤ 10.5 %", with a paragraph under the table saying how to read it (#500). A definition used to run to many short lines: on a desktop page the outcomes table's rows now stand 509 px tall where they stood 821 px. The methodology article's table of settings can be filtered by any column and downloaded. All three are built with [`chef`](https://github.com/NewGraphEnvironment/chef), now a suggested package.
 
 # knowledge 0.21.0
 

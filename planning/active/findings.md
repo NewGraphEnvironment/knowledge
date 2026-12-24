@@ -63,8 +63,29 @@ chef, picks 966 px and 414 px. With no-break spaces and 180 px minimums the outc
 longer scrolls (776 of 776 px); 185 px scrolls 3 px. The issue column's filter opened whole inside the table's block, and
 its checklist listed `<a href=...>` tags as text.
 
-Not probed: a filter's box when few rows are left, and what the CSV download writes for a column shown as HTML. Both are
-Phase 4 checks.
+## The branch's pages (2026-12-23)
+
+Built by pkgdown from the branch and measured in headless Chrome, beside the "before" build of `main`.
+
+| table | window | body rows, before | body rows, now | whole table, now | scrolls sideways by |
+|---|---|---|---|---|---|
+| outcomes | 1,300 px | 821 px | 509 px | 664 px | 0 px |
+| outcomes | 390 px | 3,161 px | 587 px | 761 px | 370 px |
+| picks | 1,300 px | 966 px | 414 px | 569 px | 0 px |
+| picks | 390 px | not measured | 453 px | 632 px | 387 px |
+| settings, first page of 10 rows | 1,300 px | 70 rows | 481 px | 645 px | 0 px |
+| settings, first page of 10 rows | 390 px | 70 rows | 812 px | 996 px | 180 px |
+
+- The picks table's minimum is 195 px: at 200 px it was 1 px too wide, and Chrome drew a scrollbar under it.
+- All 14 definitions of the outcomes table and 18 of the picks table say what the sentence in the same cell said, and
+  every other cell of the two tables is unchanged.
+- The text and attribute comparison shows only the three tables, their notes and the sentence above the settings fold.
+  The settings' 20 issue links left with their column, and one link to the settings file came in.
+- The settings table's filters, pager and CSV work. The filter's checklist and the CSV carry a cell's HTML, not its words
+  (NewGraphEnvironment/chef#115), so the CSV's setting column holds `<code>` tags. With one row left a filter's box is
+  cut off at the table's bottom, because pkgdown makes the table a scrolling block (NewGraphEnvironment/chef#116).
+- As installed vignettes, both articles number their captions.
+- `chf_kable()` never sets `row.names`, so a data frame with a named column needs `row.names = FALSE`.
 
 ## Errors Encountered
 

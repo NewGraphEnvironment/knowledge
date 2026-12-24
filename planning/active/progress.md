@@ -85,3 +85,14 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 500-article-tables-short
 
 - The short form and its test (failing first: no function), `chef` and `lt` in Suggests. The "before" pages are the probe's
   build of `main` at 2c213089, the commit this branch starts from.
+
+## Phases 2 and 3, 2026-12-23
+
+- Both articles' tables through `chef`, the reading paragraph under each table of definitions, the guards (ef4f0c1f).
+- Filed NewGraphEnvironment/chef#115 and NewGraphEnvironment/chef#116.
+
+## Phases 4 and 5, 2026-12-23
+
+- Pages measured, looked at and compared (findings.md); `CLAUDE.md` and `NEWS.md` (910abdbc).
+- The change to the shared rule on table footnotes is proposed at its source.
+- Tests: 3,769 expectations, 0 failed, 4 skipped; `pkgdown::check_pkgdown()` clean.
