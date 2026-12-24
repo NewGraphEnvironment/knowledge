@@ -109,6 +109,21 @@ the bucket's manifest, so an update starts from a fresh pull.
   `changed` until a rebuild. That alone calls for no `fraser` update (#495).
 - `data-raw/zotero_upload_check.py` runs in no workflow, so the profile cases added there (#484) are run by hand.
 
+## The 39 groups, as read (2026-12-24, #482)
+
+- The verdicts and their reasons are `data/zotero_duplicate_groups.csv`. A citation counts where a document, or this
+  repository's evidence and research, uses the key; a whole-library export of the bibliography does not.
+- `IXYZ76XT`'s address serves the same 79-page Fish-stream Identification Guidebook (second edition, version 2.1, August
+  1998) as `Z8QAMA2U`'s file. Its own fields (Land management handbook 45, 57 pages) did not describe that file.
+- `5F63ZQUX` (EcoCat report 51903) is titled as the Whittier Creek inventory, but its PDF is an unnamed lake's, and
+  `3H7AW369` (52094) holds the same lake PDF beside the Whittier report. Not a merge; carried to #521.
+- `25MBK2XE;Z6PQNRMJ`: the record with the EcoCat id had a citation key holding `;`, which pandoc cannot cite, so
+  `Z6PQNRMJ` was kept and given the id.
+- `data/zotero_attachment_verdicts.csv` does not round-trip through Python's csv writer (one row carries redundant
+  quotes), so rows are appended as text. The merges and triage tables do round-trip.
+- The lake inventory's file keeps the name `PARA__154.pdf`, the Missinka report's EcoCat id, on its new record `J3VG32IZ`.
+- After the merges: 2,563 live records, 83 groups; none of the 225 records' citation keys changed.
+
 ## Errors Encountered
 
 | Error | Resolution |

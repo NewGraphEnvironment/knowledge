@@ -1,0 +1,37 @@
+ZHKFI5KG finsconsultingltd_2004Reconnaissance1_20000        replace     done
+Z6PQNRMJ macdonald_etal1995SalmonWatershed                  patch       set extra, url
+Z6PQNRMJ macdonald_etal1995SalmonWatershed                  merge-items Z6PQNRMJ replaces 25MBK2XE
+2D7KRWN3 hooft_etal2007Fishpassage                          patch       set extra, url
+2D7KRWN3 hooft_etal2007Fishpassage                          merge-items 2D7KRWN3 replaces BG2EU9CJ, moved 6ZI6VRMI
+NCS2F8F8 hagen_etal2015Criticalhabitats                     merge-items NCS2F8F8 replaces 3FBEEBF7
+3LTG78IH speciesregistrycanada2020BullTrout                 merge-items 3LTG78IH replaces SEGZMQ96
+XT8HKKYW kuparinen_etal2012Increasingbiological             merge-items XT8HKKYW replaces 3MDQERTJ
+GQU3NN9Y redden_jedrzejczyk1997FishFish                     patch       set extra
+GQU3NN9Y redden_jedrzejczyk1997FishFish                     merge-items GQU3NN9Y replaces 3UNU9UVQ, moved 3HK7KC49, 5S9NHZV2
+NDTB37G6 wang_etal2012ClimateWNAHighb                       merge-items NDTB37G6 replaces 3XFEFP3L
+NDTB37G6 wang_etal2012ClimateWNAHighb                       merge-items NDTB37G6 replaces U37AMQK6
+6SUFRMIP aquaticresourcesltd_1999Reconnaissance1            merge-items 6SUFRMIP replaces 9XTJQGVI
+XM35MVB6 finnegan_etal2005Controlschannel                   patch       set collections, relations
+7ZZ434VW finnegan_etal2005Controlschannela                  patch       set deleted
+ASZK9ARI mackinnon2007Precodeculvert                        patch       set extra, url
+ASZK9ARI mackinnon2007Precodeculvert                        merge-items ASZK9ARI replaces QQBA6WDX
+BID734MC lewis2007LiteratureReview                          merge-items BID734MC replaces YAI969NG
+C2QDHEWH walters_etal2008ReportSkeena                       merge-items C2QDHEWH replaces PH4TJMKJ
+SBKCKGTD salmonwatershedsprogram2025Spawnerabundance        patch       set collections, relations
+C5IDAFLR pacificsalmonfoundation2025SpawnerAbundance        patch       set deleted
+VJJWKPSP bcspecies&ecosystemexplorer2020Salvelinusconfluentusa merge-items VJJWKPSP replaces DSZWGRV4
+H8IMD55M williamson_zimmerman2005Region7a                   patch       set collections, relations
+VYPSAA94 williamson_zimmerman2005Region7aa                  patch       set deleted
+J4PZEYXB jedrzejczyk20082007stream                          patch       set extra
+J4PZEYXB jedrzejczyk20082007stream                          merge-items J4PZEYXB replaces HJPQWCZG
+Z8QAMA2U britishcolumbiaministryofforests_bcenvironment1998Fishstreamidentification merge-items Z8QAMA2U replaces IXYZ76XT
+ZHKFI5KG finsconsultingltd_2004Reconnaissance1_20000        merge-items ZHKFI5KG replaces JGA3YU86
+XHX7NSFF roni_etal2002ReviewStreama                         merge-items XHX7NSFF replaces L7KHAN38
+MM24QJI6 sharpe_etal2019Estuaryhabitat                      merge-items MM24QJI6 replaces PXERPTZG
+Y5IPZGTP shrimptonj_m__etal2012Geneticanalysis              merge-items Y5IPZGTP replaces UNG34SMQ
+UVBMU94P zemlakr_j__langstona_r_1998FishSpecies             merge-items UVBMU94P replaces ZE2H9F42
+
+25 rows; 31 not done; 0 failed
+attachments added:   
+attachments trashed: 25MBK2XE BG2EU9CJ 3FBEEBF7 SEGZMQ96 3MDQERTJ 3UNU9UVQ 3XFEFP3L U37AMQK6 9XTJQGVI QQBA6WDX YAI969NG PH4TJMKJ DSZWGRV4 HJPQWCZG IXYZ76XT JGA3YU86 L7KHAN38 PXERPTZG UNG34SMQ ZE2H9F42
+attachments moved:   6ZI6VRMI 3HK7KC49 5S9NHZV2

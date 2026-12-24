@@ -103,20 +103,20 @@ Answered in #511's body, "Answered at the plan gate, 2026-12-24".
 
 ## Phase 3: The live library writes (decision 3: unattended)
 
-- [ ] Re-run both batches' member re-checks, and check that no other branch has changed the verdicts, merges or triage
+- [x] Re-run both batches' member re-checks, and check that no other branch has changed the verdicts, merges or triage
       tables since the dry runs
-- [ ] `0275` live on the batch 85 rows, then `0276 --dry-run` and live on `RZ4AH385` and `JFFAJWDW`; `AQQGPKSX` holds one
+- [x] `0275` live on the batch 85 rows, then `0276 --dry-run` and live on `RZ4AH385` and `JFFAJWDW`; `AQQGPKSX` holds one
       PDF, the 70-page report
-- [ ] `0275` live on the batch 86 rows, one group first and checked, then the rest
-- [ ] Re-run both scripts on the same rows: every `0275` row reads done, and every `0276` row shows only `member`, `held`,
+- [x] `0275` live on the batch 86 rows, one group first and checked, then the rest
+- [x] Re-run both scripts on the same rows: every `0275` row reads done, and every `0276` row shows only `member`, `held`,
       `note present` or `copy exists`. Keep the live logs under `scripts/logs/zotero/`
-- [ ] After Zotero syncs, records and files: `hooft2015Fishpassage` and every kept record still have the citation key they had
+- [x] After Zotero syncs, records and files: `hooft2015Fishpassage` and every kept record still have the citation key they had
 
 ## Phase 4: The triage, the bibliography and the stores
 
-- [ ] Rerun `data-raw/zotero_library_triage.py`: `RZ4AH385` and `8D6IEC4I` read `present` with `central_file` `same`, no
+- [x] Rerun `data-raw/zotero_library_triage.py`: `RZ4AH385` and `8D6IEC4I` read `present` with `central_file` `same`, no
       row is undecided, and `--check` passes
-- [ ] Rerun `data-raw/vignette_bib.R` and commit `vignettes/planning-method.bib` alone; render the article and read the
+- [x] Rerun `data-raw/vignette_bib.R` and commit `vignettes/planning-method.bib` alone; render the article and read the
       Hooft reference in the page
 - [ ] Run `0280` before any push: every evidence row's key still names one live item whose PDF holds its quote (five of the
       106 groups have a copy an evidence row cites)

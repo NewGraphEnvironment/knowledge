@@ -100,3 +100,18 @@ mandate; the merge stays with me.
 - Stores whose documents change: `fraser` and `habitat_modelling` (batch 86), `peace` and `habitat_modelling` (batch 85).
 - The other 67 groups are #521.
 - Next: Phase 3, the live writes.
+
+## Phase 3, 2026-12-24
+
+- Both member re-checks read FREE; the one other branch that changed these tables is merged (#298).
+- Batch 85: `9U26CVS5` split to `J3VG32IZ`, the 70-page report uploaded to `AQQGPKSX`, two fields set, `9X2YUIGR` filed.
+- Batch 86: one group first, read back, then the rest: 24 records merged into 23, 0 failed.
+- Both scripts rerun on the same rows: all 39 `0275` lines read done, the `0276` rows held or members. No key changed.
+- Logs: `scripts/logs/zotero/20261224_0275_batch8*`, `20261224_0276_*`.
+
+## Phase 4, 2026-12-24 (in progress)
+
+- Triage rerun: 0 undecided, `RZ4AH385` and `8D6IEC4I` present and same. `planning-method.bib` rewritten; the article's
+  Hooft reference reads "787 Locations".
+- `peace`, `habitat_modelling` and `fraser` pulled into `data/rag/`, md5s equal the bucket's.
+- Next: `0280`'s result, the three updates and pushes, the key map, the members lists; and merge main (0.21.2 released).
