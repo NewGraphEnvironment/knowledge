@@ -101,7 +101,7 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 496-tuning-the-scorer-s-
 
 ## Phase 3, 2026-12-24
 
-- Completed: `data-raw/tune_worker_history_check.R`; seven commits' tables, #203's nested check and #91's snap limit all
+- Completed: `data-raw/tune_worker_history_check.R`; seven sets of tables at five commits, #203's nested check and #91's snap limit all
   agree (largest difference 0), so no run is named for a rescore; the check stops on a planted difference in each part
 - Issue #496's body says what was found
 - Next: Phase 4

@@ -33,7 +33,8 @@ from a checkout with the prior (`fa638f24`, 2026-10-23 14:20, or later):
 |---|---|
 | none, or before `84c3c785` (2026-10-22 18:26) | the checkout's helpers |
 | `84c3c785` to before `8a204611` (2026-10-23 11:16) | the checkout's solver with an older `.tune_group_dev()`: a silent mix. On the published bull trout rearing records it scores 151 to 158 too high on the three rules tried; on chinook, grayling and steelhead rearing it changes nothing |
-| `9d8f1369` | stops: "unused argument (ridge = ridge)" |
+| `8a204611` to before `9d8f1369` (2026-10-23 13:35) | the checkout's solver and today's `.tune_group_dev()`: today's numbers |
+| `9d8f1369` to before `fa638f24` | stops: "unused argument (ridge = ridge)" |
 | `fa638f24` or later, before `823bf2eb` | today's numbers: the changes between are a `stats::` prefix and the fall-back columns' names |
 | `823bf2eb` (2026-12-22) or later | today's solver |
 
@@ -60,7 +61,7 @@ Bull trout rearing is in each, the key an older helper would have moved.
 | the published run and the runs in the table above | main process and workers agree; and #474 reproduced the seven published tables, 50,439 rules, largest difference 0, on workers shown to run its branch (`20261222_tune_table_compare-474-*`, `20261222_tune_worker_proof-474.txt`) |
 | the `0320` runs of 2026-10-24 to 10-27 whose tables were replaced | nothing rests on them |
 | #203's nested check, before and after (2026-12-20) | its "before" rows are the published nested check exactly (rules and deviances), and `default`'s and no rule's deviance per fold are the published ones in both runs, for all seven keys. The stop on a fold the prior cannot cover sits in `.tune_score_one()`, which travelled |
-| #91's snap limit (`data-raw/snap_limit_sensitivity.R`, 2026-10-27) | the chosen cell (200 m, 500 m) has the pick and every rule of the region of that day's Atlas-gradient tables, for both keys (117 and 91 rules); those tables' workers agree with the main process. All twelve cells ran in one process |
+| #91's snap limit (`data-raw/snap_limit_sensitivity.R`, 2026-10-27) | the chosen cell (200 m, 500 m) has the pick and every rule of the region of that day's Atlas-gradient tables, for both keys (117 and 91 rules); those tables' workers agree with the main process. All six cells ran in one process |
 | #226's window readings, #276's parameter sets | each run's control gave the published chinook table back, in the same process |
 | #280's and #331's DEV runs | each control run reproduced the published table (`20261204_tune_table_compare-gr-control`, `20261205_tune_table_compare-ch-control`) |
 | #120's setups, #158's and #165's second-database runs | the solver table above; #158 reproduced the published run of its day |
