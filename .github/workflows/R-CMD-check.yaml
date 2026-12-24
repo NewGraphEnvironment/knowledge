@@ -1,7 +1,12 @@
 # R CMD check on every pull request and every push to main.
 #
-# The job is New Graph Environment's shared workflow, so a runner, a timeout or a step
+# The check is New Graph Environment's shared workflow, so a runner, a timeout or a step
 # changes in one place: https://github.com/NewGraphEnvironment/flows
+#
+# The second job is this repo's own. The evidence gate reads PDFs with pdftotext, which the
+# shared runner does not have and the shared workflow leaves to the package that needs it, so
+# the two PDF tests of test-literature_verify.R skip in the check and run here (#498). Its
+# runner is pinned like the shared one; move it by hand when that one moves.
 on:
   push:
     branches: [main]
@@ -15,3 +20,38 @@ permissions: read-all
 jobs:
   R-CMD-check:
     uses: NewGraphEnvironment/flows/.github/workflows/r-cmd-check.yaml@v1
+
+  pdf-tests:
+    runs-on: ubuntu-24.04
+    # An apt mirror can stall for hours (#159)
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install pdftotext
+        timeout-minutes: 5
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pdftotext -v
+
+      - uses: r-lib/actions/setup-r@v2
+        timeout-minutes: 8
+        with:
+          use-public-rspm: true
+
+      - name: Install testthat
+        timeout-minutes: 5
+        run: install.packages(c("testthat", "withr"))
+        shell: Rscript {0}
+
+      # R/literature_verify.R is base R, so its tests need no other package of ours, nor the
+      # package installed. A skip fails: it is what this job is here to prevent.
+      - name: Run the evidence gate's PDF tests
+        run: |
+          code <- new.env(parent = globalenv())
+          sys.source("R/literature_verify.R", code)
+          library(testthat)
+          r <- as.data.frame(test_file("tests/testthat/test-literature_verify.R", env = code, reporter = "summary"))
+          if (nrow(r) == 0 || any(r$failed > 0 | r$error | r$skipped)) stop("a test failed, erred or skipped")
+        shell: Rscript {0}

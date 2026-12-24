@@ -57,12 +57,12 @@ Mechanism, decided while planning (2026-12-23); the issue leaves nothing for the
 
 ## Phase 2: The PDF tests run in CI (#498)
 
-- [ ] Before building: the backlog's members re-check for batch 84, as /planning-init step 4 gives it
-- [ ] The second job in `.github/workflows/R-CMD-check.yaml`: runner pinned as the shared one's, a timeout on the job and on its setup steps, read-only
+- [x] Before building: the backlog's members re-check for batch 84, as /planning-init step 4 gives it
+- [x] The second job in `.github/workflows/R-CMD-check.yaml`: runner pinned as the shared one's, a timeout on the job and on its setup steps, read-only
       permissions, `poppler-utils`, R, `testthat` and `withr`; it sources `R/literature_verify.R` and runs the one test
       file, failing on no tests, a failure, an error or a skip
-- [ ] The file's opening comment says why the job is here and not in the shared workflow
-- [ ] Run the job's R step locally, once as it is and once with `pdftotext` off the path, which must fail
+- [x] The file's opening comment says why the job is here and not in the shared workflow
+- [x] Run the job's R step locally, once as it is and once with `pdftotext` off the path, which must fail
 - [ ] Push the branch and run the workflow on it (`workflow_dispatch`), and read the job's log: the two PDF tests ran on
       the runner's older poppler. If that one keeps the hyphen, the test's assumption is what is wrong: report it and
       fix the assertion, never skip the test

@@ -92,3 +92,7 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 510-backlog-move-66-the-
 - Draft rows on Cope 2007 p. 43 ("zero to two percent"): 0 to 2 verifies (`verified_text`, PDF page 50), a minimum of 1
   fails `value_not_in_quote`. 32 rows hold a 0 value, 13 quotes say "zero", no row does both.
 - Tests: 12 in `test-literature_verify.R`, 0 failed or skipped.
+
+## Phase 2, 2026-12-23
+- The `pdf-tests` job is written. Its R step passes here with `pdftotext` and exits 1 with it off the path.
+- Next: push, run the workflow on the branch and read the job's log.
