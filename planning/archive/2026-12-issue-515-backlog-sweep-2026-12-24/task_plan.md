@@ -123,14 +123,14 @@ public repo: the file and the umbrella bodies will be scanned before writing.
   ("Backlog pass: 1 move, 1 batch, 0 closures"); the push is the branch's, through `/gh-pr-push`. If PR #514 is still open,
   the PR body says which text it corrects
 - [x] `/code-check` after the last edit to `planning/backlog.md`
-- [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #515`, outside any code span
+- [x] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #515`, outside any code span
 
 ## Validation
 
 - [x] Tests pass (no code changes; the coverage, tick, lanes and model checks of steps 5 and 7 are the tests)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Verification: step 5's coverage block prints `COVERAGE: all 73 frozen issues placed` (#515 exempt); step 7's tick check
 prints `TICK: every open move ticks cleanly on a copy`; `lanes` prints no `UNKNOWN` and no `CLASH` that is not in today's
