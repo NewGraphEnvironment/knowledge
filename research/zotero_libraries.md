@@ -15,7 +15,7 @@ the duplicates; `data-raw/zotero_duplicate_groups.py` and `data/zotero_duplicate
 Every one of the 168 live items in the five satellite group libraries is now held by the central `NewGraphEnvironment`
 library (group 4733734) with every file worth keeping, or was let go: 164 `present`, 4 `discard`. 51 were copied in by
 `0276` on 2026-11-29, each with its files and a note naming the group and item it came from; 12 central copies that
-held no file took the satellite's; 3 took a better copy of their file; and 15 rows record that a satellite file need
+held no file took the satellite's; 3 took a better copy of their file; and 16 rows record that a satellite file need
 not be kept, being the same document as one the central library holds. Four of the five groups are retired; the fifth, shared with us by a collaborator who
 owns it, is kept. The personal library's 868 items are triaged too (below): 597 are held by the central
 library, 16 of them copied in, and 271 stay where they are.
@@ -143,7 +143,7 @@ read, file against file; the other 67 are #521.
 | verdict | groups | what it means |
 |---|---|---|
 | merged | 23 | one work: 24 records went into the 23 kept, with their collections, and a file where the kept one lacked the document; another copy of a document it holds stayed on the record that went |
-| left | 13 | in 10 our reports or this repository cite both keys, in 2 the copies carry different EcoCat report ids, and in 1 the copy that would go holds a note |
+| left | 13 | in 10 our reports or this repository cite two keys or more (three of the 10 hold one more record, cited by no document), in 2 the copies carry different EcoCat report ids, and in 1 the copy that would go holds a note |
 | different | 3 | two reports sharing one file, a report and its site data, and two rivers' floodplain maps |
 
 - **A shared DOI, title or file is a lead, not a verdict.** Three of the 39 groups were different works, and a merge on the

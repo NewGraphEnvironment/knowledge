@@ -133,6 +133,8 @@ mandate; the merge stays with me.
   (six of nine documents unattached, live and in the row), "What stays (271)", and what a merge did with other copies of
   a file. Lint found a fourth: `zotero_upload_check.py` defined `refused` twice, so case `al` no longer ran its check of
   `--top-up --all-docs`. Renamed; with 0153's guard removed the old check passed 57 of 57 and the fixed one fails `al`.
+- Round 3 enumerated 121 claims, 25 changed facts and every shared definition: 3 false statements, all fixed (a third
+  count in the answer paragraph, one triage row's evidence columns, the reason on three groups holding a record no
+  document cites; those three are on #521). Tests again: 78 jobs, 3,774 expectations, 0 failed.
 - Plan boxes ticked in #482, #483 and #495; #482 says where it came out.
-- Next: rounds 2 and 3 at least, over the store commits too; lint; the public sweep again; the verdict by its block;
-  archive; PR.
+- Next: round 4 over the fixes, the verdict by its block, archive, PR.
