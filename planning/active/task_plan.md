@@ -74,21 +74,21 @@ answers this plan's questions (the 2026-12-22 one answers another plan's). Recor
 and move them out of `## Open decisions`. With no answer to decision 1, make only #301's decision 2 edit, record that the
 groups are still to be chosen, and stop.
 
-- [ ] Re-read the tables at the branch's base with `findings.md`'s expression and check every claim the chosen option
+- [x] Re-read the tables at the branch's base with `findings.md`'s expression and check every claim the chosen option
   makes (which rules were scored on which group, which species the comparison draws there); where one does not hold,
   write it under `## Open decisions` and stop.
-- [ ] #301's body, the source of truth, first: a dated bullet under "Decided" naming the groups, why, and the tables
+- [x] #301's body, the source of truth, first: a dated bullet under "Decided" naming the groups, why, and the tables
   and commit the coverage was read from; the Members row for link's target-group build says the groups are chosen;
   the Roadmap's stage 1 sentence ("chosen when that member is reached") names them. Decision 2's answer: the "What is
   published" table and its count, as answered.
-- [ ] link's target-group build issue: its gate item and its "waits only on" line name the groups, chosen with
+- [x] link's target-group build issue: its gate item and its "waits only on" line name the groups, chosen with
   knowledge on the date of the answer; the rest of link's text stays as it reads, and its downstream groups and
   bundle name stay link's.
-- [ ] #302's body: the groups in its Problem paragraph ("a few target groups") and its second box ("Grade every key
+- [x] #302's body: the groups in its Problem paragraph ("a few target groups") and its second box ("Grade every key
   with grades on the target groups").
-- [ ] `planning/backlog.md`'s habitat-map track sentence names the groups and that link's target-group build is next,
+- [x] `planning/backlog.md`'s habitat-map track sentence names the groups and that link's target-group build is next,
   then #302; merge `main` in first, since other moves edit the file.
-- [ ] Commit (backlog line with these boxes ticked).
+- [x] Commit (backlog line with these boxes ticked).
 
 ## Validation
 
