@@ -92,3 +92,9 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 496-tuning-the-scorer-s-
   and pass both ways after; two cited lines of `research/bayesian_alignment.md` moved, its check passes
 - The scoring, smoke, run, settings and compare tests: 680 expectations, 0 failed
 - Next: Phase 2
+
+## Phase 2, 2026-12-24
+
+- Completed: every other cluster reread, none looks up a name of this package on a worker, no script edited; the #87 test
+  also holds the four functions handed to workers as arguments
+- Next: Phase 3

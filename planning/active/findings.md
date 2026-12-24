@@ -68,11 +68,12 @@ Bull trout rearing is in each, the key an older helper would have moved.
 
 ## The other clusters (2026-12-23)
 
-Package names in the body of each function a worker runs, from `all.names()` against the namespace:
+Package names in the body of each function a worker runs, from `all.names()` against the namespace; reread at Phase 2,
+2026-12-24, after the fix, with the same result and no script edited:
 
 | cluster | what a worker looks up in this package |
 |---|---|
-| `R/tune_score.R` | `.tune_glm_fe()`, `.tune_group_dev()`: the defect |
+| `R/tune_score.R` | `.tune_glm_fe()`, `.tune_group_dev()`: the defect; from Phase 1 both travel with the function that calls them |
 | `R/compare_rules.R` (`.knw_compare_bin()`) | nothing; its environment is the global one, and a test holds it |
 | `R/link_walks.R` (`.knw_walk_chunk()`) | nothing; `.knw_pg_array()` and `.knw_walk_batches()` arrive as arguments and call nothing of the package |
 | `scripts/0330-compare.R`, GeoPackages | nothing; `.knw_segment_water()` and `.knw_rule_class()` arrive as arguments, in the global environment |

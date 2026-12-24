@@ -50,10 +50,10 @@ Drafted 2026-12-23 with no plan gate in this pane; the mechanism choices are the
 
 ## Phase 2: The other clusters
 
-- [ ] `tests/testthat/test-compare_rules.R`, the #87 test: add the functions that travel as arguments,
+- [x] `tests/testthat/test-compare_rules.R`, the #87 test: add the functions that travel as arguments,
   `.knw_pg_array()`, `.knw_walk_batches()` (to the walk's workers), `.knw_segment_water()` and `.knw_rule_class()` (to
   `scripts/0330-compare.R`'s GeoPackage workers). All four pass today.
-- [ ] Record the reading of every cluster in `findings.md`, script by script, as the table there now has it, rechecked
+- [x] Record the reading of every cluster in `findings.md`, script by script, as the table there now has it, rechecked
   against the code as it then stands. No script is edited unless the recheck finds a worker that looks up a package name.
 
 ## Phase 3: Which past checks relied on a parallel run
