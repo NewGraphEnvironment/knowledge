@@ -1,5 +1,5 @@
-# The two readings scripts/0280-literature-verify.R, the evidence gate, takes from outside its own tables: the text of a
-# PDF, and whether an item holds a PDF at all. Its matcher stays in the script. They sit here so that
+# The readings scripts/0280-literature-verify.R, the evidence gate, takes from outside its own tables: the text of a PDF,
+# whether an item holds a PDF at all, and whether this machine holds its current file. Its matcher stays in the script. They sit here so that
 # tests/testthat/test-literature_verify.R can reach them.
 #
 # WHY THE TEXT IS REPAIRED (#475). pdftotext's default output, the reading order a `text` quote is matched on, drops a
@@ -99,4 +99,34 @@
 # stub until the next sync.
 .knw_zot_pdf_held <- function(hash, sync_state, on_disk) {
   on_disk | !is.na(hash) | !(sync_state %in% c(0, 2))
+}
+
+# What this machine holds of each attachment row (#498). A download is owed at `syncState` 1 (to download) or 4 (the file
+# was replaced elsewhere), as R/zot_check_files.R reads them, and here at 5 too (in conflict: the file changed on this
+# machine and on the server, and nobody has chosen one in Zotero). A file can still be on disk at any of them. At 0 (to
+# upload), 2 (in sync) and 3 (to upload over the server's) the file on disk is the one Zotero means to keep.
+#   current      the file is on disk and no download is owed;
+#   out_of_date  a file is on disk, but Zotero has a newer one to download, or another one in conflict with it;
+#   to_download  no file is on disk and one is owed, or the row says nothing that makes it a stub;
+#   gone         Zotero downloaded or uploaded the file, and it is no longer on disk;
+#   stub         a failed upload's row, which no file will ever come for.
+.knw_zot_pdf_state <- function(hash, sync_state, on_disk) {
+  owed <- sync_state %in% c(1, 4, 5)
+  out <- rep("to_download", length(on_disk))
+  out[on_disk & !owed] <- "current"
+  out[on_disk & owed] <- "out_of_date"
+  out[!on_disk & !owed & !is.na(hash)] <- "gone"
+  out[!.knw_zot_pdf_held(hash, sync_state, on_disk)] <- "stub"
+  out
+}
+
+# The gate's status for a quote found in none of an item's current files, from the states of all its files. A file that
+# could not be read comes first, since the quote may be in it: a quote is "not found" only when every file was read.
+.knw_zot_pdf_status <- function(states) {
+  status <- c(out_of_date = "pdf_out_of_date", to_download = "pdf_not_downloaded", gone = "pdf_not_on_disk",
+              current = "quote_not_found", stub = "no_pdf_in_group")
+  unknown <- setdiff(states, names(status))
+  if (length(unknown)) stop("not an attachment state: ", paste(unknown, collapse = ", "), call. = FALSE)
+  if (!length(states)) return("no_pdf_in_group")
+  status[[min(match(states, names(status)))]]
 }

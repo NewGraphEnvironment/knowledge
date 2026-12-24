@@ -362,11 +362,11 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 63 | #474 | 82: the fixed-effects fit drops a constant column by tolerance (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/502 | AF | — | opus |
 | - [x] 64 | #463 | 83: the public sweep's GitHub hits (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/503 | AB | — | sonnet |
 | - [ ] 65 | #491 | 46: the retune on link's current builds, with the exception and rainbow trout remainders (4 issues; left unplaced at move 8's gate) | **waiting** on link's province-wide builds at its current tokens (its minimal bundle on wet's filled discharge and its full `default` build) and on the provenance track's #162 landing | E | 68, 69 | fable then opus |
-| - [ ] 66 | #510 | 84: the evidence gate's number words, replaced PDFs and CI tests, with the evidence rows and notes one run checks (5 issues) | open | AD | 55 | opus |
+| - [x] 66 | #510 | 84: the evidence gate's number words, replaced PDFs and CI tests, with the evidence rows and notes one run checks (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/517 | AD | 55 | opus |
 | - [ ] 67 | #511 | 85, 86: the central Zotero library: one wrong document, items to file, a title and a profile lookup; duplicate records merged (5 issues) | open | W | — | opus |
 | - [x] 68 | #496 | 87: the scorer's parallel workers run the checkout's code (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/518 | AF | — | opus |
 | - [ ] 69 | #512 | 88: FDIS hauls entered once per species, and unidentified-fish codes that hide brook trout and mountain whitefish (2 issues) | open: `knowledge/fdis/v3`, which it waited on, uploaded 2026-12-23 | Y | — | opus |
-| - [ ] 70 | #500 | 89: short habitat definitions in the article tables, through chef (1 issue) | open | R | 60 | opus |
+| - [x] 70 | #500 | 89: short habitat definitions in the article tables, through chef (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/516 | R | 60 | opus |
 | - [ ] 71 | #506 | 90: the rule for adding a watershed group to link's coho range (1 issue) | open | P | 54 | opus |
 | - [ ] 72 | #509 | 91: the low-flow script on wet's exported catalogue functions (1 issue) | open | AG | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
@@ -1938,7 +1938,7 @@ Members: #463.
 
 ### 84. The evidence gate's number words, replaced PDFs and CI tests, with the rows one run checks
 
-- [ ] Carried by move 66, #510
+- [x] Carried by move 66, #510 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/517)
 
 #486 (filed 2026-12-21 from move 60): `0280`'s number words start at one, so a quote that writes "zero to two percent"
 cannot verify a 0; add zero, after checking that none of the 13 rows whose quote holds the word then verifies a 0 it
@@ -2050,7 +2050,7 @@ trout rule holds for Dolly Varden too. Members: #499, #277.
 
 ### 89. Short habitat definitions in the article tables, through chef
 
-- [ ] Carried by move 70, #500
+- [x] Carried by move 70, #500 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/516)
 
 #500 (filed 2026-12-22): the outcomes article's results table and the methodology article's table of picks print each
 habitat definition as a sentence in a narrow column, so a row runs to many lines; give the tables a short form with a

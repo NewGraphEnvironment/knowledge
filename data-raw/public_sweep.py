@@ -2,10 +2,18 @@
 """Sweep for text that must not be public (#56; moved here and its allowances added in #411).
 
 Usage: python3 -I data-raw/public_sweep.py [tree|github|commits|all|history]
-(history is separate: earlier revisions that need deleting in the web UI)
 
-Tree: every tracked file except the exemptions. GitHub: issue and PR bodies,
-issue/PR conversation comments and PR review comments. The tree prints one line
+  tree     every tracked file except the exemptions; about 20 s, reads the checkout
+  commits  this branch's commit messages since origin/main; under a second, reads git
+  github   issue and PR titles, retitles, bodies and comments, and PR reviews and
+           their comments, through the API; minutes (tree, commits and github together took
+           over nine on 2026-12-21, and it grows with the repo)
+  all      tree, github and commits; the default, so no argument takes those minutes
+  history  every earlier revision GitHub keeps, which needs deleting in the web UI;
+           never part of all; through the API, 46 s on 2026-12-23
+
+After committing and before pushing, run tree and commits: a message not yet
+committed and a file not yet added are not read. The tree prints one line
 per pattern per file line; the other modes one per distinct matched text in an
 item (in history, a revision), so every one of them shows at once (#463). Then a
 count per pattern; exits 1 when anything is found.

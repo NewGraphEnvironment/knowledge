@@ -28,6 +28,7 @@ knitr::opts_hooks$set(fig.cap = function(options) {
   if (is.null(options$fig.alt)) options$fig.alt <- bquote(gsub("`", "", .(options$fig.cap), fixed = TRUE))
   options
 })
+options(chef.font_web = 13) # the type size of chef's tables, in px
 library(knowledge)
 library(ggplot2)
 ```
@@ -393,17 +394,27 @@ equal: there is no evidence it consistently beats taking the best score, though 
 the choice can stay nearer `link`’s current habitat definition. Both are reported.
 
 ```{r picks}
-knitr::kable(data.frame(
+# the sentence under the table: definitions sized by flow and by width, and some with an "or"
+rules <- c(pk$default, pk$pick, pk$pick_strict)
+stopifnot(any(grepl("^mad>=", rules)), any(grepl("^width>=", rules)), any(!grepl("\\|none$", rules)))
+# row.names = FALSE: vapply() names the columns' values, and chef would count a row-name column as column 1
+picks <- data.frame(
   `species and stage` = vapply(pk$key, key_words, ""),
-  "`link`’s habitat definition when the tuning ran" = vapply(pk$default, rule_words, ""),
+  "`link`’s habitat definition when the tuning ran" = vapply(pk$default, knowledge:::.knw_rule_short, ""),
   `close calls at 1 SE` = n0(pk$close_calls),
-  `chosen at 1 SE` = vapply(pk$pick, rule_words, ""),
+  `chosen at 1 SE` = vapply(pk$pick, knowledge:::.knw_rule_short, ""),
   `close calls at 1.96 SE` = n0(pk$close_calls_strict),
-  `chosen at 1.96 SE` = vapply(pk$pick_strict, rule_words, ""),
-  check.names = FALSE),
-  caption = "`link`’s habitat definition and the one chosen at each width of close call, for each species and stage tuned.",
-  row.names = FALSE)
+  `chosen at 1.96 SE` = vapply(pk$pick_strict, knowledge:::.knw_rule_short, ""),
+  check.names = FALSE)
+chef::chf_kable(picks, row.names = FALSE, scroll = FALSE, col_width_min = c(2, 4, 6), width_min = "195px",
+                caption_text = paste("`link`’s habitat definition and the one chosen at each width of close call,",
+                                     "for each species and stage tuned."))
 ```
+
+How to read a definition: a stream counts if it is at least the size given first and no steeper than the slope limit
+after it. A size in metres is the channel's width, and a size in m³/s is the stream's average flow over the year. After
+"or", a smaller stream also counts if it is no steeper than the limit and a river of at least the flow given lies
+downstream within the distance given.
 
 `link`’s side of the table is its `default` at version `r unique(oc$link_version[oc$tuned])`, the one the tuning ran
 against. From version 0.107.0 its `default` holds grayling rearing to a slope of at most 5.49 %, the value chosen at
@@ -554,15 +565,21 @@ changed. The untested rows come first: they are the work still to do.
 The [terms](#terms) the table uses are defined below it.
 
 Of the `r nrow(reg)` settings, `r sum(reg$tested == "yes")` have been tested and `r sum(reg$tested == "no" & reg$source == "inherited")`
-of the untested ones were inherited.
+of the untested ones were inherited. The table can be filtered by any column, and
+[its source](https://github.com/NewGraphEnvironment/knowledge/blob/main/inst/method/settings.csv) holds every row.
 
 <details><summary>All `r nrow(reg)` settings</summary>
 
 ```{r register}
 r <- reg[order(reg$tested != "no", reg$source != "inherited", reg$step), ]
-knitr::kable(data.frame(setting = r$label, value = gsub(";", ", ", r$value), unit = r$unit, step = r$step,
-                        source = r$source, tested = r$tested, issue = issue(r$issue)),
-             caption = "The settings, from inst/method/settings.csv.", align = "llllllr", row.names = FALSE)
+# lt draws the table in the browser, where pandoc never reads it, so code is written as HTML. The issue is plain text:
+# with links there, the column's filter lists their HTML (NewGraphEnvironment/chef#115)
+settings <- data.frame(setting = code_html(r$label), value = gsub(";", ", ", r$value), unit = r$unit, step = r$step,
+                       source = r$source, tested = r$tested, issue = ifelse(nzchar(r$issue), paste0("#", r$issue), ""))
+chef::chf_lt(settings, caption_text = "The settings, from inst/method/settings.csv.", cols_freeze_left = 1,
+             col_align = "left") |>
+  lt::lt_html(~ setting) |>
+  lt::lt_css("td:first-child, th:first-child" = list(minWidth = "150px"))
 ```
 
 </details>

@@ -3,6 +3,14 @@
 * The central Zotero library holds one record for each of 23 works it held two or three times, and the record of the Missinka River fish inventory holds that report instead of a lake inventory from the same project (#477, #482). No citation key changed. `data/zotero_duplicate_groups.csv` gives the verdict on each of the 39 groups of look-alike records a search store reads, and `data-raw/zotero_duplicate_groups.py` lists them; the other 67 groups are #521.
 * `0270` finds linked Zotero files through the profile Zotero marks as default, where it took the first profile in the folder (#484).
 
+# knowledge 0.21.4
+
+* The outcomes article's table of tuned definitions and the methodology article's table of close calls print each habitat definition in a short form, such as "≥ 0.35 m³/s, ≤ 10.5 %", with a paragraph under the table saying how to read it (#500). A definition used to run to many short lines: on a desktop page the outcomes table's rows now stand 509 px tall where they stood 821 px. The methodology article's table of settings can be filtered by any column and downloaded. All three are built with [`chef`](https://github.com/NewGraphEnvironment/chef), now a suggested package.
+
+# knowledge 0.21.3
+
+* The evidence gate, `scripts/0280-literature-verify.R`, says why it could not read a PDF (#510: #486, #498, #492, #493, #487). A quote found in none of an item's current files now fails as `pdf_out_of_date`, `pdf_not_downloaded` or `pdf_not_on_disk` where Zotero holds a file this machine does not, and "zero" in a quote counts as 0. The tests that read a PDF run in CI. Three rows quote Brett 1952's own lethal temperatures (data rows 1308 to 1310): 25.1 °C at most for young chinook, and at least 6.4 °C for young coho taken from 23 °C water, or 0.2 °C from 5 °C water, which fills the coho rearing lower limit. Notes on the rows that relay Brett and Konecki et al. 1995 say what the originals give, and four values credited to Brett are not in his paper. `research/coho_spawning.md` gives the Big Qualicum run dates from Fraser et al. 1983. `data-raw/public_sweep.py` and `CLAUDE.md` say what each mode of the sweep reads and how long it takes.
+
 # knowledge 0.21.2
 
 * The fish records are published as `knowledge/fdis/v3` (#219), the evidence the published habitat tuning was graded on, which the already-public thresholds name as their evidence. Its 16 tables carry a manifest and a provenance receipt, and each table's rows match the earlier local write. Beside the visit tables, the set carries the electrofishing passes and the counts by age code. `v2` stays as published for the scripts frozen on it. The bucket's FDIS README gains v3's paragraph.
