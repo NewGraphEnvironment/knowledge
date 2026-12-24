@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.21.2
 
 - The fish records are published as `knowledge/fdis/v3`
   ([\#219](https://github.com/NewGraphEnvironment/knowledge/issues/219)),
