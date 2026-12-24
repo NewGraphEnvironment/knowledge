@@ -126,8 +126,8 @@ Answered in #511's body, "Answered at the plan gate, 2026-12-24".
       list, and read every document it dropped against the merges before the push
 - [x] Before the push, query `peace` for the Missinka River inventory and for the lake inventory, and `habitat_modelling`
       for the Okanagan chinook assessment: each comes back under its own key
-- [ ] `0150 ACTION=push CONFIRM=TRUE` once per store, reading each result (decision 3: unattended)
-- [ ] If `fraser` changed: `data-raw/store_key_map.R`, then `0154`, and commit both tables
+- [x] `0150 ACTION=push CONFIRM=TRUE` once per store, reading each result (decision 3: unattended)
+- [x] If `fraser` changed: `data-raw/store_key_map.R`, then `0154`, and commit both tables
 - [x] The members lists: in `data/peace_members.csv` a row for the lake inventory, and the Missinka report's own `source`,
       which names the lake's file today; and the kept key wherever a list held a trashed one
 
