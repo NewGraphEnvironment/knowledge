@@ -91,18 +91,18 @@ Mechanism, decided while planning (2026-12-23); the issue leaves nothing for the
 
 ## Phase 4: The research files (#493, #492)
 
-- [ ] Before building: the backlog's members re-check for batch 84, as /planning-init step 4 gives it
+- [x] Before building: the backlog's members re-check for batch 84, as /planning-init step 4 gives it
 - [x] Read Fraser et al. 1983 printed p. 61 and Table 31 on the page images
-- [ ] `research/coho_spawning.md`, "**Return.**": Fraser's dates for the Big Qualicum run, quoted by OCR; Sandercock's
+- [x] `research/coho_spawning.md`, "**Return.**": Fraser's dates for the Big Qualicum run, quoted by OCR; Sandercock's
       sentence kept only if it still earns its place (California's timing is its other half). The file stays at or under
       3,000 words (`wc -w`: 2,996 now), paid for by whole sentences cut; the "In brief" bullet that
       says BC adults usually enter in September and October changes with it, the dates given as one east Vancouver Island
       river's and not BC's; the "Verified" line follows
-- [ ] `ONLY=research QUOTED=research/coho_spawning.md LOG=<scratch>` passes
-- [ ] `research/thermal_requirements.md`: its header (date, issues, row count and ranges, "none dropped or changed"), the
+- [x] `ONLY=research QUOTED=research/coho_spawning.md LOG=<scratch>` passes
+- [x] `research/thermal_requirements.md`: its header (date, issues, row count and ranges, "none dropped or changed"), the
       coho rearing lower cell's two sentences, the "OCR-garbled Bjornn & Reiser 1991 cells" bullet (coho 1.7, chinook 26.2),
       and the limits table where a value moves
-- [ ] Search `research/` for other sentences resting on the changed rows (`coho_rearing.md` cites rows 646-654,
+- [x] Search `research/` for other sentences resting on the changed rows (`coho_rearing.md` cites rows 646-654,
       `flow_requirements.md` rows 865 and 866)
 
 ## Phase 5: The sweep's modes, the run order and the closing run (#487)

@@ -1,15 +1,15 @@
 # Thermal requirements by species and life stage
 
-**Verified:** 2026-12-18 · **Issues:** #38 (this), #40 (Bear et al. 2005 and 2007), #47 (growing-season and
+**Verified:** 2026-12-18, the coho and chinook lethal limits from Brett 1952 on 2026-12-23 (#492) · **Issues:** #38 (this), #40 (Bear et al. 2005 and 2007), #47 (growing-season and
 first-winter size thresholds, searched beyond the collection), #48 (#47's paywalled candidates, from abstracts where no
 PDF could be had), #433 (re-verified), #444 (Fraser et al. 1983's coho degree-days); background in `stream_temperature.md`. Written for NewGraphEnvironment/link#21
 (closed as not planned on 2026-12-11, its degree-day work moved to knowledge#51, open) and NewGraphEnvironment/wet#40 (closed) ·
 **Produced by:** rows of `data/literature_evidence.csv` with `variable` `temperature`, `air_temperature`,
-`degree_days` or `fish_length`, 297 of its 1,307 rows: data rows before 511 (earlier evidence, among them the IP
+`degree_days` or `fish_length`, 300 of its 1,310 rows: data rows before 511 (earlier evidence, among them the IP
 models' air-temperature proxies), 511–674 (#38), 1071–1102 (#40), 1103–1136 (#47), 1137–1145 (#48), 1151 (DFO
-2025/013's August mean metric, no threshold, added 2026-11-10) and 1307 (Fraser et al. 1983's coho degree-days, #444,
-added 2026-12-21). Since 2026-10-15 those two rows were added and none dropped or changed in value; a few were
-re-keyed or re-quoted. `scripts/0280-literature-verify.R` passed all 297
+2025/013's August mean metric, no threshold, added 2026-11-10), 1307 (Fraser et al. 1983's coho degree-days, #444,
+added 2026-12-21) and 1308–1310 (Brett 1952's lethal limits, #492, added 2026-12-23). Since 2026-10-15 those five rows
+were added and none dropped or changed in value; a few were re-keyed or re-quoted. `scripts/0280-literature-verify.R` passed all 300
 (log `scripts/logs/habitat/20261223_literature_verify.csv`), and checks this file's own quoted passages on every run
 since 2026-12-21 (#459; `20261223_literature_verify_research.csv`). Sources: the group's `Fisheries/temperature` collection (55 of
 its items had a PDF in the local library on 2026-12-18; `data/temperature_members.csv` lists 48 members the collection
@@ -145,9 +145,9 @@ abstracts until the papers can be had.
 ## Temperature limits
 
 The thermal grid asks, per species, for an upper and a lower water-temperature limit for spawning,
-incubation and rearing. A `range` fills both. Every cell has at least one value, except CO rearing lower.
-That cell's one value, Bjornn & Reiser's 1.7 °C lower lethal, OCRs as `17` on the scan and cannot be quoted, so
-its row is a `none` row.
+incubation and rearing. A `range` fills both. Every cell has at least one value. CO rearing lower is Brett 1952's
+lower lethal temperature, which depends on the water the fish came from: 6.4 °C from 23 °C water and 0.2 °C from 5 °C
+water (data rows 1309 and 1310). Row 672, the `none` row that stood for the cell until #492, records what #38's search found.
 
 Values a BC model would most likely use:
 
@@ -193,7 +193,9 @@ Conventions a reader needs:
   lethal and growth values are not rearing values. Its cutthroat values are species-level, not westslope.
 - **OCR-garbled Bjornn & Reiser 1991 cells:** coho spawning 4.4–9.4 and incubation 4.4–13.3 °C, steelhead
   spawning 3.9–9.4 °C, coho lower lethal 1.7 °C, and Chinook upper lethal 26.2 °C. The coho spawning span is
-  in the table through Richter & Kolmes p. 33.
+  in the table through Richter & Kolmes p. 33. The coho 1.7 °C is Brett 1952's, for fish from 10 °C water, and his own
+  table garbles it too; it is in row 1309's note. The Chinook 26.2 °C is for 1,000 minutes, and Brett's own limit, for
+  10,000, is 25.1 °C (row 1308).
 - **Values with no stage:** McCullough's distribution limits, and Chinook, coho and steelhead lethal limits in
   Richter & Kolmes pp. 28–36 and Roberge et al. 2002 p. 65. **Resident rainbow trout** values are not steelhead (Bear et al.'s are filed as `RB`).
 - Draft notes with every source read: `planning/archive/2026-10-issue-38-*/draft-{tc,ps}-notes.md`.

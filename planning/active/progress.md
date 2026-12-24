@@ -112,3 +112,9 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 510-backlog-move-66-the-
 - Every added or changed row read again against its page. One note reworded: Brett's Figure 26 plots times near 1,000 minutes, so
   row 630 says he tabulates no limit for that time.
 - Full run on the changed table: exit 0, 1,310 rows, the three Brett rows verified (two by OCR, one by text).
+
+## Phase 4, 2026-12-23
+- `coho_spawning.md`: Fraser et al.'s Big Qualicum dates replace Sandercock's sentence; 2,999 words. OCR garbles the plus-minus signs
+  and October's figures, so the quote carries the start and the duration and the prose the other two dates, read on the page.
+- `thermal_requirements.md`: the coho rearing lower cell, the garbled-cells bullet and the header (300 of 1,310 rows).
+- No other sentence in `research/` rests on the changed rows. `ONLY=research` passes on both files.
