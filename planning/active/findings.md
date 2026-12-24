@@ -40,7 +40,8 @@ from a checkout with the prior (`fa638f24`, 2026-10-23 14:20, or later):
 Those older versions were on one branch for part of two days, so such an install is unlikely. It is also ruled out by the
 runs' own tables. The smoke run scores each key's `default`, `link`-tuned and previous rules in the main process
 (`<key>_smoke.csv`), and the workers score the same rules in the grid (`<key>_tune.csv`). Compared at every commit holding
-both:
+both (`data-raw/tune_worker_history_check.R`, `scripts/logs/habitat/20261224_tune_worker_history_check.txt`, which also
+holds #203's and #91's rows below):
 
 | tables | commit | keys | rules in both | largest difference |
 |---|---|---|---|---|
@@ -49,6 +50,7 @@ both:
 | `data/tune` | `91ae2f5d`, 2026-11-04 (run `20261104_0543`) | 7 | 21 | 0 |
 | `data/tune` | `4dee2e2a`, 2026-11-13 (run `20261103_0838`, the published one) | 7 | 21 | 0 |
 | `data/tune/grad_fwa` | `b573db4b`, 2026-10-27 | 8 | 24 | 0 |
+| `data/tune/grad_fwa` | `91ae2f5d`, 2026-11-04 | 7 | 21 | 0 |
 | `data/tune/grad_fwa` | `4dee2e2a`, 2026-11-13 | 7 | 21 | 0 |
 
 Bull trout rearing is in each, the key an older helper would have moved.

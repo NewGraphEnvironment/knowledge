@@ -58,7 +58,7 @@ Drafted 2026-12-23 with no plan gate in this pane; the mechanism choices are the
 
 ## Phase 3: Which past checks relied on a parallel run
 
-- [ ] `data-raw/tune_worker_history_check.R` (new; reads git history and tracked files only, seconds; its log in
+- [x] `data-raw/tune_worker_history_check.R` (new; reads git history and tracked files only, seconds; its log in
   `scripts/logs/habitat/`), which stops on any difference past 1e-6:
   (a) at each commit that changed a `<key>_smoke.csv` under `data/tune/` or `data/tune/grad_fwa/`, each rule in both that
   table (main process) and the `<key>_tune.csv` beside it (workers): held-out deviance, with the count of keys and rules
@@ -67,9 +67,9 @@ Drafted 2026-12-23 with no plan gate in this pane; the mechanism choices are the
   rules and deviances, and both runs' `default` and no-rule deviance per fold;
   (c) the snap-limit run's 200 m and 500 m cell (`scripts/logs/fdis/20261027_snap_limit_sensitivity.csv`) beside the
   Atlas-gradient tables of the same day (`b573db4b`): the pick and every rule in the region, both keys.
-- [ ] If any part differs: name the runs it reaches, and write whether to rescore them or leave them to the retune under
+- [x] If any part differs: name the runs it reaches, and write whether to rescore them or leave them to the retune under
   `## Open decisions`.
-- [ ] `findings.md` and issue #496's body: the past parallel runs and why each stands (the table in findings), the two
+- [x] `findings.md` and issue #496's body: the past parallel runs and why each stands (the table in findings), the two
   boxes about them ticked there.
 
 ## Phase 4: Records

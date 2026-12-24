@@ -10,7 +10,7 @@ before it was folded.
    worker's global environment, so an install from 2026-10-22 or 10-23 would mix an older group helper in silently. On the
    published records that helper moves bull trout rearing by 151 to 158 and leaves chinook, grayling and steelhead as they
    are. **Folded:** the table by installed version in findings, and proof from the runs' own tables: the main process and
-   the workers agree exactly on every rule both scored, at all six commits that hold both.
+   the workers agree exactly on every rule both scored, at every commit that holds both.
 2. **Gap: "every solver returns the same `fallback`" does not hold for #474's.** Confirmed from the diffs. **Folded:** the
    argument is the diffs between the three earlier versions; #474's could reach only its own runs, whose workers were shown.
 3. **Scope: the planned rerun of #203's harness proves nothing the defect would change.** Confirmed: its "before" rows equal
