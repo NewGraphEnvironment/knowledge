@@ -115,7 +115,7 @@ The pull request's pkgdown run installs `chef`; it is read to its end before the
 - [x] Tests pass
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: the short form by its tests; the tables by measurements and pictures at both widths against
 the "before" build; the prose by the text and attribute comparison; the dependency by the pull request's own runs.
