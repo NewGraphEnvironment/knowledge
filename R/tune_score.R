@@ -474,9 +474,7 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
   sc <- if (is.null(cl)) {
     lapply(pats, .tune_score_one, folds = fs, fit = fit, prior_sd = prior_sd)
   } else {
-    # every function a worker calls goes by name: a worker loads no package
-    parallel::clusterExport(cl, c(".tune_score_one", ".tune_group_dev", ".tune_glm_fe"), envir = environment())
-    parallel::parLapply(cl, pats, .tune_score_one, folds = fs, fit = fit, prior_sd = prior_sd)
+    parallel::parLapply(cl, pats, .tune_score_worker(), folds = fs, fit = fit, prior_sd = prior_sd)
   }
   devm <- vapply(sc, `[[`, numeric(nrow(d)), "dev")
   Sw <- rowsum(devm, d$wsg)
@@ -484,6 +482,20 @@ knw_tune_score <- function(d, rule_in, grid, resp = "U", seed = 54L, folds = 5L,
        null = rowsum(.tune_score_one(rep(FALSE, nrow(d)), fs, fit = fit, prior_sd = prior_sd)$dev, d$wsg)[, 1],
        unseen = sum(vapply(fs, `[[`, numeric(1), "unseen")),
        fold = fold_of[rownames(Sw)])
+}
+
+# `.tune_score_one()` as a socket worker runs it, with the two functions it calls, in an environment that travels with
+# it (#496). A function of this package sent as it is keeps the package's namespace as its environment, which a worker
+# takes from the installed package, so the names it calls would be the installed ones, not a checkout's. The parent is
+# the global environment, so a function left out of the list stops the run rather than being read from there
+.tune_score_worker <- function() {
+  sent <- new.env(parent = globalenv())
+  fns <- list(.tune_score_one = .tune_score_one, .tune_group_dev = .tune_group_dev, .tune_glm_fe = .tune_glm_fe)
+  for (f in names(fns)) {
+    environment(fns[[f]]) <- sent
+    assign(f, fns[[f]], envir = sent)
+  }
+  sent$.tune_score_one
 }
 
 # how the nested check is made, recorded in the score's settings so a cache scored before #203, whose check read

@@ -89,6 +89,10 @@ test_that("the worker function calls no name of this package, so it runs where t
   pkg_names <- ls(asNamespace("knowledge"), all.names = TRUE)
   expect_length(intersect(all.names(body(.knw_compare_bin)), pkg_names), 0L)
   expect_length(intersect(all.names(body(.knw_walk_chunk)), pkg_names), 0L)
+  # and the functions handed to a worker as arguments, by the walk and by scripts/0330-compare.R's GeoPackages (#496)
+  for (fn in list(.knw_pg_array, .knw_walk_batches, .knw_segment_water, .knw_rule_class)) {
+    expect_length(intersect(c(all.names(body(fn)), unlist(lapply(formals(fn), all.names))), pkg_names), 0L)
+  }
 })
 
 test_that("the stage timer records each stage once, in order, and the stages sum to the whole (#110)", {
