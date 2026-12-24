@@ -31,7 +31,7 @@ its own question. The issue's (b), a survey adds and nothing removes, is questio
 The test is also tighter than the issue's "one survey record": surveys in two or more years, or one survey confirmed by a
 photo, a genetic or an eDNA sample. A bare "a survey adds a group" would bring FRAN in, since its record is a survey.
 On the records in `research/coho_upper_fraser.md`, NAZR passes on 1999 and 2001, both weak: the 1999 count's reliability
-is low, and no inspection record was found behind either. BLAR (1996, 1999), COTR (1996, 2001, 2014), LCHL (1984, 1996) and
+is low, and no inspection record was found behind either. BLAR (1996, 1999), COTR (2001, 2014), LCHL (1984, 1996) and
 NECR (1978, 2004, 2010) pass. FRAN, one event in 2018, does not.
 
 ## Size of each choice

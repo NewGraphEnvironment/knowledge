@@ -213,9 +213,9 @@ The seven groups in question:
 - **NAZR passes on weak records.** The 1999 record's reliability is low, and no inspection record was found behind either
   year. NuSEDS gives a river and not a watershed group, but 370 of the Nazko River's 371 named stream lines lie in NAZR.
 - **The four other groups in the range with records here have surveys in two or more years:** BLAR (the West Road River,
-  1996 and 1999), COTR (1996, 2001 and 2014), LCHL (1984 and 1996) and NECR (1978 and 2010). The West Road counts do
-  not say where on the river they were made. Its lower 151 km lie in BLAR and the rest in EUCL, where no record is
-  placed, so EUCL stays out.
+  1996 and 1999), COTR (2001 and 2014), LCHL (1984 and 1996) and NECR (1978 and 2010). COTR's third survey is known only by
+  its report's date, 1996, so it is not counted. The West Road counts do not say where on the river they were made. Its
+  lower 151 km lie in BLAR and the rest in EUCL, where no record is placed, so EUCL stays out.
 - **LTRE and MIDR stay out.** DFO's 2020 map names coho seen in Kuzkwa River (LTRE) and Kazchek Creek (MIDR), with no
   source found behind either.
 
