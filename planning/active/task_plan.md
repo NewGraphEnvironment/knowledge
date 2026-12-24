@@ -11,7 +11,7 @@ settings table with `chef::chf_lt()` so a reader can filter it.
 No plan gate in this pane; these are mechanism, decided in the plan on 2026-12-23 with the reason for each.
 
 - **`chef` is ready, so nothing waits on it.** A scratch pkgdown build of both articles with `chef` 0.4.3 drew all three
-  tables (findings.md, "The probe"). The issue's prerequisite, the pull request for #480, merged 2026-12-22.
+  tables (findings.md, "The probe"). The issue's prerequisite, pull request #480, merged 2026-12-22.
 - **The short form lives once, in the package**, as the internal `.knw_rule_short()` in a new file `R/rule_short.R` with
   its own test, and both articles call it as `knowledge:::.knw_rule_short()`. Not in `R/tuning_report.R`: the generated
   pages of `research/tuning/` pin that file's md5, so an edit there stales all of them. The articles' own `rule_words()`
@@ -21,7 +21,7 @@ No plan gate in this pane; these are mechanism, decided in the plan on 2026-12-2
   print today, and joins each number to its unit with a no-break space, since the probe split "5.49" from "%".
 - **The line saying how to read the table is a paragraph under it, not a table footnote**, and the outcomes table's
   existing note moves there with it. pkgdown makes every table its own sideways-scrolling block, so on a phone a caption
-  or footnote as wide as the table is cut off: the probe's note needed 776 px of a 366 px screen.
+  or footnote as wide as the table is cut off: the probe's note needed 776 px in a 366 px block.
 - **No scroll box** (`scroll = FALSE`): `chf_kable()`'s default on the web is a 500 px high box, which would hide rows of
   a seven-row table; pkgdown's own block already scrolls sideways.
 - **13 px type**, through `options(chef.font_web = 13)` in each article's setup chunk (chef's web default is 11 px). The
@@ -31,8 +31,8 @@ No plan gate in this pane; these are mechanism, decided in the plan on 2026-12-2
   are left as they are.
 - **The settings table's icons can show as grey squares in the installed copy of the vignette** (a self-contained page), a
   defect already filed in `chef`; the published site is not self-contained and shows them. No workaround here.
-- **Part of the settings leaves the static page.** `chf_lt()` draws its rows in the browser, so the site search and a
-  reader without JavaScript no longer see each setting's source, whether it was tested, or its issue. Its name, value and
+- **Part of the settings leaves the static page.** `chf_lt()` draws its rows in the browser, so a
+  reader without JavaScript no longer sees each setting's source, whether it was tested, or its issue. Its name, value and
   unit stay, in each step's "Code and settings" fold (corrected by the plan review). The issue asks for the filterable
   table; the paragraph above it links `inst/method/settings.csv`, which holds every row.
 - **The settings table's issue column prints plain numbers ("#91"), not links, for now** (added after the plan review). The
@@ -43,7 +43,7 @@ No plan gate in this pane; these are mechanism, decided in the plan on 2026-12-2
 ## Phase 1: The short form, tested
 
 - [x] Before any edit, build the two articles from `origin/main` into a scratch folder outside the repo, the "before" of
-      Phase 4 (install the package into a scratch library first: pkgdown reads the installed bundle; about 11 s an article)
+      Phase 4 (install the package into a scratch library first: pkgdown reads the installed bundle; about 11 s for the two)
 - [x] `tests/testthat/test-rule_short.R`, failing first: a width rule, a flow rule, a rule with a river allowance in m and
       one in km (`mad>=0.75|g<=0.09|Q3@D1000` reads "1 km", where `.knw_rule_words()` prints "1,000 m"), a 25 % and a
       5.49 % limit, `g<=0.1049` as 10.5 %, no-break spaces between number and unit, and a stop on anything that is not a
