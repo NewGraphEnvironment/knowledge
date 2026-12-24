@@ -77,3 +77,9 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phases 1 and 2, 2026-12-24
+
+- Completed: `main` merged; the owner's four answers, all (a), recorded; `link`'s cells re-read and unchanged; the rule,
+  its table and what would change an answer written into `research/coho_upper_fraser.md`; its six quotes checked
+- Next: Phase 3, the proposal in `link`

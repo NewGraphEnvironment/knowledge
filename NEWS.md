@@ -1,3 +1,7 @@
+# knowledge (development version)
+
+* The upper Fraser coho records now carry a rule for which watershed groups `link` models coho in (#506). A group comes in on surveys in two or more years, or on one survey confirmed by a photo, a genetic or an eDNA sample, and a group already in stays. By it the Nazko is to come in, the Francois Lake group stays out, and the Bowron and Willow stay in with no survey behind them. The rule covers upper Fraser coho only, and the change itself is proposed to `link`. `research/coho_upper_fraser.md` has the detail.
+
 # knowledge 0.21.1
 
 * The tuning's parallel workers score with the code the run was started from, not with the installed package's (#496). A change to the scorer's two helper functions, tried from a checkout with more than one worker, was scored without it and nothing said so. No published number changes: at every commit holding both, the rules a run scored in its main process and again on its workers agree exactly (`data-raw/tune_worker_history_check.R`).

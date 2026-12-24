@@ -73,6 +73,16 @@ one. So the pick can move even though no catch is added. How far was not measure
 4. FRAN's one event is filed under two collection ids, so it counts as two records, which meets `link`'s two-record bar
    for lifting a barrier. No natural barrier lies below it today (`link`'s own measure), so nothing lifts now.
 
+## Re-read at the resume (2026-12-24)
+
+- `link`'s `main` is 0.115.1 (94bc8293). Of the seven groups only BOWR and WILL are marked for coho; none has a `co` overlay
+  row; the `CO` tracker rows are CHES, FRAN, STUL and STUR, all `keep`. BLAR's coho mark is an overlay row (its #402).
+- #505 has not moved: no 2026 result.
+- The West Road River's mainstem lies in BLAR to 151 km and in EUCL above it (fwapg named streams). NuSEDS gives the
+  river only, so its 1996 and 1999 counts are read as BLAR's, and EUCL, with no record placed in it, stays out.
+- The rule as answered names an eDNA sample as what confirms a survey. It does not say whether a detection is enough in a
+  group with no survey (CHES and STUR could hold a 2026 site), so the file sends that case back to the owner.
+
 ## Errors Encountered
 
 | Error | Resolution |
