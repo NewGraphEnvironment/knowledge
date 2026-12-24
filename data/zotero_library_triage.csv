@@ -311,7 +311,7 @@ user,8A4GHGKN,report,0,none,,,hand,keep,"keep: an R package's citation, which a 
 user,8BJBDSRE,attachment,0,title,VI9R6CS7,same,script,present,matched by title
 user,8CB38362,attachment,1,pdf_md5,CT494RZY,same,script,present,matched by pdf_md5
 user,8CGGGB3V,attachment,1,pdf_md5,7SXFCPGY,same,script,present,matched by pdf_md5
-user,8D6IEC4I,document,1,none,,none,hand,keep,keep: the central copy AQQGPKSX holds another document of the same project in place of this report; #477 carries this file there
+user,8D6IEC4I,document,1,none,,none,script,,
 user,8ET5IAV7,attachment,1,pdf_md5,7UX9T7RQ,same,script,present,matched by pdf_md5
 user,8FS38XCF,document,1,pdf_md5,446Y3ZT9,same,script,present,matched by pdf_md5
 user,8IEW3CSD,webpage,0,none,,none,hand,keep,"keep: reading (decision 1, #313): not cited by a committed document, not in the personal fish passage collection, not a report on BC freshwater fish and their habitat"
@@ -813,7 +813,7 @@ user,RW28S6FK,document,1,pdf_md5,DSUATDEX,same,hand,present,merged into the cent
 user,RXL4K3V3,document,1,pdf_md5,FAZDJFTL,same,script,present,matched by pdf_md5
 user,RXTTGWZP,attachment,1,pdf_md5,MKW8H5A9,same,script,present,matched by pdf_md5
 user,RXYXRZ2K,document,1,pdf_md5,CHH7VZR9,same,script,present,matched by pdf_md5
-user,RZ4AH385,document,1,title,AQQGPKSX,other,hand,keep,keep: the central copy AQQGPKSX holds another document of the same project in place of this report; #477 carries this file there
+user,RZ4AH385,document,1,title,AQQGPKSX,other,hand,present,"the report itself, carried to its central record (#477)"
 user,RZYJBD67,document,1,none,,none,hand,keep,"keep: reading (decision 1, #313): not cited by a committed document, not in the personal fish passage collection, not a report on BC freshwater fish and their habitat"
 user,S2BM2C9H,journalArticle,1,pdf_md5,HH8MCD98,same,script,present,matched by pdf_md5
 user,S4FTS4TR,attachment,0,title,5AMA8ZTQ,same,script,present,matched by title

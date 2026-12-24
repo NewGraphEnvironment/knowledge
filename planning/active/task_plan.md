@@ -58,19 +58,19 @@ Answered in #511's body, "Answered at the plan gate, 2026-12-24".
 
 ## Phase 1: Batch 85, the code fix and the decided rows (no live write)
 
-- [ ] Before building: the backlog's members re-check for batch 85, as /planning-init step 4 gives it
-- [ ] #484: `base_attachment_path()` in `scripts/0270-habitat-collection-build.py` reads the default profile from
+- [x] Before building: the backlog's members re-check for batch 85, as /planning-init step 4 gives it
+- [x] #484: `base_attachment_path()` in `scripts/0270-habitat-collection-build.py` reads the default profile from
       `profiles.ini`, refuses profiles that disagree when none is marked, and takes the Zotero support folder as an
       argument so it can be tested. Cases first, failing on the old code: one profile; two with the default listed
       second; two disagreeing with none marked; two agreeing; none; the default setting no folder while another does;
       no `profiles.ini`
-- [ ] #484: the triage run with `--check` reads the same before and after the change, run before any triage row is edited
-- [ ] #477: a `split` row for `AQQGPKSX` / `9U26CVS5` (title, author Kristine Mason, July 1999, Triton Environmental
+- [x] #484: the triage run with `--check` reads the same before and after the change, run before any triage row is edited
+- [x] #477: a `split` row for `AQQGPKSX` / `9U26CVS5` (title, author Kristine Mason, July 1999, Triton Environmental
       Consultants Ltd., all from its title page); an `upload` row for `RZ4AH385`; the two triage rows, cell for cell as decided above
-- [ ] #483: a `file` row for `JFFAJWDW` into `TP39CLFG`; a `patch` row for `RNTR3EHK`; `VYBXX8YD`'s `copy` row to
+- [x] #483: a `file` row for `JFFAJWDW` into `TP39CLFG`; a `patch` row for `RNTR3EHK`; `VYBXX8YD`'s `copy` row to
       `RXNFPBPH`
-- [ ] #495: a `patch` row for `TEEK5HKA`, with the exact title decided above
-- [ ] `0275 --dry-run --only` and `0276 --dry-run --only` on these rows; each prints the change intended and no other. The
+- [x] #495: a `patch` row for `TEEK5HKA`, with the exact title decided above
+- [x] `0275 --dry-run --only` and `0276 --dry-run --only` on these rows; each prints the change intended and no other. The
       `RZ4AH385` upload refuses until the split is live, so its dry run belongs to Phase 3
 
 ## Phase 2: Batch 86, the reviewed duplicates (no live write)

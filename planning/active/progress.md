@@ -80,3 +80,12 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-24
+
+- Resumed; origin/main merged (NEWS.md and scripts/README.md had moved, neither on this work); the owner's answers
+  recorded: 39 groups, both-cited groups left, unattended.
+- #484: eight cases, five failing on the old lookup; the triage's `--check` output is byte for byte the same after.
+- Batch 85's rows written and dry-run: a split, two patches, a `file`; the `RZ4AH385` upload refuses until the split is
+  live, as planned.
+- Next: Phase 2, the 39 groups.
