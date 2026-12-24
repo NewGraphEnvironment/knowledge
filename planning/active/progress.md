@@ -90,3 +90,12 @@ mandate; the merge stays with me.
   #506's body ticked with the rule; one task added to #505's body
 - Commits: b9388b26 (Phases 1 and 2)
 - Next: `/code-check branch`, the archive, the pull request
+
+## Review, 2026-12-24
+
+- Rounds 1 to 4 run (`review-round1.md` to `review-round4.md`); round 3 found a defect inside an earlier fix, so the loop
+  ends by enumeration. Round 4 enumerated 60 claims and 14 survey years and found 3 more; round 5 checks its fixes.
+- Suite on the branch with 0.21.4 merged: 79 jobs, 3,796 expectations, 0 failed, 4 skipped
+- After each fix to the research file: push, then move link#669's research link to the pushed commit
+- Next: round 5, the verdict (`ENDED=enumeration`, `INSIDE=yes`), `/planning-archive`, `/gh-pr-push` (`Bump: patch`,
+  `Closes #506`, tell the owner of the 2,972 against 84)

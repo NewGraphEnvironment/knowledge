@@ -211,18 +211,18 @@ The seven groups in question:
 | STUL | no | the 1976 Ocock Lake record, whose own report lists no coho | stays out | no survey |
 
 - **NAZR passes on weak records.** DFO's 1999 entry marks coho present beside a spawner count of 0, with low reliability,
-  and no inspection record was found behind either year. The 0 is rare: 84 of the 173,748 NuSEDS records marked present
-  carry one. The mark still reads as deliberate. In 1999, 12 of the interior Fraser coho records marked present have a 0,
-  while the six streams where DFO saw none are marked none observed, with the count left blank. The owner kept NAZR in
-  knowing this (2026-12-24). NuSEDS does not say which group a count was made in, but 370 of the Nazko River's 371 named
-  stream lines lie in NAZR.
+  and no inspection record was found behind either year. DFO classes that entry as presence-absence, so its presence
+  mark decides. The 0 still counts against it: of the 3,059 NuSEDS records with a count of 0, 2,972 are marked none
+  observed and 84 present. The owner kept NAZR in knowing of the 0 (2026-12-24). NuSEDS does not say which group a count
+  was made in, but 370 of the Nazko River's 371 named stream lines lie in NAZR.
 - **The four other groups in the range with records here have surveys in two or more years:** BLAR (the West Road River,
   1996 and 1999), COTR (2001 and 2014), LCHL (1984 and 1996) and NECR (1978 and 2010). COTR's third survey is known only by
   its report's date, 1996, so it is not counted. The West Road's 1999 entry has the same 0 as the Nazko's.
-- **Two rivers' counts cross groups.** The West Road counts do not say where on the river they were made. Its lower
-  151 km lie in BLAR and the rest in EUCL, where no record is placed, so EUCL stays out. DFO's 2004 record of coho in
-  the Nechako does not say either, and the river runs through LCHL, NECR, CHES and LNRS, so it is counted for
-  none of them.
+- **Two rivers' counts cross groups, and no answer turns on either.** DFO does not say where on the West Road its counts
+  were made. They are read as BLAR's, because coho must pass its lower 151 km, in BLAR, to reach the rest, in EUCL. No
+  record is placed in EUCL, so it stays out. BLAR is already in the range and would stay in without them. DFO's 2004
+  record of coho in the Nechako has the same gap. On the same reading it is LCHL's, which passes without it, and not
+  CHES's, which lies above LCHL and NECR on the river.
 - **LTRE and MIDR stay out.** DFO's 2020 map names coho seen in Kuzkwa River (LTRE) and Kazchek Creek (MIDR), with no
   source found behind either.
 

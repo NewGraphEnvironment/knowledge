@@ -87,7 +87,9 @@ one. So the pick can move even though no catch is added. How far was not measure
 
 The Nazko's 1999 coho record is marked present with a spawner count of 0. Counted in the published NuSEDS table: 84 of
 173,748 records marked present carry a 0; of the interior Fraser coho records of 1999 (areas 29E to 29K), 12 marked present
-carry one, and all 6 marked none observed have a blank. So the mark is read as deliberate, not as filler or as an absence.
+carry one, and all 6 marked none observed have a blank. That year's contrast does not hold in general: of
+the 3,059 records with a 0, 2,972 are marked none observed. DFO classes the Nazko's entry as presence-absence, which is
+why the mark decides.
 The owner's question had not said it, so it was asked again.
 
 ## Errors Encountered
