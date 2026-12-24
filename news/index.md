@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.21.4
 
 - The outcomes article’s table of tuned definitions and the methodology
   article’s table of close calls print each habitat definition in a
