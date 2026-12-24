@@ -6,7 +6,20 @@
 - Created the sweep's branch off origin/main
 - Plan review run before the park: nine findings, none a blocker, all folded (`review-plan.md`)
 - Scaffolded PWF baseline from issue #515 with the drafted phases
-- Next: parked 2026-12-24; paste the block under ### Resume into a fresh session
+- Next: parked 2026-12-24; paste the block under ## Phase 1, 2026-12-24 (resumed)
+
+- `planning/backlog.md` alone had moved on `main` since the park: move 68 ticked (PR #518). No open decision, none answered
+- Re-listed at the go: #496 closed (move 68 merged), so it joins the closed list and the pass's paragraph says 72 of the
+  73 are still open; nothing filed since. `backlog_pass.py` carries both edits
+- Read again: wet's two manifests (built 2026-12-04 and 2026-12-05), v3's manifest (200), #429 and #162 (open), link's
+  provincial move (waiting), wet 0.14.0's exports, the five calls: every sentence holds. The database's missing
+  `discharge.wet_load` was not read again: it stands as measured before the park, the same day
+- Coverage: 73 frozen, #515 exempt, all placed. Tick clean, no new clash, scan clean; free: moves 66, 67, 69, 70, 71, 72
+- #509 names move 72 and wet 0.14.0; #512's title and body lose the waiting mark
+- PR #514 is still open, so four places still call the upload pending until it merges; the PR body says so
+- Next: `/code-check branch`, archive, PR
+
+### Resume into a fresh session
 
 ### Resume
 

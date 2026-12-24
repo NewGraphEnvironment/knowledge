@@ -103,23 +103,23 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 1: Write the pass
 
-- [ ] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there, and the script
+- [x] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there, and the script
   edits the file as it stands
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
   `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or
   empty
-- [ ] `/backlog-sweep` step 5: its re-list and go stamp, then
+- [x] `/backlog-sweep` step 5: its re-list and go stamp, then
   `python3 planning/active/backlog_pass.py planning/backlog.md planning/backlog.md`; a `GO-CLOSED` or `GO-MERGED` line is
   applied by hand as step 5 says, a `GO-NEW` issue is left for the next pass and named in the report, and an edit the
   script refuses is made by hand to the same text; then its coverage block with `SWEEP_ISSUE=515`. Read again whatever
   the pass states as of its date (wet's two manifests, #429, #162) and correct a sentence that no longer holds
-- [ ] `/backlog-sweep` step 6 with `UMBRELLAS=0`, then the scan over the file
-- [ ] Step 7: no umbrella to file and no closure to comment; the tick check on a copy, the lanes check, the model check
-- [ ] Edit two issues. After step 6's count, draft the bodies as `umbrella_509.md` and `umbrella_512.md` in the git dir and
+- [x] `/backlog-sweep` step 6 with `UMBRELLAS=0`, then the scan over the file
+- [x] Step 7: no umbrella to file and no closure to comment; the tick check on a copy, the lanes check, the model check
+- [x] Edit two issues. After step 6's count, draft the bodies as `umbrella_509.md` and `umbrella_512.md` in the git dir and
   rerun only step 6's scan block, then remove both (Plan review: the count refuses them beside `UMBRELLAS=0`). #509 names move 72 of the backlog and
   wet 0.14.0 as the release that exports the functions; #512's title loses "(waiting)" and its second paragraph says the
   move is open since the upload of 2026-12-23
-- [ ] Step 8 on this branch, never the default branch: `prwaits` and `unwait`, then commit `planning/backlog.md`
+- [x] Step 8 on this branch, never the default branch: `prwaits` and `unwait`, then commit `planning/backlog.md`
   ("Backlog pass: 1 move, 1 batch, 0 closures"); the push is the branch's, through `/gh-pr-push`. If PR #514 is still open,
   the PR body says which text it corrects
 - [ ] `/code-check` after the last edit to `planning/backlog.md`

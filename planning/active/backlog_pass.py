@@ -36,8 +36,8 @@ since its last run (built 2026-12-04 and 2026-12-05); the database holding the p
 `discharge.wet_load`, so the single #239 still waits · the waits: move 69's is met (`knowledge/fdis/v3` uploaded
 2026-12-23, its manifest answering without credentials), so it opens; move 44's is not (#429 open), nor move 65's
 (link's move for the province-wide builds is still listed as waiting there, and #162 is open), nor move 11's (the
-owner's word) · the five moves claimed since the last pass (66, 67, 68, 70 and 71), none of whose branches names #509
-or changes its files · wet's open work on the new move's subject (two issues, both named in #509, on the area and flow
+owner's word) · the five moves claimed since the last pass (66, 67, 68, 70 and 71), none of whose branches changes
+#509's files; move 68 merged between the report and this file, so 72 of the 73 are still open · wet's open work on the new move's subject (two issues, both named in #509, on the area and flow
 of the segments it lists; searched `repo:NewGraphEnvironment/wet is:open catalog` and `segment_traits`) · the research-file check, which
 flagged two files, both carried: `research/field_gradient.md` by #329 and `research/grayling_rearing_tuned.md` by #427
 (the tuning-pages track); no new research issue · the pass's own issue, #515 · move 72; no closures
@@ -93,6 +93,7 @@ t = t.rstrip("\n") + """
 - #490: closed since the 2026-12-22 report, move 62's umbrella, done in PR #501
 - #474: closed since the 2026-12-22 report, move 63's umbrella and its one member, done in PR #502
 - #463: closed since the 2026-12-22 report, move 64's umbrella and its one member, done in PR #503
+- #496: closed since the 2026-12-24 report, move 68's umbrella and its one member, done in PR #518
 """
 open(dst, "w", encoding="utf-8").write(t)
 print("WROTE", dst)
