@@ -1,3 +1,7 @@
+# knowledge 0.21.2
+
+* The fish records are published as `knowledge/fdis/v3` (#219), the evidence the published habitat tuning was graded on, which the already-public thresholds name as their evidence. Its 16 tables carry a manifest and a provenance receipt, and each table's rows match the earlier local write. Beside the visit tables, the set carries the electrofishing passes and the counts by age code. `v2` stays as published for the scripts frozen on it. The bucket's FDIS README gains v3's paragraph.
+
 # knowledge 0.21.1
 
 * The tuning's parallel workers score with the code the run was started from, not with the installed package's (#496). A change to the scorer's two helper functions, tried from a checkout with more than one worker, was scored without it and nothing said so. No published number changes: at every commit holding both, the rules a run scored in its main process and again on its workers agree exactly (`data-raw/tune_worker_history_check.R`).
