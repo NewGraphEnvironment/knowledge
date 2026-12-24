@@ -129,6 +129,10 @@ mandate; the merge stays with me.
 - `/code-check branch` round 1: 5 findings, all fixed in 4b7ecd1b (`review-round1.md`). Fixed sentences and guards, for round 2: the
   duplicate-groups script's test for a merge carried out (`kept` alone live, exit 1 otherwise); `0275`'s `replace` on a
   record since trashed; the reason on the study with two documents; the 597 and 271 in `research/zotero_libraries.md`.
+- Round 2: 3 findings, one a copy round 1's fix missed, so the loop ends by an enumeration. Fixed: `GQU3NN9Y`'s note
+  (six of nine documents unattached, live and in the row), "What stays (271)", and what a merge did with other copies of
+  a file. Lint found a fourth: `zotero_upload_check.py` defined `refused` twice, so case `al` no longer ran its check of
+  `--top-up --all-docs`. Renamed; with 0153's guard removed the old check passed 57 of 57 and the fixed one fails `al`.
 - Plan boxes ticked in #482, #483 and #495; #482 says where it came out.
 - Next: rounds 2 and 3 at least, over the store commits too; lint; the public sweep again; the verdict by its block;
   archive; PR.

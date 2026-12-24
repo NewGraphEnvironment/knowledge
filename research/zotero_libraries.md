@@ -117,12 +117,12 @@ the same project, below).
   central file holding all of this one's text and more, the same typeset paper, a scan with no text whose OCR of a page
   matches the central text on that page, another snapshot of one web page, an earlier revision or another version, or
   the merged PDF #126 made from the several files the item still holds. No personal file was a better copy than the central one.
-- **What stays (273).** 123 are R packages' citations, which a document cites from the package's own `citation()`
+- **What stays (271).** 123 are R packages' citations, which a document cites from the package's own `citation()`
   through knitr's `packages.bib`, never from Zotero (most were imported twice: the 50 duplicate key pairs). 146 are
   reading: not cited, not fish passage and not a BC fish report, which covers personal and project working files too.
-  Four more stayed for a reason of their own. Two of those held the Missinka River inventory, whose central record held a
-  lake inventory of the same project instead: since 2026-12-24 (#477) that record holds the report, the lake inventory has
-  a record of its own, and both items read `present`.
+  Two more stayed for a reason of their own. Two others stayed until 2026-12-24 (#477): they held the Missinka River
+  inventory, whose central record held a lake inventory of the same project instead. That record now holds the report, the
+  lake inventory has a record of its own, and both items read `present`.
 - **Who cites what.** A key is cited where a repository's `.bib` (other than knitr's `packages.bib`) holds it and its
   documents cite it: every organisation repository was searched, the 39 with no local checkout through shallow clones.
   14 personal keys the central library lacked were cited. The 7 carried came out with the same key; the other 7 name
@@ -142,7 +142,7 @@ read, file against file; the other 67 are #521.
 
 | verdict | groups | what it means |
 |---|---|---|
-| merged | 23 | one work: 24 records went into the 23 kept, with their collections and any file the kept one lacked |
+| merged | 23 | one work: 24 records went into the 23 kept, with their collections, and a file where the kept one lacked the document; another copy of a document it holds stayed on the record that went |
 | left | 13 | in 10 our reports or this repository cite both keys, in 2 the copies carry different EcoCat report ids, and in 1 the copy that would go holds a note |
 | different | 3 | two reports sharing one file, a report and its site data, and two rivers' floodplain maps |
 

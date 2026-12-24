@@ -1153,7 +1153,7 @@ def reads(want, *folders, **kw):
     return fn
 
 
-def refused(ini):
+def profiles_refused(ini):
     def fn():
         for f in ({"a.one": "/x", "b.two": "/y"}, {"b.two": "/y", "a.one": "/x"}):
             try:
@@ -1169,7 +1169,7 @@ def refused(ini):
 
 def case_bd():
     reads("/x", {"a.one": "/x"}, {"a.one": "/x", "b.two": "/x"}, ini=False)()
-    refused(ini=False)()
+    profiles_refused(ini=False)()
     return "read as with none marked"
 
 
@@ -1226,7 +1226,7 @@ CASES = [
     ("ax", "one Zotero profile's base folder is read", reads("/x", {"a.one": "/x"}, default="a.one")),
     ("ay", "the default profile's folder is read, listed second or sorted first or last",
      reads("/x", {"b.two": "/y", "a.one": "/x"}, {"0.two": "/y", "a.one": "/x"}, default="a.one")),
-    ("az", "two profiles that disagree with none marked are refused", refused(ini=True)),
+    ("az", "two profiles that disagree with none marked are refused", profiles_refused(ini=True)),
     ("ba", "two profiles that agree, or of which one sets a folder, give it",
      reads("/x", {"a.one": "/x", "b.two": "/x"}, {"a.one": "/x", "b.two": None}, {"a.one": None, "b.two": "/x"})),
     ("bb", "no profile gives none", reads(None, {})),
