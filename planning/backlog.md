@@ -2096,7 +2096,7 @@ Gate: which option, the rule's scope, and whether the Willow is decided now or a
 through three of wet's internals, at five calls, so a rename there would stop it. wet 0.14.0 exports two of them, and
 `wet_catalog(tree = "catchment")` replaces the third, an address; call those, and have the script refuse an older wet by
 name. Proof: both published trees are still the ones the last run read
-(their manifests' dates, 2026-12-24), so a rerun gives the two digests already in `data/segment_low_flow_run.csv` and
+(read 2026-12-24: the catchment tree built 2026-12-04 and the monthly flows 2026-12-05, as the run record holds), so a rerun gives the two digests already in `data/segment_low_flow_run.csv` and
 byte-identical gauge and reach tables, and only the run record's commits and wet version change. The rerun needs wet
 0.14.0 installed from GitHub, the HYDAT release the run record names (through `HYDAT=`) and an fwapg database. If wet has
 republished by then, compare the old and new calls' digests on one tree instead and leave the three tracked tables as
