@@ -81,7 +81,7 @@ Mechanism, decided at the park:
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass (2026-12-24: 78 jobs, 3,767 expectations, 0 failed, 5 skipped for data or a database not here)
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

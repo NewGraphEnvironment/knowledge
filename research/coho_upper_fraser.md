@@ -172,9 +172,9 @@ and 10 October 2025 at 19 places.
   Nechako tributary. One of them had a single positive droplet, below the lab's 4.
 - **A rainbow trout detection does not make a coho zero a negative.** It shows the sample held readable DNA, not that
   the coho reaction worked, so it is shown and never used.
-- **None of the samples lies in BOWR, NAZR, FRAN, STUL, LTRE or MIDR**, the groups whose records are in question below.
+- **None of the samples lies in BOWR, NAZR, FRAN, STUL, LTRE or MIDR.**
 - The 2026 samples are run for coho at every upper Fraser crossing we sampled. Their results are not in yet (#505), and none
-  lies in those six groups either.
+  lies in those six groups either. Whether one lies in WILL, CHES or STUR is not recorded.
 
 ## The Pacific Salmon Foundation's reading of the NuSEDS populations
 
@@ -189,8 +189,10 @@ the Nechako.
 
 **In the upper Fraser, a watershed group comes into link's `default` coho range on surveys in two or more years, or on one
 survey confirmed by a photo, a genetic or an eDNA sample. A group already in the range stays.** The project's owner
-decided it on 2026-12-24 (#506). A survey is a record judged so above. The rule covers coho in the groups upstream of the
-Quesnel River's mouth and nothing else: every other species and group keeps the calls link has already made.
+decided it on 2026-12-24 (#506). A year counts when a record judged a survey above has coho present in it. So one record
+can hold several years, as DFO's counts for a river do, and a year when none were seen does not count. The rule covers
+coho in the groups upstream of the Quesnel River's mouth and nothing else: every other species and group keeps the calls
+link has already made.
 
 Two survey years guard against a single misidentified or misplaced fish, which is the doubt a lone record leaves this
 far inland. Keeping a group that is already in is a choice, not a finding: DFO calls coho in the Bowron unconfirmed, which is
@@ -226,7 +228,8 @@ groups with records, and the owner then decided those from their number of sites
 them. On 2026-11-01 CHES, FRAN and STUR were kept out because coho are unusual this far inland and one record could be
 a misidentification or a misplacement, and STUL because its record sits above a mapped falls. The submissions behind
 the FRAN record had not been read then. They have been since (#289), and the call stands. link's test reads the
-Province's observations and link's own, not NuSEDS, so it cannot see the Nazko counts, and it never flagged NAZR.
+Province's observations and link's own, not NuSEDS, so it cannot see the Nazko counts, and it never flagged
+NAZR for coho.
 
 ### What would change an answer
 
