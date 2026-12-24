@@ -102,9 +102,46 @@ test_that("two re-runs are identical, and socket workers score as the main proce
   a <- knw_tune_score(pop(), rin, grid3, "U", seed = 7, n_boot = 10, extra = TRUE)
   b <- knw_tune_score(pop(), rin, grid3, "U", seed = 7, n_boot = 10, extra = TRUE)
   expect_identical(a$rules, b$rules)
-  # a worker loads no package, so every function it calls must be exported to it by name
+  # the next test shows whose code the workers run
   w <- knw_tune_score(pop(), rin, grid3, "U", seed = 7, n_boot = 10, extra = TRUE, workers = 2L)
   expect_equal(w$rules, a$rules)
+})
+
+test_that("the socket workers run the loaded package's scorer, not the installed one's (#496)", {
+  # each helper is replaced in the loaded namespace alone, as an edit in a checkout is; a worker that read the installed
+  # package would score with the helper as it was. The stand-ins return values and never stop: the no-rule model is
+  # scored in the main process, where a stop would raise whatever the workers ran. Where no copy of the package is
+  # installed the workers had nothing else to read, so a pass there says nothing
+  score <- function(workers) knw_tune_score(pop(), rin, grid3, "U", seed = 7, workers = workers)$rules
+  real <- score(1L)
+  local({
+    local_mocked_bindings(.tune_group_dev = function(y, eta, fam) rep(1, length(y)))
+    s <- score(1L)
+    expect_equal(s$dev_heldout, rep(nrow(pop()), 3))
+    expect_equal(score(2L), s)
+  })
+  local({
+    local_mocked_bindings(.tune_glm_fe = function(X, g, y, fam, ridge) {
+      list(coefficients = stats::setNames(numeric(ncol(X)), colnames(X)), converged = TRUE, fallback = FALSE)
+    })
+    s <- score(1L)
+    expect_gt(max(abs(s$dev_heldout - real$dev_heldout)), 1)
+    expect_equal(score(2L), s)
+  })
+})
+
+test_that("every function of this package the scorer's workers call is sent to them (#496)", {
+  sent <- environment(.tune_score_worker())
+  expect_identical(parent.env(sent), globalenv())
+  fns <- mget(ls(sent, all.names = TRUE), envir = sent)
+  expect_true(".tune_score_one" %in% names(fns))
+  pkg_names <- ls(asNamespace("knowledge"), all.names = TRUE)
+  for (f in names(fns)) {
+    expect_identical(environment(fns[[f]]), sent)
+    # the default arguments too: a worker evaluates them
+    used <- c(all.names(body(fns[[f]])), unlist(lapply(formals(fns[[f]]), all.names)))
+    expect_identical(setdiff(intersect(used, pkg_names), names(fns)), character())
+  }
 })
 
 test_that("a grid with departures_flow gives a second pick from the flow start; without it the columns are NA", {
