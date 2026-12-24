@@ -98,6 +98,17 @@ the volumes of one commission evidence.
 **The stores.** The local copies of `peace`, `habitat_modelling`, `fraser` and `pine` in the main checkout differ from
 the bucket's manifest, so an update starts from a fresh pull.
 
+## For the build, not in a phase
+
+- Groups that look like different works and need reading first (#482): `3H7AW369`/`5F63ZQUX` and
+  `7W87XRIH`/`9GHT7ZEA`/`RU5B223S`, whose EcoCat report ids differ; `CK58G2CK`/`U37J8U34`; and
+  `5MDDIF4S`/`KVBB5YHK`/`WIM9WILI`.
+- A citation key can name a client project. Where the public sweep objects to one, leave `citation_key` blank in the
+  tracked row; the item key is enough.
+- `TEEK5HKA` is in the `fraser` store, so after its title patch `0150 ACTION=check STORE=fraser` reads that document
+  `changed` until a rebuild. That alone calls for no `fraser` update (#495).
+- `data-raw/zotero_upload_check.py` runs in no workflow, so the profile cases added there (#484) are run by hand.
+
 ## Errors Encountered
 
 | Error | Resolution |
