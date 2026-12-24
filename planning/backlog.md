@@ -266,6 +266,20 @@ moves 68 and 69 as well; move 69 waits on #219's `knowledge/fdis/v3` upload, whi
 of them; no closures · at the go (re-listed 2026-12-23, 78 open), six of the 83 had closed since the report (moves 54
 and 60 merged, in PRs #508 and #480), and #509, filed since, is left for the next pass
 
+**Verified:** 2026-12-24 against 73 open issues · **Produced by:** a read of the one open issue the file did not place
+(#509) and its comments (none); its premise checked against `origin/main` 2c213089
+(`data-raw/segment_low_flow_flag.R` holds the repo's only five calls into wet's internals) and against wet 0.14.0,
+released 2026-12-23, which has the three replacements it names; the two published manifests that script reads, unchanged
+since its last run (built 2026-12-04 and 2026-12-05); the database holding the published build, which still has no
+`discharge.wet_load`, so the single #239 still waits · the waits: move 69's is met (`knowledge/fdis/v3` uploaded
+2026-12-23, its manifest answering without credentials), so it opens; move 44's is not (#429 open), nor move 65's
+(link's move for the province-wide builds is still listed as waiting there, and #162 is open), nor move 11's (the
+owner's word) · the five moves claimed since the last pass (66, 67, 68, 70 and 71), none of whose branches changes
+#509's files; move 68 merged between the report and this file, so 72 of the 73 are still open · wet's open work on the new move's subject (two issues, both named in #509, on the area and flow
+of the segments it lists; searched `repo:NewGraphEnvironment/wet is:open catalog` and `segment_traits`) · the research-file check, which
+flagged two files, both carried: `research/field_gradient.md` by #329 and `research/grayling_rearing_tuned.md` by #427
+(the tuning-pages track); no new research issue · the pass's own issue, #515 · move 72; no closures
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and
@@ -350,10 +364,11 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 65 | #491 | 46: the retune on link's current builds, with the exception and rainbow trout remainders (4 issues; left unplaced at move 8's gate) | **waiting** on link's province-wide builds at its current tokens (its minimal bundle on wet's filled discharge and its full `default` build) and on the provenance track's #162 landing | E | 68, 69 | fable then opus |
 | - [ ] 66 | #510 | 84: the evidence gate's number words, replaced PDFs and CI tests, with the evidence rows and notes one run checks (5 issues) | open | AD | 55 | opus |
 | - [ ] 67 | #511 | 85, 86: the central Zotero library: one wrong document, items to file, a title and a profile lookup; duplicate records merged (5 issues) | open | W | — | opus |
-| - [ ] 68 | #496 | 87: the scorer's parallel workers run the checkout's code (1 issue) | open | AF | — | opus |
-| - [ ] 69 | #512 | 88: FDIS hauls entered once per species, and unidentified-fish codes that hide brook trout and mountain whitefish (2 issues) | **waiting** on #219's `knowledge/fdis/v3` upload, which goes up first from the published build (the owner, 2026-12-22) and which #301's build runs | Y | — | opus |
+| - [x] 68 | #496 | 87: the scorer's parallel workers run the checkout's code (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/518 | AF | — | opus |
+| - [ ] 69 | #512 | 88: FDIS hauls entered once per species, and unidentified-fish codes that hide brook trout and mountain whitefish (2 issues) | open: `knowledge/fdis/v3`, which it waited on, uploaded 2026-12-23 | Y | — | opus |
 | - [ ] 70 | #500 | 89: short habitat definitions in the article tables, through chef (1 issue) | open | R | 60 | opus |
 | - [ ] 71 | #506 | 90: the rule for adding a watershed group to link's coho range (1 issue) | open | P | 54 | opus |
+| - [ ] 72 | #509 | 91: the low-flow script on wet's exported catalogue functions (1 issue) | open | AG | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283; #462 done in PR #469, link 0.107.0 named on the register's three `proposed` rows), speed (`track:speed`: #85,
@@ -497,6 +512,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 88 | #512 | FDIS hauls entered once per species, unidentified-fish codes: #499, #277 | 2 | whether a haul entered once per species has its effort counted once, and whether its rows become one pass; whether "could be anything" blocks every fish species or a list; whether brook trout joins group `char`, which would also count it as char in the evidence tables; whether the bull trout rule holds for Dolly Varden too | — | both change what the evidence build reads, so one build carries both, and both are stated in `research/fdis_export.md` |
 | 89 | #500 | short habitat definitions in the article tables, through chef: #500 | 1 | — | likely | the two articles that print the wide tables, after move 60's edits to one of them |
 | 90 | #506 | the rule for adding a watershed group to link's coho range: #506 | 1 | which of the issue's three options, and whether the rule holds for upper Fraser coho only or for every species and group; whether the Willow is decided now or after the 2026 eDNA (#505) | — | the records it decides on are move 54's |
+| 91 | #509 | the low-flow script on wet's exported catalogue functions: #509 | 1 | — | likely | the repo's only calls into wet's internals; provable while the published trees are the ones its last run read |
 
 ### 1. Evidence-build and test fixes
 
@@ -1989,7 +2005,7 @@ every pair the reviewed list confirms; a person present, as batch 85. Members: #
 
 ### 87. The scorer's parallel workers run the checkout's code
 
-- [ ] Carried by move 68, #496
+- [x] Carried by move 68, #496 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/518)
 
 #496 (filed 2026-12-22 while planning move 63): `.tune_score_wsg()`'s socket workers resolve the scorer's
 helper functions from the installed package, not the checkout, so a parallel run from a branch can mix the two versions
@@ -2022,10 +2038,10 @@ joining `char` would. A visit's effort and the species it blocks sit in the plac
 load does not reproduce (the provenance track's #246), so the plan says how a change reaches that table without moving a
 placement, and where the corrected table is kept for move 65. The methodology bundle pins the species-code table's md5, and its script refuses any
 site table but the published build's, so the bundle is rebuilt with the published site table in place, before a corrected one takes
-that path. It waits on #219's `knowledge/fdis/v3` upload, which the
-owner put first, from the published build (2026-12-22): that build reruns the load's pass tables beside the restored site
-table, so a change merged before it would publish old effort beside new passes with no check to catch it. The gradient track's #322 adds to that research file: whichever merges second
-brings `main` in. Gate: whether such a haul's effort is counted
+that path. It waited on #219's `knowledge/fdis/v3` upload, which the
+owner put first, from the published build (2026-12-22), and which went up on 2026-12-23: that build reruns the load's pass tables beside the restored site
+table, so a change merged before it would publish old effort beside new passes with no check to catch it. The gradient track's #322 and PR #514 (the upload's own) edit that research file
+too: whichever merges second brings `main` in. Gate: whether such a haul's effort is counted
 once, and whether its rows become one pass or stay as they are; whether "could be anything" blocks every fish species or a list; whether brook trout joins group `char`, which
 would hide bull trout absences and count brook trout as char in the FDIS and workbook evidence tables; whether the bull
 trout rule holds for Dolly Varden too. Members: #499, #277.
@@ -2071,6 +2087,25 @@ Gate: which option, the rule's scope, and whether the Willow is decided now or a
 - #505: rerun the upper Fraser coho records with the 2026 eDNA results; waits on the lab's results with the
   amplification control reported for each well; it reruns the script and write-up of move 54, merged in PR #508
   (model: opus)
+
+### 91. The low-flow script on wet's exported catalogue functions
+
+- [ ] Carried by move 72, #509
+
+#509 (filed 2026-12-22 from wet's side): `data-raw/segment_low_flow_flag.R` reads and checks wet's published trees
+through three of wet's internals, at five calls, so a rename there would stop it. wet 0.14.0 exports two of them, and
+`wet_catalog(tree = "catchment")` replaces the third, an address; call those, and have the script refuse an older wet by
+name. Proof: both published trees are still the ones the last run read
+(read 2026-12-24: the catchment tree built 2026-12-04 and the monthly flows 2026-12-05, as the run record holds), so a rerun gives the two digests already in `data/segment_low_flow_run.csv` and
+byte-identical gauge and reach tables, and only the run record's commits and wet version change. The rerun needs wet
+0.14.0 installed from GitHub, the HYDAT release the run record names (through `HYDAT=`) and an fwapg database. If wet has
+republished by then, compare the old and new calls' digests on one tree instead and leave the three tracked tables as
+they are: moved figures are an issue of their own. `research/segment_low_flow.md` gains the fact #509 records: five segments of the reach read more upstream
+area than the river has there, four of them across the 1,000 km² its size classes turn on, and the balance's flow
+there rests on the same area, until wet's later builds mend them. The move is its own umbrella: one issue, no umbrella filed. Members: #509.
+
+**Touches:** `data-raw/segment_low_flow_flag.R`, `research/segment_low_flow.md`, `data/segment_low_flow_run.csv`,
+a new `scripts/logs/flow_window/20261224_segment_low_flow_flag.txt`
 
 ## Singles
 
@@ -2151,3 +2186,10 @@ Gate: which option, the rule's scope, and whether the Willow is decided now or a
 - #453: closed since the 2026-12-22 report, move 54's umbrella, done in PR #508
 - #454, #455: closed since the 2026-12-22 report, done in PR #480 (move 60)
 - #466: closed since the 2026-12-22 report, move 60's umbrella, done in PR #480
+- #442, #444: closed since the 2026-12-22 report, done in PR #504 (move 55)
+- #465: closed since the 2026-12-22 report, move 55's umbrella, done in PR #504
+- #467, #470: closed since the 2026-12-22 report, done in PR #501 (move 62)
+- #490: closed since the 2026-12-22 report, move 62's umbrella, done in PR #501
+- #474: closed since the 2026-12-22 report, move 63's umbrella and its one member, done in PR #502
+- #463: closed since the 2026-12-22 report, move 64's umbrella and its one member, done in PR #503
+- #496: closed since the 2026-12-24 report, move 68's umbrella and its one member, done in PR #518
