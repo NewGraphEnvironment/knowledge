@@ -113,13 +113,13 @@ Mechanism, decided while planning (2026-12-23); the issue leaves nothing for the
       and so `all`, takes the minutes (time the two local ones now; the nine minutes is 2026-12-21's)
 - [x] `scripts/README.md`: a bullet for `data-raw/window_low_flow.R` (#227) beside `segment_low_flow_flag.R`'s
 - [x] `CLAUDE.md`'s evidence-gate section: the three new statuses, in a sentence
-- [ ] The full `0280` run on the final tables, exit 0, its three logs committed, named by the day it runs;
+- [x] The full `0280` run on the final tables, exit 0, its three logs committed, named by the day it runs;
       then the log `research/thermal_requirements.md` names, and `ONLY=research` on that file again
-- [ ] `NEWS.md` bullet under a development heading; no version change
+- [x] `NEWS.md` bullet under a development heading; no version change
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] `python3 -I data-raw/public_sweep.py tree` and `commits` find nothing
 - [ ] PWF checkboxes match landed work

@@ -118,3 +118,10 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 510-backlog-move-66-the-
   and October's figures, so the quote carries the start and the duration and the prose the other two dates, read on the page.
 - `thermal_requirements.md`: the coho rearing lower cell, the garbled-cells bullet and the header (300 of 1,310 rows).
 - No other sentence in `research/` rests on the changed rows. `ONLY=research` passes on both files.
+
+## Phase 5 closed, 2026-12-23
+- The closing full run: exit 0, 1,310 rows, 703 research quotes (31 by OCR), its logs committed.
+- The whole suite, split over 6 processes: 78 jobs, 3,769 expectations, 0 failed, 4 skipped (data this machine lacks), 91 s.
+- Next: `/code-check branch` (round 1 writes `review-round1.md` here), the verdict, the sweep's `tree` and `commits`,
+  `/planning-archive`, `/gh-pr-push` with `Closes #510`, then the checks to the end. Remove the detached scratch worktree
+  made for the baseline run. Report Fraser p. 60's facts that were not drafted as rows (`findings.md`).
