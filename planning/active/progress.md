@@ -17,7 +17,9 @@
 - Coverage: 73 frozen, #515 exempt, all placed. Tick clean, no new clash, scan clean; free: moves 66, 67, 69, 70, 71, 72
 - #509 names move 72 and wet 0.14.0; #512's title and body lose the waiting mark
 - PR #514 is still open, so four places still call the upload pending until it merges; the PR body says so
-- Next: `/code-check branch`, archive, PR
+- `/code-check branch`: three rounds. Round 1 found batch 91's proof giving the day the manifests were read as their date
+  (fixed); rounds 2 and 3 clean. Round 1's reviewer read the database again: still no `discharge.wet_load`
+- Next: archive, PR
 
 ### Resume into a fresh session
 
