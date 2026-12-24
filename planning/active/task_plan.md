@@ -63,7 +63,7 @@ Drafted 2026-12-23 with no plan gate in this pane; the mechanism choices are the
   (a) at each commit that changed a `<key>_smoke.csv` under `data/tune/` or `data/tune/grad_fwa/`, each rule in both that
   table (main process) and the `<key>_tune.csv` beside it (workers): held-out deviance, with the count of keys and rules
   compared, refusing a commit where none are;
-  (b) `20261220_tune_score_nested_check-{before,after}.csv` beside `data/tune/<key>_{honest,tune}.csv`: the before rows'
+  (b) `20261220_tune_score_nested_check-{before,after}.csv` beside `data/tune/<key>_honest.csv`: the before rows'
   rules and deviances, and both runs' `default` and no-rule deviance per fold;
   (c) the snap-limit run's 200 m and 500 m cell (`scripts/logs/fdis/20261027_snap_limit_sensitivity.csv`) beside the
   Atlas-gradient tables of the same day (`b573db4b`): the pick and every rule in the region, both keys.

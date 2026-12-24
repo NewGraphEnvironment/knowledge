@@ -14,7 +14,8 @@
 #       Atlas-gradient tables committed that day, which (a) covers: the pick and every rule in the region.
 # A run that (a) to (c) do not reach is accounted for in #496's archive (planning/archive/).
 #
-# INPUT:  git history of data/tune/{,grad_fwa/}<key>_{smoke,tune}.csv (a full clone); data/tune/<key>_honest.csv;
+# INPUT:  git history of data/tune/{,grad_fwa/}<key>_{smoke,tune}.csv and data/tune/<key>_honest.csv (a full clone; (b)
+#         and (c) read the commit their run was measured beside, so a later promotion does not move them);
 #         scripts/logs/habitat/20261220_tune_score_nested_check-{before,after}.csv;
 #         scripts/logs/fdis/20261027_snap_limit_sensitivity.csv
 # OUTPUT: scripts/logs/habitat/<yyyymmdd>_tune_worker_history_check.txt (a second run of the day numbered); stops, after
@@ -25,6 +26,7 @@ suppressMessages(library(readr))
 pkgload::load_all(quiet = TRUE)
 
 tol <- 1e-6
+honest_commit <- "4dee2e2af"   # the published run (20261103_0838), whose nested check #203 ran beside
 snap_commit <- "b573db4ba"   # the Atlas-gradient tables of 2026-10-27, on the evidence the chosen limits built
 path_txt <- .knw_free_path(file.path("scripts/logs/habitat", paste0(format(Sys.time(), "%Y%m%d", tz = "UTC"),
                                                                     "_tune_worker_history_check.txt")))
@@ -74,13 +76,13 @@ for (dir in c("data/tune", "data/tune/grad_fwa")) {
 }
 
 # ---- (b) #203's nested check ----
-say("(b) #203's nested check, against the published one:")
+say("(b) #203's nested check, against the published one of %s:", honest_commit)
 nested <- lapply(c(before = "before", after = "after"), function(l) {
   read_csv(sprintf("scripts/logs/habitat/20261220_tune_score_nested_check-%s.csv", l), show_col_types = FALSE)
 })
 if (!setequal(nested$before$key, nested$after$key)) stop("the two nested-check logs hold different keys", call. = FALSE)
 for (k in unique(nested$before$key)) {
-  h <- read_csv(sprintf("data/tune/%s_honest.csv", k), show_col_types = FALSE)
+  h <- read_at(honest_commit, sprintf("data/tune/%s_honest.csv", k))
   x <- lapply(nested, function(n) n[n$key == k, ][match(h$fold, n$fold[n$key == k]), ])
   gap <- function(a, col) max(abs(a[[col]] - h[[col]]))
   same_rule <- identical(x$before$rule, h$rule)
