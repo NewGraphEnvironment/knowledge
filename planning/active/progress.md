@@ -109,20 +109,26 @@ mandate; the merge stays with me.
 - Both scripts rerun on the same rows: all 39 `0275` lines read done, the `0276` rows held or members. No key changed.
 - Logs: `scripts/logs/zotero/20261224_0275_batch8*`, `20261224_0276_*`.
 
-## Phase 4, 2026-12-24 (in progress)
+## Phase 4, 2026-12-24 
 
 - Triage rerun: 0 undecided, `RZ4AH385` and `8D6IEC4I` present and same. `planning-method.bib` rewritten; the title's
   place names are capitalised, and the rendered article's Hooft reference reads right.
 - `peace`, `habitat_modelling` and `fraser` pulled into `data/rag/`, md5s equal the bucket's.
-- Next: `0280`'s result, the three updates and pushes, the key map, the members lists; and merge main (0.21.2 released).
-
 - `0280`: every evidence, registry and research quote verified (1,307 rows, 117 and 703 quotes).
 - Store updates, each drop a merged copy: `peace` 115 to 116 documents (1 added, 0 dropped), `habitat_modelling` 521 to 521
   (2 and 2), `fraser` 322 to 320 (3 and 5). The moved documents come back under their kept keys.
-- Tests: 78 jobs, 3,774 expectations, 0 failed. Public sweep: no hits. `/code-check branch` round 1 is running.
+- Tests: 78 jobs, 3,774 expectations, 0 failed. Public sweep: no hits. `/code-check branch` round 1 is below.
 - The three stores pushed; the bucket's md5s equal the local files', and no other store's entry changed. `ACTION=check`
   reads `ok` or, for a kept document whose record was edited, `changed`.
 - `store_key_map.R` and `0154` rerun: 320 rows each, changed only on the merged records, whose report ids and groups came
   across. Two merged reports lost a tag for the same bytes (`XZ9L7MP5`, `BAS3CDQJ`): their text is whole, and the tags
   read only its headings and captions, which the reader now lays out differently.
-- Next: the later review rounds, archive, PR.
+
+## Validation, 2026-12-24 (in progress)
+
+- `/code-check branch` round 1: 5 findings, all fixed in 4b7ecd1b (`review-round1.md`). Fixed sentences and guards, for round 2: the
+  duplicate-groups script's test for a merge carried out (`kept` alone live, exit 1 otherwise); `0275`'s `replace` on a
+  record since trashed; the reason on the study with two documents; the 597 and 271 in `research/zotero_libraries.md`.
+- Plan boxes ticked in #482, #483 and #495; #482 says where it came out.
+- Next: rounds 2 and 3 at least, over the store commits too; lint; the public sweep again; the verdict by its block;
+  archive; PR.
