@@ -1,5 +1,17 @@
 # Changelog
 
+## knowledge (development version)
+
+- The fish records are published as `knowledge/fdis/v3`
+  ([\#219](https://github.com/NewGraphEnvironment/knowledge/issues/219)),
+  the evidence the published habitat tuning was graded on, which the
+  already-public thresholds name as their evidence. Its 16 tables carry
+  a manifest and a provenance receipt, and each table’s rows match the
+  earlier local write. Beside the visit tables, the set carries the
+  electrofishing passes and the counts by age code. `v2` stays as
+  published for the scripts frozen on it. The bucket’s FDIS README gains
+  v3’s paragraph.
+
 ## knowledge 0.21.1
 
 - The tuning’s parallel workers score with the code the run was started
