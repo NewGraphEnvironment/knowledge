@@ -111,3 +111,10 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 496-tuning-the-scorer-s-
 - Completed: `scripts/README.md`, `NEWS.md`; the full suite, 3,774 expectations, 0 failed, 4 skipped; no new lint but
   the script header's and the mocked name's; `document()` changes nothing
 - Next: `/code-check branch`, archive, pull request
+
+## Review, 2026-12-24
+
+- `/code-check branch`, five rounds: no defect in the fix or its tests. Round 2 found the history check reading a table
+  that promotions rewrite (pinned to its commit); rounds 1, 3 and 4 found records claiming more than was shown (corrected
+  or cut); round 4 enumerated 163 claims, round 5 the 20 sentences changed after it, all of which hold
+- Next: archive, pull request
