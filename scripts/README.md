@@ -169,7 +169,8 @@ data-raw/store_key_map.R  read fraser's documents from its item record, with eac
       grade records name, #365) in data/fdis/publish/ through knw_publish(); with PUBLISH=TRUE (clean
       tree) uploads them to s3://fresh-bc/knowledge/fdis/<VERSION>/ (default v3; v2 is the pre-#57 set) and
       data/fdis_README.md to s3://fresh-bc/fdis/README.md
-      PULL=TRUE [VERSION=v2] restores data/fdis/derived/*.csv from the published Parquet (NO_SIGN=TRUE: no credentials)
+      PULL=TRUE [VERSION=v2] writes data/fdis/derived/*.csv rewritten from the published Parquet (NO_SIGN=TRUE: no
+      credentials); v3's evidence CSVs so written are not the bytes the grade records pin (0336 PULL=TRUE restores them)
 
 --- Habitat literature (independent of the watershed-group flow) ---
 0270  build the group's Fisheries/habitat_modelling collection   --dry-run first, then live
