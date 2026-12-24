@@ -7,9 +7,8 @@ A `Plan` agent read the plan against the issue, the backlog's entry and the code
 before it was folded.
 
 1. **Gap: "either gives today's numbers or stops" is false.** Confirmed: a name the installed package lacks is found in the
-   worker's global environment, so an install from 2026-10-22 or 10-23 would mix an older group helper in silently. On the
-   published records that helper moves bull trout rearing by 151 to 158 and leaves chinook, grayling and steelhead as they
-   are. **Folded:** the table by installed version in findings, and proof from the runs' own tables: the main process and
+   worker's global environment, so an install from a window on those two days would mix an older group helper in
+   silently (findings has the window and its effect). **Folded:** the table by installed version in findings, and proof from the runs' own tables: the main process and
    the workers agree exactly on every rule both scored, at every commit that holds both.
 2. **Gap: "every solver returns the same `fallback`" does not hold for #474's.** Confirmed from the diffs. **Folded:** the
    argument is the diffs between the three earlier versions; #474's could reach only its own runs, whose workers were shown.
