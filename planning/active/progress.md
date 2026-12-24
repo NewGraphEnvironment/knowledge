@@ -5,7 +5,18 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `301-target-groups` off origin/main
 - Scaffolded PWF baseline from issue #301 with the drafted phases
-- Next: parked 2026-12-24; paste the block under ### Resume into a fresh session
+- Next: parked 2026-12-24; paste the block under ## Phase 1, 2026-12-24 (resumed)
+
+- Read #301 (author OWNER): its subsection "Answered at the plan gate, 2026-12-24" answers decision 1 with (c), MORR,
+  BULK, PINE and SETN, and decision 2 with (a), count steelhead; both moved to "Decided at the gate" and the
+  "## Open decisions" heading removed. No plan file or table moved on `main` since the park.
+- #301's body: #219's Members row reads "closed 2026-12-24 by PR #514"; the 2026-12-22 record repaired to
+  "1. link's PMTiles member closed on what it delivered: (a)", and the seven blank lines before `## Decisions` gone.
+  Re-read after the edit.
+- `planning/backlog.md`: the habitat-map track notes #219 closed 2026-12-24 with PR #514.
+- Next: Phase 2, the four groups and the steelhead row into #301, link's target-group build issue, #302 and the backlog.
+
+### Resume into a fresh session
 
 ### Resume
 

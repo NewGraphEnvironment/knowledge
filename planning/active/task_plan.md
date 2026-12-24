@@ -48,43 +48,24 @@ and errors in them surface only when someone happens to look.
 - **The garbled 2026-12-22 record is repaired, not removed**: it is the record of an owner's answer.
 - **Groups are named by their codes and Freshwater Atlas group names** (Morice, Bulkley, Pine, Seton) in public text,
   never by the work done there.
-
-## Open decisions
-
-1. **Which watershed groups does the first review map draw?** link builds the tuned definitions for these groups (and
-   for the groups downstream of them its build needs, which link lists), #302 grades every segment there, and the
-   review map shows the result. The umbrella says the groups can change or grow as the work asks, so the choice can be
-   widened later; each added group costs link build time for it and its downstream groups. Westslope cutthroat
-   appears under no option: none of these groups has it in the comparison.
-   - (a) Recommended: MORR, BULK and PINE (Morice, Bulkley, Pine). The map you have seen of the Morice and Bulkley,
-     now on the parent gradient and with each segment's grade, plus the Pine, where grayling's rule was tuned. You see
-     every tuned rule but steelhead's tested against fish records in at least one group: bull trout rearing in all
-     three, bull trout spawning, chinook and coho in the Morice, grayling in the Pine. Steelhead draws in the Morice
-     and Bulkley, on a rule tuned elsewhere.
-   - (b) MORR and BULK only. The trial map you have seen, moved onto the parent gradient with grades: the least new
-     build for link. Grayling is not on the first map.
-   - (c) MORR, BULK, PINE and SETN (Morice, Bulkley, Pine, Seton). As (a), plus the Seton, where steelhead's rule was
-     tuned, so every tuned rule is tested against records somewhere on the map; one more basin, in the Fraser, for
-     link to build.
-   If not answered: nothing is recorded, and link's target-group build keeps waiting for the groups.
-2. **Does the umbrella count steelhead rearing as a tuned definition?** It is tuned in the published thresholds and
-   link's tuned config draws it, but #301's body leaves steelhead out of its species and counts five tuned keys.
-   - (a) Recommended: count it. #301's "What is published" gains a steelhead row (rearing tuned, spawning link's
-     `default`) and reads six tuned keys; the review asks about steelhead like the rest. Nothing published changes.
-   - (b) Keep the umbrella to its six species. Steelhead still draws on link's tuned build and appears on the map,
-     but the review does not ask about it, and the body says so.
-   If not answered: the body is corrected to count it, as (a), since the published table already does.
+- **Answered at the plan gate, 2026-12-24 (#301's body, the owner's subsection of that date):**
+  1. Which watershed groups does the first review map draw: (c), MORR, BULK, PINE and SETN (Morice, Bulkley, Pine,
+     Seton), so every tuned rule, steelhead's included, is tested against fish records in at least one group on the
+     map: bull trout rearing in all four, bull trout spawning, chinook and coho in the Morice, grayling in the Pine,
+     and chinook, coho and steelhead in the Seton.
+  2. Does the umbrella count steelhead rearing as a tuned definition: (a), count it. #301's "What is published" gains a
+     steelhead row (rearing tuned, spawning link's `default`) and reads six tuned keys; nothing published changes.
 
 ## Phase 1: The umbrella's record
 
 Runs before the owner's answers; it changes no decision.
 
-- [ ] #301's body: the Members row for #219 reads "closed 2026-12-24 by PR #514", replacing "closes with PR #514";
+- [x] #301's body: the Members row for #219 reads "closed 2026-12-24 by PR #514", replacing "closes with PR #514";
   the 2026-12-22 record under `## Decisions` reads "1. link's PMTiles member closed on what it delivered: (a)", and the
   blank lines before `## Decisions` go. Nothing else in the body moves.
-- [ ] `planning/backlog.md`'s habitat-map track sentence: #219 closed (2026-12-24, PR #514); leave the rest as it
+- [x] `planning/backlog.md`'s habitat-map track sentence: #219 closed (2026-12-24, PR #514); leave the rest as it
   reads.
-- [ ] Commit (backlog line with these boxes ticked).
+- [x] Commit (backlog line with these boxes ticked).
 
 ## Phase 2: Record the answers where each build reads them
 
