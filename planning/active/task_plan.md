@@ -74,9 +74,9 @@ Drafted 2026-12-23 with no plan gate in this pane; the mechanism choices are the
 
 ## Phase 4: Records
 
-- [ ] `scripts/README.md`: the new check beside `tune_score_nested_check.R`, and one sentence that a parallel run from a
+- [x] `scripts/README.md`: the new check beside `tune_score_nested_check.R`, and one sentence that a parallel run from a
   checkout scores with the checkout's code from this version.
-- [ ] `NEWS.md`: a bullet under the development heading, no version change; `Bump: patch` in the PR body.
+- [x] `NEWS.md`: a bullet under the development heading, no version change; `Bump: patch` in the PR body.
 - [ ] Full test suite in parallel processes, `lintr` on the changed files against `origin/main`, `devtools::document()`
   leaves no change, `/code-check branch`.
 - [ ] Before the pull request: #514 (open) edits `NEWS.md` and `scripts/README.md` too; whichever merges second brings
@@ -89,7 +89,7 @@ Drafted 2026-12-23 with no plan gate in this pane; the mechanism choices are the
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

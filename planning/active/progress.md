@@ -105,3 +105,9 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 496-tuning-the-scorer-s-
   agree (largest difference 0), so no run is named for a rescore; the check stops on a planted difference in each part
 - Issue #496's body says what was found
 - Next: Phase 4
+
+## Phase 4, 2026-12-24
+
+- Completed: `scripts/README.md`, `NEWS.md`; the full suite, 3,774 expectations, 0 failed, 4 skipped; no new lint but
+  the script header's and the mocked name's; `document()` changes nothing
+- Next: `/code-check branch`, archive, pull request

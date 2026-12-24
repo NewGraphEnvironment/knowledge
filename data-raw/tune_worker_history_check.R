@@ -41,7 +41,9 @@ git <- function(...) {
   if (!is.null(attr(out, "status"))) stop("git ", paste(c(...), collapse = " "), " failed", call. = FALSE)
   out
 }
-if (identical(git("rev-parse", "--is-shallow-repository"), "true")) stop("a shallow clone lacks the history", call. = FALSE)
+if (identical(git("rev-parse", "--is-shallow-repository"), "true")) {
+  stop("a shallow clone lacks the history", call. = FALSE)
+}
 read_at <- function(commit, path) {
   read_csv(I(paste(git("show", paste0(commit, ":", path)), collapse = "\n")), show_col_types = FALSE, guess_max = 1e5)
 }
@@ -93,7 +95,9 @@ for (k in unique(nested$before$key)) {
 say("(c) #91's chosen snap limit (200 m, 500 m), against the Atlas-gradient tables of %s:", snap_commit)
 snap <- read_csv("scripts/logs/fdis/20261027_snap_limit_sensitivity.csv", show_col_types = FALSE)
 snap <- snap[snap$limit_near == 200 & snap$limit_code == 500, ]
-if (!setequal(snap$key, c("CH_rear", "BT_rear"))) stop("the snap-limit log lacks a key at 200 m and 500 m", call. = FALSE)
+if (!setequal(snap$key, c("CH_rear", "BT_rear"))) {
+  stop("the snap-limit log lacks a key at 200 m and 500 m", call. = FALSE)
+}
 for (i in seq_len(nrow(snap))) {
   t <- read_at(snap_commit, sprintf("data/tune/grad_fwa/%s_tune.csv", snap$key[i]))
   region <- strsplit(snap$region[i], " ; ", fixed = TRUE)[[1]]
@@ -103,7 +107,11 @@ for (i in seq_len(nrow(snap))) {
   hold(same_pick && same_region, paste("snap limit", snap$key[i]))
 }
 
-say("Verdict: %s", if (length(bad)) paste("DIFFERS at", paste(bad, collapse = "; ")) else "the workers scored as the checkouts did.")
+say("Verdict: %s", if (length(bad)) {
+  paste("DIFFERS at", paste(bad, collapse = "; "))
+} else {
+  "the workers scored as the checkouts did."
+})
 writeLines(log_lines, path_txt)
 message("wrote ", path_txt)
 if (length(bad)) stop("past workers differ from the checkout's code: ", paste(bad, collapse = "; "), call. = FALSE)
