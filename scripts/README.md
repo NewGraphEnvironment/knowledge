@@ -647,6 +647,13 @@ Seeds `data/life_history_timing.csv` from the fish-passage reporting template's
   (`research/nuseds_psf.md`).
 - `data-raw/segment_window_flow.R` reads every complete window onto every FWA segment of its group (#42; ignored
   `data/flow_window/`); rerun it after a timing change.
+- `data-raw/window_low_flow.R` (#227) reads how low flow gets in every window of the timing table at the unregulated
+  HYDAT gauges in wet's box for each group: the window mean, the lowest 7-day mean and the lowest day of each year, and
+  how far each falls below the gauge's 1981–2010 normal. It writes `data/window_low_flow_gauge_years.csv`,
+  `data/window_low_flow_gauges.csv` and `data/window_low_flow_run.csv`; it needs HYDAT (`HYDAT=`, else tidyhydat's
+  default), wet's site boxes over HTTPS and a database with fwapg, and refuses uncommitted changes to itself, `R/` or
+  the timing table. Rerun it after a timing change, before the script below. `research/window_low_flow.md` is the
+  write-up.
 - `data-raw/segment_low_flow_flag.R` (#448) holds the upper Bulkley mainstem above the Morice to its 1 m³/s September
   migration need: September at every BULK gauge of `data/window_low_flow_gauges.csv`, how often it runs under the need
   at the Bulkley near Houston (08EE003), and each reach segment's class in a normal, typical and dry year on both of

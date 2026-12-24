@@ -100,3 +100,9 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 510-backlog-move-66-the-
 ## Phase 3, 2026-12-23
 - Notes of the relay rows edited, and three Brett rows appended: data rows 1308 (CH upper 25.1), 1309 and 1310 (CO lower 6.4 and 0.2).
 - Next: the audit of meaning over every row added or changed, and the full run, both before Phase 4.
+
+## Phase 5 started, 2026-12-23
+- The sweep's modes, the `window_low_flow.R` bullet and `CLAUDE.md`'s two passages are written. `tree` took 18 s and `commits` 0.1 s,
+  both with no hits.
+- Next: Phase 4's research files, then Phase 5's closing run and `NEWS.md`. An open pull request (#514) also edits `CLAUDE.md`,
+  `NEWS.md` and `scripts/README.md`; whichever merges second brings `main` in.

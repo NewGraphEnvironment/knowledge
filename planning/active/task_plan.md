@@ -92,7 +92,7 @@ Mechanism, decided while planning (2026-12-23); the issue leaves nothing for the
 ## Phase 4: The research files (#493, #492)
 
 - [ ] Before building: the backlog's members re-check for batch 84, as /planning-init step 4 gives it
-- [ ] Read Fraser et al. 1983 printed p. 61 and Table 31 on the page images
+- [x] Read Fraser et al. 1983 printed p. 61 and Table 31 on the page images
 - [ ] `research/coho_spawning.md`, "**Return.**": Fraser's dates for the Big Qualicum run, quoted by OCR; Sandercock's
       sentence kept only if it still earns its place (California's timing is its other half). The file stays at or under
       3,000 words (`wc -w`: 2,996 now), paid for by whole sentences cut; the "In brief" bullet that
@@ -107,12 +107,12 @@ Mechanism, decided while planning (2026-12-23); the issue leaves nothing for the
 
 ## Phase 5: The sweep's modes, the run order and the closing run (#487)
 
-- [ ] Before building: the backlog's members re-check for batch 84, as /planning-init step 4 gives it
-- [ ] `data-raw/public_sweep.py`'s usage text and `CLAUDE.md`'s "One discipline" paragraph: what each mode reads, that
+- [x] Before building: the backlog's members re-check for batch 84, as /planning-init step 4 gives it
+- [x] `data-raw/public_sweep.py`'s usage text and `CLAUDE.md`'s "One discipline" paragraph: what each mode reads, that
       no argument runs every mode but `history`, that `tree` and `commits` read local files and git, and that `github`,
       and so `all`, takes the minutes (time the two local ones now; the nine minutes is 2026-12-21's)
-- [ ] `scripts/README.md`: a bullet for `data-raw/window_low_flow.R` (#227) beside `segment_low_flow_flag.R`'s
-- [ ] `CLAUDE.md`'s evidence-gate section: the three new statuses, in a sentence
+- [x] `scripts/README.md`: a bullet for `data-raw/window_low_flow.R` (#227) beside `segment_low_flow_flag.R`'s
+- [x] `CLAUDE.md`'s evidence-gate section: the three new statuses, in a sentence
 - [ ] The full `0280` run on the final tables, exit 0, its three logs committed, named by the day it runs;
       then the log `research/thermal_requirements.md` names, and `ONLY=research` on that file again
 - [ ] `NEWS.md` bullet under a development heading; no version change
