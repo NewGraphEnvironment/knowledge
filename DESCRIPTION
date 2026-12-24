@@ -48,6 +48,7 @@ Imports:
 Suggests:
     arrow,
     bookdown,
+    chef (>= 0.4.3),
     ckanr,
     curl,
     duckdb,
@@ -60,6 +61,7 @@ Suggests:
     jsonvalidate,
     kableExtra,
     knitr,
+    lt (>= 1.0),
     mapgl,
     mgcv,
     png,
@@ -76,6 +78,7 @@ Suggests:
     yaml
 VignetteBuilder: knitr
 Remotes:
+    NewGraphEnvironment/chef,
     NewGraphEnvironment/crate,
     NewGraphEnvironment/flooded,
     NewGraphEnvironment/fresh,

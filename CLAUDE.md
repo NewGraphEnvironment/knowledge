@@ -37,7 +37,13 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   take a backtick as prose does, with the default `escape` (pandoc reads markdown inside HTML blocks), so they need no
   `<code>` tag and no `escape = FALSE`; and knitr gives a figure's alt text the caption's source, backticks and all,
   so each article's setup chunk strips them with a `fig.cap` hook, which must hand knitr a call, since a caption
-  built by `paste0()` is not yet evaluated when the hook runs. The chinook article reads
+  built by `paste0()` is not yet evaluated when the hook runs. The outcomes article's table and the methodology
+  article's tables of close calls and of settings are `chef`'s (#500). A table prints a definition through
+  `.knw_rule_short()` (`R/rule_short.R`; a file of its own, because the research pages pin `R/tuning_report.R`), and a
+  paragraph under the table, not a kableExtra footnote as the shared rule below has it, says how to read it: pkgdown makes
+  every table a block that scrolls sideways, so on a phone a footnote as wide as the table is cut off. Pass
+  `chf_kable()` `scroll = FALSE` and `row.names = FALSE` (a column from `vapply()` is named, and a row-name column shifts
+  `col_width_min` by one). A `chf_lt()` cell is drawn in the browser, so it needs `<code>`, not a backtick. The chinook article reads
   `inst/vignette-data/`, which `data-raw/vignette_chinook.R` writes from the tune and compare tables and the
   database (`SCHEMA` names the run's schema, as `0320` and `0330` take it). A promotion (`0335`) reruns it, and only a
   promotion changes its sources, because `tests/testthat/test-vignette-data.R` fails when a tracked source's md5 moves
