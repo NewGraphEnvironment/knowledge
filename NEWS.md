@@ -2,6 +2,18 @@
 
 * The outcomes article's table of tuned definitions and the methodology article's table of close calls print each habitat definition in a short form, such as "≥ 0.35 m³/s, ≤ 10.5 %", with a paragraph under the table saying how to read it (#500). A definition used to run to many short lines: on a desktop page the outcomes table's rows now stand 509 px tall where they stood 821 px. The methodology article's table of settings can be filtered by any column and downloaded. All three are built with [`chef`](https://github.com/NewGraphEnvironment/chef), now a suggested package.
 
+# knowledge 0.21.3
+
+* The evidence gate, `scripts/0280-literature-verify.R`, says why it could not read a PDF (#510: #486, #498, #492, #493, #487). A quote found in none of an item's current files now fails as `pdf_out_of_date`, `pdf_not_downloaded` or `pdf_not_on_disk` where Zotero holds a file this machine does not, and "zero" in a quote counts as 0. The tests that read a PDF run in CI. Three rows quote Brett 1952's own lethal temperatures (data rows 1308 to 1310): 25.1 °C at most for young chinook, and at least 6.4 °C for young coho taken from 23 °C water, or 0.2 °C from 5 °C water, which fills the coho rearing lower limit. Notes on the rows that relay Brett and Konecki et al. 1995 say what the originals give, and four values credited to Brett are not in his paper. `research/coho_spawning.md` gives the Big Qualicum run dates from Fraser et al. 1983. `data-raw/public_sweep.py` and `CLAUDE.md` say what each mode of the sweep reads and how long it takes.
+
+# knowledge 0.21.2
+
+* The fish records are published as `knowledge/fdis/v3` (#219), the evidence the published habitat tuning was graded on, which the already-public thresholds name as their evidence. Its 16 tables carry a manifest and a provenance receipt, and each table's rows match the earlier local write. Beside the visit tables, the set carries the electrofishing passes and the counts by age code. `v2` stays as published for the scripts frozen on it. The bucket's FDIS README gains v3's paragraph.
+
+# knowledge 0.21.1
+
+* The tuning's parallel workers score with the code the run was started from, not with the installed package's (#496). A change to the scorer's two helper functions, tried from a checkout with more than one worker, was scored without it and nothing said so. No published number changes: at every commit holding both, the rules a run scored in its main process and again on its workers agree exactly (`data-raw/tune_worker_history_check.R`).
+
 # knowledge 0.21.0
 
 * `scripts/0280-literature-verify.R` checks the research files' quotes alone with `ONLY=research` (#465: #444, #442), in seconds where a full run takes minutes. It reads the tables and resolves citation keys as a full run does, skips every other check, writes only the research log, and refuses with no `LOG` or with `QUOTED` set but empty; it replaces the stub-table recipe. Data row 1027's note now gives the coefficient of variation its page prints, 3 to 6 %, where it read 36 %. Four coho works join the group library's `species/coho`: Fraser, Perry and Lightly 1983, Brett 1952 and Pess et al. 2002 with their PDFs, which also join the `coho` and `habitat_modelling` stores, and Konecki et al. 1995 as its abstract. Fraser et al.'s Big Qualicum total of 1,036 degree-days is data row 1307: it runs to the median date of fry migration past a counting site, not to emergence as Sandercock 1991 relays it, so it fills no to-emergence cell. The coho research files say so, cite McMahon's rearing-flow row 1036, and say what each new work is.

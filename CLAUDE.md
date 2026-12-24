@@ -275,9 +275,10 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   its `pick_report.csv`. The tracked tables change only by promotion.
 - `data/rag/` — ignored local cache of the ragnar stores. Source of truth is `s3://fresh-bc/rag/` (not public).
 - `data/fdis/` — ignored cache of the FDIS export (`0230` syncs it) and of the visit tables built from it
-  (`data/fdis/derived/`; `0299` builds them as `knowledge/fdis/v3`, which is not yet uploaded (`v2` is the
-  newest published set, measured 2026-10-20). `PULL=TRUE` restores a published version, so today only with
-  `VERSION=v2`, the pre-#57 set that `0291`–`0298` read).
+  (`data/fdis/derived/`; `0299` publishes them as `knowledge/fdis/v3`, uploaded 2026-12-23 from the published
+  evidence build (#219). `PULL=TRUE` writes a published version's tables to it as CSV: v3 by default, `VERSION=v2` the
+  pre-#57 set that the frozen one-species analyses (`0291`–`0293`, `0295`, `0297`, `0298`) read. It rewrites them from the Parquet, so its evidence tables are not the bytes the
+  grade records pin; the published evidence itself comes back with `0336 PULL=TRUE`).
 - `data/nuseds/` — ignored: each release of DFO's NuSEDS All Areas zip (`knw_nuseds_fetch()`), the records `0340`
   builds from it through crate (`knw_nuseds_records()`, #108) and their published set. `data/nuseds_release.csv`
   (tracked) records each release built, and `data/nuseds_README.md` is the README of `knowledge/nuseds/v1`, which
@@ -330,6 +331,8 @@ AWS). The #56
 public sweep, `data-raw/public_sweep.py` (moved from the #56 archive by #411), is the check: it searches tracked files outside `planning/archive/` and
 `scripts/logs/` (`planning/active/` for client slugs and local paths only), issue and PR text,
 retitles and a branch's commit messages, and with `history` every earlier revision GitHub keeps.
+Name the mode: `tree` and `commits` read the checkout and git and take seconds, while no argument means `all`, which adds
+`github`, the API, and took over nine minutes on 2026-12-21 (#487).
 Its patterns are a list, not the class: a new kind of identifier needs a new pattern. In the tree scan a new allowance for a measured false
 positive is a (file, text) pair in the script's `ALLOWED`, never a whole file or pattern: a file name or URL allowance covers
 that one token, and a text allowance (a model object's name in a test, one record id in a table) every occurrence of that
@@ -503,8 +506,8 @@ channel-width work (exports of 2020-11-16 and 2022-03-22; `MANIFEST.md5`). The P
 received: that note is `fdis/README.md`, whose source is `data/fdis_README.md`, so edit it there
 and publish with `0299`. Nothing that is not part of the extract goes under `fdis/`, because the
 whole prefix is public; working files go to the bucket's private `archive/`. The visit tables built
-from it are published under `knowledge/fdis/v2/` (a change of columns or meaning is a new version;
-v1 predates #35).
+from it are published under `knowledge/fdis/v3/` (a change of columns or meaning is a new version; v2 is the set
+before #57's evidence, which the frozen one-species analyses (`0291`–`0293`, `0295`, `0297`, `0298`) read, and v1 predates #35).
 It is electrofishing only.
 The 2022 `Details*` files contain every 2020 fish row, and exact duplicate rows are distinct fish.
 `counts` is the abundance table; `details` is a length subsample. `scripts/0230`–`0240` build
@@ -609,7 +612,9 @@ out. `research/fdis_export.md` has the overlap figures.
 research file its `QUOTED` list names is verbatim). A `text` quote is matched on `pdftotext`'s reading order with the
 hyphens it drops at a line's end put back where a number starts the next line (`R/literature_verify.R`, #475: "3-" and
 "6%" had read "36%"), so quote a range or a negative number as the page prints it, not as plain
-`pdftotext` does. The gate cannot see a row that says the wrong thing around a true quote. On #29, every quote verified
+`pdftotext` does. It reads only the file Zotero holds as current: a quote in none of an item's current files fails as
+`pdf_out_of_date`, `pdf_not_downloaded` or `pdf_not_on_disk` where one was not read, so let Zotero sync before rewording
+a quote (#498). The gate cannot see a row that says the wrong thing around a true quote. On #29, every quote verified
 and a full row-by-row audit against the PDFs still found 22 errors of meaning over three rounds, several of them inside
 earlier fixes. Audit meaning per row, not a sample. Settled conventions:
 - `validation` is a comparison with fish records the model was not fitted to; one that set the model's
