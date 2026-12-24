@@ -136,16 +136,16 @@ Answered in #511's body, "Answered at the plan gate, 2026-12-24".
 - [x] `research/zotero_libraries.md`: the Missinka record, the two filed items and what the duplicates came to; its
       statements that #477 is still to come are revised
 - [x] `CLAUDE.md` and `scripts/README.md` where they describe `base_attachment_path()` or the merged records, and the new groups table; `NEWS.md`
-- [ ] The public sweep on the tree and the branch's commit messages
-- [ ] Tick the plan boxes in the bodies of #477, #482, #483, #484 and #495; #482 stays open, with what is left, unless
+- [x] The public sweep on the tree and the branch's commit messages
+- [x] Tick the plan boxes in the bodies of #477, #482, #483, #484 and #495; #482 stays open, with what is left, unless
       every group was settled
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: #484 by cases that fail on the old function; #477 by the page count of the PDF on `AQQGPKSX`
 and a `peace` query; #483 by the two records' collections read back from the server and a `habitat_modelling` query; #495

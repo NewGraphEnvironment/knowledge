@@ -31,8 +31,7 @@ Then read planning/active/task_plan.md, findings.md, progress.md and review-plan
 The gate decisions, the measurements and the Plan-agent review are already folded in:
 do not re-plan and do not re-ask them.
 The Plan review ran before the park: do not run it again at this resume. This replaces
-the review planning.md item 3 runs beside Phase 1 (item 3 of "The Workflow" in soul's
-conventions/planning.md, which a CLAUDE.md carries only as an index). Check only what moved: each file a
+the review the planning convention runs beside Phase 1. Check only what moved: each file a
 git diff line above printed changed on origin/main since the park, so re-read it against
 the phase that edits it and correct the plan where the code moved.
 Nothing printed means the plan stands.
@@ -109,7 +108,7 @@ mandate; the merge stays with me.
 - Both scripts rerun on the same rows: all 39 `0275` lines read done, the `0276` rows held or members. No key changed.
 - Logs: `scripts/logs/zotero/20261224_0275_batch8*`, `20261224_0276_*`.
 
-## Phase 4, 2026-12-24 
+## Phase 4, 2026-12-24
 
 - Triage rerun: 0 undecided, `RZ4AH385` and `8D6IEC4I` present and same. `planning-method.bib` rewritten; the title's
   place names are capitalised, and the rendered article's Hooft reference reads right.
@@ -124,7 +123,7 @@ mandate; the merge stays with me.
   across. Two merged reports lost a tag for the same bytes (`XZ9L7MP5`, `BAS3CDQJ`): their text is whole, and the tags
   read only its headings and captions, which the reader now lays out differently.
 
-## Validation, 2026-12-24 (in progress)
+## Validation, 2026-12-24
 
 - `/code-check branch` round 1: 5 findings, all fixed in 4b7ecd1b (`review-round1.md`). Fixed sentences and guards, for round 2: the
   duplicate-groups script's test for a merge carried out (`kept` alone live, exit 1 otherwise); `0275`'s `replace` on a
@@ -137,4 +136,4 @@ mandate; the merge stays with me.
   count in the answer paragraph, one triage row's evidence columns, the reason on three groups holding a record no
   document cites; those three are on #521). Tests again: 78 jobs, 3,774 expectations, 0 failed.
 - Plan boxes ticked in #482, #483 and #495; #482 says where it came out.
-- Next: round 4 over the fixes, the verdict by its block, archive, PR.
+- Round 4: clean, 47 rows measured and 0 wrong; the verdict is `review-verdict.md`. Archived; next, the PR.
