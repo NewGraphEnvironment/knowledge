@@ -10,7 +10,7 @@ Usage: python3 -I data-raw/public_sweep.py [tree|github|commits|all|history]
            over nine on 2026-12-21, and it grows with the repo)
   all      tree, github and commits; the default, so no argument takes those minutes
   history  every earlier revision GitHub keeps, which needs deleting in the web UI;
-           never part of all, and as slow
+           never part of all; through the API, 46 s on 2026-12-23
 
 After committing and before pushing, run tree and commits: a message not yet
 committed and a file not yet added are not read. The tree prints one line

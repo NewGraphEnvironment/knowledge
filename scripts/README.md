@@ -647,7 +647,7 @@ Seeds `data/life_history_timing.csv` from the fish-passage reporting template's
   (`research/nuseds_psf.md`).
 - `data-raw/segment_window_flow.R` reads every complete window onto every FWA segment of its group (#42; ignored
   `data/flow_window/`); rerun it after a timing change.
-- `data-raw/window_low_flow.R` (#227) reads how low flow gets in every window of the timing table at the unregulated
+- `data-raw/window_low_flow.R` (#227) reads how low flow gets in every window of the timing table with both ends given, at the unregulated
   HYDAT gauges in wet's box for each group: the window mean, the lowest 7-day mean and the lowest day of each year, and
   the first two against the gauge's 1981–2010 normal. It writes `data/window_low_flow_gauge_years.csv`,
   `data/window_low_flow_gauges.csv` and `data/window_low_flow_run.csv`; it needs HYDAT (`HYDAT=`, else tidyhydat's

@@ -129,3 +129,9 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 510-backlog-move-66-the-
 ## Code-check round 1, 2026-12-23
 - Five findings, all real, all fixed: the conflict state in the gate, a count in `NEWS.md`, the `window_low_flow.R` bullet, the
   header of `flow_requirements.md`, and when to run the sweep. The fixes and the review file are in one commit.
+
+## Code-check round 2, 2026-12-23
+- Two findings, both real and fixed, neither inside a round 1 fix: the time `history` takes, and the timing windows
+  `window_low_flow.R` skips (one end blank: one of 42).
+- Next: round 3 writes `review-round3.md`. A clean round 3 ends the loop (no finding inside a fix so far); then the verdict
+  (`/code-check` step 4b), `/planning-archive`, `/gh-pr-push` with `Closes #510`, and the checks to the end.
