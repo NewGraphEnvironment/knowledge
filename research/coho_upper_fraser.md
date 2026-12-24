@@ -137,8 +137,8 @@ Notes on single records:
   genetic sample. The crew recorded rainbow trout parr at other sites, so it did tell the two apart. The report filed
   with one of them was written before the trapping. The FDIS extracts hold neither collection because they hold
   electrofishing only and these fish were trapped.
-- **The Nazko River counts** (read 2026-12-22) are one bank walk between 27 August and 22 October 1999, coho present
-  with no count, reliability low; and one inspection on 1 November 2001, 6 spawners from a peak live count expanded.
+- **The Nazko River counts** (read 2026-12-22) are one bank walk between 27 August and 22 October 1999, coho marked
+  present beside a spawner count of 0, reliability low; and one inspection on 1 November 2001, 6 spawners from a peak live count expanded.
   No inspection record was found behind either: two web searches, eight DFO research documents of 2000 and 2001, the
   D6-08 stock status report, the Federal Science Library and EcoCat were searched. Earlier, DFO's summary for the West Road
   River, whose counts take in the Nazko's, gives no coho in 1960, 1961, 1964 to 1985 and 1987
@@ -189,10 +189,10 @@ the Nechako.
 
 **In the upper Fraser, a watershed group comes into link's `default` coho range on surveys in two or more years, or on one
 survey confirmed by a photo, a genetic or an eDNA sample. A group already in the range stays.** The project's owner
-decided it on 2026-12-24 (#506). A year counts when a record judged a survey above has coho present in it. So one record
-can hold several years, as DFO's counts for a river do, and a year when none were seen does not count. The rule covers
-coho in the groups upstream of the Quesnel River's mouth and nothing else: every other species and group keeps the calls
-link has already made.
+decided it on 2026-12-24 (#506). A year counts when a record judged a survey above marks coho present in it; for a DFO
+count, its presence mark decides. So one record can hold several years, as DFO's counts for a river do, and a year marked
+none observed does not count. The rule covers coho in the groups upstream of the Quesnel River's mouth and nothing else:
+every other species and group keeps the calls link has already made.
 
 Two survey years guard against a single misidentified or misplaced fish, which is the doubt a lone record leaves this
 far inland. Keeping a group that is already in is a choice, not a finding: DFO calls coho in the Bowron unconfirmed, which is
@@ -206,16 +206,23 @@ The seven groups in question:
 | WILL | yes | one compilation, a community advisor's 1995 report | stays in | already in; no survey |
 | NAZR | no | DFO's Nazko River records: coho present in 1999, 6 spawners in 2001 | **comes in** | surveys in two years |
 | FRAN | no | one survey, coho fry at one site in 2018, named in the field only | stays out | one survey, not confirmed |
-| CHES | no | one compilation, an unnamed stream from a 1994 draft report | stays out | no survey |
+| CHES | no | one compilation, an unnamed stream from a 1994 draft report | stays out | no survey placed there |
 | STUR | no | one compilation, the 2004 entry | stays out | no survey |
 | STUL | no | the 1976 Ocock Lake record, whose own report lists no coho | stays out | no survey |
 
-- **NAZR passes on weak records.** The 1999 record's reliability is low, and no inspection record was found behind either
-  year. NuSEDS gives a river and not a watershed group, but 370 of the Nazko River's 371 named stream lines lie in NAZR.
+- **NAZR passes on weak records.** DFO's 1999 entry marks coho present beside a spawner count of 0, with low reliability,
+  and no inspection record was found behind either year. The 0 is rare: 84 of the 173,748 NuSEDS records marked present
+  carry one. The mark still reads as deliberate. In 1999, 12 of the interior Fraser coho records marked present have a 0,
+  while the six streams where DFO saw none are marked none observed, with the count left blank. The owner kept NAZR in
+  knowing this (2026-12-24). NuSEDS does not say which group a count was made in, but 370 of the Nazko River's 371 named
+  stream lines lie in NAZR.
 - **The four other groups in the range with records here have surveys in two or more years:** BLAR (the West Road River,
   1996 and 1999), COTR (2001 and 2014), LCHL (1984 and 1996) and NECR (1978 and 2010). COTR's third survey is known only by
-  its report's date, 1996, so it is not counted. The West Road counts do not say where on the river they were made. Its
-  lower 151 km lie in BLAR and the rest in EUCL, where no record is placed, so EUCL stays out.
+  its report's date, 1996, so it is not counted. The West Road's 1999 entry has the same 0 as the Nazko's.
+- **Two rivers' counts cross groups.** The West Road counts do not say where on the river they were made. Its lower
+  151 km lie in BLAR and the rest in EUCL, where no record is placed, so EUCL stays out. DFO's 2004 record of coho in
+  the Nechako does not say either, and the river runs through LCHL, NECR, CHES and LNRS, so it is counted for
+  none of them.
 - **LTRE and MIDR stay out.** DFO's 2020 map names coho seen in Kuzkwa River (LTRE) and Kazchek Creek (MIDR), with no
   source found behind either.
 
@@ -235,7 +242,7 @@ NAZR for coho.
 
 - **FRAN** comes in on a photo, a genetic or eDNA sample, or a survey in another year that confirms coho. None of our 2026
   eDNA sites lies there.
-- **CHES, STUR and STUL** have no survey yet, so each needs surveys in two years, or one that is confirmed.
+- **CHES, STUR and STUL** have no survey placed in them yet, so each needs surveys in two years, or one that is confirmed.
 - **An eDNA detection** (4 or more droplets) confirms a survey of the same group. The rule does not say whether a
   detection is enough in a group with no survey, so one there goes back to the owner.
 - **An eDNA negative** takes no group out. Even with a passed control it speaks for the water at one crossing on one

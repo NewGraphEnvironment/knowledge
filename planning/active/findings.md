@@ -32,7 +32,7 @@ The test is also tighter than the issue's "one survey record": surveys in two or
 photo, a genetic or an eDNA sample. A bare "a survey adds a group" would bring FRAN in, since its record is a survey.
 On the records in `research/coho_upper_fraser.md`, NAZR passes on 1999 and 2001, both weak: the 1999 count's reliability
 is low, and no inspection record was found behind either. BLAR (1996, 1999), COTR (2001, 2014), LCHL (1984, 1996) and
-NECR (1978, 2004, 2010) pass. FRAN, one event in 2018, does not.
+NECR (1978, 2010) pass. FRAN, one event in 2018, does not.
 
 ## Size of each choice
 
@@ -82,6 +82,13 @@ one. So the pick can move even though no catch is added. How far was not measure
   river only, so its 1996 and 1999 counts are read as BLAR's, and EUCL, with no record placed in it, stays out.
 - The rule as answered names an eDNA sample as what confirms a survey. It does not say whether a detection is enough in a
   group with no survey (CHES and STUR could hold a 2026 site), so the file sends that case back to the owner.
+
+## DFO's 0 beside "present" (round 3, 2026-12-24)
+
+The Nazko's 1999 coho record is marked present with a spawner count of 0. Counted in the published NuSEDS table: 84 of
+173,748 records marked present carry a 0; of the interior Fraser coho records of 1999 (areas 29E to 29K), 12 marked present
+carry one, and all 6 marked none observed have a blank. So the mark is read as deliberate, not as filler or as an absence.
+The owner's question had not said it, so it was asked again.
 
 ## Errors Encountered
 

@@ -20,6 +20,9 @@ file at 69d97681):
 
 So one cell changes: NAZR `co`, to present.
 
+Asked again on 2026-12-24, after the review found that DFO's 1999 Nazko record is marked present beside a spawner count of 0:
+does the Nazko still come in? **Yes: DFO's presence mark decides a year,** and the 0 is stated in the file and in link#669.
+
 Mechanism, decided at the park:
 
 - **The change to `link`'s table is proposed as an issue in `link`, not a pull request from here** (the issue's last task).
