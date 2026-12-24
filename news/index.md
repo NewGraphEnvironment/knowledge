@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.21.1
 
 - The tuning’s parallel workers score with the code the run was started
   from, not with the installed package’s
