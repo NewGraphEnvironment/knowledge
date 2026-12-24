@@ -120,10 +120,10 @@ Mechanism, decided while planning (2026-12-23); the issue leaves nothing for the
 ## Validation
 
 - [x] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] `python3 -I data-raw/public_sweep.py tree` and `commits` find nothing
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] `python3 -I data-raw/public_sweep.py tree` and `commits` find nothing
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: the gate's by the table query, the equal logs and the forced statuses; the CI job by its own log on the
 branch; each row by its page and the closing run; the research files by the research log. The test suite runs as

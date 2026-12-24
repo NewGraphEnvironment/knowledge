@@ -32,7 +32,7 @@ Then read planning/active/task_plan.md, findings.md, progress.md and review-plan
 The gate decisions, the measurements and the Plan-agent review are already folded in:
 do not re-plan and do not re-ask them.
 The Plan review ran before the park: do not run it again at this resume. This replaces
-the review planning.md item 3 runs beside Phase 1 (item 3 of "The Workflow" in soul's
+the review planning.md item 3 runs beside Phase 1 (item 3 of "The Workflow" in the shared
 conventions/planning.md, which a CLAUDE.md carries only as an index). Check only what moved: each file a
 git diff line above printed changed on origin/main since the park, so re-read it against
 the phase that edits it and correct the plan where the code moved.
@@ -139,3 +139,7 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 510-backlog-move-66-the-
 ## Code-check round 3 and verdict, 2026-12-23
 - Round 3 is clean, and no round found a defect inside an earlier fix, so the loop ended there: `review-verdict.md`.
 - Next: the suite and the full gate again on this head, `/planning-archive`, `/gh-pr-push`, the checks to the end.
+
+## Closing checks, 2026-12-23
+- On the reviewed head: the suite 78 jobs, 3,769 expectations, 0 failed, 4 skipped; the full gate exit 0, its three logs
+  byte-identical to the committed ones; the sweep's `tree` and `commits` find nothing. Archived.
