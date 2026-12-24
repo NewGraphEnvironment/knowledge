@@ -18,6 +18,7 @@ knitr::opts_chunk$set(
   message = FALSE,
   warning = FALSE
 )
+options(chef.font_web = 13) # the type size of chef's tables, in px
 library(knowledge)
 ```
 
@@ -35,23 +36,6 @@ species <- c(BT = "bull trout", CH = "chinook", CM = "chum", CO = "coho", GR = "
              RB = "rainbow trout", SK = "sockeye", ST = "steelhead", WCT = "westslope cutthroat trout")
 key_words <- function(k) paste(species[[sub("_.*$", "", k)]], if (grepl("_rear$", k)) "rearing" else "spawning")
 words_and <- function(v) if (length(v) < 2) v else paste(paste(v[-length(v)], collapse = ", "), "and", v[length(v)])
-# a rule of the tuning grid (size|gradient|near-a-river) in words
-rule_words <- function(r) {
-  p <- strsplit(r, "|", fixed = TRUE)[[1]]
-  size <- if (grepl("^mad>=", p[1])) {
-    sprintf("carries at least %s m³/s", sub("^mad>=", "", p[1]))
-  } else {
-    sprintf("is at least %s m wide", sub("^width>=", "", p[1]))
-  }
-  slope <- sprintf("no steeper than %s %%", signif(100 * as.numeric(sub("^g<=", "", p[2])), 3))
-  near <- if (p[3] == "none") "" else {
-    q <- sub("^Q([0-9.]+)@D.*$", "\\1", p[3])
-    d <- as.numeric(sub("^.*@D", "", p[3]))
-    sprintf("; a smaller stream also counts if it passes the slope test and a river carrying at least %s m³/s lies within %s downstream",
-            q, if (d >= 1000) paste(d / 1000, "km") else paste(d, "m"))
-  }
-  paste0(size, ", ", slope, near)
-}
 part <- function(r, i) strsplit(r, "|", fixed = TRUE)[[1]][i]
 t7 <- o[o$tuned, ]
 rownames(t7) <- t7$key
@@ -121,26 +105,33 @@ the watershed groups `link` models the species in.
 ```{r outcomes}
 tab <- data.frame(
   `species and stage` = vapply(t7$key, key_words, ""),
-  "`link`’s habitat definition" = vapply(t7$rule_default, rule_words, ""),
-  `tuned habitat definition` = vapply(t7$rule_tuned, rule_words, ""),
+  "`link`’s habitat definition" = vapply(t7$rule_default, knowledge:::.knw_rule_short, ""),
+  `tuned habitat definition` = vapply(t7$rule_tuned, knowledge:::.knw_rule_short, ""),
   "km under `link`’s" = n0(t7$default_km),
   `km tuned` = n0(t7$tuned_km),
   change = paste0(ifelse(t7$change_pct > 0, "+", ""), round(t7$change_pct), " %"),
   "beat `link`’s on groups left out" = ifelse(t7$beat, "yes", "no"),
   `grade` = ifelse(t7$grade_withheld, "withheld", "published"),
   check.names = FALSE)
-knitr::kable(tab, format = "html", row.names = FALSE, align = "lllrrrll",
-             caption = paste0("Each tuned habitat definition beside `link`’s at version ", link_v, ".")) |>
-  kableExtra::kable_styling(full_width = FALSE, font_size = 13) |>
-  kableExtra::footnote(general_title = "", general = paste0(
-    "\"Beat `link`’s on groups left out\": choosing a definition from the records on four of five sets of watershed ",
-    "groups, then scoring the choice on the fifth, scores better summed over the five than `link`’s definition does. ",
-    "\"Grade\": the use to expect on each stretch of stream, published only where the model behind it predicts what ",
-    "the tuning scores (the catch for rearing, spawner evidence for spawning) on groups left out better than no ",
-    "habitat definition at all. For chinook rearing the km under `link`’s also ",
-    "count lines drawn through wetlands within 1 km of a large river, an allowance none of the tuning's candidates ",
-    "carries."))
+# the sentence under the table: definitions sized by flow and by width, and some with an "or"
+rules <- c(t7$rule_default, t7$rule_tuned)
+stopifnot(any(grepl("^mad>=", rules)), any(grepl("^width>=", rules)), any(!grepl("\\|none$", rules)))
+# row.names = FALSE: vapply() names the columns' values, and chef would count a row-name column as column 1
+chef::chf_kable(tab, row.names = FALSE, align = "lllrrrll", scroll = FALSE, col_width_min = 2:3, width_min = "180px",
+                caption_text = paste0("Each tuned habitat definition beside `link`’s at version ", link_v, "."))
 ```
+
+How to read a definition: a stream counts if it is at least the size given first and no steeper than the slope limit
+after it. A size in metres is the channel's width, and a size in m³/s is the stream's average flow over the year. After
+"or", a smaller stream also counts if it is no steeper than the limit and a river of at least the flow given lies
+downstream within the distance given.
+
+"Beat `link`’s on groups left out": choosing a definition from the records on four of five sets of watershed groups, then
+scoring the choice on the fifth, scores better summed over the five than `link`’s definition does. "Grade": the use to
+expect on each stretch of stream, published only where the model behind it predicts what the tuning scores (the catch for
+rearing, spawner evidence for spawning) on groups left out better than no habitat definition at all. For chinook rearing
+the km under `link`’s also count lines drawn through wetlands within 1 km of a large river, an allowance none of the
+tuning's candidates carries.
 
 The table's habitat definitions are the tuning's. `link` keeps its habitat definitions in named configurations:
 `default`, the one the table compares against, and `default_tuned`, built from the tuning. Version 0.107.0 of `link`

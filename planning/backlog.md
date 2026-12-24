@@ -362,11 +362,11 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 63 | #474 | 82: the fixed-effects fit drops a constant column by tolerance (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/502 | AF | — | opus |
 | - [x] 64 | #463 | 83: the public sweep's GitHub hits (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/503 | AB | — | sonnet |
 | - [ ] 65 | #491 | 46: the retune on link's current builds, with the exception and rainbow trout remainders (4 issues; left unplaced at move 8's gate) | **waiting** on link's province-wide builds at its current tokens (its minimal bundle on wet's filled discharge and its full `default` build) and on the provenance track's #162 landing | E | 68, 69 | fable then opus |
-| - [ ] 66 | #510 | 84: the evidence gate's number words, replaced PDFs and CI tests, with the evidence rows and notes one run checks (5 issues) | open | AD | 55 | opus |
+| - [x] 66 | #510 | 84: the evidence gate's number words, replaced PDFs and CI tests, with the evidence rows and notes one run checks (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/517 | AD | 55 | opus |
 | - [ ] 67 | #511 | 85, 86: the central Zotero library: one wrong document, items to file, a title and a profile lookup; duplicate records merged (5 issues) | open | W | — | opus |
 | - [x] 68 | #496 | 87: the scorer's parallel workers run the checkout's code (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/518 | AF | — | opus |
 | - [ ] 69 | #512 | 88: FDIS hauls entered once per species, and unidentified-fish codes that hide brook trout and mountain whitefish (2 issues) | open: `knowledge/fdis/v3`, which it waited on, uploaded 2026-12-23 | Y | — | opus |
-| - [ ] 70 | #500 | 89: short habitat definitions in the article tables, through chef (1 issue) | open | R | 60 | opus |
+| - [x] 70 | #500 | 89: short habitat definitions in the article tables, through chef (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/516 | R | 60 | opus |
 | - [ ] 71 | #506 | 90: the rule for adding a watershed group to link's coho range (1 issue) | open | P | 54 | opus |
 | - [ ] 72 | #509 | 91: the low-flow script on wet's exported catalogue functions (1 issue) | open | AG | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
@@ -374,11 +374,8 @@ spawning reaches, extending the parameter-set tables the habitat-map track's #27
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283; #462 done in PR #469, link 0.107.0 named on the register's three `proposed` rows), speed (`track:speed`: #85,
 #101, which when un-parked comes after move 8's batch 50, since both edit `R/compare_rules.R`; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and habitat-map (#301,
-`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and its `knowledge/fdis/v3` upload waits on Al's word, one of its two routes being move 8's evidence rebuild; #365, in
-flight, makes `0299` publish v3 from the restored published build (its open pull request also edits `R/run_ledger.R` and
-`tests/testthat/test-run_ledger.R`, which move 50 edited (PR #446), so it merges `main` in and runs that test before it
-merges), the route batch 46's gate names as going up
-first, so it comes before that upload; #361, the terms of
+`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and `knowledge/fdis/v3` uploaded 2026-12-23 from the published build (Al, 2026-12-22: before #491's evidence rebuild, which publishes a later version); #365
+made `0299` publish v3 from the restored published build (PR #366, merged 2026-12-18), which the upload ran on; #361, the terms of
 the sources `inst/NOTICE.md` lists as unsettled, in deleted #76's place, ordered against nothing but the moves that edit
 `inst/NOTICE.md` (move 54, now that moves 25 and 26 have merged), whichever merges second merging `main` in; a removal of any file it lists is a
 stored-data decision of its own, which becomes a batch at the next pass; #276
@@ -467,7 +464,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 43 | #344 | research files folded, the last PR: #264, #292 | 2 | — | likely | the last of #272's three PRs; both are quoted literature reviews, so one `0280` quote check covers both |
 | 44 | #342 | research files re-verified: #311, #326, #327, #328 | 4 | — | likely | four files past the research-file check's age limit, each re-read against the rows, tables and `0280` logs it cites; one `0280` run, now that the gate passes (PR #316) |
 | 45 | #345 | the workbook second source, its effort read: #346, #333 | 2 | the date and distance tolerances of the match; whether the classes are a tracked table or a research file only; which new bcfishobs load the class-3 rate is read against; whether boat electrofishing's effort is comparable | — | split from #245 at move 18's gate; reads the workbooks and the database's bcfishobs snapshot in one sitting on the database's host; #346's effort read is #333's first task |
-| 46 | #491 | retunes on wet's discharge and link's full network, with the exception and rainbow trout remainders: #348, #349, #63, #148 (left unplaced at move 8's gate) | 4 | one candidate run or two, and whether #349's full-network run also reads wet's discharge; whether the published table moves to the full network; whether #219's `knowledge/fdis/v3` upload waits for this batch's evidence rebuild or goes up first from the published build; the near-a-river tie-break, put again on `research/exception_evidence.md`'s numbers before the promotion | — | each is a full regrade and a promotion: one evidence build carries #148's read, and one promotion carries #63's columns and both retunes' owed list |
+| 46 | #491 | retunes on wet's discharge and link's full network, with the exception and rainbow trout remainders: #348, #349, #63, #148 (left unplaced at move 8's gate) | 4 | one candidate run or two, and whether #349's full-network run also reads wet's discharge; whether the published table moves to the full network; the near-a-river tie-break, put again on `research/exception_evidence.md`'s numbers before the promotion | — | each is a full regrade and a promotion: one evidence build carries #148's read, and one promotion carries #63's columns and both retunes' owed list |
 | 47 | #357 | kokanee and sockeye items: duplicates merged, scans OCRed: #353, #352, #318 | 3 | which item each merge keeps; whether the two Fraser sockeye maps are worth a document each; which of #318's six catalogue captures is kept | — | one sitting with Zotero and the Web API key, one sync, one update and push of each store that held a dropped copy or a scan |
 | 48 | #358 | Zotero tooling after move 22: #337, #334 | 2 | — | likely | one review of the repo's Zotero read and write code; #334's re-file is the filing batch 49 may run |
 | 49 | #358 | every store document joined to its Zotero item: #338 | 1 | whether the unfiled harvest reports go into Zotero first; whether `peace` is rebuilt, renaming every document | — | after batch 48's re-file fix, through which the harvest reports would be filed |
@@ -690,7 +687,7 @@ and the flag on table-dense reports that were skipped, which `0154` takes from t
 #225 (publish the per-pass electrofishing tables the load already builds: one row per pass, one per pass and species)
 and #214 (archive `fish.rds` with the build and restore it on `PULL=TRUE`, and check whether `0230` rewrites it
 byte-identically). Both act on `0230`'s outputs, which #23 in batch 10 rewrites: one rerun, one archive. Gate: whether
-the per-pass tables join `knowledge/fdis/v3`, which no upload has published yet (#219 owes it), or wait for a v4. A
+the per-pass tables join `knowledge/fdis/v3`, which no upload had published yet (#219 owed it; uploaded 2026-12-23), or wait for a v4. A
 private repo of ours has open work that would read the per-pass tables; the plan reads it before fixing their columns.
 
 **Touches:** `scripts/0230-fdis-load.R`, `R/archive.R`, `scripts/0336-archive.R`, `scripts/0299-fdis-publish.R`,
@@ -1132,7 +1129,7 @@ main-stem fill on the minimal network, which link merged on 2026-12-15 (`default
 owner's choice at link's plan gate of 2026-12-14) and has not yet run province-wide, and the move's state names that too; the blended build moves the annual pick at 10,656 segments, so floors tuned before its upload and reload are
 rerun after it. Gate (the method table is settled, above): one candidate run or two, and whether #349's full-network run also reads wet's discharge, which would make
 #348's minimal-network run a comparison rather than the published table; whether the published table moves to the full
-network once #349's picks are in; whether #219's `knowledge/fdis/v3` upload waits for this batch's evidence rebuild, one of #219's two routes, or goes up first from the published build: every published threshold row names `knowledge/fdis/v3` as its evidence.
+network once #349's picks are in. #219's `knowledge/fdis/v3` went up first, from the published build (Al, 2026-12-22; uploaded 2026-12-23), so this batch's evidence rebuild publishes as a later version.
 
 Left unplaced at move 8's gate (2026-12-20); the 2026-12-21 pass places it as move 65 and adds the two remainders that
 gate left, which travel with the retune's evidence build and promotion. #63: the thresholds table's `exception_evidence`
@@ -1941,7 +1938,7 @@ Members: #463.
 
 ### 84. The evidence gate's number words, replaced PDFs and CI tests, with the rows one run checks
 
-- [ ] Carried by move 66, #510
+- [x] Carried by move 66, #510 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/517)
 
 #486 (filed 2026-12-21 from move 60): `0280`'s number words start at one, so a quote that writes "zero to two percent"
 cannot verify a 0; add zero, after checking that none of the 13 rows whose quote holds the word then verifies a 0 it
@@ -2053,7 +2050,7 @@ trout rule holds for Dolly Varden too. Members: #499, #277.
 
 ### 89. Short habitat definitions in the article tables, through chef
 
-- [ ] Carried by move 70, #500
+- [x] Carried by move 70, #500 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/516)
 
 #500 (filed 2026-12-22): the outcomes article's results table and the methodology article's table of picks print each
 habitat definition as a sentence in a narrow column, so a row runs to many lines; give the tables a short form with a
