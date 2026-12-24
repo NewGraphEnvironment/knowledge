@@ -512,15 +512,24 @@ nearer `link`’s current habitat definition. Both are reported.
 
 | species and stage | `link`’s habitat definition when the tuning ran | close calls at 1 SE | chosen at 1 SE | close calls at 1.96 SE | chosen at 1.96 SE |
 |:---|:---|:---|:---|:---|:---|
-| bull trout rearing | is at least 1.5 m wide, no steeper than 10.5 % | 241 | carries at least 0.35 m³/s, no steeper than 10.5 % | 1,698 | carries at least 0.1 m³/s, no steeper than 10.5 % |
-| bull trout spawning | is at least 2 m wide, no steeper than 5.49 % | 97 | is at least 2 m wide, no steeper than 25 %; a smaller stream also counts if it passes the slope test and a river carrying at least 1 m³/s lies within 500 m downstream | 6,759 | is at least 2 m wide, no steeper than 5.49 % |
-| chinook rearing | is at least 1.5 m wide, no steeper than 5.49 % | 102 | carries at least 0.75 m³/s, no steeper than 9 %; a smaller stream also counts if it passes the slope test and a river carrying at least 3 m³/s lies within 1 km downstream | 2,011 | carries at least 1 m³/s, no steeper than 5.49 %; a smaller stream also counts if it passes the slope test and a river carrying at least 3 m³/s lies within 1 km downstream |
-| coho rearing | is at least 1.5 m wide, no steeper than 5.49 % | 13 | carries at least 0.1 m³/s, no steeper than 5.49 %; a smaller stream also counts if it passes the slope test and a river carrying at least 3 m³/s lies within 2 km downstream | 1,267 | is at least 1.5 m wide, no steeper than 5.49 %; a smaller stream also counts if it passes the slope test and a river carrying at least 1 m³/s lies within 500 m downstream |
-| grayling rearing | is at least 1.5 m wide, no steeper than 3.49 % | 843 | is at least 1.5 m wide, no steeper than 5.49 % | 6,726 | is at least 1.5 m wide, no steeper than 3.49 % |
-| steelhead rearing | is at least 1.5 m wide, no steeper than 8.49 % | 89 | carries at least 0.5 m³/s, no steeper than 8.49 %; a smaller stream also counts if it passes the slope test and a river carrying at least 1 m³/s lies within 250 m downstream | 6,396 | is at least 1.5 m wide, no steeper than 8.49 % |
+| bull trout rearing | ≥ 1.5 m wide, ≤ 10.5 % | 241 | ≥ 0.35 m³/s, ≤ 10.5 % | 1,698 | ≥ 0.1 m³/s, ≤ 10.5 % |
+| bull trout spawning | ≥ 2 m wide, ≤ 5.49 % | 97 | ≥ 2 m wide, ≤ 25 %; or ≤ 25 % above a ≥ 1 m³/s river within 500 m | 6,759 | ≥ 2 m wide, ≤ 5.49 % |
+| chinook rearing | ≥ 1.5 m wide, ≤ 5.49 % | 102 | ≥ 0.75 m³/s, ≤ 9 %; or ≤ 9 % above a ≥ 3 m³/s river within 1 km | 2,011 | ≥ 1 m³/s, ≤ 5.49 %; or ≤ 5.49 % above a ≥ 3 m³/s river within 1 km |
+| coho rearing | ≥ 1.5 m wide, ≤ 5.49 % | 13 | ≥ 0.1 m³/s, ≤ 5.49 %; or ≤ 5.49 % above a ≥ 3 m³/s river within 2 km | 1,267 | ≥ 1.5 m wide, ≤ 5.49 %; or ≤ 5.49 % above a ≥ 1 m³/s river within 500 m |
+| grayling rearing | ≥ 1.5 m wide, ≤ 3.49 % | 843 | ≥ 1.5 m wide, ≤ 5.49 % | 6,726 | ≥ 1.5 m wide, ≤ 3.49 % |
+| steelhead rearing | ≥ 1.5 m wide, ≤ 8.49 % | 89 | ≥ 0.5 m³/s, ≤ 8.49 %; or ≤ 8.49 % above a ≥ 1 m³/s river within 250 m | 6,396 | ≥ 1.5 m wide, ≤ 8.49 % |
 
 `link`’s habitat definition and the one chosen at each width of close
-call, for each species and stage tuned. {.table}
+call, for each species and stage tuned. {.table .chf-kable .table
+.table-condensed .table-responsive
+style="font-size: 13px; margin-left: auto; margin-right: auto;"}
+
+How to read a definition: a stream counts if it is at least the size
+given first and no steeper than the slope limit after it. A size in
+metres is the channel’s width, and a size in m³/s is the stream’s
+average flow over the year. After “or”, a smaller stream also counts if
+it is no steeper than the limit and a river of at least the flow given
+lies downstream within the distance given.
 
 `link`’s side of the table is its `default` at version 0.78.1, the one
 the tuning ran against. From version 0.107.0 its `default` holds
@@ -652,85 +661,11 @@ rows come first: they are the work still to do.
 The [terms](#terms) the table uses are defined below it.
 
 Of the 70 settings, 11 have been tested and 8 of the untested ones were
-inherited.
+inherited. The table can be filtered by any column, and [its
+source](https://github.com/NewGraphEnvironment/knowledge/blob/main/inst/method/settings.csv)
+holds every row.
 
 All 70 settings
-
-| setting | value | unit | step | source | tested | issue |
-|:---|:---|:---|:---|:---|:---|---:|
-| Distance searched for streams around a site’s point | 500 | m | 2 | inherited | no | [\#91](https://github.com/NewGraphEnvironment/knowledge/issues/91) |
-| Smallest wetland whose lines are wetland lines | 1 | ha | 5 | inherited | no |  |
-| Smallest lake whose lines are lake lines | 100 | ha | 5 | inherited | no |  |
-| Natural barrier classes downstream | GRADIENT, FALLS, SUBSURFACE_FLOW, USER_DEFINITE |  | 5 | inherited | no |  |
-| Slope the grade reads on `link`’s segments | gradient |  | 9 | inherited | no | [\#92](https://github.com/NewGraphEnvironment/knowledge/issues/92) |
-| Farthest downstream the connectivity step looks for spawning that rearing connects to | 10000 | m | 10 | inherited | no |  |
-| Steepest single segment the connectivity step crosses looking downstream from rearing to spawning (looking upstream it has no slope limit) | 0.05 | m/m | 10 | inherited | no |  |
-| `discharge_source` in `link`’s `default` config | unset |  | 10 | inherited | no | [\#89](https://github.com/NewGraphEnvironment/knowledge/issues/89) |
-| Smallest number the electrofishing records use to mean no value in counts, fishing time and fished length and width | 9999 |  | 1 | measured | no |  |
-| Earliest visit year kept | 1950 |  | 1 | convention | no |  |
-| Latest visit year kept | 2022 |  | 1 | convention | no |  |
-| Length of the 1:50k tributary code the check reads | 45 | characters | 2 | source | no | [\#91](https://github.com/NewGraphEnvironment/knowledge/issues/91) |
-| Digits after a 1:50k code’s 3-digit basin that, all zero, mark a code naming no tributary, which is not checked | 42 | characters | 2 | source | no | [\#91](https://github.com/NewGraphEnvironment/knowledge/issues/91) |
-| Routed flow kept unless under this share of the water balance’s | 0.2 | ratio | 4 | convention | no |  |
-| Least share of channel widths the recomputed width model gets within 5 % of the stored ones | 0.9 | share | 5 | measured | no |  |
-| Edge types a segment with no flow of its own never borrows flow from | 1100, 1150, 1300, 1350, 2300 | FWA edge type | 5 | convention | no |  |
-| Edge types a dam is never placed on | 1100, 1150, 1300, 1350, 2300 | FWA edge type | 5 | convention | no |  |
-| River sizes a walk looks for downstream | 1, 3, 5, 10, 20, 30, 50 | m3/s | 5 | convention | no |  |
-| Segment start taken as the visit’s segment within | 5 | m | 5 | convention | no | [\#92](https://github.com/NewGraphEnvironment/knowledge/issues/92) |
-| Largest segment overlap tolerated | 0.01 | m | 5 | measured | no |  |
-| Dam to segment snap | 500 | m | 5 | convention | no |  |
-| Degree of regulation that counts a dam without a reservoir | 10 | % | 5 | convention | no |  |
-| Edge types a walk never ends on | 1100, 1150, 1300, 1350, 2300, 1400, 1450 | FWA edge type | 5 | convention | no | [\#73](https://github.com/NewGraphEnvironment/knowledge/issues/73) |
-| Most hops a walk takes before it stops | 60 | hops | 5 | convention | no |  |
-| Average-flow floors tried | 0.1, 0.15, 0.2, 0.28, 0.35, 0.5, 0.75, 1 | m3/s | 6 | convention | no |  |
-| Channel-width floors tried | 1, 1.5, 2, 3, 4 | m | 6 | convention | no |  |
-| Near-a-river allowance: river sizes tried | 1, 3, 5, 10, 20, 30, 50 | m3/s | 6 | convention | no |  |
-| Near-a-river allowance: distances tried | 100, 250, 500, 1000, 2000, 5000 | m | 6 | convention | no |  |
-| Stream edge types scored | 1000, 1100, 2000, 2300 | FWA edge type | 7 | convention | no |  |
-| Fished area kept | 10, 10000 | m2 | 7 | convention | no |  |
-| Folds the watershed groups are dealt into | 5 |  | 7 | convention | no |  |
-| Near-a-river distance under which the choice passes over a close call | 200 | m | 7 | convention | no |  |
-| Trial run: how far the no-habitat-definition model’s score on groups left out may exceed its score on the groups it was fitted to (as a share) | 0.25 | deviance | 7 | convention | no | [\#84](https://github.com/NewGraphEnvironment/knowledge/issues/84) |
-| Trial run: largest coefficient other than a watershed group’s | 5 | cloglog | 7 | convention | no | [\#84](https://github.com/NewGraphEnvironment/knowledge/issues/84) |
-| Least groups with both outcomes to fit | 5 | groups | 7 | convention | no |  |
-| Groups below which a fit is underpowered | 10 | groups | 7 | convention | no |  |
-| Maturity codes that mark a fish as coded, so its visit can show spawner evidence or its absence | IM, M, MT, SP, ST |  | 7 | source | no |  |
-| Length counted as a large spawner | 350 | mm | 7 | convention | no |  |
-| Flow source the habitat definitions read | pick |  | 7 | convention | no | [\#89](https://github.com/NewGraphEnvironment/knowledge/issues/89) |
-| Walk targets on a lake or regulated river excluded | FALSE |  | 7 | convention | no |  |
-| Years that divide the periods | 1994, 2004 |  | 7 | convention | no |  |
-| Seeds for the extra ways of dealing the groups into folds | 55, 56, 57, 58 |  | 8 | convention | no |  |
-| Redraws of the watershed groups | 200 |  | 8 | convention | no |  |
-| Seed for the redraws of the watershed groups | 541 |  | 8 | convention | no |  |
-| Longest walk distance the curve reads | 50000 | m | 9 | convention | no |  |
-| River size walked to where the choice has no near-a-river allowance | 10 | m3/s | 9 | convention | no |  |
-| How much the curve may bend along size, distance and slope (basis sizes) | 6, 6, 6 |  | 9 | convention | no |  |
-| Quantile of expected use on reachable stream segments that a grade of 1 stands for | 0.95 | quantile | 9 | convention | no |  |
-| Breaks between grade classes | 0, 0.2, 0.4, 0.6, 0.8, 1 |  | 9 | convention | no |  |
-| Slope ceiling the curve and grade read | 0.2 | m/m | 9 | convention | no |  |
-| Metres added to a distance before its log is taken | 10 | m | 9 | convention | no |  |
-| Flow the grade reads on `link`’s segments under a habitat definition sized by average flow | mad_pick |  | 9 | convention | no |  |
-| Width the grade reads on `link`’s segments under a habitat definition sized by channel width | channel_width |  | 9 | convention | no |  |
-| Comparison check: least fished area | 10 | m2 | 10 | convention | no |  |
-| Comparison check: largest fished area | 10000 | m2 | 10 | convention | no |  |
-| Comparison bootstrap resamples | 200 |  | 10 | convention | no |  |
-| Comparison check: edge types of the electrofishing visits it counts | 1000, 1050, 1100, 1150, 2000, 2100, 2300, 1250, 1350 | FWA edge type | 10 | convention | no |  |
-| Through-wetland structures the comparison runs | reported |  | 10 | convention | no | [\#112](https://github.com/NewGraphEnvironment/knowledge/issues/112) |
-| Comparison bootstrap seed | 542 |  | 10 | convention | no |  |
-| Farthest a site whose tributary code cannot be checked is moved to its nearest stream | 200 | m | 2 | measured | yes | [\#91](https://github.com/NewGraphEnvironment/knowledge/issues/91) |
-| Farthest a site is moved to a stream its tributary code names | 500 | m | 2 | measured | yes | [\#91](https://github.com/NewGraphEnvironment/knowledge/issues/91) |
-| Edge type a site is never moved onto | 6010 | edge type | 2 | measured | yes | [\#91](https://github.com/NewGraphEnvironment/knowledge/issues/91) |
-| Slope limits tried | 0.03, 0.04, 0.0549, 0.07, 0.09, 0.11, 0.13, 0.15, 0.2, 0.25, 0.3 | m/m | 6 | convention | yes | [\#67](https://github.com/NewGraphEnvironment/knowledge/issues/67) |
-| Slope the habitat definitions are scored on | segment_gradient |  | 7 | convention | yes | [\#92](https://github.com/NewGraphEnvironment/knowledge/issues/92) |
-| Seed for dealing the watershed groups into folds | 54 |  | 7 | convention | yes |  |
-| How each watershed group’s own base rate is fitted | fe |  | 7 | convention | yes | [\#83](https://github.com/NewGraphEnvironment/knowledge/issues/83) |
-| Spread (standard deviation) of the normal prior that holds the data-set and period terms near zero | 2.5 | cloglog | 7 | convention | yes | [\#84](https://github.com/NewGraphEnvironment/knowledge/issues/84) |
-| Close-call width | 1 | SE | 7 | convention | yes | [\#79](https://github.com/NewGraphEnvironment/knowledge/issues/79) |
-| Stricter close-call width | 1.96 | SE | 7 | convention | yes | [\#79](https://github.com/NewGraphEnvironment/knowledge/issues/79) |
-| Through-wetland structure reported as tuned | door |  | 10 | convention | yes |  |
-
-The settings, from inst/method/settings.csv. {.table
-style="width:100%;"}
 
 ## Terms
 

@@ -62,8 +62,10 @@
 
 
 
-
-<div class="row">
+<link href="tuning-method_files/chef-kable-0.4.4/chf_kable.css" rel="stylesheet">
+<script src="tuning-method_files/chef-kable-0.4.4/chf_kable.js"></script><script src="tuning-method_files/kePrint-0.0.1/kePrint.js"></script><link href="tuning-method_files/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="tuning-method_files/chf_lt-0.4.4/chf_lt.css" rel="stylesheet">
+<script src="tuning-method_files/chf_lt-0.4.4/chf_lt.js"></script><div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Tuning fish habitat definitions with fish sampling records</h1>
             
@@ -1198,91 +1200,160 @@ and Grandvalet 2004</a>; <a href="#ref-bates_etal2024CrossValidationWhat">Bates 
 more habitat definitions become close calls, and the choice can stay
 nearer <code>link</code>’s current habitat definition. Both are
 reported.</p>
-<table class="table">
-<caption>
-<code>link</code>’s habitat definition and the one chosen at
-each width of close call, for each species and stage tuned.</caption>
-<colgroup>
-<col width="4%">
-<col width="10%">
-<col width="4%">
-<col width="38%">
-<col width="5%">
-<col width="37%">
-</colgroup>
-<thead><tr class="header">
-<th align="left">species and stage</th>
-<th align="left">
-<code>link</code>’s habitat definition when the tuning
-ran</th>
-<th align="left">close calls at 1 SE</th>
-<th align="left">chosen at 1 SE</th>
-<th align="left">close calls at 1.96 SE</th>
-<th align="left">chosen at 1.96 SE</th>
+<table class="table chf-kable table table-condensed table-responsive" style="font-size: 13px; margin-left: auto; margin-right: auto;">
+<caption style="caption-side: top; font-size: initial !important;">
+<code>link</code>’s habitat definition and the one chosen at each width
+of close call, for each species and stage tuned.
+</caption>
+<thead><tr>
+<th scope="col" style="text-align:left;">
+species and stage
+</th>
+<th scope="col" style="text-align:left;">
+<code>link</code>’s habitat definition when the tuning ran
+</th>
+<th scope="col" style="text-align:left;">
+close calls at 1 SE
+</th>
+<th scope="col" style="text-align:left;">
+chosen at 1 SE
+</th>
+<th scope="col" style="text-align:left;">
+close calls at 1.96 SE
+</th>
+<th scope="col" style="text-align:left;">
+chosen at 1.96 SE
+</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
-<td align="left">bull trout rearing</td>
-<td align="left">is at least 1.5 m wide, no steeper than 10.5 %</td>
-<td align="left">241</td>
-<td align="left">carries at least 0.35 m³/s, no steeper than 10.5 %</td>
-<td align="left">1,698</td>
-<td align="left">carries at least 0.1 m³/s, no steeper than 10.5 %</td>
+<tr>
+<td style="text-align:left;">
+bull trout rearing
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 1.5 m wide, ≤ 10.5 %
+</td>
+<td style="text-align:left;">
+241
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 0.35 m³/s, ≤ 10.5 %
+</td>
+<td style="text-align:left;">
+1,698
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 0.1 m³/s, ≤ 10.5 %
+</td>
 </tr>
-<tr class="even">
-<td align="left">bull trout spawning</td>
-<td align="left">is at least 2 m wide, no steeper than 5.49 %</td>
-<td align="left">97</td>
-<td align="left">is at least 2 m wide, no steeper than 25 %; a smaller
-stream also counts if it passes the slope test and a river carrying at
-least 1 m³/s lies within 500 m downstream</td>
-<td align="left">6,759</td>
-<td align="left">is at least 2 m wide, no steeper than 5.49 %</td>
+<tr>
+<td style="text-align:left;">
+bull trout spawning
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 2 m wide, ≤ 5.49 %
+</td>
+<td style="text-align:left;">
+97
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 2 m wide, ≤ 25 %; or ≤ 25 % above a ≥ 1 m³/s river within 500 m
+</td>
+<td style="text-align:left;">
+6,759
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 2 m wide, ≤ 5.49 %
+</td>
 </tr>
-<tr class="odd">
-<td align="left">chinook rearing</td>
-<td align="left">is at least 1.5 m wide, no steeper than 5.49 %</td>
-<td align="left">102</td>
-<td align="left">carries at least 0.75 m³/s, no steeper than 9 %; a
-smaller stream also counts if it passes the slope test and a river
-carrying at least 3 m³/s lies within 1 km downstream</td>
-<td align="left">2,011</td>
-<td align="left">carries at least 1 m³/s, no steeper than 5.49 %; a
-smaller stream also counts if it passes the slope test and a river
-carrying at least 3 m³/s lies within 1 km downstream</td>
+<tr>
+<td style="text-align:left;">
+chinook rearing
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 1.5 m wide, ≤ 5.49 %
+</td>
+<td style="text-align:left;">
+102
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 0.75 m³/s, ≤ 9 %; or ≤ 9 % above a ≥ 3 m³/s river within 1 km
+</td>
+<td style="text-align:left;">
+2,011
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 1 m³/s, ≤ 5.49 %; or ≤ 5.49 % above a ≥ 3 m³/s river within 1 km
+</td>
 </tr>
-<tr class="even">
-<td align="left">coho rearing</td>
-<td align="left">is at least 1.5 m wide, no steeper than 5.49 %</td>
-<td align="left">13</td>
-<td align="left">carries at least 0.1 m³/s, no steeper than 5.49 %; a
-smaller stream also counts if it passes the slope test and a river
-carrying at least 3 m³/s lies within 2 km downstream</td>
-<td align="left">1,267</td>
-<td align="left">is at least 1.5 m wide, no steeper than 5.49 %; a
-smaller stream also counts if it passes the slope test and a river
-carrying at least 1 m³/s lies within 500 m downstream</td>
+<tr>
+<td style="text-align:left;">
+coho rearing
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 1.5 m wide, ≤ 5.49 %
+</td>
+<td style="text-align:left;">
+13
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 0.1 m³/s, ≤ 5.49 %; or ≤ 5.49 % above a ≥ 3 m³/s river within 2 km
+</td>
+<td style="text-align:left;">
+1,267
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 1.5 m wide, ≤ 5.49 %; or ≤ 5.49 % above a ≥ 1 m³/s river within 500 m
+</td>
 </tr>
-<tr class="odd">
-<td align="left">grayling rearing</td>
-<td align="left">is at least 1.5 m wide, no steeper than 3.49 %</td>
-<td align="left">843</td>
-<td align="left">is at least 1.5 m wide, no steeper than 5.49 %</td>
-<td align="left">6,726</td>
-<td align="left">is at least 1.5 m wide, no steeper than 3.49 %</td>
+<tr>
+<td style="text-align:left;">
+grayling rearing
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 1.5 m wide, ≤ 3.49 %
+</td>
+<td style="text-align:left;">
+843
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 1.5 m wide, ≤ 5.49 %
+</td>
+<td style="text-align:left;">
+6,726
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 1.5 m wide, ≤ 3.49 %
+</td>
 </tr>
-<tr class="even">
-<td align="left">steelhead rearing</td>
-<td align="left">is at least 1.5 m wide, no steeper than 8.49 %</td>
-<td align="left">89</td>
-<td align="left">carries at least 0.5 m³/s, no steeper than 8.49 %; a
-smaller stream also counts if it passes the slope test and a river
-carrying at least 1 m³/s lies within 250 m downstream</td>
-<td align="left">6,396</td>
-<td align="left">is at least 1.5 m wide, no steeper than 8.49 %</td>
+<tr>
+<td style="text-align:left;">
+steelhead rearing
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 1.5 m wide, ≤ 8.49 %
+</td>
+<td style="text-align:left;">
+89
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 0.5 m³/s, ≤ 8.49 %; or ≤ 8.49 % above a ≥ 1 m³/s river within 250 m
+</td>
+<td style="text-align:left;">
+6,396
+</td>
+<td style="text-align:left;min-width: 195px; ">
+≥ 1.5 m wide, ≤ 8.49 %
+</td>
 </tr>
 </tbody>
 </table>
+<p>How to read a definition: a stream counts if it is at least the size
+given first and no steeper than the slope limit after it. A size in
+metres is the channel’s width, and a size in m³/s is the stream’s
+average flow over the year. After “or”, a smaller stream also counts if
+it is no steeper than the limit and a river of at least the flow given
+lies downstream within the distance given.</p>
 <p><code>link</code>’s side of the table is its <code>default</code> at
 version 0.78.1, the one the tuning ran against. From version 0.107.0 its
 <code>default</code> holds grayling rearing to a slope of at most 5.49
@@ -1484,692 +1555,66 @@ still to do.</p>
 <p>The <a href="#terms">terms</a> the table uses are defined below
 it.</p>
 <p>Of the 70 settings, 11 have been tested and 8 of the untested ones
-were inherited.</p>
+were inherited. The table can be filtered by any column, and <a href="https://github.com/NewGraphEnvironment/knowledge/blob/main/inst/method/settings.csv" class="external-link">its
+source</a> holds every row.</p>
 <details><summary>
 All 70 settings
-</summary><table style="width:100%;" class="table">
-<caption>The settings, from inst/method/settings.csv.</caption>
-<colgroup>
-<col width="56%">
-<col width="25%">
-<col width="5%">
-<col width="1%">
-<col width="4%">
-<col width="2%">
-<col width="2%">
-</colgroup>
-<thead><tr class="header">
-<th align="left">setting</th>
-<th align="left">value</th>
-<th align="left">unit</th>
-<th align="left">step</th>
-<th align="left">source</th>
-<th align="left">tested</th>
-<th align="right">issue</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left">Distance searched for streams around a site’s
-point</td>
-<td align="left">500</td>
-<td align="left">m</td>
-<td align="left">2</td>
-<td align="left">inherited</td>
-<td align="left">no</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/91" class="external-link">#91</a></td>
-</tr>
-<tr class="even">
-<td align="left">Smallest wetland whose lines are wetland lines</td>
-<td align="left">1</td>
-<td align="left">ha</td>
-<td align="left">5</td>
-<td align="left">inherited</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Smallest lake whose lines are lake lines</td>
-<td align="left">100</td>
-<td align="left">ha</td>
-<td align="left">5</td>
-<td align="left">inherited</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Natural barrier classes downstream</td>
-<td align="left">GRADIENT, FALLS, SUBSURFACE_FLOW, USER_DEFINITE</td>
-<td align="left"></td>
-<td align="left">5</td>
-<td align="left">inherited</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Slope the grade reads on <code>link</code>’s
-segments</td>
-<td align="left">gradient</td>
-<td align="left"></td>
-<td align="left">9</td>
-<td align="left">inherited</td>
-<td align="left">no</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/92" class="external-link">#92</a></td>
-</tr>
-<tr class="even">
-<td align="left">Farthest downstream the connectivity step looks for
-spawning that rearing connects to</td>
-<td align="left">10000</td>
-<td align="left">m</td>
-<td align="left">10</td>
-<td align="left">inherited</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Steepest single segment the connectivity step crosses
-looking downstream from rearing to spawning (looking upstream it has no
-slope limit)</td>
-<td align="left">0.05</td>
-<td align="left">m/m</td>
-<td align="left">10</td>
-<td align="left">inherited</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">
-<code>discharge_source</code> in <code>link</code>’s
-<code>default</code> config</td>
-<td align="left">unset</td>
-<td align="left"></td>
-<td align="left">10</td>
-<td align="left">inherited</td>
-<td align="left">no</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/89" class="external-link">#89</a></td>
-</tr>
-<tr class="odd">
-<td align="left">Smallest number the electrofishing records use to mean
-no value in counts, fishing time and fished length and width</td>
-<td align="left">9999</td>
-<td align="left"></td>
-<td align="left">1</td>
-<td align="left">measured</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Earliest visit year kept</td>
-<td align="left">1950</td>
-<td align="left"></td>
-<td align="left">1</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Latest visit year kept</td>
-<td align="left">2022</td>
-<td align="left"></td>
-<td align="left">1</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Length of the 1:50k tributary code the check reads</td>
-<td align="left">45</td>
-<td align="left">characters</td>
-<td align="left">2</td>
-<td align="left">source</td>
-<td align="left">no</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/91" class="external-link">#91</a></td>
-</tr>
-<tr class="odd">
-<td align="left">Digits after a 1:50k code’s 3-digit basin that, all
-zero, mark a code naming no tributary, which is not checked</td>
-<td align="left">42</td>
-<td align="left">characters</td>
-<td align="left">2</td>
-<td align="left">source</td>
-<td align="left">no</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/91" class="external-link">#91</a></td>
-</tr>
-<tr class="even">
-<td align="left">Routed flow kept unless under this share of the water
-balance’s</td>
-<td align="left">0.2</td>
-<td align="left">ratio</td>
-<td align="left">4</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Least share of channel widths the recomputed width
-model gets within 5 % of the stored ones</td>
-<td align="left">0.9</td>
-<td align="left">share</td>
-<td align="left">5</td>
-<td align="left">measured</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Edge types a segment with no flow of its own never
-borrows flow from</td>
-<td align="left">1100, 1150, 1300, 1350, 2300</td>
-<td align="left">FWA edge type</td>
-<td align="left">5</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Edge types a dam is never placed on</td>
-<td align="left">1100, 1150, 1300, 1350, 2300</td>
-<td align="left">FWA edge type</td>
-<td align="left">5</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">River sizes a walk looks for downstream</td>
-<td align="left">1, 3, 5, 10, 20, 30, 50</td>
-<td align="left">m3/s</td>
-<td align="left">5</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Segment start taken as the visit’s segment within</td>
-<td align="left">5</td>
-<td align="left">m</td>
-<td align="left">5</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/92" class="external-link">#92</a></td>
-</tr>
-<tr class="even">
-<td align="left">Largest segment overlap tolerated</td>
-<td align="left">0.01</td>
-<td align="left">m</td>
-<td align="left">5</td>
-<td align="left">measured</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Dam to segment snap</td>
-<td align="left">500</td>
-<td align="left">m</td>
-<td align="left">5</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Degree of regulation that counts a dam without a
-reservoir</td>
-<td align="left">10</td>
-<td align="left">%</td>
-<td align="left">5</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Edge types a walk never ends on</td>
-<td align="left">1100, 1150, 1300, 1350, 2300, 1400, 1450</td>
-<td align="left">FWA edge type</td>
-<td align="left">5</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/73" class="external-link">#73</a></td>
-</tr>
-<tr class="even">
-<td align="left">Most hops a walk takes before it stops</td>
-<td align="left">60</td>
-<td align="left">hops</td>
-<td align="left">5</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Average-flow floors tried</td>
-<td align="left">0.1, 0.15, 0.2, 0.28, 0.35, 0.5, 0.75, 1</td>
-<td align="left">m3/s</td>
-<td align="left">6</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Channel-width floors tried</td>
-<td align="left">1, 1.5, 2, 3, 4</td>
-<td align="left">m</td>
-<td align="left">6</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Near-a-river allowance: river sizes tried</td>
-<td align="left">1, 3, 5, 10, 20, 30, 50</td>
-<td align="left">m3/s</td>
-<td align="left">6</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Near-a-river allowance: distances tried</td>
-<td align="left">100, 250, 500, 1000, 2000, 5000</td>
-<td align="left">m</td>
-<td align="left">6</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Stream edge types scored</td>
-<td align="left">1000, 1100, 2000, 2300</td>
-<td align="left">FWA edge type</td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Fished area kept</td>
-<td align="left">10, 10000</td>
-<td align="left">m2</td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Folds the watershed groups are dealt into</td>
-<td align="left">5</td>
-<td align="left"></td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Near-a-river distance under which the choice passes
-over a close call</td>
-<td align="left">200</td>
-<td align="left">m</td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Trial run: how far the no-habitat-definition model’s
-score on groups left out may exceed its score on the groups it was
-fitted to (as a share)</td>
-<td align="left">0.25</td>
-<td align="left">deviance</td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/84" class="external-link">#84</a></td>
-</tr>
-<tr class="even">
-<td align="left">Trial run: largest coefficient other than a watershed
-group’s</td>
-<td align="left">5</td>
-<td align="left">cloglog</td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/84" class="external-link">#84</a></td>
-</tr>
-<tr class="odd">
-<td align="left">Least groups with both outcomes to fit</td>
-<td align="left">5</td>
-<td align="left">groups</td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Groups below which a fit is underpowered</td>
-<td align="left">10</td>
-<td align="left">groups</td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Maturity codes that mark a fish as coded, so its visit
-can show spawner evidence or its absence</td>
-<td align="left">IM, M, MT, SP, ST</td>
-<td align="left"></td>
-<td align="left">7</td>
-<td align="left">source</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Length counted as a large spawner</td>
-<td align="left">350</td>
-<td align="left">mm</td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Flow source the habitat definitions read</td>
-<td align="left">pick</td>
-<td align="left"></td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/89" class="external-link">#89</a></td>
-</tr>
-<tr class="even">
-<td align="left">Walk targets on a lake or regulated river excluded</td>
-<td align="left">FALSE</td>
-<td align="left"></td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Years that divide the periods</td>
-<td align="left">1994, 2004</td>
-<td align="left"></td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Seeds for the extra ways of dealing the groups into
-folds</td>
-<td align="left">55, 56, 57, 58</td>
-<td align="left"></td>
-<td align="left">8</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Redraws of the watershed groups</td>
-<td align="left">200</td>
-<td align="left"></td>
-<td align="left">8</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Seed for the redraws of the watershed groups</td>
-<td align="left">541</td>
-<td align="left"></td>
-<td align="left">8</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Longest walk distance the curve reads</td>
-<td align="left">50000</td>
-<td align="left">m</td>
-<td align="left">9</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">River size walked to where the choice has no
-near-a-river allowance</td>
-<td align="left">10</td>
-<td align="left">m3/s</td>
-<td align="left">9</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">How much the curve may bend along size, distance and
-slope (basis sizes)</td>
-<td align="left">6, 6, 6</td>
-<td align="left"></td>
-<td align="left">9</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Quantile of expected use on reachable stream segments
-that a grade of 1 stands for</td>
-<td align="left">0.95</td>
-<td align="left">quantile</td>
-<td align="left">9</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Breaks between grade classes</td>
-<td align="left">0, 0.2, 0.4, 0.6, 0.8, 1</td>
-<td align="left"></td>
-<td align="left">9</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Slope ceiling the curve and grade read</td>
-<td align="left">0.2</td>
-<td align="left">m/m</td>
-<td align="left">9</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Metres added to a distance before its log is taken</td>
-<td align="left">10</td>
-<td align="left">m</td>
-<td align="left">9</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Flow the grade reads on <code>link</code>’s segments
-under a habitat definition sized by average flow</td>
-<td align="left">mad_pick</td>
-<td align="left"></td>
-<td align="left">9</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Width the grade reads on <code>link</code>’s segments
-under a habitat definition sized by channel width</td>
-<td align="left">channel_width</td>
-<td align="left"></td>
-<td align="left">9</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Comparison check: least fished area</td>
-<td align="left">10</td>
-<td align="left">m2</td>
-<td align="left">10</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Comparison check: largest fished area</td>
-<td align="left">10000</td>
-<td align="left">m2</td>
-<td align="left">10</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Comparison bootstrap resamples</td>
-<td align="left">200</td>
-<td align="left"></td>
-<td align="left">10</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="odd">
-<td align="left">Comparison check: edge types of the electrofishing
-visits it counts</td>
-<td align="left">1000, 1050, 1100, 1150, 2000, 2100, 2300, 1250,
-1350</td>
-<td align="left">FWA edge type</td>
-<td align="left">10</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Through-wetland structures the comparison runs</td>
-<td align="left">reported</td>
-<td align="left"></td>
-<td align="left">10</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/112" class="external-link">#112</a></td>
-</tr>
-<tr class="odd">
-<td align="left">Comparison bootstrap seed</td>
-<td align="left">542</td>
-<td align="left"></td>
-<td align="left">10</td>
-<td align="left">convention</td>
-<td align="left">no</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">Farthest a site whose tributary code cannot be checked
-is moved to its nearest stream</td>
-<td align="left">200</td>
-<td align="left">m</td>
-<td align="left">2</td>
-<td align="left">measured</td>
-<td align="left">yes</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/91" class="external-link">#91</a></td>
-</tr>
-<tr class="odd">
-<td align="left">Farthest a site is moved to a stream its tributary code
-names</td>
-<td align="left">500</td>
-<td align="left">m</td>
-<td align="left">2</td>
-<td align="left">measured</td>
-<td align="left">yes</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/91" class="external-link">#91</a></td>
-</tr>
-<tr class="even">
-<td align="left">Edge type a site is never moved onto</td>
-<td align="left">6010</td>
-<td align="left">edge type</td>
-<td align="left">2</td>
-<td align="left">measured</td>
-<td align="left">yes</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/91" class="external-link">#91</a></td>
-</tr>
-<tr class="odd">
-<td align="left">Slope limits tried</td>
-<td align="left">0.03, 0.04, 0.0549, 0.07, 0.09, 0.11, 0.13, 0.15, 0.2,
-0.25, 0.3</td>
-<td align="left">m/m</td>
-<td align="left">6</td>
-<td align="left">convention</td>
-<td align="left">yes</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/67" class="external-link">#67</a></td>
-</tr>
-<tr class="even">
-<td align="left">Slope the habitat definitions are scored on</td>
-<td align="left">segment_gradient</td>
-<td align="left"></td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">yes</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/92" class="external-link">#92</a></td>
-</tr>
-<tr class="odd">
-<td align="left">Seed for dealing the watershed groups into folds</td>
-<td align="left">54</td>
-<td align="left"></td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">yes</td>
-<td align="right"></td>
-</tr>
-<tr class="even">
-<td align="left">How each watershed group’s own base rate is fitted</td>
-<td align="left">fe</td>
-<td align="left"></td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">yes</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/83" class="external-link">#83</a></td>
-</tr>
-<tr class="odd">
-<td align="left">Spread (standard deviation) of the normal prior that
-holds the data-set and period terms near zero</td>
-<td align="left">2.5</td>
-<td align="left">cloglog</td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">yes</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/84" class="external-link">#84</a></td>
-</tr>
-<tr class="even">
-<td align="left">Close-call width</td>
-<td align="left">1</td>
-<td align="left">SE</td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">yes</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/79" class="external-link">#79</a></td>
-</tr>
-<tr class="odd">
-<td align="left">Stricter close-call width</td>
-<td align="left">1.96</td>
-<td align="left">SE</td>
-<td align="left">7</td>
-<td align="left">convention</td>
-<td align="left">yes</td>
-<td align="right"><a href="https://github.com/NewGraphEnvironment/knowledge/issues/79" class="external-link">#79</a></td>
-</tr>
-<tr class="even">
-<td align="left">Through-wetland structure reported as tuned</td>
-<td align="left">door</td>
-<td align="left"></td>
-<td align="left">10</td>
-<td align="left">convention</td>
-<td align="left">yes</td>
-<td align="right"></td>
-</tr>
-</tbody>
-</table></details>
+</summary><style>
+.lt-wrap{margin:1em auto;overflow-x:auto}.lt-table{--bg:4px solid transparent;--bd:1.5px solid #888;& th,& td{padding:5px}border-collapse:separate;caption-side:top;border-spacing:0;border-top:var(--bd);border-bottom:var(--bd);margin:auto;& caption{text-align:center;border-top:var(--bd);padding:.5em;& .lt-title{font-size:1.2em}& .lt-subtitle{font-size:.9em}}& th{font-weight:400}& tbody{& :not(:last-child) :is(td,th){border-bottom:1px solid #ddd}& .lt-row-group :is(td,th){border-bottom:1.5px solid #ddd}& .lt-row-group{text-align:left;&.lt-row-open{border-bottom-color:#0000}}& tr:not(:has(~tr th.lt-row-group)) th.lt-row-group{border-bottom:none}}& thead th{border-bottom:1px solid #888;&:not(:first-child){border-left:var(--bg)}&:not(:last-child){border-right:var(--bg)}}& thead{z-index:2;background:canvas;position:sticky;top:0}& .lt-type{opacity:.6;font-size:.8em}& .lt-indent{padding-left:1em}& .lt-spanner-row{& .lt-spanner{text-align:center;border-bottom:1px solid #bbb}& .lt-spanner-empty{border-bottom:none}}& .lt-summary{font-weight:700}& .lt-footer{& .lt-summary :is(td,th){border-top:1px solid #888}& .lt-footnote:not(.lt-footnote+*) td{border-top:1px solid #aaa}& .lt-source-note:first-child td{border-top:1px dashed #aaa}& .lt-source-note{font-style:italic}}& .lt-footnote,& .lt-source-note,& .lti-pager-row{font-size:.85em}& .al-r{text-align:right}& .al-c{text-align:center}& .lt-fnref{color:#06c;&:before{content:" ["}&:after{content:"]"}}}.lt-raw [title]:after{content:" (" attr(title) ")";background:#ffffe0;font-size:.85em}
+.lt-table{--lti-accent:#ffc800;& :is(.lti-head,.lti-pager-row) td{padding-left:0;padding-right:0}& .lti-search{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22none%22 stroke=%22gray%22 stroke-width=%222%22%3E%3Ccircle cx=%226.5%22 cy=%226.5%22 r=%224.5%22/%3E%3Cpath d=%22M10 10l5 5%22/%3E%3C/svg%3E") .4em/1em no-repeat;width:100%;padding:.5em 0 .5em 1.6em;&:focus{background-image:none;padding-left:.5em}}& .lti-nl{color:#555;font-size:.85em;&:empty{display:none}}& .lti-sortable .lti-label{cursor:pointer;user-select:none}& .lti-sort{margin-left:.3em;font-size:.8em}& .lti-prof svg{fill:currentColor;width:100%;min-width:3em;height:1.5em;overflow:visible;& rect,& line{opacity:.25}& line{stroke:currentColor;stroke-dasharray:2 1;vector-effect:non-scaling-stroke}& rect.s{fill:var(--lti-accent);opacity:1}}& .lti-empty td{text-align:center}& .lti-expand{cursor:pointer;background:0 0;border:none;margin-right:.4em;padding:0}& .lti-detail>td{padding-left:1.5em}& th:has(.lti-resizer){position:relative}& .lti-resizer{cursor:col-resize;user-select:none;touch-action:none;width:5px;height:100%;position:absolute;top:0;right:0;&:hover{opacity:.3;background:currentColor}}&.lti-resizing{cursor:col-resize;user-select:none}&.lti-fixed{table-layout:fixed;& tbody tr:not(.lti-detail) td,& thead .lti-label{overflow:hidden}& thead .lti-label{vertical-align:bottom;max-width:100%;display:inline-block}}& .lti-bar{align-items:center;gap:1.2em;display:flex;& .lti-icons,& .lti-chips{flex:none;align-items:center;gap:.3em;display:flex}& .lti-chips{gap:.5em;&:empty{display:none}}&>.lti-search{flex:8em;min-width:6em}}& .lti-cols>button,& .lti-download{border:none;width:1.2em;height:1.2em;padding:0}& .lti-cols,& .lti-dl{position:relative;&>button:not(.lti-download){background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22none%22 stroke=%22gray%22 stroke-width=%221.5%22%3E%3Cpath d=%22M1 8s2.5-4.5 7-4.5 7 4.5 7 4.5-2.5 4.5-7 4.5-7-4.5-7-4.5z%22/%3E%3Ccircle cx=%228%22 cy=%228%22 r=%222%22/%3E%3C/svg%3E") 50%/contain no-repeat}& .lti-menu{z-index:1;background:canvas;border:1px solid;padding:.3em .6em;position:absolute;top:100%;left:0;& label{white-space:nowrap;cursor:pointer;display:block}& .lti-group{white-space:nowrap;font-weight:600}& .lti-sub{padding-left:1em}}& .lti-chip+.lti-menu,&.lti-dl .lti-menu{left:auto;right:0}}& .lti-download{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22none%22 stroke=%22gray%22 stroke-width=%221.5%22%3E%3Cpath d=%22M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5%22/%3E%3Cpath d=%22M2 11v3h12v-3%22/%3E%3C/svg%3E") 50%/contain no-repeat}& .lti-chip{cursor:pointer;background:#f7f7f7;border:1px solid #ccc;border-radius:4px;align-items:center;gap:.3em;padding:.05em .5em;display:inline-flex;position:relative;&.lti-on{border-color:#999;& .lti-chip-name{font-weight:600}}& .lti-chip-cur{color:#555;font-variant-numeric:tabular-nums}& .lti-pop{position:static}}& .lti-pop{position:relative;& .lti-funnel{opacity:.4;background:currentColor;border:none;width:1.1em;height:1.1em;padding:0;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M1 2h14l-5.5 6.5V14l-3 1V8.5z%22/%3E%3C/svg%3E") 50%/contain no-repeat}& .lti-off{mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.5%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M1 2h14l-5.5 6.5V14l-3 1V8.5z%22/%3E%3C/svg%3E") 50%/contain no-repeat}&.lti-on .lti-funnel{background:var(--lti-accent);opacity:1}& .lti-pop-panel{z-index:1;background:canvas;border:1px solid;flex-direction:column;gap:.5em;min-width:14em;max-width:90vw;padding:.6em;display:flex;position:absolute;top:100%;left:0;& .lti-widget{display:contents}&[hidden],& [hidden]{display:none}& .lti-check{white-space:nowrap;cursor:pointer;align-items:center;gap:.4em;display:flex}}}& .lti-slider{height:1.2em;margin:.4em .6em;position:relative;&:before{content:"";background:#c8c8c8;border-radius:3px;height:3px;position:absolute;inset:50% 0 auto;transform:translateY(-50%)}& .lti-slider-fill{background:#4a90d9;height:3px;position:absolute;inset:50% 0;transform:translateY(-50%)}& .lti-thumb{cursor:pointer;touch-action:none;background:#4a90d9;border:2px solid #fff;border-radius:50%;width:14px;height:14px;padding:0;position:absolute;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 2px #0006}}& .lti-slider-out{text-align:center;font-variant-numeric:tabular-nums}& .lti-pager{align-items:center;gap:.3em;display:flex}& button,& select{font:inherit;cursor:pointer}& .lti-pos{margin:0 auto 0 .3em}}.lti-busy{&,& *{cursor:wait!important}& tbody{opacity:.5}}
+</style>
+<script>((window.LT=window.LT||{}).q=window.LT.q||[]).push({s:document.currentScript,d:
+{
+  "data": {
+    "setting": ["Distance searched for streams around a site's point", "Smallest wetland whose lines are wetland lines", "Smallest lake whose lines are lake lines", "Natural barrier classes downstream", "Slope the grade reads on <code>link</code>’s segments", "Farthest downstream the connectivity step looks for spawning that rearing connects to", "Steepest single segment the connectivity step crosses looking downstream from rearing to spawning (looking upstream it has no slope limit)", "<code>discharge_source</code> in <code>link</code>’s <code>default</code> config", "Smallest number the electrofishing records use to mean no value in counts, fishing time and fished length and width", "Earliest visit year kept", "Latest visit year kept", "Length of the 1:50k tributary code the check reads", "Digits after a 1:50k code's 3-digit basin that, all zero, mark a code naming no tributary, which is not checked", "Routed flow kept unless under this share of the water balance's", "Least share of channel widths the recomputed width model gets within 5 % of the stored ones", "Edge types a segment with no flow of its own never borrows flow from", "Edge types a dam is never placed on", "River sizes a walk looks for downstream", "Segment start taken as the visit's segment within", "Largest segment overlap tolerated", "Dam to segment snap", "Degree of regulation that counts a dam without a reservoir", "Edge types a walk never ends on", "Most hops a walk takes before it stops", "Average-flow floors tried", "Channel-width floors tried", "Near-a-river allowance: river sizes tried", "Near-a-river allowance: distances tried", "Stream edge types scored", "Fished area kept", "Folds the watershed groups are dealt into", "Near-a-river distance under which the choice passes over a close call", "Trial run: how far the no-habitat-definition model's score on groups left out may exceed its score on the groups it was fitted to (as a share)", "Trial run: largest coefficient other than a watershed group’s", "Least groups with both outcomes to fit", "Groups below which a fit is underpowered", "Maturity codes that mark a fish as coded, so its visit can show spawner evidence or its absence", "Length counted as a large spawner", "Flow source the habitat definitions read", "Walk targets on a lake or regulated river excluded", "Years that divide the periods", "Seeds for the extra ways of dealing the groups into folds", "Redraws of the watershed groups", "Seed for the redraws of the watershed groups", "Longest walk distance the curve reads", "River size walked to where the choice has no near-a-river allowance", "How much the curve may bend along size, distance and slope (basis sizes)", "Quantile of expected use on reachable stream segments that a grade of 1 stands for", "Breaks between grade classes", "Slope ceiling the curve and grade read", "Metres added to a distance before its log is taken", "Flow the grade reads on <code>link</code>’s segments under a habitat definition sized by average flow", "Width the grade reads on <code>link</code>’s segments under a habitat definition sized by channel width", "Comparison check: least fished area", "Comparison check: largest fished area", "Comparison bootstrap resamples", "Comparison check: edge types of the electrofishing visits it counts", "Through-wetland structures the comparison runs", "Comparison bootstrap seed", "Farthest a site whose tributary code cannot be checked is moved to its nearest stream", "Farthest a site is moved to a stream its tributary code names", "Edge type a site is never moved onto", "Slope limits tried", "Slope the habitat definitions are scored on", "Seed for dealing the watershed groups into folds", "How each watershed group’s own base rate is fitted", "Spread (standard deviation) of the normal prior that holds the data-set and period terms near zero", "Close-call width", "Stricter close-call width", "Through-wetland structure reported as tuned"],
+    "value": ["500", "1", "100", "GRADIENT, FALLS, SUBSURFACE_FLOW, USER_DEFINITE", "gradient", "10000", "0.05", "unset", "9999", "1950", "2022", "45", "42", "0.2", "0.9", "1100, 1150, 1300, 1350, 2300", "1100, 1150, 1300, 1350, 2300", "1, 3, 5, 10, 20, 30, 50", "5", "0.01", "500", "10", "1100, 1150, 1300, 1350, 2300, 1400, 1450", "60", "0.1, 0.15, 0.2, 0.28, 0.35, 0.5, 0.75, 1", "1, 1.5, 2, 3, 4", "1, 3, 5, 10, 20, 30, 50", "100, 250, 500, 1000, 2000, 5000", "1000, 1100, 2000, 2300", "10, 10000", "5", "200", "0.25", "5", "5", "10", "IM, M, MT, SP, ST", "350", "pick", "FALSE", "1994, 2004", "55, 56, 57, 58", "200", "541", "50000", "10", "6, 6, 6", "0.95", "0, 0.2, 0.4, 0.6, 0.8, 1", "0.2", "10", "mad_pick", "channel_width", "10", "10000", "200", "1000, 1050, 1100, 1150, 2000, 2100, 2300, 1250, 1350", "reported", "542", "200", "500", "6010", "0.03, 0.04, 0.0549, 0.07, 0.09, 0.11, 0.13, 0.15, 0.2, 0.25, 0.3", "segment_gradient", "54", "fe", "2.5", "1", "1.96", "door"],
+    "unit": ["m", "ha", "ha", "", "", "m", "m/m", "", "", "", "", "characters", "characters", "ratio", "share", "FWA edge type", "FWA edge type", "m3/s", "m", "m", "m", "%", "FWA edge type", "hops", "m3/s", "m", "m3/s", "m", "FWA edge type", "m2", "", "m", "deviance", "cloglog", "groups", "groups", "", "mm", "", "", "", "", "", "", "m", "m3/s", "", "quantile", "", "m/m", "m", "", "", "m2", "m2", "", "FWA edge type", "", "", "m", "m", "edge type", "m/m", "", "", "", "cloglog", "SE", "SE", ""],
+    "step": [2, 5, 5, 5, 9, 10, 10, 10, 1, 1, 1, 2, 2, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 2, 2, 2, 6, 7, 7, 7, 7, 7, 7, 10],
+    "source": ["inherited", "inherited", "inherited", "inherited", "inherited", "inherited", "inherited", "inherited", "measured", "convention", "convention", "source", "source", "convention", "measured", "convention", "convention", "convention", "convention", "measured", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "source", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "measured", "measured", "measured", "convention", "convention", "convention", "convention", "convention", "convention", "convention", "convention"],
+    "tested": ["no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "no", "yes", "yes", "yes", "yes", "yes", "yes", "yes", "yes", "yes", "yes", "yes"],
+    "issue": ["#91", "", "", "", "#92", "", "", "#89", "", "", "", "#91", "#91", "", "", "", "", "", "#92", "", "", "", "#73", "", "", "", "", "", "", "", "", "", "#84", "#84", "", "", "", "", "#89", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "#112", "", "#91", "#91", "#91", "#67", "#92", "", "#83", "#84", "#79", "#79", ""]
+  },
+  "ops": [
+    {
+      "type": "align",
+      "columns": ["setting", "value", "unit", "step", "source", "tested", "issue"],
+      "align": "left"
+    }
+  ],
+  "auto_format": false,
+  "auto_label": false,
+  "interactive": {
+    "sort": true,
+    "search": false,
+    "filter": {
+      "default": {
+        "type": "auto"
+      }
+    },
+    "pager": [10, 5, 25, 50, 0],
+    "resize": true,
+    "download": {
+      "formats": ["csv"]
+    }
+  },
+  "rules": ["  td, th { font-size: 13px; }", "  thead tr:last-child th { font-weight: bold; }", "  &.chf-frozen tbody tr td { border-right: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); }", "  &.chf-frozen tbody tr td:first-child { border-left: 1px solid color-mix(in srgb, currentColor 18%, transparent); }", "  &.chf-frozen .chf-frz, &.chf-frozen .chf-frz-g { position: sticky !important; z-index: 1; }", "  &.chf-frozen .chf-frz-g { left: 0; }", "  &.chf-frozen .chf-frz[data-chf-col=\"1\"] { left: var(--chf-left-1, 0px); }", "  &.chf-frozen thead .chf-frz, &.chf-frozen thead .chf-frz-g { z-index: 3; }", "  td:first-child, th:first-child { min-width: 150px; }"],
+  "wrap": {
+    "data-chf-freeze": 1
+  },
+  "header": {
+    "title": ["The settings, from inst/method/settings.csv."]
+  },
+  "html_cols": ["setting"]
+}
+})</script><script>
+(t=>{"use strict";if(t.LT?.buildHtml)return;const n=(t,n)=>t.querySelector(n),o=t.LT?.cells||{},e=t=>String(t).replace(/&/g,"&amp;").replace(/[<]/g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"),s=t=>Array.isArray(t)?String(t[0]??""):e(t),l=(t,n)=>t?String(n??""):e(n),r=(t,n)=>!0===t||Array.isArray(t)&&t.includes(n),c=t=>"string"==typeof t?new Function(`return (${t})`)():t,a=t=>`<sup class="lt-fnref">${[].concat(t)}</sup>`,i=t=>t===1/0?"∞":t===-1/0?"-∞":String(t??""),u=t=>"number"==typeof t&&isFinite(t),f=t=>u(t)||Math.abs(t)===1/0,p=t=>t?.length&&"number"==typeof t.find(t=>null!=t),h=t=>(t.columns||Object.keys(t.data||{})).filter(n=>n in(t.data||{})),d=(t,n)=>{let o=n;for(const e of t)"label"===e.type&&null!=e.labels?.[n]&&(o=e.labels[n]);return o};function g(t,n,o,e){if(t===1/0)return"∞";if(t===-1/0)return"−∞";if(!u(t))return null;let s=null!=e?function(t){if(!/e/i.test(t))return t;const[,n,o,e="",s]=t.match(/^(-?)(\d+)(?:\.(\d+))?e([+-]?\d+)$/i),l=+s,r=o+e,c=o.length+l;let a;return a=c<=0?`0.${"0".repeat(-c)}${r}`:c>=r.length?r+"0".repeat(c-r.length):`${r.slice(0,c)}.${r.slice(c)}`,n+a}(t.toPrecision(e)):null!=n?t.toFixed(n):String(t);if(/^-0(\.0+)?$/.test(s)&&(s=s.slice(1)),o){const t=s.split(".");t[0]=t[0].replace(/\B(?=(\d{3})+(?!\d))/g,o),s=t.join(".")}return"-"===s[0]&&(s=`−${s.slice(1)}`),null!=n||o||null!=e?s:null}function m(t,n){if(!n)return t.filter(t=>""!==t).join(" ");let o=n,e="";for(;o;){const n=o.match(/<<(.*?)>>/);if(!n){e+=w(o,t);break}n.index>0&&(e+=w(o.slice(0,n.index),t));const s=n[1],l=[...s.matchAll(/\{(\d+)\}/g)].map(t=>+t[1]);l.length&&!l.every(n=>""!==t[n-1])||(e+=w(s,t)),o=o.slice(n.index+n[0].length)}return e}function w(t,n){return n.forEach((n,o)=>t=t.split(`{${o+1}}`).join(n)),t}const b=t=>{const n=t?.filter(t=>null!=t&&!isNaN(t));return n?.length&&n.every(t=>t instanceof Date)?t=>isNaN(t)?"":t.toLocaleString("sv"):null};function $(t){const n=t.data||{},o=t.ops||[],e=h(t),s=e.length?n[e[0]].length:0,l={};for(const t of e)l[t]=n[t].map(i);!function(t,n,o){if(!1===t.auto_format)return;const e=t.data||{},s=t.ops||[],l=h(t);for(const t of l){const o=b(e[t]);o&&e[t].forEach((e,s)=>{null!=e&&(n[t][s]=o(e))})}const r=new Set;for(const t of s)if("fmt_number"===t.type)for(const n of t.columns||l)r.add(n);for(const t of l){if(r.has(t))continue;const l=e[t];if(!p(l))continue;const c=d(s,t),a=/%|[ _](pct|percent)$/i.test(c);if(/year/i.test(c)&&l.every(t=>null==t||/^\d{4}$/.test(String(t))))continue;let i=0,h=0;for(const t of l){if(!u(t))continue;const n=Math.abs(a?100*t:t),o=n<1?0:Math.floor(Math.log10(n))+1;o>i&&(i=o);const e=String(t).match(/\.(\d+)/);if(!e)continue;const s=e[1].replace(/0+$/,"").length-(a?2:0);s>h&&(h=s)}h=Math.min(h,Math.max(4-i,0));for(let e=0;e<o;e++){const o=l[e];if(!f(o))continue;const s=g(a?100*o:o,h," ");null!=s&&(n[t][e]=s+(a?"%":""))}}}(t,l,s);const r=(t,o)=>{for(const e of t)if(n[e])for(let t=0;t<s;t++)o(e,t,n[e][t])};for(const t of o){const n=t.columns||e;switch(t.type){case"fmt_number":{const o=t.transform&&c(t.transform);r(n,(n,e,s)=>{if(!f(s))return;const r=!0===t.percent?+(100*s).toPrecision(15):s,c=t.percent?"%":"",a=g(r,t.decimals,t.big_mark??"",t.sig_digits),i=t.prefix||"",u=(t.suffix||"")+c,p=null!=a?i+a+u:i||u?i+String(r)+u:null;if(null!=p){const t=o?o(s,p):p;null!=t&&(l[n][e]=String(t))}});break}case"fmt_date":r(n,(n,o,e)=>{if(null==e)return;const s=e instanceof Date?e:new Date(/^\d{4}-\d\d-\d\d$/.test(e)?e+"T00:00":e);isNaN(s)||(l[n][o]=t.method?s[t.method]():t.options?s.toLocaleDateString(t.locale,t.options):s.toLocaleDateString(t.locale))});break;case"sub":r(n,(n,o,e)=>{null!=t.small&&u(e)&&0!==e&&Math.abs(e)<t.small?l[n][o]=t.small_text??`<${t.small}`:null!=t.zero&&0===e?l[n][o]=t.zero:null!=t.missing&&null==e&&(l[n][o]=t.missing)});break;case"merge":{const n=t.columns;if(!n||n.length<2)break;const o=n[0];for(let e=0;e<s;e++){const s=n.map(t=>l[t]?.[e]??"");l[o][e]=m(s,t.pattern)}break}}}const a=void 0===t.missing?"—":t.missing;if(a)for(const t of e)for(let o=0;o<s;o++)null==n[t][o]&&""===l[t][o]&&(l[t][o]=a);return{display:l,nRow:s}}function y(n){!function(t){if(!1===t.sort||!t.row_group)return;const n=t.data||{},o=[].concat(t.row_group),e=h(t),s=e.length?n[e[0]].length:0;if(!s)return;const l=Array.from({length:s},(t,n)=>n),r=(t.ops||[]).find(t=>"summary"===t.type),c=new Array(s).fill(0);for(const t of r?.rows||[])c[t-1]=1;r?.grand&&(c[r.grand-1]=2),l.sort((t,e)=>{for(const s of o){const o=n[s]?.[t],l=n[s]?.[e];if(o!=l){if(null==o)return 1;if(null==l)return-1;if(o<l)return-1;if(o>l)return 1}}return c[t]-c[e]});for(const t of e)n[t]=l.map(o=>n[t][o]);const a=new Array(s);for(let t=0;t<s;t++)a[l[t]]=t+1;for(const n of t.ops||[])n.rows&&(n.rows=n.rows.map(t=>a[t-1])),n.grand&&(n.grand=a[n.grand-1])}(n),function(t){const n=t.data||(t.data={}),o=n[h(t)[0]]?.length||0;for(const e of t.ops||[])"add_col"===e.type&&e.column&&!(e.column in n)&&(n[e.column]=new Array(o).fill(e.value??""),t.columns&&!t.columns.includes(e.column)&&(t.columns=[...t.columns,e.column]))}(n);const f=n.data||{},{display:g,nRow:m}=$(n),{visible:w,align:b,colLabels:y,colWidths:_,tableWidth:x,indent:v,groups:S,rowSpans:M,styles:j,spanners:E,cellMap:L,sum:k,footnotes:A,notes:T,header:O}=function(t){const n=t.data||{},e=t.ops||[],s=h(t),l=e.find(t=>"summary"===t.type),c=(s.length?n[s[0]].length:0)-(l?.grand?1:0),a=(t,n)=>{for(const o of e)o.type===t&&n(o)};let u="string"==typeof t.row_group;const f=Array.isArray(t.row_group)?t.row_group:t.row_group?[t.row_group]:[];u||1!==f.length||!1===t.auto_sep||p(n[f[0]])||!n[f[0]]?.some(t=>(t+"").length>20)||(u=!0);const g=new Set;for(const t of f)g.add(t);a("merge",t=>{!1!==t.hide&&t.columns&&t.columns.slice(1).forEach(t=>g.add(t))}),a("hide",t=>(t.columns||[]).forEach(t=>g.add(t)));let m=s.filter(t=>!g.has(t));a("move",t=>{const n=(t.columns||[]).filter(t=>m.includes(t));if(!n.length)return;const o=m.filter(t=>!n.includes(t));if(null==t.after)m=[...n,...o];else{const e=o.indexOf(t.after);e>=0&&(m=[...o.slice(0,e+1),...n,...o.slice(e+1)])}});const w=(t,n,o)=>{const e=m.indexOf(n);e>=0&&(t[e]=o)},b=m.map(t=>p(n[t])?"right":"left");a("align",t=>{for(const n of t.columns||[])w(b,n,t.align)});const $=n=>!1===t.auto_label?n:n.replace(/[._]/g," "),y=m.map($);let _,x;a("label",t=>{for(const[n,o]of Object.entries(t.labels||{}))w(y,n,o)}),a("width",t=>{if(t.table&&(x=t.table),t.widths){_||(_=m.map(()=>""));for(const[n,o]of Object.entries(t.widths))w(_,n,o)}});const v=new Array(c).fill(0);a("indent",t=>{if(t.rows)for(const n of t.rows)v[n-1]=t.level??1});const S=t=>{const n=[];for(let o=0;o<c;){const e=i(t[o]),s=[o+1];for(;++o<c&&i(t[o])===e;)s.push(o+1);n.push({label:e,rows:s})}return n};let M=[];if(u&&f.length&&n[f[0]]){const o=r(t.html_cols,f[0]);M.push(...S(n[f[0]]).map(t=>({...t,raw:o})))}a("row_group",t=>M.push({label:t.label,rows:t.rows})),a("group_order",t=>{if(!M.length)return;const n=[],o=[];for(const o of t.order||[]){const t=M.find(t=>t.label===o);t&&n.push(t)}for(const t of M)n.includes(t)||o.push(t);M=[...n,...o]});const j=[];if(!u&&f.length)for(const t of f){const o=new Array(c).fill(0);for(const e of S(n[t]||[]))o[e.rows[0]-1]=e.rows.length;j.push({col:t,label:d(e,t),spans:o})}const E=e.filter(t=>"style"===t.type);let L=(t.spanners||[]).map(t=>{const n=t.columns.slice().sort((t,n)=>m.indexOf(t)-m.indexOf(n));return{...t,columns:n}});if(t.auto_span){const n="string"==typeof t.auto_span?new RegExp(t.auto_span):/[._]/;L=[...L];for(let t=0;t<m.length;){const o=m[t].match(n);if(!o){t++;continue}const e=m[t].slice(0,o.index);let s=t+1;for(;s<m.length;){const t=m[s].match(n);if(!t||m[s].slice(0,t.index)!==e)break;s++}if(s-t>=2){L.push({label:e,columns:m.slice(t,s)});for(let o=t;o<s;o++){const t=m[o].match(n);t&&(y[o]=$(m[o].slice(t.index+t[0].length)))}}t=s}}const k={};for(const t of e){const n=o[t.type];if(!n)continue;const e=n.resolve(t)||{};for(const t of Object.keys(e))k[t]={rnd:n,cfg:e[t]}}return{visible:m,align:b,colLabels:y,colWidths:_,tableWidth:x,indent:v,groups:M,rowSpans:j,styles:E,spanners:L,cellMap:k,sum:l&&{by:l.by,rows:l.rows||[],grand:l.grand},footnotes:t.footnotes||[],notes:t.notes||[],header:t.header||{},nRow:c}}(n),H=new Set(k?[...k.rows,k.grand]:[]),R=m-(k?.grand?1:0),N={esc:e,isNum:u,str:i},D=function(t){const n=[],o={};return t.forEach(t=>{null==o[t.text]&&(o[t.text]=n.length+1,n.push(t.text))}),{order:n,idx:o}}(A),q=((t,n)=>(o,e)=>{const s=new Set;for(const l of t){const t=l.location;t.type===o&&("title"===o?t.group===e:"column_labels"===o?t.columns.includes(e):"column_spanners"===o?t.spanners.includes(e):"row_groups"===o&&("all"===t.match||"exact"===t.match&&t.values.includes(e)||"starts_with"===t.match&&e.startsWith(t.value)))&&s.add(n[l.text])}return[...s].sort((t,n)=>t-n)})(A,D.idx),F=M.length,W=w.length+F,B=t=>r(n.html_cols,t),C=[`<table class="lt-table"${x?` style="width:${x}"`:""}>`],z=t.LT?.plugins?.interactive&&n.interactive?.pager,P=!n._viewRows&&Array.isArray(z)&&z[0]?z[0]:0,I=(t,n)=>{const o=q(t,n);return o.length?a(o):""},K=(t,n)=>g[t]?.[n-1]??"",G=(t,n)=>n?` ${t}="${n}"`:"",J=w.map((t,n)=>((0===n&&S.length?"lt-indent ":"")+({right:"al-r",center:"al-c"}[b[n]]||"")).trimEnd()),Q=(t,n,o)=>{for(let e=1;e<=m;e++)if(!t||t.includes(e))for(const t of n||w){const n=w.indexOf(t);n>=0&&o(`${e},${n}`,t,e)}},U={},V={},X={},Y=(t,n,o,e)=>{t[n]=t[n]?t[n]+e+o:o};for(const t of j){const n=t.test&&c(t.test),o=t.rows&&!t.columns&&!n;if(o&&t.css)for(const n of t.rows)Y(X,n,t.css,";");Q(t.rows,t.columns?[].concat(t.columns):null,(e,s,l)=>{n&&!n(f[s][l-1])||(t.css&&!o&&Y(U,e,t.css,";"),t.class&&Y(V,e,t.class," "))})}const Z=(t,n)=>parseInt(t.slice(n,n+2),16),tt=t=>(t/=255)<=.04045?t/12.92:((t+.055)/1.055)**2.4,nt=t=>.2126*tt(t[0])+.7152*tt(t[1])+.0722*tt(t[2]);for(const t of(n.ops||[]).filter(t=>"color"===t.type))for(const n of[].concat(t.columns)){const o=(f[n]||[]).filter((t,n)=>u(t)&&!H.has(n+1)),e=t.palette,[s,l]=t.domain||[o.reduce((t,n)=>Math.min(t,n),1/0),o.reduce((t,n)=>Math.max(t,n),-1/0)];Q(null,[n],(n,o,r)=>{const c=f[o][r-1];if(!u(c)||H.has(r))return;const a=(e.length-1)*(l>s?Math.min(1,Math.max(0,(c-s)/(l-s))):0),i=Math.min(Math.floor(a),e.length-2),p=a-i,h=[1,3,5].map(t=>Math.round(Z(e[i],t)*(1-p)+Z(e[i+1],t)*p)),d=!1===t.contrast?"":";color:"+(nt(h)<.179?"#fff":"#000");Y(U,n,`background:rgb(${h})${d}`,";")})}_&&_.some(t=>t)&&(C.push("<colgroup>"),F&&C.push("<col>".repeat(F)),_.forEach(t=>C.push(`<col${G("style",t?`width:${t}`:"")}>`)),C.push("</colgroup>"));const ot=[["title","lt-title"],["subtitle","lt-subtitle"]].filter(([t])=>null!=O[t]&&""!==O[t]).map(([t,n])=>`<div class="${n}">${s(O[t])}${I("title",t)}</div>`);if(ot.length&&C.push('<caption class="lt-caption">',...ot,"</caption>"),C.push("<thead>"),E.length){const t='<th class="lt-spanner-empty"></th>';C.push('<tr class="lt-spanner-row">'),C.push(t.repeat(F));for(let n=0;n<w.length;){const o=E.find(t=>t.columns[0]===w[n]);o?(C.push(`<th colspan="${o.columns.length}" scope="colgroup" class="lt-spanner">${s(o.label)}${I("column_spanners",o.label)}</th>`),n+=o.columns.length):(C.push(t),n++)}C.push("</tr>")}C.push("<tr>");for(const t of M)C.push(`<th scope="col" class="lt-row-group">${s(t.label)}</th>`);w.forEach((t,o)=>C.push(`<th scope="col"${G("class",J[o])}${y[o]!==t?` title="${e(t)}"`:""}>${s(y[o])}${I("column_labels",t)}${n.types?`<br><span class="lt-type">${e(n.types[t])}</span>`:""}</th>`)),C.push("</tr></thead>");const et={};for(const t of A){if("body"!==t.location.type)continue;const n=D.idx[t.text];Q(t.location.rows,t.location.columns||[],t=>{const o=et[t]||=[];o.includes(n)||o.push(n)})}const st=(t,n)=>{C.push(`<tr${G("class",H.has(t)&&"lt-summary")}${G("style",X[t])}>`);for(let o=0;o<M.length;o++){const e=M[o];let s=n?n[o]:null;if(!n){const n=e.spans[t-1],o=(e.spans[t-2]||0)-1;s=n>0?{label:!0,open:n>1}:o>0?{fill:o}:null}s&&(s.label?C.push(`<th scope="row" class="lt-row-group${s.open?" lt-row-open":""}">${l(B(e.col),K(e.col,t))}${I("row_groups",i(f[e.col][t-1]))}</th>`):C.push(`<th class="lt-row-group"${G("rowspan",s.fill>1?s.fill:0)}></th>`))}const o=v[t-1]||0;for(let n=0;n<w.length;n++){const s=`${t},${n}`,r=w[n],c=et[s],u=V[s],p=[J[n],u].filter(Boolean).join(" ");let h=U[s]||"";0===n&&o&&(h=(h?h+";":"")+`padding-left:${o+1}em`);const d=L[r];if(d){const n=[p,d.rnd.cellClass?.(d.cfg)||""].filter(Boolean).join(" ");C.push(`<td${G("class",n)}${G("style",h)}>${d.rnd.cell(d.cfg,f,t,N)}${c?a(c.sort((t,n)=>t-n)):""}</td>`);continue}const m=i(f[r][t-1]),b=g[r][t-1],$=m!==b?` title="${e(m)}"`:"";C.push(`<td${G("class",p)}${G("style",h)}${$}>${l(B(r),b)}${c?a(c.sort((t,n)=>t-n)):""}</td>`)}C.push("</tr>")},lt=(t,n)=>`<tr class="lt-row-group"><th colspan="${W}" scope="colgroup">${l(n,t)}${I("row_groups",t)}</th></tr>`;if(C.push("<tbody>"),n._viewRows){const t=M.length?(t=>{const n=t.map(()=>[]);for(let o=0;o<M.length;o++){const e=t=>M.slice(0,o+1).map(n=>i(f[n.col][t-1])).join("\0");for(let s=0;s<t.length;){let l=s+1;const r=e(t[s]);for(;l<t.length&&e(t[l])===r;)l++;const c=l-s;n[s][o]={label:!0,open:c>1},c>1&&(n[s+1][o]={fill:c-1}),s=l}}return n})(n._viewRows.filter(t=>"number"==typeof t)):null;let o=0;for(const e of n._viewRows)e&&"object"==typeof e?C.push(lt(e.label,e.raw)):st(e,t?t[o++]:null)}else if(S.length){const t={};let n=0;for(const o of S){if(P&&n>=P)break;C.push(lt(o.label,o.raw));for(const e of o.rows)if(t[e]=1,st(e),P&&++n>=P)break}for(let o=1;o<=R&&(!P||n<P);o++)t[o]||(st(o),n++)}else{const t=P?Math.min(R,P):R;for(let n=1;n<=t;n++)st(n)}C.push("</tbody>");const rt=w.map(t=>L[t]&&L[t].rnd.foot?.(L[t].cfg,N)||""),ct=rt.some(t=>t);if(D.order.length||T.length||ct||k?.grand){const t=(t,n)=>`<tr class="${t}"><td colspan="${W}">${n}</td></tr>`;C.push('<tfoot class="lt-footer">'),k?.grand&&st(k.grand,M.map(()=>({fill:1}))),ct&&(C.push('<tr class="lt-plot-foot">'),C.push("<td></td>".repeat(F)),w.forEach((t,n)=>{const o=L[t],e=rt[n]&&o&&o.rnd.cellClass?.(o.cfg)||"",s=[J[n],e].filter(Boolean).join(" ");C.push(`<td${G("class",s)}>${rt[n]}</td>`)}),C.push("</tr>")),D.order.forEach((n,o)=>C.push(t("lt-footnote",`${a(o+1)} ${s(n)}`)));for(const n of T)C.push(t("lt-source-note",s(n)));C.push("</tfoot>")}C.push("</table>"),n._cols=w,n._display=g,n._tbl={labels:y,align:b,spanners:E,header:O,notes:T},n._groups=S.length?S:null,n._sum=k||null,n._indent=v.some(t=>t)?v:null,n._rowspan=M.length?M.map(t=>t.col):null;const at=n.wrap||{},it=["lt-wrap"].concat(at.class||[]).join(" "),ut=Object.keys(at).filter(t=>"class"!==t).map(t=>G(t,e(at[t]))).join(""),ft=n.rules?`<style>@scope{:scope{${[].concat(n.rules).join("")}}}</style>`:"";return`<div${G("class",it)}${ut}>${C.join("")}${ft}</div>`}const _=t.LT?.plugins||{},x=t.LT?.onMount||[],v=(t,n)=>{t._ltSpec=n;const o=t.tHead&&[...t.tHead.rows].pop(),e=(n._rowspan||[]).length;if(o){const s=t._ltHead={};(n._cols||[]).forEach((t,n)=>s[t]=o.cells[e+n])}return(t=>{const n=(t,n)=>{t.altKey&&n.classList.toggle("lt-raw")};t.onclick=o=>{1===o.detail&&n(o,t)},t.ondblclick=o=>{n(o,t.ownerDocument.documentElement)}})(t),x.forEach(o=>o(t,n)),t},S=t.LT?.d||{},M=(t,o)=>{o.data_key&&(o.data={...S[o.data_key]}),t.insertAdjacentHTML("afterend",y(o)),v(n(t.nextElementSibling,"table"),o)},j={push:t=>M(t.s,t.d)};(t.LT?.q||[]).forEach(j.push),t.LT={build:t=>M(document.currentScript,t),render:(t,o)=>(t.innerHTML=y(o),v(n(t,"table"),o)),refresh:t=>{const o=t?._ltSpec,e=t?.closest(".lt-wrap");if(!o||!e)return;e.insertAdjacentHTML("afterend",y(o));const s=e.nextElementSibling;return e.remove(),v(n(s,"table"),o)},buildHtml:y,plugins:_,onMount:x,cells:o,q:j,d:S,$:n,$$:(t,n)=>t.querySelectorAll(n),on:(t,n,o,e)=>t.addEventListener(n,o,e),off:(t,n,o)=>t.removeEventListener(n,o),numCol:p,dateFmt:b,asFn:c}})(window);
+</script><script>
+(t=>{"use strict";const e=Object.entries({":":["contains","has",":"],"!:":["does not contain","doesn't contain","excludes"],">":["greater than","more than","bigger than","larger than","above","over",">"],">=":["at least","greater than or equal to",">="],"<":["less than","smaller than","fewer than","below","under","<"],"<=":["at most","no more than","up to","less than or equal to","<="],"==":["is","equals","equal to","=","=="],"!=":["is not","isn't","not","other than","!="],between:["between"]}).flatMap(([t,e])=>e.map(e=>[e.split(" "),t])).sort((t,e)=>e[0].length-t[0].length),n=/"([^"]*)"|(>=|<=|!=|==|[<>=:])|(;|,(?=\s|$))|((?:!(?!=))?(?:,(?=\S)|[^\s"<>=!:;,])+)|(\S)/g,r=t=>{if(!/(^|[^\w$])x([^\w$]|$)/.test(t))return!1;try{return new Function("x",`return (${t});`),!0}catch(t){return!1}},o=t=>t.replace(/(?<=\d),(?=\d{3}\b)/g,""),l=t=>""!==t.trim()&&isFinite(o(t)),i=t=>String(t).trim().split(/\s+/).join(" ").toLowerCase(),s=t=>t?.t.toLowerCase();const u=t=>!!t&&("or"===t.op||(t.op?t.items.some(u):!t.free));const a={parse:function(t,u={},a=null){const c=String(t??"").trim();if(!c)return null;if(r(c))return{col:a,term:c,free:!0};const p=[...c.matchAll(n)].map(t=>({t:t[1]??t[0],s:t.index,e:t.index+t[0].length,k:null!=t[1]?"q":t[2]?"o":t[3]?"s":"w"})),f=new Map(Object.entries(u).map(([t,e])=>[i(t),e])),m=Math.max(1,...[...f.keys()].map(t=>t.split(" ").length)),h=t=>{for(let e=Math.min(m,p.length-t);e>0;e--){const n=p.slice(t,t+e),r=n.every(t=>"w"===t.k||"q"===t.k)?f.get(i(n.map(t=>t.t).join(" "))):void 0;if(void 0!==r)return[r,t+e]}},d=t=>{const n=e.find(([e])=>e.every((e,n)=>/^[wo]$/.test(p[t+n]?.k)&&s(p[t+n])===e));return n&&{op:n[1],n:n[0].length}},g=t=>"w"===p[t]?.k||"q"===p[t]?.k?p[t].t:null,w=t=>null!=g(t)&&!d(t)&&!["and","or"].includes(s(p[t])),$=t=>{if(null==g(t))return;let e=t+1;for(;null!=g(e)&&!d(e)&&!["and","or"].includes(s(p[e]));)e++;return[p.slice(t,e).map(t=>t.t).join(" "),e]},x=t=>{const e=d(t);if(!e)return;const n=t+e.n,r=g(n);if(null!=r)if("between"===e.op){const t="and"===s(p[n+1])?g(n+2):null;if(null!=t&&l(r)&&l(t))return[`x >= ${o(r)} && x <= ${o(t)}`,n+3]}else{if(":"===e.op)return $(n);if("!:"===e.op){const[t,e]=$(n);return[`!String(x).toLowerCase().includes(${JSON.stringify(t.toLowerCase())})`,e,`x does not contain ${JSON.stringify(t)}`]}if("=="===e.op||"!="===e.op)return l(r)?[`x ${e.op} ${o(r)}`,n+1]:[`String(x).toLowerCase() ${e.op} ${JSON.stringify(r.toLowerCase())}`,n+1,`x ${e.op} ${JSON.stringify(r)}`];if(l(r))return[`x ${e.op} ${o(r)}`,n+1]}},y=[[]];let S=null,b=-1;const k=t=>{y.at(-1).push(t),S=null};for(let t=0;t<p.length;){const e=p[t];if("s"===e.k){S=null,t++;continue}if("w"===e.k&&"or"===s(e)&&y.at(-1).length){y.push([]),S=null,t++;continue}let n,r,o=h(t);o&&(r=x(o[1])||w(o[1])&&$(o[1]))?n=o[0]:null==a&&"!:"!==d(t)?.op||!(r=x(t))||(n=a),r?(k({col:n,term:r[0],show:r[2]}),t=r[1],"and"===s(p[t])&&t++):(S&&b===e.s?S.term+=e.t:(S={col:a,term:e.t,free:!0},y.at(-1).push(S)),b=e.e,t++)}const L=y.filter(t=>t.length).map(t=>t.length>1?{op:"and",items:t}:t[0]);return L.length>1?{op:"or",items:L}:L[0]??null},text:function t(e,n=t=>t){if(!e)return"";if(!e.op){const t=null!=e.col&&n(e.col);return(t?`${t}: `:"")+(r(e.term)?e.show??e.term:`"${e.term}"`)}return e.items.map(r=>r.op&&r.op!==e.op?`(${t(r,n)})`:t(r,n)).join("and"===e.op?" and ":" or ")},expr:function t(e,n=null){if(!e)return null;if(!e.op){if(r(e.term))return e.term;if(e.free||null==e.col||e.col!==n)return null;const t="!"===e.term[0],o=(t?e.term.slice(1):e.term).trim().toLowerCase();return o?`${t?"!":""}String(x).toLowerCase().includes(${JSON.stringify(o)})`:null}const o=e.items.map(e=>t(e,n));return o.includes(null)?null:o.map(t=>`(${t})`).join("and"===e.op?" && ":" || ")},parsed:u,isExpr:r};"object"==typeof module&&module.exports?module.exports=a:((t.LT||={}).plugins||={}).query=a})("undefined"!=typeof window?window:globalThis);
+</script><script>
+(()=>{"use strict";const n=window.LT;if(!n?.plugins||n.plugins.export)return;const t=n=>Array.isArray(n)?String(n[0]??"").replace(/<[^>]*>/g,""):String(n??""),e=n=>/[",\n]/.test(n)?'"'+n.replace(/"/g,'""')+'"':n,r=n=>n.replace(/[\\{}]/g,"\\$&").replace(/\r?\n/g,"\\line ").replace(/[^\x00-\x7f]/g,n=>`\\u${n.charCodeAt(0)<<16>>16}?`),a={csv:{label:"CSV",mime:"text/csv",fn:n=>[n.head,...n.rows].map(n=>n.map(e).join(",")).join("\n")},rtf:{label:"RTF",mime:"application/rtf",fn:({head:n,rows:t,align:e,indent:a,groups:l,spans:s,title:p,subtitle:o,notes:i})=>{const c=n.map((n,e)=>Math.min(30,t.reduce((n,t)=>Math.max(n,t[e].length),Math.max(4,n.length)))),m=c.reduce((n,t)=>n+t,0);let f=0;const d=c.map(n=>f+=Math.round(n/m*9360)),g=n=>"\\trowd\\trgaph60"+n.map(([,n],t)=>(n.m||"")+[...n.bd||""].map(n=>`\\clbrdr${n}\\brdrs\\brdrw10`).join("")+`\\cellx${d[t]}`).join("")+n.map(([n,t])=>`\\pard\\intbl\\q${t.a||"l"}${t.li?`\\li${t.li}`:""} ${t.b?`{\\b ${r(n)}}`:r(n)}\\cell`).join("")+"\\row\n",h=["{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Arial;}}\\fs18\n"];if(p&&h.push(`{\\pard\\qc\\b ${r(p)}\\par}\n`),o&&h.push(`{\\pard\\qc ${r(o)}\\par}\n`),s.length){const t=[];for(let e=0;e<n.length;){const n=s.find(n=>n.from===e);if(n){t.push([n.label,{a:"c",bd:"tb",m:"\\clmgf"}]);for(let e=1;e<n.n;e++)t.push(["",{bd:"tb",m:"\\clmrg"}]);e+=n.n}else t.push(["",{bd:"t"}]),e++}h.push(g(t))}h.push(g(n.map((n,t)=>[n,{a:e[t],b:1,bd:(s.length?"":"t")+"b"}])));let b=[];t.forEach((r,s)=>{const p=l[s],o=p.findIndex((n,t)=>n!==b[t]);o>=0&&p.slice(o).forEach((t,e)=>t&&h.push(g(n.map((n,r)=>r?["",{m:"\\clmrg"}]:[t,{b:1,li:240*(o+e),m:"\\clmgf"}])))),b=p,h.push(g(r.map((n,r)=>[n,{a:e[r],li:r?0:240*a[s],bd:s===t.length-1?"b":""}])))});for(const n of i)h.push(`{\\pard\\fs16 ${r(n)}\\par}\n`);return h.join("")+"}"}}},l=(n,e,r)=>{const a=n._rowspan,l={};for(const e of n._groups||[])for(const n of e.rows)l[n]=e.raw?t([e.label]):String(e.label);return e.map(n=>a?a.map(t=>String(r[t]?.[n-1]??"")):l[n]?[l[n]]:[])},s=(n,e,r=n._display)=>{const a=n._cols,s=n._tbl,p=n._indent;return e||=Array.from({length:r[a[0]]?.length??0},(n,t)=>t+1),{head:s.labels.map(t),rows:e.map(n=>a.map(t=>String(r[t]?.[n-1]??""))),align:s.align.map(n=>({center:"c",right:"r"}[n]||"l")),indent:e.map(n=>p?.[n-1]||0),groups:l(n,e,r),spans:(s.spanners||[]).map(n=>({label:t(n.label),from:a.indexOf(n.columns[0]),n:n.columns.length})),title:t(s.header.title),subtitle:t(s.header.subtitle),notes:(s.notes||[]).map(t)}};n.plugins.export={formats:a,model:s,text:(n,t,e,r)=>a[n].fn(s(t,e,r))}})();
+</script><script>
+(t=>{"use strict";const e=t.LT;if(!e?.onMount||e.plugins.interactive)return;const n=e.plugins.query;let s;const o=t=>"string"!=typeof t?{...t}:"-"===t[0]?{col:t.slice(1),dir:"desc"}:{col:t,dir:"asc"},l=(t,e,n)=>(s||=new Intl.Collator,n?t-e:s.compare(String(t),String(e))),{$:r,$$:a,on:i,off:c,numCol:u,dateFmt:d}=e,p=t=>{const e=t.data||{};if(t._txt?.d!==e){const n={...e};for(const s in e){const o=d(e[s]);(o||t.dates?.includes(s))&&(n[s]=Object.assign(e[s].map(t=>null!=t&&o?o(t):t),{date:!0}))}t._txt={d:e,t:n}}return t._txt.t},f=t=>[...t.children].filter(t=>!t.classList.contains("lt-row-group")),h=t=>{const e=[...t.childNodes],n=e.findIndex(t=>"BR"===t.nodeName);return n<0?e:e.slice(0,n)};function m(t,e,n={},s){const o=t.createElement(e);for(const t in n)t.includes("-")?o.setAttribute(t,n[t]):o[t]=n[t];return s?s.appendChild(o):o}function g(t,e,n){t.preventDefault();const s=t.target.ownerDocument||document,o=t=>e(t);i(s,"pointermove",o),i(s,"pointerup",()=>{c(s,"pointermove",o),n&&n()},{once:!0})}function w(t){const e=String(t??"").trim();if(""===e)return null;if(/(^|[^\w$])x([^\w$]|$)/.test(e)){let t;try{t=new Function("x",`return (${e});`)}catch(t){}if(t){const n=/^\s*!|!=/.test(e),s=e=>{try{if(null==e)return n||!!t(void 0);const s=Number(e);return!!t(String(e))||""!==e&&isFinite(s)&&!!t(s)}catch(t){return!1}};return t=>t[n?"every":"some"](t=>s(t.raw))}}const n="!"===e[0],s=(n?e.slice(1).trim():e).toLowerCase();return""===s?null:t=>n!==t.some(t=>null!=t.disp&&String(t.disp).toLowerCase().includes(s))}function b(t,e,n){const s=function(t,e,n){const s=t._cols||[],o=t.data||{},r=p(t),a=t._sum,i=new Set(a?.rows||[]),c=t=>t.filter(t=>!i.has(t)),d=(o[s[0]]||[]).length-(a?.grand?1:0),f=(t,n)=>({raw:r[t]?.[n-1]??null,disp:e[t]?.[n-1]??""}),h=[],m=t=>{if(t.op){const e=t.items.map(m);return"and"===t.op?t=>e.every(e=>e(t)):t=>e.some(e=>e(t))}const e=w(t.term);return e?null!=t.col?n=>e([f(t.col,n)]):t=>e(s.map(e=>f(e,t))):()=>!0};for(const t in n.filters||{}){const e=n.filters[t];h.push(m("string"==typeof e?{col:t,term:e}:e))}n.where&&h.push(m(n.where));const g=w(n.term);g&&h.push(t=>g(s.map(e=>f(e,t))));const b=Object.values(n.predicates||{});if(b.length){const t=Object.keys(o),e=e=>Object.fromEntries(t.map(t=>[t,o[t]?.[e-1]??null]));h.push(t=>{const n=e(t);return b.every(t=>t(n))})}const y=t=>h.every(e=>e(t)),x=t=>{const e=t.map(t=>{const e=r[t.col];return e&&{col:e,num:u(e),dir:"desc"===t.dir?-1:1}}).filter(Boolean);return e.length?(t,n)=>{for(const{col:s,num:o,dir:r}of e){const e=s[t-1],a=s[n-1],i=null==e,c=null==a;if(i||c){if(i!==c)return i?1:-1;continue}const u=l(e,a,o);if(u)return r*u}return 0}:null},v=t._indent,$=(t,e)=>{if(t=c(t),!v){const n=t.filter(y);return e?n.sort(e):n}const n=[],s=[];for(const e of t){const t={r:e,kids:[]},o=v[e-1]||0;for(;s.length&&s[s.length-1].lv>=o;)s.pop();(s.length?s[s.length-1].node.kids:n).push(t),s.push({node:t,lv:o})}const o=t=>t.map(t=>{const e=o(t.kids);return y(t.r)||e.length?{r:t.r,kids:e}:null}).filter(Boolean),l=t=>(e&&t.sort((t,n)=>e(t.r,n.r)),t.forEach(t=>l(t.kids)),t),r=[],a=t=>t.forEach(t=>{r.push(t.r),a(t.kids)});return a(l(o(n))),r},k=()=>c(Array.from({length:d},(t,e)=>e+1)),N=t._rowspan;if(N){const t={},e=[];for(const s of n.sort||[])N.includes(s.col)?t[s.col]=s.dir:e.push(s);const s=x(e),o=(e,n)=>{if(n===N.length)return $(e,s);const a=r[N[n]],i=new Map;for(const t of e){const e=a[t-1],n=null==e?"\0":String(e);(i.get(n)||i.set(n,{v:e,rows:[]}).get(n)).rows.push(t)}let c=[...i.values()];if(t[N[n]]){const e=u(a),s="desc"===t[N[n]]?-1:1;c.sort((t,n)=>{const o=null==t.v,r=null==n.v;return o||r?o===r?0:o?1:-1:s*l(t.v,n.v,e)})}return c.flatMap(t=>o(t.rows,n+1))};return o(k(),0)}const M=x(n.sort||[]),S=t._groups;if(!S)return $(k(),M);const E=new Set,_=[];for(const t of S)t.rows.forEach(t=>E.add(t)),_.push(...$(t.rows,M));const C=[];for(let t=1;t<=d;t++)E.has(t)||C.push(t);return[..._,...$(C,M)]}(t,e,n),o=t._sum;if(!o?.rows.length)return s;const r=e=>String(t.data[o.by][e-1]),a=new Map(o.rows.map(t=>[r(t),t])),i=new Map;return s.forEach((t,e)=>i.set(r(t),e)),s.flatMap((t,e)=>{const n=r(t);return i.get(n)===e&&a.has(n)?[t,a.get(n)]:[t]})}function y(t,e){const n=e.pageSize;if(!n)return e.page=0,t;const s=Math.max(0,Math.ceil(t.length/n)-1);return e.page=Math.min(Math.max(e.page||0,0),s),t.slice(e.page*n,(e.page+1)*n)}function x(s,l){const i=l.interactive,c=l._cols||[],u=l.data||{},d=i.data_url&&e.plugins.server?.(i,l),w=d?i.data_n||0:(u[c[0]]||[]).length-(l._sum?.grand?1:0),x={},N=d?d.sum:t=>x[t]||=function(t,e){const n=t.filter(t=>null!=t),s=new Map,o={len:t.length,na:t.length-n.length,some:n.some(t=>""!==t),kind:t.date?"date":n.every(t=>"number"==typeof t)?"num":n.every(t=>"string"==typeof t)?"str":"mix"};for(const t of n)s.set(t,(s.get(t)||0)+1);o.m=s.size;const l=n.map(Number).filter(Number.isFinite),r=l.reduce((t,e)=>t+e,0);o.int=l.every(Number.isInteger),l.length&&(o.lo=l.reduce((t,e)=>Math.min(t,e)),o.hi=l.reduce((t,e)=>Math.max(t,e)),o.mean=r/l.length);let a;Object.defineProperty(o,"vals",{get:()=>a||=[...s.keys()].sort((t,e)=>"number"==typeof t&&"number"==typeof e?t-e:String(t).localeCompare(String(e)))}),t.date&&(o.lo=o.vals[0],o.hi=o.vals.at(-1),delete o.mean);if(!e)return o;const i=e=>t.date?Date.parse(e.replace(" ","T")):e,c=n.map(i),u=n.length&&c.every(Number.isFinite);let d=0,p=()=>-1;if(u){const t=c.reduce((t,e)=>Math.min(t,e)),e=c.reduce((t,e)=>Math.max(t,e));d=Math.min(B,s.size),p=n=>Math.min(d-1,Math.floor((i(n)-t)/(e-t||1)*d))}else if(n.length&&s.size<=n.length/2){const t=[...s].sort((t,e)=>e[1]-t[1]),e=new Map(t.map((t,e)=>[t[0],e]));o.top=t.slice(0,5),d=t.length,p=t=>e.get(t)??-1}return o.bar=d?t.map(t=>null==t?-1:p(t)):[],o.count=t=>{const e=Array(d).fill(0);for(const n of t)o.bar[n-1]>=0&&e[o.bar[n-1]]++;return e},o.bins=o.count(t.map((t,e)=>e+1)),o}(((t,e)=>{const n=t._sum,s=new Set(n?[...n.rows,n.grand]:[]);return s.size?Object.assign(e.filter((t,e)=>!s.has(e+1)),{date:e.date}):e})(l,p(l)[t]||[]),!0),E=l._groups,_={},C=E?[]:null;if(E){const t=new Set;E.forEach(e=>e.rows.forEach(n=>{_[n]=e,C.push(n),t.add(n)}));for(let e=1;e<=w;e++)t.has(e)||C.push(e)}const L=l._rowspan?l._rowspan.length:0,D=L?[...l._rowspan,...c]:c,A=L+c.length,F=l._display||function(t,e,n){const s={};e.forEach(t=>s[t]=[]);let o=0;return a(t,"tbody tr").forEach(t=>{if(t.classList.contains("lt-row-group"))return;const l=n?n[o]:o+1,r=f(t);e.forEach((t,e)=>s[t][l-1]=r[e]?.textContent??""),o++}),s}(s,c,C),R=[...a(s,"thead tr")].pop(),P={filters:{},predicates:{},paints:[],page:0,pageSize:0,sort:Array.isArray(i.sort)?i.sort.map(o):[]};let U,q=()=>{};const W=[],V=(t=!0)=>{if(d)return t&&(P.page=0),(()=>{const t=s.closest(".lt-wrap");return t?.classList.add("lti-busy"),d.load(P).then(e=>{e&&(t?.classList.remove("lti-busy"),l.data=e.data,P.page=e.page,P.paints.forEach(t=>t(null,P.prof=e.prof)),s._lt.clearDetail?.(),X(Array.from({length:Object.values(e.data)[0]?.length??0},(t,e)=>e+1),e.n))},e=>{t?.classList.remove("lti-busy"),console.error(e)})})();t&&(U=P.view=b(l,F,P),P.page=0,P.paints.forEach(t=>t(U,P.prof))),X(y(U,P),U.length)},X=(t,n)=>{const o=(t=>{if(!E)return t;const e=[];let n;for(const s of t){const t=_[s];t!==n&&(t&&e.push({label:t.label,raw:t.raw}),n=t),e.push(s)}return e})(t),a={...l,_viewRows:o},i=m(s.ownerDocument,"template",{innerHTML:e.buildHtml(a)});d&&(l._display=a._display);const c=r(i.content,"tbody");t.length?W.forEach(t=>t(c,o)):c.innerHTML=`<tr class="lti-empty"><td colspan="${A}">—</td></tr>`,r(s,"tbody").replaceWith(c),q(n)},K=M(s.closest(".lt-wrap"),(t=!0)=>V(t));let G=!0,Q=!1;const Y=(t=!0)=>{G?Q=!0:K(t)};s._lt={spec:l,state:P,server:d,refresh:(t=!0)=>K(t),view:()=>U||b(l,F,P),filter(t,e){e?P.predicates[t]=e:delete P.predicates[t],K()}};const tt=i.filter,et=tt?.cols?Object.keys(tt.cols).filter(t=>tt.cols[t]?.type&&"auto"!==tt.cols[t].type&&!c.includes(t)):[],nt=!1!==i.search||i.hide||et.length||i.download?m(s.ownerDocument,"div",{className:"lti-bar"},k(s.tHead||s.createTHead(),"lti-head",A,0)):null,ot=f(R).map(t=>h(t).map(t=>t.textContent).join("")),lt=t=>ot[c.indexOf(t)]||t,rt=Object.fromEntries(c.flatMap(t=>null==t?[]:[[t,t],[lt(t),t]]));!1!==i.sort&&function(t,e,n,s){const o=t.ownerDocument,l={},r=()=>{for(const t in l)l[t].th.removeAttribute("aria-sort"),l[t].ind.textContent="";const t=n.sort||[];t.forEach(({col:e,dir:n},s)=>{const o=l[e];o&&(o.th.setAttribute("aria-sort","desc"===n?"descending":"ascending"),o.ind.textContent=("desc"===n?"▼":"▲")+(t.length>1?String(s+1).replace(/\d/g,t=>"₀₁₂₃₄₅₆₇₈₉"[t]):""))})};a(t,"th").forEach((t,a)=>{const i=e[a];if(null==i)return;t.classList.add("lti-sortable");const c=h(t),u=m(o,"span",{className:"lti-label"}),d=m(o,"span",{className:"lti-sort"});t.prepend(u,d),u.append(...c),l[i]={th:t,ind:d},u.onclick=d.onclick=t=>{!function(t,e,n){const s=(t.sort||[]).slice(),o=s.findIndex(t=>t.col===e),l=o<0?"asc":"asc"===s[o].dir?"desc":null;if(!n)return void(t.sort=l?[{col:e,dir:l}]:[]);o<0?s.push({col:e,dir:l}):l?s[o]={col:e,dir:l}:s.splice(o,1);t.sort=s}(n,i,t.shiftKey),r(),s()}}),r()}(R,D,P,Y),"header"===i.profile&&function(t,e,n,s){const o=f(t);e.forEach((e,l)=>{o[l].append(m(t.ownerDocument,"br"),H(t.ownerDocument,n(e),s,e))})}(R,c,N,P),tt&&(tt.default||tt.cols&&Object.keys(tt.cols).some(t=>tt.cols[t]&&c.includes(t)))&&function(t,e,s,o,l,r,a){const i=t.ownerDocument,c=f(t),u=s.default,d=s.cols||{};e.forEach((t,e)=>{const s=c[e],p=t in d,f=J(p?d[t]:u,o(t));if(null!=f&&(!1!==f||p)&&I(o(t))){if(m(i,"br",{},s),!1===f)return m(i,"button",{type:"button",className:"lti-funnel lti-off",disabled:!0},m(i,"span",{className:"lti-pop"},s));if(!0===f){const e=s.appendChild(v(i,`Filter ${t}`,$)),a=m(i,"div",{className:"lti-nl"});e.after(a),z(e,()=>j(o(t).vals),a),S(e,e=>{const s=n.parse(e,{},t);s?l.filters[t]=s:delete l.filters[t],a.textContent=n.parsed(s)?n.text(s,()=>null):"",r()})}else s.append(st(i,t,f,o,l,r,null,a))}})}(R,c,tt,N,P,Y,"filter"===i.profile);const at=i.resize?function(t,e,n,s=0){const o=[...a(e,"th")],l=function(t,e,n=0){let s=r(t,"colgroup");if(!s){const o=t.ownerDocument;s=m(o,"colgroup");for(let t=0;t<n+e;t++)m(o,"col",{},s);t.caption?t.caption.after(s):t.prepend(s)}return[...s.children]}(t,n,s),i=t=>t.getBoundingClientRect().width,c=()=>{if(t.classList.contains("lti-fixed"))return;const e=o.map(i);t.style.width=i(t)+"px",l.forEach((t,n)=>t.style.width=e[n]+"px"),t.classList.add("lti-fixed")},u=e=>{const n=l.map(t=>t.style.width),s=t.style.width;l.forEach(t=>t.style.width=""),t.style.width="",t.classList.remove("lti-fixed");const r=i(o[e]);return l.forEach((t,e)=>t.style.width=n[e]),t.style.width=s,t.classList.add("lti-fixed"),r},d=(e,n,s=24)=>{const o=parseFloat(l[e].style.width);l[e].style.width=Math.max(n,s)+"px",t.style.width=parseFloat(t.style.width)+parseFloat(l[e].style.width)-o+"px"};return{ths:o,cs:l,dataCs:l.slice(s),freeze:c,natural:u,setWidth:d}}(s,R,c.length,L):null;i.resize&&function(t,e){const n=t.ownerDocument,{ths:s,cs:o,freeze:l,natural:r,setWidth:a}=e;s.forEach((e,s)=>{const i=m(n,"div",{className:"lti-resizer"},e);i.ondblclick=t=>{t.stopPropagation(),l(),a(s,r(s))},i.onpointerdown=e=>{e.stopPropagation(),l();const n=e.clientX,r=parseFloat(o[s].style.width);t.classList.add("lti-resizing"),g(e,t=>a(s,r+t.clientX-n),()=>t.classList.remove("lti-resizing"))}})}(s,at),!1!==i.search&&function(t,e,s,o,l,r,a){const i=e.ownerDocument,c=t.appendChild(v(i,"Search")),u=m(i,"div",{className:"lti-nl"});t.after(u),z(c,a,u),S(c,t=>{const e=n.parse(t,l);s.where=e,u.textContent=n.parsed(e)?n.text(e,r):"",o()})}(nt,s,P,Y,rt,lt,()=>O(p(l),c,lt));const it=nt?m(s.ownerDocument,"div",{className:"lti-chips"},nt):null;et.length&&function(t,e,n,s,o,l,r){const a=t.ownerDocument;for(const i of e)t.append(st(a,i,n[i],s,o,l,n[i].label||i,r))}(it,et,tt.cols,N,P,Y,"filter"===i.profile);const ct=i.hide||i.download?m(s.ownerDocument,"div",{className:"lti-icons"},nt):null;if(i.hide&&function(t,e,n,s,o,l,r,a){const i=e.ownerDocument,c=l&&l.hidden||[],u=new Set,d=(t,e,n)=>{const s=f(t)[e];s&&1===s.colSpan&&(s.hidden=n)};a.push(t=>u.forEach(e=>{for(const n of t.rows)d(n,e,!0)}));const p=[...n.children].length-f(n).length,h=[...e.rows].find(t=>t.classList.contains("lt-spanner-row")),g=h?f(h).slice(p):[];let w=0;g.forEach(t=>{t._span=t.colSpan,t._start=w,w+=t._span});const b=()=>{for(const t of g){let e=0;for(let n=t._start;n<t._start+t._span;n++)u.has(n)&&e++;t.colSpan=Math.max(1,t._span-e),t.hidden=e>=t._span}},y=t=>{const n=u.has(t);r?.dataCs[t]&&(r.dataCs[t].hidden=n);for(const s of e.rows)s.classList.contains("lt-spanner-row")||d(s,t,n);b()},x=m(i,"span",{className:"lti-cols"},t),v=l?.label?Object.assign(Z(i,l.label).el,{role:"button",tabIndex:0}):m(i,"button",{type:"button",title:"Show/Hide columns","aria-label":"Show/Hide columns"});x.append(v);const $=m(i,"div",{className:"lti-menu",hidden:!0},x),k=(t,e)=>{const n=s[t];if(null==n)return;const l=m(i,"label",e?{className:"lti-sub"}:{},$),r=m(i,"input",{type:"checkbox",checked:!0},l);l.append(o[t]??n),c.includes(n)&&(r.checked=!1,u.add(t)),r.onchange=()=>{r.checked?u.delete(t):u.add(t),y(t)}};if(g.length)for(const t of g){const e=t.classList.contains("lt-spanner");e&&m(i,"div",{className:"lti-group",textContent:t.textContent},$);for(let n=t._start;n<t._start+t._span;n++)k(n,e)}else s.forEach((t,e)=>k(e));s.forEach((t,e)=>y(e)),T(i,x,v,$)}(ct,s,R,c,ot,i.hide,at,W),i.download&&function(t,n,s,o){const l=n.ownerDocument,r=e.plugins.export,a="object"==typeof o?o:{file:o},i=a.formats?[].concat(a.formats):Object.keys(r.formats),c=("string"==typeof a.file&&a.file?a.file:"lt-table").replace(new RegExp(`\\.(${Object.keys(r.formats).join("|")})$`,"i"),""),u=1===i.length,d=r.formats[i[0]].label,f=m(l,"span",{className:"lti-dl"},t),h=m(l,"button",{type:"button",className:"lti-download",title:u?`Download ${d}`:"Download","aria-label":u?`Download table as ${d}`:"Download table"},f),g=async t=>{const o=await(n._lt.server?.load(n._lt.state,!0)),i=o?{...s,data:o.data}:s;o&&e.buildHtml(i);const u=o?Array.from({length:o.rows},(t,e)=>e+1):n._lt.view(),d=URL.createObjectURL(new Blob([r.text(t,i,u,"raw"===a.mode?p(i):void 0)],{type:r.formats[t].mime}));m(l,"a",{href:d,download:`${c}.${t}`}).click(),URL.revokeObjectURL(d)};if(u)return h.onclick=()=>g(i[0]);const w=m(l,"div",{className:"lti-menu",hidden:!0,role:"menu"},f),b=T(l,f,h,w);for(const t of i){const e=m(l,"label",{textContent:r.formats[t].label,role:"menuitem",tabIndex:0},w);e.onclick=()=>{b(),g(t)},e.onkeydown=t=>{"Enter"!==t.key&&" "!==t.key||(t.preventDefault(),e.click())}}}(ct,s,l,i.download),s._lt.bar=nt,s._lt.chips=it,i.detail){const n=function(n,s,o,l,a,i){const c=n.ownerDocument,u={};l.expanded=new Set;const d=(t,e)=>{const n={};for(const s in t)n[s]=t[s]?.[e-1]??null;return n};let p;const h=()=>"string"==typeof a?/^[\w$]+$/.test(a)?t[a]:p||=e.asFn(a):a,g=t=>{if(t in u)return u[t];const e=d(s._display||{},t);let n=null;if(Array.isArray(a)){const t={};for(const n of a)t[n]=[e[n]??null];n={data:t}}else{const o=h();"function"==typeof o&&(n=o(d(s.data||{},t),t,e))}return u[t]=n},w=n.closest(".lt-wrap"),b=M(w,t=>t()),y=(t,e)=>{t.textContent=e?"▾":"▸",t.setAttribute("aria-expanded",String(e))},x=(t,n)=>{const s=g(n);if(!s)return null;const l=m(c,"tr",{className:"lti-detail",hidden:!0});return t.after(l),e.render(m(c,"div",{},m(c,"td",{colSpan:o},l)),s),l},v=(t,e)=>{const n=t.nextElementSibling;return n?.classList.contains("lti-detail")?n:x(t,e)};let $=0;const k=()=>{const t=Math.ceil(n.getBoundingClientRect().width);t>$&&t>(parseFloat(n.style.width)||0)&&(n.style.width=t+"px")},N=(t,e,n)=>{const s=l.expanded.has(n);s?l.expanded.delete(n):l.expanded.add(n),y(e,!s);const o=v(t,n);o&&(o.hidden=s,s||k())},S=c.defaultView,E=S.requestIdleCallback||S.setTimeout,_=t=>E(()=>{if(!t.isConnected)return;n.style.width="",$=n.getBoundingClientRect().width;const e=r(t,".lti-expand[aria-expanded='false']");e&&(e.click(),k(),e.click())}),C=(t,e)=>{[...t.rows].forEach((t,n)=>{const s=e[n];if("number"!=typeof s)return;const o=f(t)[0],r=l.expanded.has(s);if(!o)return;const a=m(c,"button",{type:"button",className:"lti-expand","aria-label":"Toggle detail"});if(y(a,r),a.onclick=()=>N(t,a,s),o.prepend(a),r){const e=v(t,s);e&&(e.hidden=!1)}}),_(t)};return C.clear=()=>{l.expanded.clear();for(const t in u)delete u[t]},C.reset=t=>{if(null==t)for(const t in u)delete u[t];else delete u[t];b(i)},C}(s,l,A,P,i.detail,()=>V(!1));W.push(n),s._lt.resetDetail=n.reset,s._lt.clearDetail=n.clear}if(G=!1,i.pager){const t=Array.isArray(i.pager)?i.pager:[10,25,50,100];q=function(t,e,n,s,o,l){const r=t.ownerDocument;let a=t.tFoot;a||((a=t.createTFoot()).className="lt-footer");const i=m(r,"div",{className:"lti-pager"},k(a,"lti-pager-row",e,-1)),c=m(r,"span",{className:"lti-pos"});o.pageSize=n[0];const u=[()=>0,t=>t-1,t=>t+1,()=>1e9],d=["«","‹","›","»"].map((t,e)=>{const n=m(r,"button",{type:"button",textContent:t,"aria-label":["First","Previous","Next","Last"][e]},i);return n.onclick=()=>{o.page=u[e](o.page),l()},n});if(i.append(c),n.length>1&&s>Math.min(...n.filter(t=>t>0))){const t=m(r,"select",{"aria-label":"Rows per page"},i);n.forEach(e=>m(r,"option",{value:e,textContent:e||"∞"},t)),t.onchange=()=>{o.pageSize=+t.value,o.page=0,l()}}return t=>{const e=o.pageSize||t||1,n=Math.max(0,Math.ceil(t/e)-1),l=t<s?` (${s})`:"";c.textContent=(t?`${o.page*e+1}–${Math.min(t,(o.page+1)*e)} / ${t}`:"0 / 0")+l,d.forEach((t,e)=>t.disabled=e<2?!o.page:o.page===n)}}(s,A,t,w,P,()=>V(!1)),V()}else(P.sort.length||i.detail||Q)&&V()}function v(t,e,n=""){return m(t,"input",{type:"search",className:"lti-search","aria-label":e,title:n})}const $="Type a condition, or an expression where x stands for each value in this column, e.g. x > 5 && x < 9";function k(t,e,n,s){const o=t.insertRow(s);return o.className=e,m(t.ownerDocument,"td",{colSpan:n},o)}function N(t,e=400){let n;const s=()=>{clearTimeout(n),n=setTimeout(t,e)};return s.now=()=>{clearTimeout(n),t()},s}function M(t,e){let n,s=0;const o=t=>{const n=performance.now();e(t),s=performance.now()-n};return e=>{if(!t||s<120)return o(e);t.classList.add("lti-busy"),cancelAnimationFrame(n),n=requestAnimationFrame(()=>requestAnimationFrame(()=>{try{o(e)}finally{t.classList.remove("lti-busy")}}))}}function S(t,e){const n=N(()=>e(t.value),1e3);t.oninput=t=>t.inputType&&"insertReplacementText"!==t.inputType?n():n.now(),t.onchange=n.now}const E=t=>/[\s,;:"]/.test(t)?`"${t}"`:String(t),_=t=>t[Math.floor(Math.random()*t.length)],C=t=>t?.some(t=>null!=t&&""!==t),L=t=>{const e=t.filter(t=>null!=t).sort((t,e)=>t-e);return t=>+e[Math.floor((e.length-1)*t)].toPrecision(3)},D=t=>{const e=new Set;for(let n=0;n<30&&e.size<6;n++)e.add(t(n));return[...e]},A=(t,e)=>{if(u(t)){const n=L(t);return _([`${e}over ${n(.5)}`,`${e}under ${n(.5)}`,`${e}at least ${n(.75)}`,`${e}between ${n(.25)} and ${n(.75)}`,`${e}> ${n(.5)}`,`${e}<= ${n(.25)}`,`${e}!= ${n(.5)}`])}const n=[...new Set(t.filter(Boolean))],s=E(_(n)),o=E(_(n));return _([`${e}is ${s}`,`${e}is not ${s}`,`${e}contains ${s}`,`${e}does not contain ${s}`,`${e}is ${s} or ${e}is ${o}`,`${e}== ${s}`,`${e}!= ${s}`])},O=(t,e,n)=>{const s=e.filter(e=>C(t[e])),o=s.filter(e=>u(t[e])),l=s.filter(e=>!u(t[e])),r=e=>{const s=_(e);return A(t[s],`"${n(s)}" `)},a=[o.length&&(()=>r(o)),l.length&&(()=>r(l)),o.length&&l.length&&(()=>`${r(o)}${_([", "," and "])}${r(l)}`)].filter(Boolean);return a.length?D(t=>a[t%a.length]()):[]},j=t=>C(t)?D(e=>e%3==2?(t=>{if(u(t)){const e=L(t);return _([`x > ${e(.25)} && x < ${e(.75)}`,`x < ${e(.25)} || x > ${e(.75)}`])}const e=[...new Set(t.filter(Boolean))],n=JSON.stringify(_(e)),s=JSON.stringify(_(e));return _([`x == ${n} || x == ${s}`,`x != ${n} && x != ${s}`])})(t):A(t,"")):[];let F=0;function z(t,e,n=t){const s=t.ownerDocument,o=m(s,"datalist",{id:"lti-tips-"+ ++F});t.setAttribute("list",o.id),n.after(o);const l=()=>{const t=e();return o.replaceChildren(...t.map(t=>m(s,"option",{value:t}))),t},[r]=l();r&&(t.placeholder=`e.g. ${r}`),t.addEventListener("focus",l)}const R=(t,e,n)=>{n.style.left=n.style.right="";const s=(t.defaultView||window).innerWidth,o=e.closest(".lt-wrap"),l=Math.min(s,o?o.getBoundingClientRect().right:s);n.getBoundingClientRect().right>l-4&&(n.style.left="auto",n.style.right="0")};function T(t,e,n,s){const o=o=>{s.hidden=!o,n.setAttribute("aria-expanded",String(o)),o&&R(t,e,s)};return o(!1),n.onclick=t=>{t.stopPropagation(),o(s.hidden)},n.onkeydown=t=>{"Enter"!==t.key&&" "!==t.key||(t.preventDefault(),n.click())},i(t,"click",t=>{e.contains(t.target)||o(!1)}),i(t,"keydown",t=>{"Escape"===t.key&&o(!1)}),()=>o(!1)}const B=10;function H(t,e,n,s){const o=(t,e)=>+t.toPrecision(e),l=e.bins,r=Math.max(...l),a=m(t,"span",{className:"lti-prof"}),i=l.length?e.top?[e.m>5&&`${e.m+(e.na>0)} distinct`,(e.m>5?"top ":"")+e.top.map(([t,e])=>`${t} (${e})`).join(", "),e.na&&`${e.na} NA`]:"date"===e.kind?[`min ${e.lo}`,`max ${e.hi}`,e.na&&`${Math.round(100*e.na/e.len)}% NA`]:[`min ${o(e.lo,6)}`,`max ${o(e.hi,6)}`,`mean ${o(e.mean,4)}`,e.na&&`${Math.round(100*e.na/e.len)}% NA`]:[],c=(t,e)=>t.map((t,n)=>t||e?`<rect${e} x="${n}" y="${1-t/r}" width=".9" height="${t/r}"/>`:`<line x1="${n}" x2="${n+.9}" y1="1" y2="1"/>`).join(""),u=(t,n)=>{const o=n?.[s]||t?.length<e.len&&e.count?.(t);a.innerHTML=`<svg viewBox="0 0 ${l.length||1} 1" preserveAspectRatio="none">${c(l,"")}${o?c(o,' class="s"'):""}</svg>`};return a.title=i.filter(Boolean).join("; "),n.paints.push(u),u(n.view,n.prof),a}const J=(t,e)=>{if("auto"!==t?.type)return t;return("num"===e.kind||"date"===e.kind?e.m>1&&{type:"range"}:"str"===e.kind&&e.m<=10&&{type:"checklist"})||{type:"text"}},I=t=>t.some;const P="\0NA",U=t=>""===t?"":t===P?"x == null":`x == ${JSON.stringify(String(t))}`,q=t=>{const e=/^\s*x\s*==\s*(?:(['"])([\s\S]*)\1|null)\s*$/.exec(t||"");return e?e[1]?e[2]:P:null},W=(t,e,n,s,o)=>t<=n&&e>=s?"":o?`x >= ${JSON.stringify(o[t])} && x <= ${JSON.stringify(o[e])}`:`x >= ${t} && x <= ${e}`,V=(t,e)=>{const n=/^\s*x\s*>=\s*("[^"]*"|-?[\d.]+)\s*&&\s*x\s*<=\s*("[^"]*"|-?[\d.]+)\s*$/.exec(t||"");if(!n)return null;const s=t=>'"'!==t[0]?parseFloat(t):e?e.indexOf(JSON.parse(t)):NaN,o=[s(n[1]),s(n[2])];return o.some(t=>!isFinite(t)||e&&t<0)?null:o},X=(t,e)=>e.labels?`${e.labels[t[0]]} – ${e.labels[t[1]]}`:`${t[0]} – ${t[1]}`,K=(t,e)=>{if(t.length===e.length)return"";const n=t.map(t=>t===P?null:String(t));return`${JSON.stringify(n)}.includes(x${n.includes(null)?" ?? null":""})`},G=t=>{const e=/^\s*(\[[\s\S]*\])\.includes\(\s*x\s*(?:\?\?\s*null\s*)?\)\s*$/.exec(t||"");if(!e)return null;try{return JSON.parse(e[1]).map(t=>null===t?P:t)}catch(t){return null}};function Q(t,e){if("select"===t.type||"checklist"===t.type){let n=t.choices??e.vals.map(t=>({value:String(t),label:String(t)}));return e.na&&(n=[...n,{value:P,label:"NA"}]),"select"!==t.type||n.some(t=>""===t.value)||(n=[{value:"",label:""},...n]),{...t,choices:n}}if("range"===t.type&&"date"===e.kind){const n=e.vals;return{...t,labels:n,min:0,max:n.length-1,step:1}}let{min:n,max:s,step:o}=t;const l=e.lo??0,r=e.hi??1;null==o&&(o=function(t,e){if(!(t>0&&isFinite(t)))return e?1:.1;const n=t/100,s=Math.pow(10,Math.floor(Math.log10(n))),o=[1,2,5,10].find(t=>t*s>=n)*s;return e?Math.max(1,Math.round(o)):o}((s??r)-(n??l),e.int));const a=t=>Math.round(1e9*t)/1e9;return null==n&&(n=a(Math.floor(l/o)*o)),null==s&&(s=a(Math.ceil(r/o)*o)),{...t,min:n,max:s,step:o}}function Y(t,e,n){const s=e.map(e=>{const n=m(t,"label",{className:"lti-check"}),s=m(t,"input",{type:"checkbox",checked:!0,value:e.value},n);return n.append(e.label),{o:e,box:s,label:n}}),o=()=>n(s.filter(t=>t.box.checked).map(t=>t.o.value));return s.forEach(t=>t.box.onchange=o),{el:s.map(t=>t.label),set:t=>s.forEach(e=>e.box.checked=t.includes(e.o.value))}}function Z(t,e,n){const s=m(t,"span",{className:"lti-chip"});m(t,"span",{className:"lti-chip-name",textContent:e},s);const o=m(t,"span",{className:"lti-chip-cur"},s);return n&&s.append(n),{el:s,mark:t=>s.classList.toggle("lti-on",!!t),summarize:t=>o.textContent=t}}function tt(t,e,n,s){const o=e.min,l=e.max,r=l-o||1,a=e.step||r/100,i=m(t,"div",{className:"lti-slider"}),c=m(t,"div",{className:"lti-slider-fill"},i),u=e=>m(t,"button",{type:"button",className:"lti-thumb",role:"slider","aria-label":e,"aria-valuemin":o,"aria-valuemax":l},i),d=[u("Minimum"),u("Maximum")];let p=[o,l];const f=N(()=>n(p.slice())),h=t=>p[0]!==t[0]||p[1]!==t[1],w=t=>(t-o)/r*100,b=()=>{d.forEach((t,e)=>{t.style.left=w(p[e])+"%",t.setAttribute("aria-valuenow",p[e])}),c.style.left=w(p[0])+"%",c.style.right=100-w(p[1])+"%"},y=(t,e)=>{p[t]=(t=>{const e=Math.round((t-o)/a)*a+o;return Math.min(l,Math.max(o,Math.round(1e6*e)/1e6))})(e),p[0]>p[1]&&(p=[Math.min(...p),Math.max(...p)]),b(),s&&s(p.slice())};return d.forEach((t,e)=>{t.onpointerdown=n=>{t.focus();const s=p.slice();g(n,t=>y(e,(t=>{const e=i.getBoundingClientRect();return o+r*Math.min(1,Math.max(0,(t-e.left)/e.width))})(t.clientX)),()=>h(s)&&f.now())},t.onkeydown=t=>{const n={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[t.key],s=p.slice();if(n)y(e,p[e]+n*a);else if("Home"===t.key)y(e,o);else{if("End"!==t.key)return;y(e,l)}h(s)&&f(),t.preventDefault()}}),b(),{el:i,set:t=>{p=t.slice(),b()}}}function et(t,e,n,s,o){const l=m(t,"span",{className:"lti-pop"}),r=m(t,"button",{type:"button",className:"lti-funnel",title:e,"aria-label":e,"aria-expanded":"false"},l),a=m(t,"div",{className:"lti-pop-panel",hidden:!0},l);n(a);const c=e=>{const n=!a.hidden;a.hidden=!e,r.setAttribute("aria-expanded",String(e)),e?R(t,o||l,a):n&&s&&s()},u=o||l;return u.onclick=t=>{a.contains(t.target)||c(a.hidden)},i(t,"pointerdown",t=>{u.contains(t.target)||c(!1)}),i(t,"keydown",t=>{"Escape"===t.key&&c(!1)}),l}const nt={select:{describe:(t,e)=>{const n=q(t);if(null==n)return t?"⋯":"";const s=e.choices.find(t=>t.value===n);return s?s.label:n},init:t=>U(t.selected??""),parse:q,build:(t,e,n)=>{const s=function(t,e,n){const s=m(t,"select",{className:"lti-filter-pick"});return e.forEach(e=>m(t,"option",{value:e.value,textContent:e.label},s)),s.onchange=()=>n(s.value),{el:s,set:t=>s.value=t}}(t,e.choices,t=>n(U(t),o)),o={el:s.el,reflect:t=>{const e=q(t);s.set(null==e?"":e)}};return o}},range:{describe:(t,e)=>{const n=V(t,e.labels);return n?X(n,e):t?"⋯":""},init:t=>t.value?W(t.value[0],t.value[1],t.min,t.max,t.labels):"",parse:(t,e)=>V(t,e.labels),build:(t,e,n)=>{const s=m(t,"span",{className:"lti-slider-out"}),o=t=>s.textContent=X(t,e),l=tt(t,e,t=>{o(t),(t=>{n(W(t[0],t[1],e.min,e.max,e.labels),r)})(t)},o),r={el:[l.el,s],reflect:t=>{const n=V(t,e.labels)||[e.min,e.max];l.set(n),o(n)}};return r}},text:{describe:t=>t,init:()=>"",parse:t=>t,build:()=>({el:[],reflect:()=>{}})},checklist:{describe:(t,e)=>{const n=G(t);if(null==n)return t?"⋯":"";const s=e.choices.filter(t=>n.includes(t.value)).map(t=>t.label);return s.length<=2?s.join(", "):`${s.length} selected`},init:t=>K([].concat(t.selected??t.choices.map(t=>t.value)),t.choices),parse:G,build:(t,e,n)=>{const s=e.choices.map(t=>t.value),o=Y(t,e.choices,t=>n(K(t,e.choices),l)),l={el:o.el,reflect:t=>{const e=G(t);o.set(null==e?s:e)}};return l}}};function st(t,e,s,o,l,r,a,i){const c=Q(s,o(e)),u=nt[c.type],d=[];let p=()=>{},f=()=>{},h=null;const g=(t,n)=>{t?l.filters[e]=t:delete l.filters[e],r();const s=l.filters[e]||"";d.forEach(t=>t!==n&&t.reflect(s)),h&&(h.hidden=!!s&&null==u.parse(s,c)),p(s)},w=a&&Z(t,a),b=et(t,`Filter ${c.label||e}`,s=>{const r=i&&H(t,o(e),l,e);if(r&&s.append(r),!1!==c.box){const l=s.appendChild(v(t,`${c.label||e} filter expression`,$)),r={reflect:e=>{t.activeElement!==l&&(l.value=e)}},a=m(t,"div",{className:"lti-nl"},s);d.push(r),z(l,()=>j(o(e).vals)),S(l,t=>{const s=n.parse(t,{},e),o=n.expr(s,e);a.textContent=o&&n.parsed(s)?n.text(s,()=>null):"",g(o??t.trim(),r)})}const a=u.build(t,c,g);d.push(a),h=m(t,"div",{className:"lti-widget"},s),h.append(...[].concat(a.el)),g(u.init(c),null)},()=>f(),w&&w.el);let y=b;return w?(w.el.append(b),y=w.el,p=w.mark,f=()=>w.summarize(u.describe(l.filters[e]||"",c))):p=t=>y.classList.toggle("lti-on",!!t),p(l.filters[e]||""),f(),y}const ot=(t,n)=>{if(n?.interactive&&!t.dataset.ltiOn){if(n.interactive.download&&!e.plugins.export&&"complete"!==document.readyState)return addEventListener("load",()=>ot(t,n),{once:!0});t.dataset.ltiOn="1",x(t,n)}};e.plugins.interactive={matcher:w,computeView:b,pageSlice:y,enhance:x},e.ui=Object.assign(e.ui||{},{popover:et,checklist:Y,chip:Z}),e.onMount.push(ot),"undefined"!=typeof document&&a(document,".lt-table").forEach(t=>ot(t,t._ltSpec))})("undefined"!=typeof window?window:globalThis);
+</script></details>
 </div>
 <div class="section level2">
 <h2 id="terms">Terms<a class="anchor" aria-label="anchor" href="#terms"></a>

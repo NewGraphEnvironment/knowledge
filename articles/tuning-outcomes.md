@@ -34,18 +34,34 @@ maps across the watershed groups `link` models the species in.
 
 | species and stage | `link`’s habitat definition | tuned habitat definition | km under `link`’s | km tuned | change | beat `link`’s on groups left out | grade |
 |:---|:---|:---|---:|---:|---:|:---|:---|
-| bull trout rearing | is at least 1.5 m wide, no steeper than 10.5 % | carries at least 0.35 m³/s, no steeper than 10.5 % | 248,016 | 141,049 | -43 % | yes | published |
-| bull trout spawning | is at least 2 m wide, no steeper than 5.49 % | is at least 2 m wide, no steeper than 25 %; a smaller stream also counts if it passes the slope test and a river carrying at least 1 m³/s lies within 500 m downstream | 134,200 | 221,448 | +65 % | yes | published |
-| chinook rearing | is at least 1.5 m wide, no steeper than 5.49 % | carries at least 0.75 m³/s, no steeper than 9 %; a smaller stream also counts if it passes the slope test and a river carrying at least 3 m³/s lies within 1 km downstream | 104,751 | 87,606 | -16 % | yes | published |
-| coho rearing | is at least 1.5 m wide, no steeper than 5.49 % | carries at least 0.1 m³/s, no steeper than 5.49 %; a smaller stream also counts if it passes the slope test and a river carrying at least 3 m³/s lies within 2 km downstream | 90,350 | 88,006 | -3 % | yes | withheld |
-| grayling rearing | is at least 1.5 m wide, no steeper than 3.49 % | is at least 1.5 m wide, no steeper than 5.49 % | 78,208 | 87,066 | +11 % | no | published |
-| steelhead rearing | is at least 1.5 m wide, no steeper than 8.49 % | carries at least 0.5 m³/s, no steeper than 8.49 %; a smaller stream also counts if it passes the slope test and a river carrying at least 1 m³/s lies within 250 m downstream | 84,880 | 70,007 | -18 % | no | published |
-| westslope cutthroat trout rearing | is at least 1.5 m wide, no steeper than 8.49 % | carries at least 0.03 m³/s, no steeper than 25 % | 20,613 | 24,416 | +18 % | no | withheld |
-|  “Beat `link`’s on groups left out”: choosing a definition from the records on four of five sets of watershed groups, then scoring the choice on the fifth, scores better summed over the five than `link`’s definition does. “Grade”: the use to expect on each stretch of stream, published only where the model behind it predicts what the tuning scores (the catch for rearing, spawner evidence for spawning) on groups left out better than no habitat definition at all. For chinook rearing the km under `link`’s also count lines drawn through wetlands within 1 km of a large river, an allowance none of the tuning’s candidates carries. |  |  |  |  |  |  |  |
+| bull trout rearing | ≥ 1.5 m wide, ≤ 10.5 % | ≥ 0.35 m³/s, ≤ 10.5 % | 248,016 | 141,049 | -43 % | yes | published |
+| bull trout spawning | ≥ 2 m wide, ≤ 5.49 % | ≥ 2 m wide, ≤ 25 %; or ≤ 25 % above a ≥ 1 m³/s river within 500 m | 134,200 | 221,448 | +65 % | yes | published |
+| chinook rearing | ≥ 1.5 m wide, ≤ 5.49 % | ≥ 0.75 m³/s, ≤ 9 %; or ≤ 9 % above a ≥ 3 m³/s river within 1 km | 104,751 | 87,606 | -16 % | yes | published |
+| coho rearing | ≥ 1.5 m wide, ≤ 5.49 % | ≥ 0.1 m³/s, ≤ 5.49 %; or ≤ 5.49 % above a ≥ 3 m³/s river within 2 km | 90,350 | 88,006 | -3 % | yes | withheld |
+| grayling rearing | ≥ 1.5 m wide, ≤ 3.49 % | ≥ 1.5 m wide, ≤ 5.49 % | 78,208 | 87,066 | +11 % | no | published |
+| steelhead rearing | ≥ 1.5 m wide, ≤ 8.49 % | ≥ 0.5 m³/s, ≤ 8.49 %; or ≤ 8.49 % above a ≥ 1 m³/s river within 250 m | 84,880 | 70,007 | -18 % | no | published |
+| westslope cutthroat trout rearing | ≥ 1.5 m wide, ≤ 8.49 % | ≥ 0.03 m³/s, ≤ 25 % | 20,613 | 24,416 | +18 % | no | withheld |
 
 Each tuned habitat definition beside `link`’s at version 0.78.1. {.table
-.table
-style="font-size: 13px; width: auto !important; margin-left: auto; margin-right: auto;border-bottom: 0;"}
+.chf-kable .table .table-condensed .table-responsive
+style="font-size: 13px; margin-left: auto; margin-right: auto;"}
+
+How to read a definition: a stream counts if it is at least the size
+given first and no steeper than the slope limit after it. A size in
+metres is the channel’s width, and a size in m³/s is the stream’s
+average flow over the year. After “or”, a smaller stream also counts if
+it is no steeper than the limit and a river of at least the flow given
+lies downstream within the distance given.
+
+“Beat `link`’s on groups left out”: choosing a definition from the
+records on four of five sets of watershed groups, then scoring the
+choice on the fifth, scores better summed over the five than `link`’s
+definition does. “Grade”: the use to expect on each stretch of stream,
+published only where the model behind it predicts what the tuning scores
+(the catch for rearing, spawner evidence for spawning) on groups left
+out better than no habitat definition at all. For chinook rearing the km
+under `link`’s also count lines drawn through wetlands within 1 km of a
+large river, an allowance none of the tuning’s candidates carries.
 
 The table’s habitat definitions are the tuning’s. `link` keeps its
 habitat definitions in named configurations: `default`, the one the

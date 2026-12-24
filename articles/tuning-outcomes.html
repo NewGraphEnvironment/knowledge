@@ -62,7 +62,8 @@
 
 
 
-<script src="tuning-outcomes_files/kePrint-0.0.1/kePrint.js"></script><link href="tuning-outcomes_files/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="tuning-outcomes_files/chef-kable-0.4.4/chf_kable.css" rel="stylesheet">
+<script src="tuning-outcomes_files/chef-kable-0.4.4/chf_kable.js"></script><script src="tuning-outcomes_files/kePrint-0.0.1/kePrint.js"></script><link href="tuning-outcomes_files/lightable-0.0.1/lightable.css" rel="stylesheet">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>What the tuning changed in each fish habitat definition</h1>
@@ -103,8 +104,8 @@ habitat definition at version 0.78.1, the one the tuning was compared
 with. The habitat is the kilometres of stream on <code>link</code>’s
 minimal network that each definition maps across the watershed groups
 <code>link</code> models the species in.</p>
-<table class="table table" style="font-size: 13px; width: auto !important; margin-left: auto; margin-right: auto;border-bottom: 0;">
-<caption style="font-size: initial !important;">
+<table class="table chf-kable table table-condensed table-responsive" style="font-size: 13px; margin-left: auto; margin-right: auto;">
+<caption style="caption-side: top; font-size: initial !important;">
 Each tuned habitat definition beside <code>link</code>’s at version
 0.78.1.
 </caption>
@@ -139,11 +140,11 @@ grade
 <td style="text-align:left;">
 bull trout rearing
 </td>
-<td style="text-align:left;">
-is at least 1.5 m wide, no steeper than 10.5 %
+<td style="text-align:left;min-width: 180px; ">
+≥ 1.5 m wide, ≤ 10.5 %
 </td>
-<td style="text-align:left;">
-carries at least 0.35 m³/s, no steeper than 10.5 %
+<td style="text-align:left;min-width: 180px; ">
+≥ 0.35 m³/s, ≤ 10.5 %
 </td>
 <td style="text-align:right;">
 248,016
@@ -165,13 +166,11 @@ published
 <td style="text-align:left;">
 bull trout spawning
 </td>
-<td style="text-align:left;">
-is at least 2 m wide, no steeper than 5.49 %
+<td style="text-align:left;min-width: 180px; ">
+≥ 2 m wide, ≤ 5.49 %
 </td>
-<td style="text-align:left;">
-is at least 2 m wide, no steeper than 25 %; a smaller stream also counts
-if it passes the slope test and a river carrying at least 1 m³/s lies
-within 500 m downstream
+<td style="text-align:left;min-width: 180px; ">
+≥ 2 m wide, ≤ 25 %; or ≤ 25 % above a ≥ 1 m³/s river within 500 m
 </td>
 <td style="text-align:right;">
 134,200
@@ -193,13 +192,11 @@ published
 <td style="text-align:left;">
 chinook rearing
 </td>
-<td style="text-align:left;">
-is at least 1.5 m wide, no steeper than 5.49 %
+<td style="text-align:left;min-width: 180px; ">
+≥ 1.5 m wide, ≤ 5.49 %
 </td>
-<td style="text-align:left;">
-carries at least 0.75 m³/s, no steeper than 9 %; a smaller stream also
-counts if it passes the slope test and a river carrying at least 3 m³/s
-lies within 1 km downstream
+<td style="text-align:left;min-width: 180px; ">
+≥ 0.75 m³/s, ≤ 9 %; or ≤ 9 % above a ≥ 3 m³/s river within 1 km
 </td>
 <td style="text-align:right;">
 104,751
@@ -221,13 +218,11 @@ published
 <td style="text-align:left;">
 coho rearing
 </td>
-<td style="text-align:left;">
-is at least 1.5 m wide, no steeper than 5.49 %
+<td style="text-align:left;min-width: 180px; ">
+≥ 1.5 m wide, ≤ 5.49 %
 </td>
-<td style="text-align:left;">
-carries at least 0.1 m³/s, no steeper than 5.49 %; a smaller stream also
-counts if it passes the slope test and a river carrying at least 3 m³/s
-lies within 2 km downstream
+<td style="text-align:left;min-width: 180px; ">
+≥ 0.1 m³/s, ≤ 5.49 %; or ≤ 5.49 % above a ≥ 3 m³/s river within 2 km
 </td>
 <td style="text-align:right;">
 90,350
@@ -249,11 +244,11 @@ withheld
 <td style="text-align:left;">
 grayling rearing
 </td>
-<td style="text-align:left;">
-is at least 1.5 m wide, no steeper than 3.49 %
+<td style="text-align:left;min-width: 180px; ">
+≥ 1.5 m wide, ≤ 3.49 %
 </td>
-<td style="text-align:left;">
-is at least 1.5 m wide, no steeper than 5.49 %
+<td style="text-align:left;min-width: 180px; ">
+≥ 1.5 m wide, ≤ 5.49 %
 </td>
 <td style="text-align:right;">
 78,208
@@ -275,13 +270,11 @@ published
 <td style="text-align:left;">
 steelhead rearing
 </td>
-<td style="text-align:left;">
-is at least 1.5 m wide, no steeper than 8.49 %
+<td style="text-align:left;min-width: 180px; ">
+≥ 1.5 m wide, ≤ 8.49 %
 </td>
-<td style="text-align:left;">
-carries at least 0.5 m³/s, no steeper than 8.49 %; a smaller stream also
-counts if it passes the slope test and a river carrying at least 1 m³/s
-lies within 250 m downstream
+<td style="text-align:left;min-width: 180px; ">
+≥ 0.5 m³/s, ≤ 8.49 %; or ≤ 8.49 % above a ≥ 1 m³/s river within 250 m
 </td>
 <td style="text-align:right;">
 84,880
@@ -303,11 +296,11 @@ published
 <td style="text-align:left;">
 westslope cutthroat trout rearing
 </td>
-<td style="text-align:left;">
-is at least 1.5 m wide, no steeper than 8.49 %
+<td style="text-align:left;min-width: 180px; ">
+≥ 1.5 m wide, ≤ 8.49 %
 </td>
-<td style="text-align:left;">
-carries at least 0.03 m³/s, no steeper than 25 %
+<td style="text-align:left;min-width: 180px; ">
+≥ 0.03 m³/s, ≤ 25 %
 </td>
 <td style="text-align:right;">
 20,613
@@ -326,21 +319,23 @@ withheld
 </td>
 </tr>
 </tbody>
-<tfoot><tr>
-<td style="padding: 0; " colspan="100%">
-<sup></sup> “Beat <code>link</code>’s on groups left out”: choosing a
-definition from the records on four of five sets of watershed groups,
-then scoring the choice on the fifth, scores better summed over the five
-than <code>link</code>’s definition does. “Grade”: the use to expect on
-each stretch of stream, published only where the model behind it
-predicts what the tuning scores (the catch for rearing, spawner evidence
-for spawning) on groups left out better than no habitat definition at
-all. For chinook rearing the km under <code>link</code>’s also count
-lines drawn through wetlands within 1 km of a large river, an allowance
-none of the tuning’s candidates carries.
-</td>
-</tr></tfoot>
 </table>
+<p>How to read a definition: a stream counts if it is at least the size
+given first and no steeper than the slope limit after it. A size in
+metres is the channel’s width, and a size in m³/s is the stream’s
+average flow over the year. After “or”, a smaller stream also counts if
+it is no steeper than the limit and a river of at least the flow given
+lies downstream within the distance given.</p>
+<p>“Beat <code>link</code>’s on groups left out”: choosing a definition
+from the records on four of five sets of watershed groups, then scoring
+the choice on the fifth, scores better summed over the five than
+<code>link</code>’s definition does. “Grade”: the use to expect on each
+stretch of stream, published only where the model behind it predicts
+what the tuning scores (the catch for rearing, spawner evidence for
+spawning) on groups left out better than no habitat definition at all.
+For chinook rearing the km under <code>link</code>’s also count lines
+drawn through wetlands within 1 km of a large river, an allowance none
+of the tuning’s candidates carries.</p>
 <p>The table’s habitat definitions are the tuning’s. <code>link</code>
 keeps its habitat definitions in named configurations:
 <code>default</code>, the one the table compares against, and
