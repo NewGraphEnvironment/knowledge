@@ -106,3 +106,9 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 510-backlog-move-66-the-
   both with no hits.
 - Next: Phase 4's research files, then Phase 5's closing run and `NEWS.md`. An open pull request (#514) also edits `CLAUDE.md`,
   `NEWS.md` and `scripts/README.md`; whichever merges second brings `main` in.
+
+## Phases 2 and 3 closed, 2026-12-23
+- The workflow run 51494765377 on the branch: the `pdf-tests` job passed, and its step fails on a skip, so both PDF tests ran.
+- Every added or changed row read again against its page. One note reworded: Brett's Figure 26 plots times near 1,000 minutes, so
+  row 630 says he tabulates no limit for that time.
+- Full run on the changed table: exit 0, 1,310 rows, the three Brett rows verified (two by OCR, one by text).

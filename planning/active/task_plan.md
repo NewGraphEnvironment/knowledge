@@ -63,7 +63,7 @@ Mechanism, decided while planning (2026-12-23); the issue leaves nothing for the
       file, failing on no tests, a failure, an error or a skip
 - [x] The file's opening comment says why the job is here and not in the shared workflow
 - [x] Run the job's R step locally, once as it is and once with `pdftotext` off the path, which must fail
-- [ ] Push the branch and run the workflow on it (`workflow_dispatch`), and read the job's log: the two PDF tests ran on
+- [x] Push the branch and run the workflow on it (`workflow_dispatch`), and read the job's log: the two PDF tests ran on
       the runner's older poppler. If that one keeps the hyphen, the test's assumption is what is wrong: report it and
       fix the assertion, never skip the test
 
@@ -86,8 +86,8 @@ Mechanism, decided while planning (2026-12-23); the issue leaves nothing for the
       sentence of that page and not part of the row's quote, that its "9 out of the 13 years" at or under 1.1 m³/s is 8 at the gauge (08EE003, 1989 reads 1.1007), as `research/segment_low_flow.md` says
 - [x] The dropped-hyphen sentence in the notes of 194, 195, 199, 200 and 1274
 - [x] Check no edited row is pinned: the baselines register and the tuning blocks cite none of them (read 2026-12-23)
-- [ ] An audit of meaning over every row added or changed, each against its page, before the commit
-- [ ] A full `0280` run on the changed table, `LOG=` in scratch, exit 0, before the commit
+- [x] An audit of meaning over every row added or changed, each against its page, before the commit
+- [x] A full `0280` run on the changed table, `LOG=` in scratch, exit 0, before the commit
 
 ## Phase 4: The research files (#493, #492)
 
