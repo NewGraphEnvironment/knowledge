@@ -115,3 +115,9 @@ mandate; the merge stays with me.
   place names are capitalised, and the rendered article's Hooft reference reads right.
 - `peace`, `habitat_modelling` and `fraser` pulled into `data/rag/`, md5s equal the bucket's.
 - Next: `0280`'s result, the three updates and pushes, the key map, the members lists; and merge main (0.21.2 released).
+
+- `0280`: every evidence, registry and research quote verified (1,307 rows, 117 and 703 quotes).
+- Store updates, each drop a merged copy: `peace` 115 to 116 documents (1 added, 0 dropped), `habitat_modelling` 521 to 521
+  (2 and 2), `fraser` 322 to 320 (3 and 5). The moved documents come back under their kept keys.
+- Tests: 78 jobs, 3,774 expectations, 0 failed. Public sweep: no hits. `/code-check branch` round 1 is running.
+- Next: push the three stores, `store_key_map.R`, `0154`, the later review rounds, archive, PR.

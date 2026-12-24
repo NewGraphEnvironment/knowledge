@@ -118,24 +118,24 @@ Answered in #511's body, "Answered at the plan gate, 2026-12-24".
       row is undecided, and `--check` passes
 - [x] Rerun `data-raw/vignette_bib.R` and commit `vignettes/planning-method.bib` alone; render the article and read the
       Hooft reference in the page
-- [ ] Run `0280` before any push: every evidence row's key still names one live item whose PDF holds its quote (five of the
+- [x] Run `0280` before any push: every evidence row's key still names one live item whose PDF holds its quote (five of the
       106 groups have a copy an evidence row cites)
-- [ ] Check Phase 2's list of stores against the keys the live runs printed. `peace` and `habitat_modelling` are on it
+- [x] Check Phase 2's list of stores against the keys the live runs printed. `peace` and `habitat_modelling` are on it
       whatever batch 86 does
-- [ ] For each: pull the bucket's copy into this checkout's own `data/rag/`, `0150 ACTION=update` with its whole build
+- [x] For each: pull the bucket's copy into this checkout's own `data/rag/`, `0150 ACTION=update` with its whole build
       list, and read every document it dropped against the merges before the push
-- [ ] Before the push, query `peace` for the Missinka River inventory and for the lake inventory, and `habitat_modelling`
+- [x] Before the push, query `peace` for the Missinka River inventory and for the lake inventory, and `habitat_modelling`
       for the Okanagan chinook assessment: each comes back under its own key
 - [ ] `0150 ACTION=push CONFIRM=TRUE` once per store, reading each result (decision 3: unattended)
 - [ ] If `fraser` changed: `data-raw/store_key_map.R`, then `0154`, and commit both tables
-- [ ] The members lists: in `data/peace_members.csv` a row for the lake inventory, and the Missinka report's own `source`,
+- [x] The members lists: in `data/peace_members.csv` a row for the lake inventory, and the Missinka report's own `source`,
       which names the lake's file today; and the kept key wherever a list held a trashed one
 
 ## Phase 5: The record
 
-- [ ] `research/zotero_libraries.md`: the Missinka record, the two filed items and what the duplicates came to; its
+- [x] `research/zotero_libraries.md`: the Missinka record, the two filed items and what the duplicates came to; its
       statements that #477 is still to come are revised
-- [ ] `CLAUDE.md` and `scripts/README.md` where they describe `base_attachment_path()` or the merged records, and the new groups table; `NEWS.md`
+- [x] `CLAUDE.md` and `scripts/README.md` where they describe `base_attachment_path()` or the merged records, and the new groups table; `NEWS.md`
 - [ ] The public sweep on the tree and the branch's commit messages
 - [ ] Tick the plan boxes in the bodies of #477, #482, #483, #484 and #495; #482 stays open, with what is left, unless
       every group was settled
