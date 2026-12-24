@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.21.3
 
 - The evidence gate, `scripts/0280-literature-verify.R`, says why it
   could not read a PDF
