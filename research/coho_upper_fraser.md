@@ -218,11 +218,11 @@ The seven groups in question:
 - **The four other groups in the range with records here have surveys in two or more years:** BLAR (the West Road River,
   1996 and 1999), COTR (2001 and 2014), LCHL (1984 and 1996) and NECR (1978 and 2010). COTR's third survey is known only by
   its report's date, 1996, so it is not counted. The West Road's 1999 entry has the same 0 as the Nazko's.
-- **Two rivers' counts cross groups, and no answer turns on either.** DFO does not say where on the West Road its counts
-  were made. They are read as BLAR's, because coho must pass its lower 151 km, in BLAR, to reach the rest, in EUCL. No
-  record is placed in EUCL, so it stays out. BLAR is already in the range and would stay in without them. DFO's 2004
-  record of coho in the Nechako has the same gap. On the same reading it is LCHL's, which passes without it, and not
-  CHES's, which lies above LCHL and NECR on the river.
+- **EUCL stays out on how the West Road counts are read.** DFO does not say where on the river it made them. They are
+  read as BLAR's, because coho must pass the river's lower 151 km, in BLAR, to reach the rest, in EUCL. If both the 1996
+  and 1999 counts were made in EUCL, it would have surveys in two years and come in.
+- **The Nechako's 2004 count changes no answer.** DFO does not say where on that river it was made either. It is one
+  year, and no group on the river needs just one more: LCHL and NECR pass without it, and CHES and LNRS have no other.
 - **LTRE and MIDR stay out.** DFO's 2020 map names coho seen in Kuzkwa River (LTRE) and Kazchek Creek (MIDR), with no
   source found behind either.
 
