@@ -80,7 +80,7 @@ Built by pkgdown from the branch and measured in headless Chrome, beside the "be
 - All 14 definitions of the outcomes table and 18 of the picks table say what the sentence in the same cell said, and
   every other cell of the two tables is unchanged.
 - The text and attribute comparison shows only the three tables, their notes and the sentence above the settings fold.
-  The settings' 20 issue links left with their column, and one link to the settings file came in.
+  The settings' 20 issue links became plain text, and one link to the settings file came in.
 - The settings table's filters, pager and CSV work. The filter's checklist and the CSV carry a cell's HTML, not its words
   (NewGraphEnvironment/chef#115), so the CSV's setting column holds `<code>` tags. With one row left a filter's box is
   cut off at the table's bottom, because pkgdown makes the table a scrolling block (NewGraphEnvironment/chef#116).
