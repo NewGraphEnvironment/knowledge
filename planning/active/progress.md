@@ -111,7 +111,7 @@ mandate; the merge stays with me.
 
 ## Phase 4, 2026-12-24 (in progress)
 
-- Triage rerun: 0 undecided, `RZ4AH385` and `8D6IEC4I` present and same. `planning-method.bib` rewritten; the article's
-  Hooft reference reads "787 Locations".
+- Triage rerun: 0 undecided, `RZ4AH385` and `8D6IEC4I` present and same. `planning-method.bib` rewritten; the title's
+  place names are capitalised, and the rendered article's Hooft reference reads right.
 - `peace`, `habitat_modelling` and `fraser` pulled into `data/rag/`, md5s equal the bucket's.
 - Next: `0280`'s result, the three updates and pushes, the key map, the members lists; and merge main (0.21.2 released).

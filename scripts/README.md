@@ -195,6 +195,8 @@ data-raw/store_key_map.R  read fraser's documents from its item record, with eac
       (copy each `merge` item, upload the files a `present` item's central copy lacks, file a central copy in a
        collection, #251, #313; --only naming the rows to run, since the retired groups' rows fail here; run where
        Zotero holds their libraries, then data-raw/zotero_library_triage.py once Zotero has synced)
+      data-raw/zotero_duplicate_groups.py lists the central records that look like one work, and exits 1 on a group a
+      store reads that data/zotero_duplicate_groups.csv gives no verdict (--detail prints titles, to the terminal only, #482)
 0150  ACTION=build STORE=habitat_modelling COLLECTIONS="U9ZCZ6RN,RXNFPBPH,VHWEK6RE,GELFSUTU,9U54XAND,SW2RXUJC,DQP29KU7,X29BX4U8,W4425VK5,545K8HP4,ZPUIT73I,RFMHD7P5"
       (habitat_modelling, chinook, bull_trout, grayling, species, temperature, wedzin_kwa_chinook, hydrology, the
       two salmon collections, coho (#284) and sockeye_kokanee (#304), by key)            then ACTION=push
@@ -702,7 +704,7 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   A member whose group copy lacks a PDF gets one uploaded from any local library, with three limits:
   - only from an item with the same title, because citation keys are not unique across libraries;
   - linked files from the old Windows machine (`D:\...\storage\...`) are rebased onto Zotero's
-    `baseAttachmentPath`;
+    `baseAttachmentPath`, read from the profile `profiles.ini` marks as default (#484);
   - a PDF counts only when the server has its md5.
 
   A failed upload leaves nothing behind (`0153`'s `upload()` trashes the attachment it created, #286), and a run that

@@ -1,3 +1,8 @@
+# knowledge (development version)
+
+* The central Zotero library holds one record for each of 23 works it held two or three times, and the record of the Missinka River fish inventory holds that report instead of a lake inventory from the same project (#477, #482). No citation key changed. `data/zotero_duplicate_groups.csv` gives the verdict on each of the 39 groups of look-alike records a search store reads, and `data-raw/zotero_duplicate_groups.py` lists them; the other 67 groups are #521.
+* `0270` finds linked Zotero files through the profile Zotero marks as default, where it took the first profile in the folder (#484).
+
 # knowledge 0.21.2
 
 * The fish records are published as `knowledge/fdis/v3` (#219), the evidence the published habitat tuning was graded on, which the already-public thresholds name as their evidence. Its 16 tables carry a manifest and a provenance receipt, and each table's rows match the earlier local write. Beside the visit tables, the set carries the electrofishing passes and the counts by age code. `v2` stays as published for the scripts frozen on it. The bucket's FDIS README gains v3's paragraph.
