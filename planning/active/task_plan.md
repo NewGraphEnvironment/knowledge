@@ -27,25 +27,25 @@ Drafted 2026-12-23 with no plan gate in this pane; the mechanism choices are the
 
 ## Phase 1: The scorer's workers run the loaded code
 
-- [ ] `tests/testthat/test-tune_score.R`, first and seen to fail on the present code: with `.tune_group_dev()` mocked in
+- [x] `tests/testthat/test-tune_score.R`, first and seen to fail on the present code: with `.tune_group_dev()` mocked in
   the loaded namespace to return 1 per visit, a two-worker score equals the serial score and its `dev_heldout` is the
   number of visits; the same with `.tune_glm_fe()` mocked to a solver whose rule coefficient is 0. The mocks return
   values and never stop: the no-rule model is scored in the main process, so a mock that stops would raise there on the
   present code too and the test would pass for the wrong reason.
-- [ ] In the same file: every name of this package in the bodies and the default arguments of the functions sent is itself
+- [x] In the same file: every name of this package in the bodies and the default arguments of the functions sent is itself
   one of those sent, the list read from the builder's environment, so a new helper that is not sent fails here (review:
   defaults too, and no second typed list).
-- [ ] See the mock tests fail twice on the present code: under `load_all()`, and against an installed copy of the present
+- [x] See the mock tests fail twice on the present code: under `load_all()`, and against an installed copy of the present
   code in a scratch library (`testthat::test_file(package = "knowledge", load_package = "installed")`), as `R CMD check`
   runs them (review). With no installed copy the old code passes, because the exported copies are then reached: say so in
   a comment, and never read a pass there as the fix.
-- [ ] `R/tune_score.R`: an internal builder returns `.tune_score_one()` in an environment holding it,
+- [x] `R/tune_score.R`: an internal builder returns `.tune_score_one()` in an environment holding it,
   `.tune_group_dev()` and `.tune_glm_fe()`, each re-pointed at that environment, parent `globalenv()`;
   `.tune_score_wsg()` hands that to `parLapply()`, and `clusterExport()` goes. Correct the comment there ("a worker loads
   no package") and the one in the test file.
-- [ ] `research/bayesian_alignment.md`: run `Rscript data-raw/bayesian_alignment_check.R` and move every `file:line` it
+- [x] `research/bayesian_alignment.md`: run `Rscript data-raw/bayesian_alignment_check.R` and move every `file:line` it
   reports (which rows depends on where the builder sits), then run it again; commit the passing log.
-- [ ] The three test files that score (`test-tune_score.R`, `test-tune_run.R`, `test-tune_smoke.R`) and
+- [x] The three test files that score (`test-tune_score.R`, `test-tune_run.R`, `test-tune_smoke.R`) and
   `test-settings-register.R`, run side by side.
 
 ## Phase 2: The other clusters

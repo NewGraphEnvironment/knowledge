@@ -84,3 +84,11 @@ mandate; the merge stays with me.
 ```
 
 built on 2026-12-24 by the plan session: PLAN-GATE pass 496-tuning-the-scorer-s-parallel-workers-run base=main sha=2c213089d5b065ddf1f58e863ca96d9f2b80a12a n=496
+
+## Phase 1, 2026-12-24
+
+- Completed: the scorer's workers get `.tune_score_one()` and its two helpers in one environment (`.tune_score_worker()`);
+  the two mock tests failed on the code before it, loaded over installed 0.19.0 and against an installed copy of 0.21.0,
+  and pass both ways after; two cited lines of `research/bayesian_alignment.md` moved, its check passes
+- The scoring, smoke, run, settings and compare tests: 680 expectations, 0 failed
+- Next: Phase 2
