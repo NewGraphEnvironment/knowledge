@@ -16,10 +16,10 @@ Drafted 2026-12-23 with no plan gate in this pane; the mechanism choices are the
   being read from the installed package. Passing helpers as arguments, as `R/link_walks.R` does, would change
   `.tune_score_one()`'s signature and its serial callers for the same result.
 - **No published or past run needs rescoring, so the backlog's gate ("rescore it, or leave it to move 65") does not
-  arise.** Which version was installed for a past run cannot be shown. What its workers computed can: each tuning run
-  scores a few rules in the main process, with the checkout's code, before its workers score them again, and the two
-  agree exactly in every committed run (findings, "What the workers ran"; the plan review asked for more than the
-  solver's history).
+  arise.** Which version was installed for a past run cannot be shown. For the published run and the others whose tables
+  were committed from 2026-10-24, what their workers computed can: each scored a few rules in the main process, with the
+  checkout's code, before its workers scored them again, and the two agree exactly. The rest are taken one by one
+  (findings, "What the workers ran"; the plan review asked for more than the solver's history).
 - **The other clusters are read, not edited.** None looks up a name of this package on a worker (findings, "The other
   clusters"). Tests hold the package's own ones to that.
 - **No tuning run is made.** The plan first had #203's harness rerun on five keys; the review showed it would match with

@@ -12,7 +12,7 @@
 #       per fold, which nesting does not change, against the same.
 #   (c) #91'S SNAP LIMIT (2026-10-27, no smoke run). The chosen cell (200 m, 500 m), for both keys, against the
 #       Atlas-gradient tables committed that day, which (a) covers: the pick and every rule in the region.
-# A run that (a) to (c) do not reach is accounted for in #496's archive (planning/archive/).
+# The other parallel runs, and why each stands or does not matter, are listed in #496's archive (planning/archive/).
 #
 # INPUT:  git history of data/tune/{,grad_fwa/}<key>_{smoke,tune}.csv and data/tune/<key>_honest.csv (a full clone; (b)
 #         and (c) read the commit their run was measured beside, so a later promotion does not move them);

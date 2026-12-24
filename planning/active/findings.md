@@ -32,7 +32,7 @@ from a checkout with the prior (`fa638f24`, 2026-10-23 14:20, or later):
 | installed version | what the workers ran |
 |---|---|
 | none, or before `84c3c785` (2026-10-22 18:26) | the checkout's helpers |
-| `84c3c785` to before `8a204611` (2026-10-23 11:16) | the checkout's solver with an older `.tune_group_dev()`: a silent mix. On the published bull trout rearing records it scores 151 to 158 too high on the three rules tried; on chinook, grayling and steelhead rearing it changes nothing |
+| `84c3c785` to before `8a204611` (2026-10-23 11:16) | the checkout's solver with an older `.tune_group_dev()`: a silent mix. Tried on the published records with no rule, `default` and the published pick, their size and gradient limits only: bull trout rearing scores 151 to 158 too high; chinook, grayling and steelhead rearing do not change; the other three keys were not tried |
 | `8a204611` to before `9d8f1369` (2026-10-23 13:35) | the checkout's solver and today's `.tune_group_dev()`: today's numbers |
 | `9d8f1369` to before `fa638f24` | stops: "unused argument (ridge = ridge)" |
 | `fa638f24` or later, before `823bf2eb` | today's numbers: the changes between are a `stats::` prefix and the fall-back columns' names |
@@ -67,7 +67,10 @@ Bull trout rearing is in each, the key an older helper would have moved.
 | #120's setups, #158's and #165's second-database runs | the solver table above; #158 reproduced the published run of its day |
 | #474's DEV runs | the branch was installed for the workers, and shown |
 | 2026-10-17 to 10-19, the 30 % ladder `data/tune/grad_ext/` (#67) among them | `.tune_score_one()` then called no function of this package |
-| 2026-10-22 and 10-23, before the prior | not shown, and nothing rests on them: their tables were replaced |
+| the DEV runs of #111 (2026-10-28), of #120 on the provincial minimal network (2026-11-03) and of #145 on the full build (2026-11-04) | their picks are those of a run in the table above, key for key: #111's 8 of 8 are `5500b94a`'s, #120's are run `20261103_0838`'s and #145's are run `20261104_0543`'s (their archives) |
+| #73's two runs of 2026-10-23 that compared the group-absorbing fit with the dense one, which `inst/method/settings.csv` (`fit`) cites | the two agree to 2.5e-9 relative on bull trout rearing, which an older `.tune_group_dev()` in one of them would have moved by about 150; in both, it would score the two fits alike and leave the comparison standing |
+| the other runs of 2026-10-22 and 10-23, before the prior | not shown; their tables were replaced |
+| any other parallel run from a checkout after the prior | the solver table: today's numbers, a stop, or, from an install made in the 17 hours to 2026-10-23 11:16, the mix. None is known to have been |
 
 ## The other clusters (2026-12-23)
 
