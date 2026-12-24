@@ -87,6 +87,22 @@ fished-area limits. In range with a known status: rainbow 39, chinook 34, bull t
 | Dolly Varden: with the bull trout rule | 987 |
 | bull trout absences lost if brook trout were char | 633 (575 in range, of 32,943) |
 
+## The groups read (Phase 1, 2026-12-24, `scripts/logs/fdis/20261224_fdis_split_hauls.{csv,txt}`)
+
+- Every figure of the table above reproduces. A row's species are those counted on it (`counts.csv`); adding the measured
+  fish moves 10 groups out of the first shape, because some visits file every measured fish under their first row.
+- **68 against 67:** `101383_40_1` has a third row at the same time that caught nothing, and #499 asked for fish on every row.
+  It is also no split haul: its series (collections 101349 to 101396) repeats one fishing time on every pass of all its
+  visits, and bull trout were measured on both rows. Read `passes`.
+- **One survey holds 41 of the candidate visits** (collections 153555 to 153615): 45 of its 59 visits have more than one row, all 45
+  at one fishing time, and no single-row visit holds two species. So its two groups with a row of two species
+  (`153567_3_1`, `153573_2_1`) are read `one_haul`, against their shapes' reading.
+- **The plan's reason for `unsure` was applied to every pair it fits:** `150249_1_1` (a species alone at another time), and
+  `180972_842_1` and `199439_6_1` (the visit's other rows hold several species) join the three it named.
+- **Read `one_haul`: 95 groups, 287 rows, 147,341 s counted extra.** In 10 of them every measured fish, of two or more species,
+  sits on the first row. `passes`: 37 groups. `unsure`, left as recorded: 20.
+- 92 groups hold one species on every row (91 while planning, which left out one whose fish were measured and not counted).
+
 ## Where each fact lives
 
 - The two changes meet in `sites.rds`: `n_pass`, `fishing_time_s`, `area_m2` (#499) and `blocks_absence_of` (#277). All are

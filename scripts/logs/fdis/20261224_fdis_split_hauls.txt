@@ -1,0 +1,31 @@
+Rows of kept FDIS visits that share a method and a fishing time, with fish on each and two or more species (#499)
+extra_s: the seconds counted more than once if the group is one haul; extra_s_same_area: where length and width agree
+
+                    shape groups visits rows extra_s_same_area extra_s
+         one_species_each     76     68  190             64336   66398
+     one_species_repeated     26     24  106             82187   82187
+          several_species      6      6   17              6484    8816
+ several_species_repeated     44     44  101             36905   38574
+
+By reading:
+  reading                    shape groups visits rows extra_s_same_area extra_s
+ one_haul         one_species_each     65     57  168             61368   61368
+ one_haul     one_species_repeated     26     24  106             82187   82187
+ one_haul          several_species      3      3    9              3312    3312
+ one_haul several_species_repeated      1      1    4               474     474
+   passes         one_species_each      1      1    2               508     508
+   passes several_species_repeated     36     36   83             33076   34745
+   unsure         one_species_each     10     10   20              2460    4522
+   unsure          several_species      3      3    8              3172    5504
+   unsure several_species_repeated      7      7   14              3355    3355
+
+one_species_each with fish on every row at that time (#499's count): 75 groups, 67 visits, 188 rows, 65890 s
+  the rest have a no-fish row at the same time: 101383_40_1
+groups holding the same species on every row, not listed: 92
+visits with a no-fish row at the same time as a row with fish, left as recorded: 62 (41 where one row holds fish)
+one_haul groups whose measured fish, of two or more species, all sit on the first row: 10
+
+Read otherwise than by shape:
+  101383_40_1 (BT | CH): passes, one of a removal series whose visits (collections 101349 to 101396) repeat one fishing time on every pass; bull trout were measured on both rows, and a third row at the same time caught nothing
+  153567_3_1 (CAL+CO | CCT): one_haul, every visit of the survey (collections 153555 to 153615) with more than one row has one fishing time, and none of its single-row visits holds two species: the crew typed each haul in once per species
+  153573_2_1 (CO+RB | CO | PMB | TSB): one_haul, every visit of the survey (collections 153555 to 153615) with more than one row has one fishing time, and none of its single-row visits holds two species: the crew typed each haul in once per species

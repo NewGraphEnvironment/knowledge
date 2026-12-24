@@ -7,52 +7,19 @@ anyone reading those two species from the code table counts absences nobody reco
 One batch, 88: #499 and #277. Move 65 (#491), the retune, waits on this move, since its evidence build carries both
 changes. The published build and `knowledge/fdis/v3` are left as they are: nothing here uploads, tunes or promotes.
 
-## Open decisions
+## Decisions (answered at the plan gate, 2026-12-24, on #512: all six (a))
 
-1. **When one haul was typed in once per species, should its effort count once?** In 67 visits, back-to-back rows carry
-   the same fishing time and a different single species each. Ordinary back-to-back passes with one species each share
-   that species 92 % of the time (1,588 pairs), so most of these read as one haul split up; a few may be real passes.
-   - (a) Recommended: count it once, and make its rows one pass. The visit's time and area drop to what was fished, and
-     anyone estimating fish numbers from repeat passes no longer sees passes that never happened. Up to 65,890 s of
-     32.4 million comes off, 0.2 %. No caught fish changes, and the published data set is not touched. It can be undone.
-   - (b) count the effort once, but leave the rows as separate passes. The habitat tuning gets the right effort; estimates
-     from repeat passes still read false ones. It can be undone.
-   - (c) change nothing, and write down that these visits may carry too much effort.
-   If not answered: the build does (a).
-2. **Correct only those 67 visits, or also about 30 more that show the same sign less cleanly?** In the 30, a species comes
-   twice or one row holds two species (visit 153578_2_1: coho, rainbow, rainbow, cutthroat, pumpkinseed, all at 280 s).
-   - (a) Recommended: both. The clearest case of all, visit 151746_1_1, is among the 30: the same four rows come back at
-     each of three times. The most that could come off rises from 0.2 % to about 0.5 % of all fishing time. It can be undone.
-   - (b) the 67 only. The 30 keep too much effort, and that is written down. They can be corrected later.
-   If not answered: the build does (a).
-3. **Where a "no fish caught" row has the same fishing time as a row with fish, leave both as recorded?** About 20 visits.
-   It may be the same typing habit, or a second pass that caught nothing.
-   - (a) Recommended: leave them. Joining would erase a pass with no fish, which matters to estimates from repeat passes. If
-     they are one haul, their effort stays too high. They can be corrected later.
-   - (b) join them too. Effort drops, and some real empty passes are probably lost. It can be undone.
-   If not answered: the build does (a).
-4. **Should "unidentified fish" hide the absence of every fish species, or only of a list?** Two of the crews' codes mean the
-   fish could be anything (517 visits). Today they hide an absence for the eleven species we tune, and for char.
-   - (a) Recommended: every fish species. Brook trout, mountain whitefish, suckers and any species asked about later are
-     covered at once. Results for the eleven tuned species do not change. It can be undone.
-   - (b) add brook trout and mountain whitefish to the list. Any other species still reads a false absence until
-     someone adds it. It can be widened later.
-   If not answered: the build does (a).
-5. **Should brook trout be counted as char, with bull trout and Dolly Varden?**
-   - (a) Recommended: no. Brook trout stays a species of its own, and the two loose entries that could be brook trout
-     (unidentified trout fry, and "char, general") hide its absence. With the "could be anything" fish, 1,016 visits then
-     say unknown for brook trout where they say absent today. It can be undone.
-   - (b) yes. Catching a brook trout would then hide bull trout's absence at 633 visits where bull trout was looked for
-     and not found, 575 of them in its range (of 32,943), so the next retune reads fewer bull trout absences, and brook
-     trout counts as char in the evidence tables. It can be undone, but a retune run on it would have to be rerun.
-   If not answered: the build does (a).
-6. **Should the rule that protects bull trout absences protect Dolly Varden's too?** A visit that caught only fish
-   recorded as "bull trout or Dolly Varden" hides bull trout's absence today, but counts as Dolly Varden not being there.
-   - (a) Recommended: yes. Those entries, the verified hybrid and "char, general" hide Dolly Varden's absence as well: 987
-     visits unknown instead of 914. A catch of plain bull trout still counts as no Dolly Varden. We do not tune Dolly
-     Varden, so no published habitat number changes. It can be undone.
-   - (b) no. Anyone reading Dolly Varden keeps 73 absences that the crew could not have known.
-   If not answered: the build does (a).
+1. **A haul typed in once per species has its effort counted once, and its rows become one pass.** Back-to-back rows of
+   one visit with the same fishing time and a different single species each. No caught fish changes, and the published
+   data set is not touched.
+2. **The 67 visits and the about 30 more that show the same sign less cleanly are both corrected** (visit 151746_1_1, whose
+   same four rows come back at each of three times, is among the 30).
+3. **A "no fish caught" row with the same fishing time as a row with fish stays as recorded** (about 20 visits): joining
+   would erase a pass with no fish.
+4. **"Unidentified fish" (`SP`, `AF`) hides the absence of every fish species**, not a list.
+5. **Brook trout is not counted as char.** It stays a species of its own; `TR` and `SLV` hide its absence.
+6. **The rule that protects bull trout absences protects Dolly Varden's too:** `BT/DV`, `DV/BT`, `DVxBT` and `SLV` hide its
+   absence; a catch of plain bull trout still counts as no Dolly Varden.
 
 ## Decided while planning (mechanism; no owner decision)
 
@@ -77,20 +44,20 @@ changes. The published build and `knowledge/fdis/v3` are left as they are: nothi
 
 ## Phase 1: Read the split hauls (#499)
 
-- [ ] Before building: the backlog's members re-check for batch 88, as /planning-init step 4 gives it
-- [ ] Take the owner's answers from #512's body; record them here and remove them from `## Open decisions`. Where 1 to 3
+- [x] Before building: the backlog's members re-check for batch 88, as /planning-init step 4 gives it
+- [x] Take the owner's answers from #512's body; record them here and remove them from `## Open decisions`. Where 1 to 3
       differ from (a), the readings, the joins and the tests below follow the answer
-- [ ] Put the FDIS export in this worktree (its public prefix or a local copy, md5-checked against `MANIFEST.md5`), then
+- [x] Put the FDIS export in this worktree (its public prefix or a local copy, md5-checked against `MANIFEST.md5`), then
       `0336 PULL=TRUE` for the build: this checkout has no `data/fdis/`, and other local copies of `fdis_sites.csv` are the
       older `2de46c60…`, not `081ef5be…`
-- [ ] Before changing the load, run `PLACE=FALSE 0230`, which adds `catch.rds`, the passes and the age tables. Hold
+- [x] Before changing the load, run `PLACE=FALSE 0230`, which adds `catch.rds`, the passes and the age tables. Hold
       `catch.rds` to the ledger's `md5_catch` (`a31fd7bb…`); if only the R version in its header differs, compare contents.
       Keep a copy of `passes.rds` (`ef0edabb…`) for Phase 4
-- [ ] `data-raw/fdis_split_hauls.R`: list every group of rows of a kept visit that share method and fishing time (9999 left
+- [x] `data-raw/fdis_split_hauls.R`: list every group of rows of a kept visit that share method and fishing time (9999 left
       out), hold a fish code on each and two or more species between them, with time, length, width, haul numbers, counts
       and the visit's other passes; write it to `scripts/logs/fdis/` with the counts per shape below, #499's 67, and the
       visits with a no-fish row at the same time. Say why one count of the first shape gives 68 visits and #499's 67
-- [ ] Give each group a reading by its shape, then look at every group for a reason to depart from it:
+- [x] Give each group a reading by its shape, then look at every group for a reason to depart from it:
       - one species a row, none repeated (76 groups, 68 visits): `one_haul`, by rule. A few false joins are expected. `unsure`
         where the same species also come as single rows at other times in the visit (173102_3_1, 173103_4_1, 173104_3_1)
       - one species a row, one repeated (26 groups, 24 visits; decision 2): `one_haul`, repeats side by side or not, so
@@ -100,10 +67,10 @@ changes. The published build and `knowledge/fdis/v3` are left as they are: nothi
       - a row with several species, one repeated (44 groups, 44 visits): `passes`, an ordinary repeat series
         (101380_38_1: BT and CH, BT, BT)
       - rows whose haul numbers are not consecutive: `unsure`
-- [ ] `data/fdis_split_hauls.csv`: one row per export row read: `KEY`, `site_visit`, `haul` (the KEY of the first row it
+- [x] `data/fdis_split_hauls.csv`: one row per export row read: `KEY`, `site_visit`, `haul` (the KEY of the first row it
       joins, blank where left as recorded), `reading` (`one_haul`, `passes`, `unsure`), `shape`, `reason`. `inst/NOTICE.md` lists
       the file with the other FDIS-derived ones
-- [ ] The script, rerun, fails where a candidate group is not in the list or a listed `KEY` is not in the export
+- [x] The script, rerun, fails where a candidate group is not in the list or a listed `KEY` is not in the export
 
 ## Phase 2: The load counts each haul once (#499)
 
