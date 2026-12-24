@@ -96,3 +96,4 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 500-article-tables-short
 - Pages measured, looked at and compared (findings.md); `CLAUDE.md` and `NEWS.md` (910abdbc).
 - The change to the shared rule on table footnotes is proposed at its source.
 - Tests: 3,769 expectations, 0 failed, 4 skipped; `pkgdown::check_pkgdown()` clean.
+- `R CMD check` OK, with no error, warning or note; no new lint.

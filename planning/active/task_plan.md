@@ -105,9 +105,10 @@ No plan gate in this pane; these are mechanism, decided in the plan on 2026-12-2
 - [x] `NEWS.md`: a development heading at the top, in the form the last one took (the file opens on a released version),
       and a bullet; `Bump: patch` for the pull request's body. An open pull request also edits `NEWS.md`: whichever merges
       second brings `main` in
-- [ ] `lintr` with a 120-character line limit (the repo has no `.lintr`) and against the branch's scratch install: no new
-      lint on the new files or the two articles, `devtools::test()`, `R CMD check`, `pkgdown::check_pkgdown()`; the pull request's pkgdown
-      run installs `chef` and passes
+- [x] `lintr` with a 120-character line limit (the repo has no `.lintr`) and against the branch's scratch install: no new
+      lint on the new files or the two articles, `devtools::test()`, `R CMD check`, `pkgdown::check_pkgdown()`
+
+The pull request's pkgdown run installs `chef`; it is read to its end before the report.
 
 ## Validation
 
