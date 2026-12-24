@@ -37,7 +37,7 @@ No plan gate in this pane; these are mechanism, decided in the plan on 2026-12-2
   table; the paragraph above it links `inst/method/settings.csv`, which holds every row.
 - **The settings table's issue column prints plain numbers ("#91"), not links, for now** (added after the plan review). The
   column has 10 distinct values, so its filter is a checklist, and with links in the cells the checklist lists the raw
-  `<a href=...>` text, seen in the probe page. The build files the gap in `chef`, and the links return when it shows a cell's
+  `<a href=...>` text, seen in the probe page. The gap is filed in `chef`, and the links return when it shows a cell's
   text there. Each step's fold keeps its own link to its open work.
 
 ## Phase 1: The short form, tested
@@ -55,28 +55,28 @@ No plan gate in this pane; these are mechanism, decided in the plan on 2026-12-2
 
 ## Phase 2: The outcomes article
 
-- [ ] The table through `chef::chf_kable()`: short form in columns 2 and 3 with `col_width_min = 2:3`, `scroll = FALSE`,
+- [x] The table through `chef::chf_kable()`: short form in columns 2 and 3 with `col_width_min = 2:3`, `scroll = FALSE`,
       `width_min = "180px"` (200 px scrolled 33 px sideways, 180 px with no-break spaces none). Keep `align = "lllrrrll"`
       and pass `row.names = FALSE`: `vapply()` names its result, so without it chef prints a row-name column, counts it as
       column 1, and the widths land one column to the left (plan review)
-- [ ] Under it, a paragraph saying how to read a definition (the first size and slope are the stream's own; a size in m³/s
+- [x] Under it, a paragraph saying how to read a definition (the first size and slope are the stream's own; a size in m³/s
       is mean annual flow; after "or", a smaller stream counts if it is no steeper than the limit and a river of that
       flow lies within that distance downstream), then the existing notes on "beat", "grade" and chinook's km, unchanged
-- [ ] A `stopifnot()` for the reading line: at least one definition is sized by flow, one by width, and one carries an
+- [x] A `stopifnot()` for the reading line: at least one definition is sized by flow, one by width, and one carries an
       "or"; remove the orphaned `rule_words()`
 
 ## Phase 3: The methodology article
 
-- [ ] The table of picks through `chef::chf_kable()`: short form in columns 2, 4 and 6 with `col_width_min = c(2, 4, 6)`,
-      `scroll = FALSE`, `row.names = FALSE`, 200 px to start (777 px in the probe, against 776); the same reading paragraph
+- [x] The table of picks through `chef::chf_kable()`: short form in columns 2, 4 and 6 with `col_width_min = c(2, 4, 6)`,
+      `scroll = FALSE`, `row.names = FALSE`, 195 px (200 px was 1 px too wide, which drew a scrollbar on desktop); the same reading paragraph
       and guard under it
-- [ ] The settings table through `chef::chf_lt()`, inside the same fold and in the same row order: left aligned, first
+- [x] The settings table through `chef::chf_lt()`, inside the same fold and in the same row order: left aligned, first
       column frozen, a floor on the setting column's width for a phone (71 px in the probe) with `lt::lt_css()`, which chef
       documents piping onto its table. The setting column takes the article's `code_html()`, which escapes the text and
       turns backticks into code, and `lt::lt_html()`; the issue column is plain "#91" text. The article's `issue()` writes
       a markdown link, which lt would print as typed: leave it to the prose
-- [ ] File the checklist gap in `chef`: a column shown as HTML lists its raw HTML in the filter's checklist
-- [ ] The paragraph above the fold says the table can be filtered and links `inst/method/settings.csv`
+- [x] File the checklist gap in `chef`: a column shown as HTML lists its raw HTML in the filter's checklist
+- [x] The paragraph above the fold says the table can be filtered and links `inst/method/settings.csv`
 
 ## Phase 4: Look at the pages
 
