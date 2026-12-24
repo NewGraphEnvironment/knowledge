@@ -80,3 +80,8 @@ mandate; the merge stays with me.
 ```
 
 built on 2026-12-24 by the plan session: PLAN-GATE pass 500-article-tables-short-habitat-definitions base=main sha=2c213089d5b065ddf1f58e863ca96d9f2b80a12a n=500
+
+## Phase 1, 2026-12-23
+
+- The short form and its test (failing first: no function), `chef` and `lt` in Suggests. The "before" pages are the probe's
+  build of `main` at 2c213089, the commit this branch starts from.

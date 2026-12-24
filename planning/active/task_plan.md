@@ -42,16 +42,16 @@ No plan gate in this pane; these are mechanism, decided in the plan on 2026-12-2
 
 ## Phase 1: The short form, tested
 
-- [ ] Before any edit, build the two articles from `origin/main` into a scratch folder outside the repo, the "before" of
+- [x] Before any edit, build the two articles from `origin/main` into a scratch folder outside the repo, the "before" of
       Phase 4 (install the package into a scratch library first: pkgdown reads the installed bundle; about 11 s an article)
-- [ ] `tests/testthat/test-rule_short.R`, failing first: a width rule, a flow rule, a rule with a river allowance in m and
+- [x] `tests/testthat/test-rule_short.R`, failing first: a width rule, a flow rule, a rule with a river allowance in m and
       one in km (`mad>=0.75|g<=0.09|Q3@D1000` reads "1 km", where `.knw_rule_words()` prints "1,000 m"), a 25 % and a
       5.49 % limit, `g<=0.1049` as 10.5 %, no-break spaces between number and unit, and a stop on anything that is not a
       rule of the tuning grid (the comparison's wetland rule among them)
-- [ ] `R/rule_short.R`: `.knw_rule_short(rule)`, one string in, one out, parsed with the same pattern as
+- [x] `R/rule_short.R`: `.knw_rule_short(rule)`, one string in, one out, parsed with the same pattern as
       `.knw_rule_words()`. Bull trout spawning reads "≥ 2 m wide, ≤ 25 %; or ≤ 25 % above a ≥ 1 m³/s river within 500 m".
       Non-ASCII characters are written as `\u` escapes, as R CMD check asks of package code
-- [ ] `DESCRIPTION`: `chef (>= 0.4.3)` and `lt (>= 1.0)` in Suggests, `NewGraphEnvironment/chef` in Remotes
+- [x] `DESCRIPTION`: `chef (>= 0.4.3)` and `lt (>= 1.0)` in Suggests, `NewGraphEnvironment/chef` in Remotes
 
 ## Phase 2: The outcomes article
 
