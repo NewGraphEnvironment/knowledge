@@ -83,3 +83,10 @@ mandate; the merge stays with me.
 - Completed: `main` merged; the owner's four answers, all (a), recorded; `link`'s cells re-read and unchanged; the rule,
   its table and what would change an answer written into `research/coho_upper_fraser.md`; its six quotes checked
 - Next: Phase 3, the proposal in `link`
+
+## Phase 3, 2026-12-24
+
+- Completed: link#669 filed (NAZR `co` to present, the rule, four points to settle); #520 filed, the waiting pick report;
+  #506's body ticked with the rule; one task added to #505's body
+- Commits: b9388b26 (Phases 1 and 2)
+- Next: `/code-check branch`, the archive, the pull request

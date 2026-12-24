@@ -217,7 +217,7 @@ The seven groups in question:
 - **LTRE and MIDR stay out.** DFO's 2020 map names coho seen in Kuzkwa River (LTRE) and Kazchek Creek (MIDR), with no
   source found behind either.
 
-The change to NAZR is proposed to link and is not made here.
+The change to NAZR is proposed to link as NewGraphEnvironment/link#669 and is not made here.
 
 ### What link does today
 

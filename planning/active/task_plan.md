@@ -62,23 +62,21 @@ Mechanism, decided at the park:
 
 ## Phase 3: Propose the change in `link`
 
-- [ ] If the answers change no cell (question 1 (c) and question 2 (a)), file no range change, and say so in the pull
-      request. The last three tasks still apply where their answer was given.
-- [ ] Push the branch first, so the research file can be linked at a commit.
-- [ ] Search `link`'s open issues and pull requests again for presence work, then file one issue there holding: each cell
+- [x] The answers change one cell, NAZR `co`, so the change is filed.
+- [x] Push the branch first, so the research file can be linked at a commit.
+- [x] Search `link`'s open issues and pull requests again for presence work, then file one issue there (link#669) holding: each cell
       to change and its new value; the rule, its scope and a link to the research file at a commit; and what `link` has
       to settle, which is the four points in the findings ("What a change means in `link`").
-- [ ] Tick #506's plan in its body, with the rule and a link to the `link` issue, and revise its "To file when reached"
+- [x] Tick #506's plan in its body, with the rule and a link to the `link` issue, and revise its "To file when reached"
       line to say what triggers it (`link`'s change released, then an evidence build that reads it).
-- [ ] If any cell changes: file the coho rearing pick report here as a waiting issue now, naming what it waits on (the
+- [x] If any cell changes: file the coho rearing pick report here as a waiting issue now (#520), naming what it waits on (the
       `link` change released, then an evidence build that reads it) and that it goes to the owner before any retune.
-- [ ] If question 1 is (b) and question 3 is (a): add a task to #505's body to settle the Willow when the 2026 results are
-      in, with what each result means for it.
-- [ ] If question 4 is (b): file the reading of the other species' and groups' records as its own issue.
+- [x] Not needed, by the answers: the Willow task for #505, and an issue on other species' records. #505 gained one task
+      instead, reading any 2026 detection against the rule.
 
 ## Owed at the end (reported, done after merge)
 
-- [ ] The coho rearing pick report, on the issue Phase 3 files, once `link`'s change is released and an evidence build
+- [ ] The coho rearing pick report, on #520, once `link`'s change is released and an evidence build
       reads it. Drop this item if no cell changes.
 
 ## Validation
