@@ -129,3 +129,29 @@ test_that("an attachment waiting for its file counts as a held PDF, and a failed
   expect_identical(att$state[!held], c("stub, never uploaded", "stub, in sync"))
   expect_identical(.knw_zot_pdf_held(character(), integer(), logical()), logical())
 })
+
+test_that("each attachment row is named by whether this machine holds its current file", {
+  att <- data.frame(
+    want = c("current", "current", "out_of_date", "out_of_date", "to_download", "to_download", "gone", "gone",
+             "stub", "stub", "to_download", "to_download", "current", "out_of_date", "to_download", "to_download"),
+    hash = c("aaa", NA, "aaa", NA, "aaa", NA, "aaa", "aaa", NA, NA, NA, NA, "aaa", "aaa", "aaa", NA),
+    # 3 is a forced upload, 5 a conflict between this machine's file and the server's
+    sync = c(2, 0, 4, 1, 4, 1, 2, NA, 0, 2, NA, 3, 3, 5, 5, 5),
+    here = c(TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, TRUE, FALSE, FALSE))
+  state <- .knw_zot_pdf_state(att$hash, att$sync, att$here)
+  expect_identical(state, att$want)
+  # the abstract rows' reading agrees: every row but a stub is a PDF the item holds
+  expect_identical(state != "stub", .knw_zot_pdf_held(att$hash, att$sync, att$here))
+  expect_identical(.knw_zot_pdf_state(character(), integer(), logical()), character())
+})
+
+test_that("a quote in no current file is reported by the file that was not read, before one that was", {
+  expect_identical(.knw_zot_pdf_status("current"), "quote_not_found")
+  expect_identical(.knw_zot_pdf_status(c("current", "stub")), "quote_not_found")
+  expect_identical(.knw_zot_pdf_status(c("current", "gone")), "pdf_not_on_disk")
+  expect_identical(.knw_zot_pdf_status(c("gone", "to_download", "current")), "pdf_not_downloaded")
+  expect_identical(.knw_zot_pdf_status(c("to_download", "gone", "current", "out_of_date")), "pdf_out_of_date")
+  expect_identical(.knw_zot_pdf_status("stub"), "no_pdf_in_group")
+  expect_identical(.knw_zot_pdf_status(character()), "no_pdf_in_group")
+  expect_error(.knw_zot_pdf_status("held"), "held")
+})

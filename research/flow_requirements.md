@@ -1,14 +1,14 @@
 # Flow needs by species and life stage
 
 **Verified:** 2026-12-15; the pointer to `window_low_flow.md` 2026-12-16; the dry-year sentence, the gate log and the pointer
-to `segment_low_flow.md` 2026-12-22 · **Issues:** #44 (this), re-verified in #412, consolidated in #467; flows to compare
+to `segment_low_flow.md` 2026-12-22; the row counts and the gate log 2026-12-23 · **Issues:** #44 (this), re-verified in #412, consolidated in #467; flows to compare
 against in `modelled_discharge.md` (#42), at gauges in `window_low_flow.md` (#227) and for the upper Bulkley's September
 in `segment_low_flow.md` (#448); companion to `thermal_requirements.md` (#38) · **Produced by:** rows of
-`data/literature_evidence.csv` (1,304 data rows, last changed 2026-12-21: row 937's quote and note) with `variable` `instream_flow`, `depth` or
+`data/literature_evidence.csv` (1,310 data rows; these rows last changed 2026-12-23: the notes of rows 865 and 866) with `variable` `instream_flow`, `depth` or
 `velocity`, 429 rows: data rows 687–1070 are #44's (1015–1070 from six sources read after the first draft); 121, 250,
 257, 264, 407, 497 and 498 are from earlier issues; 1146–1304 hold 38 later rows, 33
 grayling depth and velocity rows from 12 sources and 5 `instream_flow` rows coded `FISH` from two. They are gated by
-`scripts/0280-literature-verify.R` (log `scripts/logs/habitat/20261221_literature_verify.csv`, read 2026-12-22: all
+`scripts/0280-literature-verify.R` (log `scripts/logs/habitat/20261223_literature_verify.csv`, read 2026-12-23: all
 429 verify or are `none` rows).
 The sources are the group's `Fisheries/flow` collection (`FWTJDD8Z`; `data/flow_{members,additions}.csv`) and the
 `flow` store, and for most grayling rows the `species/grayling` collection. Read on 2026-12-15, the collection held 43
@@ -214,7 +214,7 @@ original's number until someone reads both.
 
 ## How the rows were checked
 
-Every quote verifies in its PDF (`0280`; the log of 2026-12-21 verifies all 429 rows but the 21 `none` rows, which
+Every quote verifies in its PDF (`0280`; the log of 2026-12-23 verifies all 429 rows but the 21 `none` rows, which
 quote nothing). Three rounds of meaning audit read every new row of #44's first draft, or every row the round before
 changed, against its page. The 56 late rows (1015–1070) went through three rounds of their own, which also read the
 review rows that cite the same originals. The counts and causes are in

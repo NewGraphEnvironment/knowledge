@@ -1,6 +1,6 @@
 # Coho spawning: what the documents say
 
-**Verified:** 2026-12-15 · **Produced by:** the `coho` store, searched with expectations written first
+**Verified:** 2026-12-15, the return dates 2026-12-23 (#493) · **Produced by:** the `coho` store, searched with expectations written first
 (`scripts/logs/rag/20261215_query_coho_287.log`); each passage read on its page of the group library's PDF;
 every quote checked by `scripts/0280-literature-verify.R`, which lists this file in `QUOTED` · **Status:** complete
 for its topic; gaps at the end.
@@ -18,7 +18,7 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
 
 ## In brief
 
-- **Coho come back in fall and spawn late.** In BC adults usually enter their rivers in September and October.
+- **Coho come back in fall and spawn late.** On one east Vancouver Island river, half the run was in by late October.
   Fraser coho spawn from late October to late February, and interior Fraser spawning peaks in mid-November and often
   runs into January, sometimes under ice.
 - **Freshets bring them in.** Adults often gather at stream mouths and generally move up on rising flows. At low
@@ -30,12 +30,12 @@ coho). They are not a source for habitat thresholds: CO temperature limits are `
 
 ## When do coho return and spawn?
 
-In BC adults arrive in fall and spawn in late fall and winter.
+**Return.** On the Big Qualicum River (east Vancouver Island), counted past a fence, the run began on average on
+September 16, was half in by October 28 and ended on December 30:
 
-**Return.** Sandercock's review, citing Fraser et al. 1983 for BC and Shapovalov and Taft 1954 for California, gives
-the timing of the run, with a later one in California:
+> "of the coho run into Big Qualicum River were September 16 ... duration of the run was 106" (fraser_etal1983BigQualicum, p. 60, OCR)
 
-> "in British Columbia the normal timing is September/October (Fraser et al. 1983), whereas in California spawning migrations may be delayed until November/December (Shapovalov and Taft 1954)." (sandercock1991LifeHistory, p. 402)
+Sandercock (p. 402) cites this report for September and October as BC's normal timing.
 
 When interior Fraser coho enter the lower Fraser is quoted in `coho_interior_fraser.md`.
 
@@ -118,7 +118,7 @@ spawning was above it; Roni et al.'s review, citing Beamer et al. 1998:
 
 > "Monitoring data from a fish passage improvement project on Little Park Creek, Washington indicated that more than 90% of the coho salmon spawning occurred above the fish passage improvement project 1 year after completion (Beamer et al. 1998)." (roni_etal2002ReviewStreama, p. 5)
 
-**How far.** How far the interior Fraser and Skeena stocks travel is quoted in `coho_interior_fraser.md`.
+**How far** the interior Fraser and Skeena stocks travel is quoted in `coho_interior_fraser.md`.
 
 ## Where do they spawn?
 
