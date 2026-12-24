@@ -649,7 +649,7 @@ Seeds `data/life_history_timing.csv` from the fish-passage reporting template's
   `data/flow_window/`); rerun it after a timing change.
 - `data-raw/window_low_flow.R` (#227) reads how low flow gets in every window of the timing table at the unregulated
   HYDAT gauges in wet's box for each group: the window mean, the lowest 7-day mean and the lowest day of each year, and
-  how far each falls below the gauge's 1981–2010 normal. It writes `data/window_low_flow_gauge_years.csv`,
+  the first two against the gauge's 1981–2010 normal. It writes `data/window_low_flow_gauge_years.csv`,
   `data/window_low_flow_gauges.csv` and `data/window_low_flow_run.csv`; it needs HYDAT (`HYDAT=`, else tidyhydat's
   default), wet's site boxes over HTTPS and a database with fwapg, and refuses uncommitted changes to itself, `R/` or
   the timing table. Rerun it after a timing change, before the script below. `research/window_low_flow.md` is the
@@ -810,7 +810,7 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   cached in `data/rag/ocr/` and keyed to the PDF's md5, so an `ocr` row is bound to the file it was quoted
   against. An abstract-only row fails once its item has a PDF, one still to download on this machine included (#471).
   Only an item's current files are read (#498): a quote found in none of them fails as `pdf_out_of_date` where Zotero
-  has a newer file to download and the old one is still on disk, `pdf_not_downloaded` where the file has not arrived,
+  has a newer file to download, or one in conflict with it, and the old one is still on disk, `pdf_not_downloaded` where the file has not arrived,
   and `pdf_not_on_disk` where it was here and is gone. Let Zotero sync, then run it again.
   Registry quotes (flow and validation) are checked the same way. The `model_id`
   link must hold both ways on model × species × stage × life-history form: no tagged evidence row without a registry row, and no

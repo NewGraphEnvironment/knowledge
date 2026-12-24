@@ -71,3 +71,9 @@ has a 0 for its value, so the logs before and after #486's change are its proof.
 - Not drafted as rows from Fraser p. 60: spawning places (section 1, Hunt's Creek, densest in section 4) and death about 33 days
   after leaving the sea. Name this in the report.
 - The words of rows 194 and 1274 print with the hyphen at the line's end, on the pages the gate logged.
+
+## Two older readers of `syncState` pass a file in conflict (2026-12-23, review round 1)
+Zotero's state 5 is a file changed both here and on the server. The evidence gate now reads it as out of date. The store
+build's check (`R/zot_check_files.R`) and `scripts/0270-habitat-collection-build.py`'s `file_state()` name only 1 and 4, so
+a file in conflict still reads as current there. No PDF of the group library is at 5 today. Not changed here: name it in
+the pull request.

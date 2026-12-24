@@ -23,7 +23,7 @@
 #   - its citation key names exactly one live item in the group library, with a
 #     PDF on disk that is Zotero's current one. A quote found in none of the item's
 #     current files fails by what was not read (#498): `pdf_out_of_date` (Zotero has a
-#     newer file to download, and the old one on disk is not read), `pdf_not_downloaded`
+#     newer file to download, or one in conflict with it, and the one on disk is not read), `pdf_not_downloaded`
 #     (its file has not arrived; let Zotero sync), `pdf_not_on_disk` (it was here and is
 #     gone), else `quote_not_found`; `no_pdf_in_group` is an item with no PDF. The key is resolved HERE, inside the group, rather than through
 #     cred::crd_zot_src_lookup(): before cred 0.5.0 that took the newest attachment

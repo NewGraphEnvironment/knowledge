@@ -133,10 +133,11 @@ test_that("an attachment waiting for its file counts as a held PDF, and a failed
 test_that("each attachment row is named by whether this machine holds its current file", {
   att <- data.frame(
     want = c("current", "current", "out_of_date", "out_of_date", "to_download", "to_download", "gone", "gone",
-             "stub", "stub", "to_download", "to_download"),
-    hash = c("aaa", NA, "aaa", NA, "aaa", NA, "aaa", "aaa", NA, NA, NA, NA),
-    sync = c(2, 0, 4, 1, 4, 1, 2, NA, 0, 2, NA, 3),
-    here = c(TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE))
+             "stub", "stub", "to_download", "to_download", "current", "out_of_date", "to_download", "to_download"),
+    hash = c("aaa", NA, "aaa", NA, "aaa", NA, "aaa", "aaa", NA, NA, NA, NA, "aaa", "aaa", "aaa", NA),
+    # 3 is a forced upload, 5 a conflict between this machine's file and the server's
+    sync = c(2, 0, 4, 1, 4, 1, 2, NA, 0, 2, NA, 3, 3, 5, 5, 5),
+    here = c(TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, TRUE, FALSE, FALSE))
   state <- .knw_zot_pdf_state(att$hash, att$sync, att$here)
   expect_identical(state, att$want)
   # the abstract rows' reading agrees: every row but a stub is a PDF the item holds

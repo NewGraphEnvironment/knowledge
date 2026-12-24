@@ -125,3 +125,7 @@ built on 2026-12-24 by the plan session: PLAN-GATE pass 510-backlog-move-66-the-
 - Next: `/code-check branch` (round 1 writes `review-round1.md` here), the verdict, the sweep's `tree` and `commits`,
   `/planning-archive`, `/gh-pr-push` with `Closes #510`, then the checks to the end. Remove the detached scratch worktree
   made for the baseline run. Report Fraser p. 60's facts that were not drafted as rows (`findings.md`).
+
+## Code-check round 1, 2026-12-23
+- Five findings, all real, all fixed: the conflict state in the gate, a count in `NEWS.md`, the `window_low_flow.R` bullet, the
+  header of `flow_requirements.md`, and when to run the sweep. The fixes and the review file are in one commit.
