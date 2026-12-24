@@ -75,31 +75,31 @@ Answered in #511's body, "Answered at the plan gate, 2026-12-24".
 
 ## Phase 2: Batch 86, the reviewed duplicates (no live write)
 
-- [ ] Before building: the backlog's members re-check for batch 86, as /planning-init step 4 gives it
-- [ ] A script in `data-raw/` lists the groups from a guarded copy of the database: records sharing a DOI, a normalised
+- [x] Before building: the backlog's members re-check for batch 86, as /planning-init step 4 gives it
+- [x] A script in `data-raw/` lists the groups from a guarded copy of the database: records sharing a DOI, a normalised
       title and year, or a PDF's bytes, with each record's files, notes, collections, stores, EcoCat report ids and triage
       rows. Standalone attachments are left out, as in the plan's count (the triage's `items()` returns them). It reads
       `data/zotero_duplicate_groups.csv` and names any group in scope with no verdict there. Ids and counts only in
       anything tracked
-- [ ] Search every repository of the organisation for the citation keys of the groups in scope (whole key, knitr's
+- [x] Search every repository of the organisation for the citation keys of the groups in scope (whole key, knitr's
       `packages.bib` excluded), shallow-cloning those with no local checkout. Which report cites which key is kept
       outside this repository
-- [ ] Read each group in scope and record one verdict in `data/zotero_duplicate_groups.csv`: merge, different works (other
+- [x] Read each group in scope and record one verdict in `data/zotero_duplicate_groups.csv`: merge, different works (other
       report ids included), or left for the owner (decision 2)
-- [ ] Report ids: where the kept record lacks the id its duplicate carries, a `patch` row before the `merge-items` row
+- [x] Report ids: where the kept record lacks the id its duplicate carries, a `patch` row before the `merge-items` row
       writes the kept record's whole `extra` with `EcoCat reportId: N` added. `merge-items` carries no `extra` or `url`,
       and without the id `0153` files the report again and the key map loses it (10 of the 39 groups mix the two)
-- [ ] Files: move one onto the kept record only when that holds no PDF, or when it is another document of the same report.
+- [x] Files: move one onto the kept record only when that holds no PDF, or when it is another document of the same report.
       Of two versions of one document, the better PDF stays. A trashed record's child notes and highlights are not
       carried by `merge-items`: a record holding any is left and listed (5 records in the 39 groups hold a note)
-- [ ] Write the `merge-items` rows (`patch` rows where no copy holds a PDF) and dry-run them
-- [ ] Triage rows: a hand `present` naming a record to be trashed is pointed at the kept one, or the triage refuses it. A
+- [x] Write the `merge-items` rows (`patch` rows where no copy holds a PDF) and dry-run them
+- [x] Triage rows: a hand `present` naming a record to be trashed is pointed at the kept one, or the triage refuses it. A
       `script` row is rewritten every run, so one that matched by the bytes of a PDF being trashed becomes a hand
       `present` naming the kept record, its reason opening `same document:`
-- [ ] The stores to update: for every row, the collections of each record before and after, met with the build lists in
+- [x] The stores to update: for every row, the collections of each record before and after, met with the build lists in
       `scripts/README.md`. The scripts do not print this: `merge-items` prints the trashed item's key and not its PDFs',
       and a kept record can join a store through its duplicate's collections
-- [ ] File the groups left out as their own issue naming move 67, and place it nowhere in the backlog file
+- [x] File the groups left out as their own issue naming move 67, and place it nowhere in the backlog file
 
 ## Phase 3: The live library writes (decision 3: unattended)
 

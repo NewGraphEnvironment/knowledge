@@ -89,3 +89,14 @@ mandate; the merge stays with me.
 - Batch 85's rows written and dry-run: a split, two patches, a `file`; the `RZ4AH385` upload refuses until the split is
   live, as planned.
 - Next: Phase 2, the 39 groups.
+
+## Phase 2, 2026-12-24
+
+- `data-raw/zotero_duplicate_groups.py` gives the plan's 106 groups, 225 records, 39 in scope.
+- Citation keys searched in shallow copies of the organisation's 229 non-empty repositories and in the local checkouts.
+- The 39 groups read: 23 merge (24 records go), 13 left (10 whose copies are both cited, 2 with different EcoCat report
+  ids, 1 whose other record holds a note), 3 different works. `data/zotero_duplicate_groups.csv`.
+- 32 `0275` rows written and dry-run; three triage rows and one members row repointed.
+- Stores whose documents change: `fraser` and `habitat_modelling` (batch 86), `peace` and `habitat_modelling` (batch 85).
+- The other 67 groups are #521.
+- Next: Phase 3, the live writes.

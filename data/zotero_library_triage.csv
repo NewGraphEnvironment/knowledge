@@ -62,7 +62,7 @@ group_id,item_key,item_type,pdfs,match_kind,library9_key,central_file,decided_by
 2769586,TISL437E,report,0,title,QCHYDXGV,,script,present,matched by title
 2769586,UTDBPUX4,journalArticle,0,doi,UXI3ARYT,,script,present,matched by doi
 2769586,V7E8PH7J,journalArticle,0,doi,YJP7YLLD,,script,present,matched by doi
-2769586,XG3IA2HN,journalArticle,0,doi,3XFEFP3L,,script,present,matched by doi
+2769586,XG3IA2HN,journalArticle,0,doi,NDTB37G6,,script,present,matched by doi
 2769586,Y6FCI5BF,journalArticle,0,doi,HJV5JMGM,,script,present,matched by doi
 2769586,Z6KGNWXY,journalArticle,0,title,S3IPNXIN,,script,present,matched by title
 2796581,54NS8XRP,journalArticle,1,title,F9F4TH2I,other,hand,present,same document: the central copy's file holds all of this file's text and a further page (10 pages against 9) (#251)
@@ -73,7 +73,7 @@ group_id,item_key,item_type,pdfs,match_kind,library9_key,central_file,decided_by
 2796581,ALI8QMAS,journalArticle,1,pdf_md5,BID734MC,same,script,present,matched by pdf_md5
 2796581,BCCIBXQQ,journalArticle,1,pdf_md5,VIR8K4QM,same,script,present,matched by pdf_md5
 2796581,BTUI7LU6,journalArticle,1,pdf_md5,HJV5JMGM,same,script,present,matched by pdf_md5
-2796581,C885QIV2,journalArticle,1,pdf_md5,3XFEFP3L,same,script,present,matched by pdf_md5
+2796581,C885QIV2,journalArticle,1,pdf_md5,NDTB37G6,same,hand,present,same document: the central copy holds the journal's own PDF of this paper; the record holding this file's bytes was merged into it (#482)
 2796581,IQ5YDC8D,journalArticle,1,pdf_md5,6T3K9ZBY,same,script,present,matched by pdf_md5
 2796581,JBW4EK3H,journalArticle,1,title,YN95Z6EU,other,hand,present,"same document: the central copy's file holds the same text, page for page (105 pages) (#251)"
 2796581,JCEI3V83,journalArticle,1,title,S3IPNXIN,other,hand,present,"same document: the central copy's file holds the same text, page for page (21 pages) (#251)"
@@ -631,7 +631,7 @@ user,KCWXFDWX,webpage,0,title,KYIAGHEM,,script,present,matched by title
 user,KD4NRF3P,attachment,0,title,D7Y6UB5A,same,script,present,matched by title
 user,KDG32ZW4,attachment,0,title,LTVG4E62,same,script,present,matched by title
 user,KE6EWVJA,report,0,none,,,hand,keep,"keep: an R package's citation, which a document cites from the package's citation() through knitr's packages.bib, not from Zotero (decision 1, #313)"
-user,KERWB2DP,journalArticle,1,pdf_md5,3XFEFP3L,same,script,present,matched by pdf_md5
+user,KERWB2DP,journalArticle,1,pdf_md5,NDTB37G6,same,hand,present,same document: the central copy holds the journal's own PDF of this paper; the record holding this file's bytes was merged into it (#482)
 user,KF22KNWA,report,0,none,,,hand,keep,"keep: an R package's citation, which a document cites from the package's citation() through knitr's packages.bib, not from Zotero (decision 1, #313)"
 user,KGH8MM54,document,0,title,5EWXSR9X,other,hand,present,"same document: an earlier revision of the central copy's file, which holds nearly all of this one's text and more"
 user,KGZ2RUYI,journalArticle,1,none,,none,hand,keep,"keep: reading (decision 1, #313): not cited by a committed document, not in the personal fish passage collection, not a report on BC freshwater fish and their habitat"
