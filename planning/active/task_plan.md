@@ -11,7 +11,7 @@ piece and files each other piece as its own issue naming move 67, and places it 
 ## Decided at the gate
 
 No plan gate ran in this pane. What follows was decided while planning, on 2026-12-23, as mechanism; the owner's
-questions are under "Open decisions".
+answers are under "Decided by the owner".
 
 - **#477: the lake inventory gets its own record, read from its title page**, with no EcoCat report id in `extra` or
   `url`: `0153` reads a report id off a parent record, and an id on two parents stops a re-file of that report.
@@ -46,32 +46,15 @@ questions are under "Open decisions".
 - **#482: every group read gets its verdict in a tracked table**, `data/zotero_duplicate_groups.csv` (item keys, verdict,
   kept key, reason; no titles), since the verdicts table records only what is merged.
 
-## Open decisions
+## Decided by the owner
 
-1. **How many of the duplicate records should this move merge?** The central library has 106 groups of records that look
-   like one work (225 records). Each group has to be read before it is merged, which is too much for one pull request.
-   - (a) Recommended: the 39 groups where one of our search stores reads a copy. In about 12 of them two copies are in
-     the stores, so a search can return one report twice; the rest are tidied so a citation key names one record. The
-     other 67 groups become their own issue. Merged copies go to the Zotero trash and can be restored until it is
-     emptied. Up to 11 shared search stores are updated.
-   - (b) the 85 groups that a store, a report's citation or the library triage touches. More of the library is clean
-     at once, for about twice the reading. The same stores are updated, and the trash works the same way.
-   - (c) all 106 groups. Nothing is left over, and it is the longest review. The same stores are updated, and the trash
-     works the same way.
-   If not answered: the 39 groups, as (a).
-2. **When our reports cite both copies of a work, should they still be merged?** At least 15 of the 106 groups are like
-   this, 8 of them among the 39. Merging retires a citation key that a report uses.
-   - (a) Recommended: leave those groups as they are and list them for you. No report changes.
-   - (b) merge them. A report citing the retired key still builds from its saved references, but its next refresh from
-     Zotero stops until the key is swapped. The trashed copy can be restored until the trash is emptied.
-   If not answered: they are left alone, as (a).
-3. **Do you want to be at the keyboard for the live library changes and the store uploads?** The issue asks for a person
-   to be present, so (b) would change that. The build prepares and dry-runs everything first.
-   - (a) Recommended: yes. The build stops before the first live change, shows the dry run, and waits for you there.
-   - (b) no, go ahead unattended. Library records are changed and duplicates trashed (restorable until the trash is
-     emptied), and each updated store replaces the shared copy in the bucket. The previous copy can be restored for 30
-     days; after that only by rebuilding it.
-   If not answered: the build stops and waits, as (a).
+Answered in #511's body, "Answered at the plan gate, 2026-12-24".
+
+1. **How many duplicate records this move merges:** (a) the 39 groups where a search store reads a copy. The other 67
+   become their own issue. Up to 11 stores are updated.
+2. **When our reports cite both copies of a work:** (a) leave those groups as they are and list them for the owner.
+3. **At the keyboard for the live library changes and the store uploads:** (b) no, go ahead unattended. Everything is
+   dry-run first; trashed records can be restored until the trash is emptied, and a store's previous copy for 30 days.
 
 ## Phase 1: Batch 85, the code fix and the decided rows (no live write)
 
@@ -118,7 +101,7 @@ questions are under "Open decisions".
       and a kept record can join a store through its duplicate's collections
 - [ ] File the groups left out as their own issue naming move 67, and place it nowhere in the backlog file
 
-## Phase 3: The live library writes (decision 3 applies)
+## Phase 3: The live library writes (decision 3: unattended)
 
 - [ ] Re-run both batches' member re-checks, and check that no other branch has changed the verdicts, merges or triage
       tables since the dry runs
@@ -143,7 +126,7 @@ questions are under "Open decisions".
       list, and read every document it dropped against the merges before the push
 - [ ] Before the push, query `peace` for the Missinka River inventory and for the lake inventory, and `habitat_modelling`
       for the Okanagan chinook assessment: each comes back under its own key
-- [ ] `0150 ACTION=push CONFIRM=TRUE` once per store, reading each result (decision 3 applies)
+- [ ] `0150 ACTION=push CONFIRM=TRUE` once per store, reading each result (decision 3: unattended)
 - [ ] If `fraser` changed: `data-raw/store_key_map.R`, then `0154`, and commit both tables
 - [ ] The members lists: in `data/peace_members.csv` a row for the lake inventory, and the Missinka report's own `source`,
       which names the lake's file today; and the kept key wherever a list held a trashed one
