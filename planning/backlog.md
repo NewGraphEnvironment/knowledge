@@ -350,7 +350,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 65 | #491 | 46: the retune on link's current builds, with the exception and rainbow trout remainders (4 issues; left unplaced at move 8's gate) | **waiting** on link's province-wide builds at its current tokens (its minimal bundle on wet's filled discharge and its full `default` build) and on the provenance track's #162 landing | E | 68, 69 | fable then opus |
 | - [ ] 66 | #510 | 84: the evidence gate's number words, replaced PDFs and CI tests, with the evidence rows and notes one run checks (5 issues) | open | AD | 55 | opus |
 | - [ ] 67 | #511 | 85, 86: the central Zotero library: one wrong document, items to file, a title and a profile lookup; duplicate records merged (5 issues) | open | W | — | opus |
-| - [ ] 68 | #496 | 87: the scorer's parallel workers run the checkout's code (1 issue) | open | AF | — | opus |
+| - [x] 68 | #496 | 87: the scorer's parallel workers run the checkout's code (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/518 | AF | — | opus |
 | - [ ] 69 | #512 | 88: FDIS hauls entered once per species, and unidentified-fish codes that hide brook trout and mountain whitefish (2 issues) | **waiting** on #219's `knowledge/fdis/v3` upload, which goes up first from the published build (the owner, 2026-12-22) and which #301's build runs | Y | — | opus |
 | - [ ] 70 | #500 | 89: short habitat definitions in the article tables, through chef (1 issue) | open | R | 60 | opus |
 | - [ ] 71 | #506 | 90: the rule for adding a watershed group to link's coho range (1 issue) | open | P | 54 | opus |
@@ -1989,7 +1989,7 @@ every pair the reviewed list confirms; a person present, as batch 85. Members: #
 
 ### 87. The scorer's parallel workers run the checkout's code
 
-- [ ] Carried by move 68, #496
+- [x] Carried by move 68, #496 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/518)
 
 #496 (filed 2026-12-22 while planning move 63): `.tune_score_wsg()`'s socket workers resolve the scorer's
 helper functions from the installed package, not the checkout, so a parallel run from a branch can mix the two versions
