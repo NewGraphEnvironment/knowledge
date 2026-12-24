@@ -169,7 +169,8 @@ data-raw/store_key_map.R  read fraser's documents from its item record, with eac
       grade records name, #365) in data/fdis/publish/ through knw_publish(); with PUBLISH=TRUE (clean
       tree) uploads them to s3://fresh-bc/knowledge/fdis/<VERSION>/ (default v3; v2 is the pre-#57 set) and
       data/fdis_README.md to s3://fresh-bc/fdis/README.md
-      PULL=TRUE [VERSION=v2] restores data/fdis/derived/*.csv from the published Parquet (NO_SIGN=TRUE: no credentials)
+      PULL=TRUE [VERSION=v2] writes data/fdis/derived/*.csv rewritten from the published Parquet (NO_SIGN=TRUE: no
+      credentials); v3's evidence CSVs so written are not the bytes the grade records pin (0336 PULL=TRUE restores them)
 
 --- Habitat literature (independent of the watershed-group flow) ---
 0270  build the group's Fisheries/habitat_modelling collection   --dry-run first, then live
@@ -647,6 +648,13 @@ Seeds `data/life_history_timing.csv` from the fish-passage reporting template's
   (`research/nuseds_psf.md`).
 - `data-raw/segment_window_flow.R` reads every complete window onto every FWA segment of its group (#42; ignored
   `data/flow_window/`); rerun it after a timing change.
+- `data-raw/window_low_flow.R` (#227) reads how low flow gets in every window of the timing table with both ends given, at the unregulated
+  HYDAT gauges in wet's box for each group: the window mean, the lowest 7-day mean and the lowest day of each year, and
+  the first two against the gauge's 1981–2010 normal. It writes `data/window_low_flow_gauge_years.csv`,
+  `data/window_low_flow_gauges.csv` and `data/window_low_flow_run.csv`; it needs HYDAT (`HYDAT=`, else tidyhydat's
+  default), wet's site boxes over HTTPS and a database with fwapg, and refuses uncommitted changes to itself, `R/` or
+  the timing table. Rerun it after a timing change, before the script below. `research/window_low_flow.md` is the
+  write-up.
 - `data-raw/segment_low_flow_flag.R` (#448) holds the upper Bulkley mainstem above the Morice to its 1 m³/s September
   migration need: September at every BULK gauge of `data/window_low_flow_gauges.csv`, how often it runs under the need
   at the Bulkley near Houston (08EE003), and each reach segment's class in a normal, typical and dry year on both of
@@ -804,6 +812,9 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   back where a number starts the next line, #475), the numbers of a table cell on one page, or an OCR of a scan,
   cached in `data/rag/ocr/` and keyed to the PDF's md5, so an `ocr` row is bound to the file it was quoted
   against. An abstract-only row fails once its item has a PDF, one still to download on this machine included (#471).
+  Only an item's current files are read (#498): a quote found in none of them fails as `pdf_out_of_date` where Zotero
+  has a newer file to download, or one in conflict with it, and the old one is still on disk, `pdf_not_downloaded` where the file has not arrived,
+  and `pdf_not_on_disk` where it was here and is gone. Let Zotero sync, then run it again.
   Registry quotes (flow and validation) are checked the same way. The `model_id`
   link must hold both ways on model × species × stage × life-history form: no tagged evidence row without a registry row, and no
   registry row without a tagged evidence row. Every timing-table source must resolve, and every species ×

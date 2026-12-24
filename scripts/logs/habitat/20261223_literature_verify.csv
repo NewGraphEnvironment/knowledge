@@ -1306,3 +1306,6 @@
 1305,"WCT","rear_gradient_max","gradient",,"cope2007UpperKootenay",,"text","verified_text","ecocat_10534_UKBTFinalReport.pdf","3"
 1306,"WCT","rear_gradient_max","gradient",,"cope2007UpperKootenay",,"text","verified_text","ecocat_10534_UKBTFinalReport.pdf","50"
 1307,"CO",,"degree_days","unstated","fraser_etal1983BigQualicum",,"ocr","verified_ocr","64474.pdf","85"
+1308,"CH",,"temperature","constant","brett1952TemperatureTolerance",,"ocr","verified_ocr","nmfs_19.pdf","41"
+1309,"CO",,"temperature","constant","brett1952TemperatureTolerance",,"text","verified_text","nmfs_19.pdf","42"
+1310,"CO",,"temperature","constant","brett1952TemperatureTolerance",,"ocr","verified_ocr","nmfs_19.pdf","58"
