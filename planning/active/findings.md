@@ -1,0 +1,103 @@
+# Findings — Backlog move 69: FDIS hauls entered once per species, and unidentified-fish codes (#512)
+
+## Issue context
+
+**If we do it:** a site visit's fishing effort counts each haul once, and a catch of unidentified fish no longer counts
+as an absence of brook trout or mountain whitefish. **If we never do:** up to 67 visits may carry too much effort, and
+anyone reading those two species from the code table counts absences nobody recorded.
+
+Move 69 of `planning/backlog.md`, open since #219's `knowledge/fdis/v3` upload of 2026-12-23. That upload went first, from
+the published build (decided 2026-12-22), because a change to the load merged before it would have published old effort
+beside new passes. Move 65
+(#491), the retune, waits on this move, since its evidence build carries both changes. Start it with
+`/planning-init <this issue>`: one phase per batch, one pull request. When the plan finds that a
+batch, or one of its members, is more than one pull request's work, it carries the first piece and files each other
+piece as its own issue naming move 69, and places it nowhere in the backlog file.
+
+## Batch 88: FDIS hauls entered once per species, and unidentified-fish codes
+
+**Why here:** both change what the evidence build reads, and both are stated in `research/fdis_export.md`. The tuning
+reads fished area, which repeats on the same rows in 59 of the 67 visits (about 0.1 % of all area fished). A visit's
+effort and the species it blocks sit in the placed site table, which a full rerun of the load does not reproduce (#246),
+so the plan says how a change reaches that table without moving a placement, and where the corrected table is kept for
+move 65. The methodology bundle pins the species-code table's md5, and its script refuses any
+site table but the published build's, so the bundle is rebuilt with the published site table in place, before a corrected one takes
+that path. The gradient track's #322 and PR #514 (the upload's own) edit that research file too: whichever merges second brings `main` in.
+
+**Touches:** `scripts/0230-fdis-load.R`, `R/fdis_passes.R`, `tests/testthat/test-fdis_passes.R`,
+`data/fdis_species_codes.csv`, `R/fdis_species.R`, `tests/testthat/test-fdis_species.R`, `research/fdis_export.md`,
+`inst/vignette-data/method.rds`, and, if brook trout joins `char`, `data/fdis_evidence.csv`, `data/fdis_maturity_check.csv`, `data/fdis_summary_ch_bt.csv` and
+`data/fiss_evidence.csv`.
+
+**To decide at the plan gate:** whether a haul entered once per species has its effort counted once, after the 67 visits
+are read, and whether its rows become one pass; whether "could be anything" blocks every fish species or a list; whether brook trout joins group `char`, which
+would hide bull trout absences and count brook trout as char in the evidence tables; whether the bull trout rule holds
+for Dolly Varden too.
+
+| issue | title |
+|---|---|
+| #499 | FDIS: some visits' rows look like one haul entered once per species, so their summed effort may be too high |
+| #277 | Code table: let an unidentified-fish code block brook trout and mountain whitefish absences |
+
+
+
+
+
+## Measured while planning (2026-12-24)
+
+Read from the 2020-11-16 export (`visits.csv`, `counts.csv`) and the published build's `sites.rds` (md5 `39f751b1`),
+`catch.rds`, `visits_link.csv` (`c746c582`) and `visits_species.csv` (`6a2e28f1`), by throwaway scripts; Phase 1's script
+replaces them.
+
+**#499's 67 visits reproduce:** 188 rows in 75 groups, 65,890 s if each time counts once, all 67 kept by the build. Length
+and width repeat in 71 of the 75 groups; with both recorded, in 59 visits. Haul numbers are consecutive in all 75.
+
+**Is it one haul?** Adjacent passes of one method in kept visits, one species on each: with unequal times 1,588 pairs, 92 %
+share the species; with equal times 330 pairs, 47 %. So equal times mix real series with split hauls, and the 67, whose
+rows share no species, are mostly split hauls. A few could be real passes.
+
+**Groups with equal times and a fish on every row** (kept visits, 9999 excluded from the effort figures):
+
+| shape | groups | visits | seconds counted extra (length and width agree) |
+|---|---|---|---|
+| one species a row, none repeated | 76 | 68 (#499 counts 67; Phase 1 settles it) | 64,336 |
+| one species a row, one repeated | 26 | 24 | 82,187 |
+| a row with several species, none repeated | 6 | 6 | 6,484 |
+| a row with several species, one repeated | 44 | 44 | 36,905 |
+
+All four come to 189,912 s, 0.6 % of 32,433,822 s; the first three, which the plan would join at most, to about 153,000 s. A
+further 91 groups hold the same species on every row and read as a repeat series.
+
+None of these visits is in `data/fdis_repeat_surveys.csv`, so joining rows cannot split a pair of repeat copies.
+Frequency, voltage, pulse and clock times are equal in nearly every group of every kind, so they separate nothing.
+20 more visits pair a fish row with a no-fish row at the same time.
+
+**Reach into the tuning:** of the strict visits (68 here), 58 are on link segments and 42 on the stream branch within the
+fished-area limits. In range with a known status: rainbow 39, chinook 34, bull trout 31, coho 29 (18 present).
+
+**Codes** (51,587 visits; visits where the species' absence becomes unknown):
+
+| species and rule | visits |
+|---|---|
+| brook trout: `SP`, `AF` | 503 |
+| brook trout: `SP`, `AF`, `TR`, `SLV` | 1,016 |
+| mountain whitefish: `SP`, `AF` | 434 |
+| mountain whitefish: `SP`, `AF`, `WF` | 462 |
+| Dolly Varden: today (`SP`, `AF`, `TR`) | 914 |
+| Dolly Varden: with the bull trout rule | 987 |
+| bull trout absences lost if brook trout were char | 633 (575 in range, of 32,943) |
+
+## Where each fact lives
+
+- The two changes meet in `sites.rds`: `n_pass`, `fishing_time_s`, `area_m2` (#499) and `blocks_absence_of` (#277). All are
+  computed in `0230` before placement.
+- `fish.rds` carries `KEY` and a flag read from the passes' keys. `0320`, the archive and the methodology bundle pin its md5.
+- `0310` reads `data/fdis/build` by a fixed path; `0336` already takes `BUILD_DIR` and `SITES_DIR`.
+- `data-raw/vignette_method.R` refuses a `sites.rds` other than the published ledger's, and pins the code table's md5, so
+  the code table's change alone stales `method.rds`.
+- `fdis_sites.csv` here is `2de46c60…` in every local copy; the bundle pins `081ef5be…`, which the archive restores.
+
+## Errors Encountered
+
+| Error | Resolution |
+|-------|------------|
