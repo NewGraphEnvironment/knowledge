@@ -1,3 +1,11 @@
+# knowledge 0.21.0
+
+* `scripts/0280-literature-verify.R` checks the research files' quotes alone with `ONLY=research` (#465: #444, #442), in seconds where a full run takes minutes. It reads the tables and resolves citation keys as a full run does, skips every other check, writes only the research log, and refuses with no `LOG` or with `QUOTED` set but empty; it replaces the stub-table recipe. Data row 1027's note now gives the coefficient of variation its page prints, 3 to 6 %, where it read 36 %. Four coho works join the group library's `species/coho`: Fraser, Perry and Lightly 1983, Brett 1952 and Pess et al. 2002 with their PDFs, which also join the `coho` and `habitat_modelling` stores, and Konecki et al. 1995 as its abstract. Fraser et al.'s Big Qualicum total of 1,036 degree-days is data row 1307: it runs to the median date of fry migration past a counting site, not to emergence as Sandercock 1991 relays it, so it fills no to-emergence cell. The coho research files say so, cite McMahon's rearing-flow row 1036, and say what each new work is.
+
+# knowledge 0.20.6
+
+* The tuning's scorer drops a log fished area that takes one value within every watershed group, whatever those values are (#474). It took a term as constant only when removing the group averages left exactly zero, which rounding prevents for most values, so such a log area stayed in the fit with an arbitrary coefficient, and the check that stops a fold the prior cannot cover (#203) did not see it. The scorer now compares what is left with the term's size before. No published score or pick changes: no fold of the published run holds such a log area.
+
 # knowledge 0.20.5
 
 * The upper Fraser coho records hold our own 2025 eDNA, and the records behind three groups outside `link`'s coho range are read against their sources (#289). None of the 21 samples detected coho, and only two had a passed control, so the rest are called untested rather than negative. The 1976 Ocock Lake record is now doubtful, because its own report lists no coho. `research/coho_upper_fraser.md` has the detail; the range itself is not changed.

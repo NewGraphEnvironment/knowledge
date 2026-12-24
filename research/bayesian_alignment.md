@@ -1,8 +1,8 @@
 # How the tuning method stands against Bayesian practice
 
-**Verified:** 2026-12-20 (#203 in move 8, #177: the three choices it changed re-read and every unkeyed choice's line
-brought current; the rest as folded 2026-12-05, #263; the gate's figures are the minimal network's run, read
-2026-11-14) · **Issues:** #185 (this review), #263 (fold); the
+**Verified:** 2026-12-22 (#474: the scorer's fallback re-read and the scorer's lines brought current; 2026-12-20, #203
+in move 8, #177: the three choices it changed re-read; the rest as folded 2026-12-05, #263; the gate's figures are the
+minimal network's run, read 2026-11-14) · **Issues:** #185 (this review), #263 (fold); the
 store is #95's; it scopes #186 and #203 and feeds the methodology article (#93) and the article on Bayesian practice
 (#204) · **Produced by:** the code at this commit, read line by line; the `statistics` store (McElreath 2020 and Gelman
 et al. 2013, searched through cred); every quote that cites a page checked on that page by
@@ -104,8 +104,12 @@ constant). A prior on a link scale is best checked on the outcome scale, since
 
 and no such check was run (#186 takes it). The scorer's fallback to `stats::glm.fit`, which takes no prior, is out of
 reach of the penalised terms, because the ridge gives each data-set or era column a pseudo-row of its own; only an
-unpenalised column aliased with the groups could reach it. From knowledge 0.18.0 that is a check: under the prior such a
-fold stops the run, naming the fold and the column (#203).
+unpenalised column aliased with the groups could reach it. That is a check: under the prior such a fold stops the run,
+naming the fold and the column (#203). The absorbed fit finds such a column by its size once the group means are taken
+out, against its size before (#474). From knowledge 0.18.0 until #474 it looked for exactly zero, which rounding
+mostly prevents, so a log area constant within the groups could be kept, with an arbitrary coefficient, and the check
+said nothing. No fold of the published run holds one: of the groups the seven keys model, one coho group was fished over
+a single area throughout (2026-12-22).
 
 ### Fixed or pooled groups? (Rethinking ch. 13; BDA3 ch. 5, 15)
 
@@ -298,13 +302,13 @@ when that line no longer holds the code it names or the code appears elsewhere i
 | `log_area_free` | `R/tune_score.R:246` | Effort as a free, unpenalised coefficient, not an offset: the hypothesis that the catch rate per square metre changes with the area fished (Rethinking p. 357). | differs |
 | `one_outcome_groups` | `R/tune_score.R:223` | Groups whose visits all caught the species, or none did, are dropped before scoring and before the curve: under fixed intercepts they inform nothing, under pooling they would. | differs |
 | `stratified_folds` | `R/tune_score.R:233` | Groups are ranked by detections and dealt to folds in shuffled blocks, so the folds hold similar numbers of detections: a design choice for the score's variance. | no bearing |
-| `heldout_intercept` | `R/tune_score.R:454` | Each held-out group refits its intercept on its own outcomes before its deviance is taken: a score conditional on the group's base rate (Rethinking p. 426). | differs |
-| `prob_clamp` | `R/tune_score.R:441` | Probabilities held inside 10⁻¹² of 0 and 1, capping one visit's deviance: a numerical guard, and the smoke run stops a key with any visit at the cap. | no bearing |
-| `fallback_no_prior` | `R/tune_score.R:291` | A fold where the absorbed fit drops a column the dense fit keeps would be refit by `glm.fit`, without the prior; under the prior only an unpenalised column aliased with the groups can send it there. From knowledge 0.18.0 such a fold stops the run with the fold and column named, so the method never scores a fold without its prior (#203); the published tables predate the guard. | aligned |
+| `heldout_intercept` | `R/tune_score.R:465` | Each held-out group refits its intercept on its own outcomes before its deviance is taken: a score conditional on the group's base rate (Rethinking p. 426). | differs |
+| `prob_clamp` | `R/tune_score.R:452` | Probabilities held inside 10⁻¹² of 0 and 1, capping one visit's deviance: a numerical guard, and the smoke run stops a key with any visit at the cap. | no bearing |
+| `fallback_no_prior` | `R/tune_score.R:291` | A fold where the absorbed fit drops a column the dense fit keeps would be refit by `glm.fit`, without the prior; under the prior only an unpenalised column aliased with the groups can send it there. Such a fold stops the run with the fold and column named, so the method never scores a fold without its prior (#203), for any log area constant within the groups from #474 and, before it, only where rounding left exactly zero; the published tables predate the guard. | aligned |
 | `unseen_reference` | `R/tune_score.R:256` | In the scorer a held-out visit whose data set or era training lacked takes the reference level: a zero contrast, the mean of the zero-centred prior on that contrast. One such visit in the scorer's population on the full-network run before the promotion (westslope cutthroat rearing), none in the other six keys; the same on the minimal network's run, the published one (`unseen_level_visits` in each `data/tune/<key>_tune.csv`). | aligned |
 | `curve_unseen_mode` | `R/tune_curve.R:155` | From knowledge 0.18.0 the curve reads a held-out visit at a level training lacked at the training factor's first level, the zero contrast the scorer gives it, and counts such visits (`curve_unseen_level_visits` in the summary); before, it took training's commonest level, so the gate's two sides treated it differently. It matters only where a held-out group mixes seen and unseen levels. The published tables predate it (#203). | aligned |
-| `se_formula` | `R/tune_score.R:487` | √(groups) × the sd of per-group differences from the best: Rethinking's SE of a difference (p. 227) with the group as unit. | aligned |
-| `pick_nearest_default` | `R/tune_score.R:494` | Inside the region, the rule with the fewest departures from `default`: a preference the scores do not make (#141). | differs |
+| `se_formula` | `R/tune_score.R:498` | √(groups) × the sd of per-group differences from the best: Rethinking's SE of a difference (p. 227) with the group as unit. | aligned |
+| `pick_nearest_default` | `R/tune_score.R:505` | Inside the region, the rule with the fewest departures from `default`: a preference the scores do not make (#141). | differs |
 | `honest_nesting` | `R/tune_score.R:203` | From knowledge 0.18.0 fold *k*'s pick is made on the other folds alone, every rule rescored there on fits that never saw fold *k*, and scored on fold *k* from a fit trained without it: the check is nested (#203). The published tables' nested-check columns predate it. | aligned |
 | `boot_no_refit` | `R/tune_score.R:179` | Resamples groups of the fixed score matrix and re-picks, refitting nothing. | differs |
 | `curve_group_effect` | `R/tune_curve.R:114` | The group as a random effect by REML: partial pooling with its variance estimated, not integrated (Rethinking ch. 13; BDA3 ch. 5). | aligned |
