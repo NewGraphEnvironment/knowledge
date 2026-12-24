@@ -2020,7 +2020,7 @@ load does not reproduce (the provenance track's #246), so the plan says how a ch
 placement, and where the corrected table is kept for move 65. The methodology bundle pins the species-code table's md5, and its script refuses any
 site table but the published build's, so the bundle is rebuilt with the published site table in place, before a corrected one takes
 that path. It waits on #219's `knowledge/fdis/v3` upload, which the
-owner put first, from the published build (2026-12-22; uploaded 2026-12-23): that build reruns the load's pass tables beside the restored site
+owner put first, from the published build (2026-12-22): that build reruns the load's pass tables beside the restored site
 table, so a change merged before it would publish old effort beside new passes with no check to catch it. The gradient track's #322 adds to that research file: whichever merges second
 brings `main` in. Gate: whether such a haul's effort is counted
 once, and whether its rows become one pass or stay as they are; whether "could be anything" blocks every fish species or a list; whether brook trout joins group `char`, which
