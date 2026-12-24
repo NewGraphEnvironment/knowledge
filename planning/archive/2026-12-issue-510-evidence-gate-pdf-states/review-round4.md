@@ -11,7 +11,7 @@ Every line number in this file was read at e983de36.
 
 ## Checklist read
 
-Read from `~/Projects/repo/soul/conventions/`, after the first pass, at the coordinator's request, and the merge
+Read from the shared code-check conventions, after the first pass, at the coordinator's request, and the merge
 re-checked against each:
 
 - `code-check.md`, "One fact derived twice": whole section, its evidence table included.
