@@ -671,6 +671,8 @@ Seeds `data/life_history_timing.csv` from the fish-passage reporting template's
   chinook rearing through `knw_compare_rules()` on two groups in one bin on the installed fresh, beside the tracked
   comparison; on the database's host), `data-raw/tune_score_nested_check.R` (#203: the seven fitted keys scored with
   the extras and no grade, each key's minutes and nested-check rows, run before and after a scorer change),
+  `data-raw/tune_worker_history_check.R` (#496: whether past parallel runs scored with their checkout's code, from
+  tracked tables and git history; since then a run's workers always do, whatever version is installed),
   `data-raw/grade_edge_check.R` (#72: the readers' edge-type gate on the published grades, and on copies altered
   under the same `ref_population`) and `data-raw/exception_evidence_check.R` (#63: the near-a-river exception's gap on
   each grid and the curve with and without distance, held first to each summary's `dev_curve` where the key's curve
