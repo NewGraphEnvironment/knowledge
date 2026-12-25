@@ -62,16 +62,18 @@ row(r"^\| 46 \| #491 \|.*$", lambda r: r.replace(
     "#348, #349, #63, #148 (left unplaced at move 8's gate) | 4 |",
     "#348, #349, #63, #148 (left unplaced at move 8's gate), #520 | 5 |"))
 row(r"^\| 91 \| #509 \|.*$", lambda r: r + f"""
-| 92 | #{umb} | duplicate central Zotero records no store reads, and the groups move 67 left: #521, #482 | 2 | whether #482 closes with the groups left recorded in `data/zotero_duplicate_groups.csv` (recommended), or stays open until the documents that cite both copies cite one key; a person present for the live library writes and any store push, as batch 86 had | — | one search of our repositories for the keys, one read of the groups and one triage rerun serve both |
+| 92 | #{umb} | duplicate central Zotero records no store reads, and the groups move 67 left: #521, #482 | 2 | whether #482 closes once the four groups this repository can settle are settled, the other nine left recorded in `data/zotero_duplicate_groups.csv` (recommended), or stays open for them; whether the live library writes and any store push run unattended, as batch 86's did by the owner's answer | — | one search of our repositories for the keys, one read of the groups and one triage rerun serve both |
 | 93 | #527 | the low-flow flag on wet's mended segment areas: #527 | 1 | — | likely | the published run names a catchment tree wet has replaced; one rerun |""")
 
 rep("Members: #348, #349, #63, #148.\n", """Members: #348, #349, #63, #148.
 
 #520 (filed 2026-12-24, split from #506 in move 71) joins it at the 2026-12-25 pass: link 0.116.0 models coho in the Nazko
-group, and `0310` takes each species' range from the installed link, so the first evidence build made with that release or
-a later one deals the coho rearing groups into other folds with no coho added. Its pick report is this batch's own for coho
-rearing, read with that in mind: say how much of any move the wider range makes. It closes with this move, unless
-#303's pick report (the habitat-map track), which runs `0310` and `DEV=1 0320` on link's new minimal build, comes first; #520 then closes there. Moves 68 and 69, which this batch waited on, have merged.
+group, and `0310` takes each species' range from the installed link, so an evidence build made with that release or
+a later one adds the Nazko's visits to the coho rearing population. None of them caught coho, and the scorer drops a group
+without both outcomes before it deals the folds (`.tune_modelled()`), so the wider range alone moves neither the folds nor
+the pick (measured 2026-12-25 on the published evidence: the same folds on all five seeds). Do not credit a move in the
+pick to it. #520 closes with this move, or at #303's pick report (the habitat-map track) if that comes first, unless the
+owner closes it sooner on that measurement. Moves 68 and 69, which this batch waited on, have merged.
 Members add #520.
 """)
 
@@ -88,22 +90,27 @@ through `0275`'s rows, point the triage's rows at the kept records and rerun it,
 groups a store reads to every group. By move 67's rules a group stays as it is where our documents cite both copies or the
 records carry different EcoCat report ids. 18 of the 67 hold no PDF on any record. `0275`'s `merge-items`
 refuses those, and its `patch` rows merge them (`scripts/README.md`), as move 67 did for three groups; `patch` rows check nothing, so
-read first what only the copy to go holds, a saved web page or a note. 11 of the 67 hold a record with a note, which a
-merge does not carry. #482 (left open by move 67's pull request, PR #522): its own tasks are done, but 13 of the
+read first what only the copy to go holds, a saved web page or a note. 11 of the 67 hold a record with a note, which
+`merge-items` leaves behind unless the row names it (read in the script, so dry-run it first). #482 (left open by move 67's pull request, PR #522): its own tasks are done, but 13 of the
 39 groups a store reads were left with more than one record, ten because our documents cite more than one copy, two for
 different report ids and one because the copy to go holds a note. Three records in the ten are cited by no document:
-#521 merges `GGQI5PI7` and `JQ79N33U`, and `TV74532E`, whose group holds no stored PDF, by `patch` rows; the rest wait on documents outside this repository. The 67 touch no store, but #521's side items can:
+#521 merges `GGQI5PI7` and `JQ79N33U`, and `TV74532E`, whose group holds no stored PDF, by `patch` rows. Four of the 13 can be settled here: in three, one copy is cited only by this repository
+(`PJKEP8P6`, `DSV49VIG` and `87KUWYF3`; code search of 2026-12-25, default branches only), so citing the other copy's key
+frees it, and `8YL29334;ZBQX4NDZ` is held only by its note. The other nine stay for the reasons in the verdict table. The 67 touch no store, but #521's side items can:
 `5F63ZQUX` and `3H7AW369` are both in `fraser`, and a merge that hands a file to a record a store reads changes that
 store, so the plan says which stores it updates and pushes, with the key map and corpus tags where that is `fraser`. If
-the 67 are more than one pull request's work, the plan carries the first piece and files the rest. Gate: whether #482 closes with
-the groups left recorded in the verdict table (recommended: what they wait on is outside this repository), or stays open until those documents cite one
-key, when the plan writes what it waits on so the next pass can make it a single; a person present for the
-live writes and any push. Members: #521, #482.
+the 67 are more than one pull request's work, the plan carries the first piece and files the rest. Gate: whether #482 closes once
+those four are settled, the other nine left recorded in the verdict table (recommended), or stays open for them, when the
+plan writes what it waits on so the next pass can make it a single; whether the live writes and any push run unattended, as
+batch 86's did by the owner's answer (decision 3 of #511). Members: #521, #482.
 
 **Touches:** `data/zotero_duplicate_groups.csv`, `data-raw/zotero_duplicate_groups.py`,
 `data/zotero_attachment_verdicts.csv`, `data/zotero_library_triage.csv`, `data/zotero_library_merges.csv`,
 `data/zotero_key_map.csv`, `data/corpus_tags.csv`,
-`research/zotero_libraries.md`, `research/README.md`, `scripts/README.md`, `CLAUDE.md`
+`research/zotero_libraries.md`, `research/README.md`, `scripts/README.md`, `CLAUDE.md`, and, where the three
+keys are changed, `data/literature_evidence.csv`, `data/coho_members.csv`, `data/bull_trout_members.csv`,
+`data/temperature_members.csv`, `research/kokanee_sockeye.md`, `research/coho_rearing.md`, `research/coho_smolts.md`,
+`research/coho_overwintering.md`, `vignettes/planning-method.Rmd`, `vignettes/planning-method.bib`
 
 ### 93. The low-flow flag on wet's mended segment areas
 

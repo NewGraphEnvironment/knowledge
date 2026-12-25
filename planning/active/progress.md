@@ -108,3 +108,6 @@ mandate; the merge stays with me.
 - Round 2: one finding, inside round 1's fix, confirmed and fixed: `0275`'s `patch` rows already merge a group with no PDF, so
   batch 92 no longer offers leaving those groups or changing the script, and `0275` leaves its Touches line. The loop now
   ends by an enumeration of every sentence the pass wrote
+- Round 3 (two reviewers, 141 sentences enumerated): four findings, all confirmed and fixed. The wider coho range alone moves no fold
+  and no pick (measured again here, five seeds); four of #482's 13 groups can be settled in this repository; #529 counted three
+  records in the wrong set; batch 86 ran unattended. #520, #303, #491 and #529 corrected

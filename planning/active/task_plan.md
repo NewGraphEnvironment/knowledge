@@ -23,6 +23,9 @@ plan, each with its reason:
   names a tree wet has replaced.
 - **#520 joins move 65**, as its own body says the retune's pick report covers it. As a single it would wait on the same
   evidence build. #303's pick report on link's new minimal build covers it too if that comes first (Plan review).
+- **Corrected at code-check round 3:** the Nazko in link's coho range moves neither the coho rearing folds nor the pick by
+  itself (#520's own section said the folds move), and four of #482's 13 groups can be settled here. Whether #520 closes on
+  that measurement is the owner's.
 - **A research issue is filed for `research/fdis_export.md`**, 3,472 prose words against the 3,000 limit. No open issue
   carries it (#431, which last cut it, is closed). The next pass places it.
 - **The pass's edits are a script**, `planning/active/backlog_pass.py`, which wrote the draft the lanes check read and
@@ -38,7 +41,7 @@ None.
 
 | move | umbrella | batch | members | gate | model, and why |
 |---|---|---|---|---|---|
-| 73 | to file | 92: duplicate central Zotero records no search store reads | #521, #482 | whether #482 closes with the groups left recorded in the verdict table (recommended), or stays open until the documents that cite both copies cite one key; a person present for the live library writes and any store push | opus: 67 groups read file against file, live writes |
+| 73 | to file | 92: duplicate central Zotero records no search store reads | #521, #482 | whether #482 closes once the four groups this repository can settle are settled, the other nine left recorded in the verdict table (recommended), or stays open for them; whether the live library writes and any store push run unattended | opus: 67 groups read file against file, live writes |
 | 74 | #527 | 93: the low-flow flag on wet's mended segment areas | #527 | — | sonnet: a rerun with a known expected result, and one section of a research file |
 | 65 (waiting) | #491 | 46: the retune | adds #520 | unchanged | unchanged |
 
@@ -47,7 +50,7 @@ both issues. The listing script, rerun 2026-12-25, gives 83 groups of 178 record
 (141 records) with no verdict. The 67 touch no store, but #521's side items can: `5F63ZQUX` and `3H7AW369` are both in
 `fraser`, and three of the left groups hold a record other stores read, so a merge that hands one a file changes a store.
 18 of the 67 hold no PDF on any record, which `0275` merges by `patch` rows and not by `merge-items`, and 11 hold a record
-with a note, which a merge does not carry (Plan review, corrected at code-check round 2).
+with a note, which `merge-items` leaves behind unless the row names it (Plan review, corrected at code-check rounds 2 and 3).
 
 **Why here, 93:** wet's catchment tree was rebuilt 2026-12-25 and `data/segment_low_flow_run.csv` names the one of
 2026-12-04. This script is the repo's only reader of wet's segment traits. The last run already worked the size readings
@@ -56,7 +59,10 @@ at the mended areas and 0 km changed outcome, so the reach table's km are expect
 **Touches, 92:** `data/zotero_duplicate_groups.csv`, `data-raw/zotero_duplicate_groups.py`,
 `data/zotero_attachment_verdicts.csv`, `data/zotero_library_triage.csv`, `data/zotero_library_merges.csv`,
 `data/zotero_key_map.csv`, `data/corpus_tags.csv`,
-`research/zotero_libraries.md`, `research/README.md`, `scripts/README.md`, `CLAUDE.md`
+`research/zotero_libraries.md`, `research/README.md`, `scripts/README.md`, `CLAUDE.md`, and, where the three
+keys are changed, `data/literature_evidence.csv`, `data/coho_members.csv`, `data/bull_trout_members.csv`,
+`data/temperature_members.csv`, `research/kokanee_sockeye.md`, `research/coho_rearing.md`, `research/coho_smolts.md`,
+`research/coho_overwintering.md`, `vignettes/planning-method.Rmd`, `vignettes/planning-method.bib`
 (Plan review: the research README; `0275` left out at code-check round 2, since it needs no change)
 
 **Touches, 93:** `data-raw/segment_low_flow_flag.R`, `research/segment_low_flow.md`, `data/segment_low_flow_run.csv`,
@@ -138,23 +144,25 @@ Title: `Backlog move 73: Duplicate central Zotero records, the groups no search 
 >
 > **Why here:** one search of our repositories for the citation keys, one read of the groups and one triage rerun serve
 > both issues. #521 holds the work: 67 groups of 141 records with no verdict (counted 2026-12-25). #482 is what is left of
-> the 39 groups move 67 read: 13 still hold more than one record. Three records in those are cited by no document: #521
-> merges `GGQI5PI7` and `JQ79N33U`, and `TV74532E`, whose group holds no stored PDF, by `patch` rows;
-> the rest are held by documents that cite both copies, by different EcoCat report ids, or by a note.
+> the 39 groups move 67 read: 13 still hold more than one record. Three records in the ten that citations hold are cited by no document: #521
+> merges `GGQI5PI7` and `JQ79N33U`, and `TV74532E`, whose group holds no stored PDF, by `patch` rows.
+> Four of the 13 can be settled here: in three, one copy is cited only by this repository (`PJKEP8P6`, `DSV49VIG` and
+> `87KUWYF3`; code search of 2026-12-25, default branches only), so citing the other copy's key frees it, and
+> `8YL29334;ZBQX4NDZ` is held only by its note. The other nine stay for the reasons in `data/zotero_duplicate_groups.csv`.
 >
 > The 67 touch no search store. #521's side items can: `5F63ZQUX` and `3H7AW369` are both in `fraser`, and a merge that
 > hands a file to a record a store reads changes that store. The plan names the stores it updates and pushes.
 >
 > 18 of the 67 groups hold no PDF on any record. The `merge-items` action of `scripts/0275-zotero-attachments-tidy.py` refuses
 > those, and its `patch` rows merge them (`scripts/README.md`), as move 67 did for three groups; `patch` rows check nothing, so
-> read first what only the copy to go holds, a saved web page or a note. 11 of the 67 hold a record with a note, which a merge
-> does not carry.
+> read first what only the copy to go holds, a saved web page or a note. 11 of the 67 hold a record with a note, which
+> `merge-items` leaves behind unless the row names it (read in the script, so dry-run it first).
 >
 > **Touches:** the Touches line of batch 92 above, unchanged.
 >
-> **To decide at the plan gate:** whether #482 closes with the groups left recorded in the verdict table (recommended: what
-> they wait on is outside this repository), or stays open until the documents that cite both copies cite one key, when the plan writes
-> what it waits on; and when a person is present for the live library writes and any store push.
+> **To decide at the plan gate:** whether #482 closes once those four are settled, the other nine left recorded in the verdict
+> table (recommended), or stays open for them, when the plan writes what it waits on; and whether the live library writes and
+> any store push run unattended, as batch 86's did by the owner's answer (decision 3 of #511).
 >
 > | issue | title |
 > |---|---|
