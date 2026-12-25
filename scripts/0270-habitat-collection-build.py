@@ -143,14 +143,29 @@ def local_items(con, key):
         WHERE f.fieldName = 'citationKey' AND v.value = ? AND d.itemID IS NULL""", (key,)).fetchall()
 
 
-def base_attachment_path():
-    """Zotero's base directory for `attachments:` relative links, from the profile prefs."""
-    import glob, re
-    for prefs in glob.glob(os.path.expanduser("~/Library/Application Support/Zotero/Profiles/*/prefs.js")):
-        m = re.search(r'user_pref\("extensions\.zotero\.baseAttachmentPath", "(.*?)"\);', open(prefs).read())
-        if m:
-            return m.group(1)
-    return None
+def base_attachment_path(support="~/Library/Application Support/Zotero"):
+    """Zotero's base directory for `attachments:` relative links, from the prefs of the profile `support`'s
+    profiles.ini marks as default (None where that profile sets none). With none marked, or no profiles.ini, the
+    one directory its profiles set; refused where they set different ones (#484)."""
+    import configparser, glob, re
+    support = os.path.expanduser(support)
+    ini = configparser.ConfigParser(interpolation=None, strict=False)
+    ini.read(os.path.join(support, "profiles.ini"), encoding="utf-8")      # an absent file reads as no section
+    # An absolute Path (IsRelative=0) replaces `support` in the join.
+    profiles = [os.path.join(support, ini[s]["Path"]) for s in ini.sections()
+                if s.startswith("Profile") and ini[s].get("Default") == "1" and ini[s].get("Path")]
+    found = {}
+    for profile in profiles or sorted(glob.glob(os.path.join(glob.escape(support), "Profiles", "*"))):
+        prefs = os.path.join(profile, "prefs.js")
+        if os.path.isfile(prefs):
+            with open(prefs, encoding="utf-8") as f:
+                m = re.search(r'user_pref\("extensions\.zotero\.baseAttachmentPath", "(.*?)"\);', f.read())
+            if m:
+                found[os.path.basename(profile)] = m.group(1)
+    if len(set(found.values())) > 1:
+        sys.exit(f"Zotero profiles {', '.join(sorted(found))} set different base attachment folders and profiles.ini "
+                 "does not say which one to read: mark one as default (Default=1) there")
+    return next(iter(found.values()), None)
 
 
 def attachment_file(path, akey, base):

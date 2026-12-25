@@ -74,7 +74,9 @@ data at over 7,600 stations. Contains information licensed under the
 `data/window_low_flow_gauges.csv` (`gauge_wsg` and `in_group`, from the watershed groups; `snap_accepted` and `lake`,
 from the stream network, watersheds and lakes, by `wet::wet_station_snap()`) is derived from the BC Freshwater Atlas,
 under the Open Government Licence - British Columbia (above), as are `on_reach` in `data/segment_low_flow_gauges.csv`
-and the upper Bulkley reach `data/segment_low_flow_reach.csv` measures (the Bulkley's and the Morice's blue lines).
+and the upper Bulkley reach `data/segment_low_flow_reach.csv` measures (the Bulkley's and the Morice's blue lines), and
+the upstream areas of single reach segments that the `segment_low_flow_flag` log prints (wet's catchment traits and
+fwapg's main-flow tree, both computed from the Atlas).
 
 ## BC Geographical Names
 

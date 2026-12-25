@@ -38,9 +38,15 @@
 #   - NO HOME PATH. HYDAT's release comes from tidyhydat::hy_version(); its path is never printed, and LOG= writes the
 #     log through R/run_ledger.R, which drops duckdb's tempdir notice (wet reads its parts through duckdb).
 #
+#   - SEGMENTS WET WILL MEND (#509). A segment on its own line whose lookup polygon is coded below it publishes the
+#     area at that polygon's outlet, further down the river (wet's rule; NewGraphEnvironment/wet#373 and #374 mend the
+#     area and the flow in later builds). The log counts the reach's, gives each one's published area beside the
+#     main-flow tree's, and reclasses the size readings at the tree's area. No tracked table reads any of it.
+#
 # INPUT:  data/window_low_flow_gauges.csv and data/window_low_flow_run.csv (#227); HYDAT at the run record's release
-#         (HYDAT= a path, else tidyhydat's default); wet's published segment flows and traits over HTTPS; a database
-#         holding fwapg (PG* or PGSERVICE), for the reach and the gauge snap.
+#         (HYDAT= a path, else tidyhydat's default); wet 0.14.0 or later and its published segment flows and traits
+#         over HTTPS; a database holding fwapg (PG* or PGSERVICE), for the reach, the gauge snap and the main-flow
+#         tree's areas.
 # OUTPUT: data/segment_low_flow_gauges.csv (September at every BULK gauge), data/segment_low_flow_reach.csv (km and
 #         segments by class per source, reading and kind of water), data/segment_low_flow_run.csv (the run record);
 #         ignored data/flow_window/segment_low_flow.parquet (every reach segment, source and reading); the rest to the
@@ -93,6 +99,10 @@ if (hydat_release != run227$hydat_release) {
        " release data/window_low_flow_gauges.csv was written from; fetch it and name it with HYDAT=", call. = FALSE)
 }
 wet_version <- as.character(utils::packageVersion("wet"))
+if (utils::packageVersion("wet") < "0.14.0") {
+  stop("this script needs wet 0.14.0 or later, which exports the catalogue functions it calls; installed: ",
+       wet_version, call. = FALSE)
+}
 wet_commit <- utils::packageDescription("wet")$RemoteSha
 if (is.null(wet_commit) || !grepl("^[0-9a-f]{40}$", wet_commit)) {
   stop("the installed wet names no commit (install it from GitHub with pak), so the run record could not name its code",
@@ -101,9 +111,9 @@ if (is.null(wet_commit) || !grepl("^[0-9a-f]{40}$", wet_commit)) {
 # what the run reads from wet's published products, each named by its manifest and a digest of the parts read, and
 # held to the manifest's md5s before the reads and unchanged after them: the monthly flows (wet::wet_segment_monthly()
 # picks parts by drainage, so every historical part of the dataset) and the catchment tree's BULK traits, whose
-# upstream areas set every segment's size class (its URL is not exported; wet_segment_traits()'s own default)
+# upstream areas set every segment's size class (the tree wet_segment_traits() reads by default)
 catalog <- wet::wet_catalog()
-traits_catalog <- wet::wet_catalog(getOption("wet.traits_catalog_url", wet:::wet_traits_catalog_url))
+traits_catalog <- wet::wet_catalog(tree = "catchment")
 read_parts <- function(cat_monthly, cat_traits) {
   list(monthly = cat_monthly[cat_monthly$dataset == "discharge/fwa/v1/segment_monthly" &
                                cat_monthly$scenario == "historical", , drop = FALSE],
@@ -114,11 +124,11 @@ parts <- read_parts(catalog, traits_catalog)
 if (nrow(parts$monthly) == 0L || nrow(parts$traits) != 1L) stop("the catalogues do not list the parts read",
                                                                 call. = FALSE)
 for (k in names(parts)) {
-  v <- wet:::wet_catalog_verify(parts[[k]])
+  v <- wet::wet_catalog_verify(parts[[k]])
   if (!all(v$ok)) stop(k, ": a part does not match its manifest: ", paste(v$key[!v$ok], v$reason[!v$ok],
                                                                           collapse = "; "), call. = FALSE)
 }
-digest <- vapply(parts, wet:::wet_catalog_digest, character(1))
+digest <- vapply(parts, wet::wet_catalog_digest, character(1))
 wet_built <- attr(catalog, "built")
 traits_built <- attr(traits_catalog, "built")
 cat("wet:", wet_version, wet_commit, "\n  monthly flows:", attr(catalog, "manifest"), "built", wet_built, ";",
@@ -173,6 +183,22 @@ cat(sprintf("reach: blue line %d above the Morice (blue line %d): %d segments, %
 for (k in c("river", "lake", "wetland")) {
   cat(sprintf("  %s: %d segments, %.3f km\n", k, sum(reach$kind == k), sum(reach$km[reach$kind == k])))
 }
+
+# the reach's segments whose area wet reads further down the river, with the main-flow tree's own area: wet's rule
+# (scripts/segment_lut_area.R at wet v0.14.1), on its polygon's own line with that polygon's local code below the
+# segment's
+sql_below <- "
+  SELECT s.linear_feature_id, t.upstream_area_ha / 100 AS area_tree_km2
+  FROM whse_basemapping.fwa_stream_networks_sp s
+  JOIN whse_basemapping.fwa_streams_watersheds_lut l ON l.linear_feature_id = s.linear_feature_id
+  JOIN whse_basemapping.fwa_watersheds_poly w ON w.watershed_feature_id = l.watershed_feature_id
+  JOIN fwapg.mainflow_tree_area t ON t.linear_feature_id = s.linear_feature_id
+  WHERE s.blue_line_key = $1 AND s.blue_line_key = s.watershed_key AND s.wscode_ltree = w.wscode_ltree
+    AND w.localcode_ltree < s.localcode_ltree"
+below <- DBI::dbGetQuery(conn, sql_below, params = list(bulkley_blk))
+below <- below[below$linear_feature_id %in% reach$linear_feature_id, , drop = FALSE]
+if (anyDuplicated(below$linear_feature_id)) stop("a segment has two lookup polygons or tree areas", call. = FALSE)
+if (anyNA(below$area_tree_km2)) stop("a segment on the main-flow tree has no area there", call. = FALSE)
 
 # --- the gauges and their snap -------------------------------------------------------------------------------------
 g227 <- utils::read.csv("data/window_low_flow_gauges.csv", stringsAsFactors = FALSE,
@@ -365,11 +391,11 @@ sm <- sm[sm$month == 9L, , drop = FALSE]
 # after the reads: the parts still match the manifest read first (a republish overwrites them in place, under the
 # same keys), and the manifests list the same parts
 for (k in names(parts)) {
-  v <- wet:::wet_catalog_verify(parts[[k]])
+  v <- wet::wet_catalog_verify(parts[[k]])
   if (!all(v$ok)) stop(k, ": a part changed while this run read it; run it again", call. = FALSE)
 }
 after <- read_parts(wet::wet_catalog(attr(catalog, "manifest")), wet::wet_catalog(attr(traits_catalog, "manifest")))
-if (!identical(vapply(after, wet:::wet_catalog_digest, character(1)), digest)) {
+if (!identical(vapply(after, wet::wet_catalog_digest, character(1)), digest)) {
   stop("wet republished a product while this run read it; run it again", call. = FALSE)
 }
 sources <- c("pcic_routed", "wet_balance")
@@ -495,6 +521,32 @@ for (s in sources) for (f in c("published", "scaled")) {
   x <- seg[seg$source == s, , drop = FALSE]
   a <- x[[paste0("class_gauge_", f)]]
   b <- x[[paste0("class_size_", f)]]
+  a[is.na(a)] <- "-"
+  b[is.na(b)] <- "-"
+  cat(sprintf("  %s, %s flow: %.3f km\n", s, f, sum(x$km[a != b])))
+}
+
+# --- the segments wet's later builds will change -------------------------------------------------------------------
+i <- which(reach$linear_feature_id %in% below$linear_feature_id)
+area_tree <- reach$area_km2
+area_tree[i] <- below$area_tree_km2[match(reach$linear_feature_id[i], below$linear_feature_id)]
+size_tree <- size_class(area_tree)
+size_published <- size_class(reach$area_km2)
+cat(sprintf(paste("\nreach segments on their own line whose lookup polygon is coded below them, so wet reads their",
+                  "area further down the river: %d, %.3f km; in another size class at the main-flow tree's area: %d\n"),
+            length(i), sum(reach$km[i]), sum(size_published[i] != size_tree[i], na.rm = TRUE)))
+print(data.frame(linear_feature_id = reach$linear_feature_id[i], km_above_morice = round(reach$km_from[i], 1),
+                 km = round(reach$km[i], 3), area_published_km2 = round(reach$area_km2[i], 1),
+                 area_tree_km2 = round(area_tree[i], 1), size_published = size_published[i],
+                 size_tree = size_tree[i]), row.names = FALSE)
+cat("km that change class when the size class takes the tree's area (the gauge readings read no size class)\n")
+for (s in sources) for (f in c("published", "scaled")) {
+  x <- seg[seg$source == s, , drop = FALSE]
+  k <- match(x$linear_feature_id, reach$linear_feature_id)
+  a <- x[[paste0("class_size_", f)]]
+  b <- flow_class(x[[if (f == "published") "q_sep" else "q_sep_scaled"]],
+                  size_ratio$r_med[match(size_tree[k], size_ratio$size_km2)],
+                  size_ratio$r_dry[match(size_tree[k], size_ratio$size_km2)])
   a[is.na(a)] <- "-"
   b[is.na(b)] <- "-"
   cat(sprintf("  %s, %s flow: %.3f km\n", s, f, sum(x$km[a != b])))

@@ -195,6 +195,8 @@ data-raw/store_key_map.R  read fraser's documents from its item record, with eac
       (copy each `merge` item, upload the files a `present` item's central copy lacks, file a central copy in a
        collection, #251, #313; --only naming the rows to run, since the retired groups' rows fail here; run where
        Zotero holds their libraries, then data-raw/zotero_library_triage.py once Zotero has synced)
+      data-raw/zotero_duplicate_groups.py lists the central records that look like one work, and exits 1 on a group a
+      store reads that data/zotero_duplicate_groups.csv gives no verdict, or on a merge not carried out (--detail prints titles, to the terminal only, #482)
 0150  ACTION=build STORE=habitat_modelling COLLECTIONS="U9ZCZ6RN,RXNFPBPH,VHWEK6RE,GELFSUTU,9U54XAND,SW2RXUJC,DQP29KU7,X29BX4U8,W4425VK5,545K8HP4,ZPUIT73I,RFMHD7P5"
       (habitat_modelling, chinook, bull_trout, grayling, species, temperature, wedzin_kwa_chinook, hydrology, the
       two salmon collections, coho (#284) and sockeye_kokanee (#304), by key)            then ACTION=push
@@ -658,10 +660,11 @@ Seeds `data/life_history_timing.csv` from the fish-passage reporting template's
 - `data-raw/segment_low_flow_flag.R` (#448) holds the upper Bulkley mainstem above the Morice to its 1 m³/s September
   migration need: September at every BULK gauge of `data/window_low_flow_gauges.csv`, how often it runs under the need
   at the Bulkley near Houston (08EE003), and each reach segment's class in a normal, typical and dry year on both of
-  wet's flows, as published and scaled to the gauge. It needs the database, HYDAT at the release
-  `data/window_low_flow_run.csv` names (`HYDAT=`), and stops unless it reproduces the window-mean figures of the
-  tracked chinook spawning rows of BULK's gauges; `LOG=` writes its log. `research/segment_low_flow.md` is the
-  write-up.
+  wet's flows, as published and scaled to the gauge. It needs wet 0.14.0 or later (it refuses an older one), the
+  database, HYDAT at the release `data/window_low_flow_run.csv` names (`HYDAT=`), and stops unless it reproduces the
+  window-mean figures of the tracked chinook spawning rows of BULK's gauges; `LOG=` writes its log, which also counts
+  the reach's segments whose upstream area wet reads further down the river.
+  `research/segment_low_flow.md` is the write-up.
 - `data-raw/chinook_window_evidence.R`, then `data-raw/chinook_window_tune.R` (#226): the published evidence copied
   into ignored `data/fdis/derived_window/` with the rearing window's flow on every visit and a walk to the first
   river by its spawning-window flow (the first needs the database; `0310` is not run), then chinook rearing tuned on
@@ -709,7 +712,7 @@ The cited basis for CH and BT habitat thresholds (#19). Not per watershed group.
   A member whose group copy lacks a PDF gets one uploaded from any local library, with three limits:
   - only from an item with the same title, because citation keys are not unique across libraries;
   - linked files from the old Windows machine (`D:\...\storage\...`) are rebased onto Zotero's
-    `baseAttachmentPath`;
+    `baseAttachmentPath`, read from the profile `profiles.ini` marks as default (#484);
   - a PDF counts only when the server has its md5.
 
   A failed upload leaves nothing behind (`0153`'s `upload()` trashes the attachment it created, #286), and a run that

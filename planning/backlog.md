@@ -363,12 +363,12 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 64 | #463 | 83: the public sweep's GitHub hits (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/503 | AB | — | sonnet |
 | - [ ] 65 | #491 | 46: the retune on link's current builds, with the exception and rainbow trout remainders (4 issues; left unplaced at move 8's gate) | **waiting** on link's province-wide builds at its current tokens (its minimal bundle on wet's filled discharge and its full `default` build) and on the provenance track's #162 landing | E | 68, 69 | fable then opus |
 | - [x] 66 | #510 | 84: the evidence gate's number words, replaced PDFs and CI tests, with the evidence rows and notes one run checks (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/517 | AD | 55 | opus |
-| - [ ] 67 | #511 | 85, 86: the central Zotero library: one wrong document, items to file, a title and a profile lookup; duplicate records merged (5 issues) | open | W | — | opus |
+| - [x] 67 | #511 | 85, 86: the central Zotero library: one wrong document, items to file, a title and a profile lookup; duplicate records merged (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/522 | W | — | opus |
 | - [x] 68 | #496 | 87: the scorer's parallel workers run the checkout's code (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/518 | AF | — | opus |
 | - [ ] 69 | #512 | 88: FDIS hauls entered once per species, and unidentified-fish codes that hide brook trout and mountain whitefish (2 issues) | open: `knowledge/fdis/v3`, which it waited on, uploaded 2026-12-23 | Y | — | opus |
 | - [x] 70 | #500 | 89: short habitat definitions in the article tables, through chef (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/516 | R | 60 | opus |
 | - [ ] 71 | #506 | 90: the rule for adding a watershed group to link's coho range (1 issue) | open | P | 54 | opus |
-| - [ ] 72 | #509 | 91: the low-flow script on wet's exported catalogue functions (1 issue) | open | AG | — | sonnet |
+| - [x] 72 | #509 | 91: the low-flow script on wet's exported catalogue functions (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/524 | AG | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283; #462 done in PR #469, link 0.107.0 named on the register's three `proposed` rows), speed (`track:speed`: #85,
@@ -1965,7 +1965,7 @@ named here in words. Members: #486, #498, #492, #493, #487.
 
 ### 85. The central Zotero library: a wrong document, items to file, a title and a profile lookup
 
-- [ ] Carried by move 67, #511
+- [x] Carried by move 67, #511 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/522)
 
 #477 (filed 2026-12-21 from move 28): the central record of the 1999 Missinka River inventory holds another document of
 the same project, an unnamed lake's inventory; split that file onto its own record, put the report on its record from
@@ -1986,7 +1986,7 @@ Members: #477, #483, #484, #495.
 
 ### 86. Duplicate central Zotero records merged
 
-- [ ] Carried by move 67, #511
+- [x] Carried by move 67, #511 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/522)
 
 #482 (filed 2026-12-21 from move 28): the central library holds more than one record of the same work in many places, so
 a citation key can name the record without the PDF. Counted for this pass (2026-12-22): 22 DOIs and 82 title-and-year
@@ -2087,7 +2087,7 @@ Gate: which option, the rule's scope, and whether the Willow is decided now or a
 
 ### 91. The low-flow script on wet's exported catalogue functions
 
-- [ ] Carried by move 72, #509
+- [x] Carried by move 72, #509 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/524)
 
 #509 (filed 2026-12-22 from wet's side): `data-raw/segment_low_flow_flag.R` reads and checks wet's published trees
 through three of wet's internals, at five calls, so a rename there would stop it. wet 0.14.0 exports two of them, and
