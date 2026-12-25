@@ -367,7 +367,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 68 | #496 | 87: the scorer's parallel workers run the checkout's code (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/518 | AF | — | opus |
 | - [x] 69 | #512 | 88: FDIS hauls entered once per species, and unidentified-fish codes that hide brook trout and mountain whitefish (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/525 | Y | — | opus |
 | - [x] 70 | #500 | 89: short habitat definitions in the article tables, through chef (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/516 | R | 60 | opus |
-| - [ ] 71 | #506 | 90: the rule for adding a watershed group to link's coho range (1 issue) | open | P | 54 | opus |
+| - [x] 71 | #506 | 90: the rule for adding a watershed group to link's coho range (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/523 | P | 54 | opus |
 | - [x] 72 | #509 | 91: the low-flow script on wet's exported catalogue functions (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/524 | AG | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
@@ -2065,7 +2065,7 @@ The move is its own umbrella: one issue, no umbrella filed. Members: #500.
 
 ### 90. The rule for adding a watershed group to link's coho range
 
-- [ ] Carried by move 71, #506
+- [x] Carried by move 71, #506 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/523)
 
 #506 (filed 2026-12-22, split from #289 in move 54): link models coho in the Bowron and Willow groups on a doubtful
 entry and a compilation, and leaves out the Nazko and Francois Lake groups, where surveys recorded coho. Put the issue's
