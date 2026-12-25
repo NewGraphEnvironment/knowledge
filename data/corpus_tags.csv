@@ -13,8 +13,8 @@ storage/UKZTIA5Q/FishHabitatandFishPassageCulvertInspectionsTachin_1225824242113
 storage/R2922VWK/CottonwoodRBk_1497912806375_7912403212.pdf,COTR,52541,36,riparian,cred,7,TRUE
 storage/8NXQ3HFV/pierre-twain_1125351030253_5b47df9c93ce4bb2ae43a09471c22d21.pdf,FRAN,3366,36,habitat-recon;fish-sampling;nfc-evidence,cred,86,TRUE
 storage/PR8NRA3E/finalreport_1170701240364_3f3fbfd5f35b4fc098b3a0810db72e8a.pdf,FRAN,9311,35,habitat-recon;water-demand;nfc-evidence,cred,41,TRUE
-storage/V262CVA8/SM07-35801_1209485671609_8e248a8d30d9584b1b8916e14f14aee0caac657ee227.pdf,FRAN,13641,35,habitat-recon;riparian;hydrology;fish-sampling;nfc-evidence,cred,246,TRUE
 storage/3RUBPAX3/nechako_report_1067108141521_58e9104135e84bd6a081993bf6b08ecb.pdf,FRAN,515,35,habitat-recon;fish-sampling;nfc-evidence,cred,148,TRUE
+storage/BAS3CDQJ/SM07-35801_1209485671609_8e248a8d30d9584b1b8916e14f14aee0caac657ee227.pdf,FRAN,13641,35,habitat-recon;riparian;fish-sampling;nfc-evidence,cred,246,TRUE
 storage/GAK6VVK8/report_Complete_1186506281245_d37d2a24300043e9ab43a8a4d8ce4572.pdf,LCHL,255,34,habitat-recon;hydrology;water-quality,cred,0,FALSE
 storage/VN9UUR8A/WhittierFHAT_1497565745211_7565639547.pdf,COTR,52536,34,habitat-recon;riparian;fish-sampling;nfc-evidence,cred,33,TRUE
 storage/SZUAP43F/glacier_final_1126724508981_9e30336b631e4c078d0684db11ad4e1e.pdf,FRAN,3455,33,habitat-recon;nfc-evidence,cred,69,TRUE
@@ -31,7 +31,7 @@ storage/KQUK5EHI/1996report_1061842687710_2b98c94e6cab43b88fbf84051b2fe467.pdf,L
 storage/BBTIKWZ8/Report_1489385161296_9381499935.pdf,COTR,137,25,habitat-recon;riparian;nfc-evidence,cred,284,TRUE
 storage/MVAAP4JK/Lake_rprt_cleslake_3944_draft_1057874377489_bf30f8699f694b919966d4909f79dc8c.pdf,LCHL,141,24,habitat-recon;fish-sampling;water-quality,cred,1,TRUE
 storage/3XTQH26K/WhittierReport_1488782266012_8781743457.pdf,COTR,52094,24,habitat-recon;riparian;nfc-evidence,cred,171,TRUE
-storage/5BDH6833/endako_1111018814827_dc139a317a2f4b3ab4fbf5f65ac33401.pdf,FRAN,2477,24,habitat-recon;hydrology;nfc-evidence;water-quality,cred,70,TRUE
+storage/XZ9L7MP5/redden_jedrzejczyk_1997_fish_and_fish_habitat_inventory_for_forest_licences_a-16823_and_a-16825.pdf,FRAN,2477,24,habitat-recon;water-quality,cred,70,TRUE
 storage/SXJ3RT96/WILL__51980.pdf,WILL,51980,23,habitat-recon;riparian;nfc-evidence,cred,23,TRUE
 storage/BERZX8E2/final_rprt_chilako_rpt99_1057952240689_3b843b146a9f4b44b1b1c7d33514cca7.pdf,LCHL,144,23,habitat-recon;riparian;nfc-evidence,cred,1,TRUE
 storage/PJWDPABN/small_francois_1997_1124132084213_201e9ac4a8c54efc91f0dd109c224acd.pdf,FRAN,3230,23,habitat-recon;riparian;hydrology;fish-sampling;nfc-evidence;water-quality,cred,23,TRUE
@@ -75,8 +75,7 @@ storage/RSEP7FQX/1851_nechako_1215454979199_8e248a8d30d9be97f88419c7478980e8e53e
 storage/IWRYCTYZ/valemount__area_environmental_background_report.pdf,UFRA,NA,11,riparian;water-demand;sensitivity-ranking,cred,0,FALSE
 storage/5BGF9QQS/Report_1485675445231_5670874606.pdf,COTR,43864,11,restoration-prescription;riparian;planning-priority,cred,6,TRUE
 storage/EM3IA5SM/unnamed_00571carp_rpt_final_1062533545051_d39aa5fcf68445fdb3a8944bb1acd18b.pdf,COTR,166,11,habitat-recon,cred,3,TRUE
-storage/CVEAJS5T/Hooft et al. - 2007 - Fish passage culvert inspections Salmon forest se.pdf,fraser,NA,10,crossing-inventory;habitat-recon;hydrology;sensitivity-ranking;fish-sampling;planning-priority,cred,0,FALSE
-storage/FESRTTSG/TABR__14725.pdf,BOWR;TABR,14725,10,crossing-inventory;habitat-recon;hydrology;sensitivity-ranking;fish-sampling;planning-priority,cred,59,TRUE
+storage/CVEAJS5T/Hooft et al. - 2007 - Fish passage culvert inspections Salmon forest se.pdf,BOWR;TABR,14725,10,crossing-inventory;habitat-recon;hydrology;sensitivity-ranking;fish-sampling;planning-priority,cred,59,TRUE
 storage/DM3JMNFR/BOWR__51910.pdf,BOWR,51910,10,restoration-prescription;riparian;planning-priority,cred,8,TRUE
 storage/QFM9CJEE/180-3740-952-019-870-01_1109791043864_fe2fa98d723d4e22a94dccbcbf487af0.pdf,FRAN,2313,10,crossing-inventory;fish-sampling,cred,4,TRUE
 storage/VFNDTTFF/NadinaRiverWatershedWaterQualityCharactteristics1_1520878653988_0878002136_ocr.pdf,FRAN,54000,10,water-quality,cred,0,FALSE
@@ -103,18 +102,17 @@ storage/UC9ZS64P/CottonwoodRRisk_1497913885515_7912403212.pdf,COTR,52542,7,ripar
 storage/MUP2EXVQ/downie_wilson_2002_burns_and_decker_lakes_draft_management_plan.pdf,FRAN,NA,6,water-quality,cred,0,FALSE
 storage/KAW3R6X7/BOWR__52313.pdf,BOWR,52313,6,crossing-inventory;habitat-recon;nfc-evidence,cred,58,TRUE
 storage/IJ8AJDWV/MCGR__19694.pdf,MCGR,19694,6,crossing-inventory;hydrology,cred,2,TRUE
-storage/S6DUB8DW/MCGR__51883.pdf,MCGR,51883,6,crossing-inventory,cred,71,TRUE
 storage/4NBJKH7V/Report_1488847348083_8846422582.pdf,COTR,52191,6,crossing-inventory;habitat-recon;nfc-evidence,cred,25,TRUE
 storage/WCSQFTEQ/00309Fran_1153760334790_c0a0777737074a34b786ccf44ae785a3.pdf,FRAN,7489,6,water-quality,cred,4,TRUE
 storage/34IX3KQ6/NithiRiverRainbowTroutSpawningStudies1990_1198520749303_8e248a68ce6bacd02f2c0d04ebf9444a4bca831dbfb.pdf,FRAN,11420,6,,cred,0,FALSE
 storage/E6ZEVF5G/wrp-4--EC-54188_1522031576950_2031500434.pdf,COTR,54188,6,restoration-prescription;terrain-sediment,cred,28,TRUE
 storage/EKADV26B/40_DraftReportEC52426_1582966011149_2962233703.pdf,COTR,52426,6,restoration-prescription;riparian;planning-priority,cred,32,TRUE
 storage/ZFBSGMBP/AquaticInformationMappingReport_1162232483399_d1b603e6c2f64f67a8a1cfc28d9965c6.pdf,COTR,8109,6,nfc-evidence,cred,0,FALSE
-storage/TUNRPMWC/macdonald_et_al_1995_salmon_watershed_planning_profiles_for_the_fraser_river_basin_within_the.pdf,fraser,NA,5,crossing-inventory;riparian;floodplain;water-quality;planning-priority,cred,0,FALSE
+storage/FCEFX7SP/Mackinnon - 2007 - Pre-code culvert pilot project.pdf,MCGR,51883,6,crossing-inventory,cred,71,TRUE
+storage/TUNRPMWC/macdonald_et_al_1995_salmon_watershed_planning_profiles_for_the_fraser_river_basin_within_the.pdf,LCHL,15924,5,crossing-inventory;riparian;floodplain;water-quality;planning-priority,cred,20,TRUE
 storage/9J8IPRBC/TABR__10630.pdf,TABR,10630,5,habitat-recon,cred,109,TRUE
 storage/MMM55P6E/MCGR__63324.pdf,MCGR,63324,5,crossing-inventory;riparian;hydrology;water-quality;planning-priority,cred,0,FALSE
 storage/6X97VQT8/2424025Report_1330984450244_25625eff610f08dbe590040756178f9dd02d7e2d288f1a70aaf0160c9aeab62c.pdf,NECR,24366,5,crossing-inventory;habitat-recon;terrain-sediment;planning-priority,cred,14,TRUE
-storage/4CCJNF8P/Salmon_Vanderhoof_LRMP_Ecocat15924_1484337697022_4332706185.pdf,LCHL,15924,5,crossing-inventory;riparian;floodplain;water-quality;planning-priority,cred,20,TRUE
 storage/K7QXUVJ2/Lake95002Report_1187037413188_336c41d82a4e40cbbe86ca054e152829.pdf,FRAN,265,5,habitat-recon;fish-sampling,cred,18,TRUE
 storage/57IK8I25/WL21-626314_Report_Batnuni_1694283933308_DA8CBE740E.pdf,COTR,62266,5,habitat-recon;riparian;fish-sampling;nfc-evidence,cred,30,TRUE
 storage/KJ9CTBSV/cotculvertfinal_1514409890517_4403660238.pdf,COTR,52422,5,crossing-inventory;restoration-prescription;planning-priority,cred,41,TRUE

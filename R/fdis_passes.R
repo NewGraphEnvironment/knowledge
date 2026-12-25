@@ -3,8 +3,9 @@
 #' The FDIS load (`scripts/0230-fdis-load.R`) takes the site visit as its grain, so its visit tables sum
 #' catch and effort over a visit's passes. This keeps the passes: one row per pass of a kept visit, and
 #' one row per pass and species code caught, for a removal estimate or an occupancy model that treats
-#' passes as repeat surveys (#225). A pass is one row of the export's `visits.csv`, one method number
-#' and haul; `pass_index` orders a visit's passes by method, then haul.
+#' passes as repeat surveys (#225). A pass is one method number and haul: one row of the export's `visits.csv`, or the
+#' rows of one haul typed in once per species, joined first by [knw_fdis_hauls()] (#499). `pass_index` orders a visit's
+#' passes by method, then haul.
 #'
 #' The catch on a pass follows the visit table's rule, applied per pass: the counted number (age rows
 #' summed), or the measured fish where the count is missing or short of them; a sentinel count with
@@ -19,7 +20,8 @@
 #' never zero. `flag_nfc_conflict` marks a pass recording both.
 #'
 #' @param passes `data.frame`, one row per pass: `KEY`, `site_visit`, `method_number`, `haul_or_pass`,
-#'   `date`, `fishing_time_s`, `fished_length_m`, `fished_width_m`, `area_m2`, `flag_effort_sentinel`.
+#'   `date`, `fishing_time_s`, `fished_length_m`, `fished_width_m`, `area_m2`, `flag_effort_sentinel`; and `n_rows`
+#'   where [knw_fdis_hauls()] joined them, the export rows each holds.
 #' @param counts `data.frame`, the export's counts as `0230` reads them: `KEY`, `site_visit`,
 #'   `species_code`, `n` (`NA` for a sentinel), `flag_count_sentinel`.
 #' @param fish `data.frame`, one row per measured fish: `KEY`, `species_code`, `is_nfc`.
@@ -28,7 +30,8 @@
 #'   `"zero_catch"` or `"not_fish"`). Every code in `counts` and `fish` must be in it.
 #' @return A list of two tibbles. `passes`: `KEY`, `site_visit`, `pass_index`, `n_pass`,
 #'   `method_number`, `haul_or_pass`, `date`, `fishing_time_s`, `fished_length_m`, `fished_width_m`,
-#'   `area_m2`, `flag_effort_sentinel`, `pass_status`, `flag_nfc_conflict`. `pass_catch`: `KEY`,
+#'   `area_m2`, `flag_effort_sentinel`, `pass_status`, `flag_nfc_conflict`, and `n_rows` where `passes` has it.
+#'   `pass_catch`: `KEY`,
 #'   `site_visit`, `species_code`, `n_counted`, `n_measured`, `n_caught`, `flag_count_sentinel`,
 #'   `flag_counts_lt_measured`, for the kept passes only.
 #' @export
@@ -92,7 +95,7 @@ knw_fdis_passes <- function(passes, counts, fish, keep, codes) {
   p$flag_nfc_conflict <- p$KEY %in% pc$KEY & p$KEY %in% nfc_keys
   p <- p[, c("KEY", "site_visit", "pass_index", "n_pass", "method_number", "haul_or_pass", "date",
              "fishing_time_s", "fished_length_m", "fished_width_m", "area_m2", "flag_effort_sentinel",
-             "pass_status", "flag_nfc_conflict")]
+             "pass_status", "flag_nfc_conflict", intersect("n_rows", names(p)))]
   rownames(p) <- NULL
   list(passes = dplyr::as_tibble(p), pass_catch = dplyr::as_tibble(pc))
 }

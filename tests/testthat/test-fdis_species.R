@@ -100,6 +100,53 @@ test_that("a group-level block (char) blocks BT, and SP blocks everything", {
   expect_equal(out$status[out$site_visit == "v5"], rep("blocked", 4))
 })
 
+# one visit per code caught, on the tracked table
+on_codes <- function(caught, species) {
+  f <- testthat::test_path("../../data/fdis_species_codes.csv")
+  skip_if_not(file.exists(f), "no data/ (an installed package)")
+  codes <- utils::read.csv(f, colClasses = "character", na.strings = "")
+  sites <- data.frame(site_visit = caught, watershed_group_code = "BULK", year = 2010L, catch_status = "fish")
+  catch <- data.frame(site_visit = caught, species_code = caught, n_caught = 1, n_measured = 0)
+  fish <- data.frame(site_visit = character(), species_code = character(), length_mm = numeric())
+  out <- knw_fdis_species(sites, catch, fish, codes, fx()$breaks, species = species)
+  stats::setNames(out$status, paste(out$site_visit, out$species_code))
+}
+
+test_that("a code for a fish of no known species blocks every species, listed or not (#277)", {
+  for (code in c("SP", "AF")) {
+    st <- on_codes(code, c("EB", "MW", "BB", "DV", knw_species()))
+    expect_identical(unique(unname(st)), "blocked", info = code)
+  }
+})
+
+test_that("a general code blocks the species it could be, and an identified one blocks none (#277)", {
+  st <- on_codes(c("WF", "TR", "SLV", "EB", "MW"), c("EB", "MW", "BT"))
+  expect_identical(st[["WF MW"]], "blocked")
+  expect_identical(st[["WF EB"]], "absent")
+  expect_identical(st[["TR EB"]], "blocked")
+  expect_identical(st[["TR MW"]], "absent")
+  expect_identical(st[["SLV EB"]], "blocked")
+  # an identified brook trout is no bull trout
+  expect_identical(st[["EB BT"]], "absent")
+  expect_identical(st[["EB EB"]], "present")
+})
+
+test_that("a char code that could be a Dolly Varden blocks its absence, and a bull trout does not (#277)", {
+  st <- on_codes(c("BT/DV", "DV/BT", "DVxBT", "SLV", "BT", "DV"), "DV")
+  expect_identical(unname(st[c("BT/DV DV", "DV/BT DV", "DVxBT DV", "SLV DV")]), rep("blocked", 4))
+  expect_identical(st[["BT DV"]], "absent")
+  expect_identical(st[["DV DV"]], "present")
+})
+
+test_that("every blocks_absence_of entry in the tracked table is a code, a species group or `any`", {
+  f <- testthat::test_path("../../data/fdis_species_codes.csv")
+  skip_if_not(file.exists(f), "no data/ (an installed package)")
+  codes <- utils::read.csv(f, colClasses = "character", na.strings = "")
+  named <- unlist(strsplit(codes$blocks_absence_of[!is.na(codes$blocks_absence_of)], ";", fixed = TRUE))
+  fish <- codes$catch_class == "fish"
+  expect_setequal(setdiff(named, c(codes$code[fish], codes$species_group[fish])), "any")
+})
+
 test_that("an explicit zero catch is an absence for every species", {
   out <- run(knw_species())
   expect_equal(unique(out$status[out$site_visit == "v3"]), "absent")

@@ -126,7 +126,7 @@ tables_v3 <- rbind(
     source = file.path(dir_in, c("fdis_passes.csv", "fdis_pass_catch.csv")),
     script = "scripts/0230-fdis-load.R",
     description = c(
-      "One row per electrofishing pass (one method number and haul) of a kept FDIS site visit: its index within the visit (by method, then haul), date, fishing time, fished length, width and area, and whether the pass caught a fish, recorded only no fish caught, or has no catch record, which is unknown, never zero (#225).",
+      "One row per electrofishing pass of a kept FDIS site visit, a pass being one row of the export (one method number and haul; some crews entered one haul on several rows, one per species, #499): its index within the visit (by method, then haul), date, fishing time, fished length, width and area, and whether the pass caught a fish, recorded only no fish caught, or has no catch record, which is unknown, never zero (#225).",
       "One row per pass and species code caught, as recorded (a code that hides a species' absence included): the counted number with age rows summed, the measured fish, and the caught number by the visit table's rule applied per pass, so a visit's passes can sum above its n_caught where a pass's count is short of its measured fish. Which passes form one closed population is the caller's choice (#225)."),
     stringsAsFactors = FALSE),
   # the counts by age code (#245), and the reading of each code, apart so a revised reading never moves the age tables

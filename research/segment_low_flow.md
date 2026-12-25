@@ -1,11 +1,12 @@
 # Low flow on the upper Bulkley: September against the 1 m³/s migration need
 
-**Verified:** 2026-12-21 · **Issues:** #448 (this), #227 (the gauge table it reads), #42 (window flows on segments) ·
+**Verified:** 2026-12-25 · **Issues:** #448 (this), #227 (the gauge table it reads), #42 (window flows on segments),
+#509 (the rerun on wet 0.14.1, and the segments read further down the river) ·
 **Produced by:** `data-raw/segment_low_flow_flag.R` → `data/segment_low_flow_gauges.csv`,
 `data/segment_low_flow_reach.csv`, `data/segment_low_flow_run.csv` and the log
-`scripts/logs/flow_window/20261221_segment_low_flow_flag.txt` (knowledge 52d6e6e, wet 0.13.7 at 593877b with its
-catalogue of 2026-12-05 and catchment tree of 2026-12-04, HYDAT 2026-10-19; a second run gave byte-identical data tables and run record,
-`-rerun.txt`)
+`scripts/logs/flow_window/20261225_segment_low_flow_flag.txt` (knowledge d157592, wet 0.14.1 at dbaddde with its
+catalogue of 2026-12-05 and catchment tree of 2026-12-04, HYDAT 2026-10-19; both data tables are byte-identical to
+those of the run of 2026-12-21 on wet 0.13.7, `20261221_segment_low_flow_flag.txt`)
 
 **The answer.** At the Bulkley near Houston (08EE003), the gauge on the reach, September's mean flow was under
 1 m³/s in 20 of the 45 Septembers on record, and in 7 of the 13 from 1986 to 1998, the count the source gives. A
@@ -102,6 +103,28 @@ August, high in every size class (11 to 33 %); it gives no September mean error.
 less of the reach under the need than the gauge would: the scaled rows are the closer reading, and the balance as
 published, the only reading on the gauge's ratios that leaves any of the reach clear (42.7 km), is the furthest from
 the gauge.
+
+## Which segments carry the area of a point further down the river
+
+wet takes each segment's upstream area from a watershed polygon. A polygon can span several of a river's local
+watershed codes and carries the lowest, so a segment partway up it can be given everything upstream of the polygon's
+outlet, further down the river (wet's
+[`research/catchment_traits_segments.md`](https://github.com/NewGraphEnvironment/wet/blob/v0.14.1/research/catchment_traits_segments.md)).
+That is so for 24 of the reach's 295 segments, 7.66 km. Five of them, 50 to 55 km above the Morice, read 1,103 km²
+where fwapg's main-flow tree, an estimate with limits of its own, has 1,056 km² at one and 882 km² at four.
+
+At the tree's area five of the 24 are in another size class: those four, which cross 1,000 km², and one 97 km above the
+Morice (107 to 99 km², across 100). With the size classes taken at the tree's areas, 0 km change outcome, on either flow,
+published or scaled, so none of the km above moves; the gauge readings use no size class.
+
+That covers the area, not the flow. The balance's flow on these segments is also the flow at the polygon's outlet
+([wet#374](https://github.com/NewGraphEnvironment/wet/issues/374)), and what that does to the balance's km is not
+measured here. Routed flow does not use this area (wet's
+[`data/checks/segment_lut_area.txt`](https://github.com/NewGraphEnvironment/wet/blob/v0.14.1/data/checks/segment_lut_area.txt)).
+wet has decided to give these segments the tree's area
+([wet#373](https://github.com/NewGraphEnvironment/wet/issues/373)) and to mend the balance's flow with it
+([wet#374](https://github.com/NewGraphEnvironment/wet/issues/374)). Neither was built as of 2026-12-25; when they are
+published, the size classes and the balance's flow on these segments can move.
 
 ## How it is built
 
