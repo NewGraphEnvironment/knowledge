@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.22.1
 
 * The upper Fraser coho records now carry a rule for which watershed groups `link` models coho in (#506). A group comes in on surveys in two or more years, or on one survey confirmed by a photo, a genetic or an eDNA sample, and a group already in stays. By it the Nazko is to come in, the Francois Lake group stays out, and the Bowron and Willow stay in with no survey behind them. The rule covers upper Fraser coho only, and the change itself is proposed to `link`. `research/coho_upper_fraser.md` has the detail.
 
