@@ -82,3 +82,14 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-24
+- Completed: main merged in, #512's answers (all "a") recorded, the published build restored, 152 groups read into
+  `data/fdis_split_hauls.csv` with `data-raw/fdis_split_hauls.R` as the check
+- Commits: 4251b90f
+
+## Phase 2, 2026-12-24
+- Completed: `knw_fdis_hauls()` and its tests, `0230` (`HAULS`, `PLACE=KEEP`, `BUILD_DIR`), `0240` (`BUILD_DIR`, `SITES_DIR`),
+  `0310` (`BUILD_DIR`); the three ways of running the load behave as planned (`findings.md`)
+- Commits: the one that adds this entry
+- Next: Phase 3, the species codes (#277), tests first in `test-fdis_species.R`; then `data-raw/vignette_method.R`

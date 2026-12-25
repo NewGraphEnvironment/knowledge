@@ -74,17 +74,17 @@ changes. The published build and `knowledge/fdis/v3` are left as they are: nothi
 
 ## Phase 2: The load counts each haul once (#499)
 
-- [ ] Tests first, `tests/testthat/test-fdis_hauls.R`: time and area once; the merged pass carries the first `KEY` and
+- [x] Tests first, `tests/testthat/test-fdis_hauls.R`: time and area once; the merged pass carries the first `KEY` and
       `n_rows`; a species on two joined rows sums; an unlisted visit is untouched; refusals for rows that disagree on
       method, time, length or width (blank on every row agrees, blank on some does not), a `KEY` listed twice or absent, a
       haul of one row, a no-fish row listed; `n_rows` present when the input has it and absent when not
-- [ ] `knw_fdis_hauls()` in `R/fdis_hauls.R` (exported, example, `_pkgdown.yml`): passes and the list in, joined passes and
+- [x] `knw_fdis_hauls()` in `R/fdis_hauls.R` (exported, example, `_pkgdown.yml`): passes and the list in, joined passes and
       a `KEY` to pass-`KEY` map out. `knw_fdis_passes()` carries `n_rows` through only where its input has it, so
       `HAULS=recorded` writes the passes as today and `PLACE=FALSE`'s `identical()` check still holds
-- [ ] `0230`: join before the visit roll-up; remap `KEY` only in the counts and fish handed to `knw_fdis_passes()` and
+- [x] `0230`: join before the visit roll-up; remap `KEY` only in the counts and fish handed to `knw_fdis_passes()` and
       `knw_fdis_age_catch()`. `fish.rds` keeps its `KEY` as recorded and `flag_no_visit` reads the export's own keys, so
       `fish.rds` and `catch.rds` stay byte-identical; the pass-count check adds the rows joined
-- [ ] `0230 PLACE=KEEP` with `BUILD_DIR`: reads the placement from `data/fdis/build/sites.rds`, held to `md5_sites` in the
+- [x] `0230 PLACE=KEEP` with `BUILD_DIR`: reads the placement from `data/fdis/build/sites.rds`, held to `md5_sites` in the
       ledger that `evidence_ledger` in `data/tune/CH_rear_grades_record.csv` names (never the newest ledger: 12 exist, two
       with another md5). Matches on `site_visit`; refuses unless visits, UTM and date are the same, and refuses to write where
       it reads; copies `fish.rds` and `catch.rds` when equal; requires `data/fdis_repeat_surveys.csv` to come out equal
@@ -96,11 +96,11 @@ changes. The published build and `knowledge/fdis/v3` are left as they are: nothi
       - from the old `reconcile.csv`: `sites_snap_nearest_edge_6010_excluded`, `snap_limit_m`, `snap_limit_code_m`
       - never assign `snap_limit`, `snap_limit_code`, `snap_search`, `sentinel_min`, `snap_edges_excluded` or
         `maturity_coded` a second time at top level: `R/settings_register.R` stops on two assignments
-- [ ] `HAULS=recorded`; and `PLACE=FALSE` refuses to write passes beside a `sites.rds` whose `n_pass`, time or area they
+- [x] `HAULS=recorded`; and `PLACE=FALSE` refuses to write passes beside a `sites.rds` whose `n_pass`, time or area they
       do not sum to, naming `HAULS=recorded` and `PLACE=KEEP`
-- [ ] `0240` takes `BUILD_DIR` and `SITES_DIR` (a `BUILD_DIR` of its own needs a `SITES_DIR`); `0310` takes `BUILD_DIR` and
+- [x] `0240` takes `BUILD_DIR` and `SITES_DIR` (a `BUILD_DIR` of its own needs a `SITES_DIR`); `0310` takes `BUILD_DIR` and
       names it in its ledger. Defaults unchanged
-- [ ] `0230`'s header: a visit's 2 to 24 rows are passes of one or several methods, not "depletion passes" (#499)
+- [x] `0230`'s header: a visit's 2 to 24 rows are passes of one or several methods, not "depletion passes" (#499)
 
 ## Phase 3: Codes that could be another species (#277), and the methodology bundle
 
@@ -160,7 +160,7 @@ changes. The published build and `knowledge/fdis/v3` are left as they are: nothi
 
 How each change is proved:
 
-- **Effort:** visit `151746_1_1`'s time falls from 21,491 s to 10,919 s once its three groups are joined, and the total
+- **Effort:** visit `151746_1_1`'s time falls from 21,491 s to 10,919 s once its six groups are joined, and the total
   removed equals the sum over the list, computed apart from the load (Phase 4).
 - **Nothing else moved:** Phase 4's column-by-column comparison, and `git status` clean on the tracked evidence tables.
 - **The old build is still reachable:** `HAULS=recorded PLACE=FALSE 0230` on the restored build gives the passes it gave before this change

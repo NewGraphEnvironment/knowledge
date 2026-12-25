@@ -4,9 +4,14 @@
 #
 # WHY / DESIGN NOTES (research/fdis_export.md has the measurements behind each):
 #   - Source is the province-supplied FDIS export at s3://fresh-bc/fdis/ (as received; see its README.md).
-#   - GRAIN IS THE SITE VISIT (first three KEY parts). KEY is one electrofishing pass,
-#     and 5,748 of 53,018 site visits have 2-24 depletion passes of the same population,
-#     so per-pass rows would weight those sites up to 24x. Catch and effort sum over passes.
+#   - GRAIN IS THE SITE VISIT (first three KEY parts). KEY is one row of visits.csv, meant as one electrofishing pass,
+#     and 5,748 of 53,018 site visits have 2-24 of them, passes of one method or of several (most visits above 8 rows are
+#     sweeps by several methods), so per-pass rows would weight those sites up to 24x. Catch and effort sum over passes.
+#   - A HAUL TYPED IN ONCE PER SPECIES IS ONE PASS (#499): data/fdis_split_hauls.csv names the rows, read group by group
+#     (data-raw/fdis_split_hauls.R), and knw_fdis_hauls() joins them before the visit roll-up, so a visit's fishing time
+#     and area count each haul once and its passes are hauls. fish.rds and catch.rds are the same either way: fish.rds
+#     keeps its KEY as recorded, and only the counts and fish given to the pass tables take the joined pass's KEY.
+#     HAULS=recorded loads the rows as the export has them, which is how every build before #499 was made.
 #     The passes are kept too (#225): passes.rds and pass_catch.rds, one row per pass of a kept visit and
 #     one per pass and species code caught (knw_fdis_passes()), for removal and repeat-survey models;
 #     nothing in the visit tables reads them.
@@ -55,7 +60,9 @@
 #
 # INPUT:  s3://fresh-bc/fdis/ -> data/fdis/ (ignored cache; synced when missing, then
 #         md5-verified against MANIFEST.md5).
-# OUTPUT: data/fdis/build/sites.rds    one row per site visit
+#         data/fdis_split_hauls.csv (#499), data/fdis_species_codes.csv, data/fdis_age_codes.csv
+# OUTPUT: under BUILD_DIR (default data/fdis/build):
+#         data/fdis/build/sites.rds    one row per site visit
 #         data/fdis/build/catch.rds    site visit x species: n counted, n measured
 #         data/fdis/build/fish.rds     one row per measured fish, keyed to site visit
 #         data/fdis/build/passes.rds   one row per pass of a kept visit (#225)
@@ -69,7 +76,13 @@
 #                 passes.rds, pass_catch.rds, catch_age.rds, pass_catch_age.rds), writes those absent, keeps those
 #                 present with equal contents, refuses any that differ, and stops, with no database: the remedy for a build restored from the archive (0336
 #                 PULL=TRUE, which holds fish.rds but not catch.rds, the passes or the age tables), whose sites.rds and
-#                 reconcile.csv a full run would rewrite with a placement that need not reproduce (#246)
+#                 reconcile.csv a full run would rewrite with a placement that need not reproduce (#246). Refused beside a
+#                 sites.rds whose passes, time or area these do not sum to: a build from before #499 needs HAULS=recorded
+#         PLACE=KEEP BUILD_DIR=<dir> Rscript scripts/0230-fdis-load.R   rebuilds everything that precedes placement and
+#                 takes each visit's placement from the published build's sites.rds in data/fdis/build (0336 PULL=TRUE),
+#                 with no database: how a change to effort or codes reaches the site table with no visit moved (#499, #246).
+#                 Writes to BUILD_DIR, never where it reads; fish.rds and catch.rds are copied where their contents equal
+#         HAULS=recorded   with any of these: each row of visits.csv is a pass, as before #499
 # ---------------------------------------------------------------------------
 suppressMessages({
   library(dplyr); library(readr); library(tidyr); library(purrr); library(stringr)
@@ -79,10 +92,13 @@ pkgload::load_all(quiet = TRUE)
 # PLACE=FALSE stops before placement (#246); anything but unset, TRUE or FALSE refuses here, since the full run it would
 # otherwise fall to rewrites a restored sites.rds (review of move 6, round 2)
 place <- Sys.getenv("PLACE", "TRUE")
-if (!place %in% c("TRUE", "FALSE")) stop("PLACE is '", place, "': write TRUE (the default) or FALSE")
+if (!place %in% c("TRUE", "FALSE", "KEEP")) stop("PLACE is '", place, "': write TRUE (the default), FALSE or KEEP")
+hauls_as <- Sys.getenv("HAULS", "joined")
+if (!hauls_as %in% c("joined", "recorded")) stop("HAULS is '", hauls_as, "': write joined (the default) or recorded")
 
 cache  <- "data/fdis"
-build  <- file.path(cache, "build")
+build_published <- file.path(cache, "build")
+build  <- Sys.getenv("BUILD_DIR", build_published)
 fresh_min <- "0.40.0"   # frs_point_snap() on a dataset, with a per-point stream hint (col_blk)
 snap_search <- 500      # frs_point_snap() tolerance: a visit with no stream inside it is not placed
 # knw_fdis_place()'s limits (#91): farther picks are flagged here and knw_fdis_quality() drops them.
@@ -146,6 +162,26 @@ bad <- manifest$path[is.na(got) | got != manifest$md5]
 if (length(bad)) stop("md5 mismatch vs MANIFEST.md5: ", paste(bad, collapse = ", "))
 message("Cache verified: ", nrow(manifest), " files match MANIFEST.md5")
 dir.create(build, showWarnings = FALSE)
+if (place == "KEEP") {
+  # the placement read is the published build's: the ledger the published grades name, never the newest one on disk
+  if (normalizePath(build) == normalizePath(build_published, mustWork = FALSE)) {
+    stop("PLACE=KEEP reads the placement from ", build_published, ": set BUILD_DIR to another directory to write to")
+  }
+  f_placed <- file.path(build_published, c("sites.rds", "reconcile.csv", "fish.rds", "catch.rds"))
+  if (!all(file.exists(f_placed))) {
+    stop("PLACE=KEEP needs ", paste(f_placed[!file.exists(f_placed)], collapse = ", "), ": restore the published build ",
+         "with PULL=TRUE scripts/0336-archive.R, then add catch.rds with HAULS=recorded PLACE=FALSE scripts/0230")
+  }
+  keep_ledger <- knw_grade_record_read("data/tune/CH_rear_grades_record.csv")$evidence_ledger
+  led <- read_csv(keep_ledger, col_types = cols(.default = "c"))
+  for (f in c("sites", "fish")) {
+    if (!identical(led$note[led$step == paste0("md5_", f)],
+                   unname(tools::md5sum(file.path(build_published, paste0(f, ".rds")))))) {
+      stop(build_published, "/", f, ".rds is not the published build's (", keep_ledger, "): restore it with PULL=TRUE ",
+           "scripts/0336-archive.R")
+    }
+  }
+}
 
 rd <- function(f) read_csv(f, col_types = cols(.default = col_character()),
                            locale = locale(encoding = "latin1"), na = c("", "NA"),
@@ -178,6 +214,48 @@ passes <- visits |>
     method_number = as.integer(METHOD_NUMBER), haul_or_pass = as.integer(HAUL_OR_PASS),
     fished_width_m = nodata(num(FISHING_AREA_WIDTH), hi = sentinel_min - 1e-9)
   )
+
+# ---- counts and measured fish, by export row ---------------------------------
+counts <- rd(file.path(cache, "2020-11-16/counts.csv")) |>
+  transmute(KEY, site_visit = site_of(KEY), species_code = SPECIES_CODE, age_code = AGE,
+            n = num(NUMBER_CAUGHT),
+            min_length_mm = nodata(num(MINIMUM_LENGTH), lo = 1e-9),   # 0 = not recorded
+            max_length_mm = nodata(num(MAXIMUM_LENGTH), lo = 1e-9)) |>
+  mutate(flag_count_sentinel = is_sentinel(n),
+         n = if_else(flag_count_sentinel, NA_real_, n))
+
+fish_files <- list.files(file.path(cache, "2022-03-22-ef-export"), pattern = "\\.csv$", full.names = TRUE)
+fish_raw <- map(fish_files, \(f) rd(f) |> mutate(source_file = basename(f))) |> list_rbind()
+fish <- fish_raw |>
+  transmute(
+    KEY, site_visit = site_of(KEY), species_code = SPECIES_CODE,
+    length_mm = num(LENGTH), weight_g = num(WEIGHT), age = AGE,
+    sex_code = SEX_CODE, maturity_code = MATURITY_CODE,
+    watershed_code_50k = gsub("-", "", NEW_WATERSHED_CODE), source_file,
+    flag_no_length = is.na(length_mm) | length_mm <= 0,
+    # the fish table also carries "no fish caught" records (139); they are not fish
+    is_nfc = species_code %in% zero_catch_codes,
+    flag_no_visit  = !KEY %in% passes$KEY
+  )
+
+# the rows with a fish code recorded on them: a haul's rows each hold one, and a no-fish code beside one is a conflict
+fish_keys <- unique(c(counts$KEY[!counts$species_code %in% c(zero_catch_codes, nonfish_codes)],
+                      fish$KEY[!fish$is_nfc & !fish$species_code %in% nonfish_codes]))
+
+# ---- a haul typed in once per species is one pass (#499) ----------------------
+n_rows_in <- nrow(passes)
+pass_key <- function(key) key
+if (hauls_as == "joined") {
+  hauls <- knw_fdis_hauls(passes, read_csv("data/fdis_split_hauls.csv", col_types = cols(.default = "c")), fish_keys)
+  n_hauls_joined <- sum(hauls$passes$n_rows > 1)
+  passes <- hauls$passes
+  # a catch row on a KEY with no visits.csv row stays on it
+  pass_key <- function(key) coalesce(hauls$keys$pass_KEY[match(key, hauls$keys$KEY)], key)
+} else {
+  n_hauls_joined <- 0L
+}
+n_rows_joined <- n_rows_in - nrow(passes)
+message("Hauls: ", n_hauls_joined, " joined from ", n_rows_joined + n_hauls_joined, " rows (HAULS=", hauls_as, ")")
 
 sites <- passes |>
   group_by(site_visit) |>
@@ -248,28 +326,6 @@ sites <- sites |>
          across(c(habitat_conflict, grad_sentinel, cw_sentinel), ~ coalesce(.x, FALSE)))
 
 # ---- catch: counts (abundance) + details (measured fish) --------------------
-counts <- rd(file.path(cache, "2020-11-16/counts.csv")) |>
-  transmute(KEY, site_visit = site_of(KEY), species_code = SPECIES_CODE, age_code = AGE,
-            n = num(NUMBER_CAUGHT),
-            min_length_mm = nodata(num(MINIMUM_LENGTH), lo = 1e-9),   # 0 = not recorded
-            max_length_mm = nodata(num(MAXIMUM_LENGTH), lo = 1e-9)) |>
-  mutate(flag_count_sentinel = is_sentinel(n),
-         n = if_else(flag_count_sentinel, NA_real_, n))
-
-fish_files <- list.files(file.path(cache, "2022-03-22-ef-export"), pattern = "\\.csv$", full.names = TRUE)
-fish_raw <- map(fish_files, \(f) rd(f) |> mutate(source_file = basename(f))) |> list_rbind()
-fish <- fish_raw |>
-  transmute(
-    KEY, site_visit = site_of(KEY), species_code = SPECIES_CODE,
-    length_mm = num(LENGTH), weight_g = num(WEIGHT), age = AGE,
-    sex_code = SEX_CODE, maturity_code = MATURITY_CODE,
-    watershed_code_50k = gsub("-", "", NEW_WATERSHED_CODE), source_file,
-    flag_no_length = is.na(length_mm) | length_mm <= 0,
-    # the fish table also carries "no fish caught" records (139); they are not fish
-    is_nfc = species_code %in% zero_catch_codes,
-    flag_no_visit  = !KEY %in% passes$KEY
-  )
-
 catch <- full_join(
   counts |> filter(!species_code %in% c(zero_catch_codes, nonfish_codes)) |>
     group_by(site_visit, species_code) |>
@@ -294,10 +350,8 @@ catch <- full_join(
   # a species row recorded with 0 caught and nothing measured is not a catch
   filter(is.na(n_caught) | n_caught > 0)
 
-# NFC is recorded per pass; a later depletion pass with no fish is not a conflict, so
-# a conflict is NFC and fish recorded against the SAME pass.
-fish_keys <- unique(c(counts$KEY[!counts$species_code %in% c(zero_catch_codes, nonfish_codes)],
-                      fish$KEY[!fish$is_nfc & !fish$species_code %in% nonfish_codes]))
+# NFC is recorded per pass; a later pass with no fish is not a conflict, so
+# a conflict is NFC and fish recorded against the SAME pass (fish_keys, above).
 nfc <- bind_rows(counts |> filter(species_code %in% zero_catch_codes) |> distinct(KEY, site_visit),
                  fish |> filter(is_nfc) |> distinct(KEY, site_visit)) |>
   distinct(KEY, site_visit) |>
@@ -460,7 +514,10 @@ message("Repeated surveys: ", length(dropped), " visits dropped from ", nrow(rep
 
 # ---- passes of the kept visits (#225) ----------------------------------------
 # after the repeat drop, so a dropped copy's passes are not kept
-pp <- knw_fdis_passes(passes, counts, fish, keep = sites$site_visit, codes = species_codes)
+# the catch of a joined haul's rows goes to its pass; counts and fish themselves keep their KEY as recorded
+counts_pass <- counts |> mutate(KEY = pass_key(KEY))
+pp <- knw_fdis_passes(passes, counts_pass, mutate(fish, KEY = pass_key(KEY)), keep = sites$site_visit,
+                      codes = species_codes)
 pv <- pp$passes |>
   group_by(site_visit) |>
   summarise(n = n(),
@@ -489,7 +546,7 @@ message("Passes: ", nrow(pp$passes), " passes, ", nrow(pp$pass_catch), " pass x 
 # ---- catch by age code (#245) ------------------------------------------------
 # each from counts at its sibling's grain: the visit table over every KEY of a kept visit, as catch; the pass table over
 # the kept passes, as pass_catch
-ag <- knw_fdis_age_catch(counts, pp$passes, keep = sites$site_visit, codes = species_codes, ages = age_codes)
+ag <- knw_fdis_age_catch(counts_pass, pp$passes, keep = sites$site_visit, codes = species_codes, ages = age_codes)
 message("Age: ", nrow(ag$visit_age), " visit x species x age rows, ", nrow(ag$pass_age), " pass x species x age rows; ",
         n_distinct(ag$visit_age$age_code, na.rm = TRUE), " age codes on kept visits; fish counted with an age code ",
         sum(ag$visit_age$n_counted[!is.na(ag$visit_age$age_code)], na.rm = TRUE), " of ",
@@ -503,7 +560,7 @@ unclassified <- setdiff(unique(c(counts$species_code, fish$species_code)), speci
 if (length(unclassified)) stop("species codes missing from data/fdis_species_codes.csv: ",
                                paste(unclassified, collapse = ", "))
 if (nrow(fish_raw) != nrow(fish) + n_fish_dropped) stop("fish rows lost")
-if (sum(sites$n_pass) + n_pass_dropped != nrow(visits)) stop("site roll-up lost passes")
+if (sum(sites$n_pass) + n_pass_dropped + n_rows_joined != nrow(visits)) stop("site roll-up lost passes")
 if (anyDuplicated(rep_cand$sig[rep_cand$sig %in% rep_groups$sig & rep_cand$site_visit %in% sites$site_visit])) {
   stop("a repeated survey kept two copies")
 }
@@ -544,6 +601,18 @@ if (sum(sites$catch_status == "fish") + sum(sites$catch_status == "zero") +
 # could break the ledger's md5 though the data are equal), refused where they differ, and written where absent;
 # sites.rds, reconcile.csv and data/fdis_repeat_surveys.csv are left as they are (#246; review of move 6, round 3)
 if (place == "FALSE") {
+  # passes beside a sites.rds of another reading of the hauls would be published together: refused (#499)
+  f_beside <- file.path(build, "sites.rds")
+  if (file.exists(f_beside)) {
+    beside <- readRDS(f_beside)
+    beside <- beside[match(sites$site_visit, beside$site_visit), ]
+    cols_effort <- c("n_pass", "fishing_time_s", "area_m2")
+    if (!isTRUE(all.equal(as.data.frame(sites[cols_effort]), as.data.frame(beside[cols_effort])))) {
+      stop("PLACE=FALSE: the passes (HAULS=", hauls_as, ") do not sum to the n_pass, time and area of ", f_beside,
+           ". A build from before #499, the published one among them, needs HAULS=recorded; PLACE=KEEP with a BUILD_DIR ",
+           "builds a site table on the joined hauls. Nothing written")
+    }
+  }
   outs <- list(catch.rds = catch, fish.rds = fish, passes.rds = pp$passes, pass_catch.rds = pp$pass_catch,
                catch_age.rds = ag$visit_age, pass_catch_age.rds = ag$pass_age)
   here <- file.exists(file.path(build, names(outs)))
@@ -561,90 +630,118 @@ if (place == "FALSE") {
 }
 
 # ---- place site visits on the network --------------------------------------
-if (!requireNamespace("fresh", quietly = TRUE) || packageVersion("fresh") < fresh_min) {
-  stop("needs fresh >= ", fresh_min, " (frs_point_snap() on a dataset, with col_blk): ",
-       "pak::pak(\"NewGraphEnvironment/fresh\")")
+# PLACE=KEEP takes each visit's placement from the published build instead of snapping it again, which need not land on the
+# same stream (#246). The visits, their points and their dates must be that build's, and what it adds to the site table
+# must be exactly the placement
+cols_placed <- c("blue_line_key", "downstream_route_measure", "linear_feature_id", "distance_to_stream", "snap_method",
+                 "snap_confirmed", "snap_moved", "nearest_distance_m", "ws50_checked", "flag_not_placed", "flag_far_snap",
+                 "flag_ws50_mismatch", "gnis_name", "stream_order", "edge_type", "watershed_group_code",
+                 "modelled_channel_width_m", "channel_width_source", "mad_m3s", "fwa_gradient_pct")
+if (place == "KEEP") {
+  placed <- readRDS(file.path(build_published, "sites.rds"))
+  cols_point <- c("site_visit", "utm_zone", "utm_easting", "utm_northing", "date")
+  if (!identical(as.data.frame(sites[cols_point]), as.data.frame(placed[cols_point]))) {
+    stop("PLACE=KEEP: the visits, their UTM or their dates are not those of ", build_published, "/sites.rds")
+  }
+  if (!setequal(setdiff(names(placed), names(sites)), cols_placed) || length(setdiff(names(sites), names(placed)))) {
+    stop("PLACE=KEEP: ", build_published, "/sites.rds differs from the rebuilt table in other columns than the placement's")
+  }
+  sites <- bind_cols(sites, placed[cols_placed])[names(placed)]
+  rec_placed <- read_csv(file.path(build_published, "reconcile.csv"), col_types = "cd")
+  placed_with <- function(check) {
+    n <- rec_placed$n[rec_placed$check == check]
+    if (length(n) != 1L) stop(build_published, "/reconcile.csv has no ", check)
+    n
+  }
+} else {
+  if (!requireNamespace("fresh", quietly = TRUE) || packageVersion("fresh") < fresh_min) {
+    stop("needs fresh >= ", fresh_min, " (frs_point_snap() on a dataset, with col_blk): ",
+         "pak::pak(\"NewGraphEnvironment/fresh\")")
+  }
+  # bigint = "numeric": FWA ids are below 2^53, and knw_fdis_place() compares them as doubles
+  conn <- tryCatch(DBI::dbConnect(RPostgres::Postgres(), bigint = "numeric"),
+                   error = function(e) stop("database unreachable (PG* environment variables): ", conditionMessage(e)))
+
+  pts <- sites |>
+    filter(!flag_no_utm) |>
+    group_split(utm_zone) |>
+    map(\(d) st_transform(st_as_sf(d |> select(site_visit, utm_zone, utm_easting, utm_northing),
+                                   coords = c("utm_easting", "utm_northing"),
+                                   crs = 32600 + d$utm_zone[1]), 3005)) |>
+    list_rbind() |>
+    st_as_sf() |>
+    select(site_visit)
+
+  # the 50k watershed code FDIS recorded -> the 20k blue_line_keys it maps to
+  # a 50k code is a 3-digit basin then seven 6-digit levels; a code with every level zero names
+  # only a mainstem and cannot place a site on a tributary, so it is not a check
+  ws50 <- fish_ws50 |> filter(!is.na(watershed_code_50k), nchar(watershed_code_50k) == 45,
+                         substr(watershed_code_50k, 4, 45) != strrep("0", 42)) |>
+    distinct(site_visit, watershed_code_50k)
+  xref <- DBI::dbGetQuery(conn, "SELECT DISTINCT watershed_code_50k, blue_line_key_20k
+                                   FROM whse_basemapping.fwa_streams_20k_50k
+                                  WHERE watershed_code_50k IS NOT NULL")
+  hint <- ws50 |>
+    inner_join(xref, by = "watershed_code_50k", relationship = "many-to-many") |>
+    distinct(site_visit, hint_blue_line_key = blue_line_key_20k) |>
+    filter(site_visit %in% pts$site_visit)
+
+  snap <- function(p, ...) {
+    fresh::frs_point_snap(conn, p, tolerance = snap_search, ...) |>
+      st_drop_geometry() |>
+      mutate(across(where(~ inherits(.x, "integer64")), as.numeric)) |>
+      select(any_of(c("site_visit", "hid")), blue_line_key, downstream_route_measure, linear_feature_id,
+             distance_to_stream)
+  }
+  message("Snapping ", nrow(pts), " site visits with fresh::frs_point_snap (tolerance ", snap_search, " m; ",
+          nrow(hint), " hinted rows from the 1:50k codes)")
+  nearest <- pts |> st_drop_geometry() |>
+    left_join(snap(pts, col_id = "site_visit", exclude_edge_types = snap_edges_excluded), by = "site_visit")
+  hp <- pts |> inner_join(hint, by = "site_visit") |> mutate(hid = paste(site_visit, hint_blue_line_key, sep = "|"))
+  hinted <- hint |>
+    mutate(hid = paste(site_visit, hint_blue_line_key, sep = "|")) |>
+    left_join(snap(hp |> select(hid, hint_blue_line_key), col_id = "hid", col_blk = "hint_blue_line_key",
+                   exclude_edge_types = snap_edges_excluded), by = "hid") |>
+    select(-hid)
+  # the nearest line with no edge type excluded, to count what the exclusion moves
+  nearest_any <- snap(pts, col_id = "site_visit", exclude_edge_types = NULL)
+  pick <- knw_fdis_place(nearest, hinted, limit_near = as.numeric(snap_limit), limit_code = as.numeric(snap_limit_code))
+
+  lfid <- unique(c(pick$linear_feature_id, nearest_any$linear_feature_id))
+  lfid <- lfid[!is.na(lfid)]
+  attrs <- DBI::dbGetQuery(conn, "
+    SELECT st.linear_feature_id, st.gnis_name, st.gradient AS fwa_gradient, st.stream_order, st.edge_type,
+           st.watershed_group_code,
+           cw.channel_width AS modelled_channel_width_m, cw.channel_width_source,
+           q.mad_m3s
+      FROM whse_basemapping.fwa_stream_networks_sp st
+      LEFT JOIN whse_basemapping.fwa_stream_networks_channel_width cw ON cw.linear_feature_id = st.linear_feature_id
+      LEFT JOIN whse_basemapping.fwa_stream_networks_discharge q ON q.linear_feature_id = st.linear_feature_id
+     WHERE st.linear_feature_id = ANY($1::bigint[])",
+    params = list(paste0("{", paste(format(lfid, scientific = FALSE, trim = TRUE), collapse = ","), "}")))
+  DBI::dbDisconnect(conn)
+  stopifnot(!anyDuplicated(attrs$linear_feature_id), all(lfid %in% attrs$linear_feature_id))
+  nearest_any_edge <- attrs$edge_type[match(nearest_any$linear_feature_id, attrs$linear_feature_id)]
+
+  sites <- sites |>
+    left_join(pick, by = "site_visit") |>
+    left_join(attrs, by = "linear_feature_id") |>
+    mutate(
+      fwa_gradient_pct = fwa_gradient * 100,
+      # a visit with no coordinates never reached the snap
+      flag_not_placed = coalesce(flag_not_placed, TRUE),
+      across(c(snap_confirmed, snap_moved, ws50_checked, flag_far_snap, flag_ws50_mismatch), ~ coalesce(.x, FALSE))
+    ) |>
+    select(-fwa_gradient)
 }
-# bigint = "numeric": FWA ids are below 2^53, and knw_fdis_place() compares them as doubles
-conn <- tryCatch(DBI::dbConnect(RPostgres::Postgres(), bigint = "numeric"),
-                 error = function(e) stop("database unreachable (PG* environment variables): ", conditionMessage(e)))
-
-pts <- sites |>
-  filter(!flag_no_utm) |>
-  group_split(utm_zone) |>
-  map(\(d) st_transform(st_as_sf(d |> select(site_visit, utm_zone, utm_easting, utm_northing),
-                                 coords = c("utm_easting", "utm_northing"),
-                                 crs = 32600 + d$utm_zone[1]), 3005)) |>
-  list_rbind() |>
-  st_as_sf() |>
-  select(site_visit)
-
-# the 50k watershed code FDIS recorded -> the 20k blue_line_keys it maps to
-# a 50k code is a 3-digit basin then seven 6-digit levels; a code with every level zero names
-# only a mainstem and cannot place a site on a tributary, so it is not a check
-ws50 <- fish_ws50 |> filter(!is.na(watershed_code_50k), nchar(watershed_code_50k) == 45,
-                       substr(watershed_code_50k, 4, 45) != strrep("0", 42)) |>
-  distinct(site_visit, watershed_code_50k)
-xref <- DBI::dbGetQuery(conn, "SELECT DISTINCT watershed_code_50k, blue_line_key_20k
-                                 FROM whse_basemapping.fwa_streams_20k_50k
-                                WHERE watershed_code_50k IS NOT NULL")
-hint <- ws50 |>
-  inner_join(xref, by = "watershed_code_50k", relationship = "many-to-many") |>
-  distinct(site_visit, hint_blue_line_key = blue_line_key_20k) |>
-  filter(site_visit %in% pts$site_visit)
-
-snap <- function(p, ...) {
-  fresh::frs_point_snap(conn, p, tolerance = snap_search, ...) |>
-    st_drop_geometry() |>
-    mutate(across(where(~ inherits(.x, "integer64")), as.numeric)) |>
-    select(any_of(c("site_visit", "hid")), blue_line_key, downstream_route_measure, linear_feature_id,
-           distance_to_stream)
-}
-message("Snapping ", nrow(pts), " site visits with fresh::frs_point_snap (tolerance ", snap_search, " m; ",
-        nrow(hint), " hinted rows from the 1:50k codes)")
-nearest <- pts |> st_drop_geometry() |>
-  left_join(snap(pts, col_id = "site_visit", exclude_edge_types = snap_edges_excluded), by = "site_visit")
-hp <- pts |> inner_join(hint, by = "site_visit") |> mutate(hid = paste(site_visit, hint_blue_line_key, sep = "|"))
-hinted <- hint |>
-  mutate(hid = paste(site_visit, hint_blue_line_key, sep = "|")) |>
-  left_join(snap(hp |> select(hid, hint_blue_line_key), col_id = "hid", col_blk = "hint_blue_line_key",
-                 exclude_edge_types = snap_edges_excluded), by = "hid") |>
-  select(-hid)
-# the nearest line with no edge type excluded, to count what the exclusion moves
-nearest_any <- snap(pts, col_id = "site_visit", exclude_edge_types = NULL)
-pick <- knw_fdis_place(nearest, hinted, limit_near = as.numeric(snap_limit), limit_code = as.numeric(snap_limit_code))
-
-lfid <- unique(c(pick$linear_feature_id, nearest_any$linear_feature_id))
-lfid <- lfid[!is.na(lfid)]
-attrs <- DBI::dbGetQuery(conn, "
-  SELECT st.linear_feature_id, st.gnis_name, st.gradient AS fwa_gradient, st.stream_order, st.edge_type,
-         st.watershed_group_code,
-         cw.channel_width AS modelled_channel_width_m, cw.channel_width_source,
-         q.mad_m3s
-    FROM whse_basemapping.fwa_stream_networks_sp st
-    LEFT JOIN whse_basemapping.fwa_stream_networks_channel_width cw ON cw.linear_feature_id = st.linear_feature_id
-    LEFT JOIN whse_basemapping.fwa_stream_networks_discharge q ON q.linear_feature_id = st.linear_feature_id
-   WHERE st.linear_feature_id = ANY($1::bigint[])",
-  params = list(paste0("{", paste(format(lfid, scientific = FALSE, trim = TRUE), collapse = ","), "}")))
-DBI::dbDisconnect(conn)
-stopifnot(!anyDuplicated(attrs$linear_feature_id), all(lfid %in% attrs$linear_feature_id))
-nearest_any_edge <- attrs$edge_type[match(nearest_any$linear_feature_id, attrs$linear_feature_id)]
-
-sites <- sites |>
-  left_join(pick, by = "site_visit") |>
-  left_join(attrs, by = "linear_feature_id") |>
-  mutate(
-    fwa_gradient_pct = fwa_gradient * 100,
-    # a visit with no coordinates never reached the snap
-    flag_not_placed = coalesce(flag_not_placed, TRUE),
-    across(c(snap_confirmed, snap_moved, ws50_checked, flag_far_snap, flag_ws50_mismatch), ~ coalesce(.x, FALSE))
-  ) |>
-  select(-fwa_gradient)
 
 # ---- reconcile -------------------------------------------------------------
 rec <- tibble(check = character(), n = numeric())
 add <- function(check, n) rec <<- bind_rows(rec, tibble(check = check, n = as.numeric(n)))
 add("passes", nrow(passes)); add("site_visits", nrow(sites))
+if (hauls_as == "joined") {
+  add("hauls_joined", n_hauls_joined); add("haul_rows_joined", n_rows_joined)
+}
 add("sites_multi_pass", sum(sites$n_pass > 1))
 add("sites_with_utm", sum(!sites$flag_no_utm)); add("sites_placed", sum(!sites$flag_not_placed))
 add("sites_far_snap", sum(sites$flag_far_snap))
@@ -652,9 +749,14 @@ add("sites_ws50_checked", sum(sites$ws50_checked)); add("sites_ws50_mismatch", s
 add("sites_snap_confirmed", sum(sites$snap_confirmed)); add("sites_snap_moved", sum(sites$snap_moved))
 add("sites_snap_unconfirmed", sum(sites$snap_method %in% "nearest"))
 # visits whose nearest line of any kind is an excluded edge type, one row per type
-for (e in snap_edges_excluded) add(sprintf("sites_snap_nearest_edge_%d_excluded", e), sum(nearest_any_edge %in% e))
+for (e in snap_edges_excluded) {
+  check <- sprintf("sites_snap_nearest_edge_%d_excluded", e)
+  add(check, if (place == "KEEP") placed_with(check) else sum(nearest_any_edge %in% e))
+}
 # the limits this build used: SNAP_LIMIT / SNAP_LIMIT_CODE override the defaults, so readers compare these, not the code
-add("snap_limit_m", as.numeric(snap_limit)); add("snap_limit_code_m", as.numeric(snap_limit_code))
+# a kept placement was made with the published build's
+add("snap_limit_m", if (place == "KEEP") placed_with("snap_limit_m") else as.numeric(snap_limit))
+add("snap_limit_code_m", if (place == "KEEP") placed_with("snap_limit_code_m") else as.numeric(snap_limit_code))
 snap_bands <- c(0, 25, 50, 100, 200, snap_search)
 for (i in seq_len(length(snap_bands) - 1)) {
   d <- sites$distance_to_stream
@@ -702,11 +804,27 @@ add("repeat_groups_site_differs_kept", n_distinct(rep_cand$sig[rep_cand$status =
 print(rec, n = Inf)
 
 
+if (place == "KEEP") {
+  # the repeat surveys are found before placement, and no change to effort or codes may move them
+  f_new <- tempfile(fileext = ".csv")
+  write_csv(repeat_map, f_new, na = "")
+  if (!identical(unname(tools::md5sum(f_new)), unname(tools::md5sum("data/fdis_repeat_surveys.csv")))) {
+    stop("PLACE=KEEP: the repeated surveys are not data/fdis_repeat_surveys.csv's. Nothing written")
+  }
+} else {
+  write_csv(repeat_map, "data/fdis_repeat_surveys.csv", na = "")
+}
 write_csv(rec, file.path(build, "reconcile.csv"))
-write_csv(repeat_map, "data/fdis_repeat_surveys.csv", na = "")
 saveRDS(sites, file.path(build, "sites.rds"))
-saveRDS(catch, file.path(build, "catch.rds"))
-saveRDS(fish,  file.path(build, "fish.rds"))
+# a table equal to the published build's is that file's copy, so its md5 stays the one the ledgers and the archive name
+for (f in c("catch.rds", "fish.rds")) {
+  x <- list(catch.rds = catch, fish.rds = fish)[[f]]
+  if (place == "KEEP" && identical(readRDS(file.path(build_published, f)), x)) {
+    if (!file.copy(file.path(build_published, f), file.path(build, f), overwrite = TRUE)) stop("could not copy ", f)
+  } else {
+    saveRDS(x, file.path(build, f))
+  }
+}
 saveRDS(pp$passes, file.path(build, "passes.rds"))
 saveRDS(pp$pass_catch, file.path(build, "pass_catch.rds"))
 saveRDS(ag$visit_age, file.path(build, "catch_age.rds"))

@@ -103,6 +103,15 @@ fished-area limits. In range with a known status: rainbow 39, chinook 34, bull t
   sits on the first row. `passes`: 37 groups. `unsure`, left as recorded: 20.
 - 92 groups hold one species on every row (91 while planning, which left out one whose fish were measured and not counted).
 
+## The load, run three ways (Phase 2, 2026-12-24)
+
+- `HAULS=recorded PLACE=FALSE 0230` on the restored published build writes nothing: every kept table equals the rebuilt one.
+- `PLACE=KEEP BUILD_DIR=data/fdis/build_hauls` joins 95 hauls from 287 rows: 61,196 passes against 61,388. `fish.rds`, `catch.rds` and
+  `catch_age.rds` keep the published md5s.
+- `PLACE=FALSE` with the hauls joined, beside the published `sites.rds`, is refused and writes nothing.
+- v3 of the published set went up on 2026-12-23, so a table that gains a column (`fdis_passes`, `n_rows`) goes out as a v4: for
+  #491's body, with the rest of its recipe (Phase 5).
+
 ## Where each fact lives
 
 - The two changes meet in `sites.rds`: `n_pass`, `fishing_time_s`, `area_m2` (#499) and `blocks_absence_of` (#277). All are
