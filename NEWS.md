@@ -1,3 +1,7 @@
+# knowledge (development version)
+
+* `data-raw/segment_low_flow_flag.R` reads and checks wet's published trees through the functions wet 0.14.0 exports, and refuses an older wet (#509). Its log now counts the upper Bulkley segments whose upstream area wet reads further down the river: 24 of 295, 7.66 km, five of them in another size class at the main-flow tree's area, which moves 0 km between low-flow classes. The gauge and reach tables are unchanged, byte for byte; the run record names the new commit and wet. `research/segment_low_flow.md` says what this leaves unmeasured: the balance's flow on those segments.
+
 # knowledge 0.21.5
 
 * The central Zotero library holds one record for each of 23 works it held two or three times, and the record of the Missinka River fish inventory holds that report instead of a lake inventory from the same project (#477, #482). No citation key changed. `data/zotero_duplicate_groups.csv` gives the verdict on each of the 39 groups of look-alike records a search store reads, and `data-raw/zotero_duplicate_groups.py` lists them; the other 67 groups are #521.
