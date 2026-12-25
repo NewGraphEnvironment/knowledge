@@ -119,6 +119,17 @@ fished-area limits. In range with a known status: rainbow 39, chinook 34, bull t
   mountain whitefish 46,031 to 45,569, Dolly Varden 47,639 to 47,566, burbot (in no list) 50,587 to 50,086.
 - `method.rds` rebuilt at 6918fbb8: every element but `meta` identical, and in `meta$md5` only the code table's entry moved.
 
+## The corrected build against the published one (Phase 4, 2026-12-24, `scripts/logs/fdis/20261225_fdis_hauls_check.csv`)
+
+- 95 hauls joined, 192 rows gone from the passes. `n_pass` and time moved on 82 visits, area on 78: 147,341 s and
+  32,101.6 m2 taken away, equal to the sums over the list computed apart from the load. `151746_1_1` reads 10,919 s, from 21,491.
+- No catch, measured fish, placement or other column moved. `blocks_absence_of` moved on 1,058 visits.
+- On link's segments 68 of 45,529 visits changed; in the tuning's stream-branch population 56 of 29,334, none gained and one
+  lost, to a corrected area below the least fished area. Of a species' rearing visits the most changed is 46 (RB, 23 of them
+  with the species caught); BT 40, CH 43, CM 39, CO 40, GR 5, KO 0, PK 39, SK 43, ST 39, WCT 1.
+- The check stops on each of four planted changes: a moved catch, a visit off the list with less time, a haul left unjoined,
+  and a published file that is not the ledger's.
+
 ## Where each fact lives
 
 - The two changes meet in `sites.rds`: `n_pass`, `fishing_time_s`, `area_m2` (#499) and `blocks_absence_of` (#277). All are
@@ -133,3 +144,4 @@ fished-area limits. In range with a known status: rainbow 39, chinook 34, bull t
 
 | Error | Resolution |
 |-------|------------|
+| The build check read 875 changed areas where 66 were real | one side came from a CSV and the other from an `.rds`; both are now read from the builds |
