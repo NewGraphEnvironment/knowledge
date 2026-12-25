@@ -368,7 +368,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [ ] 69 | #512 | 88: FDIS hauls entered once per species, and unidentified-fish codes that hide brook trout and mountain whitefish (2 issues) | open: `knowledge/fdis/v3`, which it waited on, uploaded 2026-12-23 | Y | — | opus |
 | - [x] 70 | #500 | 89: short habitat definitions in the article tables, through chef (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/516 | R | 60 | opus |
 | - [ ] 71 | #506 | 90: the rule for adding a watershed group to link's coho range (1 issue) | open | P | 54 | opus |
-| - [ ] 72 | #509 | 91: the low-flow script on wet's exported catalogue functions (1 issue) | open | AG | — | sonnet |
+| - [x] 72 | #509 | 91: the low-flow script on wet's exported catalogue functions (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/524 | AG | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283; #462 done in PR #469, link 0.107.0 named on the register's three `proposed` rows), speed (`track:speed`: #85,
@@ -2087,7 +2087,7 @@ Gate: which option, the rule's scope, and whether the Willow is decided now or a
 
 ### 91. The low-flow script on wet's exported catalogue functions
 
-- [ ] Carried by move 72, #509
+- [x] Carried by move 72, #509 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/524)
 
 #509 (filed 2026-12-22 from wet's side): `data-raw/segment_low_flow_flag.R` reads and checks wet's published trees
 through three of wet's internals, at five calls, so a rename there would stop it. wet 0.14.0 exports two of them, and
