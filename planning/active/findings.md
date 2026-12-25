@@ -53,3 +53,10 @@ Against the main-flow tree's area, five change size class: 17077989, 17078112, 1
 across 1,000) and 17094144 (107 to 99 km², across 100; 97 km above the Morice). 17076630 goes 1,103 to 1,056 and stays.
 The other 18 move by under 3 %, three of them 886 to 882 and one 886 to 880. Reclassed with the last run's ratios, no km changes class in the
 size readings, on either flow, published or scaled.
+
+## Met during the run (2026-12-25 UTC)
+
+- `lsof` cannot show which R sessions have wet loaded: wet has no compiled code, so a loaded session holds none of
+  its files open. Before installing over it, the running batch jobs' scripts and trees were read for wet use instead.
+- `fwapg.mainflow_tree_area` and `whse_basemapping.fwa_stream_networks_mainflow_tree` (the table wet's rule measures
+  against) give the same `upstream_area_ha` on all 295 reach segments.

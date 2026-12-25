@@ -110,3 +110,9 @@ mandate; the merge stays with me.
 - `inst/NOTICE.md`: one clause for the per-segment upstream areas the log now prints (Atlas-derived).
 - `NEWS.md` bullet under a development heading, no version change.
 - Quote gate on the research file alone (`ONLY=research`): 4 quotes, all `verified_text`.
+
+## Session checkpoint, 2026-12-25 (UTC)
+
+- Tests on wet 0.14.1: 673 tests, 0 failed, 0 errors, 4 skipped (at e69065d9). Public sweep `tree` and `commits`: no hits.
+- `/code-check branch`: round 4 found two wording errors (fixed, dce09a2d). Next: round 5 over the fixes, the verdict,
+  `/planning-archive`, `/gh-pr-push`.
