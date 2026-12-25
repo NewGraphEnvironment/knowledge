@@ -1,7 +1,7 @@
 # Task: Tune the habitat definitions and review them on a map (#301)
 
-**If we do it:** the tuned fish habitat definitions for bull trout, chinook, coho, grayling, sockeye and westslope
-cutthroat are drawn on the network link draws, as GeoParquet and PMTiles that a review map reads, first for a few
+**If we do it:** the tuned fish habitat definitions for bull trout, chinook, coho, grayling, sockeye, steelhead and
+westslope cutthroat are drawn on the network link draws, as GeoParquet and PMTiles that a review map reads, first for a few
 target watershed groups. We can explore them, show them to the people we work with, and learn from what they see.
 Each species and stage says whether its rule was tuned on fish records or is still link's `default`, and why. When we
 judge the outputs ready, they are drawn province-wide and a fixed version is released. **If we never do:** the tuned
@@ -81,7 +81,7 @@ groups are still to be chosen, and stop.
   and commit the coverage was read from; the Members row for link's target-group build says the groups are chosen;
   the Roadmap's stage 1 sentence ("chosen when that member is reached") names them. Decision 2's answer: the "What is
   published" table and its count, as answered.
-- [x] link's target-group build issue: its gate item and its "waits only on" line name the groups, chosen with
+- [x] link's target-group build issue: its target-groups box and its "waits only on" line name the groups, chosen with
   knowledge on the date of the answer; the rest of link's text stays as it reads, and its downstream groups and
   bundle name stay link's.
 - [x] #302's body: the groups in its Problem paragraph ("a few target groups") and its second box ("Grade every key

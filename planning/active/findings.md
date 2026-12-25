@@ -46,7 +46,8 @@ Every comparison row each group has is listed.
 - Grayling's rule was scored on 27 groups (ATLL to USIK), none of them MORR, BULK or link's four proof groups. PARS
   draws grayling in the comparison but was not scored for it.
 - `data/thresholds.csv` marks six rules `fitted`: BT rear, BT spawn, CH rear, CO rear, GR rear and ST rear. Steelhead
-  rearing was scored on 11 groups (BABR COWN JERV LFRA NIMP SALM SANJ SETN SQAM TSAY WORC); #301's body leaves it out.
+  rearing was scored on 11 groups (BABR COWN JERV LFRA NIMP SALM SANJ SETN SQAM TSAY WORC); #301's body left it out at plan time, and
+  counts it since the 2026-12-24 answer.
 - The westslope cutthroat comparison covers 16 groups (BULL CLRH COLR DUNC ELKR KETL KHOR KOTL KOTR LARL REVL
   SHUL SLOC SMAR UARL USHU), none of the candidates. PINE has no chinook or coho comparison rows.
 - link's trial maps of BULK and MORR, both closed: tiles of `default` (2026-12-06), then `default` against the tuned
