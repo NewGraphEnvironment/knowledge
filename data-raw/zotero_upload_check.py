@@ -3,7 +3,8 @@
 data-raw/zotero_upload_check.py
 ---------------------------------------------------------------------------
 Checks 0153's upload(), re-filing and top-up of filed reports and 0270's PDF handling against an
-in-memory fake of the group library, with no network (#286, #278, #334, #407). Run from the repo root:
+in-memory fake of the group library, with no network (#286, #278, #334, #407), and 0270's
+choice of Zotero profile (#484). Run from the repo root:
 
     python3 data-raw/zotero_upload_check.py
 
@@ -105,12 +106,18 @@ Cases:
   (aw) a linked-URL attachment titled with a missing file's name is neither held nor empty: the file is
       attached and the link is not trashed;
   (av) `--codes COTR --reports FRAN:id` visits nothing, and `--codes FRAN,COTR --reports FRAN:id`
-      visits only that id.
+      visits only that id;
+  (ax) 0270's base_attachment_path() (#484), on made-up Zotero support folders: one profile's folder is
+      read; (ay) of two, the one profiles.ini marks default, listed second and sorted either way; (az)
+      two that disagree with none marked are refused, naming the profiles and neither folder; (ba) two
+      that agree, or of which one sets a folder, give it; (bb) no profile gives none; (bc) a default that
+      sets no folder gives none whatever another sets; (bd) with no profiles.ini the profiles are read
+      as with none marked; (be) a default given by an absolute path is read there.
 
 Exit status 1 when any case fails.
 ---------------------------------------------------------------------------
 """
-import ast, contextlib, datetime, hashlib, importlib.util, io, json, os, sys, traceback, urllib.error, urllib.parse, urllib.request
+import ast, contextlib, datetime, hashlib, importlib.util, io, json, os, sys, tempfile, traceback, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 os.environ["ZOTERO_API_KEY"] = "dummy-key-for-the-fake"     # 0153 reads a key at load; no call leaves this process
@@ -1107,6 +1114,65 @@ def case_av():
     return "--codes and --reports each narrow: a code only one names is not visited"
 
 
+# --- 0270's base_attachment_path() (#484) -------------------------------------
+def support(td, profiles, default=None, ini=True, absolute=False):
+    """A Zotero support folder under `td`: `profiles` is {folder name: base folder, or None where the profile sets
+    none}, listed in profiles.ini in that order, `default` the one it marks. `absolute` puts the profiles outside
+    it, by absolute path (IsRelative=0)."""
+    root = os.path.join(td, "Zotero")
+    home = os.path.join(td, "elsewhere") if absolute else os.path.join(root, "Profiles")
+    os.makedirs(root)
+    lines = ["[General]", "StartWithLastProfile=1", ""]
+    for i, (name, folder) in enumerate(profiles.items()):
+        os.makedirs(os.path.join(home, name))
+        with open(os.path.join(home, name, "prefs.js"), "w") as f:
+            f.write('user_pref("app.update.auto", true);\n')
+            if folder:
+                f.write(f'user_pref("extensions.zotero.baseAttachmentPath", "{folder}");\n')
+        lines += [f"[Profile{i}]", f"Name={name}", f"IsRelative={0 if absolute else 1}",
+                  f"Path={os.path.join(home, name) if absolute else 'Profiles/' + name}"]
+        lines += (["Default=1"] if name == default else []) + [""]
+    if ini:
+        with open(os.path.join(root, "profiles.ini"), "w") as f:
+            f.write("\n".join(lines))
+    return root
+
+
+def base_path(profiles, **kw):
+    with tempfile.TemporaryDirectory() as td:
+        return m270.base_attachment_path(support(td, profiles, **kw))
+
+
+def reads(want, *folders, **kw):
+    """A case: each of `folders` (a support() profile table) reads as `want`."""
+    def fn():
+        for f in folders:
+            got = base_path(f, **kw)
+            assert got == want, f"{f} read as {got!r}, not {want!r}"
+        return f"reads {want!r}"
+    return fn
+
+
+def profiles_refused(ini):
+    def fn():
+        for f in ({"a.one": "/x", "b.two": "/y"}, {"b.two": "/y", "a.one": "/x"}):
+            try:
+                got = base_path(f, ini=ini)
+            except SystemExit as e:
+                msg = str(e.code)
+                assert "a.one" in msg and "b.two" in msg and "/x" not in msg and "/y" not in msg, msg
+            else:
+                raise AssertionError(f"{f} read as {got!r}, not refused")
+        return "refused, naming both profiles and neither folder"
+    return fn
+
+
+def case_bd():
+    reads("/x", {"a.one": "/x"}, {"a.one": "/x", "b.two": "/x"}, ini=False)()
+    profiles_refused(ini=False)()
+    return "read as with none marked"
+
+
 CASES = [
     ("a", "4xx at file authorization", failed_upload({"auth": 403})),
     ("b", "S3 HTTPError", failed_upload({"s3": "http"})),
@@ -1157,6 +1223,18 @@ CASES = [
     ("au", "a second file of the same bytes on one page is held-as the first", case_au),
     ("av", "--codes and --reports each narrow the visit", case_av),
     ("aw", "a linked-URL attachment carrying a file's name is not an empty attachment to trash", case_aw),
+    ("ax", "one Zotero profile's base folder is read", reads("/x", {"a.one": "/x"}, default="a.one")),
+    ("ay", "the default profile's folder is read, listed second or sorted first or last",
+     reads("/x", {"b.two": "/y", "a.one": "/x"}, {"0.two": "/y", "a.one": "/x"}, default="a.one")),
+    ("az", "two profiles that disagree with none marked are refused", profiles_refused(ini=True)),
+    ("ba", "two profiles that agree, or of which one sets a folder, give it",
+     reads("/x", {"a.one": "/x", "b.two": "/x"}, {"a.one": "/x", "b.two": None}, {"a.one": None, "b.two": "/x"})),
+    ("bb", "no profile gives none", reads(None, {})),
+    ("bc", "a default profile that sets no folder gives none whatever another sets",
+     reads(None, {"a.one": None, "b.two": "/y"}, {"b.two": "/y", "a.one": None}, default="a.one")),
+    ("bd", "no profiles.ini reads as none marked", case_bd),
+    ("be", "a default given by an absolute path is read there",
+     reads("/x", {"b.two": "/y", "a.one": "/x"}, default="a.one", absolute=True)),
 ]
 
 if __name__ == "__main__":

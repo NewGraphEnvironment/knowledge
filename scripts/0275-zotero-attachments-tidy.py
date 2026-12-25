@@ -295,6 +295,9 @@ def do_replace(row, atts, dry):
         raise RuntimeError(f"{named[0]['key']} is named {fname} but is not {row['file']} (md5 differs)")
     if named and not live(atts[0]):
         return "done"
+    # the record was merged into another since, with the replacement moved to it (#482)
+    if not named and not live(atts[0]) and get(row["item"]).get("deleted"):
+        return "done"
     if not named and not local:
         raise RuntimeError(f"{row['file']} is not here to upload")
     if dry:

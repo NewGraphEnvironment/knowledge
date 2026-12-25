@@ -1,0 +1,40 @@
+items,verdict,kept,reason
+25MBK2XE;Z6PQNRMJ,merge,Z6PQNRMJ,"the same PDF, byte for byte; neither key is cited, and the kept record names its three authors"
+2D7KRWN3;BG2EU9CJ,merge,2D7KRWN3,"the same PDF, byte for byte; neither key is cited, and the kept record names its four authors; the data file is moved"
+39748VG5;AKH7L3Z3,merge,39748VG5,"one paper (one DOI); the kept key is the cited one, and takes the only PDF"
+3FBEEBF7;NCS2F8F8,merge,NCS2F8F8,"one report (title, authors and year); the kept key is cited and holds the only PDF"
+3H7AW369;5F63ZQUX,different,,"two EcoCat reports, 52094 (Whittier Creek) and 51903 (an unnamed lake), that share one file"
+3LTG78IH;SEGZMQ96,merge,3LTG78IH,one web page; the kept key is cited and holds the only files
+3MDQERTJ;XT8HKKYW,merge,XT8HKKYW,one paper (one DOI); the kept record holds the only PDF
+3UNU9UVQ;GQU3NN9Y,merge,GQU3NN9Y,"the same PDF, byte for byte; the kept key is the cited one; the report's map sheet and data file are moved"
+3XFEFP3L;NDTB37G6;U37AMQK6,merge,NDTB37G6,"one paper (one DOI) on three records; the kept key is the cited one and holds the journal's own PDF, whose text the other PDF repeats behind a cover page"
+4FTJZ8RS;PVCGQKTA,left,,our reports or this repository's evidence and research cite both keys (decision 2 of #511)
+4ICU2XDB;87KUWYF3,left,,our reports or this repository's evidence and research cite both keys (decision 2 of #511)
+6SUFRMIP;9XTJQGVI,merge,6SUFRMIP,"the same PDF, byte for byte; neither key is cited, and the kept record is the report's, with its map and EcoCat id"
+7CGM7AKH;LWY48WJM,left,,our reports or this repository's evidence and research cite both keys (decision 2 of #511)
+7QXF76VC;WMPP6SK2,left,,"one report filed in EcoCat twice (61991 and 62087), each with its own data file: records of different report ids are not merged"
+7W87XRIH;9GHT7ZEA;RU5B223S,left,,"one letter, in two versions, filed in EcoCat three times (676, 2239 and 3535): records of different report ids are not merged"
+7ZZ434VW;XM35MVB6,merge,XM35MVB6,"one paper (one DOI, the same saved page); the kept key is the cited one; neither holds a PDF"
+8X4HQCZI;K6NXJRMR,left,,our reports or this repository's evidence and research cite both keys (decision 2 of #511)
+8YL29334;ZBQX4NDZ,left,,"the same PDF, byte for byte, but the record that would be trashed holds a note, which a merge does not carry"
+9CKC9KTU;GGQI5PI7;PJKEP8P6,left,,"our reports or this repository's evidence and research cite the other keys (decision 2 of #511); GGQI5PI7 stands in a bibliography file only, cited by no document, so it could go (#521)"
+ASZK9ARI;QQBA6WDX,merge,ASZK9ARI,"the same PDF, byte for byte; neither key is cited, and the kept record carries the title page's title"
+BID734MC;YAI969NG,merge,BID734MC,"the same PDF, byte for byte; neither key is cited, and the kept one is in this repository's members list"
+C2QDHEWH;PH4TJMKJ,merge,C2QDHEWH,"one report; neither key is cited, and the kept PDF (146 pages) holds all the text of the other (141 pages)"
+C5IDAFLR;SBKCKGTD,merge,SBKCKGTD,"one dataset (one address); neither key is cited or holds a PDF, and the kept record holds a note"
+CK58G2CK;U37J8U34,different,,the report (121 pages) and its site data (413 pages): two documents of one study
+DSV49VIG;JQ79N33U;YYK6JRBL,left,,"our reports or this repository's evidence and research cite the other keys (decision 2 of #511); JQ79N33U stands in a bibliography file only, cited by no document, so it could go (#521)"
+DSZWGRV4;VJJWKPSP,merge,VJJWKPSP,one species summary; the kept record holds the only files
+FYGJYGG7;PF7H59XU,left,,our reports or this repository's evidence and research cite both keys (decision 2 of #511)
+H8IMD55M;VYPSAA94,merge,H8IMD55M,"one report (title, authors and year); the kept key is the cited one; neither holds a PDF"
+HFXR8H8S;WEM5QPA8,different,,"the floodplain maps of two rivers, EcoCat reports 1888 and 1889, that share a data statement"
+HJPQWCZG;J4PZEYXB,merge,J4PZEYXB,"the same PDF and workbook, byte for byte; neither key is cited, and the kept record names the author and the firm"
+HXFEGCQG;PYE7S8HF,left,,our reports or this repository's evidence and research cite both keys (decision 2 of #511)
+IXYZ76XT;Z8QAMA2U,merge,Z8QAMA2U,"one guidebook: the address on the other record serves this edition (second, version 2.1, August 1998, 79 pages); the kept key is cited and holds the only PDF"
+JEUEPK29;JXHRU58C;TV74532E;WZ5J8RP8,left,,"our reports or this repository's evidence and research cite the other keys (decision 2 of #511); TV74532E stands in a bibliography file only, cited by no document, so it could go (#521)"
+JGA3YU86;ZHKFI5KG,merge,ZHKFI5KG,"one report, 71 pages; neither key is cited, and the kept PDF is the scan with its text read, the other the scan without"
+JQ3GEM98;UZZPLENC,left,,our reports or this repository's evidence and research cite both keys (decision 2 of #511)
+L7KHAN38;XHX7NSFF,merge,XHX7NSFF,one paper (one DOI); the kept key is cited and holds the only PDF
+MM24QJI6;PXERPTZG,merge,MM24QJI6,"one paper (one DOI), two downloads of the same 21 pages; the kept key is the cited one"
+UNG34SMQ;Y5IPZGTP,merge,Y5IPZGTP,"one report (title, authors and year); the kept key is cited and holds the only PDF"
+UVBMU94P;ZE2H9F42,merge,UVBMU94P,"the same PDF, byte for byte; neither key is cited, and the kept record carries the report's year (1998) and EcoCat id"
