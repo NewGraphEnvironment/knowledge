@@ -54,7 +54,7 @@ Every comparison row each group has is listed.
 - The proof builds on BULK, SETN, MORK and COTR were at an older access version; link's province-wide build issue says
   the parent-gradient guard refuses every group today, and the target-group issue asks for new builds of whichever
   groups are chosen, so no option reuses them.
-- No group was scored on all six tuned rules; MORR carries four (all but grayling and steelhead), as do BABL, LFRA, LNAR, SETN, SQAM and UNTH.
+- No group was scored on all six tuned rules; MORR carries four (all but grayling and steelhead).
 - link proved `default_parent` on BULK, SETN, MORK and COTR (its target-group build issue).
 
 ## Errors Encountered
