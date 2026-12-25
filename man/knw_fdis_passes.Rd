@@ -8,7 +8,8 @@ knw_fdis_passes(passes, counts, fish, keep, codes)
 }
 \arguments{
 \item{passes}{\code{data.frame}, one row per pass: \code{KEY}, \code{site_visit}, \code{method_number}, \code{haul_or_pass},
-\code{date}, \code{fishing_time_s}, \code{fished_length_m}, \code{fished_width_m}, \code{area_m2}, \code{flag_effort_sentinel}.}
+\code{date}, \code{fishing_time_s}, \code{fished_length_m}, \code{fished_width_m}, \code{area_m2}, \code{flag_effort_sentinel}; and \code{n_rows}
+where \code{\link[=knw_fdis_hauls]{knw_fdis_hauls()}} joined them, the export rows each holds.}
 
 \item{counts}{\code{data.frame}, the export's counts as \code{0230} reads them: \code{KEY}, \code{site_visit},
 \code{species_code}, \code{n} (\code{NA} for a sentinel), \code{flag_count_sentinel}.}
@@ -23,7 +24,8 @@ knw_fdis_passes(passes, counts, fish, keep, codes)
 \value{
 A list of two tibbles. \code{passes}: \code{KEY}, \code{site_visit}, \code{pass_index}, \code{n_pass},
 \code{method_number}, \code{haul_or_pass}, \code{date}, \code{fishing_time_s}, \code{fished_length_m}, \code{fished_width_m},
-\code{area_m2}, \code{flag_effort_sentinel}, \code{pass_status}, \code{flag_nfc_conflict}. \code{pass_catch}: \code{KEY},
+\code{area_m2}, \code{flag_effort_sentinel}, \code{pass_status}, \code{flag_nfc_conflict}, and \code{n_rows} where \code{passes} has it.
+\code{pass_catch}: \code{KEY},
 \code{site_visit}, \code{species_code}, \code{n_counted}, \code{n_measured}, \code{n_caught}, \code{flag_count_sentinel},
 \code{flag_counts_lt_measured}, for the kept passes only.
 }
@@ -31,8 +33,9 @@ A list of two tibbles. \code{passes}: \code{KEY}, \code{site_visit}, \code{pass_
 The FDIS load (\code{scripts/0230-fdis-load.R}) takes the site visit as its grain, so its visit tables sum
 catch and effort over a visit's passes. This keeps the passes: one row per pass of a kept visit, and
 one row per pass and species code caught, for a removal estimate or an occupancy model that treats
-passes as repeat surveys (#225). A pass is one row of the export's \code{visits.csv}, one method number
-and haul; \code{pass_index} orders a visit's passes by method, then haul.
+passes as repeat surveys (#225). A pass is one method number and haul: one row of the export's \code{visits.csv}, or the
+rows of one haul typed in once per species, joined first by \code{\link[=knw_fdis_hauls]{knw_fdis_hauls()}} (#499). \code{pass_index} orders a visit's
+passes by method, then haul.
 }
 \details{
 The catch on a pass follows the visit table's rule, applied per pass: the counted number (age rows

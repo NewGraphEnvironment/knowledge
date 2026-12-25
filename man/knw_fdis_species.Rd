@@ -57,9 +57,12 @@ codes are \code{BT} alone, or every char code except \code{SLV} (\code{BT}, \cod
 \code{DV/BT}, \code{DVxBT}) where link pools Dolly Varden records into bull trout for
 that watershed group and year (\code{pooled});
 \item an absence is blocked when the visit caught a code whose
-\code{blocks_absence_of} names the species or its species group (\code{char} for BT),
+\code{blocks_absence_of} names the species, its species group (\code{char} for BT) or
+\code{any}, which reads as every fish species (a fish nobody identified);
 or, for \code{BT}, any other char code (\code{DV} counts as a BT absence where DV is
-not pooled, as link counts it);
+not pooled, as link counts it); or, for \code{DV}, any char code but \code{BT}, by the
+same rule: a fish recorded as either, a hybrid or a char of no species could
+be a Dolly Varden, and an identified bull trout is not one;
 \item a visit whose \code{catch_status} is \code{unknown} carries no absence.
 }
 

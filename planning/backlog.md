@@ -365,9 +365,9 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 66 | #510 | 84: the evidence gate's number words, replaced PDFs and CI tests, with the evidence rows and notes one run checks (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/517 | AD | 55 | opus |
 | - [x] 67 | #511 | 85, 86: the central Zotero library: one wrong document, items to file, a title and a profile lookup; duplicate records merged (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/522 | W | — | opus |
 | - [x] 68 | #496 | 87: the scorer's parallel workers run the checkout's code (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/518 | AF | — | opus |
-| - [ ] 69 | #512 | 88: FDIS hauls entered once per species, and unidentified-fish codes that hide brook trout and mountain whitefish (2 issues) | open: `knowledge/fdis/v3`, which it waited on, uploaded 2026-12-23 | Y | — | opus |
+| - [x] 69 | #512 | 88: FDIS hauls entered once per species, and unidentified-fish codes that hide brook trout and mountain whitefish (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/525 | Y | — | opus |
 | - [x] 70 | #500 | 89: short habitat definitions in the article tables, through chef (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/516 | R | 60 | opus |
-| - [ ] 71 | #506 | 90: the rule for adding a watershed group to link's coho range (1 issue) | open | P | 54 | opus |
+| - [x] 71 | #506 | 90: the rule for adding a watershed group to link's coho range (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/523 | P | 54 | opus |
 | - [x] 72 | #509 | 91: the low-flow script on wet's exported catalogue functions (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/524 | AG | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
@@ -2021,7 +2021,7 @@ umbrella: one issue, no umbrella filed. Members: #496.
 
 ### 88. FDIS hauls entered once per species, and unidentified-fish codes
 
-- [ ] Carried by move 69, #512
+- [x] Carried by move 69, #512 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/525)
 
 #499 (filed 2026-12-22 from move 62): 67 visits hold rows that share a method and a fishing time and carry one species
 each, which reads as one haul entered once per species, so their summed fishing time (by 65,890 s of 33,044,725,
@@ -2065,7 +2065,7 @@ The move is its own umbrella: one issue, no umbrella filed. Members: #500.
 
 ### 90. The rule for adding a watershed group to link's coho range
 
-- [ ] Carried by move 71, #506
+- [x] Carried by move 71, #506 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/523)
 
 #506 (filed 2026-12-22, split from #289 in move 54): link models coho in the Bowron and Willow groups on a doubtful
 entry and a compilation, and leaves out the Nazko and Francois Lake groups, where surveys recorded coho. Put the issue's

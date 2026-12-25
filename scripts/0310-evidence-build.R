@@ -46,7 +46,7 @@
 #     REMOTE=TRUE; the round trip and the override are ledgered, and a refused run's ledger is
 #     <date>_evidence_build_refused.csv (#110).
 #
-# INPUT:  data/fdis/build/{sites,catch,fish}.rds (0230), data/fdis_species_codes.csv, data/fiss_evidence.csv (0250),
+# INPUT:  data/fdis/build/{sites,catch,fish}.rds and reconcile.csv (0230; BUILD_DIR names another build's), data/fdis_species_codes.csv, data/fiss_evidence.csv (0250),
 #         data/<wsg>/fiss_step2_fishcoll_<wsg>.csv (0220),
 #         data/fdis_size_breaks.csv, scripts/logs/habitat/<date>_link_settle.csv (0300);
 #         fwapg database (PG* env vars): SCHEMA (link's persist schema), discharge, cabd, bcfishobs,
@@ -66,7 +66,7 @@
 #                             inst/receipt/evidence.yaml; written last, and removed before the first table is
 #         scripts/logs/habitat/<date>_evidence_build_ledger.csv, or <date>_evidence_build_ledger-<base name>.csv for
 #         another EVIDENCE_DIR (#120); its first row names the directory
-# RUN:    [SCHEMA=fresh_default_20261017] [EVIDENCE_DIR=data/fdis/derived_<name>] [SETTLE=<settle log>] [PARENT_DIR=<dir> | PARENT=TRUE]
+# RUN:    [SCHEMA=fresh_default_20261017] [EVIDENCE_DIR=data/fdis/derived_<name>] [BUILD_DIR=data/fdis/<build>] [SETTLE=<settle log>] [PARENT_DIR=<dir> | PARENT=TRUE]
 #         [REMOTE=TRUE] Rscript scripts/0310-evidence-build.R   (from the repo root; 4 socket
 #         workers; the visit walks are cached from #91, so the first run walks them cold (6.4 min of walks and 16 min
 #         in all from a remote link, 2026-10-27) and a rerun on the same flow load reads them back (0.7 min of walks))
@@ -127,6 +127,12 @@ is_default_dir <- local({
 # under a tagged ledger: refused
 if (is_default_dir && nzchar(.knw_evidence_tag(dir_out))) {
   stop("EVIDENCE_DIR=", dir_out, " is the default directory by another name: write it as ", .knw_evidence_dir_default)
+}
+# another build of 0230's (#499) writes its evidence elsewhere: the default directory holds the published build's
+build <- Sys.getenv("BUILD_DIR", "data/fdis/build")
+if (is_default_dir && !.knw_same_dir(build, "data/fdis/build")) {
+  stop("BUILD_DIR is a build of its own (", build, "): set EVIDENCE_DIR to a directory of its own, since ",
+       .knw_evidence_dir_default, " holds the evidence of data/fdis/build")
 }
 pg <- function() {
   tryCatch(DBI::dbConnect(RPostgres::Postgres(), bigint = "numeric"),
@@ -189,7 +195,8 @@ if ("species" %in% dbGetQuery(conn, "SELECT column_name FROM information_schema.
 }
 
 # ---- visits: quality, species -----------------------------------------------------
-build <- "data/fdis/build"
+# BUILD_DIR names another build of 0230's (#499); the ledger says which, and its md5s follow
+add("info", "build_dir", 0, .knw_path_rel(build))
 sites <- readRDS(file.path(build, "sites.rds"))
 catch <- readRDS(file.path(build, "catch.rds"))
 fish <- readRDS(file.path(build, "fish.rds"))

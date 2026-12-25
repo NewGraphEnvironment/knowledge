@@ -672,7 +672,7 @@ test_that("fdis_sites.csv is held to the build's sites.rds: one row per site and
   rds <- withr::local_tempfile(fileext = ".rds")
   saveRDS(transform(readRDS(file.path(x$build, "sites.rds")), blocks_absence_of = c("", "BT")), rds)
   expect_no_error(.knw_archive_sites_check(f, rds))
-  # the checkout's own build is remedied by rerunning 0240, which writes only data/fdis/{build,derived}
+  # the checkout's own build is remedied by a plain rerun of 0240, which reads data/fdis/build and writes data/fdis/derived
   d <- good
   d$mad_m3s[2] <- "1e300"
   put(d)
