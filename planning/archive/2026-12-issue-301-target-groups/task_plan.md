@@ -95,7 +95,7 @@ groups are still to be chosen, and stop.
 - [x] Tests pass (`devtools::test()`; no code changes, so this only shows the branch broke nothing)
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Verification: each edited body is re-read with `gh issue view` after its edit and its rows checked against the issue
 states (`gh issue view` on every member); the same groups and date read alike in #301, #302, link's issue and the
