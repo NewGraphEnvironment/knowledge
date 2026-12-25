@@ -102,3 +102,6 @@ mandate; the merge stays with me.
 - Checks: `COVERAGE: all 57 frozen issues placed`, `TICK` clean, no `UNKNOWN`, one new `CLASH` (73 and 74, as the plan
   names), `SCAN: clean`, `free` lists moves 73 and 74
 - Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
+- `/code-check branch` round 1: three findings, all confirmed and fixed: `TV74532E` cannot be merged as `0275` stands (no
+  stored PDF in its group), only the water balance's flow rests on the old area, and #303's body now names #520; #529 and
+  #521 edited to match

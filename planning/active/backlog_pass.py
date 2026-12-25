@@ -90,8 +90,8 @@ records carry different EcoCat report ids. 18 of the 67 hold no PDF on any recor
 with none, so the plan leaves those with that reason or gives `0275` a checked path for them; 11 of the 67 hold a record with a note, which a
 merge does not carry. #482 (left open by move 67's pull request, PR #522): its own tasks are done, but 13 of the
 39 groups a store reads were left with more than one record, ten because our documents cite more than one copy, two for
-different report ids and one because the copy to go holds a note. Three records in the ten are cited by no document and
-#521 merges them; the rest wait on documents outside this repository. The 67 touch no store, but #521's side items can:
+different report ids and one because the copy to go holds a note. Three records in the ten are cited by no document:
+#521 merges `GGQI5PI7` and `JQ79N33U`, and `TV74532E`, whose group holds no stored PDF, needs the same choice as the 18 above; the rest wait on documents outside this repository. The 67 touch no store, but #521's side items can:
 `5F63ZQUX` and `3H7AW369` are both in `fraser`, and a merge that hands a file to a record a store reads changes that
 store, so the plan says which stores it updates and pushes, with the key map and corpus tags where that is `fraser`. If
 the 67 are more than one pull request's work, the plan carries the first piece and files the rest. Gate: whether #482 closes with
@@ -116,7 +116,7 @@ or later, say in `research/segment_low_flow.md` which segments change size class
 segments that carried a point further down the river, and the script's own block and note on them, since the area half is
 mended; the script's version guard rises to 0.15.0, and the lines on it in `scripts/README.md`, `research/README.md` and
 `inst/NOTICE.md` follow. Move 73 also edits the first two: whichever merges second brings `main` in. The last run worked the size readings again at the main-flow tree's areas and 0 km changed outcome, so the reach table's km by
-class are expected to stand; a figure that moves is reported with its cause. The flow on those segments still rests on the old
+class are expected to stand; a figure that moves is reported with its cause. The water balance's flow on those segments still rests on the old
 area until wet mends its flow tables, open work there, so this run does not wait for it and the research file says so. The
 gauge table reads no segment area and should come back byte-identical. It needs wet 0.15.0 installed from GitHub, the HYDAT release the run record
 names (through `HYDAT=`) and an fwapg database. The move is its own umbrella: one issue, no umbrella filed. Members: #527.

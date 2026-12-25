@@ -138,8 +138,9 @@ Title: `Backlog move 73: Duplicate central Zotero records, the groups no search 
 >
 > **Why here:** one search of our repositories for the citation keys, one read of the groups and one triage rerun serve
 > both issues. #521 holds the work: 67 groups of 141 records with no verdict (counted 2026-12-25). #482 is what is left of
-> the 39 groups move 67 read: 13 still hold more than one record. Three records in those are cited by no document and #521 merges
-> them; the rest are held by documents that cite both copies, by different EcoCat report ids, or by a note.
+> the 39 groups move 67 read: 13 still hold more than one record. Three records in those are cited by no document: #521
+> merges `GGQI5PI7` and `JQ79N33U`, and `TV74532E`, whose group holds no stored PDF, needs the same choice as the 18 groups
+> below; the rest are held by documents that cite both copies, by different EcoCat report ids, or by a note.
 >
 > The 67 touch no search store. #521's side items can: `5F63ZQUX` and `3H7AW369` are both in `fraser`, and a merge that
 > hands a file to a record a store reads changes that store. The plan names the stores it updates and pushes.
