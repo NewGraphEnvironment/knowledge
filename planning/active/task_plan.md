@@ -23,19 +23,19 @@ No gate in this pane. These were decided by the planning session on 2026-12-24; 
 
 ## Phase 1: the script on wet's exported functions
 
-- [ ] In `data-raw/segment_low_flow_flag.R`, replace the five calls: `wet::wet_catalog(tree = "catchment")` for the
+- [x] In `data-raw/segment_low_flow_flag.R`, replace the five calls: `wet::wet_catalog(tree = "catchment")` for the
       traits catalogue, and `wet::wet_catalog_verify()` (twice) and `wet::wet_catalog_digest()` (twice). Rewrite the
       comment that says the traits address is not exported.
-- [ ] Refuse a wet older than 0.14.0 by name, where the script reads wet's version, before any read of wet or the
+- [x] Refuse a wet older than 0.14.0 by name, where the script reads wet's version, before any read of wet or the
       database. Compare `utils::packageVersion("wet") < "0.14.0"`, not the version string (Plan review).
-- [ ] The script prints the reach's segments wet's later builds will change (Plan review): those on their polygon's own
+- [x] The script prints the reach's segments wet's later builds will change (Plan review): those on their polygon's own
       line (`blue_line_key = watershed_key`, watershed codes equal) whose lookup polygon's local code is below their
       own. Read before the database connection closes, with the main-flow tree's area (`fwapg.mainflow_tree_area`). Log
       their count and km, each one's published and tree area and size class, and the km that change class in each
       reading when the size class takes the tree's area. It adds no column to any table the script writes.
-- [ ] `scripts/README.md`'s bullet for the script names the wet it needs.
-- [ ] No `wet:::` is left in `R/`, `scripts/`, `data-raw/` or `tests/`.
-- [ ] `/code-check` on this phase's diff before anything in Phase 2 runs (Plan review: a later fix to the script makes
+- [x] `scripts/README.md`'s bullet for the script names the wet it needs.
+- [x] No `wet:::` is left in `R/`, `scripts/`, `data-raw/` or `tests/`.
+- [x] `/code-check` on this phase's diff before anything in Phase 2 runs (Plan review: a later fix to the script makes
       the run record's commit stale, and the refusal cannot be shown again once wet is upgraded).
 
 ## Phase 2: prove it on a rerun

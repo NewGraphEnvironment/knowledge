@@ -78,3 +78,14 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-24 (UTC)
+
+- Resumed: merged origin/main (0.21.4). The moved plan files (`DESCRIPTION`, `public_sweep.py`, `0280`,
+  `scripts/README.md`, `NEWS.md`) change no phase.
+- Completed: the five calls, the refusal of a wet older than 0.14.0, the block counting the segments wet will mend, the
+  README bullet. No `wet:::` left in `R/`, `scripts/`, `data-raw/`, `tests/`.
+- Before the commit, the edited script was run whole in a scratch clone with wet v0.14.1 in a scratch library: the
+  gauge and reach tables came out byte-identical, both digests as recorded; the block gave 24 segments, 7.658 km, 5 in
+  another size class, 0 km changing class. A planted tree area of 50 km2 on the case segments moved km in two of the
+  four lines, so the 0 is measured.
