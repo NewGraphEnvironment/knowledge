@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.22.0
 
 - The FDIS load counts a haul once where a crew typed it in once per
   species
