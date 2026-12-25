@@ -171,23 +171,23 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 
 ## Phase 1: Write the pass
 
-- [ ] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there, and the script
+- [x] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there, and the script
   edits the file as it stands
-- [ ] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
+- [x] `/backlog-sweep` step 0 again (`NWO`, `VIS`, `T`); write `findings.md`'s `## Frozen set` to
   `$GD/backlog_frozen.txt` every time, replacing whatever file is there, and refuse when that section is missing or
   empty
-- [ ] `/backlog-sweep` step 5: its re-list and go stamp, then
+- [x] `/backlog-sweep` step 5: its re-list and go stamp, then
   `python3 planning/active/backlog_pass.py planning/backlog.md planning/backlog.md 99973` (99973 stands in for the
   umbrella until it is filed); a `GO-CLOSED` or `GO-MERGED` line is applied by hand as step 5 says, a `GO-NEW` issue is
   left for the next pass and named in the report, and an edit the script refuses is made by hand to the same text; then
   its coverage block with `SWEEP_ISSUE=528`. Read again whatever the pass states as of its date (#429, #162, wet's
   manifest, claimed moves and open pull requests) and correct a sentence that no longer holds
-- [ ] `/backlog-sweep` step 6: draft `umbrella_73.md` in the git dir after the go stamp, with batch 92's Touches line
+- [x] `/backlog-sweep` step 6: draft `umbrella_73.md` in the git dir after the go stamp, with batch 92's Touches line
   written out, `UMBRELLAS=1`, then, once the count passes, the research issue's body as `umbrella_research.md` (the scan reads
   only `umbrella_*.md`), then the scan over the file and both drafts; remove both once filed
-- [ ] Step 7: file the umbrella and the research issue; put the umbrella's number in place of 99973 everywhere in the file;
+- [x] Step 7: file the umbrella and the research issue; put the umbrella's number in place of 99973 everywhere in the file;
   no closure to comment; the tick check on a copy, the lanes check, the model check
-- [ ] Edit five issue bodies, each scanned first as `umbrella_<N>.md`: #482 (in move 73 with #521; what is left is the 13 groups), #491 (its members table gains #520, and its opening says moves 68 and 69 have
+- [x] Edit five issue bodies, each scanned first as `umbrella_<N>.md`: #482 (in move 73 with #521; what is left is the 13 groups), #491 (its members table gains #520, and its opening says moves 68 and 69 have
   merged), #520 (joined move 65; closes at #303's pick report if that comes first), #521 (in move 73, with the umbrella) and #527 (move 74, its own umbrella, wet 0.15.0
   the release it needs)
 - [ ] `/code-check` after the last edit to `planning/backlog.md` and before step 8, whose commit deletes the frozen set, go

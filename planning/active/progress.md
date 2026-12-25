@@ -91,3 +91,14 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-25
+
+- Resumed the same day: nothing had moved on `origin/main`, the re-list gave 57 issues against 57 frozen, and the dated
+  facts (wet 0.15.0 and link 0.116.0, wet's two manifests, #429 and #162 open, no `discharge.wet_load`, no claimed move, no
+  open pull request) read the same
+- Completed: the pass written to `planning/backlog.md`; move 73's umbrella filed as #529 and the research issue as #530; the
+  bodies of #482, #491, #520, #521 and #527 edited
+- Checks: `COVERAGE: all 57 frozen issues placed`, `TICK` clean, no `UNKNOWN`, one new `CLASH` (73 and 74, as the plan
+  names), `SCAN: clean`, `free` lists moves 73 and 74
+- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
