@@ -120,3 +120,8 @@ mandate; the merge stays with me.
   visits and reaches 62
 - Round 3, on the branch with `main` merged (0c2553ac): 4 stale sentences, none inside an earlier fix, fixed in the commit that adds
   this line. Next: round 4, the same rule
+- Round 4, an enumeration of 114 claims and copies: 6 did not hold (2 findings), one of them left by round 3's fix, all fixed in the
+  commit that adds this line. The loop now ends by enumeration, not by a clean round: round 5 checks the six and their siblings
+- Not pushed since 0f3bc575: the push's visibility read failed on GitHub's API limit; retry after the reset
+- For the report, older than this branch: `data/fdis_README.md` says the 2020 export holds only passes with a recorded
+  fished-area length, and 4,770 visits have none

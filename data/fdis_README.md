@@ -17,7 +17,7 @@ the extract; it and that record are kept privately.)
 - `2020-11-16/`: export of 2020-11-16, produced by `queries/*.sql`. **Electrofishing only**
   (`col_meth_code = 'EF'`), and only passes with a recorded fishing-area length. Joined on `KEY` =
   `fshclctn_id_site_number_sequence_number_method_number_haul_or_pass`.
-  - `visits.csv`: 62,892 passes (UTM, method, pass, in/out date and time, fishing time, fished area
+  - `visits.csv`: 62,892 rows, each meant as one pass (UTM, method, pass, in/out date and time, fishing time, fished area
     length and width, EF settings, agency)
   - `details.csv`: 326,388 individual fish (species, length, weight, age, sex, egg count, maturity, comments)
   - `counts.csv`: 114,217 species × age tallies with min/max length

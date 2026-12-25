@@ -47,7 +47,7 @@ visit** is the first three parts.
 
 | file | rows | grain | notes |
 |---|---:|---|---|
-| `2020-11-16/visits.csv` | 62,892 | pass | UTM, dates, fishing time (s), fished length/width (m), EF settings, agency |
+| `2020-11-16/visits.csv` | 62,892 | `KEY`, meant as a pass | UTM, dates, fishing time (s), fished length/width (m), EF settings, agency |
 | `2020-11-16/habitat.csv` | 26,565 | pass | `GRADIENT11..22` (%), `CHANNELWIDTH1..7`, `WETTEDWIDTH1..7` (m), bed material, temperature; no saved query |
 | `2020-11-16/details.csv` | 326,388 | fish | species, length (mm), weight, age, sex, egg count, maturity |
 | `2020-11-16/counts.csv` | 114,217 | pass × species, by age and often by length range | number caught, min/max length, age code |
@@ -55,7 +55,7 @@ visit** is the first three parts.
 
 - **The 2022 fish files hold every 2020 fish row** (0 of 326,388 missing as a multiset on KEY, species and length; 2022
   adds 15,219), so they are the fish table; the 2020 files supply visits, effort and habitat.
-- 19,669 of the 19,817 2020 detail keys have a visit row; habitat covers 23,254 of the 62,892 passes.
+- 19,669 of the 19,817 2020 detail keys have a visit row; habitat covers 23,254 of the 62,892 `visits.csv` rows.
 - **The evidence grain is the site visit**, effort summed over passes: 47,270 of the 53,018 visits have one row, the
   rest 2–24, so per-row tables would weight those visits up to 24×. A row is a method × haul, so a
   multi-method visit's sweeps count as passes.
