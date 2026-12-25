@@ -104,14 +104,14 @@ changes. The published build and `knowledge/fdis/v3` are left as they are: nothi
 
 ## Phase 3: Codes that could be another species (#277), and the methodology bundle
 
-- [ ] Tests first in `test-fdis_species.R`: `SP` blocks EB, MW and a species in no list; `WF` blocks MW; `TR` and `SLV`
+- [x] Tests first in `test-fdis_species.R`: `SP` blocks EB, MW and a species in no list; `WF` blocks MW; `TR` and `SLV`
       block EB; an EB catch leaves BT absent; `BT/DV`, `DV/BT`, `DVxBT` and `SLV` block DV; a BT catch leaves DV absent
-- [ ] `data/fdis_species_codes.csv`: `SP` and `AF` gain the token `any` after their list, which stays, because `0230`, `0240`
+- [x] `data/fdis_species_codes.csv`: `SP` and `AF` gain the token `any` after their list, which stays, because `0230`, `0240`
       and others search `blocks_absence_of` for a code; `WF` gains `MW`; `TR` and `SLV` gain `EB`; notes give each reason
-- [ ] `knw_fdis_species()` reads `any` as every fish species, and holds the bull trout rule for Dolly Varden; roxygen says
+- [x] `knw_fdis_species()` reads `any` as every fish species, and holds the bull trout rule for Dolly Varden; roxygen says
       both. A test refuses a `blocks_absence_of` entry that is neither a code, a species group nor `any`
-- [ ] Check on the published build: `knw_fdis_species()` before and after gives identical rows for the eleven tuned species
-- [ ] Commit, then rerun `data-raw/vignette_method.R` with the published build in place. Every element of `method.rds` but
+- [x] Check on the published build: `knw_fdis_species()` before and after gives identical rows for the eleven tuned species
+- [x] Commit, then rerun `data-raw/vignette_method.R` with the published build in place. Every element of `method.rds` but
       `meta` must be identical to the old one, and in `meta$md5` only the code table's entry may move; anything else stops
       the phase. It needs the fwapg database and `../link` and `../wet` holding the run's commits
 

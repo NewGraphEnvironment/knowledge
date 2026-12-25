@@ -93,3 +93,9 @@ mandate; the merge stays with me.
   `0310` (`BUILD_DIR`); the three ways of running the load behave as planned (`findings.md`)
 - Commits: the one that adds this entry
 - Next: Phase 3, the species codes (#277), tests first in `test-fdis_species.R`; then `data-raw/vignette_method.R`
+
+## Phase 3, 2026-12-24
+- Completed: the code table, the `any` token and the Dolly Varden rule in `knw_fdis_species()`, tests first; the methodology
+  bundle rebuilt
+- Commits: 6918fbb8, and the one that adds this entry
+- Next: Phase 4, `data-raw/fdis_hauls_check.R`

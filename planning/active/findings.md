@@ -112,6 +112,13 @@ fished-area limits. In range with a known status: rainbow 39, chinook 34, bull t
 - v3 of the published set went up on 2026-12-23, so a table that gains a column (`fdis_passes`, `n_rows`) goes out as a v4: for
   #491's body, with the rest of its recipe (Phase 5).
 
+## The codes (Phase 3, 2026-12-24)
+
+- `knw_fdis_species()` on the published build's 51,587 visits, before and after the table change, with Dolly Varden pooled in
+  half the groups: identical for the eleven tuned species. Absences fall for the others: brook trout 50,458 to 49,442,
+  mountain whitefish 46,031 to 45,569, Dolly Varden 47,639 to 47,566, burbot (in no list) 50,587 to 50,086.
+- `method.rds` rebuilt at 6918fbb8: every element but `meta` identical, and in `meta$md5` only the code table's entry moved.
+
 ## Where each fact lives
 
 - The two changes meet in `sites.rds`: `n_pass`, `fishing_time_s`, `area_m2` (#499) and `blocks_absence_of` (#277). All are
