@@ -1,3 +1,8 @@
+# knowledge (development version)
+
+* The central Zotero library holds one record for each of 23 works it held two or three times, and the record of the Missinka River fish inventory holds that report instead of a lake inventory from the same project (#477, #482). No citation key changed. `data/zotero_duplicate_groups.csv` gives the verdict on each of the 39 groups of look-alike records a search store reads, and `data-raw/zotero_duplicate_groups.py` lists them; the other 67 groups are #521.
+* `0270` finds linked Zotero files through the profile Zotero marks as default, where it took the first profile in the folder (#484).
+
 # knowledge 0.21.4
 
 * The outcomes article's table of tuned definitions and the methodology article's table of close calls print each habitat definition in a short form, such as "≥ 0.35 m³/s, ≤ 10.5 %", with a paragraph under the table saying how to read it (#500). A definition used to run to many short lines: on a desktop page the outcomes table's rows now stand 509 px tall where they stood 821 px. The methodology article's table of settings can be filtered by any column and downloaded. All three are built with [`chef`](https://github.com/NewGraphEnvironment/chef), now a suggested package.

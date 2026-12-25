@@ -2,21 +2,23 @@
 
 **Verified:** 2026-11-29 (the groups), 2026-12-21 (the personal library) · **Issues:** #13 (the triage), #251 (the
 merges and the retirement, carried by #273, backlog move 21), #295 (the personal library's triage, carried by #313,
-backlog move 28), #477 (one central record's wrong file, found by #313), #14 (store identity, which waits on one
-library) ·
+backlog move 28), #477, #483, #484, #495 and #482 (one wrong document, two items to file, the linked-file folder, a
+title and the central library's duplicates, carried by #511, backlog move 67, 2026-12-24), #14 (store identity, which
+waits on one library) ·
 **Produced by:** `data-raw/zotero_library_triage.py` on the local `zotero.sqlite` (read through `0270`'s guarded copy),
 writing `data/zotero_library_triage.csv`; `scripts/0276-zotero-libraries-merge.py` from
-`data/zotero_library_merges.csv`; `scripts/0275-zotero-attachments-tidy.py` for three file replacements and one record
+`data/zotero_library_merges.csv`; `scripts/0275-zotero-attachments-tidy.py` for three file replacements, one record and
+the duplicates; `data-raw/zotero_duplicate_groups.py` and `data/zotero_duplicate_groups.csv` for the duplicates
 
 ## The answer
 
 Every one of the 168 live items in the five satellite group libraries is now held by the central `NewGraphEnvironment`
 library (group 4733734) with every file worth keeping, or was let go: 164 `present`, 4 `discard`. 51 were copied in by
 `0276` on 2026-11-29, each with its files and a note naming the group and item it came from; 12 central copies that
-held no file took the satellite's; 3 took a better copy of their file; and 15 rows record that a satellite file need
+held no file took the satellite's; 3 took a better copy of their file; and 16 rows record that a satellite file need
 not be kept, being the same document as one the central library holds. Four of the five groups are retired; the fifth, shared with us by a collaborator who
-owns it, is kept. The personal library's 868 items are triaged too (2026-12-21, below): 595 are held by the central
-library, 16 of them copied in, and 273 stay where they are.
+owns it, is kept. The personal library's 868 items are triaged too (below): 597 are held by the central
+library, 16 of them copied in, and 271 stay where they are.
 
 | group | items | present (already held) | merged | discard | now |
 |---|---|---|---|---|---|
@@ -91,7 +93,7 @@ in the triage, so an item its owner adds later that the central library does not
 The personal library is read as one more library, `user` in `group_id`, with the same matching, and is never retired:
 an item it keeps stays where it is, with its notes and highlights. The script refuses a personal library holding fewer
 than half the item keys it records, since item keys are random and another account's library shares none. Of its 868
-live items on 2026-12-21, 595 are `present` and 273 `keep`; none is left to merge or undecided, and
+live items on 2026-12-21, 595 were `present` and 273 `keep` (597 and 271 since #477); none is left to merge or undecided, and
 the central library holds every file of every `present` row that is worth keeping.
 
 Most of its PDFs are linked files, recorded as paths on an old Windows machine. `0270`'s `attachment_file()` rebases
@@ -115,11 +117,12 @@ the same project, below).
   central file holding all of this one's text and more, the same typeset paper, a scan with no text whose OCR of a page
   matches the central text on that page, another snapshot of one web page, an earlier revision or another version, or
   the merged PDF #126 made from the several files the item still holds. No personal file was a better copy than the central one.
-- **What stays (273).** 123 are R packages' citations, which a document cites from the package's own `citation()`
+- **What stays (271).** 123 are R packages' citations, which a document cites from the package's own `citation()`
   through knitr's `packages.bib`, never from Zotero (most were imported twice: the 50 duplicate key pairs). 146 are
   reading: not cited, not fish passage and not a BC fish report, which covers personal and project working files too.
-  Four more stay for a reason of their own, two of them until #477 puts the report they hold on the central record
-  that holds another document of the same project.
+  Two more stayed for a reason of their own. Two others stayed until 2026-12-24 (#477): they held the Missinka River
+  inventory, whose central record held a lake inventory of the same project instead. That record now holds the report, the
+  lake inventory has a record of its own, and both items read `present`.
 - **Who cites what.** A key is cited where a repository's `.bib` (other than knitr's `packages.bib`) holds it and its
   documents cite it: every organisation repository was searched, the 39 with no local checkout through shallow clones.
   14 personal keys the central library lacked were cited. The 7 carried came out with the same key; the other 7 name
@@ -130,3 +133,24 @@ the same project, below).
 Not carried: child notes, highlights, tags and relations; `0276` copies fields, creators and files. The 11 items with
 several PDFs that #126 left to this triage are each settled against the central record, in #295's body.
 
+## Duplicates inside the central library
+
+**Read:** 2026-12-24 (#482, #511). Two records of one work let a citation key name the copy without the PDF, and a store
+hold one report twice. `data-raw/zotero_duplicate_groups.py` lists the records that share a DOI, a title and year, or a
+stored PDF's bytes: 106 groups of 225 records among 2,586. In 39 of them a search store reads one of the copies. Those were
+read, file against file; the other 67 are #521.
+
+| verdict | groups | what it means |
+|---|---|---|
+| merged | 23 | one work: 24 records went into the 23 kept, with their collections, and a file where the kept one lacked the document; another copy of a document it holds stayed on the record that went |
+| left | 13 | in 10 our reports or this repository cite two keys or more (three of the 10 hold one more record, cited by no document), in 2 the copies carry different EcoCat report ids, and in 1 the copy that would go holds a note |
+| different | 3 | two reports sharing one file, a report and its site data, and two rivers' floodplain maps |
+
+- **A shared DOI, title or file is a lead, not a verdict.** Three of the 39 groups were different works, and a merge on the
+  match alone would have lost one of each.
+- **Where a report cites one copy, that copy is kept**, found by searching every organisation repository and local checkout for
+  each key. No key changed: the 225 records' keys read the same before and after.
+- **The EcoCat report id moves with the record.** Where only the copy that went carried it, the kept record was given it,
+  because `0153` finds a filed report by that id and would file the report again without it.
+- **What stays double is recorded.** `data/zotero_duplicate_groups.csv` holds every verdict and its reason, by Zotero key,
+  and the script exits 1 on a new group a store reads that has no verdict.
