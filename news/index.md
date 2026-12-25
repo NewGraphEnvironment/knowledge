@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.21.6
 
 - `data-raw/segment_low_flow_flag.R` reads and checks wet’s published
   trees through the functions wet 0.14.0 exports, and refuses an older
