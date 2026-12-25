@@ -200,7 +200,7 @@ program describes.
 
 ## Software and citation
 
-This article’s data were written on 2026-12-20 at commit e4536c38. To
+This article’s data were written on 2026-12-24 at commit 567538c2. To
 cite this package:
 
 Irvine A (2026). *knowledge: Tests Fish Habitat Definitions Against What

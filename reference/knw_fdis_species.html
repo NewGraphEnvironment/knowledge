@@ -126,9 +126,12 @@ codes are <code>BT</code> alone, or every char code except <code>SLV</code> (<co
 <code>DV/BT</code>, <code>DVxBT</code>) where link pools Dolly Varden records into bull trout for
 that watershed group and year (<code>pooled</code>);</p></li>
 <li><p>an absence is blocked when the visit caught a code whose
-<code>blocks_absence_of</code> names the species or its species group (<code>char</code> for BT),
+<code>blocks_absence_of</code> names the species, its species group (<code>char</code> for BT) or
+<code>any</code>, which reads as every fish species (a fish nobody identified);
 or, for <code>BT</code>, any other char code (<code>DV</code> counts as a BT absence where DV is
-not pooled, as link counts it);</p></li>
+not pooled, as link counts it); or, for <code>DV</code>, any char code but <code>BT</code>, by the
+same rule: a fish recorded as either, a hybrid or a char of no species could
+be a Dolly Varden, and an identified bull trout is not one;</p></li>
 <li><p>a visit whose <code>catch_status</code> is <code>unknown</code> carries no absence.</p></li>
 </ul><p><code>n_caught</code> is <code>NA</code> where every counting code's count was a sentinel (caught,
 abundance unknown). Size-class counts exist only for the species groups

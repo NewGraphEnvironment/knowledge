@@ -79,9 +79,13 @@ code table for everything else:
   into bull trout for that watershed group and year (`pooled`);
 
 - an absence is blocked when the visit caught a code whose
-  `blocks_absence_of` names the species or its species group (`char` for
-  BT), or, for `BT`, any other char code (`DV` counts as a BT absence
-  where DV is not pooled, as link counts it);
+  `blocks_absence_of` names the species, its species group (`char` for
+  BT) or `any`, which reads as every fish species (a fish nobody
+  identified); or, for `BT`, any other char code (`DV` counts as a BT
+  absence where DV is not pooled, as link counts it); or, for `DV`, any
+  char code but `BT`, by the same rule: a fish recorded as either, a
+  hybrid or a char of no species could be a Dolly Varden, and an
+  identified bull trout is not one;
 
 - a visit whose `catch_status` is `unknown` carries no absence.
 

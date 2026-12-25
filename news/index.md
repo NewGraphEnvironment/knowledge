@@ -1,5 +1,29 @@
 # Changelog
 
+## knowledge (development version)
+
+- The FDIS load counts a haul once where a crew typed it in once per
+  species
+  ([\#512](https://github.com/NewGraphEnvironment/knowledge/issues/512):
+  [\#499](https://github.com/NewGraphEnvironment/knowledge/issues/499),
+  [\#277](https://github.com/NewGraphEnvironment/knowledge/issues/277)).
+  Those rows repeat the haul’s fishing time and area, so a visit’s
+  effort was summed several times and its rows read as repeat passes.
+  `data/fdis_split_hauls.csv` lists the 152 groups of rows that look
+  that way, each read as one haul, repeat passes or unsure, and
+  [`knw_fdis_hauls()`](https://newgraphenvironment.github.io/knowledge/reference/knw_fdis_hauls.md)
+  joins the 95 read as one haul: 82 visits lose 147,341 s of fishing
+  time in all. A fish recorded only as a species group now blocks the
+  absence of more species: an unidentified fish (`SP`, `AF`) every fish
+  species, an unidentified trout or char brook trout too, an
+  unidentified whitefish mountain whitefish, and a char given as a
+  hybrid, as either of two species or with no species, Dolly Varden. The
+  tuned species’ rows do not change. `0230` can rebuild its tables on
+  the published placement with no database (`PLACE=KEEP`), and load the
+  rows as before (`HAULS=recorded`). The published habitat definitions
+  and `knowledge/fdis/v3` are unchanged: they take the correction at the
+  next retune.
+
 ## knowledge 0.21.6
 
 - `data-raw/segment_low_flow_flag.R` reads and checks wet’s published

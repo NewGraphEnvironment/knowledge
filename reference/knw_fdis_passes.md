@@ -4,9 +4,11 @@ The FDIS load (`scripts/0230-fdis-load.R`) takes the site visit as its
 grain, so its visit tables sum catch and effort over a visit's passes.
 This keeps the passes: one row per pass of a kept visit, and one row per
 pass and species code caught, for a removal estimate or an occupancy
-model that treats passes as repeat surveys (#225). A pass is one row of
-the export's `visits.csv`, one method number and haul; `pass_index`
-orders a visit's passes by method, then haul.
+model that treats passes as repeat surveys (#225). A pass is one method
+number and haul: one row of the export's `visits.csv`, or the rows of
+one haul typed in once per species, joined first by
+[`knw_fdis_hauls()`](https://newgraphenvironment.github.io/knowledge/reference/knw_fdis_hauls.md)
+(#499). `pass_index` orders a visit's passes by method, then haul.
 
 ## Usage
 
@@ -20,7 +22,10 @@ knw_fdis_passes(passes, counts, fish, keep, codes)
 
   `data.frame`, one row per pass: `KEY`, `site_visit`, `method_number`,
   `haul_or_pass`, `date`, `fishing_time_s`, `fished_length_m`,
-  `fished_width_m`, `area_m2`, `flag_effort_sentinel`.
+  `fished_width_m`, `area_m2`, `flag_effort_sentinel`; and `n_rows`
+  where
+  [`knw_fdis_hauls()`](https://newgraphenvironment.github.io/knowledge/reference/knw_fdis_hauls.md)
+  joined them, the export rows each holds.
 
 - counts:
 
@@ -49,10 +54,10 @@ knw_fdis_passes(passes, counts, fish, keep, codes)
 A list of two tibbles. `passes`: `KEY`, `site_visit`, `pass_index`,
 `n_pass`, `method_number`, `haul_or_pass`, `date`, `fishing_time_s`,
 `fished_length_m`, `fished_width_m`, `area_m2`, `flag_effort_sentinel`,
-`pass_status`, `flag_nfc_conflict`. `pass_catch`: `KEY`, `site_visit`,
-`species_code`, `n_counted`, `n_measured`, `n_caught`,
-`flag_count_sentinel`, `flag_counts_lt_measured`, for the kept passes
-only.
+`pass_status`, `flag_nfc_conflict`, and `n_rows` where `passes` has it.
+`pass_catch`: `KEY`, `site_visit`, `species_code`, `n_counted`,
+`n_measured`, `n_caught`, `flag_count_sentinel`,
+`flag_counts_lt_measured`, for the kept passes only.
 
 ## Details
 
