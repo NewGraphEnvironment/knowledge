@@ -171,7 +171,8 @@ area repeat on every row, and a visit's sums count them several times. Visit `15
   loses one visit to its least fished area (`data-raw/fdis_hauls_check.R`,
   `scripts/logs/fdis/20261225_fdis_hauls_check.csv`). No catch, fish or placement moves.
 - **What it may get wrong:** a short series that caught a different species on each pass reads as one haul. The pairs with a reason
-  to doubt them are `unsure` and left as recorded, as are rows that differ in fished length or width.
+  to doubt them are `unsure` and left as recorded. The seven groups whose rows differ in fished length or width are left as
+  recorded too.
 - **Left alone:** a row with no fish at the same time as a row with fish, on 62 visits, may be a pass that caught nothing.
 
 The published build and `knowledge/fdis/v3` came before this and before #277's codes: their `n_pass`, time and area count each

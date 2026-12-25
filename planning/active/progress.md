@@ -110,3 +110,11 @@ mandate; the merge stays with me.
   0 failed, 3 skipped; `R CMD check` (no tests or vignettes) OK; pkgdown and the public sweep clean
 - Commits: the one that adds this entry
 - Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`
+
+## Review, 2026-12-24
+- `/code-check branch`, round 1: 7 findings, all fixed (567538c2, 7f2ff4c4). Round 2: 3 false statements, none inside a fix of
+  round 1, fixed in the commit that adds this entry
+- Next: round 3 (a clean one ends the loop, since no round has found a defect inside a fix), the verdict by step 4b's block, the
+  whole suite once more on the final code, `/planning-archive`, `/gh-pr-push`
+- For the final report: decision 3 (a no-fish row at the same time as a row with fish stays as recorded) was asked as about 20
+  visits and reaches 62

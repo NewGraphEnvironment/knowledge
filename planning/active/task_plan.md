@@ -14,7 +14,8 @@ changes. The published build and `knowledge/fdis/v3` are left as they are: nothi
    data set is not touched.
 2. **The 67 visits and the about 30 more that show the same sign less cleanly are both corrected** (visit 151746_1_1, whose
    same four rows come back at each of three times, is among the 30).
-3. **A "no fish caught" row with the same fishing time as a row with fish stays as recorded** (about 20 visits): joining
+3. **A "no fish caught" row with the same fishing time as a row with fish stays as recorded** (asked as about 20 visits; 62, counted in
+   Phase 1): joining
    would erase a pass with no fish.
 4. **"Unidentified fish" (`SP`, `AF`) hides the absence of every fish species**, not a list.
 5. **Brook trout is not counted as char.** It stays a species of its own; `TR` and `SLV` hide its absence.

@@ -22,7 +22,7 @@ By reading:
 one_species_each with fish on every row at that time (#499's count): 75 groups, 67 visits, 188 rows, 65890 s
   the rest have a no-fish row at the same time: 101383_40_1
 groups holding the same species on every row, not listed: 92
-visits with a no-fish row at the same time as a row with fish, left as recorded: 62 (41 where one row holds fish)
+visits with a no-fish row at the same time as a row with fish, left as recorded: 62 (42 where one row holds fish)
 one_haul groups whose measured fish, of two or more species, all sit on the first row: 10
 
 Read otherwise than by shape:

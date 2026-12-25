@@ -20,7 +20,7 @@
 #       one_species_repeated      one species a row, one on two rows: one haul, unless a whole run repeats in order
 #       several_species           a row with several species, none repeated between rows: one haul from three rows up
 #       several_species_repeated  a row with several species, one repeated: passes, an ordinary repeat series
-#     and unsure where the hauls are not consecutive, or the fished length or width differs between the rows.
+#     and unsure where the hauls are not consecutive or, in every shape but the last, the fished length or width differs.
 #   - THE LIST WINS. It is seeded once (no file present) and then read and edited by hand; `reason` says why a group
 #     departs from its shape's reading, and the log marks each such group.
 #
@@ -105,7 +105,8 @@ groups <- groups |>
 no_fish_row <- timed |>
   group_by(site_visit, method, time_s) |>
   filter(any(lengths(species) > 0), any(lengths(species) == 0)) |>
-  summarise(no_fish_hauls = paste(haul_no[lengths(species) == 0], collapse = ","), .groups = "drop")
+  summarise(no_fish_hauls = paste(haul_no[lengths(species) == 0], collapse = ","),
+            fish_rows = sum(lengths(species) > 0), .groups = "drop")
 groups <- groups |>
   left_join(no_fish_row, by = c("site_visit", "method", "time_s")) |>
   group_by(site_visit) |>
@@ -218,7 +219,7 @@ lines <- c(
   sprintf(paste("visits with a no-fish row at the same time as a row with fish, left as recorded: %d",
                 "(%d where one row holds fish)"),
           n_distinct(no_fish_row$site_visit),
-          n_distinct(setdiff(no_fish_row$site_visit, grouped$site_visit))),
+          n_distinct(no_fish_row$site_visit[no_fish_row$fish_rows == 1])),
   sprintf("one_haul groups whose measured fish, of two or more species, all sit on the first row: %d",
           sum(groups$reading == "one_haul" & groups$measured_on_first)),
   "", "Read otherwise than by shape:",

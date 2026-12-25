@@ -70,7 +70,8 @@ further 91 groups hold the same species on every row and read as a repeat series
 
 None of these visits is in `data/fdis_repeat_surveys.csv`, so joining rows cannot split a pair of repeat copies.
 Frequency, voltage, pulse and clock times are equal in nearly every group of every kind, so they separate nothing.
-20 more visits pair a fish row with a no-fish row at the same time.
+62 visits pair a fish row with a no-fish row at the same time (20 of them have two or more rows with fish at that time, the
+figure decision 3 was asked with).
 
 **Reach into the tuning:** of the strict visits (68 here), 58 are on link segments and 42 on the stream branch within the
 fished-area limits. In range with a known status: rainbow 39, chinook 34, bull trout 31, coho 29 (18 present).
