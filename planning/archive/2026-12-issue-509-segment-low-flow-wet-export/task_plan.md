@@ -82,7 +82,7 @@ No gate in this pane. These were decided by the planning session on 2026-12-24; 
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] `python3 -I data-raw/public_sweep.py tree` and `commits` find nothing new
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: the refusal by running the script on the older wet (Phase 2, first box); the three calls by
 the recorded digests and the byte-identical reach table; the research sentence by the script's own count and reclassing,
