@@ -95,8 +95,9 @@ mandate; the merge stays with me.
 
 - Rounds 1 to 4 run (`review-round1.md` to `review-round4.md`); round 3 found a defect inside an earlier fix, so the loop
   ends by enumeration. Round 4 enumerated 60 claims and 14 survey years and found 3 more; round 5 checked its fixes and
-  found one: EUCL would come in if both West Road counts were made there. Round 6 checks that fix.
+  found one: EUCL would come in if both West Road counts were made there. Round 6 checked that fix
+  and found nothing; the loop ended by enumeration (`review-verdict.md`).
 - Suite on the branch with 0.21.4 merged: 79 jobs, 3,796 expectations, 0 failed, 4 skipped
 - After each fix to the research file: push, then move link#669's research link to the pushed commit
-- Next: round 6, the verdict (`ENDED=enumeration`, `INSIDE=yes`), `/planning-archive`, `/gh-pr-push` (`Bump: patch`,
+- Next: `/planning-archive`, `/gh-pr-push` (`Bump: patch`,
   `Closes #506`, tell the owner of the 2,972 against 84, and of EUCL)

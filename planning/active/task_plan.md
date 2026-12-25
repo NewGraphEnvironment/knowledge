@@ -85,9 +85,9 @@ Mechanism, decided at the park:
 ## Validation
 
 - [x] Tests pass (2026-12-24: 78 jobs, 3,767 expectations, 0 failed, 5 skipped for data or a database not here)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: the written rule, applied to the groups, gives the cells proposed; every group's
 row in the rule table is read against the records table above it and against `link`'s tracker; the quotes by the `0280` run; the public text by the branch sweep; the `link` issue by reading each
