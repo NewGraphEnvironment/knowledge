@@ -40,7 +40,7 @@ The one comment on the issue is the dispatch claim.
 - **What the rerun needs is present:** the HYDAT release 2026-10-19 (in the knowledge cache) and a database holding
   fwapg.
 - **The five segments**, read from the published traits and monthly flows with 0.13.7: 1,103.4 km² each,
-  `trait_status` own. September flow, routed 0.930 m³/s at 17076630 and 0.704 at the other four; balance 3.67 at all.
+  `trait_status` own.
 - **0 km, a first estimate** from the last log's size-class ratios (median year and dry year: 0.918 and 0.492 for
   100 to 1,000 km², 0.962 and 0.601 above): none of the five changes class under either flow, published or scaled.
   Phase 3 measures it from the run's own table.
@@ -51,5 +51,5 @@ The one comment on the issue is the dispatch claim.
 wet's rule, run over the reach's 295 segments: 24 are on their own line with a lookup polygon coded below them, 7.66 km.
 Against the main-flow tree's area, five change size class: 17077989, 17078112, 17077858 and 17077857 (1,103 to 882 km²,
 across 1,000) and 17094144 (107 to 99 km², across 100; 97 km above the Morice). 17076630 goes 1,103 to 1,056 and stays.
-The other 18 move by under 3 %, four of them 886 to 882. Reclassed with the last run's ratios, no km changes class in the
+The other 18 move by under 3 %, three of them 886 to 882 and one 886 to 880. Reclassed with the last run's ratios, no km changes class in the
 size readings, on either flow, published or scaled.

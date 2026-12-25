@@ -1,6 +1,6 @@
 # knowledge (development version)
 
-* `data-raw/segment_low_flow_flag.R` reads and checks wet's published trees through the functions wet 0.14.0 exports, and refuses an older wet (#509). Its log now counts the upper Bulkley segments whose upstream area wet reads further down the river: 24 of 295, 7.66 km, five of them in another size class at the main-flow tree's area, which moves 0 km between low-flow classes. The published tables are unchanged, byte for byte. `research/segment_low_flow.md` says what this leaves unmeasured: the balance's flow on those segments.
+* `data-raw/segment_low_flow_flag.R` reads and checks wet's published trees through the functions wet 0.14.0 exports, and refuses an older wet (#509). Its log now counts the upper Bulkley segments whose upstream area wet reads further down the river: 24 of 295, 7.66 km, five of them in another size class at the main-flow tree's area, which moves 0 km between low-flow classes. The gauge and reach tables are unchanged, byte for byte; the run record names the new commit and wet. `research/segment_low_flow.md` says what this leaves unmeasured: the balance's flow on those segments.
 
 # knowledge 0.21.4
 

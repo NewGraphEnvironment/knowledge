@@ -78,9 +78,9 @@ No gate in this pane. These were decided by the planning session on 2026-12-24; 
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`, on the upgraded wet)
+- [x] Tests pass (`devtools::test()`, on the upgraded wet)
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] `python3 -I data-raw/public_sweep.py tree` and `commits` find nothing new
+- [x] `python3 -I data-raw/public_sweep.py tree` and `commits` find nothing new
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
