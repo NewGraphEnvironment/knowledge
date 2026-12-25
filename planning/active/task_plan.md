@@ -92,9 +92,9 @@ groups are still to be chosen, and stop.
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`; no code changes, so this only shows the branch broke nothing)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (`devtools::test()`; no code changes, so this only shows the branch broke nothing)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification: each edited body is re-read with `gh issue view` after its edit and its rows checked against the issue

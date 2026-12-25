@@ -31,6 +31,16 @@
 - `planning/backlog.md`'s habitat-map track names the groups, link's build next, then #302.
 - Next: validation (tests, the github sweep, `/code-check branch`), archive, PR.
 
+## Validation, 2026-12-24
+
+- `devtools::test()`: FAIL 0, PASS 3792, SKIP 4 (no code changed). `public_sweep.py` `tree`, `commits` and `github`
+  (once after Phase 2): no hits.
+- `/code-check branch`: four rounds. Round 1 found three wrong counts (#301's key count against the 22 keys
+  `data/thresholds.csv` holds, the WCT total row counted as a group, MORR's rules); round 2 a defect inside round 1's
+  MORR fix (cut back to MORR's own rules); round 3, an enumeration of 106 claims, three stale copies of facts the
+  branch changed (the plan frame's and findings' species lists, the link box named as its gate); round 4 re-ran the
+  enumeration, 110 claims, all holding. Verdict: `review-verdict.md`.
+
 ### Resume into a fresh session
 
 ### Resume
