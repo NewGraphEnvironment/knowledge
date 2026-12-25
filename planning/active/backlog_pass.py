@@ -93,12 +93,11 @@ refuses those, and its `patch` rows merge them (`scripts/README.md`), as move 67
 read first what only the copy to go holds, a saved web page or a note. 11 of the 67 hold a record with a note, which
 `merge-items` leaves behind unless the row names it (read in the script, so dry-run it first). #482 (left open by move 67's pull request, PR #522): its own tasks are done, but 13 of the
 39 groups a store reads were left with more than one record, ten because our documents cite more than one copy, two for
-different report ids and one because the copy to go holds a note. Three records in the ten are cited by no document:
-#521 merges `GGQI5PI7` and `JQ79N33U`, and `TV74532E`, whose group holds no stored PDF, by `patch` rows. Four of the 13 can be settled here: in three, one copy is cited only by this repository
-(`PJKEP8P6`, `DSV49VIG` and `87KUWYF3`; code search of 2026-12-25, default branches only), so citing the other copy's key
-frees it, and `8YL29334;ZBQX4NDZ` is held only by its note. The other nine stay for the reasons in the verdict table. The 67 touch no store, but #521's side items can:
-`5F63ZQUX` and `3H7AW369` are both in `fraser`, and a merge that hands a file to a record a store reads changes that
-store, so the plan says which stores it updates and pushes, with the key map and corpus tags where that is `fraser`. If
+different report ids and one because the copy to go holds a note.
+#521 merges `GGQI5PI7` and `JQ79N33U`, and `TV74532E`, whose group holds no stored PDF, by `patch` rows. Four of the 13 can be settled here, the plan deciding which copy stays: the groups of
+`PJKEP8P6`, `DSV49VIG` and `87KUWYF3`, whose keys only this repository cites (code search of 2026-12-25, default branches
+only), and `8YL29334;ZBQX4NDZ`, held only by its note. The other nine stay for the reasons in the verdict table. The 67 touch no store, and the rest of this work
+can, so the plan says which stores it updates and pushes, with the key map and corpus tags where that is `fraser`. If
 the 67 are more than one pull request's work, the plan carries the first piece and files the rest. Gate: whether #482 closes once
 those four are settled, the other nine left recorded in the verdict table (recommended), or stays open for them, when the
 plan writes what it waits on so the next pass can make it a single; whether the live writes and any push run unattended, as
@@ -107,8 +106,8 @@ batch 86's did by the owner's answer (decision 3 of #511). Members: #521, #482.
 **Touches:** `data/zotero_duplicate_groups.csv`, `data-raw/zotero_duplicate_groups.py`,
 `data/zotero_attachment_verdicts.csv`, `data/zotero_library_triage.csv`, `data/zotero_library_merges.csv`,
 `data/zotero_key_map.csv`, `data/corpus_tags.csv`,
-`research/zotero_libraries.md`, `research/README.md`, `scripts/README.md`, `CLAUDE.md`, and, where the three
-keys are changed, `data/literature_evidence.csv`, `data/coho_members.csv`, `data/bull_trout_members.csv`,
+`research/zotero_libraries.md`, `research/README.md`, `scripts/README.md`, `CLAUDE.md`, and, where a cited
+key changes or a listed copy goes, `data/literature_evidence.csv`, `data/habitat_modelling_members.csv`, `data/coho_members.csv`, `data/bull_trout_members.csv`,
 `data/temperature_members.csv`, `research/kokanee_sockeye.md`, `research/coho_rearing.md`, `research/coho_smolts.md`,
 `research/coho_overwintering.md`, `vignettes/planning-method.Rmd`, `vignettes/planning-method.bib`
 

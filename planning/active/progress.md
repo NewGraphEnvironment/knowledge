@@ -111,3 +111,5 @@ mandate; the merge stays with me.
 - Round 3 (two reviewers, 141 sentences enumerated): four findings, all confirmed and fixed. The wider coho range alone moves no fold
   and no pick (measured again here, five seeds); four of #482's 13 groups can be settled in this repository; #529 counted three
   records in the wrong set; batch 86 ran unattended. #520, #303, #491 and #529 corrected
+- Round 4 (61 sentences enumerated): three findings, two inside round 3's fix, all confirmed; batch 92's passage on #482's groups
+  cut back to what is checked, and #529 and #482 with it

@@ -47,8 +47,7 @@ None.
 
 **Why here, 92:** one search of our repositories for the citation keys, one read of the groups and one triage rerun serve
 both issues. The listing script, rerun 2026-12-25, gives 83 groups of 178 records: 16 a store reads, all settled, and 67
-(141 records) with no verdict. The 67 touch no store, but #521's side items can: `5F63ZQUX` and `3H7AW369` are both in
-`fraser`, and three of the left groups hold a record other stores read, so a merge that hands one a file changes a store.
+(141 records) with no verdict. The 67 touch no store, and the rest of this work can.
 18 of the 67 hold no PDF on any record, which `0275` merges by `patch` rows and not by `merge-items`, and 11 hold a record
 with a note, which `merge-items` leaves behind unless the row names it (Plan review, corrected at code-check rounds 2 and 3).
 
@@ -59,8 +58,8 @@ at the mended areas and 0 km changed outcome, so the reach table's km are expect
 **Touches, 92:** `data/zotero_duplicate_groups.csv`, `data-raw/zotero_duplicate_groups.py`,
 `data/zotero_attachment_verdicts.csv`, `data/zotero_library_triage.csv`, `data/zotero_library_merges.csv`,
 `data/zotero_key_map.csv`, `data/corpus_tags.csv`,
-`research/zotero_libraries.md`, `research/README.md`, `scripts/README.md`, `CLAUDE.md`, and, where the three
-keys are changed, `data/literature_evidence.csv`, `data/coho_members.csv`, `data/bull_trout_members.csv`,
+`research/zotero_libraries.md`, `research/README.md`, `scripts/README.md`, `CLAUDE.md`, and, where a cited
+key changes or a listed copy goes, `data/literature_evidence.csv`, `data/habitat_modelling_members.csv`, `data/coho_members.csv`, `data/bull_trout_members.csv`,
 `data/temperature_members.csv`, `research/kokanee_sockeye.md`, `research/coho_rearing.md`, `research/coho_smolts.md`,
 `research/coho_overwintering.md`, `vignettes/planning-method.Rmd`, `vignettes/planning-method.bib`
 (Plan review: the research README; `0275` left out at code-check round 2, since it needs no change)
@@ -144,14 +143,13 @@ Title: `Backlog move 73: Duplicate central Zotero records, the groups no search 
 >
 > **Why here:** one search of our repositories for the citation keys, one read of the groups and one triage rerun serve
 > both issues. #521 holds the work: 67 groups of 141 records with no verdict (counted 2026-12-25). #482 is what is left of
-> the 39 groups move 67 read: 13 still hold more than one record. Three records in the ten that citations hold are cited by no document: #521
+> the 39 groups move 67 read: 13 still hold more than one record. #521
 > merges `GGQI5PI7` and `JQ79N33U`, and `TV74532E`, whose group holds no stored PDF, by `patch` rows.
-> Four of the 13 can be settled here: in three, one copy is cited only by this repository (`PJKEP8P6`, `DSV49VIG` and
-> `87KUWYF3`; code search of 2026-12-25, default branches only), so citing the other copy's key frees it, and
-> `8YL29334;ZBQX4NDZ` is held only by its note. The other nine stay for the reasons in `data/zotero_duplicate_groups.csv`.
+> Four of the 13 can be settled here, the plan deciding which copy stays: the groups of `PJKEP8P6`, `DSV49VIG` and
+> `87KUWYF3`, whose keys only this repository cites (code search of 2026-12-25, default branches only), and
+> `8YL29334;ZBQX4NDZ`, held only by its note. The other nine stay for the reasons in `data/zotero_duplicate_groups.csv`.
 >
-> The 67 touch no search store. #521's side items can: `5F63ZQUX` and `3H7AW369` are both in `fraser`, and a merge that
-> hands a file to a record a store reads changes that store. The plan names the stores it updates and pushes.
+> The 67 touch no search store, and the rest of this work can. The plan names the stores it updates and pushes.
 >
 > 18 of the 67 groups hold no PDF on any record. The `merge-items` action of `scripts/0275-zotero-attachments-tidy.py` refuses
 > those, and its `patch` rows merge them (`scripts/README.md`), as move 67 did for three groups; `patch` rows check nothing, so
