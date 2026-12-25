@@ -22,7 +22,8 @@
   all four groups; BT spawn, CH and CO in MORR; CO in BULK; GR in PINE; CH, CO and ST in SETN; no WCT in any).
 - #301's body: a "Decided (2026-12-24)" section (the groups, why, the tables and `e2bcf154`; steelhead counted), the
   Roadmap's stage 1 and link's target-group Members row name the groups, and "What is published" gains steelhead
-  (MAD ≥ 0.5 m³/s, gradient ≤ 8.49 %, 1 m³/s within 250 m, from `data/thresholds.csv`) and reads 6 of 14 keys. Two
+  (MAD ≥ 0.5 m³/s, gradient ≤ 8.49 %, 1 m³/s within 250 m, from `data/thresholds.csv`) and reads 6 of the table's 14 keys; after code-check round 1 it also says `data/thresholds.csv` holds 22
+  keys over eleven species, the other four species (CM, KO, PK, RB) carrying no tuned rule. Two
   edits beyond the plan's list, both forced by counting steelhead: the opening's species list gains steelhead, and the
   2026-11-29 decision "The seven keys with no tuned rule" drops its count (eight now), its substance unchanged.
 - link's target-group build issue: its groups box and its waits line name the groups, chosen 2026-12-24; nothing else

@@ -20,7 +20,7 @@ the findings expression on the tracked tables. Each finding was probed before it
    confirmed (ST rear `fitted`; ST comparison rows in MORR and BULK). Folded: options say what they cover, option (c)
    adds SETN for steelhead, and whether the umbrella counts steelhead is open decision 2 (the owner fork).
 3. "The seven keys still on default in the same places" overclaimed: no candidate group has westslope cutthroat
-   comparison rows. Probed: confirmed (17 groups, none a candidate). Folded: the question says so.
+   comparison rows. Probed: confirmed (16 groups, none a candidate; corrected from 17 in code-check round 1, which had counted the total row `ALL`). Folded: the question says so.
 4. The options left out the trial maps of BULK and MORR the owner has already seen. Probed: link's two trial issues,
    closed 2026-12-06 and 2026-12-14. Folded: option (b) is described as that map moved onto the parent gradient with
    grades.

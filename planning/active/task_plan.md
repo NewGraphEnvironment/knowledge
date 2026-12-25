@@ -27,7 +27,7 @@ and errors in them surface only when someone happens to look.
   `default` against the tuned config with a layer of what changed (closed 2026-12-14), on link's full network, not
   the parent gradient, and with no grades.
 - #301's body ends with a garbled record of the 2026-12-22 answer (`- 1 link?s PMTiles member closed on: a`, after
-  nine blank lines). Read as "the last `### Answered at the plan gate`", it would pass for an answer to this plan's
+  eight blank lines). Read as "the last `### Answered at the plan gate`", it would pass for an answer to this plan's
   decision 1.
 
 ## Decided at the gate

@@ -47,14 +47,14 @@ Every comparison row each group has is listed.
   draws grayling in the comparison but was not scored for it.
 - `data/thresholds.csv` marks six rules `fitted`: BT rear, BT spawn, CH rear, CO rear, GR rear and ST rear. Steelhead
   rearing was scored on 11 groups (BABR COWN JERV LFRA NIMP SALM SANJ SETN SQAM TSAY WORC); #301's body leaves it out.
-- The westslope cutthroat comparison covers 17 groups (ALL BULL CLRH COLR DUNC ELKR KETL KHOR KOTL KOTR LARL REVL
+- The westslope cutthroat comparison covers 16 groups (BULL CLRH COLR DUNC ELKR KETL KHOR KOTL KOTR LARL REVL
   SHUL SLOC SMAR UARL USHU), none of the candidates. PINE has no chinook or coho comparison rows.
 - link's trial maps of BULK and MORR, both closed: tiles of `default` (2026-12-06), then `default` against the tuned
   config with a diff layer (2026-12-14), on link's full network.
 - The proof builds on BULK, SETN, MORK and COTR were at an older access version; link's province-wide build issue says
   the parent-gradient guard refuses every group today, and the target-group issue asks for new builds of whichever
   groups are chosen, so no option reuses them.
-- No group was scored on all six tuned rules; MORR carries four (all but grayling).
+- No group was scored on all six tuned rules; MORR carries four (all but grayling and steelhead), as do BABL, LFRA, LNAR, SETN, SQAM and UNTH.
 - link proved `default_parent` on BULK, SETN, MORK and COTR (its target-group build issue).
 
 ## Errors Encountered
