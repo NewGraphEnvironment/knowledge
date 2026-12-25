@@ -374,12 +374,12 @@ spawning reaches, extending the parameter-set tables the habitat-map track's #27
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283; #462 done in PR #469, link 0.107.0 named on the register's three `proposed` rows), speed (`track:speed`: #85,
 #101, which when un-parked comes after move 8's batch 50, since both edit `R/compare_rules.R`; its umbrella is in the skills repository), provenance (`track:provenance`: #162, then #246, the placement ties a rerun of `0230` meets on another database; #165 done in PR #206, #197 in PR #207; umbrella likewise) and
 minimal-run (#120, `track:minimal-run`: closed 2026-11-18, its waiting setups owed in #132 and #70) and habitat-map (#301,
-`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and `knowledge/fdis/v3` uploaded 2026-12-23 from the published build (Al, 2026-12-22: before #491's evidence rebuild, which publishes a later version); #365
+`track:habitat-map`, formerly `track:publish`, which folded in #220: #219's code merged in PR #319, `knowledge/thresholds/v1` uploaded 2026-12-04, and `knowledge/fdis/v3` uploaded 2026-12-23 from the published build (Al, 2026-12-22: before #491's evidence rebuild, which publishes a later version), and #219 closed 2026-12-24 with PR #514; #365
 made `0299` publish v3 from the restored published build (PR #366, merged 2026-12-18), which the upload ran on; #361, the terms of
 the sources `inst/NOTICE.md` lists as unsettled, in deleted #76's place, ordered against nothing but the moves that edit
 `inst/NOTICE.md` (move 54, now that moves 25 and 26 have merged), whichever merges second merging `main` in; a removal of any file it lists is a
 stored-data decision of its own, which becomes a batch at the next pass; #276
-done in PR #325; then #302 and #303, in #301's order), access (#132, `track:access`: #234 first, in move 9; #351, swim speeds quoted from Katopodis and Gervais (2016)'s database
+done in PR #325; the first review map's target groups, MORR, BULK, PINE and SETN, chosen 2026-12-24 (#301, "Decided (2026-12-24)"), so link's target-group tuned build is next, then #302; #303 waits on link's province-wide build, in #301's order), access (#132, `track:access`: #234 first, in move 9; #351, swim speeds quoted from Katopodis and Gervais (2016)'s database
 into `data/literature_evidence.csv` and set against Bell's in `research/access_gradients.md`, appended rows only, so it
 is ordered against nothing; then #238, the records above modelled gradient barriers, after move 32, whose match of records to the surveys behind
 them it reads; #131 a member, after move 32 (its leave-one-out reads each visit's records through
