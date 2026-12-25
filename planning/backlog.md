@@ -2140,12 +2140,13 @@ a new `scripts/logs/flow_window/20261224_segment_low_flow_flag.txt`
 keys, read each group file against file, write its verdict in `data/zotero_duplicate_groups.csv`, merge what is one work
 through `0275`'s rows, point the triage's rows at the kept records and rerun it, and widen the listing script from the
 groups a store reads to every group. By move 67's rules a group stays as it is where our documents cite both copies or the
-records carry different EcoCat report ids. 18 of the 67 hold no PDF on any record, and `0275` refuses a merge into a record
-with none, so the plan leaves those with that reason or gives `0275` a checked path for them; 11 of the 67 hold a record with a note, which a
+records carry different EcoCat report ids. 18 of the 67 hold no PDF on any record. `0275`'s `merge-items`
+refuses those, and its `patch` rows merge them (`scripts/README.md`), as move 67 did for three groups; `patch` rows check nothing, so
+read first what only the copy to go holds, a saved web page or a note. 11 of the 67 hold a record with a note, which a
 merge does not carry. #482 (left open by move 67's pull request, PR #522): its own tasks are done, but 13 of the
 39 groups a store reads were left with more than one record, ten because our documents cite more than one copy, two for
 different report ids and one because the copy to go holds a note. Three records in the ten are cited by no document:
-#521 merges `GGQI5PI7` and `JQ79N33U`, and `TV74532E`, whose group holds no stored PDF, needs the same choice as the 18 above; the rest wait on documents outside this repository. The 67 touch no store, but #521's side items can:
+#521 merges `GGQI5PI7` and `JQ79N33U`, and `TV74532E`, whose group holds no stored PDF, by `patch` rows; the rest wait on documents outside this repository. The 67 touch no store, but #521's side items can:
 `5F63ZQUX` and `3H7AW369` are both in `fraser`, and a merge that hands a file to a record a store reads changes that
 store, so the plan says which stores it updates and pushes, with the key map and corpus tags where that is `fraser`. If
 the 67 are more than one pull request's work, the plan carries the first piece and files the rest. Gate: whether #482 closes with
@@ -2155,7 +2156,7 @@ live writes and any push. Members: #521, #482.
 
 **Touches:** `data/zotero_duplicate_groups.csv`, `data-raw/zotero_duplicate_groups.py`,
 `data/zotero_attachment_verdicts.csv`, `data/zotero_library_triage.csv`, `data/zotero_library_merges.csv`,
-`data/zotero_key_map.csv`, `data/corpus_tags.csv`, `scripts/0275-zotero-attachments-tidy.py`,
+`data/zotero_key_map.csv`, `data/corpus_tags.csv`,
 `research/zotero_libraries.md`, `research/README.md`, `scripts/README.md`, `CLAUDE.md`
 
 ### 93. The low-flow flag on wet's mended segment areas

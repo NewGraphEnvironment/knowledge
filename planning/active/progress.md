@@ -105,3 +105,6 @@ mandate; the merge stays with me.
 - `/code-check branch` round 1: three findings, all confirmed and fixed: `TV74532E` cannot be merged as `0275` stands (no
   stored PDF in its group), only the water balance's flow rests on the old area, and #303's body now names #520; #529 and
   #521 edited to match
+- Round 2: one finding, inside round 1's fix, confirmed and fixed: `0275`'s `patch` rows already merge a group with no PDF, so
+  batch 92 no longer offers leaving those groups or changing the script, and `0275` leaves its Touches line. The loop now
+  ends by an enumeration of every sentence the pass wrote

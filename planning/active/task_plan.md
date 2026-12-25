@@ -46,8 +46,8 @@ None.
 both issues. The listing script, rerun 2026-12-25, gives 83 groups of 178 records: 16 a store reads, all settled, and 67
 (141 records) with no verdict. The 67 touch no store, but #521's side items can: `5F63ZQUX` and `3H7AW369` are both in
 `fraser`, and three of the left groups hold a record other stores read, so a merge that hands one a file changes a store.
-18 of the 67 hold no PDF on any record, which `0275` refuses to merge into, and 11 hold a record with a note, so fewer than
-67 can be merged as the tools stand (Plan review).
+18 of the 67 hold no PDF on any record, which `0275` merges by `patch` rows and not by `merge-items`, and 11 hold a record
+with a note, which a merge does not carry (Plan review, corrected at code-check round 2).
 
 **Why here, 93:** wet's catchment tree was rebuilt 2026-12-25 and `data/segment_low_flow_run.csv` names the one of
 2026-12-04. This script is the repo's only reader of wet's segment traits. The last run already worked the size readings
@@ -55,9 +55,9 @@ at the mended areas and 0 km changed outcome, so the reach table's km are expect
 
 **Touches, 92:** `data/zotero_duplicate_groups.csv`, `data-raw/zotero_duplicate_groups.py`,
 `data/zotero_attachment_verdicts.csv`, `data/zotero_library_triage.csv`, `data/zotero_library_merges.csv`,
-`data/zotero_key_map.csv`, `data/corpus_tags.csv`, `scripts/0275-zotero-attachments-tidy.py`,
+`data/zotero_key_map.csv`, `data/corpus_tags.csv`,
 `research/zotero_libraries.md`, `research/README.md`, `scripts/README.md`, `CLAUDE.md`
-(Plan review: `0275` and the research README)
+(Plan review: the research README; `0275` left out at code-check round 2, since it needs no change)
 
 **Touches, 93:** `data-raw/segment_low_flow_flag.R`, `research/segment_low_flow.md`, `data/segment_low_flow_run.csv`,
 `data/segment_low_flow_reach.csv`, `data/segment_low_flow_gauges.csv`, `scripts/README.md`, `research/README.md`, `inst/NOTICE.md`,
@@ -139,15 +139,16 @@ Title: `Backlog move 73: Duplicate central Zotero records, the groups no search 
 > **Why here:** one search of our repositories for the citation keys, one read of the groups and one triage rerun serve
 > both issues. #521 holds the work: 67 groups of 141 records with no verdict (counted 2026-12-25). #482 is what is left of
 > the 39 groups move 67 read: 13 still hold more than one record. Three records in those are cited by no document: #521
-> merges `GGQI5PI7` and `JQ79N33U`, and `TV74532E`, whose group holds no stored PDF, needs the same choice as the 18 groups
-> below; the rest are held by documents that cite both copies, by different EcoCat report ids, or by a note.
+> merges `GGQI5PI7` and `JQ79N33U`, and `TV74532E`, whose group holds no stored PDF, by `patch` rows;
+> the rest are held by documents that cite both copies, by different EcoCat report ids, or by a note.
 >
 > The 67 touch no search store. #521's side items can: `5F63ZQUX` and `3H7AW369` are both in `fraser`, and a merge that
 > hands a file to a record a store reads changes that store. The plan names the stores it updates and pushes.
 >
-> 18 of the 67 groups hold no PDF on any record, and `scripts/0275-zotero-attachments-tidy.py` refuses a merge into a record
-> with none: the plan leaves those with that reason, or gives the script a checked path for them. 11 of the 67 hold a record
-> with a note, which a merge does not carry.
+> 18 of the 67 groups hold no PDF on any record. The `merge-items` action of `scripts/0275-zotero-attachments-tidy.py` refuses
+> those, and its `patch` rows merge them (`scripts/README.md`), as move 67 did for three groups; `patch` rows check nothing, so
+> read first what only the copy to go holds, a saved web page or a note. 11 of the 67 hold a record with a note, which a merge
+> does not carry.
 >
 > **Touches:** the Touches line of batch 92 above, unchanged.
 >

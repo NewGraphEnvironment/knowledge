@@ -19,8 +19,8 @@ Start it with `/planning-init <this issue> park review`.
   `habitat_modelling`, `sockeye_kokanee`, `coho`, `bull_trout` and `bull_trout_grayling`. Only `GGQI5PI7` carries an attachment.
 - Of the 13 groups left, 7 are held because our documents cite both copies, 3 because they cite the others of three or four, 2
   by different EcoCat report ids and 1 by a note.
-- Of the 67, 18 hold no PDF on any record (7 no attachment at all) and 11 hold a record with a note; `0275`'s merge refuses a
-  kept record with no stored PDF.
+- Of the 67, 18 hold no PDF on any record (7 no attachment at all) and 11 hold a record with a note; `0275`'s `merge-items`
+  refuses a kept record with no stored PDF, and its `patch` rows merge such a group (`scripts/README.md`).
 - wet 0.15.0 (released 2026-12-25) carries `area_source`. The published catchment tree's manifest reads built
   2026-12-25T08:20:51Z; the monthly flows' is unchanged, 2026-12-05T01:46:19Z.
 - `data/segment_low_flow_run.csv` names the catchment tree of 2026-12-04T22:59:28Z. `data-raw/segment_low_flow_flag.R` is the
