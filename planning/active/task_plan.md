@@ -62,7 +62,7 @@ No gate in this pane. These were decided by the planning session on 2026-12-24; 
 
 ## Phase 3: the research file
 
-- [ ] Add to `research/segment_low_flow.md`, from the new log's block: how many of the reach's segments read an area
+- [x] Add to `research/segment_low_flow.md`, from the new log's block: how many of the reach's segments read an area
       from further down the river, and how far in km; the five the issue names, at 1,103 km² where the main-flow tree has
       1,056 at one and 882 at four; how many change size class in all; that the wrong size class moves the km the block
       gives (0 expected) of the published figures; that the balance's flow on these segments is the downstream polygon's,
@@ -70,11 +70,11 @@ No gate in this pane. These were decided by the planning session on 2026-12-24; 
       it); and that wet will mend both in later builds, when the size classes and the balance's flow there can move. Call
       the second area the main-flow tree's (wet calls it an estimate with limits), and cite wet's
       `research/catchment_traits_segments.md` at its v0.14.1 tag and wet's two open issues for the mend (Plan review).
-- [ ] Update that file's header to the rerun: date, knowledge commit, wet version and commit, log name. Replace its
+- [x] Update that file's header to the rerun: date, knowledge commit, wet version and commit, log name. Replace its
       "a second run gave byte-identical data tables" clause with what this run shows (Plan review).
-- [ ] Its quotes still pass: `ONLY=research QUOTED=research/segment_low_flow.md LOG=<scratch file> Rscript
+- [x] Its quotes still pass: `ONLY=research QUOTED=research/segment_low_flow.md LOG=<scratch file> Rscript
       scripts/0280-literature-verify.R`.
-- [ ] `NEWS.md` bullet under a development heading, with no version change.
+- [x] `NEWS.md` bullet under a development heading, with no version change.
 
 ## Validation
 

@@ -102,3 +102,11 @@ mandate; the merge stays with me.
 - Rerun log `scripts/logs/flow_window/20261225_segment_low_flow_flag.txt`: gauge and reach tables byte-identical, run
   record differs only in `knowledge_commit`, `wet_version`, `wet_commit`; the log otherwise differs from 20261221's by
   its times, those lines and the new block.
+
+## Phase 3, 2026-12-25 (UTC)
+
+- `research/segment_low_flow.md`: header moved to the rerun, and a section on the 24 reach segments wet reads further
+  down the river, from the new log's block; the index row in `research/README.md` names it.
+- `inst/NOTICE.md`: one clause for the per-segment upstream areas the log now prints (Atlas-derived).
+- `NEWS.md` bullet under a development heading, no version change.
+- Quote gate on the research file alone (`ONLY=research`): 4 quotes, all `verified_text`.

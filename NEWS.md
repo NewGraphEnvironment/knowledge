@@ -1,3 +1,7 @@
+# knowledge (development version)
+
+* `data-raw/segment_low_flow_flag.R` reads and checks wet's published trees through the functions wet 0.14.0 exports, and refuses an older wet (#509). Its log now counts the upper Bulkley segments whose upstream area wet reads further down the river: 24 of 295, 7.66 km, five of them in another size class at the main-flow tree's area, which moves 0 km between low-flow classes. The published tables are unchanged, byte for byte. `research/segment_low_flow.md` says what this leaves unmeasured: the balance's flow on those segments.
+
 # knowledge 0.21.4
 
 * The outcomes article's table of tuned definitions and the methodology article's table of close calls print each habitat definition in a short form, such as "≥ 0.35 m³/s, ≤ 10.5 %", with a paragraph under the table saying how to read it (#500). A definition used to run to many short lines: on a desktop page the outcomes table's rows now stand 509 px tall where they stood 821 px. The methodology article's table of settings can be filtered by any column and downloaded. All three are built with [`chef`](https://github.com/NewGraphEnvironment/chef), now a suggested package.
