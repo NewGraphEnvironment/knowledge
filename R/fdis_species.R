@@ -12,9 +12,12 @@
 #'   `DV/BT`, `DVxBT`) where link pools Dolly Varden records into bull trout for
 #'   that watershed group and year (`pooled`);
 #' - an absence is blocked when the visit caught a code whose
-#'   `blocks_absence_of` names the species or its species group (`char` for BT),
+#'   `blocks_absence_of` names the species, its species group (`char` for BT) or
+#'   `any`, which reads as every fish species (a fish nobody identified);
 #'   or, for `BT`, any other char code (`DV` counts as a BT absence where DV is
-#'   not pooled, as link counts it);
+#'   not pooled, as link counts it); or, for `DV`, any char code but `BT`, by the
+#'   same rule: a fish recorded as either, a hybrid or a char of no species could
+#'   be a Dolly Varden, and an identified bull trout is not one;
 #' - a visit whose `catch_status` is `unknown` carries no absence.
 #'
 #' `n_caught` is `NA` where every counting code's count was a sentinel (caught,
@@ -109,8 +112,9 @@ knw_fdis_species <- function(sites, catch, fish, codes, breaks, species = knw_sp
     counts_as <- function(pool) if (sp == "BT" && pool) bt_dv_codes else sp
     blocks_sp <- function(code, pool) {
       b <- blocks[[code]]
-      (!is.null(b) && (sp %in% b || (!is.na(grp) && grp %in% b))) ||
-        (sp == "BT" && code %in% setdiff(char_codes, c(counts_as(pool), if (!pool) "DV")))
+      (!is.null(b) && (sp %in% b || "any" %in% b || (!is.na(grp) && grp %in% b))) ||
+        (sp == "BT" && code %in% setdiff(char_codes, c(counts_as(pool), if (!pool) "DV"))) ||
+        (sp == "DV" && code %in% setdiff(char_codes, c("DV", "BT")))
     }
     present <- logical(nrow(sites))
     blocked <- logical(nrow(sites))

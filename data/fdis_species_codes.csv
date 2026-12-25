@@ -1,6 +1,6 @@
 code,name,catch_class,species_group,blocks_absence_of,note
 AC,Arctic Char,fish,,,
-AF,All Fish,fish,,BT;CH;CM;CO;GR;KO;PK;RB;SK;ST;WCT;char,All fish: could be anything
+AF,All Fish,fish,,BT;CH;CM;CO;GR;KO;PK;RB;SK;ST;WCT;char;any,All fish: could be anything; `any` reads as every fish species
 ANODON,Floater Mussel (General),not_fish,,,"Floater mussel, not a fish"
 AO,All Salmon,fish,,CH;CM;CO;KO;PK;SK,"All salmon: could be any salmon, kokanee included"
 AS,Atlantic Salmon,fish,,,
@@ -94,20 +94,20 @@ SDC,Speckled Dace,fish,,,
 SFL,Starry Flounder,fish,,,
 SH,American Shad,fish,,,
 SK,Sockeye Salmon,fish,,KO,Juvenile sockeye and kokanee cannot be told apart in the field: blocks a kokanee absence claim
-SLV,"Char, General",fish,char,,"Char, general: counted as char presence"
+SLV,"Char, General",fish,char,EB,"Char, general: counted as char presence; brook trout is a char too, so it blocks a brook trout absence claim"
 SMB,Smallmouth Bass,fish,,,
-SP,Fish Unidentified Species,fish,,BT;CH;CM;CO;GR;KO;PK;RB;SK;ST;WCT;char,Unidentified species: could be anything
+SP,Fish Unidentified Species,fish,,BT;CH;CM;CO;GR;KO;PK;RB;SK;ST;WCT;char;any,Unidentified species: could be anything; `any` reads as every fish species
 SSU,Salish Sucker,fish,,,
 ST,Steelhead,fish,,,
 STC,Spottail Shiner,fish,,,
 SU,Sucker (General),fish,,,
 TC,Tench,fish,,,
 TP,Trout-perch,fish,,,
-TR,Unidentifiable Trout - only fry <70mm in length ,fish,,RB;ST;WCT;char,"Unidentifiable trout fry < 70 mm: conservatively blocks a char, rainbow, steelhead or cutthroat absence claim (field ID of small salmonid fry is unreliable); a judgement call"
+TR,Unidentifiable Trout - only fry <70mm in length ,fish,,RB;ST;WCT;char;EB,"Unidentifiable trout fry < 70 mm: conservatively blocks a char, brook trout, rainbow, steelhead or cutthroat absence claim (field ID of small salmonid fry is unreliable); a judgement call"
 TSB,Threespine Stickleback,fish,,,
 UDC,Umatilla Dace,fish,,,
 WCT,Westslope (Yellowstone) Cutthroat Trout,fish,,,
-WF,Whitefish (General),fish,,,
+WF,Whitefish (General),fish,,MW,"Whitefish, species not given: could be mountain whitefish"
 WP,Walleye,fish,,,
 WSG,White Sturgeon,fish,,,
 WSU,White Sucker,fish,,,
