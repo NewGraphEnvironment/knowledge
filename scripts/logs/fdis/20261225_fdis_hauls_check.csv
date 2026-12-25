@@ -42,8 +42,8 @@ md5_build_hauls/pass_catch_age.rds,,3600638d38bae99f4b8c6dded3557dd8
 md5_derived/fdis_sites.csv,,081ef5be0c7d18a823d1f50277648076
 md5_derived_hauls/fdis_sites.csv,,1e8326087df378492df3b34ff83f52c0
 md5_data/fdis_split_hauls.csv,,69c9c6dd8320d79b150cf2c7ec6880e9
-md5_data/fdis_species_codes.csv,,81e1adc7e211313601a3e35056946fa5
+md5_data/fdis_species_codes.csv,,cdf426a040f9d281c949030433f6924e
 R,,R version 4.5.2 (2025-10-31)
-commit,,2f26856e39e4c5a28dd7a51d8c47d7c101352fd5
+commit,,567538c26be536de60cbb21eb49e8689d2ec53ef
 command,,PLACE=KEEP BUILD_DIR=data/fdis/build_hauls Rscript scripts/0230-fdis-load.R
 command,,BUILD_DIR=data/fdis/build_hauls SITES_DIR=data/fdis/derived_hauls Rscript scripts/0240-fdis-evidence.R
