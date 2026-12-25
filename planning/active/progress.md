@@ -89,3 +89,16 @@ mandate; the merge stays with me.
   gauge and reach tables came out byte-identical, both digests as recorded; the block gave 24 segments, 7.658 km, 5 in
   another size class, 0 km changing class. A planted tree area of 50 km2 on the case segments moved km in two of the
   four lines, so the 0 is measured.
+
+## Phase 2, 2026-12-25 (UTC)
+
+- With the script committed (d1575921) and wet 0.13.7 installed, a run stopped naming wet 0.14.0 and changed no
+  tracked file.
+- Old calls on 0.13.7, 2026-12-25 00:01 UTC: monthly built 2026-12-05T01:46:19Z, digest 0f2f8a25...; traits built
+  2026-12-04T22:59:28Z, digest 92201874...: both as `data/segment_low_flow_run.csv` records, so no fallback.
+- Installed wet v0.14.1 with `pak::pak("NewGraphEnvironment/wet@v0.14.1", upgrade = FALSE)`; the plan held wet alone.
+  wet has no compiled code, so `lsof` cannot show a session that has it loaded: waited instead until the batch R jobs
+  whose trees use wet had finished.
+- Rerun log `scripts/logs/flow_window/20261225_segment_low_flow_flag.txt`: gauge and reach tables byte-identical, run
+  record differs only in `knowledge_commit`, `wet_version`, `wet_commit`; the log otherwise differs from 20261221's by
+  its times, those lines and the new block.

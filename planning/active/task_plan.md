@@ -40,24 +40,24 @@ No gate in this pane. These were decided by the planning session on 2026-12-24; 
 
 ## Phase 2: prove it on a rerun
 
-- [ ] Show the refusal fires: with the script committed and the older wet still installed (0.13.7), run it with `HYDAT=`
+- [x] Show the refusal fires: with the script committed and the older wet still installed (0.13.7), run it with `HYDAT=`
       and no `LOG=`. It stops naming wet 0.14.0, and no tracked file changes.
-- [ ] Before upgrading, record the two digests the old calls give on the current trees (the monthly parts and the BULK
+- [x] Before upgrading, record the two digests the old calls give on the current trees (the monthly parts and the BULK
       traits part), and both manifests' build dates. They should match `data/segment_low_flow_run.csv`; if a build date
       has moved, take the fallback under "Decided at the gate".
-- [ ] Install wet v0.14.1 with `pak::pak("NewGraphEnvironment/wet@v0.14.1", upgrade = FALSE)`, confirming its plan
+- [x] Install wet v0.14.1 with `pak::pak("NewGraphEnvironment/wet@v0.14.1", upgrade = FALSE)`, confirming its plan
       holds wet alone. First wait for any batch R job that has wet loaded (`lsof`); an idle session without it does not
       count (Plan review). Report the install.
-- [ ] Run the script with `LOG=scripts/logs/flow_window/<yyyymmdd>_segment_low_flow_flag.txt` and `HYDAT=` naming the
+- [x] Run the script with `LOG=scripts/logs/flow_window/<yyyymmdd>_segment_low_flow_flag.txt` and `HYDAT=` naming the
       release the run record names.
-- [ ] `data/segment_low_flow_gauges.csv` and `data/segment_low_flow_reach.csv` are byte-identical to the tracked ones.
+- [x] `data/segment_low_flow_gauges.csv` and `data/segment_low_flow_reach.csv` are byte-identical to the tracked ones.
       If a table differs while both digests match, commit neither: find the cause first, by running the unchanged script
       from `origin/main` in the same setup (Plan review: fwapg and other R packages are inputs too). The gauge table
       reads neither catalogue, so the proof of the new calls is the digests, the reach table and the unchanged
       `wet_traits_catalog`.
-- [ ] `data/segment_low_flow_run.csv` differs only in `knowledge_commit`, `wet_version` and `wet_commit`; both digests
+- [x] `data/segment_low_flow_run.csv` differs only in `knowledge_commit`, `wet_version` and `wet_commit`; both digests
       are the recorded ones.
-- [ ] The new log reads as `20261221_segment_low_flow_flag.txt` does apart from times, the knowledge commit, the wet
+- [x] The new log reads as `20261221_segment_low_flow_flag.txt` does apart from times, the knowledge commit, the wet
       line and the new block, and holds no home path or host name (the public sweep does not read `scripts/logs/`).
 
 ## Phase 3: the research file
