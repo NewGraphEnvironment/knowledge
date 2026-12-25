@@ -202,14 +202,14 @@ public repo: the file and the umbrella bodies will be scanned before writing.
   stamp and drafts; after any fix rerun coverage, scan, tick and lanes (Plan review)
 - [x] Step 8 on this branch, never the default branch: `prwaits` and `unwait`, then commit `planning/backlog.md`
   ("Backlog pass: 2 moves, 2 batches, 0 closures"); the push is the branch's, through `/gh-pr-push`
-- [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #528`, outside any code span
+- [x] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #528`, outside any code span
 
 ## Validation
 
 - [x] Tests pass (no code changes; the coverage, tick, lanes and model checks of steps 5 and 7 are the tests)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Verification: step 5's coverage block prints `COVERAGE: all 57 frozen issues placed` (#528 exempt); step 7's tick check
 prints `TICK: every open move ticks cleanly on a copy`; `lanes` prints no `UNKNOWN` and no new `CLASH` but the one between moves
