@@ -4,7 +4,8 @@ The tuned fish habitat definitions are drawn on the network link draws and shown
 watershed groups: MORR, BULK, PINE and SETN. This is the umbrella. Its next piece in this repo is #302: grade link's
 tuned build for those four groups, and hand link the grades and each key's status, privately.
 
-This move builds #302. It closes #302; #301 stays open.
+This move builds #302. It closes #302; #301 stays open. So the pull request says it closes #302, once the Phase 3 run is
+in it, and that it relates to #301. It never says it closes #301, whatever the resume block's check of the pull request asks.
 
 ## What exploration found
 
