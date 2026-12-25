@@ -47,8 +47,8 @@
 # RUN:    Rscript scripts/0240-fdis-evidence.R   (after 0230, from the repo root)
 #         ONLY=passes Rscript scripts/0240-fdis-evidence.R   writes fdis_passes.csv, fdis_pass_catch.csv and the two age
 #                 CSVs alone, from 0230's passes and age tables, and nothing else: on a build restored from the archive
-#                 (0336 PULL=TRUE, then HAULS=recorded PLACE=FALSE 0230), whose fdis_sites.csv and tracked tables a full run
-#                 would rewrite (#246)
+#                 (0336 PULL=TRUE, then HAULS=recorded PLACE=FALSE 0230), whose fdis_sites.csv and tracked tables a full
+#                 run would rewrite (#246)
 #         BUILD_DIR=<dir> SITES_DIR=<dir> Rscript scripts/0240-fdis-evidence.R   on a build of its own (#499); the
 #                 tracked tables are written as ever, and a build that moves no catch leaves them unchanged
 # ---------------------------------------------------------------------------
@@ -67,9 +67,9 @@ if (!only %in% c("", "passes")) stop("ONLY is '", only, "': leave it unset, or w
 sites <- readRDS(file.path(build, "sites.rds"))
 
 # the passes as 0230 kept them (knw_fdis_passes(), #225), for 0299 to publish beside the site table. A build restored
-# from the archive (0336 PULL=TRUE) holds no passes: HAULS=recorded PLACE=FALSE 0230 rebuilds them from the export before
-# placement with no database and leaves the restored sites.rds alone (#246; HAULS=recorded for a build from before
-# #499). Without them, or with passes of other visits, any
+# from the archive (0336 PULL=TRUE) holds no passes: HAULS=recorded PLACE=FALSE 0230 rebuilds them from the export
+# before placement with no database and leaves the restored sites.rds alone (#246; HAULS=recorded for a build from
+# before #499). Without them, or with passes of other visits, any
 # older pass CSVs are removed, so 0299 refuses a v3 rather than publish passes of another build. The age tables (#245)
 # ride with the passes, built by the same PLACE=FALSE 0230: absent (a build made before them), the pass CSVs are still
 # written and any older age CSVs removed; present, they must sum over ages to this build's counted numbers, catch.rds on

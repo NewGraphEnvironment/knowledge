@@ -37,10 +37,12 @@ not list, so start from a version's manifest, for example
 `https://fresh-bc.s3.us-west-2.amazonaws.com/knowledge/fdis/v2/manifest.json`.
 
 - `v3`, from its first upload, places the visits on the province-wide stream network and carries the evidence the habitat tuning reads.
-  It also keeps the passes the visit tables sum: `fdis_passes`, one row per electrofishing pass (one method number
-  and haul) of a kept visit, and `fdis_pass_catch`, one row per pass and species code caught, for a removal
-  estimate or a model that treats passes as repeat surveys. Which passes form one closed population is the
-  caller's choice. And it keeps the age codes the counts are recorded by: `fdis_catch_age` and
+  It also keeps the passes the visit tables sum: `fdis_passes`, one row per electrofishing pass (one row of the
+  export: a method number and haul) of a kept visit, and `fdis_pass_catch`, one row per pass and species code caught, for a
+  removal estimate or a model that treats passes as repeat surveys. Some crews entered one haul on several rows, one per
+  species, so on those visits the passes are fewer than the rows and the summed time and area too high; the rows are listed in
+  [`data/fdis_split_hauls.csv`](https://github.com/NewGraphEnvironment/knowledge/blob/main/data/fdis_split_hauls.csv).
+  Which passes form one closed population is the caller's choice. And it keeps the age codes the counts are recorded by: `fdis_catch_age` and
   `fdis_pass_catch_age`, the counted number per visit (or pass), species and age code as recorded, and
   `fdis_age_codes`, how each code reads (whole years, a range, a life stage, unreadable or unknown). A missing age code
   is a null in all three, and most counted fish carry none, so a join that does not match nulls (SQL, duckdb, polars by

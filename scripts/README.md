@@ -43,7 +43,8 @@ data-raw/store_key_map.R  read fraser's documents from its item record, with eac
       (#91; fwapg database (PG* env vars), fresh >= 0.40.0; SNAP_LIMIT / SNAP_LIMIT_CODE override the limits)
       also keeps the passes: data/fdis/build/{passes,pass_catch}.rds, knw_fdis_passes() (#225), and the counts by
       age code: {catch_age,pass_catch_age}.rds, knw_fdis_age_catch() (#245). PLACE=FALSE writes only what precedes
-      placement (catch, fish, passes, age tables) and stops, with no database: the remedy on a restored build
+      placement (catch, fish, passes, age tables) and stops, with no database: the remedy on a restored build, with
+      HAULS=recorded for one from before #499. PLACE=KEEP with BUILD_DIR rebuilds the site table on the published placement
 0240  size classes + CH / char evidence + summary vs thresholds -> data/fdis_*.csv; fdis_sites.csv, the passes
       as fdis_passes.csv / fdis_pass_catch.csv and the age tables as fdis_catch_age.csv / fdis_pass_catch_age.csv
       (data/fdis/derived, for 0299); ONLY=passes writes the pass and age CSVs alone
@@ -435,9 +436,23 @@ with the Province's agreement; `research/fdis_export.md` documents it). Electrof
 and maturity, per-pass effort, measured channel width and gradient, and explicit zero catch
 (`NFC`): none of it is in the public FISS layers.
 
-- **Grain is the site visit**, not the pass: depletion passes repeat one population. The passes are kept beside
+- **Grain is the site visit**, not the pass: a visit's passes, of one method or several, fish one population. The passes are kept beside
   it (#225): one row per pass of a kept visit and one per pass and species code caught, for removal estimates
   and repeat-survey models (`knw_fdis_passes()`; `fdis_passes` and `fdis_pass_catch` in `knowledge/fdis/v3`).
+- **A haul typed in once per species is one pass (#499):** `data/fdis_split_hauls.csv` (tracked, read group by group) names
+  the rows, and `0230` joins them (`knw_fdis_hauls()`) before it sums a visit's passes, time and area.
+  `data-raw/fdis_split_hauls.R` lists the groups, seeds the list where it is absent, and stops where the list and the
+  export disagree. The published build and `knowledge/fdis/v3` came before it: `HAULS=recorded` loads the rows as they did.
+- **A changed load without moving a visit:** `PLACE=KEEP` takes each visit's placement from the published build, held to its
+  ledger, and writes to a build directory of its own. The corrected build, which the next retune reads:
+  ```
+  PULL=TRUE Rscript scripts/0336-archive.R
+  HAULS=recorded PLACE=FALSE Rscript scripts/0230-fdis-load.R
+  PLACE=KEEP BUILD_DIR=data/fdis/build_hauls Rscript scripts/0230-fdis-load.R
+  BUILD_DIR=data/fdis/build_hauls SITES_DIR=data/fdis/derived_hauls Rscript scripts/0240-fdis-evidence.R
+  Rscript data-raw/fdis_hauls_check.R
+  ```
+  The last holds it to the published build and logs what moved. `0310` takes the same `BUILD_DIR` and names it in its ledger.
 - **Counts by age code (#245):** `counts.csv` records each count by age code and often by length range; the visit and
   pass tables sum over both, and `catch_age.rds` / `pass_catch_age.rds` keep the age split, the counted number per
   visit (pass), species and age code as recorded (`knw_fdis_age_catch()`; `fdis_catch_age` and `fdis_pass_catch_age`
@@ -459,7 +474,7 @@ and maturity, per-pass effort, measured channel width and gradient, and explicit
 - Checks on the built tables: `data-raw/fdis_downstream_end_check.R` (#23: where a bcfishobs record sits against
   its visit's fished span) and `data-raw/segment_flow_resolution_check.R` (#137: how far flow grows within a segment,
   against where records sit), each on the published build: `0336 PULL=TRUE` restores `sites.rds`, `fish.rds` and
-  the visit tables, `PLACE=FALSE 0230` adds `catch.rds`, the passes and the age tables, which the archive does not
+  the visit tables, `HAULS=recorded PLACE=FALSE 0230` adds `catch.rds`, the passes and the age tables, which the archive does not
   hold, and `ONLY=passes 0240` writes the pass and age CSVs without rewriting the restored `fdis_sites.csv`.
 - Logs: `scripts/logs/fdis/` (the flow check's in `scripts/logs/flow/`).
 

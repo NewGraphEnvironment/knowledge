@@ -1,10 +1,10 @@
 # FDIS electrofishing export: contents, defects, and what it adds
 
-**Verified:** 2026-12-23 (v3 uploaded, #219); 2026-12-22 (passes, medians); 2026-12-15 (seen fish, classes and
+**Verified:** 2026-12-24 (hauls entered once per species, #499; codes, #277); 2026-12-23 (v3 uploaded, #219); 2026-12-22 (passes, medians); 2026-12-15 (seen fish, classes and
 no-fish sites, #403); 2026-12-13 (fresh bcfishobs load, #384); 2026-12-07 (workbook catch, effort, labels, #394);
 2026-12-06 (workbooks, #346, #333); 2026-12-05 (code and tables, #266). · **Issues:** #18 (built from), #56 (published),
 #35, #91, #121, #225, #23, #231, #214, #245, #266, #346, #333, #345, #381, #384, #386, #387, #391, #402, #403, #431, #470,
-#219,
+#219, #277, #499,
 NewGraphEnvironment/link#284 (consumer) · **Produced by:** direct reads of `s3://fresh-bc/fdis/` and public BCGW layers;
 `scripts/0230`, `scripts/0240` (logs `scripts/logs/fdis/`), `scripts/0250` and the checks each section names ·
 **Status:** evidence built and published (`knowledge/fdis/v3`, uploaded 2026-12-23, #219; `v2` kept for the frozen
@@ -118,7 +118,7 @@ Every no-data encoding is declared once, at the top of `scripts/0230`:
 | `MINIMUM/MAXIMUM_LENGTH` | 0 | NA |
 | `GRADIENT*` | 990 etc.; 0.00 on blank forms | > 100 NA; 0 kept only when the row has a width |
 | `CHANNELWIDTH*`, `WETTEDWIDTH*` | 9999, 0 | ≥ 500 or 0 → NA |
-| `SPECIES_CODE` | 115 codes, each classified in `data/fdis_species_codes.csv`: `NFC`/`ZZZ` no fish caught; `ANODON` and `CRA` not fish; `SP`, `AF` block both absences, `SA`/`AO` block CH, `TR` (trout fry < 70 mm) blocks char; `SLV` counts as char | an unclassified code stops the run |
+| `SPECIES_CODE` | 115 codes, each classified in `data/fdis_species_codes.csv`: `NFC`/`ZZZ` no fish caught; `ANODON` and `CRA` not fish; `SP`, `AF` block every fish species' absence, `SA`/`AO` the salmon's, `TR` (trout fry < 70 mm) char, brook trout, rainbow, steelhead and westslope cutthroat, `WF` mountain whitefish; `SLV` counts as char and blocks brook trout (#277; the published build blocks fewer) | an unclassified code stops the run |
 | `NUMBER_CAUGHT` = 0 on a species row | 21 rows | not a catch unless fish were measured |
 | `NEW_WATERSHED_CODE` | mainstem-only codes (`230-000000-…`) | not used as a placement check |
 
@@ -142,6 +142,40 @@ each group.
   fish rows and 9,597 of 990,606 counted fish; 51,587 visits remain. Keeping one copy gives up 78 measured fish rows
   (mostly the same fish, another weight or code), 3 maturity-coded fish and 1 species measured only on a dropped copy;
   merging would count identical fish twice. No other visit column holds a value only on a dropped copy.
+
+## Hauls entered once per species
+
+Read 2026-12-24 (#499; `data-raw/fdis_split_hauls.R`, `scripts/logs/fdis/20261224_fdis_split_hauls.{csv,txt}`). A row of
+`visits.csv` is meant to be one electrofishing pass. Some crews entered a haul once per species caught, so its fishing time and
+area repeat on every row, and a visit's sums count them several times. Visit `151746_1_1` read 21,491 s of fishing and fished
+10,919 s.
+
+- **How they were found:** 152 groups of rows on kept visits share a method and a fishing time, hold fish on each row and two or
+  more species between them. Equal time does not settle it: 92 further groups hold the same species on every row, which is what
+  repeat passes look like, and stay as recorded. Settings and clock times are equal in both kinds.
+- **How they were read:** by what the rows hold, then group by group. One species a row is one haul; a row of several species, one
+  of which comes again on another row, is a series of passes. `data/fdis_split_hauls.csv` gives each row's reading and its reason:
+
+| rows of the group | groups | one haul | passes | unsure |
+|---|---|---|---|---|
+| one species each, none twice | 76 | 65 | 1 | 10 |
+| one species each, one on two or more rows | 26 | 26 | 0 | 0 |
+| several species on a row, none twice | 6 | 3 | 0 | 3 |
+| several species on a row, one twice | 44 | 1 | 36 | 7 |
+
+- **What supports it:** one survey (collections 153555 to 153615) holds 41 of the visits; all 45 of its visits with more than
+  one row have one fishing time, and none of its single-row visits holds two species. In 10 of the hauls every measured fish,
+  of two or more species, sits on the first row.
+- **What it changes:** the 95 hauls join 287 rows into 95 passes on 82 visits, and take away 147,341 s of 32.4 million and
+  32,102 m² of 48.7 million. 68 of those visits are on link's segments and 56 in the tuning's stream-branch population, which
+  loses one visit to its least fished area (`data-raw/fdis_hauls_check.R`,
+  `scripts/logs/fdis/20261225_fdis_hauls_check.csv`). No catch, fish or placement moves.
+- **What it may get wrong:** a short series that caught a different species on each pass reads as one haul. The pairs with a reason
+  to doubt them are `unsure` and left as recorded, as are rows that differ in fished length or width.
+- **Left alone:** a row with no fish at the same time as a row with fish, on 62 visits, may be a pass that caught nothing.
+
+The published build and `knowledge/fdis/v3` came before this and before #277's codes: their `n_pass`, time and area count each
+row, and the next evidence build (#491) takes both up.
 
 ## Placement
 

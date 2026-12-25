@@ -1,0 +1,49 @@
+step,n,note
+visits,51587,
+hauls_joined,95,"data/fdis_split_hauls.csv, reading one_haul"
+rows_joined_away,192,
+visits_n_pass_moved,82,
+visits_time_moved,82,
+visits_area_moved,78,
+seconds_removed,147341,of 32433822
+area_removed_m2,32101.6,of 48726507
+seconds_151746_1_1,10919,was 21491
+visits_blocks_moved,1058,"caught one of SP, AF, WF, TR, SLV"
+changed_on_link,68,of 45529 visits on link's segments
+changed_area_on_link,66,
+changed_stream,56,of 29334 stream-branch visits with a fished area of 10 to 10000 m2
+stream_visits_gained,0,by a corrected area
+stream_visits_lost,1,by a corrected area
+changed_rearing_BT,40,of 11804 visits the tuning scores; the species caught on 0 of them
+changed_rearing_CH,43,of 7822 visits the tuning scores; the species caught on 1 of them
+changed_rearing_CM,39,of 3509 visits the tuning scores; the species caught on 0 of them
+changed_rearing_CO,40,of 6183 visits the tuning scores; the species caught on 23 of them
+changed_rearing_GR,5,of 1580 visits the tuning scores; the species caught on 4 of them
+changed_rearing_KO,0,of 0 visits the tuning scores; the species caught on 0 of them
+changed_rearing_PK,39,of 5332 visits the tuning scores; the species caught on 0 of them
+changed_rearing_RB,46,of 14510 visits the tuning scores; the species caught on 23 of them
+changed_rearing_SK,43,of 6596 visits the tuning scores; the species caught on 0 of them
+changed_rearing_ST,39,of 5662 visits the tuning scores; the species caught on 0 of them
+changed_rearing_WCT,1,of 1809 visits the tuning scores; the species caught on 1 of them
+md5_build/sites.rds,,39f751b174aea4a14eb0dc0d3e3b126d
+md5_build/fish.rds,,8cf273515ce2b692c3719130eac75b93
+md5_build/catch.rds,,a31fd7bbe2febbe31d70fc8f4cd3a161
+md5_build/passes.rds,,ef0edabb72156fe23b784f433cccce1b
+md5_build/pass_catch.rds,,ed9f261ddf151372a20b7eae41f13af1
+md5_build/catch_age.rds,,319a173b65024e06bae8b2d902ffa65b
+md5_build/pass_catch_age.rds,,054fe507e2eb94874f874722b8dddefd
+md5_build_hauls/sites.rds,,93650a8325ea35e81d28d531daabcc1d
+md5_build_hauls/fish.rds,,8cf273515ce2b692c3719130eac75b93
+md5_build_hauls/catch.rds,,a31fd7bbe2febbe31d70fc8f4cd3a161
+md5_build_hauls/passes.rds,,2d733a1df3bb51c9e8eb2bdb55d86c99
+md5_build_hauls/pass_catch.rds,,5df58ef3df3d426edc2752fb8c70de4b
+md5_build_hauls/catch_age.rds,,319a173b65024e06bae8b2d902ffa65b
+md5_build_hauls/pass_catch_age.rds,,3600638d38bae99f4b8c6dded3557dd8
+md5_derived/fdis_sites.csv,,081ef5be0c7d18a823d1f50277648076
+md5_derived_hauls/fdis_sites.csv,,1e8326087df378492df3b34ff83f52c0
+md5_data/fdis_split_hauls.csv,,69c9c6dd8320d79b150cf2c7ec6880e9
+md5_data/fdis_species_codes.csv,,81e1adc7e211313601a3e35056946fa5
+R,,R version 4.5.2 (2025-10-31)
+commit,,2f26856e39e4c5a28dd7a51d8c47d7c101352fd5
+command,,PLACE=KEEP BUILD_DIR=data/fdis/build_hauls Rscript scripts/0230-fdis-load.R
+command,,BUILD_DIR=data/fdis/build_hauls SITES_DIR=data/fdis/derived_hauls Rscript scripts/0240-fdis-evidence.R

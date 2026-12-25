@@ -5,8 +5,9 @@
 # WHY / DESIGN NOTES (research/fdis_export.md has the measurements behind each):
 #   - Source is the province-supplied FDIS export at s3://fresh-bc/fdis/ (as received; see its README.md).
 #   - GRAIN IS THE SITE VISIT (first three KEY parts). KEY is one row of visits.csv, meant as one electrofishing pass,
-#     and 5,748 of 53,018 site visits have 2-24 of them, passes of one method or of several (most visits above 8 rows are
-#     sweeps by several methods), so per-pass rows would weight those sites up to 24x. Catch and effort sum over passes.
+#     and 5,748 of 53,018 site visits have 2-24 of them, passes of one method or of several (most visits above 8 rows
+#     are sweeps by several methods), so per-pass rows would weight those sites up to 24x. Catch and effort sum over
+#     passes.
 #   - A HAUL TYPED IN ONCE PER SPECIES IS ONE PASS (#499): data/fdis_split_hauls.csv names the rows, read group by group
 #     (data-raw/fdis_split_hauls.R), and knw_fdis_hauls() joins them before the visit roll-up, so a visit's fishing time
 #     and area count each haul once and its passes are hauls. fish.rds and catch.rds are the same either way: fish.rds
@@ -76,12 +77,14 @@
 #                 passes.rds, pass_catch.rds, catch_age.rds, pass_catch_age.rds), writes those absent, keeps those
 #                 present with equal contents, refuses any that differ, and stops, with no database: the remedy for a build restored from the archive (0336
 #                 PULL=TRUE, which holds fish.rds but not catch.rds, the passes or the age tables), whose sites.rds and
-#                 reconcile.csv a full run would rewrite with a placement that need not reproduce (#246). Refused beside a
-#                 sites.rds whose passes, time or area these do not sum to: a build from before #499 needs HAULS=recorded
+#                 reconcile.csv a full run would rewrite with a placement that need not reproduce (#246). Refused beside
+#                 a sites.rds whose passes, time or area these do not sum to: a build from before #499 needs
+#                 HAULS=recorded
 #         PLACE=KEEP BUILD_DIR=<dir> Rscript scripts/0230-fdis-load.R   rebuilds everything that precedes placement and
 #                 takes each visit's placement from the published build's sites.rds in data/fdis/build (0336 PULL=TRUE),
-#                 with no database: how a change to effort or codes reaches the site table with no visit moved (#499, #246).
-#                 Writes to BUILD_DIR, never where it reads; fish.rds and catch.rds are copied where their contents equal
+#                 with no database: how a change to effort or codes reaches the site table with no visit moved (#499,
+#                 #246). Writes to BUILD_DIR, never where it reads; fish.rds and catch.rds are copied where their
+#                 contents equal
 #         HAULS=recorded   with any of these: each row of visits.csv is a pass, as before #499
 # ---------------------------------------------------------------------------
 suppressMessages({
@@ -630,9 +633,9 @@ if (place == "FALSE") {
 }
 
 # ---- place site visits on the network --------------------------------------
-# PLACE=KEEP takes each visit's placement from the published build instead of snapping it again, which need not land on the
-# same stream (#246). The visits, their points and their dates must be that build's, and what it adds to the site table
-# must be exactly the placement
+# PLACE=KEEP takes each visit's placement from the published build instead of snapping it again, which need not land on
+# the same stream (#246). The visits, their points and their dates must be that build's, and what it adds to the site
+# table must be exactly the placement
 cols_placed <- c("blue_line_key", "downstream_route_measure", "linear_feature_id", "distance_to_stream", "snap_method",
                  "snap_confirmed", "snap_moved", "nearest_distance_m", "ws50_checked", "flag_not_placed", "flag_far_snap",
                  "flag_ws50_mismatch", "gnis_name", "stream_order", "edge_type", "watershed_group_code",

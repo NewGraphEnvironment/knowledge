@@ -19,8 +19,9 @@
 #         bcfishobs.observations and whse_basemapping.fwa_stream_networks_sp (each blue line's top measure)
 # OUTPUT: scripts/logs/fdis/<yyyymmdd>_fdis_downstream_end_check[-<n>].txt
 # RUN:    Rscript data-raw/fdis_downstream_end_check.R   (from the repo root, on the published build: PULL=TRUE
-#         scripts/0336-archive.R restores sites.rds and fdis_sites.csv, and PLACE=FALSE scripts/0230-fdis-load.R adds
-#         catch.rds, which the archive does not hold; catch.rds is held to sites.rds by its species per site)
+#         scripts/0336-archive.R restores sites.rds and fdis_sites.csv, and HAULS=recorded PLACE=FALSE
+#         scripts/0230-fdis-load.R adds catch.rds, which the archive does not hold; catch.rds is held to
+#         sites.rds by its species per site)
 # ---------------------------------------------------------------------------
 suppressMessages({
   library(dplyr)
@@ -66,7 +67,7 @@ sp_sites <- strsplit(ifelse(is.na(sites$species_caught), "", sites$species_caugh
 off <- sites$site_visit[!mapply(setequal, lapply(sp_catch, unique), sp_sites)]
 if (length(off)) {
   stop(f_catch, "'s species disagree with ", f_sites, "'s species_caught at ", length(off), " sites (", off[1],
-       "...): remove it, then rebuild it with PLACE=FALSE scripts/0230-fdis-load.R")
+       "...): remove it, then rebuild it with HAULS=recorded PLACE=FALSE scripts/0230-fdis-load.R")
 }
 tab <- utils::read.csv(f_table, colClasses = c(site_visit = "character"))
 say("FDIS downstream-end check (knowledge#23, move 6), %s UTC.", format(Sys.time(), "%Y-%m-%d %H:%M", tz = "UTC"))

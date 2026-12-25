@@ -117,33 +117,33 @@ changes. The published build and `knowledge/fdis/v3` are left as they are: nothi
 
 ## Phase 4: The corrected site table, for move 65
 
-- [ ] `HAULS=recorded PLACE=FALSE 0230` on the restored build writes nothing and finds every file equal, and gives the
+- [x] `HAULS=recorded PLACE=FALSE 0230` on the restored build writes nothing and finds every file equal, and gives the
       `passes.rds` kept in Phase 1
-- [ ] `PLACE=KEEP BUILD_DIR=data/fdis/build_hauls Rscript scripts/0230-fdis-load.R`, then `0240` with that `BUILD_DIR` and
+- [x] `PLACE=KEEP BUILD_DIR=data/fdis/build_hauls Rscript scripts/0230-fdis-load.R`, then `0240` with that `BUILD_DIR` and
       `SITES_DIR=data/fdis/derived_hauls`
-- [ ] `data-raw/fdis_hauls_check.R`, corrected against published: the same 51,587 visits, and every column
+- [x] `data-raw/fdis_hauls_check.R`, corrected against published: the same 51,587 visits, and every column
       identical but `n_pass`, `fishing_time_s`, `area_m2` and `blocks_absence_of`; `n_pass`, time and area differ on the listed visits alone; `blocks_absence_of` differs only where a visit
       caught `SP`, `AF`, `WF`, `TR` or `SLV`; `fish.rds` and `catch.rds` byte-identical; `data/fdis_evidence.csv`,
       `data/fdis_summary_ch_bt.csv`, `data/fdis_maturity_check.csv` and `data/fdis_repeat_surveys.csv` unchanged in git
       (all but the last move if brook trout joins `char`, with `data/fiss_evidence.csv` through `0250`)
-- [ ] It also adds up the effort removed from the list and `visits.csv` alone, without the load's code, and stops where that
+- [x] It also adds up the effort removed from the list and `visits.csv` alone, without the load's code, and stops where that
       differs from the difference between the two site tables
-- [ ] The same script reports what the retune will feel: visits changed on link's segments, on the stream branch within the
+- [x] The same script reports what the retune will feel: visits changed on link's segments, on the stream branch within the
       fished-area limits, and per species; it scores nothing
-- [ ] Commit its ledger under `scripts/logs/fdis/`: md5s, R version, counts, the commands
+- [x] Commit its ledger under `scripts/logs/fdis/`: md5s, R version, counts, the commands
 
 ## Phase 5: Say it where it is read
 
-- [ ] `research/fdis_export.md`: a short section on hauls entered once per species (what was read, how many, the effort
+- [x] `research/fdis_export.md`: a short section on hauls entered once per species (what was read, how many, the effort
       removed, the false joins expected, the 91 same-species groups and the no-fish rows left alone), the code table's row, and that the published
       build and v3 predate both changes. Merge `main` first if PR #514 has landed
-- [ ] Text that becomes false: "one method number and haul" for a pass (`scripts/0299-fdis-publish.R`, `data/fdis_README.md`,
+- [x] Text that becomes false: "one method number and haul" for a pass (`scripts/0299-fdis-publish.R`, `data/fdis_README.md`,
       `R/fdis_passes.R`), and the advice to run plain `PLACE=FALSE 0230` on a restored build, which now needs
       `HAULS=recorded` (`0240`, `0336`, `R/archive.R`, `data-raw/fdis_downstream_end_check.R`, `scripts/README.md`, `CLAUDE.md`)
-- [ ] `scripts/README.md` (`PLACE=KEEP`, `HAULS`, `BUILD_DIR`, the recipe) and `CLAUDE.md` (the list, the modes, the token),
+- [x] `scripts/README.md` (`PLACE=KEEP`, `HAULS`, `BUILD_DIR`, the recipe) and `CLAUDE.md` (the list, the modes, the token),
       `NEWS.md` under the development heading
-- [ ] `lintr`, `devtools::document()`, `pkgdown::check_pkgdown()`, the whole suite, `R CMD check`'s data and docs parts
-- [ ] #491's body: the recipe, the ledger's path and md5s; that its evidence build runs with `BUILD_DIR`; that `0299` needs a
+- [x] `lintr`, `devtools::document()`, `pkgdown::check_pkgdown()`, the whole suite, `R CMD check`'s data and docs parts
+- [x] #491's body: the recipe, the ledger's path and md5s; that its evidence build runs with `BUILD_DIR`; that `0299` needs a
       new version for it, since `fdis_passes` gains a column, and today reads only `data/fdis/derived` and takes only v2 or v3; and that `inst/method/pipeline.csv`'s first step gains the
       haul rule when the corrected build is the published one
 
@@ -153,7 +153,7 @@ changes. The published build and `knowledge/fdis/v3` are left as they are: nothi
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

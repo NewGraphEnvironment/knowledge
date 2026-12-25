@@ -23,13 +23,14 @@ the catch to the joined pass.
 One row of the FDIS export's \code{visits.csv} is meant to be one electrofishing pass. Some crews entered a haul once per
 species caught, so its fishing time and fished area repeat on every row, a visit's sum counts them several times, and
 its rows read as repeat passes that never happened (#499). This joins the rows a tracked list names
-(\code{data/fdis_split_hauls.csv}, read group by group; \code{data-raw/fdis_split_hauls.R} finds the groups) into one pass each.
+(\code{data/fdis_split_hauls.csv}, read group by group; \code{data-raw/fdis_split_hauls.R} finds the groups) into one pass
+each.
 }
 \details{
 A joined pass is the row the list's \code{haul} names, with its time and area counted once. The rows of a haul must be one
-visit's and agree on method, date, fishing time and fished length and width: equal, or missing on every row. A row that
-caught nothing is never part of a haul, since it may be a pass of its own. Rows the list reads otherwise (\code{haul} blank)
-and rows it does not name are left as they are.
+visit's and agree on method, date, fishing time and fished length and width: equal, or missing on every row. A row
+that caught nothing is never part of a haul, since it may be a pass of its own. Rows the list reads otherwise (\code{haul}
+blank) and rows it does not name are left as they are.
 }
 \examples{
 # one haul of 300 s, typed in once for each of two species, then a second pass

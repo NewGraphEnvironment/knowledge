@@ -23,9 +23,11 @@
 #   - THE LIST WINS. It is seeded once (no file present) and then read and edited by hand; `reason` says why a group
 #     departs from its shape's reading, and the log marks each such group.
 #
-# INPUT:  data/fdis/2020-11-16/{visits,counts}.csv, data/fdis/2022-03-22-ef-export/*.csv (0230 syncs and md5-checks them),
+# INPUT:  data/fdis/2020-11-16/{visits,counts}.csv, data/fdis/2022-03-22-ef-export/*.csv (0230 syncs and md5-checks
+#         them),
 #         data/fdis_species_codes.csv, data/fdis_repeat_surveys.csv (the visits 0230 drops)
-# OUTPUT: scripts/logs/fdis/<yyyymmdd>_fdis_split_hauls[-<n>].csv, one row per group, and the same name .txt, the counts;
+# OUTPUT: scripts/logs/fdis/<yyyymmdd>_fdis_split_hauls[-<n>].csv, one row per group, and the same name .txt, the
+#         counts;
 #         data/fdis_split_hauls.csv, only where it is absent
 # CHECKS: stops, writing nothing, where a candidate row is not in the list, a listed KEY is not in the export or in no
 #         group, or a row's shape or haul is not its group's
@@ -78,7 +80,8 @@ run_repeats <- function(x) {
   k <- seq_len(length(s) %/% 2)
   any(vapply(k[k > 1 & length(s) %% k == 0], function(i) identical(s, rep(s[seq_len(i)], length(s) / i)), TRUE))
 }
-# the visit's rows outside a group: is one of the group's species alone on a row at another time, or do they hold several?
+# the visit's rows outside a group: is one of the group's species alone on a row at another time, or do they hold
+# several?
 others_of <- function(sv, keys) visits[visits$site_visit == sv & !visits$KEY %in% keys, ]
 
 timed <- visits |> filter(!is.na(time_s), time_s > 0, time_s < sentinel)
@@ -87,7 +90,8 @@ groups <- grouped |>
   summarise(agency = first(agency), year = first(year), hauls = paste(haul_no, collapse = ","), n_rows = n(),
             consecutive = all(diff(haul_no) == 1), n_species = n_distinct(unlist(species)),
             repeated = anyDuplicated(unlist(species)) > 0,
-            measured_on_first = length(measured[[1]]) > 1 && all(lengths(measured)[-1] == 0), several = any(lengths(species) > 1),
+            measured_on_first = length(measured[[1]]) > 1 && all(lengths(measured)[-1] == 0),
+            several = any(lengths(species) > 1),
             run_twice = run_repeats(species), counted_on_rows = txt(species), measured_on_rows = txt(measured),
             lengths_m = paste(unique(length_m), collapse = "/"), widths_m = paste(unique(width_m), collapse = "/"),
             keys = list(KEY), all_species = list(unique(unlist(species))), .groups = "drop") |>
@@ -108,8 +112,9 @@ groups <- groups |>
   ungroup()
 o <- Map(others_of, groups$site_visit, groups$keys)
 groups$n_other_rows <- vapply(o, nrow, 1L)
-groups$alone_elsewhere <- mapply(function(x, sp) any(lengths(x$species) == 1 & unlist(lapply(x$species, `[`, 1)) %in% sp),
-                                 lapply(o, \(x) x[lengths(x$species) > 0, ]), groups$all_species)
+with_fish <- lapply(o, \(x) x[lengths(x$species) > 0, ])
+alone <- function(x, sp) any(lengths(x$species) == 1 & unlist(lapply(x$species, `[`, 1)) %in% sp)
+groups$alone_elsewhere <- mapply(alone, with_fish, groups$all_species)
 groups$several_elsewhere <- vapply(o, \(x) any(lengths(x$species) > 1), TRUE)
 
 # the reading by shape, with its reason
@@ -163,11 +168,15 @@ if (length(unread)) stop("rows of a candidate group that ", f_list, " does not l
 extra <- setdiff(listed$KEY, rows$KEY)
 if (length(extra)) stop("listed KEYs in no candidate group: ", said(extra))
 j <- rows |> inner_join(listed, by = "KEY", suffix = c("", "_list"))
-if (!all(j$reading %in% c("one_haul", "passes", "unsure"))) stop(f_list, " has a reading outside one_haul, passes, unsure")
+if (!all(j$reading %in% c("one_haul", "passes", "unsure"))) {
+  stop(f_list, " has a reading outside one_haul, passes, unsure")
+}
 off <- j$KEY[j$shape != j$shape_list | j$site_visit != j$site_visit_list | is.na(j$reason) |
                !mapply(identical, j$haul, ifelse(j$reading == "one_haul", j$first, NA_character_))]
 if (length(off)) stop("listed rows whose visit, shape or haul is not their group's, or with no reason: ", said(off))
-one <- j |> group_by(first) |> summarise(n = n_distinct(reading, reason), reading = first(reading), reason = first(reason))
+one <- j |>
+  group_by(first) |>
+  summarise(n = n_distinct(reading, reason), reading = first(reading), reason = first(reason))
 if (any(one$n > 1)) stop("a group with two readings or reasons: ", said(one$first[one$n > 1]))
 groups$first <- vapply(groups$keys, `[`, "", 1)
 groups <- groups |>
@@ -175,11 +184,13 @@ groups <- groups |>
   mutate(departs = reading != rule_reading, extra_s = (n_rows - 1) * time_s)
 
 # ---- log -------------------------------------------------------------------
-out <- .knw_free_path(file.path("scripts/logs/fdis", paste0(format(Sys.time(), "%Y%m%d", tz = "UTC"), "_fdis_split_hauls.csv")))
+out <- .knw_free_path(file.path("scripts/logs/fdis",
+                                paste0(format(Sys.time(), "%Y%m%d", tz = "UTC"), "_fdis_split_hauls.csv")))
 groups |>
   arrange(shape, site_visit, method, time_s) |>
   select(site_visit, agency, year, method, time_s, hauls, n_rows, shape, counted_on_rows, measured_on_rows, lengths_m,
-         widths_m, measured_on_first, no_fish_hauls, groups_in_visit, n_other_rows, alone_elsewhere, several_elsewhere, extra_s,
+         widths_m, measured_on_first, no_fish_hauls, groups_in_visit, n_other_rows, alone_elsewhere,
+         several_elsewhere, extra_s,
          rule_reading, reading, departs, reason) |>
   write_csv(out, na = "")
 counts_of <- function(x) {
@@ -191,22 +202,26 @@ each <- groups |> filter(shape == "one_species_each")
 every_row_fish <- each |> filter(is.na(no_fish_hauls))
 lines <- c(
   "Rows of kept FDIS visits that share a method and a fishing time, with fish on each and two or more species (#499)",
-  "extra_s: the seconds counted more than once if the group is one haul; extra_s_same_area: where length and width agree",
+  paste("extra_s: the seconds counted more than once if the group is one haul;",
+        "extra_s_same_area: where length and width agree"),
   "", capture.output(print(as.data.frame(counts_of(group_by(groups, shape))), row.names = FALSE)),
-  "", "By reading:", capture.output(print(as.data.frame(counts_of(group_by(groups, reading, shape))), row.names = FALSE)),
-  "", sprintf("one_species_each with fish on every row at that time (#499's count): %d groups, %d visits, %d rows, %.0f s",
+  "", "By reading:",
+  capture.output(print(as.data.frame(counts_of(group_by(groups, reading, shape))), row.names = FALSE)),
+  "",
+  sprintf("one_species_each with fish on every row at that time (#499's count): %d groups, %d visits, %d rows, %.0f s",
               nrow(every_row_fish), n_distinct(every_row_fish$site_visit), sum(every_row_fish$n_rows),
               sum(every_row_fish$extra_s)),
   sprintf("  the rest have a no-fish row at the same time: %s",
           paste(unique(each$site_visit[!is.na(each$no_fish_hauls)]), collapse = ", ")),
   sprintf("groups holding the same species on every row, not listed: %d", n_same_species),
-  sprintf("visits with a no-fish row at the same time as a row with fish, left as recorded: %d (%d where one row holds fish)",
+  sprintf(paste("visits with a no-fish row at the same time as a row with fish, left as recorded: %d",
+                "(%d where one row holds fish)"),
           n_distinct(no_fish_row$site_visit),
           n_distinct(setdiff(no_fish_row$site_visit, grouped$site_visit))),
   sprintf("one_haul groups whose measured fish, of two or more species, all sit on the first row: %d",
           sum(groups$reading == "one_haul" & groups$measured_on_first)),
   "", "Read otherwise than by shape:",
-  sprintf("  %s (%s): %s", groups$site_visit, groups$counted_on_rows, paste0(groups$reading, ", ", groups$reason))[groups$departs]
+  sprintf("  %s (%s): %s, %s", groups$site_visit, groups$counted_on_rows, groups$reading, groups$reason)[groups$departs]
 )
 writeLines(lines, sub("\\.csv$", ".txt", out))
 cat(lines, sep = "\n")

@@ -99,3 +99,14 @@ mandate; the merge stays with me.
   bundle rebuilt
 - Commits: 6918fbb8, and the one that adds this entry
 - Next: Phase 4, `data-raw/fdis_hauls_check.R`
+
+## Phase 4, 2026-12-24
+- Completed: the corrected build beside the published one, and `data-raw/fdis_hauls_check.R`, which stops on each of four planted
+  changes; the recorded-rows load still gives the published passes
+- Commits: 2f26856e, and the one that adds this entry (the ledger)
+
+## Phase 5, 2026-12-24
+- Completed: research, READMEs, `CLAUDE.md`, `NEWS.md`, the advice on a restored build, #491's body. Suite 3,853 expectations,
+  0 failed, 3 skipped; `R CMD check` (no tests or vignettes) OK; pkgdown and the public sweep clean
+- Commits: the one that adds this entry
+- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`

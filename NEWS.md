@@ -1,3 +1,7 @@
+# knowledge (development version)
+
+* The FDIS load counts a haul once where a crew typed it in once per species (#512: #499, #277). Those rows repeat the haul's fishing time and area, so a visit's effort was summed several times and its rows read as repeat passes. `data/fdis_split_hauls.csv` lists the 152 groups of rows that look that way, each read as one haul, repeat passes or unsure, and `knw_fdis_hauls()` joins the 95 read as one haul: 82 visits lose 147,341 s of fishing time in all. An unidentified fish now blocks the absence of every species it could have been: brook trout, mountain whitefish, Dolly Varden and any species in no list as well as the tuned ones, whose rows do not change. `0230` can rebuild its tables on the published placement with no database (`PLACE=KEEP`), and load the rows as before (`HAULS=recorded`). The published habitat definitions and `knowledge/fdis/v3` are unchanged: they take the correction at the next retune.
+
 # knowledge 0.21.4
 
 * The outcomes article's table of tuned definitions and the methodology article's table of close calls print each habitat definition in a short form, such as "≥ 0.35 m³/s, ≤ 10.5 %", with a paragraph under the table saying how to read it (#500). A definition used to run to many short lines: on a desktop page the outcomes table's rows now stand 509 px tall where they stood 821 px. The methodology article's table of settings can be filtered by any column and downloaded. All three are built with [`chef`](https://github.com/NewGraphEnvironment/chef), now a suggested package.

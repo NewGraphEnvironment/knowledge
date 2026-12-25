@@ -3,12 +3,13 @@
 #' One row of the FDIS export's `visits.csv` is meant to be one electrofishing pass. Some crews entered a haul once per
 #' species caught, so its fishing time and fished area repeat on every row, a visit's sum counts them several times, and
 #' its rows read as repeat passes that never happened (#499). This joins the rows a tracked list names
-#' (`data/fdis_split_hauls.csv`, read group by group; `data-raw/fdis_split_hauls.R` finds the groups) into one pass each.
+#' (`data/fdis_split_hauls.csv`, read group by group; `data-raw/fdis_split_hauls.R` finds the groups) into one pass
+#' each.
 #'
 #' A joined pass is the row the list's `haul` names, with its time and area counted once. The rows of a haul must be one
-#' visit's and agree on method, date, fishing time and fished length and width: equal, or missing on every row. A row that
-#' caught nothing is never part of a haul, since it may be a pass of its own. Rows the list reads otherwise (`haul` blank)
-#' and rows it does not name are left as they are.
+#' visit's and agree on method, date, fishing time and fished length and width: equal, or missing on every row. A row
+#' that caught nothing is never part of a haul, since it may be a pass of its own. Rows the list reads otherwise (`haul`
+#' blank) and rows it does not name are left as they are.
 #'
 #' @param passes `data.frame`, one row per export row: `KEY`, `site_visit`, `method_number`, `date`, `fishing_time_s`,
 #'   `fished_length_m`, `fished_width_m`; any other column is carried from the row `haul` names.

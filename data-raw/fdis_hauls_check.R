@@ -1,19 +1,20 @@
 # data-raw/fdis_hauls_check.R
 # ---------------------------------------------------------------------------
-# The corrected site table (#499, #277) against the published build: what moved, that nothing else did, and what a retune on
-# it would read differently. It scores nothing.
+# The corrected site table (#499, #277) against the published build: what moved, that nothing else did, and what a
+# retune on it would read differently. It scores nothing.
 #
-# WHY: 0230 joins the hauls typed in once per species (data/fdis_split_hauls.csv) and data/fdis_species_codes.csv lets an
-# unidentified fish block more species. Both reach sites.rds only at the next evidence build, so the corrected build is made
-# beside the published one, on its placement (PLACE=KEEP), and held to it here:
-#   - the same visits; every column identical but n_pass, fishing_time_s, area_m2 and blocks_absence_of; the first three on
-#     visits with a haul in the list alone, and blocks_absence_of only where a visit caught a code whose list changed
+# WHY: 0230 joins the hauls typed in once per species (data/fdis_split_hauls.csv) and data/fdis_species_codes.csv lets
+# an unidentified fish block more species. Both reach sites.rds only at the next evidence build, so the corrected build
+# is made beside the published one, on its placement (PLACE=KEEP), and held to it here:
+#   - the same visits; every column identical but n_pass, fishing_time_s, area_m2 and blocks_absence_of; the first three
+#     on visits with a haul in the list alone, and blocks_absence_of only where a visit caught a code whose list changed
 #   - the effort removed, added up again from the list and visits.csv alone, without the load's code
 #   - fish.rds and catch.rds byte for byte, and the tracked tables 0240 writes unchanged in git
 #   - what the tuning reads: visits changed on link's segments, those on the stream branch within the fished-area limits
 #     before and after, and per species the ones in its range with no block, with fish or not
 #
-# INPUT:  data/fdis/build and data/fdis/derived, the published build (0336 PULL=TRUE), its md5s held to the grade record's;
+# INPUT:  data/fdis/build and data/fdis/derived, the published build (0336 PULL=TRUE), its md5s held to the grade
+#         record's;
 #         BUILD_DIR (data/fdis/build_hauls) and SITES_DIR (data/fdis/derived_hauls), the corrected one, from
 #           PLACE=KEEP BUILD_DIR=data/fdis/build_hauls Rscript scripts/0230-fdis-load.R
 #           BUILD_DIR=data/fdis/build_hauls SITES_DIR=data/fdis/derived_hauls Rscript scripts/0240-fdis-evidence.R
@@ -52,7 +53,9 @@ for (f in c("fish.rds", "catch.rds")) {
 }
 
 # ---- what moved, and only where it may ---------------------------------------
-if (!identical(names(was), names(now)) || !identical(was$site_visit, now$site_visit)) stop("the visits or columns moved")
+if (!identical(names(was), names(now)) || !identical(was$site_visit, now$site_visit)) {
+  stop("the visits or columns moved")
+}
 effort <- c("n_pass", "fishing_time_s", "area_m2")
 moved_cols <- names(was)[!mapply(identical, was, now)]
 if (!setequal(moved_cols, c(effort, "blocks_absence_of"))) stop("columns moved: ", paste(moved_cols, collapse = ", "))
@@ -67,7 +70,9 @@ codes <- read_csv("data/fdis_species_codes.csv", col_types = cols(.default = "c"
 changed_codes <- c("SP", "AF", "WF", "TR", "SLV")
 caught <- readRDS(file.path(build_now, "catch.rds"))
 with_code <- unique(caught$site_visit[caught$species_code %in% changed_codes])
-if (length(setdiff(was$site_visit[moved$blocks_absence_of], with_code))) stop("blocks_absence_of moved with no changed code")
+if (length(setdiff(was$site_visit[moved$blocks_absence_of], with_code))) {
+  stop("blocks_absence_of moved with no changed code")
+}
 # and everything named before is still named
 kept_blocks <- mapply(function(a, b) !length(setdiff(a, b)), strsplit(was$blocks_absence_of, ";"),
                       strsplit(now$blocks_absence_of, ";"))
@@ -118,10 +123,12 @@ for (f in c("visits_link", "visits_species")) {
   }
 }
 # the visits as the tables hold them, then with the corrected effort; the population is the tuning's own code
-# (.tune_base(), .tune_population()), on the edge types and fished-area limits it runs with. Both areas are read from the
-# builds, since the table's went through a CSV
+# (.tune_base(), .tune_population()), on the edge types and fished-area limits it runs with. Both areas are read from
+# the builds, since the table's went through a CSV
 on_link <- match(vl$site_visit, now$site_visit)
-if (!identical(as.numeric(vl$n_pass), as.numeric(was$n_pass[on_link]))) stop("visits_link.csv is not the published build's")
+if (!identical(as.numeric(vl$n_pass), as.numeric(was$n_pass[on_link]))) {
+  stop("visits_link.csv is not the published build's")
+}
 changed <- vl$site_visit[moved$n_pass[on_link]]
 area <- as.numeric(strsplit(settings$value[settings$key == "area_range"], ";")[[1]])
 edge_stream <- eval(formals(knw_tune_run)$edge_stream)
@@ -143,7 +150,8 @@ for (sp in sort(knw_species())) {
 
 # ---- record ------------------------------------------------------------------
 for (d in c(build_was, build_now)) {
-  for (f in c("sites.rds", "fish.rds", "catch.rds", "passes.rds", "pass_catch.rds", "catch_age.rds", "pass_catch_age.rds")) {
+  for (f in c("sites.rds", "fish.rds", "catch.rds", "passes.rds", "pass_catch.rds", "catch_age.rds",
+              "pass_catch_age.rds")) {
     add(paste0("md5_", basename(d), "/", f), NA, md5(file.path(d, f)))
   }
 }
@@ -151,11 +159,12 @@ add("md5_derived/fdis_sites.csv", NA, md5(file.path(derived_was, "fdis_sites.csv
 add(paste0("md5_", basename(derived_now), "/fdis_sites.csv"), NA, md5(file.path(derived_now, "fdis_sites.csv")))
 for (f in c("data/fdis_split_hauls.csv", "data/fdis_species_codes.csv")) add(paste0("md5_", f), NA, md5(f))
 add("R", NA, R.version.string)
+dirty <- system2("git", c("status", "--porcelain", "--", "R", "scripts/*.R", "data-raw", "data"), stdout = TRUE)
 add("commit", NA, paste0(system2("git", c("rev-parse", "HEAD"), stdout = TRUE),
-                         if (length(system2("git", c("status", "--porcelain", "--", "R", "scripts/*.R", "data-raw", "data"),
-                                            stdout = TRUE))) " with uncommitted changes"))
+                         if (length(dirty)) " with uncommitted changes"))
 add("command", NA, "PLACE=KEEP BUILD_DIR=data/fdis/build_hauls Rscript scripts/0230-fdis-load.R")
-add("command", NA, "BUILD_DIR=data/fdis/build_hauls SITES_DIR=data/fdis/derived_hauls Rscript scripts/0240-fdis-evidence.R")
+add("command", NA,
+    "BUILD_DIR=data/fdis/build_hauls SITES_DIR=data/fdis/derived_hauls Rscript scripts/0240-fdis-evidence.R")
 log <- bind_rows(log)
 out <- .knw_free_path(file.path("scripts/logs/fdis", paste0(format(Sys.time(), "%Y%m%d", tz = "UTC"),
                                                             "_fdis_hauls_check.csv")))
