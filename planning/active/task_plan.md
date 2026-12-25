@@ -198,16 +198,16 @@ public repo: the file and the umbrella bodies will be scanned before writing.
 - [x] Edit five issue bodies, each scanned first as `umbrella_<N>.md`: #482 (in move 73 with #521; what is left is the 13 groups), #491 (its members table gains #520, and its opening says moves 68 and 69 have
   merged), #520 (joined move 65; closes at #303's pick report if that comes first), #521 (in move 73, with the umbrella) and #527 (move 74, its own umbrella, wet 0.15.0
   the release it needs)
-- [ ] `/code-check` after the last edit to `planning/backlog.md` and before step 8, whose commit deletes the frozen set, go
+- [x] `/code-check` after the last edit to `planning/backlog.md` and before step 8, whose commit deletes the frozen set, go
   stamp and drafts; after any fix rerun coverage, scan, tick and lanes (Plan review)
-- [ ] Step 8 on this branch, never the default branch: `prwaits` and `unwait`, then commit `planning/backlog.md`
+- [x] Step 8 on this branch, never the default branch: `prwaits` and `unwait`, then commit `planning/backlog.md`
   ("Backlog pass: 2 moves, 2 batches, 0 closures"); the push is the branch's, through `/gh-pr-push`
 - [ ] `/planning-archive`, then `/gh-pr-push`, the PR body carrying `Closes #528`, outside any code span
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the coverage, tick, lanes and model checks of steps 5 and 7 are the tests)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] Tests pass (no code changes; the coverage, tick, lanes and model checks of steps 5 and 7 are the tests)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 

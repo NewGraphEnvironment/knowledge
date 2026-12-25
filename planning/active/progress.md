@@ -113,3 +113,5 @@ mandate; the merge stays with me.
   records in the wrong set; batch 86 ran unattended. #520, #303, #491 and #529 corrected
 - Round 4 (61 sentences enumerated): three findings, two inside round 3's fix, all confirmed; batch 92's passage on #482's groups
   cut back to what is checked, and #529 and #482 with it
+- Round 5 (47 sentences enumerated): clean. Six reviewers over five rounds; the loop ended on the enumeration
+- Next: `/planning-archive`, `/gh-pr-push`
