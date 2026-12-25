@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.21.5
 
 - The central Zotero library holds one record for each of 23 works it
   held two or three times, and the record of the Missinka River fish
