@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.22.1
 
 - The upper Fraser coho records now carry a rule for which watershed
   groups `link` models coho in
