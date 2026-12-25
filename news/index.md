@@ -1,5 +1,22 @@
 # Changelog
 
+## knowledge (development version)
+
+- The central Zotero library holds one record for each of 23 works it
+  held two or three times, and the record of the Missinka River fish
+  inventory holds that report instead of a lake inventory from the same
+  project
+  ([\#477](https://github.com/NewGraphEnvironment/knowledge/issues/477),
+  [\#482](https://github.com/NewGraphEnvironment/knowledge/issues/482)).
+  No citation key changed. `data/zotero_duplicate_groups.csv` gives the
+  verdict on each of the 39 groups of look-alike records a search store
+  reads, and `data-raw/zotero_duplicate_groups.py` lists them; the other
+  67 groups are
+  [\#521](https://github.com/NewGraphEnvironment/knowledge/issues/521).
+- `0270` finds linked Zotero files through the profile Zotero marks as
+  default, where it took the first profile in the folder
+  ([\#484](https://github.com/NewGraphEnvironment/knowledge/issues/484)).
+
 ## knowledge 0.21.4
 
 - The outcomes article’s table of tuned definitions and the methodology
