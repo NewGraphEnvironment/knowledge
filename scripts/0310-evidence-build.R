@@ -128,6 +128,12 @@ is_default_dir <- local({
 if (is_default_dir && nzchar(.knw_evidence_tag(dir_out))) {
   stop("EVIDENCE_DIR=", dir_out, " is the default directory by another name: write it as ", .knw_evidence_dir_default)
 }
+# another build of 0230's (#499) writes its evidence elsewhere: the default directory holds the published build's
+build <- Sys.getenv("BUILD_DIR", "data/fdis/build")
+if (is_default_dir && !.knw_same_dir(build, "data/fdis/build")) {
+  stop("BUILD_DIR is a build of its own (", build, "): set EVIDENCE_DIR to a directory of its own, since ",
+       .knw_evidence_dir_default, " holds the evidence of data/fdis/build")
+}
 pg <- function() {
   tryCatch(DBI::dbConnect(RPostgres::Postgres(), bigint = "numeric"),
            error = function(e) stop("database unreachable (PG* environment variables): ", conditionMessage(e)))
@@ -190,7 +196,6 @@ if ("species" %in% dbGetQuery(conn, "SELECT column_name FROM information_schema.
 
 # ---- visits: quality, species -----------------------------------------------------
 # BUILD_DIR names another build of 0230's (#499); the ledger says which, and its md5s follow
-build <- Sys.getenv("BUILD_DIR", "data/fdis/build")
 add("info", "build_dir", 0, .knw_path_rel(build))
 sites <- readRDS(file.path(build, "sites.rds"))
 catch <- readRDS(file.path(build, "catch.rds"))

@@ -152,7 +152,7 @@ area repeat on every row, and a visit's sums count them several times. Visit `15
 
 - **How they were found:** 152 groups of rows on kept visits share a method and a fishing time, hold fish on each row and two or
   more species between them. Equal time does not settle it: 92 further groups hold the same species on every row, which is what
-  repeat passes look like, and stay as recorded. Settings and clock times are equal in both kinds.
+  repeat passes look like, and stay as recorded. Settings and clock times are equal in nearly every group of both kinds.
 - **How they were read:** by what the rows hold, then group by group. One species a row is one haul; a row of several species, one
   of which comes again on another row, is a series of passes. `data/fdis_split_hauls.csv` gives each row's reading and its reason:
 

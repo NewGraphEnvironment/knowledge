@@ -58,6 +58,13 @@ knw_run_ledger <- function(tune_dir, log_dir = "scripts/logs/habitat") {
   sub("(.)/(\\.)?$", "\\1", x)
 }
 
+# whether two paths name one directory, however each is spelled (a trailing separator, `..`, a link, another case on a
+# disk that ignores it): normalizePath() asks the filesystem. A path that does not exist is compared as spelled
+.knw_same_dir <- function(a, b) {
+  key <- function(x) .knw_path_key(normalizePath(.knw_path_key(x), mustWork = FALSE))
+  identical(key(a), key(b))
+}
+
 # a path as it is written into a ledger, a summary or a log, all of which become tracked files: relative to the working
 # directory (the repo root) when it lies inside it, else with the home directory as `~`, so no home path is published
 .knw_path_rel <- function(x) {

@@ -167,7 +167,7 @@ message("Cache verified: ", nrow(manifest), " files match MANIFEST.md5")
 dir.create(build, showWarnings = FALSE)
 if (place == "KEEP") {
   # the placement read is the published build's: the ledger the published grades name, never the newest one on disk
-  if (normalizePath(build) == normalizePath(build_published, mustWork = FALSE)) {
+  if (.knw_same_dir(build, build_published)) {
     stop("PLACE=KEEP reads the placement from ", build_published, ": set BUILD_DIR to another directory to write to")
   }
   f_placed <- file.path(build_published, c("sites.rds", "reconcile.csv", "fish.rds", "catch.rds"))
@@ -183,6 +183,16 @@ if (place == "KEEP") {
       stop(build_published, "/", f, ".rds is not the published build's (", keep_ledger, "): restore it with PULL=TRUE ",
            "scripts/0336-archive.R")
     }
+  }
+  # reconcile.csv, whose snap limits and excluded lines are carried over: the one archived with this sites.rds
+  arch <- read_csv("data/archive_index.csv", col_types = cols(.default = "c"))
+  md5_placed <- function(f) unname(tools::md5sum(file.path(build_published, f)))
+  archived_in <- function(f) {
+    arch$evidence_id[arch$source %in% file.path(build_published, f) & arch$source_md5 %in% md5_placed(f)]
+  }
+  if (!any(archived_in("reconcile.csv") %in% archived_in("sites.rds"))) {
+    stop(build_published, "/reconcile.csv is not the one archived with its sites.rds (data/archive_index.csv): restore ",
+         "it with PULL=TRUE scripts/0336-archive.R")
   }
 }
 
@@ -249,7 +259,13 @@ fish_keys <- unique(c(counts$KEY[!counts$species_code %in% c(zero_catch_codes, n
 n_rows_in <- nrow(passes)
 pass_key <- function(key) key
 if (hauls_as == "joined") {
-  hauls <- knw_fdis_hauls(passes, read_csv("data/fdis_split_hauls.csv", col_types = cols(.default = "c")), fish_keys)
+  split_hauls <- read_csv("data/fdis_split_hauls.csv", col_types = cols(.default = "c"))
+  odd <- split_hauls$KEY[!(split_hauls$reading %in% "one_haul") == !is.na(split_hauls$haul)]
+  if (length(odd)) {
+    stop("data/fdis_split_hauls.csv: ", length(odd), " rows (", odd[1], "...) name a haul and are not read as one, or ",
+         "are and name none: edit both, then rerun data-raw/fdis_split_hauls.R")
+  }
+  hauls <- knw_fdis_hauls(passes, split_hauls, fish_keys)
   n_hauls_joined <- sum(hauls$passes$n_rows > 1)
   passes <- hauls$passes
   # a catch row on a KEY with no visits.csv row stays on it

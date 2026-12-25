@@ -25,7 +25,7 @@ changes. The published build and `knowledge/fdis/v3` are left as they are: nothi
 
 - **A split haul is named in a tracked list, not found by a rule** (`data/fdis_split_hauls.csv`). Equal time does not
   settle it: 91 groups have equal times and the same species on every row, as a real repeat series can, and the
-  electrofisher settings and clock times are equal in both kinds. This follows `data/fiss_seen_rows.csv`, which is also
+  electrofisher settings and clock times are equal in nearly every group of both kinds. This follows `data/fiss_seen_rows.csv`, which is also
   read row by row.
 - **Rows joined into one haul must agree on method, time, length and width.** The load stops where a listed haul's rows do
   not, so the 4 strict groups and 3 wider ones whose length or width differ stay as recorded. Agree means equal, or

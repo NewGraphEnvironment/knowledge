@@ -103,7 +103,7 @@ STC,Spottail Shiner,fish,,,
 SU,Sucker (General),fish,,,
 TC,Tench,fish,,,
 TP,Trout-perch,fish,,,
-TR,Unidentifiable Trout - only fry <70mm in length ,fish,,RB;ST;WCT;char;EB,"Unidentifiable trout fry < 70 mm: conservatively blocks a char, brook trout, rainbow, steelhead or cutthroat absence claim (field ID of small salmonid fry is unreliable); a judgement call"
+TR,Unidentifiable Trout - only fry <70mm in length ,fish,,RB;ST;WCT;char;EB,"Unidentifiable trout fry < 70 mm: conservatively blocks a char, brook trout, rainbow, steelhead or westslope cutthroat absence claim (field ID of small salmonid fry is unreliable); a judgement call"
 TSB,Threespine Stickleback,fish,,,
 UDC,Umatilla Dace,fish,,,
 WCT,Westslope (Yellowstone) Cutthroat Trout,fish,,,

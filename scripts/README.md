@@ -452,7 +452,8 @@ and maturity, per-pass effort, measured channel width and gradient, and explicit
   BUILD_DIR=data/fdis/build_hauls SITES_DIR=data/fdis/derived_hauls Rscript scripts/0240-fdis-evidence.R
   Rscript data-raw/fdis_hauls_check.R
   ```
-  The last holds it to the published build and logs what moved. `0310` takes the same `BUILD_DIR` and names it in its ledger.
+  The last holds it to the published build and logs what moved. `0310` takes the same `BUILD_DIR`, with an
+  `EVIDENCE_DIR` of its own, and names it in its ledger.
 - **Counts by age code (#245):** `counts.csv` records each count by age code and often by length range; the visit and
   pass tables sum over both, and `catch_age.rds` / `pass_catch_age.rds` keep the age split, the counted number per
   visit (pass), species and age code as recorded (`knw_fdis_age_catch()`; `fdis_catch_age` and `fdis_pass_catch_age`

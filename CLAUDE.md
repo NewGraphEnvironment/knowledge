@@ -529,10 +529,10 @@ rewrites `sites.rds`,
 which need not reproduce: on 2026-11-20 a rerun on another database and fresh 0.53.0 placed 245 of 51,587 visits
 differently from the published build (#246). Restore the published placement with `0336 PULL=TRUE`, never by
 rerunning `0230` in full. To change the load and keep every visit where it is, `PLACE=KEEP BUILD_DIR=<dir> 0230` takes the
-placement from the published build (#499); `0240` then needs that `BUILD_DIR` and a `SITES_DIR`, and `0310` that `BUILD_DIR`.
+placement from the published build (#499); `0240` then needs that `BUILD_DIR` and a `SITES_DIR`, and `0310` that `BUILD_DIR` and an `EVIDENCE_DIR` of its own.
 Some crews typed one haul in once per species, so its time and area repeat on every row (#499). `0230` joins the rows
 `data/fdis_split_hauls.csv` names (`knw_fdis_hauls()`): 95 hauls on 82 visits, read group by group, since a real series of
-passes can carry equal times too. Edit a reading and its `reason` by hand and rerun `data-raw/fdis_split_hauls.R`, which
+passes can carry equal times too. Edit a reading with its `haul` (the KEY its rows join on, blank unless read `one_haul`) and `reason` by hand and rerun `data-raw/fdis_split_hauls.R`, which
 checks the list against the export. The published build and v3 predate it and the wider codes below; the retune (#491)
 takes both up. In `data/fdis_species_codes.csv` a code's `blocks_absence_of` names codes, a species group or `any`, every fish
 species (#277); the lists before `any` stay, because scripts search the column for a code.

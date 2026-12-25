@@ -9,6 +9,7 @@
 #   - the same visits; every column identical but n_pass, fishing_time_s, area_m2 and blocks_absence_of; the first three
 #     on visits with a haul in the list alone, and blocks_absence_of only where a visit caught a code whose list changed
 #   - the effort removed, added up again from the list and visits.csv alone, without the load's code
+#   - the site table 0240 wrote from it: that build's effort and blocks, every other column as published
 #   - fish.rds and catch.rds byte for byte, and the tracked tables 0240 writes unchanged in git
 #   - what the tuning reads: visits changed on link's segments, those on the stream branch within the fished-area limits
 #     before and after, and per species the ones in its range with no block, with fish or not
@@ -99,6 +100,22 @@ if (any(abs(gap("area_m2") - again$m2) > 1e-6)) stop("the area removed is not th
 tracked <- c("data/fdis_evidence.csv", "data/fdis_summary_ch_bt.csv", "data/fdis_maturity_check.csv",
              "data/fdis_repeat_surveys.csv")
 if (length(system2("git", c("status", "--porcelain", "--", tracked), stdout = TRUE))) stop("a tracked table moved")
+
+# the site table 0240 writes from the corrected sites.rds: its effort and blocks are that build's, the rest as published
+read_sites <- function(d) read_csv(file.path(d, "fdis_sites.csv"), col_types = cols(.default = "c"), progress = FALSE)
+t_was <- read_sites(derived_was)
+t_now <- read_sites(derived_now)
+rest <- setdiff(names(t_was), moved_cols)
+if (!identical(names(t_was), names(t_now)) || !identical(t_was[rest], t_now[rest])) {
+  stop(derived_now, "/fdis_sites.csv differs from the published one in more than the effort and the blocks")
+}
+k <- match(t_now$site_visit, now$site_visit)
+for (cc in effort) {
+  if (any(differs(round(as.numeric(t_now[[cc]]), 6), round(now[[cc]][k], 6)))) stop(derived_now, ": ", cc, " is stale")
+}
+if (any(differs(coalesce(t_now$blocks_absence_of, ""), coalesce(now$blocks_absence_of[k], "")))) {
+  stop(derived_now, ": blocks_absence_of is stale")
+}
 
 add("visits", nrow(now))
 add("hauls_joined", length(unique(joined$haul)), "data/fdis_split_hauls.csv, reading one_haul")

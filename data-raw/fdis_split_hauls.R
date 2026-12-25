@@ -6,7 +6,8 @@
 # WHY: one row of visits.csv is meant to be one electrofishing pass. Some crews entered a haul once per species instead,
 # so its fishing time and area repeat on every row and a visit's sum counts them several times. Equal time does not
 # settle it alone: a real series of passes can carry equal times too (92 groups here hold the same species on every
-# row), and the electrofisher settings and clock times are equal in both kinds. So the rows are listed and read.
+# row), and the electrofisher settings and clock times are equal in nearly every group of both kinds. So the rows are
+# listed and read.
 #   - A GROUP is the rows of a kept visit that share a method and a fishing time (blank, 0 and the 9999 no-data values
 #     left out), hold a fish code on each, and two or more species between them. A row's species are those counted on it
 #     (counts.csv), or its measured fish where nothing is counted; the measured fish are printed beside, since they show

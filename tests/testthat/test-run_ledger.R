@@ -263,3 +263,18 @@ test_that("no committed store log from 20261016 on holds a home or per-user temp
   skip_if_not(dir.exists(dir), "no source-tree scripts/logs/ (installed package)")
   expect_identical(leaky_logs(dir), character(0))
 })
+
+test_that("two spellings of one directory are one directory (#512)", {
+  d <- withr::local_tempdir()
+  dir.create(file.path(d, "a"))
+  dir.create(file.path(d, "b"))
+  a <- file.path(d, "a")
+  expect_true(.knw_same_dir(a, paste0(a, "/")))
+  expect_true(.knw_same_dir(a, file.path(d, "b", "..", "a")))
+  file.symlink(a, file.path(d, "link"))
+  expect_true(.knw_same_dir(a, file.path(d, "link")))
+  expect_false(.knw_same_dir(a, file.path(d, "b")))
+  # neither exists: compared as spelled, a trailing separator aside
+  expect_true(.knw_same_dir(file.path(d, "x"), file.path(d, "x/")))
+  expect_false(.knw_same_dir(file.path(d, "x"), file.path(d, "y")))
+})

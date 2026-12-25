@@ -59,7 +59,7 @@ pkgload::load_all(quiet = TRUE)
 # the published build's readers hold to that build
 build <- Sys.getenv("BUILD_DIR", "data/fdis/build")
 derived <- Sys.getenv("SITES_DIR", "data/fdis/derived")
-if (build != "data/fdis/build" && derived == "data/fdis/derived") {
+if (!.knw_same_dir(build, "data/fdis/build") && .knw_same_dir(derived, .knw_evidence_dir_default)) {
   stop("BUILD_DIR is a build of its own (", build, "): set SITES_DIR to a directory of its own for its site table")
 }
 only <- Sys.getenv("ONLY")
