@@ -19,8 +19,8 @@
 # where a restore puts a file, `from` where the archive reads it: fdis_sites.csv is 0240's, read where 0240 writes it
 # and never from a tagged EVIDENCE_DIR, since it is built from sites.rds and reads no link schema (#136). fish.rds is
 # 0230's measured fish, which 0320 (bull trout's spawner evidence) and the methodology bundle read (#214); a build
-# archived before it lacks the file, and a restore of one rebuilds it with PLACE=FALSE 0230, which leaves the restored
-# sites.rds alone (#246). The row order is the MANIFEST's, which
+# archived before it lacks the file, and a restore of one rebuilds it with HAULS=recorded PLACE=FALSE 0230, which
+# leaves the restored sites.rds alone (#246, #499). The row order is the MANIFEST's, which
 # names an archived build
 .knw_archive_evidence_files <- data.frame(file = c("visits_link.csv", "visits_species.csv", "walks.csv",
                                                    "fdis_sites.csv", "reconcile.csv", "sites.rds", "fish.rds"),
@@ -37,8 +37,8 @@
   # differs under a C locale (review of #170, round 2)
   csv <- utils::read.csv(f_sites, colClasses = "character", na.strings = "", check.names = FALSE, encoding = "UTF-8")
   rds <- readRDS(f_rds)
-  # 0240 reads and writes data/fdis/{build,derived} alone, so a rerun of it remedies only the checkout's own build; a
-  # staged one names its table through 0336's SITES_DIR (rounds 1 and 3 of the review)
+  # a plain rerun of 0240 reads and writes data/fdis/{build,derived}, so it remedies only the checkout's own build; one of
+  # another BUILD_DIR names its table through SITES_DIR, 0240's and 0336's (rounds 1 and 3 of the review)
   own <- normalizePath(c(f_rds, "data/fdis/build/sites.rds"), mustWork = FALSE)
   fix <- if (own[1] == own[2]) "rerun scripts/0240" else "set SITES_DIR to the fdis_sites.csv 0240 made from it"
   if (nrow(csv) != nrow(rds) || anyDuplicated(csv$site_visit) || !setequal(csv$site_visit, rds$site_visit)) {

@@ -90,7 +90,7 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   exist, so on a machine whose copies differ it fails there and nowhere else (CI has no `data/`). A checkout without
   them restores them with `PULL=TRUE scripts/0336-archive.R`, the run its records name, `data/fdis/build/fish.rds` among them
   (read by `0320` and, for the Bayesian-practice article's group counts, `vignette_method.R`; held to the run's ledger
-  since #214). A build archived before #214 lacks it, and `PLACE=FALSE 0230` rebuilds it with no database (byte-identical under the
+  since #214). A build archived before #214 lacks it, and `HAULS=recorded PLACE=FALSE 0230` rebuilds it with no database (byte-identical under the
   R that wrote the build: an RDS header carries the writing R version). The methodology article's references come from `data-raw/vignette_bib.R` with the chinook article's. A draft article is named
   `vignettes/_<name>.Rmd`: pkgdown skips it, `.Rbuildignore` keeps it out of the tarball, and pkgdown.yaml fails if
   one reaches `docs/articles/`.
@@ -169,7 +169,7 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   with its Zotero item, report id and watershed group, which `0154` reads; #338, #374), `rag_priorities.{gpkg,kml}`, `nfc.gpkg` and `nfc_coverage.gpkg` (`0225`: the placeable
   no-fish sites of every group `0220` parsed, and one polygon per group with its counts, each row stamped with the
   commit that built them; report repos read them from the raw URL at a commit, #248; a site whose only fish were seen
-  is in it, and `fish_seen`, not `nfc_source`, marks every site where fish were seen, #403), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35),
+  is in it, and `fish_seen`, not `nfc_source`, marks every site where fish were seen, #403), `fdis_repeat_surveys.csv` (FDIS copies `0230` drops, #35), `fdis_split_hauls.csv` (FDIS rows that share a method and time and hold two or more species, each group read as one haul, passes or unsure; #499),
   `fiss_site_species.csv` (every workbook site × species × method `0250` reads, all species, with its dates, UTM and
   FDIS judgement; `n_caught` the fish in hand and `n_seen` the fish seen and not caught, #403), `fiss_seen_rows.csv` (the
   Step 2 rows a word search over the comments finds, bar those recorded by an observation method, one line per form row
@@ -522,7 +522,8 @@ age code, and often by length range: `catch_age.rds` and `pass_catch_age.rds` ke
 per visit (pass), species and code as recorded (`knw_fdis_age_catch()`, #245; `fdis_catch_age` and
 `fdis_pass_catch_age` in v3), and the tracked `data/fdis_age_codes.csv` (published as `fdis_age_codes`) reads each code,
 so a revised reading never moves the age tables; `0230` refuses a code the table lacks. These are built before
-placement and read no database, so `PLACE=FALSE 0230` rebuilds them, `catch.rds` and `fish.rds` and stops before
+placement and read no database, so `PLACE=FALSE 0230` (with `HAULS=recorded` on a build from before #499, the published one
+among them) rebuilds them, `catch.rds` and `fish.rds` and stops before
 placement: it writes the ones absent (a restore brings back `fish.rds` but not `catch.rds`, the passes or the age
 tables), keeps any present whose contents match, so their bytes stay the build's, and refuses any that differ; then
 `ONLY=passes 0240` writes the pass and age CSVs and nothing else (a full `0240` would rewrite the restored, md5-pinned `fdis_sites.csv`, which carries each
@@ -530,7 +531,14 @@ visit's fished span, `upstream_route_measure` and `flag_span_capped`, since #231
 rewrites `sites.rds`,
 which need not reproduce: on 2026-11-20 a rerun on another database and fresh 0.53.0 placed 245 of 51,587 visits
 differently from the published build (#246). Restore the published placement with `0336 PULL=TRUE`, never by
-rerunning `0230` in full.
+rerunning `0230` in full. To change the load and keep every visit where it is, `PLACE=KEEP BUILD_DIR=<dir> 0230` takes the
+placement from the published build (#499); `0240` then needs that `BUILD_DIR` and a `SITES_DIR`, and `0310` that `BUILD_DIR` and an `EVIDENCE_DIR` of its own.
+Some crews typed one haul in once per species, so its time and area repeat on every row (#499). `0230` joins the rows
+`data/fdis_split_hauls.csv` names (`knw_fdis_hauls()`): 95 hauls on 82 visits, read group by group, since a real series of
+passes can carry equal times too. Edit a reading with its `haul` (the KEY its rows join on, blank unless read `one_haul`) and `reason` by hand and rerun `data-raw/fdis_split_hauls.R`, which
+checks the list against the export. The published build and v3 predate it and the wider codes below; the retune (#491)
+takes both up. In `data/fdis_species_codes.csv` a code's `blocks_absence_of` names codes, a species group or `any`, every fish
+species (#277); the lists before `any` stay, because scripts search the column for a code.
 Some surveys were loaded under two to four collection ids (same UTM, date, per-pass effort and
 catch). `0230` keeps one copy, the one with the most measured fish, because the fish often sit on
 the later id only, and lists the rest in `data/fdis_repeat_surveys.csv` (#35). Downstream scripts
