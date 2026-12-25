@@ -92,8 +92,8 @@ suppressMessages({
   library(sf); library(DBI); library(RPostgres)
 })
 pkgload::load_all(quiet = TRUE)
-# PLACE=FALSE stops before placement (#246); anything but unset, TRUE or FALSE refuses here, since the full run it would
-# otherwise fall to rewrites a restored sites.rds (review of move 6, round 2)
+# PLACE=FALSE stops before placement (#246); PLACE=KEEP takes the published placement (#499); any other value but TRUE
+# refuses here, since the full run it would otherwise fall to rewrites a restored sites.rds (review of move 6, round 2)
 place <- Sys.getenv("PLACE", "TRUE")
 if (!place %in% c("TRUE", "FALSE", "KEEP")) stop("PLACE is '", place, "': write TRUE (the default), FALSE or KEEP")
 hauls_as <- Sys.getenv("HAULS", "joined")

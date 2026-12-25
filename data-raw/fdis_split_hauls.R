@@ -220,6 +220,7 @@ lines <- c(
                 "(%d where one row holds fish)"),
           n_distinct(no_fish_row$site_visit),
           n_distinct(no_fish_row$site_visit[no_fish_row$fish_rows == 1])),
+  strwrap(paste(sort(unique(no_fish_row$site_visit), method = "radix"), collapse = ", "), 118, indent = 2, exdent = 2),
   sprintf("one_haul groups whose measured fish, of two or more species, all sit on the first row: %d",
           sum(groups$reading == "one_haul" & groups$measured_on_first)),
   "", "Read otherwise than by shape:",

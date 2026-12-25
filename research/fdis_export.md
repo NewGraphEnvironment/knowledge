@@ -42,7 +42,8 @@ Checked 2026-11-01.
 ## Contents and join structure
 
 Every file keys on `KEY` = `fshclctn_id _ site_number _ sequence_number _ method_number _ haul_or_pass`, which is **one
-electrofishing pass**. A **site visit** is the first three parts.
+row of `visits.csv`**, meant as one electrofishing pass ("Hauls entered once per species" has the rows that are not). A **site
+visit** is the first three parts.
 
 | file | rows | grain | notes |
 |---|---:|---|---|
@@ -55,8 +56,8 @@ electrofishing pass**. A **site visit** is the first three parts.
 - **The 2022 fish files hold every 2020 fish row** (0 of 326,388 missing as a multiset on KEY, species and length; 2022
   adds 15,219), so they are the fish table; the 2020 files supply visits, effort and habitat.
 - 19,669 of the 19,817 2020 detail keys have a visit row; habitat covers 23,254 of the 62,892 passes.
-- **The evidence grain is the site visit**, effort summed over passes: 47,270 of the 53,018 visits have one pass, the
-  rest 2–24, so per-pass tables would weight multi-pass visits up to 24×. A pass is a method × haul row, so a
+- **The evidence grain is the site visit**, effort summed over passes: 47,270 of the 53,018 visits have one row, the
+  rest 2–24, so per-row tables would weight those visits up to 24×. A row is a method × haul, so a
   multi-method visit's sweeps count as passes.
 - **The passes are kept too** (#225; `knw_fdis_passes()`, from `0230` and `0240`). Published build (2026-11-20,
   `scripts/logs/fdis/20261119_fdis_load-place-false.log`): 61,388 passes, 73,567 pass × species rows; 35,642 passes

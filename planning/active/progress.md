@@ -118,3 +118,5 @@ mandate; the merge stays with me.
   whole suite once more on the final code, `/planning-archive`, `/gh-pr-push`
 - For the final report: decision 3 (a no-fish row at the same time as a row with fish stays as recorded) was asked as about 20
   visits and reaches 62
+- Round 3, on the branch with `main` merged (0c2553ac): 4 stale sentences, none inside an earlier fix, fixed in the commit that adds
+  this line. Next: round 4, the same rule

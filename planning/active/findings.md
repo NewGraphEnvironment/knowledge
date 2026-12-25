@@ -136,10 +136,11 @@ fished-area limits. In range with a known status: rainbow 39, chinook 34, bull t
 - The two changes meet in `sites.rds`: `n_pass`, `fishing_time_s`, `area_m2` (#499) and `blocks_absence_of` (#277). All are
   computed in `0230` before placement.
 - `fish.rds` carries `KEY` and a flag read from the passes' keys. `0320`, the archive and the methodology bundle pin its md5.
-- `0310` reads `data/fdis/build` by a fixed path; `0336` already takes `BUILD_DIR` and `SITES_DIR`.
+- `0310` read `data/fdis/build` by a fixed path until Phase 2 gave it `BUILD_DIR`; `0336` already took `BUILD_DIR` and `SITES_DIR`.
 - `data-raw/vignette_method.R` refuses a `sites.rds` other than the published ledger's, and pins the code table's md5, so
   the code table's change alone stales `method.rds`.
-- `fdis_sites.csv` here is `2de46c60…` in every local copy; the bundle pins `081ef5be…`, which the archive restores.
+- `fdis_sites.csv` was `2de46c60…` in every local copy while planning; the bundle pins `081ef5be…`, which Phase 1 restored here
+  from the archive.
 
 ## Errors Encountered
 
