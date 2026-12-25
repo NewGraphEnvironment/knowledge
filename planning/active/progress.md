@@ -123,5 +123,7 @@ mandate; the merge stays with me.
 - Round 4, an enumeration of 114 claims and copies: 6 did not hold (2 findings), one of them left by round 3's fix, all fixed in the
   commit that adds this line. The loop now ends by enumeration, not by a clean round: round 5 checks the six and their siblings
 - Not pushed since 0f3bc575: the push's visibility read failed on GitHub's API limit; retry after the reset
-- For the report, older than this branch: `data/fdis_README.md` says the 2020 export holds only passes with a recorded
-  fished-area length, and 4,770 visits have none
+- Round 5, the closing enumeration: the 81 places that say what a row, `KEY` or pass is, or what the FDIS scripts read, write or
+  take. No code defect; 4 sentences older than the branch did not hold (`visits.csv` rows called visits, `habitat.csv`'s grain, the
+  README's fished-length claim, `fish.rds` left out of the archive's list), recounted from the export and fixed in the commit that
+  adds this line. The loop ends here, by enumeration

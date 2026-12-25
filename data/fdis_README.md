@@ -15,7 +15,8 @@ the extract; it and that record are kept privately.)
 ## Contents
 
 - `2020-11-16/`: export of 2020-11-16, produced by `queries/*.sql`. **Electrofishing only**
-  (`col_meth_code = 'EF'`), and only passes with a recorded fishing-area length. Joined on `KEY` =
+  (`col_meth_code = 'EF'`). The saved query asks for a recorded fishing-area length, but 4,770 rows of
+  `visits.csv` have none. Joined on `KEY` =
   `fshclctn_id_site_number_sequence_number_method_number_haul_or_pass`.
   - `visits.csv`: 62,892 rows, each meant as one pass (UTM, method, pass, in/out date and time, fishing time, fished area
     length and width, EF settings, agency)

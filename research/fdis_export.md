@@ -48,7 +48,7 @@ visit** is the first three parts.
 | file | rows | grain | notes |
 |---|---:|---|---|
 | `2020-11-16/visits.csv` | 62,892 | `KEY`, meant as a pass | UTM, dates, fishing time (s), fished length/width (m), EF settings, agency |
-| `2020-11-16/habitat.csv` | 26,565 | pass | `GRADIENT11..22` (%), `CHANNELWIDTH1..7`, `WETTEDWIDTH1..7` (m), bed material, temperature; no saved query |
+| `2020-11-16/habitat.csv` | 26,565 | `KEY`, 1 to 12 rows each | `GRADIENT11..22` (%), `CHANNELWIDTH1..7`, `WETTEDWIDTH1..7` (m), bed material, temperature; no saved query |
 | `2020-11-16/details.csv` | 326,388 | fish | species, length (mm), weight, age, sex, egg count, maturity |
 | `2020-11-16/counts.csv` | 114,217 | pass × species, by age and often by length range | number caught, min/max length, age code |
 | `2022-03-22-ef-export/Details*.csv` | 341,607 | fish | same fields as `details` plus UTM, watershed code, gazetted name |
@@ -123,7 +123,8 @@ Every no-data encoding is declared once, at the top of `scripts/0230`:
 | `NUMBER_CAUGHT` = 0 on a species row | 21 rows | not a catch unless fish were measured |
 | `NEW_WATERSHED_CODE` | mainstem-only codes (`230-000000-…`) | not used as a placement check |
 
-Also: 4,770 visits have no fished-area length, though the saved `Visit.sql` filters on it; 1,084 have no UTM; some dates
+Also: 4,770 rows of `visits.csv`, on 3,834 site visits, have no fished-area length, though the saved `Visit.sql` filters on
+it; 1,084 rows, on 984 visits, have no UTM; some dates
 fall in years 0200, 0220, 0912, 2028 and 2029. Undecided: 644 habitat rows have one gradient slot at 0 and the other
 above 0; the 0 is kept as a reading.
 
