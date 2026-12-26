@@ -341,14 +341,14 @@
   cv
 }
 
-# Everything tracked that the grading (0326) and its checks read: the package they load, the two scripts with the limits
-# they hold a set to, the published thresholds, the reference rates, the archive index the curves are held to, and the
+# Everything tracked that the grading (0326) and its checks read: the profile R starts with, in the workers too, the
+# package they load, the two scripts with the limits they hold a set to, the published thresholds, the reference rates, the archive index the curves are held to, and the
 # grade records. What they read that is not tracked is held elsewhere: the curves and grade tables to md5s in these
 # files; 0326's build, flows and walk by .knw_review_build_check(), and link's bundle files by the commit that build
 # logged; the known answers' build and flows by knw_build_record() and by the published grades they must reproduce. Link's
-# published export, which STAGE=export reads, is pinned by nothing: that check is only that the set joins to it. A file a
-# script comes to read is added here
-.knw_review_reads <- c("DESCRIPTION", "NAMESPACE", "R", "inst", "scripts/0326-review-grade.R",
+# published export, which STAGE=export reads, is pinned by nothing: that check is that the set joins to it, row for row,
+# with `accessible` the same. A file a script comes to read is added here
+.knw_review_reads <- c(".Rprofile", "DESCRIPTION", "NAMESPACE", "R", "inst", "scripts/0326-review-grade.R",
                        "data-raw/review_grade_check.R", "data/thresholds.csv", "data/archive_index.csv",
                        "data/tune/grade_reference.csv")
 

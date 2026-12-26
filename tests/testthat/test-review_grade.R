@@ -422,9 +422,9 @@ test_that("every tracked file the two scripts open is in the code token", {
              "data/publish/review_grade_grades.csv", "data/publish/review_grade_keys.csv")
   expect_setequal(setdiff(paths, known), c("data/thresholds.csv", "data/archive_index.csv", "scripts/0326-review-grade.R"))
   expect_true(all(setdiff(paths, known) %in% .knw_review_reads))
-  # the scripts themselves, the package they load, and the rates they paste onto data/tune
-  expect_true(all(c("scripts/0326-review-grade.R", "data-raw/review_grade_check.R", "DESCRIPTION", "NAMESPACE", "R", "inst",
-                    "data/tune/grade_reference.csv") %in% .knw_review_reads))
+  # the scripts themselves, the profile, the package they load, and the rates they paste onto data/tune
+  expect_true(all(c("scripts/0326-review-grade.R", "data-raw/review_grade_check.R", ".Rprofile", "DESCRIPTION",
+                    "NAMESPACE", "R", "inst", "data/tune/grade_reference.csv") %in% .knw_review_reads))
   # and the names they paste onto data/tune: the reference and the records, which the token holds, and the curves and
   # grade tables, held to md5s in the index and the records
   under <- unique(grep("^(_[a-z]|[a-z_]+[.](csv|rds)$)", src, value = TRUE))
