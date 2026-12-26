@@ -145,7 +145,7 @@ kept, and 2,494 live records remain.
 
 | outcome | groups | what it means |
 |---|---|---|
-| one record | 84 | one work: the other copies went into the kept record, with their collections, and the file, note or saved page the kept one had none of; another copy or version of a document, or another saved page, stayed on the record that went where the kept one holds its own |
+| one record | 84 | one work: the other copies were merged into the kept record, which took their collections |
 | still double | 15 | in 13 our reports or this repository cite two keys or more, and in 2 the copies carry different EcoCat report ids; in 3 of the 13 a copy no document cites was merged |
 | different works | 7 | two reports that shared one file, a report and its site data, two rivers' floodplain maps, three volumes under one DOI, three dated editions of one project description, one firm's inventories of two working units (one held twice, now once), and two papers of one author holding one PDF |
 

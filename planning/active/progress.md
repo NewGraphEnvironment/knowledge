@@ -150,3 +150,5 @@ mandate; the merge stays with me.
 - Code-check round 3, an enumeration of every kept record's fields, every value set and every sentence written: 3 findings.
   Five kept records held a wrong value whose right one went with the copy; all five fixed live (three new `patch` rows, so
   99 rows are this move's and the table has 343). One outcome-table row overstated what moved, reworded.
+- Code-check round 4, the set round 3 changed (14 values, 26 claims, their copies): 1 finding, inside round 3's fix. The
+  outcome-table row still said too much about notes; cut to what holds, that the kept record took the collections.
