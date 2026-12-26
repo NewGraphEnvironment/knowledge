@@ -28,9 +28,8 @@
 # RUN:    STAGE=<stage> Rscript data-raw/review_grade_check.R     (from the repo root)
 # ---------------------------------------------------------------------------
 pkgload::load_all(quiet = TRUE)
-if (length(.knw_git(".", "status", "--porcelain", "--untracked-files=no"))) {
-  stop("the tree has uncommitted changes: a pass names the code it ran")
-}
+# the code this check is, taken now: a pass names it, and a commit made meanwhile must not change the name
+code <- .knw_review_code()
 stage <- match.arg(Sys.getenv("STAGE"), c("known", "published", "export", "readback"))
 path_log <- Sys.getenv("LOG")
 tune_dir <- "data/tune"
@@ -206,9 +205,9 @@ if (stage == "readback") {
   if (code != 403L) fail("the manifest is not refused to a request with no credentials")
 }
 DBI::dbDisconnect(duck, shutdown = TRUE)
-# the pass an upload asks for (0326): of this code for the known answers, of this set for the checks of a set
+# the pass an upload asks for (0326): of this code, and of this set for the checks of a set
 if (stage %in% c("known", "published", "export")) {
-  .knw_review_pass("data/publish/review_grade_checks.csv", stage, .knw_review_code(),
+  .knw_review_pass("data/publish/review_grade_checks.csv", stage, code,
                    if (stage == "known") NA_character_ else .knw_review_set(man))
 }
 say("STAGE=%s passed", stage)

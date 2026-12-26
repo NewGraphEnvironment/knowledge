@@ -25,8 +25,8 @@
 #     one the run archived; a dirty tree;
 #     a database that is not this machine's (REMOTE=TRUE overrides, as 0320).
 #   - WHAT IS UPLOADED IS WHAT WAS CHECKED. PUBLISH=TRUE builds the set again and refuses unless every part has the sha256
-#     of the set STAGE=published and STAGE=export of data-raw/review_grade_check.R passed, and STAGE=known passed on this
-#     code (data/publish/review_grade_checks.csv, which that script writes).
+#     of the set STAGE=published and STAGE=export of data-raw/review_grade_check.R passed, and those and STAGE=known
+#     passed on this code (data/publish/review_grade_checks.csv, which that script writes).
 #   - PRIVATE. habitat/ is not among the bucket's public prefixes, and a replaced copy there expires after 30 days. The
 #     set is replaced whole; a part a later build no longer writes stays in the bucket, so a reader goes by
 #     manifest.json. The columns are link's contract: knw_publish() refuses a change of columns over a published set, so
@@ -70,9 +70,8 @@ say <- function(...) {
   log_lines <<- c(log_lines, l)
 }
 
-if (length(.knw_git(".", "status", "--porcelain", "--untracked-files=no"))) {
-  stop("the tree has uncommitted changes: commit first, so the set names the code that made it")
-}
+# the code this run is, taken now: refused where the tree holds changes no commit has
+code <- .knw_review_code()
 knowledge_git <- .knw_git_state()
 .knw_receipt_crate_check()
 
@@ -237,7 +236,7 @@ write_set <- function(s3) {
 m <- write_set(NULL)
 if (publish) {
   # what this run built is what was checked, or nothing is uploaded; the second write is the same tables again
-  .knw_review_passed("data/publish/review_grade_checks.csv", .knw_review_code(), .knw_review_set(m))
+  .knw_review_passed("data/publish/review_grade_checks.csv", code, .knw_review_set(m))
   m <- write_set("s3://fresh-bc/")
 }
 say("%d segment rows, %d graded (%.0f km), %d keys -> %s%s; %.1f min", nrow(rows), sum(has),

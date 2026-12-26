@@ -299,7 +299,7 @@ test_that("a curve file is held to the bytes the run archived, so an altered mod
   expect_error(.knw_review_curve(file.path(d, "none.rds"), rec, index), "is not here")
 })
 
-test_that("an upload needs a pass of this code and of this very set", {
+test_that("an upload needs all three passes of this code, and two of this very set", {
   f <- withr::local_tempfile()
   man <- function(sha) {
     list(files = list(list(parts = list(list(path = "g/b", sha256 = sha), list(path = "g/a", sha256 = "1"))),
@@ -311,10 +311,74 @@ test_that("an upload needs a pass of this code and of this very set", {
   .knw_review_pass(f, "known", "c1")
   .knw_review_pass(f, "published", "c1", set)
   expect_error(.knw_review_passed(f, "c1", set), "STAGE=export of")
+  .knw_review_pass(f, "export", "c0", set)
+  expect_error(.knw_review_passed(f, "c1", set), "STAGE=export of")   # passed, on other code
   .knw_review_pass(f, "export", "c1", set)
   expect_true(.knw_review_passed(f, "c1", set))
-  expect_error(.knw_review_passed(f, "c2", set), "STAGE=known .* this code")
+  expect_error(.knw_review_passed(f, "c2", set), "STAGE=known, STAGE=published, STAGE=export .* this code")
   expect_error(.knw_review_passed(f, "c1", .knw_review_set(man("9"))), "STAGE=published, STAGE=export .* this set")
+})
+
+test_that("the code token moves with every file the grading and its checks read, and refuses what no commit holds", {
+  repo <- withr::local_tempdir()
+  git <- function(...) system2("git", c("-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com", ...),
+                               stdout = TRUE, stderr = FALSE)
+  git("init", "-q")
+  files <- c(ifelse(.knw_review_reads %in% c("R", "inst"), file.path(.knw_review_reads, "a.R"), .knw_review_reads),
+             "data/tune/BT_rear_grades_record.csv")
+  put <- function(f, x) {
+    dir.create(dirname(file.path(repo, f)), recursive = TRUE, showWarnings = FALSE)
+    writeLines(x, file.path(repo, f))
+  }
+  for (f in c(files, "notes.md")) put(f, "1")
+  put(".gitignore", "R/hidden.R")
+  commit <- function() {
+    git("add", "-A")
+    git("commit", "-qm", "x", "--no-verify")
+  }
+  commit()
+  seen <- .knw_review_code(repo)
+  for (f in files) {
+    put(f, "2")
+    expect_error(.knw_review_code(repo), "changes no commit has", info = f)
+    commit()
+    now <- .knw_review_code(repo)
+    expect_false(now %in% seen, info = f)
+    seen <- c(seen, now)
+  }
+  # a commit to anything else leaves the token, and an untracked file elsewhere is no change
+  put("notes.md", "2")
+  commit()
+  put("log.txt", "x")
+  expect_identical(.knw_review_code(repo), utils::tail(seen, 1))
+  # load_all() would run these, tracked or not, ignored or not
+  for (f in c("R/new.R", "R/hidden.R", "inst/new.csv")) {
+    put(f, "x")
+    expect_error(.knw_review_code(repo), basename(f), fixed = TRUE, info = f)
+    unlink(file.path(repo, f))
+  }
+})
+
+test_that("every tracked file the two scripts open is in the code token", {
+  root <- testthat::test_path("..", "..")
+  skip_if_not(file.exists(file.path(root, "scripts/0326-review-grade.R")), "no source-tree scripts/ (installed package)")
+  src <- unlist(lapply(c("scripts/0326-review-grade.R", "data-raw/review_grade_check.R"), function(f) {
+    l <- readLines(file.path(root, f))
+    strings <- function(e) if (is.character(e)) e else if (is.recursive(e)) unlist(lapply(as.list(e), strings))
+    unlist(lapply(as.list(parse(text = l)), strings))
+  }))
+  # every path-like string literal: a tracked one is covered, any other is an output, ignored, or made at run time
+  paths <- unique(grep("^(data|R|inst|scripts|data-raw)/[^ ]*$", src, value = TRUE))
+  known <- c("data/tune", "data/publish", "data/publish/review_grade", "data/publish/review_grade_checks.csv",
+             "data/publish/review_grade_grades.csv", "data/publish/review_grade_keys.csv")
+  expect_setequal(setdiff(paths, known), c("data/thresholds.csv", "data/archive_index.csv", "scripts/0326-review-grade.R"))
+  expect_true(all(setdiff(paths, known) %in% .knw_review_reads))
+  # and the names they paste onto data/tune: the reference and the records, which the token holds, and the curves and
+  # grade tables, held to md5s in the index and the records
+  under <- unique(grep("^(_[a-z]|[a-z_]+[.](csv|rds)$)", src, value = TRUE))
+  expect_setequal(under, c("grade_reference.csv", "_curve.rds", "_grades.csv", "_grades_record.csv",
+                           "_grades_record\\.csv$", "_v1", "parameters_habitat_method.csv",
+                           "parameters_habitat_thresholds.csv", "dimensions.csv"))
 })
 
 test_that("the set publishes to the private path as declared, and a second, different build replaces it", {

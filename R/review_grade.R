@@ -333,18 +333,38 @@
          call. = FALSE)
   }
   if (!identical(unname(tools::md5sum(path)), want)) {
-    stop(path, " is not the curve tuning run ", rec$tune_run, " archived: restore it with PULL=TRUE scripts/0336-archive.R",
-         call. = FALSE)
+    stop(path, " is not the curve tuning run ", rec$tune_run, " archived: move it aside, then restore it with PULL=TRUE ",
+         "scripts/0336-archive.R", call. = FALSE)
   }
   cv <- readRDS(path)
   .knw_review_curve_check(cv, rec)
   cv
 }
 
-# What a check passed, kept beside the set so an upload can ask: `code` is the package's code the check ran (the git
-# trees of R/ and inst/), `set` the sha256 of every part of the set it read, in the manifest's order (NA for the
-# known answers, which read no set)
-.knw_review_code <- function(root = ".") paste(.knw_git(root, "rev-parse", "HEAD:R", "HEAD:inst"), collapse = "+")
+# Everything tracked that the grading (0326) and its checks read: the package they load, the two scripts with the limits
+# they hold a set to, the published thresholds, the reference rates, the archive index the curves are held to, and the
+# grade records. What they read that is not tracked is held elsewhere: the curves and grade tables to md5s in these
+# files, the build, its flows and the walk by .knw_review_build_check(). A file a script comes to read is added here
+.knw_review_reads <- c("DESCRIPTION", "NAMESPACE", "R", "inst", "scripts/0326-review-grade.R",
+                       "data-raw/review_grade_check.R", "data/thresholds.csv", "data/archive_index.csv",
+                       "data/tune/grade_reference.csv")
+
+# The code a run is, as one token: the git object of each of those, with the R and mgcv that predict the rates. Taken
+# once, as a script starts, because a commit made while it runs moves HEAD and not the code it loaded. Refused where a
+# tracked file differs from HEAD, or a file git does not hold lies among them: load_all() runs every .R file in R/
+.knw_review_code <- function(root = ".") {
+  recs <- .knw_git(root, "ls-tree", "--name-only", "HEAD", "data/tune/")
+  reads <- c(.knw_review_reads, grep("_grades_record[.]csv$", recs, value = TRUE))
+  off <- c(.knw_git(root, "status", "--porcelain", "--untracked-files=no"),
+           .knw_git(root, "status", "--porcelain", "--untracked-files=all", "--ignored", "--", reads))
+  if (length(off)) {
+    stop("the tree holds changes no commit has, so a run could not name its code: ",
+         paste(utils::head(unique(off), 5), collapse = "; "), call. = FALSE)
+  }
+  id <- .knw_git(root, "rev-parse", paste0("HEAD:", reads))
+  paste(c(paste(reads, id, sep = "="), paste0("R=", getRversion()), paste0("mgcv=", utils::packageVersion("mgcv"))),
+        collapse = ";")
+}
 
 .knw_review_parts <- function(manifest) {
   unlist(lapply(manifest$files, function(f) {
@@ -359,23 +379,25 @@
   paste(names(p), p, sep = "=", collapse = ";")
 }
 
+# What a check passed, kept beside the set so an upload can ask: `code`, the token above, and `set`, the sha256 of every
+# part of the set it read (NA for the known answers, which read no set)
 .knw_review_pass <- function(path, stage, code, set = NA_character_) {
   row <- data.frame(stage = stage, code = code, set = set)
   old <- if (file.exists(path)) utils::read.csv(path, colClasses = "character", na.strings = "") else NULL
   utils::write.csv(rbind(old, row), path, row.names = FALSE, na = "")
 }
 
-# An upload is refused unless this code gave the known answers and this very set, byte for byte, passed the two checks
-# of a set: the run that uploads builds the set again, so what it built is held to what was checked
+# An upload is refused unless the three checks passed on this very code, and the two of a set on this very set, byte for
+# byte: the run that uploads builds the set again, so what it built is held to what was checked
 .knw_review_passed <- function(path, code, set) {
   x <- if (file.exists(path)) utils::read.csv(path, colClasses = "character", na.strings = "") else
     data.frame(stage = character(), code = character(), set = character())
-  ok <- c(known = any(x$stage %in% "known" & x$code %in% code),
-          published = any(x$stage %in% "published" & x$set %in% set),
+  x <- x[x$code %in% code, , drop = FALSE]
+  ok <- c(known = any(x$stage %in% "known"), published = any(x$stage %in% "published" & x$set %in% set),
           export = any(x$stage %in% "export" & x$set %in% set))
   if (!all(ok)) {
     stop("not uploaded: STAGE=", paste(names(ok)[!ok], collapse = ", STAGE="), " of data-raw/review_grade_check.R has not ",
-         "passed for this ", if (!ok[["known"]]) "code" else "set", call. = FALSE)
+         "passed on this code", if (any(!ok[-1])) " and this set", call. = FALSE)
   }
   invisible(TRUE)
 }
@@ -393,7 +415,8 @@
           withheld = identical(format(isTRUE(cv$grade_withheld)), rec$grade_withheld))
   if (!all(ok)) {
     stop(rec$species_code, "_", rec$stage, ": the curve on disk is not the one its record describes (",
-         paste(names(ok)[!ok], collapse = ", "), "): restore it with PULL=TRUE scripts/0336-archive.R", call. = FALSE)
+         paste(names(ok)[!ok], collapse = ", "), "): move it aside, then restore it with PULL=TRUE scripts/0336-archive.R",
+         call. = FALSE)
   }
   TRUE
 }

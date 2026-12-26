@@ -20,7 +20,13 @@
   `data-raw/review_grade_check.R`; 36 guards each removed in turn, 35 caught by a test and the last given one
 - Rehearsed on link's build with nothing uploaded (`findings.md`)
 - Commits: `e2bb6aaf` (Phase 1), `f2eb79a3`
-- Next: `/code-check branch`. Link's pull request is still open, so Phase 3's run is owed and #302 stays open
+- `/code-check branch`: round 1 found five things, fixed in `8d81eb32` (a curve is held to its archived md5; an upload
+  needs recorded passes of this code and this very set; fresh's commit is checked; two texts); round 2 found four, three
+  of them inside that fix, so the pass's code token was rebuilt from the list of everything the checks and the grading
+  read; round 3 follows, and an enumeration ends the loop
+- Next: finish the review rounds and the verdict, update #301 and #302, `data-raw/public_sweep.py`, archive, and open the
+  pull request. It closes neither #301 nor #302: link's pull request (NewGraphEnvironment/link PR #680) is still open,
+  so Phase 3's run is owed. Ends of a resumed session: this entry, not the parked block below
 
 ### Resume
 

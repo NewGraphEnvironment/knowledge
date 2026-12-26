@@ -146,8 +146,10 @@ Rows 1 and 2 do not wait on each other. link#490 runs on link's own backlog when
   tie, which #161 settled after the published grades were made. Every other rate and grade is the published one.
 - **Beside the published grades**, on stretches accessible in both builds: graded km agree to under 1 km in every key and
   group; the largest move in a mean grade is 0.016 (steelhead, Bulkley, 0.154 against 0.170). The limits are 0.1 and 10 %.
-- **Against link's published export:** every row joins one to one on the exact position, `accessible` the same, for the
-  four keys whose species has one key and for bull trout.
+- **Against link's published export:** every row joins one to one on the exact position, `accessible` the same, for all six keys
+  with rows.
+- **Rehearsed again on `8d81eb32`**, with the checks' passes recorded: all three stages pass, a second build of the set
+  has the same sha256 on every part, and the gate an upload goes through accepts it. Nothing was uploaded.
 - Grades are higher on the lines link draws than on the accessible ones it does not, for every rearing key (chinook in the
   Bulkley 0.48 against 0.07). For bull trout spawning they are lower (0.57 against 0.66 there), because link stops at a
   5.49 % gradient and the curve still expects use above it: the refit the owner is waiting for.
@@ -158,4 +160,4 @@ Rows 1 and 2 do not wait on each other. link#490 runs on link's own backlog when
 |-------|------------|
 | The median of `rate / grade` fell outside the interval the rows allow (bull trout spawning) | The middle of the interval every row shares |
 | `STAGE=known` failed on one segment's rate | A tied parent flow from before #161: the check now names that case and bounds it |
-| `STAGE=export` printed its pass and then ran part of another stage | A new copy of the script was put over it mid-run; `Rscript` reads as it goes. Rerun on committed code |
+| `STAGE=export` printed its pass and then ran part of another stage | A new copy of the script was put over it mid-run; `Rscript` reads as it goes. Rerun on committed code, where it passes |
