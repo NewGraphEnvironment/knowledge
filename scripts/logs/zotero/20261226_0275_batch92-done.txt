@@ -1,4 +1,4 @@
-# 0275 --dry-run on the whole verdicts table after the live run, in six parts run at once
+# 0275 --dry-run on the whole verdicts table after the live runs and round 1's two re-patches, in six parts run at once
 AHE9BFQQ tredger_etal1984NechakoRiver                       replace     done
 KAEUK5BX bottoms_etal2023Criticalhabitats                   merge       done
 3BQLPCSA banner_etal1993fieldguide                          merge-items done

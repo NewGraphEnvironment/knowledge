@@ -140,3 +140,9 @@ mandate; the merge stays with me.
 - Tests: 80 jobs, 3,854 expectations, 0 failed, 4 skipped for data this checkout lacks.
 - Code-check round 1: 3 findings, all fixed. `5F63ZQUX`'s title was the running header, not the title page's (an image the
   text layer lacks); `SYCKI4RW` is now the book chapter it is; one triage row had a wrong reason. Two rows written live again.
+- The dry run of the whole verdicts table after round 1's fixes: 340 rows, 0 not done.
+- #521 and #482: plan boxes ticked and where each came out written in the bodies.
+- Main moved 16 commits (#302). `git merge origin/main` conflicts in `NEWS.md` alone: both sides added a development heading, so keep
+  one heading and both bullets.
+- Next: code-check round 2 is out (spawned 17:02 UTC, `review-round2.md`); fix its findings, merge main, round 3 (an
+  enumeration once a round finds a defect inside a fix), the verdict, `/planning-archive`, `/gh-pr-push`.

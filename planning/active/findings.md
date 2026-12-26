@@ -84,6 +84,21 @@ title page; `H36VCWPX` holds the accepted manuscript (37 pages) and `QVZF8SRL` t
 - A citation key can name a client project: where the public sweep objects, leave `citation_key` blank in the row.
 - After the Swales and Levings PDF moves, the stores name the document by the same path, so only its recorded item changes.
 
+## Learned while building, 2026-12-26
+
+- **Searching every repository for 356 keys.** `git grep -wF -f <keys>` took 13 s on one report repository and ran out of
+  time over all of them, against the 17 s measured while planning. Reading each text blob once (`git cat-file --batch`),
+  splitting it into tokens and looking them up in a set searched 228 repositories in a few minutes on 8 processes.
+- **`0275` in parts.** Each API call takes a second or two, so the 340-row dry run takes about 100 s in six parts at once. A part
+  must hold whole merge groups (items joined through `attachments` and `dc:replaces`), since a group's rows run in order.
+- **A `patch` can change an item's type.** Zotero took `itemType` with the new type's fields, for document to report and
+  journalArticle to bookSection, and the citation key held.
+- **The local database moves only while Zotero is open.** It was closed at the first check after the writes; once opened it
+  had synced within seconds.
+- **A title page can be an image on a page that has text**, so `pdftotext` shows the running header as if it were the title.
+- **Which triage rows lose their bytes** is found by the rerun, not by reading: a title match whose file equals a saved page
+  that went is not named for that record.
+
 ## Errors Encountered
 
 | Error | Resolution |

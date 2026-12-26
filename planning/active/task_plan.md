@@ -132,8 +132,8 @@ No plan gate ran in this pane. What follows was decided while planning, on 2026-
 - [x] `research/zotero_libraries.md`: the counts over all 106 groups, the wrong file and wrong title found, and what stays
       double; its row in `research/README.md`
 - [x] `CLAUDE.md` and `scripts/README.md` where they say the script or the table covers only groups a store reads; `NEWS.md`
-- [ ] The public sweep on the tree and the branch's commit messages
-- [ ] Tick the plan boxes in #521 and #482. The pull request closes #529 and #521, and #482 by decision 1 (else its body says
+- [x] The public sweep on the tree and the branch's commit messages
+- [x] Tick the plan boxes in #521 and #482. The pull request closes #529 and #521, and #482 by decision 1 (else its body says
       what it waits on)
 
 ## Validation
