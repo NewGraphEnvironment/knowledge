@@ -86,7 +86,7 @@ to label habitat inventories. Many are reconnaissance fish and habitat
 inventories, surveys of fish and habitat stream by stream at a scale of
 1:20,000, and such an inventory numbers its sites within its own project
 ([BC Fisheries Information Services Branch 2001, sec.
-4.2.2](#ref-bcfisheriesinformationservicesbranch2001Reconnaissance1)). A
+4.2.2](#ref-resourceinventorystandardscommittee2001Reconnaissance1)). A
 site number in a habitat inventory is the survey’s own, not a crossing’s
 number, so we never try to match those rows to a crossing. Rows from
 other habitat and riparian assessments are tried.
@@ -257,7 +257,7 @@ that name it can sit on either.
 ## References
 
 BC Fisheries Information Services Branch. 2001. *Reconnaissance (1:20
-000) Fish and Fish Habitat Inventory: Standards and Procedures*. Version
+000) Fish and Fish Habitat Inventory Standards and Procedures*. Version
 2.0. Resources Inventory Committee.
 <https://www2.gov.bc.ca/assets/gov/environment/natural-resource-stewardship/nr-laws-policy/risc/recce2c.pdf>.
 
