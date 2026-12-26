@@ -117,3 +117,6 @@ built on 2026-12-26 by the plan session: PLAN-GATE pass 301-tune-the-habitat-def
 - Round 3, the enumeration: 123 sentences and rows, 116 held, 4 were false (two facts: cutthroat draws nothing in these groups,
   and bull trout spawning's grade has another base than rearing's), 3 could not be told from the repo. Fixed; round 4 reads
   the fixes.
+- Round 4: 45 sentences that state or depend on those two facts, 42 held. The other three were in #301's and #302's text and
+  are corrected, against the uploaded key table; the committed files held.
+- The public sweep of the tree shows the three hits already on `main` and no other.

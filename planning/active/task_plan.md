@@ -131,7 +131,7 @@ If the code has to change, or a step is started over, a new checks' log is begun
       The coordinator's subsections under "Decisions" are left as they are
 - [x] `planning/backlog.md`'s habitat-map track: link's build done, #302 done in this pull request, link's
       GeoParquet next
-- [ ] After the last commit and before the push, `data-raw/public_sweep.py tree` and `commits`: no hit beyond the three
+- [x] After the last commit and before the push, `data-raw/public_sweep.py tree` and `commits`: no hit beyond the three
       `password_manager` ones already on `main` in `.gitleaks.toml` (lines 28, 46 and 64), which are left alone. It reads
       only committed text, so each issue edit, link's included, is read by eye before it is posted
 
@@ -143,8 +143,8 @@ If the code has to change, or a step is started over, a new checks' log is begun
 ## Validation
 
 - [x] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: the code by the known answers; the set by the comparison with the published grades and by the
