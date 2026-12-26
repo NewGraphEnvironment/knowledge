@@ -53,25 +53,25 @@ The run needs `HYDAT=` naming a copy of release 2026-10-19 (not tidyhydat's defa
 pointed at a local database holding fwapg; this machine's memory notes on these runs give both. If the database does
 not answer, start nothing: stop and ask.
 
-- [ ] With the committed script and wet 0.14.1 still installed, run once **without `LOG=`** (pass `HYDAT=`, which is
+- [x] With the committed script and wet 0.14.1 still installed, run once **without `LOG=`** (pass `HYDAT=`, which is
       checked first): it stops at the version guard
-- [ ] Install wet at tag v0.15.0 from GitHub with pak (the run record needs its commit), after checking that no running
+- [x] Install wet at tag v0.15.0 from GitHub with pak (the run record needs its commit), after checking that no running
       R job on this machine reads wet; report the install
-- [ ] Run with `LOG=scripts/logs/flow_window/<yyyymmdd UTC>_segment_low_flow_flag.txt`. A failed run still writes the
+- [x] Run with `LOG=scripts/logs/flow_window/<yyyymmdd UTC>_segment_low_flow_flag.txt`. A failed run still writes the
       log and an existing log is never overwritten: delete the untracked log, fix, commit the script, run again. Any
       later change to the script needs a rerun, so the run record's commit reproduces the run
-- [ ] `git diff --exit-code -- data/segment_low_flow_gauges.csv data/segment_low_flow_reach.csv` is clean (the script
+- [x] `git diff --exit-code -- data/segment_low_flow_gauges.csv data/segment_low_flow_reach.csv` is clean (the script
       overwrites them in place); a figure that moves is traced to its cause and reported
-- [ ] `data/segment_low_flow_run.csv` differs only in `knowledge_commit`, `wet_version`, `wet_commit`
+- [x] `data/segment_low_flow_run.csv` differs only in `knowledge_commit`, `wet_version`, `wet_commit`
       (`69e26bb5fdde1ac5cdfaeff503adbcf0ca952420`), `wet_traits_catalog_built` (2026-12-25T08:20:51Z) and
       `wet_traits_part_digest`; the monthly flows still read built 2026-12-05T01:46:19Z. If either build time differs,
       stop and report: the wet citations below would not describe what was read
-- [ ] Diff the new log against `20261225_segment_low_flow_flag.txt`: only the times, the knowledge commit, wet's version
+- [x] Diff the new log against `20261225_segment_low_flow_flag.txt`: only the times, the knowledge commit, wet's version
       and commit, the catchment build and digest, and the closing case block differ
-- [ ] Join the new log's main-flow-tree segments to the 2026-12-25 log's case rows by `linear_feature_id`: expected the
+- [x] Join the new log's main-flow-tree segments to the 2026-12-25 log's case rows by `linear_feature_id`: expected the
       same 24, each new area equal to the old `area_tree_km2`, and 5 in another size class than their
       `size_published` (four 1,103 to 882 km², across 1,000; one 107 to 99, across 100)
-- [ ] Commit the run record and the log (and any table that moved), after reading the log for home paths and host names
+- [x] Commit the run record and the log (and any table that moved), after reading the log for home paths and host names
 
 ## Phase 3: Say what moved
 

@@ -96,3 +96,10 @@ mandate; the merge stays with me.
 - Script reads wet's `area_source`; version guard at wet 0.15.0; the tree query and closing case block replaced.
 - The new guard stops on an unknown value, an NA on a segment with area, a value on a segment with none, and a missing
   column, and passes a good made-up reach. lintr: 1 finding before and after, none new.
+
+## Phase 2, 2026-12-26
+- The committed script stopped at the version guard on wet 0.14.1; installed wet v0.15.0 (69e26bb) with pak, no running R
+  job reading wet.
+- Rerun on commit 0169757b: `scripts/logs/flow_window/20261226_segment_low_flow_flag.txt`. Both data tables clean under
+  `git diff`; the run record differs in the five expected columns; monthly flows still built 2026-12-05T01:46:19Z.
+- The log differs from 2026-12-25's only in times, commit, wet, the catchment build and digest, and the case block.

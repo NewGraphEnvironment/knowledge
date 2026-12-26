@@ -48,3 +48,13 @@ The published flow on those segments still rests on the polygon's area until wet
 
 | Error | Resolution |
 |-------|------------|
+
+## Measured by the rerun (2026-12-26)
+
+Join of the 2026-12-25 and 2026-12-26 logs on `linear_feature_id`:
+
+- The same 24 segments, 7.66 km. Every new area equals the old main-flow-tree area as printed (0.1 km²), and every
+  area moved.
+- Five (2.58 km) are in another size class than their published area: 17077857, 17077858, 17077989, 17078112
+  (1,103.4 to 881.7 km², across 1,000) and 17094144 (106.7 to 99.0 km², across 100).
+- `data/segment_low_flow_gauges.csv` and `_reach.csv` are unchanged.
