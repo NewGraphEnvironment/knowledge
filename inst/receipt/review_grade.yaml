@@ -1,0 +1,28 @@
+# The receipt declaration for the review grades, s3://fresh-bc/habitat/review_grade/ (#302), read by
+# crate::crt_receipt_keys() through knw_receipt_keys("review_grade"). One receipt for the set, because the set is
+# written and replaced whole. The key table is fingerprinted exact: every value in it is a word, a published number or a
+# threshold link logged. The segment grades are judged as habitat_grade.yaml judges the published set's, on summaries,
+# with its tolerance: the float error a sum can carry when the rows come back in another order, far wider here than a
+# few groups need. The reference rates are an input, so a changed reference reads as a changed recipe, not as a
+# different result of the same one. No two of these receipts have been compared yet.
+receipt_keys: 1
+output: review_grade
+recipe:
+  config_files: [inst/method/settings.csv]
+  # the tuning run the curves come from
+  settings: [tune_run]
+  # link's build (its run uid), wet's flow load (the table comment), the evidence the curves were fitted on (their
+  # evidence_md5, as a version id) and data/tune/grade_reference.csv (its md5)
+  inputs: [link_build, flow, evidence, reference]
+  seed: false
+result:
+  tables:
+    keys: {}
+  summary:
+    rows: {}
+    graded_rows: {}
+    km_graded: {tolerance: 1.0e-2}
+    grade_sum: {tolerance: 1.0e-2}
+register:
+  result.parts.*.bytes: warn
+  result.parts.*.sha256: warn
