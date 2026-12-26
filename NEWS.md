@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.23.2
 
 * The central Zotero library's look-alike records are all settled (#529: #521, #482). 69 more duplicate records are merged into the 65 kept, so of the 106 groups found, 84 are one record, 7 were different works, and 15 stay double, 13 because our documents cite two of their keys and 2 because their EcoCat report ids differ. No citation key changed. Ten kept records had a wrong or missing field put right, such as an author, a DOI, the pages or the kind of record, and the unnamed lake inventory titled as the Whittier Creek report has its own title. The planning-method article cites the provincial inventory standard under the key our reports use, and the coho notes cite Swales and Levings (1989) under theirs. `data-raw/zotero_duplicate_groups.py` now covers every group, not only those a search store reads. `research/zotero_libraries.md` has the detail.
 
