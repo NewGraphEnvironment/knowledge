@@ -102,7 +102,8 @@ If the code has to change, or a step is started over, a new checks' log is begun
         run's log (in the rehearsal in all four, 0.57 to 0.61 on and 0.61 to 0.68 off), because link stops at 5.49 % and
         the curve still expects use above it. And the near-river distances: this build measures them from its own segments,
         for the rule and for the grade alike, where the published grades were measured from the minimal network's. For the
-        grade, the comparison with the published ones measures the effect on each group's mean, new cuts included. For the lines, link's measurement
+        grade, the comparison with the published ones measures the effect on each group's mean, with that of the
+        new cuts and of the newer minimal build the slopes come from. For the lines, link's measurement
         (`data-raw/logs/tuned_parent_540/README.md` in link, cited and checked there) is an upper bound of what the minimal
         network's distances would let in: 175 km steelhead rearing, 106 km chinook rearing, 91 km bull trout spawning,
         36 km coho rearing, which has no grades to affect

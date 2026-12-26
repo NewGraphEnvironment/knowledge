@@ -5,9 +5,9 @@
 `scripts/logs/habitat/20261226_review_grade*.txt` · **Status:** the first set, uploaded and read back
 
 The review map will draw the tuned habitat definitions in four watershed groups, the Morice, Bulkley, Pine and Seton.
-The stream segments `link` built there now carry grades from the published tuning, for five species and stages: 58,816 km
-in all, a stream counted once for each. They are at a private address, for `link`'s map layers to read. The grades agree
-with the published ones: in no species, stage and group does the mean grade move by more than 0.016.
+The stream segments `link` built there now carry grades from the published tuning, for five species and stages: 58,816
+km in all, a stream counted once for each. They are at a private address, for `link`'s map layers to read. The grades
+agree with the published ones: in no species, stage and group does the mean grade move by more than 0.016.
 
 ## What a grade is
 
@@ -23,8 +23,8 @@ A few groups graded on their own would set their own top. So these are read on t
 ## What was graded
 
 - **The segments** are `link`'s tuned build of the four groups: config `default_tuned_parent`, run
-  `20261226_011920-2e8703f0`, `link` commit `ec033c70`. It reads each segment's slope from the simpler network the
-  curves were fitted on.
+  `20261226_011920-2e8703f0`, `link` commit `ec033c70`. It reads each segment's slope from a newer build of the simpler
+  network the curves were fitted on.
 - **The curves** are those of the published tuning run, `20261103_0838`. Nothing was tuned again: a species and stage
   needs five groups with fish and without, and there are four.
 - **The flows** are the load the published grades were made on (wet's build of 2026-10-24).
@@ -55,8 +55,8 @@ size, because many small streams have no width.
 
 Km from the run's log. A species is graded only in the groups `link` models it in.
 
-For the four rearing keys with grades, the lines `link` draws carry higher grades than the accessible streams it leaves out. Bull trout
-spawning is the other way round (see the limits).
+For the four rearing keys with grades, the lines `link` draws carry higher grades than the accessible streams it leaves
+out. Bull trout spawning is the other way round (see the limits).
 
 ## Do they agree with the published grades?
 
@@ -109,11 +109,11 @@ in lakes alone.
 - **Bull trout spawning's grades run higher off the drawn lines than on them,** in all four groups. `link` stops at a
   slope of 5.49 %, and the curve still expects use above it. The grades and the lines answer from different rules there.
 - **How near a larger river is was measured from this build's own segments,** for the lines and the grades alike. The
-  published grades measured it from the simpler network's segments. For the grades, that and the new cuts together move
-  no group's mean by more than 0.016 (above); a single segment can move more, which was not measured. For the lines,
-  `link` measured how much more the simpler network's distances could let in, as an upper bound: 175 km of steelhead
-  rearing, 106 km of chinook rearing, 91 km of bull trout spawning and 36 km of coho rearing over the four groups
-  (`link`, `data-raw/logs/tuned_parent_540/README.md`).
+  published grades measured it from the simpler network's segments. For the grades, that, the new cuts and the newer
+  build's slopes together move no group's mean by more than 0.016 (above); a single segment can move more, which was not
+  measured. For the lines, `link` measured how much more the simpler network's distances could let in, as an upper
+  bound: 175 km of steelhead rearing, 106 km of chinook rearing, 91 km of bull trout spawning and 36 km of coho rearing
+  over the four groups (`link`, `data-raw/logs/tuned_parent_540/README.md`).
 - **On lines through lakes, wetlands and rivers mapped by both banks a grade reaches past the visits the curve was
   fitted on.** The set marks them (`stream_branch` false).
 

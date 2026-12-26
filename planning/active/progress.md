@@ -112,3 +112,5 @@ built on 2026-12-26 by the plan session: PLAN-GATE pass 301-tune-the-habitat-def
 - Test suite, in 82 pieces: 4,085 expectations, no failure, 4 skipped for want of files or a schema this machine lacks.
 - Code-check round 1: six findings, all in the wording, all fixed. Three were in the note and three
   in the issue texts.
+- Round 2: two findings, one of them inside a round 1 fix (what `no response` means), both fixed, so the review ends in an
+  enumeration of the sentences written.
