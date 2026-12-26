@@ -117,7 +117,9 @@ No one approved this plan in the pane; these are mechanism choices made while dr
 
 ## Phase 3: Run it on link's build
 
-Starts only when link's target-group build is merged and its run id is recorded.
+Starts only when link's target-group build is merged and its run id is recorded. **Not run here: the build was not merged,
+so every box below is owed under #302, whose body lists the steps.** The checks were rehearsed on that build with nothing
+uploaded, and passed (`findings.md`).
 
 - [ ] Restore the published curves and grade tables with `0336 PULL=TRUE GRADES=TRUE` on the machine whose database holds the build
 - [ ] Check the code on known answers first: on the published minimal build in the same database, grade one of the four
@@ -150,9 +152,9 @@ decided. Phase 3 and the hand-over of the path to link's issue stay with #302, w
 ## Validation
 
 - [x] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/code-check` clean (five rounds over the branch, ended by enumeration: `review-verdict.md`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: the reference by reproducing every published grade from it; the grading change by the
 unchanged result without a reference and the subset test with one; the refusals each by a test that fails with the

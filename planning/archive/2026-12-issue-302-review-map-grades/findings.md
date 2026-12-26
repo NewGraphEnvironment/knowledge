@@ -149,7 +149,8 @@ Rows 1 and 2 do not wait on each other. link#490 runs on link's own backlog when
 - **Against link's published export:** every row joins one to one on the exact position, `accessible` the same, for all six keys
   with rows.
 - **Rehearsed again on `8d81eb32`**, with the checks' passes recorded: all three stages pass, a second build of the set
-  has the same sha256 on every part, and the gate an upload goes through accepts it. Nothing was uploaded.
+  has the same sha256 on every part, and the gate an upload goes through accepts it. Nothing was uploaded. The same on the
+  final code (`19b6538f`).
 - Grades are higher on the lines link draws than on the accessible ones it does not, for every rearing key (chinook in the
   Bulkley 0.48 against 0.07). For bull trout spawning they are lower (0.57 against 0.66 there), because link stops at a
   5.49 % gradient and the curve still expects use above it: the refit the owner is waiting for.
