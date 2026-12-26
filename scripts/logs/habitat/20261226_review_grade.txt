@@ -1,0 +1,41 @@
+review grades: habitat/review_grade, groups MORR, BULK, PINE, SETN; build: schema fresh_default_tuned_parent, run 20261226_011920-2e8703f0; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.61.2; tokens cut-full-top-5.acc-v11.grad-parent-2.q-wet-fill
+  link default_tuned_parent at ec033c70; database round trip 1.6 ms (median of 20 SELECT 1; limit 20 ms); knowledge 1e015b3
+  curves of tuning run 20261103_0838, graded on its reference rates: BT_rear 0.228336, BT_spawn 0.216883, CH_rear 0.160475, GR_rear 0.097138, ST_rear 0.176575
+BT_rear: segments=199189, accessible=85233, walked=85233, walk_cache_hit=85233, walk_cache_miss=0, walk_found=85233, walk_none=0, walk_other=0, graded=85101, no_size=143, no_gradient=0; 0.1 min
+  BT_rear BULK: km graded 7656, no_size 5, not_accessible 6981; link draws 1452 km, 1451 of it graded; mean grade drawn 0.61, accessible and not drawn 0.19
+  BT_rear MORR: km graded 4815, no_size 11, not_accessible 4207; link draws 1284 km, 1279 of it graded; mean grade drawn 0.52, accessible and not drawn 0.20
+  BT_rear PINE: km graded 5529, no_size 9, not_accessible 9277; link draws 1047 km, 1047 of it graded; mean grade drawn 0.59, accessible and not drawn 0.20
+  BT_rear SETN: km graded 3072, no_size 1, not_accessible 22947; link draws 1365 km, 1365 of it graded; mean grade drawn 0.56, accessible and not drawn 0.30
+BT_spawn: segments=199189, accessible=85233, walked=85233, walk_cache_hit=85233, walk_cache_miss=0, walk_found=85233, walk_none=0, walk_other=0, graded=50445, no_size=105605, no_gradient=0; 0.1 min
+  BT_spawn BULK: km graded 4798, no_size 2863, not_accessible 6981; link draws 1940 km, 1797 of it graded; mean grade drawn 0.57, accessible and not drawn 0.66
+  BT_spawn MORR: km graded 2777, no_size 2050, not_accessible 4207; link draws 1050 km, 964 of it graded; mean grade drawn 0.57, accessible and not drawn 0.61
+  BT_spawn PINE: km graded 3409, no_size 2129, not_accessible 9277; link draws 1652 km, 1531 of it graded; mean grade drawn 0.61, accessible and not drawn 0.68
+  BT_spawn SETN: km graded 2232, no_size 841, not_accessible 22947; link draws 926 km, 876 of it graded; mean grade drawn 0.58, accessible and not drawn 0.67
+CH_rear: segments=152412, accessible=36412, walked=36412, walk_cache_hit=36412, walk_cache_miss=0, walk_found=36412, walk_none=0, walk_other=0, graded=36323, no_size=104, no_gradient=0; 0.1 min
+  CH_rear BULK: km graded 5160, no_size 4, not_accessible 9478; link draws 1233 km, 1230 of it graded; mean grade drawn 0.48, accessible and not drawn 0.07
+  CH_rear MORR: km graded 3326, no_size 11, not_accessible 5696; link draws 1328 km, 1322 of it graded; mean grade drawn 0.64, accessible and not drawn 0.05
+  CH_rear SETN: km graded 1504, no_size 1, not_accessible 24515; link draws 904 km, 903 of it graded; mean grade drawn 0.72, accessible and not drawn 0.26
+  CO_rear BULK: km withheld 14642; link draws 1857 km, 0 of it graded; mean grade drawn -, accessible and not drawn -
+  CO_rear MORR: km withheld 9033; link draws 1559 km, 0 of it graded; mean grade drawn -, accessible and not drawn -
+  CO_rear SETN: km withheld 26020; link draws 954 km, 0 of it graded; mean grade drawn -, accessible and not drawn -
+GR_rear: segments=46777, accessible=9837, walked=9837, walk_cache_hit=9837, walk_cache_miss=0, walk_found=9837, walk_none=0, walk_other=0, graded=6442, no_size=25584, no_gradient=0; 0.0 min
+  GR_rear PINE: km graded 1852, no_size 804, not_accessible 12159; link draws 1039 km, 1016 of it graded; mean grade drawn 0.58, accessible and not drawn 0.36
+ST_rear: segments=152412, accessible=49330, walked=49330, walk_cache_hit=49330, walk_cache_miss=0, walk_found=49330, walk_none=0, walk_other=0, graded=49239, no_size=104, no_gradient=0; 0.1 min
+  ST_rear BULK: km graded 6549, no_size 5, not_accessible 8089; link draws 1351 km, 1349 of it graded; mean grade drawn 0.53, accessible and not drawn 0.06
+  ST_rear MORR: km graded 4069, no_size 11, not_accessible 4953; link draws 1247 km, 1242 of it graded; mean grade drawn 0.62, accessible and not drawn 0.07
+  ST_rear SETN: km graded 2067, no_size 1, not_accessible 23952; link draws 1048 km, 1047 of it graded; mean grade drawn 0.73, accessible and not drawn 0.21
+  BT_rear_v1: tuned, draws published
+  BT_spawn_v1: tuned, draws part (sizes streams by a mean annual flow of at least 0.041 m3/s, not by the published channel width of at least 2 m; stops at a gradient of 5.49 %, not the published 25 %)
+  CH_rear_v1: tuned, draws part (leaves out streams above 100 m3/s, a limit the published rule does not have)
+  CH_spawn_v1: no response, draws default (draws link's default thresholds read by mean annual flow; link's default sizes these groups by channel width, so its own lines differ)
+  CO_rear_v1: tuned, draws part (leaves out streams above 40 m3/s, a limit the published rule does not have)
+  CO_spawn_v1: no response, draws default (draws link's default thresholds read by mean annual flow; link's default sizes these groups by channel width, so its own lines differ)
+  GR_rear_v1: tuned, draws default (sizes streams by a mean annual flow of at least 0.021 m3/s, not by the published channel width of at least 1.5 m; draws link's default thresholds read by mean annual flow; link's default sizes these groups by channel width, so its own lines differ)
+  GR_spawn_v1: no response, draws default (draws link's default thresholds read by mean annual flow; link's default sizes these groups by channel width, so its own lines differ)
+  SK_rear_v1: no stream rule, draws default (draws rearing in lakes, as link's default does, and none in streams)
+  SK_spawn_v1: no response, draws default (draws link's default thresholds read by mean annual flow; link's default sizes these groups by channel width, so its own lines differ)
+  ST_rear_v1: tuned, draws part (leaves out streams above 60 m3/s, a limit the published rule does not have)
+  ST_spawn_v1: no response, draws default (draws link's default thresholds read by mean annual flow; link's default sizes these groups by channel width, so its own lines differ)
+  WCT_rear_v1: underpowered, draws default (draws link's default thresholds read by mean annual flow; link's default sizes these groups by channel width, so its own lines differ)
+  WCT_spawn_v1: no response, draws default (draws link's default thresholds read by mean annual flow; link's default sizes these groups by channel width, so its own lines differ)
+902391 segment rows, 227550 graded (58816 km), 14 keys -> data/publish/review_grade and s3://fresh-bc/habitat/review_grade/; 1.7 min
