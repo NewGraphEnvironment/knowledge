@@ -153,10 +153,9 @@ kept, and 2,494 live records remain.
   match alone would have lost one of each.
 - **Where a report cites one copy, that copy is kept**, found by searching the organisation's repositories and local checkouts
   for each key. No key changed: every record's key read the same before and after its merge.
-- **A kept record can be the poorer one.** Five of the kept records took authors, a DOI, pages or a book's details that their
-  copy held or their PDF's first page prints: two named one author where the page names three, one of them a book chapter
-  filed as a journal article, and the inventory standard's named a committee as its author. A report citing one of
-  them prints it so at its next bibliography rebuild. Other fields that differed, an abstract or a publisher, stayed on the copy that went.
+- **A kept record can be the poorer one.** Six kept records had fields set as well: three authors where two records named one
+  (one of these a book chapter filed as a journal article), the title page's author on the inventory standard, a DOI, an
+  issue and pages, and the address of a web page whose record linked to another analysis.
 - **The EcoCat report id moves with the record.** Where only the copy that went carried it, the kept record was given it,
   because `0153` finds a filed report by that id and would file the report again without it.
 - **One record holds another paper's file.** `BD8JM2JR` (DOI 10.1139/cjfas-2013-0646) holds the PDF of `GW7NM72E`, another

@@ -144,5 +144,5 @@ mandate; the merge stays with me.
 - #521 and #482: plan boxes ticked and where each came out written in the bodies.
 - Main moved 16 commits (#302). `git merge origin/main` conflicts in `NEWS.md` alone: both sides added a development heading, so keep
   one heading and both bullets.
-- Next: code-check round 2 is out (spawned 17:02 UTC, `review-round2.md`); fix its findings, merge main, round 3 (an
-  enumeration once a round finds a defect inside a fix), the verdict, `/planning-archive`, `/gh-pr-push`.
+- Code-check round 2: 1 finding, partly inside round 1's fix: `JXHRU58C` linked to another analysis while the copy that went
+  held the right address. Fixed live and in its row; the sentence round 1 wrote is cut back to the list of what was set.
