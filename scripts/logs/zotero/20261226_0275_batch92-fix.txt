@@ -1,0 +1,14 @@
+SYCKI4RW casi2021TraditionalEcological                      patch       set itemType, creators, bookTitle, publisher, place, ISBN, DOI, pages
+5F63ZQUX tritonenvironmentalconsultantsltd_1999Reconnaissance1c patch       set title
+
+2 rows; 2 not done; 0 failed
+JXHRU58C thorley_etal2021ChannelWidth                       patch       set collections, relations, url
+
+1 rows; 1 not done; 0 failed
+WMNZLWDY powers_etal2018processbasedapproach                patch       set issue, pages, title
+BV2K7LJI forestandrangepracticesact2018OrderFisheries       patch       set collections, relations, itemType
+HNUI9PKQ slaney_zaldokas1997FishHabitat                     patch       set itemType, creators, publisher, place, ISBN
+W4FWDTI2 hale_etal2009RiparianHealth                        patch       set title, creators
+8YL29334 grainger_jedrzejczyk20132012Fish                   patch       set place
+
+5 rows; 5 not done; 0 failed

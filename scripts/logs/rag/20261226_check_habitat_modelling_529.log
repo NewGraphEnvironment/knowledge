@@ -1,0 +1,31 @@
+data/rag/habitat_modelling.duckdb: 520 document-item rows
+  status rows
+ changed   12
+      ok  508
+12 not ok:
+ origin                                                                                                                                         
+ ~/Zotero/storage/29GGHHZK/Lewis - Literature Review of Habitat Productivity Models f.pdf                                          
+ ~/Zotero/storage/3TZKB5ZT/roni_et_al._2002-a_review_of_stream_r.pdf                                                               
+ ~/Zotero/storage/552HRZHS/bt194_eswp_summary_312190_pop10.pdf                                                                     
+ ~/Zotero/storage/83HV9ERP/beamer_et_al_2013_juvenile_chinook_salmon_rearing_in_small_non-natal_streams_draining_into_the.pdf      
+ ~/Zotero/storage/DI64SRK5/Shrimpton and Heath - 2003 - Census vs. effective population size in chinook sa.pdf                     
+ ~/Zotero/storage/DJEDBKZF/kuparinen_et_al_2012_increasing_biological_realism_of_fisheries_stock_assessment_-_towards.pdf          
+ ~/Zotero/storage/ESH24A9J/Hagen et al. - 2015 - Critical habitats for bull trout and arctic grayli.pdf                            
+ ~/Zotero/storage/HM57BC44/Richter_Kolmes_2005_temp_limits.pdf                                                                     
+ ~/Zotero/storage/QERTFNGQ/shrimpton,_j.m._et_al_2012_genetic_analysis_of_arctic_grayling_population_structure_in_the_williston.pdf
+ ~/Zotero/storage/UVDNIMKT/bt194_registry_1202-869_western_arctic.pdf                                                              
+ ~/Zotero/storage/XKFEEFEX/sharpe_et_al._2019-estuary_habitat_asso.pdf                                                             
+ ~/Zotero/storage/Z67F9UMU/Report_of_the_Skeena_Independent_Science_Review_Panel.pdf                                               
+ citation_key                                          item_key status 
+ lewis2007LiteratureReview                             BID734MC changed
+ roni_etal2002ReviewStreama                            XHX7NSFF changed
+ bcspecies&ecosystemexplorer2020Salvelinusconfluentusa VJJWKPSP changed
+ beamer_etal2013JUVENILECHINOOK                        TTV53WE3 changed
+ shrimpton_heath2003Censusvs                           D5WP9N45 changed
+ kuparinen_etal2012Increasingbiological                XT8HKKYW changed
+ hagen_etal2015Criticalhabitats                        NCS2F8F8 changed
+ richter_kolmes2005MaximumTemperature                  87KUWYF3 changed
+ shrimptonj_m__etal2012Geneticanalysis                 Y5IPZGTP changed
+ speciesregistrycanada2020BullTrout                    3LTG78IH changed
+ sharpe_etal2019Estuaryhabitat                         MM24QJI6 changed
+ walters_etal2008ReportSkeena                          C2QDHEWH changed

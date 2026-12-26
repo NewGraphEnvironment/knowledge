@@ -1,0 +1,15 @@
+UV_CONSTRAINT was unset: set to uv_constraints.txt, to hold the PDF reader
+5 of 63 members left out:
+  59AIUJNH  ricker1938Residualkokanee  (no live PDF)
+  JQT2A9EM  price_etal2019Geneticscenturyold  (no live PDF)
+  KARRJXF8  lemay_russello2015Geneticevidence  (no live PDF)
+  QEBKSBC6  ricker1959AdditionalObservations  (no live PDF)
+  ZZNX5AR8  mcgurk2000Comparisonfecunditylengthlatitude  (no live PDF)
+56 keys across 1 collections
+Ingesting 1 PDF(s) into data/rag/sockeye_kokanee.duckdb
+Store updated: data/rag/sockeye_kokanee.duckdb | added: 1 | replaced: 0 | removed: 1 | kept: 55 | docs: 56 | chunks: 18352
+  Its md5 has changed: push it with crd_store_push(), or open it with crd_store_connect(verify = FALSE) until then, which would otherwise replace it with the copy the manifest describes. Reconnect any session that had it open.
+56 documents before, 56 after: 1 added, 1 dropped
+dropped:
+  ~/Zotero/storage/2QPHC2RX/recce2001.pdf
+Updated data/rag/sockeye_kokanee.duckdb. It is not in the bucket until ACTION=push.

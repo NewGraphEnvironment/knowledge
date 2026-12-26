@@ -110,14 +110,14 @@ large rivers in side water, and names beaver ponds for interior streams:
 In the Coldwater River (Nicola and Thompson system, interior BC), catches of juveniles were higher in off-channel
 ponds than in the river, and pond fish grew faster:
 
-> "Catches of juvenile coho were much lower in the main river than in the ponds where they were the main species" (swales_levings1989RoleOffChannela, p. 232)
+> "Catches of juvenile coho were much lower in the main river than in the ponds where they were the main species" (swales_levings1989RoleOffChannel, p. 232)
 
-> "The growth rate of coho in the ponds was faster than in the main river" (swales_levings1989RoleOffChannela, p. 232)
+> "The growth rate of coho in the ponds was faster than in the main river" (swales_levings1989RoleOffChannel, p. 232)
 
 Swales and Levings conclude that the ponds also appear to be a refuge from high flows in the main river during the
 summer snowmelt:
 
-> "as a refuge area where juveniles can shelter from high flows in the main river during summer snowmelt" (swales_levings1989RoleOffChannela, p. 241)
+> "as a refuge area where juveniles can shelter from high flows in the main river during summer snowmelt" (swales_levings1989RoleOffChannel, p. 241)
 
 Reviewing published data on natural and built side channels of BC and the Pacific Northwest, Rosenfeld and others
 found more juveniles in flowing channels than in pond-like ones; in their own sampling of one complex on the

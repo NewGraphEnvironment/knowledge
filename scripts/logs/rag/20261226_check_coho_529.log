@@ -1,0 +1,11 @@
+data/rag/coho.duckdb: 61 document-item rows
+  status rows
+ changed    2
+      ok   59
+2 not ok:
+ origin                                                                          
+ ~/Zotero/storage/3TZKB5ZT/roni_et_al._2002-a_review_of_stream_r.pdf
+ ~/Zotero/storage/HM57BC44/Richter_Kolmes_2005_temp_limits.pdf      
+ citation_key                         item_key status 
+ roni_etal2002ReviewStreama           XHX7NSFF changed
+ richter_kolmes2005MaximumTemperature 87KUWYF3 changed

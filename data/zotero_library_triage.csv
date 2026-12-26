@@ -192,7 +192,7 @@ user,2SSUBIYV,report,0,none,,,hand,keep,"keep: an R package's citation, which a 
 user,2UI437LY,journalArticle,1,pdf_md5,ZSFG4368,same,script,present,matched by pdf_md5
 user,2VWVSLLM,book,1,pdf_md5,2XWNH9QF,same,script,present,matched by pdf_md5
 user,2W8XYXD3,journalArticle,1,pdf_md5,8UZ5JSBB,same,script,present,matched by pdf_md5
-user,2WI6N7XX,journalArticle,1,pdf_md5,4A28KJWS,same,script,present,matched by pdf_md5
+user,2WI6N7XX,journalArticle,1,pdf_md5,82IK35C3,same,script,present,matched by pdf_md5
 user,337LQ822,journalArticle,1,pdf_md5,8TTQDGMV,same,script,present,matched by pdf_md5
 user,3447KNVS,journalArticle,0,title,742KXRZC,same,script,present,matched by title
 user,35BG93Y8,document,1,title,ENVRJ3DM,other,hand,present,same document: the central file holds all of this file's text and more
@@ -324,7 +324,7 @@ user,8R3NZS5D,journalArticle,1,pdf_md5,FN8NWKGV,same,script,present,matched by p
 user,8SAL5YU2,journalArticle,0,none,,,hand,keep,"keep: an R package's citation, which a document cites from the package's citation() through knitr's packages.bib, not from Zotero (decision 1, #313)"
 user,8T8FAHVL,report,0,none,,,hand,keep,"keep: an R package's citation, which a document cites from the package's citation() through knitr's packages.bib, not from Zotero (decision 1, #313)"
 user,8TEYEX63,attachment,1,pdf_md5,NJK9ST5W,same,script,present,matched by pdf_md5
-user,8XZ46349,journalArticle,1,pdf_md5,GCYGS3YL,same,script,present,matched by pdf_md5
+user,8XZ46349,journalArticle,1,pdf_md5,SHYYI78S,same,script,present,matched by pdf_md5
 user,8Z7FTACE,document,1,pdf_md5,5FBSHQBX,same,script,present,matched by pdf_md5
 user,92AECBNS,attachment,1,pdf_md5,GNJTSP4W,same,script,present,matched by pdf_md5
 user,92S54UTI,report,1,pdf_md5,V7M9PX3S,same,script,present,matched by pdf_md5
@@ -338,7 +338,7 @@ user,9DNWY4LA,journalArticle,1,pdf_md5,TTV53WE3,same,script,present,matched by p
 user,9EDTVAS5,webpage,1,pdf_md5,7ALJ6L8E,same,script,present,matched by pdf_md5
 user,9EQVI5PS,report,0,none,,,hand,keep,"keep: an R package's citation, which a document cites from the package's citation() through knitr's packages.bib, not from Zotero (decision 1, #313)"
 user,9EV488ZZ,document,1,pdf_md5,W3UNAINZ,same,script,present,matched by pdf_md5
-user,9HNITKP6,webpage,0,title,CNFCKRHA,same,script,present,matched by title
+user,9HNITKP6,webpage,0,title,CNFCKRHA,other,hand,present,same document: the start page of the web application whose search page the central copy holds
 user,9IHUT8P3,document,1,pdf_md5,7YDZQQ5J,same,script,present,matched by pdf_md5
 user,9LCDUKQ3,report,0,none,,,hand,keep,"keep: an R package's citation, which a document cites from the package's citation() through knitr's packages.bib, not from Zotero (decision 1, #313)"
 user,9MHHKY3V,attachment,1,pdf_md5,7V5J4D4Q,same,script,present,matched by pdf_md5
@@ -384,7 +384,7 @@ user,AYMSMMIJ,journalArticle,1,pdf_md5,VC7ZMLJ9,same,script,present,matched by p
 user,AZ245YG3,attachment,1,none,,none,hand,keep,"keep: reading (decision 1, #313): not cited by a committed document, not in the personal fish passage collection, not a report on BC freshwater fish and their habitat"
 user,AZUUTF5Y,report,0,none,,,hand,keep,"keep: an R package's citation, which a document cites from the package's citation() through knitr's packages.bib, not from Zotero (decision 1, #313)"
 user,B4JGVSDQ,attachment,1,pdf_md5,XNMLMHTZ,same,script,present,matched by pdf_md5
-user,B4XCRF2Z,presentation,1,pdf_md5,3237KHR4,same,script,present,matched by pdf_md5
+user,B4XCRF2Z,presentation,1,pdf_md5,YU6H5P6C,same,script,present,matched by pdf_md5
 user,B53ZUMH2,webpage,0,title,RCP7NLVF,same,script,present,matched by title
 user,B6KEXXCP,attachment,1,pdf_md5,CK9UQJ2C,same,script,present,matched by pdf_md5
 user,BEJJDP2M,attachment,1,pdf_md5,NYIS3KRM,same,script,present,matched by pdf_md5
@@ -411,7 +411,7 @@ user,C6VRPVE9,report,0,none,,,hand,keep,"keep: an R package's citation, which a 
 user,C7BB9H5K,journalArticle,1,pdf_md5,8UZ5JSBB,same,script,present,matched by pdf_md5
 user,C7DHE68W,attachment,1,pdf_md5,8RSJ78WZ,same,script,present,matched by pdf_md5
 user,C7U3A8GD,journalArticle,1,pdf_md5,CN479Y9A,same,script,present,matched by pdf_md5
-user,C7Z6PS28,webpage,0,title,I23995UK,same,script,present,matched by title
+user,C7Z6PS28,webpage,0,title,I23995UK,other,hand,present,same document: another snapshot of the same web page
 user,C8DE5SIZ,document,1,none,,none,hand,keep,"keep: reading (decision 1, #313): not cited by a committed document, not in the personal fish passage collection, not a report on BC freshwater fish and their habitat"
 user,C9K6H49H,report,0,none,,,hand,keep,"keep: an R package's citation, which a document cites from the package's citation() through knitr's packages.bib, not from Zotero (decision 1, #313)"
 user,CADPKAB2,attachment,1,pdf_md5,ALZYVLLY,same,script,present,matched by pdf_md5
@@ -434,7 +434,7 @@ user,CQ9JRWSL,journalArticle,1,pdf_md5,5MDDIF4S,same,script,present,matched by p
 user,CQB9HXTH,attachment,1,none,,none,hand,keep,"keep: reading (decision 1, #313): not cited by a committed document, not in the personal fish passage collection, not a report on BC freshwater fish and their habitat"
 user,CSD6SJHL,webpage,1,pdf_md5,JU5FBRGS,same,script,present,matched by pdf_md5
 user,CT834DFW,report,1,pdf_md5,UVBMU94P,same,script,present,matched by pdf_md5
-user,CTZWH3RL,webpage,0,title,88WPEGW9,same,script,present,matched by title
+user,CTZWH3RL,webpage,0,title,NWZW24QX,same,script,present,matched by title
 user,CUJLT2DN,webpage,1,pdf_md5,DJICRXNN,same,script,present,matched by pdf_md5
 user,CV3ERUAK,report,1,pdf_md5,2HUQE85R,same,script,present,matched by pdf_md5
 user,CVRN9955,webpage,0,title,3SCZJLGW,,script,present,matched by title
@@ -457,7 +457,7 @@ user,DJGWHEAL,journalArticle,1,pdf_md5,KWQSNDVE,same,script,present,matched by p
 user,DLR4ZPAU,report,1,pdf_md5,NCS2F8F8,same,script,present,matched by pdf_md5
 user,DMN4UQQE,journalArticle,1,pdf_md5,W5GP2S65,same,script,present,matched by pdf_md5
 user,DPEPGBV6,journalArticle,1,pdf_md5,JQDL6TGE,same,script,present,matched by pdf_md5
-user,DRJK6SCK,journalArticle,1,pdf_md5,SH2Q29LF,same,script,present,matched by pdf_md5
+user,DRJK6SCK,journalArticle,1,doi,NRJC4N8U,other,hand,present,"same document: the paper behind a cover page, whose text the central copy, the journal's own PDF, holds"
 user,DSDKQKED,book,0,none,,,hand,keep,"keep: an R package's citation, which a document cites from the package's citation() through knitr's packages.bib, not from Zotero (decision 1, #313)"
 user,DUACK58L,document,1,pdf_md5,3WD52P3G,same,hand,present,merged into the central library 2026-12-21 (#295)
 user,DVFTNGL3,journalArticle,1,none,,none,hand,keep,"keep: reading (decision 1, #313): not cited by a committed document, not in the personal fish passage collection, not a report on BC freshwater fish and their habitat"
@@ -474,7 +474,7 @@ user,EB7PQW8H,conferencePaper,1,pdf_md5,MWMTV4UZ,same,script,present,matched by 
 user,EB8PNP45,webpage,0,title,TCPJC9LK,same,script,present,matched by title
 user,ECSJ6ATK,journalArticle,1,none,,none,hand,keep,"keep: reading (decision 1, #313): not cited by a committed document, not in the personal fish passage collection, not a report on BC freshwater fish and their habitat"
 user,EFTJY9EX,journalArticle,1,none,,none,hand,keep,"keep: reading (decision 1, #313): not cited by a committed document, not in the personal fish passage collection, not a report on BC freshwater fish and their habitat"
-user,EGMKUKGU,presentation,1,pdf_md5,BVARNETS,same,script,present,matched by pdf_md5
+user,EGMKUKGU,presentation,1,pdf_md5,CY4FRDBV,same,script,present,matched by pdf_md5
 user,EJTDEMEI,book,1,pdf_md5,SBF6YKSV,same,script,present,matched by pdf_md5
 user,ELEVATQ8,journalArticle,1,title,C6T4RPBK,other,hand,present,same document: the same text (every 5-word run both ways) in other bytes
 user,ENK4FRVX,document,1,pdf_md5,DJICRXNN,same,script,present,matched by pdf_md5
@@ -597,7 +597,7 @@ user,IVH2MUN4,journalArticle,1,pdf_md5,PS64VIQI,same,script,present,matched by p
 user,IWDSC5IE,report,0,title,A3VR5X2P,,script,present,matched by title
 user,IZLMGSFG,journalArticle,1,pdf_md5,9AVPA8AI,same,script,present,matched by pdf_md5
 user,J3LGWN4W,report,0,none,,,hand,keep,"keep: an R package's citation, which a document cites from the package's citation() through knitr's packages.bib, not from Zotero (decision 1, #313)"
-user,J4LQURQP,journalArticle,2,pdf_md5,GCYGS3YL,same,script,present,matched by pdf_md5
+user,J4LQURQP,journalArticle,2,pdf_md5,SHYYI78S,same,script,present,matched by pdf_md5
 user,J4RLAD28,report,0,none,,,hand,keep,"keep: an R package's citation, which a document cites from the package's citation() through knitr's packages.bib, not from Zotero (decision 1, #313)"
 user,J4UETJXL,journalArticle,1,none,,none,hand,keep,"keep: reading (decision 1, #313): not cited by a committed document, not in the personal fish passage collection, not a report on BC freshwater fish and their habitat"
 user,J8PMUC6I,attachment,1,pdf_md5,JLUWLL8U,same,script,present,matched by pdf_md5
@@ -893,7 +893,7 @@ user,UL2KBNGZ,document,1,pdf_md5,GQU3NN9Y,same,script,present,matched by pdf_md5
 user,UM6MGCLS,report,0,none,,,hand,keep,"keep: an R package's citation, which a document cites from the package's citation() through knitr's packages.bib, not from Zotero (decision 1, #313)"
 user,UQMXMDUY,document,1,pdf_md5,DBCL9Z9X,same,script,present,matched by pdf_md5
 user,UR2FK9I7,attachment,1,pdf_md5,YL93PGXN,same,script,present,matched by pdf_md5
-user,URJEZLKG,document,1,pdf_md5,7WZ5JQ7J,same,script,present,matched by pdf_md5
+user,URJEZLKG,document,1,pdf_md5,JDAJB3LQ,same,script,present,matched by pdf_md5
 user,USNY3QQL,journalArticle,1,pdf_md5,EAD89Y93,same,script,present,matched by pdf_md5
 user,USXB4CYW,report,1,pdf_md5,42PRL6XM,same,script,present,matched by pdf_md5
 user,USYIX8JH,document,0,none,,none,hand,keep,"keep: reading (decision 1, #313): not cited by a committed document, not in the personal fish passage collection, not a report on BC freshwater fish and their habitat"
@@ -925,7 +925,7 @@ user,VPWBGEY2,attachment,1,none,,none,hand,keep,"keep: reading (decision 1, #313
 user,VPYEW7JY,webpage,0,none,,none,hand,keep,"keep: reading (decision 1, #313): not cited by a committed document, not in the personal fish passage collection, not a report on BC freshwater fish and their habitat"
 user,VQUCNYPP,webpage,0,title,9FSDYDFC,,script,present,matched by title
 user,VSJ7BZD9,attachment,1,pdf_md5,63PW9L78,same,script,present,matched by pdf_md5
-user,VUQSTBW4,journalArticle,1,pdf_md5,LR5HZSYX,same,script,present,matched by pdf_md5
+user,VUQSTBW4,journalArticle,1,pdf_md5,W4FWDTI2,same,script,present,matched by pdf_md5
 user,VW6VWKZH,attachment,1,pdf_md5,MUCHWAPH,same,script,present,matched by pdf_md5
 user,VXRYU3CA,journalArticle,1,pdf_md5,QCPY6YWJ,same,script,present,matched by pdf_md5
 user,VYBXX8YD,attachment,1,pdf_md5,RNTR3EHK,same,hand,present,merged into the central library 2026-12-21 (#295)
@@ -987,7 +987,7 @@ user,Y7D2P34V,attachment,1,pdf_md5,ZCRDPKCG,same,script,present,matched by pdf_m
 user,Y7Q5FFKJ,attachment,0,title,VS4M37CW,same,script,present,matched by title
 user,Y8MN9RXZ,webpage,1,pdf_md5,D5LZTNR2,same,script,present,matched by pdf_md5
 user,Y8MSBXIB,document,1,pdf_md5,SE6L4U75,same,script,present,matched by pdf_md5
-user,Y94PT2WG,webpage,0,title,88WPEGW9,same,script,present,matched by title
+user,Y94PT2WG,webpage,0,title,RGKJQP3C,other,hand,present,same document: another snapshot of the same web page
 user,Y9RP76TI,journalArticle,0,doi,K7B7B8RF,,script,present,matched by doi
 user,YACBRZ5H,journalArticle,1,none,,none,hand,keep,"keep: reading (decision 1, #313): not cited by a committed document, not in the personal fish passage collection, not a report on BC freshwater fish and their habitat"
 user,YCD42V5E,webpage,1,pdf_md5,38CGNU5U,same,script,present,matched by pdf_md5
@@ -1031,7 +1031,7 @@ user,ZNXQNWA2,attachment,1,none,,none,hand,keep,"keep: reading (decision 1, #313
 user,ZPL2UE7F,attachment,0,title,IHBN975A,same,script,present,matched by title
 user,ZPQJIMB3,report,0,title,S2Z6BYQB,,script,present,matched by title
 user,ZQPFLFM4,webpage,0,none,,none,hand,keep,"keep: reading (decision 1, #313): not cited by a committed document, not in the personal fish passage collection, not a report on BC freshwater fish and their habitat"
-user,ZTVMNTMC,journalArticle,1,pdf_md5,BVARNETS,same,script,present,matched by pdf_md5
-user,ZWFMESY9,webpage,0,title,76ETXH2B,same,script,present,matched by title
+user,ZTVMNTMC,journalArticle,1,pdf_md5,CY4FRDBV,same,script,present,matched by pdf_md5
+user,ZWFMESY9,webpage,0,title,EJS2GSNL,same,script,present,matched by title
 user,ZX3NJKU2,attachment,1,pdf_md5,6LB5K6R7,same,script,present,matched by pdf_md5
 user,ZXS7Z3V3,journalArticle,1,pdf_md5,EGQUNMHI,same,script,present,matched by pdf_md5
