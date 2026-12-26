@@ -264,7 +264,7 @@
 }
 
 # The build is the one meant: link's `config`, finished, for exactly the target groups in both its logs and its
-# segments, by one run at one clean commit under one config; its gradient the minimal parent's, which link stores in the
+# segments, by one run at one clean commit of link and of fresh, which cuts and classifies the segments, under one config; its gradient the minimal parent's, which link stores in the
 # segment's own column; and the flow load and the walk the published grades were made on. `b` holds `recompute` and
 # `log` (one row per group: run, config, commit and whether it finished), `streams` (the groups with segments) and
 # `record` (knw_build_record()).
@@ -295,10 +295,16 @@
   if (length(off)) stop("the schema was built from config ", paste(off, collapse = ", "), ", not ", config, call. = FALSE)
   hash <- unique(both$config_hash)
   if (length(hash) != 1L) stop("the schema was built from ", length(hash), " configs of that name", call. = FALSE)
-  sha <- unique(both$link_sha)
-  if (length(sha) != 1L) stop("the schema was built at ", length(sha), " link commits", call. = FALSE)
-  if (!all(both$link_dirty %in% FALSE)) {
-    stop("the schema was built by a link with uncommitted changes, or one that did not say", call. = FALSE)
+  sha <- c(link = NA_character_, fresh = NA_character_)
+  for (pkg in names(sha)) {
+    v <- unique(both[[paste0(pkg, "_sha")]])
+    if (length(v) != 1L || is.na(v)) {
+      stop("the schema was built at ", length(v), " ", pkg, " commits, or at one it does not name", call. = FALSE)
+    }
+    if (!all(both[[paste0(pkg, "_dirty")]] %in% FALSE)) {
+      stop("the schema was built by a ", pkg, " with uncommitted changes, or one that did not say", call. = FALSE)
+    }
+    sha[[pkg]] <- v
   }
   if (!grepl("^grad-parent(-[0-9]+)?$", b$record$tokens[["grad"]])) {
     stop("the build's gradient is ", b$record$tokens[["grad"]], ", not its minimal parent's (grad-parent), which the ",
@@ -311,11 +317,70 @@
   if (!identical(b$record$walk_md5, walk_md5)) {
     stop("this tree's walk is not the one the published grades were walked by", call. = FALSE)
   }
-  list(run_uid = runs, config_hash = hash, link_sha = sha)
+  list(run_uid = runs, config_hash = hash, link_sha = sha[["link"]], fresh_sha = sha[["fresh"]])
 }
 
-# the curve file on disk is the one the key's tracked record describes: the file is ignored by git, so a checkout can
-# hold an older run's
+# A key's curve, read from disk and held to what is tracked about it: the file's md5 in the run archive's index
+# (`index`, knw_archive_index_read()), which covers the fitted model itself, and the fields the key's grade record names.
+# The file is ignored by git, so a checkout can hold an older run's
+.knw_review_curve <- function(path, rec, index) {
+  if (!file.exists(path)) stop(path, " is not here: restore it with PULL=TRUE scripts/0336-archive.R", call. = FALSE)
+  at <- index$event == "archived" & index$key == paste(rec$species_code, rec$stage, sep = "_") &
+    index$tune_run == rec$tune_run & index$run_uid == rec$run_uid & basename(index$source) == basename(path)
+  want <- unique(index$source_md5[at %in% TRUE])
+  if (length(want) != 1L) {
+    stop(basename(path), ": the archive index names ", length(want), " files of tuning run ", rec$tune_run, ", not one",
+         call. = FALSE)
+  }
+  if (!identical(unname(tools::md5sum(path)), want)) {
+    stop(path, " is not the curve tuning run ", rec$tune_run, " archived: restore it with PULL=TRUE scripts/0336-archive.R",
+         call. = FALSE)
+  }
+  cv <- readRDS(path)
+  .knw_review_curve_check(cv, rec)
+  cv
+}
+
+# What a check passed, kept beside the set so an upload can ask: `code` is the package's code the check ran (the git
+# trees of R/ and inst/), `set` the sha256 of every part of the set it read, in the manifest's order (NA for the
+# known answers, which read no set)
+.knw_review_code <- function(root = ".") paste(.knw_git(root, "rev-parse", "HEAD:R", "HEAD:inst"), collapse = "+")
+
+.knw_review_parts <- function(manifest) {
+  unlist(lapply(manifest$files, function(f) {
+    p <- if (is.null(f$parts)) list(f) else f$parts
+    stats::setNames(vapply(p, function(x) x$sha256, character(1)), vapply(p, function(x) x$path, character(1)))
+  }))
+}
+
+.knw_review_set <- function(manifest) {
+  p <- .knw_review_parts(manifest)
+  p <- p[order(names(p), method = "radix")]
+  paste(names(p), p, sep = "=", collapse = ";")
+}
+
+.knw_review_pass <- function(path, stage, code, set = NA_character_) {
+  row <- data.frame(stage = stage, code = code, set = set)
+  old <- if (file.exists(path)) utils::read.csv(path, colClasses = "character", na.strings = "") else NULL
+  utils::write.csv(rbind(old, row), path, row.names = FALSE, na = "")
+}
+
+# An upload is refused unless this code gave the known answers and this very set, byte for byte, passed the two checks
+# of a set: the run that uploads builds the set again, so what it built is held to what was checked
+.knw_review_passed <- function(path, code, set) {
+  x <- if (file.exists(path)) utils::read.csv(path, colClasses = "character", na.strings = "") else
+    data.frame(stage = character(), code = character(), set = character())
+  ok <- c(known = any(x$stage %in% "known" & x$code %in% code),
+          published = any(x$stage %in% "published" & x$set %in% set),
+          export = any(x$stage %in% "export" & x$set %in% set))
+  if (!all(ok)) {
+    stop("not uploaded: STAGE=", paste(names(ok)[!ok], collapse = ", STAGE="), " of data-raw/review_grade_check.R has not ",
+         "passed for this ", if (!ok[["known"]]) "code" else "set", call. = FALSE)
+  }
+  invisible(TRUE)
+}
+
+# the curve's own account of itself is its record's
 .knw_review_curve_check <- function(cv, rec) {
   q <- if (is.na(cv$pick$exc_q)) cv$curve$q else cv$pick$exc_q
   ok <- c(key = identical(c(cv$species_code, cv$stage), c(rec$species_code, rec$stage)),

@@ -21,24 +21,30 @@
 #     width and the tuned build by flow, so even a key on `default`'s thresholds does not draw `default`'s own lines,
 #     and the words say so.
 #   - REFUSED before any grade: a schema that is not link's CONFIG, finished by one run at one clean commit for exactly
-#     WSG; another flow load or walk than the published grades'; a curve on disk that is not its record's; a dirty tree;
+#     WSG; another flow load or walk than the published grades'; a curve file that is not the
+#     one the run archived; a dirty tree;
 #     a database that is not this machine's (REMOTE=TRUE overrides, as 0320).
+#   - WHAT IS UPLOADED IS WHAT WAS CHECKED. PUBLISH=TRUE builds the set again and refuses unless every part has the sha256
+#     of the set STAGE=published and STAGE=export of data-raw/review_grade_check.R passed, and STAGE=known passed on this
+#     code (data/publish/review_grade_checks.csv, which that script writes).
 #   - PRIVATE. habitat/ is not among the bucket's public prefixes, and a replaced copy there expires after 30 days. The
 #     set is replaced whole; a part a later build no longer writes stays in the bucket, so a reader goes by
 #     manifest.json. The columns are link's contract: knw_publish() refuses a change of columns over a published set, so
 #     one is agreed with link and the old manifest removed first.
 #
 # INPUT:  the fwapg database holding link's build (PG* or PGSERVICE), LINK_REPO (../link) holding its commit; tracked:
-#         data/thresholds.csv, data/tune/grade_reference.csv, data/tune/<key>_grades_record.csv; ignored:
+#         data/thresholds.csv, data/tune/grade_reference.csv, data/tune/<key>_grades_record.csv,
+#         data/archive_index.csv; ignored:
 #         data/tune/<key>_curve.rds (KEYS=BT_rear,BT_spawn,CH_rear,GR_rear,ST_rear PULL=TRUE scripts/0336-archive.R)
 # OUTPUT: data/publish/review_grade/ (ignored, emptied first): grades/species_code=<sp>/stage=<stage>/part.parquet,
 #         keys.parquet, manifest.json, receipt.json (held to inst/receipt/review_grade.yaml);
 #         data/publish/review_grade_{grades,keys}.csv (ignored), the tables the Parquet is written from;
 #         LOG=<path> the run's log, written when it finishes; with PUBLISH=TRUE also
 #         s3://fresh-bc/habitat/review_grade/ (private). data-raw/review_grade_check.R checks a run before its upload
-#         and the upload after it
+#         and the upload after it, and its passes (data/publish/review_grade_checks.csv, ignored) are what PUBLISH reads
 # RUN:    Rscript scripts/0326-review-grade.R                   (from the repo root, on the database's host)
-#         PUBLISH=TRUE Rscript scripts/0326-review-grade.R      (uploads, replacing the last build's)
+#         PUBLISH=TRUE Rscript scripts/0326-review-grade.R      (uploads a set that passed its checks,
+#                                                                 replacing the last build's)
 #         SCHEMA= CONFIG= (default fresh_default_tuned_parent, default_tuned_parent), WSG=MORR,BULK,PINE,SETN, WORKERS=4
 # ---------------------------------------------------------------------------
 pkgload::load_all(quiet = TRUE)
@@ -98,12 +104,9 @@ for (k in names(recs)) {
     stop(k, ": data/thresholds.csv and the grade record name different rules")
   }
 }
+index <- knw_archive_index_read("data/archive_index.csv")
 curves <- lapply(stats::setNames(graded, graded), function(k) {
-  f <- file.path(tune_dir, paste0(k, "_curve.rds"))
-  if (!file.exists(f)) stop(f, " is not here: restore it with PULL=TRUE scripts/0336-archive.R")
-  cv <- readRDS(f)
-  .knw_review_curve_check(cv, recs[[k]])
-  cv
+  .knw_review_curve(file.path(tune_dir, paste0(k, "_curve.rds")), recs[[k]], index)
 })
 
 # ---- link's build ---------------------------------------------------------------------------------------------------
@@ -113,7 +116,7 @@ latency <- knw_db_latency_check(conn, remote = .knw_env_flag("REMOTE"))
 record <- knw_build_record(conn, schema)
 q <- function(sql) DBI::dbGetQuery(conn, sprintf(sql, schema))
 cols_run <- paste("watershed_group_code, run_uid, config_name, config_hash, link_sha, link_dirty,",
-                  "date_end IS NOT NULL AS finished")
+                  "fresh_sha, fresh_dirty, date_end IS NOT NULL AS finished")
 recompute <- q(paste("SELECT", cols_run, ", species::text AS species FROM %s.log_recompute ORDER BY 1"))
 build <- list(recompute = recompute[setdiff(names(recompute), "species")],
               log = q(paste("SELECT", cols_run, "FROM %s.log ORDER BY 1")),
@@ -219,17 +222,24 @@ recipe <- list(code = .knw_receipt_code(knowledge_git),
 prov <- list(published_from_commit = knowledge_git$commit,
              repository = "https://github.com/NewGraphEnvironment/knowledge",
              tune_run = tune_run, evidence_md5 = evidence_md5, link_config = config, link_config_hash = b$config_hash,
-             link_run_uid = b$run_uid, link_sha = b$link_sha, link_tokens = paste(record$tokens, collapse = " "),
+             link_run_uid = b$run_uid, link_sha = b$link_sha, fresh_sha = b$fresh_sha, link_tokens = paste(record$tokens, collapse = " "),
              discharge_load = record$discharge_load, walk = "bank", walk_md5 = record$walk_md5, groups = as.list(wsg))
-m <- knw_publish(tables, dir_out, id = id,
-                 note = paste("Private working set for the review map (knowledge#301), replaced by each build: read the",
-                              "files this manifest lists, since a part an earlier build wrote can remain beside them."),
-                 provenance = prov, s3 = if (publish) "s3://fresh-bc/" else NULL, republish = TRUE, hive = "grades",
-                 types = .knw_review_types(),
-                 receipt = list(output = "review_grade", recipe = recipe,
-                                summary = list(rows = nrow(rows), graded_rows = sum(has),
-                                               km_graded = sum(rows$length_metre[has]) / 1000,
-                                               grade_sum = sum(rows$grade[has]))))
+write_set <- function(s3) {
+  knw_publish(tables, dir_out, id = id,
+              note = paste("Private working set for the review map (knowledge#301), replaced by each build: read the",
+                           "files this manifest lists, since a part an earlier build wrote can remain beside them."),
+              provenance = prov, s3 = s3, republish = TRUE, hive = "grades", types = .knw_review_types(),
+              receipt = list(output = "review_grade", recipe = recipe,
+                             summary = list(rows = nrow(rows), graded_rows = sum(has),
+                                            km_graded = sum(rows$length_metre[has]) / 1000,
+                                            grade_sum = sum(rows$grade[has]))))
+}
+m <- write_set(NULL)
+if (publish) {
+  # what this run built is what was checked, or nothing is uploaded; the second write is the same tables again
+  .knw_review_passed("data/publish/review_grade_checks.csv", .knw_review_code(), .knw_review_set(m))
+  m <- write_set("s3://fresh-bc/")
+}
 say("%d segment rows, %d graded (%.0f km), %d keys -> %s%s; %.1f min", nrow(rows), sum(has),
     sum(rows$length_metre[has]) / 1000, nrow(keys), dir_out,
     if (publish) paste0(" and s3://fresh-bc/", id, "/") else " (PUBLISH is not TRUE: nothing uploaded)",

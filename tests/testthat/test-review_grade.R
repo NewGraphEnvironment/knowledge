@@ -211,9 +211,11 @@ build_fx <- function() {
   wsg <- c("MORR", "BULK", "PINE", "SETN")
   uid <- "20261226_011920-2e8703f0"
   list(recompute = data.frame(watershed_group_code = wsg, run_uid = uid, config_name = "default_tuned_parent",
-                              config_hash = "sha256:33", link_sha = "ec03", link_dirty = FALSE, finished = TRUE),
+                              config_hash = "sha256:33", link_sha = "ec03", link_dirty = FALSE, fresh_sha = "3ad8",
+                              fresh_dirty = FALSE, finished = TRUE),
        log = data.frame(watershed_group_code = wsg, run_uid = uid, config_name = "default_tuned_parent",
-                        config_hash = "sha256:33", link_sha = "ec03", link_dirty = FALSE, finished = TRUE),
+                        config_hash = "sha256:33", link_sha = "ec03", link_dirty = FALSE, fresh_sha = "3ad8",
+                        fresh_dirty = FALSE, finished = TRUE),
        streams = wsg,
        record = list(run_uid = uid, tokens = c(cut = "cut-full-top-5", acc = "acc-v11", grad = "grad-parent-2",
                                                flow = "q-wet-fill"),
@@ -226,7 +228,8 @@ check_fx <- function(b) {
 
 test_that("only link's finished tuned-parent build of exactly the target groups is graded", {
   ok <- check_fx(build_fx())
-  expect_identical(ok, list(run_uid = "20261226_011920-2e8703f0", config_hash = "sha256:33", link_sha = "ec03"))
+  expect_identical(ok, list(run_uid = "20261226_011920-2e8703f0", config_hash = "sha256:33", link_sha = "ec03",
+                           fresh_sha = "3ad8"))
   bad <- function(change, msg) {
     b <- build_fx()
     b <- change(b)
@@ -243,7 +246,10 @@ test_that("only link's finished tuned-parent build of exactly the target groups 
   bad(function(b) { b$recompute$config_name <- "default_tuned"; b }, "config default_tuned")
   bad(function(b) { b$log$config_hash[1] <- "sha256:44"; b }, "2 configs")
   bad(function(b) { b$log$link_sha[1] <- "ffff"; b }, "2 link commits")
-  bad(function(b) { b$recompute$link_dirty[1] <- NA; b }, "uncommitted")
+  bad(function(b) { b$recompute$link_dirty[1] <- NA; b }, "a link with uncommitted")
+  bad(function(b) { b$log$fresh_sha[1] <- "ffff"; b }, "2 fresh commits")
+  bad(function(b) { b$log$fresh_sha <- b$recompute$fresh_sha <- NA; b }, "does not name")
+  bad(function(b) { b$log$fresh_dirty[1] <- TRUE; b }, "a fresh with uncommitted")
   bad(function(b) { b$record$tokens[["grad"]] <- "grad-seg"; b }, "grad-seg")
   bad(function(b) { b$record$discharge_load <- "wet 2026-12-25"; b }, "flow load")
   bad(function(b) { b$record$walk_md5 <- "w2"; b }, "walk")
@@ -268,6 +274,47 @@ test_that("a curve is graded with only where it is its record's", {
   bad(function(x) { x$curve$prior_sd <- 1; x })
   bad(function(x) { x$null_heldout_curve <- 6000; x })
   bad(function(x) { x$grade_withheld <- TRUE; x })
+})
+
+test_that("a curve file is held to the bytes the run archived, so an altered model is refused", {
+  d <- withr::local_tempdir()
+  f <- file.path(d, "BT_rear_curve.rds")
+  rec <- list(species_code = "BT", stage = "rear", rule = "r1", run_uid = "u1", evidence_md5 = "a;b;c",
+              curve_grad = "segment_gradient", grade_withheld = "FALSE", ref_edge = "1000", q_walk = "10",
+              curve_prior_sd = "2.5", null_heldout_curve = "6414.8183", tune_run = "t1")
+  cv <- list(species_code = "BT", stage = "rear", pick = list(rule = "r1", exc_q = NA_real_), run_uid = "u1",
+             evidence_md5 = "a;b;c", grade_withheld = FALSE, null_heldout_curve = 6414.8183,
+             curve = list(cols = c(grad = "segment_gradient"), edge_stream = 1000L, q = 10, prior_sd = 2.5,
+                          model = list(coefficients = 1)))
+  saveRDS(cv, f)
+  index <- data.frame(event = c("archived", "archived", "promoted"), key = "BT_rear", tune_run = c("t1", "t0", "t1"),
+                      run_uid = "u1", source = "data/tune/BT_rear_curve.rds",
+                      source_md5 = c(unname(tools::md5sum(f)), "old", NA))
+  expect_identical(.knw_review_curve(f, rec, index)$curve$model$coefficients, 1)
+  cv$curve$model$coefficients <- 0.5
+  saveRDS(cv, f)
+  expect_true(.knw_review_curve_check(cv, rec))   # its own account of itself cannot tell
+  expect_error(.knw_review_curve(f, rec, index), "is not the curve tuning run t1 archived")
+  expect_error(.knw_review_curve(f, rec, index[2, ]), "names 0 files")
+  expect_error(.knw_review_curve(file.path(d, "none.rds"), rec, index), "is not here")
+})
+
+test_that("an upload needs a pass of this code and of this very set", {
+  f <- withr::local_tempfile()
+  man <- function(sha) {
+    list(files = list(list(parts = list(list(path = "g/b", sha256 = sha), list(path = "g/a", sha256 = "1"))),
+                      list(path = "keys.parquet", sha256 = "3")))
+  }
+  set <- .knw_review_set(man("2"))
+  expect_identical(set, "g/a=1;g/b=2;keys.parquet=3")
+  expect_error(.knw_review_passed(f, "c1", set), "STAGE=known, STAGE=published, STAGE=export")
+  .knw_review_pass(f, "known", "c1")
+  .knw_review_pass(f, "published", "c1", set)
+  expect_error(.knw_review_passed(f, "c1", set), "STAGE=export of")
+  .knw_review_pass(f, "export", "c1", set)
+  expect_true(.knw_review_passed(f, "c1", set))
+  expect_error(.knw_review_passed(f, "c2", set), "STAGE=known .* this code")
+  expect_error(.knw_review_passed(f, "c1", .knw_review_set(man("9"))), "STAGE=published, STAGE=export .* this set")
 })
 
 test_that("the set publishes to the private path as declared, and a second, different build replaces it", {

@@ -126,8 +126,8 @@ data-raw/store_key_map.R  read fraser's documents from its item record, with eac
       (data/tune/grade_reference.csv, data-raw/grade_reference.R), every segment with its grade or why it has none, and
       a key table saying each rule's status and what link draws of it -> data/publish/review_grade/; PUBLISH=TRUE
       replaces the private s3://fresh-bc/habitat/review_grade/. On the build's database host, with the curves restored
-      (0336 PULL=TRUE). data-raw/review_grade_check.R: STAGE=known (the code on the published build) before a run,
-      STAGE=published and STAGE=export on its result before the upload, STAGE=readback after it
+      (0336 PULL=TRUE). data-raw/review_grade_check.R: STAGE=known (the code on the published build),
+      STAGE=published and STAGE=export (a run's set), whose passes PUBLISH=TRUE requires, and STAGE=readback after it
 0330  link's current default (the configs at CONFIG_SHA, origin/main by default; link >= 0.67.0, whose near-river
       pair is walked on the scratch copy with fresh's walk) against the recommended rule on link's segments for
       every species x stage and group, under TUNED_AS (door by default; `tuned`) for the through-wetland lines and the

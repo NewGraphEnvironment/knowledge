@@ -5,7 +5,9 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `301-tune-the-habitat-definitions-and-review` off origin/main
 - Scaffolded PWF baseline from issue #301 with the drafted phases
-- Next: parked 2026-12-25; paste the block under ## Phase 1, 2026-12-26
+- Next: parked 2026-12-25; paste the block under "Resume", below, into a fresh session
+
+## Phase 1, 2026-12-26
 
 - Resumed; both open decisions were answered on the issue (a, a). Main merged; only `planning/backlog.md` had moved
 - `knw_grade()` and `knw_grade_species()` take a `reference`; the five published references recovered from the archived
@@ -19,8 +21,6 @@
 - Rehearsed on link's build with nothing uploaded (`findings.md`)
 - Commits: `e2bb6aaf` (Phase 1), `f2eb79a3`
 - Next: `/code-check branch`. Link's pull request is still open, so Phase 3's run is owed and #302 stays open
-
-### Resume into a fresh session
 
 ### Resume
 

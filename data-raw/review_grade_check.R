@@ -23,10 +23,14 @@
 # INPUT:  known: the database holding SCHEMA (fresh_default_minimal, the published run's build), and with `published`
 #         the published curves and grade tables (GRADES=TRUE PULL=TRUE scripts/0336-archive.R); published, export and
 #         readback: data/publish/review_grade/ from 0326; export and readback: AWS credentials for the bucket
-# OUTPUT: messages; LOG=<path> appends them to a file, pass or fail
+# OUTPUT: data/publish/review_grade_checks.csv (ignored): one row per pass of known, published and export, which 0326
+#         reads before an upload; messages; LOG=<path> appends them to a file, pass or fail
 # RUN:    STAGE=<stage> Rscript data-raw/review_grade_check.R     (from the repo root)
 # ---------------------------------------------------------------------------
 pkgload::load_all(quiet = TRUE)
+if (length(.knw_git(".", "status", "--porcelain", "--untracked-files=no"))) {
+  stop("the tree has uncommitted changes: a pass names the code it ran")
+}
 stage <- match.arg(Sys.getenv("STAGE"), c("known", "published", "export", "readback"))
 path_log <- Sys.getenv("LOG")
 tune_dir <- "data/tune"
@@ -71,10 +75,10 @@ if (stage == "known") {
   say("known answers: %s", knw_build_record(conn, schema, run_uid = run_uid)$line)
   DBI::dbDisconnect(conn)
   if (!setequal(names(group_of), ref$key)) stop("name a group for every graded key: ", paste(ref$key, collapse = ", "))
+  index <- knw_archive_index_read("data/archive_index.csv")
   for (k in names(group_of)) {
     rec <- published(k, group_of[[k]])
-    cv <- readRDS(file.path(tune_dir, paste0(k, "_curve.rds")))
-    .knw_review_curve_check(cv, rec)
+    cv <- .knw_review_curve(file.path(tune_dir, paste0(k, "_curve.rds")), rec, index)
     g <- knw_grade_species(pg, schema, rec$species_code, group_of[[k]], cv$curve, cv$pick, stage = rec$stage,
                            reference = as.numeric(ref$reference[ref$key == k]))$grades
     p <- DBI::dbReadTable(duck, "pub")
@@ -112,8 +116,8 @@ if (stage == "known") {
 
 if (stage != "known") {
   man <- jsonlite::read_json(file.path(dir_set, "manifest.json"))
-  parts <- unlist(lapply(man$files, function(f) if (is.null(f$parts)) f$path else vapply(f$parts, `[[`, "", "path")))
-  sha <- unlist(lapply(man$files, function(f) if (is.null(f$parts)) f$sha256 else vapply(f$parts, `[[`, "", "sha256")))
+  sha <- .knw_review_parts(man)
+  parts <- names(sha)
   say("%s: set of link run %s, knowledge %s", stage, man$provenance$link_run_uid,
       substr(man$provenance$published_from_commit, 1, 7))
   here <- vapply(file.path(dir_set, parts), .knw_sha256, "")
@@ -202,4 +206,9 @@ if (stage == "readback") {
   if (code != 403L) fail("the manifest is not refused to a request with no credentials")
 }
 DBI::dbDisconnect(duck, shutdown = TRUE)
+# the pass an upload asks for (0326): of this code for the known answers, of this set for the checks of a set
+if (stage %in% c("known", "published", "export")) {
+  .knw_review_pass("data/publish/review_grade_checks.csv", stage, .knw_review_code(),
+                   if (stage == "known") NA_character_ else .knw_review_set(man))
+}
 say("STAGE=%s passed", stage)
