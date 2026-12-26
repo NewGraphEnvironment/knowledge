@@ -90,3 +90,9 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-26
+- Resumed: main had not moved, no open decisions, no gate answers in the issue.
+- Script reads wet's `area_source`; version guard at wet 0.15.0; the tree query and closing case block replaced.
+- The new guard stops on an unknown value, an NA on a segment with area, a value on a segment with none, and a missing
+  column, and passes a good made-up reach. lintr: 1 finding before and after, none new.

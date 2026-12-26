@@ -38,15 +38,14 @@
 #   - NO HOME PATH. HYDAT's release comes from tidyhydat::hy_version(); its path is never printed, and LOG= writes the
 #     log through R/run_ledger.R, which drops duckdb's tempdir notice (wet reads its parts through duckdb).
 #
-#   - SEGMENTS WET WILL MEND (#509). A segment on its own line whose lookup polygon is coded below it publishes the
-#     area at that polygon's outlet, further down the river (wet's rule; NewGraphEnvironment/wet#373 and #374 mend the
-#     area and the flow in later builds). The log counts the reach's, gives each one's published area beside the
-#     main-flow tree's, and reclasses the size readings at the tree's area. No tracked table reads any of it.
+#   - AREAS OFF THE MAIN-FLOW TREE (#509, #527). wet takes a segment's upstream area from its lookup polygon, and from
+#     the Atlas's main-flow tree where that polygon is on the segment's own line but coded below it (area_source;
+#     wet 0.15.0, NewGraphEnvironment/wet#373). The log lists the reach's main-flow-tree segments with their area and
+#     size class. The balance's flow on them still rests on the polygon's area (NewGraphEnvironment/wet#374).
 #
 # INPUT:  data/window_low_flow_gauges.csv and data/window_low_flow_run.csv (#227); HYDAT at the run record's release
-#         (HYDAT= a path, else tidyhydat's default); wet 0.14.0 or later and its published segment flows and traits
-#         over HTTPS; a database holding fwapg (PG* or PGSERVICE), for the reach, the gauge snap and the main-flow
-#         tree's areas.
+#         (HYDAT= a path, else tidyhydat's default); wet 0.15.0 or later and its published segment flows and traits
+#         over HTTPS; a database holding fwapg (PG* or PGSERVICE), for the reach and the gauge snap.
 # OUTPUT: data/segment_low_flow_gauges.csv (September at every BULK gauge), data/segment_low_flow_reach.csv (km and
 #         segments by class per source, reading and kind of water), data/segment_low_flow_run.csv (the run record);
 #         ignored data/flow_window/segment_low_flow.parquet (every reach segment, source and reading); the rest to the
@@ -99,9 +98,9 @@ if (hydat_release != run227$hydat_release) {
        " release data/window_low_flow_gauges.csv was written from; fetch it and name it with HYDAT=", call. = FALSE)
 }
 wet_version <- as.character(utils::packageVersion("wet"))
-if (utils::packageVersion("wet") < "0.14.0") {
-  stop("this script needs wet 0.14.0 or later, which exports the catalogue functions it calls; installed: ",
-       wet_version, call. = FALSE)
+if (utils::packageVersion("wet") < "0.15.0") {
+  stop("this script needs wet 0.15.0 or later, whose segment traits carry area_source; installed: ", wet_version,
+       call. = FALSE)
 }
 wet_commit <- utils::packageDescription("wet")$RemoteSha
 if (is.null(wet_commit) || !grepl("^[0-9a-f]{40}$", wet_commit)) {
@@ -184,22 +183,6 @@ for (k in c("river", "lake", "wetland")) {
   cat(sprintf("  %s: %d segments, %.3f km\n", k, sum(reach$kind == k), sum(reach$km[reach$kind == k])))
 }
 
-# the reach's segments whose area wet reads further down the river, with the main-flow tree's own area: wet's rule
-# (scripts/segment_lut_area.R at wet v0.14.1), on its polygon's own line with that polygon's local code below the
-# segment's
-sql_below <- "
-  SELECT s.linear_feature_id, t.upstream_area_ha / 100 AS area_tree_km2
-  FROM whse_basemapping.fwa_stream_networks_sp s
-  JOIN whse_basemapping.fwa_streams_watersheds_lut l ON l.linear_feature_id = s.linear_feature_id
-  JOIN whse_basemapping.fwa_watersheds_poly w ON w.watershed_feature_id = l.watershed_feature_id
-  JOIN fwapg.mainflow_tree_area t ON t.linear_feature_id = s.linear_feature_id
-  WHERE s.blue_line_key = $1 AND s.blue_line_key = s.watershed_key AND s.wscode_ltree = w.wscode_ltree
-    AND w.localcode_ltree < s.localcode_ltree"
-below <- DBI::dbGetQuery(conn, sql_below, params = list(bulkley_blk))
-below <- below[below$linear_feature_id %in% reach$linear_feature_id, , drop = FALSE]
-if (anyDuplicated(below$linear_feature_id)) stop("a segment has two lookup polygons or tree areas", call. = FALSE)
-if (anyNA(below$area_tree_km2)) stop("a segment on the main-flow tree has no area there", call. = FALSE)
-
 # --- the gauges and their snap -------------------------------------------------------------------------------------
 g227 <- utils::read.csv("data/window_low_flow_gauges.csv", stringsAsFactors = FALSE,
                         colClasses = c(station_number = "character"))
@@ -230,7 +213,12 @@ if (!identical(as.integer(traits$linear_feature_id), reach$linear_feature_id)) {
   stop("wet's traits are not in the reach's order", call. = FALSE)
 }
 reach$area_km2 <- 10^traits$log_area
+reach$area_source <- traits$area_source
 reach$trait_status <- traits$trait_status
+if (!identical(is.na(reach$area_source), is.na(reach$area_km2)) ||
+      !all(reach$area_source %in% c("polygon", "mainflow_tree", NA))) {
+  stop("wet's area_source is not polygon or mainflow_tree on exactly the segments that have an area", call. = FALSE)
+}
 # both areas wet's, from the Atlas (HYDAT's gross area is another measure: 2,319 km2 against the Atlas's 2,315 at the
 # reach's foot)
 gauge_seg_area <- reach$area_km2[match(gauge_seg, reach$linear_feature_id)]
@@ -405,7 +393,8 @@ if (nrow(sm) != nrow(reach) * length(sources) || !setequal(unique(sm$source), so
 seg <- do.call(rbind, lapply(sources, function(s) {
   x <- sm[sm$source == s, , drop = FALSE]
   x <- x[match(reach$linear_feature_id, x$linear_feature_id), , drop = FALSE]
-  data.frame(reach[c("linear_feature_id", "edge_type", "kind", "km_from", "km", "area_km2", "trait_status")],
+  data.frame(reach[c("linear_feature_id", "edge_type", "kind", "km_from", "km", "area_km2", "area_source",
+                     "trait_status")],
              source = s, q_sep = x$q_m3s)
 }))
 cat(sprintf("\nSeptember on the reach: %s\n", paste(vapply(sources, function(s) {
@@ -526,31 +515,13 @@ for (s in sources) for (f in c("published", "scaled")) {
   cat(sprintf("  %s, %s flow: %.3f km\n", s, f, sum(x$km[a != b])))
 }
 
-# --- the segments wet's later builds will change -------------------------------------------------------------------
-i <- which(reach$linear_feature_id %in% below$linear_feature_id)
-area_tree <- reach$area_km2
-area_tree[i] <- below$area_tree_km2[match(reach$linear_feature_id[i], below$linear_feature_id)]
-size_tree <- size_class(area_tree)
-size_published <- size_class(reach$area_km2)
-cat(sprintf(paste("\nreach segments on their own line whose lookup polygon is coded below them, so wet reads their",
-                  "area further down the river: %d, %.3f km; in another size class at the main-flow tree's area: %d\n"),
-            length(i), sum(reach$km[i]), sum(size_published[i] != size_tree[i], na.rm = TRUE)))
+# --- the segments whose area comes off the main-flow tree -----------------------------------------------------------
+i <- which(reach$area_source %in% "mainflow_tree")
+cat(sprintf("\nreach segments whose area wet takes from the main-flow tree (area_source mainflow_tree): %d, %.3f km\n",
+            length(i), sum(reach$km[i])))
 print(data.frame(linear_feature_id = reach$linear_feature_id[i], km_above_morice = round(reach$km_from[i], 1),
-                 km = round(reach$km[i], 3), area_published_km2 = round(reach$area_km2[i], 1),
-                 area_tree_km2 = round(area_tree[i], 1), size_published = size_published[i],
-                 size_tree = size_tree[i]), row.names = FALSE)
-cat("km that change class when the size class takes the tree's area (the gauge readings read no size class)\n")
-for (s in sources) for (f in c("published", "scaled")) {
-  x <- seg[seg$source == s, , drop = FALSE]
-  k <- match(x$linear_feature_id, reach$linear_feature_id)
-  a <- x[[paste0("class_size_", f)]]
-  b <- flow_class(x[[if (f == "published") "q_sep" else "q_sep_scaled"]],
-                  size_ratio$r_med[match(size_tree[k], size_ratio$size_km2)],
-                  size_ratio$r_dry[match(size_tree[k], size_ratio$size_km2)])
-  a[is.na(a)] <- "-"
-  b[is.na(b)] <- "-"
-  cat(sprintf("  %s, %s flow: %.3f km\n", s, f, sum(x$km[a != b])))
-}
+                 km = round(reach$km[i], 3), area_km2 = round(reach$area_km2[i], 1),
+                 size_class = size_class(reach$area_km2[i])), row.names = FALSE)
 
 # --- write ---------------------------------------------------------------------------------------------------------
 gauge_out <- sep

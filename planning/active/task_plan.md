@@ -30,20 +30,20 @@ are mechanism choices, made by the session.
 
 Review added: the printed columns, the parquet column list, the comments.
 
-- [ ] `data-raw/segment_low_flow_flag.R`: raise the version guard to wet 0.15.0, its message naming `area_source`
-- [ ] Set `reach$area_source <- traits$area_source` and stop unless it is `polygon` or `mainflow_tree` on exactly the
+- [x] `data-raw/segment_low_flow_flag.R`: raise the version guard to wet 0.15.0, its message naming `area_source`
+- [x] Set `reach$area_source <- traits$area_source` and stop unless it is `polygon` or `mainflow_tree` on exactly the
       segments that have an area (two reach segments have neither):
       `!identical(is.na(reach$area_source), is.na(reach$area_km2)) || !all(reach$area_source %in% c("polygon", "mainflow_tree", NA))`
-- [ ] Add `area_source` to the column list of the `data.frame(reach[c(...)])` that builds `seg`, so it reaches the
+- [x] Add `area_source` to the column list of the `data.frame(reach[c(...)])` that builds `seg`, so it reaches the
       parquet
-- [ ] Replace the `sql_below` query (with its comment) and the whole closing block on it (with its heading comment) with
+- [x] Replace the `sql_below` query (with its comment) and the whole closing block on it (with its heading comment) with
       a block that prints one line, the count and km of reach segments with `area_source == "mainflow_tree"`, then a
       table of them with the columns `linear_feature_id`, `km_above_morice` (1 decimal), `km` (3), `area_km2`
       (1 decimal, as the old log rounds) and `size_class`
-- [ ] Header notes: rewrite the "SEGMENTS WET WILL MEND" note (the area is mended, the balance's flow is not) and the
+- [x] Header notes: rewrite the "SEGMENTS WET WILL MEND" note (the area is mended, the balance's flow is not) and the
       `INPUT:` lines (wet 0.15.0; the database is for the reach and the gauge snap)
-- [ ] `lintr` adds no finding on the file; the new guard fires on a made-up bad value in a scratch copy of its lines
-- [ ] `/code-check`, commit
+- [x] `lintr` adds no finding on the file; the new guard fires on a made-up bad value in a scratch copy of its lines
+- [x] Commit (reviewed by `/code-check branch` before the PR)
 
 ## Phase 2: Rerun on wet 0.15.0
 
