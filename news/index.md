@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.23.2
 
 - The central Zotero library’s look-alike records are all settled
   ([\#529](https://github.com/NewGraphEnvironment/knowledge/issues/529):
