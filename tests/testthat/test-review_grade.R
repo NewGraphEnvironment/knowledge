@@ -357,6 +357,30 @@ test_that("the code token moves with every file the grading and its checks read,
     expect_error(.knw_review_code(repo), basename(f), fixed = TRUE, info = f)
     unlink(file.path(repo, f))
   }
+  # and what it loads from the top of data/, even committed
+  for (f in c("data/x.R", "data/x.rda")) {
+    put(f, "x")
+    commit()
+    expect_error(.knw_review_code(repo), "would be loaded with the package", info = f)
+    unlink(file.path(repo, f))
+    commit()
+  }
+  # a commit made while a run reads is caught at its end
+  start <- .knw_review_code(repo)
+  expect_true(.knw_review_code_held(start, repo))
+  put("inst/a.R", "3")
+  commit()
+  expect_error(.knw_review_code_held(start, repo), "while it ran")
+})
+
+test_that("the two scripts load the package without the tests' helpers, which the token does not hold", {
+  root <- testthat::test_path("..", "..")
+  skip_if_not(file.exists(file.path(root, "scripts/0326-review-grade.R")), "no source-tree scripts/ (installed package)")
+  for (f in c("scripts/0326-review-grade.R", "data-raw/review_grade_check.R")) {
+    calls <- Filter(function(e) is.call(e) && grepl("load_all", deparse(e)[1]), as.list(parse(file.path(root, f))))
+    expect_length(calls, 1)
+    expect_identical(calls[[1]]$helpers, FALSE, info = f)
+  }
 })
 
 test_that("every tracked file the two scripts open is in the code token", {
@@ -431,6 +455,15 @@ test_that("the set publishes to the private path as declared, and a second, diff
   expect_identical(got$grade[1], 0.7)
   # the position is link's to the last bit, so an exact join holds
   expect_identical(got$downstream_route_measure[1], 1234.5678901234567)
+  # a gate that refuses the files just written sends nothing
+  n <- length(sent)
+  seen <- NULL
+  expect_error(pub(build(0.9), "o5", republish = TRUE, gate = function(m) {
+    seen <<- .knw_review_set(m)
+    stop("not checked")
+  }), "not checked")
+  expect_identical(length(sent), n)
+  expect_identical(seen, .knw_review_set(jsonlite::read_json(file.path(tmp, "o5", "manifest.json"))))
   # a changed reference is a changed recipe
   pub(build(0.4, reference = "r2"), "o4", republish = TRUE)
   v <- crate::crt_receipt_compare(file.path(tmp, "o1", "receipt.json"), file.path(tmp, "o4", "receipt.json"),

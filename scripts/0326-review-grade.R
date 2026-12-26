@@ -18,8 +18,8 @@
 #   - THE KEY TABLE says, for all seven species, the status (tuned, underpowered, no response, no stream rule) and what
 #     link draws (published, part, default) with the difference in words. It is worked out from the thresholds the build
 #     logged, never typed: link draws one tuned rule whole. link's `default` sizes the first four groups by channel
-#     width and the tuned build by flow, so even a key on `default`'s thresholds does not draw `default`'s own lines,
-#     and the words say so.
+#     width and the tuned build by flow, so a key on `default`'s thresholds does not draw `default`'s own lines there,
+#     but for sockeye rearing, which both draw in lakes alone; the words say which.
 #   - REFUSED before any grade: a schema that is not link's CONFIG, finished by one run at one clean commit for exactly
 #     WSG; another flow load or walk than the published grades'; a curve file that is not the
 #     one the run archived; a dirty tree;
@@ -47,7 +47,7 @@
 #                                                                 replacing the last build's)
 #         SCHEMA= CONFIG= (default fresh_default_tuned_parent, default_tuned_parent), WSG=MORR,BULK,PINE,SETN, WORKERS=4
 # ---------------------------------------------------------------------------
-pkgload::load_all(quiet = TRUE)
+pkgload::load_all(quiet = TRUE, helpers = FALSE)
 options(warn = 1)
 t0 <- Sys.time()
 
@@ -223,22 +223,18 @@ prov <- list(published_from_commit = knowledge_git$commit,
              tune_run = tune_run, evidence_md5 = evidence_md5, link_config = config, link_config_hash = b$config_hash,
              link_run_uid = b$run_uid, link_sha = b$link_sha, fresh_sha = b$fresh_sha, link_tokens = paste(record$tokens, collapse = " "),
              discharge_load = record$discharge_load, walk = "bank", walk_md5 = record$walk_md5, groups = as.list(wsg))
-write_set <- function(s3) {
-  knw_publish(tables, dir_out, id = id,
-              note = paste("Private working set for the review map (knowledge#301), replaced by each build: read the",
-                           "files this manifest lists, since a part an earlier build wrote can remain beside them."),
-              provenance = prov, s3 = s3, republish = TRUE, hive = "grades", types = .knw_review_types(),
-              receipt = list(output = "review_grade", recipe = recipe,
-                             summary = list(rows = nrow(rows), graded_rows = sum(has),
-                                            km_graded = sum(rows$length_metre[has]) / 1000,
-                                            grade_sum = sum(rows$grade[has]))))
-}
-m <- write_set(NULL)
-if (publish) {
-  # what this run built is what was checked, or nothing is uploaded; the second write is the same tables again
-  .knw_review_passed("data/publish/review_grade_checks.csv", code, .knw_review_set(m))
-  m <- write_set("s3://fresh-bc/")
-}
+.knw_review_code_held(code)
+m <- knw_publish(tables, dir_out, id = id,
+                 note = paste("Private working set for the review map (knowledge#301), replaced by each build: read the",
+                              "files this manifest lists, since a part an earlier build wrote can remain beside them."),
+                 provenance = prov, s3 = if (publish) "s3://fresh-bc/" else NULL, republish = TRUE, hive = "grades",
+                 types = .knw_review_types(),
+                 receipt = list(output = "review_grade", recipe = recipe,
+                                summary = list(rows = nrow(rows), graded_rows = sum(has),
+                                               km_graded = sum(rows$length_metre[has]) / 1000,
+                                               grade_sum = sum(rows$grade[has]))),
+                 # the files just written are the ones that were checked, or nothing is sent
+                 gate = function(m) .knw_review_passed("data/publish/review_grade_checks.csv", code, .knw_review_set(m)))
 say("%d segment rows, %d graded (%.0f km), %d keys -> %s%s; %.1f min", nrow(rows), sum(has),
     sum(rows$length_metre[has]) / 1000, nrow(keys), dir_out,
     if (publish) paste0(" and s3://fresh-bc/", id, "/") else " (PUBLISH is not TRUE: nothing uploaded)",

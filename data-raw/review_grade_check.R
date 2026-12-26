@@ -27,8 +27,8 @@
 #         reads before an upload; messages; LOG=<path> appends them to a file, pass or fail
 # RUN:    STAGE=<stage> Rscript data-raw/review_grade_check.R     (from the repo root)
 # ---------------------------------------------------------------------------
-pkgload::load_all(quiet = TRUE)
-# the code this check is, taken now: a pass names it, and a commit made meanwhile must not change the name
+pkgload::load_all(quiet = TRUE, helpers = FALSE)
+# the code this check is, taken now and asked again before a pass is written
 code <- .knw_review_code()
 stage <- match.arg(Sys.getenv("STAGE"), c("known", "published", "export", "readback"))
 path_log <- Sys.getenv("LOG")
@@ -207,6 +207,7 @@ if (stage == "readback") {
 DBI::dbDisconnect(duck, shutdown = TRUE)
 # the pass an upload asks for (0326): of this code, and of this set for the checks of a set
 if (stage %in% c("known", "published", "export")) {
+  .knw_review_code_held(code)
   .knw_review_pass("data/publish/review_grade_checks.csv", stage, code,
                    if (stage == "known") NA_character_ else .knw_review_set(man))
 }

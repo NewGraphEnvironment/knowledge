@@ -768,7 +768,7 @@ map's groups with it (#301), to the private `habitat/review_grade/`, and uploads
 has passed: the code on known answers, then that set against the published grades and link's export. The key table there says what link draws of each tuned rule, worked out from the
 thresholds link logged: of the six, link draws bull trout rearing's alone in full. link's `default` sizes every group
 by channel width (at `ec033c70`) and its tuned build by flow, so a key drawn with `default`'s thresholds there does not
-draw `default`'s own lines. Its columns are link's contract (`.knw_review_types()`); change them with link.
+draw `default`'s own lines, but for sockeye rearing (lakes alone). Its columns are link's contract (`.knw_review_types()`); change them with link.
 
 ### A run's record travels with its table, and its readers compare it, not only its presence
 

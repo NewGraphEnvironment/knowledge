@@ -48,6 +48,9 @@
 #'   the parts, each flat one named by its table.
 #'   `receipt.json` is written beside the manifest with no host, and uploaded
 #'   after the tables and before the manifest.
+#' @param gate `NULL`, or a function given the manifest after the set is written
+#'   and before anything is sent: an error from it stops the upload, so what was
+#'   gated is the very files that go (#302). Not called with `s3 = NULL`.
 #' @return The manifest, invisibly.
 #' @export
 #' @examples
@@ -61,7 +64,7 @@
 #' m$files[[1]]$rows
 knw_publish <- function(tables, dir_out, id, note, provenance = list(), supersedes = NULL, s3 = NULL,
                         republish = FALSE, no_sign = FALSE, hive = NULL, hive_keys = c("species_code", "stage"),
-                        receipt = NULL, types = NULL) {
+                        receipt = NULL, types = NULL, gate = NULL) {
   chk::chk_data(tables)
   chk::check_names(tables, c("table", "source", "script", "description"))
   chk::chk_string(dir_out)
@@ -72,6 +75,7 @@ knw_publish <- function(tables, dir_out, id, note, provenance = list(), supersed
   chk::chk_null_or(hive, vld = chk::vld_character)
   chk::chk_null_or(receipt, vld = chk::vld_list)
   chk::chk_null_or(types, vld = chk::vld_list)
+  chk::chk_null_or(gate, vld = chk::vld_function)
   if (!is.null(types) && (is.null(names(types)) || !all(names(types) %in% tables$table))) {
     stop("types is a list named by the tables it declares", call. = FALSE)
   }
@@ -149,6 +153,7 @@ knw_publish <- function(tables, dir_out, id, note, provenance = list(), supersed
   unlink(path_receipt)
   if (!is.null(receipt)) .knw_publish_receipt(receipt, tables, files, dir_out)
   if (is.null(s3)) return(invisible(manifest))
+  if (!is.null(gate)) gate(manifest)
 
   s3_prefix <- paste0(sub("/$", "", s3), "/", id, "/")
   aws <- function(...) .knw_aws(c(..., if (no_sign) "--no-sign-request"))

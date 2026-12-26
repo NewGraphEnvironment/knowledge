@@ -21,9 +21,10 @@
 - Rehearsed on link's build with nothing uploaded (`findings.md`)
 - Commits: `e2bb6aaf` (Phase 1), `f2eb79a3`
 - `/code-check branch`: round 1 found five things, fixed in `8d81eb32` (a curve is held to its archived md5; an upload
-  needs recorded passes of this code and this very set; fresh's commit is checked; two texts); round 2 found four, three
-  of them inside that fix, so the pass's code token was rebuilt from the list of everything the checks and the grading
-  read; round 3 follows, and an enumeration ends the loop
+  needs recorded passes of this code and this very set; fresh's commit is checked; two texts); round 2 found four, all
+  of them at least partly inside that fix, so the pass's code token was rebuilt from the list of everything the checks and the grading
+  read; round 3 walked 44 inputs and 384 pieces of prose and found six, fixed by gating the upload inside
+  `knw_publish()` on the files it sends and by asking the token again at a run's end
 - Next: finish the review rounds and the verdict, update #301 and #302, `data-raw/public_sweep.py`, archive, and open the
   pull request. It closes neither #301 nor #302: link's pull request (NewGraphEnvironment/link PR #680) is still open,
   so Phase 3's run is owed. Ends of a resumed session: this entry, not the parked block below

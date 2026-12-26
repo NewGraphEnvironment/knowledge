@@ -17,7 +17,8 @@ knw_publish(
   hive = NULL,
   hive_keys = c("species_code", "stage"),
   receipt = NULL,
-  types = NULL
+  types = NULL,
+  gate = NULL
 )
 }
 \arguments{
@@ -66,6 +67,10 @@ named, and it is read with exactly those types (\code{int32}, \code{double},
 \code{string}, \code{bool}). A table
 not in the list is read as arrow guesses it, with any column holding a
 leading zero kept as text.}
+
+\item{gate}{\code{NULL}, or a function given the manifest after the set is written
+and before anything is sent: an error from it stops the upload, so what was
+gated is the very files that go (#302). Not called with \code{s3 = NULL}.}
 }
 \value{
 The manifest, invisibly.

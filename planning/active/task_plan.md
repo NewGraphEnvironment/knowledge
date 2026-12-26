@@ -67,7 +67,8 @@ No one approved this plan in the pane; these are mechanism choices made while dr
   by config, so only the sizing method and `default`'s own files are read from link's repository.
 - **Correction:** `default` sizes all four target groups by channel width and the tuned build sizes them by flow. So a
   key with `default`'s thresholds draws `default`'s flow limits there, not the lines `default` itself draws. Grayling
-  rearing is one, and so is every key with no tuned rule. The key table's words say so.
+  rearing is one, and so is every key with no tuned rule but sockeye rearing, which rears in lakes alone in both. The key
+  table's words say so.
 
 ## Phase 1: The published reference rates, and grading against them
 
