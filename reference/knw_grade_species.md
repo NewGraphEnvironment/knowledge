@@ -26,7 +26,8 @@ knw_grade_species(
   workers = 4L,
   src = "pick",
   ref_edge = NULL,
-  cache = "knw.walk_cache"
+  cache = "knw.walk_cache",
+  reference = NULL
 )
 ```
 
@@ -93,6 +94,14 @@ knw_grade_species(
   [`knw_link_walks()`](https://newgraphenvironment.github.io/knowledge/reference/knw_link_walks.md)
   reads and keeps walks in (`"knw.walk_cache"`), or `FALSE` to walk
   every start.
+
+- reference:
+
+  `NULL`, or `numeric(1)` the rate that reads 1, handed to
+  [`knw_grade()`](https://newgraphenvironment.github.io/knowledge/reference/knw_grade.md):
+  a published key's own (`data/tune/grade_reference.csv`) when only some
+  of the species' groups are graded (#302). `NULL` takes the reference
+  over the groups given.
 
 ## Value
 

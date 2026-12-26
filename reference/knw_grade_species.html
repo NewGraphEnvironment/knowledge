@@ -84,7 +84,8 @@ fitted on, the two rivers are the same.</p>
 <span>  workers <span class="op">=</span> <span class="fl">4L</span>,</span>
 <span>  src <span class="op">=</span> <span class="st">"pick"</span>,</span>
 <span>  ref_edge <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  cache <span class="op">=</span> <span class="st">"knw.walk_cache"</span></span>
+<span>  cache <span class="op">=</span> <span class="st">"knw.walk_cache"</span>,</span>
+<span>  reference <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -147,6 +148,13 @@ curve that carries none takes <code><a href="knw_tune_run.html">knw_tune_run()</
 <dt id="arg-cache">cache<a class="anchor" aria-label="anchor" href="#arg-cache"></a></dt>
 <dd><p>the walk cache <code><a href="knw_link_walks.html">knw_link_walks()</a></code> reads and keeps walks in
 (<code>"knw.walk_cache"</code>), or <code>FALSE</code> to walk every start.</p></dd>
+
+
+<dt id="arg-reference">reference<a class="anchor" aria-label="anchor" href="#arg-reference"></a></dt>
+<dd><p><code>NULL</code>, or <code>numeric(1)</code> the rate that reads 1, handed to
+<code><a href="knw_grade.html">knw_grade()</a></code>: a published key's own (<code>data/tune/grade_reference.csv</code>) when
+only some of the species' groups are graded (#302). <code>NULL</code> takes the
+reference over the groups given.</p></dd>
 
 </dl></div>
     <div class="section level2">

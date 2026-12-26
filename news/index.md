@@ -1,5 +1,22 @@
 # Changelog
 
+## knowledge (development version)
+
+- Grades can be made for a few watershed groups on the published scale
+  ([\#302](https://github.com/NewGraphEnvironment/knowledge/issues/302)).
+  [`knw_grade()`](https://newgraphenvironment.github.io/knowledge/reference/knw_grade.md)
+  and
+  [`knw_grade_species()`](https://newgraphenvironment.github.io/knowledge/reference/knw_grade_species.md)
+  take a `reference`, the expected-use rate that reads as 1, and
+  `data/tune/grade_reference.csv` holds the published one for each of
+  the five keys with grades: a group graded on its own would otherwise
+  set its own top. `scripts/0326-review-grade.R` uses them to grade
+  `link`’s tuned build of the Morice, Bulkley, Pine and Seton for the
+  review map, and says for each species and stage how much of its
+  published rule `link` draws. No published definition or grade changes.
+  [`knw_publish()`](https://newgraphenvironment.github.io/knowledge/reference/knw_publish.md)
+  can declare a true-or-false column.
+
 ## knowledge 0.22.1
 
 - The upper Fraser coho records now carry a rule for which watershed

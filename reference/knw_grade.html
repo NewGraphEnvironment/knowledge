@@ -79,7 +79,8 @@ quality, and is labelled so.</p>
 <span>  cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>size <span class="op">=</span> <span class="st">"mad_pick"</span>, grad <span class="op">=</span> <span class="st">"gradient"</span>, dist <span class="op">=</span> <span class="st">"dist_m"</span><span class="op">)</span>,</span>
 <span>  ref_quantile <span class="op">=</span> <span class="fl">0.95</span>,</span>
 <span>  classes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.2</span>, <span class="fl">0.4</span>, <span class="fl">0.6</span>, <span class="fl">0.8</span>, <span class="fl">1</span><span class="op">)</span>,</span>
-<span>  ref_rows <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  ref_rows <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  reference <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -116,6 +117,15 @@ rate (accessible, and marked by <code>ref_rows</code>) that reads 1.</p></dd>
 segments the reference is taken over (among the accessible ones), such as
 the stream branch the curve was fitted on. <code>NULL</code> takes every accessible
 segment. Every segment is graded either way.</p></dd>
+
+
+<dt id="arg-reference">reference<a class="anchor" aria-label="anchor" href="#arg-reference"></a></dt>
+<dd><p><code>NULL</code>, or <code>numeric(1)</code> the rate that reads 1, taken from
+another grading of the same curve: a few watershed groups graded with the
+published run's reference (<code>data/tune/grade_reference.csv</code>) carry grades
+that mean what the published ones do, where their own 95th percentile
+would be another scale (#302). <code>NULL</code> takes the quantile of <code>segments</code>,
+and <code>ref_quantile</code> and <code>ref_rows</code> are read only then.</p></dd>
 
 </dl></div>
     <div class="section level2">

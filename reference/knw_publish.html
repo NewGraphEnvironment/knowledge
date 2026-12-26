@@ -83,7 +83,8 @@ not list, so a reader starts from the manifest.</p>
 <span>  hive <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  hive_keys <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"species_code"</span>, <span class="st">"stage"</span><span class="op">)</span>,</span>
 <span>  receipt <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  types <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  types <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  gate <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -142,7 +143,7 @@ under a Hive path <code>&lt;table&gt;/&lt;key&gt;=&lt;value&gt;/part.parquet</co
 <dt id="arg-receipt">receipt<a class="anchor" aria-label="anchor" href="#arg-receipt"></a></dt>
 <dd><p><code>NULL</code> (no receipt), or a list for the set's provenance
 receipt in crate's shape (#154): <code>output</code>, the declaration it is held to
-(<code><a href="knw_receipt_keys.html">knw_receipt_keys()</a></code>, <code>"thresholds"</code>, <code>"habitat_grade"</code>, <code>"fdis"</code> or <code>"nuseds"</code>);
+(<code><a href="knw_receipt_keys.html">knw_receipt_keys()</a></code>, <code>"thresholds"</code>, <code>"habitat_grade"</code>, <code>"review_grade"</code>, <code>"fdis"</code> or <code>"nuseds"</code>);
 <code>recipe</code>, crate's recipe block (<code>code</code>, <code>config</code>, <code>inputs</code>, <code>seed</code>); and
 <code>summary</code>, the named numbers the declaration lists. The tables the
 declaration fingerprints are read from their source CSVs as text, so they
@@ -155,11 +156,18 @@ after the tables and before the manifest.</p></dd>
 
 <dt id="arg-types">types<a class="anchor" aria-label="anchor" href="#arg-types"></a></dt>
 <dd><p><code>NULL</code>, or a named <code>list</code> by table of named <code>character</code> column
-types (<code>"string"</code>, <code>"double"</code>, <code>"integer"</code>), for a table whose types are
-declared rather than guessed: every column of its CSV must be named, and
-it is read with exactly those types (<code>int32</code>, <code>double</code>, <code>string</code>). A table
+types (<code>"string"</code>, <code>"double"</code>, <code>"integer"</code>, <code>"boolean"</code>), for a table whose
+types are declared rather than guessed: every column of its CSV must be
+named, and it is read with exactly those types (<code>int32</code>, <code>double</code>,
+<code>string</code>, <code>bool</code>). A table
 not in the list is read as arrow guesses it, with any column holding a
 leading zero kept as text.</p></dd>
+
+
+<dt id="arg-gate">gate<a class="anchor" aria-label="anchor" href="#arg-gate"></a></dt>
+<dd><p><code>NULL</code>, or a function given the manifest after the set is written
+and before anything is sent: an error from it stops the upload, so what was
+gated is the very files that go (#302). Not called with <code>s3 = NULL</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

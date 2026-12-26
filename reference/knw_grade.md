@@ -18,7 +18,8 @@ knw_grade(
   cols = c(size = "mad_pick", grad = "gradient", dist = "dist_m"),
   ref_quantile = 0.95,
   classes = c(0, 0.2, 0.4, 0.6, 0.8, 1),
-  ref_rows = NULL
+  ref_rows = NULL,
+  reference = NULL
 )
 ```
 
@@ -56,6 +57,15 @@ knw_grade(
   the reference is taken over (among the accessible ones), such as the
   stream branch the curve was fitted on. `NULL` takes every accessible
   segment. Every segment is graded either way.
+
+- reference:
+
+  `NULL`, or `numeric(1)` the rate that reads 1, taken from another
+  grading of the same curve: a few watershed groups graded with the
+  published run's reference (`data/tune/grade_reference.csv`) carry
+  grades that mean what the published ones do, where their own 95th
+  percentile would be another scale (#302). `NULL` takes the quantile of
+  `segments`, and `ref_quantile` and `ref_rows` are read only then.
 
 ## Value
 

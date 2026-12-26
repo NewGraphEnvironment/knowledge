@@ -46,6 +46,10 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="knowledge-development-version">knowledge (development version)<a class="anchor" aria-label="anchor" href="#knowledge-development-version"></a></h2>
+<ul><li>Grades can be made for a few watershed groups on the published scale (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/302" class="external-link">#302</a>). <code><a href="../reference/knw_grade.html">knw_grade()</a></code> and <code><a href="../reference/knw_grade_species.html">knw_grade_species()</a></code> take a <code>reference</code>, the expected-use rate that reads as 1, and <code>data/tune/grade_reference.csv</code> holds the published one for each of the five keys with grades: a group graded on its own would otherwise set its own top. <code>scripts/0326-review-grade.R</code> uses them to grade <code>link</code>’s tuned build of the Morice, Bulkley, Pine and Seton for the review map, and says for each species and stage how much of its published rule <code>link</code> draws. No published definition or grade changes. <code><a href="../reference/knw_publish.html">knw_publish()</a></code> can declare a true-or-false column.</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.22.1" id="knowledge-0221">knowledge 0.22.1<a class="anchor" aria-label="anchor" href="#knowledge-0221"></a></h2>
 <ul><li>The upper Fraser coho records now carry a rule for which watershed groups <code>link</code> models coho in (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/506" class="external-link">#506</a>). A group comes in on surveys in two or more years, or on one survey confirmed by a photo, a genetic or an eDNA sample, and a group already in stays. By it the Nazko is to come in, the Francois Lake group stays out, and the Bowron and Willow stay in with no survey behind them. The rule covers upper Fraser coho only, and the change itself is proposed to <code>link</code>. <code>research/coho_upper_fraser.md</code> has the detail.</li>
 </ul></div>
