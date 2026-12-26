@@ -103,3 +103,10 @@ mandate; the merge stays with me.
 - Rerun on commit 0169757b: `scripts/logs/flow_window/20261226_segment_low_flow_flag.txt`. Both data tables clean under
   `git diff`; the run record differs in the five expected columns; monthly flows still built 2026-12-05T01:46:19Z.
 - The log differs from 2026-12-25's only in times, commit, wet, the catchment build and digest, and the case block.
+
+## Phase 3, 2026-12-26
+- `research/segment_low_flow.md`: header and the areas section rewritten, wet links at v0.15.0; `research/README.md`
+  and `scripts/README.md` updated. `inst/NOTICE.md`, `research/window_low_flow.md` and `research/flow_requirements.md`
+  read: nothing stale.
+- Quote gate on the research file: 4 quotes verified, exit 0.
+- Buck Creek's mouth segment still reads 566.8 km² from the polygon, so the file's 567 km² stands.

@@ -77,21 +77,21 @@ not answer, start nothing: stop and ask.
 
 Review added: the two wet links, the 2026-12-25 log in the header, where "0 km" and "unchanged" are cited.
 
-- [ ] `research/segment_low_flow.md`: header (verified date, #527, the new log and the 2026-12-25 log the earlier areas
+- [x] `research/segment_low_flow.md`: header (verified date, #527, the new log and the 2026-12-25 log the earlier areas
       come from, knowledge commit, wet 0.15.0, the two tree builds, the byte comparison)
-- [ ] Rewrite "Which segments carry the area of a point further down the river": the area half is mended
+- [x] Rewrite "Which segments carry the area of a point further down the river": the area half is mended
       (`area_source`); which segments change size class; 0 km change outcome, cited to the 2026-12-25 log's "km that
       change class when the size class takes the tree's area" lines (all 0.000) and the unchanged reach table, not to the
       new log; every other segment unchanged, cited to `segment_area_compare.txt`; the balance's flow on those segments
       still rests on the polygon's area until wet mends its flow tables
-- [ ] Move the file's two wet links from `v0.14.1` to `v0.15.0` and check each sentence against the file at that tag
+- [x] Move the file's two wet links from `v0.14.1` to `v0.15.0` and check each sentence against the file at that tag
       (the runoff depth beside routed flow also still stands on the polygon's area; routed flow itself does not)
-- [ ] Grep the file, `scripts/README.md`, `research/README.md`, `inst/NOTICE.md`, `research/window_low_flow.md` and
+- [x] Grep the file, `scripts/README.md`, `research/README.md`, `inst/NOTICE.md`, `research/window_low_flow.md` and
       `research/flow_requirements.md` for sentences the run or the mend makes stale; update `scripts/README.md`'s wet
       floor and log description and `research/README.md`'s row
-- [ ] Quote gate on the research file: `ONLY=research QUOTED=research/segment_low_flow.md LOG=<scratch>
+- [x] Quote gate on the research file: `ONLY=research QUOTED=research/segment_low_flow.md LOG=<scratch>
       Rscript scripts/0280-literature-verify.R` exits 0
-- [ ] `/code-check`, commit
+- [x] Commit (reviewed by `/code-check branch` before the PR)
 
 ## Validation
 
