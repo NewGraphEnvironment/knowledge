@@ -31,14 +31,15 @@
 #'   `hive_keys` (one part per distinct key combination).
 #' @param hive_keys `character` the Hive key columns.
 #' @param types `NULL`, or a named `list` by table of named `character` column
-#'   types (`"string"`, `"double"`, `"integer"`), for a table whose types are
-#'   declared rather than guessed: every column of its CSV must be named, and
-#'   it is read with exactly those types (`int32`, `double`, `string`). A table
+#'   types (`"string"`, `"double"`, `"integer"`, `"boolean"`), for a table whose
+#'   types are declared rather than guessed: every column of its CSV must be
+#'   named, and it is read with exactly those types (`int32`, `double`,
+#'   `string`, `bool`). A table
 #'   not in the list is read as arrow guesses it, with any column holding a
 #'   leading zero kept as text.
 #' @param receipt `NULL` (no receipt), or a list for the set's provenance
 #'   receipt in crate's shape (#154): `output`, the declaration it is held to
-#'   ([knw_receipt_keys()], `"thresholds"`, `"habitat_grade"`, `"fdis"` or `"nuseds"`);
+#'   ([knw_receipt_keys()], `"thresholds"`, `"habitat_grade"`, `"review_grade"`, `"fdis"` or `"nuseds"`);
 #'   `recipe`, crate's recipe block (`code`, `config`, `inputs`, `seed`); and
 #'   `summary`, the named numbers the declaration lists. The tables the
 #'   declaration fingerprints are read from their source CSVs as text, so they
@@ -257,9 +258,10 @@ knw_publish <- function(tables, dir_out, id, note, provenance = list(), supersed
 # declaration's and never a guess from the first rows
 .knw_read_csv_typed <- function(src, cols, types) {
   chk::chk_character(types)
-  map <- list(string = arrow::string(), double = arrow::float64(), integer = arrow::int32())
+  map <- list(string = arrow::string(), double = arrow::float64(), integer = arrow::int32(),
+              boolean = arrow::boolean())
   bad <- setdiff(unique(types), names(map))
-  if (length(bad)) stop("types must be string, double or integer, not ", paste(bad, collapse = ", "), call. = FALSE)
+  if (length(bad)) stop("types must be string, double, integer or boolean, not ", paste(bad, collapse = ", "), call. = FALSE)
   missing_type <- setdiff(cols, names(types))
   if (length(missing_type)) {
     stop(src, ": no declared type for ", paste(missing_type, collapse = ", "), call. = FALSE)
