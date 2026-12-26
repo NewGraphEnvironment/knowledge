@@ -91,7 +91,7 @@ coho all winter, and the authors judged it good habitat:
 **The Coldwater River and the interior Fraser.** Swales and Levings report that Swales et al. 1986, working in the
 Coldwater and Nicola rivers (Thompson system), found small off-channel ponds to be major overwintering areas:
 
-> "off-channel ponds were found to be major overwintering areas for juvenile coho salmon" (swales_levings1989RoleOffChannela, p. 232)
+> "off-channel ponds were found to be major overwintering areas for juvenile coho salmon" (swales_levings1989RoleOffChannel, p. 232)
 
 The 2020 recovery potential assessment and the 2007 conservation strategy, citing Swales and Levings 1989, Bratty
 1999 and Bennett 2004, say the same for interior Fraser streams, naming groundwater-fed water and anchor ice:

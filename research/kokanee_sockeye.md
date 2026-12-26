@@ -50,7 +50,7 @@ migratory spawners (sockeye) and as residents (kokanee)" (mcphail_carveth1993Fie
 large lakes associated with the Fraser system" (mcphail_carveth1993FieldKey, p. 54). The provincial collection standard
 names the gear lake surveys use for both together: "trawling is most commonly used for sampling juvenile sockeye and
 kokanee populations rearing in lakes" (resourcesinventorycommittee1997FishCollection, p. 18). The reconnaissance
-inventory standard (bcfisheriesinformationservicesbranch2001Reconnaissance1) does not mention kokanee.
+inventory standard (resourceinventorystandardscommittee2001Reconnaissance1) does not mention kokanee.
 
 The Province's range layer for fish (Provincial Fish Ranges - Watersheds) is not an independent baseline: link's own
 review found that its codes 1, 2 and 8 were overwritten from the same records (link's `research/species_presence.md` at

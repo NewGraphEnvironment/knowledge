@@ -74,7 +74,7 @@ then came from off-channel habitat on the valley floor:
 On the Coldwater River (Nicola system, interior BC), coho grew faster in off-channel ponds than in the river
 (`coho_rearing.md`), and Swales and Levings suggest pond fish may smolt earlier:
 
-> "coho of a given age may smoltify earlier in the ponds than in the river." (swales_levings1989RoleOffChannela, p. 239)
+> "coho of a given age may smoltify earlier in the ponds than in the river." (swales_levings1989RoleOffChannel, p. 239)
 
 For the interior Fraser, Arbeider et al. suggest the share that stays two years may depend on the spring freshet
 and the off-channel habitat it connects. The interior Fraser shares by age are in `coho_interior_fraser.md`.
@@ -126,7 +126,7 @@ Sandercock, citing Drucker 1972, puts the migration later the further north:
 **In the interior.** From the main study pond on the Coldwater River, in 1986, smolts left in late spring with the
 river's peak flow and warming water:
 
-> "Smolt outmigration from the main study pond occurred in late spring with peak outmigration in May and June coinciding with peak river discharge and increasing water temperatures in the main river and pond." (swales_levings1989RoleOffChannela, p. 232)
+> "Smolt outmigration from the main study pond occurred in late spring with peak outmigration in May and June coinciding with peak river discharge and increasing water temperatures in the main river and pond." (swales_levings1989RoleOffChannel, p. 232)
 
 Interior Fraser smolts travel down the Fraser in spring and early summer, taking 10 to 16 days to reach the lower
 river (Chittenden et al. 2010, as the COSEWIC report cites it). Most juvenile Fraser coho reach the Strait of Georgia
@@ -197,7 +197,7 @@ metres of stream, citing Armstrong and Argue 1977:
 On the Coldwater River (interior BC), Swales and Levings cite a preliminary estimate for the whole river (Wightman
 1979):
 
-> "estimated from preliminary sampling to be around 30 000 or 300 smolts per kilometre of river (Wightman 1979)" (swales_levings1989RoleOffChannela, p. 241)
+> "estimated from preliminary sampling to be around 30 000 or 300 smolts per kilometre of river (Wightman 1979)" (swales_levings1989RoleOffChannel, p. 241)
 
 In northern BC (the Lachmach, Babine and Toboggan Creek systems), Donas and Saimoto, citing Holtby et al. 1999, say
 more spawners do not bring proportionately more smolts:

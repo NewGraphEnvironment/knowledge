@@ -1,3 +1,7 @@
+# knowledge (development version)
+
+* The central Zotero library's look-alike records are all settled (#529: #521, #482). 69 more duplicate records are merged into the 65 kept, so of the 106 groups found, 84 are one record, 7 were different works, and 15 stay double, 13 because our documents cite two of their keys and 2 because their EcoCat report ids differ. No citation key changed. Where the kept record was the poorer one it took the right authors, DOI or pages, and the unnamed lake inventory titled as the Whittier Creek report has its own title. The planning-method article cites the provincial inventory standard under the key our reports use, and the coho notes cite Swales and Levings (1989) under theirs. `data-raw/zotero_duplicate_groups.py` now covers every group, not only those a search store reads. `research/zotero_libraries.md` has the detail.
+
 # knowledge 0.22.1
 
 * The upper Fraser coho records now carry a rule for which watershed groups `link` models coho in (#506). A group comes in on surveys in two or more years, or on one survey confirmed by a photo, a genetic or an eDNA sample, and a group already in stays. By it the Nazko is to come in, the Francois Lake group stays out, and the Bowron and Willow stay in with no survey behind them. The rule covers upper Fraser coho only, and the change itself is proposed to `link`. `research/coho_upper_fraser.md` has the detail.

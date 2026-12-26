@@ -3,7 +3,8 @@
 **Verified:** 2026-11-29 (the groups), 2026-12-21 (the personal library) · **Issues:** #13 (the triage), #251 (the
 merges and the retirement, carried by #273, backlog move 21), #295 (the personal library's triage, carried by #313,
 backlog move 28), #477, #483, #484, #495 and #482 (one wrong document, two items to file, the linked-file folder, a
-title and the central library's duplicates, carried by #511, backlog move 67, 2026-12-24), #14 (store identity, which
+title and the central library's duplicates, carried by #511, backlog move 67, 2026-12-24), #521 (the rest of the
+duplicates, carried by #529, backlog move 73, 2026-12-26), #14 (store identity, which
 waits on one library) ·
 **Produced by:** `data-raw/zotero_library_triage.py` on the local `zotero.sqlite` (read through `0270`'s guarded copy),
 writing `data/zotero_library_triage.csv`; `scripts/0276-zotero-libraries-merge.py` from
@@ -117,6 +118,7 @@ the same project, below).
   central file holding all of this one's text and more, the same typeset paper, a scan with no text whose OCR of a page
   matches the central text on that page, another snapshot of one web page, an earlier revision or another version, or
   the merged PDF #126 made from the several files the item still holds. No personal file was a better copy than the central one.
+  Five more rows read so since 2026-12-26: the central copy that held their bytes was merged into another (#521).
 - **What stays (271).** 123 are R packages' citations, which a document cites from the package's own `citation()`
   through knitr's `packages.bib`, never from Zotero (most were imported twice: the 50 duplicate key pairs). 146 are
   reading: not cited, not fish passage and not a BC fish report, which covers personal and project working files too.
@@ -135,22 +137,33 @@ several PDFs that #126 left to this triage are each settled against the central 
 
 ## Duplicates inside the central library
 
-**Read:** 2026-12-24 (#482, #511). Two records of one work let a citation key name the copy without the PDF, and a store
-hold one report twice. `data-raw/zotero_duplicate_groups.py` lists the records that share a DOI, a title and year, or a
-stored PDF's bytes: 106 groups of 225 records among 2,586. In 39 of them a search store reads one of the copies. Those were
-read, file against file; the other 67 are #521.
+**Read:** 2026-12-24 (39 groups; #482, #511) and 2026-12-26 (the other 67; #521, #529). Two records of one work let a
+citation key name the copy without the PDF, and a store hold one report twice. `data-raw/zotero_duplicate_groups.py` lists
+the records that share a DOI, a title and year, or a stored PDF's bytes: 106 groups of 225 records among 2,586 at the first
+count. A search store read a copy in 39 of them. All 106 are read, file against file, and settled: 93 records went into 88
+kept, and 2,494 live records remain.
 
-| verdict | groups | what it means |
+| outcome | groups | what it means |
 |---|---|---|
-| merged | 23 | one work: 24 records went into the 23 kept, with their collections, and a file where the kept one lacked the document; another copy of a document it holds stayed on the record that went |
-| left | 13 | in 10 our reports or this repository cite two keys or more (three of the 10 hold one more record, cited by no document), in 2 the copies carry different EcoCat report ids, and in 1 the copy that would go holds a note |
-| different | 3 | two reports sharing one file, a report and its site data, and two rivers' floodplain maps |
+| one record | 84 | one work: the other copies went into the kept record, with their collections, and the file, note or saved page only they held; another copy of a document the kept record holds stayed on the record that went |
+| still double | 15 | in 13 our reports or this repository cite two keys or more, and in 2 the copies carry different EcoCat report ids; in 3 of the 13 a copy no document cites was merged |
+| different works | 7 | two reports that shared one file, a report and its site data, two rivers' floodplain maps, three volumes under one DOI, three dated editions of one project description, one firm's inventories of two working units (one held twice, now once), and two papers of one author holding one PDF |
 
-- **A shared DOI, title or file is a lead, not a verdict.** Three of the 39 groups were different works, and a merge on the
+- **A shared DOI, title or file is a lead, not a verdict.** Seven of the 106 groups were different works, and a merge on the
   match alone would have lost one of each.
-- **Where a report cites one copy, that copy is kept**, found by searching every organisation repository and local checkout for
-  each key. No key changed: the 225 records' keys read the same before and after.
+- **Where a report cites one copy, that copy is kept**, found by searching the organisation's repositories and local checkouts
+  for each key. No key changed: every record's key read the same before and after its merge.
+- **A kept record can be the poorer one, so it takes what it lacked.** Two cited records named one author where their PDF's
+  first page names three; three lacked the DOI, and three the pages. The inventory standard's record named a committee as
+  its author and now names the title page's. Reports citing these print the corrected reference at their next bibliography rebuild.
 - **The EcoCat report id moves with the record.** Where only the copy that went carried it, the kept record was given it,
   because `0153` finds a filed report by that id and would file the report again without it.
-- **What stays double is recorded.** `data/zotero_duplicate_groups.csv` holds every verdict and its reason, by Zotero key,
-  and the script exits 1 on a new group a store reads that has no verdict.
+- **One record holds another paper's file.** `BD8JM2JR` (DOI 10.1139/cjfas-2013-0646) holds the PDF of `GW7NM72E`, another
+  2014 paper by the same first author. An open copy of its own paper was looked for on 2026-12-26 and not found; two
+  repositories and ResearchGate refuse scripts and were not searched, so a browser may still find one.
+- **One record had another report's title.** `5F63ZQUX` (EcoCat 51903) is an unnamed lake's inventory and was titled as the
+  Whittier Creek inventory. Its title now follows its title page, and `3H7AW369` (52094), the Whittier Creek report, no longer
+  holds a copy of the lake's.
+- **What stays double is recorded.** `data/zotero_duplicate_groups.csv` holds every verdict and its reason, by Zotero key, and
+  the script exits 1 on a new group that has no verdict. A group left because two keys are cited can be merged once the reports
+  citing one of them are rebuilt with the other; nothing tracks that as open work (decided 2026-12-26).
