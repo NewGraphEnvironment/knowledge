@@ -127,10 +127,10 @@ segment's traits are as they were: wet compared the whole tree before and after,
 
 That mends the area, not the flow. The balance's flow on these 24 segments is still the flow at the polygon's outlet,
 so on them the area and the water balance's flow describe two places, and what that does to the balance's km is not
-measured here. Routed flow does not use this area, though the runoff depth wet publishes beside it does (wet's
-[`data/checks/segment_lut_area.txt`](https://github.com/NewGraphEnvironment/wet/blob/v0.15.0/data/checks/segment_lut_area.txt)); this file reads no runoff
-depth. wet has decided to mend the flow tables by the same rule ([wet#374](https://github.com/NewGraphEnvironment/wet/issues/374)), open as of 2026-12-26;
-when that is published, the balance's flow on these segments can move.
+measured here. Routed flow does not use the polygon's area, though the runoff depth wet publishes beside it still does
+(wet's [`data/checks/segment_lut_area.txt`](https://github.com/NewGraphEnvironment/wet/blob/v0.15.0/data/checks/segment_lut_area.txt)); this file reads no
+runoff depth. wet has decided to mend the flow tables by the same rule ([wet#374](https://github.com/NewGraphEnvironment/wet/issues/374)), open as of
+2026-12-26; when that is published, the balance's flow on these segments can move.
 
 ## How it is built
 
