@@ -114,3 +114,6 @@ built on 2026-12-26 by the plan session: PLAN-GATE pass 301-tune-the-habitat-def
   in the issue texts.
 - Round 2: two findings, one of them inside a round 1 fix (what `no response` means), both fixed, so the review ends in an
   enumeration of the sentences written.
+- Round 3, the enumeration: 123 sentences and rows, 116 held, 4 were false (two facts: cutthroat draws nothing in these groups,
+  and bull trout spawning's grade has another base than rearing's), 3 could not be told from the repo. Fixed; round 4 reads
+  the fixes.

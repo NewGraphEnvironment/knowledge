@@ -17,6 +17,10 @@ grade of 1 stands for the rate that 95 % of the accessible stream segments behin
 It is expected use, not habitat quality, and it is not the rule: `link` draws a line where a segment passes the rule's
 limits, and the grade says how strongly the records support use there.
 
+Bull trout spawning's grade has another base. Its curve is fitted only on visits that caught bull trout and recorded the
+maturity of at least one, and says how likely such a visit is to find signs of spawning. So its grades do not compare
+with rearing's, in the tables below or on a map.
+
 A few groups graded on their own would set their own top. So these are read on the published run's rates
 (`data/tune/grade_reference.csv`), and a 0.5 here means what a 0.5 means in the published grades.
 
@@ -100,9 +104,11 @@ for each species and stage, worked out from the limits the build logged.
 | steelhead rearing | part of it | leaves out streams above 60 m³/s |
 | grayling rearing | `link`'s `default` limits | sizes streams by flow (at least 0.021 m³/s), not by width (at least 1.5 m) |
 
-The other eight species and stages have no tuned rule and draw `link`'s `default` limits. In these groups the tuned
-build sizes streams by flow and `default` by width, so the lines are not quite `default`'s own, but for sockeye rearing,
-in lakes alone.
+The other eight species and stages have no tuned rule. Six of them draw `link`'s `default` limits: the spawning of
+chinook, coho, grayling, sockeye and steelhead, and sockeye rearing. In these groups the tuned build sizes streams by
+flow and `default` by width, so the lines are not quite `default`'s own, but for sockeye rearing, in lakes alone. The
+other two are westslope cutthroat's. `link` models cutthroat in none of the four groups, so the key table gives them a
+status and no lines are drawn.
 
 ## Limits
 
