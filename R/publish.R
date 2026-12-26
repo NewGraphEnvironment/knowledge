@@ -31,14 +31,15 @@
 #'   `hive_keys` (one part per distinct key combination).
 #' @param hive_keys `character` the Hive key columns.
 #' @param types `NULL`, or a named `list` by table of named `character` column
-#'   types (`"string"`, `"double"`, `"integer"`), for a table whose types are
-#'   declared rather than guessed: every column of its CSV must be named, and
-#'   it is read with exactly those types (`int32`, `double`, `string`). A table
+#'   types (`"string"`, `"double"`, `"integer"`, `"boolean"`), for a table whose
+#'   types are declared rather than guessed: every column of its CSV must be
+#'   named, and it is read with exactly those types (`int32`, `double`,
+#'   `string`, `bool`). A table
 #'   not in the list is read as arrow guesses it, with any column holding a
 #'   leading zero kept as text.
 #' @param receipt `NULL` (no receipt), or a list for the set's provenance
 #'   receipt in crate's shape (#154): `output`, the declaration it is held to
-#'   ([knw_receipt_keys()], `"thresholds"`, `"habitat_grade"`, `"fdis"` or `"nuseds"`);
+#'   ([knw_receipt_keys()], `"thresholds"`, `"habitat_grade"`, `"review_grade"`, `"fdis"` or `"nuseds"`);
 #'   `recipe`, crate's recipe block (`code`, `config`, `inputs`, `seed`); and
 #'   `summary`, the named numbers the declaration lists. The tables the
 #'   declaration fingerprints are read from their source CSVs as text, so they
@@ -47,6 +48,9 @@
 #'   the parts, each flat one named by its table.
 #'   `receipt.json` is written beside the manifest with no host, and uploaded
 #'   after the tables and before the manifest.
+#' @param gate `NULL`, or a function given the manifest after the set is written
+#'   and before anything is sent: an error from it stops the upload, so what was
+#'   gated is the very files that go (#302). Not called with `s3 = NULL`.
 #' @return The manifest, invisibly.
 #' @export
 #' @examples
@@ -60,7 +64,7 @@
 #' m$files[[1]]$rows
 knw_publish <- function(tables, dir_out, id, note, provenance = list(), supersedes = NULL, s3 = NULL,
                         republish = FALSE, no_sign = FALSE, hive = NULL, hive_keys = c("species_code", "stage"),
-                        receipt = NULL, types = NULL) {
+                        receipt = NULL, types = NULL, gate = NULL) {
   chk::chk_data(tables)
   chk::check_names(tables, c("table", "source", "script", "description"))
   chk::chk_string(dir_out)
@@ -71,6 +75,7 @@ knw_publish <- function(tables, dir_out, id, note, provenance = list(), supersed
   chk::chk_null_or(hive, vld = chk::vld_character)
   chk::chk_null_or(receipt, vld = chk::vld_list)
   chk::chk_null_or(types, vld = chk::vld_list)
+  chk::chk_null_or(gate, vld = chk::vld_function)
   if (!is.null(types) && (is.null(names(types)) || !all(names(types) %in% tables$table))) {
     stop("types is a list named by the tables it declares", call. = FALSE)
   }
@@ -148,6 +153,7 @@ knw_publish <- function(tables, dir_out, id, note, provenance = list(), supersed
   unlink(path_receipt)
   if (!is.null(receipt)) .knw_publish_receipt(receipt, tables, files, dir_out)
   if (is.null(s3)) return(invisible(manifest))
+  if (!is.null(gate)) gate(manifest)
 
   s3_prefix <- paste0(sub("/$", "", s3), "/", id, "/")
   aws <- function(...) .knw_aws(c(..., if (no_sign) "--no-sign-request"))
@@ -257,9 +263,10 @@ knw_publish <- function(tables, dir_out, id, note, provenance = list(), supersed
 # declaration's and never a guess from the first rows
 .knw_read_csv_typed <- function(src, cols, types) {
   chk::chk_character(types)
-  map <- list(string = arrow::string(), double = arrow::float64(), integer = arrow::int32())
+  map <- list(string = arrow::string(), double = arrow::float64(), integer = arrow::int32(),
+              boolean = arrow::boolean())
   bad <- setdiff(unique(types), names(map))
-  if (length(bad)) stop("types must be string, double or integer, not ", paste(bad, collapse = ", "), call. = FALSE)
+  if (length(bad)) stop("types must be string, double, integer or boolean, not ", paste(bad, collapse = ", "), call. = FALSE)
   missing_type <- setdiff(cols, names(types))
   if (length(missing_type)) {
     stop(src, ": no declared type for ", paste(missing_type, collapse = ", "), call. = FALSE)

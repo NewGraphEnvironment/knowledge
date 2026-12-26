@@ -31,7 +31,7 @@ grade_fixture <- function() {
   list(curve = cv, pick = pick, seg = seg)
 }
 
-run_grade <- function(fx, pick = fx$pick, walks_status = function(blk) ifelse(blk == 110, "none", "found")) {
+run_grade <- function(fx, pick = fx$pick, walks_status = function(blk) ifelse(blk == 110, "none", "found"), ...) {
   seen <- new.env()
   fake_walks <- function(connector, starts, q_grid, sources, workers, ...) {
     seen$starts <- starts
@@ -47,7 +47,7 @@ run_grade <- function(fx, pick = fx$pick, walks_status = function(blk) ifelse(bl
   },
                                   knw_link_walks = fake_walks, .package = "knowledge")
   conn <- function() DBI::dbConnect(duckdb::duckdb())
-  g <- knw_grade_species(conn, "s", "CH", "W01", fx$curve, pick, workers = 1L)
+  g <- knw_grade_species(conn, "s", "CH", "W01", fx$curve, pick, workers = 1L, ...)
   list(g = g, seen = seen)
 }
 
@@ -172,4 +172,45 @@ test_that("the segments are read with the gradient the curve was fitted on, and 
   expect_false(.knw_grade_grad_ok(data.frame(curve_grad = "fwa_gradient")))
   expect_false(.knw_grade_grad_ok(data.frame(rule = "r1")))
   expect_false(.knw_grade_grad_ok(data.frame(curve_grad = NA_character_)))
+})
+
+# a published run's reference rate, given (#302): a few groups graded alone would otherwise take the 95th percentile
+# over themselves, and a grade there would not mean what a published grade means
+test_that("a subset graded with the full set's reference reads the full set's grades", {
+  skip_if_not_installed("mgcv")
+  skip_if_not_installed("duckdb")
+  fx <- grade_fixture()
+  full <- run_grade(fx)$g
+  # the strongest accessible stream segment left out, so the subset's own reference is another
+  top <- full$grades$id_segment[which.max(ifelse(full$grades$edge_type == 1000L & full$grades$accessible,
+                                                 full$grades$rate, NA))]
+  sub <- fx
+  sub$seg <- fx$seg[fx$seg$id_segment != top, ]
+  own <- run_grade(sub)$g
+  expect_false(isTRUE(all.equal(own$reference, full$reference)))
+  given <- run_grade(sub, reference = full$reference)$g
+  expect_identical(given$reference, full$reference)
+  keep <- full$grades[full$grades$id_segment != top, ]
+  expect_equal(given$grades$grade, keep$grade, tolerance = 1e-12)
+  expect_identical(given$grades$grade_class, keep$grade_class)
+  expect_false(isTRUE(all.equal(own$grades$grade, keep$grade)))
+  # no reference given is today's grade
+  expect_identical(run_grade(fx, reference = NULL)$g$grades, full$grades)
+})
+
+test_that("a given reference must be a positive, finite rate, and then no reference segment is needed", {
+  skip_if_not_installed("mgcv")
+  fx <- grade_fixture()
+  seg <- data.frame(accessible = TRUE, size = c(0.5, 2, 30), gradient = 0.02, dist_m = c(5000, 100, 0))
+  cols <- c(size = "size", grad = "gradient", dist = "dist_m")
+  for (bad in list(NA_real_, 0, -0.1, Inf, NaN, c(0.1, 0.2), "0.1")) {
+    expect_error(knw_grade(fx$curve, seg, cols = cols, reference = bad), "one positive, finite rate")
+  }
+  g <- knw_grade(fx$curve, seg, cols = cols, reference = 1e-6)
+  expect_identical(g$reference, 1e-6)
+  expect_identical(g$grades$grade, c(1, 1, 1))   # still capped
+  # a group with nothing accessible: refused without a reference, ungraded with one the caller vouches for
+  seg$accessible <- FALSE
+  expect_error(knw_grade(fx$curve, seg, cols = cols), "nothing to grade against")
+  expect_no_error(knw_grade(fx$curve, seg, cols = cols, reference = 0.1))
 })

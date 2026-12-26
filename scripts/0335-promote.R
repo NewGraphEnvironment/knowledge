@@ -32,6 +32,8 @@
 #     test-vignette-data.R's key count and funnel, the articles' inline checks) and the research/ prose that quotes it
 #     are revised by hand after a promotion that moves them; the generated pages of research/tuning/ are rerun,
 #     `Rscript data-raw/tuning_reports.R` (#232), and tests/testthat/test-tuning-report.R fails until they are.
+#     So is data/tune/grade_reference.csv, `Rscript data-raw/grade_reference.R` (#302), which needs every published
+#     key's grade table here; tests/testthat/test-grade_reference.R fails until it is.
 #
 # INPUT:  data/tune/candidate/<run>/ (0320), data/compare/candidate/<run>/ (0330); for the rebuilds the fwapg database
 #         (PG* env vars; SCHEMA names the run's schema for vignette_chinook.R), LINK_REPO / WET_REPO as those scripts

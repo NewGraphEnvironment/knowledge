@@ -30,6 +30,12 @@
 #'   the stream branch the curve was fitted on. `NULL` takes every accessible
 #'   segment. Every segment is graded either way.
 #' @param classes `numeric` the class breaks on the grade.
+#' @param reference `NULL`, or `numeric(1)` the rate that reads 1, taken from
+#'   another grading of the same curve: a few watershed groups graded with the
+#'   published run's reference (`data/tune/grade_reference.csv`) carry grades
+#'   that mean what the published ones do, where their own 95th percentile
+#'   would be another scale (#302). `NULL` takes the quantile of `segments`,
+#'   and `ref_quantile` and `ref_rows` are read only then.
 #' @return A list: `grades`, a `tibble` of `nrow(segments)` with `rate`,
 #'   `grade`, `grade_class`; `reference`, the rate that reads 1; `dropped`,
 #'   counts of segments with no size or gradient.
@@ -40,13 +46,18 @@
 #' table(g$grades$grade_class, useNA = "ifany")
 #' }
 knw_grade <- function(curve, segments, cols = c(size = "mad_pick", grad = "gradient", dist = "dist_m"),
-                      ref_quantile = 0.95, classes = c(0, 0.2, 0.4, 0.6, 0.8, 1), ref_rows = NULL) {
+                      ref_quantile = 0.95, classes = c(0, 0.2, 0.4, 0.6, 0.8, 1), ref_rows = NULL,
+                      reference = NULL) {
   chk::chk_list(curve)
   chk::check_names(curve, c("model", "ref", "data", "dist_cap_m"))
   chk::chk_data(segments)
   chk::check_names(segments, c("accessible", unname(cols)))
   chk::chk_number(ref_quantile)
   chk::chk_range(ref_quantile, c(0.5, 1))
+  if (!is.null(reference) &&
+        !(is.numeric(reference) && length(reference) == 1L && is.finite(reference) && reference > 0)) {
+    stop("reference must be one positive, finite rate, or NULL", call. = FALSE)
+  }
   dd <- curve$data
   size <- segments[[cols[["size"]]]]
   grad <- segments[[cols[["grad"]]]]
@@ -67,9 +78,11 @@ knw_grade <- function(curve, segments, cols = c(size = "mad_pick", grad = "gradi
   if (is.null(ref_rows)) ref_rows <- rep(TRUE, nrow(segments))
   chk::chk_logical(ref_rows)
   if (length(ref_rows) != nrow(segments)) stop("ref_rows must have one value per segment", call. = FALSE)
-  acc <- rate[segments$accessible %in% TRUE & ref_rows %in% TRUE & !is.na(rate)]
-  if (!length(acc)) stop("no accessible reference segment has a rate; nothing to grade against", call. = FALSE)
-  reference <- unname(stats::quantile(acc, ref_quantile))
+  if (is.null(reference)) {
+    acc <- rate[segments$accessible %in% TRUE & ref_rows %in% TRUE & !is.na(rate)]
+    if (!length(acc)) stop("no accessible reference segment has a rate; nothing to grade against", call. = FALSE)
+    reference <- unname(stats::quantile(acc, ref_quantile))
+  }
   grade <- pmin(rate / reference, 1)
   grade_class <- cut(grade, classes, include.lowest = TRUE, right = TRUE,
                      labels = paste0(utils::head(classes, -1), "-", classes[-1]))
