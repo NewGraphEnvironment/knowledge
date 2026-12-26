@@ -1,40 +1,111 @@
 items,verdict,kept,reason
 25MBK2XE;Z6PQNRMJ,merge,Z6PQNRMJ,"the same PDF, byte for byte; neither key is cited, and the kept record names its three authors"
+29NVHC4Q;EMX8DUDZ,merge,EMX8DUDZ,"one paper (title, authors and year); the kept key is the cited one and its record holds the only PDF"
 2D7KRWN3;BG2EU9CJ,merge,2D7KRWN3,"the same PDF, byte for byte; neither key is cited, and the kept record names its four authors; the data file is moved"
+2JI3FX5H;Y39WKK9S,merge,Y39WKK9S,"one catalogue page; the kept key is the cited one and its record holds the only saved page, and says in its own fields what the other's note says"
+2RTLND8G;3A5VXPLL;9JVGFBKQ,different,,"volumes 2, 3 and 1 of one commission evidence, under one DOI"
+2YFFBIWA;DJICRXNN,merge,DJICRXNN,"one report (title, authors and year); the kept key is the cited one and its record holds the only PDF"
+3237KHR4;YU6H5P6C,merge,YU6H5P6C,"one report; the kept key is the cited one, and its record takes the only PDF"
 39748VG5;AKH7L3Z3,merge,39748VG5,"one paper (one DOI); the kept key is the cited one, and takes the only PDF"
+3BQLPCSA;N8J59CI3,merge,3BQLPCSA,"one field guide; neither key is cited, and the kept record names its six authors and holds the only PDF"
 3FBEEBF7;NCS2F8F8,merge,NCS2F8F8,"one report (title, authors and year); the kept key is cited and holds the only PDF"
-3H7AW369;5F63ZQUX,different,,"two EcoCat reports, 52094 (Whittier Creek) and 51903 (an unnamed lake), that share one file"
+3H7AW369;5F63ZQUX,different,,"two EcoCat reports, 52094 (Whittier Creek) and 51903 (an unnamed lake), which shared one title and one file until #521"
 3LTG78IH;SEGZMQ96,merge,3LTG78IH,one web page; the kept key is cited and holds the only files
 3MDQERTJ;XT8HKKYW,merge,XT8HKKYW,one paper (one DOI); the kept record holds the only PDF
 3UNU9UVQ;GQU3NN9Y,merge,GQU3NN9Y,"the same PDF, byte for byte; the kept key is the cited one; the report's map sheet and data file are moved"
 3XFEFP3L;NDTB37G6;U37AMQK6,merge,NDTB37G6,"one paper (one DOI) on three records; the kept key is the cited one and holds the journal's own PDF, whose text the other PDF repeats behind a cover page"
+476P22M6;GIJXZRHY,merge,GIJXZRHY,one catalogue page; the kept key is the cited one and its record holds the only saved page
+4A28KJWS;82IK35C3,merge,82IK35C3,"the same PDF, byte for byte; neither key is cited, and the kept record carries the author and year"
 4FTJZ8RS;PVCGQKTA,left,,our reports or this repository's evidence and research cite both keys (decision 2 of #511)
-4ICU2XDB;87KUWYF3,left,,our reports or this repository's evidence and research cite both keys (decision 2 of #511)
+4ICU2XDB;87KUWYF3,merge,87KUWYF3,"one paper (one DOI); the kept key is the one this repository's evidence cites, and its PDF reads as text, where the other is a scan without"
+59EPEBS3;RMAV8BL9,merge,59EPEBS3,"one report, EcoCat 43046; the kept key is the cited one and its record holds the only PDF, and takes the EcoCat id and the saved page"
+5MDDIF4S;KVBB5YHK,different,,"two inventory reports by one firm, of working units 8 (36 pages) and 4 (34 pages)"
+5NY3CGV6;8KXSVSST,merge,8KXSVSST,"one catalogue page; neither key is cited, neither holds a file, and the kept record has the fuller fields and takes the other's note"
+625QHF8B;ME37EUMP,merge,625QHF8B,"the same PDF, byte for byte; the kept key is the cited one, and its record takes the three authors, DOI, volume, issue and pages of the paper"
+62KS7YAA;9X2YUIGR,merge,9X2YUIGR,"one field guide; the kept key is cited and its record holds a PDF, and says in its own fields what the other's note says"
+6FTP3FT9;CRENYVWZ,merge,CRENYVWZ,one R package; the kept key is the cited one; neither holds a file
+6PY53DJ3;XIIBNNL2,merge,XIIBNNL2,"one revision of one encyclopedia page; neither key is cited, each holds a saved page, and the kept record is the one in a collection"
 6SUFRMIP;9XTJQGVI,merge,6SUFRMIP,"the same PDF, byte for byte; neither key is cited, and the kept record is the report's, with its map and EcoCat id"
+6XTIKRSU;JH6GDH9Y,merge,6XTIKRSU,"the same PDF, byte for byte; neither key is cited"
+6Z2BZSRJ;KG59VBMB,merge,KG59VBMB,"one master's project; neither key is cited, and the kept record names its author as the title page does, holds the only PDF and takes the other's saved page"
+72WCGFKC;86N36LM6,merge,86N36LM6,"the same PDF, byte for byte; neither key is cited"
+76ETXH2B;EJS2GSNL,merge,EJS2GSNL,"one web page, saved twice as the same bytes; the kept key is the cited one and its record says in its own fields what the other's note says"
 7CGM7AKH;LWY48WJM,left,,our reports or this repository's evidence and research cite both keys (decision 2 of #511)
+7K6SC8ZJ;AAMJIA2B,merge,7K6SC8ZJ,"the same PDF, byte for byte; neither key is cited"
 7QXF76VC;WMPP6SK2,left,,"one report filed in EcoCat twice (61991 and 62087), each with its own data file: records of different report ids are not merged"
 7W87XRIH;9GHT7ZEA;RU5B223S,left,,"one letter, in two versions, filed in EcoCat three times (676, 2239 and 3535): records of different report ids are not merged"
+7WZ5JQ7J;JDAJB3LQ,merge,JDAJB3LQ,"the same PDF, byte for byte; the kept key is the cited one"
 7ZZ434VW;XM35MVB6,merge,XM35MVB6,"one paper (one DOI, the same saved page); the kept key is the cited one; neither holds a PDF"
+88WPEGW9;RGKJQP3C,merge,RGKJQP3C,"one web page, saved in 2020 and in 2022; the kept key is the cited one, saved in 2022"
+8F7KPPAN;ABB3JNI6,merge,8F7KPPAN,"one paper; the kept key is the cited one and its record holds the journal's own PDF, whose text the other PDF repeats behind a cover page, and takes the DOI"
+8UZ5JSBB;QJLFKKM4,merge,8UZ5JSBB,"the same PDF, byte for byte; neither key is cited"
 8X4HQCZI;K6NXJRMR,left,,our reports or this repository's evidence and research cite both keys (decision 2 of #511)
-8YL29334;ZBQX4NDZ,left,,"the same PDF, byte for byte, but the record that would be trashed holds a note, which a merge does not carry"
-9CKC9KTU;GGQI5PI7;PJKEP8P6,left,,"our reports or this repository's evidence and research cite the other keys (decision 2 of #511); GGQI5PI7 stands in a bibliography file only, cited by no document, so it could go (#521)"
+8YL29334;ZBQX4NDZ,merge,8YL29334,"the same PDF, byte for byte; neither key is cited in a document, and the kept record carries the EcoCat id and takes the other's note"
+99YCIHXX;KWY9T87B,merge,99YCIHXX,"one catalogue page; the kept key is the cited one and its record holds the only saved page, and says in its own fields what the other's note says"
+9BRJUBXK;GWCM3MN2,left,,our reports cite both keys (decision 2 of #511)
+9CKC9KTU;GGQI5PI7;PJKEP8P6,merge,9CKC9KTU,"the same PDF, byte for byte; the kept key is the one our reports cite, and its record takes the author and institution the title page names"
+9NGPSI9S;EFMK83G5,merge,EFMK83G5,"one report (title, authors and year); the kept key is the cited one and its record holds the only PDF"
+9SBGJZYD;E5YIZJA6,merge,9SBGJZYD,"the same PDF, byte for byte; the kept key is the cited one"
+9UUFMHYF;GWCM3MN2;MUGNACZ5,merge,GWCM3MN2,one checklist; the kept key is cited and the other two are not; none holds a file
+9X2YUIGR;XEN469RH,left,,"the same PDF, byte for byte; our reports or this repository's documents cite both keys (decision 2 of #511)"
+A9JYCGAJ;KV9YPNSI,merge,A9JYCGAJ,"one report; the kept key is the cited one, and its record names the thirteen authors and takes the only PDF"
+AER4JWWP;MZV4TX6M;ZB8AQFH5,different,,"three dated editions of one project description: February, August and April 2022"
 ASZK9ARI;QQBA6WDX,merge,ASZK9ARI,"the same PDF, byte for byte; neither key is cited, and the kept record carries the title page's title"
+AVHCYD7S;AVT8BV9A,merge,AVHCYD7S,one R package; the kept key is the cited one; neither holds a file
+B99RIRA5;KRPIUVRR,merge,B99RIRA5,"one paper (one DOI); neither key is cited, and the kept PDF is the journal's own, whose text the other repeats behind a cover page"
+BD8JM2JR;GW7NM72E,different,,"two papers with their own DOIs, holding one PDF, which is GW7NM72E's: BD8JM2JR's own paper was looked for as an open copy and not found (2026-12-26)"
 BID734MC;YAI969NG,merge,BID734MC,"the same PDF, byte for byte; neither key is cited, and the kept one is in this repository's members list"
+BKBPE4SH;ULHHPFZ9,merge,ULHHPFZ9,"the same PDF, byte for byte; the kept key is the cited one, and its record carries the report's year (2021)"
+BV2K7LJI;Z6VDM4SN,merge,BV2K7LJI,"one order; the kept key is the cited one; neither holds a file, and the two notes say the same"
+BVARNETS;CY4FRDBV,merge,CY4FRDBV,"the same PDF, byte for byte; neither key is cited, and the kept record carries the talk's full title and year"
 C2QDHEWH;PH4TJMKJ,merge,C2QDHEWH,"one report; neither key is cited, and the kept PDF (146 pages) holds all the text of the other (141 pages)"
 C5IDAFLR;SBKCKGTD,merge,SBKCKGTD,"one dataset (one address); neither key is cited or holds a PDF, and the kept record holds a note"
 CK58G2CK;U37J8U34,different,,the report (121 pages) and its site data (413 pages): two documents of one study
-DSV49VIG;JQ79N33U;YYK6JRBL,left,,"our reports or this repository's evidence and research cite the other keys (decision 2 of #511); JQ79N33U stands in a bibliography file only, cited by no document, so it could go (#521)"
+CNFCKRHA;XJPN9QVE,merge,CNFCKRHA,"one web application, saved at two of its pages; no document cites either key yet, and the kept one is the key a report is to take at its next bibliography rebuild"
+D35EH4DI;ZC6RZDJ8,left,,our reports cite both keys (decision 2 of #511)
+D5SNIP8E;NWZW24QX,merge,NWZW24QX,one web page; the kept key is the cited one and its record holds the only saved page
+DBWURY3B;WM3LSRSP,left,,our reports cite both keys (decision 2 of #511)
+DDJEMZ9A;M8SEFUT6,merge,DDJEMZ9A,"one paper (one DOI), two downloads of the same 7 pages; neither key is cited"
+DSV49VIG;JQ79N33U;YYK6JRBL,merge,YYK6JRBL,"one paper (one DOI) on three records; the kept key is the one our reports cite, and its record takes the only PDF"
 DSZWGRV4;VJJWKPSP,merge,VJJWKPSP,one species summary; the kept record holds the only files
+DTTAGKU4;HNUI9PKQ;ZF8NLL4U,merge,HNUI9PKQ,"one book on three records; the kept key is the cited one, and its record holds the only PDF and takes the other's note"
+E66PF4JS;FW87LK2Y,merge,FW87LK2Y,"the same PDF, byte for byte; neither key is cited"
+FDK9W3RC;PNDQ74WK,merge,FDK9W3RC,"the same PDF, byte for byte; neither key is cited, and the kept record has the fuller fields and a saved page"
+FXWAUFMZ;YF6INL4T,merge,FXWAUFMZ,"one paper (one DOI), two downloads of the same 9 pages, one with a library's notice after them; neither key is cited"
 FYGJYGG7;PF7H59XU,left,,our reports or this repository's evidence and research cite both keys (decision 2 of #511)
+GCYGS3YL;SHYYI78S,merge,SHYYI78S,"the same PDF, byte for byte; neither key is cited"
+GHEK4CIT;NSYC9GTM,merge,GHEK4CIT,one web page; the kept key is the cited one and its record holds the only saved page
+GRAARLFV;VBHBGKWH,merge,GRAARLFV,"the same PDF, byte for byte; neither key is cited, and the kept record has the fuller fields"
+GSBLC92H;NJ7D3L3S,merge,GSBLC92H,"one report; the kept key is the cited one, and its record takes the only PDF"
+H36VCWPX;QVZF8SRL,merge,QVZF8SRL,"one paper (one DOI); neither key is cited, and the kept PDF is the published paper (9 pages), the other its accepted manuscript (37 pages)"
 H8IMD55M;VYPSAA94,merge,H8IMD55M,"one report (title, authors and year); the kept key is the cited one; neither holds a PDF"
 HFXR8H8S;WEM5QPA8,different,,"the floodplain maps of two rivers, EcoCat reports 1888 and 1889, that share a data statement"
 HJPQWCZG;J4PZEYXB,merge,J4PZEYXB,"the same PDF and workbook, byte for byte; neither key is cited, and the kept record names the author and the firm"
 HXFEGCQG;PYE7S8HF,left,,our reports or this repository's evidence and research cite both keys (decision 2 of #511)
+I23995UK;T67RGSAC,merge,I23995UK,"one web page, saved twice with the same text; neither key is cited"
+IL6EMSKR;LZYH48PA,left,,"the same PDF, byte for byte; our reports cite both keys (decision 2 of #511)"
+IULJCJEM;RANBB32E,merge,IULJCJEM,"one paper (one DOI), two downloads of the same 11 pages; neither key is cited, and the kept record has the fuller fields"
 IXYZ76XT;Z8QAMA2U,merge,Z8QAMA2U,"one guidebook: the address on the other record serves this edition (second, version 2.1, August 1998, 79 pages); the kept key is cited and holds the only PDF"
-JEUEPK29;JXHRU58C;TV74532E;WZ5J8RP8,left,,"our reports or this repository's evidence and research cite the other keys (decision 2 of #511); TV74532E stands in a bibliography file only, cited by no document, so it could go (#521)"
+JEUEPK29;JXHRU58C;WZ5J8RP8,left,,our reports cite the three keys (decision 2 of #511)
 JGA3YU86;ZHKFI5KG,merge,ZHKFI5KG,"one report, 71 pages; neither key is cited, and the kept PDF is the scan with its text read, the other the scan without"
 JQ3GEM98;UZZPLENC,left,,our reports or this repository's evidence and research cite both keys (decision 2 of #511)
+JXHRU58C;TV74532E,merge,JXHRU58C,"one web page; the kept key is cited and the other is not, and the kept record holds the only saved page and takes the other's address"
+KMHYEB7N;ZWN6U2A3,left,,"the same PDF, byte for byte; our reports cite both keys (decision 2 of #511)"
+KVBB5YHK;WIM9WILI,merge,KVBB5YHK,"the same PDF, byte for byte; neither key is cited"
 L7KHAN38;XHX7NSFF,merge,XHX7NSFF,one paper (one DOI); the kept key is cited and holds the only PDF
+LDWFDTHI;SHVSXKMN,merge,LDWFDTHI,"the same PDF, byte for byte; neither key is cited"
+LR5HZSYX;W4FWDTI2,merge,W4FWDTI2,"the same PDF, byte for byte; neither key is cited, and the kept record names the edition"
+LYVBL8CR;UU5CX5NE,merge,UU5CX5NE,"one field guide (title, authors and year); neither key is cited, and the kept record holds the only PDF"
+MDGTLZDD;USW9PMQ8,merge,USW9PMQ8,"the same PDF, byte for byte; neither key is cited"
 MM24QJI6;PXERPTZG,merge,MM24QJI6,"one paper (one DOI), two downloads of the same 21 pages; the kept key is the cited one"
+N8Z5EH7M;SYCKI4RW,merge,SYCKI4RW,"the same PDF, byte for byte; the kept key is the cited one, and its record takes the three authors, DOI and pages of the chapter"
+NEB6EV8W;ZRNJ6WLH,merge,ZRNJ6WLH,"one report (title, authors and year); the kept key is cited in this repository's research and its record holds the only PDF"
+NNW3Q4ZU;WMNZLWDY,merge,WMNZLWDY,"one paper (one DOI); neither key is cited, and the kept record holds the only PDF and takes the other's issue and pages"
+NRJC4N8U;SH2Q29LF,merge,NRJC4N8U,"one paper (one DOI); the kept key is the cited one and its record holds the journal's own PDF, whose text the other PDF repeats behind a cover page"
+R3BSMAQJ;UY5G8V7M,merge,UY5G8V7M,"the same PDF, byte for byte; neither key is cited, and the kept record carries the letter's own title and date"
+RDR6XSDJ;YSIZS7H4,merge,RDR6XSDJ,one R package; the kept key is the cited one; neither holds a file
+RW7M7B4S;ZK64LELF,merge,RW7M7B4S,"the same PDF, byte for byte; neither key is cited"
 UNG34SMQ;Y5IPZGTP,merge,Y5IPZGTP,"one report (title, authors and year); the kept key is cited and holds the only PDF"
 UVBMU94P;ZE2H9F42,merge,UVBMU94P,"the same PDF, byte for byte; neither key is cited, and the kept record carries the report's year (1998) and EcoCat id"
+WY6HPU36;YD29VCI8,merge,WY6HPU36,"the same PDF, byte for byte; neither key is cited, and the kept record holds the abstract"
+WYGYVUD5;XNE27QYP,merge,WYGYVUD5,"the same PDF, byte for byte; neither key is cited, and the kept record carries the guidebook's year (2018)"

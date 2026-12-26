@@ -1,0 +1,16 @@
+UV_CONSTRAINT was unset: set to uv_constraints.txt, to hold the PDF reader
+7 of 68 members left out:
+  5K2QTAN5  peterson1982ImmigrationJuvenile  (no live PDF)
+  A63MWVKE  bramblett_etal2002SeasonalUse  (no live PDF)
+  DCBDX5ZE  bradford_irvine2000Landuse  (no live PDF)
+  JQ7AXPKG  brakensiek_hankin2007EstimatingOverwinter  (no live PDF)
+  LL5M9VTC  swales_etal1986Winterhabitat  (no live PDF)
+  UEG4KUPQ  holtby1988EffectsLogging  (no live PDF)
+  X2D7MRTB  konecki_etal1995Criticalthermal  (no live PDF)
+61 keys across 1 collections
+Recording the Zotero item of 1 stored document(s) the store has no record of, as the item is now.
+  crd_store_check() cannot see a change made to one of those items before this update.
+Store updated: data/rag/coho.duckdb | added: 0 | replaced: 0 | removed: 0 | kept: 61 | docs: 61 | chunks: 12154
+  Its md5 has changed: push it with crd_store_push(), or open it with crd_store_connect(verify = FALSE) until then, which would otherwise replace it with the copy the manifest describes. Reconnect any session that had it open.
+61 documents before, 61 after: 0 added, 0 dropped
+Updated data/rag/coho.duckdb. It is not in the bucket until ACTION=push.

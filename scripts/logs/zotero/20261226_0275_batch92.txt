@@ -1,0 +1,117 @@
+# 0275 live on this batch's rows, in four parts run at once (each merge group in one part); the trial's two rows read done
+EMX8DUDZ thompson2013AssessingFish                          merge-items EMX8DUDZ replaces 29NVHC4Q
+3BQLPCSA banner_etal1993fieldguide                          merge-items 3BQLPCSA replaces N8J59CI3
+59EPEBS3 marlimecologicalconsultingltd_2013FishPassage      patch       set extra, url
+59EPEBS3 marlimecologicalconsultingltd_2013FishPassage      merge-items 59EPEBS3 replaces RMAV8BL9, moved 25FJHBR9
+CRENYVWZ xie_etal2022interfaceDataTables                    patch       set collections, relations
+6FTP3FT9 xie_etal2022interfaceDataTablesa                   patch       set deleted
+86N36LM6 mcewanSpatialEcology                               merge-items 86N36LM6 replaces 72WCGFKC
+RGKJQP3C HistoryWhoWeAre                                    patch       set collections, relations
+88WPEGW9 HistoryWhoWeArea                                   patch       set deleted
+EFMK83G5 mazany-wright_etal2021BulkleyRiver                 merge-items EFMK83G5 replaces 9NGPSI9S
+A9JYCGAJ davidson_etal2018AquaticEcosystems                 merge-items A9JYCGAJ replaces KV9YPNSI, moved K5DJ9GYT
+ULHHPFZ9 hagen_stamford2021ArcticGrayling                   merge-items ULHHPFZ9 replaces BKBPE4SH
+CNFCKRHA moe2020FishInventories                             patch       set collections, relations
+XJPN9QVE FishInventoriesDataQueries2020                     patch       set deleted
+FDK9W3RC matzek_etal2020Increasessoil                       merge-items FDK9W3RC replaces PNDQ74WK
+GHEK4CIT bcparks2020ArcticPacific                           patch       set collections, relations
+NSYC9GTM bcparks2020ArcticPacifica                          patch       set deleted
+W4FWDTI2 hale_etal2009RiparianHealth                        merge-items W4FWDTI2 replaces LR5HZSYX
+SYCKI4RW casi2021TraditionalEcological                      patch       set creators, DOI, pages
+SYCKI4RW casi2021TraditionalEcological                      merge-items SYCKI4RW replaces N8Z5EH7M
+RW7M7B4S fukumoto_etal2015basinscaleapplication             merge-items RW7M7B4S replaces ZK64LELF
+87KUWYF3 richter_kolmes2005MaximumTemperature               merge-items 87KUWYF3 replaces 4ICU2XDB
+JXHRU58C thorley_etal2021ChannelWidth                       patch       set collections, relations
+TV74532E thorley_etal2021ChannelWidtha                      patch       set deleted
+
+24 rows; 24 not done; 0 failed
+attachments added:   
+attachments trashed: 29NVHC4Q N8J59CI3 RMAV8BL9 72WCGFKC 9NGPSI9S KV9YPNSI BKBPE4SH PNDQ74WK LR5HZSYX N8Z5EH7M ZK64LELF 4ICU2XDB
+attachments moved:   25FJHBR9 K5DJ9GYT
+Y39WKK9S flnrord2020DigitalRoad                             patch       set collections, relations
+2JI3FX5H flnrord2020DigitalRoada                            patch       set deleted
+KVBB5YHK lewis_etalTritonEnvironmentala                     merge-items KVBB5YHK replaces WIM9WILI
+625QHF8B ignace2000TraditionalEcological                    patch       set creators, DOI, volume, issue, pages, date
+625QHF8B ignace2000TraditionalEcological                    merge-items 625QHF8B replaces ME37EUMP
+6XTIKRSU harper_etal2019Prospectschallenges                 merge-items 6XTIKRSU replaces JH6GDH9Y
+EJS2GSNL ministryofforestsChanginghow                       patch       set collections, relations
+76ETXH2B ministryofforestsChanginghowa                      patch       set deleted
+99YCIHXX flnrord2020ForestTenure                            patch       set collections, relations
+KWY9T87B flnrord2020ForestTenurea                           patch       set deleted
+AVHCYD7S cheng_sievert2022Crosstalk                         patch       set collections, relations
+AVT8BV9A cheng_sievert2022Crosstalka                        patch       set deleted
+NWZW24QX HistoryWhoWeAre2023                                patch       set collections, relations
+D5SNIP8E HistoryWhoWeAre2023a                               patch       set deleted
+FXWAUFMZ thomsen_etal2012Monitoringendangered               merge-items FXWAUFMZ replaces YF6INL4T
+GRAARLFV departmentoffisheriesofcanada1964FisheriesProblems merge-items GRAARLFV replaces VBHBGKWH
+I23995UK TseKheneMcLeodLakeHomeExploreFirstVoicesa          patch       set collections, relations
+T67RGSAC TseKheneMcLeodLakeHomeExploreFirstVoices           patch       set deleted
+ZRNJ6WLH cowie_blackman2012OverviewSummary                  merge-items ZRNJ6WLH replaces NEB6EV8W
+UY5G8V7M limnotekresearchanddevelopmentinc_2002Implicationsreservoir merge-items UY5G8V7M replaces R3BSMAQJ
+WY6HPU36 polivka2022IfYoua                                  merge-items WY6HPU36 replaces YD29VCI8
+9CKC9KTU resourceinventorystandardscommittee2001Reconnaissance1 patch       done
+9CKC9KTU resourceinventorystandardscommittee2001Reconnaissance1 merge-items 9CKC9KTU replaces GGQI5PI7
+9CKC9KTU resourceinventorystandardscommittee2001Reconnaissance1 merge-items 9CKC9KTU replaces PJKEP8P6
+
+24 rows; 23 not done; 0 failed
+attachments added:   
+attachments trashed: WIM9WILI ME37EUMP JH6GDH9Y YF6INL4T VBHBGKWH NEB6EV8W R3BSMAQJ YD29VCI8 GGQI5PI7 PJKEP8P6
+attachments moved:   
+DJICRXNN barbour_etal1999Rapidbioassessment                 merge-items DJICRXNN replaces 2YFFBIWA
+GIJXZRHY geobc2022FreshwaterAtlas                           patch       set collections, relations
+476P22M6 geobc2022FreshwaterAtlasa                          patch       set deleted
+9X2YUIGR moe2011Fieldassessment                             merge-items 9X2YUIGR replaces 62KS7YAA
+XIIBNNL2 Wetsuweten2022a                                    patch       set collections, relations
+6PY53DJ3 Wetsuweten2022                                     patch       set deleted
+7K6SC8ZJ boyle_etal2004Rapidquantitative                    merge-items 7K6SC8ZJ replaces AAMJIA2B
+8F7KPPAN matzinger_etal2007Effectsimpoundment               patch       set DOI
+8F7KPPAN matzinger_etal2007Effectsimpoundment               merge-items 8F7KPPAN replaces ABB3JNI6
+9SBGJZYD fishandwildlifecompensationprogram2020PeaceRegion  merge-items 9SBGJZYD replaces E5YIZJA6
+B99RIRA5 goldberg_etal2013EnvironmentalDNAa                 merge-items B99RIRA5 replaces KRPIUVRR
+BV2K7LJI forestandrangepracticesact2018OrderFisheries       patch       set collections, relations
+Z6VDM4SN forestandrangepracticesact2018Orderfisheriesa      patch       set deleted
+HNUI9PKQ slaney_zaldokas1997FishHabitat                     merge-items HNUI9PKQ replaces DTTAGKU4
+HNUI9PKQ slaney_zaldokas1997FishHabitat                     merge-items HNUI9PKQ replaces ZF8NLL4U, moved MAI3HTMR
+GSBLC92H irvine2022ElkRiver                                 merge-items GSBLC92H replaces NJ7D3L3S, moved V3VTJFIQ
+IULJCJEM dybala_etal2019Carbonsequestration                 merge-items IULJCJEM replaces RANBB32E
+UU5CX5NE williams_etal2001FieldGuidea                       merge-items UU5CX5NE replaces LYVBL8CR
+WMNZLWDY powers_etal2018processbasedapproach                patch       set issue, pages
+WMNZLWDY powers_etal2018processbasedapproach                merge-items WMNZLWDY replaces NNW3Q4ZU
+WYGYVUD5 castro_etal2018USFish                              merge-items WYGYVUD5 replaces XNE27QYP
+YYK6JRBL swales_levings1989RoleOffChannel                   merge-items YYK6JRBL replaces DSV49VIG, moved WISRRBL2
+YYK6JRBL swales_levings1989RoleOffChannel                   merge-items YYK6JRBL replaces JQ79N33U
+3H7AW369 tritonenvironmentalconsultantsltd_1999Reconnaissance1b keep        kept 3XTQH26K, trashed VWNBGD34
+3H7AW369 tritonenvironmentalconsultantsltd_1999Reconnaissance1b patch       set extra
+
+25 rows; 25 not done; 0 failed
+attachments added:   
+attachments trashed: 2YFFBIWA 62KS7YAA AAMJIA2B ABB3JNI6 E5YIZJA6 KRPIUVRR DTTAGKU4 ZF8NLL4U NJ7D3L3S RANBB32E LYVBL8CR NNW3Q4ZU XNE27QYP DSV49VIG JQ79N33U VWNBGD34
+attachments moved:   MAI3HTMR V3VTJFIQ WISRRBL2
+YU6H5P6C ibmbusinessconsultingservices2006ValuationWild     merge-items YU6H5P6C replaces 3237KHR4, moved G9Z8UYVS
+82IK35C3 fisheriesandoceanscanada2012AssessingEffectiveness merge-items 82IK35C3 replaces 4A28KJWS
+8KXSVSST moe2020ProvincialObstaclesa                        patch       set collections, relations
+8KXSVSST moe2020ProvincialObstaclesa                        relabel     set {'parentItem': '8KXSVSST'} on 2GMK5A32
+5NY3CGV6 moe2020Provincialobstacles                         patch       set deleted
+KG59VBMB nicholas2017Ecoculturalrestoration                 merge-items KG59VBMB replaces 6Z2BZSRJ, moved AUSJJQDU
+JDAJB3LQ irvine2021BulkleyRiver                             merge-items JDAJB3LQ replaces 7WZ5JQ7J
+8UZ5JSBB todd_etal2022BlackwaterGold                        merge-items 8UZ5JSBB replaces QJLFKKM4
+GWCM3MN2 fishpassagetechnicalworkinggroup2011ChecklistFish  patch       set collections, relations
+9UUFMHYF fishpassagetechnicalworkinggroup2011ChecklistFishb patch       set deleted
+MUGNACZ5 fishpassagetechnicalworkinggroup2011ChecklistFishc patch       set deleted
+CY4FRDBV wheaton2021LowtechProcessBased                     merge-items CY4FRDBV replaces BVARNETS
+DDJEMZ9A thomas_etal2018eDNASampler                         merge-items DDJEMZ9A replaces M8SEFUT6
+FW87LK2Y mackenzie_moran2004WetlandsBritish                 merge-items FW87LK2Y replaces E66PF4JS
+SHYYI78S SkeenaWatershedEcosystemValuationProjectPlan       merge-items SHYYI78S replaces GCYGS3YL
+QVZF8SRL goldberg_etal2018Degradationdispersion             merge-items QVZF8SRL replaces H36VCWPX
+LDWFDTHI AquaticEffectsMonitoringProgramPlan2022            merge-items LDWFDTHI replaces SHVSXKMN
+USW9PMQ8 britishcolumbia_britishcolumbia2010Fieldmanual     merge-items USW9PMQ8 replaces MDGTLZDD
+NRJC4N8U ciotti_etal2021DesignCriteria                      merge-items NRJC4N8U replaces SH2Q29LF
+RDR6XSDJ cheng_etal2022InterfaceLeaflet                     patch       set collections, relations
+YSIZS7H4 cheng_etal2022InterfaceLeafleta                    patch       set deleted
+8YL29334 grainger_jedrzejczyk20132012Fish                   merge-items done
+5F63ZQUX tritonenvironmentalconsultantsltd_1999Reconnaissance1c patch       set title
+
+23 rows; 22 not done; 0 failed
+attachments added:   
+attachments trashed: 3237KHR4 4A28KJWS 6Z2BZSRJ 7WZ5JQ7J QJLFKKM4 BVARNETS M8SEFUT6 E66PF4JS GCYGS3YL H36VCWPX SHVSXKMN MDGTLZDD SH2Q29LF
+attachments moved:   G9Z8UYVS AUSJJQDU

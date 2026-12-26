@@ -3,7 +3,7 @@
 data-raw/zotero_duplicate_groups.py
 ---------------------------------------------------------------------------
 List the central library's records that look like one work, and hold the list to
-the verdicts read for them (#482, backlog move 67).
+the verdicts read for them (#482, #521; backlog moves 67 and 73).
 
 WHY: two records of one work let a citation key name the copy without the PDF, and a
 store hold one report twice. A shared DOI, title or file is only a lead: volumes of one
@@ -13,20 +13,21 @@ read, file against file, before anything is merged, and what was decided is kept
 GROUPS  live records of the central NewGraphEnvironment group (4733734), standalone
         attachments aside, joined where two share a DOI, a normalised title and year, or
         a stored PDF's bytes; the joins chain, so one group can hold several works.
-SCOPE   a group is in scope when a store's build collections hold one of its records (the
-        `0150 ACTION=build` lines of scripts/README.md, read from there)
+SCOPE   every group (#521; until then, only those a store reads). A store reads a group when its
+        build collections hold one of the records (the `0150 ACTION=build` lines of
+        scripts/README.md, read from there); those groups are counted apart
 VERDICTS (data/zotero_duplicate_groups.csv: items, verdict, kept, reason; item keys joined by
         `;`, never a title, since one can name a client)
   merge      one work: the others give way to `kept` (scripts/0275's rows carry it out)
   different  different works, or different documents of one study; `kept` blank
   left       one work, not merged, for the reason given; `kept` blank
-        A group of several works takes several rows. A group in scope is settled when every
+        A group of several works takes several rows. A group is settled when every
         two of its live records share a row (a merged one read as the record it gave way to),
         and a `merge` row is carried out when `kept` is the one live record of its keys.
 
-INPUT   ~/Zotero/zotero.sqlite, read through 0270's guarded copy; the table; scripts/README.md;
-        data/zotero_library_triage.csv
-OUTPUT  counts on stdout, then each in-scope group not settled and each merge not carried out
+INPUT   ~/Zotero/zotero.sqlite, read through 0270's guarded copy; the table (or a copy of it,
+        --table); scripts/README.md; data/zotero_library_triage.csv
+OUTPUT  counts on stdout, then each group not settled and each merge not carried out
         as its row says, by item key. Exits 1 while there is either, 2 on a table it refuses. --detail prints every group's records as JSON, titles included: terminal only.
 ---------------------------------------------------------------------------
 """
@@ -83,10 +84,8 @@ def groups(recs):
     return sorted((g for g in out.values() if len(g) > 1), key=lambda g: g[0]["key"])
 
 
-def read_table():
-    if not os.path.exists(TABLE):
-        return []
-    with open(TABLE, newline="", encoding="utf-8") as f:
+def read_table(path):
+    with open(path, newline="", encoding="utf-8") as f:
         rd = csv.DictReader(f)
         rows = list(rd)
     errs = [] if rd.fieldnames == COLS else [f"columns are {rd.fieldnames}, not {COLS}"]
@@ -108,8 +107,9 @@ def read_table():
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[3])
     ap.add_argument("--detail", action="store_true", help="print every group's records as JSON (terminal only)")
+    ap.add_argument("--table", default=TABLE, help="read the verdicts from this file (default: the tracked table)")
     a = ap.parse_args()
-    rows = read_table()
+    rows = read_table(a.table)
     con = t.z.db()
     lib = con.execute("SELECT libraryID FROM groups WHERE groupID = ?", (t.CENTRAL,)).fetchone()
     if not lib:
@@ -132,9 +132,9 @@ def main():
                  stores=sorted({s for c in colls.get(k, []) for s in built.get(c, ())}),
                  report_ids=sorted(set(RID.findall(f["extra"].get(k, "") + " " + f["url"].get(k, "")))))
     gs = groups(recs)
-    scope = [g for g in gs if any(r["stores"] for r in g)]
-    print(f"{len(recs)} live records; {len(gs)} groups of {sum(map(len, gs))} records; {len(scope)} in scope (a store's "
-          f"build collections hold a copy); {len(rows)} verdict rows", file=sys.stderr if a.detail else sys.stdout)
+    read = [g for g in gs if any(r["stores"] for r in g)]
+    print(f"{len(recs)} live records; {len(gs)} groups of {sum(map(len, gs))} records; a store reads {len(read)} of them; "
+          f"{len(rows)} verdict rows", file=sys.stderr if a.detail else sys.stdout)
     if a.detail:
         with open(t.OUT, newline="") as fh:
             tri = list(csv.DictReader(fh))
@@ -152,11 +152,11 @@ def main():
                     JOIN itemAttachments a ON a.itemID = n.parentItemID WHERE a.parentItemID = ?""", (iid,)).fetchone()[0]
                 r["triage"] = [f"{x['group_id']} {x['item_key']} {x['decided_by']} {x['verdict']} {x['match_kind']} "
                                f"{x['central_file']}" for x in tri if x["library9_key"] == r["key"]]
-        print(json.dumps([dict(in_scope=g in scope, records=g) for g in gs], indent=1, ensure_ascii=False))
+        print(json.dumps([dict(store_reads=g in read, records=g) for g in gs], indent=1, ensure_ascii=False))
         return
     into = {k: r["kept"] for r in rows if r["verdict"] == "merge" for k in r["keys"]}
     pairs = {frozenset(p) for r in rows for p in itertools.combinations({into.get(k, k) for k in r["keys"]}, 2)}
-    left = [g for g in scope if any(frozenset(p) not in pairs for p in
+    left = [g for g in gs if any(frozenset(p) not in pairs for p in
                                     itertools.combinations({into.get(r["key"], r["key"]) for r in g}, 2))]
     live = {r["key"] for r in recs}
     todo = [r for r in rows if r["verdict"] == "merge" and live & set(r["keys"]) != {r["kept"]}]
@@ -165,7 +165,7 @@ def main():
     for r in todo:
         print(f"merge not as said: {r['items']} -> {r['kept']}; live: {';'.join(sorted(live & set(r['keys']))) or 'none'}")
     n = {v: sum(r["verdict"] == v for r in rows) for v in sorted(VERDICTS)}
-    print(f"{len(scope) - len(left)} of {len(scope)} groups in scope settled; {len(todo)} merges not carried out; "
+    print(f"{len(gs) - len(left)} of {len(gs)} groups settled; {len(todo)} merges not carried out; "
           + ", ".join(f"{c} {v}" for v, c in n.items()))
     sys.exit(1 if left or todo else 0)
 

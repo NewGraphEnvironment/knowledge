@@ -1,0 +1,34 @@
+2517476	doi	present	3
+2517476	none	discard	3
+2517476	pdf_md5	present	35
+2517476	title	present	5
+2769586	doi	present	10
+2769586	title	discard	1
+2769586	title	present	9
+2796581	doi	present	3
+2796581	none	present	2
+2796581	pdf_md5	present	16
+2796581	title	present	3
+2796596	doi	present	1
+2796596	pdf_md5	present	44
+2796596	title	present	14
+4573988	doi	present	3
+4573988	pdf_md5	present	10
+4573988	title	present	6
+user	doi	keep	1
+user	doi	present	18
+user	none	keep	270
+user	none	present	3
+user	pdf_md5	present	434
+user	title	present	141
+user	title_prefix	present	1
+0 `present` items are not held: a file the central library has no copy of and no same-document verdict, or a same-document verdict whose central copy holds no stored file
+group 2517476: kept, every row held
+group 2769586: retired 2026-11-29
+group 2796581: retired 2026-11-29
+group 2796596: retired 2026-11-29
+group 4573988: retired 2026-11-29
+personal library: kept, every row held
+1 linked file(s) resolve nowhere, each listed in KNOWN_ABSENT; 2 stored attachment(s) of the personal library are stubs with no file (8C7YY8Y8, MS9LA2IY)
+1036 items in 2 live libraries (the personal library among them) and 4 retired libraries; 278 unmatched, 0 undecided
+wrote data/zotero_library_triage.csv

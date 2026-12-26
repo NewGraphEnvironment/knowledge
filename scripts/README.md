@@ -203,8 +203,9 @@ data-raw/store_key_map.R  read fraser's documents from its item record, with eac
       (copy each `merge` item, upload the files a `present` item's central copy lacks, file a central copy in a
        collection, #251, #313; --only naming the rows to run, since the retired groups' rows fail here; run where
        Zotero holds their libraries, then data-raw/zotero_library_triage.py once Zotero has synced)
-      data-raw/zotero_duplicate_groups.py lists the central records that look like one work, and exits 1 on a group a
-      store reads that data/zotero_duplicate_groups.csv gives no verdict, or on a merge not carried out (--detail prints titles, to the terminal only, #482)
+      data-raw/zotero_duplicate_groups.py lists the central records that look like one work, and exits 1 on a group
+      data/zotero_duplicate_groups.csv gives no verdict, or on a merge not carried out (--table reads another copy of
+      the table; --detail prints titles, to the terminal only; #482, #521)
 0150  ACTION=build STORE=habitat_modelling COLLECTIONS="U9ZCZ6RN,RXNFPBPH,VHWEK6RE,GELFSUTU,9U54XAND,SW2RXUJC,DQP29KU7,X29BX4U8,W4425VK5,545K8HP4,ZPUIT73I,RFMHD7P5"
       (habitat_modelling, chinook, bull_trout, grayling, species, temperature, wedzin_kwa_chinook, hydrology, the
       two salmon collections, coho (#284) and sockeye_kokanee (#304), by key)            then ACTION=push

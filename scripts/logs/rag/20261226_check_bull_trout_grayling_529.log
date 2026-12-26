@@ -1,0 +1,15 @@
+data/rag/bull_trout_grayling.duckdb: 209 document-item rows
+  status rows
+ changed    4
+      ok  205
+4 not ok:
+ origin                                                                                                                                         
+ ~/Zotero/storage/552HRZHS/bt194_eswp_summary_312190_pop10.pdf                                                                     
+ ~/Zotero/storage/ESH24A9J/Hagen et al. - 2015 - Critical habitats for bull trout and arctic grayli.pdf                            
+ ~/Zotero/storage/QERTFNGQ/shrimpton,_j.m._et_al_2012_genetic_analysis_of_arctic_grayling_population_structure_in_the_williston.pdf
+ ~/Zotero/storage/UVDNIMKT/bt194_registry_1202-869_western_arctic.pdf                                                              
+ citation_key                                          item_key status 
+ bcspecies&ecosystemexplorer2020Salvelinusconfluentusa VJJWKPSP changed
+ hagen_etal2015Criticalhabitats                        NCS2F8F8 changed
+ shrimptonj_m__etal2012Geneticanalysis                 Y5IPZGTP changed
+ speciesregistrycanada2020BullTrout                    3LTG78IH changed

@@ -1,0 +1,10 @@
+UV_CONSTRAINT was unset: set to uv_constraints.txt, to hold the PDF reader
+1 of 175 members left out:
+  VDHTRJ9Y  MigrationPatternsAdultBullTroutMetoliusRiverLakeBillyChinookOregon  (no live PDF)
+173 keys across 1 collections
+Recording the Zotero item of 1 stored document(s) the store has no record of, as the item is now.
+  crd_store_check() cannot see a change made to one of those items before this update.
+Store updated: data/rag/bull_trout.duckdb | added: 0 | replaced: 0 | removed: 0 | kept: 173 | docs: 173 | chunks: 25491
+  Its md5 has changed: push it with crd_store_push(), or open it with crd_store_connect(verify = FALSE) until then, which would otherwise replace it with the copy the manifest describes. Reconnect any session that had it open.
+173 documents before, 173 after: 0 added, 0 dropped
+Updated data/rag/bull_trout.duckdb. It is not in the bucket until ACTION=push.
