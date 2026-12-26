@@ -55,7 +55,7 @@ size, because many small streams have no width.
 
 Km from the run's log. A species is graded only in the groups `link` models it in.
 
-For every rearing key the lines `link` draws carry higher grades than the accessible streams it leaves out. Bull trout
+For the four rearing keys with grades, the lines `link` draws carry higher grades than the accessible streams it leaves out. Bull trout
 spawning is the other way round (see the limits).
 
 ## Do they agree with the published grades?
@@ -108,11 +108,12 @@ in lakes alone.
 
 - **Bull trout spawning's grades run higher off the drawn lines than on them,** in all four groups. `link` stops at a
   slope of 5.49 %, and the curve still expects use above it. The grades and the lines answer from different rules there.
-- **How near a larger river is was measured from this build's own segments,** for the lines and the grades alike, while
-  the curves were fitted on the simpler network's. For the grades, the comparison above holds the whole effect, with
-  that of the new cuts: 0.016 at most. For the lines, `link` measured how much more the simpler network's distances
-  could let in, as an upper bound: 175 km of steelhead rearing, 106 km of chinook rearing, 91 km of bull trout spawning
-  and 36 km of coho rearing over the four groups (`link`, `data-raw/logs/tuned_parent_540/README.md`).
+- **How near a larger river is was measured from this build's own segments,** for the lines and the grades alike. The
+  published grades measured it from the simpler network's segments. For the grades, that and the new cuts together move
+  no group's mean by more than 0.016 (above); a single segment can move more, which was not measured. For the lines,
+  `link` measured how much more the simpler network's distances could let in, as an upper bound: 175 km of steelhead
+  rearing, 106 km of chinook rearing, 91 km of bull trout spawning and 36 km of coho rearing over the four groups
+  (`link`, `data-raw/logs/tuned_parent_540/README.md`).
 - **On lines through lakes, wetlands and rivers mapped by both banks a grade reaches past the visits the curve was
   fitted on.** The set marks them (`stream_branch` false).
 

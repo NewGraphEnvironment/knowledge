@@ -101,8 +101,8 @@ If the code has to change, or a step is started over, a new checks' log is begun
       - two limits. Bull trout spawning: the grades run higher off the lines link draws than on them, given per group from the
         run's log (in the rehearsal in all four, 0.57 to 0.61 on and 0.61 to 0.68 off), because link stops at 5.49 % and
         the curve still expects use above it. And the near-river distances: this build measures them from its own segments,
-        for the rule and for the grade alike, while the curves were fitted on the minimal network's. For the grade, the
-        comparison with the published ones measures the effect, new cuts included. For the lines, link's measurement
+        for the rule and for the grade alike, where the published grades were measured from the minimal network's. For the
+        grade, the comparison with the published ones measures the effect on each group's mean, new cuts included. For the lines, link's measurement
         (`data-raw/logs/tuned_parent_540/README.md` in link, cited and checked there) is an upper bound of what the minimal
         network's distances would let in: 175 km steelhead rearing, 106 km chinook rearing, 91 km bull trout spawning,
         36 km coho rearing, which has no grades to affect
@@ -113,7 +113,7 @@ If the code has to change, or a step is started over, a new checks' log is begun
 
 ## Phase 3: Hand it to link, and bring the issues up to date
 
-- [ ] Link's GeoParquet issue, in its body, posted only after a read-back that passed:
+- [x] Link's GeoParquet issue, in its body, posted only after a read-back that passed:
       - the path, and that it is read by its manifest
       - both tables' columns, and the exact join to link's export
       - only six keys have rows in `grades/`, coho rearing's all `withheld`, each in the groups the build models the species
@@ -124,8 +124,8 @@ If the code has to change, or a step is started over, a new checks' log is begun
         long layer, the writer) follow #301's row: one row per segment, species and stage for the target groups, as
         GeoParquet, to a private working path each build overwrites. What becomes of its `scenarios` layer is left as link's
         open choice, and its measurements on cutting lines stay
-- [ ] #302's body: its boxes, and the uploaded set's run, commit and row count
-- [ ] #301's body: link's build row (done, merged 2026-12-26) and #302's (done in
+- [x] #302's body: its boxes, and the uploaded set's run, commit and row count
+- [x] #301's body: link's build row (done, merged 2026-12-26) and #302's (done in
       this pull request, by its number); link's GeoParquet is the next piece.
       The coordinator's subsections under "Decisions" are left as they are
 - [x] `planning/backlog.md`'s habitat-map track: link's build done, #302 done in this pull request, link's
@@ -141,7 +141,7 @@ If the code has to change, or a step is started over, a new checks' log is begun
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

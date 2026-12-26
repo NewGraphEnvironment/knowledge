@@ -104,3 +104,11 @@ built on 2026-12-26 by the plan session: PLAN-GATE pass 301-tune-the-habitat-def
   their checksums, 403 without credentials. The manifest's run, commit and rows are the logs'.
 - Written up in `research/review_grades.md`; its two tables of km and grades were made from the logs by a script.
 - Next: Phase 3, the issues
+
+## Phase 3, 2026-12-26
+
+- Link's GeoParquet issue rewritten around what it now writes and the grades it reads, and retitled; #302 and #301 brought up
+  to date.
+- Test suite, in 82 pieces: 4,085 expectations, no failure, 4 skipped for want of files or a schema this machine lacks.
+- Code-check round 1: six findings, all in the wording, all fixed. Three were in the note and three
+  in the issue texts.
