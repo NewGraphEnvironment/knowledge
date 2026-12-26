@@ -2,6 +2,11 @@
 
 * The central Zotero library's look-alike records are all settled (#529: #521, #482). 69 more duplicate records are merged into the 65 kept, so of the 106 groups found, 84 are one record, 7 were different works, and 15 stay double, 13 because our documents cite two of their keys and 2 because their EcoCat report ids differ. No citation key changed. Ten kept records had a wrong or missing field put right, such as an author, a DOI, the pages or the kind of record, and the unnamed lake inventory titled as the Whittier Creek report has its own title. The planning-method article cites the provincial inventory standard under the key our reports use, and the coho notes cite Swales and Levings (1989) under theirs. `data-raw/zotero_duplicate_groups.py` now covers every group, not only those a search store reads. `research/zotero_libraries.md` has the detail.
 
+# knowledge 0.23.1
+
+* `data-raw/segment_low_flow_flag.R` reads wet's new `area_source` column to tell which upper Bulkley segments take their upstream area from the Freshwater Atlas main-flow tree, where it used to query the tree itself, and needs wet 0.15.0 (#527). `wet` now gives those segments their own area: 24 of the reach's 295, 7.66 km, five of them in another size class (2.58 km). No km changes low-flow class, and the gauge and reach tables are unchanged, byte for byte. `research/segment_low_flow.md` says what this leaves: the balance's flow on those segments still stands on the area at the outlet of their watershed polygon, further down the river.
+* The workflows name each GitHub action by its commit, and a pre-commit hook runs gitleaks on staged changes (#536). No change to the package's code.
+
 # knowledge 0.23.0
 
 * Grades can be made for a few watershed groups on the published scale (#302). `knw_grade()` and `knw_grade_species()` take a `reference`, the expected-use rate that reads as 1, and `data/tune/grade_reference.csv` holds the published one for each of the five keys with grades: a group graded on its own would otherwise set its own top. `scripts/0326-review-grade.R` uses them to grade `link`'s tuned build of the Morice, Bulkley, Pine and Seton for the review map, and says for each species and stage how much of its published rule `link` draws. No published definition or grade changes. `knw_publish()` can declare a true-or-false column.

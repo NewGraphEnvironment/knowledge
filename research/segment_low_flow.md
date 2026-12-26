@@ -1,12 +1,13 @@
 # Low flow on the upper Bulkley: September against the 1 m³/s migration need
 
-**Verified:** 2026-12-25 · **Issues:** #448 (this), #227 (the gauge table it reads), #42 (window flows on segments),
-#509 (the rerun on wet 0.14.1, and the segments read further down the river) ·
-**Produced by:** `data-raw/segment_low_flow_flag.R` → `data/segment_low_flow_gauges.csv`,
+**Verified:** 2026-12-26 · **Issues:** #448 (this), #227 (the gauge table it reads), #42 (window flows on segments),
+#509 (the rerun on wet 0.14.1, and the segments read further down the river), #527 (the rerun on wet 0.15.0's segment
+areas) · **Produced by:** `data-raw/segment_low_flow_flag.R` → `data/segment_low_flow_gauges.csv`,
 `data/segment_low_flow_reach.csv`, `data/segment_low_flow_run.csv` and the log
-`scripts/logs/flow_window/20261225_segment_low_flow_flag.txt` (knowledge d157592, wet 0.14.1 at dbaddde with its
-catalogue of 2026-12-05 and catchment tree of 2026-12-04, HYDAT 2026-10-19; both data tables are byte-identical to
-those of the run of 2026-12-21 on wet 0.13.7, `20261221_segment_low_flow_flag.txt`)
+`scripts/logs/flow_window/20261226_segment_low_flow_flag.txt` (knowledge 0169757, wet 0.15.0 at 69e26bb with its flow
+catalogue of 2026-12-05 and catchment tree of 2026-12-25, HYDAT 2026-10-19; both data tables are byte-identical to
+those of the run of 2026-12-25 on wet 0.14.1 and its catchment tree of 2026-12-04,
+`20261225_segment_low_flow_flag.txt`, which the earlier areas below come from)
 
 **The answer.** At the Bulkley near Houston (08EE003), the gauge on the reach, September's mean flow was under
 1 m³/s in 20 of the 45 Septembers on record, and in 7 of the 13 from 1986 to 1998, the count the source gives. A
@@ -104,27 +105,32 @@ less of the reach under the need than the gauge would: the scaled rows are the c
 published, the only reading on the gauge's ratios that leaves any of the reach clear (42.7 km), is the furthest from
 the gauge.
 
-## Which segments carry the area of a point further down the river
+## Which segments take their area from the main-flow tree
 
-wet takes each segment's upstream area from a watershed polygon. A polygon can span several of a river's local
-watershed codes and carries the lowest, so a segment partway up it can be given everything upstream of the polygon's
-outlet, further down the river (wet's
-[`research/catchment_traits_segments.md`](https://github.com/NewGraphEnvironment/wet/blob/v0.14.1/research/catchment_traits_segments.md)).
-That is so for 24 of the reach's 295 segments, 7.66 km. Five of them, 50 to 55 km above the Morice, read 1,103 km²
-where fwapg's main-flow tree, an estimate with limits of its own, has 1,056 km² at one and 882 km² at four.
+wet takes a segment's upstream area from a watershed polygon, to the polygon's outlet. A polygon can span several of a
+river's local watershed codes and carries the lowest, so the outlet can sit further down the river than a segment
+partway up it. Where a segment is on its polygon's own line and the polygon's local code is below its own, wet takes
+the area from fwapg's main-flow tree instead and says so in `area_source`, since wet 0.15.0 and its catchment tree of
+2026-12-25 ([wet#373](https://github.com/NewGraphEnvironment/wet/issues/373); wet's
+[`research/catchment_traits_segments.md`](https://github.com/NewGraphEnvironment/wet/blob/v0.15.0/research/catchment_traits_segments.md)).
+That is 24 of the reach's 295 segments, 7.66 km. On wet 0.14.1, five of them, 50 to 55 km above the Morice, read
+1,103 km²; they now read 1,056 km² at one and 882 km² at four. The tree's area is an estimate with limits of its own.
 
-At the tree's area five of the 24 are in another size class: those four, which cross 1,000 km², and one 97 km above the
-Morice (107 to 99 km², across 100). With the size classes taken at the tree's areas, 0 km change outcome, on either flow,
-published or scaled, so none of the km above moves; the gauge readings use no size class.
+Five of the 24, 2.58 km, are in another size class than they were: the four that fell from 1,103 to 882 km², across
+1,000 km², and one 97 km above the Morice (107 to 99 km², across 100). 0 km change outcome with them, on either flow,
+published or scaled. The run of 2026-12-25 reclassed the size readings at the tree's areas and found none (its lines
+under `km that change class when the size class takes the tree's area`), this run's areas equal those to the 0.1 km²
+both logs print, and its reach table is byte-identical to that run's. The gauge readings use no size class. The reach's
+other 271 segments have the traits they had: wet compared the whole tree before and after, and no row differs in any
+column but `log_area` and `area_source`, with `log_area` differing only where `area_source` is `mainflow_tree`
+([`data/checks/segment_area_compare.txt`](https://github.com/NewGraphEnvironment/wet/blob/v0.15.0/data/checks/segment_area_compare.txt)).
 
-That covers the area, not the flow. The balance's flow on these segments is also the flow at the polygon's outlet
-([wet#374](https://github.com/NewGraphEnvironment/wet/issues/374)), and what that does to the balance's km is not
-measured here. Routed flow does not use this area (wet's
-[`data/checks/segment_lut_area.txt`](https://github.com/NewGraphEnvironment/wet/blob/v0.14.1/data/checks/segment_lut_area.txt)).
-wet has decided to give these segments the tree's area
-([wet#373](https://github.com/NewGraphEnvironment/wet/issues/373)) and to mend the balance's flow with it
-([wet#374](https://github.com/NewGraphEnvironment/wet/issues/374)). Neither was built as of 2026-12-25; when they are
-published, the size classes and the balance's flow on these segments can move.
+That mends the area, not the flow. The balance's flow on these 24 segments is still the flow at the polygon's outlet,
+so on them the area and the water balance's flow describe two places, and what that does to the balance's km is not
+measured here. Routed flow does not use the polygon's area, though the runoff depth wet publishes beside it still does
+(wet's [`data/checks/segment_lut_area.txt`](https://github.com/NewGraphEnvironment/wet/blob/v0.15.0/data/checks/segment_lut_area.txt)); this file reads no
+runoff depth. wet has decided to mend the flow tables by the same rule ([wet#374](https://github.com/NewGraphEnvironment/wet/issues/374)), open as of
+2026-12-26; when that is published, the balance's flow on these segments can move.
 
 ## How it is built
 

@@ -386,7 +386,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 71 | #506 | 90: the rule for adding a watershed group to link's coho range (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/523 | P | 54 | opus |
 | - [x] 72 | #509 | 91: the low-flow script on wet's exported catalogue functions (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/524 | AG | — | sonnet |
 | - [ ] 73 | #529 | 92: the duplicate central Zotero records no search store reads, and what is left of the ones a store does (2 issues) | open | W | — | opus |
-| - [ ] 74 | #527 | 93: the low-flow flag on wet's mended segment areas (1 issue) | open | AG | — | sonnet |
+| - [x] 74 | #527 | 93: the low-flow flag on wet's mended segment areas (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/534 | AG | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283; #462 done in PR #469, link 0.107.0 named on the register's three `proposed` rows), speed (`track:speed`: #85,
@@ -2167,7 +2167,7 @@ key changes or a listed copy goes, `data/literature_evidence.csv`, `data/habitat
 
 ### 93. The low-flow flag on wet's mended segment areas
 
-- [ ] Carried by move 74, #527
+- [x] Carried by move 74, #527 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/534)
 
 #527 (filed 2026-12-25 from wet's side): wet rebuilt its catchment tree on 2026-12-25, so a segment partway up a river now
 carries its own upstream area, and `area_source` says which area a row holds. On the upper Bulkley's line five segments
