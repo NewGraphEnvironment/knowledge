@@ -121,3 +121,17 @@ mandate; the merge stays with me.
   one `different` row.
 - Triage: 0 undecided, every row held. Five personal rows became `same document:` rows, not the three foreseen: two web pages
   (`C7Z6PS28`, `9HNITKP6`) had matched the bytes of the saved page that went.
+
+## Phase 4, 2026-12-26
+
+- Kept keys in three research files on coho, the kokanee note, three members lists and the planning-method article, whose
+  bibliography is rewritten and whose rendered reference reads right.
+- `0280` in full: 1,310 evidence rows, 117 registry quotes and 703 research quotes, every quote verified.
+- Six stores pulled (md5s equal the bucket's) and updated: `habitat_modelling` 521 to 520 (1 in, 2 out), `sockeye_kokanee`
+  56 to 56 (1 and 1), `fraser` 320 to 319 (1 out), `coho`, `bull_trout` and `bull_trout_grayling` unchanged in documents. Each
+  merged work comes back under its kept key alone.
+- Key map and corpus tags: 319 rows each, the `VWNBGD34` row gone, nothing else changed but `store_md5`.
+
+## Phase 5, 2026-12-26
+
+- `research/zotero_libraries.md` counts all 106 groups: 84 one record, 15 still double, 7 different works.

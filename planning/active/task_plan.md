@@ -112,26 +112,26 @@ No plan gate ran in this pane. What follows was decided while planning, on 2026-
 
 ## Phase 4: The cited keys, the evidence gate and the stores
 
-- [ ] The kept keys in `research/coho_rearing.md`, `coho_smolts.md`, `coho_overwintering.md`, `kokanee_sockeye.md`,
+- [x] The kept keys in `research/coho_rearing.md`, `coho_smolts.md`, `coho_overwintering.md`, `kokanee_sockeye.md`,
       `data/coho_members.csv`, `data/bull_trout_members.csv`, `data/habitat_modelling_members.csv` and
       `vignettes/planning-method.Rmd`; then a search for every trashed key in tracked files outside the archives and logs
-- [ ] `data-raw/vignette_bib.R`, committing `vignettes/planning-method.bib` alone; render the article and read the reference
-- [ ] `0280` in full before any push, with the OCR cache copied in first: every quote verified
-- [ ] Each of the six stores: pull the bucket's copy, `0150 ACTION=update` with its whole build list, and read every added
+- [x] `data-raw/vignette_bib.R`, committing `vignettes/planning-method.bib` alone; render the article and read the reference
+- [x] `0280` in full before any push, with the OCR cache copied in first: every quote verified
+- [x] Each of the six stores: pull the bucket's copy, `0150 ACTION=update` with its whole build list, and read every added
       and dropped document against the merges. Expected: `2QPHC2RX` replaced by `68IUJWG7` in `habitat_modelling` and
       `sockeye_kokanee`, `RTU4TMRG` dropped from `habitat_modelling`, `VWNBGD34` dropped from `fraser`, and no document changed in
       `coho`, `bull_trout` and `bull_trout_grayling`, where only the Swales and Levings PDF's record changes
-- [ ] Query each store for its merged work: it comes back once, under the kept key
+- [x] Query each store for its merged work: it comes back once, under the kept key
 - [ ] `0150 ACTION=push CONFIRM=TRUE` once per store, reading each result; then `ACTION=check`: every document reads `ok` or,
       for a record this move edited, `changed`; none reads trashed, missing or gone
-- [ ] `data-raw/store_key_map.R` and `0154` for `fraser`: each table loses the `VWNBGD34` row; the key map's `store_md5`
+- [x] `data-raw/store_key_map.R` and `0154` for `fraser`: each table loses the `VWNBGD34` row; the key map's `store_md5`
       changes on its other 319 rows, and nothing else does
 
 ## Phase 5: The record
 
-- [ ] `research/zotero_libraries.md`: the counts over all 106 groups, the wrong file and wrong title found, and what stays
+- [x] `research/zotero_libraries.md`: the counts over all 106 groups, the wrong file and wrong title found, and what stays
       double; its row in `research/README.md`
-- [ ] `CLAUDE.md` and `scripts/README.md` where they say the script or the table covers only groups a store reads; `NEWS.md`
+- [x] `CLAUDE.md` and `scripts/README.md` where they say the script or the table covers only groups a store reads; `NEWS.md`
 - [ ] The public sweep on the tree and the branch's commit messages
 - [ ] Tick the plan boxes in #521 and #482. The pull request closes #529 and #521, and #482 by decision 1 (else its body says
       what it waits on)
