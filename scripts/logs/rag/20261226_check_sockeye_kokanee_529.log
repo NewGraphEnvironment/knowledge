@@ -1,0 +1,19 @@
+data/rag/sockeye_kokanee.duckdb: 56 document-item rows
+  status rows
+ changed    6
+      ok   50
+6 not ok:
+ origin                                                                                                                                    
+ ~/Zotero/storage/B68FIPUI/PINE__59886.pdf                                                                                    
+ ~/Zotero/storage/FZNRF5JX/PCEA__57120.pdf                                                                                    
+ ~/Zotero/storage/GFZA2DW6/PINE__59358.pdf                                                                                    
+ ~/Zotero/storage/IQ89I7BK/gottesfeld_rabnett_2007_skeena_fish_populations_and_their_habitat.pdf                              
+ ~/Zotero/storage/RBDH3LCK/coxson_et_al_2020_ecosystem_impact_of_nutrient_enrichment_by_kokanee_in_the_williston_reservoir.pdf
+ ~/Zotero/storage/V43BKVFC/PCEA__38267.pdf                                                                                    
+ citation_key                                              item_key status 
+ j_markshrimptonpaigen_wilsonluca_turcotte2021Spawningsite JW875NXZ changed
+ dwbconsultingservicesltd2019WillistonWatershed            SF4JDQ4Q changed
+ paigen_wilsonj_markshrimpton2021GeneticPopulation         FAG8JCM9 changed
+ gottesfeld_rabnett2007SkeenaFish                          ZVQW88AW changed
+ coxson_etal2020Ecosystemimpact                            JSDILMU2 changed
+ tritonenvironmentalconsultantsltd_2012CarbonCreek         62KQQM5P changed

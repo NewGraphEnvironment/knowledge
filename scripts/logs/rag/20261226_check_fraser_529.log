@@ -1,0 +1,25 @@
+data/rag/fraser.duckdb: 319 document-item rows
+  status rows
+ changed    9
+      ok  310
+9 not ok:
+ origin                                                                                                                                    
+ ~/Zotero/storage/3XTQH26K/WhittierReport_1488782266012_8781743457.pdf                                                        
+ ~/Zotero/storage/5S9NHZV2/HQ086493I-040_1115070580490_fc6b73e7b13c4997a01ed86eb804db4d_ocr.pdf                               
+ ~/Zotero/storage/7PK9GSJM/hooft_2015_fish_passage_assessments_prince_george_with_maps.pdf                                    
+ ~/Zotero/storage/CVEAJS5T/Hooft et al. - 2007 - Fish passage culvert inspections Salmon forest se.pdf                        
+ ~/Zotero/storage/EDINI3TJ/Report_1484796642749_4796120881.pdf                                                                
+ ~/Zotero/storage/EFWQIGZX/Reconnaissance1_20,000FishandFishHabitatInventory_1519754200865_9753014851_ocr.pdf                 
+ ~/Zotero/storage/TUNRPMWC/macdonald_et_al_1995_salmon_watershed_planning_profiles_for_the_fraser_river_basin_within_the.pdf  
+ ~/Zotero/storage/U3M8S6NC/upper_nithi_1125417112442_6223cd269e9e4ba3b386da9c9e624b89.pdf                                     
+ ~/Zotero/storage/XZ9L7MP5/redden_jedrzejczyk_1997_fish_and_fish_habitat_inventory_for_forest_licences_a-16823_and_a-16825.pdf
+ citation_key                                           item_key status 
+ tritonenvironmentalconsultantsltd_1999Reconnaissance1b 3H7AW369 changed
+ redden_jedrzejczyk1997FishFish                         GQU3NN9Y changed
+ hooft2015Fishpassage                                   TEEK5HKA changed
+ hooft_etal2007Fishpassage                              2D7KRWN3 changed
+ tritonenvironmentalconsultantsltd_1999Reconnaissance1c 5F63ZQUX changed
+ finsconsultingltd_2004Reconnaissance1_20000            ZHKFI5KG changed
+ macdonald_etal1995SalmonWatershed                      Z6PQNRMJ changed
+ aquaticresourcesltd_1999Reconnaissance1                6SUFRMIP changed
+ redden_jedrzejczyk1997FishFish                         GQU3NN9Y changed

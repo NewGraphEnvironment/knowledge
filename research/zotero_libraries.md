@@ -118,7 +118,7 @@ the same project, below).
   central file holding all of this one's text and more, the same typeset paper, a scan with no text whose OCR of a page
   matches the central text on that page, another snapshot of one web page, an earlier revision or another version, or
   the merged PDF #126 made from the several files the item still holds. No personal file was a better copy than the central one.
-  Five more rows read so since 2026-12-26: the central copy that held their bytes was merged into another (#521).
+  Four more rows read so since 2026-12-26: the central copy that held their bytes was merged into another (#521).
 - **What stays (271).** 123 are R packages' citations, which a document cites from the package's own `citation()`
   through knitr's `packages.bib`, never from Zotero (most were imported twice: the 50 duplicate key pairs). 146 are
   reading: not cited, not fish passage and not a BC fish report, which covers personal and project working files too.
@@ -153,16 +153,17 @@ kept, and 2,494 live records remain.
   match alone would have lost one of each.
 - **Where a report cites one copy, that copy is kept**, found by searching the organisation's repositories and local checkouts
   for each key. No key changed: every record's key read the same before and after its merge.
-- **A kept record can be the poorer one, so it takes what it lacked.** Two cited records named one author where their PDF's
-  first page names three; three lacked the DOI, and three the pages. The inventory standard's record named a committee as
-  its author and now names the title page's. Reports citing these print the corrected reference at their next bibliography rebuild.
+- **A kept record can be the poorer one.** Five of the kept records took authors, a DOI, pages or a book's details that their
+  copy held or their PDF's first page prints: two named one author where the page names three, one of them a book chapter
+  filed as a journal article, and the inventory standard's named a committee as its author. A report citing one of
+  them prints it so at its next bibliography rebuild. Other fields that differed, an abstract or a publisher, stayed on the copy that went.
 - **The EcoCat report id moves with the record.** Where only the copy that went carried it, the kept record was given it,
   because `0153` finds a filed report by that id and would file the report again without it.
 - **One record holds another paper's file.** `BD8JM2JR` (DOI 10.1139/cjfas-2013-0646) holds the PDF of `GW7NM72E`, another
   2014 paper by the same first author. An open copy of its own paper was looked for on 2026-12-26 and not found; two
   repositories and ResearchGate refuse scripts and were not searched, so a browser may still find one.
 - **One record had another report's title.** `5F63ZQUX` (EcoCat 51903) is an unnamed lake's inventory and was titled as the
-  Whittier Creek inventory. Its title now follows its title page, and `3H7AW369` (52094), the Whittier Creek report, no longer
+  Whittier Creek inventory. Its title is now the one its title page prints, and `3H7AW369` (52094), the Whittier Creek report, no longer
   holds a copy of the lake's.
 - **What stays double is recorded.** `data/zotero_duplicate_groups.csv` holds every verdict and its reason, by Zotero key, and
   the script exits 1 on a new group that has no verdict. A group left because two keys are cited can be merged once the reports

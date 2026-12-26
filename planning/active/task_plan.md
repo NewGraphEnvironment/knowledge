@@ -49,8 +49,8 @@ No plan gate ran in this pane. What follows was decided while planning, on 2026-
   `coho` and `fraser` (with the key map and corpus tags). In `peace` and `temperature` only a record's
   fields change, no document, so they are not. None of the 67 groups touches a store.
 
-- **Decided while building, 2026-12-26:** four more kept records take what only the copy to go held or what their own PDF's
-  first page prints: `625QHF8B` and `SYCKI4RW` (three authors where the record named one, DOI, pages), `8F7KPPAN` (DOI) and
+- **Decided while building, 2026-12-26:** four more kept records take fields the copy to go held or their own PDF's first
+  page prints: `625QHF8B` and `SYCKI4RW` (three authors where the record named one, DOI, pages, and for `SYCKI4RW` its book), `8F7KPPAN` (DOI) and
   `WMNZLWDY` (issue, pages). `3H7AW369`'s list of documents not attached is corrected with its extra PDF. No open copy of
   `BD8JM2JR`'s paper was found, so the wrong file stays and is recorded.
 
@@ -122,7 +122,7 @@ No plan gate ran in this pane. What follows was decided while planning, on 2026-
       `sockeye_kokanee`, `RTU4TMRG` dropped from `habitat_modelling`, `VWNBGD34` dropped from `fraser`, and no document changed in
       `coho`, `bull_trout` and `bull_trout_grayling`, where only the Swales and Levings PDF's record changes
 - [x] Query each store for its merged work: it comes back once, under the kept key
-- [ ] `0150 ACTION=push CONFIRM=TRUE` once per store, reading each result; then `ACTION=check`: every document reads `ok` or,
+- [x] `0150 ACTION=push CONFIRM=TRUE` once per store, reading each result; then `ACTION=check`: every document reads `ok` or,
       for a record this move edited, `changed`; none reads trashed, missing or gone
 - [x] `data-raw/store_key_map.R` and `0154` for `fraser`: each table loses the `VWNBGD34` row; the key map's `store_md5`
       changes on its other 319 rows, and nothing else does
@@ -138,7 +138,7 @@ No plan gate ran in this pane. What follows was decided while planning, on 2026-
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

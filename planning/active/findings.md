@@ -71,7 +71,7 @@ different DOIs holding one PDF, which is `GW7NM72E`'s. `5MDDIF4S` (36 pages) is 
 share (34 pages).
 
 **The Whittier Creek pair.** `EDINI3TJ` on `5F63ZQUX` and `VWNBGD34` on `3H7AW369` are the same 58 pages, whose title page
-reads "Reconnaissance Inventory of unnamed lake", July 1999. `3XTQH26K` on `3H7AW369` is the Whittier Creek report, 49 pages.
+prints "Reconnaissance Lake Inventory of Unnamed Lake (Whittier Cr.)", July 1999 (an image, which the text layer lacks). `3XTQH26K` on `3H7AW369` is the Whittier Creek report, 49 pages.
 
 **One paper, two downloads.** The seven eDNA, limnology, carbon and restoration papers whose PDFs differ in bytes share a DOI or a
 title page; `H36VCWPX` holds the accepted manuscript (37 pages) and `QVZF8SRL` the published paper (9 pages).

@@ -119,8 +119,8 @@ mandate; the merge stays with me.
 - Every one of the 178 records has the citation key it had, on the server and, for the live 109, in the synced database.
 - The listing script exits 0 (2,494 live records, 21 groups: 15 left, 6 different), and 1 on a copy of the table without
   one `different` row.
-- Triage: 0 undecided, every row held. Five personal rows became `same document:` rows, not the three foreseen: two web pages
-  (`C7Z6PS28`, `9HNITKP6`) had matched the bytes of the saved page that went.
+- Triage: 0 undecided, every row held. Four personal rows became `same document:` rows (`DRJK6SCK`, `Y94PT2WG`, `C7Z6PS28`,
+  `9HNITKP6`): each had matched the bytes of a file that went. Of the three foreseen, `CTZWH3RL` still matches by bytes.
 
 ## Phase 4, 2026-12-26
 
@@ -131,7 +131,12 @@ mandate; the merge stays with me.
   56 to 56 (1 and 1), `fraser` 320 to 319 (1 out), `coho`, `bull_trout` and `bull_trout_grayling` unchanged in documents. Each
   merged work comes back under its kept key alone.
 - Key map and corpus tags: 319 rows each, the `VWNBGD34` row gone, nothing else changed but `store_md5`.
+- Six stores pushed, one at a time; the bucket's md5s equal the local files'. `ACTION=check` reads only `ok` and `changed`:
+  `bull_trout`'s 98 `changed` are older edits, none of them this move's.
 
 ## Phase 5, 2026-12-26
 
 - `research/zotero_libraries.md` counts all 106 groups: 84 one record, 15 still double, 7 different works.
+- Tests: 80 jobs, 3,854 expectations, 0 failed, 4 skipped for data this checkout lacks.
+- Code-check round 1: 3 findings, all fixed. `5F63ZQUX`'s title was the running header, not the title page's (an image the
+  text layer lacks); `SYCKI4RW` is now the book chapter it is; one triage row had a wrong reason. Two rows written live again.

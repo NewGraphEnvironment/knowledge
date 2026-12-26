@@ -31,4 +31,4 @@ group 4573988: retired 2026-11-29
 personal library: kept, every row held
 1 linked file(s) resolve nowhere, each listed in KNOWN_ABSENT; 2 stored attachment(s) of the personal library are stubs with no file (8C7YY8Y8, MS9LA2IY)
 1036 items in 2 live libraries (the personal library among them) and 4 retired libraries; 278 unmatched, 0 undecided
-data/zotero_library_triage.csv unchanged
+wrote data/zotero_library_triage.csv
