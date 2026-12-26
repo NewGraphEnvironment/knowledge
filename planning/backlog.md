@@ -280,6 +280,22 @@ of the segments it lists; searched `repo:NewGraphEnvironment/wet is:open catalog
 flagged two files, both carried: `research/field_gradient.md` by #329 and `research/grayling_rearing_tuned.md` by #427
 (the tuning-pages track); no new research issue · the pass's own issue, #515 · move 72; no closures
 
+**Verified:** 2026-12-25 against 57 open issues · **Produced by:** a read of the four open issues the file did not place
+(#482, #520, #521, #527) and their comments (none); each premise checked against `origin/main` e0c57f43: the listing
+script `data-raw/zotero_duplicate_groups.py`, rerun, gives 83 groups of 178 records, the 16 a search store reads all
+settled and 67 with no verdict, as #521 counts; `data/segment_low_flow_run.csv` still names wet's catchment tree of
+2026-12-04, and wet's manifest now reads 2026-12-25; wet 0.15.0 and link 0.116.0, both released 2026-12-25, carry what #527
+and #520 wait on from them · #482, left open by move 67's pull request for the 13 groups it did not merge, read ask by
+ask: one record per work is not reached, so it is placed and not closed · the waits: move 44's is not met (#429 open), nor
+move 65's (link's move for the province-wide builds is still listed as waiting there, and #162 is open; its two moves, 68
+and 69, have merged), nor move 11's (the owner's word); the database holding the published build still has no
+`discharge.wet_load`, so the single #239 still waits · no move is claimed and no pull request is open · wet's open work on
+the new move's subject (one issue and its move, giving the flow tables the same mended area; searched
+`repo:NewGraphEnvironment/wet is:open flow tables`) · the research-file check, which flagged six files: five carried
+(`research/field_gradient.md` by #329, and the coho, grayling, steelhead and westslope cutthroat `_tuned` files by #426 to
+#429) and `research/fdis_export.md`, over the length limit again, for which this pass files an issue the next one
+places · the pass's own issue, #528 · moves 73 and 74; #520 joins move 65; no closures
+
 How to use this file: `/backlog-sweep` writes it. Take the first move in **Moves** that is not
 ticked and not **waiting**; `/planning-init <umbrella>` plans it, one phase per batch, one PR.
 When the plan finds that a batch, or one of its members, is more than one PR's work, it carries the first piece and
@@ -361,7 +377,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 62 | #490 | 81: `research/flow_requirements.md` consolidated, `research/fdis_export.md`'s pass range (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/501 | AE | — | sonnet |
 | - [x] 63 | #474 | 82: the fixed-effects fit drops a constant column by tolerance (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/502 | AF | — | opus |
 | - [x] 64 | #463 | 83: the public sweep's GitHub hits (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/503 | AB | — | sonnet |
-| - [ ] 65 | #491 | 46: the retune on link's current builds, with the exception and rainbow trout remainders (4 issues; left unplaced at move 8's gate) | **waiting** on link's province-wide builds at its current tokens (its minimal bundle on wet's filled discharge and its full `default` build) and on the provenance track's #162 landing | E | 68, 69 | fable then opus |
+| - [ ] 65 | #491 | 46: the retune on link's current builds, with the exception and rainbow trout remainders and the coho pick report on link's wider range (5 issues; left unplaced at move 8's gate) | **waiting** on link's province-wide builds at its current tokens (its minimal bundle on wet's filled discharge and its full `default` build) and on the provenance track's #162 landing | E | 68, 69 | fable then opus |
 | - [x] 66 | #510 | 84: the evidence gate's number words, replaced PDFs and CI tests, with the evidence rows and notes one run checks (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/517 | AD | 55 | opus |
 | - [x] 67 | #511 | 85, 86: the central Zotero library: one wrong document, items to file, a title and a profile lookup; duplicate records merged (5 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/522 | W | — | opus |
 | - [x] 68 | #496 | 87: the scorer's parallel workers run the checkout's code (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/518 | AF | — | opus |
@@ -369,6 +385,8 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 70 | #500 | 89: short habitat definitions in the article tables, through chef (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/516 | R | 60 | opus |
 | - [x] 71 | #506 | 90: the rule for adding a watershed group to link's coho range (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/523 | P | 54 | opus |
 | - [x] 72 | #509 | 91: the low-flow script on wet's exported catalogue functions (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/524 | AG | — | sonnet |
+| - [ ] 73 | #529 | 92: the duplicate central Zotero records no search store reads, and what is left of the ones a store does (2 issues) | open | W | — | opus |
+| - [ ] 74 | #527 | 93: the low-flow flag on wet's mended segment areas (1 issue) | open | AG | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283; #462 done in PR #469, link 0.107.0 named on the register's three `proposed` rows), speed (`track:speed`: #85,
@@ -464,7 +482,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 43 | #344 | research files folded, the last PR: #264, #292 | 2 | — | likely | the last of #272's three PRs; both are quoted literature reviews, so one `0280` quote check covers both |
 | 44 | #342 | research files re-verified: #311, #326, #327, #328 | 4 | — | likely | four files past the research-file check's age limit, each re-read against the rows, tables and `0280` logs it cites; one `0280` run, now that the gate passes (PR #316) |
 | 45 | #345 | the workbook second source, its effort read: #346, #333 | 2 | the date and distance tolerances of the match; whether the classes are a tracked table or a research file only; which new bcfishobs load the class-3 rate is read against; whether boat electrofishing's effort is comparable | — | split from #245 at move 18's gate; reads the workbooks and the database's bcfishobs snapshot in one sitting on the database's host; #346's effort read is #333's first task |
-| 46 | #491 | retunes on wet's discharge and link's full network, with the exception and rainbow trout remainders: #348, #349, #63, #148 (left unplaced at move 8's gate) | 4 | one candidate run or two, and whether #349's full-network run also reads wet's discharge; whether the published table moves to the full network; the near-a-river tie-break, put again on `research/exception_evidence.md`'s numbers before the promotion | — | each is a full regrade and a promotion: one evidence build carries #148's read, and one promotion carries #63's columns and both retunes' owed list |
+| 46 | #491 | retunes on wet's discharge and link's full network, with the exception and rainbow trout remainders: #348, #349, #63, #148 (left unplaced at move 8's gate), #520 | 5 | one candidate run or two, and whether #349's full-network run also reads wet's discharge; whether the published table moves to the full network; the near-a-river tie-break, put again on `research/exception_evidence.md`'s numbers before the promotion | — | each is a full regrade and a promotion: one evidence build carries #148's read, and one promotion carries #63's columns and both retunes' owed list |
 | 47 | #357 | kokanee and sockeye items: duplicates merged, scans OCRed: #353, #352, #318 | 3 | which item each merge keeps; whether the two Fraser sockeye maps are worth a document each; which of #318's six catalogue captures is kept | — | one sitting with Zotero and the Web API key, one sync, one update and push of each store that held a dropped copy or a scan |
 | 48 | #358 | Zotero tooling after move 22: #337, #334 | 2 | — | likely | one review of the repo's Zotero read and write code; #334's re-file is the filing batch 49 may run |
 | 49 | #358 | every store document joined to its Zotero item: #338 | 1 | whether the unfiled harvest reports go into Zotero first; whether `peace` is rebuilt, renaming every document | — | after batch 48's re-file fix, through which the harvest reports would be filed |
@@ -510,6 +528,8 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 89 | #500 | short habitat definitions in the article tables, through chef: #500 | 1 | — | likely | the two articles that print the wide tables, after move 60's edits to one of them |
 | 90 | #506 | the rule for adding a watershed group to link's coho range: #506 | 1 | which of the issue's three options, and whether the rule holds for upper Fraser coho only or for every species and group; whether the Willow is decided now or after the 2026 eDNA (#505) | — | the records it decides on are move 54's |
 | 91 | #509 | the low-flow script on wet's exported catalogue functions: #509 | 1 | — | likely | the repo's only calls into wet's internals; provable while the published trees are the ones its last run read |
+| 92 | #529 | duplicate central Zotero records no store reads, and the groups move 67 left: #521, #482 | 2 | whether #482 closes once the four groups this repository can settle are settled, the other nine left recorded in `data/zotero_duplicate_groups.csv` (recommended), or stays open for them; whether the live library writes and any store push run unattended, as batch 86's did by the owner's answer | — | one search of our repositories for the keys, one read of the groups and one triage rerun serve both |
+| 93 | #527 | the low-flow flag on wet's mended segment areas: #527 | 1 | — | likely | the published run names a catchment tree wet has replaced; one rerun |
 
 ### 1. Evidence-build and test fixes
 
@@ -1149,6 +1169,15 @@ order of preference: #474 expects no score to move). Two moves of the 2026-12-22
 effort and to the species-code table alter the evidence recipe, so this batch's evidence build carries them: it reads
 the corrected site table move 69 leaves, never the archived one, and its ledger's md5 for that table says so.
 Members: #348, #349, #63, #148.
+
+#520 (filed 2026-12-24, split from #506 in move 71) joins it at the 2026-12-25 pass: link 0.116.0 models coho in the Nazko
+group, and `0310` takes each species' range from the installed link, so an evidence build made with that release or
+a later one adds the Nazko's visits to the coho rearing population. None of them caught coho, and the scorer drops a group
+without both outcomes before it deals the folds (`.tune_modelled()`), so the wider range alone moves neither the folds nor
+the pick (measured 2026-12-25 on the published evidence: the same folds on all five seeds). Do not credit a move in the
+pick to it. #520 closes with this move, or at #303's pick report (the habitat-map track) if that comes first, unless the
+owner closes it sooner on that measurement. Moves 68 and 69, which this batch waited on, have merged.
+Members add #520.
 
 **Touches:** `R/link_flow.R`, `tests/testthat/test-link_flow.R`, `scripts/0320-tune-run.R`, `data/archive_index.csv`, `data/thresholds.csv`, `data/thresholds_groups.csv`,
 `data/tune/`, `data/compare/`, `inst/vignette-data/chinook_rearing.rds`, `inst/vignette-data/method.rds`,
@@ -2104,6 +2133,64 @@ there rests on the same area, until wet's later builds mend them. The move is it
 **Touches:** `data-raw/segment_low_flow_flag.R`, `research/segment_low_flow.md`, `data/segment_low_flow_run.csv`,
 a new `scripts/logs/flow_window/20261224_segment_low_flow_flag.txt`
 
+### 92. Duplicate central Zotero records no search store reads
+
+- [ ] Carried by move 73, #529
+
+#521 (filed 2026-12-24, split from #482 in move 67): of the groups of central records that look like one work, 67, holding
+141 records, are read by no search store and have no verdict. Search the organisation's repositories for their citation
+keys, read each group file against file, write its verdict in `data/zotero_duplicate_groups.csv`, merge what is one work
+through `0275`'s rows, point the triage's rows at the kept records and rerun it, and widen the listing script from the
+groups a store reads to every group. By move 67's rules a group stays as it is where our documents cite both copies or the
+records carry different EcoCat report ids. 18 of the 67 hold no PDF on any record. `0275`'s `merge-items`
+refuses those, and its `patch` rows merge them (`scripts/README.md`), as move 67 did for three groups; `patch` rows check nothing, so
+read first what only the copy to go holds, a saved web page or a note. 11 of the 67 hold a record with a note, which
+`merge-items` leaves behind unless the row names it (read in the script, so dry-run it first). #482 (left open by move 67's pull request, PR #522): its own tasks are done, but 13 of the
+39 groups a store reads were left with more than one record, ten because our documents cite more than one copy, two for
+different report ids and one because the copy to go holds a note.
+#521 merges `GGQI5PI7` and `JQ79N33U`, and `TV74532E`, whose group holds no stored PDF, by `patch` rows. Four of the 13 can be settled here, the plan deciding which copy stays: the groups of
+`PJKEP8P6`, `DSV49VIG` and `87KUWYF3`, whose keys only this repository cites (code search of 2026-12-25, default branches
+only), and `8YL29334;ZBQX4NDZ`, held only by its note. The other nine stay for the reasons in the verdict table. The 67 touch no store, and the rest of this work
+can, so the plan says which stores it updates and pushes, with the key map and corpus tags where that is `fraser`. If
+the 67 are more than one pull request's work, the plan carries the first piece and files the rest. Gate: whether #482 closes once
+those four are settled, the other nine left recorded in the verdict table (recommended), or stays open for them, when the
+plan writes what it waits on so the next pass can make it a single; whether the live writes and any push run unattended, as
+batch 86's did by the owner's answer (decision 3 of #511). Members: #521, #482.
+
+**Touches:** `data/zotero_duplicate_groups.csv`, `data-raw/zotero_duplicate_groups.py`,
+`data/zotero_attachment_verdicts.csv`, `data/zotero_library_triage.csv`, `data/zotero_library_merges.csv`,
+`data/zotero_key_map.csv`, `data/corpus_tags.csv`,
+`research/zotero_libraries.md`, `research/README.md`, `scripts/README.md`, `CLAUDE.md`, and, where a cited
+key changes or a listed copy goes, `data/literature_evidence.csv`, `data/habitat_modelling_members.csv`, `data/coho_members.csv`, `data/bull_trout_members.csv`,
+`data/temperature_members.csv`, `research/kokanee_sockeye.md`, `research/coho_rearing.md`, `research/coho_smolts.md`,
+`research/coho_overwintering.md`, `vignettes/planning-method.Rmd`, `vignettes/planning-method.bib`
+
+### 93. The low-flow flag on wet's mended segment areas
+
+- [ ] Carried by move 74, #527
+
+#527 (filed 2026-12-25 from wet's side): wet rebuilt its catchment tree on 2026-12-25, so a segment partway up a river now
+carries its own upstream area, and `area_source` says which area a row holds. On the upper Bulkley's line five segments
+move from 1,103 km² to 1,056 (one) or 882 (four). `data-raw/segment_low_flow_flag.R` sets each segment's size class from
+that area and records the digest of the part it read, so its run record names a tree wet has replaced. Rerun it on wet 0.15.0
+or later, say in `research/segment_low_flow.md` which segments change size class, and rewrite that file's section on the
+segments that carried a point further down the river, and the script's own block and note on them, since the area half is
+mended; the script's version guard rises to 0.15.0, and the lines on it in `scripts/README.md`, `research/README.md` and
+`inst/NOTICE.md` follow. Move 73 also edits the first two: whichever merges second brings `main` in. The last run worked the size readings again at the main-flow tree's areas and 0 km changed outcome, so the reach table's km by
+class are expected to stand; a figure that moves is reported with its cause. The water balance's flow on those segments still rests on the old
+area until wet mends its flow tables, open work there, so this run does not wait for it and the research file says so. The
+gauge table reads no segment area and should come back byte-identical. It needs wet 0.15.0 installed from GitHub, the HYDAT release the run record
+names (through `HYDAT=`) and an fwapg database. The move is its own umbrella: one issue, no umbrella filed. Members: #527.
+
+**Touches:** `data-raw/segment_low_flow_flag.R`, `research/segment_low_flow.md`, `data/segment_low_flow_run.csv`,
+`data/segment_low_flow_reach.csv`, `data/segment_low_flow_gauges.csv`,
+`scripts/README.md`, `research/README.md`, `inst/NOTICE.md`,
+a new `scripts/logs/flow_window/20261226_segment_low_flow_flag.txt`
+
+### Singles, tracks and closures, 2026-12-25
+
+- Folded into open moves: #520 into batch 46 (move 65).
+
 ## Singles
 
 - #51: age-0 length against degree-days, its own analysis of FDIS lengths and station temperatures
@@ -2190,3 +2277,13 @@ a new `scripts/logs/flow_window/20261224_segment_low_flow_flag.txt`
 - #474: closed since the 2026-12-22 report, move 63's umbrella and its one member, done in PR #502
 - #463: closed since the 2026-12-22 report, move 64's umbrella and its one member, done in PR #503
 - #496: closed since the 2026-12-24 report, move 68's umbrella and its one member, done in PR #518
+- #219: closed since the 2026-12-24 report, done in PR #514 (habitat-map track)
+- #486, #487, #492, #493, #498: closed since the 2026-12-24 report, done in PR #517 (move 66)
+- #510: closed since the 2026-12-24 report, move 66's umbrella, done in PR #517
+- #477, #483, #484, #495: closed since the 2026-12-24 report, done in PR #522 (move 67)
+- #511: closed since the 2026-12-24 report, move 67's umbrella, done in PR #522
+- #277, #499: closed since the 2026-12-24 report, done in PR #525 (move 69)
+- #512: closed since the 2026-12-24 report, move 69's umbrella, done in PR #525
+- #500: closed since the 2026-12-24 report, move 70's umbrella and its one member, done in PR #516
+- #506: closed since the 2026-12-24 report, move 71's umbrella and its one member, done in PR #523
+- #509: closed since the 2026-12-24 report, move 72's umbrella and its one member, done in PR #524
