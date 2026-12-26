@@ -20,16 +20,25 @@
   `data-raw/review_grade_check.R`; 36 guards each removed in turn, 35 caught by a test and the last given one
 - Rehearsed on link's build with nothing uploaded (`findings.md`)
 - Commits: `e2bb6aaf` (Phase 1), `f2eb79a3`
-- `/code-check branch`: round 1 found five things, fixed in `8d81eb32` (a curve is held to its archived md5; an upload
-  needs recorded passes of this code and this very set; fresh's commit is checked; two texts); round 2 found four, all
-  of them at least partly inside that fix, so the pass's code token was rebuilt from the list of everything the checks and the grading
-  read; round 3 walked 44 inputs and 384 pieces of prose and found six: the upload is now gated inside
-  `knw_publish()` on the files it sends, the token is asked again at a run's end, the scripts load without the tests'
-  helpers and refuse code in `data/`, and three texts were corrected; round 4 walked the 44 again, found none that can
-  put an unchecked grade in the bucket, and three small things: the end check refused an unrelated edit, and two texts
-- Next: finish the review rounds and the verdict, update #301 and #302, `data-raw/public_sweep.py`, archive, and open the
-  pull request. It closes neither #301 nor #302: link's pull request (NewGraphEnvironment/link PR #680) is still open,
-  so Phase 3's run is owed. Ends of a resumed session: this entry, not the parked block below
+- `/code-check branch`, five rounds:
+  - Round 1: five findings, fixed in `8d81eb32`. A curve is held to its archived md5; an upload needs recorded passes of
+    this code and this very set; fresh's commit is checked; two texts.
+  - Round 2: four, all at least partly inside that fix. The pass's code token was rebuilt from the list of everything the
+    checks and the grading read.
+  - Round 3 walked 44 inputs and 384 pieces of prose: six. The upload is gated inside `knw_publish()` on the files it
+    sends, the token is asked again at a run's end, the scripts load without the tests' helpers and refuse code in
+    `data/`, and three texts were corrected.
+  - Round 4 walked the 44 again and found none that can put an unchecked grade in the bucket, and three small things: the
+    end check refused an unrelated edit, and two texts.
+  - Round 5, on that fix alone: `.Rprofile` was missing from the covered files, and one text.
+  - It ended by enumeration, measured rather than read: with every tracked file's access time reset, the grading and its
+    three checks opened 94 tracked files of their own, and every one is in `.knw_review_reads` or a grade record. The other
+    12 opened are git's two (`.gitattributes`, `.gitignore`) and 10 notes under `planning/archive/`, which no code names.
+- Every guard was removed in turn on the final code, 59 of them, and a test caught each; the full suite passes (4,087
+  expectations, 3 skipped)
+- Link's build was still not merged (NewGraphEnvironment/link PR #680), so Phase 3's run is owed: #302's body lists its
+  steps, and the pull request closes neither #301 nor #302
+- Next: archive and open the pull request
 
 ### Resume
 
