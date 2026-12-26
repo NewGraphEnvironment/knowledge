@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.23.0
 
 - Grades can be made for a few watershed groups on the published scale
   ([\#302](https://github.com/NewGraphEnvironment/knowledge/issues/302)).
