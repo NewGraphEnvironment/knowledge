@@ -18,3 +18,5 @@
 ^Meta$
 ^CITATION\.cff$
 ^vignettes/_
+^\.pre-commit-config\.yaml$
+^\.gitleaks\.toml$
