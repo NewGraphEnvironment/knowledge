@@ -1,0 +1,82 @@
+$ data-raw/zotero_duplicate_groups.py
+2494 live records; 21 groups of 46 records; a store reads 11 of them; 110 verdict rows
+21 of 21 groups settled; 0 merges not carried out; 7 different, 15 left, 88 merge
+exit 0
+
+$ data-raw/zotero_duplicate_groups.py --table <a copy without the 2RTLND8G;3A5VXPLL;9JVGFBKQ row>
+2494 live records; 21 groups of 46 records; a store reads 11 of them; 109 verdict rows
+no verdict:       2RTLND8G;3A5VXPLL;9JVGFBKQ
+20 of 21 groups settled; 0 merges not carried out; 6 different, 15 left, 88 merge
+exit 1
+
+$ the script on the verdict table before this move (67 groups with no verdict), before the merges
+2563 live records; 83 groups of 178 records; a store reads 16 of them; 39 verdict rows
+no verdict:       29NVHC4Q;EMX8DUDZ
+no verdict:       2JI3FX5H;Y39WKK9S
+no verdict:       2RTLND8G;3A5VXPLL;9JVGFBKQ
+no verdict:       2YFFBIWA;DJICRXNN
+no verdict:       3237KHR4;YU6H5P6C
+no verdict:       3BQLPCSA;N8J59CI3
+no verdict:       476P22M6;GIJXZRHY
+no verdict:       4A28KJWS;82IK35C3
+no verdict:       59EPEBS3;RMAV8BL9
+no verdict:       5MDDIF4S;KVBB5YHK;WIM9WILI
+no verdict:       5NY3CGV6;8KXSVSST
+no verdict:       625QHF8B;ME37EUMP
+no verdict:       62KS7YAA;9X2YUIGR;XEN469RH
+no verdict:       6FTP3FT9;CRENYVWZ
+no verdict:       6PY53DJ3;XIIBNNL2
+no verdict:       6XTIKRSU;JH6GDH9Y
+no verdict:       6Z2BZSRJ;KG59VBMB
+no verdict:       72WCGFKC;86N36LM6
+no verdict:       76ETXH2B;EJS2GSNL
+no verdict:       7K6SC8ZJ;AAMJIA2B
+no verdict:       7WZ5JQ7J;JDAJB3LQ
+no verdict:       88WPEGW9;RGKJQP3C
+no verdict:       8F7KPPAN;ABB3JNI6
+no verdict:       8UZ5JSBB;QJLFKKM4
+no verdict:       99YCIHXX;KWY9T87B
+no verdict:       9BRJUBXK;9UUFMHYF;GWCM3MN2;MUGNACZ5
+no verdict:       9NGPSI9S;EFMK83G5
+no verdict:       9SBGJZYD;E5YIZJA6
+no verdict:       A9JYCGAJ;KV9YPNSI
+no verdict:       AER4JWWP;MZV4TX6M;ZB8AQFH5
+no verdict:       AVHCYD7S;AVT8BV9A
+no verdict:       B99RIRA5;KRPIUVRR
+no verdict:       BD8JM2JR;GW7NM72E
+no verdict:       BKBPE4SH;ULHHPFZ9
+no verdict:       BV2K7LJI;Z6VDM4SN
+no verdict:       BVARNETS;CY4FRDBV
+no verdict:       CNFCKRHA;XJPN9QVE
+no verdict:       D35EH4DI;ZC6RZDJ8
+no verdict:       D5SNIP8E;NWZW24QX
+no verdict:       DBWURY3B;WM3LSRSP
+no verdict:       DDJEMZ9A;M8SEFUT6
+no verdict:       DTTAGKU4;HNUI9PKQ;ZF8NLL4U
+no verdict:       E66PF4JS;FW87LK2Y
+no verdict:       FDK9W3RC;PNDQ74WK
+no verdict:       FXWAUFMZ;YF6INL4T
+no verdict:       GCYGS3YL;SHYYI78S
+no verdict:       GHEK4CIT;NSYC9GTM
+no verdict:       GRAARLFV;VBHBGKWH
+no verdict:       GSBLC92H;NJ7D3L3S
+no verdict:       H36VCWPX;QVZF8SRL
+no verdict:       I23995UK;T67RGSAC
+no verdict:       IL6EMSKR;LZYH48PA
+no verdict:       IULJCJEM;RANBB32E
+no verdict:       KMHYEB7N;ZWN6U2A3
+no verdict:       LDWFDTHI;SHVSXKMN
+no verdict:       LR5HZSYX;W4FWDTI2
+no verdict:       LYVBL8CR;UU5CX5NE
+no verdict:       MDGTLZDD;USW9PMQ8
+no verdict:       N8Z5EH7M;SYCKI4RW
+no verdict:       NEB6EV8W;ZRNJ6WLH
+no verdict:       NNW3Q4ZU;WMNZLWDY
+no verdict:       NRJC4N8U;SH2Q29LF
+no verdict:       R3BSMAQJ;UY5G8V7M
+no verdict:       RDR6XSDJ;YSIZS7H4
+no verdict:       RW7M7B4S;ZK64LELF
+no verdict:       WY6HPU36;YD29VCI8
+no verdict:       WYGYVUD5;XNE27QYP
+16 of 83 groups settled; 0 merges not carried out; 3 different, 13 left, 23 merge
+exit 1

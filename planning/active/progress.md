@@ -111,3 +111,13 @@ mandate; the merge stays with me.
   records to go. 96 `0275` rows and three triage rows written.
 - Dry run of the whole table: 244 older rows done, 96 new rows as intended, 0 failed.
 - Next: Phase 3, the live writes.
+
+## Phase 3, 2026-12-26
+
+- One group with a note first (`8YL29334`), then the one change of item type (`9CKC9KTU`), each read back; then the rest: 69
+  records trashed, 9 children moved, 0 failed. The dry run of all 340 rows after it reads done.
+- Every one of the 178 records has the citation key it had, on the server and, for the live 109, in the synced database.
+- The listing script exits 0 (2,494 live records, 21 groups: 15 left, 6 different), and 1 on a copy of the table without
+  one `different` row.
+- Triage: 0 undecided, every row held. Five personal rows became `same document:` rows, not the three foreseen: two web pages
+  (`C7Z6PS28`, `9HNITKP6`) had matched the bytes of the saved page that went.

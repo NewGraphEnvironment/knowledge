@@ -102,13 +102,13 @@ No plan gate ran in this pane. What follows was decided while planning, on 2026-
 
 ## Phase 3: The live library writes
 
-- [ ] Members re-check again; no other branch has changed the verdict, merges or triage tables since the dry run
-- [ ] `0275` live on one group with a note, read back from the server (note, collections, `dc:replaces`), then on the rest. Logs in
+- [x] Members re-check again; no other branch has changed the verdict, merges or triage tables since the dry run
+- [x] `0275` live on one group with a note, read back from the server (note, collections, `dc:replaces`), then on the rest. Logs in
       `scripts/logs/zotero/`
-- [ ] Dry-run the whole verdicts table, not only the new rows: every row, old and new, reads done
-- [ ] After Zotero syncs, records and files: every kept record has the citation key it had, `9CKC9KTU` included after its type
+- [x] Dry-run the whole verdicts table, not only the new rows: every row, old and new, reads done
+- [x] After Zotero syncs, records and files: every kept record has the citation key it had, `9CKC9KTU` included after its type
       changed, and the listing script exits 0
-- [ ] Rerun `data-raw/zotero_library_triage.py`: 0 undecided, 0 `present` items not held, no new warning, and `--check` passes
+- [x] Rerun `data-raw/zotero_library_triage.py`: 0 undecided, 0 `present` items not held, no new warning, and `--check` passes
 
 ## Phase 4: The cited keys, the evidence gate and the stores
 
