@@ -95,11 +95,11 @@ Review added: the two wet links, the 2026-12-25 log in the header, where "0 km" 
 
 ## Validation
 
-- [ ] `devtools::test()`: no failure or error
-- [ ] `python3 data-raw/public_sweep.py tree` and `commits` pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `devtools::test()`: no failure or error
+- [x] `python3 data-raw/public_sweep.py tree` and `commits` pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: the script's guards by firing each once; the tables by `git diff` against the tracked copies;
 the size-class moves by the join of two tracked logs; the research file's quotes by the quote gate and its numbers

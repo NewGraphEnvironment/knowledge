@@ -110,3 +110,10 @@ mandate; the merge stays with me.
   read: nothing stale.
 - Quote gate on the research file: 4 quotes verified, exit 0.
 - Buck Creek's mouth segment still reads 566.8 km² from the polygon, so the file's 567 km² stands.
+
+## Validation, 2026-12-26
+- Full test suite on the Phase 3 tree: 685 tests, 0 failed, 0 errors, 4 skipped, 3,854 expectations. Later commits
+  change the research file's prose and planning files only.
+- `public_sweep.py tree` and `commits`: no hits.
+- Code check over the branch, four rounds (`review-round1.md` to `-4.md`): round 2 found "this area" pointing at the
+  mended area where the runoff depth stands on the polygon's; round 3 an unscoped "every other segment"; 1 and 4 clean.
