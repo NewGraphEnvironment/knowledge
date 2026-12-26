@@ -139,9 +139,9 @@ No plan gate ran in this pane. What follows was decided while planning, on 2026-
 ## Validation
 
 - [x] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: the script by exit 1 on the 67 before the verdicts, exit 0 after the merges, and exit 1 again through
 `--table` on a copy without the `2RTLND8G;3A5VXPLL;9JVGFBKQ` row (a merged group's row would prove nothing: the group is gone); the merges by a dry run of the whole table in which every row reads done, and by the
