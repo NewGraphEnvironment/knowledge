@@ -368,6 +368,12 @@ test_that("the code token moves with every file the grading and its checks read,
   # a commit made while a run reads is caught at its end
   start <- .knw_review_code(repo)
   expect_true(.knw_review_code_held(start, repo))
+  # an edit to a tracked file no run reads stops a start, never an end; one to a file it reads stops both
+  put("notes.md", "3")
+  expect_error(.knw_review_code(repo), "notes.md")
+  expect_true(.knw_review_code_held(start, repo))
+  put("inst/a.R", "x")
+  expect_error(.knw_review_code_held(start, repo), "inst/a.R")
   put("inst/a.R", "3")
   commit()
   expect_error(.knw_review_code_held(start, repo), "while it ran")
@@ -381,6 +387,25 @@ test_that("the two scripts load the package without the tests' helpers, which th
     expect_length(calls, 1)
     expect_identical(calls[[1]]$helpers, FALSE, info = f)
   }
+})
+
+test_that("the two scripts ask for the code again at their end, and 0326 gates what it sends", {
+  root <- testthat::test_path("..", "..")
+  skip_if_not(file.exists(file.path(root, "scripts/0326-review-grade.R")), "no source-tree scripts/ (installed package)")
+  # every call to `f` in a script, wherever it sits
+  calls <- function(file, f) {
+    walk <- function(e) {
+      if (!is.recursive(e)) return(NULL)
+      c(if (is.call(e) && identical(e[[1]], as.name(f))) list(e), unlist(lapply(as.list(e), walk), recursive = FALSE))
+    }
+    walk(as.list(parse(file.path(root, file))))
+  }
+  for (f in c("scripts/0326-review-grade.R", "data-raw/review_grade_check.R")) {
+    expect_length(calls(f, ".knw_review_code_held"), 1)
+  }
+  pub <- calls("scripts/0326-review-grade.R", "knw_publish")
+  expect_length(pub, 1)
+  expect_match(paste(deparse(pub[[1]]$gate), collapse = " "), ".knw_review_passed(", fixed = TRUE)
 })
 
 test_that("every tracked file the two scripts open is in the code token", {
@@ -397,6 +422,9 @@ test_that("every tracked file the two scripts open is in the code token", {
              "data/publish/review_grade_grades.csv", "data/publish/review_grade_keys.csv")
   expect_setequal(setdiff(paths, known), c("data/thresholds.csv", "data/archive_index.csv", "scripts/0326-review-grade.R"))
   expect_true(all(setdiff(paths, known) %in% .knw_review_reads))
+  # the scripts themselves, the package they load, and the rates they paste onto data/tune
+  expect_true(all(c("scripts/0326-review-grade.R", "data-raw/review_grade_check.R", "DESCRIPTION", "NAMESPACE", "R", "inst",
+                    "data/tune/grade_reference.csv") %in% .knw_review_reads))
   # and the names they paste onto data/tune: the reference and the records, which the token holds, and the curves and
   # grade tables, held to md5s in the index and the records
   under <- unique(grep("^(_[a-z]|[a-z_]+[.](csv|rds)$)", src, value = TRUE))
@@ -464,6 +492,11 @@ test_that("the set publishes to the private path as declared, and a second, diff
   }), "not checked")
   expect_identical(length(sent), n)
   expect_identical(seen, .knw_review_set(jsonlite::read_json(file.path(tmp, "o5", "manifest.json"))))
+  # and is not asked where nothing is to be sent
+  b <- build(0.9)
+  expect_no_error(knw_publish(b$tables, file.path(tmp, "o6"), id = "habitat/review_grade", note = "n", s3 = NULL,
+                              hive = "grades", types = .knw_review_types(), receipt = b$receipt,
+                              gate = function(m) stop("not checked")))
   # a changed reference is a changed recipe
   pub(build(0.4, reference = "r2"), "o4", republish = TRUE)
   v <- crate::crt_receipt_compare(file.path(tmp, "o1", "receipt.json"), file.path(tmp, "o4", "receipt.json"),

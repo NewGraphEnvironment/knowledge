@@ -113,7 +113,7 @@ No one approved this plan in the pane; these are mechanism choices made while dr
       the read-back), written here so that the run needs no new code
 - [x] A rehearsal on the database that holds link's build, nothing uploaded: it finds what tests with no database
       cannot. It is not the Phase 3 run, which waits for link's merge
-- [ ] `/code-check` on Phases 1 and 2
+- [x] `/code-check` on Phases 1 and 2 (`/code-check branch`)
 
 ## Phase 3: Run it on link's build
 
@@ -137,16 +137,19 @@ Starts only when link's target-group build is merged and its run id is recorded.
 
 ## Phase 4: Hand over, and bring the issues up to date
 
-- [ ] #302: its boxes, the path, the columns and what each status means. Link's GeoParquet issue gets the same in its body
-- [ ] #301: the row for link's build (in progress, then done) and #302's; the Roadmap's open-work line, whose grayling and
+Link's build was not merged when Phase 2 was done, so this pull request carries Phases 1 and 2 and the updates below, as
+decided. Phase 3 and the hand-over of the path to link's issue stay with #302, whose body lists them.
+
+- [ ] (owed with the run, #302) #302: its boxes, the path, the columns and what each status means. Link's GeoParquet issue gets the same in its body
+- [x] #301: the row for link's build (in progress, then done) and #302's; the Roadmap's open-work line, whose grayling and
       cutthroat issues are closed; the sentence that the four groups put every tuned rule on the map, which holds for the
       records and not for what link draws; coho's missing grade
-- [ ] `planning/backlog.md`'s habitat-map track, `NEWS.md` under a development heading, `CLAUDE.md`
-- [ ] `data-raw/public_sweep.py tree` and `commits`
+- [x] `planning/backlog.md`'s habitat-map track, `NEWS.md` under a development heading, `CLAUDE.md`
+- [x] `data-raw/public_sweep.py tree` and `commits`
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

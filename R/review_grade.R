@@ -344,8 +344,10 @@
 # Everything tracked that the grading (0326) and its checks read: the package they load, the two scripts with the limits
 # they hold a set to, the published thresholds, the reference rates, the archive index the curves are held to, and the
 # grade records. What they read that is not tracked is held elsewhere: the curves and grade tables to md5s in these
-# files; 0326's build, flows and walk by .knw_review_build_check(); the known answers' build and flows by
-# knw_build_record() and by the published grades they must reproduce. A file a script comes to read is added here
+# files; 0326's build, flows and walk by .knw_review_build_check(), and link's bundle files by the commit that build
+# logged; the known answers' build and flows by knw_build_record() and by the published grades they must reproduce. Link's
+# published export, which STAGE=export reads, is pinned by nothing: that check is only that the set joins to it. A file a
+# script comes to read is added here
 .knw_review_reads <- c("DESCRIPTION", "NAMESPACE", "R", "inst", "scripts/0326-review-grade.R",
                        "data-raw/review_grade_check.R", "data/thresholds.csv", "data/archive_index.csv",
                        "data/tune/grade_reference.csv")
@@ -354,11 +356,12 @@
 # a script starts, since that is the code it loaded, and asked again at its end (.knw_review_code_held()), since some of
 # these files are opened as it runs. Refused where a tracked file differs from HEAD or a file git does not hold lies
 # among them, because load_all() runs every .R file in R/, and where data/ holds one, which it runs too. The scripts
-# load with helpers = FALSE, so the tests' helpers are not code they run
-.knw_review_code <- function(root = ".") {
+# load with helpers = FALSE, so the tests' helpers are not code they run. At the end only the files read are asked about
+# (`tree = FALSE`): a note edited meanwhile, or a tracked log the run itself appends to, changes nothing it ran
+.knw_review_code <- function(root = ".", tree = TRUE) {
   recs <- .knw_git(root, "ls-tree", "--name-only", "HEAD", "data/tune/")
   reads <- c(.knw_review_reads, grep("_grades_record[.]csv$", recs, value = TRUE))
-  off <- c(.knw_git(root, "status", "--porcelain", "--untracked-files=no"),
+  off <- c(if (tree) .knw_git(root, "status", "--porcelain", "--untracked-files=no"),
            .knw_git(root, "status", "--porcelain", "--untracked-files=all", "--ignored", "--", reads))
   if (length(off)) {
     stop("the tree holds changes no commit has, so a run could not name its code: ",
@@ -373,7 +376,7 @@
 
 # the token is still the one taken at the start, or what ran is not one commit's code
 .knw_review_code_held <- function(code, root = ".") {
-  if (!identical(.knw_review_code(root), code)) {
+  if (!identical(.knw_review_code(root, tree = FALSE), code)) {
     stop("the code or a table this run reads was committed to while it ran: run it again", call. = FALSE)
   }
   invisible(TRUE)
