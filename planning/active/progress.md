@@ -94,3 +94,20 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Phase 1, 2026-12-26
+
+- Resumed; origin/main had not moved; both open decisions answered (a) in the issue. Members re-check: #521 and #482 FREE.
+- `data-raw/zotero_duplicate_groups.py` covers every group: exit 1 on exactly the 67; `--table` added.
+- Citation keys and item keys of all 178 records searched on the default branch of 228 of the organisation's 230 non-empty
+  repositories (173 local checkouts fetched, 57 shallow clones; `QGIS` and `quarto-cli`, forks of others' software, left
+  out). 26 files over 1 MB in the clones were not read: rendered pages, map projects, GPS tracks and data files.
+- The choices hold: no document cites `4ICU2XDB`, `JQ79N33U`, `GGQI5PI7`, `TV74532E` or `ZBQX4NDZ`; the six groups with two
+  cited copies are the plan's six.
+
+## Phase 2, 2026-12-26
+
+- 67 groups read: 60 merge rows, 4 different, 6 left (three of the 67 take a merge row and a second row). With #482's five: 65 merge rows, 69
+  records to go. 96 `0275` rows and three triage rows written.
+- Dry run of the whole table: 244 older rows done, 96 new rows as intended, 0 failed.
+- Next: Phase 3, the live writes.

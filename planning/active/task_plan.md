@@ -49,59 +49,56 @@ No plan gate ran in this pane. What follows was decided while planning, on 2026-
   `coho` and `fraser` (with the key map and corpus tags). In `peace` and `temperature` only a record's
   fields change, no document, so they are not. None of the 67 groups touches a store.
 
-## Open decisions
+- **Decided while building, 2026-12-26:** four more kept records take what only the copy to go held or what their own PDF's
+  first page prints: `625QHF8B` and `SYCKI4RW` (three authors where the record named one, DOI, pages), `8F7KPPAN` (DOI) and
+  `WMNZLWDY` (issue, pages). `3H7AW369`'s list of documents not attached is corrected with its extra PDF. No open copy of
+  `BD8JM2JR`'s paper was found, so the wrong file stays and is recorded.
 
-1. **Does #482 close with this move?** Nine of its groups stay double: seven because our documents cite two or more of
-   their keys, two because the copies carry different EcoCat report ids. About six groups of #521 stay double for the
-   first reason too, about 15 works in all; #521 closes either way.
-   - (a) Recommended: close it. The 15 or so stay listed with their reasons in the verdict table, and nothing
-     tracks them as open work. The issue can be reopened.
-   - (b) keep it open for the nine. It then waits on reports being rebuilt with one key, and says so in its body.
-   If not answered: it closes, as (a).
-2. **May the live Zotero changes and the six store uploads run with nobody at the keyboard?** The last move's did, by your answer.
-   - (a) Recommended: yes. Up to about 70 duplicate records go to the Zotero trash after a dry run and a trial on one group;
-     they can be restored until the trash is emptied. Files and notes moved to the kept records, and the few fields
-     corrected, would have to be put back by hand from the logs. Each store's previous copy is kept 30 days.
-   - (b) no, wait for me. The build stops after the dry run, and nothing in Zotero or the stores changes until you say go.
-   If not answered: the build stops after the dry run, as (b).
+## Answered at the plan gate, 2026-12-26
+
+- **#482 closes with this move** (decision 1, option a). The 15 or so groups that stay double are listed with their reasons in
+  the verdict table, and nothing tracks them as open work. The issue can be reopened.
+- **The live Zotero changes and the six store uploads may run unattended** (decision 2, option a), after a dry run and a trial
+  on one group. Trashed records can be restored until the trash is emptied; moved files and notes, and corrected fields,
+  would be put back by hand from the logs. Each store's previous copy is kept 30 days.
 
 ## Phase 1: Batch 92, the listing script and the citations (no live write)
 
-- [ ] Before building: the backlog's members re-check for batch 92, as /planning-init step 4 gives it
-- [ ] `data-raw/zotero_duplicate_groups.py`: every group is in scope, its header and messages say so, and the count of groups a
+- [x] Before building: the backlog's members re-check for batch 92, as /planning-init step 4 gives it
+- [x] `data-raw/zotero_duplicate_groups.py`: every group is in scope, its header and messages say so, and the count of groups a
       store reads stays in its output. A `--table` option reads another copy of the verdict table, for the proof below. Run it:
       exit 1, naming exactly the 67 groups; kept as the failing case
-- [ ] Search the organisation for all the live groups' citation keys and item keys: each local checkout's fetched default
+- [x] Search the organisation for all the live groups' citation keys and item keys: each local checkout's fetched default
       branch, and a shallow clone of each repository with no checkout, several at a time. Which report cites which key is kept
       outside this repository. Read each hit's file, so a bibliography, an export or a backup is not counted
-- [ ] Confirm the choices above against that search, `4ICU2XDB`, `JQ79N33U`, `GGQI5PI7`, `TV74532E` and `ZBQX4NDZ` above all: a
+- [x] Confirm the choices above against that search, `4ICU2XDB`, `JQ79N33U`, `GGQI5PI7`, `TV74532E` and `ZBQX4NDZ` above all: a
       citation found in a document changes the group to `left`. `4ICU2XDB`'s key stands in one archived planning file, seen while
       planning and not a citation
 
 ## Phase 2: Batch 92, every group read and its rows written (no live write)
 
-- [ ] Read each of the 67 groups, file against file: bytes, then pages, words and title page where the bytes differ. One verdict
+- [x] Read each of the 67 groups, file against file: bytes, then pages, words and title page where the bytes differ. One verdict
       each in `data/zotero_duplicate_groups.csv`, no titles. Read closely first: `2RTLND8G` (three volumes), `AER4JWWP` (three
       dated editions), `5MDDIF4S` against `KVBB5YHK` and `WIM9WILI`, `6Z2BZSRJ`, `BVARNETS` and `88WPEGW9`
-- [ ] The six groups with two cited copies in local checkouts are left unless the search says otherwise: `62KS7YAA`, `9BRJUBXK`,
+- [x] The six groups with two cited copies in local checkouts are left unless the search says otherwise: `62KS7YAA`, `9BRJUBXK`,
       `D35EH4DI`, `DBWURY3B`, `IL6EMSKR` and `KMHYEB7N`. Their uncited copies still merge
-- [ ] The kept record is the cited one, then the one holding the better PDF, then the one with the fuller fields. An EcoCat id only
+- [x] The kept record is the cited one, then the one holding the better PDF, then the one with the fuller fields. An EcoCat id only
       the copy to go carries (`RMAV8BL9`) is added to the kept record's `extra` first
-- [ ] Verdict rows already in the table are edited, not added beside: the four `left` rows of #482 become `merge` rows; `TV74532E`'s
+- [x] Verdict rows already in the table are edited, not added beside: the four `left` rows of #482 become `merge` rows; `TV74532E`'s
       becomes a `merge` row with `JXHRU58C` and a `left` row of the other three. The script accepts a leftover `left` row, so check
       for one by hand. The eight other `left` rows and `3H7AW369;5F63ZQUX`'s reason ("share one file") are re-read and made true
-- [ ] `0275` rows, appended as text: `merge-items`, or `patch` pairs where no copy holds a PDF (18 groups), after reading what only
+- [x] `0275` rows, appended as text: `merge-items`, or `patch` pairs where no copy holds a PDF (18 groups), after reading what only
       the copy to go holds. A `patch` row sends only what it says, so it carries the kept record's whole `relations` and
       `collections`, read from the server first (`9BRJUBXK` holds a link that would be lost). The notes (11 of the 67 groups, and `9P23NPKU`) and saved pages moved as decided
-- [ ] `0275` rows for `9CKC9KTU`'s fields, `5F63ZQUX`'s title, `3H7AW369`'s extra PDF and, where an open copy is found,
+- [x] `0275` rows for `9CKC9KTU`'s fields, `5F63ZQUX`'s title, `3H7AW369`'s extra PDF and, where an open copy is found,
       `BD8JM2JR`'s own paper
-- [ ] Triage table: a hand row, and any row of a retired library (`ADU8MC5Q`, `LLNEE3EQ`), naming a record to go is pointed at the
+- [x] Triage table: a hand row, and any row of a retired library (`ADU8MC5Q`, `LLNEE3EQ`), naming a record to go is pointed at the
       kept one. A `script` row matched by, or reading `same` through, the bytes of a stored file being trashed, saved pages
       included, and by none on the kept record, becomes a hand `present` opening `same document:` (watch `CTZWH3RL`,
       `Y94PT2WG`, `9HNITKP6`, `C7Z6PS28`). `data/zotero_library_merges.csv` names no record of these groups and needs no change
-- [ ] `0275 --dry-run` on the new rows, then on the whole table: every new row prints the change intended, every older row still
+- [x] `0275 --dry-run` on the new rows, then on the whole table: every new row prints the change intended, every older row still
       reads done. No kept record is trashed by another row
-- [ ] Commit. If decision 2 is (b) or unanswered, push the branch and stop here
+- [x] Commit. Decision 2 is (a), so the build goes on
 
 ## Phase 3: The live library writes
 
