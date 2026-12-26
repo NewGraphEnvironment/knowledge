@@ -769,6 +769,7 @@ has passed: the code on known answers, then that set against the published grade
 thresholds link logged: of the six, link draws bull trout rearing's alone in full. link's `default` sizes every group
 by channel width (at `ec033c70`) and its tuned build by flow, so a key drawn with `default`'s thresholds there does not
 draw `default`'s own lines, but for sockeye rearing (lakes alone). Its columns are link's contract (`.knw_review_types()`); change them with link.
+The set uploaded on 2026-12-26, its figures and its limits are `research/review_grades.md`, revised by each later build.
 
 ### A run's record travels with its table, and its readers compare it, not only its presence
 

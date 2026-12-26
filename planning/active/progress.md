@@ -92,3 +92,15 @@ mandate; the merge stays with me.
 ```
 
 built on 2026-12-26 by the plan session: PLAN-GATE pass 301-tune-the-habitat-definitions-and-review base=main sha=19decca5156ded7ad5ee985010fac9add52e49a2 n=301
+
+## Phases 1 and 2, 2026-12-26
+
+- Run at `1e015b3e`, the tip of `origin/main` (which had moved since the park, in no file the grading reads but `DESCRIPTION`).
+  Known answers, the grading, the published grades, link's export: every line the rehearsal's. 902,391 rows, 227,550
+  graded, 58,816 km; largest move in a mean grade 0.016. The restore refused nothing.
+- The key table read against #301: the six tuned keys' numbers and `drawn` agree, the other eight draw `default` with the
+  status #301 gives.
+- Uploaded to `habitat/review_grade/`, accepted the first time (the same bytes as the set checked); 9 files read back with
+  their checksums, 403 without credentials. The manifest's run, commit and rows are the logs'.
+- Written up in `research/review_grades.md`; its two tables of km and grades were made from the logs by a script.
+- Next: Phase 3, the issues

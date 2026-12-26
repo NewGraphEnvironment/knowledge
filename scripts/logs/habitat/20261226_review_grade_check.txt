@@ -1,0 +1,35 @@
+known answers: build: schema fresh_default_minimal, run 20261102_203300-60ab009d; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.61.2; tokens cut-min.acc-v5.grad-seg.q-fwapg
+  BT_rear BULK: 36272 segments, 21455 graded; distance differs on 0 (0.000 %), size on 1, 0 of them with a flow of their own; where neither does, 0 rates and 0 grades differ
+  BT_spawn BULK: 36272 segments, 12465 graded; distance differs on 0 (0.000 %), size on 0, 0 of them with a flow of their own; where neither does, 0 rates and 0 grades differ
+  CH_rear BULK: 36272 segments, 12909 graded; distance differs on 0 (0.000 %), size on 1, 0 of them with a flow of their own; where neither does, 0 rates and 0 grades differ
+  GR_rear PINE: 40875 segments, 5533 graded; distance differs on 0 (0.000 %), size on 0, 0 of them with a flow of their own; where neither does, 0 rates and 0 grades differ
+  ST_rear BULK: 36272 segments, 17568 graded; distance differs on 0 (0.000 %), size on 1, 0 of them with a flow of their own; where neither does, 0 rates and 0 grades differ
+STAGE=known passed
+published: set of link run 20261226_011920-2e8703f0, knowledge 1e015b3
+  BT_rear BULK: 7661 km accessible in both; graded 7656 km here, 7656 published; mean grade 0.271 here, 0.271 published; mean difference either way 0.003
+  BT_rear MORR: 4826 km accessible in both; graded 4815 km here, 4815 published; mean grade 0.286 here, 0.288 published; mean difference either way 0.003
+  BT_rear PINE: 5538 km accessible in both; graded 5529 km here, 5529 published; mean grade 0.274 here, 0.276 published; mean difference either way 0.004
+  BT_rear SETN: 3072 km accessible in both; graded 3071 km here, 3071 published; mean grade 0.414 here, 0.415 published; mean difference either way 0.002
+  BT_spawn BULK: 7661 km accessible in both; graded 4798 km here, 4798 published; mean grade 0.629 here, 0.624 published; mean difference either way 0.005
+  BT_spawn MORR: 4826 km accessible in both; graded 2777 km here, 2777 published; mean grade 0.594 here, 0.591 published; mean difference either way 0.003
+  BT_spawn PINE: 5538 km accessible in both; graded 3409 km here, 3409 published; mean grade 0.649 here, 0.646 published; mean difference either way 0.003
+  BT_spawn SETN: 3072 km accessible in both; graded 2232 km here, 2232 published; mean grade 0.636 here, 0.634 published; mean difference either way 0.003
+  CH_rear BULK: 5164 km accessible in both; graded 5160 km here, 5160 published; mean grade 0.170 here, 0.182 published; mean difference either way 0.014
+  CH_rear MORR: 3337 km accessible in both; graded 3326 km here, 3326 published; mean grade 0.281 here, 0.288 published; mean difference either way 0.007
+  CH_rear SETN: 1495 km accessible in both; graded 1494 km here, 1494 published; mean grade 0.538 here, 0.541 published; mean difference either way 0.005
+  GR_rear PINE: 2620 km accessible in both; graded 1829 km here, 1829 published; mean grade 0.478 here, 0.477 published; mean difference either way 0.002
+  ST_rear BULK: 6553 km accessible in both; graded 6549 km here, 6549 published; mean grade 0.154 here, 0.170 published; mean difference either way 0.016
+  ST_rear MORR: 4075 km accessible in both; graded 4064 km here, 4064 published; mean grade 0.237 here, 0.245 published; mean difference either way 0.008
+  ST_rear SETN: 2067 km accessible in both; graded 2066 km here, 2066 published; mean grade 0.475 here, 0.482 published; mean difference either way 0.007
+STAGE=published passed
+export: set of link run 20261226_011920-2e8703f0, knowledge 1e015b3
+  BT_rear: 199189 rows here, 199189 in link's export, 199189 joined; 0 only in the export, 0 only here; accessible differs on 0
+  BT_spawn: 199189 rows here, 199189 in link's export, 199189 joined; 0 only in the export, 0 only here; accessible differs on 0
+  CH_rear: 152412 rows here, 152412 in link's export, 152412 joined; 0 only in the export, 0 only here; accessible differs on 0
+  CO_rear: 152412 rows here, 152412 in link's export, 152412 joined; 0 only in the export, 0 only here; accessible differs on 0
+  GR_rear: 46777 rows here, 46777 in link's export, 46777 joined; 0 only in the export, 0 only here; accessible differs on 0
+  ST_rear: 152412 rows here, 152412 in link's export, 152412 joined; 0 only in the export, 0 only here; accessible differs on 0
+STAGE=export passed
+readback: set of link run 20261226_011920-2e8703f0, knowledge 1e015b3
+  9 files read back with their sha256; a request with no credentials answers 403
+STAGE=readback passed
