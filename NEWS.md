@@ -2,6 +2,10 @@
 
 * The central Zotero library's look-alike records are all settled (#529: #521, #482). 69 more duplicate records are merged into the 65 kept, so of the 106 groups found, 84 are one record, 7 were different works, and 15 stay double, 13 because our documents cite two of their keys and 2 because their EcoCat report ids differ. No citation key changed. Six kept records had authors, a DOI, pages, a book's details or a web address put right, and the unnamed lake inventory titled as the Whittier Creek report has its own title. The planning-method article cites the provincial inventory standard under the key our reports use, and the coho notes cite Swales and Levings (1989) under theirs. `data-raw/zotero_duplicate_groups.py` now covers every group, not only those a search store reads. `research/zotero_libraries.md` has the detail.
 
+# knowledge 0.23.0
+
+* Grades can be made for a few watershed groups on the published scale (#302). `knw_grade()` and `knw_grade_species()` take a `reference`, the expected-use rate that reads as 1, and `data/tune/grade_reference.csv` holds the published one for each of the five keys with grades: a group graded on its own would otherwise set its own top. `scripts/0326-review-grade.R` uses them to grade `link`'s tuned build of the Morice, Bulkley, Pine and Seton for the review map, and says for each species and stage how much of its published rule `link` draws. No published definition or grade changes. `knw_publish()` can declare a true-or-false column.
+
 # knowledge 0.22.1
 
 * The upper Fraser coho records now carry a rule for which watershed groups `link` models coho in (#506). A group comes in on surveys in two or more years, or on one survey confirmed by a photo, a genetic or an eDNA sample, and a group already in stays. By it the Nazko is to come in, the Francois Lake group stays out, and the Bowron and Willow stay in with no survey behind them. The rule covers upper Fraser coho only, and the change itself is proposed to `link`. `research/coho_upper_fraser.md` has the detail.

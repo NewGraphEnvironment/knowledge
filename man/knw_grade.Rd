@@ -10,7 +10,8 @@ knw_grade(
   cols = c(size = "mad_pick", grad = "gradient", dist = "dist_m"),
   ref_quantile = 0.95,
   classes = c(0, 0.2, 0.4, 0.6, 0.8, 1),
-  ref_rows = NULL
+  ref_rows = NULL,
+  reference = NULL
 )
 }
 \arguments{
@@ -32,6 +33,13 @@ rate (accessible, and marked by \code{ref_rows}) that reads 1.}
 segments the reference is taken over (among the accessible ones), such as
 the stream branch the curve was fitted on. \code{NULL} takes every accessible
 segment. Every segment is graded either way.}
+
+\item{reference}{\code{NULL}, or \code{numeric(1)} the rate that reads 1, taken from
+another grading of the same curve: a few watershed groups graded with the
+published run's reference (\code{data/tune/grade_reference.csv}) carry grades
+that mean what the published ones do, where their own 95th percentile
+would be another scale (#302). \code{NULL} takes the quantile of \code{segments},
+and \code{ref_quantile} and \code{ref_rows} are read only then.}
 }
 \value{
 A list: \code{grades}, a \code{tibble} of \code{nrow(segments)} with \code{rate},
