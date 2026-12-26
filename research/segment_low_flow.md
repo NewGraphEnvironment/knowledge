@@ -120,9 +120,9 @@ Five of the 24, 2.58 km, are in another size class than they were: the four that
 1,000 km², and one 97 km above the Morice (107 to 99 km², across 100). 0 km change outcome with them, on either flow,
 published or scaled. The run of 2026-12-25 reclassed the size readings at the tree's areas and found none (its lines
 under `km that change class when the size class takes the tree's area`), this run's areas equal those to the 0.1 km²
-both logs print, and its reach table is byte-identical to that run's. The gauge readings use no size class. Every other
-segment's traits are as they were: wet compared the whole tree before and after, and no row differs in any column but
-`log_area` and `area_source`, with `log_area` differing only where `area_source` is `mainflow_tree`
+both logs print, and its reach table is byte-identical to that run's. The gauge readings use no size class. The reach's
+other 271 segments have the traits they had: wet compared the whole tree before and after, and no row differs in any
+column but `log_area` and `area_source`, with `log_area` differing only where `area_source` is `mainflow_tree`
 ([`data/checks/segment_area_compare.txt`](https://github.com/NewGraphEnvironment/wet/blob/v0.15.0/data/checks/segment_area_compare.txt)).
 
 That mends the area, not the flow. The balance's flow on these 24 segments is still the flow at the polygon's outlet,
