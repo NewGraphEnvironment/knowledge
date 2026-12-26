@@ -385,7 +385,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 70 | #500 | 89: short habitat definitions in the article tables, through chef (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/516 | R | 60 | opus |
 | - [x] 71 | #506 | 90: the rule for adding a watershed group to link's coho range (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/523 | P | 54 | opus |
 | - [x] 72 | #509 | 91: the low-flow script on wet's exported catalogue functions (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/524 | AG | — | sonnet |
-| - [ ] 73 | #529 | 92: the duplicate central Zotero records no search store reads, and what is left of the ones a store does (2 issues) | open | W | — | opus |
+| - [x] 73 | #529 | 92: the duplicate central Zotero records no search store reads, and what is left of the ones a store does (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/535 | W | — | opus |
 | - [x] 74 | #527 | 93: the low-flow flag on wet's mended segment areas (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/534 | AG | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
@@ -2135,7 +2135,7 @@ a new `scripts/logs/flow_window/20261224_segment_low_flow_flag.txt`
 
 ### 92. Duplicate central Zotero records no search store reads
 
-- [ ] Carried by move 73, #529
+- [x] Carried by move 73, #529 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/535)
 
 #521 (filed 2026-12-24, split from #482 in move 67): of the groups of central records that look like one work, 67, holding
 141 records, are read by no search store and have no verdict. Search the organisation's repositories for their citation
