@@ -22,7 +22,8 @@ in it, and that it relates to #301. It never says it closes #301, whatever the r
 - **Only bull trout rearing is drawn by its whole published rule.** Compared cell by cell on link's build branch:
   - bull trout spawning keeps link's 5.49 % gradient (published 25 %; the owner's choice of 2026-12-04, pending a refit)
     and is sized by flow, not by its published width; only its near-river pair is the published one;
-  - grayling rearing is sized by flow, and its row is the same as link's `default`, so its lines are the `default`'s;
+  - grayling rearing is sized by flow, and its row is the same as link's `default` (its lines are not quite the
+    `default`'s: see the correction of 2026-12-26 below);
   - chinook, coho and steelhead rearing follow the published floor, gradient and near-river pair, but link also stops
     them above 100, 40 and 60 m³/s, limits the published rules do not have.
 - **Many drawn lines will have no grade for the two keys fitted on width.** The published run graded 1,074,054 of
@@ -50,34 +51,41 @@ No one approved this plan in the pane; these are mechanism choices made while dr
 - **If link's build is not merged when Phase 2 is done,** the pull request carries Phases 1 and 2 and the body updates,
   #302 stays open, and the run is owed.
 
-## Open decisions
+### Answered at the plan gate, 2026-12-26
 
-1. **What should the review map say where link does not draw the published tuned rule in full?** Six keys count as tuned in #301. Link draws one as published, bull trout rearing. Bull trout spawning stops at gentler streams, grayling rearing is link's `default` unchanged, and chinook, coho and steelhead rearing leave out the largest rivers.
-   - (a) Recommended: say so. Each key keeps its status word (tuned, underpowered, no response, no stream rule) and gains a second field for what is drawn (the published rule, part of it, or link's `default`), with the difference in words. Reviewers then know which lines test the tuning. Nothing published changes, and the field can be dropped later.
-   - (b) keep the status word alone. All six read "tuned", and a reviewer's comment on the grayling lines would be taken as a comment on the tuning when it is about link's `default`. Adding the field later means replacing the files and changing link's reader.
-   If not answered: the build adds the second field, as (a).
-2. **Where in the bucket should the private grades sit?** Link's map files will read them from there, so moving them later means a change in link too.
-   - (a) Recommended: `habitat/review_grade/`, inside the folder that holds link's habitat layers. It is private already, and a replaced copy is already deleted after 30 days, as #301 says. No bucket setting changes.
-   - (b) a new folder, `review/`, kept apart from link's. It is private too, but replaced copies would be kept for good until you approve a new deletion rule for it.
-   If not answered: `habitat/review_grade/`, as (a).
+1. **What the review map says where link does not draw the published tuned rule in full:** (a). Each key keeps its status
+   word (tuned, underpowered, no response, no stream rule) and gains a second field for what is drawn (the published
+   rule, part of it, or link's `default`), with the difference in words. Nothing published changes, and the field can be
+   dropped later.
+2. **Where the private grades sit:** (a), `habitat/review_grade/`. No bucket setting changes.
+
+### Found at the resume, 2026-12-26
+
+- Of the files the plan names only `planning/backlog.md` moved on main, outside this track: the plan stands.
+- Link's build is made and its pull request open (NewGraphEnvironment/link PR #680, run `20261226_011920-2e8703f0`,
+  schema `fresh_default_tuned_parent`, not merged at the resume). The build logs its thresholds and its near-river scope
+  by config, so only the sizing method and `default`'s own files are read from link's repository.
+- **Correction:** `default` sizes all four target groups by channel width and the tuned build sizes them by flow. So a
+  key with `default`'s thresholds draws `default`'s flow limits there, not the lines `default` itself draws. Grayling
+  rearing is one, and so is every key with no tuned rule. The key table's words say so.
 
 ## Phase 1: The published reference rates, and grading against them
 
-- [ ] Check #302 is still free and re-read its body and link's target-group build issue before starting
-- [ ] Read which flow load the build's database holds (the table comment). The grade records name the one built
+- [x] Check #302 is still free and re-read its body and link's target-group build issue before starting
+- [x] Read which flow load the build's database holds (the table comment). The grade records name the one built
       2026-10-24. If it is another, stop and report: the grades would be read on other flows than the curves were
-- [ ] Tests first, failing: a grade given a reference uses it and returns it; without one, today's result is unchanged;
+- [x] Tests first, failing: a grade given a reference uses it and returns it; without one, today's result is unchanged;
       a reference that is missing, zero or negative is refused; a four-group subset graded with the full set's reference
       gives those segments the same grades as the full set does
-- [ ] `knw_grade()` and `knw_grade_species()` take `reference = NULL`. `inst/method/settings.csv` anchors phrases in both
+- [x] `knw_grade()` and `knw_grade_species()` take `reference = NULL`. `inst/method/settings.csv` anchors phrases in both
       files, so those lines stay as written
-- [ ] `data-raw/grade_reference.R`: from the published grade tables, restored with `0336 PULL=TRUE GRADES=TRUE` and
-      checked against their records, recover each graded key's reference as the median of `rate / grade` where
-      `grade < 1`. Both columns were rounded to five figures separately, so recomputing a grade misses its last figure on
-      about half the rows: instead require the value to lie inside every row's rounding interval. Then check it a second
-      way, from the definition: the 95th percentile of the written `rate` over accessible rows on the reference edge
-      types. Writes tracked `data/tune/grade_reference.csv` with each table's md5
-- [ ] A test holds each row of that table to its key's tracked grade record, so a promotion stales it
+- [x] `data-raw/grade_reference.R`: from the published grade tables, restored with `0336 PULL=TRUE GRADES=TRUE` and
+      checked against their records, recover each graded key's reference. Both columns were rounded to five figures
+      separately, so each row allows the reference an interval: it is the middle of the interval every row shares, which
+      must not be empty (the median of `rate / grade`, first planned, fell just outside it for bull trout spawning).
+      Then check it a second way, from the definition: the 95th percentile of the written `rate` over accessible rows on
+      the reference edge types. Writes tracked `data/tune/grade_reference.csv` with each table's md5
+- [x] A test holds each row of that table to its key's tracked grade record, so a promotion stales it
 
 ## Phase 2: The script, tested with no database
 

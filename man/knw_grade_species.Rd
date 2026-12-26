@@ -15,7 +15,8 @@ knw_grade_species(
   workers = 4L,
   src = "pick",
   ref_edge = NULL,
-  cache = "knw.walk_cache"
+  cache = "knw.walk_cache",
+  reference = NULL
 )
 }
 \arguments{
@@ -53,6 +54,11 @@ curve that carries none takes \code{\link[=knw_tune_run]{knw_tune_run()}}'s defa
 
 \item{cache}{the walk cache \code{\link[=knw_link_walks]{knw_link_walks()}} reads and keeps walks in
 (\code{"knw.walk_cache"}), or \code{FALSE} to walk every start.}
+
+\item{reference}{\code{NULL}, or \code{numeric(1)} the rate that reads 1, handed to
+\code{\link[=knw_grade]{knw_grade()}}: a published key's own (\code{data/tune/grade_reference.csv}) when
+only some of the species' groups are graded (#302). \code{NULL} takes the
+reference over the groups given.}
 }
 \value{
 A list: \code{grades}, one row per segment with the segment's keys,

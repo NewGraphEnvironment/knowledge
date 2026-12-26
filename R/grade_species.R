@@ -54,6 +54,10 @@
 #'   types the reference rate is taken over. `NULL` takes the curve's own
 #'   `edge_stream`, the edge types of the visits it was fitted on (#72), and a
 #'   curve that carries none takes [knw_tune_run()]'s default `edge_stream`.
+#' @param reference `NULL`, or `numeric(1)` the rate that reads 1, handed to
+#'   [knw_grade()]: a published key's own (`data/tune/grade_reference.csv`) when
+#'   only some of the species' groups are graded (#302). `NULL` takes the
+#'   reference over the groups given.
 #' @param cache the walk cache [knw_link_walks()] reads and keeps walks in
 #'   (`"knw.walk_cache"`), or `FALSE` to walk every start.
 #' @return A list: `grades`, one row per segment with the segment's keys,
@@ -76,7 +80,8 @@
 #'                        out$CH_rear$curve, out$CH_rear$pick)
 #' }
 knw_grade_species <- function(connector, schema, species, wsg, curve, pick, stage = "rear",
-                              workers = 4L, src = "pick", ref_edge = NULL, cache = "knw.walk_cache") {
+                              workers = 4L, src = "pick", ref_edge = NULL, cache = "knw.walk_cache",
+                              reference = NULL) {
   chk::chk_function(connector)
   chk::chk_string(species)
   chk::chk_character(wsg)
@@ -134,7 +139,7 @@ knw_grade_species <- function(connector, schema, species, wsg, curve, pick, stag
     }
   }
   g <- knw_grade(curve, seg, cols = c(size = "size", grad = "gradient", dist = "dist_m"),
-                 ref_rows = seg$edge_type %in% ref_edge)
+                 ref_rows = seg$edge_type %in% ref_edge, reference = reference)
   flag <- if (stage == "rear") "rearing" else "spawning"
   grades <- seg[, c("id_segment", "watershed_group_code", "linear_feature_id", "blue_line_key",
                     "downstream_route_measure", "upstream_route_measure", "length_metre", "edge_type", "stream_order",

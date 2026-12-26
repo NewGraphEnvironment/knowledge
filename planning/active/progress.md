@@ -5,7 +5,14 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `301-tune-the-habitat-definitions-and-review` off origin/main
 - Scaffolded PWF baseline from issue #301 with the drafted phases
-- Next: parked 2026-12-25; paste the block under ### Resume into a fresh session
+- Next: parked 2026-12-25; paste the block under ## Phase 1, 2026-12-26
+
+- Resumed; both open decisions were answered on the issue (a, a). Main merged; only `planning/backlog.md` had moved
+- `knw_grade()` and `knw_grade_species()` take a `reference`; the five published references recovered from the archived
+  grade tables (0.22834, 0.21688, 0.16048, 0.09714, 0.17657) and equal to the run's log to its four decimals
+- Next: Phase 2, the key table and the script
+
+### Resume into a fresh session
 
 ### Resume
 
