@@ -145,7 +145,7 @@ kept, and 2,494 live records remain.
 
 | outcome | groups | what it means |
 |---|---|---|
-| one record | 84 | one work: the other copies went into the kept record, with their collections, and the file, note or saved page only they held; another copy of a document the kept record holds stayed on the record that went |
+| one record | 84 | one work: the other copies went into the kept record, with their collections, and the file, note or saved page the kept one had none of; another copy or version of a document, or another saved page, stayed on the record that went where the kept one holds its own |
 | still double | 15 | in 13 our reports or this repository cite two keys or more, and in 2 the copies carry different EcoCat report ids; in 3 of the 13 a copy no document cites was merged |
 | different works | 7 | two reports that shared one file, a report and its site data, two rivers' floodplain maps, three volumes under one DOI, three dated editions of one project description, one firm's inventories of two working units (one held twice, now once), and two papers of one author holding one PDF |
 
@@ -153,9 +153,9 @@ kept, and 2,494 live records remain.
   match alone would have lost one of each.
 - **Where a report cites one copy, that copy is kept**, found by searching the organisation's repositories and local checkouts
   for each key. No key changed: every record's key read the same before and after its merge.
-- **A kept record can be the poorer one.** Six kept records had fields set as well: three authors where two records named one
-  (one of these a book chapter filed as a journal article), the title page's author on the inventory standard, a DOI, an
-  issue and pages, and the address of a web page whose record linked to another analysis.
+- **A kept record can be the poorer one.** Ten kept records had fields set as well, from the copy that went or from the
+  record's own file: authors, the kind of record, a DOI, pages, a title, a place or a web address.
+  `data/zotero_attachment_verdicts.csv` has each value.
 - **The EcoCat report id moves with the record.** Where only the copy that went carried it, the kept record was given it,
   because `0153` finds a filed report by that id and would file the report again without it.
 - **One record holds another paper's file.** `BD8JM2JR` (DOI 10.1139/cjfas-2013-0646) holds the PDF of `GW7NM72E`, another

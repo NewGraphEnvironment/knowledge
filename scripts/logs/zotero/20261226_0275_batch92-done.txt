@@ -1,4 +1,4 @@
-# 0275 --dry-run on the whole verdicts table after the live runs and round 1's two re-patches, in six parts run at once
+# 0275 --dry-run on the whole verdicts table after the live runs and code-check's re-patches, in six parts run at once
 AHE9BFQQ tredger_etal1984NechakoRiver                       replace     done
 KAEUK5BX bottoms_etal2023Criticalhabitats                   merge       done
 3BQLPCSA banner_etal1993fieldguide                          merge-items done
@@ -56,8 +56,9 @@ WMNZLWDY powers_etal2018processbasedapproach                patch       done
 WMNZLWDY powers_etal2018processbasedapproach                merge-items done
 YYK6JRBL swales_levings1989RoleOffChannel                   merge-items done
 YYK6JRBL swales_levings1989RoleOffChannel                   merge-items done
+W4FWDTI2 hale_etal2009RiparianHealth                        patch       done
 
-57 rows; 0 not done (dry run); 0 failed
+58 rows; 0 not done (dry run); 0 failed
 B2UZ32FE fraserbasincouncil2016healthyNechako               merge-items done
 ENVRJ3DM mackay_etal1998MidBulkleyDetailed                  merge       done
 N7VUH7YS perrin_korman1997PhosphorusBudget                  keep        done
@@ -114,8 +115,9 @@ UU5CX5NE williams_etal2001FieldGuidea                       merge-items done
 NRJC4N8U ciotti_etal2021DesignCriteria                      merge-items done
 WY6HPU36 polivka2022IfYoua                                  merge-items done
 8YL29334 grainger_jedrzejczyk20132012Fish                   merge-items done
+8YL29334 grainger_jedrzejczyk20132012Fish                   patch       done
 
-56 rows; 0 not done (dry run); 0 failed
+57 rows; 0 not done (dry run); 0 failed
 KSCZP9JS lheidlitennehfirstnation20092008assessment         patch       done
 TEEK5HKA hooft2015Fishpassage                               merge       done
 EMX8DUDZ thompson2013AssessingFish                          keep        done
@@ -173,8 +175,9 @@ UY5G8V7M limnotekresearchanddevelopmentinc_2002Implicationsreservoir merge-items
 WYGYVUD5 castro_etal2018USFish                              merge-items done
 JXHRU58C thorley_etal2021ChannelWidth                       patch       done
 TV74532E thorley_etal2021ChannelWidtha                      patch       done
+HNUI9PKQ slaney_zaldokas1997FishHabitat                     patch       done
 
-57 rows; 0 not done (dry run); 0 failed
+58 rows; 0 not done (dry run); 0 failed
 QPIC5D8X carriersekanitribalcouncil2006Workingharm          patch       done
 N4PYW33L lloyd2005Fishpassage                               merge       done
 K7B7B8RF sloat_etal2017Streamnetwork                        keep        done

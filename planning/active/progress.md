@@ -146,3 +146,7 @@ mandate; the merge stays with me.
   one heading and both bullets.
 - Code-check round 2: 1 finding, partly inside round 1's fix: `JXHRU58C` linked to another analysis while the copy that went
   held the right address. Fixed live and in its row; the sentence round 1 wrote is cut back to the list of what was set.
+- Main merged at `d0406c75`; the tests on the merged tree: 82 jobs, 4,085 expectations, 0 failed, 4 skipped.
+- Code-check round 3, an enumeration of every kept record's fields, every value set and every sentence written: 3 findings.
+  Five kept records held a wrong value whose right one went with the copy; all five fixed live (three new `patch` rows, so
+  99 rows are this move's and the table has 343). One outcome-table row overstated what moved, reworded.

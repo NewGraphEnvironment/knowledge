@@ -49,10 +49,10 @@ No plan gate ran in this pane. What follows was decided while planning, on 2026-
   `coho` and `fraser` (with the key map and corpus tags). In `peace` and `temperature` only a record's
   fields change, no document, so they are not. None of the 67 groups touches a store.
 
-- **Decided while building, 2026-12-26:** five more kept records take fields the copy to go held or their own PDF's first
-  page prints: `625QHF8B` and `SYCKI4RW` (three authors where the record named one, DOI, pages, and for `SYCKI4RW` its book), `8F7KPPAN` (DOI),
-  `WMNZLWDY` (issue, pages) and `JXHRU58C` (its address, which was another analysis's). `3H7AW369`'s list of documents not attached is corrected with its extra PDF. No open copy of
-  `BD8JM2JR`'s paper was found, so the wrong file stays and is recorded.
+- **Decided while building, 2026-12-26:** nine more kept records had fields set, from the copy to go or their own file:
+  `625QHF8B`, `SYCKI4RW`, `8F7KPPAN`, `WMNZLWDY`, `JXHRU58C`, `HNUI9PKQ`, `BV2K7LJI`, `W4FWDTI2` and `8YL29334`; their
+  `patch` rows hold the values. `3H7AW369`'s list of documents not attached is corrected with its extra PDF. No open copy
+  of `BD8JM2JR`'s paper was found, so the wrong file stays and is recorded.
 
 ## Answered at the plan gate, 2026-12-26
 
