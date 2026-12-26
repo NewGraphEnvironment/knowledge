@@ -145,7 +145,7 @@ If the code has to change, or a step is started over, a new checks' log is begun
 - [x] Tests pass
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: the code by the known answers; the set by the comparison with the published grades and by the
 join to link's export; the upload by the read-back; the write-up by reading each number in it back from the logs. No code
