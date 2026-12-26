@@ -89,25 +89,29 @@ No one approved this plan in the pane; these are mechanism choices made while dr
 
 ## Phase 2: The script, tested with no database
 
-- [ ] `R/review_grade.R`: the table of keys for the seven species, 14 rows: status in #301's four words, the published
+- [x] `R/review_grade.R`: the table of keys for the seven species, 14 rows: status in #301's four words, the published
       rule, what link draws and how it differs, whether the key has grades (graded, withheld, none), and its reference
       rate. What link draws is worked out, never typed, from the thresholds the build logged, the sizing method and
       near-river scope at the build's commit, and `default`'s own row. Lower and upper limits are both compared. A key
       equal to `default` reads as `default` even where its values also match part of the published rule
-- [ ] Tests on made-up tables: a withheld key, a key with no stream rule, a rule drawn in full, one with an upper limit
+- [x] Tests on made-up tables: a withheld key, a key with no stream rule, a rule drawn in full, one with an upper limit
       the published rule lacks, one with another near-river scope, one equal to `default`, and an unknown status, refused
-- [ ] `inst/receipt/review_grade.yaml`: the reference table is an input and the key table is fingerprinted, so a changed
+- [x] `inst/receipt/review_grade.yaml`: the reference table is an input and the key table is fingerprinted, so a changed
       reference shows as a changed recipe
-- [ ] `scripts/0326-review-grade.R`. It refuses unless the finished recompute rows and `streams` each hold exactly the four
+- [x] `scripts/0326-review-grade.R`. It refuses unless the finished recompute rows and `streams` each hold exactly the four
       groups, from one run; the config is link's tuned parent bundle and its gradient token a parent-gradient one; the flow load and the walk are the ones the records name; each curve
       is the record's (rule, run, evidence md5s); the tree is clean; and the database is local (`knw_db_latency_check()`)
-- [ ] It grades each of the five keys in the target groups where the build models the species, checks that every graded
+- [x] It grades each of the five keys in the target groups where the build models the species, checks that every graded
       row has one unique key, and writes Parquet, a manifest and a receipt through `knw_publish()`, into an emptied
       directory, with both tables' column types declared
-- [ ] `PUBLISH=TRUE` uploads with `republish = TRUE`, since `knw_publish()` otherwise refuses changed contents; tested by a
+- [x] `PUBLISH=TRUE` uploads with `republish = TRUE`, since `knw_publish()` otherwise refuses changed contents; tested by a
       second, different upload on the mocked calls. A part a later build drops stays in the bucket, so readers go by the
-      manifest. Without `PUBLISH` nothing leaves the machine. Its header, `scripts/README.md` and `_pkgdown.yml`
-      follow
+      manifest. Without `PUBLISH` nothing leaves the machine. Its header and `scripts/README.md`
+      follow (`_pkgdown.yml` does not: the helpers are internal)
+- [x] `data-raw/review_grade_check.R`: Phase 3's checks as stages (known answers, the published grades, link's export,
+      the read-back), written here so that the run needs no new code
+- [x] A rehearsal on the database that holds link's build, nothing uploaded: it finds what tests with no database
+      cannot. It is not the Phase 3 run, which waits for link's merge
 - [ ] `/code-check` on Phases 1 and 2
 
 ## Phase 3: Run it on link's build
@@ -117,8 +121,9 @@ Starts only when link's target-group build is merged and its run id is recorded.
 - [ ] Restore the published curves and grade tables with `0336 PULL=TRUE GRADES=TRUE` on the machine whose database holds the build
 - [ ] Check the code on known answers first: on the published minimal build in the same database, grade one of the four
       groups with the published reference. Every grade must equal the published one where the walked distance
-      does, and at most 0.5 % of distances may differ (#162's ties move about 0.1 % between databases), or nothing is
-      run further
+      and size do, and at most 0.5 % of distances may differ (#162's ties move about 0.1 % between databases), or
+      nothing is run further. (Corrected 2026-12-26: a size may differ on at most 0.1 % of segments, and only where one
+      takes its parent line's flow, since the published grades predate #161's rule for a tie)
 - [ ] Run without `PUBLISH` and read the result before any upload: graded and ungraded km by key, group and reason, and
       the grades on lines link draws beside those it does not
 - [ ] Compare with the published grades by stream position, on stretches accessible in both builds. Segment cuts and the

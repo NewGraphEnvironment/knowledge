@@ -758,6 +758,18 @@ and the generated pages print it in that order:
   `knw_tune_anchor()` reports both distances; #141's first definition missed the region, then convergence
   (`research/baseline_anchoring.md`).
 
+### A few groups are graded on the published reference, never on their own
+
+A grade is a rate over the 95th percentile of the rates in every group given, so four groups graded alone read on another
+scale. `data/tune/grade_reference.csv` (`data-raw/grade_reference.R`, tracked, #302) holds each published key's
+reference, recovered from its archived grade table, and `knw_grade_species(reference =)` takes it; a promotion stales
+the file and `test-grade_reference.R` says so. `scripts/0326-review-grade.R` grades link's tuned build of the review
+map's groups with it (#301), to the private `habitat/review_grade/`, and `data-raw/review_grade_check.R` holds a run to
+known answers before its upload. The key table there says what link draws of each tuned rule, worked out from the
+thresholds link logged: of the six, link draws bull trout rearing's alone in full. link's `default` sizes some groups
+by channel width and its tuned build sizes every group by flow, so a key drawn with `default`'s thresholds there does
+not draw `default`'s own lines. Its columns are link's contract (`.knw_review_types()`); change them with link.
+
 ### A run's record travels with its table, and its readers compare it, not only its presence
 
 Every `data/tune/<key>_grades.csv` row carries the run that made it: `rule`, `run_uid`, `walk`, `ref_edge`,

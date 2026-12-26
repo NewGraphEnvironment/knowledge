@@ -6,9 +6,11 @@
 # STAGE=known      The code on known answers, before a run: grades of the published minimal build in one group per key,
 #                  on the published reference, beside the published grade table's own rows. Every segment is there; the
 #                  walked distance differs (by more than 5 mm, or in what the walk found) on at most 0.5 % of them
-#                  (#162: two databases' walks differ on about 0.1 %); and where it does not, the rate is the published
-#                  one to its five figures and the grade to one unit in its fifth (the reference is known to a few
-#                  parts in 100 million, which can turn a rounding).
+#                  (#162: two databases' walks differ on about 0.1 %); its size differs on at most 0.1 %, and only
+#                  where it has no flow of its own and takes its parent line's (the published grades were made before
+#                  #161 settled a tie between two parents, knowledge 0.4.32); and where neither differs, the rate is
+#                  the published one to its five figures and the grade to one unit in its fifth (the reference is
+#                  known to a few parts in 100 million, which can turn a rounding).
 # STAGE=published  A run's grades beside the published ones by position on the stream, over stretches accessible in
 #                  both builds. Their segments are cut differently and walked from other points, so grades are not
 #                  equal; for each key and group the length-weighted mean grade must move by at most 0.1 and the graded
@@ -52,7 +54,7 @@ published <- function(k, wsg, view = "pub") {
     CREATE OR REPLACE TABLE %s AS
     SELECT CAST(blue_line_key AS BIGINT) AS blk, CAST(downstream_route_measure AS DOUBLE) AS d,
            CAST(upstream_route_measure AS DOUBLE) AS u, watershed_group_code AS wsg,
-           CAST(accessible AS BOOLEAN) AS acc, CAST(dist_m AS DOUBLE) AS dist, dist_status,
+           CAST(accessible AS BOOLEAN) AS acc, CAST(size AS DOUBLE) AS size, CAST(dist_m AS DOUBLE) AS dist, dist_status,
            CAST(rate AS DOUBLE) AS rate, CAST(grade AS DOUBLE) AS grade
     FROM read_csv('%s', header = true, all_varchar = true, nullstr = '')
     WHERE watershed_group_code IN (%s)", view, f, paste0("'", wsg, "'", collapse = ", ")))
@@ -84,15 +86,27 @@ if (stage == "known") {
     p <- p[i, ]
     same_na <- function(a, b, ok) (is.na(a) & is.na(b)) | (!is.na(a) & !is.na(b) & ok)
     near <- g$dist_status == p$dist_status & same_na(g$dist_m, p$dist, abs(g$dist_m - p$dist) <= 0.005)
+    size_ok <- same_na(g$size, p$size, abs(g$size - p$size) <= 1e-9 * p$size)
+    moved <- unique(g$linear_feature_id[!size_ok])
+    own <- 0
+    if (length(moved)) {
+      conn <- pg()
+      own <- DBI::dbGetQuery(conn, "SELECT count(*)::int AS n FROM discharge.fwa_v1_segment_monthly
+                                    WHERE linear_feature_id = ANY($1::bigint[]) AND scenario = 'historical'
+                                      AND month = 0 AND pick AND q_m3s IS NOT NULL",
+                             params = list(paste0("{", paste(sprintf("%.0f", moved), collapse = ","), "}")))$n
+      DBI::dbDisconnect(conn)
+    }
+    same <- near & size_ok
     unit <- 10^(floor(log10(p$grade) + 1e-9) - 4)
     ok_rate <- same_na(g$rate, p$rate, abs(signif(g$rate, 5) - p$rate) <= 1e-9 * p$rate)
     ok_grade <- same_na(g$grade, p$grade, abs(signif(g$grade, 5) - p$grade) <= 1.001 * unit)
     far <- mean(!near)
-    say("  %s %s: %d segments, %d graded; distance differs on %d (%.3f %%); where it does not, %d rates and %d grades differ",
-        k, group_of[[k]], nrow(g), sum(!is.na(g$grade)), sum(!near), 100 * far, sum(near & !ok_rate),
-        sum(near & !ok_grade))
+    say(paste("  %s %s: %d segments, %d graded; distance differs on %d (%.3f %%), size on %d, %d of them with a flow",
+              "of their own; where neither does, %d rates and %d grades differ"), k, group_of[[k]], nrow(g),
+        sum(!is.na(g$grade)), sum(!near), 100 * far, sum(!size_ok), own, sum(same & !ok_rate), sum(same & !ok_grade))
     if (!any(!is.na(g$grade))) fail("%s: nothing graded, so nothing was checked", k)
-    if (far > 0.005 || any(near & !(ok_rate & ok_grade))) fail("%s: not the published grades", k)
+    if (far > 0.005 || mean(!size_ok) > 0.001 || own > 0 || any(same & !(ok_rate & ok_grade))) fail("%s: not the published grades", k)
   }
 }
 

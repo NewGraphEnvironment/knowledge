@@ -134,7 +134,28 @@ Rows 1 and 2 do not wait on each other. link#490 runs on link's own backlog when
 - `knw_publish()` refuses to overwrite a set whose columns changed. On an overwritten path a change of columns
   therefore needs the old manifest removed first, on purpose.
 
+## The rehearsal (2026-12-26, nothing uploaded)
+
+`0326` and three stages of `review_grade_check.R` at `f2eb79a3` on link's build `20261226_011920-2e8703f0` (link
+`ec033c70`, its pull request not merged), on the database's host. It is not the Phase 3 run.
+
+- Every refusal check passed on the real build. 1.1 min, with nearly every walk already cached.
+- 902,391 segment rows; 227,550 graded, 58,816 km. Coho rearing's 152,412 rows are there, all `withheld`.
+- **Known answers** (published minimal build; BULK, and PINE for grayling): no distance differs; one segment of 36,272
+  has another size for bull trout, chinook and steelhead rearing. It has no flow of its own and its parent line's was a
+  tie, which #161 settled after the published grades were made. Every other rate and grade is the published one.
+- **Beside the published grades**, on stretches accessible in both builds: graded km agree to under 1 km in every key and
+  group; the largest move in a mean grade is 0.016 (steelhead, Bulkley, 0.154 against 0.170). The limits are 0.1 and 10 %.
+- **Against link's published export:** every row joins one to one on the exact position, `accessible` the same, for the
+  four keys whose species has one key and for bull trout.
+- Grades are higher on the lines link draws than on the accessible ones it does not, for every rearing key (chinook in the
+  Bulkley 0.48 against 0.07). For bull trout spawning they are lower (0.57 against 0.66 there), because link stops at a
+  5.49 % gradient and the curve still expects use above it: the refit the owner is waiting for.
+
 ## Errors Encountered
 
 | Error | Resolution |
 |-------|------------|
+| The median of `rate / grade` fell outside the interval the rows allow (bull trout spawning) | The middle of the interval every row shares |
+| `STAGE=known` failed on one segment's rate | A tied parent flow from before #161: the check now names that case and bounds it |
+| `STAGE=export` printed its pass and then ran part of another stage | A new copy of the script was put over it mid-run; `Rscript` reads as it goes. Rerun on committed code |

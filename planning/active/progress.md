@@ -12,6 +12,14 @@
   grade tables (0.22834, 0.21688, 0.16048, 0.09714, 0.17657) and equal to the run's log to its four decimals
 - Next: Phase 2, the key table and the script
 
+## Phase 2, 2026-12-26
+
+- `R/review_grade.R`, `scripts/0326-review-grade.R`, `inst/receipt/review_grade.yaml` and
+  `data-raw/review_grade_check.R`; 36 guards each removed in turn, 35 caught by a test and the last given one
+- Rehearsed on link's build with nothing uploaded (`findings.md`)
+- Commits: `e2bb6aaf` (Phase 1), `f2eb79a3`
+- Next: `/code-check branch`. Link's pull request is still open, so Phase 3's run is owed and #302 stays open
+
 ### Resume into a fresh session
 
 ### Resume
