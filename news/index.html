@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">knowledge</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.23.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.23.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,6 +45,12 @@
       <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.23.1" id="knowledge-0231">knowledge 0.23.1<a class="anchor" aria-label="anchor" href="#knowledge-0231"></a></h2>
+<ul><li>
+<code>data-raw/segment_low_flow_flag.R</code> reads wet’s new <code>area_source</code> column to tell which upper Bulkley segments take their upstream area from the Freshwater Atlas main-flow tree, where it used to query the tree itself, and needs wet 0.15.0 (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/527" class="external-link">#527</a>). <code>wet</code> now gives those segments their own area: 24 of the reach’s 295, 7.66 km, five of them in another size class (2.58 km). No km changes low-flow class, and the gauge and reach tables are unchanged, byte for byte. <code>research/segment_low_flow.md</code> says what this leaves: the balance’s flow on those segments still stands on the area at the outlet of their watershed polygon, further down the river.</li>
+<li>The workflows name each GitHub action by its commit, and a pre-commit hook runs gitleaks on staged changes (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/536" class="external-link">#536</a>). No change to the package’s code.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.23.0" id="knowledge-0230">knowledge 0.23.0<a class="anchor" aria-label="anchor" href="#knowledge-0230"></a></h2>
 <ul><li>Grades can be made for a few watershed groups on the published scale (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/302" class="external-link">#302</a>). <code><a href="../reference/knw_grade.html">knw_grade()</a></code> and <code><a href="../reference/knw_grade_species.html">knw_grade_species()</a></code> take a <code>reference</code>, the expected-use rate that reads as 1, and <code>data/tune/grade_reference.csv</code> holds the published one for each of the five keys with grades: a group graded on its own would otherwise set its own top. <code>scripts/0326-review-grade.R</code> uses them to grade <code>link</code>’s tuned build of the Morice, Bulkley, Pine and Seton for the review map, and says for each species and stage how much of its published rule <code>link</code> draws. No published definition or grade changes. <code><a href="../reference/knw_publish.html">knw_publish()</a></code> can declare a true-or-false column.</li>

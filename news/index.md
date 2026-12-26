@@ -1,5 +1,23 @@
 # Changelog
 
+## knowledge 0.23.1
+
+- `data-raw/segment_low_flow_flag.R` reads wet’s new `area_source`
+  column to tell which upper Bulkley segments take their upstream area
+  from the Freshwater Atlas main-flow tree, where it used to query the
+  tree itself, and needs wet 0.15.0
+  ([\#527](https://github.com/NewGraphEnvironment/knowledge/issues/527)).
+  `wet` now gives those segments their own area: 24 of the reach’s 295,
+  7.66 km, five of them in another size class (2.58 km). No km changes
+  low-flow class, and the gauge and reach tables are unchanged, byte for
+  byte. `research/segment_low_flow.md` says what this leaves: the
+  balance’s flow on those segments still stands on the area at the
+  outlet of their watershed polygon, further down the river.
+- The workflows name each GitHub action by its commit, and a pre-commit
+  hook runs gitleaks on staged changes
+  ([\#536](https://github.com/NewGraphEnvironment/knowledge/issues/536)).
+  No change to the package’s code.
+
 ## knowledge 0.23.0
 
 - Grades can be made for a few watershed groups on the published scale
