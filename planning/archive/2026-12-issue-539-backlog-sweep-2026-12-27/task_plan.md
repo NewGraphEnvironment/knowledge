@@ -140,15 +140,15 @@ public repo: the file and the issue bodies will be scanned before writing.
   re-read (`MODE=round`), applying each new line before the round reads
 - [x] Step 8 on this branch, never the default branch: open any move whose pull request has merged, then commit
   `planning/backlog.md` ("Backlog pass: 3 moves, 3 batches, 0 closures"); the re-read with `MODE=push` before each push
-- [ ] `/planning-archive`, then the push re-read over the archived `findings.md`, then `/gh-pr-push`, the PR body carrying
+- [x] `/planning-archive`, then the push re-read over the archived `findings.md`, then `/gh-pr-push`, the PR body carrying
   `Closes #539` outside any code span
 
 ## Validation
 
 - [x] Tests pass (no code changes; the coverage, tick, lanes and model checks of steps 5 and 7 are the tests)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Verification: the coverage check prints `COVERAGE: all 55 frozen issues placed`; the tick check passes for every open move;
 `lanes` prints no `UNKNOWN` and no new `CLASH` but the one between moves 65 and 77; the scan prints `SCAN: clean`; the
