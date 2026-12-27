@@ -92,3 +92,11 @@ mandate; the merge stays with me.
 ```
 
 built on 2026-12-27 by the plan session: PLAN-GATE pass 537-public-sweep-py-tree-fails-on-main-three base=main sha=cd5d903267a6ca907cad77b0e657bda10515dd00 n=537
+
+## Phase 1, 2026-12-27
+
+- Added the entry. `tree` went from three hits (exit 1) to none (exit 0).
+- Scratch clone with the edited script: untouched, exit 0; each of the six planted cases reported its one line and
+  exit 1; with the entry removed, lines 28, 46 and 64 reported again; under a control allowance of the bare matched
+  scheme, the planted new-line reference passed, so the cases can tell the two allowances apart.
+- The template: the file's runs equal the allowance, and each of the two template copies holds it on three lines.

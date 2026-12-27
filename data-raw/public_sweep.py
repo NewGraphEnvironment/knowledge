@@ -66,6 +66,10 @@ EXEMPT_PATTERN = {"host": lambda f: f.endswith(".csv") or f == "scripts/0297-ch-
 _FISS_DB = "63333"  # a fish_observation_point_id value in the workbook class table, not a port
 _CANADA = "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/"
 ALLOWED = {
+    # The secret scanner's own pattern for a value to pass over, the same on all three of its rules. The whole run
+    # `token()` reads, up to the pattern's first space, so a reference anywhere else in the file still reports.
+    ".gitleaks.toml": {r"(?i)^(sys\.getenv|os\.(environ|getenv)|getenv|secrets\.|op://|/run/secrets/|"
+                       r"null$|none$|true$|false$|function$|redacted|xxx+$|\*+$|your[_"},
     # m1 is a model object, a run-id fixture and a segment-measure column, not a host
     "tests/testthat/test-tune_score.R": {"m1"},
     "tests/testthat/test-parent_read.R": {"m1"},
