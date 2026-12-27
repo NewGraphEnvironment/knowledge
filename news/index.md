@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.23.3
 
 - The review map’s first grades are made
   ([\#302](https://github.com/NewGraphEnvironment/knowledge/issues/302)):
