@@ -88,7 +88,10 @@ seeds). Do not credit a move in the pick to it. Moves 68 and 69, which this batc
 #491's body holds the steps move 69 left for this batch: the evidence build on the corrected site table, its publication as
 a later version of the FDIS tables, and, once it is the published build, the lines that say the published one predates
 it. The Touches line gains the files those steps edit, `scripts/0325-publish.R` among them, whose constant names the
-evidence version every threshold and grade row carries (the 2026-12-27 pass). Move 76 (#531) is best landed before this
+evidence version every threshold and grade row carries (the 2026-12-27 pass). The commands that give `HAULS=recorded` for
+the published build go wrong at the same moment, three of them in error messages. `git grep -n 'HAULS=recorded'` finds them,
+among others that stay true: on 2026-12-27 in `scripts/0230-fdis-load.R`, `scripts/0240-fdis-evidence.R`,
+`scripts/README.md`, `data-raw/fdis_downstream_end_check.R` and `CLAUDE.md`. Move 76 (#531) is best landed before this
 batch's comparison and move 77 (#530) before its write-up, an order of preference and not a wait.
 """)
 
@@ -98,7 +101,8 @@ replace("batch 46's Touches",
 """,
         """`vignettes/tuning-stream-splits.Rmd`, `README.md`, `research/habitat_thresholds_tuned.md`,
 `research/rainbow_rearing_tuned.md`, `scripts/0299-fdis-publish.R`, `inst/method/pipeline.csv`, `data/fdis_README.md`,
-`research/fdis_export.md`, `scripts/0325-publish.R`, `inst/receipt/fdis.yaml`, `scripts/README.md`, `CLAUDE.md`
+`research/fdis_export.md`, `scripts/0325-publish.R`, `inst/receipt/fdis.yaml`, `scripts/README.md`, `CLAUDE.md`,
+`scripts/0230-fdis-load.R`, `scripts/0240-fdis-evidence.R`, `data-raw/fdis_downstream_end_check.R`
 """)
 
 replace("the last pass's fold and the new sections",
@@ -132,12 +136,14 @@ the same arguments, and raise the `fresh (>=)` floor in `DESCRIPTION` to 0.62.0.
 fits the connectivity call in the same file. It does: in fresh 0.60.0 and later `.frs_run_connectivity()` only passes its
 seven arguments to `fresh::frs_habitat_connect()` (read 2026-12-27 at 0.60.0, 0.62.0 and 0.67.0), so that call changes too,
 with the help text, `CLAUDE.md` and `research/database_builds.md` where they name the internal. The frozen
-`scripts/0298-ch-rule-compare.R` keeps its call, and `data-raw/walk_bank_check.R`'s internal has no export. Proof: the
-near-river pairs for `"cw"` and `"mad"` on link's `default` rules are `identical()` from the internal and the export,
-compared once and logged, and `data-raw/compare_fresh_check.R` gives the tracked km again (it took 0.1 minutes on
-2026-12-20, on fresh 0.61.2, and needs a database holding the published build). The committed test pins the pairs'
-values and never names the internal, since fresh's open issue on the fold waits until this repo's default branch stops
-taking it. Both proofs need fresh 0.62.0 or later: install it in a library of the move's own (`R_LIBS`), because fresh
+`scripts/0298-ch-rule-compare.R` keeps its call, and `data-raw/walk_bank_check.R`'s internal has no export. Proof:
+`data-raw/compare_fresh_check.R` gives the tracked km again (it took 0.1 minutes on 2026-12-20, on fresh 0.61.2, and needs a
+database holding the published build), which covers the connectivity call and the `"cw"` pair. No group is on `"mad"` at the
+link commit that check reads, so a test covers that pair: the two calls move into a small helper of this package, and the
+test pins what it returns for each model (chinook's channel width 15 and discharge 3, each within 1,000 m, on a fixture
+copied from link's `default` rules, since link is no dependency of this package), so a wrong or swapped model fails. The export only checks `models` and then calls the internal, so comparing the
+two proves nothing. The test never names the internal, since fresh's open issue on the fold waits until this repo's
+default branch stops taking it. Both proofs need fresh 0.62.0 or later: install it in a library of the move's own (`R_LIBS`), because fresh
 0.67.0 breaks link 0.56.0 to 0.115.0, and a shared library can hold one of those. Once the move merges, the function stops
 on any library whose fresh is older than 0.62.0, and as fresh is in `Suggests` and the function checks only that it is
 installed, the raised floor does not say why. So the function checks the version too, and the move's report says what a

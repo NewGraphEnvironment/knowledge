@@ -109,3 +109,7 @@ mandate; the merge stays with me.
 - Review round 2: two findings, both fixed, neither inside round 1's fix. Batch 94's proof could not fail (the allowance is keyed on
   the file's path, so a copy tests nothing), and batch 95's swap in `research/database_builds.md` would have credited fresh 0.42.0
   with a function it lacks.
+- Review round 3: two findings, both fixed, neither inside an earlier round's fix. Batch 46 left out the commands that give
+  `HAULS=recorded` for the published build, found by searching for the setting, so its Touches line gains three more files
+  (eleven in all). Batch 95's comparison of the internal with the export could not fail, since the export calls the internal; a
+  test pinning a helper's values takes its place.
