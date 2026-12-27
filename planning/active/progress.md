@@ -93,3 +93,14 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Build, 2026-12-27
+
+- Resumed 03:07 UTC: no plan file had moved on `main`, no open decision, no answer to record.
+- The go: 55 open against 55 frozen. One line, #531 edited at 03:06 UTC: its body gained the pointer to fresh's open issue on the
+  fold, which this plan's edit was to add. The waits, the pull requests, fresh's version and the six flagged research files read as
+  the report has them, so the edit script needed no fix.
+- `planning/backlog.md` written from `backlog_edits.py` (10 edits). Coverage 55 of 55, ticks and models clean, the scan clean, one
+  new clash (moves 65 and 77), no `UNKNOWN`.
+- Seven issue bodies edited: #491 (its batch section from the file; the FDIS build's steps and the decision under headings of their
+  own), #537, #531, #530, #322, #70, #303. #322's row on #70 now waits on #530 in the form the track reader parses.

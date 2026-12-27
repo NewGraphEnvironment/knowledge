@@ -119,20 +119,20 @@ public repo: the file and the issue bodies will be scanned before writing.
 
 ## Phase 1: Write the pass
 
-- [ ] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there
-- [ ] `/backlog-sweep` step 0 again; write `findings.md`'s `## Frozen set` to the git directory's frozen list every time,
+- [x] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there
+- [x] `/backlog-sweep` step 0 again; write `findings.md`'s `## Frozen set` to the git directory's frozen list every time,
   replacing whatever is there, and refuse when that section is missing or empty
-- [ ] `/backlog-sweep` step 5, with this issue exempt (539): `planning/active/backlog_edits.py` makes the draft from `main`'s
+- [x] `/backlog-sweep` step 5, with this issue exempt (539): `planning/active/backlog_edits.py` makes the draft from `main`'s
   file. Apply each line the go prints as step 5 says, and read again whatever the pass states as of its date (#429, #162,
   claimed moves, open pull requests, fresh's version). Make each fix in `backlog_edits.py`, not in the draft, which a
   restarted build makes again (Plan review). Then the draft is the file, and the coverage check passes
-- [ ] Step 6: the scan over the file. No umbrella body is drafted (`UMBRELLAS=0`)
-- [ ] Step 7: nothing to file and no closure to comment. The tick check on a copy, the lanes check, the model check
-- [ ] Step 7's body block for move 65 (#491), so its members table loses #520 and its Touches line matches. Its batch section
+- [x] Step 6: the scan over the file. No umbrella body is drafted (`UMBRELLAS=0`)
+- [x] Step 7: nothing to file and no closure to comment. The tick check on a copy, the lanes check, the model check
+- [x] Step 7's body block for move 65 (#491), so its members table loses #520 and its Touches line matches. Its batch section
   also holds text the file does not: "The FDIS build it reads" with three unticked steps, and "Decided". Move both under
   headings of their own first, word for word, and take out the paragraph on #520, which the file now carries. The block
   adds a line on what the move waits on, so trim the opening paragraph's older account of the waits (Plan review)
-- [ ] Edit six issue bodies, each scanned first: #537 (move 75; the allowance is the whole run of characters), #531 (move 76; the
+- [x] Edit six issue bodies, each scanned first: #537 (move 75; the allowance is the whole run of characters), #531 (move 76; the
   connectivity call is in, and why; the fresh issue it names has closed, so name the open one that waits on it), #530 (move
   77; before #322 and move 65), #322 (its order line names move 77 in place of the merged moves), #70 (its #322 row, the
   same) and #303 (its item on #520, which has closed) (Plan review)
