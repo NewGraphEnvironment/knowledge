@@ -106,3 +106,6 @@ mandate; the merge stays with me.
   own), #537, #531, #530, #322, #70, #303. #322's row on #70 now waits on #530 in the form the track reader parses.
 - Review round 1: one finding, fixed. Batch 95 and #531 said to leave the shared library alone and not what the merge then needs of
   it: a fresh older than 0.62.0 stops `knw_compare_rules()`.
+- Review round 2: two findings, both fixed, neither inside round 1's fix. Batch 94's proof could not fail (the allowance is keyed on
+  the file's path, so a copy tests nothing), and batch 95's swap in `research/database_builds.md` would have credited fresh 0.42.0
+  with a function it lacks.

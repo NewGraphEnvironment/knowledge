@@ -2225,7 +2225,8 @@ lines of `.gitleaks.toml`, each the secret scanner's own pattern for a value to 
 to `ALLOWED` in the script, as a (file, text) pair. The text has to be the whole run of characters the script's `token()`
 reads around the match, which is the same on all three lines (read 2026-12-27): the matched scheme alone would also pass a
 real reference anywhere in that file. Proof: the mode exits 0 on the tree, and a made-up reference added to another line of
-a copy of the file still shows. The file is copied from a template shared by our repositories, so the plan checks that the
+that file, at its own path in a scratch clone, still shows: the allowance is keyed on the path, so a copy under another
+name would show it whatever the allowed text. The file is copied from a template shared by our repositories, so the plan checks that the
 template's current copy holds the same run of characters. The move is its own umbrella: one issue, no umbrella filed.
 Members: #537.
 
@@ -2252,7 +2253,8 @@ on any library whose fresh is older than 0.62.0, and as fresh is in `Suggests` a
 installed, the raised floor does not say why. So the function checks the version too, and the move's report says what a
 shared library then needs: fresh 0.62.0 to 0.66.0, which still hold the internal those link releases take, or 0.67.0 with
 link 0.115.1 or later. `research/database_builds.md` is 40
-words under its length limit, so its sentence is swapped, not added to. #101 (parked, on the speed track) also edits
+words under its length limit, so its sentence is reworded, not added to, and its version goes or changes with the name:
+it credits fresh 0.42.0, and `frs_habitat_connect()` is exported only from 0.59.0. #101 (parked, on the speed track) also edits
 `R/compare_rules.R`: whichever merges second brings `main` in. Best landed before move 65's comparison, an order of
 preference and not a wait. The move is its own umbrella: one issue, no umbrella filed. Members: #531.
 
