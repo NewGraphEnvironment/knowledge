@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.23.3
 
 * The review map's first grades are made (#302): `link`'s tuned build of the Morice, Bulkley, Pine and Seton, graded with the published curves for bull trout rearing and spawning and for chinook, grayling and steelhead rearing (58,816 km, a stream counted once for each). No species, stage and group moves by more than 0.016 in its mean grade from the published ones. The set is at a private address, for `link`'s map layers to read. `research/review_grades.md` has the tables, what `link` draws of each rule, and the limits. No published definition or grade changes.
 
