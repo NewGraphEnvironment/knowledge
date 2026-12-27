@@ -63,14 +63,14 @@ No one approved this plan in the pane; these are mechanism choices made while dr
 - [x] `/code-check branch`, `python3 data-raw/public_sweep.py tree` and `commits`. Known
       hits: three in `.gitleaks.toml` (lines 28, 46 and 64) from `tree`, which backlog move 75 is for, and none from
       `commits`; anything else is new
-- [ ] Archive, then the pull request, with `Relates to #301` and `Bump: none`
+- [x] Archive, then the pull request, with `Relates to #301` and `Bump: none`
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the suite runs once in CI)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [ ] Tests pass (no code changes, so not run here; the pull request's checks run the suite)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How each change is proved: the Members table is read back in order after the edit, with each row's wait; the body is
 compared before and after; the backlog edit is one sentence, read in the diff.
