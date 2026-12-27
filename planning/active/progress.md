@@ -100,3 +100,8 @@ built on 2026-12-27 by the plan session: PLAN-GATE pass 537-public-sweep-py-tree
   exit 1; with the entry removed, lines 28, 46 and 64 reported again; under a control allowance of the bare matched
   scheme, the planted new-line reference passed, so the cases can tell the two allowances apart.
 - The template: the file's runs equal the allowance, and each of the two template copies holds it on three lines.
+
+## Review, 2026-12-27
+
+- After the Phase 1 commit (`3cb151af`), `tree` and `commits` both exit 0.
+- `/code-check branch`: three rounds, each clean, no fixes.

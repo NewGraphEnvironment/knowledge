@@ -33,7 +33,7 @@ agent on 2026-12-27.
       `gh repo list --json name,isTemplate`, take each flagged one that has a `.gitleaks.toml`, and count the run
       `token()` returns with `grep -cF` (three lines in each when planned, 2026-12-27). Keep their names out of this
       repository.
-- [ ] After committing, `python3 -I data-raw/public_sweep.py tree` exits 0 again (it reads tracked files only).
+- [x] After committing, `python3 -I data-raw/public_sweep.py tree` exits 0 again (it reads tracked files only).
 - [ ] After the last commit, the archive commit included, `python3 -I data-raw/public_sweep.py commits` exits 0. The
       other modes read no `ALLOWED`, so commit messages and pull request text describe the match in words.
 - [ ] Before opening the pull request, the script's `RX` patterns run over the drafted title and body match nothing
@@ -41,9 +41,9 @@ agent on 2026-12-27.
 
 ## Validation
 
-- [ ] Tests pass (the proofs above; no R code changes)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (the proofs above; no R code changes)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification: the `tree` mode's exit status and hit lines, before (three hits) and after (none), and the scratch-clone
