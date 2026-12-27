@@ -39,7 +39,7 @@ No one approved this plan in the pane; these are mechanism choices made while dr
 
 - [x] Read #301's body again, and check whether link's GeoParquet has been claimed or closed since; if it has, the rows
       below say so
-- [x] #301's Members row for #302: "closed 2026-12-26 by PR #538" (Vancouver date) in place of "its pull request closes it"
+- [x] #301's Members row for #302: "closed 2026-12-27 by PR #538" (UTC, as the other rows) in place of "its pull request closes it"
 - [x] #301's Members table, directly after the row for link's GeoParquet, a row of three cells (the review gave the exact
       form, since a sentence in the last cell cannot be read and would stop the order later):
       1. `to file: the review map's tiles`, with no issue number or link in it
