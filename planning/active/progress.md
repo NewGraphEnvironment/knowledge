@@ -113,3 +113,6 @@ mandate; the merge stays with me.
   `HAULS=recorded` for the published build, found by searching for the setting, so its Touches line gains three more files
   (eleven in all). Batch 95's comparison of the internal with the export could not fail, since the export calls the internal; a
   test pinning a helper's values takes its place.
+- Review round 4: one finding, inside round 3's fix: the test's fixture was said to come from link's rules, and the pair is in its
+  thresholds table. Fixed. The loop therefore ends on an enumeration: round 5 gives a verdict on every sentence the pass wrote in
+  `planning/backlog.md` and the seven issue bodies, split by script.

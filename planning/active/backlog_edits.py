@@ -140,8 +140,10 @@ with the help text, `CLAUDE.md` and `research/database_builds.md` where they nam
 `data-raw/compare_fresh_check.R` gives the tracked km again (it took 0.1 minutes on 2026-12-20, on fresh 0.61.2, and needs a
 database holding the published build), which covers the connectivity call and the `"cw"` pair. No group is on `"mad"` at the
 link commit that check reads, so a test covers that pair: the two calls move into a small helper of this package, and the
-test pins what it returns for each model (chinook's channel width 15 and discharge 3, each within 1,000 m, on a fixture
-copied from link's `default` rules, since link is no dependency of this package), so a wrong or swapped model fails. The export only checks `models` and then calls the internal, so comparing the
+test pins what it returns for each model (chinook's channel width 15 and discharge 3, each within 1,000 m), so a wrong
+or swapped model fails. Its fixture is a copy of chinook's rules and of chinook's row of `parameters_habitat_thresholds.csv`
+from link's `default` (link is no dependency of this package): the pair is in that row, and the rules inherit it. A pair
+written on a rule reads the same under both models, so it would test nothing. The export only checks `models` and then calls the internal, so comparing the
 two proves nothing. The test never names the internal, since fresh's open issue on the fold waits until this repo's
 default branch stops taking it. Both proofs need fresh 0.62.0 or later: install it in a library of the move's own (`R_LIBS`), because fresh
 0.67.0 breaks link 0.56.0 to 0.115.0, and a shared library can hold one of those. Once the move merges, the function stops
