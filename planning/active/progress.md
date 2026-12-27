@@ -92,3 +92,12 @@ mandate; the merge stays with me.
 ```
 
 built on 2026-12-27 by the plan session: PLAN-GATE pass 301-tiles-row-after-the-habitat-layer base=main sha=cd5d903267a6ca907cad77b0e657bda10515dd00 n=301
+
+## Phase 1 (2026-12-27)
+
+- link's GeoParquet issue read again: open, unclaimed, no comments, no open pull request in link; #301's body was as planned.
+- #301's body edited in three places: the row for #302, the new row for the tiles, the tiles entry under "To file when
+  reached". Read back from GitHub: those 5 lines, and a blank line at the very end.
+- The order still gives link's GeoParquet next, the tiles row directly after it as one that names no issue, and its
+  waits-on cell reads on its own as that issue merged.
+- The backlog's habitat-map sentence says the same.

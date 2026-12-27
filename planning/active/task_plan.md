@@ -37,25 +37,25 @@ No one approved this plan in the pane; these are mechanism choices made while dr
 
 ## Phase 1: The umbrella's record
 
-- [ ] Read #301's body again, and check whether link's GeoParquet has been claimed or closed since; if it has, the rows
+- [x] Read #301's body again, and check whether link's GeoParquet has been claimed or closed since; if it has, the rows
       below say so
-- [ ] #301's Members row for #302: "closed 2026-12-26 by PR #538" (Vancouver date) in place of "its pull request closes it"
-- [ ] #301's Members table, directly after the row for link's GeoParquet, a row of three cells (the review gave the exact
+- [x] #301's Members row for #302: "closed 2026-12-26 by PR #538" (Vancouver date) in place of "its pull request closes it"
+- [x] #301's Members table, directly after the row for link's GeoParquet, a row of three cells (the review gave the exact
       form, since a sentence in the last cell cannot be read and would stop the order later):
       1. `to file: the review map's tiles`, with no issue number or link in it
       2. the piece, pointing to "To file when reached", and saying that the tiles issue's number replaces this row's first
          cell when it is filed, so no second row is added
       3. the full reference of link's GeoParquet issue (owner, repository and number) followed by `merged`, and nothing else
-- [ ] #301's "To file when reached", the tiles entry. Reword its source, "from link's habitat export once #302's grades are in
+- [x] #301's "To file when reached", the tiles entry. Reword its source, "from link's habitat export once #302's grades are in
       it", to link's habitat GeoParquet, which carries #302's grades. Add what the issue must ask for: for each species and
       stage the grade, its status and what link draws of its rule (the owner's answer of 2026-12-26); that link's current
       tile contract has no column for them, and which form the new one takes is link's to decide; private, as the grades
       are; and the limits a reader needs beside the grades, by pointing at `research/review_grades.md`
-- [ ] Read the table back three ways: the next member is still link's GeoParquet; the new row reads as naming no issue,
+- [x] Read the table back three ways: the next member is still link's GeoParquet; the new row reads as naming no issue,
       directly after it; and the new row's waits-on cell, read on its own by the same reader, gives link's GeoParquet issue
       merged. The first two pass with a broken cell, so the third is the check. Then compare the body before and after:
       only these three places moved
-- [ ] `planning/backlog.md`'s habitat-map track sentence: #302 closed with PR #538, and the tiles have a row in #301 that
+- [x] `planning/backlog.md`'s habitat-map track sentence: #302 closed with PR #538, and the tiles have a row in #301 that
       waits on link's GeoParquet. Merge `main` in first, since other moves edit the file
 
 ## Phase 2: Close out
