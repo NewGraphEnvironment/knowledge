@@ -97,7 +97,15 @@ built on 2026-12-27 by the plan session: PLAN-GATE pass 301-tiles-row-after-the-
 
 - link's GeoParquet issue read again: open, unclaimed, no comments, no open pull request in link; #301's body was as planned.
 - #301's body edited in three places: the row for #302, the new row for the tiles, the tiles entry under "To file when
-  reached". Read back from GitHub: those 5 lines, and a blank line at the very end.
+  reached". Read back from GitHub: those lines and no other
+  text; the empty lines at the end of the body went with the second edit.
 - The order still gives link's GeoParquet next, the tiles row directly after it as one that names no issue, and its
   waits-on cell reads on its own as that issue merged.
 - The backlog's habitat-map sentence says the same.
+
+## Review (2026-12-27)
+
+- Round 1: one finding, the closing date of #302 given in Vancouver time where the other rows are in UTC. Fixed in #301's
+  body and in the plan.
+- Round 2: clean. Its prepared inputs were cut short by the session's own command, so the reviewer took the diff from git
+  and the checklists from round 1's copies.
