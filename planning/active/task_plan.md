@@ -136,17 +136,17 @@ public repo: the file and the issue bodies will be scanned before writing.
   connectivity call is in, and why; the fresh issue it names has closed, so name the open one that waits on it), #530 (move
   77; before #322 and move 65), #322 (its order line names move 77 in place of the merged moves), #70 (its #322 row, the
   same) and #303 (its item on #520, which has closed) (Plan review)
-- [ ] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's
+- [x] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's
   re-read (`MODE=round`), applying each new line before the round reads
-- [ ] Step 8 on this branch, never the default branch: open any move whose pull request has merged, then commit
+- [x] Step 8 on this branch, never the default branch: open any move whose pull request has merged, then commit
   `planning/backlog.md` ("Backlog pass: 3 moves, 3 batches, 0 closures"); the re-read with `MODE=push` before each push
 - [ ] `/planning-archive`, then the push re-read over the archived `findings.md`, then `/gh-pr-push`, the PR body carrying
   `Closes #539` outside any code span
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the coverage, tick, lanes and model checks of steps 5 and 7 are the tests)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] Tests pass (no code changes; the coverage, tick, lanes and model checks of steps 5 and 7 are the tests)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 

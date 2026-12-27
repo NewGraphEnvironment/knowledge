@@ -116,3 +116,4 @@ mandate; the merge stays with me.
 - Review round 4: one finding, inside round 3's fix: the test's fixture was said to come from link's rules, and the pair is in its
   thresholds table. Fixed. The loop therefore ends on an enumeration: round 5 gives a verdict on every sentence the pass wrote in
   `planning/backlog.md` and the seven issue bodies, split by script.
+- Review round 5, the enumeration: all 200 rows of the set have a verdict and none is false. The five rounds found 1, 2, 2, 1 and 0.
