@@ -137,7 +137,11 @@ compared once and logged, and `data-raw/compare_fresh_check.R` gives the tracked
 2026-12-20, on fresh 0.61.2, and needs a database holding the published build). The committed test pins the pairs'
 values and never names the internal, since fresh's open issue on the fold waits until this repo's default branch stops
 taking it. Both proofs need fresh 0.62.0 or later: install it in a library of the move's own (`R_LIBS`), because fresh
-0.67.0 breaks link 0.56.0 to 0.115.0, and a shared library can hold one of those. `research/database_builds.md` is 40
+0.67.0 breaks link 0.56.0 to 0.115.0, and a shared library can hold one of those. Once the move merges, the function stops
+on any library whose fresh is older than 0.62.0, and as fresh is in `Suggests` and the function checks only that it is
+installed, the raised floor does not say why. So the function checks the version too, and the move's report says what a
+shared library then needs: fresh 0.62.0 to 0.66.0, which still hold the internal those link releases take, or 0.67.0 with
+link 0.115.1 or later. `research/database_builds.md` is 40
 words under its length limit, so its sentence is swapped, not added to. #101 (parked, on the speed track) also edits
 `R/compare_rules.R`: whichever merges second brings `main` in. Best landed before move 65's comparison, an order of
 preference and not a wait. The move is its own umbrella: one issue, no umbrella filed. Members: #531.

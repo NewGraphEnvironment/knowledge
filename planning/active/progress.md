@@ -104,3 +104,5 @@ mandate; the merge stays with me.
   new clash (moves 65 and 77), no `UNKNOWN`.
 - Seven issue bodies edited: #491 (its batch section from the file; the FDIS build's steps and the decision under headings of their
   own), #537, #531, #530, #322, #70, #303. #322's row on #70 now waits on #530 in the form the track reader parses.
+- Review round 1: one finding, fixed. Batch 95 and #531 said to leave the shared library alone and not what the merge then needs of
+  it: a fresh older than 0.62.0 stops `knw_compare_rules()`.
