@@ -60,7 +60,7 @@ No one approved this plan in the pane; these are mechanism choices made while dr
 
 ## Phase 2: Close out
 
-- [ ] `/code-check branch`, `python3 data-raw/public_sweep.py tree` and `commits`. Known
+- [x] `/code-check branch`, `python3 data-raw/public_sweep.py tree` and `commits`. Known
       hits: three in `.gitleaks.toml` (lines 28, 46 and 64) from `tree`, which backlog move 75 is for, and none from
       `commits`; anything else is new
 - [ ] Archive, then the pull request, with `Relates to #301` and `Bump: none`

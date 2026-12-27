@@ -109,3 +109,5 @@ built on 2026-12-27 by the plan session: PLAN-GATE pass 301-tiles-row-after-the-
   body and in the plan.
 - Round 2: clean. Its prepared inputs were cut short by the session's own command, so the reviewer took the diff from git
   and the checklists from round 1's copies.
+- Round 3: clean, every date, count, state and reference in the changed sentences read against its source. The loop ended
+  there: no round found a defect inside an earlier fix.
