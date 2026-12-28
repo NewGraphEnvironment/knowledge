@@ -125,12 +125,7 @@ knw_compare_rules <- function(connector, schema, species, stage, tuned, groups, 
   chk::chk_string(tuned_as)
   chk::chk_whole_number(workers)
   chk::chk_gt(workers, 0)
-  # fresh is in Suggests, and an older one lacks frs_near_river_specs(), so it is held to its version here (#531)
-  have <- .knw_fresh_version()
-  if (is.null(have) || have < "0.62.0") {
-    stop("knw_compare_rules() needs fresh 0.62.0 or later; ",
-         if (is.null(have)) "it is not installed" else paste("the one installed is", have), call. = FALSE)
-  }
+  .knw_fresh_check()
   sp <- toupper(species)
   s <- tolower(species)
   log <- character()
@@ -697,6 +692,17 @@ knw_compare_rules <- function(connector, schema, species, stage, tuned, groups, 
 # The installed fresh's version, or NULL where there is none
 .knw_fresh_version <- function() {
   if (requireNamespace("fresh", quietly = TRUE)) utils::packageVersion("fresh")
+}
+
+# fresh is in Suggests, and an older one lacks frs_near_river_specs(), so the comparison holds it to its version
+# (#531). scripts/0330-compare.R calls this too, before it removes an earlier pass's tables
+.knw_fresh_check <- function() {
+  have <- .knw_fresh_version()
+  if (is.null(have) || have < "0.62.0") {
+    stop("knw_compare_rules() needs fresh 0.62.0 or later; ",
+         if (is.null(have)) "it is not installed" else paste("the one installed is", have), call. = FALSE)
+  }
+  invisible(have)
 }
 
 # The near-river pairs a species' rules resolve to under each size model, by fresh's own resolver, so the walk is the

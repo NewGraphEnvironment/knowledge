@@ -117,3 +117,8 @@ mandate; the merge stays with me.
   build and the cut-points stage, none here). Lint per file against `origin/main`: two new, one long comment in the
   check script (shortened after the runs, a comment only) and the fixture script's filename header, which the
   `data-raw/` scripts carry
+- `/code-check branch`: round 1 clean. Round 2 found that `scripts/0330-compare.R` removes a candidate run's earlier
+  tables before `knw_compare_rules()` can refuse an old fresh. The check is now `.knw_fresh_check()`, which `0330`
+  calls before removing anything on a full comparison. Run on the shared 0.61.2: a full comparison stops on the fresh
+  floor, `STAGE=floodplain` gets past it; on 0.62.0 a full comparison gets past it. `0322` also calls the comparison
+  and was left: it removes nothing first, and what it writes before is tracked
