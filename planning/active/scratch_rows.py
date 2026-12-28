@@ -5,31 +5,32 @@ P = "data/literature_evidence.csv"
 s = open(P, newline="", encoding="utf-8").read()
 rows = list(csv.reader(io.StringIO(s))); H = rows[0]
 assert len(rows) - 1 == 1310, len(rows)
-def sub(old, new):
-    global s
-    assert s.count(old) == 1, (s.count(old), old)
-    s = s.replace(old, new)
+lines = s.split("\n")
+if lines[-1] == "": lines.pop()
+assert len(lines) == len(rows)          # one line per row
+def enc(r):
+    b = io.StringIO(); csv.writer(b, lineterminator="").writerow(r); return b.getvalue()
+def edit(n, col, old, new):
+    """data row n: replace old by new in one cell, and write that line alone again"""
+    r = rows[n]; j = H.index(col)
+    assert r[j].count(old) == 1, (n, col, r[j])
+    r[j] = r[j].replace(old, new); lines[n] = enc(r)
 # corrections (#544), each probed in the PDF
-sub("Network trim from juvenile occurrence, applied to BT and cutthroat trout together. Closest literature number to the current 10.49 %.",
+edit(95, "note", "Network trim from juvenile occurrence, applied to BT and cutthroat trout together. Closest literature number to the current 10.49 %.",
     "A cut in the stream network, from where BT and cutthroat trout were recorded together, not a test of where juvenile BT stop. Appendix S1 Fig. 1 plots the juvenile sites (data row 487).")
-i99 = "found bull trout in reaches with gradients up to 23 percent"
-line = [l for l in s.split("\n") if i99 in l]; assert len(line) == 1
-assert line[0].count("Not in link#284.") == 1
-s = s.replace(line[0], line[0].replace("Not in link#284.", "Relayed by Trotter, who gives no life stage or size. Not in link#284."))
-sub("Juvenile occurrence within cold-water patches.",
+edit(99, "note", "Not in link#284.", "Relayed by Trotter, who gives no life stage or size. Not in link#284.")
+edit(105, "note", "Juvenile occurrence within cold-water patches.",
     "Occurrence of any bull trout in reaches within occupied cold-water patches, not of juveniles alone. The original is data row 1317.")
-line = [l for l in s.split("\n") if "it is often believed that bull trout select larger habitats" in l]; assert len(line) == 1
-assert line[0].count("Dunham and Rieman 1999") == 1
-s = s.replace(line[0], line[0].replace("Dunham and Rieman 1999", "Dunham and Rieman 1999; Zurstadt 2000"))
-sub("Mean August (summer) flow, not mean annual discharge", "Average summer flow from a hydrologic model (p. 2542), not mean annual discharge")
-sub("The only fitted graded effect of gradient on BT occurrence in the store.",
+edit(106, "cited_source", "Dunham and Rieman 1999", "Dunham and Rieman 1999; Zurstadt 2000")
+edit(122, "note", "Mean August (summer) flow, not mean annual discharge", "Average summer flow from a hydrologic model (p. 2542), not mean annual discharge")
+edit(482, "note", "The only fitted graded effect of gradient on BT occurrence in the store.",
     "Fitted effects of reach gradient on BT occurrence are data rows 1313 (Bitterroot, Montana) and 1325 (Glacier National Park).")
-sub("is about 0.63 at 6 %, 0.84 at 9 % and 0.95 at 12 % reach slope.",
+edit(487, "note", "is about 0.63 at 6 %, 0.84 at 9 % and 0.95 at 12 % reach slope.",
     "is about 0.63 at 6 %, 0.84 at 9 %, 0.95 at 12 % and 0.98 at 15 % reach slope, where the figure ends: so about 2 % of juvenile BT sites are steeper than the 15 % cut, against the <1 % the paper gives for the species' records (data row 95).")
-sub("and a macroreach model in which gradient was a candidate and not selected (Porter 2008 Table 3.15).",
+edit(486, "note", "and a macroreach model in which gradient was a candidate and not selected (Porter 2008 Table 3.15).",
     "and a macroreach model in which gradient was a candidate and not selected (Porter 2008 Table 3.15). Since #544, two studies this search did not read fit presence and absence on reach gradient (data rows 1313 and 1325).")
 old124 = "Same search as spawn_mad_min. The only bull trout flow cut-off found is Isaak et al. 2015's summer flow <0.0057 m3/s (row above), which is not mean annual discharge."
-sub(old124, "Same search as spawn_mad_min, and #544's (2026-12-28): the bull_trout and habitat_modelling stores, the text of the 173 PDFs in species/bull_trout (three passages give a tributary's or a model's mean annual discharge, none a limit), and web searches for a bull trout rearing limit in mean annual discharge. The only bull trout flow cut-off found is Isaak et al. 2015's summer flow <0.0057 m3/s (data row 122), which is not mean annual discharge.")
+edit(124, "note", old124, "Same search as spawn_mad_min, and #544's (2026-12-28): the bull_trout and habitat_modelling stores, the text of the 173 PDFs in species/bull_trout (three passages give a tributary's or a model's mean annual discharge, none a limit), and web searches for a bull trout rearing limit in mean annual discharge. The only bull trout flow cut-off found is Isaak et al. 2015's summer flow <0.0057 m3/s (data row 122), which is not mean annual discharge.")
 def row(**k):
     r = {c: "" for c in H}; r.update(species_code="BT", life_stage="rearing", quote_source="text", scale="reach"); k["citation" + "_key"] = k.pop("cite"); r.update(k)
     assert set(r) == set(H), set(r) - set(H); return [r[c] for c in H]
@@ -59,7 +60,7 @@ new = [
  row(**W, bound="min", value_min="2", unit="m wetted", kind="dist", region=BOISE, cite=DR, page="651", quote_source="ocr",
      quote="Bull trout were found only in streams >2 m in width, even with free access to many smaller habitats within occupied patches",
      note="The original behind data row 105. Wetted width at late-summer base flow, averaged over a reach (p. 646). Any bull trout, not juveniles alone. The text layer reads '>' as '.', so the quote is checked against OCR."),
- row(**G, bound="range", value_max="14", kind="dist", region=BOISE, cite=RM, page="292",
+ row(**G, bound="max", value_max="14", kind="max_obs", region=BOISE, cite=RM, page="292",
      quote="mean gradients ranged from less than 1% to nearly 14% ... We found bull trout throughout the range of gradients",
      note="Mean gradient of the reaches sampled (within occupied patches, 29 of 48 held bull trout, p. 291); 'nearly 14%' is the steepest sampled, not a limit. Gradient was not significant in any reach-scale analysis. Hagen 2008 cites this paper for a 10 % limit (data row 1321), which it does not state. Bull trout of any size (p. 289)."),
  row(**W, bound="min", value_min="2", unit="m wetted", kind="dist", region=BOISE, cite=RM, page="292",
@@ -95,7 +96,7 @@ new = [
      note="The bull trout half of data row 1306. The 2 to 4 % is the B3 channel type's gradient class, not measured site gradients, and 'ideal' is the author's judgement."),
 ]
 assert len(new) == 19
-if not s.endswith("\n"): s += "\n"
-b = io.StringIO(); csv.writer(b, lineterminator="\n").writerows(new); s += b.getvalue()
-open(P, "w", newline="", encoding="utf-8").write(s)
+lines += [enc(r) for r in new]
+s = "\n".join(lines) + "\n"
 r = list(csv.reader(io.StringIO(s))); print(len(r) - 1); assert all(len(x) == len(H) for x in r)
+open(P, "w", newline="", encoding="utf-8").write(s)

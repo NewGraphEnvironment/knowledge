@@ -1,17 +1,18 @@
 # Habitat literature: what the sources say about CH and BT thresholds
 
 **Verified:** 2026-12-05, re-read against the 1,304 rows of `data/literature_evidence.csv` (#311; first written
-2026-09-30); "Chinook's baselines" 2026-12-05 (#331), link's values in it 2026-12-19 (#462) · **Issues:** #19 (this);
-input to NewGraphEnvironment/link#284; #331 (chinook's baselines); #462 · **Produced by:**
+2026-09-30); "Chinook's baselines" 2026-12-05 (#331), link's values in it 2026-12-19 (#462); "Bull trout rearing's baselines" 2026-12-28 (#544), when the table held 1,329 rows · **Issues:** #19 (this);
+input to NewGraphEnvironment/link#284; #331 (chinook's baselines); #462; #544 (bull trout rearing's) · **Produced by:**
 `data/literature_evidence.csv`, gated by `scripts/0280-literature-verify.R`: the 2026-12-01 run
 (`scripts/logs/habitat/20261201_literature_verify.csv`) found each of the 1,244 quotes in its PDF (1,237 rows) or, for 7
 abstract-only rows, in the Zotero item's abstract and passed the other 60 `none` rows; the 2026-12-05 run
 (`20261205_literature_verify.csv`), after #331's corrections, found the same. The chinook section's retune is
-`scripts/logs/habitat/20261205_baseline_repick-CH_rear.*` and `20261205_tune_*-ch-*`. Sources are in the group library's `Fisheries/habitat_modelling` collection (`scripts/0270`)
+`scripts/logs/habitat/20261205_baseline_repick-CH_rear.*` and `20261205_tune_*-ch-*`, bull trout's `20261228_baseline_repick-BT_rear.*` and
+`20261228_tune_*-bt-*`. Sources are in the group library's `Fisheries/habitat_modelling` collection (`scripts/0270`)
 and the `habitat_modelling` store.
 
 **Scope.** This file's conclusions are about CH and BT, the two species link's parameters first needed sources for.
-The evidence table itself has since grown to 17 species codes (CH 296 rows, BT 183, CO 171, ST 163, GR 145, RB 88, WCT 64
+The evidence table itself has since grown to 17 species codes (CH 297 rows, BT 202, CO 174, ST 163, GR 145, RB 88, WCT 66
 and fewer for the rest) and to temperature, flow, depth, velocity, fish length, groundwater, timing and passage
 variables. What each of those says is in its own file: `thermal_requirements.md`, `flow_requirements.md`,
 `access_gradients.md`, the bull trout, grayling and coho life history files (`bull_trout_forms.md`, `grayling_forms.md`
@@ -152,6 +153,68 @@ verbatim on its page; the fields were corrected in place where they said more or
   wholly under 3 %; Sheer's Bartz table (rows 237, 239) gives equations for three classes only; Cooney & Holzer's 3.8 m
   bankfull is steelhead's (row 58); and smaller fixes on rows 12, 57, 117 and 120.
 
+## Bull trout rearing's baselines: what we propose, and what the retune shows
+
+*Checked 2026-12-28 (#544), on link v0.117.1 and the published tuning run (`20261103_0838`, link's minimal network).*
+
+**What link holds.** For where bull trout rear, link's `default` holds three numbers: streams no steeper than 10.49 %, at
+least 1.5 m wide, and, where a group is sized by flow, with a mean annual discharge (MAD) of at least 0.021 m³/s. The
+tuning starts from these numbers, and on the network we publish from, that start chose two parts of the published rule
+(`baseline_anchoring.md`).
+
+**What we asked.** Can each number rest on the literature, and does starting from better ones change what the tuning
+picks? Standing and purpose mean what they do for chinook, above.
+
+**What we propose** (each a row of `inst/method/baselines.csv`):
+
+| number | link's | baseline | standing | the evidence, for and against |
+|---|---|---|---|---|
+| gradient max | 10.49 % | **15 %** | grounded | for: Isaak et al. cut their stream network at 15 % (row 95), and bull trout were found to 14.5 % in the Morice (row 190) and 15.6 % in Montana (row 1312); against, lower: about 95 % of Isaak's juvenile sites are at 12 % or less (row 487), and adfluvial production in the Arrow Lakes tributaries is put at 7 % or less (row 1323); against, higher: 20 % in Washington's manual (row 1324) and sightings to 30 % (rows 98, 99, 1156) |
+| channel width min | 1.5 m | 1.5 m | placeholder | bull trout are scarce or absent under 2 m wetted in Idaho and Montana (rows 105, 1315, 1317, 1319), but were found at 1 and 1.5 m (rows 1314, 1320); the narrowest channel among 33 rearing sites in the Morice was 1.5 m (row 1311) |
+| MAD min | 0.021 m³/s | 0.021 m³/s | placeholder | no source gives one (row 124); it is link's width floor restated as flow |
+
+**Gradient.** No source gives 10.49 %. Isaak et al. left out reaches steeper than 15 % because under 1 % of the bull trout
+and cutthroat trout records, taken together, were steeper. It is a line drawn to keep nearly every record, not a test of
+where young bull trout stop: their own figure puts about 2 % of juvenile bull trout sites above it (row 487). Where
+reaches with and without bull trout were compared, steeper ones held them less often in Montana's Bitterroot streams and in
+Glacier National Park (rows 1313, 1325), gradient made no difference in Idaho's Boise basin (rows 1316, 1318), and none of
+these papers gives a cut-off. A BC report puts Idaho's rearing
+under 10 % (row 1321), which would support link's number, but the two studies it cites do not say so: both report bull trout
+on steeper reaches.
+
+**Size.** The width sources measure the wetted stream in summer, and link's width is the modelled channel, which is wider.
+So 2 m wetted does not translate to a channel width, and we leave 1.5 m as the placeholder it was. The sightings at 1.5 m say
+bull trout use channels that narrow, not that they stop there. Porter et al.'s BC model rates channels under about 3 m
+bankfull low, not empty (rows 108, 474). For flow, the nearest thing to a limit is Isaak et al.'s summer flow of 0.0057 m³/s
+(row 122), which is not a MAD.
+
+**What it shows.** Changing the start changes no score. It chooses only among the rules the records cannot tell apart
+(241 of them, all sized by MAD, with gradients from 10.49 % to 30 %). Lower is better; "behind" is the distance from the best
+score:
+
+| reading | pick from link's numbers | pick from the proposed ones | best rule a pick may be |
+|---|---|---|---|
+| minimal network (published) | `mad>=0.35\|g<=0.1049\|none`, 65.3 behind (SE 73.7) | `mad>=0.15\|g<=0.15\|none`, 30.6 behind (SE 42.3) | `mad>=0.1\|g<=0.2\|none`, 0.7 behind |
+| #92's full network | `mad>=0.1\|g<=0.3\|none`, 0.6 behind (SE 9.9) | `mad>=0.15\|g<=0.15\|none`, 39.8 behind (SE 43.2) | `mad>=0.1\|g<=0.3\|none`, 0.6 behind |
+
+The width start and the flow start pick the same rule each time. On the network we publish from, the pick moves nearer the
+best rule: a steeper limit and a lower flow floor, so it admits every stream the published rule does, and more. On the older
+full network it moves further from the best. The start still chooses: the pick keeps the 15 % it began with, as it kept the
+10.49 % before. Neither start is among the rules the records accept (link's is 224.9 behind, SE 77.4; the proposed one 236.9,
+SE 81.9), because both size streams by width and every accepted rule reads flow. So the case for 15 % is the literature's,
+not the tuning's.
+
+**What this is not.** The published rule does not change. It stays at 0.35 m³/s and 10.49 % until the next full retune
+(#491), which starts from 15 % only if link's build holds it first. It is not a finding that bull trout stop at 15 %. It says
+nothing about spawning, which waits on redd evidence (#33), or about nearness to a large river. Where our own records caught
+bull trout is left out of the case, because the tuning scores the same visits: catch reads lower above 10.49 %
+(`data/bt_rear_use_curve.csv`, #28).
+
+**The rows checked.** The 19 rows the plan named were read against their PDFs. Every quote stands. Notes or fields that said
+more or less than their source, or that the new reading outdated, were corrected in place (rows 95, 99, 105, 106, 122, 124,
+482, 487 and, beside them, 486). Rows 1311 to 1329 are new, from three papers filed for this (Rich et al. 2003, Dunham and Rieman 1999,
+Rieman and McIntyre 1995) and six sources already held.
+
 ## Bull trout: what the literature does and does not give
 
 Bull trout's life history, quoted from the `bull_trout` store, is in `bull_trout_forms.md` (forms and listed units),
@@ -166,10 +229,10 @@ Bull trout's life history, quoted from the `bull_trout` store, is in `bull_trout
 
   Gill 2006's "~1.0–1.5 %" is attributed to McPhail & Baxter, whose text gives no number.
 - **Rearing gradient.** Morice rearing sites span 1–14.5 % (mean 3.2 %, n = 33; Bustard & Schell). Isaak 2015
-  trimmed natal habitat at 15 %, with < 1 % of occurrences above it. Porter 2008 found BT CPUE highest in steeper
-  streams.
+  trimmed natal habitat at 15 %, with < 1 % of occurrences above it. Bitterroot streams with bull trout span 1–15.6 % (Rich
+  2003). Porter 2008 found BT CPUE highest in steeper streams.
 - **Width.** "< 2 m wetted" is the lower limit in two independent lines: Hagen et al. 2015 p. 23 (expert, migratory
-  spawners) and Dunham & Chandler 2001 (juvenile occurrence). Hagen et al. 2020 p. 49 add that large-bodied
+  spawners) and Dunham & Chandler 2001 (any bull trout, relaying Dunham & Rieman 1999). Hagen et al. 2020 p. 49 add that large-bodied
   migratory spawners have built redds in stream sections as small as 2 m wetted, a small share of a population's redds. Isaak 2015
   trimmed streams at about 1 m wetted, a summer-flow threshold applied to bull trout and cutthroat together.
 - **Stream order.** Sources disagree by life history. Williston adfluvial spawning is in 5th- to 6th-order

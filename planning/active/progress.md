@@ -24,7 +24,7 @@ State, so that a fresh context can go on without the conversation:
 - **Filing:** three rows added to `data/habitat_modelling_additions.csv` (with an `override` column); the dry run would
   create those three and nothing else; the live `scripts/0270` run was started at 04:08 UTC with `ZOTERO_API_KEY_FILE` set
 - **Next, in order:** (1) once Zotero has synced the three items and their files, read their citation keys and run
-  `python3 planning/active/scratch_rows.py <rich key> <dunham_rieman key> <rieman_mcintyre key>` once: it corrects ten
+  `python3 planning/active/scratch_rows.py <rich key> <dunham_rieman key> <rieman_mcintyre key>` once: it corrects nine
   notes and appends rows 1311 to 1329 (it refuses a table that does not hold 1,310 rows). (2) Update the `md5` of rows 95,
   105 and 124 and the "read against its PDF" date in `research/tuning/blocks/bull_trout_rearing.yml`. (3) The register's
   three rows and its three new tests are written in the working tree, uncommitted until those rows exist: they cite 1311,

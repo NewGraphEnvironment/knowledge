@@ -84,7 +84,9 @@ or on a fishless stream, but the analysis does not show which.
        the logit scale);
      - a site-scale null (Dunham & Chandler 2001: temperature carried the model, gradient did not);
      - a macroreach model that did not select gradient (Porter et al. 2008).
-   - None is a graded reach-scale occupancy curve.
+   - None is a graded reach-scale occupancy curve. Two studies read later (#544) fit presence and absence on reach gradient:
+     Rich et al. 2003 in Montana (row 1313) and D'Angelo and Muhlfeld 2011 in Glacier National Park (row 1325). Both find
+     bull trout less often on steeper reaches.
    - Porter's watershed model has a positive elevation term, at watershed scale. Here elevation acts
      with opposite signs in different groups of WSGs (below), so no single provincial elevation term
      is expected.

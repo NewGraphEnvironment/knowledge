@@ -1,13 +1,13 @@
 # The hand-written block of research/tuning/bull_trout_rearing.md. Every prose field is a block scalar; a number in it
 # is a placeholder, {expression}, over the facts (R, evaluated by R/tuning_report.R); every expectation must return
-# one TRUE or the generator stops. Each literature row cited was read against its PDF on 2026-12-15 (#413; row 124
+# one TRUE or the generator stops. Each literature row cited was read against its PDF on 2026-12-15 (#413) and again on 2026-12-28 (#544; row 124
 # records a search that found no value and has no PDF).
 key: |-
   BT_rear
 title: |-
   Bull trout rearing: the tuned rule beside link's `default`
 issues: |-
-  #28, #57, #65, #73, #120, #145, #211, #232, #413; the record of #57 and #73 is archived at `planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md`
+  #28, #57, #65, #73, #120, #145, #211, #232, #413, #544; the record of #57 and #73 is archived at `planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md`
 walk: |-
   link draws bull trout rearing where a stream is at least {num(facts$default$size_min)} m wide and no steeper than
   {pct(facts$default$grad_max)}, with no allowance for small streams near a river. We asked which rule of stream size,
@@ -41,7 +41,10 @@ prior: |-
 left_open: |-
   Where the gradient limit belongs. The close calls run from {pct(min(facts$region$grad_max))} to
   {pct(max(facts$region$grad_max))}, and the best rule sits at {pct(facts$best$grad_max)}: the
-  records cannot tell those limits apart, and every source's steepest gradient is above link's.
+  records cannot tell those limits apart, and the steepest gradient of each source cited above is above link's. The
+  baselines register proposes Isaak et al.'s cut as link's limit (#544). Started from it, the tuning would pick that
+  steeper limit and a lower flow floor (`research/baseline_anchoring.md`); the published rule stays as it is until the
+  next full retune (#491).
   The check on link's segments points away: inside the tuned rule's habitat the catch rate is higher than inside
   `default`'s, and outside it, where the streams the rule drops now sit, it is higher than outside `default`'s too, so
   those streams still hold bull trout (`fdis_inside`, under "The checks"). The timing table sets no bull trout rearing window, and the rule reads mean
@@ -71,7 +74,7 @@ literature:
     value_min: ""
     value_max: "15"
     unit: "percent"
-    md5: "d4a9687f5c59e9da14e75634cd3f8d7e"
+    md5: "d6a460b32ca2fc2a150f5ed2eb1d1bba"
   - row: "98"
     citation_key: "trotter2000Headwaterfishes"
     page: "10"
@@ -101,7 +104,7 @@ literature:
     value_min: "2"
     value_max: ""
     unit: "m wetted"
-    md5: "6f19c6c8c9478cb978677330d423acf1"
+    md5: "ca862127c9c7d7579feadcdfee5b4bab"
   - row: "107"
     citation_key: "isaak_etal2015coldwaterclimate"
     page: "2542"
@@ -121,7 +124,7 @@ literature:
     value_min: ""
     value_max: ""
     unit: ""
-    md5: "8dc5d226bd8129e0bf9b7838bd91fb84"
+    md5: "15ad08180e635abb2154406281b441e3"
 allow:
   - text: "planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md"
     why: "the archived record's path, which carries its date and issue"

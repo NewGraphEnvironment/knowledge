@@ -130,3 +130,40 @@ test_that("the source check refuses a chinook winter-rearing row cited on a rear
     expect_match(paste(got, collapse = "\n"), pat, fixed = TRUE)
   }
 })
+
+# bull trout's rows (#544): rearing only (spawning's wait on redd evidence, #33)
+test_that("bull trout holds one row for each part of link's rearing rule and none for spawning", {
+  r <- reg()
+  bt <- r[r$species_code == "BT", , drop = FALSE]
+  expect_setequal(bt$link_parameter, paste0("rear_", names(.knw_baselines_parts)))
+  expect_identical(nrow(bt), length(.knw_baselines_parts))
+})
+
+test_that("the link check refuses each bull trout value link's default does not hold at the row's version", {
+  skip_if_not(has_link, paste0("no link checkout at LINK_REPO (", link_repo, ")"))
+  r <- reg()
+  idx <- which(r$species_code == "BT" & r$link_version != "proposed")
+  skip_if(!length(idx), "no bull trout row names a link version")
+  skip_if(is.null(.knw_link_default_at(link_repo, r$link_version[idx[1]])), "the link checkout lacks the rows' tag")
+  for (i in idx) {
+    x <- mod(r, "value", i, as.character(as.numeric(r$value[i]) * 2))[i, ]
+    got <- .knw_baselines_check(x, link_repo = link_repo)
+    pat <- paste0("\\(BT ", r$link_parameter[i], "\\): value .* where link's default")
+    expect_match(paste(got, collapse = "\n"), pat)
+  }
+})
+
+test_that("the source check refuses a bull trout spawning or access row cited on a rearing row", {
+  skip_if_not(has_data, "no source-tree data/ (installed package)")
+  r <- reg()
+  lit <- utils::read.csv(file.path(root, "data", "literature_evidence.csv"), colClasses = "character")
+  i <- which(r$species_code == "BT" & r$link_parameter == "rear_gradient_max")
+  expect_length(i, 1L)
+  # an access row speaks of rearing too (Washington's 20 %), so its own rearing row is the one a baseline may cite
+  for (k in list(c("spawning", "spawn_gradient_max"), c("access", "access_gradient_max"))) {
+    w <- which(lit$species_code == "BT" & lit$life_stage == k[1] & lit$parameter == k[2])[1]
+    expect_false(is.na(w))
+    got <- .knw_baselines_check(mod(r, "source", i, paste0(r$source[i], ";literature_evidence:", w)), root = root)
+    expect_match(paste(got, collapse = "\n"), paste0("literature_evidence:", w, " is BT ", k[1], " ", k[2]), fixed = TRUE)
+  }
+})

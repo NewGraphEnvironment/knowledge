@@ -1,6 +1,6 @@
 # Bull trout rearing: the tuned rule beside link's `default`
 
-**Verified:** 2026-11-03, the date of tuning run `20261103_0838`, on link build `20261102_203300-60ab009d` (link 0.78.1, `193cb8aa`) · **Issues:** #28, #57, #65, #73, #120, #145, #211, #232, #413; the record of #57 and #73 is archived at `planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md` · **Produced by:** `data-raw/tuning_reports.R` from the tables under "Provenance" · **Status:** generated from the published tables; nothing on this page is applied in link.
+**Verified:** 2026-11-03, the date of tuning run `20261103_0838`, on link build `20261102_203300-60ab009d` (link 0.78.1, `193cb8aa`) · **Issues:** #28, #57, #65, #73, #120, #145, #211, #232, #413, #544; the record of #57 and #73 is archived at `planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md` · **Produced by:** `data-raw/tuning_reports.R` from the tables under "Provenance" · **Status:** generated from the published tables; nothing on this page is applied in link.
 
 This page is generated. Edit its prose in `research/tuning/blocks/bull_trout_rearing.yml` and run `KEYS=BT_rear Rscript data-raw/tuning_reports.R`; never edit the page. The method is the methodology article, <https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html>.
 
@@ -20,7 +20,13 @@ link draws bull trout rearing where a stream is at least 1.5 m wide and no steep
 
 Juvenile bull trout rear in cold tributaries, often small and steep ones; resident fish stay in the headwaters, and migratory fish move to larger rivers or lakes when they leave. The sources find rearing on gradients steeper than link's limit. Isaak et al. (2015) trim reaches steeper than 15 % from their model of bull trout and cutthroat natal habitat, because the species were rarely found there (row 95); Trotter (2000) read reach gradients up to 22.5 % for the last-fish reaches of four Oregon headwater streams where bull trout were the uppermost fish, a place he expects resident fish (row 98); and Bustard and Schell (2002) found juveniles rearing at 1 to 14.5 % across the Morice's Thautil River and Gosnell Creek (row 190). On size, Isaak et al. also trim streams whose summer flow approximates a wetted width of 1 m or less (row 107), and Dunham and Chandler (2001), summarising an earlier Boise basin study, report occurrence very unlikely in streams under 2 m wetted width (row 105). A search of the bull trout sources found no floor in mean annual discharge (row 124): Isaak's is a summer flow. A wetted width is not link's modelled channel width, so those sizes guide rather than compare. The expectation, then, is a gradient limit above link's 10.49 % and a size floor near a stream 1 to 2 m wide when wetted, against link's `default` of channel width ≥ 1.5 m, gradient ≤ 10.49 %, no near-a-river allowance. The background, the life history forms and the juvenile accounts, is `research/bull_trout_forms.md` and `research/bull_trout_juveniles.md`.
 
-The baselines register (`inst/method/baselines.csv`) holds no row for bull trout rearing.
+The baselines register (`inst/method/baselines.csv`) holds 3 rows for bull trout rearing, each the value we stand behind for a part of link's `default`:
+
+| part | value | unit | link version | purpose | standing | sources |
+|---|---|---|---|---|---|---|
+| rear_gradient_max | 0.15 | fraction | proposed | biological | grounded | literature_evidence:95; literature_evidence:190; literature_evidence:1312 |
+| rear_channel_width_min | 1.5 | m | 0.117.1 | screening | placeholder | literature_evidence:107; literature_evidence:105; literature_evidence:1311; start |
+| rear_mad_min | 0.021 | m3/s | 0.117.1 | screening | placeholder | start |
 
 Where link's values appear on this page: `default` and `default_tuned` are link 0.78.1's, the build the tuning scored; a baselines row is link's `default` at the version it names, or `proposed`, in no release.
 
@@ -85,7 +91,7 @@ The timing table (`data/life_history_timing.csv`) holds 6 bull trout rows, none 
 | MORR | incubation | 08-23 | 04-30 |  |
 | MORR | spawning | 08-23 | 09-15 | bustard_schell2002ConservingMorice |
 
-Where the gradient limit belongs. The close calls run from 10.49 % to 30 %, and the best rule sits at 20 %: the records cannot tell those limits apart, and every source's steepest gradient is above link's. The check on link's segments points away: inside the tuned rule's habitat the catch rate is higher than inside `default`'s, and outside it, where the streams the rule drops now sit, it is higher than outside `default`'s too, so those streams still hold bull trout (`fdis_inside`, under "The checks"). The timing table sets no bull trout rearing window, and the rule reads mean annual discharge, not a season's flow. #28's gradient use curve on link's earlier build (`research/habitat_weights.md`) is history this page does not restate.
+Where the gradient limit belongs. The close calls run from 10.49 % to 30 %, and the best rule sits at 20 %: the records cannot tell those limits apart, and the steepest gradient of each source cited above is above link's. The baselines register proposes Isaak et al.'s cut as link's limit (#544). Started from it, the tuning would pick that steeper limit and a lower flow floor (`research/baseline_anchoring.md`); the published rule stays as it is until the next full retune (#491). The check on link's segments points away: inside the tuned rule's habitat the catch rate is higher than inside `default`'s, and outside it, where the streams the rule drops now sit, it is higher than outside `default`'s too, so those streams still hold bull trout (`fdis_inside`, under "The checks"). The timing table sets no bull trout rearing window, and the rule reads mean annual discharge, not a season's flow. #28's gradient use curve on link's earlier build (`research/habitat_weights.md`) is history this page does not restate.
 
 ## Specification
 
@@ -152,9 +158,9 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `R/checks_register.R` | all | `40000c532d0c2b9c2fd66112458fd739` |
 | `R/rows_md5.R` | all | `6b6f03af4705a945a7e14ae305cd8ee8` |
 | `data/thresholds.csv` | BT rear | `12a92fe0227da7d86dcc45befa28e46d` |
-| `inst/method/baselines.csv` | header (no rows) | `65d26f4fbe3faa76b8f8210be6a2f7d5` |
+| `inst/method/baselines.csv` | BT rear | `b01d39b82a6b53d189725d70b2e048b4` |
 | `data/compare/floodplain.csv` | all | `2633d66add63f3e145dd1d622f15e72b` |
 | `vignettes/tuning-bull-trout-rearing.Rmd` | exists | `no` |
 | `data/life_history_timing.csv` | BT rows | `126f30384d69b3d45aba981c1a78bb8a` |
-| `data/literature_evidence.csv` | rows 95, 98, 105, 107, 124, 190 | `fd65648864cb4c7eb7bba956345aa1e6` |
-| `research/tuning/blocks/bull_trout_rearing.yml` | all | `faf5f1a567764f2ef01e6603f911485c` |
+| `data/literature_evidence.csv` | rows 95, 98, 105, 107, 124, 190 | `47baee1acee4adb85b18766892238f01` |
+| `research/tuning/blocks/bull_trout_rearing.yml` | all | `05a7ed09282c0a6d1b7d8d90539dadd7` |

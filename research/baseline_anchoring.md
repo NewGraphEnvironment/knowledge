@@ -1,8 +1,8 @@
 # How much the starting point chooses the published rule
 
-**Verified:** 2026-11-04; grayling rearing's "after" 2026-12-04; chinook rearing's 2026-12-05; the link version holding
+**Verified:** 2026-11-04; grayling rearing's "after" 2026-12-04; chinook rearing's 2026-12-05; bull trout rearing's 2026-12-28; the link version holding
 each baseline 2026-12-19 (#462) · **Issues:** #141 (this measure), for #139 (the
-baseline review), #280 (grayling's baseline from #140's evidence, read against the "before" below) and #331 (chinook's); the second start is #80, where the anchoring showed is #120; #462 ·
+baseline review), #280 (grayling's baseline from #140's evidence, read against the "before" below) #331 (chinook's) and #544 (bull trout rearing's); the second start is #80, where the anchoring showed is #120; #462 ·
 **Produced by:** `data-raw/tune_anchor_check.R` over the saved tuning tables, through `knw_tune_anchor()`; logs
 `scripts/logs/habitat/20261104_tune_anchor_check-*` · **Status:** measured on #92's published tables (published until #145's promotion of 2026-11-04) and on the
 minimal-network candidate; every later run of `scripts/0320` writes the same columns into each summary and its pick
@@ -145,6 +145,27 @@ its own exception). The literature's floor brings the flow start's pick nearer t
 and the parts the start sets are the same: the size floor, between 0.5 and 0.75 (logs
 `scripts/logs/habitat/20261205_tune_anchor_check-ch-{control,proposed}.*`, `20261205_baseline_repick-CH_rear.*`).
 link's `default` has held the 0.5 m³/s floor since 0.107.0, and at that version still sizes rearing by width.
+
+## Bull trout rearing: a steeper start
+
+The proposed baseline (`inst/method/baselines.csv`; the evidence is `research/habitat_literature.md`, "Bull trout rearing's
+baselines") moves the gradient from 10.49 % to 15 % and keeps the 1.5 m width and the 0.021 m³/s flow. Retuned from it
+(`scripts/0320` `START=register`, DEV, every score the control's) and picked again from each saved table
+(`data-raw/baseline_repick.R`); both starts pick the same rule each time:
+
+| reading | pick before | pick after | best a pick may be | parts from it, before and after |
+|---|---|---|---|---|
+| minimal network | `mad>=0.35\|g<=0.1049\|none`, 65.3 behind (SE 73.7) | `mad>=0.15\|g<=0.15\|none`, 30.6 behind (SE 42.3) | `mad>=0.1\|g<=0.2\|none` | size and gradient, both |
+| #92's tables | `mad>=0.1\|g<=0.3\|none`, 0.6 behind (SE 9.9) | `mad>=0.15\|g<=0.15\|none`, 39.8 behind (SE 43.2) | `mad>=0.1\|g<=0.3\|none` | none, then size and gradient |
+
+A better-grounded start does not make the start matter less. On the minimal network the pick is nearer the best and still
+two parts from it; on #92's tables, where the start chose nothing before, it now chooses two parts. What 15 % buys is a
+reason: when the start chooses, it chooses from the literature. The new pick has the merit of being the same on both
+readings, where the old one was not. The two starts stay outside the region on the minimal network (link's 224.9 behind,
+SE 77.4; the proposed one 236.9, SE 81.9), because every region rule sizes streams by MAD. At 1.96 SE the minimal
+network's pick goes from `mad>=0.1|g<=0.1049|none` to `mad>=0.1|g<=0.15|none`. Logs
+`scripts/logs/habitat/20261228_tune_anchor_check-bt-{control,proposed}.*`, `20261228_baseline_repick-BT_rear.*`. The published
+rule is unchanged; it is picked again at the next full retune (#491).
 
 ## What this is not
 
