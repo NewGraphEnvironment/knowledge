@@ -96,3 +96,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-28 (build)
+
+- Merged origin/main (PR #550, v0.23.6); only `scripts/0326-review-grade.R` of the plan's files moved, a comment, so the plan stood
+- Step 5's go: 55 re-listed against 55 frozen; PR #550 merged and PR #552 opened on `301-large-river-flow-limits`, building #549
+  (`BUILT`, `GO-TAKEN`): the Verified block and the singles line now name PR #552; #491's new paragraph (#549's finding) sits in its
+  head, outside batch 46; `CLAUDE.md`'s change does not touch batch 46's premise. Coverage: all 55 placed. Scan: clean, no umbrella drafts

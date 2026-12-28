@@ -28,11 +28,12 @@ after("verified block", """no new research issue · the pass's own issue,
 build of 2026-12-27: the 20,497 segments whose default flow changed are as #541 counts them, 124 of the published evidence's
 45,529 visits sit on one, and 24 of the upper Bulkley reach's 295 segments carry the changed balance flow, none of them by
 default; `scripts/0326-review-grade.R` refuses a database whose flow load or walk is not the one the published curves were
-graded on; the central Zotero library holds none of #547's seven sources · #549 is being built on its track's claimed
-branch, so it joins no batch · the waits: move 44's is not met (#429 open), nor move 65's (link's move for the province-wide
+graded on; the central Zotero library holds none of #547's seven sources · #549 is built in PR #552, on its track's
+claimed branch, so it joins no batch · the waits: move 44's is not met (#429 open), nor move 65's (link's move for the province-wide
 builds is still listed as waiting there, and #162 is open), nor move 11's (the owner's word); the database holding the
-published build still has no `discharge.wet_load`, so the single #239 still waits · no move is claimed; one pull request is
-open (PR #550, the habitat-map track's), and it edits no file the new moves name · wet's open work on move 78's subject (routed
+published build still has no `discharge.wet_load`, so the single #239 still waits · no move is claimed; PR #550 merged
+after the report, and the one pull request open at the go (2026-12-28) is PR #552, the habitat-map track's, which of the new
+moves' files edits only the research index · wet's open work on move 78's subject (routed
 flow on the same segments, and whether the balance needs their own depth of runoff, each an issue with its move; searched `repo:NewGraphEnvironment/wet is:open segment flow`) and
 link's on move 79's (one issue, the 15 % gradient #544 proposed; searched `repo:NewGraphEnvironment/link is:open bull trout
 rearing gradient`) · the research-file check, which flagged seven files: five carried (`research/field_gradient.md` by #329, and
@@ -144,7 +145,7 @@ a new `scripts/logs/rag/20261229_0270_habitat_modelling_547_live.log`
 
 ### Singles, tracks and closures, 2026-12-28
 
-- Tracks: #301 (`track:habitat-map`) keeps #549, which its claimed branch is building.
+- Tracks: #301 (`track:habitat-map`) keeps #549, which PR #552 builds on the track's claimed branch.
 """)
 
 replace("single #228",

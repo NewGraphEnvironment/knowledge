@@ -161,14 +161,14 @@ public repo: the file and the issue bodies will be scanned before writing.
 
 ## Phase 1: Write the pass
 
-- [ ] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there
-- [ ] `/backlog-sweep` step 0 again; write `findings.md`'s `## Frozen set` to the git directory's frozen list every time,
+- [x] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there
+- [x] `/backlog-sweep` step 0 again; write `findings.md`'s `## Frozen set` to the git directory's frozen list every time,
   replacing whatever is there, and refuse when that section is missing or empty
-- [ ] `/backlog-sweep` step 5, with this issue exempt (551): `planning/active/backlog_edits.py` makes the draft from `main`'s
+- [x] `/backlog-sweep` step 5, with this issue exempt (551): `planning/active/backlog_edits.py` makes the draft from `main`'s
   file. Apply each line the go prints as step 5 says, and read again what the pass states as of its date (#429, #162, #549 and
   its branch, PR #550, claimed moves, wet's release and flow build). Make each fix in `backlog_edits.py`, not in the
   draft. Then the draft is the file, and the coverage check passes
-- [ ] Step 6: the scan over the file and over each issue body below. No umbrella body is drafted (`UMBRELLAS=0`)
+- [x] Step 6: the scan over the file and over each issue body below. No umbrella body is drafted (`UMBRELLAS=0`)
 - [ ] Step 7: file the two research issues above. No closure to comment. The tick check on a copy, the lanes check, the model
   check
 - [ ] Step 7's body block for moves 65, 78 and 79. #541's and #547's bodies are the issues' own and hold no batch section: where the
