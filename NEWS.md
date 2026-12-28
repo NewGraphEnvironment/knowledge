@@ -1,3 +1,7 @@
+# knowledge 0.23.4
+
+* `knw_compare_rules()` calls `fresh::frs_near_river_specs()` and `fresh::frs_habitat_connect()` in place of two internals of fresh, so a fresh release cannot remove them unannounced, and needs fresh 0.62.0 or later: it stops on an older one by version (#531). fresh 0.67.0 breaks link 0.56.0 to 0.115.0, so a library holding one of those takes fresh 0.62.0 to 0.66.0. No published definition, km or grade changes.
+
 # knowledge 0.23.3
 
 * The review map's first grades are made (#302): `link`'s tuned build of the Morice, Bulkley, Pine and Seton, graded with the published curves for bull trout rearing and spawning and for chinook, grayling and steelhead rearing (58,816 km, a stream counted once for each). No species, stage and group moves by more than 0.016 in its mean grade from the published ones. The set is at a private address, for `link`'s map layers to read. `research/review_grades.md` has the tables, what `link` draws of each rule, and the limits. No published definition or grade changes.

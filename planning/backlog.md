@@ -402,7 +402,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 73 | #529 | 92: the duplicate central Zotero records no search store reads, and what is left of the ones a store does (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/535 | W | — | opus |
 | - [x] 74 | #527 | 93: the low-flow flag on wet's mended segment areas (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/534 | AG | — | sonnet |
 | - [x] 75 | #537 | 94: the public sweep's tree mode passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/542 | AB | — | sonnet |
-| - [ ] 76 | #531 | 95: the comparison calls fresh's exported functions (1 issue) | open | AH | — | sonnet |
+| - [x] 76 | #531 | 95: the comparison calls fresh's exported functions (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/545 | AH | — | sonnet |
 | - [ ] 77 | #530 | 96: `research/fdis_export.md` consolidated again (1 issue) | open | Y | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
@@ -2238,7 +2238,7 @@ Members: #537.
 
 ### 95. The comparison calls fresh's exported functions
 
-- [ ] Carried by move 76, #531
+- [x] Carried by move 76, #531 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/545)
 
 #531 (filed 2026-12-25 from fresh's side): `knw_compare_rules()` takes `.frs_near_river_specs()` from inside fresh by name,
 and fresh keeps that internal only until this repo stops. Call `fresh::frs_near_river_specs()`, exported since 0.62.0 with
