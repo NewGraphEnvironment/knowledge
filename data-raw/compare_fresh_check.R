@@ -81,7 +81,7 @@ cmp <- knw_compare_rules(pg, schema, "CH", "rear", curve$pick, groups, link_dir,
                          config_sha = config_sha, workers = 1L, gradient = .knw_grade_grads[[curve$curve$cols[["grad"]]]])
 say("knw_compare_rules(): %.1f min, one worker.", as.numeric(difftime(Sys.time(), t0, units = "mins")))
 for (l in grep("walk|near", cmp$log, value = TRUE, ignore.case = TRUE)) say("  %s", l)
-# what the connectivity pass took out of each rule's rearing, so the run shows the call did something on these groups (#531)
+# the rearing the connectivity pass took out under each rule, which shows the call did something here (#531)
 for (k in c("default", "door")) {
   seg <- cmp$segments
   off <- seg[[paste0("rearing_pre_", k)]] %in% TRUE & !(seg[[paste0("rearing_", k)]] %in% TRUE)

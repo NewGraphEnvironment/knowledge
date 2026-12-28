@@ -107,3 +107,13 @@ mandate; the merge stays with me.
 - Phase 2: the help text, `CLAUDE.md`, `research/database_builds.md` and `NEWS.md`. `git grep` outside `planning/`
   leaves the frozen `scripts/0298` and `data-raw/walk_bank_check.R`'s walk SQL, which has no export. fresh 0.67.0's
   NEWS bounds its break to link 0.56.0 to 0.115.0, and the NEWS bullet says that, not "0.115.1 or later only"
+- Phase 3, on the database holding the published build (run `20261102_203300-60ab009d`), idle at the start. `VICT` and
+  `LKEL` gave the tracked `default` and tuned km on fresh 0.62.0 and on 0.67.0 (`scripts/logs/habitat/20261228_compare_fresh_check*.txt`,
+  the UTC date); the connectivity pass dropped 38.2 km under `default` and 15.1 km under the tuned rule on both. No km
+  differed, so `origin/main`'s code was not run. Coverage of the `"cw"` pair: a throwaway run whose `cw` entry walked
+  the discharge pair moved `LKEL`'s `default` km by -0.77 (200.2542 to 199.4828), `VICT` and the tuned km unmoved; code
+  and log restored. Input symlinks removed
+- Whole suite on fresh 0.67.0: 4,095 expectations, 0 failed, 4 skipped (grade-table md5s, the older schema, the FDIS
+  build and the cut-points stage, none here). Lint per file against `origin/main`: two new, one long comment in the
+  check script (shortened after the runs, a comment only) and the fixture script's filename header, which the
+  `data-raw/` scripts carry

@@ -57,25 +57,25 @@ mechanism decisions; no stored-data, scope or priority fork was found.
 
 ## Phase 3: the run against the database
 
-- [ ] `data-raw/compare_fresh_check.R`: one `say()` line per rule with the km the connectivity pass drops (segments
+- [x] `data-raw/compare_fresh_check.R`: one `say()` line per rule with the km the connectivity pass drops (segments
       flagged in `rearing_pre_<rule>` and not in `rearing_<rule>`).
-- [ ] Run it with the newest fresh on `R_LIBS`, against the database holding the published build (connection from the
+- [x] Run it with the newest fresh on `R_LIBS`, against the database holding the published build (connection from the
       environment). The worktree has no ignored inputs: link `data/tune/CH_rear_{curve.rds,grades.csv}` and
       `data/fdis/derived/{visits_link,visits_species,walks}.csv` from the main checkout file by file (the script
       refuses a wrong md5), and remove the links afterwards.
-- [ ] Run it first under the 0.62.0 library, so the floor meets the database, and rename that log to
+- [x] Run it first under the 0.62.0 library, so the floor meets the database, and rename that log to
       `<date>_compare_fresh_check-fresh0620.txt`; then under the newest (review).
-- [ ] Verdict, both runs: every group's `default` and tuned km equal the tracked rows, the log names that library's
+- [x] Verdict, both runs: every group's `default` and tuned km equal the tracked rows, the log names that library's
       fresh, and the connectivity pass drops more than 0 km; if it drops none on `VICT` and `LKEL`, add a group
       (`GROUPS=`) where it does. Commit both logs.
-- [ ] If km differ, run `origin/main`'s code on the same fresh (review): equal results from old and new code mean the
+- [x] If km differ, run `origin/main`'s code on the same fresh (review): equal results from old and new code mean the
       move is fresh's, so report it and change no code to match.
-- [ ] Coverage of the `"cw"` pair, only after the logs are committed, since a run overwrites the day's log (review):
+- [x] Coverage of the `"cw"` pair, only after the logs are committed, since a run overwrites the day's log (review):
       one throwaway run with the helper's `cw` entry returning the `mad` call (discharge 3), so the walk's rows do not
       match the channel-width pair the predicate asks for. Only different km count as coverage, never an error (a
       `cw` entry with no pair errors whatever the data). If km are equal, add a group with `GROUPS=` and try again;
       if none moves, the PR says only the unit test covers the pair. Restore the helper and the log.
-- [ ] Whole test suite with the own library first on `R_LIBS`; lint count compared per file with `origin/main`.
+- [x] Whole test suite with the own library first on `R_LIBS`; lint count compared per file with `origin/main`.
 
 ## Phase 4: the pull request
 
@@ -91,7 +91,7 @@ mechanism decisions; no stored-data, scope or priority fork was found.
 
 ## Validation
 
-- [ ] Tests pass
+- [x] Tests pass
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
