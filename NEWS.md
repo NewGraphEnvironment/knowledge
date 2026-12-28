@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.23.4
 
 * `knw_compare_rules()` calls `fresh::frs_near_river_specs()` and `fresh::frs_habitat_connect()` in place of two internals of fresh, so a fresh release cannot remove them unannounced, and needs fresh 0.62.0 or later: it stops on an older one by version (#531). fresh 0.67.0 breaks link 0.56.0 to 0.115.0, so a library holding one of those takes fresh 0.62.0 to 0.66.0. No published definition, km or grade changes.
 
