@@ -81,6 +81,14 @@ cmp <- knw_compare_rules(pg, schema, "CH", "rear", curve$pick, groups, link_dir,
                          config_sha = config_sha, workers = 1L, gradient = .knw_grade_grads[[curve$curve$cols[["grad"]]]])
 say("knw_compare_rules(): %.1f min, one worker.", as.numeric(difftime(Sys.time(), t0, units = "mins")))
 for (l in grep("walk|near", cmp$log, value = TRUE, ignore.case = TRUE)) say("  %s", l)
+# what the connectivity pass took out of each rule's rearing, so the run shows the call did something on these groups (#531)
+for (k in c("default", "door")) {
+  seg <- cmp$segments
+  off <- seg[[paste0("rearing_pre_", k)]] %in% TRUE & !(seg[[paste0("rearing_", k)]] %in% TRUE)
+  km_off <- vapply(groups, function(w) sum(seg$length_metre[off & seg$watershed_group_code == w]) / 1000, numeric(1))
+  say("connectivity pass, %s: drops %.4f km (%s).", k, sum(km_off),
+      paste(sprintf("%s %.4f", groups, km_off), collapse = ", "))
+}
 # the group rows only: the comparison's ALL row sums the groups it ran, the tracked one every group
 now <- cmp$compare[cmp$compare$structure == "door" & cmp$compare$watershed_group_code %in% groups, , drop = FALSE]
 if (!setequal(now$watershed_group_code, groups)) stop("the comparison returned no row for some of ", paste(groups, collapse = ", "))
