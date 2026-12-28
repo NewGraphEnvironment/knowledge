@@ -169,11 +169,11 @@ public repo: the file and the issue bodies will be scanned before writing.
   its branch, PR #550, claimed moves, wet's release and flow build). Make each fix in `backlog_edits.py`, not in the
   draft. Then the draft is the file, and the coverage check passes
 - [x] Step 6: the scan over the file and over each issue body below. No umbrella body is drafted (`UMBRELLAS=0`)
-- [ ] Step 7: file the two research issues above. No closure to comment. The tick check on a copy, the lanes check, the model
+- [x] Step 7: file the two research issues above. No closure to comment. The tick check on a copy, the lanes check, the model
   check
-- [ ] Step 7's body block for moves 65, 78 and 79. #541's and #547's bodies are the issues' own and hold no batch section: where the
+- [x] Step 7's body block for moves 65, 78 and 79. #541's and #547's bodies are the issues' own and hold no batch section: where the
   block would add one, or reports text it would lose, leave the body and edit it as the next task says
-- [ ] Edit these issue bodies, each scanned first:
+- [x] Edit these issue bodies, each scanned first:
   - #541: name move 78; its first task becomes "the reload is the retune's (#348) on the database it runs on, and link's
     on every other", its second carries this pass's counts (124 of
     45,529 visits; 24 of 295 reach segments), and its third is the low-flow rerun

@@ -103,3 +103,10 @@ mandate; the merge stays with me.
 - Step 5's go: 55 re-listed against 55 frozen; PR #550 merged and PR #552 opened on `301-large-river-flow-limits`, building #549
   (`BUILT`, `GO-TAKEN`): the Verified block and the singles line now name PR #552; #491's new paragraph (#549's finding) sits in its
   head, outside batch 46; `CLAUDE.md`'s change does not touch batch 46's premise. Coverage: all 55 placed. Scan: clean, no umbrella drafts
+- Step 7: filed #553 (consolidate `research/habitat_literature.md`) and #554 (re-verify `research/modelled_discharge.md`), after a
+  title search found no duplicate; #554 says 53,800 segments (the plan review's Assumption 2). Tick check clean on a copy; lanes print
+  move 79's three `UNORDERED` clashes and nothing new; every model cell in the rubric
+- Body block: #491 (move 65) rewritten from the file, batch 46's reload paragraph added, no lost text; #541 and #547 agree with the
+  file (no batch section). Hand edits, each scanned: #541 (move 78, the reload's owner, the counts ticked, the rerun), #547 (move 79,
+  its gate, the order with #351 and #464, #553 after it), #348 (the reload's three steps), #162 (when it lands), #351 and #464 (the
+  order with move 79), and link#687 (what stops in knowledge after its reload; rename aside rather than drop)
