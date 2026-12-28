@@ -1,5 +1,20 @@
 # Changelog
 
+## knowledge 0.23.6
+
+- The review map’s grades are made again on `link`’s rebuilt tuned build
+  of the Morice, Bulkley, Pine and Seton
+  ([\#301](https://github.com/NewGraphEnvironment/knowledge/issues/301)),
+  and every one of the 902,391 rows equals the first set’s. `link` no
+  longer stops chinook, coho and steelhead rearing at an upper flow of
+  100, 40 and 60 m³/s, limits no fish record set, so it now draws the
+  published rule in full for all three, as it did for bull trout
+  rearing. The rearing drawn over the four groups rises from 3,465 to
+  3,720 km for chinook, 4,370 to 4,735 km for coho and 3,646 to 4,008 km
+  for steelhead, on the Bulkley, Morice, Fraser and Bridge rivers.
+  `research/review_grades.md` has the new tables and what the lines on a
+  large river do not say. No published definition or grade changes.
+
 ## knowledge 0.23.5
 
 - The tuning’s starting values for bull trout rearing are read against
