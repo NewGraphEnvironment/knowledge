@@ -1,7 +1,7 @@
 # Habitat literature: what the sources say about CH and BT thresholds
 
 **Verified:** 2026-12-05, re-read against the 1,304 rows of `data/literature_evidence.csv` (#311; first written
-2026-09-30); "Chinook's baselines" 2026-12-05 (#331), link's values in it 2026-12-19 (#462); "Bull trout rearing's baselines" 2026-12-28 (#544), when the table held 1,331 rows · **Issues:** #19 (this);
+2026-09-30); "Chinook's baselines" 2026-12-05 (#331), link's values in it 2026-12-19 (#462); "Bull trout rearing's baselines" 2026-12-28 (#544), when the table held 1,332 rows · **Issues:** #19 (this);
 input to NewGraphEnvironment/link#284; #331 (chinook's baselines); #462; #544 (bull trout rearing's) · **Produced by:**
 `data/literature_evidence.csv`, gated by `scripts/0280-literature-verify.R`: the 2026-12-01 run
 (`scripts/logs/habitat/20261201_literature_verify.csv`) found each of the 1,244 quotes in its PDF (1,237 rows) or, for 7
@@ -12,7 +12,7 @@ abstract-only rows, in the Zotero item's abstract and passed the other 60 `none`
 and the `habitat_modelling` store.
 
 **Scope.** This file's conclusions are about CH and BT, the two species link's parameters first needed sources for.
-The evidence table itself has since grown to 17 species codes (CH 297 rows, BT 204, CO 174, ST 163, GR 145, RB 88, WCT 66
+The evidence table itself has since grown to 17 species codes (CH 297 rows, BT 205, CO 174, ST 163, GR 145, RB 88, WCT 66
 and fewer for the rest) and to temperature, flow, depth, velocity, fish length, groundwater, timing and passage
 variables. What each of those says is in its own file: `thermal_requirements.md`, `flow_requirements.md`,
 `access_gradients.md`, the bull trout, grayling and coho life history files (`bull_trout_forms.md`, `grayling_forms.md`
@@ -169,7 +169,7 @@ picks? Standing and purpose mean what they do for chinook, above.
 
 | number | link's | baseline | standing | the evidence, for and against |
 |---|---|---|---|---|
-| gradient max | 10.49 % | **15 %** | grounded | for: Isaak et al. cut their stream network at 15 % (row 95), and bull trout were found to 14.5 % in the Morice (row 190), 15.6 % in Montana (row 1312) and about 16 % in Idaho (row 1316); against, lower: two papers read Idaho's bull trout as rare or absent above 10 % (rows 1321, 1330), about 95 % of Isaak's juvenile sites are at 12 % or less (row 487), and adfluvial production in the Arrow Lakes tributaries is put at 7 % or less (row 1323); against, higher: 20 % in Washington's manual (row 1324) and sightings to 30 % (rows 98, 99, 1156) |
+| gradient max | 10.49 % | **15 %** | grounded | for: Isaak et al. cut their stream network at 15 % (row 95), and bull trout were found to 14.5 % in the Morice (row 190), 15.6 % in Montana (row 1312) and about 16 % in Idaho (row 1316); against, lower: two papers read Idaho's bull trout as rare or absent above 10 % (rows 1321, 1330), a fitted curve from the Northwest Territories nears zero at 10 % (row 1332), about 95 % of Isaak's juvenile sites are at 12 % or less (row 487), and adfluvial production in the Arrow Lakes tributaries is put at 7 % or less (row 1323); against, higher: 20 % in Washington's manual (row 1324) and sightings to 30 % (rows 98, 99, 1156) |
 | channel width min | 1.5 m | 1.5 m | placeholder | bull trout were not found under 2 m wetted in Idaho's Boise basin (rows 105, 1317, 1319) and were less likely there in Montana (row 1315), but were found from 1.0 m in Montana and at 1.5 m near the Boise basin (rows 1314, 1320); the narrowest channel among 33 rearing sites in the Morice was 1.5 m (row 1311) |
 | MAD min | 0.021 m³/s | 0.021 m³/s | placeholder | no source gives one (row 124); it is link's width floor restated as flow |
 
@@ -178,12 +178,16 @@ read two Idaho studies as bull trout rare or absent above it (rows 1321, 1330). 
 figures differ. One plots no bull trout in its six reaches steeper than 10 % (row 1318); the other, in the same basin, plots
 them in six reaches from about 11 to 16 % (row 1316). Isaak et al. left out reaches steeper than 15 % because under 1 % of
 the species occurrences in their fish database were steeper (row 95). It is a line drawn to keep nearly every record, not a
-test of where young bull trout stop: their own figure puts about 2 % of juvenile bull trout sites above it (row 487). Where
-reaches with and without bull trout were compared, steeper ones held them less often in Montana's Bitterroot streams and in
-Glacier National Park (rows 1313, 1325), gradient made no difference in the Boise basin (rows 1316, 1318) or the Northwest
-Territories (row 1327), and none of these papers draws a cut-off from its own data. We propose 15 % because bull trout were
-found between 10 and 16 % in the Morice, Montana and Idaho, so a 10 % limit would leave out streams they use; the case for 10 % is that few
-are found above it.
+test of where young bull trout stop: their own figure puts about 2 % of juvenile bull trout sites above it (row 487).
+
+Studies that compared reaches with and without bull trout do not agree. Steeper reaches held them less often in Montana's
+Bitterroot streams and in Glacier National Park (rows 1313, 1325). Gradient made no difference in the Boise basin (rows
+1316, 1318). In one Northwest Territories watershed, juvenile occupancy peaked near 5 % and fell to near zero at 10 % (row
+1332), though few sites there were steeper than 8 % and a later model of the same watershed did not keep gradient (row 1327).
+
+We propose 15 % because bull trout were found between 10 and 16 % in the Morice, Montana and Idaho, so a 10 % limit would
+leave out streams they use. The case for 10 % is that few are found above it. The owner weighed the 10 % reading of the
+Idaho studies and kept 15 % (2026-12-28); the Northwest Territories curve was found after that.
 
 **Size.** The sources of the 2 m figure measure the wetted stream, and link's width is the modelled channel, which is wider.
 So 2 m wetted does not translate to a channel width, and we leave 1.5 m as the placeholder it was. The Morice record says
@@ -216,7 +220,7 @@ bull trout is left out of the case, because the tuning scores the same visits: c
 **The rows checked.** The 19 rows the plan named were read against their PDFs, bar row 124, which
 records a search and has none. Every quote stands. Notes or fields that said
 more or less than their source, or that the new reading outdated, were corrected in place (rows 95, 99, 105, 106, 122, 124,
-482, 487 and, beside them, 486). Rows 1311 to 1331 are new, from three papers filed for this (Rich et al. 2003, Dunham and Rieman 1999,
+482, 487 and, beside them, 486). Rows 1311 to 1332 are new, from three papers filed for this (Rich et al. 2003, Dunham and Rieman 1999,
 Rieman and McIntyre 1995) and six sources already held.
 
 ## Bull trout: what the literature does and does not give

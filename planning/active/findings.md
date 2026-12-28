@@ -96,8 +96,8 @@ Each cited or named row was read in its PDF's text, with a render where a figure
 
 ## Phases 1 and 3: closing checks, 2026-12-28
 
-- **Filed:** three papers (`scripts/logs/rag/20261228_0270_habitat_modelling_544_{dryrun,live}.log`), 1,329 evidence rows,
-  `scripts/0280` passes on all of them and on 703 research quotes (`scripts/logs/habitat/20261227_literature_verify*`)
+- **Filed:** three papers (`scripts/logs/rag/20261228_0270_habitat_modelling_544_{dryrun,live}.log`), 1,332 evidence rows (after the review),
+  `scripts/0280` passes on all of them and on 703 research quotes (`scripts/logs/habitat/20261228_literature_verify*`)
 - **Store:** `habitat_modelling` 520 documents to 523, three added, none dropped; the bucket still held the copy the update
   started from when it was pushed
 - **Suite:** 82 jobs, 4,098 expectations, 0 failed, 5 skipped (a schema, a newer fresh and ignored files not on this machine)
@@ -116,3 +116,10 @@ probed in the PDF or the table before it was fixed. The one that bears on the ow
   Phase 1 had recorded this as "the two originals do not bear it out", which was wrong for the first. Rows 1318, 1321 and the
   register's note are corrected, and rows 1330 and 1331 hold Rich et al.'s sentence. The case for 15 % still stands on fish
   found between 10 and 16 % in the Morice, Montana and Idaho, but the owner answered without this (Open decisions).
+
+## Code-check round 2, 2026-12-28
+
+Four findings, three inside round 1's fixes (`review-round2.md`); all real. Mochnacz 2021 had been read from chapter 4 alone: its
+chapter 2 fits juvenile occupancy that nears zero at 10 % (Fig. 2.3, checked in a render), now row 1332. Rich et al.'s four
+models do not all carry the tributary's slope (Table 1). The page said "about as steep as" where the papers say "above".
+Since a round has found defects inside a fix, the loop ends by enumeration, not by a quiet round.
