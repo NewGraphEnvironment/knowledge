@@ -116,8 +116,8 @@ a figure left beside the wrong subject, date or build, which the guard cannot se
 - [x] `python3 -I data-raw/public_sweep.py tree` shows nothing new
 - [x] `git diff --stat` touches only `research/fdis_export.md`, `research/README.md` and `planning/`; no test reads
   the file (`git grep fdis_export tests/` finds only a receipt input of that name)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 The proof: the length check, the guard's token and heading diff, and a review that reads every changed sentence
