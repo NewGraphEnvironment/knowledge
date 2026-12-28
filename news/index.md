@@ -1,5 +1,20 @@
 # Changelog
 
+## knowledge (development version)
+
+- [`knw_compare_rules()`](https://newgraphenvironment.github.io/knowledge/reference/knw_compare_rules.md)
+  calls
+  [`fresh::frs_near_river_specs()`](https://newgraphenvironment.github.io/fresh/reference/frs_near_river_specs.html)
+  and
+  [`fresh::frs_habitat_connect()`](https://newgraphenvironment.github.io/fresh/reference/frs_habitat_connect.html)
+  in place of two internals of fresh, so a fresh release cannot remove
+  them unannounced, and needs fresh 0.62.0 or later: it stops on an
+  older one by version
+  ([\#531](https://github.com/NewGraphEnvironment/knowledge/issues/531)).
+  fresh 0.67.0 breaks link 0.56.0 to 0.115.0, so a library holding one
+  of those takes fresh 0.62.0 to 0.66.0. No published definition, km or
+  grade changes.
+
 ## knowledge 0.23.3
 
 - The review map’s first grades are made

@@ -10,10 +10,12 @@ and the grades use; the km the gate removes from the habitat table's
 `accessible` is reported as `access_gate_differ_km`),
 [`fresh::frs_habitat_overlay()`](https://newgraphenvironment.github.io/fresh/reference/frs_habitat_overlay.html)
 with link's user-habitat rows for the species, and fresh's connectivity
-pass (`.frs_run_connectivity()` with link's `default` parameters),
-rearing and spawning together, because the connectivity pass reads
-spawning. Regenerated `default` is reported against the stored flags,
-never compared to them.
+pass
+([`fresh::frs_habitat_connect()`](https://newgraphenvironment.github.io/fresh/reference/frs_habitat_connect.html)
+with link's `default` parameters), rearing and spawning together,
+because the connectivity pass reads spawning. Regenerated `default` is
+reported against the stored flags, never compared to them. It needs
+fresh 0.62.0 or later, and stops on an older one.
 
 ## Usage
 
