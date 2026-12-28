@@ -766,10 +766,11 @@ reference, recovered from its archived grade table, and `knw_grade_species(refer
 the file and `test-grade_reference.R` says so. `scripts/0326-review-grade.R` grades link's tuned build of the review
 map's groups with it (#301), to the private `habitat/review_grade/`, and uploads only a set `data-raw/review_grade_check.R`
 has passed: the code on known answers, then that set against the published grades and link's export. The key table there says what link draws of each tuned rule, worked out from the
-thresholds link logged: of the six, link draws bull trout rearing's alone in full. link's `default` sizes every group
-by channel width (at `ec033c70`) and its tuned build by flow, so a key drawn with `default`'s thresholds there does not
+thresholds link logged: of the six, link draws bull trout, chinook, coho and
+steelhead rearing's in full (since its build at `5c875557`). link's `default` sizes every group
+by channel width (at `5c875557`) and its tuned build by flow, so a key drawn with `default`'s thresholds there does not
 draw `default`'s own lines, but for sockeye rearing (lakes alone). Its columns are link's contract (`.knw_review_types()`); change them with link.
-The set uploaded on 2026-12-26, its figures and its limits are `research/review_grades.md`, revised by each later build.
+The set uploaded on 2026-12-28, its figures and its limits are `research/review_grades.md`, revised by each later build.
 
 ### A run's record travels with its table, and its readers compare it, not only its presence
 
