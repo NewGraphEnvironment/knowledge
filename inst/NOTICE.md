@@ -117,7 +117,7 @@ Northern British Columbia, under this repository's licence (#289).
 
 `data/literature_evidence.csv` and `data/ip_model_registry.csv` quote short passages from the papers and reports
 each row cites, and the bull trout, grayling and coho life history files of `research/` (`research/README.md` lists them),
-`research/coho_upper_fraser.md`, `research/kokanee_sockeye.md`, `research/segment_low_flow.md` and
+`research/coho_upper_fraser.md`, `research/kokanee_sockeye.md`, `research/large_rivers.md`, `research/segment_low_flow.md` and
 `research/thermal_requirements.md` the passages they quote, so that every value and statement can be checked against its source. The quoted
 text remains its authors'.
 

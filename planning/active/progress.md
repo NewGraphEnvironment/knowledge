@@ -101,4 +101,6 @@ mandate; the merge stays with me.
 - Phase 2: the specification written and committed before any fit
 - Phases 2 and 3: `data-raw/large_river_use.R` (15bd6731), its table and log (f913bda8), counted again independently
 - Phase 4: `data-raw/large_river_records.R` (15bd6731) and its log (f913bda8); report stores searched
-- Phase 5: `research/large_rivers.md`, index rows, notice, NEWS, `planning/backlog.md`
+- Phase 5: `research/large_rivers.md`, index rows, notice, NEWS, `planning/backlog.md` (6d59fe23)
+- `/code-check branch` round 1, two reviewers (code, claims): 15 findings, all fixed; the fit rebuilt (50470d51 and the commit
+  after it) and the table and log rerun

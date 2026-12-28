@@ -1,16 +1,17 @@
 # Large rivers: chinook, coho and steelhead young above link's upper flow limits
 
 **Verified:** 2026-12-28 · **Issues:** #549 (this), #301 (the review map it informs), #491 (the next retune), and
-`link`'s flow-limit issue (NewGraphEnvironment/link#690), where the limits were cleared · **Produced by:**
+`link`'s flow-limit issue (NewGraphEnvironment/link#690), where it was decided to clear the limits · **Produced by:**
 `data-raw/large_river_use.R` → `data/large_river_use.csv` and the log
 `scripts/logs/habitat/20261228_large_river_use.txt`; `data-raw/large_river_records.R` → the log
-`scripts/logs/habitat/20261228_large_river_records.txt` (both at knowledge 15bd6731, on the published evidence build)
+`scripts/logs/habitat/20261228_large_river_records.txt`. The first reads the published evidence build, the second the
+database's fish observations
 
 **The answer.** `link`'s tuned build left chinook rearing out of streams above 100 m³/s mean annual discharge (MAD), coho
 above 40 and steelhead above 60. On 2026-12-28 it was decided to clear the three limits. The records support that for
-chinook and coho: their young were caught above the limit on rivers from the Fraser to the Taku, with no sign that they use
-those rivers less than smaller ones. Our electrofishing records cannot say for steelhead. Two reports on the Bulkley and Morice
-rivers can, for those rivers: young steelhead rear in both main stems.
+chinook and coho: their young were caught above the limit on rivers from the Fraser to the Taku, and no comparison shows
+clearly less use of those rivers than of smaller ones. Our electrofishing records cannot say for steelhead. Two reports on
+the Bulkley and Morice rivers can, for those rivers: young steelhead rear in both main stems.
 
 | species | limit (m³/s) | visits above it | caught on | rivers, groups with a catch | do the records support clearing the limit? |
 |---|---:|---:|---:|---|---|
@@ -35,7 +36,7 @@ the tuning never scored one.
 
 An electrofishing visit counts when it is in the species' range, not blocked to it, on a stream or a river (not a lake or
 wetland), and 10 to 10,000 m² was fished. That is the population the published rules were tuned on, with one change: visits
-on rivers wide enough to be mapped as polygons are kept. The tuning leaves those out, and every visit above a limit is on
+on rivers wide enough to be mapped as polygons are kept. The tuning leaves those out, and every unregulated visit above a limit is on
 one. So **no published rule was ever scored on an unregulated river above these limits**: the tuning's own population holds
 none for any of the three species.
 
@@ -67,30 +68,31 @@ times, because many visits to one river are one river's evidence.
 | catch rate above the limit, against below it | chinook | coho |
 |---|---:|---:|
 | every visit | 1.6 (0.76 to 35) | 1.1 (0.65 to 2.5) |
-| visits on mapped river polygons only | 1.6 (0.75 to 11) | 0.97 (0.58 to 2.9) |
-| without the Lower Iskut | 4.2 (0.90 to 39) | 1.3 (0.59 to 3.7) |
-| without the Kitlope | 1.8 (0.72 to 35) | 1.7 (0.90 to 3.3) |
+| visits on mapped river polygons only | 1.6 (0.75 to 13) | 0.97 (0.58 to 2.9) |
+| without the Lower Iskut | 4.2 (0.91 to 41) | 1.3 (0.59 to 3.7) |
+| without the Kitlope | 1.8 (0.73 to 36) | 1.7 (0.90 to 3.3) |
 
 - **No reading shows clearly less use above the limit.** Every interval holds 1. In the first row the lower ends say that a
   rate a quarter lower for chinook, or a third lower for coho, cannot be ruled out; the limits stood for a rate of zero.
 - **The upper ends are wide** because few rivers inform them: 13 above chinook's limit and 20 above coho's.
 - **The second row is the closest comparison:** large river margins against smaller rivers' margins.
 - **Class by class against 10–30 m³/s,** over every group, the answer is the same but less certain. Coho at 40–80 m³/s were
-  caught at 3.8 times the rate (1.2 to 8.3) and over 80 at 0.85 times (0.40 to 5.3). Chinook at 100–200 m³/s were caught at
-  0.74 times the rate and over 200 at 1.2 times, both on 5 to 8 rivers with no upper end to the interval and a lower end of 0
-  and 0.14, which says nearly nothing.
+  caught at 3.8 times the rate (1.2 to 8.3) and over 80 at 0.85 times (0.40 to 5.2). Chinook at 100–200 m³/s were caught at
+  0.74 times the rate (0.17 to 42) and over 200 at 1.2 times (0.24 with no upper end), on 8 and 5 rivers, which says nearly
+  nothing.
 
 **The fish were young.** Of the 550 chinook measured above the limit, 457 were under 70 mm and the longest was 98 mm. Of the
 1,545 coho, 1,386 were under 70 mm and the longest was 123 mm. Lengths were taken on 18 of the 61 visits with chinook and 39
-of the 95 with coho, and none of these fish was aged.
+of the 95 with coho. Crews also recorded an age on 11 of the chinook visits, none over 1+, and on 29 of the coho visits, none
+over 2+.
 
 **Most of the visits are in two groups.** The Iskut River in the Lower Iskut holds 83 of the visits for each species, and the
-Kitlope and Tezwa rivers in the Kitlope hold 50 (chinook) and 51 (coho). The rest are spread thinly, but they carry the result too: with the Lower
-Iskut left out, chinook were caught on 26 of 89 visits and coho on 67 of 141.
+Kitlope and Tezwa rivers in the Kitlope hold 50 (chinook) and 51 (coho). The rest are spread thinly, but they show the same: outside those two
+groups chinook were caught on 19 of 39 visits, on 6 rivers, and coho on 44 of 90, on 12.
 
 ## Steelhead: why no catch is not an absence
 
-How the counts would be read was set before any rate was compared. To support clearing a limit, a species had to be caught
+How the counts would be read was set before any ratio was fitted, though after the counts above each limit were known. To support clearing a limit, a species had to be caught
 above it on 10 visits, 5 rivers and 3 groups, mostly as young fish: chinook and coho were. To speak against clearing it,
 there had to be 30 visits without a catch in 3 groups where the species could have been recorded. Steelhead meet neither.
 
@@ -103,9 +105,10 @@ there had to be 30 visits without a catch in 3 groups where the species could ha
 
 The review map draws these two, and our visits hardly touch them: one is on either river above 40 m³/s, with no fished area
 and no catch. The Bulkley carries 112 to 188 m³/s along the 165 km below the Morice's mouth, above all three limits. The
-Morice carries 67 to 98 m³/s from Morice Lake to its mouth, above coho's and steelhead's but not chinook's.
+Morice carries 67 to 98 m³/s from Morice Lake to its mouth, above coho's and steelhead's but not chinook's. The fish
+submission workbooks this repo reads cover neither river.
 
-**Two reports describe rearing in both main stems** (found by searching the report stores `coho`, `flow`, `temperature`,
+**Two reports describe young chinook and steelhead rearing in both main stems, and coho in the Morice's side channels** (found by searching the report stores `coho`, `flow`, `temperature`,
 `bull_trout` and `habitat_modelling` for the two rivers):
 
 - **Chinook.** "Chinook fry rearing occurs almost exclusively in the Nanika, Morice and Bulkley rivers."
@@ -118,17 +121,19 @@ Morice carries 67 to 98 m³/s from Morice Lake to its mouth, above coho's and st
   report gives "up to 200 parr/km in the lower Bulkley River, 83 parr/km in the Kispiox River, and 4 to 10 parr/km in the
   Morice River" (gottesfeld_rabnett2007SkeenaFish, p. 95).
 - **Coho.** "Most of the coho rearing in the Morice River was estimated to occur in the extensive side channel section
-  extending from Gosnell Creek down to Fenton Creek." (bustard_schell2002ConservingMorice, p. 49). For the Bulkley the report
+  extending from Gosnell Creek down to Fenton Creek." (bustard_schell2002ConservingMorice, p. 49). The report calls these
+  estimates rough, and puts most of the watershed's coho rearing in the tributaries. For the Bulkley the report
   only infers it: coho fry from the Morice "disperse downstream and probably rear in the Bulkley River"
   (bustard_schell2002ConservingMorice, p. 49).
 
 The surveys behind these statements run from the 1970s to about 2000. The second report cites the first and several of the same
 surveys, so the two are not independent findings.
 
-**The Province's fish observations agree where they name a life stage, which is seldom.** Above the limits they hold one
+**The Province's fish observations seldom name a young stage.** Of the 244 chinook, coho and steelhead records above the limits,
+18 do: one
 chinook fry record (2010) and six coho fry records (2007 to 2012) on the Bulkley, and eleven steelhead fry records (1983 to
-1988) on the Morice, all eleven at one place at its mouth. On the Bulkley above steelhead's limit, 83 of the 103 steelhead
-records are adults and 20 name no stage. An observation has no effort behind it, so a gap is not an absence.
+1988) on the Morice, all eleven at one place at its mouth. No record names a young steelhead on the Bulkley above the limit: 83
+of the 103 there are adults and 20 name no stage. An observation has no effort behind it, so a gap is not an absence.
 
 ## What we recommend
 
