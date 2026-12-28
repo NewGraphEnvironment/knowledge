@@ -210,3 +210,18 @@ Rows 1 and 2 do not wait on each other. link#490 runs on link's own backlog when
 
 None left open: each was answered in the planning session.
 
+
+## Results, 2026-12-28
+
+- Counts reproduce the exploration (chinook 61 of 172, coho 95 of 224, steelhead 0 of 177). Two runs gave byte-identical
+  `data/large_river_use.csv`; a count written with Python's standard library agrees on all 72 class rows.
+- Read by the rules set before the fit: the records support clearing chinook's and coho's limits; steelhead's do not say.
+- **Added to the specification after a draft run:** a resample's ratio past 10,000 or under 1/10,000 counts at its limit. A class
+  can separate inside the groups that inform it without being empty, and the draft printed an upper end of 10^17 for chinook at
+  100-200 m3/s. It changed that one bound to unbounded and no other verdict.
+- **Moved from the plan:** the bootstrap is not parallel. Partialling the group effects out makes a resample about 0.05 s, so the
+  whole script takes under 30 s on one core of a quiet machine; every full-data fit is held to `glm()`.
+- **Beyond the plan:** two reports already in the group library describe young steelhead, chinook and coho rearing on the Bulkley
+  and Morice main stems, which answers steelhead there where the visits cannot. The page joins the evidence gate's quoted files.
+- poppler 26.04.0 aborts on Bustard & Schell 2002 with `-bbox-layout`, so the quote gate stops on a machine holding it; 26.08.0
+  reads the file, and all 7 quotes verify.

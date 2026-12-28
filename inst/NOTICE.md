@@ -21,7 +21,9 @@ bcfishobs's processed file of 2026-12-08, #384), which `data-raw/workbook_bcfish
 workbook fields are under the EcoCat terms below); and the aggregates of the Province's
 [Stream Inventory Sample Sites](https://catalogue.data.gov.bc.ca/dataset/e616864b-8991-42d1-a2f9-4d4402c32be8)
 (`WHSE_FISH.FISS_STREAM_SAMPLE_SITES_SP`) in `scripts/logs/habitat/*_sample_site_gradient_check.txt`, which
-`data-raw/sample_site_gradient_check.R` writes (#317).
+`data-raw/sample_site_gradient_check.R` writes (#317); and counts of the Known BC Fish Observations on the Bulkley and
+Morice main stems in `scripts/logs/habitat/*_large_river_records.txt`, which `data-raw/large_river_records.R` writes, and
+in `research/large_rivers.md` (#549).
 
 ## Canadian Geographical Names (Open Government Licence - Canada)
 
@@ -166,6 +168,8 @@ The terms for redistributing these files are open in
   `data/segment_low_flow_reach.csv`, the log `scripts/logs/flow_window/*_segment_low_flow_flag.txt` and
   `research/segment_low_flow.md`, which also give the ratio of each modelled flow to the gauge's at one segment, and
   the figures from them that `research/window_low_flow.md` and `NEWS.md` repeat (#448).
+  The same holds for the range of modelled flow along the Bulkley and Morice main stems in
+  `scripts/logs/habitat/*_large_river_records.txt` and `research/large_rivers.md` (#549).
 - **EcoCat spatial data**: Hagen et al. 2026's Arctic grayling critical-habitat segments (EcoCat report 65150), read by
   `data-raw/grayling_segments.R` into the aggregates in `scripts/logs/habitat/*_grayling_segments.txt` and
   `research/grayling_habitat.md`; the layer itself is not tracked.

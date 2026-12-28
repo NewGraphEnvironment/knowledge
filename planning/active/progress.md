@@ -99,3 +99,6 @@ mandate; the merge stays with me.
   corrected for the owner's decision in `link`'s issue to clear the limits
 - Phase 1: #549 filed and added to #301's members table
 - Phase 2: the specification written and committed before any fit
+- Phases 2 and 3: `data-raw/large_river_use.R` (15bd6731), its table and log (f913bda8), counted again independently
+- Phase 4: `data-raw/large_river_records.R` (15bd6731) and its log (f913bda8); report stores searched
+- Phase 5: `research/large_rivers.md`, index rows, notice, NEWS, `planning/backlog.md`

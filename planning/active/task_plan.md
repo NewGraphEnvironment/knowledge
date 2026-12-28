@@ -54,52 +54,52 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 - [x] Write the specification in `findings.md` and commit it alone, before any model is fitted (review): population, classes
       (up to 1, 1–10, 10–30, 30 to the limit, the limit to twice it, above twice it; coho's 30–40 joins 10–30 if it falls
       under the floor), both contrasts of Phase 3, and the floors, of streams and groups as well as visits and detections
-- [ ] `data-raw/large_river_use.R`, following `grayling_use.R`, no database. It reads `EVIDENCE_DIR`, since this worktree has
+- [x] `data-raw/large_river_use.R`, following `grayling_use.R`, no database. It reads `EVIDENCE_DIR`, since this worktree has
       no `data/fdis/` (review), and refuses uncommitted changes to itself, which `grayling_use.R` only notes. It logs the
       funnel, the md5s and the commit
-- [ ] Per species and class: visits, visits that caught it, groups, streams; river polygon or not; regulated or not; rainbow
+- [x] Per species and class: visits, visits that caught it, groups, streams; river polygon or not; regulated or not; rainbow
       trout beside steelhead on the same visits. The funnel shows the visits dropped for having no fished area: above the
       limits, unregulated, 24 chinook (9 caught), 46 coho (18) and 40 steelhead (0) (review)
-- [ ] The age of what was caught above the limits: lengths and age codes where recorded, and on how many visits they are
-- [ ] Steelhead: counts only, no ratio, since no unregulated visit above its limit caught one. Of the 13 groups with such
+- [x] The age of what was caught above the limits: lengths and age codes where recorded, and on how many visits they are
+- [x] Steelhead: counts only, no ratio, since no unregulated visit above its limit caught one. Of the 13 groups with such
       visits only the Lower Iskut (`LISR`) caught steelhead at any river size, on 2 visits, so at most 78 of the 177 visits
       could have shown it (review)
-- [ ] What the tuning's own population holds above each limit: no unregulated visit for any species, and 35 regulated each for
+- [x] What the tuning's own population holds above each limit: no unregulated visit for any species, and 35 regulated each for
       coho and steelhead, nearly all with fish (review; the script's count replaces these)
-- [ ] Outputs: `data/large_river_use.csv` and a log in `scripts/logs/habitat/`
-- [ ] Check: re-derive one species' counts from the evidence by an independent path (base R, not the script's functions)
+- [x] Outputs: `data/large_river_use.csv` and a log in `scripts/logs/habitat/`
+- [x] Check: re-derive one species' counts from the evidence by an independent path (base R, not the script's functions)
 
 ## Phase 3: Compare large rivers with smaller ones, chinook and coho
 
-- [ ] The contrast the question asks for: above the limit against below it, within groups that hold visits on both sides,
+- [x] The contrast the question asks for: above the limit against below it, within groups that hold visits on both sides,
       corrected for effort as `0291` is (complementary log-log; area, data set, era, group), with a stream bootstrap (review)
-- [ ] Beside it, each class against 10–30 m³/s, and both on river-polygon visits alone: every visit above the limits is on a
+- [x] Beside it, each class against 10–30 m³/s, and both on river-polygon visits alone: every visit above the limits is on a
       river polygon and most small-stream visits are not, so size and river-margin sampling are otherwise mixed (review)
-- [ ] Leave out the largest group in turn. `LISR` holds 83 of the visits above the limit for either species, all on one stream
+- [x] Leave out the largest group in turn. `LISR` holds 83 of the visits above the limit for either species, all on one stream
       and 75 of them from 2015 and 2016; the Kitlope (`KITL`) holds 50 and has no 10–30 visit to compare with (review)
-- [ ] A class under the floor of streams or groups is called underpowered and gets its raw rate only. Aim for about a minute:
+- [x] A class under the floor of streams or groups is called underpowered and gets its raw rate only. Aim for about a minute:
       parallel bootstrap, as `grayling_use.R` has it
 
 ## Phase 4: What is recorded on the Bulkley and Morice main stems
 
-- [ ] `data-raw/large_river_records.R`, read-only on the database: provincial observations of the three species and rainbow
+- [x] `data-raw/large_river_records.R`, read-only on the database: provincial observations of the three species and rainbow
       trout on both main stems, by life stage, on stretches where MAD is above each limit, not the whole river. Counts go
       to the log, and to the page as aggregates. A record with no life stage is counted apart and shows nothing about rearing
-- [ ] One bounded search of the existing report stores for juveniles on these two main stems. Cite what is found by page,
+- [x] One bounded search of the existing report stores for juveniles on these two main stems. Cite what is found by page,
       read against the PDF; if nothing is found, the page says what was searched. The submission workbooks cover neither
       river (review), which the page says in one sentence
 
 ## Phase 5: Write it up
 
-- [ ] `research/large_rivers.md`: the answer first, per species; the table; the two rivers; limits. Says plainly that
+- [x] `research/large_rivers.md`: the answer first, per species; the table; the two rivers; limits. Says plainly that
       electrofishing samples river margins, so a catch shows use of the margin and not the channel; that MAD is modelled
       natural flow; where the limits come from (`data/literature_evidence.csv` rows 119, 333 and 341: one table of one
       report, no fish record of ours); that most of the visits are on the Lower Iskut and Kitlope; and whether an upper limit
       can be scored at the next retune
-- [ ] A recommendation per species, given that the limits are being cleared: do the records support clearing, what should the
+- [x] A recommendation per species, given that the limits are being cleared: do the records support clearing, what should the
       map say, and can a limit be scored later. "The records do not say" is an allowed answer, and
       likely for steelhead (review)
-- [ ] Rows in `research/README.md`, `data-raw/README.md` and `CLAUDE.md`'s data list; the new files under their sources in
+- [x] Rows in `research/README.md`, `data-raw/README.md` and `CLAUDE.md`'s data list; the new files under their sources in
       `inst/NOTICE.md`; a pointer from `chinook_stream_size.md`'s paragraph on `rear_mad_max`; a `NEWS.md` bullet
 
 ## Phase 6: Hand it over
@@ -109,7 +109,7 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
       limit, and its rule grid has no upper flow term (review)
 - [ ] #301's body: "What link draws of the tuned rules" says what the records show above the limits, beside the decision
 - [ ] #491's body: one line saying the same two things
-- [ ] `planning/backlog.md`'s habitat-map sentence is out of date: `link`'s review layer and tiles are built, and the limits are
+- [x] `planning/backlog.md`'s habitat-map sentence is out of date: `link`'s review layer and tiles are built, and the limits are
       being cleared, which makes them again
 
 ## Owed at the end (reported, done after merge)
