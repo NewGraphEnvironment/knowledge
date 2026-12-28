@@ -36,9 +36,8 @@ the tuning never scored one.
 
 An electrofishing visit counts when it is in the species' range with no natural barrier below it, was on a stream or a river (not
 a lake or wetland), and fished 10 to 10,000 m². A visit that did not catch the species but caught a fish nobody could identify is
-left out. That is the population the published rules were tuned on, with one change: visits
-on rivers wide enough to be mapped as polygons are kept. The tuning leaves those out, and every unregulated visit above a limit is on
-one. So **no published rule was ever scored on an unregulated river above these limits**: the tuning's own population holds
+left out. That is the population the published rules were tuned on, with one change: visits on rivers wide enough to be mapped as
+polygons are kept. The tuning leaves those out, and every unregulated visit above a limit is on one. So **no published rule was ever scored on an unregulated river above these limits**: the tuning's own population holds
 none for any of the three species.
 
 MAD is modelled natural flow. Below a large dam it is not the flow the fish meet, so visits to regulated rivers are counted

@@ -115,8 +115,7 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 
 ## Owed at the end (reported, done after merge)
 
-- [ ] `research/review_grades.md` takes this finding once #550 and this branch's pull request have both merged, and `link`'s map
-      text at its next tiles
+- [ ] `research/review_grades.md` takes this finding once #550 and this branch's pull request have both merged, and `link`'s map text at its next tiles
 
 ## Validation
 
