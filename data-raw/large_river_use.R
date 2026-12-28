@@ -12,11 +12,12 @@
 # CLASSES of `mad_pick`, upper-inclusive as link's limit is: up to 1, 1-10, 10-30, 30 to the limit, the limit to twice it,
 #   above twice it. Coho's 30-40 joins 10-30 where it falls under the floor.
 # MODEL: binomial, complementary log-log, caught ~ class + log(area) + data_set + era + watershed group. The group effects
-#   are partialled out of each weighted least squares step (fit_fe()), which gives glm()'s estimates without its
-#   100-column matrix; every fit on the full data is also made with glm() and the script stops if the two differ.
+#   are partialled out of each Newton step (fit_fe()), which gives glm()'s estimates without its 100-column matrix. A fit
+#   ends only where a further step would gain nothing, the maximum of a concave likelihood; one that cannot get there stops
+#   the script, and so does a fit on the full data that differs from glm()'s.
 #   Groups where the species was caught always or never are left out of a fit. A class with no catch, or a catch on every
-#   visit, is fitted apart and carries no ratio; in a resample it counts at its limit (0 or Inf), and so does a ratio
-#   past 10,000 or under 1/10,000, which is a class that separated inside the groups informing it.
+#   visit, is fitted apart and carries no ratio; in a resample it counts at its limit (0 or Inf), and so does a class
+#   that separated inside the groups informing it (flat()).
 # CONTRASTS: `class` = each class against 10-30 m3/s, all groups; `limit` = above the limit against at or below it, in the
 #   groups with visits on both sides, and again with LISR and with KITL left out. Each on every visit and on river-polygon
 #   visits alone. Steelhead has counts only.
@@ -24,7 +25,9 @@
 # POWER: `ok` where the rows fitted hold, in the class, >= 30 visits, >= 10 catches, 5 streams and 3 groups.
 #
 # INPUT:  EVIDENCE_DIR (default data/fdis/derived): visits_link.csv, visits_species.csv, walks.csv (scripts/0310), held to
-#         the md5s data/thresholds.csv names; ../build/fish.rds beside it, held to the run ledger's md5_fish. No database.
+#         the md5s data/thresholds.csv names; ../build/fish.rds beside it, held to the run ledger's md5_fish; and
+#         fdis_catch_age.csv (scripts/0240, ONLY=passes), whose md5 is logged, since no record pins it, with
+#         the catches that have no row in it. data/fdis_age_codes.csv reads its codes. No database.
 # OUTPUT: data/large_river_use.csv   counts and ratios per species, regulation, setting, contrast and class
 #         scripts/logs/habitat/<yyyymmdd>_large_river_use.txt   funnel, md5s, commit, groups, fish sizes, steelhead
 # RUN:    EVIDENCE_DIR=<dir> Rscript data-raw/large_river_use.R   (repo root, this script committed; DRAFT=<dir> runs it
@@ -37,6 +40,7 @@ draft <- nzchar(Sys.getenv("DRAFT"))
 dir_ev <- Sys.getenv("EVIDENCE_DIR", "data/fdis/derived")
 f_ev <- file.path(dir_ev, c("visits_link.csv", "visits_species.csv", "walks.csv"))
 f_fish <- file.path(dirname(dir_ev), "build", "fish.rds")
+f_age <- file.path(dir_ev, "fdis_catch_age.csv")
 dir_out <- if (draft) Sys.getenv("DRAFT") else "."
 if (draft) dir.create(file.path(dir_out, "data"), recursive = TRUE, showWarnings = FALSE)
 path_out <- file.path(dir_out, "data/large_river_use.csv")
@@ -88,8 +92,13 @@ vs <- read_csv(f_ev[2], show_col_types = FALSE, col_types = cols(site_visit = "c
                col_select = c(site_visit, species_code, present, status, in_range)) |>
   filter(species_code %in% c(names(limits), "RB"))
 fish <- readRDS(f_fish)
-say("Catches on rivers above link's upper flow limits, knowledge#549, knowledge %s. Evidence md5 %s, fish.rds md5 %s.",
-    head_sha, paste(substr(strsplit(md5_here, ";")[[1]], 1, 8), collapse = " "), substr(md5_fish, 1, 8))
+ages <- read_csv(f_age, show_col_types = FALSE, na = "", col_types = cols(.default = "c", n_counted = "d")) |>
+  filter(species_code %in% names(limits)) |>
+  left_join(read_csv("data/fdis_age_codes.csv", show_col_types = FALSE, na = "", col_types = cols(.default = "c", age_max = "i")) |>
+              select(age_code, age_max), by = "age_code", relationship = "many-to-one", na_matches = "na")
+say("Catches on rivers above link's upper flow limits, knowledge#549, knowledge %s. Evidence md5 %s, fish.rds md5 %s, ages md5 %s.",
+    head_sha, paste(substr(strsplit(md5_here, ";")[[1]], 1, 8), collapse = " "), substr(md5_fish, 1, 8),
+    substr(unname(tools::md5sum(f_age)), 1, 8))
 
 # ---- population -----------------------------------------------------------------------------------------------
 edge_stream <- eval(formals(knw_tune_run)$edge_stream)
@@ -159,32 +168,54 @@ xmat <- function(d) {
   }
   X
 }
-# binomial cloglog with group intercepts, by weighted least squares steps with the groups swept out of both sides
-cll <- binomial("cloglog")
-# (`eta0`, a column of the data, starts the steps at the full data's fit: a resample reaches the same maximum sooner)
-fit_fe <- function(d, maxit = 100L, eps = 1e-10) {
-  X <- xmat(d); y <- d$U
+# binomial cloglog with an intercept per group, by Newton steps with the groups swept out of the equations. The likelihood is
+# written out (a visit with no catch adds -exp(eta)), because binomial()'s link caps the chance just under 1 and so makes a
+# plateau where a bad fit looks finished. It is concave, so a point where a step would gain nothing is its maximum: the fit
+# ends only there, on the predicted gain, and a step that cannot be shortened into a gain is a failure, never an answer.
+# `fix` holds one coefficient at a value.
+n_failed <- 0L
+fit_fe <- function(d, fix = NULL, maxit = 200L, gain = 1e-8) {
+  X <- xmat(d); y <- d$U; off <- numeric(nrow(d))
+  if (!is.null(fix)) { off <- X[, names(fix)] * fix; X <- X[, colnames(X) != names(fix), drop = FALSE] }
   g <- match(as.character(d$wsg), unique(as.character(d$wsg)))
-  eta <- if (!"eta0" %in% names(d)) cll$linkfun((y + 0.5) / 2) else d$eta0
-  mu <- cll$linkinv(eta); dev <- Inf
+  dev <- function(eta) -2 * sum(ifelse(y == 1L, log(-expm1(-exp(eta))), -exp(eta)))
+  # each intercept starts where its group's mean hazard is its observed one
+  b <- numeric(ncol(X)); a <- drop(log(-log1p(-rowsum(y, g) / tabulate(g))) - log(rowsum(exp(off), g) / tabulate(g)))
+  eta <- off + a[g]; now <- dev(eta)
   for (i in seq_len(maxit)) {
-    me <- cll$mu.eta(eta); w <- me^2 / (mu * (1 - mu)); z <- eta + (y - mu) / me
-    s <- rowsum(cbind(w, w * z, w * X), g)
-    zm <- s[, 2] / s[, 1]; Xm <- s[, -(1:2), drop = FALSE] / s[, 1]
-    q <- qr(sqrt(w) * (X - Xm[g, , drop = FALSE]), tol = 1e-9)
-    b <- qr.coef(q, sqrt(w) * (z - zm[g])); b0 <- ifelse(is.na(b), 0, b)
-    new <- drop(X %*% b0) + (zm - drop(Xm %*% b0))[g]
-    for (h in 0:20) {   # halve a step that raises the deviance
-      e <- if (h) eta + (new - eta) / 2^h else new
-      m <- cll$linkinv(e); dn <- sum(cll$dev.resids(y, m, rep(1, length(y))))
-      if (is.finite(dn) && (dn <= dev * (1 + 1e-8) || i == 1L)) break
+    ee <- exp(eta)
+    s <- ifelse(y == 1L, ee / expm1(ee), -ee)
+    w <- ifelse(y == 1L, ee / expm1(ee) * pmax(ee / -expm1(-ee) - 1, 0), ee)
+    k <- rowsum(cbind(w, s, w * X), g); kx <- k[, -(1:2), drop = FALSE]
+    kw <- ifelse(k[, 1] < 1e-12 & abs(k[, 2]) < 1e-9, Inf, pmax(k[, 1], 1e-300))   # a group caught for certain: no step
+    A0 <- crossprod(X, w * X); A <- A0 - crossprod(kx / sqrt(kw))
+    r <- crossprod(X, s) - crossprod(kx, k[, 2] / kw)
+    db <- rep(NA_real_, ncol(X)); own <- diag(A) > 1e-9 * diag(A0)   # a column the groups explain is left with rounding only
+    if (any(own)) {
+      u <- sqrt(diag(A)[own])
+      db[own] <- qr.coef(qr(A[own, own, drop = FALSE] / outer(u, u), tol = 1e-9), r[own] / u) / u
     }
-    done <- abs(dn - dev) / (abs(dn) + 0.1) < eps
-    eta <- e; mu <- m; dev <- dn
-    if (done) return(list(b = b, eta = eta))
+    alias <- is.na(db); db[alias] <- 0
+    da <- (k[, 2] - drop(kx %*% db)) / kw
+    step <- drop(X %*% db) + da[g]
+    if (sum(s * step) < gain) { b[alias] <- NA; names(b) <- colnames(X); return(list(b = b, dev = now)) }
+    h <- min(1, 10 / max(abs(step))); repeat {   # no visit moves by more than 10 on the log hazard in one step
+      new <- dev(eta + h * step)
+      if (is.finite(new) && new < now) break
+      h <- h / 2; if (h * max(abs(step)) < 1e-9) { n_failed <<- n_failed + 1L; return(NULL) }
+    }
+    b <- b + h * db; eta <- eta + h * step; now <- new
   }
-  b[] <- NA_real_
-  list(b = b, eta = eta)
+  n_failed <<- n_failed + 1L
+  NULL
+}
+# a class can separate inside the groups that inform it without being empty. Its likelihood is then flat outwards: a ratio more
+# than 5-fold from 1 is at its limit when moving it a further 20-fold, everything else refitted, costs under 0.001 of deviance
+flat <- function(d, f, k) {
+  v <- f$b[k]
+  if (is.na(v) || abs(v) < log(5)) return(FALSE)
+  m <- fit_fe(d, fix = v + sign(v) * log(20))
+  !is.null(m) && m$dev - f$dev < 1e-3
 }
 fit_ratio <- function(d, labs, at_limit = FALSE, check = FALSE) {
   out <- setNames(rep(NA_real_, length(labs)), labs)
@@ -197,17 +228,20 @@ fit_ratio <- function(d, labs, at_limit = FALSE, check = FALSE) {
   if (at_limit) { out[s0] <- 0; out[s1] <- Inf }
   if (n_distinct(d2$cls) < 2L) return(out)          # only the reference is left to fit
   d2$cls <- factor(d2$cls, labs)
-  b <- fit_fe(d2)$b
+  f <- fit_fe(d2)
+  if (is.null(f)) return(out * NA)
+  b <- f$b
   if (check) {
-    m <- suppressWarnings(glm(U ~ cls + log_area + data_set + era + wsg, cll, droplevels(d2),
+    m <- suppressWarnings(glm(U ~ cls + log_area + data_set + era + wsg, binomial("cloglog"), droplevels(d2),
                               control = glm.control(maxit = 100, epsilon = 1e-10)))
     k <- intersect(names(b)[startsWith(names(b), "cls")], names(coef(m)))
     if (!m$converged || max(abs(b[k] - coef(m)[k])) > 1e-4) stop("fit_fe() and glm() differ")
   }
   k <- labs[-1][paste0("cls", labs[-1]) %in% names(b)]
-  rr <- exp(b[paste0("cls", k)])
-  # a class can separate inside the groups that inform it without being empty: its ratio then runs off, and is its limit
-  out[k] <- ifelse(rr > 1e4, if (at_limit) Inf else NA, ifelse(rr < 1e-4, if (at_limit) 0 else NA, rr))
+  for (l in k) {
+    v <- b[paste0("cls", l)]
+    out[l] <- if (flat(d2, f, paste0("cls", l))) (if (!at_limit) NA else if (v > 0) Inf else 0) else exp(v)
+  }
   out
 }
 bq <- function(x, p) {   # a quantile over resamples that may hold Inf, which never enters the interpolation
@@ -219,7 +253,6 @@ bq <- function(x, p) {   # a quantile over resamples that may hold Inf, which ne
 }
 boot <- function(d, labs) {
   idx <- split(seq_len(nrow(d)), d$blue_line_key)
-  if (n_distinct(d$cls) > 1L) d$eta0 <- pmin(pmax(fit_fe(d)$eta, -15), 2.5)   # off the edge, where a weight is 0
   t(vapply(seq_len(n_boot), function(i) {
     pick <- sample.int(length(idx), length(idx), replace = TRUE)
     bd <- d[unlist(idx[pick], use.names = FALSE), ]
@@ -277,6 +310,7 @@ for (sp in names(limits)) {
     }
   }
 }
+if (n_failed) stop(n_failed, " fits did not reach their maximum", call. = FALSE)
 res <- bind_rows(rows) |>
   mutate(class = factor(class, unique(c("<= 1", "1-10", "10-30", class)))) |>
   arrange(species_code, contrast, regulated, desc(setting == "all"), match(left_out, c("none", leave_out)), class) |>
@@ -306,6 +340,14 @@ for (sp in names(limits)) {
            fish_aged = sum(!is.na(f$age)))
   }))))
   block(sprintf("%s: lengths of the fish measured on visits above %g m3/s", paste(who, collapse = " and "), lim), size)
+  v <- a$site_visit[!a$regulated & a$U == 1L]
+  g <- ages[ages$species_code == sp & ages$site_visit %in% v, ]
+  k <- g[!is.na(g$age_max), ]
+  say("%s: the catch carries an age on %d of the %d unregulated visits above %g m3/s that caught it%s; %d of them have no row in the age table.", sp,
+      n_distinct(k$site_visit), length(v), lim,
+      if (nrow(k)) paste0(" (oldest age by code and visits: ",
+                          paste(sprintf("%s on %d", names(table(k$age_code)), table(k$age_code)), collapse = ", "), ")") else "",
+      sum(!v %in% g$site_visit))
 }
 st <- pops$ST
 g_any <- unique(as.character(st$wsg[st$U == 1L]))
