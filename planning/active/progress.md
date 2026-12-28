@@ -125,7 +125,8 @@ mandate; the merge stays with me.
 - Site span: how `knw_fdis_span()` runs the length and that `fdis_sites` carries it since #231 (`scripts/0240`,
   `CLAUDE.md`); that `discharge_resolution.md` weighs this location error (that file cites the section)
 - Gradient: the split by segment length and stream order (2026-10-30 log); `1bd35829`'s other two hashes, the
-  `knw_tune_run()` branch definition, ratios on pairs above 0 and the `<=` rule (`data-raw/site_gradient_check.R`);
+  `knw_tune_run()` branch definition and the `<=` rule (`data-raw/site_gradient_check.R`; the two hashes are in the
+  2026-10-30 log's header; the pairs-above-0 rule is back, in the table's header);
   why CH is rearing-only and spawner evidence uses maturity and month (`scripts/0240`)
 - Workbooks: the form's per-row repeat and how passes are summed (`R/fiss_visits.R`); the three seen-fish routes
   (`scripts/0250`, `R/fiss_nfc.R`; the file now points at `scripts/0250`); the fresh load's record count, newest date and schema
@@ -158,8 +159,8 @@ the commit that carries this entry is the list.
 
 ### Measurement
 
-3,472 -> 2,997 prose words, after code-check round 3 (limit 3,000, check OK, sections=0). The 2,950 ceiling is missed by 47 and the 2,850 aim by
-147, leaving 3 words of headroom for #322 and #491 (#491 frees about 30 by removing the predates sentence). What held
+3,472 -> 2,998 prose words, after code-check round 4 (limit 3,000, check OK, sections=0). The 2,950 ceiling is missed by 48 and the 2,850 aim by
+148, leaving 2 words of headroom for #322 and #491 (#491 frees about 30 by removing the predates sentence). What held
 it up: the named deletions reach about 3,270, and nothing further goes without dropping a finding.
 
 ### `/code-check branch`, rounds so far (2026-12-27)

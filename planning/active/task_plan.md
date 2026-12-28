@@ -110,7 +110,7 @@ a figure left beside the wrong subject, date or build, which the guard cannot se
 - [ ] The research-file length check (the script soul's planning convention names under "One topic file", run on
   `research/fdis_export.md`) reads OK with sections=0 and at most 2,950 words, aiming for 2,850; record the count
   and the headroom, and if the aim is missed say which findings held it up
-  - Not met: OK and sections=0 at 2,997, over the 2,950 ceiling by 47, 3 words of headroom (`progress.md`,
+  - Not met: OK and sections=0 at 2,998, over the 2,950 ceiling by 48, 2 words of headroom (`progress.md`,
     "Measurement")
 - [x] Heading list unchanged; every added and removed token in the guard's output accounted for
 - [x] `python3 -I data-raw/public_sweep.py tree` shows nothing new

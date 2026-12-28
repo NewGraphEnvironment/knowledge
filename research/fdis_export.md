@@ -225,7 +225,8 @@ one placement.
 
 Measured 2026-11-20 (#23; `data-raw/fdis_downstream_end_check.R`, log
 `scripts/logs/fdis/20261119_fdis_downstream_end_check.txt`). A bcfishobs record (species, date, point) is usually read
-as the downstream end of a 100 to 500 m site. The span is the fished length upstream of the point
+as the downstream end of a 100 to 500 m site. The span is the fished length upstream from the visit's placed
+point
 (`knw_fdis_span()`, in `fdis_sites`). Records were matched to the published build's visits (`knw_bcfishobs_match()`, 375,962
 records, newest 2026-10-10).
 
@@ -252,7 +253,7 @@ records, newest 2026-10-10).
 
 Electrofishing caught 2 CH ≥ 150 mm in the whole export, and a third of SP/ST-coded char are 80–200 mm, hence `scripts/0240`'s
 chinook and spawner rules. Width is compared at the 3,637 sites where the FWA width is `MODELLED` (log
-correlation 0.54), since `FIELD_MEASURMENT` widths are these sites.
+correlation 0.54), since `FIELD_MEASURMENT` widths are FDIS sites.
 
 **Gradient, 2026-10-30** (#121; `data-raw/site_gradient_check.R`, log
 `scripts/logs/habitat/20261030_site_gradient_check.txt`). Gradient limits are on link's segment gradient, the Atlas slope averaged over the segment. Crews record site bed slope by a method the export does not carry (RISC
@@ -260,13 +261,13 @@ correlation 0.54), since `FIELD_MEASURMENT` widths are these sites.
 segment's. The yardstick is two readings at one site (first row, every visit with both); the other rows are the tuning's
 stream branch (16,279 visits with a measured gradient):
 
-| against | rank r | log r | ratio p10–p50–p90 | median abs. difference | model higher |
+| against | rank r | log r, both > 0 | ratio p10–p50–p90, both > 0 | median abs. difference | model higher |
 |---|---:|---:|---|---:|---:|
 | second reading at the same site | 0.90 | 0.89 | 0.60–1.00–1.58 | 1.0 point | (second higher, 46.5 %) |
 | link's segment gradient | 0.69 | 0.64 | 0.33–0.90–2.22 | 2.2 points | 56 % |
 | the whole Atlas line's | 0.65 | 0.62 | 0.26–0.83–1.94 | 2.5 points | 61 % |
 
-Table and bullets read the full network (#92's build, `1bd35829`) unless they say minimal, at the limits published until
+Table and bullets read the full network (#92's evidence build, `1bd35829`) unless they say minimal, at the limits published until
 2026-11-04 (`data/thresholds.csv` has moved since).
 
 - The segment gradient beats the whole line (p90 error 9.3 against 13.0 points; why #92 moved the tuning to it); the
@@ -319,8 +320,8 @@ effort blank, not 0 (203 electrofishing sites). Report 17042's subsample estimat
 high-abundance sites, 144 totals, 24,109 fish) are kept as `n_estimated`, never as caught (#391). Unread species labels are mostly codes the
 codes table lacks (WSC, PMC, YSU, a few more) and "Unidentified Species" (#387).
 
-**Fish seen and not caught are not fish caught** (#403; routes: `scripts/0250`). A wide word search of the comments finds 104
-rows, and `data/fiss_seen_rows.csv` reads each of the 98 not recorded by an observation method, row by row on
+**Fish seen and not caught are not fish caught** (#403; how recorded: `scripts/0250`). A wide word search of the comments finds 104
+rows, and `data/fiss_seen_rows.csv` reads each of the 98 not recorded by an observation method, on
 2026-12-15 (a fish named with no number is uncounted). In `data/fiss_site_species.csv` a
 blank `n_caught` is a withheld estimate (`n_estimated`), every fish seen (`n_seen`), no count, or (one row) an
 observation with no total. Over
