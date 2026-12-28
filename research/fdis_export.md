@@ -125,7 +125,7 @@ the rules in its header; `data/fdis_repeat_surveys.csv` lists every other member
 
 - **What matches:** fishing time is not in the signature (copies differ in it in 33 groups). 65 groups sharing neither a
   site number nor identical measured fish, and 13 inside one collection, stay separate visits.
-- **Which copy:** in 94 of the 95 groups where one copy alone has measured fish, it is the higher id. A habitat value
+- **Which copy:** most measured fish first; in 94 of the 95 groups where one copy alone has measured fish, it is the higher id. A habitat value
   the kept copy lacks moves over from a dropped copy (5 pairs).
 - **The count:** 1,308 groups; 1,431 visits dropped (623 with fish, 623 zero catch, 185 unknown), with 3,591 measured
   fish rows and 9,597 of 990,606 counted fish; 51,587 visits remain. Keeping one copy gives up 78 measured fish rows
@@ -218,7 +218,8 @@ keeps 56 moved picks under 25 m from their nearest stream and 200–500 m from t
 | kept | 40,552 | 45,529 |
 
 Of the 45,529 kept visits, 10,210 are confirmed, 748 moved. The FISS workbook sites (`0250`) still snap with
-`fwa_indexpoint()`, so `flag_far_snap` holds two placements in one column (`scripts/0240`'s header).
+`fwa_indexpoint()`, so `flag_far_snap` in `data/fdis_evidence.csv` and `data/fiss_evidence.csv` is not
+one placement.
 
 ## The site span
 
@@ -265,7 +266,7 @@ stream branch (16,279 visits with a measured gradient):
 | the whole Atlas line's | 0.65 | 0.62 | 0.26–0.83–1.94 | 2.5 points | 61 % |
 
 Table and bullets read the full network (#92's build, `1bd35829`) unless they say minimal, at the limits published until
-2026-11-13 (`data/thresholds.csv` has moved since).
+2026-11-04 (`data/thresholds.csv` has moved since).
 
 - The segment gradient beats the whole line (p90 error 9.3 against 13.0 points; why #92 moved the tuning to it); the
   log splits it by segment length and stream order.
@@ -277,7 +278,7 @@ Table and bullets read the full network (#92's build, `1bd35829`) unless they sa
 - Visits that caught the species flip less often than those that did not (CH 4.1 against 6.5 %, CO 18.1 against 27.4 %,
   GR 2.2 against 15.0 %). The gap stays on the minimal network, which takes the catch out of the segment (CH 4.1 against
   5.9 %, CO 19.1 against 26.9 %, GR 2.2 against 14.7 %; `scripts/logs/habitat/20261103_site_gradient_check.txt`), so link
-  cutting a segment at a catch does not produce it.
+  cutting a segment at a catch does not produce most of it.
 - 55 placed visits have a negative segment gradient (24 on the minimal network, 2026-11-03 log), none on the stream
   branch. `knw_rule_in()` fails a negative one (`data-raw/site_gradient_check.R`'s header), and the curve and grade clamp it to 0
   (`R/tune_curve.R`, `R/grade.R`).

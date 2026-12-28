@@ -45,3 +45,8 @@ corrections stays until the retune publishes the new one.
   (commit 3cb921305), which is the date the old header gave them.
 - origin/main moved after the resume merge (615bfd1a): PR #543 (#301) landed, touching neither
   `research/fdis_export.md`, `research/README.md` nor `CLAUDE.md`. Merge it before the PR.
+
+- The plan's gradient lead sentence dated the limits "until 2026-11-13". They left `data/thresholds.csv` on
+  2026-11-04, with #145's promotion (91ae2f5db); 2026-11-13 replaced #145's limits, not these. The file says 11-04.
+- The plan's "so the cut at a catch does not produce it" overstated the two logs: on the minimal network the gap
+  narrows (CH 2.4 to 1.8 points, CO 9.3 to 7.8, GR 12.8 to 12.5). The file says "most of it".

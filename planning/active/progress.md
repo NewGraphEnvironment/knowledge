@@ -133,8 +133,8 @@ mandate; the merge stays with me.
 ### Changed rather than deleted
 
 - Effort sentinel 91 -> 88 sites; repeated-surveys log `_03` -> `_05`; fresh-load class logs `20261214_` -> `20261215_`
-- Gradient: new lead sentence (full network unless minimal, limits published until 2026-11-13); the caught-or-not bullet
-  now reads the minimal network and says the cut at a catch does not produce the gap; negative gradients give 24 on
+- Gradient: new lead sentence (full network unless minimal, limits published until 2026-11-04, where the plan said 11-13);
+  the caught-or-not bullet now reads the minimal network and says the cut at a catch does not produce most of the gap; negative gradients give 24 on
   the minimal network
 
 ### Tightened sentences
