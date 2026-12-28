@@ -161,3 +161,11 @@ the commit that carries this entry is the list.
 3,472 -> 2,996 prose words, after code-check round 2 (limit 3,000, check OK, sections=0). The 2,950 ceiling is missed by 46 and the 2,850 aim by
 146, leaving 4 words of headroom for #322 and #491 (#491 frees about 30 by removing the predates sentence). What held
 it up: the named deletions reach about 3,270, and nothing further goes without dropping a finding.
+
+### `/code-check branch`, rounds so far (2026-12-27)
+
+- Round 1: four findings (a date taken from the plan unchecked, one claim overstating two logs, two lost words),
+  fixed in dcef86a1. Round 2: five (a lost name, three broken references, a stale count), fixed in 50db90b8.
+- Round 3 was asked for the mechanism behind both and an enumeration of every place it reaches; findings file
+  `planning/active/review-round3.md`. Then: fix, commit, verdict (step 4b), tick, archive, PR.
+- The summary-table finding in `research/field_gradient.md` (predates this branch) is now in #329's body.
