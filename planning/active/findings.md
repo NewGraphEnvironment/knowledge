@@ -130,6 +130,13 @@ An enumeration by two reviewers: 138 statements of the evidence rows and the reg
 tests (`review-round3b.md`). Eight findings, all real, each probed in its source. What they add for the owner:
 
 - `link`'s own held-out test in BC (its `research/habitat_scoring.md`, step 5) took the steps from 10.49 to 13.49 % and not the one to
-  14.49 % (8 sightings where about 25 were expected): it supports going past 10.49 % and stops short of 15 %.
+  14.49 % (8 records where about 25 were expected). Corrected in round 4: it counts bull trout and Dolly Varden together.
 - The 10 % reading is weaker than round 1 had it: Dunham and Rieman 1999 includes Rieman and McIntyre 1995's patches and adds
   the steep reaches with fish, and Mochnacz 2021 says its models did poorly at 8 to 10 %.
+
+## Code-check round 4, 2026-12-28
+
+An enumeration of 114 statements (`review-round4.md`): two findings, both in round 3's text on `link`'s test. It counts bull trout and
+Dolly Varden together; without the Babine groups (BABL, BABR), nearly all Dolly Varden, its first two steps read 0.49 and 0.40
+against a bar of 0.5, where all eight groups read 0.60 and 0.71 (recomputed here from `link` v0.117.1's
+`data-raw/logs/habitat_score_284/bands.csv`, held out, any stage, added). For bull trout alone it settles neither 10.49 nor 13.49 %.

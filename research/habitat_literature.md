@@ -169,7 +169,7 @@ picks? Standing and purpose mean what they do for chinook, above.
 
 | number | link's | baseline | standing | the evidence, for and against |
 |---|---|---|---|---|
-| gradient max | 10.49 % | **15 %** | grounded | for: Isaak et al. cut their stream network at 15 % (row 95), and bull trout were found to 14.5 % in the Morice (row 190), 15.6 % in Montana (row 1312) and about 16 % in Idaho (row 1316); against, lower: two papers read Idaho's bull trout as rare or absent above 10 % (rows 1321, 1330), a fitted curve from the Northwest Territories nears zero at 10 % (row 1332), link's held-out test in BC did not take the step from 13.49 to 14.49 %, about 95 % of Isaak's juvenile sites are at 12 % or less (row 487), and adfluvial production in the Arrow Lakes tributaries is put at 7 % or less (row 1323); against, higher: 20 % in Washington's manual (row 1324) and sightings to 30 % (rows 98, 99, 1156) |
+| gradient max | 10.49 % | **15 %** | grounded | for: Isaak et al. cut their stream network at 15 % (row 95), and bull trout were found to 14.5 % in the Morice (row 190), 15.6 % in Montana (row 1312) and about 16 % in Idaho (row 1316); against, lower: two papers read Idaho's bull trout as rare or absent above 10 % (rows 1321, 1330), a fitted curve from the Northwest Territories nears zero at 10 % (row 1332), link's held-out test in BC, on bull trout and Dolly Varden together, did not take the step from 13.49 to 14.49 %, about 95 % of Isaak's juvenile sites are at 12 % or less (row 487), and adfluvial production in the Arrow Lakes tributaries is put at 7 % or less (row 1323); against, higher: 20 % in Washington's manual (row 1324) and sightings to 30 % (rows 98, 99, 1156) |
 | channel width min | 1.5 m | 1.5 m | placeholder | bull trout were not found under 2 m wetted in Idaho's Boise basin (rows 105, 1317, 1319) and were less likely there in Montana (row 1315), but were found from 1.0 m in Montana and at 1.5 m near the Boise basin (rows 1314, 1320); the narrowest channel among 33 rearing sites in the Morice was 1.5 m (row 1311) |
 | MAD min | 0.021 m³/s | 0.021 m³/s | placeholder | no source gives one (row 124); it is link's width floor restated as flow |
 
@@ -187,9 +187,12 @@ papers (rows 1316, 1318). In one Northwest Territories watershed, juvenile occup
 gradient (row 1327).
 
 link's own test on eight groups held out from its calibration reads both ways (its `research/habitat_scoring.md`, step 5).
-Bull trout used the streams added from 10.49 to 13.49 % at 0.60 to 0.71 of their rate in link's rearing habitat, but
-between 13.49 and 14.49 % there were 8 sightings where about 25 were expected. That supports going past 10.49 % and stops
-short of 15 %.
+It counts bull trout and Dolly Varden records together, at any life stage. The two turned up in the streams added from 10.49
+to 13.49 % at 0.60 to 0.71 of their rate in link's rearing habitat, above the test's bar of 0.5, but between 13.49 and 14.49 %
+there were 8 records where about 25 were expected. Two of the groups are on the Babine, where the records are nearly all
+Dolly Varden; without them the first two steps read 0.49 and 0.40, under the bar
+(recomputed here from link's `bands.csv`). So for the two species together it
+supports going past 10.49 % and stops short of 15 %, and for bull trout alone it does not settle either.
 
 We propose 15 % because bull trout were found between 10 and 16 % in the Morice, Montana and Idaho, so a 10 % limit would
 leave out streams they use. The case for 10 % is that few are found above it. The owner weighed the 10 % reading of the
@@ -219,9 +222,10 @@ not the tuning's.
 
 **What this is not.** The published rule does not change. It stays at 0.35 m³/s and 10.49 % until the next full retune
 (#491), which starts from 15 % only if link's build holds it first. It is not a finding that bull trout stop at 15 %. It says
-nothing about spawning, which waits on redd evidence (#33), or about nearness to a large river. Where our own records caught
-bull trout is left out of the case, because the tuning scores the same visits: catch reads lower above 10.49 %
-(`data/bt_rear_use_curve.csv`, #28).
+nothing about spawning, which waits on redd evidence (#33), or about nearness to a large river. Where our own records caught bull trout is left
+out of the case, because the tuning scores the same visits: catch reads lower above 10.49 % (`data/bt_rear_use_curve.csv`,
+#28). link's test shares about four in ten of its bull trout records with those visits, so it is reported here and is not a
+source of the baseline.
 
 **The rows checked.** The 19 rows the plan named were read against their PDFs, bar row 124, which
 records a search and has none. Every quote stands. Notes or fields that said

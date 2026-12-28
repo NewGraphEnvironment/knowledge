@@ -158,7 +158,7 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `R/checks_register.R` | all | `40000c532d0c2b9c2fd66112458fd739` |
 | `R/rows_md5.R` | all | `6b6f03af4705a945a7e14ae305cd8ee8` |
 | `data/thresholds.csv` | BT rear | `12a92fe0227da7d86dcc45befa28e46d` |
-| `inst/method/baselines.csv` | BT rear | `8d263b44dbb24b8efb1fb24527fff684` |
+| `inst/method/baselines.csv` | BT rear | `1eacfacc06bc94fdc01bbd1b46f0b6ee` |
 | `data/compare/floodplain.csv` | all | `2633d66add63f3e145dd1d622f15e72b` |
 | `vignettes/tuning-bull-trout-rearing.Rmd` | exists | `no` |
 | `data/life_history_timing.csv` | BT rows | `126f30384d69b3d45aba981c1a78bb8a` |

@@ -16,7 +16,7 @@ one-SE region holds 241 rules, all on MAD, with gradients from 10.49 % to 30 %.
 - **15 % stands beside a 10 % reading (owner, 2026-12-28, asked during code-check):** keep 15 %. Asked because two papers read
   two Idaho studies as bull trout rare or absent above 10 %. Round 2 then found a fitted curve from the Northwest Territories
   that nears zero at 10 % (row 1332), which the owner had not seen, and round 3 `link`'s
-  own held-out test, which supports 13.49 % and not 14.49 %; both are in the register, the write-up and the final report.
+  own held-out test, which on bull trout and Dolly Varden together takes 13.49 % and not 14.49 %; both are in the register, the write-up and the final report.
 
 No plan gate in the planning session: a `park review` dispatched under the coordinator, whose plan gate decides at the resume.
 Mechanism decided while planning (not put to the owner):
