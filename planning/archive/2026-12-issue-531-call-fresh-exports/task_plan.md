@@ -79,10 +79,10 @@ mechanism decisions; no stored-data, scope or priority fork was found.
 
 ## Phase 4: the pull request
 
-- [ ] PR body says what a shared library needs once this merges: fresh 0.62.0 to 0.66.0, which still hold the
+- [x] PR body says what a shared library needs once this merges: fresh 0.62.0 to 0.66.0, which still hold the
       internals link 0.56.0 to 0.115.0 take, or fresh 0.67.0 with link 0.115.1 or later. The drafting machine's shared
       library held fresh 0.61.2 and link 0.78.1 on 2026-12-27, so a comparison there is refused until fresh is raised.
-- [ ] #101 also edits `R/compare_rules.R`: add one line to its body, that whichever merges second brings `main` in.
+- [x] #101 also edits `R/compare_rules.R`: add one line to its body, that whichever merges second brings `main` in.
 
 ## Owed at the end (reported, done after merge)
 
@@ -92,9 +92,9 @@ mechanism decisions; no stored-data, scope or priority fork was found.
 ## Validation
 
 - [x] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Verification: the helper test pins the two pairs and fails on a swapped model; the refusal test fails without the
 check; the database run reproduces the tracked km through both exported calls.

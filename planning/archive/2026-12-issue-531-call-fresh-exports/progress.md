@@ -124,3 +124,5 @@ mandate; the merge stays with me.
   and was left: it removes nothing first, and what it writes before is tracked or, for its ignored `_grades.rds`
   files, rebuilt by a rerun
 - Round 3 clean; no round found a defect inside a fix
+- Phase 4: #101's body carries the line. The sentence on what a shared library needs goes in the PR body as written in
+  the plan; the pull request follows this archive
