@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.23.5
 
 * The tuning's starting values for bull trout rearing are read against the literature and recorded with what each rests on (#544). We propose that `link` keep streams to 15 % gradient in place of 10.49 %, for which `link` records no source: bull trout were found between 10 and 16 % in three places, though two papers read Idaho's as rare or absent above 10 % and a curve from the Northwest Territories nears zero there; its 1.5 m width and 0.021 m³/s mean annual discharge stay as placeholders: the limits sources give for width are of the wetted stream in summer, not the channel `link` measures, and none gives a mean annual discharge. From the new start the tuning would pick 0.15 m³/s and 15 % where it now picks 0.35 m³/s and 10.49 %. The published definition does not change; it is picked again at the next full retune. The evidence table gains 22 rows, from three newly filed papers and six sources already held (`research/habitat_literature.md`, "Bull trout rearing's baselines").
 
