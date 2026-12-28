@@ -32,6 +32,43 @@ river polygons kept, no filter on edge type, lake or wetland (the script applies
 The earlier branch for this issue (`301-tune-the-habitat-definitions-and-review`) is merged and still exists locally, so
 this one has a name of its own.
 
+## Analysis specification (fixed 2026-12-28, before any model was fitted)
+
+Seen before this was written: the counts in the exploration above and, at the resume, visits, catches, streams and groups above
+each limit by group (they match the exploration: chinook 61 of 172, coho 95 of 224, steelhead 0 of 177). No ratio, no age and no
+class split on this population had been computed.
+
+- **Population.** Visits in the species' range, not blocked for it, no natural barrier to it downstream, on edge types 1000, 1100,
+  2000, 2300, 1250 and 1350, not in a lake or wetland, with 10 to 10,000 m² fished: the tuning's own (`.tune_base()`,
+  `.tune_population()`) with the river-polygon filter lifted. Edge type 1450 stays out. A visit is regulated when the evidence's
+  `regulated` is TRUE; those are counted apart and never modelled.
+- **River size** is `mad_pick`. Classes, upper-inclusive as `link`'s limit is: up to 1, 1–10, 10–30, 30 to the limit, the limit to
+  twice it, above twice it (m³/s). Coho's 30–40 joins 10–30 if it falls under the floor below.
+- **Response.** The species caught on the visit. Rainbow trout caught on the same visits are counted beside steelhead.
+- **Model.** Binomial, complementary log-log, catch ~ class + log(area) + data set + era + watershed group, as `0291`: under it a
+  class's coefficient multiplies the catch rate whatever the area fished. Groups where the species was caught always or never are
+  left out of a fit and counted. A class with no catch, or a catch on every visit, carries no ratio.
+- **Contrast A, the question.** Above the limit against at or below it, in the groups that hold visits on both sides.
+- **Contrast B.** Each class against 10–30 m³/s, all groups.
+- Both on every visit and on river-polygon visits alone. A again with the Lower Iskut (`LISR`) left out and with the Kitlope
+  (`KITL`) left out, the two groups with most visits above the limits.
+- **Intervals.** 200 bootstrap resamples of streams (`blue_line_key`), 2.5 to 97.5 %, seed 549, drawn before the parallel fits. A
+  resample in which a class separates counts at its limit (0 or unbounded).
+- **Floor.** A class's ratio is reported as `ok` only when the rows the model was fitted to hold at least 30 visits, 10 with the
+  species, on 5 streams in 3 groups; otherwise `underpowered`, and the page quotes its raw rate only.
+- **Steelhead** gets counts and no ratio.
+- **How the result will be read, set now.**
+  - *The records support clearing a limit* when the species was caught above it on at least 10 unregulated visits, on at least 5
+    streams in at least 3 groups, and the fish measured there were mostly young. The limit says no rearing at all above it, so
+    repeated catches on several rivers contradict it; a lower rate than on smaller rivers does not restore it.
+  - *How much the large rivers are used* is contrast A's ratio and interval, reported whichever way it points, and never used to
+    decide the first point.
+  - *The records do not say* when the first test is not met and the species could have been recorded on fewer than 30 of the
+    visits above the limit. "Could have been" means the visit's group caught the species at some river size in this population.
+  - *The records speak against clearing* when the first test is not met and 30 or more such visits did not catch it. For
+    steelhead those visits are split by whether rainbow trout were caught, since crews may have recorded the young as rainbow, and
+    by group, since visits to one river are one river's evidence: fewer than 3 such groups also reads as *do not say*.
+
 ## Issue context
 
 **If we do it:** the tuned fish habitat definitions for bull trout, chinook, coho, grayling, sockeye, steelhead and westslope cutthroat are drawn on the network link draws, as GeoParquet and PMTiles that a review map reads, first for a few target watershed groups. We can explore them, show them to the people we work with, and learn from what they see. Each species and stage says whether its rule was tuned on fish records or is still link's `default`, and why. When we judge the outputs ready, they are drawn province-wide and a fixed version is released. **If we never do:** the tuned definitions stay in this repo's tables and articles, viewing the habitat they draw needs QGIS, a database and a clone, and errors in them surface only when someone happens to look.

@@ -92,3 +92,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-28 (resume)
+
+- Branch checks passed and `origin/main` merged (d6e84f15). The gate answer to the open decision, (a), is recorded; the plan is
+  corrected for the owner's decision in `link`'s issue to clear the limits
+- Phase 1: #549 filed and added to #301's members table
+- Phase 2: the specification written and committed before any fit

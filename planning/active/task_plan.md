@@ -12,10 +12,19 @@ lower Morice for coho and steelhead. `link`'s issue on them says coho and steelh
 go, the build, the grades, the review layer and the tiles are all made again, so the evidence is worth having before
 people are shown the map. The tiles are not held for it: they may be built with the limits in, and made a second time.
 
+**Moved since the park (read at the resume, 2026-12-28).** The owner decided in `link`'s issue to clear all three limits, and
+#301's body says so since 14:17 UTC; the gate answer below, given at 14:59 UTC, still asks for the check. So the page does not
+come before that decision: it says whether the records support it, species by species, what the map can tell a reader about
+those rivers, and what a retune would need to score a limit. `link`'s rebuild does not wait on it. `link`'s tiles are built.
+Of the plan's files, `data/literature_evidence.csv` (rows 119, 333 and 341 unchanged), `CLAUDE.md`, `NEWS.md` and
+`research/README.md` moved on main (#544), none in a passage this plan edits.
+
 ## Decided at the gate
 
 No plan gate in this pane: these are the planning session's mechanism choices, open to the coordinator's plan gate.
 
+- **Check the records from big rivers (open decision 1, answered at the plan gate, 2026-12-28): (a), check first.** A short
+  page with a recommendation per species; nothing published changes and the tiles are not held up; it may not settle steelhead.
 - **Measure, never change a limit.** The limits are `link`'s, and removing, labelling or keeping them is decided in
   `link`'s issue. This plan hands it numbers and a recommendation. No published threshold, pick or grade moves.
 - **The published evidence build, no new one.** `visits_link.csv` `c746c582…`, `visits_species.csv` `6a2e28f1…`, `walks.csv`
@@ -36,13 +45,13 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 
 ## Phase 1: Give the piece an issue and a place
 
-- [ ] File the issue in this repo ("Are chinook, coho and steelhead young caught above link's upper flow limits?"), with
-      this plan's phases and the counts in `findings.md`; label it `track:habitat-map`
-- [ ] Add it to #301's members table after the tiles row, waiting on nothing, so the tiles stay next in the order
+- [x] File the issue in this repo ("Are chinook, coho and steelhead young caught above link's upper flow limits?"), with
+      this plan's phases and the counts in `findings.md`; label it `track:habitat-map`: #549
+- [x] Add it to #301's members table after `link`'s flow-limit row (the next piece), waiting on nothing
 
 ## Phase 2: Count catches by river size
 
-- [ ] Write the specification in `findings.md` and commit it alone, before any model is fitted (review): population, classes
+- [x] Write the specification in `findings.md` and commit it alone, before any model is fitted (review): population, classes
       (up to 1, 1–10, 10–30, 30 to the limit, the limit to twice it, above twice it; coho's 30–40 joins 10–30 if it falls
       under the floor), both contrasts of Phase 3, and the floors, of streams and groups as well as visits and detections
 - [ ] `data-raw/large_river_use.R`, following `grayling_use.R`, no database. It reads `EVIDENCE_DIR`, since this worktree has
@@ -87,7 +96,8 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
       natural flow; where the limits come from (`data/literature_evidence.csv` rows 119, 333 and 341: one table of one
       report, no fish record of ours); that most of the visits are on the Lower Iskut and Kitlope; and whether an upper limit
       can be scored at the next retune
-- [ ] A recommendation per species, in the terms of `link`'s issue (clear, keep and label, score later). "The records do not say" is an allowed answer, and
+- [ ] A recommendation per species, given that the limits are being cleared: do the records support clearing, what should the
+      map say, and can a limit be scored later. "The records do not say" is an allowed answer, and
       likely for steelhead (review)
 - [ ] Rows in `research/README.md`, `data-raw/README.md` and `CLAUDE.md`'s data list; the new files under their sources in
       `inst/NOTICE.md`; a pointer from `chinook_stream_size.md`'s paragraph on `rear_mad_max`; a `NEWS.md` bullet
@@ -97,9 +107,10 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 - [ ] `link`'s flow-limit issue: the evidence and the recommendation written into its body, linking the page. Its third
       option (score a limit at the next retune) gains what stands in the way: the tuning holds no unregulated visit above any
       limit, and its rule grid has no upper flow term (review)
-- [ ] #301's body: "What link draws of the tuned rules" says what the records show above the limits
+- [ ] #301's body: "What link draws of the tuned rules" says what the records show above the limits, beside the decision
 - [ ] #491's body: one line saying the same two things
-- [ ] `planning/backlog.md`'s habitat-map sentence is out of date: `link`'s review layer is built and the tiles have an issue
+- [ ] `planning/backlog.md`'s habitat-map sentence is out of date: `link`'s review layer and tiles are built, and the limits are
+      being cleared, which makes them again
 
 ## Owed at the end (reported, done after merge)
 
@@ -117,10 +128,3 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 
 The measurement is proved by the independent count in Phase 2, by md5s that match the published build, and by a second run
 that gives the same table. Every number on the page is read from `data/large_river_use.csv` or a log.
-
-## Open decisions
-
-1. **Should we check fish records from big rivers before deciding whether the map leaves those rivers out?** The review map is set to show no chinook, coho or steelhead rearing on the Bulkley River, and none for coho or steelhead on the lower Morice. That comes from upper river-size limits taken from one published report, not from our fish records.
-   - (a) Recommended: check first. You get a short page with a recommendation per species. Nothing published changes, and the map's tiles are not held up. A first count, mostly on the Lower Iskut and Kitlope, found coho on 97 of 226 visits, chinook on 63 of 174 and steelhead on none of 179. Almost none of those visits were on the Bulkley or Morice, so the page also lists what is recorded there. It may not settle steelhead.
-   - (b) skip it. This session does nothing more here, and the limits are kept or removed without these counts. If they are removed after people have seen the map, they are shown a second version.
-   If not answered: we check first, as (a).
