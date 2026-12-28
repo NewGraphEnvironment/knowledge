@@ -105,8 +105,7 @@ mandate; the merge stays with me.
   citers of this file are the plan's list, plus `research/field_gradient.md`, `research/chinook_stream_size.md`,
   `data-raw/README.md`, `scripts/README.md`, `data/fdis_README.md` and `planning/backlog.md`; open issue #51 takes the
   size-class statement
-- Phase 2 applied, **not yet read back**, so its boxes are unticked: 3,472 -> 2,993 words (check OK, sections=0), 43 over
-  the 2,950 ceiling. The header is already rewritten as Phase 3 words it; the `research/README.md` row is not done
+- Phase 2 applied: 3,472 -> 2,993 words at 31e1393d, then read back (below)
 
 ### Statements deleted, with the home each has (for the review)
 
@@ -143,8 +142,22 @@ mandate; the merge stays with me.
 Every other change is wording, one sentence at a time, in all sections but "What this adds": `git show --word-diff` of
 the commit that carries this entry is the list.
 
-### To settle on read-back
+### Read-back against the file at cd5d903 (word diff, every paragraph that lost a sentence)
 
-- "an Atlas average" (gradient intro) says less than "a Freshwater Atlas slope averaged over a segment"
-- the plan writes the seen-fish pointer as "three routes, `scripts/0250`'s header"; the text drops "three routes"
-- 43 words over the ceiling: tighten further or record which findings held the aim up
+- Restored, tightening had lost or bent the meaning: the FDIS expansion; "over passes"; "first row" (which table row is
+  the yardstick); `PULL=TRUE`'s CSVs differ in md5 (not: lack md5s); "some surveys" loaded twice (the flat sentence
+  claimed every match is merged, though 65 and 13 groups stay apart); "upstream of it" on the fished span; what the CH
+  and char counts are for; the Atlas slope averaged over the segment; which negative gradients `knw_rule_in()` fails;
+  the three seen-fish routes, as the plan words the pointer
+- Trimmed to pay for them: the specification paragraph (its build moved into the gradient lead; the script and log are
+  cited at the block's head), "(the script says how)" after the age codes, and tighter pointers in Where it lives, Hauls
+  and Known defects
+- Phase 3: header 105 words; `research/README.md` row updated; citers re-read, all still match (`CLAUDE.md`,
+  `research/discharge_resolution.md`, `research/habitat_thresholds_tuned.md`, `research/field_gradient.md`,
+  `scripts/0230`, `scripts/0240`, `data-raw/site_gradient_check.R`, `data-raw/README.md`)
+
+### Measurement
+
+3,472 -> 2,988 prose words (limit 3,000, check OK, sections=0). The 2,950 ceiling is missed by 38 and the 2,850 aim by
+138, leaving 12 words of headroom for #322 and #491 (#491 frees about 30 by removing the predates sentence). What held
+it up: the named deletions reach about 3,270, and nothing further goes without dropping a finding.

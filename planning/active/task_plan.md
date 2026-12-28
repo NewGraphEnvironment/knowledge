@@ -50,12 +50,12 @@ Word figures are budgets (before -> after), not quotas. Before deleting a statem
 home and read that it says the same thing about the same population. Read every paragraph that lost a sentence for
 a figure left beside the wrong subject, date or build, which the guard cannot see.
 
-- [ ] **Move the dates first**, so the section budgets include them: "2026-12-23" (v3 uploaded, #219) and A1's line
+- [x] **Move the dates first**, so the section budgets include them: "2026-12-23" (v3 uploaded, #219) and A1's line
   in "Where it lives" ("Checked 2026-11-01; `v3` uploaded 2026-12-23"); medians 2026-12-22 to "Units and codes";
   pass range 2026-12-22 (#470) to "Contents and join structure" (the passes' 2026-11-20 is already there); workbook
   catch and effort 2026-12-07 (#394) and workbooks 2026-12-06 (#346, #333) to "The submission workbooks"; codes
   2026-12-24 (#277) stays on the header line with the hauls
-- [ ] "The submission workbooks" (532 -> 370). Pass and effort mechanism points to `R/fiss_visits.R`; keep the 203
+- [x] "The submission workbooks" (532 -> 370). Pass and effort mechanism points to `R/fiss_visits.R`; keep the 203
   blank sites, report 17042's 34 sites, 144 totals and 24,109 fish, the unread labels, and that the published
   evidence predates #346. In the seen-fish paragraph delete only the list of the three ways (from "and reach the
   forms" to "beyond its row's total"), written instead as "three routes, `scripts/0250`'s header". **Keep:** the
@@ -67,7 +67,7 @@ a figure left beside the wrong subject, date or build, which the guard cannot se
   957 / 658 / 299 split, the `data/fiss_bcfishobs_class_20261208.csv` path and "A fresh load cannot show records
   the Province's layer lacks"; only the load's record count and detail may go. Cite the `20261215_` class logs, not
   `20261214_` (the table is the read after #403)
-- [ ] "Measured against modelled width and gradient" (495 -> 405). Both tables stay. Add one lead sentence before
+- [x] "Measured against modelled width and gradient" (495 -> 405). Both tables stay. Add one lead sentence before
   the gradient bullets: the figures are the full network's (build `1bd35829`) and its limits, both published until
   2026-11-13, unless they say minimal. The limits have moved since (`data/thresholds.csv`); nothing is re-measured.
   Segment-length and stream-order detail points to the 2026-10-30 log, keeping that the segment gradient beats the
@@ -78,31 +78,31 @@ a figure left beside the wrong subject, date or build, which the guard cannot se
   gradients: 55 on the full network, 24 on the minimal (same log), all off the stream branch; `knw_rule_in()` fails
   them (`data-raw/site_gradient_check.R`'s header) and the curve and grade clamp them to 0, which stays said. The
   specification paragraph becomes: #92's build; `data-raw/site_gradient_check.R`'s header and the log
-- [ ] "Placement" (435 -> 350). The two-snap description is in `scripts/0230`'s header: keep "within 500 m" and
+- [x] "Placement" (435 -> 350). The two-snap description is in `scripts/0230`'s header: keep "within 500 m" and
   point there. Mechanism that header states (unmapped, placeholder, 6010, why 1425 stays a candidate) goes; the 13
   visits nearest 1425, all placed on it and 12 kept, stay with 1425 as their subject, and so does "whose snap also
   excluded 1425" in the probe table's lead-in. The workbook snap sentence at the end shortens to what `CLAUDE.md`
   and `scripts/0240`'s header both state: two placements in one `flag_far_snap` column. Both tables, the picking
   rules and the limits stay
-- [ ] "Hauls entered once per species" (403 -> 310). The group definition and the reading-by-shape rule are in
+- [x] "Hauls entered once per species" (403 -> 310). The group definition and the reading-by-shape rule are in
   `data-raw/fdis_split_hauls.R`'s header. Keep the counts, the support, what it changes, what it may get wrong and
   the predates sentence
-- [ ] "Counts by age code" (292 -> 250). The kinds of free-text code are listed in `data-raw/fdis_age_codes.R`
-- [ ] "Contents and join structure" (252 -> 220) and "The site span" (248 -> 220)
-- [ ] "Repeated surveys" (211 -> 190), citing `scripts/logs/fdis/20261017_05_fdis_load.log` in place of `_03`,
+- [x] "Counts by age code" (292 -> 250). The kinds of free-text code are listed in `data-raw/fdis_age_codes.R`
+- [x] "Contents and join structure" (252 -> 220) and "The site span" (248 -> 220)
+- [x] "Repeated surveys" (211 -> 190), citing `scripts/logs/fdis/20261017_05_fdis_load.log` in place of `_03`,
   which lacks the 5 pairs, the 78 rows and the 3 fish
-- [ ] "Where it lives" (142 -> 135): the frozen scripts that read `v2/` are named in `CLAUDE.md`
-- [ ] "Known defects": the effort sentinel reads 88 sites in every load log, not 91
+- [x] "Where it lives" (142 -> 135): the frozen scripts that read `v2/` are named in `CLAUDE.md`
+- [x] "Known defects": the effort sentinel reads 88 sites in every load log, not 91
 
 ## Phase 3: Header, index row and citers
 
-- [ ] Header (126 -> 105): "**Verified:** 2026-12-24 (hauls and codes, #499, #277); 2026-12-15 (seen fish, classes
+- [x] Header (126 -> 105): "**Verified:** 2026-12-24 (hauls and codes, #499, #277); 2026-12-15 (seen fish, classes
   and no-fish sites, #403); 2026-12-13 (fresh bcfishobs load, #384); 2026-12-05 (code, tables and known defects,
   #266). Folded 2026-12-27 (#530); nothing re-measured." The newest read stays first, which the length check ages.
   Add #530 to the issues. The Status line drops "`v2` kept for the frozen scripts", which "Where it lives" says
-- [ ] `research/README.md` row: add the hauls entered once per species and the unidentified-fish codes, which it
+- [x] `research/README.md` row: add the hauls entered once per species and the unidentified-fish codes, which it
   does not mention, and #530
-- [ ] Re-run Phase 1's grep: each sentence elsewhere that takes a figure or a section name from this file still
+- [x] Re-run Phase 1's grep: each sentence elsewhere that takes a figure or a section name from this file still
   matches it
 
 ## Validation
@@ -110,9 +110,11 @@ a figure left beside the wrong subject, date or build, which the guard cannot se
 - [ ] The research-file length check (the script soul's planning convention names under "One topic file", run on
   `research/fdis_export.md`) reads OK with sections=0 and at most 2,950 words, aiming for 2,850; record the count
   and the headroom, and if the aim is missed say which findings held it up
-- [ ] Heading list unchanged; every added and removed token in the guard's output accounted for
-- [ ] `python3 -I data-raw/public_sweep.py tree` shows nothing new
-- [ ] `git diff --stat` touches only `research/fdis_export.md`, `research/README.md` and `planning/`; no test reads
+  - Not met: OK and sections=0 at 2,988, over the 2,950 ceiling by 38, 12 words of headroom (`progress.md`,
+    "Measurement")
+- [x] Heading list unchanged; every added and removed token in the guard's output accounted for
+- [x] `python3 -I data-raw/public_sweep.py tree` shows nothing new
+- [x] `git diff --stat` touches only `research/fdis_export.md`, `research/README.md` and `planning/`; no test reads
   the file (`git grep fdis_export tests/` finds only a receipt input of that name)
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
