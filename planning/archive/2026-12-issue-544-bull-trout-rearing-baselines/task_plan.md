@@ -133,7 +133,7 @@ A width start of 1, 1.5 or 2 m, or a flow start of 0.021 m³/s, gives the same o
 - [x] `research/baseline_anchoring.md`: bull trout rearing's before and after
 - [x] `research/tuning/blocks/bull_trout_rearing.yml`: its prior and "left open" re-read against the new rows and any
   corrected one; `KEYS=BT_rear Rscript data-raw/tuning_reports.R`; `test-tuning-report.R` passes
-- [ ] If the gradient is `proposed`: file the proposal in `link` (the value, the register rows, the evidence and the
+- [x] (Drafted, not filed: owed below) If the gradient is `proposed`: file the proposal in `link` (the value, the register rows, the evidence and the
   retune, with `link`'s own observed 12.5 to 13.1 % beside it), asking for the exact value, since `link`'s habit
   of writing 15 % as 15.49 % would fail the register's test and add a step to the grid (review); name it in #544's and
   #139's bodies
@@ -145,6 +145,7 @@ A width start of 1, 1.5 or 2 m, or a flow start of 0.021 m³/s, gives the same o
 
 ## Owed at the end (reported, done after merge)
 
+- [ ] File the request that `link` take 15 % as its bull trout rearing gradient (`link_proposal_draft.md` in this archive)
 - [ ] `link`'s decision on the proposed gradient; once `link` takes it, the row's `link_version` moves from `proposed`
   to that version
 - [ ] Mark #544's place in #139's member table done by hand once the PR merges
@@ -154,7 +155,7 @@ A width start of 1, 1.5 or 2 m, or a flow start of 0.021 m³/s, gives the same o
 - [x] Tests pass (the suite split into parallel processes), `lintr::lint_package()` adds none, package check adds nothing to `main`'s (`R CMD check` without tests or vignettes, 2026-12-28: one warning, an installed fresh older than the code expects, which `main` gives too; CI runs it whole)
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: each cited or named row by its PDF passage, with `0280` passing; the register by its test and
 the restored-bug runs; the retune by the control reproducing the published scores and picks, and the proposed run

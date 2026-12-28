@@ -36,6 +36,11 @@ State, so that a fresh context can go on without the conversation:
   `data-raw/tune_anchor_check.R` on both directories after the rows are committed, so the logs name a clean commit
 - `data/fdis/derived_minimal`, `data/fdis/build/fish.rds` and the OCR cache are staged copies; `LINK_REPO=../link`
 
+## Finished, 2026-12-28
+
+Phases 1 to 3 landed in `c7fee4cb`, `5e297616`, `55e1c822` and `d3ed7d61`; five code-check rounds in `6d168eb6` to `1976f2ab`
+(`review-verdict.md`). The owner kept 15 % when asked again during the review. The request to `link` is drafted and not filed.
+
 ### Resume
 
 ```
