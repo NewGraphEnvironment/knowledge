@@ -34,8 +34,9 @@ the tuning never scored one.
 
 ## What was counted
 
-An electrofishing visit counts when it is in the species' range, not blocked to it, on a stream or a river (not a lake or
-wetland), and 10 to 10,000 m² was fished. That is the population the published rules were tuned on, with one change: visits
+An electrofishing visit counts when it is in the species' range with no natural barrier below it, caught no fish recorded under
+a code that could be the species, was on a stream or a river (not a lake or
+wetland), and fished 10 to 10,000 m². That is the population the published rules were tuned on, with one change: visits
 on rivers wide enough to be mapped as polygons are kept. The tuning leaves those out, and every unregulated visit above a limit is on
 one. So **no published rule was ever scored on an unregulated river above these limits**: the tuning's own population holds
 none for any of the three species.
@@ -82,8 +83,8 @@ times, because many visits to one river are one river's evidence.
   nothing.
 
 **The fish were young.** Of the 550 chinook measured above the limit, 457 were under 70 mm and the longest was 98 mm. Of the
-1,545 coho, 1,386 were under 70 mm and the longest was 123 mm. Lengths were taken on 18 of the 61 visits with chinook and 39
-of the 95 with coho. Crews also recorded an age on 11 of the chinook visits, none over 1+, and on 29 of the coho visits, none
+1,545 coho, 1,386 were under 70 mm and the longest was 123 mm. Fish were measured one by one on 18 of the 61 visits with
+chinook and 39 of the 95 with coho. Crews also recorded an age on 11 of the chinook visits, none over 1+, and on 29 of the coho visits, none
 over 2+.
 
 **Most of the visits are in two groups.** For chinook and for coho the Iskut River in the Lower Iskut holds 83, and the
@@ -98,7 +99,8 @@ chinook and coho were. To speak against clearing it, there had to be 30 visits w
 could have been recorded. Steelhead meet neither.
 
 - **One group could have shown them.** Of the 13 groups with visits above 60 m³/s, only the Lower Iskut caught steelhead at
-  any river size, and there on 2 of its 40 visits at or below 60 m³/s. Its 78 visits above the limit are all on one river.
+  any river size, and there on 2 of its 40 visits at or below 60 m³/s. Its 78 visits above the limit are all on one river, and 16
+  more there are left out because a fish was caught that nobody identified.
 - **Crews may have written rainbow trout.** Steelhead and rainbow trout are one species and their young look alike. Rainbow
   trout were caught on 35 of the 177 visits, most of those measured under 70 mm.
 
@@ -131,12 +133,11 @@ rivers):
 The surveys behind these statements run from the 1970s to about 2000. The second report cites the first and several of the same
 surveys, so the two are not independent findings.
 
-**The Province's fish observations add little.** Leaving out fish that were stocked, and records whose own water body is a
-creek near the river, they hold 204 chinook, coho and steelhead records above the limits on the two main stems. Six name a
-young stage: one chinook fry record (2010) and five coho fry records (2009 to 2012), all on the Bulkley. None names a young
-steelhead. Of the 88 steelhead records on the Bulkley 83 are adults and 5 name no stage; of the 46 on the Morice one is an
-adult and 45 name none. The 11 steelhead fry recorded at the Morice's mouth (1983 to 1988) are releases, so they say nothing
-about where young steelhead rear. An observation has no effort behind it, so a gap is not an absence.
+**The Province's fish observations do not settle steelhead either.** In 1999 a survey for juvenile steelhead worked 29 places on
+the Bulkley above the limits. It recorded rainbow trout at 28 of them, chinook at 29 and coho at 14, and steelhead at none, with
+no life stage for any fish. That fits crews writing rainbow trout for young steelhead, and does not prove it. The first report
+draws on the same survey. The 11 steelhead fry recorded at the Morice's mouth (1983 to 1988) are fish released there, so they
+say nothing about where young steelhead rear.
 
 ## What we recommend
 
@@ -159,6 +160,8 @@ about where young steelhead rear. An observation has no effort behind it, so a g
   below its dam). They show young of all three species living in channels of that size, at a flow the model does not know.
 - **Visits with no fished area are left out:** 24 above chinook's limit, 46 above coho's and 40 above steelhead's. They
   caught chinook 9 times, coho 18 times and steelhead never, so leaving them out hides nothing.
+- **Visits with an unidentified fish are left out:** 11 above chinook's limit, 11 above coho's and 17 above steelhead's, since the
+  fish could have been the species.
 - **Placement.** A visit is on the river its crew's stream code names, where the code can be checked: 14 of the chinook visits
   above the limit, 43 of the coho and 12 of the steelhead. No code names another stream. The rest sit on the nearest stream, up
   to 189 m away, so a few could be from a creek at its mouth. On the checked visits alone chinook were caught on 7 of 14, on 4
