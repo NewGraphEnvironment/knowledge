@@ -15,6 +15,27 @@
 - #139's order and decisions re-read: the literature comes before the rows, and this tuning's pick sets `link`'s flow
   numbers; neither changes the plan
 
+## Phases 1 and 2 in progress, 2026-12-28
+
+State, so that a fresh context can go on without the conversation:
+
+- **Done:** every row read (`findings.md`); the literature pass; the control run, identical to the published tables on
+  every rule of both keys (`scripts/logs/habitat/20261228_tune_table_compare-bt-{rear,spawn}-control.txt`)
+- **Filing:** three rows added to `data/habitat_modelling_additions.csv` (with an `override` column); the dry run would
+  create those three and nothing else; the live `scripts/0270` run was started at 04:08 UTC with `ZOTERO_API_KEY_FILE` set
+- **Next, in order:** (1) once Zotero has synced the three items and their files, read their citation keys and run
+  `python3 planning/active/scratch_rows.py <rich key> <dunham_rieman key> <rieman_mcintyre key>` once: it corrects ten
+  notes and appends rows 1311 to 1329 (it refuses a table that does not hold 1,310 rows). (2) Update the `md5` of rows 95,
+  105 and 124 and the "read against its PDF" date in `research/tuning/blocks/bull_trout_rearing.yml`. (3) The register's
+  three rows and its three new tests are written in the working tree, uncommitted until those rows exist: they cite 1311,
+  1312, 1317, 1319, 1320, 1321, 1323 and 1324. (4) `KEYS=BT_rear Rscript data-raw/tuning_reports.R`, restore-the-bug
+  runs, `scripts/0280` (OCR cache copied in). (5) Update and push the `habitat_modelling` store alone (pulled to
+  `data/rag/`): `0150 ACTION=update` with the build list in `scripts/README.md`, then `push`
+- **Phase 2 still to do:** the proposed run (`START=register DEV_DIR=data/tune/dev_bt_baseline`, started 04:08 UTC) against
+  the control, `KEY=BT_rear data-raw/baseline_repick.R` (it refuses until the cited rows exist), and
+  `data-raw/tune_anchor_check.R` on both directories after the rows are committed, so the logs name a clean commit
+- `data/fdis/derived_minimal`, `data/fdis/build/fish.rds` and the OCR cache are staged copies; `LINK_REPO=../link`
+
 ### Resume
 
 ```

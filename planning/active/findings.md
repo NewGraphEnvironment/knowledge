@@ -45,3 +45,40 @@ Relates to #139, #141, #331, #33
   habitat" for resident trout and bull trout/Dolly Varden: expert judgement, coded `access`, so the first draft of this
   plan missed it and the Plan review found it. A search of the access rows for "rear" finds no other bull trout one.
 - A 3 m width start gives the same one-SE picks; at 1.96 SE it switches the pick to `width>=3` from 15 % and 20 %.
+
+## Phase 1: the rows read against their PDFs (2026-12-28)
+
+Each cited or named row was read in its PDF's text, with a render where a figure or sign mattered. Every quote stands.
+
+| row | verdict | fix |
+|---|---|---|
+| 96, 97, 98, 102, 107, 108, 190, 474, 1156, 1160, 1163 | correct | none |
+| 95 | "closest literature number to 10.49 %" is false (14.5 and 14.7 % are closer); it is a cut in the network, both species pooled | note |
+| 99 | Trotter gives no life stage | note |
+| 105 | "juvenile occurrence": the original counts any bull trout | note; also `research/habitat_literature.md` |
+| 106 | the source also cites Zurstadt 2000 | `cited_source` |
+| 122 | "August" flow: the paper says average summer flow | note |
+| 124 | the search is wider now | note |
+| 482, 486 | "only fitted effect" is no longer so (Rich 2003, D'Angelo and Muhlfeld 2011) | notes |
+| 487 | the figure's bull trout curve ends at about 0.98 at 15 %, so about 2 % of juvenile sites are steeper, against the paper's <1 % for the species' records | note |
+
+- **Bustard and Schell p. 106, the sentence after row 190's quote:** channel widths at the same 33 rearing sites ran from
+  1.5 m to 53 m. link's 1.5 m floor is the narrowest rearing channel seen in the Morice: a sighting, not a limit, so the
+  row stays the placeholder the owner chose.
+- **Three papers filed** (`Fisheries/habitat_modelling`, the plan's limit): Rich et al. 2003 (bull trout from 1.0 to 15.6 %
+  gradient and 1.0 to 6.8 m wetted), Dunham and Rieman 1999 (only in streams over 2 m; no relation with gradient; present
+  to about 16 % in Fig. 8), Rieman and McIntyre 1995 (none under 2 m, one earlier record at 1.5 m; throughout the range of
+  gradients to nearly 14 %).
+- **Evidence toward a lower limit, not in the plan:** Hagen 2008 p. 17 puts Idaho rearing under 10 % gradient, citing those
+  two studies, which do not say it; and puts adfluvial production in the Arrow Lakes tributaries at 7 % or less. Neither moves
+  the owner's 15 %; both are named in the register row.
+- **The two life-history files** say they are no source for thresholds and give none for the three values.
+- **Search** (one pass): the `bull_trout` and `habitat_modelling` stores (six questions, top 8, hybrid), the text of the 173
+  PDFs of `species/bull_trout` for a mean annual discharge, width or gradient range, eight web searches. No source gives a
+  mean annual discharge limit. Not filed, for a new issue: Ripley et al. 2005, Watson and Hillman 1997, Ziller 1992, Parkinson
+  and Haas 1996, Al-Chokhachy et al. 2010, Rodtka et al. 2015, Isaak et al. 2022 (reuses the 15 % and 0.0057 m³/s cuts).
+
+## Phase 2: control (2026-12-28)
+
+- Evidence staged as clone copies; md5s equal the summary's `evidence_md5` and the ledger's `md5_fish`. link v0.117.1 is
+  the newest tag. DEV control: 2.6 min, both keys keep the published pick from both starts.
