@@ -401,7 +401,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 72 | #509 | 91: the low-flow script on wet's exported catalogue functions (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/524 | AG | — | sonnet |
 | - [x] 73 | #529 | 92: the duplicate central Zotero records no search store reads, and what is left of the ones a store does (2 issues) | done: https://github.com/NewGraphEnvironment/knowledge/pull/535 | W | — | opus |
 | - [x] 74 | #527 | 93: the low-flow flag on wet's mended segment areas (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/534 | AG | — | sonnet |
-| - [ ] 75 | #537 | 94: the public sweep's tree mode passes again (1 issue) | open | AB | — | sonnet |
+| - [x] 75 | #537 | 94: the public sweep's tree mode passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/542 | AB | — | sonnet |
 | - [ ] 76 | #531 | 95: the comparison calls fresh's exported functions (1 issue) | open | AH | — | sonnet |
 | - [ ] 77 | #530 | 96: `research/fdis_export.md` consolidated again (1 issue) | open | Y | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
@@ -2222,7 +2222,7 @@ a new `scripts/logs/flow_window/20261226_segment_low_flow_flag.txt`
 
 ### 94. The public sweep's tree mode passes again
 
-- [ ] Carried by move 75, #537
+- [x] Carried by move 75, #537 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/542)
 
 #537 (filed 2026-12-26, found while move 73 merged): `python3 -I data-raw/public_sweep.py tree` exits 1 on `main` since PR #536, on three
 lines of `.gitleaks.toml`, each the secret scanner's own pattern for a value to pass over. No secret is there. Add the file
