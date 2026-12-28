@@ -169,25 +169,31 @@ picks? Standing and purpose mean what they do for chinook, above.
 
 | number | link's | baseline | standing | the evidence, for and against |
 |---|---|---|---|---|
-| gradient max | 10.49 % | **15 %** | grounded | for: Isaak et al. cut their stream network at 15 % (row 95), and bull trout were found to 14.5 % in the Morice (row 190), 15.6 % in Montana (row 1312) and about 16 % in Idaho (row 1316); against, lower: two papers read Idaho's bull trout as rare or absent above 10 % (rows 1321, 1330), a fitted curve from the Northwest Territories nears zero at 10 % (row 1332), about 95 % of Isaak's juvenile sites are at 12 % or less (row 487), and adfluvial production in the Arrow Lakes tributaries is put at 7 % or less (row 1323); against, higher: 20 % in Washington's manual (row 1324) and sightings to 30 % (rows 98, 99, 1156) |
+| gradient max | 10.49 % | **15 %** | grounded | for: Isaak et al. cut their stream network at 15 % (row 95), and bull trout were found to 14.5 % in the Morice (row 190), 15.6 % in Montana (row 1312) and about 16 % in Idaho (row 1316); against, lower: two papers read Idaho's bull trout as rare or absent above 10 % (rows 1321, 1330), a fitted curve from the Northwest Territories nears zero at 10 % (row 1332), link's held-out test in BC did not take the step from 13.49 to 14.49 %, about 95 % of Isaak's juvenile sites are at 12 % or less (row 487), and adfluvial production in the Arrow Lakes tributaries is put at 7 % or less (row 1323); against, higher: 20 % in Washington's manual (row 1324) and sightings to 30 % (rows 98, 99, 1156) |
 | channel width min | 1.5 m | 1.5 m | placeholder | bull trout were not found under 2 m wetted in Idaho's Boise basin (rows 105, 1317, 1319) and were less likely there in Montana (row 1315), but were found from 1.0 m in Montana and at 1.5 m near the Boise basin (rows 1314, 1320); the narrowest channel among 33 rearing sites in the Morice was 1.5 m (row 1311) |
 | MAD min | 0.021 m³/s | 0.021 m³/s | placeholder | no source gives one (row 124); it is link's width floor restated as flow |
 
 **Gradient.** link records no source for 10.49 %. The nearest is 10 %, which link's habit would write as 10.49 %: two papers
-read two Idaho studies as bull trout rare or absent above it (rows 1321, 1330). Neither study states a limit, and their
-figures differ. One plots no bull trout in its six reaches steeper than 10 % (row 1318); the other, in the same basin, plots
-them in six reaches from about 11 to 16 % (row 1316). Isaak et al. left out reaches steeper than 15 % because under 1 % of
+read two Idaho studies as bull trout rare or absent above it (rows 1321, 1330). Neither study states a limit. The
+earlier plots no bull trout in its six reaches steeper than 10 % (row 1318); the later, which adds 35 patches to the earlier
+one's 46, plots them in six reaches from about 11 to 16 % (row 1316). Isaak et al. left out reaches steeper than 15 % because under 1 % of
 the species occurrences in their fish database were steeper (row 95). It is a line drawn to keep nearly every record, not a
 test of where young bull trout stop: their own figure puts about 2 % of juvenile bull trout sites above it (row 487).
 
 Studies that compared reaches with and without bull trout do not agree. Steeper reaches held them less often in Montana's
-Bitterroot streams and in Glacier National Park (rows 1313, 1325). Gradient made no difference in the Boise basin (rows
-1316, 1318). In one Northwest Territories watershed, juvenile occupancy peaked near 5 % and fell to near zero at 10 % (row
-1332), though few sites there were steeper than 8 % and a later model of the same watershed did not keep gradient (row 1327).
+Bitterroot streams and in Glacier National Park (rows 1313, 1325). Gradient made no difference in the two Boise basin
+papers (rows 1316, 1318). In one Northwest Territories watershed, juvenile occupancy peaked near 5 % and fell to near zero at 10 % (row
+1332), though its author says the models did poorly at 8 to 10 %, and a later model of the same watershed did not keep
+gradient (row 1327).
+
+link's own test on eight groups held out from its calibration reads both ways (its `research/habitat_scoring.md`, step 5).
+Bull trout used the streams added from 10.49 to 13.49 % at 0.60 to 0.71 of their rate in link's rearing habitat, but
+between 13.49 and 14.49 % there were 8 sightings where about 25 were expected. That supports going past 10.49 % and stops
+short of 15 %.
 
 We propose 15 % because bull trout were found between 10 and 16 % in the Morice, Montana and Idaho, so a 10 % limit would
 leave out streams they use. The case for 10 % is that few are found above it. The owner weighed the 10 % reading of the
-Idaho studies and kept 15 % (2026-12-28); the Northwest Territories curve was found after that.
+Idaho studies and kept 15 % (2026-12-28); the Northwest Territories curve and link's test were read after that.
 
 **Size.** The sources of the 2 m figure measure the wetted stream, and link's width is the modelled channel, which is wider.
 So 2 m wetted does not translate to a channel width, and we leave 1.5 m as the placeholder it was. The Morice record says
@@ -206,8 +212,8 @@ score:
 
 The width start and the flow start pick the same rule each time. On the network we publish from, the pick moves nearer the
 best rule: a steeper limit and a lower flow floor, so it admits every stream the published rule does, and more. On the older
-full network it moves further from the best. The start still chooses: the pick keeps the 15 % it began with, as it kept the
-10.49 % before. On the published network neither start is among the rules the records accept (link's is 224.9
+full network it moves further from the best. The start still chooses: on both networks the pick keeps the 15 % it began with.
+On the published network it had kept the 10.49 % before. There neither start is among the rules the records accept (link's is 224.9
 behind, SE 77.4; the proposed one 236.9, SE 81.9), because both size streams by width and every accepted rule reads flow. So the case for 15 % is the literature's,
 not the tuning's.
 

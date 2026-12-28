@@ -123,3 +123,13 @@ Four findings, three inside round 1's fixes (`review-round2.md`); all real. Moch
 chapter 2 fits juvenile occupancy that nears zero at 10 % (Fig. 2.3, checked in a render), now row 1332. Rich et al.'s four
 models do not all carry the tributary's slope (Table 1). The page said "about as steep as" where the papers say "above".
 Since a round has found defects inside a fix, the loop ends by enumeration, not by a quiet round.
+
+## Code-check round 3, 2026-12-28
+
+An enumeration by two reviewers: 138 statements of the evidence rows and the register (`review-round3.md`) and 136 of the prose and
+tests (`review-round3b.md`). Eight findings, all real, each probed in its source. What they add for the owner:
+
+- `link`'s own held-out test in BC (its `research/habitat_scoring.md`, step 5) took the steps from 10.49 to 13.49 % and not the one to
+  14.49 % (8 sightings where about 25 were expected): it supports going past 10.49 % and stops short of 15 %.
+- The 10 % reading is weaker than round 1 had it: Dunham and Rieman 1999 includes Rieman and McIntyre 1995's patches and adds
+  the steep reaches with fish, and Mochnacz 2021 says its models did poorly at 8 to 10 %.
