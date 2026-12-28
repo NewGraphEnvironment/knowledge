@@ -124,9 +124,8 @@ drawn are longer, on four large rivers:
 | coho rearing | 4,370 | 4,735 | Bulkley 165, Morice 92, Fraser 65, Bridge 42 |
 | steelhead rearing | 3,646 | 4,008 | Bulkley 165, Morice 92, Fraser 65, Bridge 40 |
 
-The Fraser and the Bridge are in the Seton group. The Bridge is this large only by its modelled natural flow: most of
-its km here lie below Terzaghi Dam, where the flow the fish meet is not the natural one. The lines and the grades both
-read the modelled flow.
+The Fraser and the Bridge are in the Seton group. The lines and the grades both read a river's modelled natural flow, and
+most of the Bridge's km here lie below Terzaghi Dam, where the flow the fish meet is not the natural one.
 
 ## Limits
 
