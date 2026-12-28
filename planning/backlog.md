@@ -2367,8 +2367,8 @@ a value or a fitted effect, and file through `scripts/0270` those that give one.
 99 and 116, which quote a later review, so those rows are read against them; other rows that cite one of the seven through a
 review are found by searching the table's `cited_source` column. A source that cannot be had either way gets no row, and
 `research/habitat_literature.md` says it was not read. New rows are appended, never inserted, each is read
-against its PDF, and `scripts/0280` runs over the table. Then the `habitat_modelling` store is updated, and the `bull_trout`
-store where a source joins its collection. #544's pull request (PR #548) is the pattern for the files a row count or
+against its PDF, and `scripts/0280` runs over the table. Then the `habitat_modelling` store is updated, and, where a source joins
+`species/bull_trout`, the `bull_trout` and `bull_trout_grayling` stores too, since that collection feeds all three. #544's pull request (PR #548) is the pattern for the files a row count or
 a finding reaches. A cited row that changes stales the bull trout rearing page's pins, so the page is generated again.
 The gradient's 15 % is with link as a proposal: a source that speaks against it is reported to the owner and there. Gate: a width or
 flow limit that would move a baseline value is the owner's to decide, once the sources are read. No published rule moves. The retune

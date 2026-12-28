@@ -113,3 +113,6 @@ mandate; the merge stays with me.
 - Code-check round 1: three findings, all fixed: batch 46's rename-aside now sets aside only the load the published grades were made
   on, and replaces a later partial load (backlog, #348, #491); link#687's bare `#348` qualified; #541 and batch 97 no longer say the
   retune reruns every flow reader (the window-flow research and one-off checks stay on their build, read by no published table)
+- Code-check round 2: three findings, all fixed; two sat inside round 1's fixes (a fourth copy of the rename step in #541, now deferring
+  to #348's steps; a second unqualified "backlog batch 46" in link#687, now knowledge's). The third: batch 98 names all three stores a
+  `species/bull_trout` change updates. Copies of each fact enumerated across the file and the ten bodies before fixing
