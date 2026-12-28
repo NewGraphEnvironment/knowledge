@@ -224,8 +224,7 @@ not the tuning's.
 (#491), which starts from 15 % only if link's build holds it first. It is not a finding that bull trout stop at 15 %. It says
 nothing about spawning, which waits on redd evidence (#33), or about nearness to a large river. Where our own records caught bull trout is left
 out of the case, because the tuning scores the same visits: catch reads lower above 10.49 % (`data/bt_rear_use_curve.csv`,
-#28). link's test shares about four in ten of its bull trout records with those visits, so it is reported here and is not a
-source of the baseline.
+#28). Some of the records in link's test come from the same visits, so it is reported here and is not a source of the baseline.
 
 **The rows checked.** The 19 rows the plan named were read against their PDFs, bar row 124, which
 records a search and has none. Every quote stands. Notes or fields that said

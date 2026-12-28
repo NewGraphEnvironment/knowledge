@@ -140,3 +140,9 @@ An enumeration of 114 statements (`review-round4.md`): two findings, both in rou
 Dolly Varden together; without the Babine groups (BABL, BABR), nearly all Dolly Varden, its first two steps read 0.49 and 0.40
 against a bar of 0.5, where all eight groups read 0.60 and 0.71 (recomputed here from `link` v0.117.1's
 `data-raw/logs/habitat_score_284/bands.csv`, held out, any stage, added). For bull trout alone it settles neither 10.49 nor 13.49 %.
+
+## Code-check round 5, 2026-12-28
+
+An enumeration of the 42 statements round 4 changed and their copies (`review-round5.md`): one finding, inside round 4's fix. The
+share of `link`'s test records that the tuning scores is about one in ten, not four in ten; the number is cut, since the sentence
+needs only that some are shared. The loop ends here, on enumerations of 138 and 136 (round 3), 114 (round 4) and 42 statements.

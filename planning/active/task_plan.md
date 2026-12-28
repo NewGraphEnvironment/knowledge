@@ -141,7 +141,7 @@ A width start of 1, 1.5 or 2 m, or a flow start of 0.021 m³/s, gives the same o
   `link`'s build holds it first (review)
 - [x] #139's member row for #544; on 2(b), file the promotion as its own issue on the baselines track
 - [x] `CLAUDE.md`'s sentence on `inst/method/baselines.csv` names bull trout rearing's three rows
-- [ ] NEWS bullet under the development heading; `Bump: patch` in the PR body
+- [x] NEWS bullet under the development heading; `Bump: patch` in the PR body
 
 ## Owed at the end (reported, done after merge)
 
@@ -152,8 +152,8 @@ A width start of 1, 1.5 or 2 m, or a flow start of 0.021 m³/s, gives the same o
 ## Validation
 
 - [x] Tests pass (the suite split into parallel processes), `lintr::lint_package()` adds none, package check adds nothing to `main`'s (`R CMD check` without tests or vignettes, 2026-12-28: one warning, an installed fresh older than the code expects, which `main` gives too; CI runs it whole)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: each cited or named row by its PDF passage, with `0280` passing; the register by its test and
