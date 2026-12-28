@@ -107,9 +107,10 @@ group: the predicate gated by access (the habitat table's \code{accessible} and
 habitat table's \code{accessible} is reported as \code{access_gate_differ_km}),
 \code{fresh::frs_habitat_overlay()}
 with link's user-habitat rows for the species, and fresh's connectivity pass
-(\code{.frs_run_connectivity()} with link's \code{default} parameters), rearing and
+(\code{fresh::frs_habitat_connect()} with link's \code{default} parameters), rearing and
 spawning together, because the connectivity pass reads spawning. Regenerated
-\code{default} is reported against the stored flags, never compared to them.
+\code{default} is reported against the stored flags, never compared to them. It
+needs fresh 0.62.0 or later, and stops on an older one.
 }
 \details{
 \code{default}'s predicate is \code{fresh::frs_habitat_predicates()} on the \code{configs/default}

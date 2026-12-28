@@ -8,9 +8,10 @@
 #' habitat table's `accessible` is reported as `access_gate_differ_km`),
 #' `fresh::frs_habitat_overlay()`
 #' with link's user-habitat rows for the species, and fresh's connectivity pass
-#' (`.frs_run_connectivity()` with link's `default` parameters), rearing and
+#' (`fresh::frs_habitat_connect()` with link's `default` parameters), rearing and
 #' spawning together, because the connectivity pass reads spawning. Regenerated
-#' `default` is reported against the stored flags, never compared to them.
+#' `default` is reported against the stored flags, never compared to them. It
+#' needs fresh 0.62.0 or later, and stops on an older one.
 #'
 #' `default`'s predicate is `fresh::frs_habitat_predicates()` on the `configs/default`
 #' in `link_dir`, under each group's size model (`parameters_habitat_method.csv`;

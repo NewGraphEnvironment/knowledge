@@ -46,13 +46,13 @@ mechanism decisions; no stored-data, scope or priority fork was found.
 
 ## Phase 2: the places that name the internals
 
-- [ ] Help text of `knw_compare_rules()`: name `fresh::frs_habitat_connect()` and the fresh floor; regenerate with
+- [x] Help text of `knw_compare_rules()`: name `fresh::frs_habitat_connect()` and the fresh floor; regenerate with
       `devtools::document()` and keep only this page's change.
-- [ ] `CLAUDE.md`, "link's CH rearing", stage 3: name `fresh::frs_habitat_connect()`.
-- [ ] `research/database_builds.md` (the line under "What a run reads from the database"): name
+- [x] `CLAUDE.md`, "link's CH rearing", stage 3: name `fresh::frs_habitat_connect()`.
+- [x] `research/database_builds.md` (the line under "What a run reads from the database"): name
       `frs_habitat_connect()` and drop "0.42.0's" (that export did not exist then).
-- [ ] `NEWS.md` bullet under a new `# knowledge (development version)` heading above the released one (review).
-- [ ] `git grep` for both internals: what is left is the frozen `scripts/0298-ch-rule-compare.R`, `planning/`, and
+- [x] `NEWS.md` bullet under a new `# knowledge (development version)` heading above the released one (review).
+- [x] `git grep` for both internals: what is left is the frozen `scripts/0298-ch-rule-compare.R`, `planning/`, and
       `data-raw/walk_bank_check.R`'s different internal.
 
 ## Phase 3: the run against the database

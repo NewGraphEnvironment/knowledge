@@ -718,7 +718,7 @@ read the set from `link::lnk_config("default")` (`species`, `species_paused`), n
 `default`'s CH rearing has three stages:
 1. fresh's predicate (`fresh::frs_habitat_predicates()` on link's `configs/default`), gated by access;
 2. the user-habitat overlay;
-3. `.frs_run_connectivity()`, which drops rearing clusters with no spawning within 10 km.
+3. `fresh::frs_habitat_connect()`, which drops rearing clusters with no spawning within 10 km.
 
 `fresh_default.log` has no rows for the 31 CH groups, and a regeneration differs from their stored flags on 4,584 km.
 So compare rules regenerated through all three stages on scratch copies (`0298`), never against the stored flags.

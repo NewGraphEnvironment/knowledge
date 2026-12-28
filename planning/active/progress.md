@@ -104,3 +104,6 @@ mandate; the merge stays with me.
   both versions with no skip, and on the shared 0.61.2 with the helper test skipped. Swapping the two models turns
   four expectations red; removing the refusal turns its test red
 - The fixture copies link's own `default` files (MIT, ours), so `inst/NOTICE.md`, which lists other sources, gets no row
+- Phase 2: the help text, `CLAUDE.md`, `research/database_builds.md` and `NEWS.md`. `git grep` outside `planning/`
+  leaves the frozen `scripts/0298` and `data-raw/walk_bank_check.R`'s walk SQL, which has no export. fresh 0.67.0's
+  NEWS bounds its break to link 0.56.0 to 0.115.0, and the NEWS bullet says that, not "0.115.1 or later only"
