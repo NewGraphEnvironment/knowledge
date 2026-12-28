@@ -50,3 +50,7 @@ corrections stays until the retune publishes the new one.
   2026-11-04, with #145's promotion (91ae2f5db); 2026-11-13 replaced #145's limits, not these. The file says 11-04.
 - The plan's "so the cut at a catch does not produce it" overstated the two logs: on the minimal network the gap
   narrows (CH 2.4 to 1.8 points, CO 9.3 to 7.8, GR 12.8 to 12.5). The file says "most of it".
+- The plan asked to keep "whose snap also excluded 1425". With the 6010 sentence gone, "also" had nothing to add to
+  and read as if the placement excluded 1425 too, so the file says "whose snap excluded 1425" (round 2).
+- `research/field_gradient.md`'s summary row sets the minimal network's rank r beside the full network's median
+  difference (2.2 points; the 2026-11-03 log gives 2.3). It predates this branch and is noted in #329's body.

@@ -26,8 +26,8 @@ public, provided they carry a note of when and from where they were received (#5
 
 Checked 2026-11-01; `v3` uploaded 2026-12-23 (#219).
 
-- `s3://fresh-bc/fdis/`: the extract as received, with a `README.md` listing the contents
-  (source `data/fdis_README.md`). Anything else is in the private `archive/fdis/`.
+- `s3://fresh-bc/fdis/`: the extract as received, with `MANIFEST.md5` and a `README.md` listing the
+  contents (source `data/fdis_README.md`). Anything else is in the private `archive/fdis/`.
 - `s3://fresh-bc/knowledge/fdis/v3/`: the visit tables built here (Parquet, `manifest.json`, `receipt.json`;
   `scripts/0299`). `PULL=TRUE` writes them back to `data/fdis/derived/` as CSV that do not match the md5s the grade records pin (`0336 PULL=TRUE` restores those). `v2/` predates #57's evidence (readers: `CLAUDE.md`); `v1/`
   predates #35, counting repeated surveys once per copy, and `fdis_repeat_surveys` maps its ids to v2's.
@@ -178,7 +178,7 @@ An unconfirmed pick beyond 200 m (`snap_limit`) or a confirmed one beyond 500 m 
 snap. Subsurface flow (1425) stays a candidate: all 13 visits whose nearest line it is are placed on it, 12 kept.
 
 **Against `fwa_indexpoint()`**, the old placement (a probe on the 2026-10-17 placement and link's schema of that run,
-whose snap also excluded 1425), over the 50,550 visits with a usable point:
+whose snap excluded 1425), over the 50,550 visits with a usable point:
 
 | class | visits | link places them, before | after |
 |---|---|---|---|
@@ -234,9 +234,9 @@ records, newest 2026-10-10).
   the 13,218 of them on its blue line all lie within 5 m of its placed point. The rest sit a median 13 m from that UTM
   (90th percentile 80 m); of those on its blue line, 81 % lie within 5 m of its point, 9 % below it, 6 % inside its
   span, 2 % above it and 2 % above a point with no fished length.
-- **Where along the site** a fish was caught, only the fished span upstream of it bounds: over the 19,349 visits of the placed
-  one-to-one records, median 100 m (quartiles 38 and 200 m, 90th percentile 800 m; 1,799 record no length), 338 running
-  past their blue line's top.
+- **Where along the site** a fish was caught, only the fished span upstream of the point bounds: over the 19,349 visits of the placed
+  one-to-one records, median 100 m (quartiles 38 and 200 m, 90th percentile 800 m; 1,799 record no length), 338 cut
+  at their blue line's top.
 
 ## Measured against modelled width and gradient
 

@@ -158,6 +158,6 @@ the commit that carries this entry is the list.
 
 ### Measurement
 
-3,472 -> 2,988 prose words (limit 3,000, check OK, sections=0). The 2,950 ceiling is missed by 38 and the 2,850 aim by
-138, leaving 12 words of headroom for #322 and #491 (#491 frees about 30 by removing the predates sentence). What held
+3,472 -> 2,996 prose words, after code-check round 2 (limit 3,000, check OK, sections=0). The 2,950 ceiling is missed by 46 and the 2,850 aim by
+146, leaving 4 words of headroom for #322 and #491 (#491 frees about 30 by removing the predates sentence). What held
 it up: the named deletions reach about 3,270, and nothing further goes without dropping a finding.
