@@ -85,8 +85,8 @@ if (length(dirty) && !draft) stop("uncommitted changes: ", paste(trimws(dirty), 
 head_sha <- paste0(substr(git_out(c("rev-parse", "HEAD")), 1, 8), if (length(dirty)) " with uncommitted changes")
 
 vl <- read_csv(f_ev[1], show_col_types = FALSE, guess_max = 1e5, col_types = cols(site_visit = "c"),
-               col_select = c(site_visit, year, area_m2, data_set, gnis_name, blue_line_key, edge_type, watershed_group_code,
-                              mad_pick, regulated, wb_river, wb_wetland, wb_lake,
+               col_select = c(site_visit, year, area_m2, data_set, gnis_name, blue_line_key, distance_to_stream, edge_type, watershed_group_code,
+                              mad_pick, regulated, wb_river, wb_wetland, wb_lake, snap_confirmed, flag_ws50_mismatch,
                               all_of(paste0("barrier_dnstr_", tolower(names(limits))))))
 vs <- read_csv(f_ev[2], show_col_types = FALSE, col_types = cols(site_visit = "c"),
                col_select = c(site_visit, species_code, present, status, in_range)) |>
@@ -341,6 +341,12 @@ for (sp in names(limits)) {
           summarise(rivers = paste(sort(unique(coalesce(gnis_name, "unnamed"))), collapse = " / "), visits = n(),
                     caught = sum(U), rainbow = sum(rb), streams = n_distinct(blue_line_key),
                     years = paste(range(year), collapse = "-"), river_polygon = sum(river), .groups = "drop"))
+  a0 <- a[!a$regulated, ]
+  if (any(a0$flag_ws50_mismatch)) stop(sp, ": a visit above the limit is on another stream than its crew's code names")
+  ok <- a0[a0$snap_confirmed, ]
+  say("%s: the crew's stream code names the river on %d of the %d unregulated visits above %g m3/s (%d caught, on %d streams in %d groups) and names another on none; the rest have no code to check and sit on the nearest stream, %.0f m off at the most.",
+      sp, nrow(ok), nrow(a0), lim, sum(ok$U), n_distinct(ok$blue_line_key[ok$U == 1L]), n_distinct(ok$wsg[ok$U == 1L]),
+      max(a0$distance_to_stream[!a0$snap_confirmed]))
   t0 <- as_tibble(.tune_population(base_tune, vs, sp, "rear")$d) |> filter(mad_pick > lim)
   say("%s: the tuning's own population holds %d visits above %g m3/s on unregulated rivers (%d caught) and %d on regulated (%d caught).",
       sp, sum(!t0$regulated), lim, sum(t0$U[!t0$regulated]), sum(t0$regulated), sum(t0$U[t0$regulated]))

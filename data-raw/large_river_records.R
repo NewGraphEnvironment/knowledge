@@ -5,8 +5,12 @@
 # Issue #549, a member of #301: the electrofishing visits data-raw/large_river_use.R counts hardly touch these rivers.
 #
 # WHY / DESIGN NOTES:
-#   - THE STRETCH, NOT THE RIVER. Both rivers cross the limits, so each record is placed by the flow of the Atlas segment
-#     it sits on (knw_link_flow(), the evidence's own reader). Rainbow trout are held to steelhead's limit.
+#   - THE STRETCH, NOT THE RIVER. The Bulkley crosses all three limits and the Morice lies between them, so each record is
+#     placed by the flow of the Atlas segment it sits on (knw_link_flow(), the evidence's own reader). Rainbow trout are
+#     held to steelhead's limit; steelhead are read under their three codes (ST, SST summer-run, WST winter-run).
+#   - FOUND IN THE RIVER, NOT STOCKED IN IT OR FOUND NEAR IT. A record from the Releases Database is a fish put there, and one
+#     whose own water body (`gazetted_name`) is a creek or a lake was only placed on the river's line. Both are left out and
+#     counted in the log.
 #   - A LIFE STAGE OR NOTHING. A record says something about rearing only where it names a young stage. `young` is Fry,
 #     Fall Fry, Parr or Juvenile; `young and adult` names both; most records name none and are counted as `not recorded`.
 #   - PRESENCE ONLY. An observation is a place a fish was recorded, with no effort and no empty visits, so nothing here is
@@ -48,15 +52,18 @@ flow <- knw_link_flow(conn, as.numeric(seg$linear_feature_id))
 seg$mad <- flow$mad_pick[match(as.numeric(seg$linear_feature_id), flow$linear_feature_id)]
 if (anyNA(seg$mad[seg$on_river])) stop(sum(is.na(seg$mad[seg$on_river])), " main-stem segments have no flow")
 obs <- DBI::dbGetQuery(conn, sprintf("
-  SELECT observation_key, species_code, blue_line_key, linear_feature_id, observation_date, life_stage, activity
+  SELECT observation_key, species_code, blue_line_key, linear_feature_id, observation_date, life_stage, activity, source,
+         gazetted_name
   FROM bcfishobs.observations
-  WHERE blue_line_key IN (%s) AND species_code IN ('CH', 'CO', 'ST', 'RB')", keys))
+  WHERE blue_line_key IN (%s) AND species_code IN ('CH', 'CO', 'ST', 'SST', 'WST', 'RB')", keys))
 load <- knw_discharge_load(conn)
 DBI::dbDisconnect(conn)
 if (anyDuplicated(obs$observation_key)) stop("an observation is in the table twice")
 i <- match(as.numeric(obs$linear_feature_id), as.numeric(seg$linear_feature_id))
 if (anyNA(i)) stop(sum(is.na(i)), " observations are on no main-stem segment")
 off <- !seg$on_river[i]
+obs$species_code[obs$species_code %in% c("SST", "WST")] <- "ST"
+if (anyNA(obs$source) || anyNA(obs$gazetted_name)) stop("a record names no source or no water body")
 seg <- seg[seg$on_river, ]
 known <- c("Fry", "Fall Fry", "Parr", "Juvenile", "Adult", "Juvenile,Adult")
 if (length(new <- setdiff(na.omit(obs$life_stage), known))) stop("a life stage this script does not read: ", toString(new))
@@ -67,6 +74,13 @@ say("Flow load: %s", load)
 say("%d records on the two blue lines; %d left out, off the named river (Morice Lake and above, or the Bulkley's unnamed top): %s.",
     nrow(obs), sum(off), paste(sprintf("%s %d", names(table(obs$species_code[off])), table(obs$species_code[off])), collapse = ", "))
 obs <- obs[!off, ]
+obs$out <- ifelse(startsWith(obs$source, "Releases Database"), "released fish",
+                  ifelse(toupper(obs$gazetted_name) != toupper(river[as.character(obs$blue_line_key)]),
+                         paste("water body is", obs$gazetted_name), NA))
+block("Left out of the tables below: records placed on the river's line that are releases, or whose own water body is another",
+      obs |> filter(!is.na(out)) |> count(species = species_code, river = river[as.character(blue_line_key)], out, life_stage,
+                                          name = "records"))
+obs <- obs[is.na(obs$out), ]
 i <- match(as.numeric(obs$linear_feature_id), as.numeric(seg$linear_feature_id))
 block("Each river's length and MAD above and at or below each limit", bind_rows(lapply(names(limits)[1:3], function(sp) {
   seg |> mutate(river = river[as.character(blue_line_key)], above = mad > limits[[sp]]) |>
