@@ -347,6 +347,10 @@ for (sp in names(limits)) {
   say("%s: the crew's stream code names the river on %d of the %d unregulated visits above %g m3/s (%d caught, on %d streams in %d groups) and names another on none; the rest have no code to check and sit on the nearest stream, %.0f m off at the most.",
       sp, nrow(ok), nrow(a0), lim, sum(ok$U), n_distinct(ok$blue_line_key[ok$U == 1L]), n_distinct(ok$wsg[ok$U == 1L]),
       max(a0$distance_to_stream[!a0$snap_confirmed]))
+  b0 <- inner_join(base_all, vs[vs$species_code == sp & vs$in_range %in% TRUE & vs$status == "blocked", "site_visit"], by = "site_visit") |>
+    filter(!regulated, mad_pick > lim, .data[[paste0("barrier_dnstr_", tolower(sp))]] %in% FALSE)
+  say("%s: %d more unregulated visits above %g m3/s are left out because the catch holds a fish recorded under a code that could be the species%s.",
+      sp, nrow(b0), lim, if (nrow(b0)) paste0(" (", paste(sprintf("%s %d", names(table(droplevels(b0$wsg))), table(droplevels(b0$wsg))), collapse = ", "), ")") else "")
   t0 <- as_tibble(.tune_population(base_tune, vs, sp, "rear")$d) |> filter(mad_pick > lim)
   say("%s: the tuning's own population holds %d visits above %g m3/s on unregulated rivers (%d caught) and %d on regulated (%d caught).",
       sp, sum(!t0$regulated), lim, sum(t0$U[!t0$regulated]), sum(t0$regulated), sum(t0$U[t0$regulated]))

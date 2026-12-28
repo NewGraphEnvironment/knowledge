@@ -105,4 +105,7 @@ mandate; the merge stays with me.
 - `/code-check branch` round 1, two reviewers (code, claims): 15 findings, all fixed; the fit rebuilt (50470d51 and the commit
   after it) and the table and log rerun (128bf545)
 - Round 2: one finding (coho's rivers named by chinook's range), fixed; the fit held over 2,397 fresh resamples (db538766)
-- Round 3: seven findings, all fixed; releases and creek records left out, both scripts rerun (1e321e9b)
+- Round 3: seven findings, all fixed; releases and creek records left out, both scripts rerun (1e321e9b, ecc432dd)
+- b2d003fe: `link` cleared the limits in 0.120.0; the text says so
+- Round 4 (enumeration): six findings, fixed; both scripts rerun. Left: a round on those fixes, the verdict, the archive, the
+  issue bodies (`link`'s flow-limit issue, #301, #491) and the pull request, which closes #549 and only relates to #301

@@ -13,6 +13,8 @@
 #     counted in the log.
 #   - A LIFE STAGE OR NOTHING. A record says something about rearing only where it names a young stage. `young` is Fry,
 #     Fall Fry, Parr or Juvenile; `young and adult` names both; most records name none and are counted as `not recorded`.
+#     A survey whose title names juveniles is logged apart, by place: its title says what it went to look for, not what
+#     stage each fish was.
 #   - PRESENCE ONLY. An observation is a place a fish was recorded, with no effort and no empty visits, so nothing here is
 #     a rate, and a blank is not an absence.
 #   - THE FLOW LOAD IS THE DATABASE'S, NOT THE EVIDENCE'S. The log names it. It moves no result unless a limit falls inside
@@ -52,8 +54,8 @@ flow <- knw_link_flow(conn, as.numeric(seg$linear_feature_id))
 seg$mad <- flow$mad_pick[match(as.numeric(seg$linear_feature_id), flow$linear_feature_id)]
 if (anyNA(seg$mad[seg$on_river])) stop(sum(is.na(seg$mad[seg$on_river])), " main-stem segments have no flow")
 obs <- DBI::dbGetQuery(conn, sprintf("
-  SELECT observation_key, species_code, blue_line_key, linear_feature_id, observation_date, life_stage, activity, source,
-         gazetted_name
+  SELECT observation_key, species_code, blue_line_key, downstream_route_measure, linear_feature_id, observation_date, life_stage, activity, source,
+         source_ref, gazetted_name
   FROM bcfishobs.observations
   WHERE blue_line_key IN (%s) AND species_code IN ('CH', 'CO', 'ST', 'SST', 'WST', 'RB')", keys))
 load <- knw_discharge_load(conn)
@@ -100,6 +102,13 @@ block("Records by species, river, side of the limit and life stage (years where 
 block("The young recorded, by stage and year",
       tab |> filter(stage %in% c("young", "young and adult")) |>
         count(species = species_code, river, above, life_stage, year, name = "records"))
+juv <- tab |> filter(grepl("juvenile", source_ref, ignore.case = TRUE))
+block("Records of surveys whose title names juveniles, whatever their stage field says",
+      juv |> group_by(survey = source_ref, river, above, species = species_code, stage) |>
+        summarise(records = n(), places = n_distinct(linear_feature_id, downstream_route_measure), .groups = "drop"))
+block("Those surveys' places, whatever the species",
+      juv |> group_by(survey = source_ref, river) |>
+        summarise(places = n_distinct(linear_feature_id, downstream_route_measure), .groups = "drop"))
 block("Records with no life stage whose activity names rearing",
       tab |> filter(stage == "not recorded", grepl("rearing", activity, ignore.case = TRUE)) |>
         count(species = species_code, river, above, activity, year, name = "records"))

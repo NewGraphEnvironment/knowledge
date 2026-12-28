@@ -235,6 +235,9 @@ None left open: each was answered in the planning session.
   the last two codes occurs in the electrofishing evidence, so its steelhead counts stand.
 - **The same question asked of the visits:** the crew's stream code names the large river wherever it can be checked (14 chinook,
   43 coho and 12 steelhead visits above the limits) and another stream nowhere.
+- **Round 4, the enumeration:** 150 published sentences and 32 columns or codes checked; 8 and 4 failed, all fixed. The Province's
+  records paragraph had failed twice, so it is cut to what the records can carry: a 1999 juvenile steelhead survey of the Bulkley
+  that wrote rainbow trout and no steelhead, and the releases.
 - **What had been seen before the specification** was more than its opening line says: the exploration table above holds the
   shares for the classes from 10 m3/s to each limit, on nearly the same visits. The reading rules' own inputs above the limits
   (visits, catches, streams, groups) were known too, as it says. Only the ratios and the fish sizes were unseen (review round 1).
