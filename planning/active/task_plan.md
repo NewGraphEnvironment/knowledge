@@ -21,27 +21,27 @@ mechanism decisions; no stored-data, scope or priority fork was found.
 
 ## Phase 1: the two exported calls
 
-- [ ] Install fresh from its release tags into the two own libraries (review): make each directory first, since R
+- [x] Install fresh from its release tags into the two own libraries (review): make each directory first, since R
       drops a missing `R_LIBS` entry and installs into the user library; pass `lib =` and `upgrade = "never"`; check
       `.libPaths()[1]` is the new directory before installing; after, print `packageVersion("fresh")` under each, and
       confirm the shared library still reads what it read before.
-- [ ] `data-raw/near_river_fixture.R` writes `inst/testdata/near_river/parameters_habitat_thresholds.csv` (header and
+- [x] `data-raw/near_river_fixture.R` writes `inst/testdata/near_river/parameters_habitat_thresholds.csv` (header and
       chinook's row) and `rules.yaml` (chinook's block) from link's `default` at `193cb8aa`; link is read with
       `git show`, never installed.
-- [ ] Failing tests first, in `tests/testthat/test-compare_rules.R`:
+- [x] Failing tests first, in `tests/testthat/test-compare_rules.R`:
       (a) the helper returns `cw` = channel_width 15 within 1,000 m and `mad` = discharge 3 within 1,000 m from the
       fixture (`skip_if_not_installed("fresh", "0.62.0")`; the test never names the internal);
       (b) with the version helper mocked to `package_version("0.61.2")`, `knw_compare_rules()` stops naming 0.62.0,
       and mocked to `package_version("0.62.0")` it gets past that check and stops on the empty `link_dir`
       ("missing ..."). No skip: the mock answers for fresh (review).
-- [ ] `R/compare_rules.R`: add `.knw_near_river_specs(params, sp)` (the `"cw"` and `"mad"` calls to
+- [x] `R/compare_rules.R`: add `.knw_near_river_specs(params, sp)` (the `"cw"` and `"mad"` calls to
       `fresh::frs_near_river_specs()`) and `.knw_fresh_version()` (`utils::packageVersion("fresh")`, or `NULL` when
       fresh is not installed); one check on it replaces the `requireNamespace()` line and refuses a fresh that is
       missing or older than 0.62.0, naming the version (review); in `.knw_compare_bin()` call `fresh::frs_habitat_connect()` with `conn`, `table`,
       `habitat`, `species`, `params`, `params_fresh` and `verbose = FALSE` in place of `.frs_run_connectivity`
       (the worker must stay self-contained: every call qualified).
-- [ ] `DESCRIPTION`: `fresh (>= 0.62.0)`.
-- [ ] Proof: the test file passes on fresh 0.62.0 and on the newest, with the helper test not skipped; swapping the two
+- [x] `DESCRIPTION`: `fresh (>= 0.62.0)`.
+- [x] Proof: the test file passes on fresh 0.62.0 and on the newest, with the helper test not skipped; swapping the two
       models in the helper turns it red, and removing the refusal turns its test red (both restored).
 
 ## Phase 2: the places that name the internals

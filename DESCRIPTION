@@ -53,7 +53,7 @@ Suggests:
     curl,
     duckdb,
     flooded,
-    fresh (>= 0.54.0),
+    fresh (>= 0.62.0),
     ggplot2,
     gq (>= 0.22.0),
     htmlwidgets,

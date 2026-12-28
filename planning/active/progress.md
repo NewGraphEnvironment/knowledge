@@ -94,3 +94,13 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-27, the build
+
+- Resumed: `origin/main` merged in (#537 only); no plan file had moved; the issue held no new answer
+- Phase 1: fresh 0.67.0 and 0.62.0 installed from their release tags into two libraries of their own (`git archive`
+  of the tag, then `R CMD INSTALL -l`); the shared library read fresh 0.61.2 and link 0.78.1 after. The helper, the
+  version refusal, the two exported calls, the fixture and its script, and the floor landed. The test file passes on
+  both versions with no skip, and on the shared 0.61.2 with the helper test skipped. Swapping the two models turns
+  four expectations red; removing the refusal turns its test red
+- The fixture copies link's own `default` files (MIT, ours), so `inst/NOTICE.md`, which lists other sources, gets no row

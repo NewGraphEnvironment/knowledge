@@ -124,7 +124,12 @@ knw_compare_rules <- function(connector, schema, species, stage, tuned, groups, 
   chk::chk_string(tuned_as)
   chk::chk_whole_number(workers)
   chk::chk_gt(workers, 0)
-  if (!requireNamespace("fresh", quietly = TRUE)) stop("fresh is needed", call. = FALSE)
+  # fresh is in Suggests, and an older one lacks frs_near_river_specs(), so it is held to its version here (#531)
+  have <- .knw_fresh_version()
+  if (is.null(have) || have < "0.62.0") {
+    stop("knw_compare_rules() needs fresh 0.62.0 or later; ",
+         if (is.null(have)) "it is not installed" else paste("the one installed is", have), call. = FALSE)
+  }
   sp <- toupper(species)
   s <- tolower(species)
   log <- character()
@@ -157,10 +162,8 @@ knw_compare_rules <- function(connector, schema, species, stage, tuned, groups, 
   structures <- .knw_compare_structures(br, tuned, structures, tuned_as)
   if (!tuned_as %in% structures) stop("tuned_as must be one of the structures run: ", paste(structures, collapse = ", "), call. = FALSE)
 
-  # the near-river pairs default's rules resolve to under each model (fresh's own resolver, so the walk is the
-  # one frs_habitat_classify() would make), and the pairs' table on the scratch copy
-  specs_of <- utils::getFromNamespace(".frs_near_river_specs", "fresh")
-  specs <- list(cw = specs_of(params, sp, "cw"), mad = specs_of(params, sp, "mad"))
+  # the near-river pairs default's rules resolve to under each model, and the pairs' table on the scratch copy
+  specs <- .knw_near_river_specs(params, sp)
   pred_of <- function(ps, model, near_tbl) {
     .knw_compare_predicates(sp, ps, model, near_tbl, near = nrow(specs[[model]]) > 0L)
   }
@@ -584,7 +587,6 @@ knw_compare_rules <- function(connector, schema, species, stage, tuned, groups, 
   on.exit(try(DBI::dbDisconnect(conn), silent = TRUE), add = TRUE)
   on.exit(try(DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", scratch_w)), silent = TRUE),
           add = TRUE, after = FALSE)
-  run_conn <- utils::getFromNamespace(".frs_run_connectivity", "fresh")
   DBI::dbExecute(conn, wb_sql)
   DBI::dbExecute(conn, sprintf("DROP SCHEMA IF EXISTS %s CASCADE", scratch_w))
   DBI::dbExecute(conn, sprintf("CREATE SCHEMA %s", scratch_w))
@@ -677,8 +679,8 @@ knw_compare_rules <- function(connector, schema, species, stage, tuned, groups, 
                                      bridge = paste0(scratch_w, ".streams"), species = sp, verbose = FALSE,
                                      habitat_types = uhc_types)
         }
-        run_conn(conn, table = paste0(scratch_w, ".streams"), habitat = h, species = sp, params = params,
-                 params_fresh = params_fresh, verbose = FALSE)
+        fresh::frs_habitat_connect(conn, table = paste0(scratch_w, ".streams"), habitat = h, species = sp,
+                                   params = params, params_fresh = params_fresh, verbose = FALSE)
         flags[[paste(w, k)]] <- DBI::dbGetQuery(conn, sprintf(
           "SELECT id_segment, watershed_group_code, '%s' AS rule, rearing, spawning, lake_rearing, wetland_rearing,
                   rearing_pre_connect, spawning_pre_connect FROM %s", k, h))
@@ -689,6 +691,17 @@ knw_compare_rules <- function(connector, schema, species, stage, tuned, groups, 
     if (!is.null(err)) return(list(flags = NULL, walk_s = walk_s, setup_s = setup_s, rule_s = rule_s, error = err))
   }
   list(flags = flags, walk_s = walk_s, setup_s = setup_s, rule_s = rule_s, error = NULL)
+}
+
+# The installed fresh's version, or NULL where there is none
+.knw_fresh_version <- function() {
+  if (requireNamespace("fresh", quietly = TRUE)) utils::packageVersion("fresh")
+}
+
+# The near-river pairs a species' rules resolve to under each size model, by fresh's own resolver, so the walk is the
+# one frs_habitat_classify() would make (#531)
+.knw_near_river_specs <- function(params, sp) {
+  list(cw = fresh::frs_near_river_specs(params, sp, "cw"), mad = fresh::frs_near_river_specs(params, sp, "mad"))
 }
 
 # fresh's predicates for one species' parameters under one model. Where default's rules resolve a near-river pair
