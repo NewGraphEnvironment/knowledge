@@ -34,9 +34,9 @@ the tuning never scored one.
 
 ## What was counted
 
-An electrofishing visit counts when it is in the species' range with no natural barrier below it, caught no fish recorded under
-a code that could be the species, was on a stream or a river (not a lake or
-wetland), and fished 10 to 10,000 m². That is the population the published rules were tuned on, with one change: visits
+An electrofishing visit counts when it is in the species' range with no natural barrier below it, was on a stream or a river (not
+a lake or wetland), and fished 10 to 10,000 m². A visit that did not catch the species but caught a fish nobody could identify is
+left out. That is the population the published rules were tuned on, with one change: visits
 on rivers wide enough to be mapped as polygons are kept. The tuning leaves those out, and every unregulated visit above a limit is on
 one. So **no published rule was ever scored on an unregulated river above these limits**: the tuning's own population holds
 none for any of the three species.
@@ -134,10 +134,10 @@ The surveys behind these statements run from the 1970s to about 2000. The second
 surveys, so the two are not independent findings.
 
 **The Province's fish observations do not settle steelhead either.** In 1999 a survey for juvenile steelhead worked 29 places on
-the Bulkley above the limits. It recorded rainbow trout at 28 of them, chinook at 29 and coho at 14, and steelhead at none, with
-no life stage for any fish. That fits crews writing rainbow trout for young steelhead, and does not prove it. The first report
-draws on the same survey. The 11 steelhead fry recorded at the Morice's mouth (1983 to 1988) are fish released there, so they
-say nothing about where young steelhead rear.
+the Bulkley above the limits. It recorded rainbow trout at 28 of them, chinook at 29, coho at 14 and steelhead at none.
+Elsewhere, mostly around the Sustut River, it recorded steelhead at 3 of its 32 places. It gives no life stage on the Bulkley.
+The first report draws on the same survey. The 11 records of steelhead fry at the Morice's mouth (1983 to 1988) are releases of
+stocked fish, so they say nothing about where young steelhead rear.
 
 ## What we recommend
 
@@ -160,8 +160,9 @@ say nothing about where young steelhead rear.
   below its dam). They show young of all three species living in channels of that size, at a flow the model does not know.
 - **Visits with no fished area are left out:** 24 above chinook's limit, 46 above coho's and 40 above steelhead's. They
   caught chinook 9 times, coho 18 times and steelhead never, so leaving them out hides nothing.
-- **Visits with an unidentified fish are left out:** 11 above chinook's limit, 11 above coho's and 17 above steelhead's, since the
-  fish could have been the species.
+- **Visits without the species but with an unidentified fish are left out,** since the fish could have been the species: on
+  unregulated rivers 11 above chinook's limit, 11 above coho's and 17 above steelhead's. Counted as no catch they would make
+  chinook 61 of 183 and coho 95 of 235.
 - **Placement.** A visit is on the river its crew's stream code names, where the code can be checked: 14 of the chinook visits
   above the limit, 43 of the coho and 12 of the steelhead. No code names another stream. The rest sit on the nearest stream, up
   to 189 m away, so a few could be from a creek at its mouth. On the checked visits alone chinook were caught on 7 of 14, on 4

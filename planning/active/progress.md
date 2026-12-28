@@ -107,5 +107,7 @@ mandate; the merge stays with me.
 - Round 2: one finding (coho's rivers named by chinook's range), fixed; the fit held over 2,397 fresh resamples (db538766)
 - Round 3: seven findings, all fixed; releases and creek records left out, both scripts rerun (1e321e9b, ecc432dd)
 - b2d003fe: `link` cleared the limits in 0.120.0; the text says so
-- Round 4 (enumeration): six findings, fixed; both scripts rerun. Left: a round on those fixes, the verdict, the archive, the
+- Round 4 (enumeration): six findings, fixed; both scripts rerun (34d34f1a)
+- Round 5 (the 33 statements and lines round 4's fixes changed): three findings, wording on the research page, fixed after the
+  survey's records were read again on the database. Left: the verdict, the archive, the
   issue bodies (`link`'s flow-limit issue, #301, #491) and the pull request, which closes #549 and only relates to #301

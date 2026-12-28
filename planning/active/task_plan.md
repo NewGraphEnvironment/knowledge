@@ -15,7 +15,8 @@ people are shown the map. The tiles are not held for it: they may be built with 
 **Moved since the park (read at the resume, 2026-12-28).** The owner decided in `link`'s issue to clear all three limits, and
 #301's body says so since 14:17 UTC; the gate answer below, given at 14:59 UTC, still asks for the check. So the page does not
 come before that decision: it says whether the records support it, species by species, what the map can tell a reader about
-those rivers, and what a retune would need to score a limit. `link`'s rebuild does not wait on it. `link`'s tiles are built.
+those rivers, and what a retune would need to score a limit. `link`'s rebuild does not wait on it. `link` cleared the limits, rebuilt and
+regraded the same day (0.120.0), so the regrade this plan owed is done.
 Of the plan's files, `data/literature_evidence.csv` (rows 119, 333 and 341 unchanged), `CLAUDE.md`, `NEWS.md` and
 `research/README.md` moved on main (#544), none in a passage this plan edits.
 
@@ -104,27 +105,27 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 
 ## Phase 6: Hand it over
 
-- [ ] `link`'s flow-limit issue: the evidence and the recommendation written into its body, linking the page. Its third
+- [x] `link`'s flow-limit issue: the evidence and the recommendation written into its body, linking the page. Its third
       option (score a limit at the next retune) gains what stands in the way: the tuning holds no unregulated visit above any
       limit, and its rule grid has no upper flow term (review)
-- [ ] #301's body: "What link draws of the tuned rules" says what the records show above the limits, beside the decision
-- [ ] #491's body: one line saying the same two things
+- [x] #301's body: "What link draws of the tuned rules" says what the records show above the limits, beside the decision
+- [x] #491's body: one line saying the same two things
 - [x] `planning/backlog.md`'s habitat-map sentence is out of date: `link`'s review layer and tiles are built, and the limits are
       being cleared, which makes them again
 
 ## Owed at the end (reported, done after merge)
 
-- [ ] If the flow limits are removed in `link`: rerun the review grades on the new build and check them before upload. It
-      stays in #301's members table, on the tiles row
+- [ ] `research/review_grades.md` takes this finding once #550 and this branch's pull request have both merged, and `link`'s map
+      text at its next tiles
 
 ## Validation
 
-- [ ] Tests pass (file by file in parallel; the whole suite takes about 72 s that way)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] `data-raw/public_sweep.py tree` and `commits`: no new hits
-- [ ] The pull request body closes Phase 1's issue and only relates to #301
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] Tests pass (file by file in parallel; the whole suite takes about 72 s that way)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] `data-raw/public_sweep.py tree` and `commits`: no new hits
+- [x] The pull request body closes Phase 1's issue and only relates to #301
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 The measurement is proved by the independent count in Phase 2, by md5s that match the published build, and by a second run
 that gives the same table. Every number on the page is read from `data/large_river_use.csv` or a log.
