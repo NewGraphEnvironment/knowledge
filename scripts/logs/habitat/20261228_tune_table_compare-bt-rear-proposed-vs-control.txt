@@ -1,0 +1,8 @@
+Tune tables compared (#280): A data/tune/dev_bt_baseline/BT_rear_tune.csv (md5 7d90f8f3b3e8767a060c51de4189aca6, 8385 rules), B data/tune/dev_bt_control/BT_rear_tune.csv (md5 8241c49e8966b147f620defd391c15ec, 8385 rules).
+Columns compared: dev_heldout, ddev_best, se_diff, in_region, converged (numeric within 1e-06, logical exactly); picks compared: none.
+  dev_heldout: largest difference 0 over 8385 rules; 0 past 1e-06.
+  ddev_best: largest difference 0 over 8385 rules; 0 past 1e-06.
+  se_diff: largest difference 0 over 8385 rules; 0 past 1e-06.
+  in_region: 0 of 8385 rules differ.
+  converged: 0 of 8385 rules differ.
+Verdict: the same.

@@ -49,14 +49,14 @@ Answered by the owner at the plan gate (#544's body, `### Answered at the plan g
 - [x] Read the owner's answers first: the last `### Answered at the plan gate` subsection of #544's body. Record each
   under "Decided at the gate" and take it out of `## Open decisions` (the last one out takes the heading with it)
 - [x] Re-read #139's `## Order` and `## Decisions` and #544's body and comments against this plan
-- [ ] Read each row the register will cite or name against its PDF, whole row, not only the quote: gradient 95, 96, 97,
+- [x] Read each row the register will cite or name against its PDF, whole row, not only the quote: gradient 95, 96, 97,
   98, 99, 102, 190, 482, 487, and the access rows that also speak of rearing or use, 1156, 1160, 1163 (review); width 105, 106, 107, 108, 474; discharge 122, 124. Record a verdict for each in
   findings.md. Fix a wrong field in place, and every copy of the corrected fact (`research/`, the page's block). An edit
   to row 95, 98, 105, 107, 124 or 190 also updates its `md5` in `research/tuning/blocks/bull_trout_rearing.yml` and that
   file's "read against its PDF" date, or the page generator stops (review)
-- [ ] Read `research/bull_trout_juveniles.md` and `research/bull_trout_forms.md` against the three values, as the issue
+- [x] Read `research/bull_trout_juveniles.md` and `research/bull_trout_forms.md` against the three values, as the issue
   asks, and record what they say (they call themselves no source for thresholds) (review)
-- [ ] Read the sources we already hold that no bull trout rearing row uses for these values, and append a row for each
+- [x] Read the sources we already hold that no bull trout rearing row uses for these values, and append a row for each
   statement that bears on one: D'Angelo and Muhlfeld 2011 (occurrence falls with gradient and rises with stream width,
   79 reaches, Glacier National Park; PDF pp. 4, 28 and 59), Mochnacz 2021 (juvenile occupancy highest at 2 to 6 %, 100 to
   3000 ha, Prairie Creek, NWT; PDF p. 157), Cope 2007 (juveniles prefer 0.5 to 2 %, upper Kootenay; PDF p. 3). Append row 1163's passage (Washington's
@@ -68,9 +68,9 @@ Answered by the owner at the plan gate (#544's body, `### Answered at the plan g
   98; Parkinson and Haas 1996, BC; Rich et al. 2003; Ripley et al. 2005; Al-Chokhachy et al. 2010; Rodtka et al. 2015).
   File at most three through `scripts/0270`, each only if it states a value or limit for rearing gradient, width or
   flow; list the rest in a new issue (review). Log what was searched and not found, and revise row 124's note
-- [ ] Where a source found, or a row corrected, would move a value the owner answered: write it under
+- [x] (None did) Where a source found, or a row corrected, would move a value the owner answered: write it under
   `## Open decisions` and stop before that row
-- [ ] `inst/method/baselines.csv`: bull trout's three rearing rows. Under 1(a): gradient 0.15, `proposed`, source row
+- [x] `inst/method/baselines.csv`: bull trout's three rearing rows. Under 1(a): gradient 0.15, `proposed`, source row
   95 and row 190, biological, grounded, the note giving what is against it (about 95 % of juvenile sites at or under 12 %
   in row 487; mean 3.2 % in row 190; the fall in catch above 10.49 %; the 20 % limit in the new row from 1163 and steeper
   sightings in rows 98, 99 and 1156; row 95 pools cutthroat; Isaak's slopes are from another stream network); width 1.5,
@@ -81,7 +81,7 @@ Answered by the owner at the plan gate (#544's body, `### Answered at the plan g
   grounded, the note saying it is expert judgement (review). In the same commit run
   `KEYS=BT_rear Rscript data-raw/tuning_reports.R`, since the page prints these rows and its test compares it byte for
   byte (review)
-- [ ] `tests/testthat/test-baselines-register.R`: bull trout holds exactly the three rearing rows; each value with a
+- [x] `tests/testthat/test-baselines-register.R`: bull trout holds exactly the three rearing rows; each value with a
   `link` version is refused when it differs from `link`'s `default`; a bull trout spawning row cited on a rearing row is
   refused. Restore the bug for each and record it in findings.md
 - [ ] `scripts/0280` passes on the changed table (Zotero synced; the OCR cache copied in first), log committed. If a
@@ -99,22 +99,22 @@ Forecast, from the saved tables (offline, 2026-12-28; deviance behind the best, 
 
 A width start of 1, 1.5 or 2 m, or a flow start of 0.021 m³/s, gives the same one-SE pick at each gradient above.
 
-- [ ] Stage the published run's evidence in the worktree as `data/fdis/derived_minimal/` and `data/fdis/build/fish.rds`,
+- [x] Stage the published run's evidence in the worktree as `data/fdis/derived_minimal/` and `data/fdis/build/fish.rds`,
   copies whose md5s are the summary's `evidence_md5` (`c746c582…;6a2e28f1…;2e0f0f41…`) and the ledger's; a `link`
   checkout holding `193cb8aa` and the register's tags for `LINK_REPO`
-- [ ] `KEY=BT_rear Rscript data-raw/baseline_repick.R`: both readings, both starts, 1 and 1.96 SE; compare with the
+- [x] `KEY=BT_rear Rscript data-raw/baseline_repick.R`: both readings, both starts, 1 and 1.96 SE; compare with the
   forecast; log committed
-- [ ] Control: `EVIDENCE_DIR=data/fdis/derived_minimal DEV=1 SPECIES=BT DEV_DIR=data/tune/dev_bt_control Rscript
+- [x] Control: `EVIDENCE_DIR=data/fdis/derived_minimal DEV=1 SPECIES=BT DEV_DIR=data/tune/dev_bt_control Rscript
   scripts/0320-tune-run.R` (without `EVIDENCE_DIR` it reads a directory this worktree lacks; review) reproduces the
   published `data/tune/BT_rear_tune.csv` and `BT_spawn_tune.csv` through `data-raw/tune_table_compare.R` with
   `PICKS=recommended,recommended_flow`; a break goes to findings.md and stops the phase
-- [ ] Proposed (where a value is `proposed`): the same command with `START=register
+- [x] Proposed (where a value is `proposed`): the same command with `START=register
   DEV_DIR=data/tune/dev_bt_baseline`. Against the control: rearing with `PICKS=` (blank, since both picks are expected to
   move and the script stops on a pick that differs; review), spawning with `PICKS=recommended,recommended_flow`. Compare
   rearing's picks with the offline repick's separately
-- [ ] `data-raw/tune_anchor_check.R` on both directories (`LABEL=bt-control`, `bt-proposed`); commit both logs and both
+- [x] `data-raw/tune_anchor_check.R` on both directories (`LABEL=bt-control`, `bt-proposed`); commit both logs and both
   `0320` DEV logs under `scripts/logs/habitat/`
-- [ ] Read against the "before": the pick from `default`, from the flow start and from the proposed baselines, beside
+- [x] Read against the "before": the pick from `default`, from the flow start and from the proposed baselines, beside
   the best a pick may be; the parts between them; and say plainly if the start still chooses (the forecast says under
   15 % it still chooses two parts on the published network, and two where it chose none on #92's)
 

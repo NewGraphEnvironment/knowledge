@@ -1,0 +1,53 @@
+Repick from the baselines register's proposed start (#280), BT_rear, at knowledge 5e297616; register inst/method/baselines.csv md5 f79dd396412ebd028d53fd338107dba2.
+minimal: data/tune/BT_rear_tune.csv (md5 fbd30c39b0c2828e020621dffb3ff150), 8385 rules, 241 in the region.
+  the table's own start repicks its own picks: mad>=0.35|g<=0.1049|none; flow mad>=0.35|g<=0.1049|none.
+  from the register (g <= 0.15, width >= 1.5, MAD >= 0.021): pick mad>=0.15|g<=0.15|none, flow mad>=0.15|g<=0.15|none.
+published_92: git:5500b94a:data/tune/BT_rear_tune.csv (md5 fa98a45ba8f486cf865747f85f6970b7), 8385 rules, 161 in the region.
+  the table's own start repicks its own picks: mad>=0.1|g<=0.3|none; flow mad>=0.1|g<=0.3|none.
+  from the register (g <= 0.15, width >= 1.5, MAD >= 0.021): pick mad>=0.15|g<=0.15|none, flow mad>=0.15|g<=0.15|none.
+
+## the default each start names, and where it scores
+      reading        start                   default                flow_start
+      minimal link default width>=1.5|g<=0.1049|none mad>=0.021|g<=0.1049|none
+      minimal     register   width>=1.5|g<=0.15|none   mad>=0.021|g<=0.15|none
+ published_92 link default width>=1.5|g<=0.1049|none mad>=0.021|g<=0.1049|none
+ published_92     register   width>=1.5|g<=0.15|none   mad>=0.021|g<=0.15|none
+ default_in_region default_ddev default_se dev_default
+             FALSE     224.8579   77.38683    6296.585
+             FALSE     236.9341   81.89636    6308.662
+             FALSE     227.2743   76.87105    6304.653
+             FALSE     233.3308   80.33634    6310.709
+
+## the picks, at 1 and 1.96 SE
+      reading        start         rule_recommended recommended_ddev
+      minimal link default mad>=0.35|g<=0.1049|none        65.306790
+      minimal     register   mad>=0.15|g<=0.15|none        30.570084
+ published_92 link default     mad>=0.1|g<=0.3|none         0.598307
+ published_92     register   mad>=0.15|g<=0.15|none        39.770575
+ recommended_se    rule_recommended_flow recommended_flow_ddev
+      73.693576 mad>=0.35|g<=0.1049|none             65.306790
+      42.331097   mad>=0.15|g<=0.15|none             30.570084
+       9.850338     mad>=0.1|g<=0.3|none              0.598307
+      43.231961   mad>=0.15|g<=0.15|none             39.770575
+ recommended_flow_se     rule_recommended_196 rule_recommended_flow_196
+           73.693576  mad>=0.1|g<=0.1049|none   mad>=0.1|g<=0.1049|none
+           42.331097    mad>=0.1|g<=0.15|none     mad>=0.1|g<=0.15|none
+            9.850338 mad>=0.15|g<=0.1049|none  mad>=0.15|g<=0.1049|none
+           43.231961    mad>=0.1|g<=0.15|none     mad>=0.1|g<=0.15|none
+
+## the anchoring: parts each pick sits from the best a pick may be, and between the two starts
+      reading        start                rule_best best_n    rule_best_allowed
+      minimal link default mad>=0.1|g<=0.2|Q20@D100      1 mad>=0.1|g<=0.2|none
+      minimal     register mad>=0.1|g<=0.2|Q20@D100      1 mad>=0.1|g<=0.2|none
+ published_92 link default mad>=0.1|g<=0.3|Q20@D100      1 mad>=0.1|g<=0.3|none
+ published_92     register mad>=0.1|g<=0.3|Q20@D100      1 mad>=0.1|g<=0.3|none
+ rec_moved_allowed rec_moved_allowed_parts flow_moved_allowed
+                 2           size+gradient                  2
+                 2           size+gradient                  2
+                 0                    none                  0
+                 2           size+gradient                  2
+ flow_moved_allowed_parts starts_apart starts_apart_parts
+            size+gradient            0               none
+            size+gradient            0               none
+                     none            0               none
+            size+gradient            0               none

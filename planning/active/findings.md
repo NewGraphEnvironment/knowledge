@@ -82,3 +82,14 @@ Each cited or named row was read in its PDF's text, with a render where a figure
 
 - Evidence staged as clone copies; md5s equal the summary's `evidence_md5` and the ledger's `md5_fish`. link v0.117.1 is
   the newest tag. DEV control: 2.6 min, both keys keep the published pick from both starts.
+- **Control:** every score equal to the published tables (largest difference 0 over 8,385 and 7,095 rules), both picks the same.
+- **Proposed** (`START=register`, 3.0 min): every score equal to the control's; both starts pick `mad>=0.15|g<=0.15|none`, 30.6
+  behind (SE 42.3); the offline repick agrees, and gives the same rule on #92's network, 39.8 behind (SE 43.2). The plan's
+  forecast held on every number.
+- **The start still chooses:** two parts from the best allowed on the minimal network before and after; on #92's none before
+  and two after. The proposed start itself scores a little worse than link's (236.9 behind against 224.9), both outside the region.
+- **Restore the bug** (functions patched in memory): the link comparison's tolerance raised to 1e9 fails the bull trout, chinook
+  and grayling link checks; the cited row's stage taken from the register fails the bull trout and chinook source checks;
+  dropping `rear_mad_min` or adding a spawning row fails the row-count test. As written, 12 of 12 pass.
+- **An error that cost a retry:** the first edit of the evidence table put commas into unquoted notes; the script's own
+  field-count check caught it after the write. The script now edits cells and writes last.
