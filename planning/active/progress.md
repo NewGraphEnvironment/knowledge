@@ -7,6 +7,14 @@
 - Scaffolded PWF baseline from issue #544 with the drafted phases
 - Next: parked 2026-12-28; paste the block under ### Resume into a fresh session
 
+## Session 2026-12-28, resumed
+
+- Merged origin/main (0.23.4). Of the plan's files only `CLAUDE.md`, `NEWS.md` and `research/README.md`'s `fdis_export.md`
+  row had moved, none of them where this plan edits, so the plan stands
+- Recorded the owner's answers, 1(a) and 2(a); no open decision is left
+- #139's order and decisions re-read: the literature comes before the rows, and this tuning's pick sets `link`'s flow
+  numbers; neither changes the plan
+
 ### Resume
 
 ```

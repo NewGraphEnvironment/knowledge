@@ -13,7 +13,7 @@ one-SE region holds 241 rules, all on MAD, with gradients from 10.49 % to 30 %.
 
 ## Decided at the gate
 
-No plan gate in this pane: a `park review` dispatched under the coordinator, whose plan gate decides at the resume.
+No plan gate in the planning session: a `park review` dispatched under the coordinator, whose plan gate decides at the resume.
 Mechanism decided while planning (not put to the owner):
 
 - **The pattern is #331's (chinook)**: check rows against their PDFs, write the register rows, repick offline, a DEV
@@ -33,23 +33,22 @@ Mechanism decided while planning (not put to the owner):
 - **New rows are appended, never inserted** (research files and the register cite rows by number).
 - **The research page for bull trout rearing is regenerated**, because it prints and pins the register's rows for its key.
 
-## Open decisions
+Answered by the owner at the plan gate (#544's body, `### Answered at the plan gate, 2026-12-28`), recorded at the resume:
 
-1. **Which three starting values should bull trout rearing have?** Only the gradient changes what the tuning picks. No source gives a limit for channel width as `link` measures it (one BC model rates streams under about 3 m as low, not absent), and none gives one for mean annual discharge.
-   - (a) Recommended: gradient 15 %, with width 1.5 m and discharge 0.021 m³/s kept as placeholders. Isaak et al. (2015) cut their stream network at 15 % because under 1 % of bull trout and cutthroat records were steeper, and bull trout reared to 14.5 % in the Morice; against it, about 95 % of the juvenile sites in their data are at 12 % or less. The pick would go from 0.35 m³/s and 10.49 % to 0.15 m³/s and 15 %: closer to the best rule on the network we publish from, further from it on the older full network. We would also ask `link` to take 15 % as its own limit, which would draw steeper streams on its default maps if accepted. Nothing published changes here, and the row can be edited back.
-   - (b) keep all three of today's values and only record what they rest on. The register would say the gradient has no source, the pick stays at 0.35 m³/s and 10.49 %, and nothing is asked of `link`. Nothing published changes, and the row can be edited later.
-   - (c) gradient 20 %, the other two kept. Washington's fish passage manual (2019) calls 20 % the upper limit of rearing for resident trout and bull trout, as expert judgement with no study cited; bull trout are recorded steeper in Oregon, a three-state US survey and BC. The pick would be the best rule allowed on the network we publish from (0.1 m³/s and 20 %). We would ask `link` for 20 %, which draws more steep stream than (a) if accepted. Nothing published changes here, and the row can be edited back.
-   If not answered: the build writes (a).
-2. **If the gradient changes, should the published bull trout rearing rule move now, or at the next full retune?** The published rule is what `link` reads for its tuned streams. Under 1(b) nothing moves and this falls away.
-   - (a) Recommended: leave it for the next full retune (#491), and note there that `link` should hold the new starting value first. This work reports what the pick would become. The published table and maps stay as they are; nothing to undo.
-   - (b) move it now, as a separate piece of work after this one: a full scoring, grading and comparison run, then a promotion. The published thresholds and grades for bull trout rearing change, and the new rule admits every stream the current one does and more. The replaced files are archived, so it can be undone by promoting them back. It would be redone at #491.
-   If not answered: the published rule is left as it is, as (a).
+- **1. Which three starting values should bull trout rearing have? (a):** gradient 15 %, with width 1.5 m and discharge
+  0.021 m³/s kept as placeholders. Isaak et al. (2015) cut their stream network at 15 % because under 1 % of bull trout
+  and cutthroat records were steeper, and bull trout reared to 14.5 % in the Morice; against it, about 95 % of the
+  juvenile sites in their data are at 12 % or less. `link` is asked to take 15 % as its own limit. Nothing published
+  changes here, and the row can be edited back. (Not taken: (b) keep all three values; (c) gradient 20 %.)
+- **2. If the gradient changes, should the published rule move now, or at the next full retune? (a):** leave it for the
+  next full retune (#491), and note there that `link` should hold the new starting value first. This work reports what
+  the pick would become. (Not taken: (b) a promotion of its own after this work.)
 
 ## Phase 1: Check the rows, look for sources, write the register rows
 
-- [ ] Read the owner's answers first: the last `### Answered at the plan gate` subsection of #544's body. Record each
+- [x] Read the owner's answers first: the last `### Answered at the plan gate` subsection of #544's body. Record each
   under "Decided at the gate" and take it out of `## Open decisions` (the last one out takes the heading with it)
-- [ ] Re-read #139's `## Order` and `## Decisions` and #544's body and comments against this plan
+- [x] Re-read #139's `## Order` and `## Decisions` and #544's body and comments against this plan
 - [ ] Read each row the register will cite or name against its PDF, whole row, not only the quote: gradient 95, 96, 97,
   98, 99, 102, 190, 482, 487, and the access rows that also speak of rearing or use, 1156, 1160, 1163 (review); width 105, 106, 107, 108, 474; discharge 122, 124. Record a verdict for each in
   findings.md. Fix a wrong field in place, and every copy of the corrected fact (`research/`, the page's block). An edit
