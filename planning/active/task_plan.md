@@ -28,6 +28,9 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
   its dam, which holds 106 of the 225 regulated steelhead-range visits above 60 m³/s, it is not the flow the fish meet.
 - **Rainbow trout are counted beside steelhead.** They are one species, and crews often record the young as rainbow. A
   steelhead zero is read as an absence only where steelhead were recorded at all.
+- **The pull request closes the issue Phase 1 files, never #301.** #301 is the umbrella and stays open for the tiles, the
+  review and the release. This overrides the resume block's stock line that asks for the closing word on #301: the body
+  relates to #301 instead.
 - **One research topic, `research/large_rivers.md`,** not a section of `chinook_stream_size.md`, which is chinook alone on
   the frozen v2 build.
 
@@ -108,6 +111,7 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 - [ ] Tests pass (file by file in parallel; the whole suite takes about 72 s that way)
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] `data-raw/public_sweep.py tree` and `commits`: no new hits
+- [ ] The pull request body closes Phase 1's issue and only relates to #301
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
