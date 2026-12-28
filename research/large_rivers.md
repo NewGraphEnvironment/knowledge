@@ -1,19 +1,19 @@
 # Large rivers: chinook, coho and steelhead young above link's upper flow limits
 
 **Verified:** 2026-12-28 · **Issues:** #549 (this), #301 (the review map it informs), #491 (the next retune), and
-`link`'s flow-limit issue (NewGraphEnvironment/link#690), where it was decided to clear the limits · **Produced by:**
+`link`'s flow-limit issue (NewGraphEnvironment/link#690), where the limits were cleared · **Produced by:**
 `data-raw/large_river_use.R` → `data/large_river_use.csv` and the log
 `scripts/logs/habitat/20261228_large_river_use.txt`; `data-raw/large_river_records.R` → the log
 `scripts/logs/habitat/20261228_large_river_records.txt`. The first reads the published evidence build, the second the
 database's fish observations
 
 **The answer.** `link`'s tuned build left chinook rearing out of streams above 100 m³/s mean annual discharge (MAD), coho
-above 40 and steelhead above 60. On 2026-12-28 it was decided to clear the three limits. The records support that for
+above 40 and steelhead above 60, until the three limits were cleared in link 0.120.0 (2026-12-28). The records support that for
 chinook and coho: their young were caught above the limit on 9 and 15 rivers, and no comparison shows clearly less use
 of those rivers than of smaller ones. Our electrofishing records cannot say for steelhead. Two reports on
 the Bulkley and Morice rivers can, for those rivers: young steelhead rear in both main stems.
 
-| species | limit (m³/s) | visits above it | caught on | rivers, groups with a catch | do the records support clearing the limit? |
+| species | limit (m³/s) | visits above it | caught on | rivers, groups with a catch | do the records support having cleared the limit? |
 |---|---:|---:|---:|---|---|
 | chinook | 100 | 172 | 61 (35 %) | 9 rivers, 8 groups | yes |
 | coho | 40 | 224 | 95 (42 %) | 15 rivers, 13 groups | yes |
@@ -140,10 +140,10 @@ about where young steelhead rear. An observation has no effort behind it, so a g
 
 ## What we recommend
 
-- **Chinook: clear the limit.** The map can say that young chinook are caught on rivers above 100 m³/s, along the margins.
-- **Coho: clear the limit.** The map can say the same above 40 m³/s, and that on the Morice coho are reported mostly in side
+- **Chinook: leave the limit cleared.** The map can say that young chinook are caught on rivers above 100 m³/s, along the margins.
+- **Coho: leave the limit cleared.** The map can say the same above 40 m³/s, and that on the Morice coho are reported mostly in side
   channels, so the line drawn along the main channel stands for the river, not for where in it they are.
-- **Steelhead: clear the limit on the Bulkley and Morice, on the reports.** On other large rivers the map should say that our
+- **Steelhead: leave the limit cleared; on the Bulkley and Morice the reports support it.** On other large rivers the map should say that our
   records neither support nor oppose rearing there.
 - **At the next retune, an upper limit cannot be scored as the tuning stands.** Three things are in the way. The tuning
   leaves out rivers mapped as polygons, which is every unregulated visit above the limits. Its rules have a lower size limit and
