@@ -195,7 +195,10 @@ fit_fe <- function(d, fix = NULL, maxit = 200L, gain = 1e-8) {
       u <- sqrt(diag(A)[own])
       db[own] <- qr.coef(qr(A[own, own, drop = FALSE] / outer(u, u), tol = 1e-9), r[own] / u) / u
     }
-    alias <- is.na(db); db[alias] <- 0
+    # a column with nothing of its own at the start is redundant and has no estimate; one that loses its weight later belongs
+    # to a class that is separating, and keeps the value it has reached
+    if (i == 1L) alias <- is.na(db)
+    db[is.na(db)] <- 0
     da <- (k[, 2] - drop(kx %*% db)) / kw
     step <- drop(X %*% db) + da[g]
     if (sum(s * step) < gain) { b[alias] <- NA; names(b) <- colnames(X); return(list(b = b, dev = now)) }
@@ -244,6 +247,18 @@ fit_ratio <- function(d, labs, at_limit = FALSE, check = FALSE) {
   }
   out
 }
+# the rule for a separated class, on made-up catches, before it is used: in four of nine groups the class is caught always (or
+# never) beside visits that are not, and in the ninth, which holds nothing else, on half its visits
+local({
+  set.seed(1L)
+  d <- tibble(wsg = factor(rep(1:9, each = 30)), log_area = rnorm(270, 5), data_set = "a", era = "b", blue_line_key = 1:270,
+              U = rbinom(270, 1, 0.3), i = rep(1:30, 9), g = rep(1:9, each = 30),
+              cls = factor(ifelse(g == 9 | (g <= 4 & i > 22), "above", "at or below"), c("at or below", "above")))
+  d$U[d$g == 9] <- rep(0:1, 15)
+  k <- d$g <= 4 & d$i > 22
+  got <- vapply(list(1L, 0L, rep(0:1, 16)), function(u) { d$U[k] <- u; fit_ratio(d, levels(d$cls), at_limit = TRUE)[[2]] }, 0)
+  if (!identical(got[1:2], c(Inf, 0)) || !is.finite(got[3]) || got[3] <= 0) stop("a separated class is not counted at its limit")
+})
 bq <- function(x, p) {   # a quantile over resamples that may hold Inf, which never enters the interpolation
   x <- x[!is.na(x)]
   if (!length(x)) return(NA_real_)
