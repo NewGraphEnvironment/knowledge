@@ -102,6 +102,8 @@ if (!structures %in% c("", "reported", "all")) stop("STRUCTURES must be unset, '
 # the GeoPackages' QGIS styles, built before any work: a gq without the QML writer (gq#115) found only after every
 # key's comparison stopped the run after its tables were cleared, with nothing written (#173's review, round 1)
 gpkg_styles <- if (gpkg || identical(stage_only, "gpkg")) .compare_qgis_styles() else NULL
+# likewise fresh's floor, for the full comparison: knw_compare_rules() would refuse only after the run's tables are gone
+if (stage_only == "") .knw_fresh_check()
 schema <- Sys.getenv("SCHEMA", "fresh_default")  # the run's persist schema, by its current name (renamed after the run, #73)
 catalog_bucket <- "https://stac-floodplains-bc.s3.us-west-2.amazonaws.com"
 catalog_items <- "../stac_floodplains_bc/data/stac"      # the catalog repo's item records
