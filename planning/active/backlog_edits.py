@@ -75,10 +75,12 @@ The flow reload this batch's evidence build needs settles #541's first task here
 move for the province-wide builds reloads the table before any of its builds reads wet, so this batch first checks what it
 finds: the `area_source` column is there, the table's comment names the load link's builds read, and the comment holds no
 `; subset`, since link's own script loads the annual pick alone and `0310` reads both sources. Where a check fails, it loads the
-table whole, every month and source. wet's loader refuses to load over a table without that column, so the old table is renamed
-aside, never dropped (`fwa_v1_segment_monthly_20261024`): the published grades were made on it, link counts the old flow against
-the new, and wet replaces its published parts in place, so it cannot be fetched again. The copy (29 GB) is deleted only on the
-owner's word. After a reload `scripts/0326-review-grade.R` refuses that database and `scripts/0325-publish.R` refuses to publish
+table whole, every month and source. wet's loader refuses to load over a table without that column, so the load the published
+grades were made on, wet's of 2026-10-24 as the table's comment names it, is renamed aside, never dropped
+(`fwa_v1_segment_monthly_20261024`): link counts the old flow against the new, and wet replaces its published parts in place, so it
+cannot be fetched again. Where that load is already aside under that name, nothing is renamed, and a later load that fails a check
+(link's annual pick alone) is dropped and replaced, since wet still publishes it. The copy (29 GB) is deleted only on the owner's
+word. After a reload `scripts/0326-review-grade.R` refuses that database and `scripts/0325-publish.R` refuses to publish
 the published grades, until a promotion or until the old table has its name back. #162's change to the walk stops `0326` run
 from `main` in the same way. So #162 is the last of this move's waits to land: once link's builds are in, just before these runs.
 The reload also writes `discharge.wet_load`, which the single #239 waits for. 124 of the published evidence's 45,529 visits sit on
@@ -107,7 +109,10 @@ and its builds, and the table's scaled balance row follow. Two things about thos
 flow and whether the balance needs their own depth of runoff, and the file says so: either can move these figures again. The run needs HYDAT at the release the run record names (`HYDAT=`), an fwapg database, and wet
 installed from GitHub: 0.17.1, whose changed gauge snap was tried on the 31 gauges and gives the tracked flags. #541's other two
 tasks are settled outside this move: the count of visits is made (batch 46), and the reload is the retune's on the database it
-runs on and link's own issue's on every other, so nothing else is rerun here. The move is its own umbrella: one issue, no umbrella filed. Members: #541.
+runs on and link's own issue's on every other, so nothing else is rerun here. The chinook window-flow research
+(`data/tune/flow_window/`, `research/chinook_window_flow.md`) and the one-off checks under `data-raw/` that read the flow stay on the
+build they were measured on: no published table reads them (`0325`, `0330` and `knw_thresholds_table()` never read
+`data/tune/flow_window/`). The move is its own umbrella: one issue, no umbrella filed. Members: #541.
 
 **Touches:** `data-raw/segment_low_flow_flag.R`, `research/segment_low_flow.md`, `data/segment_low_flow_run.csv`,
 `data/segment_low_flow_reach.csv`, `data/segment_low_flow_gauges.csv`, `research/README.md`,

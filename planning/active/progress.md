@@ -110,3 +110,6 @@ mandate; the merge stays with me.
   file (no batch section). Hand edits, each scanned: #541 (move 78, the reload's owner, the counts ticked, the rerun), #547 (move 79,
   its gate, the order with #351 and #464, #553 after it), #348 (the reload's three steps), #162 (when it lands), #351 and #464 (the
   order with move 79), and link#687 (what stops in knowledge after its reload; rename aside rather than drop)
+- Code-check round 1: three findings, all fixed: batch 46's rename-aside now sets aside only the load the published grades were made
+  on, and replaces a later partial load (backlog, #348, #491); link#687's bare `#348` qualified; #541 and batch 97 no longer say the
+  retune reruns every flow reader (the window-flow research and one-off checks stay on their build, read by no published table)
