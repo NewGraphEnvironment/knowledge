@@ -41,3 +41,11 @@ The fresh issue named above waits on this one. #101 (parked) also edits `R/compa
 - Tracked phrases in `inst/method/settings.csv` point into `R/compare_rules.R` (`vv$area_m2`, `vv$edge_type` lines);
   this work leaves those lines alone. No bundle or research page pins the file's md5.
 - #101's body does not mention this file or this issue; no open PR, and no branch for #101.
+
+## Found by the review, older than this branch, not changed here
+
+`scripts/0330-compare.R` passes `WORKERS` and `TUNED_AS` to `knw_compare_rules()`, which is the only place they are
+checked, and by then each key's earlier tables and the run's combined ones are removed. A mistyped value fails every
+job and leaves the candidate run without its earlier comparison; nothing tracked is touched
+(`review-round3.md`; the two checks were run on their own, not through the script). A check beside the fresh floor,
+near the top of the script, would cover both.

@@ -121,4 +121,6 @@ mandate; the merge stays with me.
   tables before `knw_compare_rules()` can refuse an old fresh. The check is now `.knw_fresh_check()`, which `0330`
   calls before removing anything on a full comparison. Run on the shared 0.61.2: a full comparison stops on the fresh
   floor, `STAGE=floodplain` gets past it; on 0.62.0 a full comparison gets past it. `0322` also calls the comparison
-  and was left: it removes nothing first, and what it writes before is tracked
+  and was left: it removes nothing first, and what it writes before is tracked or, for its ignored `_grades.rds`
+  files, rebuilt by a rerun
+- Round 3 clean; no round found a defect inside a fix
