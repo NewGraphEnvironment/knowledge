@@ -403,7 +403,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 74 | #527 | 93: the low-flow flag on wet's mended segment areas (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/534 | AG | — | sonnet |
 | - [x] 75 | #537 | 94: the public sweep's tree mode passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/542 | AB | — | sonnet |
 | - [x] 76 | #531 | 95: the comparison calls fresh's exported functions (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/545 | AH | — | sonnet |
-| - [ ] 77 | #530 | 96: `research/fdis_export.md` consolidated again (1 issue) | open | Y | — | sonnet |
+| - [x] 77 | #530 | 96: `research/fdis_export.md` consolidated again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/546 | Y | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283; #462 done in PR #469, link 0.107.0 named on the register's three `proposed` rows), speed (`track:speed`: #85,
@@ -2271,7 +2271,7 @@ preference and not a wait. The move is its own umbrella: one issue, no umbrella 
 
 ### 96. `research/fdis_export.md` consolidated again
 
-- [ ] Carried by move 77, #530
+- [x] Carried by move 77, #530 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/546)
 
 #530 (filed by the 2026-12-25 pass): the file holds 3,472 prose words against the 3,000 limit, the third time it has needed
 folding (#266, then #431 on 2026-12-18). Revise each statement in place, delete what a later finding superseded, and keep each
