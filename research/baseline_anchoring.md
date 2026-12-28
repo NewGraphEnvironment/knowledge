@@ -160,7 +160,8 @@ baselines") moves the gradient from 10.49 % to 15 % and keeps the 1.5 m width an
 
 A better-grounded start does not make the start matter less. On the minimal network the pick is nearer the best and still
 two parts from it; on #92's tables, where the start chose nothing before, it now chooses two parts. What 15 % buys is a
-reason: when the start chooses, it chooses from the literature. The new pick has the merit of being the same on both
+reason for the gradient: when the start chooses that part, it chooses from the literature. The size it starts from is still a
+placeholder. The new pick has the merit of being the same on both
 readings, where the old one was not. The two starts stay outside the region on the minimal network (link's 224.9 behind,
 SE 77.4; the proposed one 236.9, SE 81.9), because every region rule sizes streams by MAD. At 1.96 SE the minimal
 network's pick goes from `mad>=0.1|g<=0.1049|none` to `mad>=0.1|g<=0.15|none`. Logs

@@ -11,6 +11,17 @@ departures from `width>=1.5|g<=0.1049|none`; its flow start is `mad>=0.021|g<=0.
 `mad>=0.35|g<=0.1049|none`, 65.3 behind the best (SE 73.7); the best rule a pick may be is `mad>=0.1|g<=0.2|none`. The
 one-SE region holds 241 rules, all on MAD, with gradients from 10.49 % to 30 %.
 
+## Open decisions
+
+1. **Does 15 % still stand, now that a 10 % reading has turned up?** Code-check found that two papers (Hagen 2008, Rich et al.
+   2003) read two Idaho studies as bull trout rare or absent above 10 %, which `link`'s habit writes as 10.49 %. The owner
+   answered 1(a) without this.
+   - (a) Recommended: keep 15 %. Bull trout were found between 10 and 16 % in the Morice, Montana and Idaho, and neither
+     Idaho study states a limit. The register and the write-up now carry both readings.
+   - (b) keep `link`'s 10.49 %, with the two papers as its source. The register's gradient row moves back, nothing is asked of
+     `link`, and the tuning's start and pick stay as they are.
+   Until answered the build holds (a); the proposal to `link` is drafted and not filed.
+
 ## Decided at the gate
 
 No plan gate in the planning session: a `park review` dispatched under the coordinator, whose plan gate decides at the resume.
@@ -146,7 +157,7 @@ A width start of 1, 1.5 or 2 m, or a flow start of 0.021 m³/s, gives the same o
 
 ## Validation
 
-- [x] Tests pass (the suite split into parallel processes), `lintr::lint_package()` adds none, `devtools::check()` clean
+- [x] Tests pass (the suite split into parallel processes), `lintr::lint_package()` adds none, package check adds nothing to `main`'s (`R CMD check` without tests or vignettes, 2026-12-28: one warning, an installed fresh older than the code expects, which `main` gives too; CI runs it whole)
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

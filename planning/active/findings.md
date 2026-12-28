@@ -104,3 +104,15 @@ Each cited or named row was read in its PDF's text, with a render where a figure
 - **Lint:** one long line added by a new test, wrapped; none left that `main` does not have
 - **Sources not filed:** #547. **`link` proposal:** drafted (`link_proposal_draft.md`), not filed: the filing was refused by
   the session's permission check and waits for the owner
+
+## Code-check round 1, 2026-12-28
+
+Two reviewers (`review-round1.md`, evidence rows against PDFs; `review-round1b.md`, prose and numbers). All findings real, each
+probed in the PDF or the table before it was fixed. The one that bears on the owner's answer:
+
+- **A 10 % reading exists.** `link`'s 10.49 % is how its habit writes 10 %. Rieman and McIntyre 1995 Fig. 3 plots no bull trout
+  above 10 % (six steeper reaches empty), though its text says "throughout the range"; Dunham and Rieman 1999 Fig. 8 plots
+  them in six reaches from about 11 to 16 %; Hagen 2008 and Rich et al. 2003 (p. 1060) both read the two as a 10 % limit.
+  Phase 1 had recorded this as "the two originals do not bear it out", which was wrong for the first. Rows 1318, 1321 and the
+  register's note are corrected, and rows 1330 and 1331 hold Rich et al.'s sentence. The case for 15 % still stands on fish
+  found between 10 and 16 % in the Morice, Montana and Idaho, but the owner answered without this (Open decisions).

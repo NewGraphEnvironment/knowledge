@@ -4,7 +4,7 @@
 to `segment_low_flow.md` 2026-12-22; the row counts and the gate log 2026-12-23 · **Issues:** #44 (this), re-verified in #412, consolidated in #467; flows to compare
 against in `modelled_discharge.md` (#42), at gauges in `window_low_flow.md` (#227) and for the upper Bulkley's September
 in `segment_low_flow.md` (#448); companion to `thermal_requirements.md` (#38) · **Produced by:** rows of
-`data/literature_evidence.csv` (1,329 data rows; these rows last changed 2026-12-23: the notes of rows 865 and 866) with `variable` `instream_flow`, `depth` or
+`data/literature_evidence.csv` (1,331 data rows on 2026-12-28; these rows last changed 2026-12-23: the notes of rows 865 and 866) with `variable` `instream_flow`, `depth` or
 `velocity`, 429 rows: data rows 687–1070 are #44's (1015–1070 from six sources read after the first draft); 121, 250,
 257, 264, 407, 497 and 498 are from earlier issues; 1146–1304 hold 38 later rows, 33
 grayling depth and velocity rows from 12 sources and 5 `instream_flow` rows coded `FISH` from two. They are gated by

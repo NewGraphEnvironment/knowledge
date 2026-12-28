@@ -29,7 +29,8 @@ prior: |-
   {facts$lit$r98$value_max} % for the last-fish reaches of four Oregon headwater streams where bull trout were the
   uppermost fish, a place he expects resident fish ({lrow(98)}); and Bustard and Schell ({yr(190)}) found juveniles
   rearing at {facts$lit$r190$value_min} to {facts$lit$r190$value_max} % across the Morice's Thautil River and Gosnell
-  Creek ({lrow(190)}). On size, Isaak et al. also trim streams whose summer flow approximates a wetted width of
+  Creek ({lrow(190)}). Not every source points that way: two papers read Idaho's bull trout as rare or absent on reaches only
+  about as steep as link's limit (`research/habitat_literature.md`, "Bull trout rearing's baselines"). On size, Isaak et al. also trim streams whose summer flow approximates a wetted width of
   {facts$lit$r107$value_min} m or less ({lrow(107)}), and Dunham and Chandler ({yr(105)}), summarising an earlier Boise
   basin study, report occurrence very unlikely in streams under {facts$lit$r105$value_min} m wetted width
   ({lrow(105)}). A search of the bull trout sources found no floor in mean annual discharge ({lrow(124)}): Isaak's is
@@ -74,7 +75,7 @@ literature:
     value_min: ""
     value_max: "15"
     unit: "percent"
-    md5: "d6a460b32ca2fc2a150f5ed2eb1d1bba"
+    md5: "9cbbcef356a1ee5447cbfb5db7f02eb1"
   - row: "98"
     citation_key: "trotter2000Headwaterfishes"
     page: "10"
