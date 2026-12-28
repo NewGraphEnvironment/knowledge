@@ -128,7 +128,7 @@ mandate; the merge stays with me.
   `knw_tune_run()` branch definition, ratios on pairs above 0 and the `<=` rule (`data-raw/site_gradient_check.R`);
   why CH is rearing-only and spawner evidence uses maturity and month (`scripts/0240`)
 - Workbooks: the form's per-row repeat and how passes are summed (`R/fiss_visits.R`); the three seen-fish routes
-  (`scripts/0250`, `R/fiss_nfc.R`); the fresh load's record count, newest date and schema
+  (`scripts/0250`, `R/fiss_nfc.R`; the file now points at `scripts/0250`); the fresh load's record count, newest date and schema
 
 ### Changed rather than deleted
 
@@ -158,8 +158,8 @@ the commit that carries this entry is the list.
 
 ### Measurement
 
-3,472 -> 2,996 prose words, after code-check round 2 (limit 3,000, check OK, sections=0). The 2,950 ceiling is missed by 46 and the 2,850 aim by
-146, leaving 4 words of headroom for #322 and #491 (#491 frees about 30 by removing the predates sentence). What held
+3,472 -> 2,997 prose words, after code-check round 3 (limit 3,000, check OK, sections=0). The 2,950 ceiling is missed by 47 and the 2,850 aim by
+147, leaving 3 words of headroom for #322 and #491 (#491 frees about 30 by removing the predates sentence). What held
 it up: the named deletions reach about 3,270, and nothing further goes without dropping a finding.
 
 ### `/code-check branch`, rounds so far (2026-12-27)

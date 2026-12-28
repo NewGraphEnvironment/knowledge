@@ -54,3 +54,7 @@ corrections stays until the retune publishes the new one.
   and read as if the placement excluded 1425 too, so the file says "whose snap excluded 1425" (round 2).
 - `research/field_gradient.md`'s summary row sets the minimal network's rank r beside the full network's median
   difference (2.2 points; the 2026-11-03 log gives 2.3). It predates this branch and is noted in #329's body.
+- Round 3's mechanism: each deletion was checked for whether the deleted sentence's content had a home, never for
+  what the surviving sentences took from it (a referent, a definition, a contrast, a qualifier). The plan's guard
+  compares numbers, paths, issue numbers and headings, which a dependent shares none of with its antecedent. Folding
+  a record needs both passes.

@@ -1,7 +1,7 @@
 # FDIS electrofishing export: contents, defects, and what it adds
 
 **Verified:** 2026-12-24 (hauls and codes, #499, #277); 2026-12-15 (seen fish, classes and no-fish sites, #403);
-2026-12-13 (fresh bcfishobs load, #384); 2026-12-05 (code, tables and known defects, #266). Folded 2026-12-27 (#530);
+2026-12-13 (fresh bcfishobs load, #384); 2026-12-05 (code and tables, #266). Folded 2026-12-27 (#530);
 nothing re-measured. · **Issues:** #18 (built from), #56 (published), #35, #91, #121, #225, #23, #231, #214, #245, #266,
 #346, #333, #345, #381, #384, #386, #387, #391, #402, #403, #431, #470, #219, #277, #499, #530,
 NewGraphEnvironment/link#284 (consumer) · **Produced by:** direct reads of `s3://fresh-bc/fdis/` and public BCGW layers;
@@ -27,7 +27,7 @@ public, provided they carry a note of when and from where they were received (#5
 Checked 2026-11-01; `v3` uploaded 2026-12-23 (#219).
 
 - `s3://fresh-bc/fdis/`: the extract as received, with `MANIFEST.md5` and a `README.md` listing the
-  contents (source `data/fdis_README.md`). Anything else is in the private `archive/fdis/`.
+  contents (source `data/fdis_README.md`). Non-extract files are in the private `archive/fdis/`.
 - `s3://fresh-bc/knowledge/fdis/v3/`: the visit tables built here (Parquet, `manifest.json`, `receipt.json`;
   `scripts/0299`). `PULL=TRUE` writes them back to `data/fdis/derived/` as CSV that do not match the md5s the grade records pin (`0336 PULL=TRUE` restores those). `v2/` predates #57's evidence (readers: `CLAUDE.md`); `v1/`
   predates #35, counting repeated surveys once per copy, and `fdis_repeat_surveys` maps its ids to v2's.
@@ -98,7 +98,7 @@ length bounds in one class. Neither age nor size class is assigned from the othe
 
 ## Known defects (flagged in the build, never silently dropped)
 
-No-data encodings (declared at the top of `scripts/0230`):
+No-data encodings (`scripts/0230`):
 
 | field | no-data encodings found | handling |
 |---|---|---|
@@ -166,8 +166,8 @@ row, and the next evidence build (#491) takes both up.
 ## Placement
 
 Built 2026-10-27 (#91; `data-raw/snap_candidate_check.R`, logs `scripts/logs/fdis/20261027_snap_*`). `scripts/0230`
-snaps each visit's point twice within 500 m, to the nearest stream and to the streams its 1:50k watershed code names,
-and `knw_fdis_place()` picks:
+snaps each visit's point twice within 500 m, to the nearest stream and to the 20k streams its 1:50k watershed code names
+(crosswalk `fwa_streams_20k_50k`), and `knw_fdis_place()` picks:
 
 - **Confirmed:** the nearest stream the code names within reach, even past a nearer stream ("moved"). It is *some* stream the code names: of 10,889 visits with a code the crosswalk knows, 4,045 name one
   20k key and the rest two or more (388 more than twenty), so the pick can be a tributary the surveyor did not mean.
@@ -225,7 +225,8 @@ one placement.
 
 Measured 2026-11-20 (#23; `data-raw/fdis_downstream_end_check.R`, log
 `scripts/logs/fdis/20261119_fdis_downstream_end_check.txt`). A bcfishobs record (species, date, point) is usually read
-as the downstream end of a 100 to 500 m site. Records were matched to the published build's visits (`knw_bcfishobs_match()`, 375,962
+as the downstream end of a 100 to 500 m site. The span is the fished length upstream of the point
+(`knw_fdis_span()`, in `fdis_sites`). Records were matched to the published build's visits (`knw_bcfishobs_match()`, 375,962
 records, newest 2026-10-10).
 
 - **Matches.** 24,163 of the 60,098 FDIS-keyed records (40.2 %) match exactly one visit by collection, species and
@@ -234,7 +235,7 @@ records, newest 2026-10-10).
   the 13,218 of them on its blue line all lie within 5 m of its placed point. The rest sit a median 13 m from that UTM
   (90th percentile 80 m); of those on its blue line, 81 % lie within 5 m of its point, 9 % below it, 6 % inside its
   span, 2 % above it and 2 % above a point with no fished length.
-- **Where along the site** a fish was caught, only the fished span upstream of the point bounds: over the 19,349 visits of the placed
+- **Where along the site** a fish was caught, only that span bounds: over the 19,349 visits of the placed
   one-to-one records, median 100 m (quartiles 38 and 200 m, 90th percentile 800 m; 1,799 record no length), 338 cut
   at their blue line's top.
 
@@ -311,19 +312,19 @@ and labels 2026-12-07 (#394). Checks:
 `data-raw/fiss_seen_candidates.R`, `data-raw/fiss_seen_check.R` (logs `scripts/logs/fdis/20261206_*`,
 `scripts/logs/fdis/20261214_*`, `scripts/logs/fdis/20261215_*`).
 
-The site tables and `knw_fiss_visits()` read each pass once (#346, which the published evidence predates; #381, #386;
-`R/fiss_visits.R`). A pass whose rows disagree on seconds, length or area leaves its site blank,
-not 0 (203 electrofishing sites). Report 17042's subsample estimates (34
+The site tables and `knw_fiss_visits()` read each pass once, not per species row (#346, which the
+published evidence predates; #381, #386;
+`R/fiss_visits.R`). A pass whose rows disagree on seconds, length or area leaves its site's
+effort blank, not 0 (203 electrofishing sites). Report 17042's subsample estimates (34
 high-abundance sites, 144 totals, 24,109 fish) are kept as `n_estimated`, never as caught (#391). Unread species labels are mostly codes the
 codes table lacks (WSC, PMC, YSU, a few more) and "Unidentified Species" (#387).
 
-**Fish seen and not caught are not fish caught** (#403). They reach the forms by three routes; `scripts/0250`'s
-header and `R/fiss_nfc.R` say how. A wide word search of the comments finds 104
+**Fish seen and not caught are not fish caught** (#403; routes: `scripts/0250`). A wide word search of the comments finds 104
 rows, and `data/fiss_seen_rows.csv` reads each of the 98 not recorded by an observation method, row by row on
 2026-12-15 (a fish named with no number is uncounted). In `data/fiss_site_species.csv` a
 blank `n_caught` is a withheld estimate (`n_estimated`), every fish seen (`n_seen`), no count, or (one row) an
 observation with no total. Over
-the groups `0250` reads, 743 fish of Step 2 totals were seen (82 rows all seen, 2 partly), 69 more beyond their rows,
+the groups `0250` reads, 743 fish of Step 2 totals were seen (82 rows all seen, 2 partly), 69 more a comment names beyond their rows,
 and 333 Step 3 fish. Seen fish never reach the evidence: the 21 observation-method rows left `data/fiss_evidence.csv`,
 all char and grayling (11 of them snorkel report 48876's bull trout), and 58778:3's grayling reads 1 caught, not 2; no
 row that left was one the tuning scores. A site whose only fish were seen is a no-fish site, so `data/nfc.gpkg` gained
