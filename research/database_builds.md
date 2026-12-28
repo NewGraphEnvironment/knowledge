@@ -167,7 +167,7 @@ names `default` alone; and its proof is the one `data-raw/compare_parallel_check
 | fish observations for the outside check | `bcfishobs.observations` | 227 MB |
 | the walk cache | `knw.walk_cache`, `knw.walk_cache_load` | 1.6 GB |
 
-`0330` also runs fresh 0.42.0's `frs_near_river()`, `frs_habitat_overlay()` and `.frs_run_connectivity()` on
+`0330` also runs fresh's `frs_near_river()`, `frs_habitat_overlay()` and `frs_habitat_connect()` on
 scratch copies, so fresh's version is part of the build. `knw_build_record()` reads the schema's run, the flow load,
 the walk's md5 and fresh's version; `0320` and `0330` refuse a schema whose run is not the evidence ledger's at
 connect (both refused `fresh_default`, rebuilt by another run, on 2026-10-27), and every grade table carries the

@@ -143,3 +143,39 @@ test_that("the predicates compile with the near-river table keyed on the parent 
   pr0 <- .knw_compare_predicates("CH", ps0, "mad", "w.near_river", near = FALSE)
   expect_no_match(pr0$rear, "near_river", fixed = TRUE)
 })
+
+test_that("chinook's near-river pair resolves under each size model from link's default (#531)", {
+  skip_if_not_installed("fresh", "0.62.0")
+  # chinook's rules and threshold row as link writes them (data-raw/near_river_fixture.R). The pair is in the row and
+  # the rules inherit it, so the two models differ; a pair written on a rule would read the same under both
+  d <- system.file("testdata", "near_river", package = "knowledge")
+  p <- fresh::frs_params(csv = file.path(d, "parameters_habitat_thresholds.csv"),
+                         rules_yaml = file.path(d, "rules.yaml"))
+  specs <- .knw_near_river_specs(p, "CH")
+  expect_named(specs, c("cw", "mad"))
+  expect_identical(specs$cw$measure, "channel_width")
+  expect_equal(specs$cw$threshold, 15)
+  expect_equal(specs$cw$distance_max, 1000)
+  expect_identical(specs$mad$measure, "discharge")
+  expect_equal(specs$mad$threshold, 3)
+  expect_equal(specs$mad$distance_max, 1000)
+})
+
+test_that("knw_compare_rules() refuses a fresh that is missing or older than 0.62.0, naming the version (#531)", {
+  # an empty link_dir: the first thing the function stops on once fresh passes, so no fresh and no database are read
+  link_dir <- withr::local_tempdir()
+  run <- function() {
+    knw_compare_rules(function() stop("no database here"), "s", "CH", "rear",
+                      tuned = list(rule = "r", size_var = "width", size_min = 1.5, grad_max = 0.05,
+                                   exc_q = NA_real_, exc_d = NA_real_),
+                      groups = "BULK", link_dir = link_dir,
+                      grades = data.frame(id_segment = 1, watershed_group_code = "BULK", size = 1, dist_m = 1,
+                                          grade = 1, grade_class = "a"))
+  }
+  local_mocked_bindings(.knw_fresh_version = function() package_version("0.61.2"))
+  expect_error(run(), "needs fresh 0.62.0 or later.*0\\.61\\.2")
+  local_mocked_bindings(.knw_fresh_version = function() NULL)
+  expect_error(run(), "needs fresh 0.62.0 or later.*not installed")
+  local_mocked_bindings(.knw_fresh_version = function() package_version("0.62.0"))
+  expect_error(run(), "^missing .*parameters_habitat_thresholds\\.csv")
+})
