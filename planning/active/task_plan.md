@@ -29,12 +29,12 @@ None of them changes stored data or scope.
 
 ## Phase 1: Guard and baseline
 
-- [ ] Write a throwaway guard in the scratch folder (not committed). For the file at HEAD and as edited it prints:
+- [x] Write a throwaway guard in the scratch folder (not committed). For the file at HEAD and as edited it prints:
   added and removed numeric tokens as multisets (digits with `,` `.` `%`, en-dash ranges, the minus sign, hex ids),
   `#N` references and tracked paths; the heading list; prose words per section and in total
-- [ ] Record the baseline: 3,472 words, by section: workbooks 532, measured against modelled 495, placement 435,
+- [x] Record the baseline: 3,472 words, by section: workbooks 532, measured against modelled 495, placement 435,
   hauls 403, counts by age 292, contents 252, site span 248, repeated surveys 211, where it lives 142, header 126
-- [ ] Grep the tracked tree outside `planning/archive/` and `scripts/logs/`, and the open issues #322, #491, #329,
+- [x] Grep the tracked tree outside `planning/archive/` and `scripts/logs/`, and the open issues #322, #491, #329,
   #51 and #33, for each figure and section name they take from this file, and run `git grep -n fdis_export` for the
   citers by file name. Known so far, all of which stay true: "Placement" (`CLAUDE.md`, `scripts/0230-fdis-load.R`,
   `research/habitat_thresholds_tuned.md`); "The site span" (`research/discharge_resolution.md`); the Known defects

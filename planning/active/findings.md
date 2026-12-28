@@ -33,3 +33,15 @@ corrections stays until the retune publishes the new one.
   (`scripts/logs/habitat/20261030_site_gradient_check.txt`) holds the breakdown by segment length and stream order.
 - `research/README.md`'s row for the file does not mention the hauls entered once per species or the
   unidentified-fish codes.
+
+## Build, 2026-12-27
+
+- The plan's named deletions do not reach its word budgets: after them the file read 3,274 words, and 3,202 after one
+  wording pass, against a ceiling of 2,950 and a limit of 3,000. The gradient section grew before it was tightened,
+  because the plan's own lead and minimal-network sentences add words.
+- "The effort sentinel reads 88 sites in every load log" holds for every log after repeat surveys were dropped (#35).
+  `20260926_fdis_load.log` and `20261017_01_fdis_load.log` read 91, being loads before that.
+- The medians (`GRADIENT11` 4, `CHANNELWIDTH1` 2.6) were re-measured 2026-12-22 in #490's code-check round 4
+  (commit 3cb921305), which is the date the old header gave them.
+- origin/main moved after the resume merge (615bfd1a): PR #543 (#301) landed, touching neither
+  `research/fdis_export.md`, `research/README.md` nor `CLAUDE.md`. Merge it before the PR.

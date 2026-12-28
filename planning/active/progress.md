@@ -97,3 +97,54 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-27 (build)
+
+- Resume checks passed; merged origin/main (615bfd1a)
+- Phase 1 done: guard in the scratch folder (not committed); baseline 3,472 words, by section as the plan gives it; the
+  citers of this file are the plan's list, plus `research/field_gradient.md`, `research/chinook_stream_size.md`,
+  `data-raw/README.md`, `scripts/README.md`, `data/fdis_README.md` and `planning/backlog.md`; open issue #51 takes the
+  size-class statement
+- Phase 2 applied, **not yet read back**, so its boxes are unticked: 3,472 -> 2,993 words (check OK, sections=0), 43 over
+  the 2,950 ceiling. The header is already rewritten as Phase 3 words it; the `research/README.md` row is not done
+
+### Statements deleted, with the home each has (for the review)
+
+- Provenance: the supply was "for the 2021-22 channel-width and fish-density work" (`data/fdis_README.md`)
+- Where it lives: what the extract prefix holds (`data/fdis_README.md`); what the manifest records (`scripts/0299`);
+  which frozen scripts read `v2/` (`CLAUDE.md`)
+- Contents: the 2020 files supply visits, effort and habitat (the file table); per-row tables would weight visits up to
+  24x (follows from 2-24 rows); a row is a method x haul (`scripts/0230`); `0240` also writes the passes
+- Counts by age: a `counts.csv` row's age code and length range are summed in the visit and pass tables
+  (`scripts/0230`); the kinds of free-text code and "never guessed" (`data-raw/fdis_age_codes.R`)
+- Known defects: the saved `Visit.sql` filters on fished length (`data/fdis_README.md`)
+- Repeated surveys: the preference order, most measured fish then lowest id (`scripts/0230`)
+- Hauls: a `visits.csv` row is meant to be one pass (said in Contents); the group definition, equal settings and clock
+  times, and the reading by shape (`data-raw/fdis_split_hauls.R`)
+- Placement: the two-snap call, unmapped / 999 / 6010 exclusions and why 1425 stays (`scripts/0230`); the 100 m flag
+  and the two files holding it (`scripts/0240`)
+- Site span: how `knw_fdis_span()` runs the length and that `fdis_sites` carries it since #231 (`scripts/0240`,
+  `CLAUDE.md`); that `discharge_resolution.md` weighs this location error (that file cites the section)
+- Gradient: the split by segment length and stream order (2026-10-30 log); `1bd35829`'s other two hashes, the
+  `knw_tune_run()` branch definition, ratios on pairs above 0 and the `<=` rule (`data-raw/site_gradient_check.R`);
+  why CH is rearing-only and spawner evidence uses maturity and month (`scripts/0240`)
+- Workbooks: the form's per-row repeat and how passes are summed (`R/fiss_visits.R`); the three seen-fish routes
+  (`scripts/0250`, `R/fiss_nfc.R`); the fresh load's record count, newest date and schema
+
+### Changed rather than deleted
+
+- Effort sentinel 91 -> 88 sites; repeated-surveys log `_03` -> `_05`; fresh-load class logs `20261214_` -> `20261215_`
+- Gradient: new lead sentence (full network unless minimal, limits published until 2026-11-13); the caught-or-not bullet
+  now reads the minimal network and says the cut at a catch does not produce the gap; negative gradients give 24 on
+  the minimal network
+
+### Tightened sentences
+
+Every other change is wording, one sentence at a time, in all sections but "What this adds": `git show --word-diff` of
+the commit that carries this entry is the list.
+
+### To settle on read-back
+
+- "an Atlas average" (gradient intro) says less than "a Freshwater Atlas slope averaged over a segment"
+- the plan writes the seen-fish pointer as "three routes, `scripts/0250`'s header"; the text drops "three routes"
+- 43 words over the ceiling: tighten further or record which findings held the aim up
