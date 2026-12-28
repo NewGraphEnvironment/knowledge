@@ -162,7 +162,8 @@ link's CH rearing bounds, as of link 0.112.2 (2026-12-17):
   0.107.0 in place of the 0.28 from Rebellato et al. 2024 (row 118). The ceiling is Rebellato's (row 119).
 - **`default_tuned`** (since link 0.106.0): every group on MAD, with the rule knowledge tuned: MAD ≥ 0.75 m³/s and
   gradient ≤ 9 %, or a smaller stream that passes the gradient and has a ≥ 3 m³/s river within 1,000 m downstream. Its
-  100 m³/s ceiling is `default`'s: the tune scored no ceiling.
+  100 m³/s ceiling is `default`'s: the tune scored no ceiling. `link` has opened it since
+  (NewGraphEnvironment/link#690).
 
 Against the v2 measurement:
 - **CH are caught under 0.5 m³/s.** The relative rate is 0.47 at 0.1–0.28 m³/s (57 CH) and 0.61 at 0.28–0.5 (26 CH);

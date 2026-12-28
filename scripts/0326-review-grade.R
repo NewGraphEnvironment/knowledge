@@ -17,7 +17,8 @@
 #     curve predicts no better than no rule) has its rows, all ungraded.
 #   - THE KEY TABLE says, for all seven species, the status (tuned, underpowered, no response, no stream rule) and what
 #     link draws (published, part, default) with the difference in words. It is worked out from the thresholds the build
-#     logged, never typed: link draws one tuned rule whole. link's `default` sizes the first four groups by channel
+#     logged, never typed: at link 5c875557 link draws four tuned rules whole (the rearing of bull trout, chinook, coho
+#     and steelhead). link's `default` sizes the first four groups by channel
 #     width and the tuned build by flow, so a key on `default`'s thresholds does not draw `default`'s own lines there,
 #     but for sockeye rearing, which both draw in lakes alone; the words say which.
 #   - REFUSED before any grade: a schema that is not link's CONFIG, finished by one run at one clean commit for exactly
