@@ -58,3 +58,8 @@ corrections stays until the retune publishes the new one.
   what the surviving sentences took from it (a referent, a definition, a contrast, a qualifier). The plan's guard
   compares numbers, paths, issue numbers and headings, which a dependent shares none of with its antecedent. Folding
   a record needs both passes.
+- Older than this branch, not changed here (round 5): "`FIELD_MEASURMENT` widths are FDIS sites" (the file, `CLAUDE.md`,
+  `R/link_width.R`) is wider than fwapg's build script, which takes measured widths from FISS stream sample sites and
+  PSCIS crossing assessments; `scripts/0240`'s header says "FISS sites". The split was not measured.
+- Also round 5: fwapg's `channel_width_measured.sql` filters the sample site widths to one local watershed code, filed
+  as a draft on our fork (NewGraphEnvironment/fwapg#69).

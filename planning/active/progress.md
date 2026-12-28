@@ -170,3 +170,5 @@ it up: the named deletions reach about 3,270, and nothing further goes without d
 - Round 3 was asked for the mechanism behind both and an enumeration of every place it reaches; findings file
   `planning/active/review-round3.md`. Then: fix, commit, verdict (step 4b), tick, archive, PR.
 - The summary-table finding in `research/field_gradient.md` (predates this branch) is now in #329's body.
+- Round 3: six (dependents of deleted sentences), fixed in 2aeabfe3. Round 4, an enumeration: five more, two of them
+  in sentences round 3 rewrote, fixed in fc9e7f80. Round 5, an enumeration of that delta: clean. 2,998 prose words.
