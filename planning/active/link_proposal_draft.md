@@ -1,0 +1,30 @@
+If we do this, `default`'s bull trout rearing gradient rests on a number a source gives, recorded with what it rests on (NewGraphEnvironment/knowledge#544), and steeper streams are drawn on the default maps. If we never do, rearing keeps a 10.49 % limit that no source we have read gives, and the next full retune starts from it.
+
+## Problem
+
+`default`'s BT row holds rearing to 10.49 % gradient, 1.5 m channel width and 0.021 m³/s MAD (v0.117.1). NewGraphEnvironment/knowledge#544 looked for a source for each and records the result in knowledge's baselines register, `inst/method/baselines.csv`.
+
+## Proposed
+
+One change to `configs/default/parameters_habitat_thresholds.csv`'s BT row; the other two rearing values stay, and spawning is not looked at here:
+
+| parameter | now | proposed | purpose | standing |
+|---|---|---|---|---|
+| `rear_gradient_max` | 0.1049 | **0.15** | biological | grounded |
+| `rear_channel_width_min` | 1.5 | 1.5 | screening | placeholder |
+| `rear_mad_min` | 0.021 | 0.021 | screening | placeholder |
+
+Please hold 0.15 exactly, not 0.1549. The register's test compares its value with `default`'s, and 0.15 is already a step on the tuning's gradient ladder, where 0.1549 would add one.
+
+- **For 15 %.** Isaak et al. 2015 cut their stream network at 15 % because under 1 % of the bull trout and cutthroat trout records, taken together, were steeper. Bull trout were found to 14.5 % in the Morice and 15.6 % in Montana's Bitterroot streams (Rich et al. 2003).
+- **Against it, lower.** The cut keeps nearly every record; it does not test where young bull trout stop. About 95 % of the juvenile sites in the same paper are at 12 % or less. A BC review puts adfluvial production in the Arrow Lakes tributaries at 7 % or less. `link`'s own observations have a 95th percentile of 12.5 % for bull trout and 13.1 % pooled with Dolly Varden, all life stages.
+- **Against it, higher.** Washington's 2019 fish passage manual gives 20 % as the upper limit of rearing, as expert judgement, and there are sightings to 30 %.
+- **Width and MAD.** No source gives a limit for either as `link` measures them, so both stay as placeholders.
+
+Evidence and rows: [`research/habitat_literature.md`](https://github.com/NewGraphEnvironment/knowledge/blob/d3ed7d61873eab44ffa668a7ca70d2bbd7a1ad58/research/habitat_literature.md) ("Bull trout rearing's baselines") and [`inst/method/baselines.csv`](https://github.com/NewGraphEnvironment/knowledge/blob/d3ed7d61873eab44ffa668a7ca70d2bbd7a1ad58/inst/method/baselines.csv), at knowledge's branch commit.
+
+**The retune.** Started from 15 %, knowledge's tuning picks `mad>=0.15|g<=0.15|none` where it now picks `mad>=0.35|g<=0.1049|none`. On the minimal network that is nearer the best rule (30.6 behind, SE 42.3, against 65.3, SE 73.7); on an earlier full-network run it is further (39.8 behind, SE 43.2, against 0.6, SE 9.9). A start changes no score, only which of the rules the records cannot tell apart is picked, so the case for 15 % is the literature's and not the tuning's. As a rule on its own, `default`'s width with 15 % scores slightly worse than with 10.49 % (236.9 behind against 224.9), and both are outside the rules the records accept.
+
+knowledge's published rule does not move now. It is picked again at the next full retune (NewGraphEnvironment/knowledge#491), which starts from 15 % only if the build it runs on holds it.
+
+Relates to NewGraphEnvironment/knowledge#544, NewGraphEnvironment/knowledge#139.

@@ -62,7 +62,7 @@ Answered by the owner at the plan gate (#544's body, `### Answered at the plan g
   3000 ha, Prairie Creek, NWT; PDF p. 157), Cope 2007 (juveniles prefer 0.5 to 2 %, upper Kootenay; PDF p. 3). Append row 1163's passage (Washington's
   2019 manual, p. 10-7: 20 % as the upper limit of rearing) as a `rearing` / `rear_gradient_max` row too: the checker
   refuses an access row on a rearing baseline (review)
-- [ ] Look for a source for width and discharge, one bounded pass: the bull trout and habitat stores with expectations
+- [x] Look for a source for width and discharge, one bounded pass: the bull trout and habitat stores with expectations
   written first, then the originals our rows relay and studies likely to give a stream-size limit (names to look for,
   unchecked: Dunham and Rieman 1999, behind row 105; Watson and Hillman 1997, behind row 99; Ziller 1992, behind row
   98; Parkinson and Haas 1996, BC; Rich et al. 2003; Ripley et al. 2005; Al-Chokhachy et al. 2010; Rodtka et al. 2015).
@@ -84,7 +84,7 @@ Answered by the owner at the plan gate (#544's body, `### Answered at the plan g
 - [x] `tests/testthat/test-baselines-register.R`: bull trout holds exactly the three rearing rows; each value with a
   `link` version is refused when it differs from `link`'s `default`; a bull trout spawning row cited on a rearing row is
   refused. Restore the bug for each and record it in findings.md
-- [ ] `scripts/0280` passes on the changed table (Zotero synced; the OCR cache copied in first), log committed. If a
+- [x] `scripts/0280` passes on the changed table (Zotero synced; the OCR cache copied in first), log committed. If a
   paper was filed: its members and additions files are committed and the stores that take it are updated and pushed
 
 ## Phase 2: Retune from the proposed baselines
@@ -120,22 +120,22 @@ A width start of 1, 1.5 or 2 m, or a flow start of 0.021 m³/s, gives the same o
 
 ## Phase 3: Report and file
 
-- [ ] `research/habitat_literature.md`: "Bull trout rearing's baselines", in plain language first (what `link` holds, what
+- [x] `research/habitat_literature.md`: "Bull trout rearing's baselines", in plain language first (what `link` holds, what
   the literature says of each value, what we propose, what the retune shows, what it is not), then the rows checked; the
   file's "Bull trout" section, header and row counts brought level; `research/README.md`'s
   rows for this file and for `baseline_anchoring.md`; the evidence table's row count in `research/flow_requirements.md`
   and `research/thermal_requirements.md` (1,310 before new rows; review)
-- [ ] `research/baseline_anchoring.md`: bull trout rearing's before and after
-- [ ] `research/tuning/blocks/bull_trout_rearing.yml`: its prior and "left open" re-read against the new rows and any
+- [x] `research/baseline_anchoring.md`: bull trout rearing's before and after
+- [x] `research/tuning/blocks/bull_trout_rearing.yml`: its prior and "left open" re-read against the new rows and any
   corrected one; `KEYS=BT_rear Rscript data-raw/tuning_reports.R`; `test-tuning-report.R` passes
 - [ ] If the gradient is `proposed`: file the proposal in `link` (the value, the register rows, the evidence and the
   retune, with `link`'s own observed 12.5 to 13.1 % beside it), asking for the exact value, since `link`'s habit
   of writing 15 % as 15.49 % would fail the register's test and add a step to the grid (review); name it in #544's and
   #139's bodies
-- [ ] On 2(a) with a changed gradient: add to #491's body that the bull trout pick starts from the new value only if
+- [x] On 2(a) with a changed gradient: add to #491's body that the bull trout pick starts from the new value only if
   `link`'s build holds it first (review)
-- [ ] #139's member row for #544; on 2(b), file the promotion as its own issue on the baselines track
-- [ ] `CLAUDE.md`'s sentence on `inst/method/baselines.csv` names bull trout rearing's three rows
+- [x] #139's member row for #544; on 2(b), file the promotion as its own issue on the baselines track
+- [x] `CLAUDE.md`'s sentence on `inst/method/baselines.csv` names bull trout rearing's three rows
 - [ ] NEWS bullet under the development heading; `Bump: patch` in the PR body
 
 ## Owed at the end (reported, done after merge)
@@ -146,7 +146,7 @@ A width start of 1, 1.5 or 2 m, or a flow start of 0.021 m³/s, gives the same o
 
 ## Validation
 
-- [ ] Tests pass (the suite split into parallel processes), `lintr::lint_package()` adds none, `devtools::check()` clean
+- [x] Tests pass (the suite split into parallel processes), `lintr::lint_package()` adds none, `devtools::check()` clean
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion

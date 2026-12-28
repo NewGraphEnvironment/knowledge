@@ -93,3 +93,14 @@ Each cited or named row was read in its PDF's text, with a render where a figure
   dropping `rear_mad_min` or adding a spawning row fails the row-count test. As written, 12 of 12 pass.
 - **An error that cost a retry:** the first edit of the evidence table put commas into unquoted notes; the script's own
   field-count check caught it after the write. The script now edits cells and writes last.
+
+## Phases 1 and 3: closing checks, 2026-12-28
+
+- **Filed:** three papers (`scripts/logs/rag/20261228_0270_habitat_modelling_544_{dryrun,live}.log`), 1,329 evidence rows,
+  `scripts/0280` passes on all of them and on 703 research quotes (`scripts/logs/habitat/20261227_literature_verify*`)
+- **Store:** `habitat_modelling` 520 documents to 523, three added, none dropped; the bucket still held the copy the update
+  started from when it was pushed
+- **Suite:** 82 jobs, 4,098 expectations, 0 failed, 5 skipped (a schema, a newer fresh and ignored files not on this machine)
+- **Lint:** one long line added by a new test, wrapped; none left that `main` does not have
+- **Sources not filed:** #547. **`link` proposal:** drafted (`link_proposal_draft.md`), not filed: the filing was refused by
+  the session's permission check and waits for the owner

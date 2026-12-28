@@ -164,6 +164,7 @@ test_that("the source check refuses a bull trout spawning or access row cited on
     w <- which(lit$species_code == "BT" & lit$life_stage == k[1] & lit$parameter == k[2])[1]
     expect_false(is.na(w))
     got <- .knw_baselines_check(mod(r, "source", i, paste0(r$source[i], ";literature_evidence:", w)), root = root)
-    expect_match(paste(got, collapse = "\n"), paste0("literature_evidence:", w, " is BT ", k[1], " ", k[2]), fixed = TRUE)
+    expect_match(paste(got, collapse = "\n"),
+                 paste0("literature_evidence:", w, " is BT ", k[1], " ", k[2]), fixed = TRUE)
   }
 })
