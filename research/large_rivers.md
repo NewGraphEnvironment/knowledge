@@ -9,8 +9,8 @@ database's fish observations
 
 **The answer.** `link`'s tuned build left chinook rearing out of streams above 100 m³/s mean annual discharge (MAD), coho
 above 40 and steelhead above 60. On 2026-12-28 it was decided to clear the three limits. The records support that for
-chinook and coho: their young were caught above the limit on rivers from the Fraser to the Taku, and no comparison shows
-clearly less use of those rivers than of smaller ones. Our electrofishing records cannot say for steelhead. Two reports on
+chinook and coho: their young were caught above the limit on 9 and 15 rivers, and no comparison shows clearly less use
+of those rivers than of smaller ones. Our electrofishing records cannot say for steelhead. Two reports on
 the Bulkley and Morice rivers can, for those rivers: young steelhead rear in both main stems.
 
 | species | limit (m³/s) | visits above it | caught on | rivers, groups with a catch | do the records support clearing the limit? |
