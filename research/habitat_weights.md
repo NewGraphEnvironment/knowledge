@@ -14,7 +14,8 @@ by:**
   tables (`0299 PULL=TRUE VERSION=v2` restores them) and were not rerun: this reading checked both tables and the `0291`
   log against the figures below, which are all on the 2026-10-02 build and so are not the published network's;
 - literature rows 482–489 of `data/literature_evidence.csv` (data row N is file line N + 1), gated by
-  `scripts/logs/habitat/20261201_literature_verify.csv`; none of them has changed since 2026-10-02. `0280` gates the
+  `scripts/logs/habitat/20261201_literature_verify.csv`; none of their values has changed since 2026-10-02 (the
+  notes of rows 482, 486 and 487 were revised on 2026-12-28, #544). `0280` gates the
   rows, not this file's prose.
 
 **Status:** candidate weight drafted; nothing applied in link. **Superseded for the weight by #57**
@@ -76,7 +77,7 @@ or on a fishless stream, but the analysis does not show which.
 
      Small resident spawners in steep headwaters would do this; so would mature fish moving through. The
      data cannot separate the two.
-5. **A use curve in the literature? Not at reach or segment scale.**
+5. **A use curve in the literature? None at reach or segment scale when this was read; one since, from outside BC.**
    - The store holds the following (rows 482–489):
      - a use-only cumulative distribution of juvenile sites by reach slope (Isaak et al. 2015 App. S1:
        about 0.63, 0.84 and 0.95 of 1,102 sites by 6, 9 and 12 %);
@@ -84,7 +85,12 @@ or on a fishless stream, but the analysis does not show which.
        the logit scale);
      - a site-scale null (Dunham & Chandler 2001: temperature carried the model, gradient did not);
      - a macroreach model that did not select gradient (Porter et al. 2008).
-   - None is a graded reach-scale occupancy curve.
+   - None of these is a graded reach-scale occupancy curve. #544 later read one: Mochnacz 2021, for one Northwest
+     Territories watershed, where juvenile occupancy peaks near 5 % and nears zero at 10 %, where its author says the
+     models did poorly (row 1332); a later model in the same thesis does not keep gradient (row 1327). Four more papers tested reach gradient and
+     split: bull trout were found less often on steeper reaches in Montana (Rich et al. 2003, row 1313) and Glacier
+     National Park (D'Angelo and Muhlfeld 2011, row 1325), and gradient made no difference in the Boise basin (Rieman and
+     McIntyre 1995, row 1318, and Dunham and Rieman 1999, row 1316, which includes the first's patches).
    - Porter's watershed model has a positive elevation term, at watershed scale. Here elevation acts
      with opposite signs in different groups of WSGs (below), so no single provincial elevation term
      is expected.

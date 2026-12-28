@@ -1,3 +1,7 @@
+# knowledge 0.23.5
+
+* The tuning's starting values for bull trout rearing are read against the literature and recorded with what each rests on (#544). We propose that `link` keep streams to 15 % gradient in place of 10.49 %, for which `link` records no source: bull trout were found between 10 and 16 % in three places, though two papers read Idaho's as rare or absent above 10 % and a curve from the Northwest Territories nears zero there; its 1.5 m width and 0.021 m³/s mean annual discharge stay as placeholders: the limits sources give for width are of the wetted stream in summer, not the channel `link` measures, and none gives a mean annual discharge. From the new start the tuning would pick 0.15 m³/s and 15 % where it now picks 0.35 m³/s and 10.49 %. The published definition does not change; it is picked again at the next full retune. The evidence table gains 22 rows, from three newly filed papers and six sources already held (`research/habitat_literature.md`, "Bull trout rearing's baselines").
+
 # knowledge 0.23.4
 
 * `knw_compare_rules()` calls `fresh::frs_near_river_specs()` and `fresh::frs_habitat_connect()` in place of two internals of fresh, so a fresh release cannot remove them unannounced, and needs fresh 0.62.0 or later: it stops on an older one by version (#531). fresh 0.67.0 breaks link 0.56.0 to 0.115.0, so a library holding one of those takes fresh 0.62.0 to 0.66.0. No published definition, km or grade changes.
