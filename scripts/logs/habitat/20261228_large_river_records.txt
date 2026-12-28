@@ -1,0 +1,73 @@
+Fish observations on the Bulkley and Morice main stems, knowledge#549, knowledge 1e321e9b.
+Flow load: wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-12-27T06:10:50Z, wet 79ce4296)
+378 records on the two blue lines; 15 left out, off the named river (Morice Lake and above, or the Bulkley's unnamed top): CH 4, CO 4, RB 3, ST 4.
+
+## Left out of the tables below: records placed on the river's line that are releases, or whose own water body is another
+ species         river                          out life_stage records
+      CH Bulkley River   water body is BULKLEY LAKE       <NA>       2
+      CH Bulkley River  water body is SEYMOUR CREEK       <NA>       1
+      CH Bulkley River water body is TOBOGGAN CREEK       <NA>       1
+      CO Bulkley River  water body is SEYMOUR CREEK        Fry       1
+      CO Bulkley River  water body is SEYMOUR CREEK       <NA>       3
+      CO Bulkley River water body is TOBOGGAN CREEK       <NA>       8
+      RB Bulkley River   water body is BULKLEY LAKE       <NA>       1
+      RB Bulkley River   water body is COFFIN CREEK       <NA>       1
+      RB Bulkley River  water body is SEYMOUR CREEK        Fry       1
+      RB Bulkley River  water body is SEYMOUR CREEK       <NA>       1
+      RB Bulkley River water body is TOBOGGAN CREEK       <NA>       6
+      ST Bulkley River water body is TOBOGGAN CREEK       <NA>      15
+      ST  Morice River                released fish   Fall Fry       5
+      ST  Morice River                released fish        Fry       6
+
+## Each river's length and MAD above and at or below each limit
+ species limit_m3s         river above    km mad_min mad_max
+      CH       100 Bulkley River FALSE 114.2     0.0    14.6
+      CH       100 Bulkley River  TRUE 164.9   112.1   187.6
+      CH       100  Morice River FALSE  91.8    66.6    97.5
+      CO        40 Bulkley River FALSE 114.2     0.0    14.6
+      CO        40 Bulkley River  TRUE 164.9   112.1   187.6
+      CO        40  Morice River  TRUE  91.8    66.6    97.5
+      ST        60 Bulkley River FALSE 114.2     0.0    14.6
+      ST        60 Bulkley River  TRUE 164.9   112.1   187.6
+      ST        60  Morice River  TRUE  91.8    66.6    97.5
+
+## Records by species, river, side of the limit and life stage (years where dated)
+ species limit_m3s         river above           stage records places dated first last
+      CH       100 Bulkley River FALSE    not recorded      15     12    15  1968 2001
+      CH       100 Bulkley River FALSE           young       1      1     1  2018 2018
+      CH       100 Bulkley River  TRUE    not recorded      32     30    30  1968 1999
+      CH       100 Bulkley River  TRUE           young       1      1     1  2010 2010
+      CH       100  Morice River FALSE    not recorded      10     10    10  1968 1996
+      CO        40 Bulkley River FALSE    not recorded      12      8    12  1997 2000
+      CO        40 Bulkley River FALSE           young       4      2     4  1996 2018
+      CO        40 Bulkley River  TRUE    not recorded      22     18    19  1997 2002
+      CO        40 Bulkley River  TRUE           young       5      2     5  2009 2012
+      CO        40  Morice River  TRUE    not recorded      10     10    10  1964 1999
+      RB        60 Bulkley River FALSE    not recorded      13      8    13  1997 2001
+      RB        60 Bulkley River FALSE           young       3      3     3  2000 2018
+      RB        60 Bulkley River FALSE young and adult       2      2     2  1996 1996
+      RB        60 Bulkley River  TRUE    not recorded      30     28    28  1999 1999
+      RB        60  Morice River  TRUE    not recorded       6      6     6  1983 1986
+      ST        60 Bulkley River FALSE    not recorded      11      7    11  1997 2000
+      ST        60 Bulkley River  TRUE           adult      83     26    83  2016 2017
+      ST        60 Bulkley River  TRUE    not recorded       5      4     3  1968 2000
+      ST        60  Morice River  TRUE           adult       1      1     1  2017 2017
+      ST        60  Morice River  TRUE    not recorded      45     11    44  1964 2000
+
+## The young recorded, by stage and year
+ species         river above     life_stage year records
+      CH Bulkley River FALSE           Parr 2018       1
+      CH Bulkley River  TRUE            Fry 2010       1
+      CO Bulkley River FALSE       Juvenile 1996       2
+      CO Bulkley River FALSE           Parr 2018       2
+      CO Bulkley River  TRUE            Fry 2009       1
+      CO Bulkley River  TRUE            Fry 2010       1
+      CO Bulkley River  TRUE            Fry 2012       3
+      RB Bulkley River FALSE            Fry 2013       1
+      RB Bulkley River FALSE       Juvenile 2000       1
+      RB Bulkley River FALSE       Juvenile 2018       1
+      RB Bulkley River FALSE Juvenile,Adult 1996       2
+
+## Records with no life stage whose activity names rearing
+[1] species  river    above    activity year     records 
+<0 rows> (or 0-length row.names)

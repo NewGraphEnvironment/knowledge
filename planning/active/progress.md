@@ -104,4 +104,5 @@ mandate; the merge stays with me.
 - Phase 5: `research/large_rivers.md`, index rows, notice, NEWS, `planning/backlog.md` (6d59fe23)
 - `/code-check branch` round 1, two reviewers (code, claims): 15 findings, all fixed; the fit rebuilt (50470d51 and the commit
   after it) and the table and log rerun (128bf545)
-- Round 2: one finding (coho's rivers named by chinook's range), fixed; the fit held over 2,397 fresh resamples
+- Round 2: one finding (coho's rivers named by chinook's range), fixed; the fit held over 2,397 fresh resamples (db538766)
+- Round 3: seven findings, all fixed; releases and creek records left out, both scripts rerun (1e321e9b)

@@ -229,6 +229,12 @@ None left open: each was answered in the planning session.
   Morice main stems, and coho mostly in the Morice's side channels, which answers steelhead there where the visits cannot. The page joins the evidence gate's quoted files.
 - poppler 26.04.0 aborts on Bustard & Schell 2002 with `-bbox-layout`, so the quote gate stops on a machine holding it; 26.08.0
   reads the file, and all 7 quotes verify.
+- **The Province's records were read by where they were placed, not by what they are (review round 3).** All 11 steelhead fry on
+  the Morice are from its releases database, stocked fish, and 29 records on the Bulkley above the limits belong to creeks. Both
+  are now left out, and steelhead are read under `ST`, `SST` and `WST`; the exploration's counts above include them. Neither of
+  the last two codes occurs in the electrofishing evidence, so its steelhead counts stand.
+- **The same question asked of the visits:** the crew's stream code names the large river wherever it can be checked (14 chinook,
+  43 coho and 12 steelhead visits above the limits) and another stream nowhere.
 - **What had been seen before the specification** was more than its opening line says: the exploration table above holds the
   shares for the classes from 10 m3/s to each limit, on nearly the same visits. The reading rules' own inputs above the limits
   (visits, catches, streams, groups) were known too, as it says. Only the ratios and the fish sizes were unseen (review round 1).

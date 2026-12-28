@@ -86,15 +86,16 @@ times, because many visits to one river are one river's evidence.
 of the 95 with coho. Crews also recorded an age on 11 of the chinook visits, none over 1+, and on 29 of the coho visits, none
 over 2+.
 
-**Most of the visits are in two groups.** The Iskut River in the Lower Iskut holds 83 of the visits for each species, and the
-Kitlope and Tezwa rivers in the Kitlope hold 50 (chinook) and 51 (coho). The rest are spread thinly, but they show the same: outside those two
+**Most of the visits are in two groups.** For chinook and for coho the Iskut River in the Lower Iskut holds 83, and the
+Kitlope and Tezwa rivers in the Kitlope hold 50 and 51. The rest are spread thinly, but they show the same: outside those two
 groups chinook were caught on 19 of 39 visits, on 6 rivers, and coho on 44 of 90, on 12.
 
 ## Steelhead: why no catch is not an absence
 
-How the counts would be read was set before any ratio was fitted, though after the counts above each limit were known. To support clearing a limit, a species had to be caught
-above it on 10 visits, 5 rivers and 3 groups, mostly as young fish: chinook and coho were. To speak against clearing it,
-there had to be 30 visits without a catch in 3 groups where the species could have been recorded. Steelhead meet neither.
+How the counts would be read was set before any ratio was fitted, though after the counts above each limit were known. To
+support clearing a limit, a species had to be caught above it on 10 visits, 5 rivers and 3 groups, mostly as young fish:
+chinook and coho were. To speak against clearing it, there had to be 30 visits without a catch in 3 groups where the species
+could have been recorded. Steelhead meet neither.
 
 - **One group could have shown them.** Of the 13 groups with visits above 60 m³/s, only the Lower Iskut caught steelhead at
   any river size, and there on 2 of its 40 visits at or below 60 m³/s. Its 78 visits above the limit are all on one river.
@@ -108,8 +109,9 @@ and no catch. The Bulkley carries 112 to 188 m³/s along the 165 km below the Mo
 Morice carries 67 to 98 m³/s from Morice Lake to its mouth, above coho's and steelhead's but not chinook's. The fish
 submission workbooks this repo reads cover neither river.
 
-**Two reports describe young chinook and steelhead rearing in both main stems, and coho in the Morice's side channels** (found by searching the report stores `coho`, `flow`, `temperature`,
-`bull_trout` and `habitat_modelling` for the two rivers):
+**Two reports describe young chinook and steelhead rearing in both main stems, and coho in the Morice's side channels**
+(found by searching the report stores `coho`, `flow`, `temperature`, `bull_trout` and `habitat_modelling` for the two
+rivers):
 
 - **Chinook.** "Chinook fry rearing occurs almost exclusively in the Nanika, Morice and Bulkley rivers."
   (bustard_schell2002ConservingMorice, p. 32). For the Bulkley from the Telkwa River up to Walcott: "The edge areas along the
@@ -129,11 +131,12 @@ submission workbooks this repo reads cover neither river.
 The surveys behind these statements run from the 1970s to about 2000. The second report cites the first and several of the same
 surveys, so the two are not independent findings.
 
-**The Province's fish observations seldom name a young stage.** Of the 244 chinook, coho and steelhead records above the limits,
-18 do: one
-chinook fry record (2010) and six coho fry records (2007 to 2012) on the Bulkley, and eleven steelhead fry records (1983 to
-1988) on the Morice, all eleven at one place at its mouth. No record names a young steelhead on the Bulkley above the limit: 83
-of the 103 there are adults and 20 name no stage. An observation has no effort behind it, so a gap is not an absence.
+**The Province's fish observations add little.** Leaving out fish that were stocked, and records whose own water body is a
+creek near the river, they hold 204 chinook, coho and steelhead records above the limits on the two main stems. Six name a
+young stage: one chinook fry record (2010) and five coho fry records (2009 to 2012), all on the Bulkley. None names a young
+steelhead. Of the 88 steelhead records on the Bulkley 83 are adults and 5 name no stage; of the 46 on the Morice one is an
+adult and 45 name none. The 11 steelhead fry recorded at the Morice's mouth (1983 to 1988) are releases, so they say nothing
+about where young steelhead rear. An observation has no effort behind it, so a gap is not an absence.
 
 ## What we recommend
 
@@ -156,5 +159,9 @@ of the 103 there are adults and 20 name no stage. An observation has no effort b
   below its dam). They show young of all three species living in channels of that size, at a flow the model does not know.
 - **Visits with no fished area are left out:** 24 above chinook's limit, 46 above coho's and 40 above steelhead's. They
   caught chinook 9 times, coho 18 times and steelhead never, so leaving them out hides nothing.
+- **Placement.** A visit is on the river its crew's stream code names, where the code can be checked: 14 of the chinook visits
+  above the limit, 43 of the coho and 12 of the steelhead. No code names another stream. The rest sit on the nearest stream, up
+  to 189 m away, so a few could be from a creek at its mouth. On the checked visits alone chinook were caught on 7 of 14, on 4
+  rivers, and coho on 34 of 43, on 8.
 - **Two flow loads.** The visits carry the flow of the published evidence build; the two rivers' ranges were read from the
   database's load of 2026-12-27. No limit falls inside either river's range near a record.
