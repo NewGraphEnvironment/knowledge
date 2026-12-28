@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.23.5
 
 - The tuning’s starting values for bull trout rearing are read against
   the literature and recorded with what each rests on
