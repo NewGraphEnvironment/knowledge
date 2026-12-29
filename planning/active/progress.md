@@ -116,6 +116,11 @@ mandate; the merge stays with me.
   on all but 0.04 % of visits with nothing set aside.
 - Guards patched in round 1: the match table's md5, the smoke pass's `ran_on`, the gate's md5 and evidence in `build_run.csv`, the pairing
   of rounded barriers. Next is round 2.
+- Round 2b (the claims, 282 sentences listed one by one): `review-round2b.md`, five wrong, the cutthroat page's fixed. Two hit round 1's own
+  fixes, so the loop ends only on an enumeration. Held until the code reviewer is done: the smoke pass hashes one file of the scorer
+  (take the tree id of all of `R/` instead, then rerun `STAGE=smoke` and `STAGE=tables`); `R/access_gate.R`'s "no barrier would lie below"
+  is "that barrier would not"; the input lists of both scripts (`walks.csv` and where the match table's md5 is; `build_run.csv`).
+- Round 2 (the code): running, `review-round2.md`.
 - Then: fix, commit as "Code-check round 1 fixes (#131)", the skill's round-file check, rounds 2 and 3 at least, the verdict
   (step 4b's block), `/planning-archive`, `/gh-pr-push` (body: `Closes #131`, `Bump: minor`), CI. The merge is the owner's.
 - After any change to `R/tune_run.R`, rerun `data-raw/bayesian_alignment_check.R`: `research/bayesian_alignment.md` pins its lines.
