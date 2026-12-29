@@ -132,3 +132,7 @@ mandate; the merge stays with me.
   the commit each cache was scored at (`WCT_rear_scored.csv`). So any change to code under `R/` means `STAGE=smoke` and four `STAGE=score` runs again.
 - `knw_link_barrier_dnstr()` has the same gap on main, so the published populations hold up to 5 empty visits above such a barrier (bull trout and
   chinook 5, coho 4, steelhead 3, grayling and cutthroat 0). It is not changed here: the published evidence would move. **To write into #491's body.**
+- After round 2's fixes: build, smoke gates, four readings rescored (6 to 11 min side by side) and tables rewritten. Every score, seed and nested check equals
+  the earlier caches'; access agrees with the barriers on every visit of the nine species, and the build now stops on one disagreement.
+- Round 3 is the enumeration: every route from a visit's own record to its `keep`, every input the stamps should cover, and every sentence changed since 2b
+  (c6ad7c8b).
