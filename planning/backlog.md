@@ -1230,18 +1230,13 @@ batch's comparison and move 77 (#530) before its write-up, an order of preferenc
 
 The flow reload this batch's evidence build needs settles #541's first task here (the 2026-12-28 pass). wet's build of
 2026-12-27 gives the balance's flow at the segment on 53,800 main-flow segments, the default flow on 20,497 of them. link's own
-move for the province-wide builds reloads the table before any of its builds reads wet, so this batch first checks what it
-finds: the `area_source` column is there, the table's comment names the load link's builds read, and the comment holds no
-`; subset`, since link's own script loads the annual pick alone and `0310` reads both sources. Where a check fails, it loads the
-table whole, every month and source. wet's loader refuses to load over a table without that column, so the load the published
-grades were made on, wet's of 2026-10-24 as the table's comment names it, is renamed aside, never dropped
-(`fwa_v1_segment_monthly_20261024`): link counts the old flow against the new, and wet replaces its published parts in place, so it
-cannot be fetched again. Where that load is already aside under that name, nothing is renamed, and a later load that fails a check
-(link's annual pick alone) is dropped and replaced, since wet still publishes it. The copy (29 GB) is deleted only on the owner's
-word. Where link's reload has already dropped the table and loaded it whole, as that issue's tasks say, every check passes and
-nothing is renamed: the 2026-10-24 load then survives only as link's side copy of its annual pick. After a reload
-`scripts/0326-review-grade.R` refuses that database and `scripts/0325-publish.R` refuses to publish the published grades, until a
-promotion, or, where the old load was renamed aside, until it has its name back. #162's change to the walk stops `0326` run
+move for the province-wide builds reloads the table first, before any of its builds reads wet (its issue on the reload), so this
+batch first checks what that reload left: the `area_source` column is there, the table's comment names the load link's builds
+read, and the comment holds no `; subset`, since link's own script loads the annual pick alone and `0310` reads both sources. Where
+a check fails, it loads the table whole, every month and source. Whether the load the published grades were made on (wet's of
+2026-10-24, which wet no longer publishes) is kept whole or only as link's side copy of its annual pick is the owner's to decide on
+link's issue, before its reload. After a reload `scripts/0326-review-grade.R` refuses that database and `scripts/0325-publish.R`
+refuses to publish the published grades, until a promotion. #162's change to the walk stops `0326` run
 from `main` in the same way. So #162 is the last of this move's waits to land: once link's builds are in, just before these runs.
 The reload also writes `discharge.wet_load`, which the single #239 waits for. 124 of the published evidence's 45,529 visits sit on
 one of the 20,497 segments (read 2026-12-28; the distances to a river that pass one were not counted).
@@ -2348,8 +2343,8 @@ script's note on areas off the main-flow tree and the file's row in `research/RE
 and its builds, and the table's scaled balance row follow. Two things about those segments are still wet's open work, their routed
 flow and whether the balance needs their own depth of runoff, and the file says so: either can move these figures again. The run needs HYDAT at the release the run record names (`HYDAT=`), an fwapg database, and wet
 installed from GitHub: 0.17.1, whose changed gauge snap was tried on the 31 gauges and gives the tracked flags. #541's other two
-tasks are settled outside this move: the count of visits is made (batch 46), and the reload is the retune's on the database it
-runs on and link's own issue's on every other, so nothing else is rerun here. The chinook window-flow research
+tasks are settled outside this move: the count of visits is made (batch 46), and the reload is link's own issue's, the retune
+checking what it left on the database it runs on (batch 46), so nothing else is rerun here. The chinook window-flow research
 (`data/tune/flow_window/`, `research/chinook_window_flow.md`) and the one-off checks under `data-raw/` that read the flow stay on the
 build they were measured on: no published table reads them (`0325`, `0330` and `knw_thresholds_table()` never read
 `data/tune/flow_window/`). The move is its own umbrella: one issue, no umbrella filed. Members: #541.

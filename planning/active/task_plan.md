@@ -22,14 +22,25 @@ each with its reason:
   early one would stop the review map's grades from being made again from it.
 - **link's move reloads first, so move 65 checks before it loads** (Plan review). link's province-wide builds need the new flow, and
   move 65 waits on those builds. link's own script loads a part of the table, which the evidence build cannot use.
-- **The old flow table is renamed aside, never dropped** (Plan review). The published grades were made on it, and wet replaces its
-  published files in place, so it cannot be fetched again. Deleting the copy (29 GB) waits for the owner's word.
+- **The old flow table: left to link's issue and the owner** (code-check rounds 1 to 4, 2026-12-28). The plan had it renamed aside,
+  never dropped. Four review rounds found the rename step short of link's own plan, which copies the annual pick to a side table and
+  drops the table, so the text was cut back to what the code verifies: the retune checks what link's reload left and loads whole where a
+  check fails. Whether the 2026-10-24 load is kept whole is open below and on link#687.
 - **#162 lands last of move 65's waits** (Plan review, the Blocker). The first draft had #162 and move 65 waiting on each other. It
   lands once link's builds are in, just before the retune's runs, as move 8's gate decided.
 - **#547 is a move and not a baselines track member.** Every member the track lists is closed, and #547 is one reading job
   that can start. A baseline value it would move is still the owner's to decide.
 - **#549 stays on its track.** The habitat-map track's claimed branch is already building it.
 - **The pass's edits are a script**, `planning/active/backlog_edits.py`, so they survive `main` moving before the go.
+
+## Open decisions
+
+1. **Keep the 2026-10-24 flow load whole when link reloads?** On the database holding the published build, the load the published
+   grades were made on holds every month and source, and wet no longer publishes it. link#687's tasks copy its annual pick to a side
+   table and drop the table; renaming it aside keeps all 29 GB. Asked on link#687; it decides nothing in this pass's file.
+   - (a) Recommended: rename it aside before link's reload, and delete it only on the owner's word later
+   - (b) link's side copy of the annual pick alone, as link#687's tasks say
+   - If not answered: link#687's tasks as written, (b)
 
 ## The report
 

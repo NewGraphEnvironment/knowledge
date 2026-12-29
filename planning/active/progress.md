@@ -121,3 +121,8 @@ mandate; the merge stays with me.
   drops the table after copying its annual pick, a state batch 46 did not name: now named in the file, #491 and #348 (nothing renamed,
   the old load survives only as that copy, refused until the promotion); link#687's knowledge section says its tasks drop and what a
   rename keeps instead; #541's "What changed" points at #348's steps
+- Code-check round 4 (an enumeration of the reload fact: ten table states, twelve copies): round 3's sentences held; four more gaps,
+  all in the reload paragraph, which had now been reworded twice. Cut back to the verified claims rather than reworded a third time:
+  the retune checks what link's reload left and loads whole where a check fails; 0326 and 0325 stay refused until a promotion. The
+  rename-aside step and its "name back" escape are gone from the file, #491, #348, #541 and link#687; #541 and batch 97 now say the
+  reload is link's. Whether the 2026-10-24 load is kept whole is an open decision for the owner (task_plan, link#687)
