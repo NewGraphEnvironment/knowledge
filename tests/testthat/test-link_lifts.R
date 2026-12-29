@@ -30,10 +30,12 @@ test_that("a lift meets its barrier within a metre, a user-definite barrier is n
   x <- knw_link_lifts(conn, pts, "WCT", sch, evidence = paste0(sch, ".zz_lift_ev"),
                       observations = paste0(sch, ".zz_lift_obs"))
   expect_identical(x$points$coded, c(TRUE, TRUE, FALSE))
-  d <- x$downstream
-  expect_equal(d$downstream_route_measure, c(500, 500))
-  expect_equal(d$barrier_measure, c(100.6, 200))
-  expect_equal(d$lift_measure, c(101, NA))   # the user-definite barrier's evidence row lifts nothing
+  expect_equal(x$lifted$downstream_route_measure, 500)
+  expect_equal(x$lifted$barrier_measure, 100.6)
+  expect_equal(x$lifted$lift_measure, 101)
+  # the user-definite barrier's evidence row lifts nothing
+  expect_equal(x$barred$downstream_route_measure, 500)
+  expect_identical(x$barred$n_unlifted, 1L)
   expect_identical(x$evidence$evidence_key, "a")
   expect_equal(x$evidence$lift_measure, 101)
   expect_identical(x$records$fshclctn_id, 77L)
@@ -44,7 +46,8 @@ test_that("a lift meets its barrier within a metre, a user-definite barrier is n
   # two species at once
   x2 <- knw_link_lifts(conn, pts, c("WCT", "CH"), sch, evidence = paste0(sch, ".zz_lift_ev"),
                        observations = paste0(sch, ".zz_lift_obs"))
-  expect_equal(sum(x2$downstream$species_code == "CH"), 2)
+  expect_equal(x2$lifted$species_code, c("CH", "WCT"))
+  expect_equal(x2$barred$species_code, c("CH", "WCT"))
   # a record the bcfishobs table lacks cannot be told from the visit's own
   ex("DELETE FROM zz_lift_obs WHERE observation_key = 'a'")
   expect_error(knw_link_lifts(conn, pts, "WCT", sch, evidence = paste0(sch, ".zz_lift_ev"),

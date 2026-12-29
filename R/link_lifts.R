@@ -24,11 +24,12 @@
 #' @param observations `character(1)` the bcfishobs table the evidence's record
 #'   keys are looked up in, `schema.table`.
 #' @param natural `character` the barrier sources that count as natural.
-#' @return A list of four tibbles: `points`, the distinct points with `coded`;
-#'   `downstream`, one row per point, species, natural barrier downstream
-#'   (`barrier_blue_line_key`, `barrier_measure`, `barrier_source`) and lifted
-#'   position it meets (`lift_measure`, `NA` for a barrier not lifted);
-#'   `evidence`, one row per lifted position, species, rule and record
+#' @return A list of five tibbles: `points`, the distinct points with `coded`;
+#'   `barred`, one row per point and species with a natural barrier downstream
+#'   that is not lifted, and how many (`n_unlifted`); `lifted`, one row per point,
+#'   species, lifted barrier downstream (`barrier_blue_line_key`,
+#'   `barrier_measure`, `barrier_source`) and lifted position it meets
+#'   (`lift_measure`); `evidence`, one row per lifted position, species, rule and record
 #'   (`lift_blue_line_key`, `lift_measure`, `species_code`, `lift_rule`,
 #'   `observation_threshold`, `evidence`, `evidence_key`); and `records`, one row
 #'   per fish record in `evidence` (`evidence_key`, `fshclctn_id`,
@@ -39,7 +40,7 @@
 #' conn <- DBI::dbConnect(RPostgres::Postgres())
 #' pts <- data.frame(blue_line_key = 356570348, downstream_route_measure = 1520,
 #'                   wscode = "300.625474.584724", localcode = "300.625474.584724.100000")
-#' knw_link_lifts(conn, pts, "WCT", "fresh_default")$downstream
+#' knw_link_lifts(conn, pts, "WCT", "fresh_default")$lifted
 #' }
 knw_link_lifts <- function(conn, pts, species, schema, evidence = paste0(schema, ".barrier_override_evidence"),
                            observations = "bcfishobs.observations",
@@ -90,9 +91,11 @@ knw_link_lifts <- function(conn, pts, species, schema, evidence = paste0(schema,
       ON p.species_code = d.species_code AND p.blue_line_key = d.blue_line_key
      AND abs(p.downstream_route_measure - d.downstream_route_measure) < 1
      AND d.barrier_source <> 'USER_DEFINITE'", tmps[3], tmps[1], schema, in_list(natural), in_list(species), tmps[2]))
-  dn <- DBI::dbGetQuery(conn, paste("SELECT * FROM", tmps[3],
+  dn <- DBI::dbGetQuery(conn, paste("SELECT * FROM", tmps[3], "WHERE lift_measure IS NOT NULL",
                                     "ORDER BY pt, species_code, blue_line_key, downstream_route_measure,",
                                     "barrier_source, lift_measure"))
+  bar <- DBI::dbGetQuery(conn, paste("SELECT pt, species_code, count(*)::int AS n_unlifted FROM", tmps[3],
+                                     "WHERE lift_measure IS NULL GROUP BY 1, 2 ORDER BY 1, 2"))
   ev <- DBI::dbGetQuery(conn, sprintf("
     SELECT DISTINCT e.blue_line_key, e.downstream_route_measure, e.species_code, e.lift_rule, e.observation_threshold,
            e.evidence, e.evidence_key
@@ -115,7 +118,12 @@ knw_link_lifts <- function(conn, pts, species, schema, evidence = paste0(schema,
   i <- match(dn$pt, keys$pt)
   list(
     points = tibble::as_tibble(keys[, c("blue_line_key", "downstream_route_measure", "coded")]),
-    downstream = tibble::tibble(
+    barred = tibble::tibble(
+      blue_line_key = keys$blue_line_key[match(bar$pt, keys$pt)],
+      downstream_route_measure = keys$downstream_route_measure[match(bar$pt, keys$pt)],
+      species_code = bar$species_code, n_unlifted = bar$n_unlifted
+    ),
+    lifted = tibble::tibble(
       blue_line_key = keys$blue_line_key[i], downstream_route_measure = keys$downstream_route_measure[i],
       species_code = dn$species_code, barrier_blue_line_key = as.numeric(dn$blue_line_key),
       barrier_measure = dn$downstream_route_measure, barrier_source = dn$barrier_source,

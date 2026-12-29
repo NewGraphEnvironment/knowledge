@@ -34,11 +34,12 @@ keys are looked up in, \code{schema.table}.}
 \item{natural}{\code{character} the barrier sources that count as natural.}
 }
 \value{
-A list of four tibbles: \code{points}, the distinct points with \code{coded};
-\code{downstream}, one row per point, species, natural barrier downstream
-(\code{barrier_blue_line_key}, \code{barrier_measure}, \code{barrier_source}) and lifted
-position it meets (\code{lift_measure}, \code{NA} for a barrier not lifted);
-\code{evidence}, one row per lifted position, species, rule and record
+A list of five tibbles: \code{points}, the distinct points with \code{coded};
+\code{barred}, one row per point and species with a natural barrier downstream
+that is not lifted, and how many (\code{n_unlifted}); \code{lifted}, one row per point,
+species, lifted barrier downstream (\code{barrier_blue_line_key},
+\code{barrier_measure}, \code{barrier_source}) and lifted position it meets
+(\code{lift_measure}); \code{evidence}, one row per lifted position, species, rule and record
 (\code{lift_blue_line_key}, \code{lift_measure}, \code{species_code}, \code{lift_rule},
 \code{observation_threshold}, \code{evidence}, \code{evidence_key}); and \code{records}, one row
 per fish record in \code{evidence} (\code{evidence_key}, \code{fshclctn_id},
@@ -64,6 +65,6 @@ lifted positions that way; each is returned.
 conn <- DBI::dbConnect(RPostgres::Postgres())
 pts <- data.frame(blue_line_key = 356570348, downstream_route_measure = 1520,
                   wscode = "300.625474.584724", localcode = "300.625474.584724.100000")
-knw_link_lifts(conn, pts, "WCT", "fresh_default")$downstream
+knw_link_lifts(conn, pts, "WCT", "fresh_default")$lifted
 }
 }

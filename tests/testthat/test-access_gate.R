@@ -38,7 +38,8 @@ gate_case <- function(visits, barriers, rules = data.frame(lift_rule = "own", th
   v <- data.frame(site_visit = visits$site_visit, date = visits$date, blue_line_key = 10,
                   downstream_route_measure = visits$m, access_wct = ifelse(visits$m %in% shut, 0L, 1L))
   list(visits = v, lifts = list(points = data.frame(blue_line_key = 10, downstream_route_measure = unique(visits$m),
-                                                    coded = TRUE), downstream = dn, evidence = ev, records = rec))
+                                                    coded = TRUE), barred = dn[is.na(dn$lift_measure), ],
+                               lifted = dn[!is.na(dn$lift_measure), ], evidence = ev, records = rec))
 }
 gate_of <- function(case, ...) knw_access_gate(case$visits, case$lifts, "WCT", ...)
 why_of <- function(case, ...) stats::setNames(gate_of(case, ...)$why, case$visits$site_visit)
@@ -152,7 +153,7 @@ test_that("every lifted barrier downstream has to stand", {
 
 test_that("a barrier meeting two lifted positions stands when either does", {
   x <- gate_case(vis("1_1_1", 5000, TRUE), falls)
-  x$lifts$downstream <- rbind(x$lifts$downstream, transform(x$lifts$downstream, lift_measure = 101))
+  x$lifts$lifted <- rbind(x$lifts$lifted, transform(x$lifts$lifted, lift_measure = 101))
   x$lifts$evidence <- rbind(x$lifts$evidence, transform(x$lifts$evidence, lift_measure = 101, evidence_key = "other"))
   x$lifts$records <- rbind(x$lifts$records, transform(x$lifts$records, evidence_key = "other", fshclctn_id = 9,
                                                       observation_date = as.Date("1999-01-01")))
@@ -170,7 +171,7 @@ test_that("confirmed habitat lifts a barrier for a visit on its own", {
 
 test_that("access open with a barrier the evidence does not lift is no_evidence, and so is a point with no codes", {
   x <- gate_case(vis("1_1_1", 5000, TRUE), falls)
-  x$lifts$downstream$lift_measure <- NA_real_
+  x$lifts$barred <- x$lifts$lifted
   expect_identical(unname(why_of(x)), "no_evidence")
   expect_false(gate_of(x)$keep)
   x <- gate_case(vis("1_1_1", 5000, FALSE), data.frame(m = 100.4, source = "USER_DEFINITE"))

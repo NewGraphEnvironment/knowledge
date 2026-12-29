@@ -192,17 +192,36 @@ main <- function() {
   DBI::dbWriteTable(conn, DBI::Id(schema = scratch, table = "pts"),
                     as.data.frame(filter(pts, !is.na(wscode), !is.na(localcode))))
   sp_sql <- paste0("'", species, "'", collapse = ", ")
+  # the walk over the schema's 7 million barriers is made once, in slices of the points on connections of their own;
+  # what lies below a visit is kept as the scratch schema's `barriers`, which the lifts and the gate then read
+  invisible(DBI::dbExecute(conn, sprintf("CREATE TABLE %s.barriers (id_barrier text, barrier_source text,
+    blocks_species text[], blue_line_key integer, downstream_route_measure double precision, wscode_ltree ltree,
+    localcode_ltree ltree)", scratch)))
+  cl <- parallel::makePSOCKcluster(workers)
+  on.exit(parallel::stopCluster(cl), add = TRUE)
+  invisible(parallel::clusterApply(cl, seq_len(workers), function(i, n, scratch, schema) {
+    cn <- DBI::dbConnect(RPostgres::Postgres(), bigint = "numeric")
+    on.exit(DBI::dbDisconnect(cn))
+    DBI::dbExecute(cn, sprintf("
+      INSERT INTO %1$s.barriers
+      SELECT DISTINCT b.id_barrier, b.barrier_source, b.blocks_species::text[], b.blue_line_key,
+             b.downstream_route_measure, b.wscode_ltree, b.localcode_ltree
+      FROM (SELECT * FROM %1$s.pts WHERE mod(blue_line_key::bigint, %3$d) = %4$d) t
+      JOIN %2$s.barriers b ON b.wscode_ltree @> t.wscode::ltree
+       AND b.barrier_source IN ('GRADIENT', 'FALLS', 'SUBSURFACE_FLOW', 'USER_DEFINITE')
+       AND fwa_downstream(t.blue_line_key::integer, t.downstream_route_measure, t.wscode::ltree, t.localcode::ltree,
+                          b.blue_line_key::integer, b.downstream_route_measure, b.wscode_ltree, b.localcode_ltree)",
+      scratch, schema, n, i - 1L))
+  }, n = workers, scratch = scratch, schema = schema))
+  invisible(DBI::dbExecute(conn, sprintf("CREATE INDEX ON %s.barriers USING gist (wscode_ltree)", scratch)))
+  invisible(DBI::dbExecute(conn, sprintf("CREATE INDEX ON %s.barriers (blue_line_key, downstream_route_measure)", scratch)))
+  invisible(DBI::dbExecute(conn, sprintf("ANALYZE %s.barriers", scratch)))
   invisible(DBI::dbExecute(conn, sprintf("
     CREATE TABLE %1$s.below AS
     SELECT DISTINCT s.species_code, b.blue_line_key, round(b.downstream_route_measure) AS downstream_route_measure,
            b.wscode_ltree, b.localcode_ltree, 'blocked'::text AS label
-    FROM %1$s.pts t
-    JOIN %2$s.barriers b ON b.wscode_ltree @> t.wscode::ltree
-     AND b.barrier_source IN ('GRADIENT', 'FALLS', 'SUBSURFACE_FLOW')
-     AND fwa_downstream(t.blue_line_key::integer, t.downstream_route_measure, t.wscode::ltree, t.localcode::ltree,
-                        b.blue_line_key::integer, b.downstream_route_measure, b.wscode_ltree, b.localcode_ltree)
-    CROSS JOIN LATERAL unnest(b.blocks_species::text[]) s (species_code)
-    WHERE s.species_code IN (%3$s)", scratch, schema, sp_sql)))
+    FROM %1$s.barriers b CROSS JOIN LATERAL unnest(b.blocks_species) s (species_code)
+    WHERE b.barrier_source <> 'USER_DEFINITE' AND s.species_code IN (%2$s)", scratch, sp_sql)))
   for (sp in species) {
     invisible(DBI::dbExecute(conn, sprintf("CREATE TABLE %1$s.b_%2$s AS SELECT blue_line_key, downstream_route_measure,
       wscode_ltree, localcode_ltree, label FROM %1$s.below WHERE species_code = '%3$s'", scratch, tolower(sp), sp)))
@@ -210,8 +229,6 @@ main <- function() {
   say("Barriers below a visit made. %.1f min.", mins())
 
   # ---- the lifts and what each rests on, by link's own function ----
-  cl <- parallel::makePSOCKcluster(min(workers, length(species)))
-  on.exit(parallel::stopCluster(cl), add = TRUE)
   made <- parallel::clusterApplyLB(cl, species, function(sp, lib, scratch, params) {
     .libPaths(c(lib, .libPaths()))
     loadNamespace("link", lib.loc = lib)
@@ -252,12 +269,28 @@ main <- function() {
     GROUP BY 1 ORDER BY 1", scratch, schema))
   say("Lifts of the barriers tested, made here against the published build's:")
   say_table(both)
+  extra <- DBI::dbGetQuery(conn, sprintf("
+    SELECT m.species_code, m.blue_line_key, m.downstream_route_measure AS measure,
+           (SELECT string_agg(DISTINCT p.watershed_group_code, ';') FROM %2$s.barriers p
+             WHERE p.blue_line_key = m.blue_line_key AND abs(p.downstream_route_measure - m.downstream_route_measure) < 1) AS barrier_wsg,
+           (SELECT min(abs(p.downstream_route_measure - m.downstream_route_measure)) FROM %2$s.barrier_overrides p
+             WHERE p.species_code = m.species_code AND p.blue_line_key = m.blue_line_key) AS nearest_published_m,
+           count(DISTINCT e.evidence_key)::int AS records, string_agg(DISTINCT e.evidence_key, ';') AS keys,
+           string_agg(DISTINCT e.evidence_wsg, ';') AS record_wsg, string_agg(DISTINCT e.evidence, ';') AS evidence
+    FROM %1$s.barrier_overrides m
+    JOIN %1$s.barrier_override_evidence e USING (species_code, blue_line_key, downstream_route_measure)
+    WHERE NOT EXISTS (SELECT 1 FROM %2$s.barrier_overrides p WHERE p.species_code = m.species_code
+       AND p.blue_line_key = m.blue_line_key AND p.downstream_route_measure = m.downstream_route_measure)
+    GROUP BY 1, 2, 3 ORDER BY 1, 2, 3", scratch, schema))
+  if (nrow(extra)) {
+    say("Lifts made here that the published build lacks:")
+    say_table(mutate(extra, keys = substr(keys, 1, 60)))
+  }
 
   # ---- the gate ----
-  lifts <- knw_link_lifts(conn, pts, species, schema, evidence = paste0(scratch, ".barrier_override_evidence"),
-                          observations = paste0(scratch, ".observations_province"))
-  say("Read %d point, species and barrier rows and %d evidence rows on %d records. %.1f min.", nrow(lifts$downstream),
-      nrow(lifts$evidence), nrow(lifts$records), mins())
+  lifts <- knw_link_lifts(conn, pts, species, scratch, observations = paste0(scratch, ".observations_province"))
+  say("Read %d point, species and lifted barrier rows and %d evidence rows on %d records. %.1f min.",
+      nrow(lifts$lifted), nrow(lifts$evidence), nrow(lifts$records), mins())
   repeats <- read_csv("data/fdis_repeat_surveys.csv", show_col_types = FALSE, col_types = cols(.default = "c"))
   gate <- lapply(c(trip = "trip", day = "day"), function(how) {
     knw_access_gate(vl, lifts, species, independent = how, repeats = repeats)
@@ -278,10 +311,10 @@ checks <- bind_rows(lapply(species, function(sp) {
   g <- r$gate$trip[r$gate$trip$species_code == sp, ]
   acc <- acc_of(sp)
   in_net <- !is.na(acc) & acc != -9 & !is.na(vl$wscode) & !is.na(vl$localcode)
-  dn <- r$lifts$downstream[r$lifts$downstream$species_code == sp, ]
-  key <- paste(vl$blue_line_key, vl$downstream_route_measure)
-  any_dn <- key %in% paste(dn$blue_line_key, dn$downstream_route_measure)
-  bar <- key %in% paste(dn$blue_line_key, dn$downstream_route_measure)[is.na(dn$lift_measure)]
+  at <- function(x) paste(vl$blue_line_key, vl$downstream_route_measure) %in%
+    with(x[x$species_code == sp, ], paste(blue_line_key, downstream_route_measure))
+  bar <- at(r$lifts$barred)
+  any_dn <- bar | at(r$lifts$lifted)
   caught <- vl$site_visit %in% vs$site_visit[vs$species_code == sp & vs$present]
   tibble(species_code = sp, visits = sum(in_net),
          open_but_barred = sum(in_net & acc > 0 & bar), shut_but_lifted = sum(in_net & acc <= 0 & any_dn & !bar),
@@ -374,7 +407,7 @@ lifts_tab <- bind_rows(lapply(species, function(sp) {
   g <- r$gate$trip[r$gate$trip$species_code == sp & r$gate$trip$why == "lifted_independent", ]
   p <- .tune_population(base, vs, sp, "rear", gate = r$gate$trip[r$gate$trip$species_code == sp, ])$d
   p <- p[p$site_visit %in% g$site_visit, ]
-  dn <- r$lifts$downstream |> filter(species_code == sp, !is.na(lift_measure)) |>
+  dn <- r$lifts$lifted |> filter(species_code == sp) |>
     inner_join(lift_kind |> filter(species_code == sp) |> select(-species_code),
                by = c(barrier_blue_line_key = "lift_blue_line_key", "lift_measure"))
   key_p <- paste(p$blue_line_key, p$downstream_route_measure)

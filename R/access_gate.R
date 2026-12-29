@@ -43,9 +43,10 @@
 #' # one falls downstream of both, lifted by the record the first visit became
 #' lifts <- list(
 #'   points = data.frame(blue_line_key = 10, downstream_route_measure = c(500, 900), coded = TRUE),
-#'   downstream = data.frame(blue_line_key = 10, downstream_route_measure = c(500, 900), species_code = "WCT",
-#'                           barrier_blue_line_key = 10, barrier_measure = 100.2, barrier_source = "FALLS",
-#'                           lift_measure = 100),
+#'   barred = data.frame(blue_line_key = numeric(), downstream_route_measure = numeric(), species_code = character()),
+#'   lifted = data.frame(blue_line_key = 10, downstream_route_measure = c(500, 900), species_code = "WCT",
+#'                       barrier_blue_line_key = 10, barrier_measure = 100.2, barrier_source = "FALLS",
+#'                       lift_measure = 100),
 #'   evidence = data.frame(lift_blue_line_key = 10, lift_measure = 100, species_code = "WCT", lift_rule = "own",
 #'                         observation_threshold = 1, evidence = "observation", evidence_key = "a"),
 #'   records = data.frame(evidence_key = "a", fshclctn_id = 1, observation_date = as.Date("2005-08-01"),
@@ -59,7 +60,7 @@ knw_access_gate <- function(visits, lifts, species, independent = c("trip", "day
   chk::check_names(visits, c("site_visit", "date", "blue_line_key", "downstream_route_measure",
                              paste0("access_", tolower(species))))
   chk::chk_list(lifts)
-  chk::chk_subset(c("points", "downstream", "evidence", "records"), names(lifts))
+  chk::chk_subset(c("points", "barred", "lifted", "evidence", "records"), names(lifts))
   chk::chk_number(near_m)
   if (anyDuplicated(visits$site_visit)) stop("a site_visit appears twice in visits", call. = FALSE)
   pt_key <- function(x) paste(as.numeric(x$blue_line_key), as.numeric(x$downstream_route_measure))
@@ -73,16 +74,15 @@ knw_access_gate <- function(visits, lifts, species, independent = c("trip", "day
   own <- .access_own(v, lifts$records, independent, near_m, repeats)
   dplyr::bind_rows(lapply(species, function(sp) {
     acc <- visits[[paste0("access_", tolower(sp))]]
-    dn <- lifts$downstream[lifts$downstream$species_code == sp, , drop = FALSE]
+    dn <- lifts$lifted[lifts$lifted$species_code == sp, , drop = FALSE]
     dn <- data.frame(pt = pt_key(dn), barrier = paste(dn$barrier_blue_line_key, dn$barrier_measure, dn$barrier_source),
-                     pos = ifelse(is.na(dn$lift_measure), NA, paste(dn$barrier_blue_line_key, dn$lift_measure)),
-                     stringsAsFactors = FALSE)
-    n_lifted <- tapply(dn$barrier[!is.na(dn$pos)], dn$pt[!is.na(dn$pos)], function(x) length(unique(x)))
+                     pos = paste(dn$barrier_blue_line_key, dn$lift_measure), stringsAsFactors = FALSE)
+    n_lifted <- tapply(dn$barrier, dn$pt, function(x) length(unique(x)))
     n_lifted <- unname(as.integer(n_lifted[v$pt]))
     n_lifted[is.na(n_lifted)] <- 0L
-    unlifted <- v$pt %in% dn$pt[is.na(dn$pos)]
-    own_only <- v$row %in% .access_own_only(v, dn[!is.na(dn$pos), , drop = FALSE],
-                                            lifts$evidence[lifts$evidence$species_code == sp, , drop = FALSE], own)
+    unlifted <- v$pt %in% pt_key(lifts$barred[lifts$barred$species_code == sp, , drop = FALSE])
+    own_only <- v$row %in% .access_own_only(v, dn, lifts$evidence[lifts$evidence$species_code == sp, , drop = FALSE],
+                                            own)
     why <- ifelse(is.na(acc) | acc <= 0, "blocked",
                   ifelse(!coded | unlifted, "no_evidence",
                          ifelse(n_lifted == 0L, "open", ifelse(own_only, "lifted_own_only", "lifted_independent"))))

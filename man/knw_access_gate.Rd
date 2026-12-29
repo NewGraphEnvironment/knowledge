@@ -66,9 +66,10 @@ visits <- data.frame(site_visit = c("1_1_1", "2_1_1"), date = as.Date("2005-08-0
 # one falls downstream of both, lifted by the record the first visit became
 lifts <- list(
   points = data.frame(blue_line_key = 10, downstream_route_measure = c(500, 900), coded = TRUE),
-  downstream = data.frame(blue_line_key = 10, downstream_route_measure = c(500, 900), species_code = "WCT",
-                          barrier_blue_line_key = 10, barrier_measure = 100.2, barrier_source = "FALLS",
-                          lift_measure = 100),
+  barred = data.frame(blue_line_key = numeric(), downstream_route_measure = numeric(), species_code = character()),
+  lifted = data.frame(blue_line_key = 10, downstream_route_measure = c(500, 900), species_code = "WCT",
+                      barrier_blue_line_key = 10, barrier_measure = 100.2, barrier_source = "FALLS",
+                      lift_measure = 100),
   evidence = data.frame(lift_blue_line_key = 10, lift_measure = 100, species_code = "WCT", lift_rule = "own",
                         observation_threshold = 1, evidence = "observation", evidence_key = "a"),
   records = data.frame(evidence_key = "a", fshclctn_id = 1, observation_date = as.Date("2005-08-01"),
