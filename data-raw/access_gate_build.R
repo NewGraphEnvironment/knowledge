@@ -24,7 +24,7 @@
 #     barrier's foot sits on the segment that starts at the barrier, so it is judged a metre above the segment's start and
 #     has that barrier below it (`at_foot`).
 #   - THE BUILD'S ACCESS IS HELD TO THE BARRIERS LEFT: a visit where access is open and a barrier below is not lifted, or
-#     where it is shut with none left, is a disagreement, and over 1 % of a species' visits stops the script.
+#     where it is shut with none left, is a disagreement, and one stops the script.
 #   - THE PUBLISHED POPULATIONS COME BACK: today's drop equals the published summary for every fitted key, or it stops.
 #
 # INPUT:  EVIDENCE_DIR/{visits_link,visits_species,walks}.csv, the published evidence (md5s in
@@ -58,7 +58,6 @@ lib_dir <- Sys.getenv("LIB_DIR", file.path(tempdir(), "lib"))
 workers <- as.integer(Sys.getenv("WORKERS", "4"))
 out_dir <- "data/tune/access_gate"
 log_file <- Sys.getenv("LOG")
-disagree_max <- 0.01
 gates <- c("drop", "access", "day", "trip")
 grad_breaks <- c(-Inf, 0.03, 0.0549, 0.0849, 0.11, 0.15, 0.20, Inf)
 grad_labels <- c("0-3", "3-5.49", "5.49-8.49", "8.49-11", "11-15", "15-20", "20+")
@@ -468,8 +467,8 @@ say("Cutthroat's gate on %d visits in range: %s.", nrow(wct),
     paste(names(table(wct$why)), table(wct$why), collapse = ", "))
 
 # ---- the stops -------------------------------------------------------------------
-bad <- checks$species_code[checks$disagree_share > disagree_max]
-if (length(bad)) stop("the barriers left disagree with the build's access on over 1 % of visits: ", paste(bad, collapse = ", "), call. = FALSE)
+bad <- checks$species_code[checks$disagree_share > 0]
+if (length(bad)) stop("the barriers left disagree with the build's access: ", paste(bad, collapse = ", "), call. = FALSE)
 
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 w <- function(x, f) write_csv(x, file.path(out_dir, f), na = "")
