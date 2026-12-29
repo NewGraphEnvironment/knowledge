@@ -131,8 +131,11 @@ mandate; the merge stays with me.
   build), and a smoke pass or a score cache is now held to an md5 of all the code, evidence, visits and gate behind it (`ran_on`), with
   the commit each cache was scored at (`WCT_rear_scored.csv`). So any change to code under `R/` means `STAGE=smoke` and four `STAGE=score` runs again.
 - `knw_link_barrier_dnstr()` has the same gap on main, so the published populations hold up to 5 empty visits above such a barrier (bull trout and
-  chinook 5, coho 4, steelhead 3, grayling and cutthroat 0). It is not changed here: the published evidence would move. **To write into #491's body.**
+  chinook 5, coho 4, steelhead 3, grayling and cutthroat 0). It is not changed here: the published evidence would move. Written into #491's body.
 - After round 2's fixes: build, smoke gates, four readings rescored (6 to 11 min side by side) and tables rewritten. Every score, seed and nested check equals
   the earlier caches'; access agrees with the barriers on every visit of the nine species, and the build now stops on one disagreement.
 - Round 3 is the enumeration: every route from a visit's own record to its `keep`, every input the stamps should cover, and every sentence changed since 2b
   (c6ad7c8b).
+- Round 3b (348 claims listed one by one, all 267 numbers of the page among them): `review-round3b.md`, 7 findings; the pages' are fixed. Held until the code
+  reviewer is done, to rescore once: hash `thr`, `thr_tuned`, R and mgcv into `ran_on`; both `INPUT` lists (the ledger, `checks.csv`); `R/link_lifts.R:18-19`
+  ("is not looked up") and its line 81, two characters too long.
