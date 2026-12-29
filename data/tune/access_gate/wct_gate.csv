@@ -2213,7 +2213,7 @@ site_visit,species_code,keep,why,n_lifted,keep_day
 12069_7_1,WCT,TRUE,lifted_independent,2,TRUE
 12070_8_1,WCT,TRUE,lifted_independent,2,TRUE
 12071_9_1,WCT,TRUE,lifted_independent,2,TRUE
-12072_1_1,WCT,TRUE,lifted_independent,2,TRUE
+12072_1_1,WCT,TRUE,lifted_independent,3,TRUE
 12073_2_1,WCT,TRUE,lifted_independent,3,TRUE
 120774_1_1,WCT,FALSE,blocked,0,FALSE
 120775_1_1,WCT,FALSE,blocked,0,FALSE
@@ -6153,7 +6153,7 @@ site_visit,species_code,keep,why,n_lifted,keep_day
 43026_25_1,WCT,FALSE,blocked,0,FALSE
 43027_1_1,WCT,TRUE,lifted_independent,1,TRUE
 43028_2_1,WCT,TRUE,lifted_independent,1,TRUE
-43029_3_1,WCT,TRUE,lifted_independent,16,TRUE
+43029_3_1,WCT,TRUE,lifted_independent,17,TRUE
 43030_4_1,WCT,FALSE,lifted_own_only,28,FALSE
 43031_7_1,WCT,TRUE,open,0,TRUE
 43032_8_1,WCT,TRUE,lifted_independent,1,TRUE
@@ -8773,7 +8773,7 @@ site_visit,species_code,keep,why,n_lifted,keep_day
 88604_6_1,WCT,TRUE,lifted_independent,3,TRUE
 88604_7_1,WCT,TRUE,lifted_independent,3,TRUE
 88605_8_1,WCT,TRUE,lifted_independent,3,TRUE
-88609_2_1,WCT,TRUE,open,0,TRUE
+88609_2_1,WCT,TRUE,lifted_independent,1,TRUE
 88610_1_1,WCT,FALSE,blocked,1,FALSE
 89523_1_1,WCT,TRUE,open,0,TRUE
 89524_1_1,WCT,FALSE,blocked,2,FALSE
