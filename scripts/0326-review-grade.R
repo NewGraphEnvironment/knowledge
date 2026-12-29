@@ -5,22 +5,24 @@
 #
 # WHY / DESIGN NOTES:
 #   - THE PUBLISHED CURVES, NOT A NEW TUNING. A key needs five groups with fish and without to be tuned, and the review
-#     draws four. The curves were fitted on the slope of link's minimal-network segments, and this build carries that
-#     slope: link stores each full segment's minimal parent's gradient in the segment's own `gradient` (token
-#     grad-parent), so the segments are read as they stand.
-#   - THE PUBLISHED SCALE. A grade is the rate over the 95th percentile of the rates in all a species' groups. Four
+#     draws five, of which only bull trout is modelled in all. The curves were fitted on the slope of link's
+#     minimal-network segments, and this build carries that slope: link stores each full segment's minimal parent's
+#     gradient in the segment's own `gradient` (token grad-parent), so the segments are read as they stand.
+#   - THE PUBLISHED SCALE. A grade is the rate over the 95th percentile of the rates in all a species' groups. A few
 #     groups would set another, so each key is graded on the published run's own reference (data/tune/grade_reference.csv,
 #     data-raw/grade_reference.R).
 #   - EVERY SEGMENT IS KEPT, graded or not, with why a grade is missing (`no_grade`): withheld, not_accessible,
 #     no_gradient or no_size, the first that holds. Rows are keyed as link's habitat export keys them, by position on the Freshwater Atlas
 #     line, since link's segment ids change from build to build. A key whose grades are withheld (coho rearing: its
-#     curve predicts no better than no rule) has its rows, all ungraded.
+#     curve predicts no better than no rule) has its rows, all ungraded. So has westslope cutthroat rearing, whose rule
+#     was tuned on six groups, too few to adopt.
 #   - THE KEY TABLE says, for all seven species, the status (tuned, underpowered, no response, no stream rule) and what
 #     link draws (published, part, default) with the difference in words. It is worked out from the thresholds the build
-#     logged, never typed: at link 5c875557 link draws four tuned rules whole (the rearing of bull trout, chinook, coho
-#     and steelhead). link's `default` sizes the first four groups by channel
-#     width and the tuned build by flow, so a key on `default`'s thresholds does not draw `default`'s own lines there,
-#     but for sockeye rearing, which both draw in lakes alone; the words say which.
+#     logged, never typed. link's review bundle (default_tuned_review) draws four tuned rules whole (the rearing of bull
+#     trout, chinook, coho and steelhead) and one underpowered rule, westslope cutthroat rearing's, whole so that it can
+#     be looked at; an underpowered key draws its published rule or `default`'s, and any other is refused. link's
+#     `default` sizes these groups by channel width and the tuned build by flow, so a key on `default`'s thresholds does
+#     not draw `default`'s own lines there, but for sockeye rearing, which both draw in lakes alone; the words say which.
 #   - REFUSED before any grade: a schema that is not link's CONFIG, finished by one run at one clean commit for exactly
 #     WSG; another flow load or walk than the published grades'; a curve file that is not the
 #     one the run archived; a dirty tree;
@@ -46,16 +48,17 @@
 # RUN:    Rscript scripts/0326-review-grade.R                   (from the repo root, on the database's host)
 #         PUBLISH=TRUE Rscript scripts/0326-review-grade.R      (uploads a set that passed its checks,
 #                                                                 replacing the last build's)
-#         SCHEMA= CONFIG= (default fresh_default_tuned_parent, default_tuned_parent), WSG=MORR,BULK,PINE,SETN, WORKERS=4
+#         SCHEMA= CONFIG= (default fresh_default_tuned_review, default_tuned_review), WSG=MORR,BULK,PINE,SETN,ELKR,
+#         WORKERS=4
 # ---------------------------------------------------------------------------
 pkgload::load_all(quiet = TRUE, helpers = FALSE)
 options(warn = 1)
 t0 <- Sys.time()
 
 publish <- .knw_env_flag("PUBLISH")
-config <- Sys.getenv("CONFIG", "default_tuned_parent")
-schema <- Sys.getenv("SCHEMA", "fresh_default_tuned_parent")
-wsg <- strsplit(Sys.getenv("WSG", "MORR,BULK,PINE,SETN"), ",", fixed = TRUE)[[1]]
+config <- Sys.getenv("CONFIG", "default_tuned_review")
+schema <- Sys.getenv("SCHEMA", "fresh_default_tuned_review")
+wsg <- strsplit(Sys.getenv("WSG", "MORR,BULK,PINE,SETN,ELKR"), ",", fixed = TRUE)[[1]]
 workers <- as.integer(Sys.getenv("WORKERS", "4"))
 link_repo <- Sys.getenv("LINK_REPO", "../link")
 path_log <- Sys.getenv("LOG")
