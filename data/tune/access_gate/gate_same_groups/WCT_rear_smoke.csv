@@ -1,9 +1,9 @@
 reading,ran_on,check,value,limit,pass,table,role,rule,dev_heldout,ddev_null,n_clamp,dev_visit_max,converged,coef_max,coef_max_term,coef_max_fold
-gate_same_groups,64ddbbac089e0a475e023db5c4b2d818,null_ratio,1.053815672609878,1.25,TRUE,checks,,,,,,,,,,
-gate_same_groups,64ddbbac089e0a475e023db5c4b2d818,clamp,0,0,TRUE,checks,,,,,,,,,,
-gate_same_groups,64ddbbac089e0a475e023db5c4b2d818,behind_null,1.0965535690629622,2578.644749744513,TRUE,checks,,,,,,,,,,
-gate_same_groups,64ddbbac089e0a475e023db5c4b2d818,coef,0.9365457476181387,5,TRUE,checks,,,,,,,,,,
-gate_same_groups,64ddbbac089e0a475e023db5c4b2d818,,,,,rules,no_rule,none,2578.644749744513,0,0,6.241724470121458,TRUE,0.35503074908898846,era2005on,3
-gate_same_groups,64ddbbac089e0a475e023db5c4b2d818,,,,,rules,default,width>=1.5|g<=0.0849|none,2579.741303313576,1.0965535690629622,0,6.9719434263486635,TRUE,0.7645760217324556,rule,4
-gate_same_groups,64ddbbac089e0a475e023db5c4b2d818,,,,,rules,link_tuned,mad>=0.03|g<=0.0849|none,2571.0089214898885,-7.635828254624357,0,6.973722145574687,TRUE,0.8287352127853597,rule,4
-gate_same_groups,64ddbbac089e0a475e023db5c4b2d818,,,,,rules,previous,mad>=0.03|g<=0.25|none,2548.785774324709,-29.858975419803755,0,7.454944877870858,TRUE,0.9365457476181387,rule,4
+gate_same_groups,c5b22137889110f395af4f7c40397db2,null_ratio,1.053815672609878,1.25,TRUE,checks,,,,,,,,,,
+gate_same_groups,c5b22137889110f395af4f7c40397db2,clamp,0,0,TRUE,checks,,,,,,,,,,
+gate_same_groups,c5b22137889110f395af4f7c40397db2,behind_null,1.0965535690629622,2578.644749744513,TRUE,checks,,,,,,,,,,
+gate_same_groups,c5b22137889110f395af4f7c40397db2,coef,0.9365457476181387,5,TRUE,checks,,,,,,,,,,
+gate_same_groups,c5b22137889110f395af4f7c40397db2,,,,,rules,no_rule,none,2578.644749744513,0,0,6.241724470121458,TRUE,0.35503074908898846,era2005on,3
+gate_same_groups,c5b22137889110f395af4f7c40397db2,,,,,rules,default,width>=1.5|g<=0.0849|none,2579.741303313576,1.0965535690629622,0,6.9719434263486635,TRUE,0.7645760217324556,rule,4
+gate_same_groups,c5b22137889110f395af4f7c40397db2,,,,,rules,link_tuned,mad>=0.03|g<=0.0849|none,2571.0089214898885,-7.635828254624357,0,6.973722145574687,TRUE,0.8287352127853597,rule,4
+gate_same_groups,c5b22137889110f395af4f7c40397db2,,,,,rules,previous,mad>=0.03|g<=0.25|none,2548.785774324709,-29.858975419803755,0,7.454944877870858,TRUE,0.9365457476181387,rule,4
