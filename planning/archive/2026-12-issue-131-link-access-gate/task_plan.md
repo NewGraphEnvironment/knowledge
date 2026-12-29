@@ -154,7 +154,7 @@ species, and westslope cutthroat rearing tuned with it beside the published run.
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] The public sweep's `tree` and `commits` modes are clean
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion, with a `## Measurement` section
+- [x] `/planning-archive` on completion, with a `## Measurement` section
 
 How each change is proved: the gate by its made-up cases, each seen to fail once; the lifts by reproducing the published
 build's own lift table and access codes; the control reading by giving back the published cutthroat table and nested check; and nothing
