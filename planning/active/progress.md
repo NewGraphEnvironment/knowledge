@@ -126,3 +126,7 @@ mandate; the merge stays with me.
   the retune checks what link's reload left and loads whole where a check fails; 0326 and 0325 stay refused until a promotion. The
   rename-aside step and its "name back" escape are gone from the file, #491, #348, #541 and link#687; #541 and batch 97 now say the
   reload is link's. Whether the 2026-10-24 load is kept whole is an open decision for the owner (task_plan, link#687)
+- Code-check round 5, the closing enumeration (117 claims by construction, 14 changed since round 3): 116 held or carry no claim; two
+  findings fixed: order row 97 still said the reload stays with move 65 (a copy round 4's cut missed), and on a database link's reload
+  has not reached the retune's own whole load would drop the old load before the owner's answer (now "before any load of this
+  batch's", in the file, #491 and #348; #348's older first task points at its reload steps); the ticked body-edit task notes the cut

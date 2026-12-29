@@ -41,6 +41,8 @@ each with its reason:
    - (a) Recommended: rename it aside before link's reload, and delete it only on the owner's word later
    - (b) link's side copy of the annual pick alone, as link#687's tasks say
    - If not answered: link#687's tasks as written, (b)
+   - With (a), link's own steps for link#687 change too: they copy the annual pick to a side table named for the load, which a
+     rename aside could want the same name as (code-check round 5)
 
 ## The report
 
@@ -184,7 +186,8 @@ public repo: the file and the issue bodies will be scanned before writing.
   check
 - [x] Step 7's body block for moves 65, 78 and 79. #541's and #547's bodies are the issues' own and hold no batch section: where the
   block would add one, or reports text it would lose, leave the body and edit it as the next task says
-- [x] Edit these issue bodies, each scanned first:
+- [x] Edit these issue bodies, each scanned first: (the rename wording below was cut back in code-check round 4: the reload is link#687's, the retune checks what
+  it left, and keeping the 2026-10-24 load whole is open decision 1)
   - #541: name move 78; its first task becomes "the reload is the retune's (#348) on the database it runs on, and link's
     on every other", its second carries this pass's counts (124 of
     45,529 visits; 24 of 295 reach segments), and its third is the low-flow rerun

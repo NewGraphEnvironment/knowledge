@@ -570,7 +570,7 @@ link's own pass: link#468, a backlog pass for link that carries the link issues 
 | 94 | #537 | the public sweep's tree mode passes again: #537 | 1 | — | likely | the check fails on every branch, so a real hit in it goes unread |
 | 95 | #531 | the comparison calls fresh's exported functions: #531 | 1 | — | likely | fresh keeps the internal only until this is done; best landed before the retune's comparison (move 65) |
 | 96 | #530 | `research/fdis_export.md` consolidated again: #530 | 1 | — | likely | over the length limit for the third time (#266, #431); folded before #322 and move 65 add to it |
-| 97 | #541 | the low-flow flag on wet's new segment flow: #541 | 1 | — | likely | the published run names a flow build wet has replaced; one rerun, and the database's reload stays with move 65 |
+| 97 | #541 | the low-flow flag on wet's new segment flow: #541 | 1 | — | likely | the published run names a flow build wet has replaced; one rerun; the database's reload is link's own issue's, which move 65 checks |
 | 98 | #547 | seven more sources on bull trout rearing's limits: #547 | 1 | whether a channel width or flow limit a source gives moves a baseline value, asked once the sources are read | — | one read, one evidence run and one store update serve all seven |
 
 ### 1. Evidence-build and test fixes
@@ -1235,7 +1235,7 @@ batch first checks what that reload left: the `area_source` column is there, the
 read, and the comment holds no `; subset`, since link's own script loads the annual pick alone and `0310` reads both sources. Where
 a check fails, it loads the table whole, every month and source. Whether the load the published grades were made on (wet's of
 2026-10-24, which wet no longer publishes) is kept whole or only as link's side copy of its annual pick is the owner's to decide on
-link's issue, before its reload. After a reload `scripts/0326-review-grade.R` refuses that database and `scripts/0325-publish.R`
+link's issue, before its reload and before any load of this batch's. After a reload `scripts/0326-review-grade.R` refuses that database and `scripts/0325-publish.R`
 refuses to publish the published grades, until a promotion. #162's change to the walk stops `0326` run
 from `main` in the same way. So #162 is the last of this move's waits to land: once link's builds are in, just before these runs.
 The reload also writes `discharge.wet_load`, which the single #239 waits for. 124 of the published evidence's 45,529 visits sit on
