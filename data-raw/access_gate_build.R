@@ -18,7 +18,8 @@
 #   - ONE SCRATCH SCHEMA (zz_knw_access_gate), created here, refused if it is there already, and dropped on exit. The
 #     published schema is only read.
 #   - CHECKED AGAINST THE BUILD, both ways: every lift made here is in the published barrier_overrides, and every
-#     published lift of a barrier tested here is made. Then the build's access is held to the barriers left: a visit
+#     published lift of a barrier tested here is made, or it stops. A barrier at a half metre can be rounded the other way
+#     from the build's (`rounded_apart`): link's access view joins within a metre, so it is the same lift. Then the build's access is held to the barriers left: a visit
 #     where access is open and a barrier below it is not lifted, or the reverse, is a disagreement, and over 1 % of a
 #     species' visits stops the script. A visit with no barrier below and no access is a class of its own.
 #   - THE PUBLISHED POPULATIONS COME BACK: today's drop equals the published summary for every fitted key, or it stops.
@@ -256,36 +257,24 @@ main <- function() {
 
   # ---- held to the build's lifts, both ways ----
   both <- DBI::dbGetQuery(conn, sprintf("
-    WITH pub AS (SELECT DISTINCT species_code, blue_line_key, downstream_route_measure FROM %2$s.barrier_overrides),
-         tested AS (SELECT DISTINCT species_code, blue_line_key, downstream_route_measure FROM %1$s.below),
+    WITH tested AS (SELECT DISTINCT species_code, blue_line_key, downstream_route_measure FROM %1$s.below),
          mine AS (SELECT DISTINCT species_code, blue_line_key, downstream_route_measure FROM %1$s.barrier_overrides)
-    SELECT t.species_code, count(*)::int AS barriers_tested, count(m.blue_line_key)::int AS lifted,
-           count(p.blue_line_key)::int AS lifted_published,
-           count(*) FILTER (WHERE m.blue_line_key IS NOT NULL AND p.blue_line_key IS NULL)::int AS only_here,
-           count(*) FILTER (WHERE m.blue_line_key IS NULL AND p.blue_line_key IS NOT NULL)::int AS only_published
-    FROM tested t
-    LEFT JOIN mine m USING (species_code, blue_line_key, downstream_route_measure)
-    LEFT JOIN pub p USING (species_code, blue_line_key, downstream_route_measure)
+    SELECT species_code, count(*)::int AS barriers_tested, count(*) FILTER (WHERE here)::int AS lifted,
+           count(*) FILTER (WHERE pub)::int AS lifted_published,
+           count(*) FILTER (WHERE here AND pub_off > 0)::int AS rounded_apart,
+           count(*) FILTER (WHERE here AND NOT pub)::int AS only_here,
+           count(*) FILTER (WHERE pub AND pub_off = 0 AND NOT here)::int AS only_published
+    FROM (SELECT t.species_code, m.blue_line_key IS NOT NULL AS here, p.off IS NOT NULL AS pub, p.off AS pub_off
+          FROM tested t
+          LEFT JOIN mine m USING (species_code, blue_line_key, downstream_route_measure)
+          LEFT JOIN LATERAL (SELECT min(abs(o.downstream_route_measure - t.downstream_route_measure)) AS off
+                             FROM %2$s.barrier_overrides o
+                             WHERE o.species_code = t.species_code AND o.blue_line_key = t.blue_line_key
+                               AND abs(o.downstream_route_measure - t.downstream_route_measure) <= 1) p ON true) x
     GROUP BY 1 ORDER BY 1", scratch, schema))
   say("Lifts of the barriers tested, made here against the published build's:")
   say_table(both)
-  extra <- DBI::dbGetQuery(conn, sprintf("
-    SELECT m.species_code, m.blue_line_key, m.downstream_route_measure AS measure,
-           (SELECT string_agg(DISTINCT p.watershed_group_code, ';') FROM %2$s.barriers p
-             WHERE p.blue_line_key = m.blue_line_key AND abs(p.downstream_route_measure - m.downstream_route_measure) < 1) AS barrier_wsg,
-           (SELECT min(abs(p.downstream_route_measure - m.downstream_route_measure)) FROM %2$s.barrier_overrides p
-             WHERE p.species_code = m.species_code AND p.blue_line_key = m.blue_line_key) AS nearest_published_m,
-           count(DISTINCT e.evidence_key)::int AS records, string_agg(DISTINCT e.evidence_key, ';') AS keys,
-           string_agg(DISTINCT e.evidence_wsg, ';') AS record_wsg, string_agg(DISTINCT e.evidence, ';') AS evidence
-    FROM %1$s.barrier_overrides m
-    JOIN %1$s.barrier_override_evidence e USING (species_code, blue_line_key, downstream_route_measure)
-    WHERE NOT EXISTS (SELECT 1 FROM %2$s.barrier_overrides p WHERE p.species_code = m.species_code
-       AND p.blue_line_key = m.blue_line_key AND p.downstream_route_measure = m.downstream_route_measure)
-    GROUP BY 1, 2, 3 ORDER BY 1, 2, 3", scratch, schema))
-  if (nrow(extra)) {
-    say("Lifts made here that the published build lacks:")
-    say_table(mutate(extra, keys = substr(keys, 1, 60)))
-  }
+  if (any(both$only_here > 0 | both$only_published > 0)) stop("the lifts are not the published build's", call. = FALSE)
 
   # ---- the gate ----
   lifts <- knw_link_lifts(conn, pts, species, scratch, observations = paste0(scratch, ".observations_province"))
