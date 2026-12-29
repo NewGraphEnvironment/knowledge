@@ -198,7 +198,7 @@ public repo: the file and the issue bodies will be scanned before writing.
   - #351 and #464: the order with move 79
   - link's open issue on the same reload: after it, this repo's review grades cannot be made again from that database until the next
     promotion; and a suggestion to rename the old table aside instead of dropping it, which also keeps the old flow its count needs
-- [ ] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's
+- [x] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's
   re-read (`MODE=round`), applying each new line before the round reads
 - [ ] Step 8 on this branch, never the default branch: open any move whose pull request has merged, then commit
   `planning/backlog.md` ("Backlog pass: 2 moves, 2 batches, 0 closures"); the re-read with `MODE=push` before each push
@@ -208,7 +208,7 @@ public repo: the file and the issue bodies will be scanned before writing.
 ## Validation
 
 - [ ] Tests pass (no code changes; the coverage, tick, lanes and model checks of steps 5 and 7 are the tests)
-- [ ] `/code-check` clean (once over the branch with `/code-check branch`)
+- [x] `/code-check` clean (once over the branch with `/code-check branch`)
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
