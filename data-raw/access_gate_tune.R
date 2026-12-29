@@ -5,7 +5,8 @@
 #
 # WHY / DESIGN NOTES:
 #   - FOUR READINGS, ONE TUNING EACH, AS THE PUBLISHED RULE WAS TUNED: knw_tune_run() at its defaults, on the published
-#     evidence, with link's thresholds at that build's commit. They differ in the visits alone:
+#     evidence, with link's thresholds at that build's commit. They differ in the visits, and so in the groups
+#     that hold both outcomes and the splits they are scored on:
 #       drop               today's: no natural barrier downstream before link's lifts
 #       gate               knw_access_gate(): a visit above a lifted barrier counts where another survey's records lift it
 #       gate_same_groups   the gate, in the watershed groups scored today, which tells more visits from more groups
@@ -60,7 +61,8 @@ git <- function(...) {
   out
 }
 f_gate <- file.path(out_dir, "wct_gate.csv")
-dirty <- git("status", "--porcelain", "--", "R", "data-raw/access_gate_tune.R", "research/access_gate.md", f_gate)
+f_build <- file.path(out_dir, "build_run.csv")
+dirty <- git("status", "--porcelain", "--", "R", "data-raw/access_gate_tune.R", "research/access_gate.md", f_gate, f_build)
 if (length(dirty)) stop("commit first, so the record names the code: ", paste(dirty, collapse = "; "), call. = FALSE)
 
 # ---- the published run, its evidence and link's thresholds at its build -----------
@@ -69,6 +71,13 @@ tab_pub <- utils::read.csv("data/tune/WCT_rear_tune.csv", stringsAsFactors = FAL
 f_ev <- file.path(ev_dir, paste0(c("visits_link", "visits_species", "walks"), ".csv"))
 md5_ev <- paste(unname(tools::md5sum(f_ev)), collapse = ";")
 if (!identical(md5_ev, summ$evidence_md5)) stop(ev_dir, " is not the published evidence", call. = FALSE)
+built <- read_csv(f_build, show_col_types = FALSE)
+md5_gate <- unname(tools::md5sum(f_gate))
+if (!identical(built$evidence_md5, md5_ev) || !identical(built$wct_gate_md5, md5_gate)) {
+  stop(f_gate, " was not built from this evidence: run data-raw/access_gate_build.R", call. = FALSE)
+}
+# what a smoke pass stands for: the gate, the evidence (which fixes link's commit) and the scorer it was run on
+smoke_of <- paste(md5_gate, md5_ev, unname(tools::md5sum("R/tune_run.R")), sep = ";")
 vl <- read_csv(f_ev[1], guess_max = 1e5, show_col_types = FALSE, progress = FALSE,
                col_types = cols(site_visit = "c", species_caught = "c", blocks_absence_of = "c", hydro_zone = "c"))
 vs <- read_csv(f_ev[2], show_col_types = FALSE, progress = FALSE, guess_max = 1e5, col_types = cols(site_visit = "c"))
@@ -111,7 +120,7 @@ smoke_file <- function(rd) file.path(rd, paste0(key, "_smoke.csv"))
 if (stage_run == "smoke") {
   ok <- vapply(names(readings), function(rd) {
     s <- tune(rd, smoke_only = TRUE)$smoke
-    w(bind_cols(reading = rd, bind_rows(mutate(as_tibble(s$checks), table = "checks"),
+    w(bind_cols(reading = rd, ran_on = smoke_of, bind_rows(mutate(as_tibble(s$checks), table = "checks"),
                                         mutate(as_tibble(s$rules), table = "rules"))), smoke_file(rd))
     s$pass
   }, NA)
@@ -123,7 +132,9 @@ if (stage_run == "smoke") {
 for (rd in names(readings)) {
   f <- file.path(out_dir, smoke_file(rd))
   s <- if (file.exists(f)) read_csv(f, show_col_types = FALSE) else NULL
-  if (is.null(s) || !all(s$pass[s$table == "checks"])) stop(rd, " has no passed smoke run: STAGE=smoke first", call. = FALSE)
+  if (is.null(s) || !identical(unique(s$ran_on), smoke_of) || !all(s$pass[s$table == "checks"])) {
+    stop(rd, " has no passed smoke run on this gate, evidence and scorer: STAGE=smoke first", call. = FALSE)
+  }
 }
 if (stage_run == "score") {
   t0 <- Sys.time()

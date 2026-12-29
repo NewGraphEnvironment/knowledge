@@ -204,3 +204,22 @@ test_that("input the gate cannot judge is refused", {
   bad$visits$site_visit[1] <- "a_1"
   expect_error(gate_of(bad), "collection id")
 })
+
+test_that("a visit at a barrier's foot, whose access is the segment's above it, is judged on that barrier", {
+  # the falls is at 100.4, the visit at 98 and its segment starts at the falls; its own record lies above
+  foot <- function(caught, other) {
+    x <- gate_case(vis(c("1_1_1", "2_1_1"), c(500, 900), c(caught, other)), falls)
+    x$visits$access_measure <- x$visits$downstream_route_measure
+    x$visits$downstream_route_measure[1] <- 98
+    gate_of(x)[1, ]
+  }
+  alone <- foot(TRUE, FALSE)
+  expect_identical(alone$why, "lifted_own_only")
+  expect_identical(alone$n_lifted, 1L)
+  expect_identical(alone$keep, foot(FALSE, FALSE)$keep)
+  expect_identical(foot(TRUE, TRUE)$why, "lifted_independent")
+  expect_identical(foot(FALSE, TRUE)$why, "lifted_independent")
+  x <- gate_case(vis("1_1_1", 500, TRUE), falls)
+  x$visits$access_measure <- NA_real_
+  expect_error(gate_of(x), "access_measure")
+})

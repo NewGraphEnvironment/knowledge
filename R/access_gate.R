@@ -1,8 +1,8 @@
 #' Which visits link's access lets in, each judged without its own records
 #'
 #' link applies a habitat rule behind its access gate, and the gate opens above a
-#' natural barrier where fish records upstream lift it. Those records are mostly
-#' the same electrofishing visits a rule is scored on, so a gate read as it stands
+#' natural barrier where fish records upstream lift it. Those records include the
+#' same electrofishing visits a rule is scored on, so a gate read as it stands
 #' would let a visit's own catch decide whether it is in the sample. Here a visit
 #' above a lifted barrier counts only when the lift still stands with the visit's
 #' own records left out: every lifted barrier downstream must still meet one of
@@ -10,17 +10,23 @@
 #' habitat. An empty visit and one with fish then enter on the same terms.
 #'
 #' A visit's own records are found without looking at what it caught. A record
-#' carries the FDIS collection it came from (`fshclctn_id`), which stands for one
+#' from FDIS carries its collection (`fshclctn_id`), which stands for one
 #' survey. With `independent = "trip"` every record of the visit's survey is its
-#' own; with `"day"`, only those of the visit's date (and those where either date
-#' is missing). Under both, so is any record of the same date within `near_m`
-#' on the same line, whatever its source. A survey loaded under several collections
-#' (`repeats`) is one survey.
+#' own; with `"day"`, only those of the visit's date (and those where either
+#' date is missing). Under both, so is any record of the same date within
+#' `near_m` on the same line, whatever its source. A survey loaded under several
+#' collections (`repeats`) is one survey.
 #'
 #' @param visits `data.frame` with `site_visit` (its first field the FDIS
 #'   collection), `date`, `blue_line_key`, `downstream_route_measure` and
-#'   `access_<sp>` per species, as the evidence's `visits_link` has them.
-#' @param lifts [knw_link_lifts()]'s result for these points and species.
+#'   `access_<sp>` per species, as the evidence's `visits_link` has them; and,
+#'   where access is read somewhere other than the visit's own measure,
+#'   `access_measure`, that place on the line. A visit at a barrier's foot sits on
+#'   the segment that starts at the barrier, so its access is the ground's above
+#'   it: judged at its own measure, no barrier would lie below it and its own
+#'   record could open the segment unseen.
+#' @param lifts [knw_link_lifts()]'s result for these species at the points where
+#'   access is read (`access_measure`, or the visits' own measures).
 #' @param species `character` species codes.
 #' @param independent `"trip"` or `"day"`: how far a record must stand from the
 #'   visit to be evidence for it.
@@ -64,7 +70,11 @@ knw_access_gate <- function(visits, lifts, species, independent = c("trip", "day
   chk::chk_number(near_m)
   if (anyDuplicated(visits$site_visit)) stop("a site_visit appears twice in visits", call. = FALSE)
   pt_key <- function(x) paste(as.numeric(x$blue_line_key), as.numeric(x$downstream_route_measure))
-  v <- data.frame(row = seq_len(nrow(visits)), site_visit = as.character(visits$site_visit), pt = pt_key(visits),
+  # where access is read, the barriers below are looked up too
+  read_at <- if ("access_measure" %in% names(visits)) visits$access_measure else visits$downstream_route_measure
+  if (anyNA(read_at)) stop(sum(is.na(read_at)), " visits have no access_measure", call. = FALSE)
+  pt <- pt_key(data.frame(blue_line_key = visits$blue_line_key, downstream_route_measure = read_at))
+  v <- data.frame(row = seq_len(nrow(visits)), site_visit = as.character(visits$site_visit), pt = pt,
                   date = as.Date(visits$date), blue_line_key = as.numeric(visits$blue_line_key),
                   m = as.numeric(visits$downstream_route_measure), stringsAsFactors = FALSE)
   coded <- lifts$points$coded[match(v$pt, pt_key(lifts$points))]

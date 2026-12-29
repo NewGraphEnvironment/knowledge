@@ -16,9 +16,15 @@ knw_access_gate(
 \arguments{
 \item{visits}{\code{data.frame} with \code{site_visit} (its first field the FDIS
 collection), \code{date}, \code{blue_line_key}, \code{downstream_route_measure} and
-\verb{access_<sp>} per species, as the evidence's \code{visits_link} has them.}
+\verb{access_<sp>} per species, as the evidence's \code{visits_link} has them; and,
+where access is read somewhere other than the visit's own measure,
+\code{access_measure}, that place on the line. A visit at a barrier's foot sits on
+the segment that starts at the barrier, so its access is the ground's above
+it: judged at its own measure, no barrier would lie below it and its own
+record could open the segment unseen.}
 
-\item{lifts}{\code{\link[=knw_link_lifts]{knw_link_lifts()}}'s result for these points and species.}
+\item{lifts}{\code{\link[=knw_link_lifts]{knw_link_lifts()}}'s result for these species at the points where
+access is read (\code{access_measure}, or the visits' own measures).}
 
 \item{species}{\code{character} species codes.}
 
@@ -43,8 +49,8 @@ watershed codes). Only the first two are kept.
 }
 \description{
 link applies a habitat rule behind its access gate, and the gate opens above a
-natural barrier where fish records upstream lift it. Those records are mostly
-the same electrofishing visits a rule is scored on, so a gate read as it stands
+natural barrier where fish records upstream lift it. Those records include the
+same electrofishing visits a rule is scored on, so a gate read as it stands
 would let a visit's own catch decide whether it is in the sample. Here a visit
 above a lifted barrier counts only when the lift still stands with the visit's
 own records left out: every lifted barrier downstream must still meet one of
@@ -53,12 +59,12 @@ habitat. An empty visit and one with fish then enter on the same terms.
 }
 \details{
 A visit's own records are found without looking at what it caught. A record
-carries the FDIS collection it came from (\code{fshclctn_id}), which stands for one
+from FDIS carries its collection (\code{fshclctn_id}), which stands for one
 survey. With \code{independent = "trip"} every record of the visit's survey is its
-own; with \code{"day"}, only those of the visit's date (and those where either date
-is missing). Under both, so is any record of the same date within \code{near_m}
-on the same line, whatever its source. A survey loaded under several collections
-(\code{repeats}) is one survey.
+own; with \code{"day"}, only those of the visit's date (and those where either
+date is missing). Under both, so is any record of the same date within
+\code{near_m} on the same line, whatever its source. A survey loaded under several
+collections (\code{repeats}) is one survey.
 }
 \examples{
 visits <- data.frame(site_visit = c("1_1_1", "2_1_1"), date = as.Date("2005-08-01") + 0:1,

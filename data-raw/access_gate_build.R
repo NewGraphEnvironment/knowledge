@@ -18,11 +18,13 @@
 #   - ONE SCRATCH SCHEMA (zz_knw_access_gate), created here, refused if it is there already, and dropped on exit. The
 #     published schema is only read.
 #   - CHECKED AGAINST THE BUILD, both ways: every lift made here is in the published barrier_overrides, and every
-#     published lift of a barrier tested here is made, or it stops. A barrier at a half metre can be rounded the other way
-#     from the build's (`rounded_apart`): link's access view joins within a metre, so it is the same lift. Then the build's access is held to the barriers left: a visit
-#     where access is open and a barrier below it is not lifted, or the reverse, is a disagreement, and over 1 % of a
-#     species' visits stops the script. A visit with no barrier below and no access is a class of its own: most are at a
-#     barrier's foot, placed on the segment that starts at it (`shut_at_segment_start`, with the shut-but-lifted ones).
+#     published lift of a barrier tested here is made, or it stops. A barrier at a half metre, and no other, can be rounded
+#     the other way from the build's (`rounded_apart`): link's access view joins within a metre, so it is the same lift.
+#   - BARRIERS ARE LOOKED UP WHERE ACCESS IS READ (`access_measure`). A visit's access is its segment's, and a visit at a
+#     barrier's foot sits on the segment that starts at the barrier, so it is judged a metre above the segment's start and
+#     has that barrier below it (`at_foot`).
+#   - THE BUILD'S ACCESS IS HELD TO THE BARRIERS LEFT: a visit where access is open and a barrier below is not lifted, or
+#     where it is shut with none left, is a disagreement, and over 1 % of a species' visits stops the script.
 #   - THE PUBLISHED POPULATIONS COME BACK: today's drop equals the published summary for every fitted key, or it stops.
 #
 # INPUT:  EVIDENCE_DIR/{visits_link,visits_species}.csv and bcfishobs_fdis_match.csv, the published evidence (md5s in
@@ -31,7 +33,8 @@
 # OUTPUT: data/tune/access_gate/population.csv  visits and catches per species, stage, group and gate
 #         data/tune/access_gate/totals.csv      the same summed over groups, with the groups holding both outcomes
 #         data/tune/access_gate/slope.csv       rearing catch by slope class, below every barrier and above a lifted one
-#         data/tune/access_gate/lifts.csv       what the lifts above the visits let in rest on
+#         data/tune/access_gate/lifts.csv       what the lifts below any visit rest on, and the rearing visits let in above
+#                                               one of each kind
 #         data/tune/access_gate/checks.csv      the checks above, per species
 #         data/tune/access_gate/wct_gate.csv    cutthroat's gate, a row per visit in range: access_gate_tune.R's input
 #         data/tune/access_gate/build_run.csv   the run's record
@@ -87,6 +90,9 @@ sha_build <- led$note[led$step == "run_link_sha"]
 if (length(sha_build) != 1L || grepl(";", sha_build)) stop("the evidence's link build names several commits", call. = FALSE)
 md5_fish <- unname(tools::md5sum(file.path(build_dir, "fish.rds")))
 if (!identical(md5_fish, led$note[led$step == "md5_fish"])) stop(build_dir, "/fish.rds is not the ledger's", call. = FALSE)
+# the published build's record match table, as the run archive holds it: it decides which records stand behind a lift
+md5_match <- unname(tools::md5sum(file.path(ev_dir, "bcfishobs_fdis_match.csv")))
+if (!identical(md5_match, "e39563a139d55a90fd8552bdcab9f387")) stop(ev_dir, "'s bcfishobs_fdis_match.csv is not the published build's", call. = FALSE)
 pg <- function() DBI::dbConnect(RPostgres::Postgres(), bigint = "numeric")
 conn <- pg()
 rec <- knw_build_record(conn, schema, run_uid = summ$run_uid)
@@ -101,7 +107,9 @@ vs <- read_csv(f_ev[2], show_col_types = FALSE, progress = FALSE, guess_max = 1e
 species <- knw_species()
 species <- species[vapply(species, function(sp) any(!is.na(vl[[paste0("access_", tolower(sp))]])), logical(1))]
 say("Species the build models: %s.", paste(species, collapse = ", "))
-pts <- distinct(vl, blue_line_key, downstream_route_measure, wscode, localcode)
+# where each visit's access is read: at its own measure, or a metre above its segment's start where that is higher
+vl$access_measure <- pmax(vl$downstream_route_measure, vl$segment_downstream_m + 1, na.rm = TRUE)
+pts <- distinct(vl, blue_line_key, downstream_route_measure = access_measure, wscode, localcode)
 
 # ---- the two links, each in a scratch library -------------------------------------
 lib_of <- function(ref) {
@@ -258,21 +266,29 @@ main <- function() {
 
   # ---- held to the build's lifts, both ways ----
   both <- DBI::dbGetQuery(conn, sprintf("
-    WITH tested AS (SELECT DISTINCT species_code, blue_line_key, downstream_route_measure FROM %1$s.below),
-         mine AS (SELECT DISTINCT species_code, blue_line_key, downstream_route_measure FROM %1$s.barrier_overrides)
+    WITH tested AS (
+           -- `other` is the metre a barrier at a half metre could have been rounded to instead
+           SELECT s.species_code, b.blue_line_key, round(b.downstream_route_measure) AS downstream_route_measure,
+                  max(CASE WHEN abs(abs(b.downstream_route_measure - round(b.downstream_route_measure)) - 0.5) < 1e-6
+                      THEN floor(b.downstream_route_measure) + ceil(b.downstream_route_measure) - round(b.downstream_route_measure)
+                      END) AS other
+           FROM %1$s.barriers b CROSS JOIN LATERAL unnest(b.blocks_species) s (species_code)
+           WHERE b.barrier_source <> 'USER_DEFINITE' AND s.species_code IN (%3$s) GROUP BY 1, 2, 3),
+         mine AS (SELECT DISTINCT species_code, blue_line_key, downstream_route_measure FROM %1$s.barrier_overrides),
+         pub AS (SELECT DISTINCT species_code, blue_line_key, downstream_route_measure FROM %2$s.barrier_overrides)
     SELECT species_code, count(*)::int AS barriers_tested, count(*) FILTER (WHERE here)::int AS lifted,
            count(*) FILTER (WHERE pub)::int AS lifted_published,
-           count(*) FILTER (WHERE here AND pub_off > 0)::int AS rounded_apart,
+           count(*) FILTER (WHERE here AND pub AND NOT pub_same)::int AS rounded_apart,
            count(*) FILTER (WHERE here AND NOT pub)::int AS only_here,
-           count(*) FILTER (WHERE pub AND pub_off = 0 AND NOT here)::int AS only_published
-    FROM (SELECT t.species_code, m.blue_line_key IS NOT NULL AS here, p.off IS NOT NULL AS pub, p.off AS pub_off
+           count(*) FILTER (WHERE pub AND NOT here)::int AS only_published
+    FROM (SELECT t.species_code, m.blue_line_key IS NOT NULL AS here, p.blue_line_key IS NOT NULL AS pub_same,
+                 p.blue_line_key IS NOT NULL OR q.blue_line_key IS NOT NULL AS pub
           FROM tested t
           LEFT JOIN mine m USING (species_code, blue_line_key, downstream_route_measure)
-          LEFT JOIN LATERAL (SELECT min(abs(o.downstream_route_measure - t.downstream_route_measure)) AS off
-                             FROM %2$s.barrier_overrides o
-                             WHERE o.species_code = t.species_code AND o.blue_line_key = t.blue_line_key
-                               AND abs(o.downstream_route_measure - t.downstream_route_measure) <= 1) p ON true) x
-    GROUP BY 1 ORDER BY 1", scratch, schema))
+          LEFT JOIN pub p USING (species_code, blue_line_key, downstream_route_measure)
+          LEFT JOIN pub q ON q.species_code = t.species_code AND q.blue_line_key = t.blue_line_key
+           AND q.downstream_route_measure = t.other) x
+    GROUP BY 1 ORDER BY 1", scratch, schema, sp_sql))
   say("Lifts of the barriers tested, made here against the published build's:")
   say_table(both)
   if (any(both$only_here > 0 | both$only_published > 0)) stop("the lifts are not the published build's", call. = FALSE)
@@ -289,8 +305,7 @@ main <- function() {
   say("Gates made. %.1f min.", mins())
 
   # ---- the segments that start at a barrier ----
-  # a visit at a barrier's foot, or up to 5 m below a segment's start, is placed on the segment above it, whose access is
-  # the ground's above the barrier; the barrier is not below the visit itself
+  # a visit at a barrier's foot, or up to 5 m below a segment's start, is placed on the segment above it
   DBI::dbWriteTable(conn, DBI::Id(schema = scratch, table = "seg_start"),
                     as.data.frame(distinct(vl, blue_line_key, segment_downstream_m)))
   at_start <- DBI::dbGetQuery(conn, sprintf("
@@ -315,19 +330,18 @@ checks <- bind_rows(lapply(species, function(sp) {
   g <- r$gate$trip[r$gate$trip$species_code == sp, ]
   acc <- acc_of(sp)
   in_net <- !is.na(acc) & acc != -9 & !is.na(vl$wscode) & !is.na(vl$localcode)
-  at <- function(x) paste(vl$blue_line_key, vl$downstream_route_measure) %in%
+  at <- function(x) paste(vl$blue_line_key, vl$access_measure) %in%
     with(x[x$species_code == sp, ], paste(blue_line_key, downstream_route_measure))
   bar <- at(r$lifts$barred)
   any_dn <- bar | at(r$lifts$lifted)
   starts <- paste(vl$blue_line_key, vl$segment_downstream_m) %in%
     with(r$at_start[r$at_start$species_code == sp, ], paste(blue_line_key, segment_downstream_m))
-  shut <- in_net & acc <= 0 & !bar
-  caught <- vl$site_visit %in% vs$site_visit[vs$species_code == sp & vs$present]
+  foot <- in_net & starts & vl$downstream_route_measure < vl$access_measure
   tibble(species_code = sp, visits = sum(in_net),
          open_but_barred = sum(in_net & acc > 0 & bar), shut_but_lifted = sum(in_net & acc <= 0 & any_dn & !bar),
-         shut_no_barrier = sum(in_net & acc <= 0 & !any_dn), shut_no_barrier_caught = sum(in_net & acc <= 0 & !any_dn & caught),
-         shut_at_segment_start = sum(shut & starts), no_evidence = sum(g$why == "no_evidence"))
-})) |> mutate(disagree_share = (open_but_barred + shut_but_lifted) / visits) |>
+         shut_no_barrier = sum(in_net & acc <= 0 & !any_dn), at_foot = sum(foot),
+         at_foot_let_in = sum(foot & g$keep), no_evidence = sum(g$why == "no_evidence"))
+})) |> mutate(disagree_share = (open_but_barred + shut_but_lifted + shut_no_barrier) / visits) |>
   left_join(r$both, by = "species_code")
 say("The build's access against the barriers left below each visit:")
 say_table(mutate(checks[, 1:9], disagree_share = round(disagree_share, 5)))
@@ -403,7 +417,7 @@ say_table(slope |> filter(species_code == "WCT") |> group_by(position, slope_pct
             summarise(groups = n(), across(visits:streams_caught, sum), .groups = "drop") |>
             mutate(share = round(caught / visits, 3)))
 
-# ---- what the lifts above the visits let in rest on --------------------------------
+# ---- what the lifts below any visit rest on ----------------------------------------
 lift_kind <- r$lifts$evidence |>
   left_join(select(r$lifts$records, evidence_key, source), by = "evidence_key") |>
   group_by(species_code, lift_blue_line_key, lift_measure) |>
@@ -417,7 +431,7 @@ lifts_tab <- bind_rows(lapply(species, function(sp) {
   dn <- r$lifts$lifted |> filter(species_code == sp) |>
     inner_join(lift_kind |> filter(species_code == sp) |> select(-species_code),
                by = c(barrier_blue_line_key = "lift_blue_line_key", "lift_measure"))
-  key_p <- paste(p$blue_line_key, p$downstream_route_measure)
+  key_p <- paste(p$blue_line_key, vl$access_measure[match(p$site_visit, vl$site_visit)])
   has <- function(col) key_p %in% paste(dn$blue_line_key, dn$downstream_route_measure)[dn[[col]]]
   k <- lift_kind[lift_kind$species_code == sp, ]
   bind_rows(lapply(c("one_record", "stocked_only", "habitat_only"), function(col) {
@@ -449,6 +463,7 @@ w(lifts_tab, "lifts.csv")
 w(mutate(checks, disagree_share = signif(disagree_share, 6)), "checks.csv")
 w(wct, "wct_gate.csv")
 w(tibble(head = git(".", "rev-parse", "HEAD"), schema = schema, run_uid = summ$run_uid, evidence_md5 = md5_ev,
+         match_md5 = md5_match, wct_gate_md5 = unname(tools::md5sum(file.path(out_dir, "wct_gate.csv"))),
          link_build = sha_build, link_lifts = link_tag, link_lifts_sha = lib_new$sha, fresh_lifts = fresh_tag,
          records_left_out = r$n_del, records_excluded_by_link = r$excluded,
          records_unchecked = paste(r$newer$species_code[!r$newer$checked], collapse = ";"),
