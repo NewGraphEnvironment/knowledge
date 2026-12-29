@@ -4,18 +4,18 @@
 # key's rule is and what link draws of it, at a private path link's habitat layers read.
 #
 # WHY / DESIGN NOTES:
-#   - THE PUBLISHED CURVES, NOT A NEW TUNING. A key needs five groups with fish and without to be tuned, and the review
-#     draws five, of which only bull trout is modelled in all. The curves were fitted on the slope of link's
-#     minimal-network segments, and this build carries that slope: link stores each full segment's minimal parent's
-#     gradient in the segment's own `gradient` (token grad-parent), so the segments are read as they stand.
+#   - THE PUBLISHED CURVES, NOT A NEW TUNING. A fit on fewer than ten groups is called underpowered, and the review draws
+#     five. The curves were fitted on the slope of link's minimal-network segments, and this build carries that slope:
+#     link stores each full segment's minimal parent's gradient in the segment's own `gradient` (token grad-parent), so
+#     the segments are read as they stand.
 #   - THE PUBLISHED SCALE. A grade is the rate over the 95th percentile of the rates in all a species' groups. A few
 #     groups would set another, so each key is graded on the published run's own reference (data/tune/grade_reference.csv,
 #     data-raw/grade_reference.R).
 #   - EVERY SEGMENT IS KEPT, graded or not, with why a grade is missing (`no_grade`): withheld, not_accessible,
 #     no_gradient or no_size, the first that holds. Rows are keyed as link's habitat export keys them, by position on the Freshwater Atlas
 #     line, since link's segment ids change from build to build. A key whose grades are withheld (coho rearing: its
-#     curve predicts no better than no rule) has its rows, all ungraded. So has westslope cutthroat rearing, whose rule
-#     was tuned on six groups, too few to adopt.
+#     curve predicts no better than no rule) has its rows, all ungraded. So has westslope cutthroat
+#     rearing, for the same reason.
 #   - THE KEY TABLE says, for all seven species, the status (tuned, underpowered, no response, no stream rule) and what
 #     link draws (published, part, default) with the difference in words. It is worked out from the thresholds the build
 #     logged, never typed. link's review bundle (default_tuned_review) draws four tuned rules whole (the rearing of bull
