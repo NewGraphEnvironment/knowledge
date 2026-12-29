@@ -25,24 +25,15 @@ each with its reason:
 - **The old flow table: left to link's issue and the owner** (code-check rounds 1 to 4, 2026-12-28). The plan had it renamed aside,
   never dropped. Four review rounds found the rename step short of link's own plan, which copies the annual pick to a side table and
   drops the table, so the text was cut back to what the code verifies: the retune checks what link's reload left and loads whole where a
-  check fails. Whether the 2026-10-24 load is kept whole is open below and on link#687.
+  check fails. Whether the 2026-10-24 load is kept whole was asked of the owner on 2026-12-28: kept whole, renamed aside as
+  `fwa_v1_segment_monthly_20261024` before link's reload, deleted only on the owner's word (recorded on link#687 and #348; with it,
+  link's side copy of the annual pick needs another name or is not needed).
 - **#162 lands last of move 65's waits** (Plan review, the Blocker). The first draft had #162 and move 65 waiting on each other. It
   lands once link's builds are in, just before the retune's runs, as move 8's gate decided.
 - **#547 is a move and not a baselines track member.** Every member the track lists is closed, and #547 is one reading job
   that can start. A baseline value it would move is still the owner's to decide.
 - **#549 stays on its track.** The habitat-map track's claimed branch is already building it.
 - **The pass's edits are a script**, `planning/active/backlog_edits.py`, so they survive `main` moving before the go.
-
-## Open decisions
-
-1. **Keep the 2026-10-24 flow load whole when link reloads?** On the database holding the published build, the load the published
-   grades were made on holds every month and source, and wet no longer publishes it. link#687's tasks copy its annual pick to a side
-   table and drop the table; renaming it aside keeps all 29 GB. Asked on link#687; it decides nothing in this pass's file.
-   - (a) Recommended: rename it aside before link's reload, and delete it only on the owner's word later
-   - (b) link's side copy of the annual pick alone, as link#687's tasks say
-   - If not answered: link#687's tasks as written, (b)
-   - With (a), link's own steps for link#687 change too: they copy the annual pick to a side table named for the load, which a
-     rename aside could want the same name as (code-check round 5)
 
 ## The report
 
@@ -187,7 +178,7 @@ public repo: the file and the issue bodies will be scanned before writing.
 - [x] Step 7's body block for moves 65, 78 and 79. #541's and #547's bodies are the issues' own and hold no batch section: where the
   block would add one, or reports text it would lose, leave the body and edit it as the next task says
 - [x] Edit these issue bodies, each scanned first: (the rename wording below was cut back in code-check round 4: the reload is link#687's, the retune checks what
-  it left, and keeping the 2026-10-24 load whole is open decision 1)
+  it left, and keeping the 2026-10-24 load whole was then decided: renamed aside)
   - #541: name move 78; its first task becomes "the reload is the retune's (#348) on the database it runs on, and link's
     on every other", its second carries this pass's counts (124 of
     45,529 visits; 24 of 295 reach segments), and its third is the low-flow rerun
@@ -200,17 +191,17 @@ public repo: the file and the issue bodies will be scanned before writing.
     promotion; and a suggestion to rename the old table aside instead of dropping it, which also keeps the old flow its count needs
 - [x] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's
   re-read (`MODE=round`), applying each new line before the round reads
-- [ ] Step 8 on this branch, never the default branch: open any move whose pull request has merged, then commit
+- [x] Step 8 on this branch, never the default branch: open any move whose pull request has merged, then commit
   `planning/backlog.md` ("Backlog pass: 2 moves, 2 batches, 0 closures"); the re-read with `MODE=push` before each push
-- [ ] `/planning-archive`, then the push re-read over the archived `findings.md`, then `/gh-pr-push`, the PR body carrying
+- [x] `/planning-archive`, then the push re-read over the archived `findings.md`, then `/gh-pr-push`, the PR body carrying
   `Closes #551` outside any code span
 
 ## Validation
 
-- [ ] Tests pass (no code changes; the coverage, tick, lanes and model checks of steps 5 and 7 are the tests)
+- [x] Tests pass (no code changes; the coverage, tick, lanes and model checks of steps 5 and 7 are the tests)
 - [x] `/code-check` clean (once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 Verification: the coverage check prints all 55 frozen issues placed; the tick check passes for every open move; `lanes` prints no
 `UNKNOWN` and no new `CLASH` but move 79's three; the scan is clean; the free list names moves 78 and 79; #491's body agrees with

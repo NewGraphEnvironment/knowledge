@@ -131,3 +131,4 @@ mandate; the merge stays with me.
   has not reached the retune's own whole load would drop the old load before the owner's answer (now "before any load of this
   batch's", in the file, #491 and #348; #348's older first task points at its reload steps); the ticked body-edit task notes the cut
 - Code-check round 6 (the round 5 delta, 16 copies of the reload fact): all consistent; one stale gate bullet in task_plan fixed
+- Owner's answer (2026-12-28): keep the 2026-10-24 flow load whole, renamed aside before link's reload; recorded on link#687 and #348
