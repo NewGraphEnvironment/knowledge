@@ -1,0 +1,9 @@
+reading,check,value,limit,pass,table,role,rule,dev_heldout,ddev_null,n_clamp,dev_visit_max,converged,coef_max,coef_max_term,coef_max_fold
+gate_not_steepest,null_ratio,1.0483334497371048,1.25,TRUE,checks,,,,,,,,,,
+gate_not_steepest,clamp,0,0,TRUE,checks,,,,,,,,,,
+gate_not_steepest,behind_null,0,2933.6786163853094,TRUE,checks,,,,,,,,,,
+gate_not_steepest,coef,1.0215376662938644,5,TRUE,checks,,,,,,,,,,
+gate_not_steepest,,,,,rules,no_rule,none,2933.6786163853094,0,0,8.706579624428741,TRUE,0.6460502259601785,data_setFDS,4
+gate_not_steepest,,,,,rules,default,width>=1.5|g<=0.0849|none,2932.909533758915,-0.7690826263942654,0,9.615516161390087,TRUE,0.7577985912238033,rule,3
+gate_not_steepest,,,,,rules,link_tuned,mad>=0.03|g<=0.0849|none,2922.240410863371,-11.438205521938471,0,9.677085616897351,TRUE,0.8116210344570954,rule,3
+gate_not_steepest,,,,,rules,previous,mad>=0.03|g<=0.25|none,2892.5159934571748,-41.162622928134624,0,8.459434697874125,TRUE,1.0215376662938644,rule,3

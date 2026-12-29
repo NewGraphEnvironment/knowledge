@@ -114,7 +114,7 @@ species, and westslope cutthroat rearing tuned with it beside the published run.
 
 ## Phase 3: Westslope cutthroat rearing, tuned both ways
 
-- [ ] `data-raw/access_gate_tune.R`: four readings with `knw_tune_run()`'s published settings and the published ledger's
+- [x] `data-raw/access_gate_tune.R`: four readings with `knw_tune_run()`'s published settings and the published ledger's
       link thresholds. Smoke gates for all four first, then the scores (cutthroat's grid took 2.4 minutes on 12 workers).
       1. `drop`: today's population. It must give back `data/tune/WCT_rear_tune.csv` rule by rule, and the nested check
          as rescored after its method changed (1419.30, 1428.76 and 1431.25 in
@@ -123,19 +123,19 @@ species, and westslope cutthroat rearing tuned with it beside the published run.
       3. `gate_same_groups`: the gate in the 6 groups scored today, which separates more visits from more groups.
       4. `gate_not_steepest`: the gate without above-barrier visits steeper than 20 % (review 6). In the probe those are
          16 visits, 13 with fish, 10 of them in KOTL, against 2 below barriers, and today's pick already sits at 25 %.
-- [ ] Tables under `data/tune/access_gate/`: one row per reading (visits, catches, groups, pick, region size, where
+- [x] Tables under `data/tune/access_gate/`: one row per reading (visits, catches, groups, pick, region size, where
       `default` and the published pick sit, every stability check with its direction, whether the curve beats no rule),
       each reading's region, seeds, nested folds and groups, and the run record. Score caches stay ignored.
-- [ ] If the pick's slope limit moves, say what it rests on, from `slope.csv` and reading 4: visits below barriers, above them, or both,
+- [x] If the pick's slope limit moves, say what it rests on, from `slope.csv` and reading 4: visits below barriers, above them, or both,
       and in how many groups.
 
 ## Phase 4: Write it up and file the rest
 
-- [ ] `research/access_gate.md`: a plain-language walk first (what the tuning leaves out today, what the gate lets in, what
+- [x] `research/access_gate.md`: a plain-language walk first (what the tuning leaves out today, what the gate lets in, what
       it does to cutthroat), the before and after table, every check with its direction, then the specification and
       limits. It opens with what the literature rows expect of the species. Row in `research/README.md`.
-- [ ] A dated pointer at the top of `research/westslope_cutthroat_rearing_tuned.md`; its published numbers stay.
-- [ ] `CLAUDE.md`: `data/tune/access_gate/`, the two functions, and the rounded-measure join. The `access_bt = 2` note
+- [x] A dated pointer at the top of `research/westslope_cutthroat_rearing_tuned.md`; its published numbers stay.
+- [x] `CLAUDE.md`: `data/tune/access_gate/`, the two functions, and the rounded-measure join. The `access_bt = 2` note
       gains one line naming the gate and stays otherwise as it is until the published method changes.
 - [ ] File the second piece as its own issue and attach it to the access track's umbrella (#132): the gate as the
       default for every species, `0310` writing it from the build's own lift table, `settings.csv`, the methodology

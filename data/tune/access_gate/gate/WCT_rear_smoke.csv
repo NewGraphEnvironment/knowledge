@@ -1,0 +1,9 @@
+reading,check,value,limit,pass,table,role,rule,dev_heldout,ddev_null,n_clamp,dev_visit_max,converged,coef_max,coef_max_term,coef_max_fold
+gate,null_ratio,1.0549107776587778,1.25,TRUE,checks,,,,,,,,,,
+gate,clamp,0,0,TRUE,checks,,,,,,,,,,
+gate,behind_null,0,3004.9441309727754,TRUE,checks,,,,,,,,,,
+gate,coef,0.8607685960592991,5,TRUE,checks,,,,,,,,,,
+gate,,,,,rules,no_rule,none,3004.9441309727754,0,0,8.358567618781919,TRUE,0.6910974100295377,data_setFDS,3
+gate,,,,,rules,default,width>=1.5|g<=0.0849|none,2996.2226227987285,-8.721508174046903,0,8.85740228016255,TRUE,0.7311283569341904,data_setFDS,3
+gate,,,,,rules,link_tuned,mad>=0.03|g<=0.0849|none,2987.2362044504207,-17.707926522354683,0,8.935061681017503,TRUE,0.7512251894545243,data_setFDS,3
+gate,,,,,rules,previous,mad>=0.03|g<=0.25|none,2972.323937077868,-32.620193894907516,0,8.197012492368781,TRUE,0.8607685960592991,rule,4

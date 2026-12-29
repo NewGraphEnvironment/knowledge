@@ -116,3 +116,12 @@ Relates to #120 (chinook rearing on the same minimal network; the two can share 
 **Order (backlog pass #332, 2026-12-04):** after backlog moves 29 (#343) and 32 (#345): this issue's leave-one-out reads each visit's bcfishobs records through `knw_bcfishobs_match()`, which move 32 may change (move 32's match by species, date and distance is for workbook records, which lack a collection id; an FDIS visit keeps its exact match by collection id, species and date); and after move 29 a new settings key is a row of `research/bayesian_alignment.md`'s settings table, which `data-raw/bayesian_alignment_check.R` holds to `inst/method/settings.csv`.
 
 
+
+## Build findings (2026-12-29)
+
+- A survey's copies: 29 cutthroat and 121 bull trout records carry a dropped copy's collection id. Counting them as one survey
+  moves no visit on this build.
+- Five lifts looked extra against the published table. Each was the same barrier rounded the other way at a half metre.
+- The visits with no barrier below and no access are at a barrier's foot: placement puts them on the segment that starts there.
+- The barrier walk took most of the build's 9 minutes and ran twice; walking it once, in four slices, brought the script to 2.3.
+- `tibble(rules = nrow(rules), ...)` hides the data frame `rules` from every later column.

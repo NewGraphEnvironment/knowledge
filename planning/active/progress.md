@@ -95,3 +95,12 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-29
+
+- Resumed; nothing had moved on main. The owner's answers (1a, 2a) recorded.
+- Phase 1 (5819f604, reworked in the commit after b96cea41): the gate, off by default. 22 restored defects, 21 caught, one equivalent.
+  Added: a survey FDIS holds under several collection ids is one survey.
+- Phase 2: every lift equals the published build's, and today's filter gives all seven published populations back.
+- Phase 3: four readings; the published cutthroat definition is a close call in all four.
+- Phase 4: written up; the follow-up issue waits on GitHub, which refused every call from 17:06 UTC (rate limit).

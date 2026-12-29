@@ -1,0 +1,75 @@
+Westslope cutthroat rearing behind link's access (#131), knowledge 679cf32a, 2026-12-29T16:57Z.
+Evidence c746c5829c605fb7711feba0ec9d4d93;6a2e28f1afb46a02c357ac044f8d09e3;2e0f0f419022da0f5ac51a3869486a80; link's thresholds at 193cb8aa.
+`drop` gives the published run back: 7224 rules' held-out deviance to 1e-6, the pick, the region, seeds, bootstrap share and the rescored nested check.
+Each reading:
+           reading       status visits_in detections groups_both         rule_recommended                  rule_best region_n region_grad_min region_grad_max
+              drop underpowered      1809        577           6   mad>=0.03|g<=0.25|none     mad>=0.03|g<=0.25|none      104            0.04             0.3
+              gate       fitted      2978       1121          13   width>=1.5|g<=0.3|none mad>=0.28|g<=0.04|Q30@D100      104            0.04             0.3
+  gate_same_groups underpowered      2000       1058           6 mad>=0.03|g<=0.0849|none mad>=0.28|g<=0.04|Q1@D1000      152            0.03             0.3
+ gate_not_steepest       fitted      2962       1108          12 mad>=0.03|g<=0.0849|none      mad>=0.03|g<=0.2|none       35            0.04             0.3
+           reading dev_recommended dev_default dev_null dev_curve null_heldout_curve grade_withheld honest_dev_rec honest_dev_default honest_dev_null
+              drop         1391.74     1428.76  1431.25   1546.04            1430.36           TRUE        1419.30            1428.76         1431.25
+              gate         2979.36     2996.22  3004.94   2688.20            2695.04          FALSE        3003.88            2996.22         3004.94
+  gate_same_groups         2571.01     2579.74  2578.64   2640.43            2576.03           TRUE        2578.94            2579.74         2578.64
+ gate_not_steepest         2922.24     2932.91  2933.68   2943.37            2928.55           TRUE        2930.86            2932.91         2933.68
+           reading honest_same_rule honest_same_grad seeds_same_rec seeds_same_grad seeds_n boot_rec_share boot_grad_share
+              drop                1                1              4               4       4          0.340           0.415
+              gate                0                2              2               3       4          0.090           0.345
+  gate_same_groups                1                2              4               4       4          0.255           0.420
+ gate_not_steepest                0                1              2               2       4          0.345           0.400
+Where the named definitions sit in each reading:
+           reading                      rule recommended in_region ddev_best se_diff n_in n_detect_in raw_rate_in raw_rate_out
+              drop width>=1.5|g<=0.0849|none       FALSE     FALSE    37.019  26.263  855         456       0.533        0.316
+              drop    mad>=0.03|g<=0.25|none        TRUE      TRUE     0.000   0.000 1049         544       0.519        0.175
+              drop    width>=1.5|g<=0.3|none       FALSE     FALSE    27.156  23.886 1097         545       0.497        0.227
+              drop  mad>=0.03|g<=0.0849|none       FALSE     FALSE    30.205  21.316  827         454       0.549        0.299
+              gate width>=1.5|g<=0.0849|none       FALSE     FALSE    33.365  30.608 1799         880       0.489        0.260
+              gate    mad>=0.03|g<=0.25|none       FALSE      TRUE     9.467  17.477 2324        1039       0.447        0.203
+              gate    width>=1.5|g<=0.3|none        TRUE      TRUE    16.502  18.810 2366        1043       0.441        0.216
+              gate  mad>=0.03|g<=0.0849|none       FALSE      TRUE    24.379  29.481 1761         877       0.498        0.253
+  gate_same_groups width>=1.5|g<=0.0849|none       FALSE     FALSE    41.505  36.525 1421         848       0.597        0.363
+  gate_same_groups    mad>=0.03|g<=0.25|none       FALSE      TRUE    10.550  14.668 1724         984       0.571        0.268
+  gate_same_groups    width>=1.5|g<=0.3|none       FALSE     FALSE    20.813  18.202 1769         986       0.557        0.312
+  gate_same_groups  mad>=0.03|g<=0.0849|none        TRUE      TRUE    32.773  37.035 1392         846       0.608        0.349
+ gate_not_steepest width>=1.5|g<=0.0849|none       FALSE     FALSE    40.893  31.880 1771         880       0.497        0.260
+ gate_not_steepest    mad>=0.03|g<=0.25|none       FALSE      TRUE     0.500   0.810 2261        1037       0.459        0.183
+ gate_not_steepest    width>=1.5|g<=0.3|none       FALSE     FALSE    15.228   8.993 2299        1036       0.451        0.206
+ gate_not_steepest  mad>=0.03|g<=0.0849|none        TRUE      TRUE    30.224  34.658 1733         877       0.506        0.252
+The register's checks:
+           reading             check                      value                  limit   points
+              drop    default_region                    1.40957                      1   toward
+              drop link_tuned_region                    1.41705                      1   toward
+              drop            nested  score=1419.3; folds_won=2 score=1428.76; folds=5   toward
+              drop      seeds_region   recommended=4; default=0                      4   toward
+              drop       seeds_exact                          4                      4 reported
+              drop        boot_exact                       0.34                    200 reported
+              drop        curve_gate                    1546.04                1430.36     away
+              drop             power                          6        power=10; fit=5     away
+              drop             smoke                          4                      4   toward
+              gate    default_region                    1.09008                      1   toward
+              gate link_tuned_region                   0.826946                      1     away
+              gate            nested score=3003.88; folds_won=0 score=2996.22; folds=5     away
+              gate      seeds_region   recommended=2; default=0                      4   toward
+              gate       seeds_exact                          2                      4 reported
+              gate        boot_exact                       0.09                    200 reported
+              gate        curve_gate                     2688.2                2695.04   toward
+              gate             power                         13        power=10; fit=5   toward
+              gate             smoke                          4                      4   toward
+  gate_same_groups    default_region                    1.13635                      1   toward
+  gate_same_groups link_tuned_region                   0.884908                      1     away
+  gate_same_groups            nested score=2578.94; folds_won=2 score=2579.74; folds=5   toward
+  gate_same_groups      seeds_region   recommended=4; default=0                      4   toward
+  gate_same_groups       seeds_exact                          4                      4 reported
+  gate_same_groups        boot_exact                      0.255                    200 reported
+  gate_same_groups        curve_gate                    2640.43                2576.03     away
+  gate_same_groups             power                          6        power=10; fit=5     away
+  gate_same_groups             smoke                          4                      4   toward
+ gate_not_steepest    default_region                    1.28274                      1   toward
+ gate_not_steepest link_tuned_region                   0.872059                      1     away
+ gate_not_steepest            nested score=2930.86; folds_won=3 score=2932.91; folds=5   toward
+ gate_not_steepest      seeds_region   recommended=2; default=0                      4   toward
+ gate_not_steepest       seeds_exact                          2                      4 reported
+ gate_not_steepest        boot_exact                      0.345                    200 reported
+ gate_not_steepest        curve_gate                    2943.37                2928.55     away
+ gate_not_steepest             power                         12        power=10; fit=5   toward
+ gate_not_steepest             smoke                          4                      4   toward
