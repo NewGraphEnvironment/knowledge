@@ -37,7 +37,8 @@ gate_case <- function(visits, barriers, rules = data.frame(lift_rule = "own", th
   shut <- dn$downstream_route_measure[is.na(dn$lift_measure)]
   v <- data.frame(site_visit = visits$site_visit, date = visits$date, blue_line_key = 10,
                   downstream_route_measure = visits$m, access_wct = ifelse(visits$m %in% shut, 0L, 1L))
-  list(visits = v, lifts = list(points = data.frame(blue_line_key = 10, downstream_route_measure = unique(visits$m),
+  list(visits = v, lifts = list(species = "WCT",
+                                points = data.frame(blue_line_key = 10, downstream_route_measure = unique(visits$m),
                                                     coded = TRUE), barred = dn[is.na(dn$lift_measure), ],
                                 lifted = dn[!is.na(dn$lift_measure), ], evidence = ev, records = rec))
 }
@@ -184,6 +185,14 @@ test_that("access open with a barrier the evidence does not lift is no_evidence,
   expect_identical(unname(why_of(x)), "no_evidence")
   x$visits$access_wct <- NA_integer_
   expect_identical(unname(why_of(x)), "blocked")
+})
+
+test_that("a species the lifts were not read for is refused, never read as open", {
+  x <- gate_case(vis("1_1_1", 5000, TRUE), falls)
+  x$visits$access_bt <- 1L
+  expect_error(knw_access_gate(x$visits, x$lifts, c("WCT", "BT")), "not read for BT")
+  x$lifts$species <- NULL
+  expect_error(gate_of(x), "species")
 })
 
 test_that("input the gate cannot judge is refused", {

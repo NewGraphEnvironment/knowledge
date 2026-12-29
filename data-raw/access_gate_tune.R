@@ -18,7 +18,8 @@
 #   - NOTHING IS PUBLISHED. Every output is under data/tune/access_gate/, which 0325, 0330 and knw_thresholds_table()
 #     never read (they list data/tune/ at its top level).
 #
-# INPUT:  EVIDENCE_DIR/{visits_link,visits_species,walks}.csv, the published evidence; data/tune/access_gate/{wct_gate,
+# INPUT:  EVIDENCE_DIR/{visits_link,visits_species,walks}.csv, the published evidence, and the ledger its
+#         summary names; inst/method/{checks,settings}.csv; data/tune/access_gate/{wct_gate,
 #         totals,build_run}.csv (data-raw/access_gate_build.R); data/tune/WCT_rear_{summary,tune,groups}.csv; the link repository at
 #         LINK_REPO. No database.
 # OUTPUT: data/tune/access_gate/wct_readings.csv      one row per reading
@@ -63,7 +64,8 @@ git <- function(...) {
 }
 f_gate <- file.path(out_dir, "wct_gate.csv")
 f_build <- file.path(out_dir, "build_run.csv")
-dirty <- git("status", "--porcelain", "--", "R", "data-raw/access_gate_tune.R", "research/access_gate.md", f_gate, f_build)
+dirty <- git("status", "--porcelain", "--", "R", "data-raw/access_gate_tune.R", "research/access_gate.md", f_gate, f_build,
+             file.path(out_dir, "totals.csv"), "inst/method", paste0("data/tune/WCT_rear_", c("summary", "tune", "groups"), ".csv"))
 if (length(dirty)) stop("commit first, so the record names the code: ", paste(dirty, collapse = "; "), call. = FALSE)
 
 # ---- the published run, its evidence and link's thresholds at its build -----------
@@ -114,15 +116,16 @@ tune <- function(rd, ...) {
                evidence_id = md5_ev, previous = stats::setNames(summ$rule_recommended, key), cache_dir = d, gate = x$gate,
                ...)[[key]]
 }
-# what a smoke pass and a score cache stand for, by everything the scoring reads: the package's code (every file under
-# R/, comments apart), the call above, the evidence (which fixes link's thresholds), and the reading's visits and gate
+# what a smoke pass and a score cache stand for: the package's code (every file under R/, comments apart), the call above,
+# the evidence, link's two threshold tables, the versions of R and mgcv, and the reading's visits and gate
 code_r <- unlist(lapply(sort(list.files("R", "[.]R$", full.names = TRUE), method = "radix"),
                         function(f) unlist(lapply(as.list(parse(f, keep.source = FALSE)), deparse))))
 ran_on <- vapply(names(readings), function(rd) {
   x <- readings[[rd]]
   f <- tempfile()
   on.exit(unlink(f))
-  writeLines(enc2utf8(c(code_r, deparse(tune, control = "keepInteger"), summ$rule_recommended, md5_ev, "visits",
+  writeLines(enc2utf8(c(code_r, deparse(tune, control = "keepInteger"), summ$rule_recommended, md5_ev, R.version.string,
+                        as.character(packageVersion("mgcv")), do.call(paste, thr), do.call(paste, thr_tuned), "visits",
                         x$visits$site_visit, "gate", if (!is.null(x$gate)) paste(x$gate$site_visit, x$gate$keep))), f, useBytes = TRUE)
   unname(tools::md5sum(f))
 }, "")

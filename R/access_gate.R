@@ -48,6 +48,7 @@
 #'                      blue_line_key = 10, downstream_route_measure = c(500, 900), access_wct = 2)
 #' # one falls downstream of both, lifted by the record the first visit became
 #' lifts <- list(
+#'   species = "WCT",
 #'   points = data.frame(blue_line_key = 10, downstream_route_measure = c(500, 900), coded = TRUE),
 #'   barred = data.frame(blue_line_key = numeric(), downstream_route_measure = numeric(), species_code = character()),
 #'   lifted = data.frame(blue_line_key = 10, downstream_route_measure = c(500, 900), species_code = "WCT",
@@ -66,8 +67,11 @@ knw_access_gate <- function(visits, lifts, species, independent = c("trip", "day
   chk::check_names(visits, c("site_visit", "date", "blue_line_key", "downstream_route_measure",
                              paste0("access_", tolower(species))))
   chk::chk_list(lifts)
-  chk::chk_subset(c("points", "barred", "lifted", "evidence", "records"), names(lifts))
+  chk::chk_subset(c("species", "points", "barred", "lifted", "evidence", "records"), names(lifts))
   chk::chk_number(near_m)
+  # a species with no rows would read as open everywhere
+  unread <- setdiff(species, lifts$species)
+  if (length(unread)) stop("lifts was not read for ", paste(unread, collapse = ", "), call. = FALSE)
   if (anyDuplicated(visits$site_visit)) stop("a site_visit appears twice in visits", call. = FALSE)
   pt_key <- function(x) paste(as.numeric(x$blue_line_key), as.numeric(x$downstream_route_measure))
   # where access is read, the barriers below are looked up too

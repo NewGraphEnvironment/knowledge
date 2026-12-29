@@ -15,8 +15,8 @@
 #'
 #' @param conn a `DBI` connection to a database holding `schema`.
 #' @param pts `data.frame` with `blue_line_key`, `downstream_route_measure`,
-#'   `wscode` and `localcode` (ltree text). A point with no codes cannot be
-#'   placed against a barrier and comes back with `coded` `FALSE`.
+#'   `wscode` and `localcode` (ltree text). A point with no codes is not
+#'   looked up and comes back with `coded` `FALSE`.
 #' @param species `character` species codes.
 #' @param schema `character(1)` link persist schema, whose `barriers` are read.
 #' @param evidence `character(1)` the lift evidence, `schema.table`: the
@@ -24,7 +24,7 @@
 #' @param observations `character(1)` the bcfishobs table the evidence's record
 #'   keys are looked up in, `schema.table`.
 #' @param natural `character` the barrier sources that count as natural.
-#' @return A list of five tibbles: `points`, the distinct points with `coded`;
+#' @return A list: `species`, those asked for; and five tibbles: `points`, the distinct points with `coded`;
 #'   `barred`, one row per point and species with a natural barrier downstream
 #'   that is not lifted, and how many (`n_unlifted`); `lifted`, one row per point,
 #'   species, lifted barrier downstream (`barrier_blue_line_key`,
@@ -78,7 +78,7 @@ knw_link_lifts <- function(conn, pts, species, schema, evidence = paste0(schema,
     SELECT d.*, p.downstream_route_measure AS lift_measure
     FROM (SELECT DISTINCT t.pt, s.species_code, b.blue_line_key, b.downstream_route_measure, b.barrier_source
           FROM %2$s t
-          -- a barrier with no watershed codes is below what lies further up its own line; two arms, so each has its index
+          -- a barrier with no watershed codes is below what lies further up its own line (two arms, for the indexes)
           CROSS JOIN LATERAL (SELECT c.* FROM %3$s.barriers c WHERE c.wscode_ltree @> t.wscode::ltree
                               UNION ALL
                               SELECT c.* FROM %3$s.barriers c
@@ -120,6 +120,7 @@ knw_link_lifts <- function(conn, pts, species, schema, evidence = paste0(schema,
   }
   i <- match(dn$pt, keys$pt)
   list(
+    species = species,
     points = tibble::as_tibble(keys[, c("blue_line_key", "downstream_route_measure", "coded")]),
     barred = tibble::tibble(
       blue_line_key = keys$blue_line_key[match(bar$pt, keys$pt)],

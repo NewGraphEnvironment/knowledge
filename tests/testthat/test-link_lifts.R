@@ -30,6 +30,7 @@ test_that("a lift meets its barrier within a metre, a user-definite barrier is n
   x <- knw_link_lifts(conn, pts, "WCT", sch, evidence = paste0(sch, ".zz_lift_ev"),
                       observations = paste0(sch, ".zz_lift_obs"))
   expect_identical(x$points$coded, c(TRUE, TRUE, FALSE))
+  expect_identical(x$species, "WCT")
   expect_equal(x$lifted$downstream_route_measure, 500)
   expect_equal(x$lifted$barrier_measure, 100.6)
   expect_equal(x$lifted$lift_measure, 101)

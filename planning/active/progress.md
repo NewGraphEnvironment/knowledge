@@ -139,3 +139,6 @@ mandate; the merge stays with me.
 - Round 3b (348 claims listed one by one, all 267 numbers of the page among them): `review-round3b.md`, 7 findings; the pages' are fixed. Held until the code
   reviewer is done, to rescore once: hash `thr`, `thr_tuned`, R and mgcv into `ran_on`; both `INPUT` lists (the ledger, `checks.csv`); `R/link_lifts.R:18-19`
   ("is not looked up") and its line 81, two characters too long.
+- Round 3 (the code, by enumeration: 39 routes from a record to `keep`, 46 inputs, 47 checks): `review-round3.md`, no bug, three fragile, all fixed with 3b's
+  held items: the gate refuses a species the lifts were not read for; the build reports the records the database has lost or moved since the
+  evidence; the clean-tree lists cover the code tables and registers. Then build, smoke, scores and tables again.

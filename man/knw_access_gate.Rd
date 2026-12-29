@@ -71,6 +71,7 @@ visits <- data.frame(site_visit = c("1_1_1", "2_1_1"), date = as.Date("2005-08-0
                      blue_line_key = 10, downstream_route_measure = c(500, 900), access_wct = 2)
 # one falls downstream of both, lifted by the record the first visit became
 lifts <- list(
+  species = "WCT",
   points = data.frame(blue_line_key = 10, downstream_route_measure = c(500, 900), coded = TRUE),
   barred = data.frame(blue_line_key = numeric(), downstream_route_measure = numeric(), species_code = character()),
   lifted = data.frame(blue_line_key = 10, downstream_route_measure = c(500, 900), species_code = "WCT",

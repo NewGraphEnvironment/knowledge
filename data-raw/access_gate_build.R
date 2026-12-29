@@ -28,7 +28,7 @@
 #   - THE PUBLISHED POPULATIONS COME BACK: today's drop equals the published summary for every fitted key, or it stops.
 #
 # INPUT:  EVIDENCE_DIR/{visits_link,visits_species,walks}.csv, the published evidence (md5s in
-#         data/tune/WCT_rear_summary.csv), and its bcfishobs_fdis_match.csv (md5 below, the run archive's); BUILD_DIR/fish.rds; data/fdis_species_codes.csv, data/fdis_repeat_surveys.csv;
+#         data/tune/WCT_rear_summary.csv, which names its ledger), and its bcfishobs_fdis_match.csv (md5 below, the run archive's); BUILD_DIR/fish.rds; data/fdis_species_codes.csv, data/fdis_repeat_surveys.csv;
 #         data/tune/<key>_summary.csv; LINK_REPO and FRESH_REPO, git checkouts; the database holding SCHEMA.
 # OUTPUT: data/tune/access_gate/population.csv  visits and catches per species, stage, group and gate
 #         data/tune/access_gate/totals.csv      the same summed over groups, with the groups holding both outcomes
@@ -74,7 +74,8 @@ git <- function(repo, ...) {
   if (!is.null(attr(out, "status"))) stop("git ", paste(c(...), collapse = " "), " failed in ", repo, call. = FALSE)
   out
 }
-dirty <- git(".", "status", "--porcelain", "--", "R", "data-raw/access_gate_build.R", "research/access_gate.md")
+dirty <- git(".", "status", "--porcelain", "--", "R", "data-raw/access_gate_build.R", "research/access_gate.md",
+             "data/fdis_species_codes.csv", "data/fdis_repeat_surveys.csv", shQuote("data/tune/*_summary.csv"))
 if (length(dirty)) stop("commit first, so the record names the code: ", paste(dirty, collapse = "; "), call. = FALSE)
 t0 <- Sys.time()
 mins <- function() as.numeric(difftime(Sys.time(), t0, units = "mins"))
@@ -203,6 +204,19 @@ main <- function() {
   newer$checked <- newer$species_code %in% held_codes
   say("Records the lifts can count, and those the evidence does not hold (left out where the evidence carries the code):")
   say_table(newer)
+  # the other way: what the evidence holds and the database no longer does, at that place or at all, which no lift can count
+  gone <- DBI::dbGetQuery(conn, sprintf("
+    SELECT h.species_code, count(*) FILTER (WHERE o.keys IS NULL)::int AS gone,
+           count(*) FILTER (WHERE o.keys IS NOT NULL AND NOT o.here)::int AS moved
+    FROM %1$s.held h
+    LEFT JOIN LATERAL (SELECT count(*) AS keys, bool_or(b.blue_line_key = h.blue_line_key AND
+                              abs(b.downstream_route_measure - h.downstream_route_measure) < 1e-6) AS here
+                       FROM bcfishobs.observations b WHERE b.observation_key = h.observation_key
+                        AND b.species_code = h.species_code HAVING count(*) > 0) o ON true
+    WHERE h.species_code = ANY($1::text[]) GROUP BY 1 ORDER BY 1", scratch),
+    params = list(paste0("{", paste(codes_lift, collapse = ","), "}")))
+  say("Records the evidence holds and the database has lost since, or holds at another place (no lift counts them):")
+  say_table(gone)
   n_del <- DBI::dbExecute(conn, sprintf("
     DELETE FROM %1$s.observations_province o WHERE o.species_code = ANY($1::text[]) AND NOT EXISTS (
       SELECT 1 FROM %1$s.held h WHERE h.observation_key = o.observation_key AND h.species_code = o.species_code
@@ -332,7 +346,7 @@ main <- function() {
      AND b.barrier_source IN ('GRADIENT', 'FALLS', 'SUBSURFACE_FLOW', 'USER_DEFINITE')
     CROSS JOIN LATERAL unnest(b.blocks_species::text[]) s (species_code)
     WHERE s.species_code IN (%3$s)", scratch, schema, sp_sql))
-  list(both = both, lifts = lifts, gate = gate, gate_plain = gate_plain, newer = newer, n_del = n_del, params = params,
+  list(both = both, lifts = lifts, gate = gate, gate_plain = gate_plain, newer = newer, gone = gone, n_del = n_del, params = params,
        excluded = par_b$excluded, at_start = at_start)
 }
 r <- tryCatch(main(), finally = drop_scratch())
@@ -481,7 +495,7 @@ w(wct, "wct_gate.csv")
 w(tibble(head = head0, schema = schema, run_uid = summ$run_uid, evidence_md5 = md5_ev,
          match_md5 = md5_match, wct_gate_md5 = unname(tools::md5sum(file.path(out_dir, "wct_gate.csv"))),
          link_build = sha_build, link_lifts = link_tag, link_lifts_sha = lib_new$sha, fresh_lifts = fresh_tag,
-         records_left_out = r$n_del, records_excluded_by_link = r$excluded,
+         records_left_out = r$n_del, records_gone = sum(r$gone$gone), records_moved = sum(r$gone$moved), records_excluded_by_link = r$excluded,
          records_unchecked = paste(r$newer$species_code[!r$newer$checked], collapse = ";"),
          repeats_md5 = unname(tools::md5sum("data/fdis_repeat_surveys.csv"))), "build_run.csv")
 say("Wrote %s. %.1f min in all.", out_dir, mins())

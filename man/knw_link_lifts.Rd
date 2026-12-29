@@ -18,8 +18,8 @@ knw_link_lifts(
 \item{conn}{a \code{DBI} connection to a database holding \code{schema}.}
 
 \item{pts}{\code{data.frame} with \code{blue_line_key}, \code{downstream_route_measure},
-\code{wscode} and \code{localcode} (ltree text). A point with no codes cannot be
-placed against a barrier and comes back with \code{coded} \code{FALSE}.}
+\code{wscode} and \code{localcode} (ltree text). A point with no codes is not
+looked up and comes back with \code{coded} \code{FALSE}.}
 
 \item{species}{\code{character} species codes.}
 
@@ -34,7 +34,7 @@ keys are looked up in, \code{schema.table}.}
 \item{natural}{\code{character} the barrier sources that count as natural.}
 }
 \value{
-A list of five tibbles: \code{points}, the distinct points with \code{coded};
+A list: \code{species}, those asked for; and five tibbles: \code{points}, the distinct points with \code{coded};
 \code{barred}, one row per point and species with a natural barrier downstream
 that is not lifted, and how many (\code{n_unlifted}); \code{lifted}, one row per point,
 species, lifted barrier downstream (\code{barrier_blue_line_key},
