@@ -1,8 +1,8 @@
-Access gate on the published build (#131), knowledge ba65162c, 2026-12-29T17:52Z.
+Access gate on the published build (#131), knowledge b1bdcab7, 2026-12-29T18:21Z.
 build: schema fresh_default_minimal, run 20261102_203300-60ab009d; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.61.2; tokens cut-min.acc-v5.grad-seg.q-fwapg
 Evidence c746c5829c605fb7711feba0ec9d4d93;6a2e28f1afb46a02c357ac044f8d09e3;2e0f0f419022da0f5ac51a3869486a80.
 Species the build models: BT, CH, CM, CO, GR, PK, SK, ST, WCT.
-Inputs made by link 0.78.1 (193cb8aa); lifts by link 0.121.0 (b788fdd8), fresh 0.62.0. 0.5 min.
+Inputs made by link 0.78.1 (193cb8aa); lifts by link 0.121.0 (b788fdd8), fresh 0.62.0. 0.3 min.
  species_code observation_threshold observation_date_min observation_buffer_m
            BT                     1                 <NA>                   20
            CH                     5           1990-01-01                   20
@@ -35,8 +35,19 @@ Records the lifts can count, and those the evidence does not hold (left out wher
            SK    4172       17    TRUE
            ST   16477       33    TRUE
           WCT    6551       53    TRUE
-Barriers below a visit made. 1.8 min.
-Lifts made on 4 workers (slowest CH, 48 s). 3.0 min.
+Records the evidence holds and the database has lost since, or holds at another place (no lift counts them):
+ species_code gone moved
+           BT    0    21
+           CH    6     6
+           CM    0     6
+           CO   23    18
+           GR    0     9
+           PK    0     1
+           SK    0    17
+           ST   10    23
+          WCT   29    25
+Barriers below a visit made. 0.6 min.
+Lifts made on 4 workers (slowest CO, 11 s). 1.0 min.
 Lifts of the barriers tested, made here against the published build's:
  species_code barriers_tested lifted lifted_published rounded_apart only_here
            BT           18099    733              733             2         0
@@ -58,8 +69,8 @@ Lifts of the barriers tested, made here against the published build's:
               0
               0
               0
-Read 109495 point, species and lifted barrier rows and 45576 evidence rows on 9832 records. 3.9 min.
-Gates made. 4.0 min.
+Read 109495 point, species and lifted barrier rows and 45576 evidence rows on 9832 records. 1.4 min.
+Gates made. 1.4 min.
 The build's access against the barriers left below each visit:
  species_code visits open_but_barred shut_but_lifted shut_no_barrier at_foot
            BT  38021               0               0               0     173
@@ -246,4 +257,4 @@ What the lifts rest on, and the rearing visits let in with one such lift below t
                 1181
                 1181
 Cutthroat's gate on 8962 visits in range: blocked 2893, lifted_independent 1586, lifted_own_only 21, open 4462.
-Wrote data/tune/access_gate. 4.3 min in all.
+Wrote data/tune/access_gate. 1.6 min in all.
