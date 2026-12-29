@@ -109,7 +109,19 @@ species <- species[vapply(species, function(sp) any(!is.na(vl[[paste0("access_",
 say("Species the build models: %s.", paste(species, collapse = ", "))
 # where each visit's access is read: at its own measure, or a metre above its segment's start where that is higher
 vl$access_measure <- pmax(vl$downstream_route_measure, vl$segment_downstream_m + 1, na.rm = TRUE)
-pts <- distinct(vl, blue_line_key, downstream_route_measure = access_measure, wscode, localcode)
+# a moved visit takes its segment's watershed codes: just below a segment's start, its own are the line's below the barrier
+moved <- vl$access_measure > vl$downstream_route_measure
+seg <- DBI::dbGetQuery(conn, sprintf("SELECT id_segment, watershed_group_code, wscode_ltree::text AS wscode, localcode_ltree::text AS localcode
+  FROM %s.streams WHERE id_segment = ANY($1::bigint[])", schema),
+  params = list(paste0("{", paste(unique(vl$id_segment[moved]), collapse = ","), "}")))
+seg_key <- function(x) paste(x$watershed_group_code, x$id_segment)   # an id is unique within its group
+i <- match(seg_key(vl[moved, ]), seg_key(seg))
+if (anyNA(i) || anyDuplicated(seg_key(seg))) stop("a moved visit's segment is not one row of ", schema, ".streams", call. = FALSE)
+pts <- vl |> select(blue_line_key, downstream_route_measure = access_measure, wscode, localcode)
+pts$wscode[moved] <- seg$wscode[i]
+pts$localcode[moved] <- seg$localcode[i]
+pts <- distinct(pts)
+if (anyDuplicated(pts[, 1:2])) stop("a point has two watershed codes", call. = FALSE)
 
 # ---- the two links, each in a scratch library -------------------------------------
 lib_of <- function(ref) {
