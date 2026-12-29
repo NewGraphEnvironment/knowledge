@@ -1238,8 +1238,10 @@ grades were made on, wet's of 2026-10-24 as the table's comment names it, is ren
 (`fwa_v1_segment_monthly_20261024`): link counts the old flow against the new, and wet replaces its published parts in place, so it
 cannot be fetched again. Where that load is already aside under that name, nothing is renamed, and a later load that fails a check
 (link's annual pick alone) is dropped and replaced, since wet still publishes it. The copy (29 GB) is deleted only on the owner's
-word. After a reload `scripts/0326-review-grade.R` refuses that database and `scripts/0325-publish.R` refuses to publish
-the published grades, until a promotion or until the old table has its name back. #162's change to the walk stops `0326` run
+word. Where link's reload has already dropped the table and loaded it whole, as that issue's tasks say, every check passes and
+nothing is renamed: the 2026-10-24 load then survives only as link's side copy of its annual pick. After a reload
+`scripts/0326-review-grade.R` refuses that database and `scripts/0325-publish.R` refuses to publish the published grades, until a
+promotion, or, where the old load was renamed aside, until it has its name back. #162's change to the walk stops `0326` run
 from `main` in the same way. So #162 is the last of this move's waits to land: once link's builds are in, just before these runs.
 The reload also writes `discharge.wet_load`, which the single #239 waits for. 124 of the published evidence's 45,529 visits sit on
 one of the 20,497 segments (read 2026-12-28; the distances to a river that pass one were not counted).

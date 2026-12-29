@@ -116,3 +116,8 @@ mandate; the merge stays with me.
 - Code-check round 2: three findings, all fixed; two sat inside round 1's fixes (a fourth copy of the rename step in #541, now deferring
   to #348's steps; a second unqualified "backlog batch 46" in link#687, now knowledge's). The third: batch 98 names all three stores a
   `species/bull_trout` change updates. Copies of each fact enumerated across the file and the ten bodies before fixing
+- Code-check round 3, the enumeration: 114 claims by construction (every sentence the pass added to the file, each added table row,
+  every sentence of each body section it wrote): 95 held, 16 no claim, 3 false, one finding inside round 1's fix. link's own reload
+  drops the table after copying its annual pick, a state batch 46 did not name: now named in the file, #491 and #348 (nothing renamed,
+  the old load survives only as that copy, refused until the promotion); link#687's knowledge section says its tasks drop and what a
+  rename keeps instead; #541's "What changed" points at #348's steps
