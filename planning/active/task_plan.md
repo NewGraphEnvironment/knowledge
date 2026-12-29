@@ -151,9 +151,9 @@ species, and westslope cutthroat rearing tuned with it beside the published run.
 - [x] No tracked file under `data/tune/` outside `access_gate/`, nor `data/thresholds.csv`, `data/compare/`,
       `inst/vignette-data/` or `inst/method/`, differs from `origin/main` (`git diff --stat`)
 - [x] The scratch schema is gone from the database, and the published schema's indexes and tables are as they were
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] The public sweep's `tree` and `commits` modes are clean
-- [ ] PWF checkboxes match landed work
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] The public sweep's `tree` and `commits` modes are clean
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion, with a `## Measurement` section
 
 How each change is proved: the gate by its made-up cases, each seen to fail once; the lifts by reproducing the published
