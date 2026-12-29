@@ -39,7 +39,7 @@ gate_case <- function(visits, barriers, rules = data.frame(lift_rule = "own", th
                   downstream_route_measure = visits$m, access_wct = ifelse(visits$m %in% shut, 0L, 1L))
   list(visits = v, lifts = list(points = data.frame(blue_line_key = 10, downstream_route_measure = unique(visits$m),
                                                     coded = TRUE), barred = dn[is.na(dn$lift_measure), ],
-                               lifted = dn[!is.na(dn$lift_measure), ], evidence = ev, records = rec))
+                                lifted = dn[!is.na(dn$lift_measure), ], evidence = ev, records = rec))
 }
 gate_of <- function(case, ...) knw_access_gate(case$visits, case$lifts, "WCT", ...)
 why_of <- function(case, ...) stats::setNames(gate_of(case, ...)$why, case$visits$site_visit)

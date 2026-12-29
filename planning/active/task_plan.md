@@ -137,17 +137,17 @@ species, and westslope cutthroat rearing tuned with it beside the published run.
 - [x] A dated pointer at the top of `research/westslope_cutthroat_rearing_tuned.md`; its published numbers stay.
 - [x] `CLAUDE.md`: `data/tune/access_gate/`, the two functions, and the rounded-measure join. The `access_bt = 2` note
       gains one line naming the gate and stays otherwise as it is until the published method changes.
-- [ ] File the second piece as its own issue and attach it to the access track's umbrella (#132): the gate as the
+- [x] File the second piece as its own issue and attach it to the access track's umbrella (#132): the gate as the
       default for every species, `0310` writing it from the build's own lift table, `settings.csv`, the methodology
       article's population section and the `access_bt = 2` note, then the retune. It asks the owner whether it rides
       the waiting retune (#491) or follows it, with this piece's numbers.
-- [ ] Edit #131's title and body to this piece, with what moved to the new issue, and its row in #132's table. #131 closes
+- [x] Edit #131's title and body to this piece, with what moved to the new issue, and its row in #132's table. #131 closes
       with this pull request once the new issue exists (review 16); the PR body says so, no commit does.
-- [ ] `NEWS.md` bullet under the development heading; `Bump: minor` in the PR body.
+- [x] `NEWS.md` bullet under the development heading; `Bump: minor` in the PR body.
 
 ## Validation
 
-- [ ] The whole test suite and `lintr` on the changed files; `pkgdown::check_pkgdown()`
+- [x] The whole test suite and `lintr` on the changed files; `pkgdown::check_pkgdown()`
 - [ ] No tracked file under `data/tune/` outside `access_gate/`, nor `data/thresholds.csv`, `data/compare/`,
       `inst/vignette-data/` or `inst/method/`, differs from `origin/main` (`git diff --stat`)
 - [ ] The scratch schema is gone from the database, and the published schema's indexes and tables are as they were

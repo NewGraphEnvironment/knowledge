@@ -1,6 +1,6 @@
 # Tuning on the visits link's access lets in
 
-**Verified:** 2026-12-29 · **Issues:** #131 (this), #132 (the access track), #491 (the next retune) · **Produced by:**
+**Verified:** 2026-12-29 · **Issues:** #131 (this), #132 (the access track), #558 (the gate for every species), #491 (the next retune) · **Produced by:**
 `data-raw/access_gate_build.R` (`population`, `totals`, `slope`, `lifts`, `checks` and `wct_gate.csv` in
 `data/tune/access_gate/`, log `scripts/logs/habitat/20261229_access_gate_build.txt`) and `data-raw/access_gate_tune.R` (the
 `wct_*` tables and a directory per reading, log `scripts/logs/habitat/20261229_access_gate_tune.txt`), on the published
@@ -23,7 +23,7 @@ every reading we made. The records still do not settle how steep cutthroat reari
 | is the published definition a close call? | yes, the best | yes, 0.5 standard errors behind the best |
 | is `link`'s `default` (1.5 m, 8.49 %) a close call? | no, 1.4 behind | no, 1.1 behind |
 
-**What we recommend.** Tune on the gate for every species at a retune, as its own decision and its own issue. Do not change the
+**What we recommend.** Tune on the gate for every species at a retune, as its own decision (#558). Do not change the
 cutthroat definition on these readings.
 
 **What this is not.** It is not a new cutthroat definition: the 30 % limit above rests on 16 visits (below). It says nothing

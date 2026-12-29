@@ -292,7 +292,8 @@ test_that("a gate replaces the barrier filter, NULL leaves it as it was, and a v
   old <- .tune_population(base, s$sp, "CH", "rear")$d
   expect_setequal(old$site_visit, s$v$site_visit[-(1:40)])
   # let in 21 to 40, leave out the last 10; another species' rows are not read
-  gate <- rbind(data.frame(site_visit = s$v$site_visit, species_code = "CH", keep = !seq_len(nrow(s$v)) %in% c(1:20, 391:400)),
+  gate <- rbind(data.frame(site_visit = s$v$site_visit, species_code = "CH",
+                           keep = !seq_len(nrow(s$v)) %in% c(1:20, 391:400)),
                 data.frame(site_visit = s$v$site_visit, species_code = "BT", keep = FALSE))
   new <- .tune_population(base, s$sp, "CH", "rear", gate = gate)$d
   expect_setequal(new$site_visit, s$v$site_visit[21:390])

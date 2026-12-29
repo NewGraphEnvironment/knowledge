@@ -103,4 +103,5 @@ mandate; the merge stays with me.
   Added: a survey FDIS holds under several collection ids is one survey.
 - Phase 2: every lift equals the published build's, and today's filter gives all seven published populations back.
 - Phase 3: four readings; the published cutthroat definition is a close call in all four.
-- Phase 4: written up; the follow-up issue waits on GitHub, which refused every call from 17:06 UTC (rate limit).
+- Phase 4: written up; the follow-up is #558 (GitHub refused calls from 17:06 to about 17:13 UTC).
+- Whole suite: 75 files, 4,706 checks, 0 failed, 5 skipped.
