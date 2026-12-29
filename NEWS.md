@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.23.7
 
 * `research/large_rivers.md` says what fish records show for chinook, coho and steelhead rearing on rivers above the upper flow limits `link`'s tuned build held them to until 0.120.0 (100, 40 and 60 m³/s mean annual discharge), which came from one published table (#549). Chinook were caught above their limit on 61 of 172 electrofishing visits to unregulated rivers and coho on 95 of 224, on 9 and 15 rivers, every fish measured under 125 mm long, so the records support having cleared both limits; no comparison with smaller rivers of the same watershed groups shows clearly less use. Steelhead were caught on none of 177 such visits, which does not settle it: only one of the 13 watershed groups those visits lie in caught steelhead at any river size. Two reports describe young steelhead rearing in the main stems of the Bulkley and Morice. The visits sample river margins, not the whole channel. No published definition, km or grade changes.
 
