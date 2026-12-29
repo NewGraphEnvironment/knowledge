@@ -181,7 +181,7 @@ row_of <- function(rd) {
     reading = rd, species_code = "WCT", stage = "rear", status = r$status, visits_in = r$population[["visits_in"]],
     detections = r$population[["detections"]], groups = r$population[["groups"]],
     groups_both = r$population[["groups_both"]], visits_scored = rec$n_visits, detections_scored = rec$n_detect,
-    rule_recommended = rec$rule, rule_best = best$rule, region_n = sum(rules$in_region), rules = nrow(rules),
+    rule_recommended = rec$rule, rule_best = best$rule, region_n = sum(rules$in_region), rules_scored = nrow(rules),
     region_grad_min = min(rules$grad_max[rules$in_region]), region_grad_max = max(rules$grad_max[rules$in_region]),
     recommended_ddev = rec$ddev_best, recommended_se = rec$se_diff,
     default_ddev = dflt$ddev_best, default_se = dflt$se_diff, default_in_region = dflt$in_region,
