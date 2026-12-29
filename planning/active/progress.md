@@ -127,3 +127,4 @@ mandate; the merge stays with me.
 - After any change to `R/tune_run.R`, rerun `data-raw/bayesian_alignment_check.R`: `research/bayesian_alignment.md` pins its lines.
 - Sentences reworded in round 1: the 30 % bullet and the answer's line on it, the bull trout record count, the access agreement share, why a
   visit is judged without its own records, which species it matters for, two limits, "toward", the probe's note, NEWS's gate sentence.
+- For the PR body: `research/bayesian_alignment.md`'s pin on `R/grade.R` was already stale on main, so `data-raw/bayesian_alignment_check.R` failed there; fixed in 5819f604.
