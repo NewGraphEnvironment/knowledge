@@ -71,8 +71,8 @@ empty visit there is evidence, but a retune should show what they do to each pic
 
 **The gate also leaves out some visits that count today:** 11 for cutthroat, 49 for bull trout, 72 for coho (9 with coho). They
 sit at the foot of a barrier. `link` starts a segment at the barrier, the visit is placed on that segment, and so it takes the access
-of the water above. That is so of every cutthroat visit with no access, bar those with another barrier below, and of all but 8 or
-fewer of any other species' (`shut_no_barrier` in `checks.csv`). Before the gate is used for every species these should read the water below.
+of the water above. A few of the other species' (at most 5 a species) sit above a barrier that has no watershed codes, which today's filter
+misses. Before the gate is used for every species these should read the water below.
 
 ## What it does to cutthroat
 
@@ -175,8 +175,8 @@ the population, only to the scores.
 - **The records are the build's.** A record counts only where the evidence build's own copy holds it at the same place (53 of 6,551
   cutthroat records do not, 21 of 11,379 bull trout ones, in the logged run; the database's table moved a little between runs). That copy has no Dolly Varden, whose records also lift bull trout's
   barriers, so its 13,093 are taken as the database has them now.
-- **Access agrees with the barriers left** on all but 0.01 % of cutthroat's visits (1 of 8,962) and at most 0.04 % of any other
-  species'. The barriers are looked up where access is read: a visit at a barrier's foot is judged a metre above its segment's
+- **Access agrees with the barriers left** on every visit of all nine species (`checks.csv`), counting the barriers with no
+  watershed codes, which lie below a visit only on its own line. The barriers are looked up where access is read: a visit at a barrier's foot is judged a metre above its segment's
   start, with that barrier below it, so its own record cannot open the segment for it either. 3 cutthroat and 8 bull trout visits
   at a foot are let in.
 - **The control:** today's filter gives the published populations of all seven fitted keys, and the first reading gives the
