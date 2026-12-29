@@ -21,7 +21,8 @@
 #     published lift of a barrier tested here is made, or it stops. A barrier at a half metre can be rounded the other way
 #     from the build's (`rounded_apart`): link's access view joins within a metre, so it is the same lift. Then the build's access is held to the barriers left: a visit
 #     where access is open and a barrier below it is not lifted, or the reverse, is a disagreement, and over 1 % of a
-#     species' visits stops the script. A visit with no barrier below and no access is a class of its own.
+#     species' visits stops the script. A visit with no barrier below and no access is a class of its own: most are at a
+#     barrier's foot, placed on the segment that starts at it (`shut_at_segment_start`, with the shut-but-lifted ones).
 #   - THE PUBLISHED POPULATIONS COME BACK: today's drop equals the published summary for every fitted key, or it stops.
 #
 # INPUT:  EVIDENCE_DIR/{visits_link,visits_species}.csv and bcfishobs_fdis_match.csv, the published evidence (md5s in
@@ -286,8 +287,22 @@ main <- function() {
   })
   gate_plain <- knw_access_gate(vl, lifts, species)   # what counting a survey's copies as one survey changes
   say("Gates made. %.1f min.", mins())
+
+  # ---- the segments that start at a barrier ----
+  # a visit at a barrier's foot, or up to 5 m below a segment's start, is placed on the segment above it, whose access is
+  # the ground's above the barrier; the barrier is not below the visit itself
+  DBI::dbWriteTable(conn, DBI::Id(schema = scratch, table = "seg_start"),
+                    as.data.frame(distinct(vl, blue_line_key, segment_downstream_m)))
+  at_start <- DBI::dbGetQuery(conn, sprintf("
+    SELECT DISTINCT t.blue_line_key, t.segment_downstream_m, s.species_code
+    FROM %1$s.seg_start t
+    JOIN %2$s.barriers b ON b.blue_line_key = t.blue_line_key::integer
+     AND b.downstream_route_measure BETWEEN t.segment_downstream_m - 1 AND t.segment_downstream_m + 1
+     AND b.barrier_source IN ('GRADIENT', 'FALLS', 'SUBSURFACE_FLOW', 'USER_DEFINITE')
+    CROSS JOIN LATERAL unnest(b.blocks_species::text[]) s (species_code)
+    WHERE s.species_code IN (%3$s)", scratch, schema, sp_sql))
   list(both = both, lifts = lifts, gate = gate, gate_plain = gate_plain, newer = newer, n_del = n_del, params = params,
-       excluded = par_b$excluded)
+       excluded = par_b$excluded, at_start = at_start)
 }
 r <- tryCatch(main(), finally = drop_scratch())
 left <- DBI::dbGetQuery(conn, "SELECT count(*)::int AS n FROM pg_namespace WHERE nspname = $1", params = list(scratch))$n
@@ -304,15 +319,18 @@ checks <- bind_rows(lapply(species, function(sp) {
     with(x[x$species_code == sp, ], paste(blue_line_key, downstream_route_measure))
   bar <- at(r$lifts$barred)
   any_dn <- bar | at(r$lifts$lifted)
+  starts <- paste(vl$blue_line_key, vl$segment_downstream_m) %in%
+    with(r$at_start[r$at_start$species_code == sp, ], paste(blue_line_key, segment_downstream_m))
+  shut <- in_net & acc <= 0 & !bar
   caught <- vl$site_visit %in% vs$site_visit[vs$species_code == sp & vs$present]
   tibble(species_code = sp, visits = sum(in_net),
          open_but_barred = sum(in_net & acc > 0 & bar), shut_but_lifted = sum(in_net & acc <= 0 & any_dn & !bar),
          shut_no_barrier = sum(in_net & acc <= 0 & !any_dn), shut_no_barrier_caught = sum(in_net & acc <= 0 & !any_dn & caught),
-         no_evidence = sum(g$why == "no_evidence"))
+         shut_at_segment_start = sum(shut & starts), no_evidence = sum(g$why == "no_evidence"))
 })) |> mutate(disagree_share = (open_but_barred + shut_but_lifted) / visits) |>
   left_join(r$both, by = "species_code")
 say("The build's access against the barriers left below each visit:")
-say_table(mutate(checks[, 1:8], disagree_share = round(disagree_share, 5)))
+say_table(mutate(checks[, 1:9], disagree_share = round(disagree_share, 5)))
 
 # ---- each key's population behind each gate ---------------------------------------
 fm <- formals(knw_tune_run)
