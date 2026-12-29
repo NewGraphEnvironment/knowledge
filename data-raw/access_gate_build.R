@@ -27,8 +27,8 @@
 #     where it is shut with none left, is a disagreement, and over 1 % of a species' visits stops the script.
 #   - THE PUBLISHED POPULATIONS COME BACK: today's drop equals the published summary for every fitted key, or it stops.
 #
-# INPUT:  EVIDENCE_DIR/{visits_link,visits_species}.csv and bcfishobs_fdis_match.csv, the published evidence (md5s in
-#         data/tune/WCT_rear_summary.csv); BUILD_DIR/fish.rds; data/fdis_species_codes.csv, data/fdis_repeat_surveys.csv;
+# INPUT:  EVIDENCE_DIR/{visits_link,visits_species,walks}.csv, the published evidence (md5s in
+#         data/tune/WCT_rear_summary.csv), and its bcfishobs_fdis_match.csv (md5 below, the run archive's); BUILD_DIR/fish.rds; data/fdis_species_codes.csv, data/fdis_repeat_surveys.csv;
 #         data/tune/<key>_summary.csv; LINK_REPO and FRESH_REPO, git checkouts; the database holding SCHEMA.
 # OUTPUT: data/tune/access_gate/population.csv  visits and catches per species, stage, group and gate
 #         data/tune/access_gate/totals.csv      the same summed over groups, with the groups holding both outcomes
@@ -95,6 +95,7 @@ md5_match <- unname(tools::md5sum(file.path(ev_dir, "bcfishobs_fdis_match.csv"))
 if (!identical(md5_match, "e39563a139d55a90fd8552bdcab9f387")) stop(ev_dir, "'s bcfishobs_fdis_match.csv is not the published build's", call. = FALSE)
 pg <- function() DBI::dbConnect(RPostgres::Postgres(), bigint = "numeric")
 conn <- pg()
+head0 <- git(".", "rev-parse", "HEAD")   # the clean commit this run is made at
 rec <- knw_build_record(conn, schema, run_uid = summ$run_uid)
 say("Access gate on the published build (#131), knowledge %s, %s.", substr(git(".", "rev-parse", "HEAD"), 1, 8),
     format(Sys.time(), "%Y-%m-%dT%H:%MZ", tz = "UTC"))
@@ -229,8 +230,12 @@ main <- function() {
       SELECT DISTINCT b.id_barrier, b.barrier_source, b.blocks_species::text[], b.blue_line_key,
              b.downstream_route_measure, b.wscode_ltree, b.localcode_ltree
       FROM (SELECT * FROM %1$s.pts WHERE mod(blue_line_key::bigint, %3$d) = %4$d) t
-      JOIN %2$s.barriers b ON b.wscode_ltree @> t.wscode::ltree
-       AND b.barrier_source IN ('GRADIENT', 'FALLS', 'SUBSURFACE_FLOW', 'USER_DEFINITE')
+      -- a barrier with no watershed codes is below what lies further up its own line
+      CROSS JOIN LATERAL (SELECT c.* FROM %2$s.barriers c WHERE c.wscode_ltree @> t.wscode::ltree
+                          UNION ALL
+                          SELECT c.* FROM %2$s.barriers c
+                          WHERE c.wscode_ltree IS NULL AND c.blue_line_key = t.blue_line_key::integer) b
+      WHERE b.barrier_source IN ('GRADIENT', 'FALLS', 'SUBSURFACE_FLOW', 'USER_DEFINITE')
        AND fwa_downstream(t.blue_line_key::integer, t.downstream_route_measure, t.wscode::ltree, t.localcode::ltree,
                           b.blue_line_key::integer, b.downstream_route_measure, b.wscode_ltree, b.localcode_ltree)",
       scratch, schema, n, i - 1L))
@@ -474,7 +479,7 @@ w(slope, "slope.csv")
 w(lifts_tab, "lifts.csv")
 w(mutate(checks, disagree_share = signif(disagree_share, 6)), "checks.csv")
 w(wct, "wct_gate.csv")
-w(tibble(head = git(".", "rev-parse", "HEAD"), schema = schema, run_uid = summ$run_uid, evidence_md5 = md5_ev,
+w(tibble(head = head0, schema = schema, run_uid = summ$run_uid, evidence_md5 = md5_ev,
          match_md5 = md5_match, wct_gate_md5 = unname(tools::md5sum(file.path(out_dir, "wct_gate.csv"))),
          link_build = sha_build, link_lifts = link_tag, link_lifts_sha = lib_new$sha, fresh_lifts = fresh_tag,
          records_left_out = r$n_del, records_excluded_by_link = r$excluded,

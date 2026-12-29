@@ -78,15 +78,18 @@ knw_link_lifts <- function(conn, pts, species, schema, evidence = paste0(schema,
     SELECT d.*, p.downstream_route_measure AS lift_measure
     FROM (SELECT DISTINCT t.pt, s.species_code, b.blue_line_key, b.downstream_route_measure, b.barrier_source
           FROM %2$s t
-          JOIN %3$s.barriers b
-            ON b.wscode_ltree @> t.wscode::ltree
-           AND b.barrier_source IN (%4$s)
+          -- a barrier with no watershed codes is below what lies further up its own line; two arms, so each has its index
+          CROSS JOIN LATERAL (SELECT c.* FROM %3$s.barriers c WHERE c.wscode_ltree @> t.wscode::ltree
+                              UNION ALL
+                              SELECT c.* FROM %3$s.barriers c
+                              WHERE c.wscode_ltree IS NULL AND c.blue_line_key = t.blue_line_key::integer) b
+          CROSS JOIN LATERAL unnest(b.blocks_species::text[]) s (species_code)
+          WHERE b.barrier_source IN (%4$s)
            AND fwa_downstream(t.blue_line_key::integer, t.downstream_route_measure,
                               t.wscode::ltree, t.localcode::ltree,
                               b.blue_line_key::integer, b.downstream_route_measure,
                               b.wscode_ltree, b.localcode_ltree)
-          CROSS JOIN LATERAL unnest(b.blocks_species::text[]) s (species_code)
-          WHERE s.species_code IN (%5$s)) d
+           AND s.species_code IN (%5$s)) d
     LEFT JOIN %6$s p
       ON p.species_code = d.species_code AND p.blue_line_key = d.blue_line_key
      AND abs(p.downstream_route_measure - d.downstream_route_measure) < 1

@@ -48,6 +48,19 @@ test_that("a lift meets its barrier within a metre, a user-definite barrier is n
                        observations = paste0(sch, ".zz_lift_obs"))
   expect_equal(x2$lifted$species_code, c("CH", "WCT"))
   expect_equal(x2$barred$species_code, c("CH", "WCT"))
+  # a barrier with no watershed codes still lies below a visit further up its own line, and below no other
+  ex("INSERT INTO barriers VALUES (2, 100.0, NULL, NULL, 'GRADIENT', '{WCT}')")
+  ex("INSERT INTO zz_lift_ev VALUES (2, 100, 'WCT', 'observation', 'c', 1, 'own')")
+  ex("INSERT INTO zz_lift_obs VALUES ('c', 'FDIS Database: fshclctn_id 88', '2001-05-06', 2, 600)")
+  pts3 <- data.frame(blue_line_key = c(2, 2, 3), downstream_route_measure = c(600, 50, 600), wscode = "100.2",
+                     localcode = "100.2")
+  x3 <- knw_link_lifts(conn, pts3, "WCT", sch, evidence = paste0(sch, ".zz_lift_ev"),
+                       observations = paste0(sch, ".zz_lift_obs"))
+  expect_equal(x3$lifted[, c("blue_line_key", "downstream_route_measure")],
+               tibble::tibble(blue_line_key = 2, downstream_route_measure = 600))
+  g3 <- knw_access_gate(data.frame(site_visit = c("88_1_1", "99_1_1"), date = as.Date("2010-01-01"), blue_line_key = 2,
+                                   downstream_route_measure = c(600, 600), access_wct = 1), x3, "WCT")
+  expect_identical(g3$why, c("lifted_own_only", "lifted_independent"))
   # a record the bcfishobs table lacks cannot be told from the visit's own
   ex("DELETE FROM zz_lift_obs WHERE observation_key = 'a'")
   expect_error(knw_link_lifts(conn, pts, "WCT", sch, evidence = paste0(sch, ".zz_lift_ev"),

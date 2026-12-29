@@ -19,7 +19,7 @@
 #     never read (they list data/tune/ at its top level).
 #
 # INPUT:  EVIDENCE_DIR/{visits_link,visits_species,walks}.csv, the published evidence; data/tune/access_gate/{wct_gate,
-#         totals}.csv (data-raw/access_gate_build.R); data/tune/WCT_rear_{summary,tune,groups}.csv; the link repository at
+#         totals,build_run}.csv (data-raw/access_gate_build.R); data/tune/WCT_rear_{summary,tune,groups}.csv; the link repository at
 #         LINK_REPO. No database.
 # OUTPUT: data/tune/access_gate/wct_readings.csv      one row per reading
 #         data/tune/access_gate/wct_rules.csv         where `default`, the published pick and each reading's pick sit in
@@ -27,6 +27,7 @@
 #         data/tune/access_gate/wct_checks.csv        the register's checks per reading, with the way each points
 #         data/tune/access_gate/wct_tune_run.csv      the run's record
 #         data/tune/access_gate/<reading>/WCT_rear_{region,seeds,honest,groups,smoke}.csv
+#         data/tune/access_gate/<reading>/WCT_rear_scored.csv  the code, inputs and commit its cache was scored on
 #         data/tune/access_gate/<reading>/WCT_rear_score.rds   the score cache (ignored)
 # RUN:    EVIDENCE_DIR=<derived> STAGE=smoke Rscript data-raw/access_gate_tune.R          every reading's smoke gates
 #         EVIDENCE_DIR=<derived> STAGE=score READING=<reading> WORKERS=3 Rscript data-raw/access_gate_tune.R
@@ -76,8 +77,7 @@ md5_gate <- unname(tools::md5sum(f_gate))
 if (!identical(built$evidence_md5, md5_ev) || !identical(built$wct_gate_md5, md5_gate)) {
   stop(f_gate, " was not built from this evidence: run data-raw/access_gate_build.R", call. = FALSE)
 }
-# what a smoke pass stands for: the gate, the evidence (which fixes link's commit) and the scorer it was run on
-smoke_of <- paste(md5_gate, md5_ev, unname(tools::md5sum("R/tune_run.R")), sep = ";")
+head0 <- git("rev-parse", "HEAD")   # the clean commit this run is made at
 vl <- read_csv(f_ev[1], guess_max = 1e5, show_col_types = FALSE, progress = FALSE,
                col_types = cols(site_visit = "c", species_caught = "c", blocks_absence_of = "c", hydro_zone = "c"))
 vs <- read_csv(f_ev[2], show_col_types = FALSE, progress = FALSE, guess_max = 1e5, col_types = cols(site_visit = "c"))
@@ -114,13 +114,26 @@ tune <- function(rd, ...) {
                evidence_id = md5_ev, previous = stats::setNames(summ$rule_recommended, key), cache_dir = d, gate = x$gate,
                ...)[[key]]
 }
+# what a smoke pass and a score cache stand for, by everything the scoring reads: the package's code (every file under
+# R/, comments apart), the call above, the evidence (which fixes link's thresholds), and the reading's visits and gate
+code_r <- unlist(lapply(sort(list.files("R", "[.]R$", full.names = TRUE), method = "radix"),
+                        function(f) unlist(lapply(as.list(parse(f, keep.source = FALSE)), deparse))))
+ran_on <- vapply(names(readings), function(rd) {
+  x <- readings[[rd]]
+  f <- tempfile()
+  on.exit(unlink(f))
+  writeLines(enc2utf8(c(code_r, deparse(tune, control = "keepInteger"), summ$rule_recommended, md5_ev, "visits",
+                        x$visits$site_visit, "gate", if (!is.null(x$gate)) paste(x$gate$site_visit, x$gate$keep))), f, useBytes = TRUE)
+  unname(tools::md5sum(f))
+}, "")
 w <- function(x, f) write_csv(x, file.path(out_dir, f), na = "")
+scored_file <- function(rd) file.path(rd, paste0(key, "_scored.csv"))
 smoke_file <- function(rd) file.path(rd, paste0(key, "_smoke.csv"))
 
 if (stage_run == "smoke") {
   ok <- vapply(names(readings), function(rd) {
     s <- tune(rd, smoke_only = TRUE)$smoke
-    w(bind_cols(reading = rd, ran_on = smoke_of, bind_rows(mutate(as_tibble(s$checks), table = "checks"),
+    w(bind_cols(reading = rd, ran_on = ran_on[[rd]], bind_rows(mutate(as_tibble(s$checks), table = "checks"),
                                         mutate(as_tibble(s$rules), table = "rules"))), smoke_file(rd))
     s$pass
   }, NA)
@@ -132,13 +145,17 @@ if (stage_run == "smoke") {
 for (rd in names(readings)) {
   f <- file.path(out_dir, smoke_file(rd))
   s <- if (file.exists(f)) read_csv(f, show_col_types = FALSE) else NULL
-  if (is.null(s) || !identical(unique(s$ran_on), smoke_of) || !all(s$pass[s$table == "checks"])) {
-    stop(rd, " has no passed smoke run on this gate, evidence and scorer: STAGE=smoke first", call. = FALSE)
+  if (is.null(s) || !identical(unique(s$ran_on), ran_on[[rd]]) || !all(s$pass[s$table == "checks"])) {
+    stop(rd, " has no passed smoke run on this code, evidence and gate: STAGE=smoke first", call. = FALSE)
   }
 }
 if (stage_run == "score") {
   t0 <- Sys.time()
+  # a cache is another code's unless its record says otherwise, so the scores are always made afresh here
+  unlink(file.path(out_dir, c(scored_file(one), file.path(one, paste0(key, "_score.rds")))))
   r <- tune(one, smoke = FALSE)
+  w(tibble(reading = one, ran_on = ran_on[[one]], head = head0,
+           score_md5 = unname(tools::md5sum(file.path(out_dir, one, paste0(key, "_score.rds"))))), scored_file(one))
   cat(sprintf("%s: %s, picked %s, %.1f min on %d workers\n", one, r$status, r[["pick"]]$rule,
               as.numeric(difftime(Sys.time(), t0, units = "mins")), workers))
   quit(save = "no")
@@ -152,6 +169,11 @@ runs <- lapply(stats::setNames(names(readings), names(readings)), function(rd) {
   f <- file.path(out_dir, rd, paste0(key, "_score.rds"))
   if (!file.exists(f)) stop(rd, " is not scored: STAGE=score READING=", rd, call. = FALSE)
   before <- unname(tools::md5sum(f))
+  s <- file.path(out_dir, scored_file(rd))
+  s <- if (file.exists(s)) read_csv(s, show_col_types = FALSE) else NULL
+  if (is.null(s) || !identical(s$ran_on, ran_on[[rd]]) || !identical(s$score_md5, before)) {
+    stop(rd, "'s cache was not scored on this code, evidence and gate: STAGE=score READING=", rd, call. = FALSE)
+  }
   r <- tune(rd, smoke = FALSE)
   if (!identical(unname(tools::md5sum(f)), before)) stop(rd, "'s cache was another setting's, and was rescored", call. = FALSE)
   if (is.null(r[["curve"]])) stop(rd, ": no curve (", r$curve_error, ")", call. = FALSE)
@@ -260,7 +282,7 @@ w(num(tab, 6), "wct_readings.csv")
 w(num(rules_tab, 6), "wct_rules.csv")
 w(checks, "wct_checks.csv")
 fm <- formals(knw_tune_run)
-w(tibble(head = git("rev-parse", "HEAD"), evidence_md5 = md5_ev, run_uid = summ$run_uid, tune_run_published = summ$tune_run,
+w(tibble(head = head0, evidence_md5 = md5_ev, run_uid = summ$run_uid, tune_run_published = summ$tune_run,
          link_sha = sha, gate_md5 = unname(tools::md5sum(f_gate)),
          gate_id = paste(names(readings), vapply(names(readings), function(rd) runs[[rd]]$score$spec$gate, ""), sep = "=", collapse = ";"),
          steepest_left_out = sum(steepest & gate$keep), seed = eval(fm$seed), folds = eval(fm$folds), n_boot = eval(fm$n_boot),

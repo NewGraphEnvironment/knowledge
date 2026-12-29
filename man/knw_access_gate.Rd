@@ -20,8 +20,8 @@ collection), \code{date}, \code{blue_line_key}, \code{downstream_route_measure} 
 where access is read somewhere other than the visit's own measure,
 \code{access_measure}, that place on the line. A visit at a barrier's foot sits on
 the segment that starts at the barrier, so its access is the ground's above
-it: judged at its own measure, no barrier would lie below it and its own
-record could open the segment unseen.}
+it: judged at its own measure, that barrier would not lie below it, and its
+own record could open the segment unseen.}
 
 \item{lifts}{\code{\link[=knw_link_lifts]{knw_link_lifts()}}'s result for these species at the points where
 access is read (\code{access_measure}, or the visits' own measures).}

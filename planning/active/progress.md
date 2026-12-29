@@ -127,3 +127,8 @@ mandate; the merge stays with me.
 - Sentences reworded in round 1: the 30 % bullet and the answer's line on it, the bull trout record count, the access agreement share, why a
   visit is judged without its own records, which species it matters for, two limits, "toward", the probe's note, NEWS's gate sentence.
 - For the PR body: `research/bayesian_alignment.md`'s pin on `R/grade.R` was already stale on main, so `data-raw/bayesian_alignment_check.R` failed there; fixed in 5819f604.
+- Round 2 (the code): `review-round2.md`, one bug and two fragile, all fixed: the barrier lookups missed barriers with no watershed codes (3,671 in the
+  build), and a smoke pass or a score cache is now held to an md5 of all the code, evidence, visits and gate behind it (`ran_on`), with
+  the commit each cache was scored at (`WCT_rear_scored.csv`). So any change to code under `R/` means `STAGE=smoke` and four `STAGE=score` runs again.
+- `knw_link_barrier_dnstr()` has the same gap on main, so the published populations hold up to 5 empty visits above such a barrier (bull trout and
+  chinook 5, coho 4, steelhead 3, grayling and cutthroat 0). It is not changed here: the published evidence would move. **To write into #491's body.**
