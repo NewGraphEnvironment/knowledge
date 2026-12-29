@@ -11,8 +11,8 @@
 #     record admitted by its own group's presence row, less the exclusions), its lift parameters, control and habitat
 #     tables. Both links are installed from LINK_REPO into scratch libraries (LIB_DIR), never the shared one.
 #   - THE RECORDS ARE HELD ON THEIR OWN. A lifted-or-not check sees only a record that flips a lift, so the build's
-#     records are held to the evidence's bcfishobs_fdis_match.csv by key, line and measure, and only records both hold
-#     are counted. That file has no Dolly Varden, which bull trout's lifts also count: those are taken as they stand.
+#     records are held to the evidence's bcfishobs_fdis_match.csv by key (or, where a reload changed it, by species, date
+#     and collection), line and measure, and only records both hold are counted. That file has no Dolly Varden, which bull trout's lifts also count: those are taken as they stand.
 #   - THE BARRIERS are the published schema's natural ones below any visit, per species it blocks, at the metre
 #     link rounds them to. Never a USER_DEFINITE one, which link never lifts.
 #   - ONE SCRATCH SCHEMA (zz_knw_access_gate), created here, refused if it is there already, and dropped on exit. The
@@ -188,7 +188,22 @@ main <- function() {
   # ---- the records both the database and the evidence hold ----
   held <- read_csv(file.path(ev_dir, "bcfishobs_fdis_match.csv"), show_col_types = FALSE, progress = FALSE,
                    col_types = cols_only(observation_key = "c", species_code = "c", blue_line_key = "d",
-                                         downstream_route_measure = "d")) |> distinct()
+                                         downstream_route_measure = "d", observation_date = "D", fshclctn_id = "i")) |>
+    distinct()
+  # a reload can write one record under another key (the key hashes its life stage and activity lists as they come), so a
+  # key the database no longer has is looked for by what the record is: species, line, measure, date and collection
+  now <- DBI::dbGetQuery(conn, "SELECT observation_key, species_code, blue_line_key, downstream_route_measure, observation_date,
+                                       source FROM bcfishobs.observations") |>
+    filter(species_code %in% held$species_code) |>
+    mutate(across(c(blue_line_key, downstream_route_measure), as.numeric), observation_date = as.Date(observation_date),
+           fshclctn_id = .knw_fshclctn_id(source))
+  lost <- held |> filter(!paste(observation_key, species_code) %in% paste(now$observation_key, now$species_code))
+  rekeyed <- now |> filter(!paste(observation_key, species_code) %in% paste(held$observation_key, held$species_code)) |>
+    inner_join(rename(lost, key_then = observation_key, m_then = downstream_route_measure),
+               by = c("species_code", "blue_line_key", "observation_date", "fshclctn_id"), relationship = "many-to-many") |>
+    filter(abs(downstream_route_measure - m_then) < 1e-6)
+  gone <- lost |> filter(!observation_key %in% rekeyed$key_then)
+  held <- bind_rows(held, rekeyed) |> select(observation_key, species_code, blue_line_key, downstream_route_measure) |> distinct()
   held_codes <- sort(unique(held$species_code))
   codes_lift <- sort(unique(unlist(strsplit(params$observation_species, ";", fixed = TRUE))))
   DBI::dbWriteTable(conn, DBI::Id(schema = scratch, table = "held"), as.data.frame(held))
@@ -204,19 +219,10 @@ main <- function() {
   newer$checked <- newer$species_code %in% held_codes
   say("Records the lifts can count, and those the evidence does not hold (left out where the evidence carries the code):")
   say_table(newer)
-  # the other way: what the evidence holds and the database no longer does, at that place or at all, which no lift can count
-  gone <- DBI::dbGetQuery(conn, sprintf("
-    SELECT h.species_code, count(*) FILTER (WHERE o.keys IS NULL)::int AS gone,
-           count(*) FILTER (WHERE o.keys IS NOT NULL AND NOT o.here)::int AS moved
-    FROM %1$s.held h
-    LEFT JOIN LATERAL (SELECT count(*) AS keys, bool_or(b.blue_line_key = h.blue_line_key AND
-                              abs(b.downstream_route_measure - h.downstream_route_measure) < 1e-6) AS here
-                       FROM bcfishobs.observations b WHERE b.observation_key = h.observation_key
-                        AND b.species_code = h.species_code HAVING count(*) > 0) o ON true
-    WHERE h.species_code = ANY($1::text[]) GROUP BY 1 ORDER BY 1", scratch),
-    params = list(paste0("{", paste(codes_lift, collapse = ","), "}")))
-  say("Records the evidence holds and the database has lost since, or holds at another place (no lift counts them):")
-  say_table(gone)
+  rekeyed <- distinct(rekeyed, observation_key, species_code) |> filter(species_code %in% codes_lift)
+  gone <- filter(gone, species_code %in% codes_lift)
+  say("Records the evidence holds under an older key, counted as the same record: %d (%s). Records it holds and the database does not: %d.",
+      nrow(rekeyed), paste(names(table(rekeyed$species_code)), table(rekeyed$species_code), collapse = ", "), nrow(gone))
   n_del <- DBI::dbExecute(conn, sprintf("
     DELETE FROM %1$s.observations_province o WHERE o.species_code = ANY($1::text[]) AND NOT EXISTS (
       SELECT 1 FROM %1$s.held h WHERE h.observation_key = o.observation_key AND h.species_code = o.species_code
@@ -346,7 +352,7 @@ main <- function() {
      AND b.barrier_source IN ('GRADIENT', 'FALLS', 'SUBSURFACE_FLOW', 'USER_DEFINITE')
     CROSS JOIN LATERAL unnest(b.blocks_species::text[]) s (species_code)
     WHERE s.species_code IN (%3$s)", scratch, schema, sp_sql))
-  list(both = both, lifts = lifts, gate = gate, gate_plain = gate_plain, newer = newer, gone = gone, n_del = n_del, params = params,
+  list(both = both, lifts = lifts, gate = gate, gate_plain = gate_plain, newer = newer, n_rekeyed = nrow(rekeyed), n_gone = nrow(gone), n_del = n_del, params = params,
        excluded = par_b$excluded, at_start = at_start)
 }
 r <- tryCatch(main(), finally = drop_scratch())
@@ -495,7 +501,7 @@ w(wct, "wct_gate.csv")
 w(tibble(head = head0, schema = schema, run_uid = summ$run_uid, evidence_md5 = md5_ev,
          match_md5 = md5_match, wct_gate_md5 = unname(tools::md5sum(file.path(out_dir, "wct_gate.csv"))),
          link_build = sha_build, link_lifts = link_tag, link_lifts_sha = lib_new$sha, fresh_lifts = fresh_tag,
-         records_left_out = r$n_del, records_gone = sum(r$gone$gone), records_moved = sum(r$gone$moved), records_excluded_by_link = r$excluded,
+         records_left_out = r$n_del, records_rekeyed = r$n_rekeyed, records_gone = r$n_gone, records_excluded_by_link = r$excluded,
          records_unchecked = paste(r$newer$species_code[!r$newer$checked], collapse = ";"),
          repeats_md5 = unname(tools::md5sum("data/fdis_repeat_surveys.csv"))), "build_run.csv")
 say("Wrote %s. %.1f min in all.", out_dir, mins())
