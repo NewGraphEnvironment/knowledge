@@ -221,13 +221,13 @@ main <- function() {
   say_table(newer)
   rekeyed <- distinct(rekeyed, observation_key, species_code) |> filter(species_code %in% codes_lift)
   gone <- filter(gone, species_code %in% codes_lift)
-  say("Records the evidence holds under an older key, counted as the same record: %d (%s). Records it holds and the database does not: %d.",
+  say("Of the species the lifts count, records the evidence holds under an older key, counted as the same record: %d (%s); records it holds and the database does not: %d.",
       nrow(rekeyed), paste(names(table(rekeyed$species_code)), table(rekeyed$species_code), collapse = ", "), nrow(gone))
   n_del <- DBI::dbExecute(conn, sprintf("
     DELETE FROM %1$s.observations_province o WHERE o.species_code = ANY($1::text[]) AND NOT EXISTS (
       SELECT 1 FROM %1$s.held h WHERE h.observation_key = o.observation_key AND h.species_code = o.species_code
        AND h.blue_line_key = o.blue_line_key AND abs(h.downstream_route_measure - o.downstream_route_measure) < 1e-6)",
-    scratch), params = list(paste0("{", paste(held_codes, collapse = ","), "}")))
+    scratch), params = list(paste0("{", paste(intersect(codes_lift, held_codes), collapse = ","), "}")))
   invisible(DBI::dbExecute(conn, sprintf("ANALYZE %s.observations_province", scratch)))
 
   # ---- the natural barriers below any visit, at the metre link rounds to, per species they block ----

@@ -95,7 +95,7 @@ species, and westslope cutthroat rearing tuned with it beside the published run.
         control table one group at a time, which can differ for the species it applies to (not cutthroat or bull trout).
 - [x] Hold the database's bcfishobs to the build's: compare it with the evidence's `bcfishobs_fdis_match.csv` by key, line
       and measure, use only the records both hold, and report the rest. 14 of the 3,329 cutthroat records above lifted
-      barriers are already newer than the evidence. That file has no Dolly Varden, so say what bull trout rests on.
+      barriers already have a key the evidence does not hold. That file has no Dolly Varden, so say what bull trout rests on.
 - [x] Check the lifts against the build, both ways, per species: every barrier lifted is in the published
       `barrier_overrides`, and every published lift among the barriers tested is lifted. This sees only a record that
       flips a lift, which is why the two boxes above are held on their own. Then, per species, the share of placed visits

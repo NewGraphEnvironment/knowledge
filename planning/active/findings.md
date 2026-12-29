@@ -51,7 +51,7 @@ records, never on its own catch. In a group of sites with one catch, that catch 
 two or more, all stay. Each visit's own outcome is still free, given the others.
 
 **The records the build counted are not the database's today.** 226 of 6,777 cutthroat records sit in groups the build's
-presence table does not admit, and 14 of the 3,329 above lifted barriers are newer than the evidence. Neither would show
+presence table does not admit, and 14 of the 3,329 above lifted barriers have a key the evidence does not hold (re-keyed by a reload, round 4 of the review found). Neither would show
 in a lifted-or-not check, so Phase 2 holds the records themselves.
 
 **The gate also leaves out visits that count today:** 11 for cutthroat (1 catch) have no barrier downstream but no access.

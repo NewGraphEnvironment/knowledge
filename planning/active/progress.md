@@ -143,5 +143,8 @@ mandate; the merge stays with me.
   held items: the gate refuses a species the lifts were not read for; the build reports the records the database no longer holds as the
   evidence does (read as lost at first; round 4 showed they are re-keyed); the clean-tree lists cover the code tables and registers. Then build, smoke, scores and tables again.
 - Round 4 (round 3's fixes, and each earlier finding re-checked): `review-round4.md`, two findings inside round 3's fix, both fixed. The database lost no
-  record: 68 have a new key (a reload reorders the lists the key hashes) and are now paired by species, line, measure, date and collection. The
+  record: of the species the lifts count, 68 have a new key (a reload reorders the lists the key hashes) and are now paired by species, line, measure, date and collection. The
   build was rerun: every table but its run record is byte-identical, so the scores made on round 3's code stand.
+- Round 5 (the record matching, enumerated): `review-round5.md`. All 82,511 records fall in one class each (82,317 same key and place, 126 at another
+  place, 68 re-keyed and paired one to one, 0 gone); two written claims out, fixed. The review ends on this enumeration. The four readings were rescored on
+  the final code under `R/`, every score equal to the first run's, and the tables rewritten.
