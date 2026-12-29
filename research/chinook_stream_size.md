@@ -174,7 +174,8 @@ Against the v2 measurement:
   this form, and the published one (run `20261103_0838`, on link's minimal network) is on
   `tuning/chinook_rearing.md`, with the range each value is given.
 - **On `rear_mad_max` 100 m³/s.** CH were caught on 27.5 % of the 149 unregulated visits at ≥ 100 m³/s.
-  Electrofishing samples river margins, so this measures use of margins, not of channels.
+  Electrofishing samples river margins, so this measures use of margins, not of channels. On the published evidence, with
+  coho and steelhead beside chinook: `large_rivers.md` (#549).
 - **Spawning bounds (0.46 m³/s) are not tested.** These are juvenile records.
 
 ## Limits

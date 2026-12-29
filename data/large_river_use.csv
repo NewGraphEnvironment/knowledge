@@ -1,0 +1,101 @@
+species_code,limit_m3s,regulated,setting,contrast,left_out,class,n_visits,n_detect,n_rb,n_streams,n_streams_detect,n_groups,n_groups_detect,raw_rate,n_visits_fit,n_detect_fit,n_streams_fit,n_groups_fit,reference,rate_ratio,ratio_lo,ratio_hi,n_boot_ok,power
+CH,100,FALSE,all,class,none,<= 1,6556,194,1837,3785,112,111,43,0.03,4838,194,2637,57,FALSE,0.336,0.109,0.869,200,ok
+CH,100,FALSE,all,class,none,1-10,1628,115,639,419,62,93,35,0.071,1132,115,292,52,FALSE,0.903,0.365,2.266,200,ok
+CH,100,FALSE,all,class,none,10-30,454,40,192,84,20,45,15,0.088,332,40,63,31,TRUE,1,1,1,200,ok
+CH,100,FALSE,all,class,none,30-100,150,15,61,27,10,25,10,0.1,136,15,22,20,FALSE,2.345,0.727,10.101,200,ok
+CH,100,FALSE,all,class,none,100-200,68,11,16,9,5,8,4,0.162,65,11,8,7,FALSE,0.74,0.168,41.708,200,ok
+CH,100,FALSE,all,class,none,> 200,104,50,15,6,4,6,4,0.481,101,50,5,5,FALSE,1.244,0.235,Inf,200,ok
+CH,100,FALSE,river polygon,class,none,<= 1,123,45,24,41,15,20,8,0.366,113,45,31,14,FALSE,4.329,1.354,17.014,200,ok
+CH,100,FALSE,river polygon,class,none,1-10,417,56,146,134,32,59,22,0.134,251,52,88,30,FALSE,0.748,0.289,2.122,200,ok
+CH,100,FALSE,river polygon,class,none,10-30,440,37,187,80,20,43,15,0.084,199,35,47,23,TRUE,1,1,1,200,ok
+CH,100,FALSE,river polygon,class,none,30-100,144,15,57,27,10,25,10,0.104,126,14,20,18,FALSE,2.311,0.629,11.122,200,ok
+CH,100,FALSE,river polygon,class,none,100-200,68,11,16,9,5,8,4,0.162,64,11,7,6,FALSE,3.866,0.627,Inf,200,ok
+CH,100,FALSE,river polygon,class,none,> 200,104,50,15,6,4,6,4,0.481,101,50,5,5,FALSE,2.677,0.675,Inf,198,ok
+CH,100,TRUE,all,class,none,<= 1,97,18,34,16,5,9,4,0.186,,,,,,,,,,
+CH,100,TRUE,all,class,none,1-10,56,2,39,8,1,5,1,0.036,,,,,,,,,,
+CH,100,TRUE,all,class,none,10-30,189,3,124,12,2,10,2,0.016,,,,,,,,,,
+CH,100,TRUE,all,class,none,30-100,242,56,100,13,3,10,3,0.231,,,,,,,,,,
+CH,100,TRUE,all,class,none,100-200,597,514,95,5,3,6,4,0.861,,,,,,,,,,
+CH,100,TRUE,all,class,none,> 200,76,23,20,7,3,11,4,0.303,,,,,,,,,,
+CH,100,TRUE,river polygon,class,none,<= 1,28,16,5,8,4,5,3,0.571,,,,,,,,,,
+CH,100,TRUE,river polygon,class,none,1-10,2,0,0,2,0,2,0,0,,,,,,,,,,
+CH,100,TRUE,river polygon,class,none,10-30,188,3,124,11,2,10,2,0.016,,,,,,,,,,
+CH,100,TRUE,river polygon,class,none,30-100,207,36,99,13,3,10,3,0.174,,,,,,,,,,
+CH,100,TRUE,river polygon,class,none,100-200,597,514,95,5,3,6,4,0.861,,,,,,,,,,
+CH,100,TRUE,river polygon,class,none,> 200,76,23,20,7,3,11,4,0.303,,,,,,,,,,
+CH,100,FALSE,all,limit,none,at or below,1178,116,295,438,57,14,12,0.098,1004,116,419,12,TRUE,1,1,1,200,ok
+CH,100,FALSE,all,limit,none,above,172,61,31,15,9,14,8,0.355,166,61,13,12,FALSE,1.588,0.759,35.239,200,ok
+CH,100,FALSE,all,limit,LISR,at or below,1130,92,285,423,49,13,11,0.081,956,92,404,11,TRUE,1,1,1,200,ok
+CH,100,FALSE,all,limit,LISR,above,89,26,24,14,8,13,7,0.292,83,26,12,11,FALSE,4.233,0.914,40.778,200,ok
+CH,100,FALSE,all,limit,KITL,at or below,1139,108,283,432,54,13,11,0.095,965,108,413,11,TRUE,1,1,1,200,ok
+CH,100,FALSE,all,limit,KITL,above,122,54,20,13,7,13,7,0.443,116,54,11,11,FALSE,1.842,0.726,36.32,200,ok
+CH,100,FALSE,river polygon,limit,none,at or below,348,75,62,76,32,14,11,0.216,326,75,65,11,TRUE,1,1,1,200,ok
+CH,100,FALSE,river polygon,limit,none,above,172,61,31,15,9,14,8,0.355,165,61,12,11,FALSE,1.582,0.749,12.529,200,ok
+CH,100,FALSE,river polygon,limit,LISR,at or below,304,53,53,64,25,13,10,0.174,282,53,53,10,TRUE,1,1,1,200,ok
+CH,100,FALSE,river polygon,limit,LISR,above,89,26,24,14,8,13,7,0.292,82,26,11,10,FALSE,2.94,0.82,23.838,200,ok
+CH,100,FALSE,river polygon,limit,KITL,at or below,314,67,50,71,29,13,10,0.213,292,67,60,10,TRUE,1,1,1,200,ok
+CH,100,FALSE,river polygon,limit,KITL,above,122,54,20,13,7,13,7,0.443,115,54,10,10,FALSE,1.832,0.757,30.101,200,ok
+CO,40,FALSE,all,class,none,<= 1,5001,889,1336,2863,497,92,56,0.178,3918,889,2227,66,FALSE,1.278,0.652,2.544,200,ok
+CO,40,FALSE,all,class,none,1-10,1512,430,581,391,145,83,50,0.284,1347,422,333,63,FALSE,1.386,0.706,2.639,200,ok
+CO,40,FALSE,all,class,none,10-30,440,137,193,79,37,41,24,0.311,409,137,68,33,TRUE,1,1,1,200,ok
+CO,40,FALSE,all,class,none,30-40,87,40,32,10,6,9,5,0.46,81,40,7,6,FALSE,4.384,0.686,Inf,200,ok
+CO,40,FALSE,all,class,none,40-80,56,31,27,17,9,17,9,0.554,47,31,13,13,FALSE,3.783,1.158,8.3,200,ok
+CO,40,FALSE,all,class,none,> 80,168,64,33,15,8,12,6,0.381,156,64,11,9,FALSE,0.854,0.395,5.249,200,ok
+CO,40,FALSE,river polygon,class,none,<= 1,75,41,21,34,11,17,6,0.547,64,38,25,11,FALSE,2.166,0.517,4.889,200,ok
+CO,40,FALSE,river polygon,class,none,1-10,346,122,113,122,48,53,33,0.353,269,104,88,31,FALSE,1.231,0.591,2.568,200,ok
+CO,40,FALSE,river polygon,class,none,10-30,426,134,188,75,35,39,22,0.315,381,124,56,24,TRUE,1,1,1,200,ok
+CO,40,FALSE,river polygon,class,none,30-40,81,35,28,10,6,9,5,0.432,73,34,5,4,FALSE,2.581,0.308,Inf,199,ok
+CO,40,FALSE,river polygon,class,none,40-80,56,31,27,17,9,17,9,0.554,44,28,12,12,FALSE,2.882,0.844,7.109,200,ok
+CO,40,FALSE,river polygon,class,none,> 80,168,64,33,15,8,12,6,0.381,156,64,11,9,FALSE,1.078,0.337,5.317,200,ok
+CO,40,TRUE,all,class,none,<= 1,31,20,13,9,5,7,4,0.645,,,,,,,,,,
+CO,40,TRUE,all,class,none,1-10,22,8,12,5,3,4,3,0.364,,,,,,,,,,
+CO,40,TRUE,all,class,none,10-30,189,74,126,12,10,9,8,0.392,,,,,,,,,,
+CO,40,TRUE,all,class,none,30-40,55,26,24,6,4,5,4,0.473,,,,,,,,,,
+CO,40,TRUE,all,class,none,40-80,86,53,73,7,4,7,4,0.616,,,,,,,,,,
+CO,40,TRUE,all,class,none,> 80,489,132,75,13,9,17,9,0.27,,,,,,,,,,
+CO,40,TRUE,river polygon,class,none,<= 1,13,9,2,6,4,4,3,0.692,,,,,,,,,,
+CO,40,TRUE,river polygon,class,none,1-10,4,4,1,2,2,2,2,1,,,,,,,,,,
+CO,40,TRUE,river polygon,class,none,10-30,188,74,126,11,10,9,8,0.394,,,,,,,,,,
+CO,40,TRUE,river polygon,class,none,30-40,55,26,24,6,4,5,4,0.473,,,,,,,,,,
+CO,40,TRUE,river polygon,class,none,40-80,86,53,73,7,4,7,4,0.616,,,,,,,,,,
+CO,40,TRUE,river polygon,class,none,> 80,454,100,74,13,9,17,9,0.22,,,,,,,,,,
+CO,40,FALSE,all,limit,none,at or below,2184,668,564,643,246,24,17,0.306,1992,668,550,18,TRUE,1,1,1,200,ok
+CO,40,FALSE,all,limit,none,above,224,95,60,27,15,24,13,0.424,203,95,20,18,FALSE,1.129,0.646,2.46,200,ok
+CO,40,FALSE,all,limit,LISR,at or below,2140,647,555,628,236,23,16,0.302,1948,647,535,17,TRUE,1,1,1,200,ok
+CO,40,FALSE,all,limit,LISR,above,141,67,52,26,14,23,12,0.475,120,67,19,17,FALSE,1.336,0.589,3.662,200,ok
+CO,40,FALSE,all,limit,KITL,at or below,2146,637,552,638,241,23,16,0.297,1954,637,545,17,TRUE,1,1,1,200,ok
+CO,40,FALSE,all,limit,KITL,above,173,72,49,25,13,23,12,0.416,152,72,18,17,FALSE,1.722,0.9,3.313,200,ok
+CO,40,FALSE,river polygon,limit,none,at or below,466,151,102,110,55,23,17,0.324,426,148,94,17,TRUE,1,1,1,200,ok
+CO,40,FALSE,river polygon,limit,none,above,223,95,59,26,15,23,13,0.426,200,92,19,17,FALSE,0.971,0.576,2.884,200,ok
+CO,40,FALSE,river polygon,limit,LISR,at or below,426,133,94,98,47,22,16,0.312,386,130,82,16,TRUE,1,1,1,200,ok
+CO,40,FALSE,river polygon,limit,LISR,above,140,67,51,25,14,22,12,0.479,117,64,18,16,FALSE,1.031,0.527,2.769,200,ok
+CO,40,FALSE,river polygon,limit,KITL,at or below,433,123,90,106,51,22,16,0.284,393,120,90,16,TRUE,1,1,1,200,ok
+CO,40,FALSE,river polygon,limit,KITL,above,172,72,48,24,13,22,12,0.419,149,69,17,16,FALSE,1.423,0.759,2.738,200,ok
+ST,60,FALSE,all,class,none,<= 1,4501,19,845,2650,9,79,7,0.004,,,,,,,,,,
+ST,60,FALSE,all,class,none,1-10,1497,64,571,377,12,74,11,0.043,,,,,,,,,,
+ST,60,FALSE,all,class,none,10-30,464,15,245,72,4,36,4,0.032,,,,,,,,,,
+ST,60,FALSE,all,class,none,30-60,128,19,51,16,1,15,1,0.148,,,,,,,,,,
+ST,60,FALSE,all,class,none,60-120,15,0,6,7,0,6,0,0,,,,,,,,,,
+ST,60,FALSE,all,class,none,> 120,162,0,29,9,0,9,0,0,,,,,,,,,,
+ST,60,FALSE,river polygon,class,none,<= 1,72,0,23,32,0,16,0,0,,,,,,,,,,
+ST,60,FALSE,river polygon,class,none,1-10,353,29,119,115,5,47,5,0.082,,,,,,,,,,
+ST,60,FALSE,river polygon,class,none,10-30,453,15,240,68,4,34,4,0.033,,,,,,,,,,
+ST,60,FALSE,river polygon,class,none,30-60,122,17,47,16,1,15,1,0.139,,,,,,,,,,
+ST,60,FALSE,river polygon,class,none,60-120,15,0,6,7,0,6,0,0,,,,,,,,,,
+ST,60,FALSE,river polygon,class,none,> 120,162,0,29,9,0,9,0,0,,,,,,,,,,
+ST,60,TRUE,all,class,none,<= 1,39,0,23,8,0,6,0,0,,,,,,,,,,
+ST,60,TRUE,all,class,none,1-10,10,0,3,3,0,2,0,0,,,,,,,,,,
+ST,60,TRUE,all,class,none,10-30,166,23,111,11,4,9,4,0.139,,,,,,,,,,
+ST,60,TRUE,all,class,none,30-60,107,1,80,10,1,7,1,0.009,,,,,,,,,,
+ST,60,TRUE,all,class,none,60-120,154,105,21,6,1,6,1,0.682,,,,,,,,,,
+ST,60,TRUE,all,class,none,> 120,69,0,22,7,0,8,0,0,,,,,,,,,,
+ST,60,TRUE,river polygon,class,none,<= 1,11,0,1,4,0,2,0,0,,,,,,,,,,
+ST,60,TRUE,river polygon,class,none,1-10,1,0,0,1,0,1,0,0,,,,,,,,,,
+ST,60,TRUE,river polygon,class,none,10-30,165,23,111,10,4,9,4,0.139,,,,,,,,,,
+ST,60,TRUE,river polygon,class,none,30-60,107,1,80,10,1,7,1,0.009,,,,,,,,,,
+ST,60,TRUE,river polygon,class,none,60-120,119,71,20,6,1,6,1,0.597,,,,,,,,,,
+ST,60,TRUE,river polygon,class,none,> 120,69,0,22,7,0,8,0,0,,,,,,,,,,
+ST,60,FALSE,all,limit,none,at or below,950,2,195,303,1,13,1,0.002,,,,,,,,,,
+ST,60,FALSE,all,limit,none,above,177,0,35,15,0,13,0,0,,,,,,,,,,
+ST,60,FALSE,river polygon,limit,none,at or below,289,2,49,67,1,12,1,0.007,,,,,,,,,,
+ST,60,FALSE,river polygon,limit,none,above,176,0,34,14,0,12,0,0,,,,,,,,,,

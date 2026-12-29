@@ -130,8 +130,8 @@ most of the Bridge's km here lie below Terzaghi Dam, where the flow the fish mee
 ## Limits
 
 - **Rearing drawn on a large river is the whole channel line.** Electrofishing samples a river's margins, so what the
-  chinook records there say is about the margins ([`chinook_stream_size.md`](chinook_stream_size.md)). For coho and
-  steelhead the records on large rivers are being read in #549.
+  chinook records there say is about the margins ([`chinook_stream_size.md`](chinook_stream_size.md)). What the records
+  on large rivers say for chinook, coho and steelhead is in [`large_rivers.md`](large_rivers.md) (#549).
 - **Bull trout spawning's grades run higher off the drawn lines than on them,** in all four groups. `link` stops at a
   slope of 5.49 %, and the curve still expects use above it. The grades and the lines answer from different rules there.
 - **How near a larger river is was measured from this build's own segments,** for the lines and the grades alike. The
