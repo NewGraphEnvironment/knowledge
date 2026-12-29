@@ -202,6 +202,9 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   the run record; `data-raw/segment_low_flow_flag.R`, `research/segment_low_flow.md`, #448),
   `gr_use.csv` (GR detection by gradient, channel width and MAD class on the tuning's own GR rearing population,
   effort-corrected, with stream-bootstrap intervals; `data-raw/grayling_use.R`, `research/grayling_habitat.md`, #140),
+  `large_river_use.csv` (CH, CO and ST catches by river size and above against below link's upper flow limits, on the
+  tuning's population with river polygons kept, regulated rivers apart; after a promotion onto new evidence the
+  script takes only that build, and nothing flags the old table; `data-raw/large_river_use.R`, `research/large_rivers.md`, #549),
   `ch_rule_{tune,curves,flips,compare,checks,change}.csv` (the tuned CH rearing rule: every rule's held-out
   score on the main reading, with each other reading's region and picks, the GAM curves, flow-source flips, and the rule beside `default` on link's segments; `0296`-`0298`,
   #54's record, archived at `planning/archive/2026-10-issue-54-chinook-rearing-tuned/chinook_rearing_tuned.md`),

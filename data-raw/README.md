@@ -62,6 +62,13 @@ intervals; it needs no database and refuses evidence that is not the published b
 2026's critical-habitat segments (an EcoCat layer kept in the ignored `data/hagen_segments/`) against the Freshwater
 Atlas on the database and logs, by life stage, the gradient, MAD and width those segments span, aggregates only.
 
+`large_river_use.R` and `large_river_records.R` ask whether chinook, coho and steelhead young are found on rivers above the
+upper flow limits `link` set for their rearing (#549, `research/large_rivers.md`). The first writes
+`data/large_river_use.csv` from the published evidence, with no database: catches by river size on the tuning's own
+population with river polygons kept, and, for chinook and coho, the catch rate above the limit against below it, with
+stream-bootstrap intervals. The second reads the Province's fish observations on the Bulkley and Morice main stems from
+the database, leaves out stocked fish and records from creeks, and logs, by life stage, how many lie above each limit.
+
 `fiss_visits_effort_check.R` sets the workbook effort read beside the read before #346's fix to `knw_fiss_visits()`
 (taken from git): the sites and species rows that score by group and method, and their seconds. It stops unless
 #346's two example sites read as the issue measured them, every row that newly scores is electrofishing, no site read before reads
