@@ -10,7 +10,8 @@
 #' lake of at least 100 ha), with a fished area in `area_range`, in groups where
 #' link's presence rule marks the species present, with no code blocking the
 #' species' absence, and no natural barrier to the species downstream before
-#' observation overrides (`barrier_dnstr_<sp>` is `FALSE`). Rearing's response is
+#' observation overrides (`barrier_dnstr_<sp>` is `FALSE`), or, with `gate`, the
+#' visits link's access lets in with the overrides ([knw_access_gate()]). Rearing's response is
 #' detection (`U`, the species caught); spawning's is spawner evidence (`S`) from
 #' `spawner`, which the export carries for char only, so a species × stage with no
 #' response, no stream rule in `default`, or fewer than `min_wsg` groups with both
@@ -84,6 +85,13 @@
 #'   nested selection and the extra fold seeds. `FALSE` is the development
 #'   setting, which proves a scorer change on every species in a fraction of the
 #'   time; a run that publishes keeps `TRUE`.
+#' @param gate `NULL`, or [knw_access_gate()]'s table (`site_visit`,
+#'   `species_code`, `keep`), which replaces the `barrier_dnstr_<sp>` filter: a
+#'   visit in range is scored where `keep` is `TRUE`, and one the table lacks is
+#'   an error. The gate's rows for the species join the cache's settings, `gate`,
+#'   so a score made behind another gate, or none, is not read back as this one's
+#'   (a cache from before the setting was made with none). No published run
+#'   passes one (#131).
 #' @return A list with one element per species × stage (`"<sp>_<stage>"`): a
 #'   list with `species_code`, `stage`, `response`, `status` (`fitted`,
 #'   `underpowered`, `no_stream_rule`, `not_modelled`, `no_response`,
@@ -115,7 +123,7 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
                          thresholds_extra = NULL, previous = NULL, smoke = TRUE, smoke_only = FALSE,
                          smoke_args = list(), extra = TRUE, fit = c("fe", "dense"), prior_sd = 2.5,
                          evidence_id = NULL, modelled = NULL,
-                         cols = c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick")) {
+                         cols = c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick"), gate = NULL) {
   fit <- match.arg(fit)
   chk::chk_null_or(evidence_id, vld = chk::vld_string)
   chk::chk_null_or(modelled, vld = chk::vld_character)
@@ -139,6 +147,7 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
                              unname(cols[c("grad", "width", "mad")])))
   chk::chk_data(species_tbl)
   chk::check_names(species_tbl, c("site_visit", "species_code", "present", "status", "in_range"))
+  if (!is.null(gate)) .tune_gate_check(gate)
   chk::chk_data(thresholds)
   chk::chk_subset(stages, c("rear", "spawn"))
   wi <- knw_walk_index(walks)
@@ -172,7 +181,7 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
         out[[key]] <- rec
         next
       }
-      pop <- .tune_population(base, species_tbl, sp, stage, spawner)
+      pop <- .tune_population(base, species_tbl, sp, stage, spawner, gate)
       d <- pop$d
       resp <- pop$resp
       if (is.null(resp)) {
@@ -236,17 +245,20 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
     # trained on the fold it scored, so it is rescored
     spec <- list(fit = fit, prior_sd = prior_sd, seed = seed, folds = folds, d_floor = d_floor, extra = extra,
                  evidence = if (is.null(evidence_id)) NA_character_ else evidence_id, grad = cols[["grad"]],
-                 cols = cols[c("grad", "width", "mad")], src = src, nested = .tune_nested)
+                 cols = cols[c("grad", "width", "mad")], src = src, nested = .tune_nested,
+                 gate = .tune_gate_id(gate, rec$species_code))
     sc <- NULL
     if (!is.null(cache) && file.exists(cache)) {
       sc <- readRDS(cache)
+      # every score from before the gate was a setting (#131) was made without one
+      if (!is.null(sc$spec) && is.null(sc$spec$gate)) sc$spec$gate <- NA_character_
       # a cache scored on another grid would be read back as this one's result; the rule strings alone do not
       # carry which rule is `default` (it moves with link's thresholds), so every grid column is compared
       # a cache from before a grid column existed (#80's departures_flow, is_link_tuned) is another grid too
       if (!identical(sc$population[["visits_in"]], nrow(d)) || !all(names(grid) %in% names(sc$rules)) ||
             !identical(as.list(sc$rules[names(grid)]), as.list(grid))) {
         sc <- NULL
-      } else if (is.null(sc$spec) && !(identical(spec$grad, "fwa_gradient") &&
+      } else if (is.null(sc$spec) && !(is.null(gate) && identical(spec$grad, "fwa_gradient") &&
                                          identical(spec$cols[["mad"]], "mad_pick") && identical(spec$src, "pick"))) {
         # a cache from before any record was scored on the Atlas line's gradient (#92), with the size column
         # `mad_pick` and the walk's `pick` source (#260), so it is not this run's if any of them moved
@@ -269,6 +281,7 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
       sc$spec$grad <- spec$grad
       sc$spec$cols <- spec$cols
       sc$spec$src <- spec$src
+      sc$spec$gate <- spec$gate
       if (!is.null(cache)) saveRDS(sc, cache)
     }
     pick <- sc$rules[sc$rules$recommended, , drop = FALSE]
@@ -311,14 +324,21 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
 }
 
 # One species and stage's scoring population: the visits in range, not blocked and with no natural barrier
-# downstream, and the response (`U` for rearing, `S` for spawning). `resp` is NULL, and `d` the visits before the
+# downstream (or, with `gate`, let in by knw_access_gate()), and the response (`U` for rearing, `S` for spawning). `resp` is NULL, and `d` the visits before the
 # response, when spawning has no spawner evidence for the species.
-.tune_population <- function(base, species_tbl, sp, stage, spawner = NULL) {
+.tune_population <- function(base, species_tbl, sp, stage, spawner = NULL, gate = NULL) {
   st <- species_tbl[species_tbl$species_code == sp, c("site_visit", "present", "status", "in_range")]
   bcol <- paste0("barrier_dnstr_", tolower(sp))
   d <- merge(base, st, by = "site_visit")
   d <- d[d$in_range %in% TRUE & d$status != "blocked", , drop = FALSE]
-  if (bcol %in% names(d)) d <- d[d[[bcol]] %in% FALSE, , drop = FALSE]
+  if (!is.null(gate)) {
+    g <- gate[gate$species_code == sp, , drop = FALSE]
+    keep <- g$keep[match(d$site_visit, g$site_visit)]
+    if (anyNA(keep)) stop("gate has no row for ", sum(is.na(keep)), " visits in range of ", sp, call. = FALSE)
+    d <- d[keep, , drop = FALSE]
+  } else if (bcol %in% names(d)) {
+    d <- d[d[[bcol]] %in% FALSE, , drop = FALSE]
+  }
   if (stage == "rear") {
     d$U <- as.integer(d$present)
     resp <- "U"
@@ -333,6 +353,27 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
   list(d = d, resp = resp)
 }
 
+
+# a gate is one TRUE or FALSE per visit and species
+.tune_gate_check <- function(gate) {
+  chk::chk_data(gate, x_name = "gate")
+  chk::check_names(gate, c("site_visit", "species_code", "keep"))
+  chk::chk_logical(gate$keep)
+  if (anyNA(gate$keep)) stop("gate$keep has missing values", call. = FALSE)
+  if (anyDuplicated(gate[, c("site_visit", "species_code")])) stop("gate has a visit and species twice", call. = FALSE)
+  invisible(gate)
+}
+
+# what a score's record says of its gate: NA for none, else the md5 of the species' rows, in one order
+.tune_gate_id <- function(gate, sp) {
+  if (is.null(gate)) return(NA_character_)
+  g <- gate[gate$species_code == sp, , drop = FALSE]
+  g <- g[order(g$site_visit, method = "radix"), , drop = FALSE]
+  f <- tempfile()
+  on.exit(unlink(f))
+  writeLines(paste(g$site_visit, g$keep), f, useBytes = TRUE)
+  unname(tools::md5sum(f))
+}
 
 # the no-rule model's held-out deviance over `dd` on the run's folds, scored as the grid's own no-rule row is
 # (`.tune_score_one()` with no visit in), so a curve fitted on fewer visits than the grid is compared with no rule

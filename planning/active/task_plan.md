@@ -31,51 +31,47 @@ species, and westslope cutthroat rearing tuned with it beside the published run.
     does, in the follow-up: `test-vignette-data.R` holds the register to the published bundle.
 - **Comment on the issue of 2026-12-04 and of 2026-12-06** only report mistaken closures; neither asks for anything.
   They are the reason no commit here puts a closing word before `#131`.
-
-## Open decisions
-
-1. **Fish caught above a falls show that fish live up there. When we judge one site, may a site from the same survey outing be that proof?** It matters because a catch at the site itself must not be what lets the site in.
-   - (a) Recommended: no, the proof must come from another survey. Neighbouring sites on one outing are close to one observation. For cutthroat, 2,978 sites count, 1,121 of them with fish.
-   - (b) yes, if it was fished on another day of the same survey. For cutthroat this gives the same 2,978 sites; other species may gain a few.
-   If not answered: another survey is required, as (a). Nothing published changes either way, and it can be switched later by a rerun.
-2. **Measure cutthroat now on the published build, or wait for link's next province-wide builds?** Those builds have no date.
-   - (a) Recommended: measure now on the published build. The before and after then differ by the population alone, and you see whether the cutthroat rule moves. No published number changes.
-   - (b) wait. One set of numbers instead of two, but nothing is known about cutthroat until those builds run, and network, flows and population would all change at once.
-   If not answered: the build measures now, as (a).
+- **Answered by the owner at the plan gate, 2026-12-29:**
+  1. When one site is judged, may a site from the same survey outing prove fish live above the barrier? **(a) No, the
+     proof must come from another survey** (`independent = "trip"`). `"day"` stays as an argument and is counted beside it.
+  2. Measure cutthroat now, or wait for link's next province-wide builds? **(a) Now, on the published build.** No
+     published number changes.
 
 ## Phase 1: The gate as package code, off by default
 
-- [ ] `knw_link_lifts()` (`R/link_lifts.R`): for each visit point and species, the lifted natural barriers downstream, the
+- [x] `knw_link_lifts()` (`R/link_lifts.R`): for each visit point and species, the lifted natural barriers downstream, the
       evidence rows of each, and how many natural barriers downstream are not lifted (review 4). Reads
       `<schema>.barriers`, and `barrier_override_evidence` from a table named by an argument, so a build's own table and
       Phase 2's scratch table read alike. It joins a lift to a barrier as link's access view does, `abs(difference) < 1` m
       on one `blue_line_key`: the lift table rounds measures and `barriers` does not, and an exact join found 100 of
       5,316 cutthroat lifts. `USER_DEFINITE` barriers are never lifted.
-- [ ] `knw_access_gate()` (`R/access_gate.R`), no database: one row per visit and species with `keep` and `why` (`open`,
+- [x] `knw_access_gate()` (`R/access_gate.R`), no database: one row per visit and species with `keep` and `why` (`open`,
       `lifted_independent`, `lifted_own_only`, `blocked`, `no_evidence`). A visit is kept when `access_<sp> > 0` and every
       lifted barrier downstream still meets one of its rules (`observation_threshold`, per `lift_rule`, distinct record
       keys) once the visit's own records are left out, or rests on a habitat row. `no_evidence`, not kept and counted:
       access says open, but a natural barrier downstream is unlifted or its lift has no evidence row (review 4).
-- [ ] **A visit's own records are found without looking at what it caught** (review 3), so an empty visit and a catch are
+- [x] **A visit's own records are found without looking at what it caught** (review 3), so an empty visit and a catch are
       treated alike. `independent = "trip"`: every record carrying the visit's collection id. `"day"`: those of the same
       date only. Under both, also any record of the same date within 200 m on the same line, whatever its source. All
       species codes the lifts count are read. `knw_bcfishobs_match()` is not used: it pairs a record only with visits
       that caught the species.
-- [ ] `knw_tune_run(gate = NULL)`, the new argument last: a table of `site_visit`, `species_code`, `keep` replaces the
+- [x] `knw_tune_run(gate = NULL)`, the new argument last: a table of `site_visit`, `species_code`, `keep` replaces the
       `barrier_dnstr_<sp>` drop in `.tune_population()`. A visit missing from the table is an error, not a drop.
-- [ ] The score cache (review 7): the gate's id is a hash of its rows; `knw_tune_run()` writes it to `sc$spec$gate` after
+- [x] The score cache (review 7): the gate's id is a hash of its rows; `knw_tune_run()` writes it to `sc$spec$gate` after
       scoring, as it does `evidence`; a cache whose record lacks the field is filled in as ungated before the comparison;
       the branch that reads a cache with no record at all also requires `gate = NULL`.
-- [ ] Tests on made-up tables: a lone catch above a falls is out and its empty twin is out; two surveys' catches keep each
+- [x] Tests on made-up tables: a lone catch above a falls is out and its empty twin is out; two surveys' catches keep each
       other and the empty visits; two catches of one survey on two days keep each other under `"day"` and not under
       `"trip"`; **flipping any one visit's catch never changes its own `keep`**; a threshold of 2 with one own record; two
       rules on one barrier where one survives; one record filed under two codes counted once; two stacked barriers with
       one lifted only by the visit; a habitat lift; an unlifted barrier and a lift with no evidence row, each
       `no_evidence`; `gate = NULL` gives the same population as before; a gated cache is not read back ungated, nor the
       reverse. Restore each defect once and watch its test fail.
-- [ ] `_pkgdown.yml`, `man/`, `NAMESPACE`; `research/bayesian_alignment.md`'s three `R/tune_run.R` line numbers (`:294`,
-      `:320`, `:323`; review 8), then `Rscript data-raw/bayesian_alignment_check.R` (needs `pdftotext` and the two books'
+- [x] `_pkgdown.yml`, `man/`, `NAMESPACE`; `research/bayesian_alignment.md`'s three `R/tune_run.R` line numbers (now `:307`,
+      `:333`, `:343`; review 8), then `Rscript data-raw/bayesian_alignment_check.R` (needs `pdftotext` and the two books'
       PDFs in Zotero).
+- [x] Added while building: a survey FDIS holds under several collection ids (`data/fdis_repeat_surveys.csv`) is one trip
+      (`repeats`), since a copy's record is not another survey's: 29 cutthroat and 121 bull trout records carry a copy's id.
 
 ## Phase 2: The lifts on the published build, and every species' population
 
