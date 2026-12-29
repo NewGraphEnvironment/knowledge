@@ -71,8 +71,8 @@ empty visit there is evidence, but a retune should show what they do to each pic
 
 **The gate also leaves out some visits that count today:** 11 for cutthroat, 49 for bull trout, 72 for coho (9 with coho). They
 sit at the foot of a barrier. `link` starts a segment at the barrier, the visit is placed on that segment, and so it takes the access
-of the water above. That accounts for all 34 such cutthroat visits and 109 of bull trout's 111, whatever their habitat type
-(`checks.csv`). Before the gate is used for every species these should read the water below.
+of the water above. That is so of every cutthroat visit with no access, bar those with another barrier below, and of all but 8 or
+fewer of any other species' (`shut_no_barrier` in `checks.csv`). Before the gate is used for every species these should read the water below.
 
 ## What it does to cutthroat
 
@@ -107,7 +107,7 @@ the pick. Scores of two readings cover different visits and are never compared.
 | 0 to 3 % | 592, 47 % | 458, 62 % |
 | 3 to 5.49 % | 300, 32 % | 213, 44 % |
 | 5.49 to 8.49 % | 391, 24 % | 209, 35 % |
-| 8.49 to 11 % | 273, 25 % | 120, 20 % |
+| 8.49 to 11 % | 272, 25 % | 121, 20 % |
 | 11 to 15 % | 179, 17 % | 128, 30 % |
 | 15 to 20 % | 61, 18 % | 36, 47 % |
 | over 20 % | 2, 0 % | 16, 81 % |
@@ -175,8 +175,10 @@ the population, only to the scores.
 - **The records are the build's.** A record counts only where the evidence build's own copy holds it at the same place (53 of 6,551
   cutthroat records do not, 21 of 11,379 bull trout ones, in the logged run; the database's table moved a little between runs). That copy has no Dolly Varden, whose records also lift bull trout's
   barriers, so its 13,093 are taken as the database has them now.
-- **Access agrees with the barriers left** on all but 0.08 % of cutthroat's visits and at most 0.07 % of any other species',
-  leaving apart the visits at a barrier's foot (above); with them, 0.38 % and at most 0.56 %.
+- **Access agrees with the barriers left** on all but 0.01 % of cutthroat's visits (1 of 8,962) and at most 0.04 % of any other
+  species'. The barriers are looked up where access is read: a visit at a barrier's foot is judged a metre above its segment's
+  start, with that barrier below it, so its own record cannot open the segment for it either. 3 cutthroat and 8 bull trout visits
+  at a foot are let in.
 - **The control:** today's filter gives the published populations of all seven fitted keys, and the first reading gives the
   published cutthroat run back, 7,224 definitions' scores to six decimals, with the nested check as rescored in #203.
 - **Cutthroat lifts:** 111 of 740 rest on one record, and 35 on stocked fish alone, below 14 of the visits let in, all empty. Many salmon and

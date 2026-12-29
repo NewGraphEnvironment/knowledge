@@ -110,18 +110,12 @@ mandate; the merge stays with me.
 
 - Round 1b (the written claims): 15 findings, `review-round1b.md`. The prose ones are fixed: the main one was "the 30 % limit
   is not supported", where only the pick of 1.5 m with 30 % fails. #558's body is corrected too.
-- **Still to fix from 1b, held back so the code reviewer's files stay put:** `data-raw/access_gate_build.R:34` and `:406` (lifts below any
-  visit, not above the visits let in); `data-raw/access_gate_tune.R:7-8` (the readings differ in groups and splits too);
-  `R/access_gate.R:4-5` (not "mostly the same" visits) and `:12-14` (only a record from FDIS carries a collection), then
-  `devtools::document()`.
-- Round 1 (the code): done, `review-round1.md`, five fragile findings, none fixed yet, none moving a committed number:
-  1. `R/access_gate.R:83-89`: a visit at a barrier's foot can be `open` and kept through its own survey's record (access is read on the
-     segment above, `open` at the visit's point). It breaks the central rule, so fix it first, with a test that fails before the fix.
-     The reviewer found no visit on this build that it moves; confirm by rerunning the build.
-  2. `data-raw/access_gate_build.R:168`: the record match table's md5 is neither checked nor recorded.
-  3. `data-raw/access_gate_tune.R:122-127`: the smoke files name no gate, evidence or commit, so an old pass is accepted.
-  4. `data-raw/access_gate_tune.R:62-71, 89`: the gate is not held to the evidence `build_run.csv` names.
-  5. `data-raw/access_gate_build.R:263-278`: the comparison with the published lifts can miss a mismatch between barriers within 1 m.
+- Round 1 (the code): `review-round1.md`, five fragile findings, all fixed, with 1b's held-back comments. A visit at a barrier's foot is now
+  judged where its access is read (`access_measure`). The build, smoke gates and tables were rerun: no visit's `keep` moves, one
+  cutthroat visit goes from `open` to `lifted_independent`, every tuning table is unchanged, and access now agrees with the barriers
+  on all but 0.04 % of visits with nothing set aside.
+- Guards patched in round 1: the match table's md5, the smoke pass's `ran_on`, the gate's md5 and evidence in `build_run.csv`, the pairing
+  of rounded barriers. Next is round 2.
 - Then: fix, commit as "Code-check round 1 fixes (#131)", the skill's round-file check, rounds 2 and 3 at least, the verdict
   (step 4b's block), `/planning-archive`, `/gh-pr-push` (body: `Closes #131`, `Bump: minor`), CI. The merge is the owner's.
 - After any change to `R/tune_run.R`, rerun `data-raw/bayesian_alignment_check.R`: `research/bayesian_alignment.md` pins its lines.

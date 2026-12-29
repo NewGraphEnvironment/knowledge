@@ -1,4 +1,4 @@
-Westslope cutthroat rearing behind link's access (#131), knowledge 679cf32a, 2026-12-29T16:57Z.
+Westslope cutthroat rearing behind link's access (#131), knowledge d1441a8f, 2026-12-29T17:40Z.
 Evidence c746c5829c605fb7711feba0ec9d4d93;6a2e28f1afb46a02c357ac044f8d09e3;2e0f0f419022da0f5ac51a3869486a80; link's thresholds at 193cb8aa.
 `drop` gives the published run back: 7224 rules' held-out deviance to 1e-6, the pick, the region, seeds, bootstrap share and the rescored nested check.
 Each reading:
