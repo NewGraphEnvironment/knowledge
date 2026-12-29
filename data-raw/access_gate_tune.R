@@ -195,7 +195,8 @@ row_of <- function(rd) {
     seeds_same_grad = sum(grad_of(r$score$seeds$recommended) == rec$grad_max),
     seeds_rec_in_region = sum(r$score$seeds$main_rec_in_region), seeds_default_in_region = sum(r$score$seeds$default_in_region),
     seeds_n = nrow(r$score$seeds), boot_rec_share = rec$boot_rec_share,
-    boot_grad_share = mean(r$score$boot_recs$grad_max == rec$grad_max)
+    # a redraw with no close call a pick may be has no gradient, and is not the same one
+    boot_grad_share = mean(r$score$boot_recs$grad_max %in% rec$grad_max)
   )
 }
 tab <- bind_rows(lapply(names(readings), row_of))

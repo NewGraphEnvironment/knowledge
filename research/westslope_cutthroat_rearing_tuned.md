@@ -8,6 +8,9 @@ re-read 2026-12-21, #455) · **Issues:** #57, #65, #73, #455; link's own WCT cal
 the run of 2026-10-25; it leaves this key out of the published grades) · **Status:** measured; nothing applied in link. The method and the
 cross-species table are `habitat_thresholds_tuned.md`.
 
+**2026-12-29 (#131):** this tuning leaves out every visit above a natural barrier, where 589 more visits caught cutthroat.
+`access_gate.md` tunes the same definition with the visits `link`'s access lets in. The numbers below are the published ones and stay.
+
 ## What to expect of juvenile westslope cutthroat
 
 The literature rows say little that bears on a size floor or a gradient limit, and this file does not invent one. For
