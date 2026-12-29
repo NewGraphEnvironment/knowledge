@@ -17,8 +17,8 @@ each with its reason:
 - **Two one-issue moves, each its own umbrella.** #541 and #547 share no build and no decision, and only the research index as a
   file. No umbrella issue is filed. Both can run at once.
 - **Neither joins an open move.** The four open moves all wait on something, and these two can start now.
-- **#541's database reload goes to the retune (move 65), not to move 78.** #541 says the retune already reloads the flow, and move
-  78 reads wet's published files. After a reload `scripts/0326-review-grade.R` refuses that database until a promotion, so an
+- **#541's database reload is not move 78's.** Move 78 reads wet's published files. The reload is link#687's, and the retune (move 65)
+  checks what it left and loads only where a check fails (cut back so in code-check round 4; the draft gave the reload to the retune). After a reload `scripts/0326-review-grade.R` refuses that database until a promotion, so an
   early one would stop the review map's grades from being made again from it.
 - **link's move reloads first, so move 65 checks before it loads** (Plan review). link's province-wide builds need the new flow, and
   move 65 waits on those builds. link's own script loads a part of the table, which the evidence build cannot use.
