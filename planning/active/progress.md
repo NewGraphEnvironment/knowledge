@@ -140,5 +140,8 @@ mandate; the merge stays with me.
   reviewer is done, to rescore once: hash `thr`, `thr_tuned`, R and mgcv into `ran_on`; both `INPUT` lists (the ledger, `checks.csv`); `R/link_lifts.R:18-19`
   ("is not looked up") and its line 81, two characters too long.
 - Round 3 (the code, by enumeration: 39 routes from a record to `keep`, 46 inputs, 47 checks): `review-round3.md`, no bug, three fragile, all fixed with 3b's
-  held items: the gate refuses a species the lifts were not read for; the build reports the records the database has lost or moved since the
-  evidence; the clean-tree lists cover the code tables and registers. Then build, smoke, scores and tables again.
+  held items: the gate refuses a species the lifts were not read for; the build reports the records the database no longer holds as the
+  evidence does (read as lost at first; round 4 showed they are re-keyed); the clean-tree lists cover the code tables and registers. Then build, smoke, scores and tables again.
+- Round 4 (round 3's fixes, and each earlier finding re-checked): `review-round4.md`, two findings inside round 3's fix, both fixed. The database lost no
+  record: 68 have a new key (a reload reorders the lists the key hashes) and are now paired by species, line, measure, date and collection. The
+  build was rerun: every table but its run record is byte-identical, so the scores made on round 3's code stand.

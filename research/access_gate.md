@@ -171,9 +171,9 @@ the population, only to the scores.
   observation table, lift parameters, control and habitat tables. Every lift equals the published build's, both ways, on
   the barriers below any visit (740 for cutthroat, 733 for bull trout). Five sit exactly a metre apart, rounded the other way at a
   half metre, and `link`'s access joins within a metre.
-- **The records are the build's.** A record counts only where the evidence build's own copy holds it at the same place (53 of 6,551
-  cutthroat records do not, 21 of 11,379 bull trout ones, in the logged run; the database's table moved a little between runs). The
-  database has since lost 29 cutthroat records the evidence holds and none of bull trout's, and no lift can count those. That copy has no Dolly Varden, whose records also lift bull trout's
+- **The records are the build's.** A record counts only where the evidence build's own copy holds it at the same place (24 of 6,551
+  cutthroat records do not, 21 of 11,379 bull trout ones). 29 cutthroat records have a new key in the database since, and are
+  counted as the records they are. That copy has no Dolly Varden, whose records also lift bull trout's
   barriers, so its 13,093 are taken as the database has them now.
 - **Access agrees with the barriers left** on every visit of all nine species (`checks.csv`). That
   counts `link`'s barriers with no watershed codes, which today's filter misses (#491). The barriers are looked up where access is read: a visit at a barrier's foot is judged a metre above its segment's
