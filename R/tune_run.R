@@ -323,9 +323,9 @@ knw_tune_run <- function(visits, species_tbl, walks, thresholds, species = knw_s
   base
 }
 
-# One species and stage's scoring population: the visits in range, not blocked and with no natural barrier
-# downstream (or, with `gate`, let in by knw_access_gate()), and the response (`U` for rearing, `S` for spawning). `resp` is NULL, and `d` the visits before the
-# response, when spawning has no spawner evidence for the species.
+# One species and stage's scoring population: the visits in range, not blocked and with no natural barrier downstream
+# (or, with `gate`, let in by knw_access_gate()), and the response (`U` for rearing, `S` for spawning). `resp` is NULL,
+# and `d` the visits before the response, when spawning has no spawner evidence for the species.
 .tune_population <- function(base, species_tbl, sp, stage, spawner = NULL, gate = NULL) {
   st <- species_tbl[species_tbl$species_code == sp, c("site_visit", "present", "status", "in_range")]
   bcol <- paste0("barrier_dnstr_", tolower(sp))
