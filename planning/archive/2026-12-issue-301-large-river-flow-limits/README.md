@@ -30,6 +30,6 @@ to `glm()` while the resamples, started another way, were not.
 
 ## Owed
 
-- `research/review_grades.md` takes this finding once #550 and this branch's pull request have both merged, and `link`'s map text at its next tiles
+- `link`'s map text takes this finding at its next tiles (`research/review_grades.md` points at it since `main`, with #550, was merged into this branch)
 
 Closed by: the pull request for branch 301-large-river-flow-limits
