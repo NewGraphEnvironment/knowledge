@@ -26,7 +26,7 @@ every reading we made. The records still do not settle how steep cutthroat reari
 **What we recommend.** Tune on the gate for every species at a retune, as its own decision (#558). Do not change the
 cutthroat definition on these readings.
 
-**What this is not.** It is not a new cutthroat definition: the 30 % limit above rests on 16 visits (below). It says nothing
+**What this is not.** It is not a new cutthroat definition: the pick of 1.5 m and 30 % does not hold up when 16 steep visits are left out (below). It says nothing
 about whether `link`'s access gradients are right, which is #132's question.
 
 ## What to expect of cutthroat above barriers
@@ -39,7 +39,7 @@ fish above barriers: 589 visits above one caught cutthroat, more than the 577 th
 
 ## Why a visit is judged without its own records
 
-`link` opens the water above a barrier where fish were recorded, and most of those records are these same visits. Read as it
+`link` opens the water above a barrier where fish were recorded, and nearly every visit above a barrier that caught cutthroat is one of those records (585 of 589). Read as it
 stands, that access would let a catch decide whether a visit is in the sample: a lone visit above a falls would be in if it
 caught fish and out if it did not, and fish would look commoner above barriers than they are.
 
@@ -65,7 +65,7 @@ stand on.
 | chinook | 7,823 | 8,353 | 235 | 240 | 45 | 46 |
 | steelhead | 5,663 | 6,115 | 90 | 90 | 11 | 11 |
 
-It matters for the two species that live above barriers. For salmon, steelhead and grayling it adds mostly empty visits: 501
+It matters most for bull trout and cutthroat, whose catches rise by two thirds and nearly double. For salmon, steelhead and grayling it adds mostly empty visits: 501
 for steelhead, none with a catch, and 1,025 for grayling, 10 with one. Those are places `link` says the species can reach, so an
 empty visit there is evidence, but a retune should show what they do to each pick. Only cutthroat was tuned here.
 
@@ -91,10 +91,11 @@ the pick. Scores of two readings cover different visits and are never compared.
 - **The published definition is a close call in all four.** Seven definitions are, of 7,224, and their slope limits are 4, 13 and 25 %.
 - **`default` is outside in all four,** by 1.1 to 1.4 standard errors, which is not far. `link`'s flow version of it
   (0.03 m³/s, 8.49 %) was outside on today's visits and is inside in the three gated readings.
-- **The 30 % limit is not supported.** It goes when 16 visits do: those above a barrier on ground steeper than 20 %, 13 of them
-  with fish, 10 of the 16 in the Kootenay Lake group (KOTL). Steep ground above a barrier is let in only where fish are already known above
-  it, so it reads well for that reason too. By the rule set before the run, a limit that rests on those visits alone is not
-  evidence. Leaving them out also redraws the splits, because Duncan Lake (DUNC) keeps no catch without its two.
+- **The gate's pick, 1.5 m and 30 %, is not supported.** It leaves the close calls when 16 visits are left out: those above
+  a barrier on ground steeper than 20 %, 13 of them with fish, 10 of the 16 in the Kootenay Lake group (KOTL). It is also out in
+  today's six groups and on two of the gate's four other splits. Leaving the 16 out redraws the splits as well, because Duncan
+  Lake (DUNC) keeps no catch without its two. A 30 % limit with the 0.03 m³/s flow floor stays a close call in all three
+  gated readings, so the records do not rule 30 % out; they do not single it out either.
 - **More groups did not steady the pick.** Two of the other four splits pick the gate's definition again, against four of four today,
   and choosing a definition from the records did worse on unseen groups than keeping `default` (3,003.9 against 2,996.2, and better on
   none of the five splits).
@@ -116,7 +117,7 @@ group (ELKR) alone holds 1,079 of the gate's 2,978 visits and 693 of its 1,121 c
 
 ### Every check, and the way it points
 
-"Toward" is toward moving off `link`'s `default`; in the last three rows, toward having a usable fit. The two rows of counts with no
+"Toward" is toward moving off `link`'s `default`, in the second row off `link`'s flow version of it, and in the last three rows, toward having a usable fit. The two rows of counts with no
 word point neither way. The checks
 are the register's (`inst/method/checks.csv`); the two that need `link`'s segments were not run, since nothing was graded.
 
@@ -139,7 +140,8 @@ narrowly better, but only in the reading whose pick we do not support, and on th
 
 Set before the tables, and after a planning probe that had already shown two things about westslope cutthroat: how many
 visits the gate lets in (1,809 visits and 577 catches under today's drop, 2,978 and 1,121 behind the gate), and how often
-they were caught by slope above barriers (high on the few visits steeper than 20 %). So this rule was not written blind to
+they were caught by slope above barriers (high on the few visits steeper than 20 %). (Added 2026-12-29, after the run: the
+probe had also shown the groups with both outcomes going from 6 to 13.) So this rule was not written blind to
 the population, only to the scores.
 
 1. **The gate is judged on its reasoning, never on the definition it picks.** The reasons are that link applies a habitat
@@ -171,9 +173,10 @@ the population, only to the scores.
   the barriers below any visit (740 for cutthroat, 733 for bull trout). Five sit exactly a metre apart, rounded the other way at a
   half metre, and `link`'s access joins within a metre.
 - **The records are the build's.** A record counts only where the evidence build's own copy holds it at the same place (53 of 6,551
-  cutthroat records do not, 18 of 11,379 bull trout ones). That copy has no Dolly Varden, whose records also lift bull trout's
+  cutthroat records do not, 21 of 11,379 bull trout ones, in the logged run; the database's table moved a little between runs). That copy has no Dolly Varden, whose records also lift bull trout's
   barriers, so its 13,093 are taken as the database has them now.
-- **Access agrees with the barriers left** on all but 0.08 % of cutthroat's visits and at most 0.07 % of any other species'.
+- **Access agrees with the barriers left** on all but 0.08 % of cutthroat's visits and at most 0.07 % of any other species',
+  leaving apart the visits at a barrier's foot (above); with them, 0.38 % and at most 0.56 %.
 - **The control:** today's filter gives the published populations of all seven fitted keys, and the first reading gives the
   published cutthroat run back, 7,224 definitions' scores to six decimals, with the nested check as rescored in #203.
 - **Cutthroat lifts:** 111 of 740 rest on one record, and 35 on stocked fish alone, below 14 of the visits let in, all empty. Many salmon and
@@ -181,8 +184,9 @@ the population, only to the scores.
 
 ## Limits
 
-- The gate is as good as `link`'s lifts: a wrong record above a barrier lets its neighbours in.
-- A visit above a barrier no other survey has fished stays out, with its fish.
+- The gate is as good as `link`'s lifts: for cutthroat and bull trout one record opens a barrier, so a wrong one lets its
+  neighbours in. The other species need five.
+- A visit above a barrier with no other survey's fish, and no confirmed habitat, above it stays out, with its own fish.
 - The flows, network and evidence are the published run's. A retune on newer builds (#491) moves those too.
 - The fourth reading changes the splits as well as the visits (above).
 

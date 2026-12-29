@@ -148,9 +148,9 @@ species, and westslope cutthroat rearing tuned with it beside the published run.
 ## Validation
 
 - [x] The whole test suite and `lintr` on the changed files; `pkgdown::check_pkgdown()`
-- [ ] No tracked file under `data/tune/` outside `access_gate/`, nor `data/thresholds.csv`, `data/compare/`,
+- [x] No tracked file under `data/tune/` outside `access_gate/`, nor `data/thresholds.csv`, `data/compare/`,
       `inst/vignette-data/` or `inst/method/`, differs from `origin/main` (`git diff --stat`)
-- [ ] The scratch schema is gone from the database, and the published schema's indexes and tables are as they were
+- [x] The scratch schema is gone from the database, and the published schema's indexes and tables are as they were
 - [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [ ] The public sweep's `tree` and `commits` modes are clean
 - [ ] PWF checkboxes match landed work

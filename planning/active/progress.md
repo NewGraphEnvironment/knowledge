@@ -105,3 +105,18 @@ mandate; the merge stays with me.
 - Phase 3: four readings; the published cutthroat definition is a close call in all four.
 - Phase 4: written up; the follow-up is #558 (GitHub refused calls from 17:06 to about 17:13 UTC).
 - Whole suite: 75 files, 4,706 checks, 0 failed, 5 skipped.
+
+### Review (`/code-check branch`), where it stands at 2026-12-29 17:30 UTC
+
+- Round 1b (the written claims): 15 findings, `review-round1b.md`. The prose ones are fixed: the main one was "the 30 % limit
+  is not supported", where only the pick of 1.5 m with 30 % fails. #558's body is corrected too.
+- **Still to fix from 1b, held back so the code reviewer's files stay put:** `data-raw/access_gate_build.R:34` and `:406` (lifts below any
+  visit, not above the visits let in); `data-raw/access_gate_tune.R:7-8` (the readings differ in groups and splits too);
+  `R/access_gate.R:4-5` (not "mostly the same" visits) and `:12-14` (only a record from FDIS carries a collection), then
+  `devtools::document()`.
+- Round 1 (the code): running; its file is `review-round1.md`. Its pack was incomplete at the start and it was told to re-read it.
+- Then: fix, commit as "Code-check round 1 fixes (#131)", the skill's round-file check, rounds 2 and 3 at least, the verdict
+  (step 4b's block), `/planning-archive`, `/gh-pr-push` (body: `Closes #131`, `Bump: minor`), CI. The merge is the owner's.
+- After any change to `R/tune_run.R`, rerun `data-raw/bayesian_alignment_check.R`: `research/bayesian_alignment.md` pins its lines.
+- Sentences reworded in round 1: the 30 % bullet and the answer's line on it, the bull trout record count, the access agreement share, why a
+  visit is judged without its own records, which species it matters for, two limits, "toward", the probe's note, NEWS's gate sentence.

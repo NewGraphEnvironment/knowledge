@@ -710,9 +710,9 @@ link codes a segment `access_bt = 2` when a BT observation sits upstream. Those 
 FDIS records, the same visits an FDIS use analysis counts. A visit that caught BT therefore tends to
 put its own segment in code 2: on steep segments, 68 % of BT-caught visits against 2.6 % of the rest.
 Keep code 2 in the population, but never use it as a covariate, a stratum, or evidence about where BT
-live. `knw_access_gate()` (#131) opens the population above lifted barriers without the circle, by leaving each visit's own
-survey out of the lift that admits it; no published run uses it yet. #28 used it as evidence once, after the plan review had flagged it (archive
-`2026-10-issue-28-habitat-weights`). link segments also overlap by up to ~1.4 mm at breaks, so a
+live. #28 used it as evidence once, after the plan review had flagged it (archive
+`2026-10-issue-28-habitat-weights`). `knw_access_gate()` (#131) opens the population above lifted barriers without the
+circle, by leaving each visit's own survey out of the lift that admits it; no published run uses it yet. link segments also overlap by up to ~1.4 mm at breaks, so a
 point join needs a deterministic tiebreak (`0290`).
 
 ### link's access: gate on `streams_access`, not the habitat tables' `accessible`
