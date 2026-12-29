@@ -37,7 +37,7 @@ A few groups graded on their own would set their own top. So these are read on t
 
 Five of the six tuned species and stages have grades. Coho rearing has a tuned rule and no grade: its curve predicts
 groups it has not seen no better than no rule does, so its grades are withheld, here as in the published run. So are
-westslope cutthroat rearing's, for the same reason: its rule rests on six groups, too few to call it tuned. Every
+westslope cutthroat rearing's, for the same reason. (Its rule also rests on six groups, too few to call it tuned.) Every
 segment is in the set, graded or not, with the reason: withheld, not accessible to the species, no slope (none here), or
 no channel size. The two rules tuned on channel width (bull trout spawning, grayling rearing) have the most without a
 size, because many small streams have no width.
