@@ -75,14 +75,14 @@ species, and westslope cutthroat rearing tuned with it beside the published run.
 
 ## Phase 2: The lifts on the published build, and every species' population
 
-- [ ] First, before any table (review 13): commit `research/access_gate.md` with how the readings will be read, saying
+- [x] First, before any table (review 13): commit `research/access_gate.md` with how the readings will be read, saying
       that the planning probe had already shown the cutthroat counts and slope rates. The gate is judged on its reasoning
       (decision 1, and link applying the rule there), never on which rule it picks. The two populations' deviances are
       not comparable, so each rule is read within its own population. A slope limit that moves only because of
       above-barrier visits steeper than 20 % is reported as unsupported.
-- [ ] `data-raw/access_gate_build.R`: refuses any evidence but the published one (the md5s in `WCT_rear_summary.csv`) and
+- [x] `data-raw/access_gate_build.R`: refuses any evidence but the published one (the md5s in `WCT_rear_summary.csv`) and
       any schema but its run (`knw_build_record()`). `EVIDENCE_DIR` and `BUILD_DIR` name them; the log writes no home path.
-- [ ] The lift evidence, made by link's own function: one named link tag, 0.93.0 or later (`lift_rule` starts there;
+- [x] The lift evidence, made by link's own function: one named link tag, 0.93.0 or later (`lift_rule` starts there;
       review 2), with the fresh it needs, both in a scratch library, never the shared one; the run record names both.
       Everything it writes goes to a scratch schema this script creates and drops; the published schema is only read.
       Its inputs are the build's (reviews 1 and 14), from link at 193cb8aa:
@@ -93,22 +93,22 @@ species, and westslope cutthroat rearing tuned with it beside the published run.
         of 6,777 cutthroat records are not admitted).
       - `params`, `control` and `habitat`: that commit's `parameters_fresh.csv` and override tables. The build held the
         control table one group at a time, which can differ for the species it applies to (not cutthroat or bull trout).
-- [ ] Hold the database's bcfishobs to the build's: compare it with the evidence's `bcfishobs_fdis_match.csv` by key, line
+- [x] Hold the database's bcfishobs to the build's: compare it with the evidence's `bcfishobs_fdis_match.csv` by key, line
       and measure, use only the records both hold, and report the rest. 14 of the 3,329 cutthroat records above lifted
       barriers are already newer than the evidence. That file has no Dolly Varden, so say what bull trout rests on.
-- [ ] Check the lifts against the build, both ways, per species: every barrier lifted is in the published
+- [x] Check the lifts against the build, both ways, per species: every barrier lifted is in the published
       `barrier_overrides`, and every published lift among the barriers tested is lifted. This sees only a record that
       flips a lift, which is why the two boxes above are held on their own. Then, per species, the share of placed visits
       where `access_<sp> > 0` disagrees with "no unlifted natural barrier downstream"; the visits with no barrier downstream
       but no access are a named class (11 for cutthroat, one with a catch). Stop above 1 % outside that class.
-- [ ] `data/tune/access_gate/population.csv`: per species, stage, group and gate (today's drop, access alone, another day,
+- [x] `data/tune/access_gate/population.csv`: per species, stage, group and gate (today's drop, access alone, another day,
       another survey): visits, catches, groups with both outcomes, and visits let in and left out against today. Today's
       drop must equal the published summary for the seven fitted keys (BT, CH, CO, GR, ST and WCT rearing, BT spawning;
       review 10); the other keys have no published count, and KO and RB are not modelled on this build.
-- [ ] `data/tune/access_gate/slope.csv`: catch by slope class, above and below a barrier apart, per species **and group**,
+- [x] `data/tune/access_gate/slope.csv`: catch by slope class, above and below a barrier apart, per species **and group**,
       with the number of distinct streams (review 6). A steep visit is let in mostly where fish are known above it, while
       a gentle visit below every barrier is always in, so steep ground could read high for that reason alone.
-- [ ] Count what the lifts rest on for the visits let in: a single record, stocked fish only (bcfishobs `source` starting
+- [x] Count what the lifts rest on for the visits let in: a single record, stocked fish only (bcfishobs `source` starting
       "Releases"), a habitat row alone (some come from field reviews; review 15). In the planning probe 367 of 3,054 cutthroat lifts rest on stocked fish alone, and 14
       visits, all empty, sit above one.
 

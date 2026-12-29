@@ -1,0 +1,249 @@
+Access gate on the published build (#131), knowledge d36e5a9d, 2026-12-29T16:37Z.
+build: schema fresh_default_minimal, run 20261102_203300-60ab009d; flows wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-10-24T12:23:01Z, wet b4bbc50); walk c3f7bdbecff1d55107f28afa59d7f532; fresh 0.61.2; tokens cut-min.acc-v5.grad-seg.q-fwapg
+Evidence c746c5829c605fb7711feba0ec9d4d93;6a2e28f1afb46a02c357ac044f8d09e3;2e0f0f419022da0f5ac51a3869486a80.
+Species the build models: BT, CH, CM, CO, GR, PK, SK, ST, WCT.
+Inputs made by link 0.78.1 (193cb8aa); lifts by link 0.121.0 (b788fdd8), fresh 0.62.0. 0.5 min.
+ species_code observation_threshold observation_date_min observation_buffer_m
+           BT                     1                 <NA>                   20
+           CH                     5           1990-01-01                   20
+           CM                     5           1990-01-01                   20
+           CO                     5           1990-01-01                   20
+           PK                     5           1990-01-01                   20
+           SK                     5           1990-01-01                   20
+           ST                     5           1990-01-01                   20
+          WCT                     1           1900-01-01                   20
+           GR                     5           1990-01-01                   20
+ observation_species observation_control_apply
+               BT;DV                     FALSE
+      CH;CM;CO;PK;SK                      TRUE
+      CH;CM;CO;PK;SK                      TRUE
+      CH;CM;CO;PK;SK                      TRUE
+      CH;CM;CO;PK;SK                      TRUE
+      CH;CM;CO;PK;SK                      TRUE
+   CH;CM;CO;PK;SK;ST                      TRUE
+                 WCT                     FALSE
+                  GR                      TRUE
+Records the lifts can count, and those the evidence does not hold (left out where the evidence carries the code):
+ species_code records not_held checked
+           BT   11379       18    TRUE
+           CH    9026       12    TRUE
+           CM    4874        6    TRUE
+           CO   22431       40    TRUE
+           DV   13093    13093   FALSE
+           GR    3293        6    TRUE
+           PK    3829        2    TRUE
+           SK    4172       14    TRUE
+           ST   16477       35    TRUE
+          WCT    6551       53    TRUE
+Barriers below a visit made. 1.1 min.
+Lifts made on 4 workers (slowest CH, 19 s). 1.6 min.
+Lifts of the barriers tested, made here against the published build's:
+ species_code barriers_tested lifted lifted_published rounded_apart only_here
+           BT           18005    733              733             2         0
+           CH           58960    223              223             0         0
+           CM           58960    223              223             0         0
+           CO           58960    223              223             0         0
+           GR           58960      9                9             0         0
+           PK           58960    223              223             0         0
+           SK           58960    223              223             0         0
+           ST           34367    143              143             0         0
+          WCT           34367    740              740             3         0
+ only_published
+              0
+              0
+              0
+              0
+              0
+              0
+              0
+              0
+              0
+Read 109461 point, species and lifted barrier rows and 45575 evidence rows on 9830 records. 2.1 min.
+Gates made. 2.1 min.
+The build's access against the barriers left below each visit:
+ species_code visits open_but_barred shut_but_lifted shut_no_barrier
+           BT  38021               0              23              88
+           CH  25128               0               3              96
+           CM  12566               0               2              68
+           CO  20090               0               3              91
+           GR  11678               0               8              12
+           PK  17693               0               3              87
+           SK  21582               0               3              94
+           ST  16653               0               3              64
+          WCT   8962               0               7              27
+ shut_no_barrier_caught no_evidence disagree_share
+                     10           0        0.00060
+                      2           0        0.00012
+                      0           0        0.00016
+                      9           0        0.00015
+                      4           0        0.00069
+                      0           0        0.00017
+                      0           0        0.00014
+                      0           0        0.00018
+                      1           0        0.00078
+Each key's visits, catches and groups with both outcomes, behind each gate:
+ species_code stage   gate visits caught let_in let_in_caught left_out
+           BT  rear   drop  11805   1282      0             0        0
+           BT  rear access  17264   2161   5508           879       49
+           BT  rear    day  17207   2124   5451           842       49
+           BT  rear   trip  17205   2122   5449           840       49
+           BT spawn   drop    604    111      0             0        0
+           BT spawn access    947    189    343            78        0
+           BT spawn    day    925    180    321            69        0
+           BT spawn   trip    924    179    320            68        0
+           CH  rear   drop   7823    235      0             0        0
+           CH  rear access   8356    243    609             8       76
+           CH  rear    day   8353    240    606             5       76
+           CH  rear   trip   8353    240    606             5       76
+           CM  rear   drop   3509     12      0             0        0
+           CM  rear access   3692     12    241             0       58
+           CM  rear    day   3692     12    241             0       58
+           CM  rear   trip   3692     12    241             0       58
+           CO  rear   drop   6184   1211      0             0        0
+           CO  rear access   6513   1225    401            23       72
+           CO  rear    day   6510   1223    398            21       72
+           CO  rear   trip   6510   1223    398            21       72
+           GR  rear   drop   1580    229      0             0        0
+           GR  rear access   2605    239   1025            10        0
+           GR  rear    day   2605    239   1025            10        0
+           GR  rear   trip   2605    239   1025            10        0
+           PK  rear   drop   5332      3      0             0        0
+           PK  rear access   5659      3    395             0       68
+           PK  rear    day   5656      3    392             0       68
+           PK  rear   trip   5656      3    392             0       68
+           SK  rear   drop   6597      2      0             0        0
+           SK  rear access   6931      2    410             0       76
+           SK  rear    day   6928      2    407             0       76
+           SK  rear   trip   6928      2    407             0       76
+           ST  rear   drop   5663     90      0             0        0
+           ST  rear access   6123     95    509             5       49
+           ST  rear    day   6115     90    501             0       49
+           ST  rear   trip   6115     90    501             0       49
+          WCT  rear   drop   1809    577      0             0        0
+          WCT  rear access   2998   1139   1200           563       11
+          WCT  rear    day   2978   1121   1180           545       11
+          WCT  rear   trip   2978   1121   1180           545       11
+ left_out_caught groups_both groups
+               0          76    123
+               0          98    145
+               0          97    145
+               0          97    145
+               0          22     50
+               0          37     71
+               0          36     71
+               0          36     71
+               0          45    111
+               0          46    113
+               0          46    113
+               0          46    113
+               0           3     52
+               0           3     52
+               0           3     52
+               0           3     52
+               0          63     92
+               9          62     92
+               9          62     92
+               9          62     92
+               0          27     45
+               0          30     58
+               0          30     58
+               0          30     58
+               0           3     75
+               0           3     75
+               0           3     75
+               0           3     75
+               0           2     93
+               0           2     93
+               0           2     93
+               0           2     93
+               0          11     78
+               0          11     79
+               0          11     79
+               0          11     79
+               0           6     14
+               1          13     16
+               1          13     16
+               1          13     16
+Today's drop is the published population of BT rear: 11805 visits, 1282 caught, 123 groups, 76 with both.
+Today's drop is the published population of BT spawn: 604 visits, 111 caught, 50 groups, 22 with both.
+Today's drop is the published population of CH rear: 7823 visits, 235 caught, 111 groups, 45 with both.
+Today's drop is the published population of CO rear: 6184 visits, 1211 caught, 92 groups, 63 with both.
+Today's drop is the published population of GR rear: 1580 visits, 229 caught, 45 groups, 27 with both.
+Today's drop is the published population of ST rear: 5663 visits, 90 caught, 78 groups, 11 with both.
+Today's drop is the published population of WCT rear: 1809 visits, 577 caught, 14 groups, 6 with both.
+Counting a survey's copies as one survey leaves out 0 more visit and species pairs ().
+Westslope cutthroat caught by slope, summed over the groups:
+     position slope_pct groups visits caught streams streams_caught share
+ above_lifted       0-3     11    458    285     116             57 0.622
+ above_lifted    3-5.49     11    213     94     115             50 0.441
+ above_lifted 5.49-8.49     12    209     74     141             49 0.354
+ above_lifted   8.49-11     11    120     24      91             20 0.200
+ above_lifted     11-15     11    128     38     106             32 0.297
+ above_lifted     15-20     11     36     17      34             15 0.472
+ above_lifted       20+      4     16     13      13             10 0.812
+    below_all       0-3     14    592    279     187             73 0.471
+    below_all    3-5.49     12    300     96     173             49 0.320
+    below_all 5.49-8.49     13    391     93     226             55 0.238
+    below_all   8.49-11     12    273     67     173             50 0.245
+    below_all     11-15     12    179     30     159             26 0.168
+    below_all     15-20     10     61     11      52             10 0.180
+    below_all       20+      1      2      0       2              0 0.000
+What the lifts rest on, and the rearing visits let in with one such lift below them:
+ species_code     rests_on lifts lifts_all visits_above_one caught_above_one
+           BT   one_record   398       733              607                4
+           BT stocked_only     0       733                0                0
+           BT habitat_only     0       733                0                0
+           CH   one_record     0       223                0                0
+           CH stocked_only     0       223                0                0
+           CH habitat_only   174       223              316                1
+           CM   one_record     0       223                0                0
+           CM stocked_only     0       223                0                0
+           CM habitat_only   174       223              129                0
+           CO   one_record     0       223                0                0
+           CO stocked_only     0       223                0                0
+           CO habitat_only   174       223              286                7
+           GR   one_record     0         9                0                0
+           GR stocked_only     0         9                0                0
+           GR habitat_only     0         9                0                0
+           PK   one_record     0       223                0                0
+           PK stocked_only     0       223                0                0
+           PK habitat_only   174       223              280                0
+           SK   one_record     0       223                0                0
+           SK stocked_only     0       223                0                0
+           SK habitat_only   174       223              295                0
+           ST   one_record     0       143                0                0
+           ST stocked_only     0       143                0                0
+           ST habitat_only    93       143              337                0
+          WCT   one_record   111       740               19                3
+          WCT stocked_only    35       740               14                0
+          WCT habitat_only     0       740                0                0
+ visits_above_lifted
+                5449
+                5449
+                5449
+                 606
+                 606
+                 606
+                 241
+                 241
+                 241
+                 398
+                 398
+                 398
+                1025
+                1025
+                1025
+                 392
+                 392
+                 392
+                 407
+                 407
+                 407
+                 501
+                 501
+                 501
+                1180
+                1180
+                1180
+Cutthroat's gate on 8962 visits in range: blocked 2893, lifted_independent 1585, lifted_own_only 21, open 4463.
+Wrote data/tune/access_gate. 2.3 min in all.
