@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.23.7
 
 - `research/large_rivers.md` says what fish records show for chinook,
   coho and steelhead rearing on rivers above the upper flow limits
