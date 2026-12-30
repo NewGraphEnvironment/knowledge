@@ -99,9 +99,9 @@ The expected values below are from a run of the unchanged script at planning, in
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 The change is proved by the script's own gates (the chinook spawning rows reproduced, the made-up class frame, every

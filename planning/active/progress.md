@@ -115,3 +115,6 @@ mandate; the merge stays with me.
   (checked from the run's parquet). wet's decision to keep the polygon's depth is recorded on wet#388's closing comment;
   its research file at v0.17.3 still calls it undecided
 - Research quote gate: 4 of 4 quotes verified
+- Whole test suite: 86 jobs, 4,743 expectations, 0 failed, 5 skipped (things this checkout does not hold)
+- `/code-check branch`: 3 rounds. Round 1 one finding (fixed), rounds 2 and 3 clean. Round 3 notes that the plan's
+  Phase 2 wording "as published they are clear under either class" was the expectation written before the run
