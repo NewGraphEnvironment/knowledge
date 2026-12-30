@@ -96,3 +96,5 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+built on 2026-12-30 by the plan session: PLAN-GATE pass 547-bull-trout-rearing-read-seven-more-sourc base=main sha=f94b6cc4570c9daed13fe3ed553f2a53acaf3489 n=547
