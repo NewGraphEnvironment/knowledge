@@ -213,8 +213,8 @@ Idaho studies and kept 15 % (2026-12-28); the Northwest Territories curve and li
 So 2 m wetted does not translate to a channel width, and we leave 1.5 m as the placeholder it was. The Morice record says
 bull trout reared in a channel 1.5 m wide, not that they stop there. Porter et al.'s BC model rates channels under about 3 m
 bankfull low, not empty (rows 108, 474). In the Kakwa bull trout were present more often in wider
-streams and less abundant in them (row 1346), and width made no difference at the BC sites (row 1334). For flow, the nearest thing to
-a limit is Isaak et al.'s summer flow of 0.0057 m³/s (rows 122, 1339), which is not a MAD.
+streams and less abundant in them (row 1346). Presence was not related to width at the 56 BC sites, but the widths are not given, so
+that says nothing of how narrow a stream can be (row 1334). For flow, the nearest thing to a limit is Isaak et al.'s summer flow of 0.0057 m³/s (rows 122, 1339), which is not a MAD.
 
 **What it shows.** Changing the start changes no score. It chooses only among the rules the records cannot tell apart
 (on the published network 241 of them, all sized by MAD, with gradients from 10.49 % to 30 %). Lower is better; "behind" is the distance from the best
@@ -262,8 +262,8 @@ Bull trout's life history, quoted from the `bull_trout` store, is in `bull_trout
   Gill 2006's "~1.0–1.5 %" is attributed to McPhail & Baxter, whose text gives no number.
 - **Rearing gradient.** Morice rearing sites span 1–14.5 % (mean 3.2 %, n = 33; Bustard & Schell). Isaak 2015
   trimmed natal habitat at 15 %, with < 1 % of occurrences above it. Bitterroot streams with bull trout span 1–15.6 % (Rich
-  2003). Porter 2008 found BT CPUE highest in steeper streams. At 56 BC sites presence followed temperature, not gradient or width
-  (Parkinson & Haas 1996).
+  2003). Porter 2008 found BT CPUE highest in steeper streams. At 56 BC sites, picked as good bull trout habitat, presence followed
+  temperature, not gradient or width (Parkinson & Haas 1996).
 - **Width.** "< 2 m wetted" is the lower limit in two independent lines: Hagen et al. 2015 p. 23 (expert, migratory
   spawners) and Dunham & Chandler 2001 (any bull trout, relaying Dunham & Rieman 1999). Hagen et al. 2020 p. 49 add that large-bodied
   migratory spawners have built redds in stream sections as small as 2 m wetted, a small share of a population's redds. Isaak 2015
