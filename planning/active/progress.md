@@ -96,3 +96,15 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-30 (UTC)
+
+- Resumed from the park. `main` had merged #131, so its result went into the article, as the issue asks; decision 1 was answered
+  (a), the published result with its caveat
+- Phase 1: `wct_slope` in the methodology bundle (8047a2ac), every other element identical to the old bundle's
+- Phase 2: the three passages, their guards and the bundle test (b21b9023)
+- Phase 3: both articles built with pkgdown from the branch and from `main`, and only the passages meant to change differ; the
+  table read at desktop and phone width; 732 tests, none failed; the sweep clean
+- `/code-check branch`: five rounds, all findings in the wording or its guards. Round 1's fix for the visits at a barrier's foot
+  was itself wrong and was cut in round 3; rounds 3 to 5 enumerated every sentence, and round 5 was clean
+- Merged `main` at 0.24.2 (e4de38ce): one conflict, `NEWS.md`, reviewed in round 5

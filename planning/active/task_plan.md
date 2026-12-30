@@ -102,21 +102,21 @@ The plan gate passed on 2026-12-30.
 
 ## Phase 3: Check, render and close
 
-- [ ] Install the branch into a scratch library (never the shared one) with `chef` at its current release, and build both
+- [x] Install the branch into a scratch library (never the shared one) with `chef` at its current release, and build both
       articles there with pkgdown. The installed `link` stays at 0.78.1.
-- [ ] Compare each article's text and its `alt`, `title`, `id` and `href` attributes with a build from `origin/main`: only
+- [x] Compare each article's text and its `alt`, `title`, `id` and `href` attributes with a build from `origin/main`: only
       the passages meant to change differ. Look at the new table at desktop and phone width.
-- [ ] The whole test suite, split over processes; `lintr` per file against `origin/main`; `pkgdown::check_pkgdown()`.
-- [ ] `CLAUDE.md`: one clause on the bundle's new element where it describes the outcomes article. `NEWS.md`: a bullet
+- [x] The whole test suite, split over processes; `lintr` per file against `origin/main`; `pkgdown::check_pkgdown()`.
+- [x] `CLAUDE.md`: one clause on the bundle's new element where it describes the outcomes article. `NEWS.md`: a bullet
       under a development heading, no version change. `Bump: patch` in the PR body.
-- [ ] The issue body: the nested-check line says what the published and the redone check each found, and its tasks ticked.
-- [ ] The public sweep's `tree` and `commits` modes are clean.
+- [x] The issue body: the nested-check line says what the published and the redone check each found, and its tasks ticked.
+- [x] The public sweep's `tree` and `commits` modes are clean.
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: the counts by the script's stops against the tracked tune table; the bundle by element-wise
