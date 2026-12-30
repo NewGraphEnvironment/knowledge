@@ -99,7 +99,8 @@ reference:
     desc: >
       Place site visits on link's segments with every species' access and habitat flags; read a
       species' segments, flow, width, regulated reaches, natural barriers downstream and the walks to
-      rivers; count where link's two access columns disagree; carry each segment's minimal-network parent;
+      rivers; read the records behind each barrier link lifts, and judge which visits its access lets in without
+      their own; count where link's two access columns disagree; carry each segment's minimal-network parent;
       and check that a database-bound run is on the database's host.
     contents:
       - knw_link_place
@@ -111,6 +112,8 @@ reference:
       - knw_link_width
       - knw_link_regulated
       - knw_link_barrier_dnstr
+      - knw_link_lifts
+      - knw_access_gate
       - knw_link_walks
       - knw_walk_md5
       - knw_discharge_load

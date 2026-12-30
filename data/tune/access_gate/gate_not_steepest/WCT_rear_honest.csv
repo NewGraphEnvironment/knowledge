@@ -1,0 +1,6 @@
+reading,fold,rule,n_wsg,dev_rec,dev_default,dev_null
+gate_not_steepest,1,width>=1.5|g<=0.2|none,3,181.828157,182.460456,183.44713
+gate_not_steepest,2,width>=1.5|g<=0.2|none,2,407.723895,411.418535,413.19047
+gate_not_steepest,3,width>=1.5|g<=0.0849|none,3,584.546862,584.546862,549.118949
+gate_not_steepest,4,width>=1.5|g<=0.2|none,2,1523.302727,1520.034719,1543.940828
+gate_not_steepest,5,mad>=0.03|g<=0.2|none,2,233.45989,234.448962,243.981239

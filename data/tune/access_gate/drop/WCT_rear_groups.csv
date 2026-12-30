@@ -1,0 +1,7 @@
+reading,watershed_group_code,fold
+drop,BULL,2
+drop,ELKR,5
+drop,KETL,4
+drop,KOTL,4
+drop,KOTR,3
+drop,SMAR,1

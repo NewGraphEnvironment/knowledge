@@ -284,3 +284,62 @@ test_that("a cached score is read back only for the reading it was scored on: si
   expect_error(run(cols = c(grad = "fwa_gradient", width = "cw_deploy", mad = "mad_alt")), "rescored")
   expect_error(run(cols = fwa, src = "alt"), "rescored")
 })
+
+test_that("a gate replaces the barrier filter, NULL leaves it as it was, and a visit it lacks is an error (#131)", {
+  s <- sim_build()
+  s$v$barrier_dnstr_ch[1:40] <- TRUE
+  base <- .tune_base(s$v, c(1000L, 1100L, 2000L, 2300L), c(10, 10000))
+  old <- .tune_population(base, s$sp, "CH", "rear")$d
+  expect_setequal(old$site_visit, s$v$site_visit[-(1:40)])
+  # let in 21 to 40, leave out the last 10; another species' rows are not read
+  gate <- rbind(data.frame(site_visit = s$v$site_visit, species_code = "CH",
+                           keep = !seq_len(nrow(s$v)) %in% c(1:20, 391:400)),
+                data.frame(site_visit = s$v$site_visit, species_code = "BT", keep = FALSE))
+  new <- .tune_population(base, s$sp, "CH", "rear", gate = gate)$d
+  expect_setequal(new$site_visit, s$v$site_visit[21:390])
+  local_mocked_bindings(knw_tune_score = function(d, ...) stop("visits=", nrow(d)))
+  run <- function(...) knw_tune_run(s$v, s$sp, s$walks, s$thr, species = "CH", stages = "rear", smoke = FALSE, ...)
+  expect_error(run(), "visits=360")
+  expect_error(run(gate = gate), "visits=370")
+  expect_error(run(gate = gate[-5, ]), "gate has no row for 1 visits in range of CH")
+  expect_error(run(gate = rbind(gate, gate[1, ])), "twice")
+  expect_error(run(gate = transform(gate, keep = replace(keep, 3, NA))), "missing")
+})
+
+test_that("a score made behind a gate is not read back without it, nor the reverse (#131)", {
+  skip_if_not_installed("mgcv")
+  s <- sim_build()
+  dir <- withr::local_tempdir()
+  f <- file.path(dir, "CH_rear_score.rds")
+  # the same number of visits either way, so only the record can tell the two apart
+  s$v$barrier_dnstr_ch[1] <- TRUE
+  gate <- data.frame(site_visit = s$v$site_visit, species_code = "CH", keep = seq_len(nrow(s$v)) != 2)
+  run <- function(gate = NULL, ...) {
+    knw_tune_run(s$v, s$sp, s$walks, s$thr, species = "CH", stages = "rear", n_boot = 5L, seeds_more = integer(),
+                 grid_args = list(grid_grad = 0.0549, grid_q = 3, grid_d = 1000), cache_dir = dir, gate = gate, ...)
+  }
+  plain <- run()$CH_rear$score
+  expect_identical(plain$spec$gate, NA_character_)
+  file.remove(f)
+  gated <- run(gate)$CH_rear$score
+  expect_match(gated$spec$gate, "^[0-9a-f]{32}$")
+  local_mocked_bindings(knw_tune_score = function(...) stop("rescored"))
+  expect_identical(run(gate[rev(seq_len(nrow(gate))), ])$CH_rear$score$rules, gated$rules)   # row order is no setting
+  expect_error(run(), "rescored")
+  other <- transform(gate, keep = seq_along(keep) != 3)
+  expect_error(run(other), "rescored")
+  saveRDS(plain, f)
+  expect_error(run(gate), "rescored")
+  # a cache from before the gate was recorded was made without one
+  before <- plain
+  before$spec$gate <- NULL
+  saveRDS(before, f)
+  expect_identical(run()$CH_rear$score$rules, plain$rules)
+  expect_error(run(gate), "rescored")
+  # and so was one from before any setting was, read back only for the Atlas line's gradient
+  before$spec <- NULL
+  saveRDS(before, f)
+  atlas <- c(grad = "fwa_gradient", width = "cw_deploy", mad = "mad_pick")
+  expect_message(run(cols = atlas), "records no settings")
+  expect_error(run(gate, cols = atlas), "rescored")
+})

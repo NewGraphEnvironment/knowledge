@@ -167,6 +167,13 @@
       words <- df_pub$words
       what <- if (!length(words)) "published" else if (is_default) "default" else "part"
       if (what == "part" && !df_pub$shared) stop(key, ": link draws nothing of its published rule", call. = FALSE)
+    } else if (status == "underpowered") {
+      # tuned on too few groups to be adopted: link draws the published rule whole, to be looked at, or its own default
+      whole <- !length(.knw_review_diff(d, .knw_review_published(t))$words)
+      if (!whole && !is_default) {
+        stop(key, ": the rule link draws is neither its published rule nor link's default", call. = FALSE)
+      }
+      what <- if (whole) "published" else "default"
     } else {
       if (!is_default) stop(key, ": the rule link draws is neither tuned nor link's default", call. = FALSE)
       what <- "default"
@@ -228,6 +235,23 @@
              linear_feature_id = as.integer(x$linear_feature_id), length_metre = x$length_metre, species_code = species,
              stage = stage, accessible = acc, stream_branch = x$edge_type %in% edge_stream, grade = signif(grade, 5),
              grade_class = as.character(cls), no_grade = why, rule_id = paste0(key, "_v1"))
+}
+
+# How one key's grades stand to the published ones, group by group: NA where a group is within the limits (`mean`, the
+# most its length-weighted mean grade may move; `km`, the most its graded km may, as a share), "none accessible" where
+# neither set has an accessible segment there, which is a pass with nothing to compare, and otherwise why it fails. `r`
+# has a row per group: the segments and accessible segments each set holds (`n_`, `acc_`), the km accessible in both,
+# and over that km each set's graded km and mean grade. A missing mean or km is a failure, not a pass
+.knw_review_moved <- function(r, mean = 0.1, km = 0.1) {
+  n <- r[c("n_new", "n_pub", "acc_new", "acc_pub")]
+  if (anyNA(n)) stop("a count of segments is missing", call. = FALSE)
+  within <- function(x, lim) !is.na(x) & abs(x) <= lim + 1e-12
+  ok <- within(r$mean_new - r$mean_pub, mean) & within(r$km_new / r$km_pub - 1, km)
+  ifelse(r$n_new == 0 | r$n_pub == 0, "no segments in one of the sets",
+         ifelse(r$acc_new == 0 & r$acc_pub == 0, "none accessible",
+                ifelse(r$acc_new == 0 | r$acc_pub == 0, "accessible in one set and not in the other",
+                       ifelse(is.na(r$km) | r$km == 0, "no stretch in common",
+                              ifelse(ok, NA_character_, "over the limit")))))
 }
 
 # The segments' CSV, which knw_publish() reads back: the measures in full (17 significant digits), because link joins on
