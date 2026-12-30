@@ -1,4 +1,4 @@
-Catches on large rivers by river size, knowledge#549 and knowledge#564, knowledge b8de928d. Evidence md5 c746c582 6a2e28f1 2e0f0f41, fish.rds md5 8cf27351, ages md5 31310857.
+Catches on large rivers by river size, knowledge#549 and knowledge#564, knowledge c07f84b5. Evidence md5 c746c582 6a2e28f1 2e0f0f41, fish.rds md5 8cf27351, sites.rds md5 39f751b1, ages md5 31310857.
 
 ## CH: population funnel, and its visits on unregulated rivers above 100 m3/s (link's limit)
                                 step visits caught above_unregulated above_unregulated_caught
@@ -580,62 +580,75 @@ WCT: the export places 374 visits on rivers above 10 m3/s in the map's groups; 5
               out of the species' range    243           0        0        0        0         0         0     NA     NA
 
 ## WCT: the visits not counted, by river and flow
- group          river    flow visits caught_code could_be measured under_70 mm_70_149 mm_150_up min_mm max_mm
-  BULK  Bulkley River   10-30      6           0        0        0        0         0         0     NA     NA
-  ELKR      Elk River   10-30      6           3        0       19       11         7         1     37    151
-  ELKR      Elk River  40-100      9           1        1        0        0         0         0     NA     NA
-  ELKR      Elk River   > 200      1           0        0        0        0         0         0     NA     NA
-  ELKR Flathead River   10-30      5           0        0        0        0         0         0     NA     NA
-  ELKR   Wigwam River   10-30      1           1        0        0        0         0         0     NA     NA
-  ELKR        unnamed   10-30      1           0        0        0        0         0         0     NA     NA
-  MORR   Morice River  40-100      1           0        0        0        0         0         0     NA     NA
-  PINE    Burnt River   10-30      1           0        0        0        0         0         0     NA     NA
-  PINE   Murray River  40-100      1           0        0        0        0         0         0     NA     NA
-  PINE     Pine River   10-30     18           0        0        0        0         0         0     NA     NA
-  PINE     Pine River   30-40     42           0        0        0        0         0         0     NA     NA
-  PINE     Pine River  40-100     19           0        0        0        0         0         0     NA     NA
-  PINE     Pine River 100-200      2           0        0        0        0         0         0     NA     NA
-  PINE  Sukunka River   10-30      2           0        0        0        0         0         0     NA     NA
-  PINE  Sukunka River  40-100      8           0        0        0        0         0         0     NA     NA
-  SETN   Bridge River   10-30     15           0        0        0        0         0         0     NA     NA
-  SETN   Bridge River   30-40      3           0        0        0        0         0         0     NA     NA
-  SETN   Bridge River  40-100    117           0        0        0        0         0         0     NA     NA
-  SETN   Bridge River 100-200     34           0        0        0        0         0         0     NA     NA
-  SETN  Cayoosh Creek   10-30      1           0        0        0        0         0         0     NA     NA
-  SETN   Fraser River   > 200      1           0        0        0        0         0         0     NA     NA
-  SETN    Seton River   10-30     10           0        0        0        0         0         0     NA     NA
-  SETN    Seton River   30-40     16           0        0        0        0         0         0     NA     NA
-  SETN        unnamed   10-30      3           0        0        0        0         0         0     NA     NA
+ group          river     flow visits caught_code could_be measured under_70 mm_70_149 mm_150_up min_mm max_mm
+  BULK  Bulkley River    10-30      6           0        0        0        0         0         0     NA     NA
+  ELKR      Elk River    10-30      4           3        0       19       11         7         1     37    151
+  ELKR      Elk River   40-100      6           1        1        0        0         0         0     NA     NA
+  ELKR      Elk River borrowed      6           0        0        0        0         0         0     NA     NA
+  ELKR Flathead River    10-30      3           0        0        0        0         0         0     NA     NA
+  ELKR Flathead River borrowed      2           0        0        0        0         0         0     NA     NA
+  ELKR   Wigwam River borrowed      1           1        0        0        0         0         0     NA     NA
+  ELKR        unnamed    10-30      1           0        0        0        0         0         0     NA     NA
+  MORR   Morice River   40-100      1           0        0        0        0         0         0     NA     NA
+  PINE    Burnt River    10-30      1           0        0        0        0         0         0     NA     NA
+  PINE   Murray River borrowed      1           0        0        0        0         0         0     NA     NA
+  PINE     Pine River    10-30     16           0        0        0        0         0         0     NA     NA
+  PINE     Pine River    30-40     40           0        0        0        0         0         0     NA     NA
+  PINE     Pine River   40-100      3           0        0        0        0         0         0     NA     NA
+  PINE     Pine River  100-200      1           0        0        0        0         0         0     NA     NA
+  PINE     Pine River borrowed     21           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River    10-30      2           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River   40-100      5           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River borrowed      3           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River    10-30     15           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River    30-40      3           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River   40-100    100           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River  100-200     33           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River borrowed     18           0        0        0        0         0         0     NA     NA
+  SETN  Cayoosh Creek    10-30      1           0        0        0        0         0         0     NA     NA
+  SETN   Fraser River    > 200      1           0        0        0        0         0         0     NA     NA
+  SETN    Seton River    10-30      5           0        0        0        0         0         0     NA     NA
+  SETN    Seton River    30-40      8           0        0        0        0         0         0     NA     NA
+  SETN    Seton River borrowed     13           0        0        0        0         0         0     NA     NA
+  SETN        unnamed    10-30      2           0        0        0        0         0         0     NA     NA
+  SETN        unnamed borrowed      1           0        0        0        0         0         0     NA     NA
 
 ## WCT: all of them, by river and flow
- group          river    flow visits caught_code could_be measured under_70 mm_70_149 mm_150_up min_mm max_mm
-  BULK  Bulkley River   10-30      6           0        0        0        0         0         0     NA     NA
-  ELKR      Elk River   10-30     16          10        0       47       26        19         2     31    151
-  ELKR      Elk River   30-40      2           1        0        2        1         1         0     35    102
-  ELKR      Elk River  40-100     37          10        1       20        6        13         1     34    428
-  ELKR      Elk River   > 200      1           0        0        0        0         0         0     NA     NA
-  ELKR Flathead River   10-30      5           0        0        0        0         0         0     NA     NA
-  ELKR  Fording River   10-30      4           4        0       32        6        23         3     40    284
-  ELKR   Wigwam River   10-30      8           5        0       18       11         7         0     24    130
-  ELKR        unnamed   10-30      1           0        0        0        0         0         0     NA     NA
-  MORR   Morice River  40-100      1           0        0        0        0         0         0     NA     NA
-  PINE    Burnt River   10-30      1           0        0        0        0         0         0     NA     NA
-  PINE   Murray River  40-100      1           0        0        0        0         0         0     NA     NA
-  PINE     Pine River   10-30     18           0        0        0        0         0         0     NA     NA
-  PINE     Pine River   30-40     42           0        0        0        0         0         0     NA     NA
-  PINE     Pine River  40-100     19           0        0        0        0         0         0     NA     NA
-  PINE     Pine River 100-200      2           0        0        0        0         0         0     NA     NA
-  PINE  Sukunka River   10-30      2           0        0        0        0         0         0     NA     NA
-  PINE  Sukunka River  40-100      8           0        0        0        0         0         0     NA     NA
-  SETN   Bridge River   10-30     15           0        0        0        0         0         0     NA     NA
-  SETN   Bridge River   30-40      3           0        0        0        0         0         0     NA     NA
-  SETN   Bridge River  40-100    117           0        0        0        0         0         0     NA     NA
-  SETN   Bridge River 100-200     34           0        0        0        0         0         0     NA     NA
-  SETN  Cayoosh Creek   10-30      1           0        0        0        0         0         0     NA     NA
-  SETN   Fraser River   > 200      1           0        0        0        0         0         0     NA     NA
-  SETN    Seton River   10-30     10           0        0        0        0         0         0     NA     NA
-  SETN    Seton River   30-40     16           0        0        0        0         0         0     NA     NA
-  SETN        unnamed   10-30      3           0        0        0        0         0         0     NA     NA
+ group          river     flow visits caught_code could_be measured under_70 mm_70_149 mm_150_up min_mm max_mm
+  BULK  Bulkley River    10-30      6           0        0        0        0         0         0     NA     NA
+  ELKR      Elk River    10-30     14          10        0       47       26        19         2     31    151
+  ELKR      Elk River    30-40      2           1        0        2        1         1         0     35    102
+  ELKR      Elk River   40-100     34          10        1       20        6        13         1     34    428
+  ELKR      Elk River borrowed      6           0        0        0        0         0         0     NA     NA
+  ELKR Flathead River    10-30      3           0        0        0        0         0         0     NA     NA
+  ELKR Flathead River borrowed      2           0        0        0        0         0         0     NA     NA
+  ELKR  Fording River    10-30      4           4        0       32        6        23         3     40    284
+  ELKR   Wigwam River    10-30      7           4        0       18       11         7         0     24    130
+  ELKR   Wigwam River borrowed      1           1        0        0        0         0         0     NA     NA
+  ELKR        unnamed    10-30      1           0        0        0        0         0         0     NA     NA
+  MORR   Morice River   40-100      1           0        0        0        0         0         0     NA     NA
+  PINE    Burnt River    10-30      1           0        0        0        0         0         0     NA     NA
+  PINE   Murray River borrowed      1           0        0        0        0         0         0     NA     NA
+  PINE     Pine River    10-30     16           0        0        0        0         0         0     NA     NA
+  PINE     Pine River    30-40     40           0        0        0        0         0         0     NA     NA
+  PINE     Pine River   40-100      3           0        0        0        0         0         0     NA     NA
+  PINE     Pine River  100-200      1           0        0        0        0         0         0     NA     NA
+  PINE     Pine River borrowed     21           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River    10-30      2           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River   40-100      5           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River borrowed      3           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River    10-30     15           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River    30-40      3           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River   40-100    100           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River  100-200     33           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River borrowed     18           0        0        0        0         0         0     NA     NA
+  SETN  Cayoosh Creek    10-30      1           0        0        0        0         0         0     NA     NA
+  SETN   Fraser River    > 200      1           0        0        0        0         0         0     NA     NA
+  SETN    Seton River    10-30      5           0        0        0        0         0         0     NA     NA
+  SETN    Seton River    30-40      8           0        0        0        0         0         0     NA     NA
+  SETN    Seton River borrowed     13           0        0        0        0         0         0     NA     NA
+  SETN        unnamed    10-30      2           0        0        0        0         0         0     NA     NA
+  SETN        unnamed borrowed      1           0        0        0        0         0         0     NA     NA
 BT: 54 placed visits in those groups have no flow to read (Bergeland Creek 1, Graveyard Creek 1, Link Creek 1, Nanika River 2, unnamed 49), and are in none of the tables below.
 BT: the export places 374 visits on rivers above 10 m3/s in the map's groups; 211 are counted. 66 take their flow from the nearest evidence visit on the river, 81.8 km away at the most.
 
@@ -650,62 +663,75 @@ BT: the export places 374 visits on rivers above 10 m3/s in the map's groups; 21
     on a connector or another line type      4           0        0        0        0         0         0     NA     NA
 
 ## BT: the visits not counted, by river and flow
- group          river    flow visits caught_code could_be measured under_70 mm_70_149 mm_150_up min_mm max_mm
-  BULK  Bulkley River   10-30      5           0        0        0        0         0         0     NA     NA
-  ELKR      Elk River   10-30      6           1        0        1        0         0         1    158    158
-  ELKR      Elk River  40-100      9           1        0        1        0         0         1    575    575
-  ELKR      Elk River   > 200      1           0        0        0        0         0         0     NA     NA
-  ELKR Flathead River   10-30      5           1        0        0        0         0         0     NA     NA
-  ELKR   Wigwam River   10-30      1           0        0        0        0         0         0     NA     NA
-  ELKR        unnamed   10-30      1           0        0        0        0         0         0     NA     NA
-  MORR   Morice River  40-100      1           0        0        0        0         0         0     NA     NA
-  PINE    Burnt River   10-30      1           1        0        5        0         5         0    101    119
-  PINE   Murray River  40-100      1           1        0        1        0         0         1    417    417
-  PINE     Pine River   10-30      8           7        0       10        0         5         5     70    378
-  PINE     Pine River   30-40     20           2        0        2        0         1         1    110    360
-  PINE     Pine River  40-100     17           8        0        9        0         0         9    266    650
-  PINE     Pine River 100-200      2           1        0        1        0         0         1    308    308
-  PINE  Sukunka River   10-30      2           0        0        0        0         0         0     NA     NA
-  PINE  Sukunka River  40-100      6           2        0        5        0         0         5    273    376
-  SETN   Bridge River   10-30     15           0        0        0        0         0         0     NA     NA
-  SETN   Bridge River   30-40      3           0        0        0        0         0         0     NA     NA
-  SETN   Bridge River  40-100     32           0        0        0        0         0         0     NA     NA
-  SETN   Bridge River 100-200      4           0        0        0        0         0         0     NA     NA
-  SETN  Cayoosh Creek   10-30      1           0        0        0        0         0         0     NA     NA
-  SETN   Fraser River   > 200      1           0        0        0        0         0         0     NA     NA
-  SETN    Seton River   10-30      7           2        0        0        0         0         0     NA     NA
-  SETN    Seton River   30-40     11           0        0        0        0         0         0     NA     NA
-  SETN        unnamed   10-30      3           0        0        0        0         0         0     NA     NA
+ group          river     flow visits caught_code could_be measured under_70 mm_70_149 mm_150_up min_mm max_mm
+  BULK  Bulkley River    10-30      5           0        0        0        0         0         0     NA     NA
+  ELKR      Elk River    10-30      4           1        0        1        0         0         1    158    158
+  ELKR      Elk River   40-100      6           1        0        1        0         0         1    575    575
+  ELKR      Elk River borrowed      6           0        0        0        0         0         0     NA     NA
+  ELKR Flathead River    10-30      3           1        0        0        0         0         0     NA     NA
+  ELKR Flathead River borrowed      2           0        0        0        0         0         0     NA     NA
+  ELKR   Wigwam River borrowed      1           0        0        0        0         0         0     NA     NA
+  ELKR        unnamed    10-30      1           0        0        0        0         0         0     NA     NA
+  MORR   Morice River   40-100      1           0        0        0        0         0         0     NA     NA
+  PINE    Burnt River    10-30      1           1        0        5        0         5         0    101    119
+  PINE   Murray River borrowed      1           1        0        1        0         0         1    417    417
+  PINE     Pine River    10-30      6           6        0        5        0         1         4    110    378
+  PINE     Pine River    30-40     18           2        0        2        0         1         1    110    360
+  PINE     Pine River   40-100      1           0        0        0        0         0         0     NA     NA
+  PINE     Pine River  100-200      1           1        0        1        0         0         1    308    308
+  PINE     Pine River borrowed     21           9        0       14        0         4        10     70    650
+  PINE  Sukunka River    10-30      2           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River   40-100      3           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River borrowed      3           2        0        5        0         0         5    273    376
+  SETN   Bridge River    10-30     15           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River    30-40      3           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River   40-100     15           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River  100-200      3           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River borrowed     18           0        0        0        0         0         0     NA     NA
+  SETN  Cayoosh Creek    10-30      1           0        0        0        0         0         0     NA     NA
+  SETN   Fraser River    > 200      1           0        0        0        0         0         0     NA     NA
+  SETN    Seton River    10-30      2           0        0        0        0         0         0     NA     NA
+  SETN    Seton River    30-40      3           0        0        0        0         0         0     NA     NA
+  SETN    Seton River borrowed     13           2        0        0        0         0         0     NA     NA
+  SETN        unnamed    10-30      2           0        0        0        0         0         0     NA     NA
+  SETN        unnamed borrowed      1           0        0        0        0         0         0     NA     NA
 
 ## BT: all of them, by river and flow
- group          river    flow visits caught_code could_be measured under_70 mm_70_149 mm_150_up min_mm max_mm
-  BULK  Bulkley River   10-30      6           0        0        0        0         0         0     NA     NA
-  ELKR      Elk River   10-30     16           4        0        5        2         0         3     44    235
-  ELKR      Elk River   30-40      2           1        0        6        5         1         0     64     72
-  ELKR      Elk River  40-100     37           5        0       10        4         0         6     59    575
-  ELKR      Elk River   > 200      1           0        0        0        0         0         0     NA     NA
-  ELKR Flathead River   10-30      5           1        0        0        0         0         0     NA     NA
-  ELKR  Fording River   10-30      4           2        0       14        9         3         2     54    170
-  ELKR   Wigwam River   10-30      8           7        0      200      170        28         2     39    208
-  ELKR        unnamed   10-30      1           0        0        0        0         0         0     NA     NA
-  MORR   Morice River  40-100      1           0        0        0        0         0         0     NA     NA
-  PINE    Burnt River   10-30      1           1        0        5        0         5         0    101    119
-  PINE   Murray River  40-100      1           1        0        1        0         0         1    417    417
-  PINE     Pine River   10-30     18           8        0       11        0         6         5     70    378
-  PINE     Pine River   30-40     42           3        0        2        0         1         1    110    360
-  PINE     Pine River  40-100     19           8        0        9        0         0         9    266    650
-  PINE     Pine River 100-200      2           1        0        1        0         0         1    308    308
-  PINE  Sukunka River   10-30      2           0        0        0        0         0         0     NA     NA
-  PINE  Sukunka River  40-100      8           2        0        5        0         0         5    273    376
-  SETN   Bridge River   10-30     15           0        0        0        0         0         0     NA     NA
-  SETN   Bridge River   30-40      3           0        0        0        0         0         0     NA     NA
-  SETN   Bridge River  40-100    117           7        0        9        0         0         9    184    284
-  SETN   Bridge River 100-200     34          11        0       27       14         7         6     41    309
-  SETN  Cayoosh Creek   10-30      1           0        0        0        0         0         0     NA     NA
-  SETN   Fraser River   > 200      1           0        0        0        0         0         0     NA     NA
-  SETN    Seton River   10-30     10           2        0        0        0         0         0     NA     NA
-  SETN    Seton River   30-40     16           0        0        0        0         0         0     NA     NA
-  SETN        unnamed   10-30      3           0        0        0        0         0         0     NA     NA
+ group          river     flow visits caught_code could_be measured under_70 mm_70_149 mm_150_up min_mm max_mm
+  BULK  Bulkley River    10-30      6           0        0        0        0         0         0     NA     NA
+  ELKR      Elk River    10-30     14           4        0        5        2         0         3     44    235
+  ELKR      Elk River    30-40      2           1        0        6        5         1         0     64     72
+  ELKR      Elk River   40-100     34           5        0       10        4         0         6     59    575
+  ELKR      Elk River borrowed      6           0        0        0        0         0         0     NA     NA
+  ELKR Flathead River    10-30      3           1        0        0        0         0         0     NA     NA
+  ELKR Flathead River borrowed      2           0        0        0        0         0         0     NA     NA
+  ELKR  Fording River    10-30      4           2        0       14        9         3         2     54    170
+  ELKR   Wigwam River    10-30      7           7        0      200      170        28         2     39    208
+  ELKR   Wigwam River borrowed      1           0        0        0        0         0         0     NA     NA
+  ELKR        unnamed    10-30      1           0        0        0        0         0         0     NA     NA
+  MORR   Morice River   40-100      1           0        0        0        0         0         0     NA     NA
+  PINE    Burnt River    10-30      1           1        0        5        0         5         0    101    119
+  PINE   Murray River borrowed      1           1        0        1        0         0         1    417    417
+  PINE     Pine River    10-30     16           7        0        6        0         2         4    110    378
+  PINE     Pine River    30-40     40           3        0        2        0         1         1    110    360
+  PINE     Pine River   40-100      3           0        0        0        0         0         0     NA     NA
+  PINE     Pine River  100-200      1           1        0        1        0         0         1    308    308
+  PINE     Pine River borrowed     21           9        0       14        0         4        10     70    650
+  PINE  Sukunka River    10-30      2           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River   40-100      5           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River borrowed      3           2        0        5        0         0         5    273    376
+  SETN   Bridge River    10-30     15           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River    30-40      3           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River   40-100    100           7        0        9        0         0         9    184    284
+  SETN   Bridge River  100-200     33          11        0       27       14         7         6     41    309
+  SETN   Bridge River borrowed     18           0        0        0        0         0         0     NA     NA
+  SETN  Cayoosh Creek    10-30      1           0        0        0        0         0         0     NA     NA
+  SETN   Fraser River    > 200      1           0        0        0        0         0         0     NA     NA
+  SETN    Seton River    10-30      5           0        0        0        0         0         0     NA     NA
+  SETN    Seton River    30-40      8           0        0        0        0         0         0     NA     NA
+  SETN    Seton River borrowed     13           2        0        0        0         0         0     NA     NA
+  SETN        unnamed    10-30      2           0        0        0        0         0         0     NA     NA
+  SETN        unnamed borrowed      1           0        0        0        0         0         0     NA     NA
 
 ## WCT: the groups with unregulated visits above 40 m3/s, and the species there on smaller rivers
  group visits_above caught_above visits_below caught_below

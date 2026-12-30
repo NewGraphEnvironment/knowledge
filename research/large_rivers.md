@@ -168,7 +168,8 @@ visit the export places there and how many of them the counts on this page use:
 | an unnamed line (over 10) | 1 | 0 | 0 | | | | |
 
 A visit is not counted mostly because no usable fished area was recorded: it cannot give a rate, but a catch on one is still a catch. Of the
-10 catches above 40 m³/s, 9 are counted. One more visit there, in July 2007, recorded cutthroat without saying which species.
+10 catches above 40 m³/s, 9 are counted. One more visit there, in July 2007, recorded cutthroat without saying which species. Nine of the
+table's visits, six of them on the Elk and none with a cutthroat measured, carry no flow of their own and are placed by where on the river they are.
 
 - **Nearly all the fish measured above 40 m³/s were young.** 19 of the 20 were 109 mm or shorter. In the Wigwam, which joins the lower
   Elk, the few cutthroat aged two and three averaged 136.5 and 184 mm (cope_morris2001WigwamRiver, p. 14).
