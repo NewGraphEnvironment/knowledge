@@ -118,3 +118,11 @@ built on 2026-12-30 by the plan session: PLAN-GATE pass 547-bull-trout-rearing-r
 - The secrets hook read the citation key `ziller1992DistributionRelative` in the page's block as a key; that one line carries
   the hook's own allow comment
 - Next: the store update, then `main`, the suite, lintr and the branch review
+
+## Phase 4, 2026-12-29
+
+- `habitat_modelling` updated from its whole build list and pushed: 4 documents added, none dropped, 523 to 527 (91,449 chunks);
+  the bucket's checksum matches the local file. Each of the four PDFs is found by a query on its subject (Ripley et al. has none)
+- The suite passes in 86 jobs: 4,743 expectations, 0 failed, 5 skipped. No code file changed, so there is nothing for lintr to add.
+  The public-text sweep is clean on the tree and the commits
+- Next: `/code-check branch`, then `main`, the archive and the pull request

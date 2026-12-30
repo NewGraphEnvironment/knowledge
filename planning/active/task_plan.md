@@ -110,10 +110,10 @@ not put to the owner:
 
 ## Phase 4: Store, checks and close
 
-- [ ] Pull the `habitat_modelling` store (`ACTION=query VERIFY=TRUE`), then update it from its whole build list in
+- [x] Pull the `habitat_modelling` store (`ACTION=query VERIFY=TRUE`), then update it from its whole build list in
   `scripts/README.md`; compare the document list before and after (only the filed sources added, none dropped); push, and
   read the push's result. Logs under `scripts/logs/rag/`, written with `LOG=`. An abstract-only item has no PDF and joins no store
-- [ ] Query the updated store once per filed source, to show each is found
+- [x] Query the updated store once per filed source, to show each is found
 - [ ] Before the pull request, bring in `main`. If #351 merged first, append after its rows, correct every row number this
   branch wrote (search the notes, the register and `research/` for the old ones: no test sees a wrong number in a note),
   run `scripts/0280` over the merged table and commit its logs, then the register's test and the page again. If #464
