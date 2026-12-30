@@ -89,3 +89,12 @@ Relates to #131, #57
 - `tuning-method.Rmd`, `#bayes`, and `tuning-bayesian-practice.Rmd` already tell readers that the published check on the
   choosing did not fully hold its test data out.
 - #131's session was building on 2026-12-29; its slope table exists there, uncommitted.
+
+## Added while building, 2026-12-30 (UTC)
+
+- Five of the 1,238 scored visits sit above a natural barrier that `barrier_dnstr_wct` misses (`wct_gate.csv`: four `blocked`,
+  one `lifted_independent`): two at 8.49 to 15 %, two at 20 to 25 % (the class's only catch among them), one over 25 %.
+- By slope limit the close calls are 4 % and 13 to 30 %: none of the 3,010 definitions at 5.49 to 11 % is one.
+- Only records of westslope cutthroat lift a barrier for it (`observation_species` in `link`'s parameters).
+- Rainbow trout rearing has records in far more than ten groups and no tuned definition, since `link` did not model it: "enough
+  records" alone does not say which species and stages were tuned.
