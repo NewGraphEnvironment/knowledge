@@ -38,10 +38,12 @@
 #   - NO HOME PATH. HYDAT's release comes from tidyhydat::hy_version(); its path is never printed, and LOG= writes the
 #     log through R/run_ledger.R, which drops duckdb's tempdir notice (wet reads its parts through duckdb).
 #
-#   - AREAS OFF THE MAIN-FLOW TREE (#509, #527). wet takes a segment's upstream area from its lookup polygon, and from
-#     the Atlas's main-flow tree where that polygon is on the segment's own line but coded below it (area_source;
+#   - AREAS OFF THE MAIN-FLOW TREE (#509, #527, #541). wet takes a segment's upstream area from its lookup polygon, and
+#     from the Atlas's main-flow tree where that polygon is on the segment's own line but coded below it (area_source;
 #     wet 0.15.0, NewGraphEnvironment/wet#373). The log lists the reach's main-flow-tree segments with their area and
-#     size class. The balance's flow on them still rests on the polygon's area (NewGraphEnvironment/wet#374).
+#     size class. Since wet's build of 2026-12-27 the balance's flow on them is the flow at the segment: the polygon's
+#     depth of runoff over the segment's own area (NewGraphEnvironment/wet#374). Routed flow on them is still the flow
+#     at the polygon's outlet, except on a segment that holds one of PCIC's outlets.
 #
 # INPUT:  data/window_low_flow_gauges.csv and data/window_low_flow_run.csv (#227); HYDAT at the run record's release
 #         (HYDAT= a path, else tidyhydat's default); wet 0.15.0 or later and its published segment flows and traits
