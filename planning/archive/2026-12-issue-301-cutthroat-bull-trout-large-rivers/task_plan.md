@@ -98,9 +98,9 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 - [x] Tests pass (file by file in parallel)
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] `data-raw/public_sweep.py tree` and `commits`: no new hits
-- [ ] The pull request body closes Phase 1's issue and only relates to #301
+- [x] The pull request body closes Phase 1's issue and only relates to #301
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 The measurement is proved by the committed rows coming back unchanged, the independent count in Phase 2, md5s that match the
 published build, and a second run that gives the same table. PRs #556 and #559 merged after the park and are
