@@ -21,29 +21,15 @@
   prose, three of them on lines round 1 had changed, so the loop ends by an enumeration (round 3)
 - Round 3 (enumeration, 228 members) 8 findings, fixed in `b8de928d` and `7dadf6f5`: the script now accounts for every visit the
   export places on the map's rivers. Round 4 (enumeration, 190 sentences, 374 visits rebuilt in separate code) matched every log row
-  and all 147 table cells, and found 7 faults in the sentences around them (`review-round4.md`), **not yet fixed**
+  and all 147 table cells, and found 7 faults in the sentences around them (`review-round4.md`), fixed in the next commits
 - At `7dadf6f5`: 731 tests, 0 failed, 5 skipped; public sweep `tree` and `commits` no hits; 14 quotes verified
 
-### Left to do, 2026-12-30
-
-1. Fix round 4, in `research/large_rivers.md` unless named:
-   - the three groups: "where no counted visit caught cutthroat below a natural barrier"; add that two visits dropped for lying 220 to
-     230 m from their stream did, one of them 10 cutthroat of 35 to 50 mm on a side channel near the Duncan in 2010. The draft of the
-     `link` issue and `findings.md` carry the same sentence
-   - the Nanika: about 30 and 29 m³/s in the database, no kept visit to borrow a flow from; each visit caught three char recorded as
-     bull trout or Dolly Varden (97 to 185 mm; 49 to 88 mm). The Limits bullet on visits with neither area nor time leaves out these two;
-     `findings.md` says 54 visits "have no flow at all"
-   - the no-area bullet: "on unregulated rivers" (regulated ones hold another 1,539 bull trout visits, 451 with a catch, and 87
-     cutthroat visits, none)
-   - the Bridge row: "mostly regulated" (18 of its 169 visits and 1 of the Seton's 26 are above the regulated reach, none a catch)
-   - the cutthroat table: add the unnamed side line in the Elk River group (1 visit, 0 counted, none caught), so it sums to 74
-   - `data-raw/large_river_use.R`: hold `sites.rds` to the ledger's `md5_sites` as `fish.rds` is held to `md5_fish`, list it under
-     INPUT, and print a borrowed flow in a class of its own
-2. Rerun both scripts, commit, rerun the quote gate; round 5, an enumeration over the changed sentences and the new accounting code;
-   then the verdict (step 4b of `/code-check`), the tests and the public sweep.
-3. Phase 5: file the issue in `link` (the map's cutthroat and bull trout sentences, in both `review_tiles_v1.yaml` and
-   `review_segment_v1.yaml`); edit the bodies of #301, #491 and #558; tick #564's boxes.
-4. Archive, pull request closing #564 and relating to #301 and #549, mergeable state and checks. The merge is Al's.
+- Round 4 fixed in `c07f84b5` and `4d7c270d`. Round 5 (enumeration, 154 members) found 4 faults, three of scope in one phrase each and
+  one in the draft for `link`, fixed in the commit before the merge of main (`f7afdd22`; the changelog conflict kept both entries). The
+  verdict names `7463019d`
+- On the merged branch: 732 tests, 0 failed, 5 skipped; public sweep `tree` and `commits` no hits; 14 quotes verified; the chinook,
+  coho and steelhead rows still those of main
+- Phase 5: NewGraphEnvironment/link#717 filed; the bodies of #301, #491, #558 and #564 edited
 
 To name in the pull request: `knw_link_regulated()` reads a dam with no reservoir recorded as leaving its river unregulated, so the 21
 Elk visits in Elko Dam's pond count as unregulated; other such dams were not looked for.

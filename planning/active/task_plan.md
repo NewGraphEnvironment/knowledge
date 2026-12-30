@@ -84,10 +84,10 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 
 ## Phase 5: Hand it over
 
-- [ ] File an issue in `link` with the map sentence for each species and what the records say of cutthroat's 40 m³/s, linking the page
-- [ ] #301's body: the member row, and what the records show, beside "What link draws of the tuned rules"
-- [ ] #491's body: its paragraph on upper flow limits gains cutthroat
-- [ ] #558's body: one line, that a usable cutthroat rule would still meet `link`'s 40 m³/s limit (review: #131 closes with PR #559)
+- [x] File an issue in `link` (NewGraphEnvironment/link#717) with the map sentence for each species and what the records say of cutthroat's 40 m³/s, linking the page
+- [x] #301's body: the member row, and what the records show, beside "What link draws of the tuned rules"
+- [x] #491's body: its paragraph on upper flow limits gains cutthroat
+- [x] #558's body: one line, that a usable cutthroat rule would still meet `link`'s 40 m³/s limit (review: #131 closes with PR #559)
 
 ## Owed at the end (reported, done after merge)
 
@@ -95,11 +95,11 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 
 ## Validation
 
-- [ ] Tests pass (file by file in parallel)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] `data-raw/public_sweep.py tree` and `commits`: no new hits
+- [x] Tests pass (file by file in parallel)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] `data-raw/public_sweep.py tree` and `commits`: no new hits
 - [ ] The pull request body closes Phase 1's issue and only relates to #301
-- [ ] PWF checkboxes match landed work
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 The measurement is proved by the committed rows coming back unchanged, the independent count in Phase 2, md5s that match the
