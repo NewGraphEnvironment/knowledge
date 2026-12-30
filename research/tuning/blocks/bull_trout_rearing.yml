@@ -27,8 +27,8 @@ prior: |-
   al. ({yr(95)}) trim reaches steeper than {facts$lit$r95$value_max} % from their model of bull trout and cutthroat natal
   habitat, because the species were rarely found there ({lrow(95)}); Trotter ({yr(98)}) read reach gradients up to
   {facts$lit$r98$value_max} % for the last-fish reaches of four Oregon headwater streams where bull trout were the
-  uppermost fish, a place he expects resident fish ({lrow(98)}), though the study he read them from puts the sections
-  where it caught bull trout at {facts$lit$r1335$value_min} to {facts$lit$r1335$value_max} % by eye ({lrow(1335)}); and Bustard and Schell ({yr(190)}) found juveniles
+  uppermost fish, a place he expects resident fish ({lrow(98)}), though that study's
+  own by-eye classes, {facts$lit$r1335$value_min} to {facts$lit$r1335$value_max} % where it caught bull trout, are gentler than its map profiles and elevations ({lrow(1335)}); and Bustard and Schell ({yr(190)}) found juveniles
   rearing at {facts$lit$r190$value_min} to {facts$lit$r190$value_max} % across the Morice's Thautil River and Gosnell
   Creek ({lrow(190)}). Not every source points that way: two papers read Idaho's bull trout as rare or absent on reaches
   steeper than about link's limit, and one fitted curve nears zero there (`research/habitat_literature.md`, "Bull trout rearing's baselines"). On size, Isaak et al. also trim streams whose summer flow approximates a wetted width of
@@ -86,7 +86,7 @@ literature:
     value_min: ""
     value_max: "22.5"
     unit: "percent"
-    md5: "04469352ed75ed950b18a7d5d6038d4d"
+    md5: "22452721c64766dd00361399afe7c5ec"
   - row: "190"
     citation_key: "bustard_schell2002ConservingMorice"
     page: "106"
@@ -126,7 +126,7 @@ literature:
     value_min: ""
     value_max: ""
     unit: ""
-    md5: "72df54fcb4f11f9fa4e4e91a5e896e57"
+    md5: "189646c1c6efd4bc2ebd7877fea3d6c8"
   - row: "1335"
     citation_key: "ziller1992DistributionRelative"  # gitleaks:allow
     page: "26"
@@ -136,7 +136,7 @@ literature:
     value_min: "2"
     value_max: "5"
     unit: "percent"
-    md5: "78dae4f2e1bf4619ae5674e8a476956b"
+    md5: "3e0eb925706fa38ed99bed291c31e0fb"
 allow:
   - text: "planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md"
     why: "the archived record's path, which carries its date and issue"

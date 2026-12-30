@@ -187,9 +187,10 @@ Studies that compared reaches with and without bull trout do not agree. Steeper 
 Bitterroot streams, in Glacier National Park and in Alberta's Kakwa River (rows 1313, 1325, 1345). Gradient made no difference in the
 two Boise basin papers (rows 1316, 1318), nor at 56 tributary sites in BC, on the North Thompson and two rivers above Williston
 Reservoir, where temperature did (row 1333); those sites were picked as good bull trout habitat, so the test is a weak one. A 2010 review
-found the same split, fewer on steeper reaches in three of five studies (row 1343). In one Northwest Territories watershed,
-juvenile occupancy peaked near 5 % and fell to near zero at 10 % (row 1332), though its author says the models did poorly at 8 to 10 %, and a later model of the same watershed did not keep
-gradient (row 1327).
+lists five such studies, three of them among those above. The two it adds split the same way: fewer on steeper reaches in Watson and
+Hillman's three-state survey, no relation in the other (row 1343). In one Northwest Territories watershed, juvenile occupancy
+peaked near 5 % and fell to near zero at 10 % (row 1332), though its author says the models did poorly at 8 to 10 %, and a later
+model of the same watershed did not keep gradient (row 1327).
 
 link's own test on eight groups held out from its calibration reads both ways (its `research/habitat_scoring.md`, step 5).
 It counts bull trout and Dolly Varden records together, at any life stage. The two turned up in the streams added from 10.49
@@ -199,8 +200,9 @@ Dolly Varden; without them the first two steps read 0.49 and 0.40, under the bar
 (recomputed here from link's `bands.csv`). So for the two species together it
 supports going past 10.49 % and stops short of 15 %, and for bull trout alone it does not settle either.
 
-One of the steep sightings is softer than it looks: the 22.5 % (row 98) was read from map profiles of four Oregon
-streams, and the study that drew them put the sections where it caught bull trout at 2 to 5 % by eye (row 1335).
+One of the steep sightings is uncertain: the 22.5 % (row 98) was read from map profiles of four Oregon streams, and the study
+that drew them gives several figures. By eye it classed the sections with bull trout at 2 to 5 %, it puts the headwaters at 5 to 20 %,
+and its elevations work out to a mean of 6 to 9 % over the bull trout water (row 1335).
 
 We propose 15 % because bull trout were found between 10 and 16 % in the Morice, Montana and Idaho, so a 10 % limit would
 leave out streams they use. The case for 10 % is that few are found above it. The owner weighed the 10 % reading of the
@@ -209,9 +211,9 @@ Idaho studies and kept 15 % (2026-12-28); the Northwest Territories curve and li
 **Size.** The sources of the 2 m figure measure the wetted stream, and link's width is the modelled channel, which is wider.
 So 2 m wetted does not translate to a channel width, and we leave 1.5 m as the placeholder it was. The Morice record says
 bull trout reared in a channel 1.5 m wide, not that they stop there. Porter et al.'s BC model rates channels under about 3 m
-bankfull low, not empty (rows 108, 474). Wider streams held bull trout more often in the Kakwa (row 1346) and in three of the
-review's six studies (row 1344), and width made no difference at the BC sites (row 1334); none of them gives a limit. For flow, the nearest
-thing to a limit is Isaak et al.'s summer flow of 0.0057 m³/s (rows 122, 1339), which is not a MAD.
+bankfull low, not empty (rows 108, 474). Wider streams also held bull trout more often in the Kakwa (row 1346) and in
+Watson and Hillman's survey, as the review codes it (row 1344), and width made no difference at the BC sites (row 1334). For flow, the
+nearest thing to a limit is Isaak et al.'s summer flow of 0.0057 m³/s (rows 122, 1339), which is not a MAD.
 
 **What it shows.** Changing the start changes no score. It chooses only among the rules the records cannot tell apart
 (on the published network 241 of them, all sized by MAD, with gradients from 10.49 % to 30 %). Lower is better; "behind" is the distance from the best
@@ -241,8 +243,8 @@ more or less than their source, or that the new reading outdated, were corrected
 482, 487 and, beside them, 486). Rows 1311 to 1332 are new, from three papers filed for this (Rich et al. 2003, Dunham and Rieman 1999,
 Rieman and McIntyre 1995) and six sources already held. Rows 1333 to 1346 are #547's: Parkinson and Haas 1996, Ziller 1992, Isaak et
 al. 2022 and Al-Chokhachy et al. 2010, read whole, and Ripley et al. 2005, from its abstract. Rodtka et al. 2015's abstract says nothing of the three
-values, and the paper was not had. Nor was Watson and Hillman 1997, whose abstract could not be filed; it is known only through Trotter
-(row 99) and the 2010 review.
+values, and the paper was not had. Nor was Watson and Hillman 1997, whose abstract could not be filed; it is known here through Trotter
+(row 99), the 2010 review (rows 1343, 1344) and Dunham and Chandler, who list it for the 2 m belief (row 106).
 
 ## Bull trout: what the literature does and does not give
 
