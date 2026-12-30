@@ -1,4 +1,4 @@
-Catches on large rivers by river size, knowledge#549 and knowledge#564, knowledge b2259862. Evidence md5 c746c582 6a2e28f1 2e0f0f41, fish.rds md5 8cf27351, ages md5 31310857.
+Catches on large rivers by river size, knowledge#549 and knowledge#564, knowledge e80dd581. Evidence md5 c746c582 6a2e28f1 2e0f0f41, fish.rds md5 8cf27351, ages md5 31310857.
 
 ## CH: population funnel, and its visits on unregulated rivers above 100 m3/s (link's limit)
                                 step visits caught above_unregulated above_unregulated_caught
@@ -477,7 +477,7 @@ BT: the tuning's own population holds 0 visits above 100 m3/s on unregulated riv
       BT      TRUE           210             148           661       14        20       627       424    880         1
 BT: the catch carries an age on 0 of the 45 unregulated visits above 100 m3/s that caught it; 0 of them have no row in the age table.
 
-## BT: catches by class that recorded no bull trout, only fish link pools with them (Dolly Varden)
+## BT: catches by class that recorded no bull trout, only Dolly Varden or a char recorded as either (link pools them)
  regulated   class caught no_bull_trout_code
      FALSE    <= 1    855                270
      FALSE    1-10    692                 41
