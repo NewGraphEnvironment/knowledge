@@ -30,9 +30,9 @@ The expected values below are from a run of the unchanged script at planning, in
 
 ## Phase 1: Rerun the flag on the published flow
 
-- [ ] Check no running job on the machine is reading wet (the library is shared), then install wet from its tag
+- [x] Check no running job on the machine is reading wet (the library is shared), then install wet from its tag
       v0.17.3 with `pak`. Record the version and commit in `progress.md`.
-- [ ] Rewrite the script's header note on areas off the main-flow tree (`data-raw/segment_low_flow_flag.R`): the
+- [x] Rewrite the script's header note on areas off the main-flow tree (`data-raw/segment_low_flow_flag.R`): the
       balance's flow on those segments is the flow at the segment since wet's build of 2026-12-27; routed flow is
       still the flow at the polygon's outlet, except on a segment that holds one of PCIC's outlets. Review it and
       commit it before the run, since the script refuses uncommitted code.

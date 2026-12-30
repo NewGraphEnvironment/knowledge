@@ -93,3 +93,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-29 (resumed)
+
+- Nothing the plan names had moved on main; the issue held no plan-gate answers and the plan no open decision
+- Installed wet 0.17.3 (tag v0.17.3, `21bdc39e55256de22f14db81fe05b46082c5d93a`) from 0.15.0, once the other sessions'
+  R jobs on the machine had ended; no dependency was upgraded
+- Rewrote the script's header note on areas off the main-flow tree
