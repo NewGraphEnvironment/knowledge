@@ -29,13 +29,15 @@ pass's own issue, #551 · moves 78 and 79; no closures
 """, """
 **Verified:** 2026-12-30 against 57 open issues · **Produced by:** a read of the four open issues the file did not place
 (#553, #554, #557, #558) and their comments (one, a claim on #557); each premise checked against `origin/main` f94b6cc4 and
-wet's release 0.17.3: `research/habitat_literature.md` holds 3,459 prose words against 3,000, two thirds of them in the
+wet's release 0.17.3, and again at the go against dd0c98a6, after moves 78 and 79 merged:
+`research/habitat_literature.md` holds 3,832 prose words against 3,000, seven in ten of them in the
 chinook and bull trout baseline sections; `research/modelled_discharge.md` gives routed flow's error at the gauges as 24.2 %
 where wet now has 23.1 %, and says no daily flow is published where wet publishes day-of-year means · #557 and #558 are their
 tracks' members (habitat-map, access), so they join no batch · the waits: move 44's is not met (#429 open), nor move 65's
 (link's move for the province-wide builds is still listed as waiting there, and #162 is open), nor move 11's (the owner's
-word); the database holding the published build still has no `discharge.wet_load`, so the single #239 still waits · moves 78
-and 79 are both claimed on branches of their own (read 2026-12-30), so no new issue joins either; no pull request is open ·
+word); the database holding the published build still has no `discharge.wet_load`, so the single #239 still waits · #541
+and #547 closed between the report and the go, with moves 78 and 79 (PRs #561 and #562); #557 is built in PR #563, on its
+track's claimed branch, the one pull request open at the go ·
 link's open work on move 65's wait (its province-wide move and the flow reload before it; searched
 `repo:NewGraphEnvironment/link is:open province-wide` and `reload`) and wet's on move 80's subject (routed flow on the
 segments measured further down their river, and scenario flows, each with its move; searched `repo:NewGraphEnvironment/wet
@@ -52,11 +54,16 @@ before("move rows",
 | - [ ] 81 | #553 | 100: `research/habitat_literature.md` consolidated (1 issue) | open | AD | 79 | sonnet |
 """)
 
+replace("baselines track",
+        "bull trout rearing's baselines, and the seven sources it left unread are move 79)",
+        "bull trout rearing's baselines; the seven sources it left unread were sought in move 79 (PR #562), which moved no "
+        "baseline)")
+
 replace("habitat-map track",
         "#549, what fish records show above those limits (`research/large_rivers.md`), waits on nothing; #303 waits on",
         "#549, what fish records show above those limits (`research/large_rivers.md`), done in PR #552; the Elk River joined "
         "the target groups on 2026-12-29, its grades in PR #556; #557, the articles' wording on what six groups show for "
-        "westslope cutthroat rearing, waits on nothing; #303 waits on")
+        "westslope cutthroat rearing, is built in PR #563; #303 waits on")
 
 replace("access track",
         """#131 a member, after move 32 (its leave-one-out reads each visit's records through
@@ -81,7 +88,7 @@ after("order rows",
       "source gives moves a baseline value, asked once the sources are read | — | one read, one evidence run and one store "
       "update serve all seven |\n",
       """| 99 | #554 | `research/modelled_discharge.md` re-verified: #554 | 1 | — | likely | it describes a flow build wet has replaced, and gives figures wet has since revised |
-| 100 | #553 | `research/habitat_literature.md` consolidated: #553 | 1 | — | likely | over the length limit; after move 79, which adds to the file, so it is folded once |
+| 100 | #553 | `research/habitat_literature.md` consolidated: #553 | 1 | — | likely | over the length limit, and longer since move 79 added to it |
 """)
 
 replace("batch 46's old load, decided",
@@ -106,9 +113,10 @@ move's row gains a wait on it, and its retune and promotion are this move's. If 
 The access track keeps the issue either way. The fix to the lookup also makes a sentence of `research/access_gate.md` false, the
 one that says today's filter misses those barriers.
 
-#557 (habitat-map track) rewords the outcomes and methodology articles and adds a table to the methodology bundle from the
-published run, all of which this batch's promotion rebuilds: it is best landed first, and it is planned again if a promotion
-comes before it.
+PR #563, which builds #557 (habitat-map track), rewords the outcomes and methodology articles and adds a table to the
+methodology bundle from the published run. This batch's promotion rebuilds that bundle, so the pull request lands first. What the
+promotion then has to do for the outcomes article's westslope cutthroat section, whose build stops until it is done, is
+listed in #491's body.
 """)
 
 replace("batch 46's touches",
@@ -149,9 +157,9 @@ the file says so. The move is its own umbrella: one issue, no umbrella filed. Me
 
 - [ ] Carried by move 81, #553
 
-#553 (filed 2026-12-28 from the research-file check): 3,459 prose words against the 3,000 limit, before move 79 adds what its
-sources say. It waits on that move, so the file is folded once. Two thirds of it are the chinook and bull trout baseline
-sections (1,249 and 1,067 words, read 2026-12-30), each a proposal followed by what a retune showed. Revise each statement in
+#553 (filed 2026-12-28 from the research-file check): 3,832 prose words against the 3,000 limit, now that move 79 (PR #562) has
+added what its sources say, the merge this waited on. Seven in ten of them are the chinook and bull trout baseline
+sections (1,249 and 1,436 words, read 2026-12-30), each a proposal followed by what a retune showed. Revise each statement in
 place, delete what a later finding superseded, and keep each measurement's date and issues. Leave room under the limit, since
 a later species' baseline review can add a section here. Other files name three headings, "Chinook's baselines", "Bull trout
 rearing's baselines" and "Bull trout: what the literature does and does not give", so all three stay, and
@@ -166,13 +174,15 @@ on. The move is its own umbrella: one issue, no umbrella filed. Members: #553.
 
 ### Singles, tracks and closures, 2026-12-30
 
-- Tracks: #301 (`track:habitat-map`) keeps #557, and #132 (`track:access`) keeps #558.
+- Tracks: #301 (`track:habitat-map`) keeps #557, which PR #563 builds, and #132 (`track:access`) keeps #558.
 """)
 
 after("closed since",
       "- #544: filed and closed since the 2026-12-27 report, done in PR #548 (baselines track)\n",
       """- #549: closed since the 2026-12-28 report, done in PR #552 (habitat-map track)
 - #131: closed since the 2026-12-28 report, done in PR #559 (access track); its second piece is #558
+- #541: closed since the 2026-12-28 report, move 78's umbrella and its one member, done in PR #561
+- #547: closed since the 2026-12-28 report, move 79's umbrella and its one member, done in PR #562
 """)
 
 

@@ -5,7 +5,11 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `560-backlog-sweep-2026-12-30` off origin/main
 - Scaffolded PWF baseline from issue #560 with the drafted phases
-- Next: parked 2026-12-30; paste the block under ### Resume into a fresh session
+- Next: parked 2026-12-30; paste the block under - Resumed 2026-12-30T06:16Z after main moved to dd0c98a6 (moves 78 and 79 merged); merged main, no conflict
+- Phase 1: the go's re-read applied in `backlog_edits.py`, the file written from it (12 edits), coverage 57 of 57, scan clean, every open
+  move ticks on a copy, lanes with no new clash; five issue bodies written
+
+### Resume into a fresh session
 
 ### Resume
 

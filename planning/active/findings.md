@@ -50,6 +50,24 @@ Start it with `/planning-init <this issue> park review`.
 - Lanes: one new line, `CLASH 79 81: research/habitat_literature.md · ordered 81 waits on 79`.
 - No open pull request to compare.
 
+## At the go (2026-12-30T06:17Z, `origin/main` dd0c98a6)
+
+| line | what the pass does |
+|---|---|
+| `GO-CLOSED` #541, #547 | "Closed and transferred" gains a line each; the baselines track's "are move 79" becomes what the move found |
+| `GO-NEW` #564 | left for the next pass; claimed on the branch of #301 |
+| `BUILT` #557 in PR #563 | the track line, batch 46 and the singles list name the pull request |
+| `GO-EDITED` #553 | its body has the new word count and says its wait is met; #557, #301, #209 and #139 change nothing here |
+| `GO-TOUCHED` batch 100 | measured again: 3,832 words, the two baseline sections 1,249 and 1,436; the headings and sentences batch 100 names are all still there |
+| `GO-TOUCHED` batch 46 | the bull trout rearing page's block and page, which the promotion rewrites anyway |
+| `GO-TOUCHED` batch 99 | only the research index moved |
+| `GO-RESEARCH` | the same seven files |
+
+Read again and unchanged: #429 and #162 open; link's province-wide move still waiting there, at v0.126.0; wet at 0.17.3, its live
+manifest built 2026-12-27T06:10:50Z, and its figures at the 290 gauges. Not read again: the database (`discharge.wet_load`).
+PR #563 overlaps move 65 on the bundle, its test and two articles, and move 49 on the test alone.
+Bodies written: #491 (from the file), #553, #554, #558 and #132.
+
 ## Frozen set
 
 #3
@@ -111,14 +129,13 @@ Start it with `/planning-init <this issue> park review`.
 #560
 
 frozen: 2026-12-30T03:41:36Z f94b6cc4570c9daed13fe3ed553f2a53acaf3489
-since: 2026-12-30T03:50:23Z f94b6cc4570c9daed13fe3ed553f2a53acaf3489
+since: 2026-12-30T06:17:10Z dd0c98a68ddcb91a07f6f926d8a171d76b3dd125
 state: MOVE-STATE: move 11 (#180) unclaimed
 state: MOVE-STATE: move 44 (#398) unclaimed
 state: MOVE-STATE: move 49 (#414) unclaimed
 state: MOVE-STATE: move 65 (#491) unclaimed
-state: MOVE-STATE: move 78 (#541) claimed on 541-reload-wet-s-published-flow-segments-par
-state: MOVE-STATE: move 79 (#547) claimed on 547-bull-trout-rearing-read-seven-more-sourc
 state: MOVE-STATE: move 80 (#554) unclaimed
 state: MOVE-STATE: move 81 (#553) unclaimed
+state: BUILT: #557 in PR #563
 state: GO-TAKEN: #301 claimed on 301-cutthroat-bull-trout-large-rivers
-state: GO-TAKEN: #557 claimed on 557-say-what-six-watershed-groups-do-and-do
+state: GO-TAKEN: #557 claimed on 557-say-what-six-watershed-groups-do-and-do; PR #563

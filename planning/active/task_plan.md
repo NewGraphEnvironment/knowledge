@@ -9,6 +9,17 @@ opens one pull request that closes this issue.
 
 Sweep: 2 moves, 2 batches, 0 closures, 57/57 placed
 
+## What moved between the park and the go (2026-12-30)
+
+The re-read at the go is in `findings.md`, "At the go". Where this section and the report below differ, this one holds:
+
+- **Moves 78 and 79 merged** (#541 in PR #561, #547 in PR #562), so move 81 is free now. Its file grew to 3,832 words, 1,249 and
+  1,436 of them in the two baseline sections, and batch 100 says so.
+- **#557 is built in PR #563**, the one open pull request. Batch 46 lands after it, and #491's body already lists what the
+  promotion does for that article, so the batch points there.
+- **#564 was filed after the freeze** and is claimed on the habitat-map track's branch. It is left for the next pass.
+- **Move 49's batch shares one test file with PR #563.** No order is written: move 49 waits on move 65, which comes after it.
+
 ## Decided at the gate
 
 Drafted with no plan gate in this pane (parked for the coordinator's plan gate, 2026-12-30). Mechanism decided in the plan,
@@ -127,22 +138,22 @@ public repo: the file and the issue bodies will be scanned before writing.
 
 ## Phase 1: Write the pass
 
-- [ ] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there
-- [ ] `/backlog-sweep` step 0 again; write `findings.md`'s `## Frozen set` to the git directory's frozen list every time,
+- [x] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there
+- [x] `/backlog-sweep` step 0 again; write `findings.md`'s `## Frozen set` to the git directory's frozen list every time,
   replacing whatever is there, and refuse when that section is missing or empty
-- [ ] `/backlog-sweep` step 5, with this issue exempt (560): `planning/active/backlog_edits.py` makes the draft from `main`'s
+- [x] `/backlog-sweep` step 5, with this issue exempt (560): `planning/active/backlog_edits.py` makes the draft from `main`'s
   file. Apply each line the go prints as step 5 says, and read again what the pass states as of its date (#429, #162, the claims
   on moves 78 and 79, wet's release and flow build). If move 79 has merged, measure `research/habitat_literature.md` again and
   reword batch 100's counts and its sentence on the wait; its `waits on` cell stays, since a ticked wait frees it. The script was
   tried over a file with move 79 ticked and applies (review). Make each fix in `backlog_edits.py`, not in the draft. Then the draft is the file, and
   the coverage check passes
-- [ ] Step 6: the scan over the file. No umbrella body is drafted (`UMBRELLAS=0`)
-- [ ] Step 7: nothing to file and no closure to comment. The tick check on a copy, the lanes check, the model check
-- [ ] Step 7's body block for moves 65, 80 and 81. For move 65 it was tried on 2026-12-30: the two pieces it reports as lost are the
+- [x] Step 6: the scan over the file. No umbrella body is drafted (`UMBRELLAS=0`)
+- [x] Step 7: nothing to file and no closure to comment. The tick check on a copy, the lanes check, the model check
+- [x] Step 7's body block for moves 65, 80 and 81. For move 65 it was tried on 2026-12-30: the two pieces it reports as lost are the
   old-load sentence and the Touches line, both rewritten in the file, so nothing needs carrying. #553's and #554's bodies are
   the issues' own and hold no batch section: where the block would add one, or reports text it would lose, leave the body and
   edit it as the next task says
-- [ ] Edit these issue bodies, each scanned first:
+- [x] Edit these issue bodies, each scanned first:
   - #553 and #554: "The next `/backlog-sweep` places it" becomes the move that carries it, and how to start it
   - #554: the figures read on 2026-12-30 that no longer hold, the monthly ones first, from batch 99
   - #558: its first question is also in the retune's gate (#491), and is asked by whichever is planned first, before the
