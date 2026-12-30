@@ -611,7 +611,8 @@ wct_close <- as.data.frame(table(grad_max = wct_tune$grad_max[wct_tune$in_region
                            stringsAsFactors = FALSE)
 wct_close$grad_max <- as.numeric(wct_close$grad_max)
 # #131's readings, only while they are of this run on this evidence: a promotion leaves NULL, and the article drops the
-# paragraph, until data-raw/access_gate_build.R and then data-raw/access_gate_tune.R are rerun
+# paragraph, until data-raw/access_gate_build.R and then data-raw/access_gate_tune.R are rerun, each with the values it
+# types from the published run brought up to date first
 f_gate <- file.path("data/tune/access_gate", c("wct_readings.csv", "wct_rules.csv", "wct_tune_run.csv", "wct_gate.csv"))
 gate_run <- rd(f_gate[3], col_types = cols(.default = "c"))
 wct_gate <- NULL
