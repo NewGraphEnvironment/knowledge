@@ -114,7 +114,7 @@ not put to the owner:
   `scripts/README.md`; compare the document list before and after (only the filed sources added, none dropped); push, and
   read the push's result. Logs under `scripts/logs/rag/`, written with `LOG=`. An abstract-only item has no PDF and joins no store
 - [x] Query the updated store once per filed source, to show each is found
-- [ ] Before the pull request, bring in `main`. If #351 merged first, append after its rows, correct every row number this
+- [x] Before the pull request, bring in `main`. If #351 merged first, append after its rows, correct every row number this
   branch wrote (search the notes, the register and `research/` for the old ones: no test sees a wrong number in a note),
   run `scripts/0280` over the merged table and commit its logs, then the register's test and the page again. If #464
   merged first, generate the page again (review)
@@ -129,9 +129,9 @@ not put to the owner:
 
 ## Validation
 
-- [ ] Tests pass (the suite split into parallel processes), `lintr::lint_package()` adds none
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (the suite split into parallel processes), `lintr::lint_package()` adds none
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 How each change is proved: each row by its passage in the PDF, read whole, with `scripts/0280` passing; the register by its

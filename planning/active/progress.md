@@ -126,3 +126,7 @@ built on 2026-12-30 by the plan session: PLAN-GATE pass 547-bull-trout-rearing-r
 - The suite passes in 86 jobs: 4,743 expectations, 0 failed, 5 skipped. No code file changed, so there is nothing for lintr to add.
   The public-text sweep is clean on the tree and the commits
 - Next: `/code-check branch`, then `main`, the archive and the pull request
+- `/code-check branch`: five rounds. Findings 6, 4, 4, 2, 0; from round 2 on most sat inside an earlier fix, so rounds 3 to 5 walked
+  every claim in turn (163 claims, 109 sentence-to-row pairs, 52 items). No value, source or standing in the register moved
+- `main` had not moved, so there was nothing to bring in. #139's member row says what the seven sources gave
+- Next: the archive, the pull request, its checks
