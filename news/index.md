@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.24.4
 
 - The outcomes and methodology articles now say what six watershed
   groups show about westslope cutthroat trout rearing, and what they
