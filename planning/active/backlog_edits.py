@@ -110,14 +110,15 @@ arm `knw_link_lifts()` has (the same line, no codes) before this batch's evidenc
 gate rides this retune, both populations scored on one evidence build (what the issue recommends), or follows it. Whichever of
 the two is planned first puts it to the owner, before this batch's evidence build. If it rides, #558's code lands first, and this
 move's state cell names #558 beside #162 until it has (a wait on an issue does nothing in the `waits on` cell, which takes move
-numbers). What needs the new build is then this move's: the before and after for every key, the check of bull trout's lifts, the
-retune and the promotion. If it follows, #558 waits on this move's promotion.
+numbers). #558 then lands code alone, with the gate off and every published number,
+register and page as it was. Whatever needs the new build, or describes the published run, comes to this move. If it follows, #558 waits on this move's promotion.
 The access track keeps the issue either way. The fix to the lookup also makes a sentence of `research/access_gate.md` false, the
 one that says today's filter misses those barriers.
 
 PR #563 (#557, merged 2026-12-30) reworded the outcomes and methodology articles and added a table to the methodology bundle from
 the published run. This batch's promotion rebuilds that bundle, and the outcomes article's build then stops at its westslope
-cutthroat section until the section's prose and guards follow the new run. #491's body says where to start.
+cutthroat section until its guards agree with the new run. The whole section is read again then, guarded or not; #491's body
+has what is known.
 """)
 
 replace("batch 46's touches",
