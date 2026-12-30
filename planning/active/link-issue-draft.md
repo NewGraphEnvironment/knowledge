@@ -9,12 +9,12 @@ From NewGraphEnvironment/knowledge#564, written up in [`research/large_rivers.md
 
 ## Problem
 
-1. `inst/extdata/review_tiles_v1.yaml` and `review_segment_v1.yaml` carry the limit on large rivers, which ends "Westslope cutthroat on the Elk River was not checked." Bull trout is not named.
+1. `inst/extdata/review_tiles_v1.yaml` ends its limit on large rivers with "Westslope cutthroat on the Elk River was not checked.", and `inst/extdata/review_segment_v1.yaml` says cutthroat was not part of that count. Neither names bull trout.
 2. `rear_mad_max` for `WCT` is 40 in `default` and `default_tuned`, and open in `default_tuned_review` (link 0.121.0). It came from bcfishpass's example parameter file; knowledge's evidence table has no source for it.
 
 ## Proposed solution
 
-- [ ] Replace the last sentence of that limit, in both contracts, with: "Young westslope cutthroat are caught along the margins of the Elk River where it carries 45 to 55 m³/s, at four places, one of them the pond above Elko Dam; the records hardly test other rivers that size. Bull trout in their first year have been caught on the Elk River, but reports put most of their young in smaller streams." The map shows it at the next tiles
+- [ ] Replace both statements about cutthroat with: "Young westslope cutthroat are caught along the margins of the Elk River where it carries 45 to 55 m³/s, at four places, one of them the pond above Elko Dam; the records hardly test other rivers that size. Bull trout in their first year have been caught on the Elk River, but reports put most of their young in smaller streams." The map shows it at the next tiles
 - [ ] Decide whether cutthroat's 40 m³/s stays in `default` and `default_tuned`. The records contradict it on the Elk River and hardly test it elsewhere: one river is under the bar #690's three limits were read against (10 visits, 5 rivers and 3 groups with a catch)
 
 Relates to #690

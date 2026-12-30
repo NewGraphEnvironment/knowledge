@@ -79,7 +79,7 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 - [x] The rows and lines that describe the page and the scripts: `research/README.md`, `data-raw/README.md`, `CLAUDE.md`'s data
       list, `inst/NOTICE.md`'s two passages on the Bulkley and Morice (review), a `NEWS.md` bullet, and the scripts' headers
 - [x] `research/review_grades.md`'s limit on large rivers names the two species (owed after merge until PR #556 landed)
-- [ ] Check: the page's quotes pass `scripts/0280-literature-verify.R` (research files only), and every number on it traces to
+- [x] Check: the page's quotes pass `scripts/0280-literature-verify.R` (research files only), and every number on it traces to
       `data/large_river_use.csv` or a named log
 
 ## Phase 5: Hand it over

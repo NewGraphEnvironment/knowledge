@@ -68,7 +68,7 @@ are caught on large rivers, against the upper flow limits `link` set for rearing
 `data/large_river_use.csv` from the published evidence, with no database: catches by river size on the tuning's own
 population with river polygons kept, and, for chinook and coho, the catch rate above the limit against below it, with
 stream-bootstrap intervals. Its random draws run in species order, so a new species goes at the end of `limits`. Its log lists,
-for cutthroat and bull trout, each river above 10 m³/s in the review map's groups, with the fish lengths. The second reads
+for cutthroat and bull trout, each river above 10 m³/s in the review map's groups that a visit in the evidence gives a flow for, with the fish lengths. The second reads
 the Province's fish observations on the Bulkley, Morice, Elk and Pine main stems from the database (`look` says which species on
 which river), leaves out stocked fish and records from creeks, and logs, by life stage, how many lie above each limit.
 

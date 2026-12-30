@@ -30,7 +30,8 @@
 # RIVERS: for cutthroat and bull trout, each river above 10 m3/s in the review map's groups by name, and where on it the
 #   visits above 30 are (log only): the map's own rivers answer for themselves. A rate needs a fished area and a catch does not, so
 #   every other visit the export places on those rivers (build/sites.rds, before the evidence build drops any) is listed with the
-#   reason it is not counted, by the codes its crew recorded.
+#   reason it is not counted, by the codes its crew recorded. Visits on a river with no evidence visit have no flow to read: the
+#   log counts and names them (two are on the Nanika, which carries about 30 m3/s).
 # INTERVALS: 200 bootstrap resamples of streams (blue_line_key), seed 549.
 # POWER: `ok` where the rows fitted hold, in the class, >= 30 visits, >= 10 catches, 5 streams and 3 groups.
 #

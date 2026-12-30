@@ -228,7 +228,7 @@ Morice's mouth.
 
 - **Some of the Elk's were in their first year.** By the end of their first summer "most populations reach a mean size of about
   60-70 mm" (mcphail_baxter1996reviewbull, p. 15). On two visits in 2010, about 90 and 108 km above the mouth, where the river carries 45
-  and 32 m³/s, 9 of the 10 fish measured were under 70 mm. In the pond above Elko Dam 21 visits caught bull trout once, and the five
+  and 32 m³/s, 9 of the 10 fish measured were under 70 mm. In the pond above Elko Dam 21 counted visits caught bull trout once, and the five
   measured were 282 mm or longer.
 - **The Pine holds bull trout, few of them measured as young.** They were caught on 20 of its 81 visits, 18 of the 20 on visits with no
   usable area. Of the 23 fish measured 7 were 70 to 132 mm, and the rest 266 mm or longer.
@@ -284,7 +284,7 @@ stage. We found nothing there on young of either species in the main stems of th
   m³/s they hold 693 cutthroat visits, none with a catch, and above 100 m³/s 1,479 bull trout visits, 210 with
   a catch, 160 of those on the Columbia River in the Revelstoke group. Of the 661 bull trout measured on them 627 were 150 mm or longer,
   and the 14 under 70 mm were all on the Bridge.
-- **The Elk is counted as unregulated.** The dam records behind that flag record no reservoir at Elko Dam, but the 21 visits just above
+- **The Elk is counted as unregulated.** The dam records behind that flag record no reservoir at Elko Dam, but the 21 counted visits just above
   it are to a pond.
 - **Visits to unregulated rivers with no fished area are left out:** 24 above chinook's limit, 46 above coho's and 40 above steelhead's. They
   caught chinook 9 times, coho 18 times and steelhead never, so leaving them out hides nothing. For cutthroat it is 24
