@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.24.0
 
 - The tuning can now be run on the visits `link`‘s access lets in
   ([\#131](https://github.com/NewGraphEnvironment/knowledge/issues/131)).

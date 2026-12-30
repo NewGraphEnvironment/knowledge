@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">knowledge</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.23.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.24.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,11 +42,11 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/knowledge/blob/v0.24.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="knowledge-development-version">knowledge (development version)<a class="anchor" aria-label="anchor" href="#knowledge-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.24.0" id="knowledge-0240">knowledge 0.24.0<a class="anchor" aria-label="anchor" href="#knowledge-0240"></a></h2>
 <ul><li>The tuning can now be run on the visits <code>link</code>‘s access lets in (<a href="https://github.com/NewGraphEnvironment/knowledge/issues/131" class="external-link">#131</a>). Today it leaves out electrofishing visits above a falls or a steep reach, though <code>link</code> opens such water where fish records or confirmed habitat lie above it and applies the habitat definition there. <code><a href="../reference/knw_link_lifts.html">knw_link_lifts()</a></code> reads what each opened barrier rests on, <code><a href="../reference/knw_access_gate.html">knw_access_gate()</a></code> lets a visit above such a barrier in only where the barrier would still be open without its own survey’s records, so its own catch never decides whether it counts, and <code><a href="../reference/knw_tune_run.html">knw_tune_run()</a></code> takes the result as <code>gate</code>. No published run uses it, and no published definition, km or grade changes. On the published build it takes the westslope cutthroat catches the tuning can use from 577 to 1,121 and the watershed groups that can score a definition from 6 to 13; the published cutthroat definition stays among the close calls, and the records still do not settle how steep cutthroat rearing water can be. <code>research/access_gate.md</code> has each tuned species’ counts and the four cutthroat readings.</li>
 </ul></div>
     <div class="section level2">
