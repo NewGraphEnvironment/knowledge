@@ -276,7 +276,6 @@ reads <- list(by_group = c("watershed_group_code", "class", "slope_over", "visit
 if (!is.null(w$gate)) {
   reads$gate <- c("reading", "detections", "groups_both", "region_grad_min", "region_grad_max", "default_in_region",
                   "published_in_region")
-  reads$missed_barrier <- c("class", "visits", "caught")
 }
 for (n in names(reads)) {
   stopifnot(is.data.frame(w[[n]]), nrow(w[[n]]) > 0, all(reads[[n]] %in% names(w[[n]])), !anyNA(w[[n]][reads[[n]]]))
@@ -303,22 +302,20 @@ at <- function(pct) w$limits[abs(100 * w$limits$grad_max - pct) < 1e-6, ]
 between <- by_g[round(100 * by_g$slope_over, 6) == round(lim_barrier, 6) & by_g$slope_to %in% (lim_tuned / 100), ]
 # the bundle carries #131's check only while it is of this run on this evidence, and the paragraph goes with it
 g2 <- w$gate
-mb <- w$missed_barrier
 gate_url <- "https://github.com/NewGraphEnvironment/knowledge/blob/main/research/access_gate.md"
 gate_words <- if (is.null(g2)) "" else paste0(
   "[A later check](", gate_url, ") let those sites in where `link` would open the barrier without counting the site’s ",
   "own survey. The visits with a catch that the tuning can use go from ", n0(g2$detections[1]), " to ",
   n0(g2$detections[2]), ", and the watershed groups with both a catch and a miss from ", g2$groups_both[1], " to ",
   g2$groups_both[2], ". The tuned definition is still one the records cannot tell from the best, `link`’s is still ",
-  "not, and the slope limit is still not settled. The check also found ", sum(mb$visits), " of the table’s visits above ",
-  "a barrier the tuning had missed, the only catch between ", lim_barrier, " and ", lim_tuned, " % among them. This ",
-  "checks the published result, which itself rests on the ", g2$groups_both[1], " groups.")
+  "not, and the slope limit is still not settled. This checks the published result, which itself rests on the ",
+  g2$groups_both[1], " groups.")
 ```
 
 **What the records show.** Westslope cutthroat trout use streams steeper than `link`’s limit. In the
 `r t7["WCT_rear", "groups_both"]` watershed groups where the species was both caught and missed, crews caught it on
-`r sum(over$caught)` of `r sum(over$visits)` visits to stream segments that `link` maps as steeper than
-`r signif(lim_link, 3)` %. That includes every one of the groups, though in the Kettle River only once.
+`r sum(over$caught)` of the `r sum(over$visits)` visits the tuning scores on stream segments that `link` maps as
+steeper than `r signif(lim_link, 3)` %. That includes every one of the groups, though in the Kettle River only once.
 
 ```{r wct-slope}
 cl <- stats::aggregate(cbind(visits, caught) ~ class + slope_over, by_g, sum)
@@ -377,6 +374,9 @@ stopifnot(grepl("^mad>=", part(t7["WCT_rear", "rule_tuned"], 1)), grepl("^width>
           # the four bullets, and the group count told apart from them
           identical(t7["WCT_rear", "checks_away"], "nested; curve_gate; power; fdis_inside; bcfishobs_lift"),
           !higher_in("WCT_rear"), lower_out("WCT_rear"),
+          # the first bullet's fault is the published run's own, fixed in knowledge 0.18.0: a retune moves this score, and
+          # the sentence goes then
+          abs(t7["WCT_rear", "honest_dev_rec"] - 1451.9798) < 5e-4,
           # "much steeper" than the program's 2 to 4 % reaches: at least twice their top
           lim_tuned >= 2 * 4,
           # what the records show: a catch above the limit in every group, a single one in the Kettle River alone
@@ -401,13 +401,10 @@ stopifnot(grepl("^mad>=", part(t7["WCT_rear", "rule_tuned"], 1)), grepl("^width>
           # one record above a barrier lifts it
           isTRUE(w$access$observation_threshold == 1))
 if (!is.null(w$gate)) {
-  # stopifnot() passes an empty condition, so each is of a known length: two readings, and one row for the missed class
   stopifnot(identical(w$gate$reading, c("drop", "gate")), w$gate$groups_both[1] == t7["WCT_rear", "groups_both"],
             diff(w$gate$detections) > 0, all(w$gate$published_in_region), !any(w$gate$default_in_region),
             # "still not settled": the close calls still run from under link's limit to over the tuned one
-            w$gate$region_grad_min[2] < lim_link / 100, w$gate$region_grad_max[2] > lim_tuned / 100,
-            # "the only catch between": one catch in that class, and it is above a missed barrier
-            sum(between$caught) == 1, isTRUE(mb$caught[mb$class == unique(between$class)] == 1))
+            w$gate$region_grad_min[2] < lim_link / 100, w$gate$region_grad_max[2] > lim_tuned / 100)
 }
 ```
 

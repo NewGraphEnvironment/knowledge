@@ -92,8 +92,12 @@ Relates to #131, #57
 
 ## Added while building, 2026-12-30 (UTC)
 
-- Five of the 1,238 scored visits sit above a natural barrier that `barrier_dnstr_wct` misses (`wct_gate.csv`: four `blocked`,
-  one `lifted_independent`): two at 8.49 to 15 %, two at 20 to 25 % (the class's only catch among them), one over 25 %.
+- Five of the 1,238 scored visits sit at the foot of a natural barrier, 0 to 5 m below the start of their segment, which starts at
+  the barrier: two at 8.49 to 15 %, two at 20 to 25 % (the class's only catch among them), one over 25 %. No barrier lies below
+  them, so the tuning rightly counts them, but each reads the slope and access of the water above it. Round 1's fix called them
+  "above a barrier the tuning had missed", which was wrong; round 3 caught it, and the article makes no claim about them.
+- The 317 visits over 8.49 % are the ones the tuning scores. The same six groups hold 1,195 stream-line visits over it, 206 with
+  a catch; 870 of them are above a natural barrier.
 - By slope limit the close calls are 4 % and 13 to 30 %: none of the 3,010 definitions at 5.49 to 11 % is one.
 - Only records of westslope cutthroat lift a barrier for it (`observation_species` in `link`'s parameters).
 - Rainbow trout rearing has records in far more than ten groups and no tuned definition, since `link` did not model it: "enough

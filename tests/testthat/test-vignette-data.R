@@ -234,11 +234,8 @@ test_that("the methodology bundle's cutthroat catch by slope is the published ru
     r <- rd_tune("access_gate/wct_readings.csv")
     r <- r[match(c("drop", "gate"), r$reading), ]
     for (v in setdiff(names(w$gate), "published_in_region")) expect_equal(w$gate[[v]], r[[v]], info = v)
-    expect_true(all(w$missed_barrier$class %in% g$class))
-    expect_true(all(w$missed_barrier$caught <= w$missed_barrier$visits))
   } else {
     expect_null(w$gate)
-    expect_null(w$missed_barrier)
   }
 })
 
