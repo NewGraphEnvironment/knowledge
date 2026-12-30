@@ -189,8 +189,11 @@ scores the sites on stream lines.
 For chinook rearing, for example, `link`’s current habitat definition counts a stream as habitat if it
 `r rule_words(ch$default)`. The fish records support a habitat definition where it `r rule_words(ch$pick)`. We tested
 between `r about(min(pk$rules))` and `r about(max(pk$rules))` candidate habitat definitions for each of the `r nrow(pk)` species and life
-stages with enough records. Westslope cutthroat trout rearing, with too few, has a definition chosen but not trusted,
-which makes `r sum(oc$tuned)` in [what the tuning found](tuning-outcomes.html)`r stopifnot(identical(sort(oc$key[oc$status == "fitted"]), sort(pk$key)), identical(oc$key[oc$status == "underpowered"], "WCT_rear"), sum(oc$tuned) == nrow(pk) + 1)`. The [chinook rearing article](tuning-chinook-rearing.html) works through one of them in full.
+stages with records from at least `r val("power_wsg")` watershed groups where the fish were found at some sites and not at
+others. The `r val("power_wsg")` is a working cutoff we set, not a calculated one. Westslope cutthroat trout rearing has
+`r oc$groups_both[oc$key == "WCT_rear"]` such groups. Its definition was chosen the same way, and
+[its section](tuning-outcomes.html#westslope-cutthroat) says what those groups show and what they leave open. That
+makes `r sum(oc$tuned)` in [what the tuning found](tuning-outcomes.html)`r stopifnot(identical(sort(oc$key[oc$status == "fitted"]), sort(pk$key)), identical(oc$key[oc$status == "underpowered"], "WCT_rear"), sum(oc$tuned) == nrow(pk) + 1, all(oc$groups_both[oc$status == "fitted"] >= as.numeric(val("power_wsg"))), oc$groups_both[oc$key == "WCT_rear"] < as.numeric(val("power_wsg")))`. The [chinook rearing article](tuning-chinook-rearing.html) works through one of them in full.
 
 ## What happens, in order? {#steps}
 

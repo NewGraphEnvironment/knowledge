@@ -42,13 +42,13 @@ The plan gate passed on 2026-12-30.
 
 - [x] Check what landed on `main` since the plan: #131's result (above); no promotion (`data/tune/WCT_rear_summary.csv`
       still names run `20261103_0838`).
-- [ ] Restore the ignored evidence into `data/fdis/` as real copies: `derived/{visits_link,visits_species,walks,fdis_sites}.csv`
+- [x] Restore the ignored evidence into `data/fdis/` as real copies: `derived/{visits_link,visits_species,walks,fdis_sites}.csv`
       and `build/{reconcile.csv,fish.rds,sites.rds}` (review 1: the script stops without `sites.rds`). Each is held to
       `method.rds`'s `meta$md5_local` first, and `sites.rds` to the ledger's `md5_sites` (`39f751b1`). `fdis_sites.csv` must
       be `081ef5be`: the older `2de46c60` drops two columns from `examples` with no error. Take them
       from a local checkout whose md5s match (one held all seven on 2026-12-29), else `PULL=TRUE scripts/0336-archive.R`
       (review 2).
-- [ ] `data-raw/vignette_method.R` writes one new element, `wct_slope`, after `base_run` in the `scope` section, a list:
+- [x] `data-raw/vignette_method.R` writes one new element, `wct_slope`, after `base_run` in the `scope` section, a list:
   - `by_group`: one row per watershed group with both outcomes and slope class: visits, visits with a catch. Classes on
     `segment_gradient`, closed above: 3, 5.49, 8.49, 15, 20 and 25 %, and over 25 %. The script stops unless `default`'s
     limit, the tuned limit and `link`'s access limit are each a class edge, so a changed pick cannot leave a class
@@ -61,19 +61,19 @@ The plan gate passed on 2026-12-30.
     names another tuning run or evidence.
   - `access`: `access_gradient_max` and `observation_threshold` for WCT from `inst/extdata/configs/default/parameters_fresh.csv` in `link` at the
     comparison's `config_sha`, through the script's `git_show()`.
-- [ ] The script stops unless the classes sum to the tune table's `n_visits` and `n_detect` for the default rule (1,238
+- [x] The script stops unless the classes sum to the tune table's `n_visits` and `n_detect` for the default rule (1,238
       and 577) and the groups equal the summary's `groups_both`.
-- [ ] Commit the script, then rebuild. Every other element of `method.rds` is `identical()` to the old bundle's, and `meta`
+- [x] Commit the script, then rebuild. Every other element of `method.rds` is `identical()` to the old bundle's, and `meta`
       differs only in `written` and `commit`.
-- [ ] `tests/testthat/test-vignette-data.R`: `wct_slope` sums to the tracked tune table's counts, its groups are
+- [x] `tests/testthat/test-vignette-data.R`: `wct_slope` sums to the tracked tune table's counts, its groups are
       `data/tune/WCT_rear_groups.csv`'s, its limits are the tune table's rows.
       Break each once (a dropped row, a moved count) and watch its test fail.
 
 ## Phase 2: The three passages
 
-- [ ] `vignettes/tuning-outcomes.Rmd`, "The answer": six groups show the fish on streams steeper than `link`'s limit
+- [x] `vignettes/tuning-outcomes.Rmd`, "The answer": six groups show the fish on streams steeper than `link`'s limit
       allows, and do not show where a limit belongs. No "too few to trust".
-- [ ] `vignettes/tuning-outcomes.Rmd`, "Westslope cutthroat trout rearing", in this order:
+- [x] `vignettes/tuning-outcomes.Rmd`, "Westslope cutthroat trout rearing", in this order:
   1. The life-history paragraph, as it is.
   2. What the tuning changes, as it is (flow for width, 8.49 to 25 %, km).
   3. What six groups show: cutthroat caught on segments `link` maps as steeper than its limit (review 9: the slope is
@@ -91,14 +91,14 @@ The plan gate passed on 2026-12-30.
      check did not fully hold its test data out, linking `tuning-method.html#bayes`.
   6. The ten: a working cutoff we set, with no calculation behind it, under which the tuning labels a choice
      underpowered. `default_tuned` keeps `default`'s definition for this species (already said above the section; link it).
-- [ ] The section's guard chunk covers each new sentence over the set it names: catches above the limit in every group; the
+- [x] The section's guard chunk covers each new sentence over the set it names: catches above the limit in every group; the
       two and four groups by a stated margin; the one group with a single catch; the Elk River's shares of visits; the close
       calls' 4 to 30 %; the three visits and one catch between 20 and 25 %; the 20 % barrier and that a record lifts it;
       `checks_away` still those five. `r power_wsg` stays inline.
-- [ ] `vignettes/tuning-method.Rmd`, the "chosen but not trusted" sentence: six groups with both outcomes, under the ten
+- [x] `vignettes/tuning-method.Rmd`, the "chosen but not trusted" sentence: six groups with both outcomes, under the ten
       the tuning uses as a working cutoff, with a link to the outcomes section for what they show. "Stages with enough
       records" is reworded to match. Its guard and the count of seven stay.
-- [ ] Read both articles once more for any other sentence that calls this choice untrusted.
+- [x] Read both articles once more for any other sentence that calls this choice untrusted.
 
 ## Phase 3: Check, render and close
 

@@ -91,10 +91,10 @@ works](tuning-method.html) sets out the method; this article says what it found,
 **The answer.** `r nrow(t7)` species and life stages have a habitat definition chosen from the records. For
 `r words_and(vapply(less, key_words, ""))` the chosen definition maps less habitat than `link`’s did when the tuning
 ran, and for `r words_and(vapply(more, key_words, ""))` it maps more. The choosing beat `link`’s definition on
-watershed groups it was not chosen from for all but `r words_and(vapply(lost, key_words, ""))`, and westslope
-cutthroat trout rearing rests on `r t7["WCT_rear", "groups_both"]` watershed groups, too few to trust the choice. The
-other `r nrow(others)` species and life stages have no tuned definition, for the reasons in the
-[last section](#none).
+watershed groups it was not chosen from for all but `r words_and(vapply(lost, key_words, ""))`. For westslope cutthroat
+trout rearing, records from `r t7["WCT_rear", "groups_both"]` watershed groups show the fish on streams steeper than
+`link`’s limit allows, but not [how steep the limit should be](#westslope-cutthroat). The other `r nrow(others)` species
+and life stages have no tuned definition, for the reasons in the [last section](#none).
 
 ## What changed for each species? {#table}
 
@@ -263,22 +263,129 @@ The tuning sizes a stream by its flow (at least `r sub("^mad>=", "", part(t7["WC
 instead of its width and raises the slope limit from
 `r signif(100 * as.numeric(sub("^g<=", "", part(t7["WCT_rear", "rule_default"], 2))), 3)` % to
 `r signif(100 * as.numeric(sub("^g<=", "", part(t7["WCT_rear", "rule_tuned"], 2))), 3)` %, which maps
-`r round(t7["WCT_rear", "change_pct"])` % more habitat. It rests on `r t7["WCT_rear", "groups_both"]` watershed groups
-where the species was both caught and missed, fewer than the `r power_wsg` the tuning asks for before it trusts a
-choice. Four more checks point against it: the choosing did not beat `link`’s definition on groups left out, no grade
-is published, the catch rate on `link`’s segments is lower outside the tuned habitat than outside `link`’s but lower
-inside it too, and the `bcfishobs` observations are not more frequent per km in it than in `link`’s. The tuned slope
-limit is much steeper than the reaches the upper Kootenay program describes.
+`r round(t7["WCT_rear", "change_pct"])` % more habitat.
+
+```{r wct-data}
+# the run's scored visits by slope class and watershed group, the slope limits it tried, and #131's check (#557)
+w <- x$wct_slope
+by_g <- w$by_group
+limit_pct <- function(rule) 100 * as.numeric(sub("^g<=", "", part(rule, 2)))
+lim_link <- limit_pct(t7["WCT_rear", "rule_default"])
+lim_tuned <- limit_pct(t7["WCT_rear", "rule_tuned"])
+lim_barrier <- 100 * w$access$access_gradient_max
+steep <- round(100 * by_g$slope_over, 6) >= round(lim_link, 6)
+per_group <- function(rows) {
+  g <- factor(by_g$watershed_group_code[rows], unique(by_g$watershed_group_code))
+  data.frame(visits = c(tapply(by_g$visits[rows], g, sum, default = 0)),
+             caught = c(tapply(by_g$caught[rows], g, sum, default = 0)))
+}
+over <- per_group(steep)
+under_lim <- per_group(!steep)
+gap <- 100 * (over$caught / over$visits - under_lim$caught / under_lim$visits)
+names(gap) <- rownames(over)
+elk <- round(100 * c(under = under_lim["ELKR", "visits"] / sum(under_lim$visits),
+                     over = over["ELKR", "visits"] / sum(over$visits)))
+at <- function(pct) w$limits[abs(100 * w$limits$grad_max - pct) < 1e-6, ]
+between <- by_g[round(100 * by_g$slope_over, 6) == round(lim_barrier, 6) & by_g$slope_to %in% (lim_tuned / 100), ]
+# the bundle carries #131's check only while it is of this run on this evidence, and the paragraph goes with it
+g2 <- w$gate
+gate_words <- if (is.null(g2)) "" else paste0(
+  "[A later check](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/access_gate.md) let those sites ",
+  "in where `link` would open the barrier without counting the site’s own survey. The visits with a catch that the ",
+  "tuning can use go from ", n0(g2$detections[1]), " to ", n0(g2$detections[2]), ", and the watershed groups with both a ",
+  "catch and a miss from ", g2$groups_both[1], " to ", g2$groups_both[2], ". The tuned definition is still one the records ",
+  "cannot tell from the best, `link`’s is still not, and the slope limit is still not settled. This checks the ",
+  "published result, which itself rests on the ", g2$groups_both[1], " groups.")
+```
+
+**What the records show.** Westslope cutthroat trout use streams steeper than `link`’s limit. In the
+`r t7["WCT_rear", "groups_both"]` watershed groups where the species was both caught and missed, crews caught it on
+`r sum(over$caught)` of `r sum(over$visits)` visits to stream segments that `link` maps as steeper than
+`r signif(lim_link, 3)` %. That includes every one of the groups, though in the Kettle River only once.
+
+```{r wct-slope}
+cl <- stats::aggregate(cbind(visits, caught) ~ class + slope_over, by_g, sum)
+cl$slope_to <- by_g$slope_to[match(cl$class, by_g$class)]
+cl <- cl[order(cl$class), ]
+pct <- function(v) format(signif(100 * v, 3), trim = TRUE, drop0trailing = TRUE)
+few <- cl$visits < 10
+slope_tab <- data.frame(
+  slope = ifelse(is.na(cl$slope_to), paste("over", vapply(cl$slope_over, pct, ""), "%"),
+                 paste(vapply(cl$slope_over, pct, ""), "to", vapply(cl$slope_to, pct, ""), "%")),
+  visits = n0(cl$visits), `with cutthroat` = n0(cl$caught),
+  share = ifelse(few, "", paste(round(100 * cl$caught / cl$visits), "%")), check.names = FALSE)
+chef::chf_kable(slope_tab, row.names = FALSE, align = "lrrr", scroll = FALSE,
+                caption_text = paste0("Visits, and visits that caught westslope cutthroat trout, by the slope of the ",
+                                      "stream segment as `link` maps it, in the ", nrow(over), " watershed groups."))
+```
+
+The table counts sites on stream lines with no natural barrier to the species downstream. The shares are of visits, not
+corrected for how much stream each crew fished, and none is given for fewer than ten visits.
+
+The share falls as streams steepen, partly because of where crews went. The Elk River group, where catches are common,
+holds `r elk[["under"]]` % of the visits at or under `link`’s limit and `r elk[["over"]]` % of those above it. Within the
+groups, the share was much lower above the limit in two, the Elk River and the St. Mary River, and about the same or
+higher in the other four.
+
+**What they leave open.** The records do not show where the slope limit belongs. The `r sum(w$close_calls$rules)`
+habitat definitions they cannot tell from the best have slope limits from `r 100 * min(w$close_calls$grad_max)` to
+`r 100 * max(w$close_calls$grad_max)` %. At the chosen flow floor, a limit of `r lim_tuned` % scores
+`r round(at(lim_barrier)$ddev_best, 1)` better than one of `r lim_barrier` %, on scores of about
+`r n0(at(lim_tuned)$dev_heldout)`, and that difference rests on `r sum(between$visits)` visits, `r sum(between$caught)` of
+them with a catch. `link` itself reads a stretch steeper than `r lim_barrier` % as a barrier to the species unless fish
+records or confirmed habitat lie above it. The tuning leaves out sites above a natural barrier, so few visits to very
+steep streams does not mean few fish there.
+
+`r gate_words`
+
+**What weakens the choice.** Four checks point against it:
+
+- Choosing from the records did not beat `link`’s definition on groups left out. In the published run, that check did
+  not fully hold its test data out ([why](tuning-method.html#bayes)).
+- No grade is published, because the model behind it does not predict the catch on groups left out better than no
+  habitat definition.
+- On `link`’s segments the catch rate is lower outside the tuned habitat than outside `link`’s, but lower inside it too,
+  where it should be higher.
+- The `bcfishobs` observations are not more frequent per km in the tuned habitat than in `link`’s.
+
+The tuned slope limit is also much steeper than the reaches the upper Kootenay program describes. And the tuning labels
+a choice underpowered when it rests on fewer than `r power_wsg` watershed groups with both a catch and a miss: that is a
+working cutoff we set, not a calculation of how many groups are enough. `link`’s `default_tuned` keeps `default`’s
+definition for this species ([above](#table)).
 
 ```{r wct-guard}
 stopifnot(grepl("^mad>=", part(t7["WCT_rear", "rule_tuned"], 1)), grepl("^width>=", part(t7["WCT_rear", "rule_default"], 1)),
-          as.numeric(sub("^g<=", "", part(t7["WCT_rear", "rule_tuned"], 2))) >
-            as.numeric(sub("^g<=", "", part(t7["WCT_rear", "rule_default"], 2))),
+          lim_tuned > lim_link,
           part(t7["WCT_rear", "rule_default"], 3) == "none", part(t7["WCT_rear", "rule_tuned"], 3) == "none",
+          # the four bullets, and the group count told apart from them
           identical(t7["WCT_rear", "checks_away"], "nested; curve_gate; power; fdis_inside; bcfishobs_lift"),
           !higher_in("WCT_rear"), lower_out("WCT_rear"),
           # "much steeper" than the program's 2 to 4 % reaches: at least twice their top
-          as.numeric(sub("^g<=", "", part(t7["WCT_rear", "rule_tuned"], 2))) >= 2 * 0.04)
+          lim_tuned >= 2 * 4,
+          # what the records show: a catch above the limit in every group, a single one in the Kettle River alone
+          nrow(over) == t7["WCT_rear", "groups_both"], all(over$caught > 0),
+          identical(rownames(over)[over$caught == 1], "KETL"),
+          # the pooled share falls from class to class, over the classes that print one
+          all(diff((cl$caught / cl$visits)[!few]) < 0),
+          # "much lower" in two: by more than 25 percentage points; the other four within 1 point of the same, or higher
+          setequal(names(gap)[gap < -25], c("ELKR", "SMAR")), all(gap[!names(gap) %in% c("ELKR", "SMAR")] > -1),
+          length(gap) == 6,
+          # catches are common in the Elk River: more than half its visits, and a larger share of the gentler ones
+          sum(by_g$caught[by_g$watershed_group_code == "ELKR"]) > sum(by_g$visits[by_g$watershed_group_code == "ELKR"]) / 2,
+          elk[["under"]] > 2 * elk[["over"]],
+          # what they leave open: the tuned limit is the best at its floor, and the visits between it and link's barrier
+          # slope are the ones that part the two limits' scores
+          at(lim_tuned)$recommended, at(lim_tuned)$ddev_best == 0, nrow(at(lim_barrier)) == 1, sum(between$visits) > 0,
+          at(lim_tuned)$n_in - at(lim_barrier)$n_in == sum(between$visits),
+          min(w$close_calls$grad_max) < lim_link / 100, max(w$close_calls$grad_max) > lim_tuned / 100,
+          # one record above a barrier lifts it
+          w$access$observation_threshold == 1)
+if (!is.null(w$gate)) {
+  stopifnot(identical(w$gate$reading, c("drop", "gate")), w$gate$groups_both[1] == t7["WCT_rear", "groups_both"],
+            diff(w$gate$detections) > 0, all(w$gate$published_in_region), !any(w$gate$default_in_region),
+            # "still not settled": the close calls still run from under link's limit to over the tuned one
+            w$gate$region_grad_min[2] < lim_link / 100, w$gate$region_grad_max[2] > lim_tuned / 100)
+}
 ```
 
 ## Why do the other species and stages have none? {#none}

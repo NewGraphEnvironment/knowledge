@@ -200,6 +200,43 @@ test_that("the methodology bundle's outcomes cover every summary, tune the publi
                    info = "a source of the outcomes moved: rerun Rscript data-raw/vignette_method.R")
 })
 
+# the outcomes article's westslope cutthroat section (#557) reads the scored visits by slope from the bundle
+test_that("the methodology bundle's cutthroat catch by slope is the published run's", {
+  w <- readRDS(vd("method.rds"))$wct_slope
+  expect_false(is.null(w))
+  g <- w$by_group
+  expect_false(anyNA(g[c("watershed_group_code", "class", "slope_over", "visits", "caught")]))
+  expect_equal(anyDuplicated(g[c("watershed_group_code", "class")]), 0)
+  expect_true(all(g$caught <= g$visits))
+  skip_if_not(has_src, "no source-tree data/ (installed package)")
+  rd_tune <- function(f) utils::read.csv(file.path(root, "data", "tune", f), stringsAsFactors = FALSE)
+  tn <- rd_tune("WCT_rear_tune.csv")
+  def <- tn[tn$is_default, ]
+  expect_equal(sum(g$visits), def$n_visits)
+  expect_equal(sum(g$caught), def$n_detect)
+  expect_setequal(g$watershed_group_code, rd_tune("WCT_rear_groups.csv")$watershed_group_code)
+  # the slope limits tried at the pick's size floor are the tune table's rows
+  pick <- tn[tn$recommended, ]
+  at_floor <- tn[tn$size_var == pick$size_var & tn$size_min == pick$size_min & is.na(tn$exc_q), ]
+  at_floor <- at_floor[order(at_floor$grad_max), ]
+  expect_equal(w$limits$rule, at_floor$rule)
+  for (v in c("dev_heldout", "ddev_best", "se_diff", "n_in")) expect_equal(w$limits[[v]], at_floor[[v]], info = v)
+  expect_identical(w$limits$in_region, at_floor$in_region)
+  expect_equal(sum(w$close_calls$rules), sum(tn$in_region))
+  expect_setequal(w$close_calls$grad_max, unique(tn$grad_max[tn$in_region]))
+  # #131's readings, or none where they are of another run
+  run <- rd_tune("access_gate/wct_tune_run.csv")
+  s <- rd_tune("WCT_rear_summary.csv")
+  if (identical(run$tune_run_published, s$tune_run) && identical(run$evidence_md5, s$evidence_md5)) {
+    expect_false(is.null(w$gate))
+    r <- rd_tune("access_gate/wct_readings.csv")
+    r <- r[match(c("drop", "gate"), r$reading), ]
+    for (v in setdiff(names(w$gate), "published_in_region")) expect_equal(w$gate[[v]], r[[v]], info = v)
+  } else {
+    expect_null(w$gate)
+  }
+})
+
 test_that("the methodology bundle's site-gradient check covers every published gradient limit (#121)", {
   skip_if_not(has_src, "no source-tree data/ (installed package)")
   x <- readRDS(vd("method.rds"))
