@@ -262,8 +262,7 @@ Bull trout's life history, quoted from the `bull_trout` store, is in `bull_trout
   Gill 2006's "~1.0–1.5 %" is attributed to McPhail & Baxter, whose text gives no number.
 - **Rearing gradient.** Morice rearing sites span 1–14.5 % (mean 3.2 %, n = 33; Bustard & Schell). Isaak 2015
   trimmed natal habitat at 15 %, with < 1 % of occurrences above it. Bitterroot streams with bull trout span 1–15.6 % (Rich
-  2003). Porter 2008 found BT CPUE highest in steeper streams. At 56 BC sites, picked as good bull trout habitat, presence followed
-  temperature, not gradient or width (Parkinson & Haas 1996).
+  2003). Porter 2008 found BT CPUE highest in steeper streams.
 - **Width.** "< 2 m wetted" is the lower limit in two independent lines: Hagen et al. 2015 p. 23 (expert, migratory
   spawners) and Dunham & Chandler 2001 (any bull trout, relaying Dunham & Rieman 1999). Hagen et al. 2020 p. 49 add that large-bodied
   migratory spawners have built redds in stream sections as small as 2 m wetted, a small share of a population's redds. Isaak 2015

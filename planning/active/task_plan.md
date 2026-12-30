@@ -119,7 +119,7 @@ not put to the owner:
   run `scripts/0280` over the merged table and commit its logs, then the register's test and the page again. If #464
   merged first, generate the page again (review)
 - [x] NEWS bullet under a new development heading (the file opens on a release now); `Bump: patch` in the pull request body
-- [ ] #139's member row for #544 names #547 as the seven sources left: say what they gave
+- [x] #139's member row for #544 names #547 as the seven sources left: say what they gave
 
 ## Owed at the end (reported, done after merge)
 
