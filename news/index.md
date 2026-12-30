@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.24.5
 
 - `research/large_rivers.md` now says where young westslope cutthroat
   and bull trout are caught on the large rivers the review map draws
