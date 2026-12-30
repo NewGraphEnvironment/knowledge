@@ -1,4 +1,4 @@
-Fish observations on the Bulkley, Morice, Elk, Pine main stems, knowledge#549 and knowledge#564, knowledge b2259862.
+Fish observations on the Bulkley, Morice, Elk, Pine main stems, knowledge#549 and knowledge#564, knowledge b8de928d.
 Flow load: wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-12-27T06:10:50Z, wet 79ce4296)
 Bulkley River: 300 records on its blue line; 0 left out, off the named river (a lake, the unnamed top, or the connector past the mouth).
 Morice River: 108 records on its blue line; 18 left out, off the named river (a lake, the unnamed top, or the connector past the mouth): CH 4, CO 4, DV 3, RB 3, ST 4.

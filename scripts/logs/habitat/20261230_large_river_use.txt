@@ -1,4 +1,4 @@
-Catches on large rivers by river size, knowledge#549 and knowledge#564, knowledge e80dd581. Evidence md5 c746c582 6a2e28f1 2e0f0f41, fish.rds md5 8cf27351, ages md5 31310857.
+Catches on large rivers by river size, knowledge#549 and knowledge#564, knowledge b8de928d. Evidence md5 c746c582 6a2e28f1 2e0f0f41, fish.rds md5 8cf27351, ages md5 31310857.
 
 ## CH: population funnel, and its visits on unregulated rivers above 100 m3/s (link's limit)
                                 step visits caught above_unregulated above_unregulated_caught
@@ -510,19 +510,6 @@ WCT: the visits counted, on rivers above 10 m3/s in the map's groups: 51, 25 wit
   ELKR Elk River     FALSE  96 33.7      1      0                0                0               0        0        0         0         0     NA     NA                     2013
   ELKR Elk River     FALSE 108 32.2      1      1                1                1               1        2        1         1         0     35    102                     2010
 WCT: no visit counted above 10 m3/s in BULK, MORR, PINE, SETN.
-WCT: the visits left out for their area, on rivers above 10 m3/s in the map's groups: 9, 4 with a catch.
-
-## WCT: each river above 10 m3/s in the review map's groups (BULK, ELKR, MORR, PINE, SETN), by flow class, with the lengths of the WCT measured there (visits left out for their area)
- group     river regulated class visits caught     years mad_min mad_max visits_measured measured under_70 mm_70_149 mm_150_up min_mm max_mm
-  ELKR Elk River     FALSE 10-30      4      3 2006-2017    15.0    17.5               3       19       11         7         1     37    151
-  ELKR Elk River     FALSE 40-80      5      1 2008-2019    45.5    55.4               0        0        0         0         0     NA     NA
-
-## WCT: where on those rivers the visits above 30 m3/s are, by whole kilometre above the mouth, and the fish measured there (visits left out for their area)
- group     river regulated km  mad visits caught code_names_river caught_and_named visits_measured measured under_70 mm_70_149 mm_150_up min_mm max_mm     years
-  ELKR Elk River     FALSE 23 55.4      3      0                1                0               0        0        0         0         0     NA     NA 2008 2011
-  ELKR Elk River     FALSE 53 51.4      1      0                0                0               0        0        0         0         0     NA     NA      2019
-  ELKR Elk River     FALSE 90 45.5      1      1                0                0               0        0        0         0         0     NA     NA      2012
-WCT: no visit left out for their area above 10 m3/s in BULK, MORR, PINE, SETN.
 BT: the visits counted, on rivers above 10 m3/s in the map's groups: 211, 37 with a catch.
 
 ## BT: each river above 10 m3/s in the review map's groups (BULK, ELKR, MORR, PINE, SETN), by flow class, with the lengths of the BT measured there (visits counted)
@@ -579,50 +566,146 @@ BT: the visits counted, on rivers above 10 m3/s in the map's groups: 211, 37 wit
   SETN  Bridge River      TRUE  94  41.8      3      1                0                0               0        0        0         0         0     NA     NA                2010 2016
   SETN   Seton River      TRUE   0  33.9      5      0                4                0               0        0        0         0         0     NA     NA                     2014
 BT: no visit counted above 10 m3/s in MORR.
-BT: the visits left out for their area, on rivers above 10 m3/s in the map's groups: 54, 12 with a catch.
+WCT: 54 placed visits in those groups have no flow to read (Bergeland Creek 1, Graveyard Creek 1, Link Creek 1, Nanika River 2, unnamed 49), and are in none of the tables below.
+WCT: the export places 374 visits on rivers above 10 m3/s in the map's groups; 51 are counted. 66 take their flow from the nearest evidence visit on the river, 81.8 km away at the most.
 
-## BT: each river above 10 m3/s in the review map's groups (BULK, ELKR, MORR, PINE, SETN), by flow class, with the lengths of the BT measured there (visits left out for their area)
- group         river regulated   class visits caught     years mad_min mad_max visits_measured measured under_70 mm_70_149 mm_150_up min_mm max_mm
-  BULK Bulkley River     FALSE   10-30      3      0 2018-2018    14.5    14.5               0        0        0         0         0     NA     NA
-  ELKR     Elk River     FALSE   10-30      4      1 2006-2017    15.0    17.5               1        1        0         0         1    158    158
-  ELKR     Elk River     FALSE  30-100      6      1 2007-2019    45.5    55.4               1        1        0         0         1    575    575
-  MORR  Morice River     FALSE  30-100      1      0 2011-2011    97.4    97.4               0        0        0         0         0     NA     NA
-  PINE   Burnt River     FALSE   10-30      1      1 2011-2011    14.3    14.3               1        5        0         5         0    101    119
-  PINE    Pine River     FALSE   10-30      6      6 2011-2015    17.0    29.6               3        5        0         1         4    110    378
-  PINE    Pine River     FALSE  30-100      9      2 2011-2012    35.7    41.2               2        2        0         1         1    110    360
-  PINE    Pine River     FALSE 100-200      1      1 2011-2011   180.9   180.9               1        1        0         0         1    308    308
-  PINE Sukunka River     FALSE  30-100      3      0 2007-2011    46.4    47.6               0        0        0         0         0     NA     NA
-  SETN  Bridge River      TRUE  30-100     14      0 2014-2015    41.8    86.0               0        0        0         0         0     NA     NA
-  SETN  Bridge River      TRUE 100-200      3      0 2009-2015   100.2   102.6               0        0        0         0         0     NA     NA
-  SETN Cayoosh Creek     FALSE   10-30      1      0 2009-2009    17.3    17.3               0        0        0         0         0     NA     NA
-  SETN  Fraser River      TRUE   > 200      1      0 2009-2009  1667.4  1667.4               0        0        0         0         0     NA     NA
-  SETN       unnamed      TRUE   10-30      1      0 2010-2010    17.3    17.3               0        0        0         0         0     NA     NA
+## WCT: every visit the export places on those rivers, by why it is counted or not
+                                    why visits caught_code could_be measured under_70 mm_70_149 mm_150_up min_mm max_mm
+                above a natural barrier      4           0        0        0        0         0         0     NA     NA
+           area outside 10 to 10,000 m2      6           3        0       19       11         7         1     37    151
+                                counted     51          25        0      100       39        56         5     24    428
+          dropped by the evidence build     66           1        0        0        0         0         0     NA     NA
+ holds a fish that could be the species      1           0        1        0        0         0         0     NA     NA
+                       no area recorded      3           1        0        0        0         0         0     NA     NA
+              out of the species' range    243           0        0        0        0         0         0     NA     NA
 
-## BT: where on those rivers the visits above 30 m3/s are, by whole kilometre above the mouth, and the fish measured there (visits left out for their area)
- group         river regulated  km    mad visits caught code_names_river caught_and_named visits_measured measured under_70 mm_70_149 mm_150_up min_mm max_mm     years
-  ELKR     Elk River     FALSE  23   55.4      3      0                1                0               0        0        0         0         0     NA     NA 2008 2011
-  ELKR     Elk River     FALSE  53   51.4      1      0                0                0               0        0        0         0         0     NA     NA      2019
-  ELKR     Elk River     FALSE  90   45.5      2      1                1                1               1        1        0         0         1    575    575 2007 2012
-  MORR  Morice River     FALSE   5   97.4      1      0                0                0               0        0        0         0         0     NA     NA      2011
-  PINE    Pine River     FALSE  14  180.9      1      1                0                0               1        1        0         0         1    308    308      2011
-  PINE    Pine River     FALSE 146   41.2      1      0                0                0               0        0        0         0         0     NA     NA      2012
-  PINE    Pine River     FALSE 183   37.2      1      0                0                0               0        0        0         0         0     NA     NA      2011
-  PINE    Pine River     FALSE 194   36.6      1      0                0                0               0        0        0         0         0     NA     NA      2011
-  PINE    Pine River     FALSE 195   36.6      2      1                0                0               1        1        0         1         0    110    110 2011 2012
-  PINE    Pine River     FALSE 198   36.2      2      0                0                0               0        0        0         0         0     NA     NA 2011 2012
-  PINE    Pine River     FALSE 202   35.7      2      1                0                0               1        1        0         0         1    360    360 2011 2012
-  PINE Sukunka River     FALSE  28   47.6      1      0                1                0               0        0        0         0         0     NA     NA      2007
-  PINE Sukunka River     FALSE  42   46.4      1      0                1                0               0        0        0         0         0     NA     NA      2011
-  PINE Sukunka River     FALSE  43   46.4      1      0                1                0               0        0        0         0         0     NA     NA      2011
-  SETN  Bridge River      TRUE   0  102.6      1      0                0                0               0        0        0         0         0     NA     NA      2009
-  SETN  Bridge River      TRUE  23  100.2      2      0                0                0               0        0        0         0         0     NA     NA      2015
-  SETN  Bridge River      TRUE  30   86.0      2      0                0                0               0        0        0         0         0     NA     NA      2015
-  SETN  Bridge River      TRUE  32   85.8      2      0                0                0               0        0        0         0         0     NA     NA      2015
-  SETN  Bridge River      TRUE  36   85.4      2      0                0                0               0        0        0         0         0     NA     NA      2015
-  SETN  Bridge River      TRUE  39   85.3      2      0                0                0               0        0        0         0         0     NA     NA      2015
-  SETN  Bridge River      TRUE  92   54.8      3      0                0                0               0        0        0         0         0     NA     NA      2014
-  SETN  Bridge River      TRUE  93   41.8      3      0                0                0               0        0        0         0         0     NA     NA      2014
-  SETN  Fraser River      TRUE 329 1667.4      1      0                0                0               0        0        0         0         0     NA     NA      2009
+## WCT: the visits not counted, by river and flow
+ group          river    flow visits caught_code could_be measured under_70 mm_70_149 mm_150_up min_mm max_mm
+  BULK  Bulkley River   10-30      6           0        0        0        0         0         0     NA     NA
+  ELKR      Elk River   10-30      6           3        0       19       11         7         1     37    151
+  ELKR      Elk River  40-100      9           1        1        0        0         0         0     NA     NA
+  ELKR      Elk River   > 200      1           0        0        0        0         0         0     NA     NA
+  ELKR Flathead River   10-30      5           0        0        0        0         0         0     NA     NA
+  ELKR   Wigwam River   10-30      1           1        0        0        0         0         0     NA     NA
+  ELKR        unnamed   10-30      1           0        0        0        0         0         0     NA     NA
+  MORR   Morice River  40-100      1           0        0        0        0         0         0     NA     NA
+  PINE    Burnt River   10-30      1           0        0        0        0         0         0     NA     NA
+  PINE   Murray River  40-100      1           0        0        0        0         0         0     NA     NA
+  PINE     Pine River   10-30     18           0        0        0        0         0         0     NA     NA
+  PINE     Pine River   30-40     42           0        0        0        0         0         0     NA     NA
+  PINE     Pine River  40-100     19           0        0        0        0         0         0     NA     NA
+  PINE     Pine River 100-200      2           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River   10-30      2           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River  40-100      8           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River   10-30     15           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River   30-40      3           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River  40-100    117           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River 100-200     34           0        0        0        0         0         0     NA     NA
+  SETN  Cayoosh Creek   10-30      1           0        0        0        0         0         0     NA     NA
+  SETN   Fraser River   > 200      1           0        0        0        0         0         0     NA     NA
+  SETN    Seton River   10-30     10           0        0        0        0         0         0     NA     NA
+  SETN    Seton River   30-40     16           0        0        0        0         0         0     NA     NA
+  SETN        unnamed   10-30      3           0        0        0        0         0         0     NA     NA
+
+## WCT: all of them, by river and flow
+ group          river    flow visits caught_code could_be measured under_70 mm_70_149 mm_150_up min_mm max_mm
+  BULK  Bulkley River   10-30      6           0        0        0        0         0         0     NA     NA
+  ELKR      Elk River   10-30     16          10        0       47       26        19         2     31    151
+  ELKR      Elk River   30-40      2           1        0        2        1         1         0     35    102
+  ELKR      Elk River  40-100     37          10        1       20        6        13         1     34    428
+  ELKR      Elk River   > 200      1           0        0        0        0         0         0     NA     NA
+  ELKR Flathead River   10-30      5           0        0        0        0         0         0     NA     NA
+  ELKR  Fording River   10-30      4           4        0       32        6        23         3     40    284
+  ELKR   Wigwam River   10-30      8           5        0       18       11         7         0     24    130
+  ELKR        unnamed   10-30      1           0        0        0        0         0         0     NA     NA
+  MORR   Morice River  40-100      1           0        0        0        0         0         0     NA     NA
+  PINE    Burnt River   10-30      1           0        0        0        0         0         0     NA     NA
+  PINE   Murray River  40-100      1           0        0        0        0         0         0     NA     NA
+  PINE     Pine River   10-30     18           0        0        0        0         0         0     NA     NA
+  PINE     Pine River   30-40     42           0        0        0        0         0         0     NA     NA
+  PINE     Pine River  40-100     19           0        0        0        0         0         0     NA     NA
+  PINE     Pine River 100-200      2           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River   10-30      2           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River  40-100      8           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River   10-30     15           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River   30-40      3           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River  40-100    117           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River 100-200     34           0        0        0        0         0         0     NA     NA
+  SETN  Cayoosh Creek   10-30      1           0        0        0        0         0         0     NA     NA
+  SETN   Fraser River   > 200      1           0        0        0        0         0         0     NA     NA
+  SETN    Seton River   10-30     10           0        0        0        0         0         0     NA     NA
+  SETN    Seton River   30-40     16           0        0        0        0         0         0     NA     NA
+  SETN        unnamed   10-30      3           0        0        0        0         0         0     NA     NA
+BT: 54 placed visits in those groups have no flow to read (Bergeland Creek 1, Graveyard Creek 1, Link Creek 1, Nanika River 2, unnamed 49), and are in none of the tables below.
+BT: the export places 374 visits on rivers above 10 m3/s in the map's groups; 211 are counted. 66 take their flow from the nearest evidence visit on the river, 81.8 km away at the most.
+
+## BT: every visit the export places on those rivers, by why it is counted or not
+                                    why visits caught_code could_be measured under_70 mm_70_149 mm_150_up min_mm max_mm
+                above a natural barrier     24           1        0        0        0         0         0     NA     NA
+           area outside 10 to 10,000 m2     14           2        0        2        0         0         2    158    575
+                                counted    211          37        0      270      204        40        26     39    524
+          dropped by the evidence build     66          14        0       20        0         4        16     70    650
+ holds a fish that could be the species     15           0        0        0        0         0         0     NA     NA
+                       no area recorded     40          10        0       13        0         7         6    101    378
+    on a connector or another line type      4           0        0        0        0         0         0     NA     NA
+
+## BT: the visits not counted, by river and flow
+ group          river    flow visits caught_code could_be measured under_70 mm_70_149 mm_150_up min_mm max_mm
+  BULK  Bulkley River   10-30      5           0        0        0        0         0         0     NA     NA
+  ELKR      Elk River   10-30      6           1        0        1        0         0         1    158    158
+  ELKR      Elk River  40-100      9           1        0        1        0         0         1    575    575
+  ELKR      Elk River   > 200      1           0        0        0        0         0         0     NA     NA
+  ELKR Flathead River   10-30      5           1        0        0        0         0         0     NA     NA
+  ELKR   Wigwam River   10-30      1           0        0        0        0         0         0     NA     NA
+  ELKR        unnamed   10-30      1           0        0        0        0         0         0     NA     NA
+  MORR   Morice River  40-100      1           0        0        0        0         0         0     NA     NA
+  PINE    Burnt River   10-30      1           1        0        5        0         5         0    101    119
+  PINE   Murray River  40-100      1           1        0        1        0         0         1    417    417
+  PINE     Pine River   10-30      8           7        0       10        0         5         5     70    378
+  PINE     Pine River   30-40     20           2        0        2        0         1         1    110    360
+  PINE     Pine River  40-100     17           8        0        9        0         0         9    266    650
+  PINE     Pine River 100-200      2           1        0        1        0         0         1    308    308
+  PINE  Sukunka River   10-30      2           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River  40-100      6           2        0        5        0         0         5    273    376
+  SETN   Bridge River   10-30     15           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River   30-40      3           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River  40-100     32           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River 100-200      4           0        0        0        0         0         0     NA     NA
+  SETN  Cayoosh Creek   10-30      1           0        0        0        0         0         0     NA     NA
+  SETN   Fraser River   > 200      1           0        0        0        0         0         0     NA     NA
+  SETN    Seton River   10-30      7           2        0        0        0         0         0     NA     NA
+  SETN    Seton River   30-40     11           0        0        0        0         0         0     NA     NA
+  SETN        unnamed   10-30      3           0        0        0        0         0         0     NA     NA
+
+## BT: all of them, by river and flow
+ group          river    flow visits caught_code could_be measured under_70 mm_70_149 mm_150_up min_mm max_mm
+  BULK  Bulkley River   10-30      6           0        0        0        0         0         0     NA     NA
+  ELKR      Elk River   10-30     16           4        0        5        2         0         3     44    235
+  ELKR      Elk River   30-40      2           1        0        6        5         1         0     64     72
+  ELKR      Elk River  40-100     37           5        0       10        4         0         6     59    575
+  ELKR      Elk River   > 200      1           0        0        0        0         0         0     NA     NA
+  ELKR Flathead River   10-30      5           1        0        0        0         0         0     NA     NA
+  ELKR  Fording River   10-30      4           2        0       14        9         3         2     54    170
+  ELKR   Wigwam River   10-30      8           7        0      200      170        28         2     39    208
+  ELKR        unnamed   10-30      1           0        0        0        0         0         0     NA     NA
+  MORR   Morice River  40-100      1           0        0        0        0         0         0     NA     NA
+  PINE    Burnt River   10-30      1           1        0        5        0         5         0    101    119
+  PINE   Murray River  40-100      1           1        0        1        0         0         1    417    417
+  PINE     Pine River   10-30     18           8        0       11        0         6         5     70    378
+  PINE     Pine River   30-40     42           3        0        2        0         1         1    110    360
+  PINE     Pine River  40-100     19           8        0        9        0         0         9    266    650
+  PINE     Pine River 100-200      2           1        0        1        0         0         1    308    308
+  PINE  Sukunka River   10-30      2           0        0        0        0         0         0     NA     NA
+  PINE  Sukunka River  40-100      8           2        0        5        0         0         5    273    376
+  SETN   Bridge River   10-30     15           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River   30-40      3           0        0        0        0         0         0     NA     NA
+  SETN   Bridge River  40-100    117           7        0        9        0         0         9    184    284
+  SETN   Bridge River 100-200     34          11        0       27       14         7         6     41    309
+  SETN  Cayoosh Creek   10-30      1           0        0        0        0         0         0     NA     NA
+  SETN   Fraser River   > 200      1           0        0        0        0         0         0     NA     NA
+  SETN    Seton River   10-30     10           2        0        0        0         0         0     NA     NA
+  SETN    Seton River   30-40     16           0        0        0        0         0         0     NA     NA
+  SETN        unnamed   10-30      3           0        0        0        0         0         0     NA     NA
 
 ## WCT: the groups with unregulated visits above 40 m3/s, and the species there on smaller rivers
  group visits_above caught_above visits_below caught_below
