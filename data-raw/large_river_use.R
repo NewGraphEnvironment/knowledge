@@ -26,10 +26,11 @@
 # CONTRASTS: `class` = each class against 10-30 m3/s, all groups; `limit` = above the limit against at or below it, in the
 #   groups with visits on both sides, and again with LISR and with KITL left out. Each on every visit and on river-polygon
 #   visits alone. Steelhead, cutthroat and bull trout have counts only (`modelled`): steelhead has no catch above its limit,
-#   and nearly every catch of the other two on a large river is on one river, which no interval would say.
+#   and nearly every catch of the other two on a large unregulated river is on one river, which no interval would say.
 # RIVERS: for cutthroat and bull trout, each river above 10 m3/s in the review map's groups by name, and where on it the
 #   visits above 30 are (log only): the map's own rivers answer for themselves. A rate needs a fished area and a catch does not, so
-#   the visits the area range leaves out are listed the same way beside them.
+#   every other visit the export places on those rivers (build/sites.rds, before the evidence build drops any) is listed with the
+#   reason it is not counted, by the codes its crew recorded.
 # INTERVALS: 200 bootstrap resamples of streams (blue_line_key), seed 549.
 # POWER: `ok` where the rows fitted hold, in the class, >= 30 visits, >= 10 catches, 5 streams and 3 groups.
 #
@@ -49,6 +50,7 @@ draft <- nzchar(Sys.getenv("DRAFT"))
 dir_ev <- Sys.getenv("EVIDENCE_DIR", "data/fdis/derived")
 f_ev <- file.path(dir_ev, c("visits_link.csv", "visits_species.csv", "walks.csv"))
 f_fish <- file.path(dirname(dir_ev), "build", "fish.rds")
+f_sites <- file.path(dirname(dir_ev), "build", "sites.rds")
 f_age <- file.path(dir_ev, "fdis_catch_age.csv")
 dir_out <- if (draft) Sys.getenv("DRAFT") else "."
 if (draft) dir.create(file.path(dir_out, "data"), recursive = TRUE, showWarnings = FALSE)
@@ -109,6 +111,8 @@ vs <- read_csv(f_ev[2], show_col_types = FALSE, col_types = cols(site_visit = "c
                col_select = c(site_visit, species_code, present, status, in_range)) |>
   filter(species_code %in% c(names(limits), "RB"))
 fish <- readRDS(f_fish)
+sites <- readRDS(f_sites)
+if (!all(vl$site_visit %in% sites$site_visit)) stop("sites.rds lacks visits the evidence holds")
 ages <- read_csv(f_age, show_col_types = FALSE, na = "", col_types = cols(.default = "c", n_counted = "d")) |>
   filter(species_code %in% names(limits)) |>
   left_join(read_csv("data/fdis_age_codes.csv", show_col_types = FALSE, na = "", col_types = cols(.default = "c", age_max = "i")) |>
@@ -404,15 +408,9 @@ bt <- pops$BT |> filter(U == 1L) |>
   mutate(named = vapply(strsplit(species_caught, "[^A-Za-z0-9/]+"), function(x) "BT" %in% x, TRUE))
 block("BT: catches by class that recorded no bull trout, only Dolly Varden or a char recorded as either (link pools them)",
       bt |> group_by(regulated, class = cls) |> summarise(caught = n(), no_bull_trout_code = sum(!named), .groups = "drop"))
-# the visits the area range alone leaves out, through the same steps: their area is set only to pass the range
-no_area <- vl[is.na(vl$area_m2) | vl$area_m2 < area_range[1] | vl$area_m2 > area_range[2], ]
-no_area$area_m2 <- area_range[1]
-base_no_area <- .tune_base(transform(no_area, wb_river = FALSE), c(edge_stream, edge_river), area_range)
-base_no_area$wb_river0 <- wb[match(base_no_area$site_visit, vl$site_visit)]
-for (sp in by_river) for (area in c("counted", "left out for their area")) {
-  d <- if (area == "counted") pops[[sp]] else prep(base_no_area, sp) |> mutate(cls = classify(mad_pick, limits[[sp]], FALSE))
-  d <- d |> filter(mad_pick > 10, wsg %in% map_groups)
-  say("%s: the visits %s, on rivers above 10 m3/s in the map's groups: %d, %d with a catch.", sp, area, nrow(d), sum(d$U))
+for (sp in by_river) {
+  d <- pops[[sp]] |> filter(mad_pick > 10, wsg %in% map_groups)
+  say("%s: the visits counted, on rivers above 10 m3/s in the map's groups: %d, %d with a catch.", sp, nrow(d), sum(d$U))
   f <- fish[fish$species_code == sp & !is.na(fish$length_mm), c("site_visit", "length_mm")]
   f <- f[f$site_visit %in% d$site_visit[d$U == 1L], ]
   size <- f |> group_by(site_visit) |>
@@ -420,15 +418,15 @@ for (sp in by_river) for (area in c("counted", "left out for their area")) {
               mm_150_up = sum(length_mm >= 150), min_mm = min(length_mm), max_mm = max(length_mm))
   one <- function(x, g) if (all(is.na(x))) NA_real_ else g(x, na.rm = TRUE)
   d <- left_join(d, size, by = "site_visit", relationship = "one-to-one")
-  block(sprintf("%s: each river above 10 m3/s in the review map's groups (%s), by flow class, with the lengths of the %s measured there (visits %s)",
-                sp, paste(map_groups, collapse = ", "), sp, area),
+  block(sprintf("%s: each river above 10 m3/s in the review map's groups (%s), by flow class, with the lengths of the %s measured there (visits counted)",
+                sp, paste(map_groups, collapse = ", "), sp),
         d |> group_by(group = as.character(wsg), river = coalesce(gnis_name, "unnamed"), regulated, class = cls) |>
           summarise(visits = n(), caught = sum(U), years = paste(range(year), collapse = "-"), mad_min = round(min(mad_pick), 1),
                     mad_max = round(max(mad_pick), 1), visits_measured = sum(!is.na(measured)),
                     across(c(measured, under_70, mm_70_149, mm_150_up), ~ sum(.x, na.rm = TRUE)),
                     min_mm = one(min_mm, min), max_mm = one(max_mm, max), .groups = "drop"))
   # crews go back to the same few places, and a river's visits can be fewer places than they look
-  block(sprintf("%s: where on those rivers the visits above 30 m3/s are, by whole kilometre above the mouth, and the fish measured there (visits %s)", sp, area),
+  block(sprintf("%s: where on those rivers the visits above 30 m3/s are, by whole kilometre above the mouth, and the fish measured there (visits counted)", sp),
         d |> filter(mad_pick > 30) |>
           group_by(group = as.character(wsg), river = coalesce(gnis_name, "unnamed"), regulated, km = floor(downstream_route_measure / 1000)) |>
           summarise(mad = round(median(mad_pick), 1), visits = n(), caught = sum(U), code_names_river = sum(snap_confirmed),
@@ -436,7 +434,57 @@ for (sp in by_river) for (area in c("counted", "left out for their area")) {
                     across(c(measured, under_70, mm_70_149, mm_150_up), ~ sum(.x, na.rm = TRUE)), min_mm = one(min_mm, min),
                     max_mm = one(max_mm, max), years = paste(sort(unique(year)), collapse = " "), .groups = "drop"))
   none <- setdiff(map_groups, as.character(d$wsg))
-  if (length(none)) say("%s: no visit %s above 10 m3/s in %s.", sp, area, paste(none, collapse = ", "))
+  if (length(none)) say("%s: no visit counted above 10 m3/s in %s.", sp, paste(none, collapse = ", "))
+}
+# every visit the export places on those rivers, each with one reason, so a sentence about "the visits" can be held to all of them.
+# A visit the evidence build dropped has no flow there. It takes that of the nearest evidence visit on the same river, and one on a
+# line no evidence visit is on is counted as unknown, never dropped by the flow filter
+near <- vapply(which(!sites$site_visit %in% vl$site_visit), function(i) {
+  k <- which(vl$blue_line_key == sites$blue_line_key[i] & !is.na(vl$mad_pick))
+  if (length(k)) k[which.min(abs(vl$downstream_route_measure[k] - sites$downstream_route_measure[i]))] else NA_integer_
+}, 0L)
+near_i <- rep(NA_integer_, nrow(sites)); near_i[!sites$site_visit %in% vl$site_visit] <- near
+near_km <- abs(vl$downstream_route_measure[near_i] - sites$downstream_route_measure) / 1000
+could <- list(WCT = c("CT", "CT/RB"), BT = c("DV", "BT/DV", "DV/BT", "DVxBT"))   # codes that may be the species
+for (sp in by_river) {
+  e <- match(sites$site_visit, vl$site_visit)
+  a <- match(sites$site_visit, vs$site_visit[vs$species_code == sp]); st1 <- vs[vs$species_code == sp, ][a, ]
+  codes <- strsplit(sites$species_caught, ";", fixed = TRUE)
+  x <- tibble(site_visit = sites$site_visit, group = sites$watershed_group_code, river = coalesce(sites$gnis_name, "unnamed"),
+              mad = coalesce(vl$mad_pick[e], vl$mad_pick[near_i]), near_km = near_km,
+              year = sites$year, caught = vapply(codes, function(k) sp %in% k, TRUE),
+              could_be = !caught & vapply(codes, function(k) any(could[[sp]] %in% k), TRUE),
+              why = case_when(site_visit %in% pops[[sp]]$site_visit ~ "counted",
+                              is.na(e) ~ "dropped by the evidence build",
+                              !(st1$in_range %in% TRUE) ~ "out of the species' range",
+                              st1$status == "blocked" ~ "holds a fish that could be the species",
+                              !(vl$edge_type[e] %in% c(edge_stream, edge_river)) ~ "on a connector or another line type",
+                              vl$wb_wetland[e] %in% TRUE | vl$wb_lake[e] %in% TRUE ~ "in a lake or wetland",
+                              !(vl[[paste0("barrier_dnstr_", tolower(sp))]][e] %in% FALSE) ~ "above a natural barrier",
+                              is.na(vl$area_m2[e]) ~ "no area recorded",
+                              vl$area_m2[e] < area_range[1] | vl$area_m2[e] > area_range[2] ~ "area outside 10 to 10,000 m2")) |>
+    filter(group %in% map_groups)
+  lost <- x |> filter(is.na(mad))
+  say("%s: %d placed visits in those groups have no flow to read (%s), and are in none of the tables below.", sp, nrow(lost),
+      paste(sprintf("%s %d", names(table(lost$river)), table(lost$river)), collapse = ", "))
+  x <- x |> filter(mad > 10)
+  if (anyNA(x$why)) stop(sp, ": a visit is not counted and no reason says why")
+  len <- fish |> filter(species_code == sp, !is.na(length_mm)) |> group_by(site_visit) |>
+    summarise(measured = n(), under_70 = sum(length_mm < 70), mm_70_149 = sum(length_mm >= 70 & length_mm < 150),
+              mm_150_up = sum(length_mm >= 150), min_mm = min(length_mm), max_mm = max(length_mm))
+  sum0 <- function(v) sum(v, na.rm = TRUE)
+  edge <- function(v, g) if (all(is.na(v))) NA_real_ else g(v, na.rm = TRUE)
+  x <- left_join(x, len, by = "site_visit", relationship = "one-to-one")
+  tot <- function(d) summarise(d, visits = n(), caught_code = sum(caught), could_be = sum(could_be), measured = sum0(measured),
+                               under_70 = sum0(under_70), mm_70_149 = sum0(mm_70_149), mm_150_up = sum0(mm_150_up),
+                               min_mm = edge(min_mm, min), max_mm = edge(max_mm, max), .groups = "drop")
+  say("%s: the export places %d visits on rivers above 10 m3/s in the map's groups; %d are counted. %d take their flow from the nearest evidence visit on the river, %.1f km away at the most.",
+      sp, nrow(x), sum(x$why == "counted"), sum(!is.na(x$near_km)), max(x$near_km, na.rm = TRUE))
+  flow <- cut(x$mad, c(10, 30, 40, 100, 200, Inf), c("10-30", "30-40", "40-100", "100-200", "> 200"))
+  block(sprintf("%s: every visit the export places on those rivers, by why it is counted or not", sp), x |> group_by(why) |> tot())
+  block(sprintf("%s: the visits not counted, by river and flow", sp),
+        x |> mutate(flow = flow) |> filter(why != "counted") |> group_by(group, river, flow) |> tot())
+  block(sprintf("%s: all of them, by river and flow", sp), x |> mutate(flow = flow) |> group_by(group, river, flow) |> tot())
 }
 # where a visit without the species says little: the groups where it was never caught, at any river size
 for (sp in by_river) {

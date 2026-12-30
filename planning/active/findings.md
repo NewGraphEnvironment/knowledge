@@ -98,10 +98,18 @@ the counts will be described.
 - **Elko Dam.** The 21 Elk visits at km 23 are in the pond above it; the Province's records at the same measures name the dam's
   salvages. On the open river the evidence is 7 visits, 4 with cutthroat, at three places.
 - **Visits with no fished area.** The exploration's "Pine 26 (1)" missed them: with them the Pine is 11 catches in 50 visits above
-  10 m³/s. A rate needs an area and a catch does not, so the log and the page list them beside the counts.
+  10 m³/s (20 in 81 once round 3 added the visits the evidence build drops). A rate needs an area and a catch does not, so the log and the page list them beside the counts.
 - **Bull trout catches count Dolly Varden** where `link` pools them: 270 of 855 up to 1 m³/s, none above 100.
 - **The Elk's lowest 5.7 km** is a connector inside the reservoir on the Kootenay's flow; it is out of the records log.
 - **Three groups "never" showing cutthroat** hold 8 catches above natural barriers, none below one.
+
+## What code-check round 3 changed, 2026-12-30
+
+- **The evidence build drops visits with neither an area nor a time,** so no table made from it can speak for "all visits". The log now
+  takes every visit the export places on the map's rivers above 10 m³/s from `build/sites.rds`, gives each one reason, and stops on one
+  with none: 374 visits, 211 counted for bull trout and 51 for cutthroat. The page's two river tables are that accounting.
+- 66 of the 374 take the flow of the nearest evidence visit on the river, up to 82 km away, so those rows give no flow class.
+- 54 placed visits have no flow at all, 49 of them on unnamed lines and 2 on the Nanika.
 
 ## Issue context
 

@@ -63,7 +63,7 @@ river <- setNames(names(rivers), rivers)
 on_river <- seg$gnis_name %in% names(rivers) & seg$gnis_name == river[as.character(seg$blue_line_key)]
 if (!all(rivers %in% seg$blue_line_key[on_river])) stop("a blue line is not the river named")
 # the rest is Morice Lake and its inlet, the rivers' unnamed tops, and the connector (edge type 1450) that carries a river's name
-# from its mouth to the centreline of the water it joins, on that water's flow: 5.7 km of the Elk's, inside a reservoir
+# from its mouth to the centreline of the water it joins: 5.7 km of the Elk's, inside a reservoir and on the other river's flow
 seg$on_river <- on_river %in% TRUE & seg$edge_type != 1450
 flow <- knw_link_flow(conn, as.numeric(seg$linear_feature_id))
 seg$mad <- flow$mad_pick[match(as.numeric(seg$linear_feature_id), flow$linear_feature_id)]
