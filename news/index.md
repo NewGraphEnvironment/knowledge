@@ -1,5 +1,18 @@
 # Changelog
 
+## knowledge (development version)
+
+- The upper Bulkley low-flow flag is rerun on `wet`’s flow of
+  2026-12-27, which gives a segment measured further down its river its
+  own water balance flow
+  ([\#541](https://github.com/NewGraphEnvironment/knowledge/issues/541)).
+  On the water balance as published, no segment changes class. On the
+  balance scaled to the Bulkley near Houston gauge, two segments (0.9
+  km) are now under the 1 m³/s migration need in a normal September,
+  where they were under it only in a typical one. The routed flow
+  results and the gauge table are unchanged.
+  `research/segment_low_flow.md` has the new table.
+
 ## knowledge 0.24.1
 
 - The review map’s grades cover a fifth watershed group, the Elk River
