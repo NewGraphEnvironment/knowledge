@@ -93,6 +93,16 @@ the counts will be described.
   1996 pp. 22 and 24, Bustard and Schell 2002 p. 128, Hagen 2008 p. 38. Nothing on young of either species in the Pine, Fraser or
   Bridge main stems. Ford et al. 1995 p. 146 calls the Elk "the primary rearing area" of bull trout, but of adults, so it is not used.
 
+## What code-check round 1 changed, 2026-12-30
+
+- **Elko Dam.** The 21 Elk visits at km 23 are in the pond above it; the Province's records at the same measures name the dam's
+  salvages. On the open river the evidence is 7 visits, 4 with cutthroat, at three places.
+- **Visits with no fished area.** The exploration's "Pine 26 (1)" missed them: with them the Pine is 11 catches in 50 visits above
+  10 m³/s. A rate needs an area and a catch does not, so the log and the page list them beside the counts.
+- **Bull trout catches count Dolly Varden** where `link` pools them: 270 of 855 up to 1 m³/s, none above 100.
+- **The Elk's lowest 5.7 km** is a connector inside the reservoir on the Kootenay's flow; it is out of the records log.
+- **Three groups "never" showing cutthroat** hold 8 catches above natural barriers, none below one.
+
 ## Issue context
 
 **If we do it:** the tuned fish habitat definitions for bull trout, chinook, coho, grayling, sockeye, steelhead and westslope cutthroat are drawn on the network link draws, as GeoParquet and PMTiles that a review map reads, first for a few target watershed groups. We can explore them, show them to the people we work with, and learn from what they see. Each species and stage says whether its rule was tuned on fish records or is still link's `default`, and why. When we judge the outputs ready, they are drawn province-wide and a fixed version is released. **If we never do:** the tuned definitions stay in this repo's tables and articles, viewing the habitat they draw needs QGIS, a database and a clone, and errors in them surface only when someone happens to look.

@@ -13,18 +13,18 @@ chinook and coho: their young were caught above the limit on 9 and 15 rivers, an
 of those rivers than of smaller ones. Our electrofishing records cannot say for steelhead. Two reports on
 the Bulkley and Morice rivers can, for those rivers: young steelhead rear in both main stems.
 
-Westslope cutthroat and bull trout were asked about later, for the rivers the review map draws. **Young cutthroat were caught
-on the Elk River at four places where it carries 45 to 55 m³/s.** That contradicts, on one river, the limit of 40 m³/s `link`
-still holds them to outside the review map; elsewhere the limit is untested. Bull trout have no limit. A few in their first
-year were caught on the Elk, on two visits, but reports say the young rear mostly in smaller streams, and our records on the
-map's other unregulated large rivers show few or none.
+Westslope cutthroat and bull trout were asked about later, for the rivers the review map draws. **Young cutthroat were caught on the
+Elk River at four places where it carries 45 to 55 m³/s,** one of them the pond above Elko Dam. That contradicts, on one river, the
+limit of 40 m³/s `link` still holds them to outside the review map; other rivers hardly test it. Bull trout have no limit. Fish in
+their first year were caught on the Elk where it carries 32 to 46 m³/s, and a few of 110 to 132 mm on the Pine, but reports say the
+young rear mostly in smaller streams.
 
 | species | limit (m³/s) | visits above it | caught on | rivers, groups with a catch | do the records support having cleared the limit? |
 |---|---:|---:|---:|---|---|
 | chinook | 100 | 172 | 61 (35 %) | 9 rivers, 8 groups | yes |
 | coho | 40 | 224 | 95 (42 %) | 15 rivers, 13 groups | yes |
 | steelhead | 60 | 177 | 0 | none | our visits do not say; reports say yes for the Bulkley and Morice |
-| westslope cutthroat | 40 | 99 | 9 (9 %) | 1 river, 1 group | not cleared: contradicted on the Elk River, untested elsewhere |
+| westslope cutthroat | 40 | 99 | 9 (9 %) | 1 river, 1 group | not cleared: contradicted on the Elk River, hardly tested elsewhere |
 | bull trout | none | 173 above 100 | 45 (26 %) | 3 rivers, 4 groups; 43 of the 45 on the Iskut | there is no limit |
 
 Visits are to unregulated rivers: no reservoir and no upstream regulation of 10 % or more is recorded for them. A river is
@@ -40,9 +40,9 @@ The first three are the upper ends of ranges in one table of one report (Rebella
 figure with no value stated in the text; coho's and steelhead's name no origin. None came from fish records of ours, and
 the tuning never scored one.
 
-Cutthroat's 40 m³/s has no row in our evidence table and no source we know of. At link 0.121.0 it stands in `default` and
-`default_tuned`, and is open only in `default_tuned_review`, which the review map draws. Bull trout's rearing has no upper
-flow in any of the three.
+Cutthroat's 40 m³/s has no row in our evidence table. `link` took it from bcfishpass's example parameter file, and we do not know
+what it rests on there. At link 0.121.0 it stands in `default` and `default_tuned`, and is open only in `default_tuned_review`, which
+the review map draws. Bull trout's rearing has no upper flow in any of the three.
 
 ## What was counted
 
@@ -153,9 +153,8 @@ stocked fish, so they say nothing about where young steelhead rear.
 
 ## Westslope cutthroat: the Elk River
 
-The review map draws cutthroat in the Elk River group alone, in the southeast of the province. The Elk carries more than 40
-m³/s over its lower 91 km, from near Sparwood down past Fernie to Lake Koocanusa. What visits to the group's larger rivers
-caught:
+The review map draws cutthroat in the Elk River group alone, in the southeast of the province. The Elk carries more than 40 m³/s over
+85 km of its channel, from near Sparwood down past Fernie to Lake Koocanusa. What visits to the group's larger rivers caught:
 
 | river (m³/s) | visits | caught cutthroat | fish measured | under 70 mm | 70–149 mm | longer |
 |---|---:|---:|---:|---:|---:|---:|
@@ -165,75 +164,83 @@ caught:
 | Fording (10) | 4 | 4 | 32 | 6 | 23 | 3 |
 | Wigwam (13–17) | 7 | 4 | 18 | 11 | 7 | 0 |
 
-- **Nearly all the fish measured above 40 m³/s were young.** In the Wigwam, which joins the lower Elk, cutthroat averaged
-  "24.6 (0+), 76.6 (1+), 136.5 (2+), and 184 (3+) mm" (cope_morris2001WigwamRiver, p. 14), so 19 of the 20 fish measured were
-  the size of a two-year-old (2+) or younger.
-- **The 28 visits are few places.** 21 are on one kilometre of river, about 23 km above the mouth, over five years, and
-  caught cutthroat 5 times. The other four catches are at three more places, 26, 50 and 90 km up. Young fish were measured at
-  all four.
-- **Reports agree on where the young are: side channels and margins.** A survey in 2019 found a side channel near Fernie
-  "holding an estimated 200+ juvenile Westslope cutthroat trout and mountain whitefish" (elkriveralliance2020ElkRiver, p.
-  55). A study of the upper Fording says that fry "rear in interstitial shallow margin habitats and side-channels, larger
-  juveniles reside in small pools and riffles" (cope_etal2016UpperFording, p. 211), mostly in tributaries, and that similar
-  patterns have been found in the Elk.
-- **The Province's records name young cutthroat there 14 times above 40 m³/s,** from 2007 to 2020, at 3 places. In 13 of the
-  14 the fish came from a salvage, when crews move fish out of a work site.
+- **Nearly all the fish measured above 40 m³/s were young.** 19 of the 20 were 109 mm or shorter. In the Wigwam, which joins the lower
+  Elk, the few cutthroat aged two and three averaged 136.5 and 184 mm (cope_morris2001WigwamRiver, p. 14).
+- **Most of the 28 visits are in one pond.** 21 are about 23 km above the mouth, in the kilometre above Elko Dam, and caught cutthroat 5
+  times. The dam is small and "impounds approximately a kilometer of the Elk River above its falls" (hagen2008Impactsdam, p. 33).
+- **On the open river the evidence is 7 visits, 4 with cutthroat,** at three places 26, 50 and 90 km up. Young fish were measured at
+  all three.
+- **One report found them in a side channel, another gives the main stem to adults.** In 2019 a side channel near Fernie was "holding an
+  estimated 200+ juvenile Westslope cutthroat trout and mountain whitefish" (elkriveralliance2020ElkRiver, p. 55). A study of the upper
+  Fording describes "tributaries, side-channels and headwater habitats that serve as juvenile nurseries and mainstem river habitats
+  that serve as adult rearing and over-wintering habitats" (cope_etal2016UpperFording, p. 211), and says that similar patterns have been
+  found in the Elk.
+- **The Province's records name young cutthroat there 14 times above 40 m³/s,** from 2007 to 2020, at 3 places. In 13 of the 14 the fish
+  came from a salvage, when crews move fish out of a work site.
 
-**Other rivers above 40 m³/s cannot answer for it.** Cutthroat were caught on none of the other 71 visits. 51 of those are on
-the Slocan, Duncan, Lardeau and Illecillewaet, in three groups where these records hold no cutthroat below a natural barrier.
-The other 20 are on the Kettle and Kootenay, in groups where cutthroat were caught on smaller streams, though in the Kettle's
-on only 4 of 206 visits.
+**Other rivers above 40 m³/s hardly test it.** Cutthroat were caught on none of the other 71 visits. 51 of those are on the Slocan,
+Duncan, Lardeau and Illecillewaet, in three groups where these records hold no cutthroat below a natural barrier. 11 are on the Kettle,
+in a group where cutthroat were caught on only 4 of 206 visits to smaller streams. The other 9 are on the Kootenay, in two groups where
+they were caught on 106 of 267, so those visits could have shown them and did not.
 
-**What that says of the limit.** The test set for the first three species asked for catches on 10 visits, 5 rivers and 3
-groups before the records support clearing a limit. Cutthroat, with 9 visits on one river, do not meet it. Read to the
-letter, that test would even count the records as speaking against, because 39 visits in 4 groups that hold cutthroat caught
-none. We do not read it that way: 19 of the 39 are on the Elk, where a third of the visits did catch them. The limit says no
-rearing at all above 40 m³/s, and the Elk contradicts it.
+**What that says of the limit.** The test set for the first three species asked for catches on 10 visits, 5 rivers and 3 groups before
+the records support clearing a limit. Cutthroat, with 9 visits on one river, do not meet it. Read to the letter, that test would even
+count the records as speaking against, because 39 visits in 4 groups that hold cutthroat caught none. We do not read it that way: 19 of
+the 39 are on the Elk, where a third of the visits did catch them. The limit says no rearing at all above 40 m³/s, and the Elk
+contradicts it.
 
 ## Bull trout: the map's large rivers
 
-The map draws bull trout in all five of its groups. By river, for the ones carrying more than 10 m³/s:
+The map draws bull trout in all five of its groups. By river, for the ones carrying more than 10 m³/s. The last column holds the visits
+the counts above leave out because no fished area, or one outside 10 to 10,000 m², was recorded: they cannot give a rate, but a catch on
+one is still a catch.
 
-| river (m³/s) | group | visits | caught bull trout | fish measured | under 70 mm | 70–149 mm | longer |
-|---|---|---:|---:|---:|---:|---:|---:|
-| **Elk (32–55)** | Elk River | 30 | 5 | 15 | 9 | 1 | 5 |
-| Elk (10–19) | Elk River | 10 | 3 | 4 | 2 | 0 | 2 |
-| Fording (10) | Elk River | 4 | 2 | 14 | 9 | 3 | 2 |
-| Wigwam (13–17) | Elk River | 7 | 7 | 200 | 170 | 28 | 2 |
-| **Pine (33–94)** | Pine | 24 | 1 | 0 | | | |
-| Pine (15–30) | Pine | 10 | 1 | 1 | 0 | 1 | 0 |
-| Sukunka (46) | Pine | 2 | 0 | | | | |
-| Bulkley (15) | Bulkley | 1 | 0 | | | | |
-| **Bridge (42–101), regulated** | Seton | 115 | 18 | 36 | 14 | 7 | 15 |
-| Seton (17–34), regulated | Seton | 8 | 0 | | | | |
+| river (m³/s) | group | visits | caught bull trout | fish measured | under 70 mm | 70–149 mm | longer | left-out visits (caught) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **Elk (32–55)** | Elk River | 30 | 5 | 15 | 9 | 1 | 5 | 6 (1) |
+| Elk (10–19) | Elk River | 10 | 3 | 4 | 2 | 0 | 2 | 4 (1) |
+| Fording (10) | Elk River | 4 | 2 | 14 | 9 | 3 | 2 | 0 |
+| Wigwam (13–17) | Elk River | 7 | 7 | 200 | 170 | 28 | 2 | 0 |
+| **Pine (181)** | Pine | 0 | | | | | | 1 (1) |
+| **Pine (33–94)** | Pine | 24 | 1 | 0 | | | | 9 (2) |
+| Pine (15–30) | Pine | 10 | 1 | 1 | 0 | 1 | 0 | 6 (6) |
+| Sukunka (46–48) | Pine | 2 | 0 | | | | | 3 (0) |
+| Burnt (14) | Pine | 0 | | | | | | 1 (1) |
+| Bulkley (15) | Bulkley | 1 | 0 | | | | | 3 (0) |
+| **Morice (97)** | Morice | 0 | | | | | | 1 (0) |
+| **Bridge (42–103), regulated** | Seton | 115 | 18 | 36 | 14 | 7 | 15 | 17 (0) |
+| Seton (17–34), regulated | Seton | 8 | 0 | | | | | 0 |
+| **Fraser (1,667), regulated** | Seton | 0 | | | | | | 1 (0) |
 
-There is no visit on the Morice, on the Fraser in the Seton group, or on the Bulkley below the Morice's mouth.
+There is no visit at all to the Bulkley below the Morice's mouth.
 
-- **Some of the Elk's were in their first year.** By the end of their first summer "most populations reach a mean size of
-  about 60-70 mm" (mcphail_baxter1996reviewbull, p. 15), and 9 of the 15 measured were under 70 mm. All 9 come from two
-  visits in 2010, about 90 and 108 km above the mouth, where the river carries 46 and 32 m³/s. Further down, at 55 m³/s, 21
-  visits to one kilometre caught bull trout once, and the five measured were 282 mm or longer.
-- **On the Bridge the flow is not the one shown.** Dams hold it back, and the model gives the natural flow. The 14 fish under
-  70 mm were caught in a channel of that size, at a flow the model does not know.
-- **Reports put the young mostly in smaller streams.** "Typically, juvenile bull trout rear in small streams for at least two
-  years (and often longer) before migrating to mainstem rivers and their larger tributaries." (mcphail_baxter1996reviewbull,
-  p. 13). In the Morice watershed they were found "in low densities in stream sections below bull trout spawning areas in
-  Morice tributaries" (bustard_schell2002ConservingMorice, p. 105). Of the Elk near Lake Koocanusa: "The lower Elk River is
-  likely not an important spawning and rearing stream for bull trout, given its size and proximity to the reservoir"
-  (hagen2008Impactsdam, p. 33).
-- **The Province's records do not say.** They hold bull trout on all four main stems read, the Elk, Pine, Bulkley and Morice,
-  and not one gives a life stage.
+- **Some of the Elk's were in their first year.** By the end of their first summer "most populations reach a mean size of about
+  60-70 mm" (mcphail_baxter1996reviewbull, p. 15). On two visits in 2010, about 90 and 108 km above the mouth, where the river carries 46
+  and 32 m³/s, 9 of the 10 fish measured were under 70 mm. In the pond above Elko Dam 21 visits caught bull trout once, and the five
+  measured were 282 mm or longer.
+- **The Pine holds bull trout, few of them measured as young.** All its visits together caught them on 11 of 50. Of the nine fish measured
+  three were 110 to 132 mm and the rest 300 mm or longer. On the Burnt, a smaller river of the group, five were 101 to 119 mm.
+- **On the Bridge the flow is not the one shown.** Dams hold it back, and the model gives the natural flow. The 14 fish under 70 mm
+  were caught in a channel of that size, at a flow the model does not know.
+- **Reports put the young mostly in smaller streams.** "Typically, juvenile bull trout rear in small streams for at least two years (and
+  often longer) before migrating to mainstem rivers and their larger tributaries." (mcphail_baxter1996reviewbull, p. 13). In the Morice
+  watershed they were found "in low densities in stream sections below bull trout spawning areas in Morice tributaries"
+  (bustard_schell2002ConservingMorice, p. 105). Of the Elk near Lake Koocanusa: "The lower Elk River is likely not an important spawning and
+  rearing stream for bull trout, given its size and proximity to the reservoir" (hagen2008Impactsdam, p. 33).
+- **The Province's records do not say.** They hold bull trout on all four main stems read, the Elk, Pine, Bulkley and Morice, and
+  not one gives a life stage.
 
-**Across the province, the catches on the largest rivers are nearly all on one river.** Share of visits that caught bull
-trout, by river size: 8.4 % of 10,153 up to 1 m³/s, 27.8 % of 2,486 at 1–10, 17.5 % of 481 at 10–30, 18.6 % of 371 at 30–100,
-2 of 57 at 100–200 and 43 of 116 above 200. All 43 above 200 are on the Iskut. Of the 45 visits above 100 m³/s that caught
-bull trout, one measured a fish (77 mm). So the records show bull trout along the Iskut's margins, not what they do on large
-rivers in general, and we give no ratio.
+**Across the province, the catches on the largest rivers are nearly all on one river.** Share of visits that caught bull trout, by river
+size: 8.4 % of 10,153 up to 1 m³/s, 27.8 % of 2,486 at 1–10, 17.5 % of 481 at 10–30, 18.6 % of 371 at 30–100, 2 of 57 at 100–200 and 43 of
+116 above 200. As in the tuning, a catch counts Dolly Varden, or a char recorded as either, where `link` pools them with bull trout. That
+matters only on small streams: 270 of the 855 catches up to 1 m³/s recorded no bull trout, and none above 100 m³/s. All 43 above 200 m³/s
+are on the Iskut. Of the 45 visits above 100 m³/s that caught bull trout, one measured a fish (77 mm). So the records show bull trout
+along the Iskut's margins, not what they do on large rivers in general, and we give no ratio.
 
-**What was searched.** For both species the report stores `westslope_cutthroat`, `bull_trout`, `habitat_modelling`, `pine`
-and `fraser` were searched, by question and by scanning for passages that name the Elk, Pine, Bulkley, Morice, Fraser or
-Bridge river with one of the species and a young stage. We found nothing there on young of either species in the main stems
-of the Pine, Fraser or Bridge.
+**How this was read, and searched.** These counts were known before it was written down how they would be read, as for the first three
+species. For both species the report stores `westslope_cutthroat`, `bull_trout`, `habitat_modelling`, `pine` and `fraser` were searched, by
+question and by scanning for passages that name the Elk, Pine, Bulkley, Morice, Fraser or Bridge river with one of the species and a young
+stage. We found nothing there on young of either species in the main stems of the Pine, Fraser or Bridge.
 
 ## What we recommend
 
@@ -243,12 +250,12 @@ of the Pine, Fraser or Bridge.
   in side channels, so the line drawn along the main channel stands for the river, not for where in it they are.
 - **Steelhead: leave the limit cleared; on the Bulkley and Morice the reports support it.** On other large rivers the map
   should say that our records neither support nor oppose rearing there.
-- **Westslope cutthroat: the 40 m³/s limit is contradicted on the Elk River and untested elsewhere.** Whether to open it is
-  `link`'s decision. The map can say that young cutthroat are caught along the margins of the Elk River where it carries 45
-  to 55 m³/s, at four places, and that our records do not say for other rivers that size.
-- **Bull trout: no limit to judge.** The map can say that a few bull trout in their first year have been caught on the Elk
-  River, that reports put most of the young in smaller streams, and that our records say little of the Pine and nothing of
-  the Morice, the Fraser or the lower Bulkley.
+- **Westslope cutthroat: the 40 m³/s limit is contradicted on the Elk River and hardly tested elsewhere.** Whether to open it is `link`'s
+  decision. The map can say that young cutthroat are caught along the margins of the Elk River where it carries 45 to 55 m³/s, at four
+  places, one of them the pond above Elko Dam, and that our records hardly test other rivers that size.
+- **Bull trout: no limit to judge.** The map can say that bull trout in their first year have been caught on the Elk River where it carries
+  32 to 46 m³/s, that a few of 110 to 132 mm have been caught on the Pine, that reports put most of the young in smaller streams, and that
+  our records hold one visit each to the Morice and the Fraser in the Seton group and none to the lower Bulkley.
 - **At the next retune, an upper limit cannot be scored as the tuning stands.** Three things are in the way. The tuning
   leaves out rivers mapped as polygons, which is every unregulated visit above the limits. Its rules have a lower size limit
   and no upper one. And steelhead have no catch on an unregulated river above 60 m³/s to score. The first two can be changed
@@ -262,8 +269,11 @@ of the Pine, Fraser or Bridge.
 - **Regulated rivers are out of the answer.** Above the limits they hold 673 chinook visits (537 with a catch, 486 of them
   from one year on the Nechako River), 575 coho visits (185) and 223 steelhead visits (105, all on the Bridge River below its
   dam). They show young of all three species living in channels of that size, at a flow the model does not know. Above 40
-  m³/s they hold 693 cutthroat visits, none with a catch, and above 100 m³/s 1,479 bull trout visits (210, of them 160 on the
-  Columbia River in the Revelstoke group), where 627 of the 661 fish measured were 150 mm or longer.
+  m³/s they hold 693 cutthroat visits, none with a catch, and above 100 m³/s 1,479 bull trout visits, 210 with
+  a catch, 160 of those on the Columbia River in the Revelstoke group. Of the 661 bull trout measured on them 627 were 150 mm or longer,
+  and the 14 under 70 mm were all on the Bridge.
+- **The Elk is counted as unregulated.** The dam records behind that flag record no reservoir at Elko Dam, but the 21 visits just above
+  it are to a pond.
 - **Visits with no fished area are left out:** 24 above chinook's limit, 46 above coho's and 40 above steelhead's. They
   caught chinook 9 times, coho 18 times and steelhead never, so leaving them out hides nothing. For cutthroat it is 24
   visits, one of them a catch on the Elk, and for bull trout above 100 m³/s 35, with 3 catches.
@@ -277,6 +287,7 @@ of the Pine, Fraser or Bridge.
   stream, up to 189 m away, so a few could be from a creek at its mouth. On the checked visits alone chinook were caught on 7
   of 14, on 4 rivers, and coho on 34 of 43, on 8. For cutthroat the code names the river on 19 of the 99 visits above 40
   m³/s, 7 of the 9 catches among them. For bull trout above 100 m³/s it does on 16 of 173, none of them a catch.
-- **Two flow loads.** The visits carry the flow of the published evidence build; the two rivers' ranges were read from the
-  database's load of 2026-12-27. No limit falls inside either river's range near a record.
+- **Two flow loads.** The visits carry the flow of the published evidence build; the ranges along the Bulkley, Morice, Elk and Pine
+  were read from the database's load of 2026-12-27. No limit falls inside a river's range near a record: the Elk crosses
+  cutthroat's 40 m³/s in one step, from 36 to 46.
   

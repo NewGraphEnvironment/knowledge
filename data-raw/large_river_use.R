@@ -11,8 +11,8 @@
 #   lifted: edge types 1000, 1100, 2000, 2300, 1250 and 1350, not in a lake or wetland, 10 to 10,000 m2 fished, in the
 #   species' range, not blocked, no natural barrier to it downstream. Edge type 1450 stays out: a connector inside a river
 #   polygon carries its tributary's flow. Regulated visits are counted apart and never modelled: the flow is natural flow.
-# CAUGHT is the tuning's own response. For bull trout it counts Dolly Varden (DV) in the groups where link pools the two, so the log
-#   says how many catches recorded no bull trout, by class. The records script reads each code apart.
+# CAUGHT is the tuning's own response. For bull trout it counts every char code but SLV in the groups where link pools
+#   Dolly Varden into bull trout, so the log says how many catches recorded no bull trout, by class. Lengths are of BT alone. The records script reads each code apart.
 # CLASSES of `mad_pick`, upper-inclusive as link's limit is: up to 1, 1-10, 10-30, 30 to the limit, the limit to twice it,
 #   above twice it. Coho's 30-40 joins 10-30 where it falls under the floor. Bull trout has no limit: 30-100, 100-200 and
 #   above 200, and nothing is split.
@@ -402,7 +402,7 @@ for (sp in names(limits)) {
 }
 bt <- pops$BT |> filter(U == 1L) |>
   mutate(named = vapply(strsplit(species_caught, "[^A-Za-z0-9/]+"), function(x) "BT" %in% x, TRUE))
-block("BT: catches by class that recorded no bull trout, only fish link pools with them (Dolly Varden)",
+block("BT: catches by class that recorded no bull trout, only Dolly Varden or a char recorded as either (link pools them)",
       bt |> group_by(regulated, class = cls) |> summarise(caught = n(), no_bull_trout_code = sum(!named), .groups = "drop"))
 # the visits the area range alone leaves out, through the same steps: their area is set only to pass the range
 no_area <- vl[is.na(vl$area_m2) | vl$area_m2 < area_range[1] | vl$area_m2 > area_range[2], ]
