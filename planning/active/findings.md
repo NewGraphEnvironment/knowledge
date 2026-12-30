@@ -102,3 +102,23 @@ limit other than 15 %, shows occupancy near zero below it, or adds sightings abo
 
 **An error that cost a retry:** a helper named `c` in a one-line command met the shell's alias for the clipboard and hung for
 two minutes; helpers go in script files.
+
+## Phase 2: each new or changed row read again for its meaning (2026-12-29)
+
+Against the PDF's text, and a render where a figure, table or sign mattered; an abstract row against CrossRef's abstract.
+
+| row | checked | verdict |
+|---|---|---|
+| 1333, 1334 | pp. 2-4, 7, 10 and the abstract: which variables were measured, 26 of 56 sites, how sites were picked | stands; no range is printed, so none is given |
+| 1335 | Table 4 and Figs. 2 and 3 in renders; pp. 18, 20, 23, 26 | stands; the profile slopes and the field estimates disagree, and the note says so |
+| 1336, 1339, 1340 | p. 5: the three criteria and the reasons for them; S3 p. 1 | stands; the same cuts as rows 95, 122 and 107, so not independent |
+| 1337 | Table 1, p. 9 | stands; patch means of reaches already cut at 15 % |
+| 1338 | Table 3 in a render (the minus sign), Fig. 2e in a render | stands |
+| 1341 | p. 473 and Fig. 3 in a render: the branch is 124 reaches | stands; the text prints 54 %, the figure 59 % |
+| 1342 | Fig. 2 in a render; p. 466 | stands; the 2 m screen is Dunham and Rieman's, not a finding |
+| 1343, 1344 | Table 1 in a render, study by study | stands; Rich et al. is coded as no relation with size, against its own odds ratio (row 1315) |
+| 1345, 1346 | the abstract | stands; signs only |
+| 98, 116 | Ziller's Figs. 2 and 3 in renders, p. 20 | stand; notes extended |
+| 99 | Al-Chokhachy's Table 1; the original was not had | stands; note extended |
+| 547 | Parkinson and Haas, whole | stands as the review's; note says the original gives no such limit |
+| 124, 482, 486 | the rows they name | notes brought level |

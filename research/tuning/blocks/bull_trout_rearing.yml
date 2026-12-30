@@ -1,13 +1,13 @@
 # The hand-written block of research/tuning/bull_trout_rearing.md. Every prose field is a block scalar; a number in it
 # is a placeholder, {expression}, over the facts (R, evaluated by R/tuning_report.R); every expectation must return
 # one TRUE or the generator stops. Each literature row cited was read against its PDF on 2026-12-15 (#413) and again on 2026-12-28 (#544; row 124
-# records a search that found no value and has no PDF).
+# records a search that found no value and has no PDF); row 1335, the study behind row 98, on 2026-12-29 (#547).
 key: |-
   BT_rear
 title: |-
   Bull trout rearing: the tuned rule beside link's `default`
 issues: |-
-  #28, #57, #65, #73, #120, #145, #211, #232, #413, #544; the record of #57 and #73 is archived at `planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md`
+  #28, #57, #65, #73, #120, #145, #211, #232, #413, #544, #547; the record of #57 and #73 is archived at `planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md`
 walk: |-
   link draws bull trout rearing where a stream is at least {num(facts$default$size_min)} m wide and no steeper than
   {pct(facts$default$grad_max)}, with no allowance for small streams near a river. We asked which rule of stream size,
@@ -27,7 +27,8 @@ prior: |-
   al. ({yr(95)}) trim reaches steeper than {facts$lit$r95$value_max} % from their model of bull trout and cutthroat natal
   habitat, because the species were rarely found there ({lrow(95)}); Trotter ({yr(98)}) read reach gradients up to
   {facts$lit$r98$value_max} % for the last-fish reaches of four Oregon headwater streams where bull trout were the
-  uppermost fish, a place he expects resident fish ({lrow(98)}); and Bustard and Schell ({yr(190)}) found juveniles
+  uppermost fish, a place he expects resident fish ({lrow(98)}), though the study he read them from puts the sections
+  where it caught bull trout at {facts$lit$r1335$value_min} to {facts$lit$r1335$value_max} % by eye ({lrow(1335)}); and Bustard and Schell ({yr(190)}) found juveniles
   rearing at {facts$lit$r190$value_min} to {facts$lit$r190$value_max} % across the Morice's Thautil River and Gosnell
   Creek ({lrow(190)}). Not every source points that way: two papers read Idaho's bull trout as rare or absent on reaches
   steeper than about link's limit, and one fitted curve nears zero there (`research/habitat_literature.md`, "Bull trout rearing's baselines"). On size, Isaak et al. also trim streams whose summer flow approximates a wetted width of
@@ -85,7 +86,7 @@ literature:
     value_min: ""
     value_max: "22.5"
     unit: "percent"
-    md5: "eb49b6756aebe0b8a5077f5dbbd0a98c"
+    md5: "04469352ed75ed950b18a7d5d6038d4d"
   - row: "190"
     citation_key: "bustard_schell2002ConservingMorice"
     page: "106"
@@ -125,7 +126,17 @@ literature:
     value_min: ""
     value_max: ""
     unit: ""
-    md5: "15ad08180e635abb2154406281b441e3"
+    md5: "72df54fcb4f11f9fa4e4e91a5e896e57"
+  - row: "1335"
+    citation_key: "ziller1992DistributionRelative"  # gitleaks:allow
+    page: "26"
+    variable: "gradient"
+    parameter: "rear_gradient_max"
+    bound: "range"
+    value_min: "2"
+    value_max: "5"
+    unit: "percent"
+    md5: "78dae4f2e1bf4619ae5674e8a476956b"
 allow:
   - text: "planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md"
     why: "the archived record's path, which carries its date and issue"

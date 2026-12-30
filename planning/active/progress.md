@@ -109,3 +109,12 @@ built on 2026-12-30 by the plan session: PLAN-GATE pass 547-bull-trout-rearing-r
 - Next, Phase 3: the edits are drafted and not applied, in the ignored `data/rag/issue547/`: run `python3 ph3.py` once from the repo
   root (it stops if a passage has moved), then `Rscript blk.R` (sets the page block's row md5s), then `KEYS=BT_rear Rscript
   data-raw/tuning_reports.R`, all in one commit; then `scripts/0280` again. The gate takes about 5 minutes
+
+## Phase 3, 2026-12-29
+
+- The register's notes, `research/habitat_literature.md` and the bull trout rearing page say what the new sources say; no value,
+  source or standing in the register moved
+- Every new or changed row read again (verdicts in findings.md); `scripts/0280` passes on the whole table after the edits
+- The secrets hook read the citation key `ziller1992DistributionRelative` in the page's block as a key; that one line carries
+  the hook's own allow comment
+- Next: the store update, then `main`, the suite, lintr and the branch review

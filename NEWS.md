@@ -1,3 +1,7 @@
+# knowledge (development version)
+
+* The starting values for bull trout rearing are read against five more sources (#547), and none of them moves. No source gives a limit on channel width or mean annual discharge, so those two stay placeholders. On gradient the studies still split: at 56 tributary sites in British Columbia bull trout followed temperature and not gradient or width (Parkinson and Haas 1996), while in Alberta's Kakwa River they were found less often on steeper reaches (Ripley et al. 2005). The 15 % limit we propose to `link` was still in use by its authors in 2022, on the same stream network, so it gains no second source. The evidence table has 14 more rows.
+
 # knowledge 0.24.1
 
 * The review map's grades cover a fifth watershed group, the Elk River (#301), where `link` models westslope cutthroat. Bull trout is graded there, 4,308 km for rearing and 3,221 km for spawning, and no species, stage and group moves by more than 0.016 in its mean grade from the published ones. All 902,391 rows of the first four groups are unchanged. `link` draws the published westslope cutthroat rearing rule there so it can be looked at beside its `default`: it rests on six groups, too few to call tuned, and its grades stay withheld, because its curve predicts no better than no rule does. `scripts/0326-review-grade.R` now takes such a rule where `link` draws it whole, and a group where a species reaches nothing (grayling in the Elk River). `research/review_grades.md` has the new tables. No published definition or grade changes.

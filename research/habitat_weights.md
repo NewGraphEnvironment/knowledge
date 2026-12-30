@@ -15,7 +15,7 @@ by:**
   log against the figures below, which are all on the 2026-10-02 build and so are not the published network's;
 - literature rows 482–489 of `data/literature_evidence.csv` (data row N is file line N + 1), gated by
   `scripts/logs/habitat/20261201_literature_verify.csv`; none of their values has changed since 2026-10-02 (the
-  notes of rows 482, 486 and 487 were revised on 2026-12-28, #544). `0280` gates the
+  notes of rows 482, 486 and 487 were revised on 2026-12-28, #544, and the first two again on 2026-12-29, #547). `0280` gates the
   rows, not this file's prose.
 
 **Status:** candidate weight drafted; nothing applied in link. **Superseded for the weight by #57**
@@ -87,10 +87,11 @@ or on a fishless stream, but the analysis does not show which.
      - a macroreach model that did not select gradient (Porter et al. 2008).
    - None of these is a graded reach-scale occupancy curve. #544 later read one: Mochnacz 2021, for one Northwest
      Territories watershed, where juvenile occupancy peaks near 5 % and nears zero at 10 %, where its author says the
-     models did poorly (row 1332); a later model in the same thesis does not keep gradient (row 1327). Four more papers tested reach gradient and
-     split: bull trout were found less often on steeper reaches in Montana (Rich et al. 2003, row 1313) and Glacier
-     National Park (D'Angelo and Muhlfeld 2011, row 1325), and gradient made no difference in the Boise basin (Rieman and
-     McIntyre 1995, row 1318, and Dunham and Rieman 1999, row 1316, which includes the first's patches).
+     models did poorly (row 1332); a later model in the same thesis does not keep gradient (row 1327). Six more papers, two of them read for #547, tested reach gradient and
+     split: bull trout were found less often on steeper reaches in Montana (Rich et al. 2003, row 1313), Glacier
+     National Park (D'Angelo and Muhlfeld 2011, row 1325) and Alberta's Kakwa River (Ripley et al. 2005, row 1345, its abstract
+     alone), and gradient made no difference in the Boise basin (Rieman and McIntyre 1995, row 1318, and Dunham and Rieman
+     1999, row 1316, which includes the first's patches) or at 56 BC sites (Parkinson and Haas 1996, row 1333).
    - Porter's watershed model has a positive elevation term, at watershed scale. Here elevation acts
      with opposite signs in different groups of WSGs (below), so no single provincial elevation term
      is expected.

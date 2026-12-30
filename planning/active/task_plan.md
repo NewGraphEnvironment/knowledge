@@ -85,28 +85,28 @@ not put to the owner:
   page made again (review)
 - [x] `scripts/0280` over the whole table, with the OCR cache copied in first; its three logs committed under
   `scripts/logs/habitat/`
-- [ ] Every new or changed row read again for meaning, not only its quote, against its PDF (an abstract row against the
+- [x] Every new or changed row read again for meaning, not only its quote, against its PDF (an abstract row against the
   stored abstract), with a verdict per row in a findings.md table (review)
 
 ## Phase 3: The register and the write-up
 
-- [ ] `inst/method/baselines.csv`, bull trout's three rearing rows: revise the notes with what the new rows say for and
+- [x] `inst/method/baselines.csv`, bull trout's three rearing rows: revise the notes with what the new rows say for and
   against, and the sources where a new row bears on the value. A value or a standing changes only on the owner's answer
-- [ ] `tests/testthat/test-baselines-register.R` passes as it is. Change it only if a row's standing or source form needs a
+- [x] `tests/testthat/test-baselines-register.R` passes as it is. Change it only if a row's standing or source form needs a
   case it lacks, and then restore the bug to show the new case fails
-- [ ] `research/habitat_literature.md`: "Bull trout rearing's baselines" (table, gradient, size, rows checked) and "Bull
+- [x] `research/habitat_literature.md`: "Bull trout rearing's baselines" (table, gradient, size, rows checked) and "Bull
   trout: what the literature does and does not give", revised in place rather than added to, since #553 shortens this
   file next; the sources read and giving nothing, and those not read, named in one or two sentences; header date, issue
   and row count
-- [ ] The other places the new rows reach: `research/habitat_weights.md` (its list of papers that tested reach gradient, and
+- [x] The other places the new rows reach: `research/habitat_weights.md` (its list of papers that tested reach gradient, and
   its sentence near the top on when the notes of rows 482 and 486 were last revised),
   the row counts in `research/flow_requirements.md` and `research/thermal_requirements.md`, `research/README.md`'s row,
   and `research/baseline_anchoring.md` only if a baseline value changes
-- [ ] One commit (review): row 124's search note and any correction to another pinned row; the register;
+- [x] One commit (review): row 124's search note and any correction to another pinned row; the register;
   `research/tuning/blocks/bull_trout_rearing.yml` (its prior and "left open" read against the new rows, the changed rows'
   md5s, its "read against its PDF" date, #547 in `issues`); and the page from `KEYS=BT_rear Rscript
   data-raw/tuning_reports.R`, which prints and pins them
-- [ ] `scripts/0280` once more, since rows changed here and the research files it quotes from may have
+- [x] `scripts/0280` once more, since rows changed here and the research files it quotes from may have
 
 ## Phase 4: Store, checks and close
 
@@ -118,7 +118,7 @@ not put to the owner:
   branch wrote (search the notes, the register and `research/` for the old ones: no test sees a wrong number in a note),
   run `scripts/0280` over the merged table and commit its logs, then the register's test and the page again. If #464
   merged first, generate the page again (review)
-- [ ] NEWS bullet under a new development heading (the file opens on a release now); `Bump: patch` in the pull request body
+- [x] NEWS bullet under a new development heading (the file opens on a release now); `Bump: patch` in the pull request body
 - [ ] #139's member row for #544 names #547 as the seven sources left: say what they gave
 
 ## Owed at the end (reported, done after merge)
