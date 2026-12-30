@@ -1,5 +1,22 @@
 # Changelog
 
+## knowledge (development version)
+
+- The review map’s grades cover a fifth watershed group, the Elk River
+  ([\#301](https://github.com/NewGraphEnvironment/knowledge/issues/301)),
+  where `link` models westslope cutthroat. Bull trout is graded there,
+  4,308 km for rearing and 3,221 km for spawning, and no species, stage
+  and group moves by more than 0.016 in its mean grade from the
+  published ones. All 902,391 rows of the first four groups are
+  unchanged. `link` draws the published westslope cutthroat rearing rule
+  there so it can be looked at beside its `default`: it rests on six
+  groups, too few to call tuned, and its grades stay withheld, because
+  its curve predicts no better than no rule does.
+  `scripts/0326-review-grade.R` now takes such a rule where `link` draws
+  it whole, and a group where a species reaches nothing (grayling in the
+  Elk River). `research/review_grades.md` has the new tables. No
+  published definition or grade changes.
+
 ## knowledge 0.24.0
 
 - The tuning can now be run on the visits `link`‘s access lets in
