@@ -1,3 +1,7 @@
+# knowledge (development version)
+
+* `research/large_rivers.md` now says where young westslope cutthroat and bull trout are caught on the large rivers the review map draws (#564). Cutthroat were caught on 9 of 28 electrofishing visits to the Elk River where it carries 45 to 55 m³/s, at four places, nearly all of the measured fish young. That contradicts, on one river, the 40 m³/s mean annual discharge at which `link` stops cutthroat rearing outside the review map; no other river that size could test it. Bull trout, which have no upper limit, were caught in their first year on two visits to the Elk; reports put most of their young in smaller streams, and the map's other unregulated large rivers show few or none. `data/large_river_use.csv` gains both species, and its rows for chinook, coho and steelhead are unchanged. No published definition or grade changes.
+
 # knowledge 0.24.2
 
 * The upper Bulkley low-flow flag is rerun on `wet`'s flow of 2026-12-27, which gives a segment measured further down its river its own water balance flow (#541). On the water balance as published, no segment changes class. On the balance scaled to the Bulkley near Houston gauge, two segments (0.9 km) are now under the 1 m³/s migration need in a normal September, where they were under it only in a typical one. The routed flow results and the gauge table are unchanged. `research/segment_low_flow.md` has the new table.

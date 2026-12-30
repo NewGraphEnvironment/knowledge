@@ -1,0 +1,588 @@
+Catches on large rivers by river size, knowledge#549 and knowledge#564, knowledge ad212c40. Evidence md5 c746c582 6a2e28f1 2e0f0f41, fish.rds md5 8cf27351, ages md5 31310857.
+
+## CH: population funnel, and its visits on unregulated rivers above 100 m3/s (link's limit)
+                                step visits caught above_unregulated above_unregulated_caught
+               in range, not blocked  24908   1244               198                       72
+ + stream or river-polygon edge type  23212   1167               196                       70
+          + not in a lake or wetland  22913   1164               196                       70
+     + no natural barrier downstream  11085   1122               196                       70
+         + a fished area is recorded  10411   1045               172                       61
+          + fished area 10-10,000 m2  10217   1041               172                       61
+
+## CH: the unregulated visits above 100 m3/s that the last two steps leave out, by river
+              why group                river visits caught     years area_min area_max
+ no area recorded  KITL        Kitlope River      1      1 2008-2008       NA       NA
+ no area recorded  LILL       Lillooet River      1      0 2008-2008       NA       NA
+ no area recorded  LISR          Iskut River     19      6 2010-2010       NA       NA
+ no area recorded  OWIK       Machmell River      1      0 2007-2007       NA       NA
+ no area recorded  UFRA         Fraser River      1      1 2008-2008       NA       NA
+ no area recorded  UNTH North Thompson River      1      1 2009-2009       NA       NA
+
+## CO: population funnel, and its visits on unregulated rivers above 40 m3/s (link's limit)
+                                step visits caught above_unregulated above_unregulated_caught
+               in range, not blocked  19951   2562               275                      115
+ + stream or river-polygon edge type  18778   2399               272                      113
+          + not in a lake or wetland  18592   2383               272                      113
+     + no natural barrier downstream   8865   2147               270                      113
+         + a fished area is recorded   8298   1943               224                       95
+          + fished area 10-10,000 m2   8136   1904               224                       95
+
+## CO: the unregulated visits above 40 m3/s that the last two steps leave out, by river
+              why group                river visits caught     years area_min area_max
+ no area recorded  BELA    Bella Coola River      5      5 2010-2011       NA       NA
+ no area recorded  CARR        Cariboo River      1      0 2010-2010       NA       NA
+ no area recorded  CHWK         Vedder River      2      2 2012-2012       NA       NA
+ no area recorded  FRCN     Coquihalla River      1      1 2007-2007       NA       NA
+ no area recorded  KITL        Kitlope River      1      1 2008-2008       NA       NA
+ no area recorded  KLIN     Klinaklini River      1      0 2000-2000       NA       NA
+ no area recorded  LILL       Lillooet River      1      0 2008-2008       NA       NA
+ no area recorded  LISR          Craig River      1      1 2010-2010       NA       NA
+ no area recorded  LISR          Iskut River     19      4 2010-2010       NA       NA
+ no area recorded  LSKE     Exchamsiks River      1      1 2008-2008       NA       NA
+ no area recorded  MORR         Morice River      1      0 2011-2011       NA       NA
+ no area recorded  OWIK       Machmell River      7      0 2007-2007       NA       NA
+ no area recorded  SQAM       Squamish River      1      0 2008-2008       NA       NA
+ no area recorded  TOBA           Toba River      3      2 2014-2014       NA       NA
+ no area recorded  UNTH North Thompson River      1      1 2009-2009       NA       NA
+
+## ST: population funnel, and its visits on unregulated rivers above 60 m3/s (link's limit)
+                                step visits caught above_unregulated above_unregulated_caught
+               in range, not blocked  16022    296               219                        0
+ + stream or river-polygon edge type  15060    294               217                        0
+          + not in a lake or wetland  14928    294               217                        0
+     + no natural barrier downstream   8006    261               217                        0
+         + a fished area is recorded   7466    247               177                        0
+          + fished area 10-10,000 m2   7312    246               177                        0
+
+## ST: the unregulated visits above 60 m3/s that the last two steps leave out, by river
+              why group             river visits caught     years area_min area_max
+ no area recorded  BELA Bella Coola River      5      0 2010-2011       NA       NA
+ no area recorded  KITL     Kitlope River      1      0 2008-2008       NA       NA
+ no area recorded  LILL    Lillooet River      1      0 2008-2008       NA       NA
+ no area recorded  LISR       Craig River      1      0 2010-2010       NA       NA
+ no area recorded  LISR       Iskut River     19      0 2010-2010       NA       NA
+ no area recorded  LSKE  Exchamsiks River      1      0 2008-2008       NA       NA
+ no area recorded  MORR      Morice River      1      0 2011-2011       NA       NA
+ no area recorded  OWIK    Machmell River      7      0 2007-2007       NA       NA
+ no area recorded  SQAM    Squamish River      1      0 2008-2008       NA       NA
+ no area recorded  TOBA        Toba River      3      0 2014-2014       NA       NA
+
+## WCT: population funnel, and its visits on unregulated rivers above 40 m3/s (link's limit)
+                                step visits caught above_unregulated above_unregulated_caught
+               in range, not blocked   8795   1414               348                       10
+ + stream or river-polygon edge type   8205   1382               333                       10
+          + not in a lake or wetland   8188   1380               333                       10
+     + no natural barrier downstream   3941    705               330                       10
+         + a fished area is recorded   3704    668               306                        9
+          + fished area 10-10,000 m2   2920    660                99                        9
+
+## WCT: the unregulated visits above 40 m3/s that the last two steps leave out, by river
+              why group          river visits caught     years area_min area_max
+ no area recorded  ELKR      Elk River      2      1 2012-2019       NA       NA
+ no area recorded  KOTR Kootenay River      2      0 2015-2015       NA       NA
+ no area recorded  SLOC   Slocan River      5      0 2013-2013       NA       NA
+ no area recorded  SMAR Kootenay River     15      0 2015-2015       NA       NA
+   over 10,000 m2  DUNC   Duncan River      1      0 2009-2009    10750    10750
+      under 10 m2  ELKR      Elk River      3      0 2008-2011        3        8
+      under 10 m2  KETL   Kettle River    203      0 2010-2010        1        1
+
+## BT: population funnel, and its visits on unregulated rivers above 100 m3/s (a class edge, since link sets no limit)
+                                step visits caught above_unregulated above_unregulated_caught
+               in range, not blocked  37391   4448               240                       53
+ + stream or river-polygon edge type  34449   4111               229                       50
+          + not in a lake or wetland  34071   4096               229                       50
+     + no natural barrier downstream  19435   2839               210                       48
+         + a fished area is recorded  16192   2032               175                       45
+          + fished area 10-10,000 m2  15617   1984               173                       45
+
+## BT: the unregulated visits above 100 m3/s that the last two steps leave out, by river
+              why group                river visits caught     years area_min area_max
+ no area recorded  LILL       Lillooet River      1      0 2008-2008       NA       NA
+ no area recorded  LISR          Iskut River     19      2 2010-2010       NA       NA
+ no area recorded  PINE           Pine River      1      1 2011-2011       NA       NA
+ no area recorded  SMAR       Kootenay River     12      0 2015-2015       NA       NA
+ no area recorded  UFRA         Fraser River      1      0 2008-2008       NA       NA
+ no area recorded  UNTH North Thompson River      1      0 2009-2009       NA       NA
+   over 10,000 m2  LMUS         Muskwa River      2      0 2010-2010    31000    91200
+CO: the 30-40 class holds 87 unregulated visits, 40 with the species: kept.
+
+## Counts and ratios (also data/large_river_use.csv)
+ species_code regulated       setting contrast left_out       class n_visits n_detect n_rb n_streams n_streams_detect n_groups n_groups_detect raw_rate n_visits_fit n_detect_fit n_streams_fit n_groups_fit reference rate_ratio ratio_lo ratio_hi n_boot_ok power
+           BT     FALSE           all    class     none        <= 1    10153      855 2423      5889              590      122              70    0.084           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT     FALSE           all    class     none        1-10     2486      692  830       555              199      102              60    0.278           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT     FALSE           all    class     none       10-30      481       84  131        89               33       50              21    0.175           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT     FALSE           all    class     none      30-100      371       69   75        40               16       37              17    0.186           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT     FALSE           all    class     none     100-200       57        2    6        10                2       10               2    0.035           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT     FALSE           all    class     none       > 200      116       43   16         6                1        7               2    0.371           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT     FALSE river polygon    class     none        <= 1      205       41   29       106               27       40              16    0.200           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT     FALSE river polygon    class     none        1-10      836      230  251       205               79       75              40    0.275           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT     FALSE river polygon    class     none       10-30      470       82  127        87               32       50              20    0.174           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT     FALSE river polygon    class     none      30-100      363       68   71        38               16       36              17    0.187           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT     FALSE river polygon    class     none     100-200       57        2    6        10                2       10               2    0.035           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT     FALSE river polygon    class     none       > 200      116       43   16         6                1        7               2    0.371           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT      TRUE           all    class     none        <= 1      144        3   51        31                3       14               3    0.021           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT      TRUE           all    class     none        1-10       82        6   52        13                2        8               2    0.073           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT      TRUE           all    class     none       10-30       75        0   61         9                0        8               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT      TRUE           all    class     none      30-100      173       20   73         8                2        6               2    0.116           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT      TRUE           all    class     none     100-200      613       13  103         6                3        7               3    0.021           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT      TRUE           all    class     none       > 200      866      197  374        10                4       15               6    0.227           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT      TRUE river polygon    class     none        <= 1       50        1    7        17                1        5               1    0.020           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT      TRUE river polygon    class     none        1-10       24        5   10         5                1        4               1    0.208           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT      TRUE river polygon    class     none       10-30       74        0   61         8                0        8               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT      TRUE river polygon    class     none      30-100      138       20   72         8                2        6               2    0.145           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT      TRUE river polygon    class     none     100-200      613       13  103         6                3        7               3    0.021           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           BT      TRUE river polygon    class     none       > 200      866      197  374        10                4       15               6    0.227           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CH     FALSE           all    class     none        <= 1     6556      194 1837      3785              112      111              43    0.030         4838          194          2637           57     FALSE      0.336    0.109    0.869       200    ok
+           CH     FALSE           all    class     none        1-10     1628      115  639       419               62       93              35    0.071         1132          115           292           52     FALSE      0.903    0.365    2.266       200    ok
+           CH     FALSE           all    class     none       10-30      454       40  192        84               20       45              15    0.088          332           40            63           31      TRUE      1.000    1.000    1.000       200    ok
+           CH     FALSE           all    class     none      30-100      150       15   61        27               10       25              10    0.100          136           15            22           20     FALSE      2.345    0.727   10.101       200    ok
+           CH     FALSE           all    class     none     100-200       68       11   16         9                5        8               4    0.162           65           11             8            7     FALSE      0.740    0.168   41.708       200    ok
+           CH     FALSE           all    class     none       > 200      104       50   15         6                4        6               4    0.481          101           50             5            5     FALSE      1.244    0.235      Inf       200    ok
+           CH     FALSE river polygon    class     none        <= 1      123       45   24        41               15       20               8    0.366          113           45            31           14     FALSE      4.329    1.354   17.014       200    ok
+           CH     FALSE river polygon    class     none        1-10      417       56  146       134               32       59              22    0.134          251           52            88           30     FALSE      0.748    0.289    2.122       200    ok
+           CH     FALSE river polygon    class     none       10-30      440       37  187        80               20       43              15    0.084          199           35            47           23      TRUE      1.000    1.000    1.000       200    ok
+           CH     FALSE river polygon    class     none      30-100      144       15   57        27               10       25              10    0.104          126           14            20           18     FALSE      2.311    0.629   11.122       200    ok
+           CH     FALSE river polygon    class     none     100-200       68       11   16         9                5        8               4    0.162           64           11             7            6     FALSE      3.866    0.627      Inf       200    ok
+           CH     FALSE river polygon    class     none       > 200      104       50   15         6                4        6               4    0.481          101           50             5            5     FALSE      2.677    0.675      Inf       198    ok
+           CH      TRUE           all    class     none        <= 1       97       18   34        16                5        9               4    0.186           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CH      TRUE           all    class     none        1-10       56        2   39         8                1        5               1    0.036           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CH      TRUE           all    class     none       10-30      189        3  124        12                2       10               2    0.016           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CH      TRUE           all    class     none      30-100      242       56  100        13                3       10               3    0.231           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CH      TRUE           all    class     none     100-200      597      514   95         5                3        6               4    0.861           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CH      TRUE           all    class     none       > 200       76       23   20         7                3       11               4    0.303           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CH      TRUE river polygon    class     none        <= 1       28       16    5         8                4        5               3    0.571           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CH      TRUE river polygon    class     none        1-10        2        0    0         2                0        2               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CH      TRUE river polygon    class     none       10-30      188        3  124        11                2       10               2    0.016           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CH      TRUE river polygon    class     none      30-100      207       36   99        13                3       10               3    0.174           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CH      TRUE river polygon    class     none     100-200      597      514   95         5                3        6               4    0.861           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CH      TRUE river polygon    class     none       > 200       76       23   20         7                3       11               4    0.303           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CH     FALSE           all    limit     none at or below     1178      116  295       438               57       14              12    0.098         1004          116           419           12      TRUE      1.000    1.000    1.000       200    ok
+           CH     FALSE           all    limit     none       above      172       61   31        15                9       14               8    0.355          166           61            13           12     FALSE      1.588    0.759   35.239       200    ok
+           CH     FALSE           all    limit     LISR at or below     1130       92  285       423               49       13              11    0.081          956           92           404           11      TRUE      1.000    1.000    1.000       200    ok
+           CH     FALSE           all    limit     LISR       above       89       26   24        14                8       13               7    0.292           83           26            12           11     FALSE      4.233    0.914   40.778       200    ok
+           CH     FALSE           all    limit     KITL at or below     1139      108  283       432               54       13              11    0.095          965          108           413           11      TRUE      1.000    1.000    1.000       200    ok
+           CH     FALSE           all    limit     KITL       above      122       54   20        13                7       13               7    0.443          116           54            11           11     FALSE      1.842    0.726   36.320       200    ok
+           CH     FALSE river polygon    limit     none at or below      348       75   62        76               32       14              11    0.216          326           75            65           11      TRUE      1.000    1.000    1.000       200    ok
+           CH     FALSE river polygon    limit     none       above      172       61   31        15                9       14               8    0.355          165           61            12           11     FALSE      1.582    0.749   12.529       200    ok
+           CH     FALSE river polygon    limit     LISR at or below      304       53   53        64               25       13              10    0.174          282           53            53           10      TRUE      1.000    1.000    1.000       200    ok
+           CH     FALSE river polygon    limit     LISR       above       89       26   24        14                8       13               7    0.292           82           26            11           10     FALSE      2.940    0.820   23.838       200    ok
+           CH     FALSE river polygon    limit     KITL at or below      314       67   50        71               29       13              10    0.213          292           67            60           10      TRUE      1.000    1.000    1.000       200    ok
+           CH     FALSE river polygon    limit     KITL       above      122       54   20        13                7       13               7    0.443          115           54            10           10     FALSE      1.832    0.757   30.101       200    ok
+           CO     FALSE           all    class     none        <= 1     5001      889 1336      2863              497       92              56    0.178         3918          889          2227           66     FALSE      1.278    0.652    2.544       200    ok
+           CO     FALSE           all    class     none        1-10     1512      430  581       391              145       83              50    0.284         1347          422           333           63     FALSE      1.386    0.706    2.639       200    ok
+           CO     FALSE           all    class     none       10-30      440      137  193        79               37       41              24    0.311          409          137            68           33      TRUE      1.000    1.000    1.000       200    ok
+           CO     FALSE           all    class     none       30-40       87       40   32        10                6        9               5    0.460           81           40             7            6     FALSE      4.384    0.686      Inf       200    ok
+           CO     FALSE           all    class     none       40-80       56       31   27        17                9       17               9    0.554           47           31            13           13     FALSE      3.783    1.158    8.300       200    ok
+           CO     FALSE           all    class     none        > 80      168       64   33        15                8       12               6    0.381          156           64            11            9     FALSE      0.854    0.395    5.249       200    ok
+           CO     FALSE river polygon    class     none        <= 1       75       41   21        34               11       17               6    0.547           64           38            25           11     FALSE      2.166    0.517    4.889       200    ok
+           CO     FALSE river polygon    class     none        1-10      346      122  113       122               48       53              33    0.353          269          104            88           31     FALSE      1.231    0.591    2.568       200    ok
+           CO     FALSE river polygon    class     none       10-30      426      134  188        75               35       39              22    0.315          381          124            56           24      TRUE      1.000    1.000    1.000       200    ok
+           CO     FALSE river polygon    class     none       30-40       81       35   28        10                6        9               5    0.432           73           34             5            4     FALSE      2.581    0.308      Inf       199    ok
+           CO     FALSE river polygon    class     none       40-80       56       31   27        17                9       17               9    0.554           44           28            12           12     FALSE      2.882    0.844    7.109       200    ok
+           CO     FALSE river polygon    class     none        > 80      168       64   33        15                8       12               6    0.381          156           64            11            9     FALSE      1.078    0.337    5.317       200    ok
+           CO      TRUE           all    class     none        <= 1       31       20   13         9                5        7               4    0.645           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CO      TRUE           all    class     none        1-10       22        8   12         5                3        4               3    0.364           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CO      TRUE           all    class     none       10-30      189       74  126        12               10        9               8    0.392           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CO      TRUE           all    class     none       30-40       55       26   24         6                4        5               4    0.473           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CO      TRUE           all    class     none       40-80       86       53   73         7                4        7               4    0.616           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CO      TRUE           all    class     none        > 80      489      132   75        13                9       17               9    0.270           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CO      TRUE river polygon    class     none        <= 1       13        9    2         6                4        4               3    0.692           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CO      TRUE river polygon    class     none        1-10        4        4    1         2                2        2               2    1.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CO      TRUE river polygon    class     none       10-30      188       74  126        11               10        9               8    0.394           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CO      TRUE river polygon    class     none       30-40       55       26   24         6                4        5               4    0.473           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CO      TRUE river polygon    class     none       40-80       86       53   73         7                4        7               4    0.616           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CO      TRUE river polygon    class     none        > 80      454      100   74        13                9       17               9    0.220           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           CO     FALSE           all    limit     none at or below     2184      668  564       643              246       24              17    0.306         1992          668           550           18      TRUE      1.000    1.000    1.000       200    ok
+           CO     FALSE           all    limit     none       above      224       95   60        27               15       24              13    0.424          203           95            20           18     FALSE      1.129    0.646    2.460       200    ok
+           CO     FALSE           all    limit     LISR at or below     2140      647  555       628              236       23              16    0.302         1948          647           535           17      TRUE      1.000    1.000    1.000       200    ok
+           CO     FALSE           all    limit     LISR       above      141       67   52        26               14       23              12    0.475          120           67            19           17     FALSE      1.336    0.589    3.662       200    ok
+           CO     FALSE           all    limit     KITL at or below     2146      637  552       638              241       23              16    0.297         1954          637           545           17      TRUE      1.000    1.000    1.000       200    ok
+           CO     FALSE           all    limit     KITL       above      173       72   49        25               13       23              12    0.416          152           72            18           17     FALSE      1.722    0.900    3.313       200    ok
+           CO     FALSE river polygon    limit     none at or below      466      151  102       110               55       23              17    0.324          426          148            94           17      TRUE      1.000    1.000    1.000       200    ok
+           CO     FALSE river polygon    limit     none       above      223       95   59        26               15       23              13    0.426          200           92            19           17     FALSE      0.971    0.576    2.884       200    ok
+           CO     FALSE river polygon    limit     LISR at or below      426      133   94        98               47       22              16    0.312          386          130            82           16      TRUE      1.000    1.000    1.000       200    ok
+           CO     FALSE river polygon    limit     LISR       above      140       67   51        25               14       22              12    0.479          117           64            18           16     FALSE      1.031    0.527    2.769       200    ok
+           CO     FALSE river polygon    limit     KITL at or below      433      123   90       106               51       22              16    0.284          393          120            90           16      TRUE      1.000    1.000    1.000       200    ok
+           CO     FALSE river polygon    limit     KITL       above      172       72   48        24               13       22              12    0.419          149           69            17           16     FALSE      1.423    0.759    2.738       200    ok
+           ST     FALSE           all    class     none        <= 1     4501       19  845      2650                9       79               7    0.004           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE           all    class     none        1-10     1497       64  571       377               12       74              11    0.043           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE           all    class     none       10-30      464       15  245        72                4       36               4    0.032           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE           all    class     none       30-60      128       19   51        16                1       15               1    0.148           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE           all    class     none      60-120       15        0    6         7                0        6               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE           all    class     none       > 120      162        0   29         9                0        9               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE river polygon    class     none        <= 1       72        0   23        32                0       16               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE river polygon    class     none        1-10      353       29  119       115                5       47               5    0.082           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE river polygon    class     none       10-30      453       15  240        68                4       34               4    0.033           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE river polygon    class     none       30-60      122       17   47        16                1       15               1    0.139           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE river polygon    class     none      60-120       15        0    6         7                0        6               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE river polygon    class     none       > 120      162        0   29         9                0        9               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST      TRUE           all    class     none        <= 1       39        0   23         8                0        6               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST      TRUE           all    class     none        1-10       10        0    3         3                0        2               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST      TRUE           all    class     none       10-30      166       23  111        11                4        9               4    0.139           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST      TRUE           all    class     none       30-60      107        1   80        10                1        7               1    0.009           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST      TRUE           all    class     none      60-120      154      105   21         6                1        6               1    0.682           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST      TRUE           all    class     none       > 120       69        0   22         7                0        8               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST      TRUE river polygon    class     none        <= 1       11        0    1         4                0        2               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST      TRUE river polygon    class     none        1-10        1        0    0         1                0        1               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST      TRUE river polygon    class     none       10-30      165       23  111        10                4        9               4    0.139           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST      TRUE river polygon    class     none       30-60      107        1   80        10                1        7               1    0.009           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST      TRUE river polygon    class     none      60-120      119       71   20         6                1        6               1    0.597           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST      TRUE river polygon    class     none       > 120       69        0   22         7                0        8               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE           all    limit     none at or below      950        2  195       303                1       13               1    0.002           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE           all    limit     none       above      177        0   35        15                0       13               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE river polygon    limit     none at or below      289        2   49        67                1       12               1    0.007           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+           ST     FALSE river polygon    limit     none       above      176        0   34        14                0       12               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE           all    class     none        <= 1     1395      371  340       762              199       13               6    0.266           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE           all    class     none        1-10      608      254  141       120               42       12               5    0.418           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE           all    class     none       10-30       73       17   19        15                4        8               2    0.233           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE           all    class     none       30-40        8        5    0         3                2        3               2    0.625           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE           all    class     none       40-80       78        9    7         6                1        5               1    0.115           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE           all    class     none        > 80       21        0    3         2                0        3               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE river polygon    class     none        <= 1       16        0    6         5                0        3               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE river polygon    class     none        1-10      197       52   49        35               11       11               4    0.264           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE river polygon    class     none       10-30       73       17   19        15                4        8               2    0.233           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE river polygon    class     none       30-40        8        5    0         3                2        3               2    0.625           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE river polygon    class     none       40-80       78        9    7         6                1        5               1    0.115           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE river polygon    class     none        > 80       21        0    3         2                0        3               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT      TRUE           all    class     none        <= 1       12        4    2         3                1        3               1    0.333           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT      TRUE           all    class     none        1-10       32        0   20         3                0        2               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT      TRUE           all    class     none       10-30        0        0    0         0                0        0               0       NA           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT      TRUE           all    class     none       30-40        0        0    0         0                0        0               0       NA           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT      TRUE           all    class     none       40-80        3        0    0         1                0        1               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT      TRUE           all    class     none        > 80      690        0  341         4                0        5               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT      TRUE river polygon    class     none        <= 1        4        0    0         1                0        1               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT      TRUE river polygon    class     none        1-10       21        0   10         2                0        1               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT      TRUE river polygon    class     none       10-30        0        0    0         0                0        0               0       NA           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT      TRUE river polygon    class     none       30-40        0        0    0         0                0        0               0       NA           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT      TRUE river polygon    class     none       40-80        3        0    0         1                0        1               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT      TRUE river polygon    class     none        > 80      690        0  341         4                0        5               0    0.000           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE           all    limit     none at or below     1436      490  243       522              121        7               4    0.341           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE           all    limit     none       above       99        9   10         7                1        7               1    0.091           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE river polygon    limit     none at or below      248       69   57        38               11        7               3    0.278           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+          WCT     FALSE river polygon    limit     none       above       99        9   10         7                1        7               1    0.091           NA           NA            NA           NA        NA         NA       NA       NA        NA  <NA>
+
+## CH above 100 m3/s (link's limit), by group
+ regulated group                      rivers visits caught rainbow streams     years river_polygon
+     FALSE  HARR              Harrison River      3      0       2       1 2014-2015             3
+     FALSE  HOMA              Homathko River      1      1       0       1 2000-2000             1
+     FALSE  INKR   Inklin River / Taku River     10      8       5       2 2007-2018            10
+     FALSE  KITL Kitlope River / Tezwa River     50      7      11       2 2005-2008            50
+     FALSE  KITR               Kitimat River      2      2       2       1 2006-2006             2
+     FALSE  KLIN            Klinaklini River      8      0       1       1 2009-2009             8
+     FALSE  LBIR           Bell-Irving River      2      1       2       1 2013-2014             2
+     FALSE  LILL              Lillooet River      1      0       1       1 2008-2008             1
+     FALSE  LISR                 Iskut River     83     35       7       1 2014-2017            83
+     FALSE  MORK                Fraser River      3      3       0       1 2004-2006             3
+     FALSE  STUR                Stuart River      1      0       0       1 2000-2000             1
+     FALSE  TABR                Fraser River      4      4       0       1 2005-2008             4
+     FALSE  UNTH        North Thompson River      1      0       0       1 2015-2015             1
+     FALSE  UNUR                  Unuk River      3      0       0       1 2013-2017             3
+      TRUE  BABR                Babine River      1      0       0       1 2001-2001             1
+      TRUE  CHES               Nechako River    284    255      42       1 2010-2010           284
+      TRUE  COTR                Fraser River      2      2       0       1 1998-1998             2
+      TRUE  KISP                Skeena River      1      0       0       1 2004-2004             1
+      TRUE  LCHL               Nechako River      1      0       0       1 2006-2006             1
+      TRUE  LFRA                 Stave River      5      0       4       1 2008-2010             5
+      TRUE  LNTH        North Thompson River      2      0       0       1 2016-2016             2
+      TRUE  LSKE                Skeena River     51     14      14       1 2005-2008            51
+      TRUE  LSTR               Stikine River      3      3       0       1 2008-2008             3
+      TRUE  NECR               Nechako River    274    231      46       1 2010-2010           274
+      TRUE  SETN                Bridge River     30     27       0       1 2007-2009            30
+      TRUE  SQAM              Squamish River      3      1       3       1 2010-2012             3
+      TRUE  STHM        South Thompson River      7      0       5       1 2007-2016             7
+      TRUE  STIR               Stikine River      1      0       0       1 2018-2018             1
+      TRUE  TABR                Fraser River      1      0       1       1 2016-2016             1
+      TRUE  THOM              Thompson River      3      0       0       1 2015-2015             3
+      TRUE  TWAC                Fraser River      4      4       0       1 2013-2016             4
+CH: the crew's stream code names the river on 14 of the 172 unregulated visits above 100 m3/s (7 caught, on 4 streams in 3 groups) and names another on none; the rest have no code to check and sit on the nearest stream, 185 m off at the most.
+CH: 11 more unregulated visits above 100 m3/s are left out because the catch holds a fish recorded under a code that could be the species (LISR 11).
+CH: the tuning's own population holds 0 visits above 100 m3/s on unregulated rivers (0 caught) and 0 on regulated (0 caught).
+
+## CH: lengths of the fish measured on visits above 100 m3/s
+ species regulated visits_caught visits_measured fish_measured under_70 mm_70_149 mm_150_up median_mm max_mm fish_aged
+      CH     FALSE            61              18           550      457        93         0        59     98         0
+      CH      TRUE           537              40           597      484       113         0        52    103         0
+CH: the catch carries an age on 11 of the 61 unregulated visits above 100 m3/s that caught it (oldest age by code and visits: 0+ on 4, 1+ on 11); 0 of them have no row in the age table.
+
+## CO above 40 m3/s (link's limit), by group
+ regulated group                           rivers visits caught rainbow streams     years river_polygon
+     FALSE  CARR                    Cariboo River      1      0       1       1 2000-2000             1
+     FALSE  CHWK                     Vedder River      3      3       1       1 2010-2016             3
+     FALSE  COWN                   Cowichan River     19     14      12       1 2006-2014            19
+     FALSE  FRCN                 Coquihalla River      1      0       1       1 2010-2010             1
+     FALSE  HARR                   Harrison River      3      2       2       1 2014-2015             3
+     FALSE  HOMA                   Homathko River      1      0       0       1 2000-2000             1
+     FALSE  INKR        Inklin River / Taku River     10      5       5       2 2007-2018            10
+     FALSE  KITL      Kitlope River / Tezwa River     51     23      11       2 2005-2008            51
+     FALSE  KITR                    Kitimat River      2      2       2       1 2006-2006             2
+     FALSE  KLIN                 Klinaklini River      8      0       1       1 2009-2009             8
+     FALSE  KSHR                       Bear River      3      2       0       1 2003-2017             3
+     FALSE  LBIR Bell-Irving River / Bowser River      7      0       5       2 2011-2014             7
+     FALSE  LCHR                  Chilcotin River      1      0       1       1 2000-2000             1
+     FALSE  LFRA                       Pitt River      1      0       1       1 2006-2006             1
+     FALSE  LILL                   Lillooet River      6      3       1       1 2008-2010             6
+     FALSE  LISR                      Iskut River     83     28       8       1 2014-2017            83
+     FALSE  LNAR                     Kiteen River      2      1       2       1 1998-1998             2
+     FALSE  LSKE                 Exchamsiks River      1      0       0       1 2008-2008             1
+     FALSE  NAKR                     Nakina River      5      4       2       1 2008-2008             5
+     FALSE  NASC                    Nascall River      1      0       0       1 2006-2006             1
+     FALSE  TOBA                      Filer Creek      1      1       0       1 2000-2000             1
+     FALSE  UNAR                       Nass River      3      0       3       1 1998-1998             3
+     FALSE  UNTH             North Thompson River      2      0       0       1 2012-2015             2
+     FALSE  UNUR                       Unuk River      9      7       1       1 2011-2018             9
+      TRUE  BABR                     Babine River      1      0       0       1 2001-2001             1
+      TRUE  CAMB                   Campbell River     23     16       0       1 2006-2018            23
+      TRUE  COMX                  Courtenay River      1      1       0       1 2016-2016             1
+      TRUE  COTR                     Fraser River      2      0       0       1 1998-1998             2
+      TRUE  GOLD                       Gold River      1      0       0       1 2015-2015             1
+      TRUE  KISP                     Skeena River      1      0       0       1 2004-2004             1
+      TRUE  LCHL                    Nechako River      1      0       0       1 2006-2006             1
+      TRUE  LFRA                      Stave River      5      1       4       1 2008-2010             5
+      TRUE  LNTH             North Thompson River      2      0       0       1 2016-2016             2
+      TRUE  LSKE                     Skeena River     51     14      14       1 2005-2008            51
+      TRUE  LSTR                    Stikine River      3      1       0       1 2008-2008             3
+      TRUE  NECR                    Nechako River    274      0      46       1 2010-2010           274
+      TRUE  SALM                     Salmon River      5      3       4       1 2006-2013             5
+      TRUE  SETN                     Bridge River    115     92       4       1 2007-2016            80
+      TRUE  SQAM Cheakamus River / Squamish River     68     49      67       2 2010-2016            68
+      TRUE  STHM             South Thompson River      7      3       5       1 2007-2016             7
+      TRUE  STIR                    Stikine River      1      0       0       1 2018-2018             1
+      TRUE  THOM                   Thompson River      3      0       0       1 2015-2015             3
+      TRUE  TSAY                     Kemano River      4      4       4       1 2010-2015             4
+      TRUE  TWAC                     Fraser River      4      1       0       1 2013-2016             4
+      TRUE  USHU                    Shuswap River      3      0       0       1 2010-2010             3
+CO: the crew's stream code names the river on 43 of the 224 unregulated visits above 40 m3/s (34 caught, on 8 streams in 7 groups) and names another on none; the rest have no code to check and sit on the nearest stream, 189 m off at the most.
+CO: 11 more unregulated visits above 40 m3/s are left out because the catch holds a fish recorded under a code that could be the species (LISR 11).
+CO: the tuning's own population holds 0 visits above 40 m3/s on unregulated rivers (0 caught) and 35 on regulated (32 caught).
+
+## CO: lengths of the fish measured on visits above 40 m3/s
+ species regulated visits_caught visits_measured fish_measured under_70 mm_70_149 mm_150_up median_mm max_mm fish_aged
+      CO     FALSE            95              39          1545     1386       159         0        49    123         0
+      CO      TRUE           185              84          2029     1485       544         0        62    111         0
+CO: the catch carries an age on 29 of the 95 unregulated visits above 40 m3/s that caught it (oldest age by code and visits: 0+ on 25, 1+ on 13, 2+ on 4); 1 of them have no row in the age table.
+
+## ST above 60 m3/s (link's limit), by group
+ regulated group                           rivers visits caught rainbow streams     years river_polygon
+     FALSE  HARR                   Harrison River      3      0       2       1 2014-2015             3
+     FALSE  HOMA                   Homathko River      1      0       0       1 2000-2000             1
+     FALSE  INKR        Inklin River / Taku River     10      0       5       2 2007-2018            10
+     FALSE  ISKR                      Iskut River     10      0       0       1 2014-2018            10
+     FALSE  KITL      Kitlope River / Tezwa River     51      0      11       2 2005-2008            51
+     FALSE  KITR                    Kitimat River      2      0       2       1 2006-2006             2
+     FALSE  KLIN                 Klinaklini River      8      0       1       1 2009-2009             8
+     FALSE  KSHR                       Bear River      1      0       0       1 2017-2017             1
+     FALSE  LBIR Bell-Irving River / Bowser River      7      0       5       2 2011-2014             7
+     FALSE  LCHR                  Chilcotin River      1      0       1       1 2000-2000             1
+     FALSE  LILL                   Lillooet River      4      0       1       1 2008-2010             4
+     FALSE  LISR                      Iskut River     78      0       7       1 2014-2017            78
+     FALSE  LSKE                 Exchamsiks River      1      0       0       1 2008-2008             1
+      TRUE  BABR                     Babine River      1      0       0       1 2001-2001             1
+      TRUE  CAMB                   Campbell River     21      0       0       1 2006-2018            21
+      TRUE  GOLD                       Gold River      1      0       0       1 2015-2015             1
+      TRUE  KISP                     Skeena River      1      0       0       1 2004-2004             1
+      TRUE  LFRA                      Stave River      5      0       4       1 2008-2010             5
+      TRUE  LNTH             North Thompson River      2      0       0       1 2016-2016             2
+      TRUE  LSKE                     Skeena River     51      0      14       1 2005-2008            51
+      TRUE  SETN                     Bridge River    106    105       1       1 2007-2015            71
+      TRUE  SQAM Cheakamus River / Squamish River     18      0      17       2 2010-2016            18
+      TRUE  STHM             South Thompson River      7      0       5       1 2007-2016             7
+      TRUE  STIR                    Stikine River      1      0       0       1 2018-2018             1
+      TRUE  THOM                   Thompson River      3      0       0       1 2015-2015             3
+      TRUE  TSAY                     Kemano River      6      0       2       1 2010-2015             6
+ST: the crew's stream code names the river on 12 of the 177 unregulated visits above 60 m3/s (0 caught, on 0 streams in 0 groups) and names another on none; the rest have no code to check and sit on the nearest stream, 183 m off at the most.
+ST: 17 more unregulated visits above 60 m3/s are left out because the catch holds a fish recorded under a code that could be the species (LILL 1, LISR 16).
+ST: the tuning's own population holds 0 visits above 60 m3/s on unregulated rivers (0 caught) and 35 on regulated (34 caught).
+
+## ST and RB: lengths of the fish measured on visits above 60 m3/s
+ species regulated visits_caught visits_measured fish_measured under_70 mm_70_149 mm_150_up median_mm max_mm fish_aged
+      ST     FALSE             0               0             0        0         0         0        NA     NA         0
+      ST      TRUE           105              83          5568     4321      1146       101        51    273         0
+      RB     FALSE            35              14            82       52        27         3        54    203         0
+      RB      TRUE            43               9           373      362        11         0        36     95         0
+ST: the catch carries an age on 0 of the 0 unregulated visits above 60 m3/s that caught it; 0 of them have no row in the age table.
+
+## WCT above 40 m3/s (link's limit), by group
+ regulated group                                rivers visits caught rainbow streams     years river_polygon
+     FALSE  DUNC          Duncan River / Lardeau River      6      0       0       2 2009-2010             6
+     FALSE  ELKR                             Elk River     28      9       0       1 2005-2014            28
+     FALSE  KETL                          Kettle River     11      0       1       1 2008-2008            11
+     FALSE  KOTR                        Kootenay River      2      0       0       1 2018-2018             2
+     FALSE  SLOC                          Slocan River     36      0       7       1 2009-2014            36
+     FALSE  SMAR                        Kootenay River      7      0       1       1 2018-2018             7
+     FALSE  UARL                   Illecillewaet River      9      0       1       1 1997-2013             9
+      TRUE  DUNC                          Duncan River     16      0       8       1 2007-2018            16
+      TRUE  KOTL                        Kootenay River     92      0      45       1 2009-2018            92
+      TRUE  LARL Columbia River / Pend-d'Oreille River    305      0     197       2 2009-2018           305
+      TRUE  REVL                        Columbia River    239      0      64       1 2009-2018           239
+      TRUE  UARL                        Columbia River     38      0      27       1 2010-2018            38
+      TRUE  USHU                         Shuswap River      3      0       0       1 2010-2010             3
+WCT: the crew's stream code names the river on 19 of the 99 unregulated visits above 40 m3/s (7 caught, on 1 streams in 1 groups) and names another on none; the rest have no code to check and sit on the nearest stream, 170 m off at the most.
+WCT: 0 more unregulated visits above 40 m3/s are left out because the catch holds a fish recorded under a code that could be the species.
+WCT: the tuning's own population holds 0 visits above 40 m3/s on unregulated rivers (0 caught) and 0 on regulated (0 caught).
+
+## WCT: lengths of the fish measured on visits above 40 m3/s
+ species regulated visits_caught visits_measured fish_measured under_70 mm_70_149 mm_150_up median_mm max_mm fish_aged
+     WCT     FALSE             9               7            20        6        13         1      84.5    428         0
+     WCT      TRUE             0               0             0        0         0         0        NA     NA         0
+WCT: the catch carries an age on 0 of the 9 unregulated visits above 40 m3/s that caught it; 1 of them have no row in the age table.
+
+## BT above 100 m3/s (a class edge, since link sets no limit), by group
+ regulated group                                rivers visits caught rainbow streams     years river_polygon
+     FALSE  HARR                        Harrison River      3      0       2       1 2014-2015             3
+     FALSE  HOMA                        Homathko River      1      0       0       1 2000-2000             1
+     FALSE  INKR             Inklin River / Taku River     10      0       5       2 2007-2018            10
+     FALSE  ISKR                           Iskut River     10      4       0       1 2014-2018            10
+     FALSE  KITR                         Kitimat River      2      0       2       1 2006-2006             2
+     FALSE  KLIN                      Klinaklini River      8      1       1       1 2009-2009             8
+     FALSE  LBIR                     Bell-Irving River      2      1       2       1 2013-2014             2
+     FALSE  LILL                        Lillooet River      1      0       1       1 2008-2008             1
+     FALSE  LISR                           Iskut River     85     39       8       1 2014-2017            85
+     FALSE  LMUS                          Muskwa River     30      0       0       1 2004-2007            30
+     FALSE  MORK                          Fraser River      3      0       0       1 2004-2006             3
+     FALSE  SMAR                        Kootenay River      7      0       1       1 2018-2018             7
+     FALSE  STUR                          Stuart River      1      0       0       1 2000-2000             1
+     FALSE  TABR                          Fraser River      4      0       0       1 2005-2008             4
+     FALSE  UKEC                         Kechika River      2      0       0       1 2001-2001             2
+     FALSE  UNTH                  North Thompson River      1      0       0       1 2015-2015             1
+     FALSE  UNUR                            Unuk River      3      0       0       1 2013-2017             3
+      TRUE  BABR                          Babine River      1      0       0       1 2001-2001             1
+      TRUE  CHES                         Nechako River    284      0      42       1 2010-2010           284
+      TRUE  COTR                          Fraser River      2      0       0       1 1998-1998             2
+      TRUE  DUNC                          Duncan River     16      1       8       1 2007-2018            16
+      TRUE  KISP                          Skeena River      1      0       0       1 2004-2004             1
+      TRUE  KOTL                        Kootenay River     93      1      46       1 2009-2018            93
+      TRUE  LARL Columbia River / Pend-d'Oreille River    311      8     203       2 2009-2018           311
+      TRUE  LCHL                         Nechako River      1      0       0       1 2006-2006             1
+      TRUE  LFRA                           Stave River      5      0       4       1 2008-2010             5
+      TRUE  LNTH                  North Thompson River      2      0       0       1 2016-2016             2
+      TRUE  LPCE                           Peace River     26      0       0       1 2006-2016            26
+      TRUE  LSKE                          Skeena River     51      0      14       1 2005-2008            51
+      TRUE  NECR                         Nechako River    274      0      46       1 2010-2010           274
+      TRUE  REVL                        Columbia River    249    160      71       1 2009-2018           249
+      TRUE  SETN                          Bridge River     30     11       0       1 2007-2009            30
+      TRUE  SQAM                        Squamish River      3      1       3       1 2010-2012             3
+      TRUE  STHM                  South Thompson River      7      1       5       1 2007-2016             7
+      TRUE  TABR                          Fraser River      1      0       1       1 2016-2016             1
+      TRUE  THOM                        Thompson River      3      0       0       1 2015-2015             3
+      TRUE  TWAC                          Fraser River      4      0       0       1 2013-2016             4
+      TRUE  UARL                        Columbia River     41     22      30       1 2010-2018            41
+      TRUE  UPCE                           Peace River     74      5       4       1 2006-2016            74
+BT: the crew's stream code names the river on 16 of the 173 unregulated visits above 100 m3/s (0 caught, on 0 streams in 0 groups) and names another on none; the rest have no code to check and sit on the nearest stream, 185 m off at the most.
+BT: 11 more unregulated visits above 100 m3/s are left out because the catch holds a fish recorded under a code that could be the species (LISR 9, LMUS 2).
+BT: the tuning's own population holds 0 visits above 100 m3/s on unregulated rivers (0 caught) and 0 on regulated (0 caught).
+
+## BT: lengths of the fish measured on visits above 100 m3/s
+ species regulated visits_caught visits_measured fish_measured under_70 mm_70_149 mm_150_up median_mm max_mm fish_aged
+      BT     FALSE            45               1             1        0         1         0        77     77         0
+      BT      TRUE           210             148           661       14        20       627       424    880         1
+BT: the catch carries an age on 0 of the 45 unregulated visits above 100 m3/s that caught it; 0 of them have no row in the age table.
+
+## WCT: each river above 10 m3/s in the review map's groups (BULK, ELKR, MORR, PINE, SETN), by flow class, with the lengths of the WCT measured there
+ group         river regulated class visits caught     years mad_min mad_max visits_measured measured under_70 mm_70_149 mm_150_up min_mm max_mm
+  ELKR     Elk River     FALSE 10-30     10      7 1999-2017    10.2    19.3               6       28       15        12         1     31    150
+  ELKR     Elk River     FALSE 30-40      2      1 2010-2013    32.2    33.7               1        2        1         1         0     35    102
+  ELKR     Elk River     FALSE 40-80     28      9 2005-2014    45.5    55.4               7       20        6        13         1     34    428
+  ELKR Fording River     FALSE 10-30      4      4 2010-2013    10.3    10.3               4       32        6        23         3     40    284
+  ELKR  Wigwam River     FALSE 10-30      7      4 1997-2010    13.1    16.8               4       18       11         7         0     24    130
+
+## WCT: where on those rivers the visits above 30 m3/s are, by whole kilometre above the mouth, and the fish measured there
+ group     river regulated  km  mad visits caught code_names_river caught_and_named visits_measured measured under_70 mm_70_149 mm_150_up min_mm max_mm                    years
+  ELKR Elk River     FALSE  23 55.4     21      5               10                3               3        5        4         0         1     34    428 2005 2008 2009 2011 2012
+  ELKR Elk River     FALSE  26 55.3      1      1                1                1               1        3        1         2         0     36    109                     2010
+  ELKR Elk River     FALSE  50 52.3      2      1                1                1               1        2        1         1         0     46    108                2007 2014
+  ELKR Elk River     FALSE  51 52.3      1      0                0                0               0        0        0         0         0     NA     NA                     2014
+  ELKR Elk River     FALSE  90 45.5      3      2                2                2               2       10        0        10         0     75     96                2009 2010
+  ELKR Elk River     FALSE  96 33.7      1      0                0                0               0        0        0         0         0     NA     NA                     2013
+  ELKR Elk River     FALSE 108 32.2      1      1                1                1               1        2        1         1         0     35    102                     2010
+WCT: no visit above 10 m3/s in BULK, MORR, PINE, SETN.
+
+## BT: each river above 10 m3/s in the review map's groups (BULK, ELKR, MORR, PINE, SETN), by flow class, with the lengths of the BT measured there
+ group         river regulated   class visits caught     years mad_min mad_max visits_measured measured under_70 mm_70_149 mm_150_up min_mm max_mm
+  BULK Bulkley River     FALSE   10-30      1      0 2018-2018    14.5    14.5               0        0        0         0         0     NA     NA
+  ELKR     Elk River     FALSE   10-30     10      3 1999-2017    10.2    19.3               3        4        2         0         2     44    235
+  ELKR     Elk River     FALSE  30-100     30      5 2005-2014    32.2    55.4               3       15        9         1         5     59    524
+  ELKR Fording River     FALSE   10-30      4      2 2010-2013    10.3    10.3               2       14        9         3         2     54    170
+  ELKR  Wigwam River     FALSE   10-30      7      7 1997-2010    13.1    16.8               7      200      170        28         2     39    208
+  PINE    Pine River     FALSE   10-30     10      1 2007-2010    15.1    29.7               1        1        0         1         0    132    132
+  PINE    Pine River     FALSE  30-100     24      1 2006-2018    33.2    94.3               0        0        0         0         0     NA     NA
+  PINE Sukunka River     FALSE  30-100      2      0 2004-2012    46.0    46.4               0        0        0         0         0     NA     NA
+  SETN  Bridge River      TRUE  30-100     85      7 2007-2016    41.8    86.3               6        9        0         0         9    184    284
+  SETN  Bridge River      TRUE 100-200     30     11 2007-2009   100.2   101.1              11       27       14         7         6     41    309
+  SETN   Seton River      TRUE   10-30      3      0 2010-2015    16.6    16.6               0        0        0         0         0     NA     NA
+  SETN   Seton River      TRUE  30-100      5      0 2014-2014    33.9    33.9               0        0        0         0         0     NA     NA
+
+## BT: where on those rivers the visits above 30 m3/s are, by whole kilometre above the mouth, and the fish measured there
+ group         river regulated  km   mad visits caught code_names_river caught_and_named visits_measured measured under_70 mm_70_149 mm_150_up min_mm max_mm                    years
+  ELKR     Elk River     FALSE  23  55.4     21      1               10                1               1        5        0         0         5    282    524 2005 2008 2009 2011 2012
+  ELKR     Elk River     FALSE  26  55.3      1      0                1                0               0        0        0         0         0     NA     NA                     2010
+  ELKR     Elk River     FALSE  50  52.3      2      1                1                0               0        0        0         0         0     NA     NA                2007 2014
+  ELKR     Elk River     FALSE  51  52.3      1      1                0                0               0        0        0         0         0     NA     NA                     2014
+  ELKR     Elk River     FALSE  90  45.5      3      1                2                1               1        4        4         0         0     59     65                2009 2010
+  ELKR     Elk River     FALSE  96  33.7      1      0                0                0               0        0        0         0         0     NA     NA                     2013
+  ELKR     Elk River     FALSE 108  32.2      1      1                1                1               1        6        5         1         0     64     72                     2010
+  PINE    Pine River     FALSE 122  94.3      1      0                0                0               0        0        0         0         0     NA     NA                     2012
+  PINE    Pine River     FALSE 134  41.7      1      0                0                0               0        0        0         0         0     NA     NA                     2012
+  PINE    Pine River     FALSE 195  36.6      2      0                0                0               0        0        0         0         0     NA     NA                2010 2011
+  PINE    Pine River     FALSE 198  36.2      8      0                0                0               0        0        0         0         0     NA     NA 2006 2008 2009 2010 2011
+  PINE    Pine River     FALSE 200  35.7      3      0                0                0               0        0        0         0         0     NA     NA                2008 2009
+  PINE    Pine River     FALSE 202  35.7      5      0                0                0               0        0        0         0         0     NA     NA           2009 2010 2011
+  PINE    Pine River     FALSE 204  33.2      4      1                0                0               0        0        0         0         0     NA     NA                2009 2018
+  PINE Sukunka River     FALSE  40  46.4      1      0                1                0               0        0        0         0         0     NA     NA                     2004
+  PINE Sukunka River     FALSE  45  46.0      1      0                0                0               0        0        0         0         0     NA     NA                     2012
+  SETN  Bridge River      TRUE  18 101.1      6      1                6                1               1        2        0         0         2    257    309                2007 2009
+  SETN  Bridge River      TRUE  21 101.0     10      0               10                0               0        0        0         0         0     NA     NA                2007 2009
+  SETN  Bridge River      TRUE  22 100.2      2      1                2                1               1        1        1         0         0     44     44                     2007
+  SETN  Bridge River      TRUE  23 100.2     10      7               10                7               7       21       10         7         4     41    290                2007 2008
+  SETN  Bridge River      TRUE  24 100.2      2      2                2                2               2        3        3         0         0     45     54                     2007
+  SETN  Bridge River      TRUE  26  86.3      7      2                7                2               2        5        0         0         5    184    225                2007 2008
+  SETN  Bridge River      TRUE  27  86.2      3      0                3                0               0        0        0         0         0     NA     NA                     2007
+  SETN  Bridge River      TRUE  28  86.1      1      0                1                0               0        0        0         0         0     NA     NA                     2007
+  SETN  Bridge River      TRUE  29  86.0      3      0                3                0               0        0        0         0         0     NA     NA                     2007
+  SETN  Bridge River      TRUE  30  86.0     11      2                5                2               2        2        0         0         2    190    284           2007 2008 2015
+  SETN  Bridge River      TRUE  32  85.8     14      1               10                1               1        1        0         0         1    271    271           2007 2008 2015
+  SETN  Bridge River      TRUE  33  85.8      2      1                2                1               1        1        0         0         1    192    192                     2007
+  SETN  Bridge River      TRUE  36  85.4     22      0               12                0               0        0        0         0         0     NA     NA      2007 2008 2010 2015
+  SETN  Bridge River      TRUE  38  85.3      3      0                3                0               0        0        0         0         0     NA     NA                     2007
+  SETN  Bridge River      TRUE  39  85.3     10      0                7                0               0        0        0         0         0     NA     NA           2007 2008 2015
+  SETN  Bridge River      TRUE  91  54.8      1      0                0                0               0        0        0         0         0     NA     NA                     2015
+  SETN  Bridge River      TRUE  92  54.8      1      0                0                0               0        0        0         0         0     NA     NA                     2014
+  SETN  Bridge River      TRUE  93  41.8      4      0                0                0               0        0        0         0         0     NA     NA                     2016
+  SETN  Bridge River      TRUE  94  41.8      3      1                0                0               0        0        0         0         0     NA     NA                2010 2016
+  SETN   Seton River      TRUE   0  33.9      5      0                4                0               0        0        0         0         0     NA     NA                     2014
+BT: no visit above 10 m3/s in MORR.
+
+## WCT: the groups with unregulated visits above 40 m3/s, and the species there on smaller rivers
+ group visits_above caught_above visits_below caught_below
+  DUNC            6            0          105            0
+  ELKR           28            9          597          380
+  KETL           11            0          206            4
+  KOTR            2            0          171           55
+  SLOC           36            0          106            0
+  SMAR            7            0           96           51
+  UARL            9            0          155            0
+
+## BT: the groups with unregulated visits above 100 m3/s, and the species there on smaller rivers
+ group visits_above caught_above visits_below caught_below
+  HARR            3            0          158           24
+  HOMA            1            0           22            5
+  INKR           10            0            3            0
+  ISKR           10            4          100           39
+  KITR            2            0          191            0
+  KLIN            8            1            5            3
+  LBIR            2            1           70            3
+  LILL            1            0          220          130
+  LISR           85           39           47           34
+  LMUS           30            0          112            0
+  MORK            3            0          141           16
+  SMAR            7            0          114           37
+  STUR            1            0          125            0
+  TABR            4            0          157            5
+  UKEC            2            0           24            3
+  UNTH            1            0          179           58
+  UNUR            3            0           17            1
+ST: of 177 unregulated visits above 60 m3/s in 13 groups, 78 are in the 1 groups that caught steelhead at any river size (LISR); rainbow trout were caught on 7 of those and on 28 of the rest.
+
+## ST: in those groups, every visit by side of the limit
+ group regulated above visits steelhead rainbow
+  LISR     FALSE FALSE     40         2       9
+  LISR     FALSE  TRUE     78         0       7

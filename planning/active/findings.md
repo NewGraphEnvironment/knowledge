@@ -74,6 +74,25 @@ the counts will be described.
     untested elsewhere; whether to open it is `link`'s decision.
   - *Bull trout.* No limit is judged. The page says where they were caught above 100 m³/s, and that this is nearly all the Iskut.
 
+## Results, 2026-12-30
+
+- **Counts** (`data/large_river_use.csv`, log `scripts/logs/habitat/20261230_large_river_use.txt`): the 100 chinook, coho and
+  steelhead rows equal the committed ones in every column. A base-R recount that uses none of the script's functions gave every
+  cutthroat and bull trout class count, regulated and not, and the Elk group's rivers with their fish sizes. Two runs gave the same
+  table and log.
+- **Few places.** 21 of the 28 Elk visits above 40 m³/s are on one kilometre (km 23), from five years; the rest are at km 26, 50 to
+  51 and 90. The nine catches are at four of those places (km 23, 26, 50, 90). Seen after the specification was fixed, so it is
+  reported as a limit on the reading, not as a test.
+- **Province's records** (log `20261230_large_river_records.txt`): every earlier figure for the four species on the Bulkley and
+  Morice came back. On the Elk above 40 m³/s 14 records name young cutthroat, 13 of them from fish salvages. No bull trout record on
+  the four rivers names a life stage.
+- **Report search.** Five stores at the bucket's md5s, by ranked search and by a scan of every chunk naming one of the six rivers,
+  one of the species and a young stage: `westslope_cutthroat` 117 chunks, `bull_trout` 98, `habitat_modelling` 246, `pine` 1,
+  `fraser` 32. Used, each read on its PDF page: Elk River Alliance 2020 p. 57 (side channel near Fernie, 62 m from a main-stem
+  segment of 48 m³/s), Cope et al. 2016 p. 235, Cope and Morris 2001 p. 22 (cutthroat length at age, Wigwam River), McPhail and Baxter
+  1996 pp. 22 and 24, Bustard and Schell 2002 p. 128, Hagen 2008 p. 38. Nothing on young of either species in the Pine, Fraser or
+  Bridge main stems. Ford et al. 1995 p. 146 calls the Elk "the primary rearing area" of bull trout, but of adults, so it is not used.
+
 ## Issue context
 
 **If we do it:** the tuned fish habitat definitions for bull trout, chinook, coho, grayling, sockeye, steelhead and westslope cutthroat are drawn on the network link draws, as GeoParquet and PMTiles that a review map reads, first for a few target watershed groups. We can explore them, show them to the people we work with, and learn from what they see. Each species and stage says whether its rule was tuned on fish records or is still link's `default`, and why. When we judge the outputs ready, they are drawn province-wide and a fixed version is released. **If we never do:** the tuned definitions stay in this repo's tables and articles, viewing the habitat they draw needs QGIS, a database and a clone, and errors in them surface only when someone happens to look.

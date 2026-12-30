@@ -48,19 +48,20 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 - [x] `data-raw/large_river_use.R`: add WCT (split at 40) and BT (classes only) after ST. Which species get a ratio, and which a
       split, become settings by species, not tests for `ST`. The log's titles stop calling every split `link`'s limit. The groups
       left out in turn stay as they are, for chinook and coho
-- [ ] Stage a folder holding copies of the pinned evidence, `fish.rds` and `fdis_catch_age.csv`. Where the machine lacks the age
+- [x] Stage a folder holding copies of the pinned evidence, `fish.rds` and `fdis_catch_age.csv`. (Not needed: the
+      Mac that runs it holds every pinned file, so nothing was staged or pulled.) Where the machine lacks the age
       table, take that one table from `knowledge/fdis/v3`: the pull rewrites the evidence tables too, and those are not the pinned
       bytes (review). Never write into the published build's folder
 - [x] Log, new: each named river above 10 m³/s in the map's five groups, regulated apart, by flow class: visits, catches, and fish
       measured under 70 mm, 70 to 149 mm and longer
 - [x] Log: the visits left out for no fished area, and apart from them those whose recorded area is outside 10 to 10,000 m². On the
       Kettle above 40 m³/s, 203 empty visits of 2010 carry an area of 1 m² (review)
-- [ ] Check: filtered by species, the chinook, coho and steelhead rows equal the committed ones in every column
+- [x] Check: filtered by species, the chinook, coho and steelhead rows equal the committed ones in every column
 - [x] Check: the cutthroat counts and the Elk River's rows are re-derived in base R, without the script's functions
 
 ## Phase 3: What reports and the Province's records say
 
-- [ ] One bounded search of the report stores for the two species on the large rivers the map draws (Elk, Pine, Bulkley, Morice,
+- [x] One bounded search of the report stores for the two species on the large rivers the map draws (Elk, Pine, Bulkley, Morice,
       Fraser, Bridge), young fish first: `westslope_cutthroat`, `bull_trout`, `habitat_modelling`, `pine` and `fraser` (review). Cite
       by page, read against the PDF
 - [x] `data-raw/large_river_records.R`: the Province's observations by life stage of both species on the Elk main stem, and of bull
@@ -68,16 +69,16 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
       (review). It keeps its filters for stocked fish and creek records. Log only, aggregates only
 - [x] Check: the chinook, coho and steelhead figures the page quotes from the earlier log come back, or the log says what moved
       (the database's records or flows can have changed)
-- [ ] Check: the page names every store searched, and says so where nothing was found
+- [x] Check: the page names every store searched, and says so where nothing was found
 
 ## Phase 4: Write it up
 
-- [ ] `research/large_rivers.md`: title, answer and table take all five species; a section each for cutthroat and bull trout, the
+- [x] `research/large_rivers.md`: title, answer and table take all five species; a section each for cutthroat and bull trout, the
       map's rivers first; what is not known, plainly. A catch shows use of the margin, not the channel
-- [ ] What the page recommends: for cutthroat, by the reading set in `findings.md`; for both, the sentence the map can show
-- [ ] The rows and lines that describe the page and the scripts: `research/README.md`, `data-raw/README.md`, `CLAUDE.md`'s data
+- [x] What the page recommends: for cutthroat, by the reading set in `findings.md`; for both, the sentence the map can show
+- [x] The rows and lines that describe the page and the scripts: `research/README.md`, `data-raw/README.md`, `CLAUDE.md`'s data
       list, `inst/NOTICE.md`'s two passages on the Bulkley and Morice (review), a `NEWS.md` bullet, and the scripts' headers
-- [ ] `research/review_grades.md`'s limit on large rivers names the two species (owed after merge until PR #556 landed)
+- [x] `research/review_grades.md`'s limit on large rivers names the two species (owed after merge until PR #556 landed)
 - [ ] Check: the page's quotes pass `scripts/0280-literature-verify.R` (research files only), and every number on it traces to
       `data/large_river_use.csv` or a named log
 

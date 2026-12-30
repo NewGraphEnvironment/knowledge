@@ -1,4 +1,4 @@
-Fish observations on the Bulkley, Morice, Elk, Pine main stems, knowledge#549 and knowledge#564, knowledge 81e91a0e.
+Fish observations on the Bulkley, Morice, Elk, Pine main stems, knowledge#549 and knowledge#564, knowledge 02722ddd.
 Flow load: wet_db_load(): discharge/fwa/v1/segment_monthly, scenario historical last loaded from https://fresh-bc.s3.us-west-2.amazonaws.com/discharge/fwa/v1/manifest.json (built 2026-12-27T06:10:50Z, wet 79ce4296)
 Bulkley River: 300 records on its blue line; 0 left out, off the named river (a lake, or the unnamed top).
 Morice River: 108 records on its blue line; 18 left out, off the named river (a lake, or the unnamed top): CH 4, CO 4, DV 3, RB 3, ST 4.
@@ -159,6 +159,20 @@ Pine River: 85 records on its blue line; 0 left out, off the named river (a lake
      WCT     Elk River  TRUE           Juvenile 2017       3
      WCT     Elk River  TRUE           Juvenile 2020       4
      WCT     Elk River  TRUE               Parr 2012       1
+
+## The young recorded, by whether the survey's title names a salvage (fish moved out of a work site)
+ species         river above salvage records surveys places mad_min mad_max
+      CH Bulkley River FALSE    TRUE       1       1      1    14.5    14.5
+      CH Bulkley River  TRUE   FALSE       1       1      1   145.7   145.7
+      CO Bulkley River FALSE   FALSE       2       1      1     0.5     0.5
+      CO Bulkley River FALSE    TRUE       2       1      1    14.5    14.5
+      CO Bulkley River  TRUE   FALSE       5       3      2   112.1   145.7
+      CT     Elk River  TRUE   FALSE       1       1      1    45.5    45.5
+      RB Bulkley River FALSE   FALSE       3       2      3     0.3     0.5
+      RB Bulkley River FALSE    TRUE       2       2      2     3.5    14.5
+     WCT     Elk River FALSE   FALSE      14       6      8     1.9    17.5
+     WCT     Elk River  TRUE   FALSE       1       1      1    45.5    45.5
+     WCT     Elk River  TRUE    TRUE      13       7      3    45.5    55.4
 
 ## Records of surveys whose title names juveniles, whatever their stage field says
                                                          survey         river above species        stage records places
