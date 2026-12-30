@@ -24,8 +24,8 @@
 #   groups with visits on both sides, and again with LISR and with KITL left out. Each on every visit and on river-polygon
 #   visits alone. Steelhead, cutthroat and bull trout have counts only (`modelled`): steelhead has no catch above its limit,
 #   and nearly every catch of the other two on a large river is on one river, which no interval would say.
-# RIVERS: for cutthroat and bull trout, each river above 10 m3/s in the review map's groups by name (log only): the map's own
-#   rivers answer for themselves.
+# RIVERS: for cutthroat and bull trout, each river above 10 m3/s in the review map's groups by name, and where on it the
+#   visits above 30 are (log only): the map's own rivers answer for themselves.
 # INTERVALS: 200 bootstrap resamples of streams (blue_line_key), seed 549.
 # POWER: `ok` where the rows fitted hold, in the class, >= 30 visits, >= 10 catches, 5 streams and 3 groups.
 #
@@ -98,7 +98,7 @@ if (length(dirty) && !draft) stop("uncommitted changes: ", paste(trimws(dirty), 
 head_sha <- paste0(substr(git_out(c("rev-parse", "HEAD")), 1, 8), if (length(dirty)) " with uncommitted changes")
 
 vl <- read_csv(f_ev[1], show_col_types = FALSE, guess_max = 1e5, col_types = cols(site_visit = "c"),
-               col_select = c(site_visit, year, area_m2, data_set, gnis_name, blue_line_key, distance_to_stream, edge_type, watershed_group_code,
+               col_select = c(site_visit, year, area_m2, data_set, gnis_name, blue_line_key, downstream_route_measure, distance_to_stream, edge_type, watershed_group_code,
                               mad_pick, regulated, wb_river, wb_wetland, wb_lake, snap_confirmed, flag_ws50_mismatch,
                               all_of(paste0("barrier_dnstr_", tolower(names(limits))))))
 vs <- read_csv(f_ev[2], show_col_types = FALSE, col_types = cols(site_visit = "c"),
@@ -412,6 +412,12 @@ for (sp in by_river) {
                     mad_max = round(max(mad_pick), 1), visits_measured = sum(!is.na(measured)),
                     across(c(measured, under_70, mm_70_149, mm_150_up), ~ sum(.x, na.rm = TRUE)),
                     min_mm = one(min_mm, min), max_mm = one(max_mm, max), .groups = "drop"))
+  # crews go back to the same few places, and a river's visits can be fewer places than they look
+  block(sprintf("%s: where on those rivers the visits above 30 m3/s are, by whole kilometre above the mouth", sp),
+        d |> filter(mad_pick > 30) |>
+          group_by(group = as.character(wsg), river = coalesce(gnis_name, "unnamed"), regulated, km = floor(downstream_route_measure / 1000)) |>
+          summarise(mad = round(median(mad_pick), 1), visits = n(), caught = sum(U), code_names_river = sum(snap_confirmed),
+                    caught_and_named = sum(snap_confirmed & U == 1L), years = paste(sort(unique(year)), collapse = " "), .groups = "drop"))
   none <- setdiff(map_groups, as.character(d$wsg))
   if (length(none)) say("%s: no visit above 10 m3/s in %s.", sp, paste(none, collapse = ", "))
 }

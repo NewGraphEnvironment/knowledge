@@ -132,6 +132,11 @@ block("Bull trout and Dolly Varden records by river size and life stage",
 block("The young recorded, by stage and year",
       tab |> filter(stage %in% c("young", "young and adult")) |>
         count(species = species_code, river, above, life_stage, year, name = "records"))
+block("The young recorded, by whether the survey's title names a salvage (fish moved out of a work site)",
+      tab |> filter(stage %in% c("young", "young and adult")) |>
+        group_by(species = species_code, river, above, salvage = grepl("salvage", source_ref, ignore.case = TRUE)) |>
+        summarise(records = n(), surveys = n_distinct(source_ref), places = n_distinct(linear_feature_id),
+                  mad_min = round(min(mad), 1), mad_max = round(max(mad), 1), .groups = "drop"))
 juv <- tab |> filter(grepl("juvenile", source_ref, ignore.case = TRUE))
 block("Records of surveys whose title names juveniles, whatever their stage field says",
       juv |> group_by(survey = source_ref, river, above, species = species_code, stage) |>
