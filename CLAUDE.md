@@ -116,7 +116,7 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   builds with `.knw_report_outcomes()`, the helper behind `research/tuning/README.md`’s table, so the article and the
   research pages cannot differ; `test-vignette-data.R` holds `outcomes` to a fresh run of the helper and to the chinook
   bundle. Its cutthroat section reads `wct_slope` (#557): the scored visits by slope and group, and #131's readings only
-  while `data/tune/access_gate/` names this run (else the paragraph goes). Its links to the research pages are typed, and `test-tuning-report.R` holds them to `research/tuning/`, so a
+  while `data/tune/access_gate/` names this run, its evidence and the gate table there (else the paragraph goes). Its links to the research pages are typed, and `test-tuning-report.R` holds them to `research/tuning/`, so a
   new page means a new link.
 - `vignettes/tuning-bayesian-practice.Rmd` — "Checking the tuning of fish habitat definitions against Bayesian practice" (#204): states
   `research/bayesian_alignment.md`'s findings for a reader, with *Statistical Rethinking* and *BDA3* cited, and what

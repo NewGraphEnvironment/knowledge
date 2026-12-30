@@ -289,13 +289,16 @@ at <- function(pct) w$limits[abs(100 * w$limits$grad_max - pct) < 1e-6, ]
 between <- by_g[round(100 * by_g$slope_over, 6) == round(lim_barrier, 6) & by_g$slope_to %in% (lim_tuned / 100), ]
 # the bundle carries #131's check only while it is of this run on this evidence, and the paragraph goes with it
 g2 <- w$gate
+mb <- w$missed_barrier
+gate_url <- "https://github.com/NewGraphEnvironment/knowledge/blob/main/research/access_gate.md"
 gate_words <- if (is.null(g2)) "" else paste0(
-  "[A later check](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/access_gate.md) let those sites ",
-  "in where `link` would open the barrier without counting the site’s own survey. The visits with a catch that the ",
-  "tuning can use go from ", n0(g2$detections[1]), " to ", n0(g2$detections[2]), ", and the watershed groups with both a ",
-  "catch and a miss from ", g2$groups_both[1], " to ", g2$groups_both[2], ". The tuned definition is still one the records ",
-  "cannot tell from the best, `link`’s is still not, and the slope limit is still not settled. This checks the ",
-  "published result, which itself rests on the ", g2$groups_both[1], " groups.")
+  "[A later check](", gate_url, ") let those sites in where `link` would open the barrier without counting the site’s ",
+  "own survey. The visits with a catch that the tuning can use go from ", n0(g2$detections[1]), " to ",
+  n0(g2$detections[2]), ", and the watershed groups with both a catch and a miss from ", g2$groups_both[1], " to ",
+  g2$groups_both[2], ". The tuned definition is still one the records cannot tell from the best, `link`’s is still ",
+  "not, and the slope limit is still not settled. The check also found ", sum(mb$visits), " of the table’s visits above ",
+  "a barrier the tuning had missed, the only catch between ", lim_barrier, " and ", lim_tuned, " % among them. This ",
+  "checks the published result, which itself rests on the ", g2$groups_both[1], " groups.")
 ```
 
 **What the records show.** Westslope cutthroat trout use streams steeper than `link`’s limit. In the
@@ -319,8 +322,8 @@ chef::chf_kable(slope_tab, row.names = FALSE, align = "lrrr", scroll = FALSE,
                                       "stream segment as `link` maps it, in the ", nrow(over), " watershed groups."))
 ```
 
-The table counts sites on stream lines with no natural barrier to the species downstream. The shares are of visits, not
-corrected for how much stream each crew fished, and none is given for fewer than ten visits.
+The table counts sites on stream lines, less those the tuning found above a natural barrier to the species. The shares
+are of visits, not corrected for how much stream each crew fished, and none is given for fewer than ten visits.
 
 The share falls as streams steepen, partly because of where crews went. The Elk River group, where catches are common,
 holds `r elk[["under"]]` % of the visits at or under `link`’s limit and `r elk[["over"]]` % of those above it. Within the
@@ -328,12 +331,12 @@ groups, the share was much lower above the limit in two, the Elk River and the S
 higher in the other four.
 
 **What they leave open.** The records do not show where the slope limit belongs. The `r sum(w$close_calls$rules)`
-habitat definitions they cannot tell from the best have slope limits from `r 100 * min(w$close_calls$grad_max)` to
-`r 100 * max(w$close_calls$grad_max)` %. At the chosen flow floor, a limit of `r lim_tuned` % scores
+habitat definitions they cannot tell from the best have slope limits of
+`r words_and(signif(100 * sort(w$close_calls$grad_max), 3))` %, none of them `link`’s `r signif(lim_link, 3)` %. At the chosen flow floor, a limit of `r lim_tuned` % scores
 `r round(at(lim_barrier)$ddev_best, 1)` better than one of `r lim_barrier` %, on scores of about
 `r n0(at(lim_tuned)$dev_heldout)`, and that difference rests on `r sum(between$visits)` visits, `r sum(between$caught)` of
-them with a catch. `link` itself reads a stretch steeper than `r lim_barrier` % as a barrier to the species unless fish
-records or confirmed habitat lie above it. The tuning leaves out sites above a natural barrier, so few visits to very
+them with a catch. `link` itself reads a stretch steeper than `r lim_barrier` % as a barrier to the species unless
+records of the species, or habitat confirmed for it, lie above it. The tuning leaves out sites above a natural barrier, so few visits to very
 steep streams does not mean few fish there.
 
 `r gate_words`
@@ -371,20 +374,24 @@ stopifnot(grepl("^mad>=", part(t7["WCT_rear", "rule_tuned"], 1)), grepl("^width>
           setequal(names(gap)[gap < -25], c("ELKR", "SMAR")), all(gap[!names(gap) %in% c("ELKR", "SMAR")] > -1),
           length(gap) == 6,
           # catches are common in the Elk River: more than half its visits, and a larger share of the gentler ones
-          sum(by_g$caught[by_g$watershed_group_code == "ELKR"]) > sum(by_g$visits[by_g$watershed_group_code == "ELKR"]) / 2,
+          over["ELKR", "caught"] + under_lim["ELKR", "caught"] > (over["ELKR", "visits"] + under_lim["ELKR", "visits"]) / 2,
           elk[["under"]] > 2 * elk[["over"]],
           # what they leave open: the tuned limit is the best at its floor, and the visits between it and link's barrier
           # slope are the ones that part the two limits' scores
           at(lim_tuned)$recommended, at(lim_tuned)$ddev_best == 0, nrow(at(lim_barrier)) == 1, sum(between$visits) > 0,
           at(lim_tuned)$n_in - at(lim_barrier)$n_in == sum(between$visits),
+          # "does not show where": the close calls lie on both sides of link's limit, and none is at it
           min(w$close_calls$grad_max) < lim_link / 100, max(w$close_calls$grad_max) > lim_tuned / 100,
+          !any(abs(100 * w$close_calls$grad_max - lim_link) < 1e-6), nrow(w$close_calls) > 2,
           # one record above a barrier lifts it
           w$access$observation_threshold == 1)
 if (!is.null(w$gate)) {
   stopifnot(identical(w$gate$reading, c("drop", "gate")), w$gate$groups_both[1] == t7["WCT_rear", "groups_both"],
             diff(w$gate$detections) > 0, all(w$gate$published_in_region), !any(w$gate$default_in_region),
             # "still not settled": the close calls still run from under link's limit to over the tuned one
-            w$gate$region_grad_min[2] < lim_link / 100, w$gate$region_grad_max[2] > lim_tuned / 100)
+            w$gate$region_grad_min[2] < lim_link / 100, w$gate$region_grad_max[2] > lim_tuned / 100,
+            # "the only catch between": one catch in that class, and it is above a missed barrier
+            sum(between$caught) == 1, mb$caught[mb$class == unique(between$class)] == 1)
 }
 ```
 

@@ -227,13 +227,18 @@ test_that("the methodology bundle's cutthroat catch by slope is the published ru
   # #131's readings, or none where they are of another run
   run <- rd_tune("access_gate/wct_tune_run.csv")
   s <- rd_tune("WCT_rear_summary.csv")
-  if (identical(run$tune_run_published, s$tune_run) && identical(run$evidence_md5, s$evidence_md5)) {
+  gate_md5 <- unname(tools::md5sum(file.path(root, "data", "tune", "access_gate", "wct_gate.csv")))
+  if (identical(run$tune_run_published, s$tune_run) && identical(run$evidence_md5, s$evidence_md5) &&
+        identical(run$gate_md5, gate_md5)) {
     expect_false(is.null(w$gate))
     r <- rd_tune("access_gate/wct_readings.csv")
     r <- r[match(c("drop", "gate"), r$reading), ]
     for (v in setdiff(names(w$gate), "published_in_region")) expect_equal(w$gate[[v]], r[[v]], info = v)
+    expect_true(all(w$missed_barrier$class %in% g$class))
+    expect_true(all(w$missed_barrier$caught <= w$missed_barrier$visits))
   } else {
     expect_null(w$gate)
+    expect_null(w$missed_barrier)
   }
 })
 
