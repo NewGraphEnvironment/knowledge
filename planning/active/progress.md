@@ -98,3 +98,14 @@ mandate; the merge stays with me.
 ```
 
 built on 2026-12-30 by the plan session: PLAN-GATE pass 547-bull-trout-rearing-read-seven-more-sourc base=main sha=f94b6cc4570c9daed13fe3ed553f2a53acaf3489 n=547
+
+## Phases 1 and 2, 2026-12-29
+
+- Phase 1: four sources had whole (Parkinson and Haas 1996, Ziller 1992, Isaak et al. 2022 with Appendix S3, Al-Chokhachy et al. 2010),
+  two from abstracts (Ripley et al. 2005, Rodtka et al. 2015), one not had (Watson and Hillman 1997). Nothing for the owner
+- Phase 2: five filed to Zotero, synced; 14 rows appended (1333 to 1346); notes of rows 99, 116, 482, 486 and 547 revised;
+  `scripts/0280` passes on the whole table (`scripts/logs/habitat/20261229_literature_verify*`)
+- Left in Phase 2: the second reading of each new or changed row against its PDF, with a verdict table in findings.md
+- Next, Phase 3: the edits are drafted and not applied, in the ignored `data/rag/issue547/`: run `python3 ph3.py` once from the repo
+  root (it stops if a passage has moved), then `Rscript blk.R` (sets the page block's row md5s), then `KEYS=BT_rear Rscript
+  data-raw/tuning_reports.R`, all in one commit; then `scripts/0280` again. The gate takes about 5 minutes

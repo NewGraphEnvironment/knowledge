@@ -42,22 +42,22 @@ not put to the owner:
 
 ## Phase 1: Get the sources and read them
 
-- [ ] Read the owner's answers first, if #547's body has an `### Answered at the plan gate` subsection, and re-read the body
+- [x] Read the owner's answers first, if #547's body has an `### Answered at the plan gate` subsection, and re-read the body
   and comments against this plan
-- [ ] Get each source, or record that it could not be had. Routes, one pass each: the publisher, institution and author
+- [x] Get each source, or record that it could not be had. Routes, one pass each: the publisher, institution and author
   pages, ResearchGate in a browser, theses the paper came from (Ripley's), EcoCat and the provincial library
   catalogue (Parkinson and Haas 1996, Fisheries Project Report 51), Oregon's fish research site and the workshop
   proceedings (Ziller 1992), and the Internet Archive for pages that refuse scripts. DOIs: 10.1139/f05-150 (Ripley),
   10.1002/eap.2594 (Isaak 2022), 10.1577/1548-8675(1997)017<0237:FATDAA>2.3.CO;2 (Watson and Hillman),
   10.1577/M09-034.1 (Al-Chokhachy), 10.1139/cjfas-2014-0175 (Rodtka)
-- [ ] Read each one whole, figures and tables included, before calling it for or against a value (#544's lesson), and record in
+- [x] Read each one whole, figures and tables included, before calling it for or against a value (#544's lesson), and record in
   findings.md per source: the routes tried, the day and the result of each (so "not read" can be checked; review), how it was
   had, what it measured (which bull trout, which width, which gradient, how many
   sites), each statement on gradient, width or flow with its page, and "gives a row" or "gives none"
-- [ ] Read rows 98, 99, 110, 116 and 151 against the originals where had (Ziller; Watson and Hillman), and row 106's and
+- [x] Read rows 98, 99, 110, 116 and 151 against the originals where had (Ziller; Watson and Hillman), and row 106's and
   547's citation of them. Correct a wrong field or note in place, and each copy of the fact: rows 151 and 547 are
   also named in `research/bull_trout_migration.md` and row 547's 15 to 16 °C in `research/thermal_requirements.md` (review)
-- [ ] Ask the owner, as a lettered question under `## Open decisions`, when a source (review):
+- [x] (None did) Ask the owner, as a lettered question under `## Open decisions`, when a source (review):
   - gives a channel width or MAD limit, whether it would move 1.5 m or 0.021 m³/s or equals it and would change its standing;
   - states a rearing gradient limit other than 15 %, shows occupancy or density at or near zero below 15 %, or shows bull
     trout regularly above it.
@@ -68,22 +68,22 @@ not put to the owner:
 
 ## Phase 2: File the sources and add the rows
 
-- [ ] Put each PDF in the ignored `data/rag/pdf/habitat_modelling/` (this worktree starts without `data/rag/`), then add one
+- [x] Put each PDF in the ignored `data/rag/pdf/habitat_modelling/` (this worktree starts without `data/rag/`), then add one
   line per source to file in `data/habitat_modelling_additions.csv` (`why` opening `#547:`), checking CrossRef's
   title and creators against the title page (`override` where wrong). Isaak 2022: one PDF, the paper with Appendix S3
   after it, or the appendix alone if the paper is not had, its pages cited `S3-1` on, as row 487 cites Isaak 2015's.
   A proceedings chapter (Ziller) or a thesis (Ripley's) needs columns this file lacks (`bookTitle`, `pages`, `university`,
   `thesisType`; `data/temperature_additions.csv` has them): add them, empty on the rows held, and read the created item
   back, since `0270` drops a field with no column silently (review)
-- [ ] `scripts/0270` with `--dry-run`, then live; both logs under `scripts/logs/rag/`, named for the day and #547,
+- [x] `scripts/0270` with `--dry-run`, then live; both logs under `scripts/logs/rag/`, named for the day and #547,
   each read for a home path before it is committed (review). Wait until Zotero has synced the items and their files
-- [ ] Append the evidence rows (from row 1333), each with a verbatim quote, by a script that edits cells and writes last,
+- [x] Append the evidence rows (from row 1333), each with a verbatim quote, by a script that edits cells and writes last,
   and compare the file before and after so only the intended lines differ. An abstract-only row carries no page and its
   note opens "Abstract only"
-- [ ] Revise the notes the new reading outdates: row 486, and 482's list of fitted effects. Rows the bull trout page pins (95,
+- [x] Revise the notes the new reading outdates: row 486, and 482's list of fitted effects. Rows the bull trout page pins (95,
   98, 105, 107, 124, 190) are changed in Phase 3's commit instead, because the suite fails between a change to one and the
   page made again (review)
-- [ ] `scripts/0280` over the whole table, with the OCR cache copied in first; its three logs committed under
+- [x] `scripts/0280` over the whole table, with the OCR cache copied in first; its three logs committed under
   `scripts/logs/habitat/`
 - [ ] Every new or changed row read again for meaning, not only its quote, against its PDF (an abstract row against the
   stored abstract), with a verdict per row in a findings.md table (review)

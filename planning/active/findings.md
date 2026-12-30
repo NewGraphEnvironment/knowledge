@@ -60,3 +60,45 @@ Relates to #139, #544.
 - **A changed row 124 changes the bull trout page's pins**: the page's block holds that row's md5, and the generator stops
   until it is updated.
 - **Plan review, 2026-12-29** (`review-plan.md`): 17 findings, none a blocker, each checked in the code and folded in.
+
+## Phase 1: the seven sources, how each was had and what it gives (2026-12-29)
+
+One pass per source. A route refused means the site answers scripts with a block page; this session had no browser.
+
+| source | routes tried and result | read | verdict |
+|---|---|---|---|
+| Parkinson and Haas 1996 | web search (2), EcoCat (3 keywords), Internet Archive's list of the provincial report folder: found (`FPR51.pdf`) | whole, 16 pages, OCR and renders | **gives rows**: gradient and width, no relation with presence |
+| Ziller 1992 | web search (4), Internet Archive, the Columbia Basin library's bibliography, State Library of Oregon: found, the whole volume | whole, pp. 18-29, figures from renders; the rest of the volume searched for gradient and width | **gives a row**: gradient; no width or flow |
+| Isaak et al. 2022 | the Forest Service's paper and Appendix S3 through the Internet Archive: found | whole, with S3; Tables 1 to 3 and Fig. 2 from renders | **gives rows**: the three cuts, the range of patch slopes, a fitted slope effect |
+| Al-Chokhachy et al. 2010 | web search, the university's copy: found | whole; Table 1 and Figs. 2 and 3 from renders | **gives rows**: its own reaches, and what eight reach studies found |
+| Ripley et al. 2005 | publisher and ResearchGate (refused), Semantic Scholar (closed), two web searches, no thesis found | CrossRef's abstract | **gives rows**, abstract only: gradient and width |
+| Watson and Hillman 1997 | publisher (refused), three web searches, the Columbia Basin library's bibliography (a link to the publisher); CrossRef holds no abstract | not read; known through Al-Chokhachy's Table 1 | paper not had; its two directions are in the rows for that table |
+| Rodtka et al. 2015 | publisher and ResearchGate (refused), Semantic Scholar (closed), two web searches | CrossRef's abstract | **gives none**: conductivity drives detection; nothing on gradient, width or flow |
+
+What each says:
+
+- **Parkinson and Haas:** 56 tributary sites of the North Thompson, Mesilinka and Osilinka; 26 with bull trout, mostly under 20 cm.
+  Temperature predicted presence; "physical habitat variables were not significant" (p. 7), gradient and width among them. Sites
+  within streams were picked as good habitat (p. 10). No range of gradient or width is printed. It is a preliminary report.
+- **Ziller:** sections with bull trout only were 4 to 5 % by eye; sections with other trout too, or with no bull trout, 2 to
+  3 % (Table 4). Trotter's 7.5, 10, 20 and 22.5 % (rows 98 and 116) come from the profiles in Figs. 2 and 3. Read from a
+  render, the slope at the uppermost catch is about 8 % in Boulder Creek, 11 % just below it in Brownsworth, 21 % in Deming and
+  20 % in Leonard, so his reading stands. The paper does not reconcile the two.
+- **Isaak 2022:** the patches are Isaak 2015's, cut at 15 %, 0.0057 m³/s of summer flow and 11 °C. Slope effect -0.164 per
+  percentage point (SE 0.042), against -0.166 in 2015. Predicted occupancy at a mean patch slope of 10 % runs from about 0.2 to over
+  0.9 with patch size (Fig. 2e), so it does not near zero there.
+- **Al-Chokhachy:** used only streams over 2 m wetted and mostly reaches under 3 %, so its own data test neither limit. Its Table
+  1: fewer bull trout on steeper reaches in three of five studies (Watson and Hillman, Rich, Ripley), more in larger streams in
+  three of six (Watson and Hillman, Dunham and Rieman, Ripley).
+- **The Alberta report behind Ripley's data** (Northern Watershed Project Report 3, 2003) was opened as a route to it. Its bull
+  trout presence model keeps watershed harvested and watershed area, not slope. It is not one of the seven and is not filed.
+
+**Rows read against the originals:** 98 and 116 stand (above). 151: Ziller's warmest record is 15.0 °C at the lower end of Deming
+Creek, which fits the review's 15 °C. 110: Ziller's streams are headwaters; the paper gives no stream order. 547: Parkinson and Haas state no
+15 to 16 °C limit of their own, so its note says so; the row quotes the review correctly. 99 and 106: Watson and Hillman was not had.
+
+**Does anything go to the owner?** No. No source gives a channel width or a mean annual discharge limit. None states a gradient
+limit other than 15 %, shows occupancy near zero below it, or adds sightings above it that row 98 does not already hold.
+
+**An error that cost a retry:** a helper named `c` in a one-line command met the shell's alias for the clipboard and hung for
+two minutes; helpers go in script files.
