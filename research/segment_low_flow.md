@@ -120,10 +120,10 @@ Five of the 24, 2.58 km, are in another size class than they were: the four that
 1,000 km², and one 97 km above the Morice (107 to 99 km², across 100). 0 km change outcome with them, on either flow,
 published or scaled: on this run's flows each falls in the same year under its old size class as under its new one. On
 routed flow, and on the balance scaled to the gauge, all five are under 1 m³/s in a normal September; on the balance as
-published four are clear and the one at 97 km is under it in a normal September. The gauge readings use no size class.
-The reach's other 271 segments have the traits they had: wet compared the whole tree before and after, and no row
-differs in any column but `log_area` and `area_source`, with `log_area` differing only where `area_source` is
-`mainflow_tree`
+published the one at 97 km is under it in a normal September and the other four are clear when read by size class,
+though on the gauge's ratios, which use no size class, they are under it in a dry one. The reach's other 271 segments
+have the traits they had: wet compared the whole tree before and after, and no row differs in any column but `log_area`
+and `area_source`, with `log_area` differing only where `area_source` is `mainflow_tree`
 ([`data/checks/segment_area_compare.txt`](https://github.com/NewGraphEnvironment/wet/blob/v0.15.0/data/checks/segment_area_compare.txt)).
 
 The balance's flow on these 24 segments follows the area. Since wet's build of 2026-12-27 it is the flow at the segment,
