@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.24.0
 
 * The tuning can now be run on the visits `link`'s access lets in (#131). Today it leaves out electrofishing visits above a falls or a steep reach, though `link` opens such water where fish records or confirmed habitat lie above it and applies the habitat definition there. `knw_link_lifts()` reads what each opened barrier rests on, `knw_access_gate()` lets a visit above such a barrier in only where the barrier would still be open without its own survey's records, so its own catch never decides whether it counts, and `knw_tune_run()` takes the result as `gate`. No published run uses it, and no published definition, km or grade changes. On the published build it takes the westslope cutthroat catches the tuning can use from 577 to 1,121 and the watershed groups that can score a definition from 6 to 13; the published cutthroat definition stays among the close calls, and the records still do not settle how steep cutthroat rearing water can be. `research/access_gate.md` has each tuned species' counts and the four cutthroat readings.
 
