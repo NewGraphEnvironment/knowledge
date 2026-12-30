@@ -94,7 +94,7 @@ The expected values below are from a run of the unchanged script at planning, in
       change.
 - [x] The research quote gate passes:
       `ONLY=research QUOTED=research/segment_low_flow.md LOG=<scratch>.csv Rscript scripts/0280-literature-verify.R`.
-- [ ] At the PR (`Bump: patch`), edit #541's body so the reload task reads as carried by the retune (#348) and
+- [x] At the PR (`Bump: patch`), edit #541's body so the reload task reads as carried by the retune (#348) and
       link's reload, not by this PR.
 
 ## Validation
@@ -102,7 +102,7 @@ The expected values below are from a run of the unchanged script at planning, in
 - [x] Tests pass
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 The change is proved by the script's own gates (the chinook spawning rows reproduced, the made-up class frame, every
 part matching its manifest before and after), by Phase 1's checks of the run record, tables and log against the
