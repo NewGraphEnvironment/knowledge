@@ -1,8 +1,8 @@
 # Task: Say what six watershed groups do and do not show for westslope cutthroat rearing (#557)
 
 Three passages in two articles turn "the exact slope limit is not pinned down" into "do not trust this". The records do
-show something: westslope cutthroat were caught on 109 of 317 visits to stream segments steeper than `link`'s `default`
-limit of 8.49 %, in all six watershed groups with both outcomes. They do not show where an upper limit belongs. This
+show something: westslope cutthroat were caught on 109 of the 317 visits the tuning scores on stream segments steeper than
+`link`'s `default` limit of 8.49 %, in all six watershed groups it could score. They do not show where an upper limit belongs. This
 rewords the three passages, prints the catch by slope from the run's own data, and calls the ten-group floor what it is,
 a working cutoff. Wording and one bundled table only: no rule, setting or status changes.
 
