@@ -5,7 +5,15 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `301-cutthroat-bull-trout-large-rivers` off origin/main
 - Scaffolded PWF baseline from issue #301 with the drafted phases
-- Next: parked 2026-12-29; paste the block under ### Resume into a fresh session
+- Next: parked 2026-12-29; paste the block under ## Session 2026-12-30 (resume)
+
+- Merged origin/main (`7fa2cf45`). Moved since the park: `CLAUDE.md`, `NEWS.md`, `R/tune_run.R` (a `gate` argument, off by
+  default), `research/README.md`, `research/review_grades.md` (PRs #556, #559, #541). The plan stands; #556 landing moves the
+  `review_grades.md` line from "owed after merge" into Phase 4
+- Open decision 1 answered (a) in #301's body; recorded in the plan
+- The counting script runs on the Mac that holds the published evidence and the age table (`31310857`)
+
+### Resume into a fresh session
 
 ### Resume
 

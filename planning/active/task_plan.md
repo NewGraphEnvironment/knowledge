@@ -5,7 +5,7 @@ Bulkley, Pine, Seton and Elk River groups. **If we never do:** they stay in this
 only when someone happens to look.
 
 #301 is an umbrella, and none of its listed members is free here: #557 is being built by another session, #303 waits on
-`link`'s province-wide build, and the grades page is open as PR #556. This plan takes a gap the map itself states. Its note on
+`link`'s province-wide build, and the grades page merged as PR #556 (v0.24.1) after the park. This plan takes a gap the map itself states. Its note on
 large rivers says of cutthroat in the Elk River that it "was not checked", and says nothing of bull trout, which it draws
 in all five groups. #549 answered the question for chinook, coho and steelhead. This plan asks it
 for the other two species with a tuned rearing rule there: **are westslope cutthroat and bull trout, young ones above
@@ -32,13 +32,8 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 - **The published evidence build,** the one #549 read, refused on any other md5. The retune (#491) is not waited for.
 - **The pull request closes the issue Phase 1 files, never #301.** This overrides the resume block's stock line on #301: the
   body relates to #301 instead.
-
-## Open decisions
-
-1. **Should this session check fish records for cutthroat and bull trout on the map's large rivers, or stop here?** The review map draws both on large rivers. Its notes say cutthroat on the Elk River "was not checked" and do not mention bull trout. No other piece of the map is free in this repo right now.
-   - (a) Recommended: check them. You get two short sections on the public page that already covers chinook, coho and steelhead, and a sentence for each species that the map can show. No published definition or grade changes, and the page and issues can be edited or withdrawn later. A first count on the Elk River found cutthroat on 9 of 28 visits above 40 m³/s and bull trout on 5 of 30 above 30 m³/s, young fish of both among them. On other large rivers the records are thin: most visits without cutthroat are in areas where our records never show them, and nearly all bull trout on the very largest rivers come from the Iskut.
-   - (b) stop here. This session does nothing more. The map keeps saying cutthroat was not checked and stays silent on bull trout. Nothing is lost: the check can be made later from the same records.
-   If not answered: we check them, as (a).
+- **The check goes ahead** (open decision 1, answered (a) at the plan gate, 2026-12-30, in #301's body): two sections on the
+  public page and a sentence for each species the map can show; no published definition or grade changes.
 
 ## Phase 1: Give the piece an issue and a place
 
@@ -82,6 +77,7 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 - [ ] What the page recommends: for cutthroat, by the reading set in `findings.md`; for both, the sentence the map can show
 - [ ] The rows and lines that describe the page and the scripts: `research/README.md`, `data-raw/README.md`, `CLAUDE.md`'s data
       list, `inst/NOTICE.md`'s two passages on the Bulkley and Morice (review), a `NEWS.md` bullet, and the scripts' headers
+- [ ] `research/review_grades.md`'s limit on large rivers names the two species (owed after merge until PR #556 landed)
 - [ ] Check: the page's quotes pass `scripts/0280-literature-verify.R` (research files only), and every number on it traces to
       `data/large_river_use.csv` or a named log
 
@@ -95,7 +91,6 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 ## Owed at the end (reported, done after merge)
 
 - [ ] `link`'s map text takes the two sentences at its next tiles
-- [ ] `research/review_grades.md`'s limit on large rivers names the two species, once PR #556 has merged
 
 ## Validation
 
@@ -107,5 +102,5 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 - [ ] `/planning-archive` on completion
 
 The measurement is proved by the committed rows coming back unchanged, the independent count in Phase 2, md5s that match the
-published build, and a second run that gives the same table. PRs #556 and #559 also edit `CLAUDE.md`, `NEWS.md` and
-`research/README.md`, so whichever merges second merges `main` in.
+published build, and a second run that gives the same table. PRs #556 and #559 merged after the park and are
+merged in here; `.tune_population()` keeps its default, so the plan stands.
