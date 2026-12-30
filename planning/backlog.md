@@ -1292,7 +1292,8 @@ listed in #491's body.
 `research/rainbow_rearing_tuned.md`, `scripts/0299-fdis-publish.R`, `inst/method/pipeline.csv`, `data/fdis_README.md`,
 `research/fdis_export.md`, `scripts/0325-publish.R`, `inst/receipt/fdis.yaml`, `scripts/README.md`, `CLAUDE.md`,
 `scripts/0230-fdis-load.R`, `scripts/0240-fdis-evidence.R`, `data-raw/fdis_downstream_end_check.R`,
-`R/link_barrier_dnstr.R`, a new `tests/testthat/test-link_barrier_dnstr.R`, `research/access_gate.md`
+`R/link_barrier_dnstr.R`, a new `tests/testthat/test-link_barrier_dnstr.R`, `research/access_gate.md`,
+`data-raw/vignette_method.R`, `data-raw/access_gate_build.R`, `data-raw/access_gate_tune.R`
 
 ### 47. Kokanee and sockeye items: duplicates merged, scans OCRed
 
@@ -2438,7 +2439,7 @@ flow's mean absolute error at the 290 gauges is 23.1 %, not 24.2 % (the default'
 routed is the default on 3,219,925 segments and the balance on 1,312,918, not 3,154,131 and 1,378,712; the Nechako Reservoir
 groups' outlets are placed; the table has an `area_source` column, and the balance's flow on 53,833 main-flow segments is taken
 at the segment (#541); day-of-year means are published for both sources, though a mean day gives no dry year's 7-day minimum.
-The months matter most to a reader choosing a flow, and all of that part has moved. The balance's monthly shares now come from
+The months matter most to a reader choosing a flow, and most of that part has moved. The balance's monthly shares now come from
 the five most similar gauges, not from a model of climate and snow, so the sentences on Buck Creek's flattened peak and on low
 winters in the Liard are of the old method. Against the gauges the balance reads 8 % high in April and 6 % in May, and routed
 flow 12 % low in March and April and 17 % high in July and August. link's `default_mad`, `default_minimal_mad` and
