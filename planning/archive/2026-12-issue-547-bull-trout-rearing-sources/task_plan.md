@@ -123,16 +123,15 @@ not put to the owner:
 
 ## Owed at the end (reported, done after merge)
 
-- [ ] If a source speaks against 15 %, or for it: add it to the open proposal that `link` take 15 %, where the owner
-  agrees to the wording
-- [ ] Edit the sentence in #553's body that says it comes after #547: that wait is over
+- [ ] Add what #547 found for and against 15 % to the open proposal that `link` take 15 %, once the owner agrees to the wording
+- [ ] Edit the sentence in #553's body that says it comes after #547, and its word count: `research/habitat_literature.md` is longer now
 
 ## Validation
 
 - [x] Tests pass (the suite split into parallel processes), `lintr::lint_package()` adds none
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: each row by its passage in the PDF, read whole, with `scripts/0280` passing; the register by its
 test; the page by a fresh run equal to the committed one, byte for byte; the store by its document list before and after;
