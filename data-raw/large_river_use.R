@@ -109,7 +109,7 @@ ages <- read_csv(f_age, show_col_types = FALSE, na = "", col_types = cols(.defau
   filter(species_code %in% names(limits)) |>
   left_join(read_csv("data/fdis_age_codes.csv", show_col_types = FALSE, na = "", col_types = cols(.default = "c", age_max = "i")) |>
               select(age_code, age_max), by = "age_code", relationship = "many-to-one", na_matches = "na")
-say("Catches on rivers above link's upper flow limits, knowledge#549, knowledge %s. Evidence md5 %s, fish.rds md5 %s, ages md5 %s.",
+say("Catches on large rivers by river size, knowledge#549 and knowledge#564, knowledge %s. Evidence md5 %s, fish.rds md5 %s, ages md5 %s.",
     head_sha, paste(substr(strsplit(md5_here, ";")[[1]], 1, 8), collapse = " "), substr(md5_fish, 1, 8),
     substr(unname(tools::md5sum(f_age)), 1, 8))
 
