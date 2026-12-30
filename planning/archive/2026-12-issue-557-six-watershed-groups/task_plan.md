@@ -117,7 +117,7 @@ The plan gate passed on 2026-12-30.
 - [x] Tests pass
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 How each change is proved: the counts by the script's stops against the tracked tune table; the bundle by element-wise
 `identical()` with the old one; the prose by its guards, each seen to fail once on a changed value; the rest of both
