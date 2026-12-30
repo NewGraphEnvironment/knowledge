@@ -1,13 +1,13 @@
 # Low flow on the upper Bulkley: September against the 1 m³/s migration need
 
-**Verified:** 2026-12-26 · **Issues:** #448 (this), #227 (the gauge table it reads), #42 (window flows on segments),
+**Verified:** 2026-12-29 · **Issues:** #448 (this), #227 (the gauge table it reads), #42 (window flows on segments),
 #509 (the rerun on wet 0.14.1, and the segments read further down the river), #527 (the rerun on wet 0.15.0's segment
-areas) · **Produced by:** `data-raw/segment_low_flow_flag.R` → `data/segment_low_flow_gauges.csv`,
-`data/segment_low_flow_reach.csv`, `data/segment_low_flow_run.csv` and the log
-`scripts/logs/flow_window/20261226_segment_low_flow_flag.txt` (knowledge 0169757, wet 0.15.0 at 69e26bb with its flow
-catalogue of 2026-12-05 and catchment tree of 2026-12-25, HYDAT 2026-10-19; both data tables are byte-identical to
-those of the run of 2026-12-25 on wet 0.14.1 and its catchment tree of 2026-12-04,
-`20261225_segment_low_flow_flag.txt`, which the earlier areas below come from)
+areas), #541 (the rerun on wet's balance flow at the segment) · **Produced by:** `data-raw/segment_low_flow_flag.R` →
+`data/segment_low_flow_gauges.csv`, `data/segment_low_flow_reach.csv`, `data/segment_low_flow_run.csv` and the log
+`scripts/logs/flow_window/20261229_segment_low_flow_flag.txt` (knowledge e97dadb, wet 0.17.3 at 21bdc39 with its flow
+catalogue of 2026-12-27 and catchment tree of 2026-12-25, HYDAT 2026-10-19). The gauge table is byte-identical to that
+of the run of 2026-12-26, `20261226_segment_low_flow_flag.txt`, and the reach table differs from it only in the four
+rows of the balance scaled to the gauge. The earlier areas below come from `20261225_segment_low_flow_flag.txt`.
 
 **The answer.** At the Bulkley near Houston (08EE003), the gauge on the reach, September's mean flow was under
 1 m³/s in 20 of the 45 Septembers on record, and in 7 of the 13 from 1986 to 1998, the count the source gives. A
@@ -71,7 +71,7 @@ of them lake) have no flow in either source and are not classed.
 | routed, as published | 73.5 km | 32.0 km | 10.6 km | 0 |
 | routed, scaled to the gauge | 105.6 km | 0 | 10.6 km | 0 |
 | balance, as published | 22.6 km | 0 | 50.9 km | 42.7 km |
-| balance, scaled to the gauge | 84.9 km | 20.7 km | 10.6 km | 0 |
+| balance, scaled to the gauge | 85.7 km | 19.8 km | 10.6 km | 0 |
 
 Scaling multiplies a source's flow on the whole reach by one factor: the gauge's normal September mean over that
 source's September flow at the gauge's segment. The steps fall where tributaries join. On routed flow as published, the
@@ -118,19 +118,33 @@ That is 24 of the reach's 295 segments, 7.66 km. On wet 0.14.1, five of them, 50
 
 Five of the 24, 2.58 km, are in another size class than they were: the four that fell from 1,103 to 882 km², across
 1,000 km², and one 97 km above the Morice (107 to 99 km², across 100). 0 km change outcome with them, on either flow,
-published or scaled. The run of 2026-12-25 reclassed the size readings at the tree's areas and found none (its lines
-under `km that change class when the size class takes the tree's area`), this run's areas equal those to the 0.1 km²
-both logs print, and its reach table is byte-identical to that run's. The gauge readings use no size class. The reach's
-other 271 segments have the traits they had: wet compared the whole tree before and after, and no row differs in any
-column but `log_area` and `area_source`, with `log_area` differing only where `area_source` is `mainflow_tree`
+published or scaled: on this run's flows each falls in the same year under its old size class as under its new one. On
+routed flow, and on the balance scaled to the gauge, all five are under 1 m³/s in a normal September; on the balance as
+published the one at 97 km is under it in a normal September and the other four are clear when read by size class,
+though on the gauge's ratios, which use no size class, they are under it in a dry one. The reach's other 271 segments
+have the traits they had: wet compared the whole tree before and after, and no row differs in any column but `log_area`
+and `area_source`, with `log_area` differing only where `area_source` is `mainflow_tree`
 ([`data/checks/segment_area_compare.txt`](https://github.com/NewGraphEnvironment/wet/blob/v0.15.0/data/checks/segment_area_compare.txt)).
 
-That mends the area, not the flow. The balance's flow on these 24 segments is still the flow at the polygon's outlet,
-so on them the area and the water balance's flow describe two places, and what that does to the balance's km is not
-measured here. Routed flow does not use the polygon's area, though the runoff depth wet publishes beside it still does
-(wet's [`data/checks/segment_lut_area.txt`](https://github.com/NewGraphEnvironment/wet/blob/v0.15.0/data/checks/segment_lut_area.txt)); this file reads no
-runoff depth. wet has decided to mend the flow tables by the same rule ([wet#374](https://github.com/NewGraphEnvironment/wet/issues/374)), open as of
-2026-12-26; when that is published, the balance's flow on these segments can move.
+The balance's flow on these 24 segments follows the area. Since wet's build of 2026-12-27 it is the flow at the segment,
+the polygon's depth of runoff over the segment's own area
+([wet#374](https://github.com/NewGraphEnvironment/wet/issues/374); wet's
+[`research/discharge_publish.md`](https://github.com/NewGraphEnvironment/wet/blob/v0.17.3/research/discharge_publish.md#flow-on-segments-measured-further-down-their-river)).
+The balance is the default flow on none of the 24. As published, no segment of the reach changes class. Scaled to the
+gauge, two segments (0.887 km, about 32 km above the Morice) go from under the need in a typical September to under it
+in a normal one, which takes the scaled balance's km under it in a normal September from 84.9 to 85.7. To compare
+segment by segment, the earlier flow on the 24 was rebuilt as this run's times the polygon's area over the tree's, both
+as `20261225_segment_low_flow_flag.txt` prints them; it gives the balance rows of the run of 2026-12-26 back.
+
+That the polygon's depth holds upstream is an assumption. wet measured it province-wide and kept the polygon's
+([wet#388](https://github.com/NewGraphEnvironment/wet/issues/388)): of 52,800 segments counted, the depth over the
+ground above the segment is more than 10 % from the polygon's on 2.4 %
+([`data/checks/segment_depth_20260717.txt`](https://github.com/NewGraphEnvironment/wet/blob/v0.17.3/data/checks/segment_depth_20260717.txt)),
+a comparison of two modelled depths that scores neither against a gauge. Routed flow on the 24 is still the flow at the
+polygon's outlet, since it is shared among segments by polygon area, except on a segment that holds one of PCIC's
+outlets. The runoff depth wet publishes beside the balance is still the outlet's too; this file reads no runoff depth.
+wet's mend for routed flow is open as of 2026-12-29 ([wet#387](https://github.com/NewGraphEnvironment/wet/issues/387))
+and can move the routed figures here.
 
 ## How it is built
 
