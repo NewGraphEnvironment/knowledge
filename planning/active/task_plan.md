@@ -30,21 +30,21 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
   size classes alone and its limit column is blank.
 - **Measure, never change a limit.** The limit is `link`'s. No published threshold, pick or grade moves.
 - **The published evidence build,** the one #549 read, refused on any other md5. The retune (#491) is not waited for.
-- **The pull request closes the issue Phase 1 files, never #301.** This overrides the resume block's stock line on #301: the
+- **The pull request closes the issue Phase 1 files (#564), never #301.** This overrides the resume block's stock line on #301: the
   body relates to #301 instead.
 - **The check goes ahead** (open decision 1, answered (a) at the plan gate, 2026-12-30, in #301's body): two sections on the
   public page and a sentence for each species the map can show; no published definition or grade changes.
 
 ## Phase 1: Give the piece an issue and a place
 
-- [ ] File the issue in this repo ("Are cutthroat and bull trout caught on the large rivers the review map draws?"), with
+- [x] File the issue in this repo (#564) ("Are cutthroat and bull trout caught on the large rivers the review map draws?"), with
       this plan's phases and the counts in `findings.md`; label it `track:habitat-map`, and claim it when it is filed, so no
       other session starts it
-- [ ] Add it to #301's members table, waiting on nothing
+- [x] Add it to #301's members table, waiting on nothing
 
 ## Phase 2: Count catches by river size
 
-- [ ] Commit the specification in `findings.md` as it stands at the start of this phase, before the script is changed
+- [x] Commit the specification in `findings.md` as it stands at the start of this phase, before the script is changed
 - [ ] `data-raw/large_river_use.R`: add WCT (split at 40) and BT (classes only) after ST. Which species get a ratio, and which a
       split, become settings by species, not tests for `ST`. The log's titles stop calling every split `link`'s limit. The groups
       left out in turn stay as they are, for chinook and coho

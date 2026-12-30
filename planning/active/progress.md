@@ -12,6 +12,7 @@
   `review_grades.md` line from "owed after merge" into Phase 4
 - Open decision 1 answered (a) in #301's body; recorded in the plan
 - The counting script runs on the Mac that holds the published evidence and the age table (`31310857`)
+- Phase 1: filed #564, attached to #301's table and claimed
 
 ### Resume into a fresh session
 

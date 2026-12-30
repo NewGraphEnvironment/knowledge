@@ -53,7 +53,7 @@ leave the committed rows alone (the review ran it: all 100 rows of the first thr
 It stops without `fdis_catch_age.csv`, which the published evidence folder does not hold; `knowledge/fdis/v3` publishes that
 table. PR #559 adds an argument to `.tune_population()` and leaves its default as it is.
 
-## Analysis specification (to be fixed before the script is changed)
+## Analysis specification (fixed 2026-12-30, before the script was changed)
 
 Seen before this was written: every count above. The plan review also saw how many bull trout visits and streams a ratio would
 rest on, and no ratio. There is none in this specification, so nothing here is a test that could be fitted to a result; it says how
