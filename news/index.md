@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.24.3
 
 - The starting values for bull trout rearing are read against five more
   sources
