@@ -165,6 +165,7 @@ visit the export places there and how many of them the counts on this page use:
 | Fording (10) | 4 | 4 | 4 | 32 | 6 | 23 | 3 |
 | Wigwam (over 10) | 8 | 7 | 5 | 18 | 11 | 7 | 0 |
 | Flathead (over 10) | 5 | 0 | 0 | | | | |
+| an unnamed line (over 10) | 1 | 0 | 0 | | | | |
 
 A visit is not counted mostly because no usable fished area was recorded: it cannot give a rate, but a catch on one is still a catch. Of the
 10 catches above 40 m³/s, 9 are counted. One more visit there, in July 2007, recorded cutthroat without saying which species.
@@ -186,7 +187,8 @@ A visit is not counted mostly because no usable fished area was recorded: it can
   counted catches were themselves made on salvages, three of them in the pond.
 
 **Other rivers above 40 m³/s hardly test it.** Cutthroat were caught on none of the other 71 visits. 51 of those are on the Slocan,
-Duncan, Lardeau and Illecillewaet, in three groups where these records hold no cutthroat below a natural barrier. 11 are on the Kettle,
+Duncan, Lardeau and Illecillewaet, in three groups where no counted visit caught cutthroat below a natural barrier. Two visits there left
+out for lying more than 200 m from their stream did, one of them 10 fish of 35 to 50 mm on a side channel near the Duncan. 11 are on the Kettle,
 in a group where cutthroat were caught on only 4 of 206 visits to smaller streams. The other 9 are on the Kootenay, in two groups where
 they were caught on 106 of 267, so those visits could have shown them and did not. Another 17 there have no fished area, and caught none.
 
@@ -213,13 +215,14 @@ many of them the counts on this page use:
 | Murray | Pine | 1 | 0 | 1 | 1 | 0 | 0 | 1 |
 | Bulkley, above the Morice | Bulkley | 6 | 1 | 0 | | | | |
 | **Morice** | Morice | 1 | 0 | 0 | | | | |
-| **Bridge,** regulated | Seton | 169 | 115 | 18 | 36 | 14 | 7 | 15 |
-| Seton, regulated | Seton | 26 | 8 | 2 | 0 | | | |
+| **Bridge,** mostly regulated | Seton | 169 | 115 | 18 | 36 | 14 | 7 | 15 |
+| Seton, mostly regulated | Seton | 26 | 8 | 2 | 0 | | | |
 | Cayoosh Creek | Seton | 1 | 0 | 0 | | | | |
 | **Fraser,** regulated | Seton | 1 | 0 | 0 | | | | |
 | four visits to unnamed lines | Elk River, Seton | 4 | 0 | 0 | | | | |
 
-Two visits to the Nanika, in the Morice group, have no flow to read and are not in the table. There is no visit at all to the Bulkley below the
+Two visits to the Nanika, in the Morice group, are not in the table, because no counted or kept visit there gives a flow to use. The river
+carries about 30 m³/s, and each visit caught three char recorded as bull trout or Dolly Varden, of 49 to 185 mm. There is no visit at all to the Bulkley below the
 Morice's mouth.
 
 - **Some of the Elk's were in their first year.** By the end of their first summer "most populations reach a mean size of about
@@ -282,11 +285,11 @@ stage. We found nothing there on young of either species in the main stems of th
   and the 14 under 70 mm were all on the Bridge.
 - **The Elk is counted as unregulated.** The dam records behind that flag record no reservoir at Elko Dam, but the 21 visits just above
   it are to a pond.
-- **Visits with no fished area are left out:** 24 above chinook's limit, 46 above coho's and 40 above steelhead's. They
+- **Visits to unregulated rivers with no fished area are left out:** 24 above chinook's limit, 46 above coho's and 40 above steelhead's. They
   caught chinook 9 times, coho 18 times and steelhead never, so leaving them out hides nothing. For cutthroat it is 24
   visits, one of them a catch on the Elk, and for bull trout above 100 m³/s 35, with 3 catches.
 - **Visits with neither a fished area nor a fishing time are in no count here.** They were dropped when the evidence was built, for every
-  species. The two river tables of the map's groups hold them, on the flow of the nearest visit that was kept.
+  species. The two river tables of the map's groups hold them, bar the two on the Nanika, on the flow of the nearest visit that was kept.
 - **203 more visits to the Kettle above 40 m³/s are left out for their area.** All are of 2010, caught no cutthroat and
   record an area of 1 m², which reads as a point sample or a placeholder. Counted, they would make cutthroat 9 of 302.
 - **Visits without the species but with an unidentified fish are left out,** since the fish could have been the species: on

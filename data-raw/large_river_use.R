@@ -35,7 +35,7 @@
 # POWER: `ok` where the rows fitted hold, in the class, >= 30 visits, >= 10 catches, 5 streams and 3 groups.
 #
 # INPUT:  EVIDENCE_DIR (default data/fdis/derived): visits_link.csv, visits_species.csv, walks.csv (scripts/0310), held to
-#         the md5s data/thresholds.csv names; ../build/fish.rds beside it, held to the run ledger's md5_fish; and
+#         the md5s data/thresholds.csv names; ../build/{fish,sites}.rds beside it, held to the run ledger's md5s; and
 #         fdis_catch_age.csv (scripts/0240, ONLY=passes), whose md5 is logged, since no record pins it, with
 #         the catches that have no row in it. data/fdis_age_codes.csv reads its codes. No database.
 # OUTPUT: data/large_river_use.csv   counts and ratios per species, regulation, setting, contrast and class
@@ -87,6 +87,10 @@ if (length(pub) != 1L || !identical(md5_here, pub)) {
        paste(pub, collapse = ", "), "): restore it with PULL=TRUE scripts/0336-archive.R", call. = FALSE)
 }
 ledger <- read_csv(knw_run_ledger("data/tune"), show_col_types = FALSE, col_types = cols(.default = "c"))
+md5_sites <- unname(tools::md5sum(f_sites))
+if (!identical(md5_sites, ledger$note[ledger$step == "md5_sites"])) {
+  stop("sites.rds (", md5_sites, ") is not the run ledger's md5_sites; restore the published build", call. = FALSE)
+}
 md5_fish_pub <- ledger$note[ledger$step == "md5_fish"]
 md5_fish <- unname(tools::md5sum(f_fish))
 if (length(md5_fish_pub) != 1L || !identical(md5_fish, md5_fish_pub)) {
@@ -117,8 +121,8 @@ ages <- read_csv(f_age, show_col_types = FALSE, na = "", col_types = cols(.defau
   filter(species_code %in% names(limits)) |>
   left_join(read_csv("data/fdis_age_codes.csv", show_col_types = FALSE, na = "", col_types = cols(.default = "c", age_max = "i")) |>
               select(age_code, age_max), by = "age_code", relationship = "many-to-one", na_matches = "na")
-say("Catches on large rivers by river size, knowledge#549 and knowledge#564, knowledge %s. Evidence md5 %s, fish.rds md5 %s, ages md5 %s.",
-    head_sha, paste(substr(strsplit(md5_here, ";")[[1]], 1, 8), collapse = " "), substr(md5_fish, 1, 8),
+say("Catches on large rivers by river size, knowledge#549 and knowledge#564, knowledge %s. Evidence md5 %s, fish.rds md5 %s, sites.rds md5 %s, ages md5 %s.",
+    head_sha, paste(substr(strsplit(md5_here, ";")[[1]], 1, 8), collapse = " "), substr(md5_fish, 1, 8), substr(md5_sites, 1, 8),
     substr(unname(tools::md5sum(f_age)), 1, 8))
 
 # ---- population -----------------------------------------------------------------------------------------------
@@ -481,6 +485,8 @@ for (sp in by_river) {
   say("%s: the export places %d visits on rivers above 10 m3/s in the map's groups; %d are counted. %d take their flow from the nearest evidence visit on the river, %.1f km away at the most.",
       sp, nrow(x), sum(x$why == "counted"), sum(!is.na(x$near_km)), max(x$near_km, na.rm = TRUE))
   flow <- cut(x$mad, c(10, 30, 40, 100, 200, Inf), c("10-30", "30-40", "40-100", "100-200", "> 200"))
+  # a borrowed flow says the river is large, not which class the visit is in
+  flow <- factor(ifelse(is.na(x$near_km), as.character(flow), "borrowed"), c(levels(flow), "borrowed"))
   block(sprintf("%s: every visit the export places on those rivers, by why it is counted or not", sp), x |> group_by(why) |> tot())
   block(sprintf("%s: the visits not counted, by river and flow", sp),
         x |> mutate(flow = flow) |> filter(why != "counted") |> group_by(group, river, flow) |> tot())

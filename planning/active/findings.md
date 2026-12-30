@@ -101,7 +101,7 @@ the counts will be described.
   10 m³/s (20 in 81 once round 3 added the visits the evidence build drops). A rate needs an area and a catch does not, so the log and the page list them beside the counts.
 - **Bull trout catches count Dolly Varden** where `link` pools them: 270 of 855 up to 1 m³/s, none above 100.
 - **The Elk's lowest 5.7 km** is a connector inside the reservoir on the Kootenay's flow; it is out of the records log.
-- **Three groups "never" showing cutthroat** hold 8 catches above natural barriers, none below one.
+- **Three groups "never" showing cutthroat** hold 8 counted-population catches above natural barriers and none below one; two visits dropped for distance caught them below.
 
 ## What code-check round 3 changed, 2026-12-30
 
@@ -109,7 +109,7 @@ the counts will be described.
   takes every visit the export places on the map's rivers above 10 m³/s from `build/sites.rds`, gives each one reason, and stops on one
   with none: 374 visits, 211 counted for bull trout and 51 for cutthroat. The page's two river tables are that accounting.
 - 66 of the 374 take the flow of the nearest evidence visit on the river, up to 82 km away, so those rows give no flow class.
-- 54 placed visits have no flow at all, 49 of them on unnamed lines and 2 on the Nanika.
+- 54 placed visits have no kept visit on their river to borrow a flow from: 49 on unnamed lines and 2 on the Nanika, which carries about 30 m³/s.
 
 ## Issue context
 

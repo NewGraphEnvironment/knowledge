@@ -4,7 +4,7 @@
 
 From NewGraphEnvironment/knowledge#564, written up in [`research/large_rivers.md`](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/large_rivers.md) once its pull request merges.
 
-- **Westslope cutthroat.** Caught on 9 of the 28 electrofishing visits counted on the Elk River where it carries 45 to 55 m³/s: 5 of 21 in the pond above Elko Dam, and 4 of 7 at three places on the open river. 19 of the 20 fish measured were 109 mm or shorter. None were caught on the other 71 visits to unregulated rivers above 40 m³/s; 62 of those are in groups where the records hold no cutthroat below a natural barrier, or hardly any, and 9 on the Kootenay could have shown them.
+- **Westslope cutthroat.** Caught on 9 of the 28 electrofishing visits counted on the Elk River where it carries 45 to 55 m³/s: 5 of 21 in the pond above Elko Dam, and 4 of 7 at three places on the open river. 19 of the 20 fish measured were 109 mm or shorter. None were caught on the other 71 visits to unregulated rivers above 40 m³/s; 62 of those are in groups where no counted visit below a natural barrier caught cutthroat, or hardly any did, and 9 on the Kootenay could have shown them.
 - **Bull trout.** Fish in their first year were caught on two visits to the Elk where it carries 45 and 32 m³/s, and a few of 70 to 132 mm on the Pine. Reports put most of the young in smaller streams. There is one visit each to the Morice and the Fraser in the Seton group, and none to the lower Bulkley.
 
 ## Problem
