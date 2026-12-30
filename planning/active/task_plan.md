@@ -45,28 +45,28 @@ No plan gate in this pane: these are the planning session's mechanism choices, o
 ## Phase 2: Count catches by river size
 
 - [x] Commit the specification in `findings.md` as it stands at the start of this phase, before the script is changed
-- [ ] `data-raw/large_river_use.R`: add WCT (split at 40) and BT (classes only) after ST. Which species get a ratio, and which a
+- [x] `data-raw/large_river_use.R`: add WCT (split at 40) and BT (classes only) after ST. Which species get a ratio, and which a
       split, become settings by species, not tests for `ST`. The log's titles stop calling every split `link`'s limit. The groups
       left out in turn stay as they are, for chinook and coho
 - [ ] Stage a folder holding copies of the pinned evidence, `fish.rds` and `fdis_catch_age.csv`. Where the machine lacks the age
       table, take that one table from `knowledge/fdis/v3`: the pull rewrites the evidence tables too, and those are not the pinned
       bytes (review). Never write into the published build's folder
-- [ ] Log, new: each named river above 10 m³/s in the map's five groups, regulated apart, by flow class: visits, catches, and fish
+- [x] Log, new: each named river above 10 m³/s in the map's five groups, regulated apart, by flow class: visits, catches, and fish
       measured under 70 mm, 70 to 149 mm and longer
-- [ ] Log: the visits left out for no fished area, and apart from them those whose recorded area is outside 10 to 10,000 m². On the
+- [x] Log: the visits left out for no fished area, and apart from them those whose recorded area is outside 10 to 10,000 m². On the
       Kettle above 40 m³/s, 203 empty visits of 2010 carry an area of 1 m² (review)
 - [ ] Check: filtered by species, the chinook, coho and steelhead rows equal the committed ones in every column
-- [ ] Check: the cutthroat counts and the Elk River's rows are re-derived in base R, without the script's functions
+- [x] Check: the cutthroat counts and the Elk River's rows are re-derived in base R, without the script's functions
 
 ## Phase 3: What reports and the Province's records say
 
 - [ ] One bounded search of the report stores for the two species on the large rivers the map draws (Elk, Pine, Bulkley, Morice,
       Fraser, Bridge), young fish first: `westslope_cutthroat`, `bull_trout`, `habitat_modelling`, `pine` and `fraser` (review). Cite
       by page, read against the PDF
-- [ ] `data-raw/large_river_records.R`: the Province's observations by life stage of both species on the Elk main stem, and of bull
+- [x] `data-raw/large_river_records.R`: the Province's observations by life stage of both species on the Elk main stem, and of bull
       trout on the Bulkley, Morice and Pine. Its species, limits and rivers are typed in, so they become one table it reads
       (review). It keeps its filters for stocked fish and creek records. Log only, aggregates only
-- [ ] Check: the chinook, coho and steelhead figures the page quotes from the earlier log come back, or the log says what moved
+- [x] Check: the chinook, coho and steelhead figures the page quotes from the earlier log come back, or the log says what moved
       (the database's records or flows can have changed)
 - [ ] Check: the page names every store searched, and says so where nothing was found
 
