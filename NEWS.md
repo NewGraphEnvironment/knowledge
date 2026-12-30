@@ -1,3 +1,7 @@
+# knowledge (development version)
+
+* The starting values for bull trout rearing are read against five more sources (#547), and none of them moves. The channel width and mean annual discharge values stay placeholders. On gradient the studies still split: at 56 tributary sites in British Columbia, picked as good bull trout habitat, bull trout followed temperature and not gradient or width (Parkinson and Haas 1996), while in Alberta's Kakwa River they were found less often on steeper reaches (Ripley et al. 2005). The 15 % limit we propose to `link` was still in use by its authors in 2022, on the same stream network, so it gains no second source. The evidence table has 14 more rows.
+
 # knowledge 0.24.2
 
 * The upper Bulkley low-flow flag is rerun on `wet`'s flow of 2026-12-27, which gives a segment measured further down its river its own water balance flow (#541). On the water balance as published, no segment changes class. On the balance scaled to the Bulkley near Houston gauge, two segments (0.9 km) are now under the 1 m³/s migration need in a normal September, where they were under it only in a typical one. The routed flow results and the gauge table are unchanged. `research/segment_low_flow.md` has the new table.

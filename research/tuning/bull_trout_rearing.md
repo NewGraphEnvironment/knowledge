@@ -1,6 +1,6 @@
 # Bull trout rearing: the tuned rule beside link's `default`
 
-**Verified:** 2026-11-03, the date of tuning run `20261103_0838`, on link build `20261102_203300-60ab009d` (link 0.78.1, `193cb8aa`) · **Issues:** #28, #57, #65, #73, #120, #145, #211, #232, #413, #544; the record of #57 and #73 is archived at `planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md` · **Produced by:** `data-raw/tuning_reports.R` from the tables under "Provenance" · **Status:** generated from the published tables; nothing on this page is applied in link.
+**Verified:** 2026-11-03, the date of tuning run `20261103_0838`, on link build `20261102_203300-60ab009d` (link 0.78.1, `193cb8aa`) · **Issues:** #28, #57, #65, #73, #120, #145, #211, #232, #413, #544, #547; the record of #57 and #73 is archived at `planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md` · **Produced by:** `data-raw/tuning_reports.R` from the tables under "Provenance" · **Status:** generated from the published tables; nothing on this page is applied in link.
 
 This page is generated. Edit its prose in `research/tuning/blocks/bull_trout_rearing.yml` and run `KEYS=BT_rear Rscript data-raw/tuning_reports.R`; never edit the page. The method is the methodology article, <https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html>.
 
@@ -158,9 +158,9 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `R/checks_register.R` | all | `40000c532d0c2b9c2fd66112458fd739` |
 | `R/rows_md5.R` | all | `6b6f03af4705a945a7e14ae305cd8ee8` |
 | `data/thresholds.csv` | BT rear | `12a92fe0227da7d86dcc45befa28e46d` |
-| `inst/method/baselines.csv` | BT rear | `1eacfacc06bc94fdc01bbd1b46f0b6ee` |
+| `inst/method/baselines.csv` | BT rear | `d33fdfd348a5e852fbbbdbbb430b5777` |
 | `data/compare/floodplain.csv` | all | `2633d66add63f3e145dd1d622f15e72b` |
 | `vignettes/tuning-bull-trout-rearing.Rmd` | exists | `no` |
 | `data/life_history_timing.csv` | BT rows | `126f30384d69b3d45aba981c1a78bb8a` |
-| `data/literature_evidence.csv` | rows 95, 98, 105, 107, 124, 190 | `4cace58c15ef77acd84a830d50c881f3` |
-| `research/tuning/blocks/bull_trout_rearing.yml` | all | `f8763c0d36b55bdcbdd5ff2940ad8870` |
+| `data/literature_evidence.csv` | rows 95, 98, 105, 107, 124, 190 | `c25fab89b694f58072d7fff65178b2eb` |
+| `research/tuning/blocks/bull_trout_rearing.yml` | all | `7470b7a24f7e5ad46ee3e4662a751311` |
