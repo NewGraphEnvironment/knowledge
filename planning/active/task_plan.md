@@ -36,7 +36,7 @@ The expected values below are from a run of the unchanged script at planning, in
       balance's flow on those segments is the flow at the segment since wet's build of 2026-12-27; routed flow is
       still the flow at the polygon's outlet, except on a segment that holds one of PCIC's outlets. Review it and
       commit it before the run, since the script refuses uncommitted code.
-- [ ] Run it with `LOG=scripts/logs/flow_window/<yyyymmdd>_segment_low_flow_flag.txt` and `HYDAT=` naming a copy of
+- [x] Run it with `LOG=scripts/logs/flow_window/<yyyymmdd>_segment_low_flow_flag.txt` and `HYDAT=` naming a copy of
       the release in `data/window_low_flow_run.csv` (2026-10-19), against an fwapg database. tidyhydat's default copy
       is an older release and stops the run. The right copy is already on disk, and the machine-local memory note on
       the window low-flow runs says where: **never download a release over it.**
@@ -44,11 +44,11 @@ The expected values below are from a run of the unchanged script at planning, in
     again.
   - Any later change to the script, a review fix included, needs a new run, so the run record names the reviewed
     code.
-- [ ] Check the run record, `data/segment_low_flow_run.csv`. Stop and report if any of these differ:
+- [x] Check the run record, `data/segment_low_flow_run.csv`. Stop and report if any of these differ:
       `wet_version` 0.17.3; `wet_commit` `21bdc39e55256de22f14db81fe05b46082c5d93a`; `wet_catalog_built`
       2026-12-27T06:10:50Z with `wet_monthly_parts_digest` `1b2b5b0e8e4978779002cdd3d9231fcc`. `knowledge_commit` is
       the script's commit, and every other column is unchanged.
-- [ ] Check the tables against the tracked ones. `data/segment_low_flow_gauges.csv` is byte-identical. In
+- [x] Check the tables against the tracked ones. `data/segment_low_flow_gauges.csv` is byte-identical. In
       `data/segment_low_flow_reach.csv` only four rows move, `wet_balance` `gauge_scaled` and `size_scaled` by `all`
       and `river`; every `*_published` row and every `pcic_routed` row is unchanged.
 
@@ -59,17 +59,17 @@ The expected values below are from a run of the unchanged script at planning, in
 | size_scaled, all | 84.850 (233) to 85.738 (235) | 1.713 (3) to 0.825 (1) | 10 to 6 |
 | size_scaled, river | 70.140 (186) to 71.028 (188) | 1.713 (3) to 0.825 (1) | blank |
 
-- [ ] Compare the log with `scripts/logs/flow_window/20261226_segment_low_flow_flag.txt`. Only the times, the commit,
+- [x] Compare the log with `scripts/logs/flow_window/20261226_segment_low_flow_flag.txt`. Only the times, the commit,
       the wet version and flow build, the two scaled balance lines and the 30 to 40 km bin of the balance should
       differ; the gauge's snap line (1.1 km above the Morice, a segment draining 2315 km2), the model-over-gauge
       ratios (1.60 and 5.11), the gauge-against-size km and the catchment tree stay. Anything else that moved is
       traced to its cause before it is committed, and reported.
-- [ ] Read the published September rows once. Monthly parts are keyed by drainage, not group, so read the reach's
+- [x] Read the published September rows once. Monthly parts are keyed by drainage, not group, so read the reach's
       part of each source directly (`wet_segment_monthly()` drops `area_source`), taking segment ids from
       `data/flow_window/segment_low_flow.parquet`. On the reach, `wet_balance` rows reading `mainflow_tree` are exactly
       the 24 segments wet's traits list so, and no routed row reads it. Record counts only in `progress.md`: no flow
       per segment goes into a tracked file.
-- [ ] Read the new log for home paths and host names (the public sweep skips `scripts/logs/`), then commit the log and
+- [x] Read the new log for home paths and host names (the public sweep skips `scripts/logs/`), then commit the log and
       the tables.
 
 ## Phase 2: Say what moved

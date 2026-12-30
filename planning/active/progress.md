@@ -100,3 +100,12 @@ mandate; the merge stays with me.
 - Installed wet 0.17.3 (tag v0.17.3, `21bdc39e55256de22f14db81fe05b46082c5d93a`) from 0.15.0, once the other sessions'
   R jobs on the machine had ended; no dependency was upgraded
 - Rewrote the script's header note on areas off the main-flow tree
+- Ran the flag (`scripts/logs/flow_window/20261229_segment_low_flow_flag.txt`, knowledge e97dadbd). The run record,
+  the four reach rows and the gauge table are as the plan expected; the log differs from the 2026-12-26 one only in the
+  times, the commit, the wet version and flow build, the two scaled balance lines and the 30 to 40 km bin
+- Published September rows on the reach (part 400 of each source): 293 rows a source; `wet_balance` reads
+  `mainflow_tree` on 24 and `polygon` on 269, the 24 being the traits' set; no routed row reads it; both sources' flows
+  equal the run's
+- Per segment, the old balance flows rebuilt as new times polygon area over tree area (areas from the 2026-12-25 log)
+  reproduce the tracked balance rows of all four readings: as published 0 segments move, scaled 2 (0.887 km, 32.1 and
+  32.6 km above the Morice). This database's older load (2026-10-24) is not the last run's flow and was not used
