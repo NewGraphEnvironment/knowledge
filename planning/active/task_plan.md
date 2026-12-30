@@ -15,12 +15,13 @@ The re-read at the go is in `findings.md`, "At the go". Where this section and t
 
 - **Moves 78 and 79 merged** (#541 in PR #561, #547 in PR #562), so move 81 is free now. Its file grew to 3,832 words, 1,249 and
   1,436 of them in the two baseline sections, and batch 100 says so.
-- **#557 is built in PR #563**, the one open pull request. Batch 46 lands after it, and #491's body already lists what the
-  promotion does for that article, so the batch points there.
+- **#557 closed** when PR #563 merged, during review round 2. #491's body lists where the promotion starts on that article, and the
+  batch points there.
+- **If #558's gate rides the retune** (review round 2), move 65's state cell names #558, since a wait on an issue does nothing in the
+  `waits on` cell, and #558's boxes that need the new build pass to #491.
 - **#564 was filed after the freeze** and is claimed on the habitat-map track's branch. It is left for the next pass.
 - **Batch 46's Touches gain three scripts** (review round 1): `data-raw/vignette_method.R`, `data-raw/access_gate_build.R` and
   `data-raw/access_gate_tune.R`, which #491's list for the promotion can edit.
-- **Move 49's batch shares one test file with PR #563.** No order is written: move 49 waits on move 65, which comes after it.
 
 ## Decided at the gate
 

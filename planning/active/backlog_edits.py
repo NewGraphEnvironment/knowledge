@@ -36,8 +36,8 @@ where wet now has 23.1 %, and says no daily flow is published where wet publishe
 tracks' members (habitat-map, access), so they join no batch · the waits: move 44's is not met (#429 open), nor move 65's
 (link's move for the province-wide builds is still listed as waiting there, and #162 is open), nor move 11's (the owner's
 word); the database holding the published build still has no `discharge.wet_load`, so the single #239 still waits · #541
-and #547 closed between the report and the go, with moves 78 and 79 (PRs #561 and #562); #557 is built in PR #563, on its
-track's claimed branch, the one pull request open at the go ·
+and #547 closed between the report and the go, with moves 78 and 79 (PRs #561 and #562), and #557 during this pass's
+review (PR #563) ·
 link's open work on move 65's wait (its province-wide move and the flow reload before it; searched
 `repo:NewGraphEnvironment/link is:open province-wide` and `reload`) and wet's on move 80's subject (routed flow on the
 segments measured further down their river, and scenario flows, each with its move; searched `repo:NewGraphEnvironment/wet
@@ -63,7 +63,7 @@ replace("habitat-map track",
         "#549, what fish records show above those limits (`research/large_rivers.md`), waits on nothing; #303 waits on",
         "#549, what fish records show above those limits (`research/large_rivers.md`), done in PR #552; the Elk River joined "
         "the target groups on 2026-12-29, its grades in PR #556; #557, the articles' wording on what six groups show for "
-        "westslope cutthroat rearing, is built in PR #563; #303 waits on")
+        "westslope cutthroat rearing, done in PR #563; #303 waits on")
 
 replace("access track",
         """#131 a member, after move 32 (its leave-one-out reads each visit's records through
@@ -108,15 +108,16 @@ visits above one: 5 for bull trout rearing and 5 for chinook's, 4 for coho's, 3 
 arm `knw_link_lifts()` has (the same line, no codes) before this batch's evidence build, with the function's first test. And
 #558, on the access track, would tune every species on the visits link's access lets in: its first question is whether that
 gate rides this retune, both populations scored on one evidence build (what the issue recommends), or follows it. Whichever of
-the two is planned first puts it to the owner, before this batch's evidence build. If it rides, #558's code lands first, this
-move's row gains a wait on it, and its retune and promotion are this move's. If it follows, #558 waits on this move's promotion.
+the two is planned first puts it to the owner, before this batch's evidence build. If it rides, #558's code lands first, and this
+move's state cell names #558 beside #162 until it has (a wait on an issue does nothing in the `waits on` cell, which takes move
+numbers). What needs the new build is then this move's: the before and after for every key, the check of bull trout's lifts, the
+retune and the promotion. If it follows, #558 waits on this move's promotion.
 The access track keeps the issue either way. The fix to the lookup also makes a sentence of `research/access_gate.md` false, the
 one that says today's filter misses those barriers.
 
-PR #563, which builds #557 (habitat-map track), rewords the outcomes and methodology articles and adds a table to the
-methodology bundle from the published run. This batch's promotion rebuilds that bundle, so the pull request lands first. What the
-promotion then has to do for the outcomes article's westslope cutthroat section, whose build stops until it is done, is
-listed in #491's body.
+PR #563 (#557, merged 2026-12-30) reworded the outcomes and methodology articles and added a table to the methodology bundle from
+the published run. This batch's promotion rebuilds that bundle, and the outcomes article's build then stops at its westslope
+cutthroat section until the section's prose and guards follow the new run. #491's body says where to start.
 """)
 
 replace("batch 46's touches",
@@ -175,7 +176,7 @@ on. The move is its own umbrella: one issue, no umbrella filed. Members: #553.
 
 ### Singles, tracks and closures, 2026-12-30
 
-- Tracks: #301 (`track:habitat-map`) keeps #557, which PR #563 builds, and #132 (`track:access`) keeps #558.
+- Tracks: #132 (`track:access`) keeps #558.
 """)
 
 after("closed since",
@@ -184,6 +185,7 @@ after("closed since",
 - #131: closed since the 2026-12-28 report, done in PR #559 (access track); its second piece is #558
 - #541: closed since the 2026-12-28 report, move 78's umbrella and its one member, done in PR #561
 - #547: closed since the 2026-12-28 report, move 79's umbrella and its one member, done in PR #562
+- #557: filed and closed since the 2026-12-28 report, done in PR #563 (habitat-map track)
 """)
 
 

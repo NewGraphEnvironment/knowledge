@@ -68,6 +68,9 @@ manifest built 2026-12-27T06:10:50Z, and its figures at the 290 gauges. Not read
 PR #563 overlaps move 65 on the bundle, its test and two articles, and move 49 on the test alone.
 Bodies written: #491 (from the file), #553, #554, #558 and #132.
 
+PR #563 merged 2026-12-30T06:27:52Z, during review round 2, so the file now has #557 closed. The database was read again after the
+go: wet's 2026-10-24 load, no `discharge.wet_load`.
+
 ## Frozen set
 
 #3
