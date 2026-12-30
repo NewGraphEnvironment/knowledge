@@ -39,7 +39,7 @@
 #         data/compare/<key>_checks.csv, data/compare/compare.csv and inst/method/checks.csv (read, not pinned, so a
 #         note edited there does not stale the bundle; a changed verdict, value or limit does, through the tables
 #         it reads and outcomes' checks column);
-#         data/tune/access_gate/wct_{readings,rules,tune_run}.csv (#131, data-raw/access_gate_tune.R);
+#         data/tune/access_gate/wct_{readings,rules,tune_run,gate}.csv (#131, data-raw/access_gate_tune.R);
 #         inst/vignette-data/bulk_segments.rds; ../link and ../wet checkouts holding the run's commits; the fwapg
 #         database (PG* environment variables) for the snap example.
 # OUTPUT: inst/vignette-data/method.rds   one named list: pipeline, settings (with each where's resolved value),
@@ -50,8 +50,8 @@
 #         tuning found, from the helper behind research/tuning/README.md's table, with each tuned key's checks bar
 #         the `reported` ones, and their values, limits and directions, in its `checks` column, #455), wct_slope
 #         (#557: westslope cutthroat rearing's scored visits and catches by watershed group and slope class, the slope
-#         limits at the pick's size floor, the close calls at each limit, link's access limit, and #131's readings or
-#         NULL), meta (md5 of every source, written date, commit)
+#         limits at the pick's size floor, the close calls at each limit, link's access limit, and #131's readings and
+#         the scored visits it found above a barrier the tuning missed, or NULL), meta (md5 of every source, written date, commit)
 # RUN:    Rscript data-raw/vignette_method.R   (from the repo root, after any rerun of 0230, 0310, 0320 or 0330, and
 #         after any change to the registers)
 # ---------------------------------------------------------------------------
@@ -595,7 +595,7 @@ wct_by <- tibble(watershed_group_code = as.character(wct_d$wsg[wct_in]), caught 
   mutate(slope_over = c(0, wct_edges)[class], slope_to = c(wct_edges, NA)[class], .after = class) |>
   arrange(watershed_group_code, class)
 if (sum(wct_by$visits) != wct_def$n_visits || sum(wct_by$caught) != wct_def$n_detect ||
-    length(wct_both) != as.integer(wct$groups_both)) {
+      length(wct_both) != as.integer(wct$groups_both)) {
   stop("WCT rearing by slope: ", sum(wct_by$visits), " visits, ", sum(wct_by$caught), " caught, ", length(wct_both),
        " groups; the run scored ", wct_def$n_visits, ", ", wct_def$n_detect, " and ", wct$groups_both)
 }
@@ -611,10 +611,13 @@ wct_close <- as.data.frame(table(grad_max = wct_tune$grad_max[wct_tune$in_region
 wct_close$grad_max <- as.numeric(wct_close$grad_max)
 # #131's readings, only while they are of this run on this evidence: a promotion leaves NULL, and the article drops the
 # paragraph, until data-raw/access_gate_tune.R is rerun
-f_gate <- file.path("data/tune/access_gate", c("wct_readings.csv", "wct_rules.csv", "wct_tune_run.csv"))
+f_gate <- file.path("data/tune/access_gate", c("wct_readings.csv", "wct_rules.csv", "wct_tune_run.csv", "wct_gate.csv"))
 gate_run <- rd(f_gate[3], col_types = cols(.default = "c"))
 wct_gate <- NULL
-if (identical(gate_run$evidence_md5, ev) && identical(gate_run$tune_run_published, wct$tune_run)) {
+wct_missed <- NULL
+# the readings are of this run, on this evidence, behind the gate table that is here: one rebuilt since stales them too
+if (identical(gate_run$evidence_md5, ev) && identical(gate_run$tune_run_published, wct$tune_run) &&
+      identical(gate_run$gate_md5, unname(tools::md5sum(f_gate[4])))) {
   gate_rules <- utils::read.csv(f_gate[2])
   wct_gate <- utils::read.csv(f_gate[1]) |>
     filter(reading %in% c("drop", "gate")) |>
@@ -623,14 +626,27 @@ if (identical(gate_run$evidence_md5, ev) && identical(gate_run$tune_run_publishe
     left_join(gate_rules |> filter(rule == wct_pick$rule) |> select(reading, published_in_region = in_region),
               by = "reading")
   if (!identical(wct_gate$reading, c("drop", "gate")) || anyNA(wct_gate) ||
-      wct_gate$visits_in[1] != as.integer(wct$visits_in) || wct_gate$detections[1] != as.integer(wct$detections)) {
+        wct_gate$visits_in[1] != as.integer(wct$visits_in) || wct_gate$detections[1] != as.integer(wct$detections)) {
     stop("#131's reading of today's visits is not the published WCT rearing population")
   }
+  # the scored visits above a natural barrier all the same: the tuning's filter reads barrier_dnstr_wct, which misses a
+  # barrier with no watershed codes, and #131 counted those (#491)
+  why <- rd(f_gate[4], col_types = cols(site_visit = "c"))
+  why <- why$why[match(wct_d$site_visit[wct_in], why$site_visit)]
+  if (!all(why %in% c("open", "blocked", "lifted_independent", "lifted_own_only"))) {
+    stop("a scored WCT visit has no gate row, or a reason that does not say whether a barrier lies below it")
+  }
+  wct_missed <- tibble(class = findInterval(wct_d$segment_gradient[wct_in], wct_edges, left.open = TRUE) + 1L,
+                       caught = wct_y[wct_in]) |>
+    filter(why != "open") |>
+    summarise(visits = n(), caught = sum(caught), .by = class) |>
+    arrange(class) |>
+    as.data.frame()
 } else {
-  message("data/tune/access_gate is of another run or evidence: the bundle carries no access-gate reading")
+  message("data/tune/access_gate is of another run, evidence or gate: the bundle carries no access-gate reading")
 }
 wct_slope <- list(by_group = as.data.frame(wct_by), limits = wct_limits, close_calls = wct_close,
-                  access = wct_link, gate = wct_gate)
+                  access = wct_link, gate = wct_gate, missed_barrier = wct_missed)
 
 # ---- what the tuning found, per key (#291) -------------------------------------------------------------------
 # the rows research/tuning/README.md's table formats, from the same helper, so the outcomes article and the research
