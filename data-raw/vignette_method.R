@@ -39,6 +39,7 @@
 #         data/compare/<key>_checks.csv, data/compare/compare.csv and inst/method/checks.csv (read, not pinned, so a
 #         note edited there does not stale the bundle; a changed verdict, value or limit does, through the tables
 #         it reads and outcomes' checks column);
+#         data/tune/access_gate/wct_{readings,rules,tune_run}.csv (#131, data-raw/access_gate_tune.R);
 #         inst/vignette-data/bulk_segments.rds; ../link and ../wet checkouts holding the run's commits; the fwapg
 #         database (PG* environment variables) for the snap example.
 # OUTPUT: inst/vignette-data/method.rds   one named list: pipeline, settings (with each where's resolved value),
@@ -47,8 +48,10 @@
 #         svg (flow, lineage), scope (#204: each published key's watershed groups, those with both outcomes, all
 #         caught and none caught, and its grade gate), outcomes (#291: one row per key with a summary, what the
 #         tuning found, from the helper behind research/tuning/README.md's table, with each tuned key's checks bar
-#         the `reported` ones, and their values, limits and directions, in its `checks` column, #455), meta (md5 of
-#         every source, written date, commit)
+#         the `reported` ones, and their values, limits and directions, in its `checks` column, #455), wct_slope
+#         (#557: westslope cutthroat rearing's scored visits and catches by watershed group and slope class, the slope
+#         limits at the pick's size floor, the close calls at each limit, link's access limit, and #131's readings or
+#         NULL), meta (md5 of every source, written date, commit)
 # RUN:    Rscript data-raw/vignette_method.R   (from the repo root, after any rerun of 0230, 0310, 0320 or 0330, and
 #         after any change to the registers)
 # ---------------------------------------------------------------------------
@@ -564,6 +567,71 @@ if (!setequal(scope$key, thr_keys)) {
        paste(sort(thr_keys), collapse = ", "), ")")
 }
 
+# ---- westslope cutthroat rearing's catch by slope (#557) ------------------------------------------------------------
+# what six groups show and do not, for the outcomes article: the scored visits (the groups with both outcomes) by the
+# slope of link's segment, through the tuning's own population; the pick's slope limit beside the others at its size
+# floor; link's access limit for the species at the comparison's commit; and #131's check with the visits above natural
+# barriers let in. The classes close above, as a rule's limit does (`g<=`)
+wct <- summ[summ$species_code == "WCT" & summ$stage == "rear", ]
+wct_tune <- utils::read.csv("data/tune/WCT_rear_tune.csv")
+wct_pop <- .tune_population(base_run, vs, "WCT", "rear")
+wct_d <- wct_pop$d
+wct_y <- wct_d[[wct_pop$resp]]
+wct_both <- names(which(tapply(wct_y, wct_d$wsg, function(v) any(v == 1L) && any(v == 0L))))
+wct_in <- wct_d$wsg %in% wct_both
+wct_link <- utils::read.csv(text = git_show(link_repo, cfg_sha, "inst/extdata/configs/default/parameters_fresh.csv"))
+wct_link <- wct_link[wct_link$species_code == "WCT", c("access_gradient_max", "observation_threshold")]
+if (nrow(wct_link) != 1L || anyNA(wct_link)) stop("link's parameters_fresh.csv has no one access limit for WCT")
+wct_pick <- wct_tune[wct_tune$recommended %in% TRUE, ]
+wct_def <- wct_tune[wct_tune$is_default %in% TRUE, ]
+wct_edges <- c(0.03, 0.0549, 0.0849, 0.15, 0.20, 0.25)
+# a class that straddled a limit could not say what lies above it
+for (g in c(wct_def$grad_max, wct_pick$grad_max, wct_link$access_gradient_max)) {
+  if (!any(abs(wct_edges - g) < 1e-9)) stop("WCT rearing: ", g, " is not the edge of a slope class (wct_edges)")
+}
+wct_by <- tibble(watershed_group_code = as.character(wct_d$wsg[wct_in]), caught = wct_y[wct_in],
+                 class = findInterval(wct_d$segment_gradient[wct_in], wct_edges, left.open = TRUE) + 1L) |>
+  summarise(visits = n(), caught = sum(caught), .by = c(watershed_group_code, class)) |>
+  mutate(slope_over = c(0, wct_edges)[class], slope_to = c(wct_edges, NA)[class], .after = class) |>
+  arrange(watershed_group_code, class)
+if (sum(wct_by$visits) != wct_def$n_visits || sum(wct_by$caught) != wct_def$n_detect ||
+    length(wct_both) != as.integer(wct$groups_both)) {
+  stop("WCT rearing by slope: ", sum(wct_by$visits), " visits, ", sum(wct_by$caught), " caught, ", length(wct_both),
+       " groups; the run scored ", wct_def$n_visits, ", ", wct_def$n_detect, " and ", wct$groups_both)
+}
+# the pick's size floor and near-a-river part at every slope limit the grid holds
+same_na <- function(a, b) (is.na(a) & is.na(b)) | (a == b) %in% TRUE
+wct_limits <- wct_tune[wct_tune$size_var == wct_pick$size_var & same_na(wct_tune$size_min, wct_pick$size_min) &
+                         same_na(wct_tune$exc_q, wct_pick$exc_q) & same_na(wct_tune$exc_d, wct_pick$exc_d),
+                       c("rule", "grad_max", "dev_heldout", "ddev_best", "se_diff", "in_region", "recommended", "n_in")]
+wct_limits <- wct_limits[order(wct_limits$grad_max), ]
+if (anyDuplicated(wct_limits$grad_max)) stop("WCT rearing: a slope limit twice at the pick's size floor")
+wct_close <- as.data.frame(table(grad_max = wct_tune$grad_max[wct_tune$in_region %in% TRUE]), responseName = "rules",
+                           stringsAsFactors = FALSE)
+wct_close$grad_max <- as.numeric(wct_close$grad_max)
+# #131's readings, only while they are of this run on this evidence: a promotion leaves NULL, and the article drops the
+# paragraph, until data-raw/access_gate_tune.R is rerun
+f_gate <- file.path("data/tune/access_gate", c("wct_readings.csv", "wct_rules.csv", "wct_tune_run.csv"))
+gate_run <- rd(f_gate[3], col_types = cols(.default = "c"))
+wct_gate <- NULL
+if (identical(gate_run$evidence_md5, ev) && identical(gate_run$tune_run_published, wct$tune_run)) {
+  gate_rules <- utils::read.csv(f_gate[2])
+  wct_gate <- utils::read.csv(f_gate[1]) |>
+    filter(reading %in% c("drop", "gate")) |>
+    select(reading, visits_in, detections, groups, groups_both, region_n, region_grad_min, region_grad_max,
+           default_in_region) |>
+    left_join(gate_rules |> filter(rule == wct_pick$rule) |> select(reading, published_in_region = in_region),
+              by = "reading")
+  if (!identical(wct_gate$reading, c("drop", "gate")) || anyNA(wct_gate) ||
+      wct_gate$visits_in[1] != as.integer(wct$visits_in) || wct_gate$detections[1] != as.integer(wct$detections)) {
+    stop("#131's reading of today's visits is not the published WCT rearing population")
+  }
+} else {
+  message("data/tune/access_gate is of another run or evidence: the bundle carries no access-gate reading")
+}
+wct_slope <- list(by_group = as.data.frame(wct_by), limits = wct_limits, close_calls = wct_close,
+                  access = wct_link, gate = wct_gate)
+
 # ---- what the tuning found, per key (#291) -------------------------------------------------------------------
 # the rows research/tuning/README.md's table formats, from the same helper, so the outcomes article and the research
 # pages read one source; the checks' verdicts are read from the tables they name, whose md5s the bundle pins below
@@ -582,7 +650,7 @@ f_outcomes <- c(file.path("data/tune", paste0(outcomes$key, "_summary.csv")),
 sources <- unique(c(f_pipeline, f_settings, ledger, f_tune, f_records, f_compare, f_thr,
                     file.path("data/tune", paste0(setdiff(lim_sg$key, keys), "_tune.csv")),
                     file.path("data/tune", paste0(union(keys, scope$key), "_summary.csv")), f_fwa_tune, f_fwa_summ,
-                    f_outcomes, file.path(dir_out, "bulk_segments.rds"),
+                    f_outcomes, f_gate, file.path(dir_out, "bulk_segments.rds"),
                     f_reconcile, unname(derived), f_sites, f_codes, f_fish))
 is_tracked <- vapply(sources, function(f) {
   is.null(attr(suppressWarnings(system2("git", c("ls-files", "--error-unmatch", f), stdout = TRUE, stderr = TRUE)),
@@ -598,6 +666,7 @@ out <- list(
                          "honest_dev_rec", "honest_dev_default", "boot_rec_share")],
   scope = scope,
   outcomes = outcomes,
+  wct_slope = wct_slope,
   examples = list(kept = ex_kept, moved = ex_moved, far = ex_far, wsg = example_wsg, stages = stages),
   svg = svg,
   meta = list(written = format(Sys.Date()),
