@@ -84,7 +84,7 @@ the counts will be described.
   51 and 90. The nine catches are at four of those places (km 23, 26, 50, 90). Seen after the specification was fixed, so it is
   reported as a limit on the reading, not as a test.
 - **Province's records** (log `20261230_large_river_records.txt`): every earlier figure for the four species on the Bulkley and
-  Morice came back. On the Elk above 40 m³/s 14 records name young cutthroat, 13 of them from fish salvages. No bull trout record on
+  Morice came back. On the Elk above 40 m³/s 14 records name young cutthroat, 13 of them from fish salvages. 11 of the 14 are in Elko Dam's pond, and the other 3 are visits the counts already hold or leave out for their area. No bull trout record on
   the four rivers names a life stage.
 - **Report search.** Five stores at the bucket's md5s, by ranked search and by a scan of every chunk naming one of the six rivers,
   one of the species and a young stage: `westslope_cutthroat` 117 chunks, `bull_trout` 98, `habitat_modelling` 246, `pine` 1,

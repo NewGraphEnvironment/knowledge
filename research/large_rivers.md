@@ -16,7 +16,7 @@ the Bulkley and Morice rivers can, for those rivers: young steelhead rear in bot
 Westslope cutthroat and bull trout were asked about later, for the rivers the review map draws. **Young cutthroat were caught on the
 Elk River at four places where it carries 45 to 55 m³/s,** one of them the pond above Elko Dam. That contradicts, on one river, the
 limit of 40 m³/s `link` still holds them to outside the review map; other rivers hardly test it. Bull trout have no limit. Fish in
-their first year were caught on the Elk where it carries 32 to 46 m³/s, and a few of 110 to 132 mm on the Pine, but reports say the
+their first year were caught on the Elk where it carries 32 to 45 m³/s, and a few of 110 to 132 mm on the Pine, but reports say the
 young rear mostly in smaller streams.
 
 | species | limit (m³/s) | visits above it | caught on | rivers, groups with a catch | do the records support having cleared the limit? |
@@ -175,8 +175,9 @@ The review map draws cutthroat in the Elk River group alone, in the southeast of
   Fording describes "tributaries, side-channels and headwater habitats that serve as juvenile nurseries and mainstem river habitats
   that serve as adult rearing and over-wintering habitats" (cope_etal2016UpperFording, p. 211), and says that similar patterns have been
   found in the Elk.
-- **The Province's records name young cutthroat there 14 times above 40 m³/s,** from 2007 to 2020, at 3 places. In 13 of the 14 the fish
-  came from a salvage, when crews move fish out of a work site.
+- **The Province's records add to the pond, not to the open river.** They name young cutthroat 14 times above 40 m³/s, from 2007 to 2020.
+  11 are from salvages in the pond, when crews move fish out of a work site. The other 3 are visits already counted here or left out
+  for having no fished area. Four of the nine catches above were themselves made on salvages, three of them in the pond.
 
 **Other rivers above 40 m³/s hardly test it.** Cutthroat were caught on none of the other 71 visits. 51 of those are on the Slocan,
 Duncan, Lardeau and Illecillewaet, in three groups where these records hold no cutthroat below a natural barrier. 11 are on the Kettle,
@@ -211,11 +212,13 @@ one is still a catch.
 | **Bridge (42–103), regulated** | Seton | 115 | 18 | 36 | 14 | 7 | 15 | 17 (0) |
 | Seton (17–34), regulated | Seton | 8 | 0 | | | | | 0 |
 | **Fraser (1,667), regulated** | Seton | 0 | | | | | | 1 (0) |
+| Cayoosh Creek (17) | Seton | 0 | | | | | | 1 (0) |
+| an unnamed line (17), regulated | Seton | 0 | | | | | | 1 (0) |
 
 There is no visit at all to the Bulkley below the Morice's mouth.
 
 - **Some of the Elk's were in their first year.** By the end of their first summer "most populations reach a mean size of about
-  60-70 mm" (mcphail_baxter1996reviewbull, p. 15). On two visits in 2010, about 90 and 108 km above the mouth, where the river carries 46
+  60-70 mm" (mcphail_baxter1996reviewbull, p. 15). On two visits in 2010, about 90 and 108 km above the mouth, where the river carries 45
   and 32 m³/s, 9 of the 10 fish measured were under 70 mm. In the pond above Elko Dam 21 visits caught bull trout once, and the five
   measured were 282 mm or longer.
 - **The Pine holds bull trout, few of them measured as young.** All its visits together caught them on 11 of 50. Of the nine fish measured
@@ -254,7 +257,7 @@ stage. We found nothing there on young of either species in the main stems of th
   decision. The map can say that young cutthroat are caught along the margins of the Elk River where it carries 45 to 55 m³/s, at four
   places, one of them the pond above Elko Dam, and that our records hardly test other rivers that size.
 - **Bull trout: no limit to judge.** The map can say that bull trout in their first year have been caught on the Elk River where it carries
-  32 to 46 m³/s, that a few of 110 to 132 mm have been caught on the Pine, that reports put most of the young in smaller streams, and that
+  32 to 45 m³/s, that a few of 110 to 132 mm have been caught on the Pine, that reports put most of the young in smaller streams, and that
   our records hold one visit each to the Morice and the Fraser in the Seton group and none to the lower Bulkley.
 - **At the next retune, an upper limit cannot be scored as the tuning stands.** Three things are in the way. The tuning
   leaves out rivers mapped as polygons, which is every unregulated visit above the limits. Its rules have a lower size limit
@@ -288,6 +291,6 @@ stage. We found nothing there on young of either species in the main stems of th
   of 14, on 4 rivers, and coho on 34 of 43, on 8. For cutthroat the code names the river on 19 of the 99 visits above 40
   m³/s, 7 of the 9 catches among them. For bull trout above 100 m³/s it does on 16 of 173, none of them a catch.
 - **Two flow loads.** The visits carry the flow of the published evidence build; the ranges along the Bulkley, Morice, Elk and Pine
-  were read from the database's load of 2026-12-27. No limit falls inside a river's range near a record: the Elk crosses
-  cutthroat's 40 m³/s in one step, from 36 to 46.
+  were read from the database's load of 2026-12-27. No record changes side of a limit between the two loads: the Elk crosses
+  cutthroat's 40 m³/s in one step, from 36 to 45, where Michel Creek joins it.
   

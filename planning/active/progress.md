@@ -14,6 +14,13 @@
 - The counting script runs on the Mac that holds the published evidence and the age table (`31310857`)
 - Phase 1: filed #564, attached to #301's table and claimed
 
+- Phase 2: counts and logs (`a3d05164` to `e80dd581`), the committed rows unchanged, recounted in base R
+- Phase 3: report search and the Province's records; Phase 4: page, changelog, notice and descriptions (`4012f5d6`)
+- Tests: 731 in 75 files, 0 failed (at `4012f5d6`); public sweep `tree` and `commits`: no hits
+- Code-check: round 1 (two reviewers, code and claims) 14 findings, all fixed (`b2259862`, `e80dd581`); round 2, 4 findings in the
+  prose, three of them on lines round 1 had changed, so the loop ends by an enumeration (round 3)
+- Left: round 3 and the verdict; Phase 5 (issue in `link`, bodies of #301, #491, #558); archive; pull request closing #564
+
 ### Resume into a fresh session
 
 ### Resume
