@@ -1,7 +1,7 @@
 # The hand-written block of research/tuning/bull_trout_rearing.md. Every prose field is a block scalar; a number in it
 # is a placeholder, {expression}, over the facts (R, evaluated by R/tuning_report.R); every expectation must return
 # one TRUE or the generator stops. Each literature row cited was read against its PDF on 2026-12-15 (#413) and again on 2026-12-28 (#544; row 124
-# records a search that found no value and has no PDF); row 1335, the study behind row 98, on 2026-12-29 (#547).
+# records a search that found no value and has no PDF); the notes of rows 98 and 124 were revised on 2026-12-29 (#547).
 key: |-
   BT_rear
 title: |-
@@ -27,8 +27,7 @@ prior: |-
   al. ({yr(95)}) trim reaches steeper than {facts$lit$r95$value_max} % from their model of bull trout and cutthroat natal
   habitat, because the species were rarely found there ({lrow(95)}); Trotter ({yr(98)}) read reach gradients up to
   {facts$lit$r98$value_max} % for the last-fish reaches of four Oregon headwater streams where bull trout were the
-  uppermost fish, a place he expects resident fish ({lrow(98)}), though that study's
-  own by-eye classes, {facts$lit$r1335$value_min} to {facts$lit$r1335$value_max} % where it caught bull trout, are gentler than its map profiles and elevations ({lrow(1335)}); and Bustard and Schell ({yr(190)}) found juveniles
+  uppermost fish, a place he expects resident fish ({lrow(98)}); and Bustard and Schell ({yr(190)}) found juveniles
   rearing at {facts$lit$r190$value_min} to {facts$lit$r190$value_max} % across the Morice's Thautil River and Gosnell
   Creek ({lrow(190)}). Not every source points that way: two papers read Idaho's bull trout as rare or absent on reaches
   steeper than about link's limit, and one fitted curve nears zero there (`research/habitat_literature.md`, "Bull trout rearing's baselines"). On size, Isaak et al. also trim streams whose summer flow approximates a wetted width of
@@ -127,16 +126,6 @@ literature:
     value_max: ""
     unit: ""
     md5: "189646c1c6efd4bc2ebd7877fea3d6c8"
-  - row: "1335"
-    citation_key: "ziller1992DistributionRelative"  # gitleaks:allow
-    page: "26"
-    variable: "gradient"
-    parameter: "rear_gradient_max"
-    bound: "range"
-    value_min: "2"
-    value_max: "5"
-    unit: "percent"
-    md5: "3e0eb925706fa38ed99bed291c31e0fb"
 allow:
   - text: "planning/archive/2026-10-issue-73-rebuild-evidence-retune-bank/bull_trout_tuned.md"
     why: "the archived record's path, which carries its date and issue"

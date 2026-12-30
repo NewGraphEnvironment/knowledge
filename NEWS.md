@@ -1,6 +1,6 @@
 # knowledge (development version)
 
-* The starting values for bull trout rearing are read against five more sources (#547), and none of them moves. None gives a limit on channel width or mean annual discharge (one was read from its abstract alone), so those two stay placeholders. On gradient the studies still split: at 56 tributary sites in British Columbia bull trout followed temperature and not gradient or width (Parkinson and Haas 1996), while in Alberta's Kakwa River they were found less often on steeper reaches (Ripley et al. 2005). The 15 % limit we propose to `link` was still in use by its authors in 2022, on the same stream network, so it gains no second source. The evidence table has 14 more rows.
+* The starting values for bull trout rearing are read against five more sources (#547), and none of them moves. The channel width and mean annual discharge values stay placeholders. On gradient the studies still split: at 56 tributary sites in British Columbia bull trout followed temperature and not gradient or width (Parkinson and Haas 1996), while in Alberta's Kakwa River they were found less often on steeper reaches (Ripley et al. 2005). The 15 % limit we propose to `link` was still in use by its authors in 2022, on the same stream network, so it gains no second source. The evidence table has 14 more rows.
 
 # knowledge 0.24.1
 

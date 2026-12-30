@@ -188,7 +188,8 @@ Bitterroot streams, in Glacier National Park and in Alberta's Kakwa River (rows 
 two Boise basin papers (rows 1316, 1318), nor at 56 tributary sites in BC, on the North Thompson and two rivers above Williston
 Reservoir, where temperature did (row 1333); those sites were picked as good bull trout habitat, so the test is a weak one. A 2010 review
 lists five such studies, three of them among those above. The two it adds split the same way: fewer on steeper reaches in Watson and
-Hillman's three-state survey, no relation in the other (row 1343). In one Northwest Territories watershed, juvenile occupancy
+Hillman's three-state survey, no relation in the other (row 1343). The review's own field data, on reaches averaging about 2 %, say
+nothing about a steep limit (row 1341). In one Northwest Territories watershed, juvenile occupancy
 peaked near 5 % and fell to near zero at 10 % (row 1332), though its author says the models did poorly at 8 to 10 %, and a later
 model of the same watershed did not keep gradient (row 1327).
 
@@ -211,9 +212,9 @@ Idaho studies and kept 15 % (2026-12-28); the Northwest Territories curve and li
 **Size.** The sources of the 2 m figure measure the wetted stream, and link's width is the modelled channel, which is wider.
 So 2 m wetted does not translate to a channel width, and we leave 1.5 m as the placeholder it was. The Morice record says
 bull trout reared in a channel 1.5 m wide, not that they stop there. Porter et al.'s BC model rates channels under about 3 m
-bankfull low, not empty (rows 108, 474). Wider streams also held bull trout more often in the Kakwa (row 1346) and in
-Watson and Hillman's survey, as the review codes it (row 1344), and width made no difference at the BC sites (row 1334). For flow, the
-nearest thing to a limit is Isaak et al.'s summer flow of 0.0057 m³/s (rows 122, 1339), which is not a MAD.
+bankfull low, not empty (rows 108, 474). In the Kakwa bull trout were present more often in wider
+streams and less abundant in them (row 1346), and width made no difference at the BC sites (row 1334). For flow, the nearest thing to
+a limit is Isaak et al.'s summer flow of 0.0057 m³/s (rows 122, 1339), which is not a MAD.
 
 **What it shows.** Changing the start changes no score. It chooses only among the rules the records cannot tell apart
 (on the published network 241 of them, all sized by MAD, with gradients from 10.49 % to 30 %). Lower is better; "behind" is the distance from the best
