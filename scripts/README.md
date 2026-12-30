@@ -122,7 +122,7 @@ data-raw/store_key_map.R  read fraser's documents from its item record, with eac
       ONLY=thresholds builds and publishes the thresholds set alone from tracked files (each row held to its key's
       grade record, no grade table, no database), so it runs from any clean checkout
 0326  the review map's grades (#302, #301): the published curves on link's tuned build of a few groups
-      (SCHEMA=fresh_default_tuned_parent, WSG=MORR,BULK,PINE,SETN), on the published run's reference rates
+      (SCHEMA=fresh_default_tuned_review, WSG=MORR,BULK,PINE,SETN,ELKR), on the published run's reference rates
       (data/tune/grade_reference.csv, data-raw/grade_reference.R), every segment with its grade or why it has none, and
       a key table saying each rule's status and what link draws of it -> data/publish/review_grade/; PUBLISH=TRUE
       replaces the private s3://fresh-bc/habitat/review_grade/. On the build's database host, with the curves restored

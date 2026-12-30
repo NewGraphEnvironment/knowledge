@@ -775,17 +775,18 @@ and the generated pages print it in that order:
 
 ### A few groups are graded on the published reference, never on their own
 
-A grade is a rate over the 95th percentile of the rates in every group given, so four groups graded alone read on another
+A grade is a rate over the 95th percentile of the rates in every group given, so a few groups graded alone read on another
 scale. `data/tune/grade_reference.csv` (`data-raw/grade_reference.R`, tracked, #302) holds each published key's
 reference, recovered from its archived grade table, and `knw_grade_species(reference =)` takes it; a promotion stales
 the file and `test-grade_reference.R` says so. `scripts/0326-review-grade.R` grades link's tuned build of the review
 map's groups with it (#301), to the private `habitat/review_grade/`, and uploads only a set `data-raw/review_grade_check.R`
 has passed: the code on known answers, then that set against the published grades and link's export. The key table there says what link draws of each tuned rule, worked out from the
 thresholds link logged: of the six, link draws bull trout, chinook, coho and
-steelhead rearing's in full (since its build at `5c875557`). link's `default` sizes every group
+steelhead rearing's in full (since its build at `5c875557`), and its review config, `default_tuned_review`, westslope cutthroat
+rearing's too, underpowered and with its grades withheld, so it can be looked at. link's `default` sizes every group
 by channel width (at `5c875557`) and its tuned build by flow, so a key drawn with `default`'s thresholds there does not
 draw `default`'s own lines, but for sockeye rearing (lakes alone). Its columns are link's contract (`.knw_review_types()`); change them with link.
-The set uploaded on 2026-12-28, its figures and its limits are `research/review_grades.md`, revised by each later build.
+The set uploaded on 2026-12-29 (five groups, the Elk River added), its figures and its limits are `research/review_grades.md`, revised by each later build.
 
 ### A run's record travels with its table, and its readers compare it, not only its presence
 
