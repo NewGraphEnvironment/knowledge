@@ -1,0 +1,37 @@
+reading,check,counts,value,limit,points
+drop,default_region,link's default rule,1.40957,1,toward
+drop,link_tuned_region,link's default_tuned rule,1.41705,1,toward
+drop,nested,the choosing,score=1419.3; folds_won=2,score=1428.76; folds=5,toward
+drop,seeds_region,any close call,recommended=4; default=0,4,toward
+drop,seeds_exact,the exact rule,4,4,reported
+drop,boot_exact,the exact rule,0.34,200,reported
+drop,curve_gate,the curve,1546.04,1430.36,away
+drop,power,the records,6,power=10; fit=5,away
+drop,smoke,the trial run,4,4,toward
+gate,default_region,link's default rule,1.09008,1,toward
+gate,link_tuned_region,link's default_tuned rule,0.826946,1,away
+gate,nested,the choosing,score=3003.88; folds_won=0,score=2996.22; folds=5,away
+gate,seeds_region,any close call,recommended=2; default=0,4,toward
+gate,seeds_exact,the exact rule,2,4,reported
+gate,boot_exact,the exact rule,0.09,200,reported
+gate,curve_gate,the curve,2688.2,2695.04,toward
+gate,power,the records,13,power=10; fit=5,toward
+gate,smoke,the trial run,4,4,toward
+gate_same_groups,default_region,link's default rule,1.13635,1,toward
+gate_same_groups,link_tuned_region,link's default_tuned rule,0.884908,1,away
+gate_same_groups,nested,the choosing,score=2578.94; folds_won=2,score=2579.74; folds=5,toward
+gate_same_groups,seeds_region,any close call,recommended=4; default=0,4,toward
+gate_same_groups,seeds_exact,the exact rule,4,4,reported
+gate_same_groups,boot_exact,the exact rule,0.255,200,reported
+gate_same_groups,curve_gate,the curve,2640.43,2576.03,away
+gate_same_groups,power,the records,6,power=10; fit=5,away
+gate_same_groups,smoke,the trial run,4,4,toward
+gate_not_steepest,default_region,link's default rule,1.28274,1,toward
+gate_not_steepest,link_tuned_region,link's default_tuned rule,0.872059,1,away
+gate_not_steepest,nested,the choosing,score=2930.86; folds_won=3,score=2932.91; folds=5,toward
+gate_not_steepest,seeds_region,any close call,recommended=2; default=0,4,toward
+gate_not_steepest,seeds_exact,the exact rule,2,4,reported
+gate_not_steepest,boot_exact,the exact rule,0.345,200,reported
+gate_not_steepest,curve_gate,the curve,2943.37,2928.55,away
+gate_not_steepest,power,the records,12,power=10; fit=5,toward
+gate_not_steepest,smoke,the trial run,4,4,toward

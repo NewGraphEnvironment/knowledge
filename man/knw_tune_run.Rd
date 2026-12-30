@@ -35,7 +35,8 @@ knw_tune_run(
   prior_sd = 2.5,
   evidence_id = NULL,
   modelled = NULL,
-  cols = c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick")
+  cols = c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick"),
+  gate = NULL
 )
 }
 \arguments{
@@ -118,6 +119,14 @@ carrying \code{grad}, \code{width} and \code{mad}, read by the rules and the cur
 gradient is link's segment gradient (\code{segment_gradient}), the one link
 applies a rule to (#92); the Freshwater Atlas line's (\code{fwa_gradient}) is the
 sensitivity. The gradient column joins the cache's settings.}
+
+\item{gate}{\code{NULL}, or \code{\link[=knw_access_gate]{knw_access_gate()}}'s table (\code{site_visit},
+\code{species_code}, \code{keep}), which replaces the \verb{barrier_dnstr_<sp>} filter: a
+visit in range is scored where \code{keep} is \code{TRUE}, and one the table lacks is
+an error. The gate's rows for the species join the cache's settings, \code{gate},
+so a score made behind another gate, or none, is not read back as this one's
+(a cache from before the setting was made with none). No published run
+passes one (#131).}
 }
 \value{
 A list with one element per species × stage (\code{"<sp>_<stage>"}): a
@@ -149,7 +158,8 @@ types \code{edge_stream}, not in a river polygon, a wetland of at least 1 ha or 
 lake of at least 100 ha), with a fished area in \code{area_range}, in groups where
 link's presence rule marks the species present, with no code blocking the
 species' absence, and no natural barrier to the species downstream before
-observation overrides (\verb{barrier_dnstr_<sp>} is \code{FALSE}). Rearing's response is
+observation overrides (\verb{barrier_dnstr_<sp>} is \code{FALSE}), or, with \code{gate}, the
+visits link's access lets in with the overrides (\code{\link[=knw_access_gate]{knw_access_gate()}}). Rearing's response is
 detection (\code{U}, the species caught); spawning's is spawner evidence (\code{S}) from
 \code{spawner}, which the export carries for char only, so a species × stage with no
 response, no stream rule in \code{default}, or fewer than \code{min_wsg} groups with both

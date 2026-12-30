@@ -146,6 +146,33 @@ test_that("another near-river pair, or another scope for it, is a difference", {
   expect_error(keys_of(drawn = d), "measured by model")
 })
 
+test_that("an underpowered key draws its published rule or default's, and nothing else", {
+  # as link's review bundle draws westslope cutthroat rearing: the tuned gradient, and no upper flow
+  tuned_wct <- function(grad = "0.25", max = "9999") {
+    d <- bundle("tuned", "mad")
+    w <- d$thresholds$species_code == "WCT"
+    d$thresholds$rear_gradient_max[w] <- grad
+    d$thresholds$rear_mad_max[w] <- max
+    d
+  }
+  x <- row_of(keys_of(drawn = tuned_wct()), "WCT_rear")
+  expect_identical(x$status, "underpowered")
+  expect_identical(x$drawn, "published")
+  expect_identical(x$rule_drawn, "mad>=0.03|g<=0.25|none")
+  expect_identical(x$rule_drawn, x$rule_published)
+  expect_true(is.na(x$difference))
+  expect_identical(x$grades, "withheld")
+  expect_true(is.na(x$reference))
+  # only that key's row moves
+  a <- keys_of()
+  b <- keys_of(drawn = tuned_wct())
+  expect_identical(a[a$rule_id != "WCT_rear_v1", ], b[b$rule_id != "WCT_rear_v1", ])
+  expect_identical(row_of(a, "WCT_rear")$drawn, "default")
+  # part of the published rule is neither, on either side
+  expect_error(keys_of(drawn = tuned_wct(max = "40")), "WCT_rear.*neither its published rule nor link's default")
+  expect_error(keys_of(drawn = tuned_wct(grad = "0.0849")), "WCT_rear.*neither its published rule nor link's default")
+})
+
 test_that("a key that says one thing and draws another is refused", {
   bad <- thr_all()
   bad$status[bad$rule_id == "CH_spawn_v1"] <- "maybe"
@@ -528,4 +555,32 @@ test_that("a bundle's file is read at the build's commit, from the bundle it ext
   expect_identical(.knw_link_bundle_file(repo, sha, "child", "m.csv")$model, "mad")
   expect_error(.knw_link_bundle_file(repo, sha, "child", "none.csv"), "child or base")
   expect_error(.knw_link_bundle_file(repo, strrep("0", 40), "child", "m.csv"), "does not hold the build's commit")
+})
+
+test_that("a set is held to the published grades group by group, and a group with nothing accessible in either passes", {
+  r <- data.frame(wsg = c("BULK", "ELKR"), n_new = c(100, 90), n_pub = c(80, 70), acc_new = c(50, 0), acc_pub = c(40, 0),
+                  km = c(12, NA), km_new = c(11, NA), km_pub = c(11.5, NA), mean_new = c(0.5, NA), mean_pub = c(0.52, NA))
+  expect_identical(.knw_review_moved(r), c(NA_character_, "none accessible"))
+  moved <- function(col, value, i = 2) {
+    r[[col]][i] <- value
+    .knw_review_moved(r)[i]
+  }
+  # accessible in one and not in the other, whichever way
+  expect_match(moved("acc_new", 3), "accessible in one")
+  expect_match(moved("acc_pub", 3), "accessible in one")
+  expect_match(moved("acc_new", 0, 1), "accessible in one")
+  # a group one side holds no segments of has nothing accessible there either, and is no pass
+  expect_match(moved("n_pub", 0), "no segments")
+  expect_match(moved("n_new", 0), "no segments")
+  # accessible in both with no stretch in common, nothing graded on a side, and each limit
+  expect_match(moved("km", NA, 1), "no stretch in common")
+  expect_match(moved("mean_pub", NA, 1), "limit")
+  expect_match(moved("mean_new", 0.63, 1), "limit")
+  expect_match(moved("mean_new", 0.40, 1), "limit")
+  expect_true(is.na(moved("mean_new", 0.61, 1)))
+  expect_match(moved("km_new", 13, 1), "limit")
+  expect_match(moved("km_new", NA, 1), "limit")
+  expect_match(moved("km_pub", 0, 1), "limit")
+  # a count that could not be read is not zero
+  expect_error(moved("acc_new", NA), "count")
 })

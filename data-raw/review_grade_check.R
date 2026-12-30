@@ -14,7 +14,8 @@
 # STAGE=published  A run's grades beside the published ones by position on the stream, over stretches accessible in
 #                  both builds. Their segments are cut differently and walked from other points, so grades are not
 #                  equal; for each key and group the length-weighted mean grade must move by at most 0.1 and the graded
-#                  km by at most 10 %.
+#                  km by at most 10 %. A group with no accessible segment in either passes, and the log names it; one
+#                  accessible in one and not in the other fails.
 # STAGE=export     A run's rows beside link's published habitat export of the same config: one row each way on the exact
 #                  position, for every key with rows, with the same accessible flag.
 # STAGE=readback   After the upload: every file the manifest lists has its sha256 in the bucket, and a request with no
@@ -127,36 +128,51 @@ if (stage != "known") {
 
 if (stage == "published") {
   bad <- 0L
+  none <- character()
   for (k in ref$key) {
     wsg <- sql("SELECT DISTINCT watershed_group_code AS w FROM new WHERE key = '%s' ORDER BY 1", k)$w
     if (!length(wsg)) fail("%s: a graded key with no rows", k)
     invisible(published(k, wsg))
     r <- sql("
-      WITH o AS (SELECT n.watershed_group_code AS wsg, least(n.upstream_route_measure, p.u) -
+      WITH n AS (SELECT * FROM new WHERE key = '%s'),
+           o AS (SELECT n.watershed_group_code AS wsg, least(n.upstream_route_measure, p.u) -
                         greatest(n.downstream_route_measure, p.d) AS m, n.grade AS gn, p.grade AS gp
-                 FROM new n JOIN pub p ON p.blk = n.blue_line_key AND p.d < n.upstream_route_measure
-                                       AND p.u > n.downstream_route_measure
-                 WHERE n.key = '%s' AND n.accessible AND p.acc)
-      SELECT wsg, sum(m) / 1000 AS km, sum(m) FILTER (WHERE gn IS NOT NULL) / 1000 AS km_new,
-             sum(m) FILTER (WHERE gp IS NOT NULL) / 1000 AS km_pub,
-             sum(m * gn) FILTER (WHERE gn IS NOT NULL AND gp IS NOT NULL) /
-               sum(m) FILTER (WHERE gn IS NOT NULL AND gp IS NOT NULL) AS mean_new,
-             sum(m * gp) FILTER (WHERE gn IS NOT NULL AND gp IS NOT NULL) /
-               sum(m) FILTER (WHERE gn IS NOT NULL AND gp IS NOT NULL) AS mean_pub,
-             sum(m * abs(gn - gp)) FILTER (WHERE gn IS NOT NULL AND gp IS NOT NULL) /
-               sum(m) FILTER (WHERE gn IS NOT NULL AND gp IS NOT NULL) AS mean_abs
-      FROM o GROUP BY 1 ORDER BY 1", k)
-    if (!setequal(r$wsg, wsg)) fail("%s: no stretch in common in %s", k, paste(setdiff(wsg, r$wsg), collapse = ", "))
+                 FROM n JOIN pub p ON p.blk = n.blue_line_key AND p.d < n.upstream_route_measure
+                                   AND p.u > n.downstream_route_measure
+                 WHERE n.accessible AND p.acc),
+           s AS (SELECT wsg, sum(m) / 1000 AS km, sum(m) FILTER (WHERE gn IS NOT NULL) / 1000 AS km_new,
+                        sum(m) FILTER (WHERE gp IS NOT NULL) / 1000 AS km_pub,
+                        sum(m * gn) FILTER (WHERE gn IS NOT NULL AND gp IS NOT NULL) /
+                          sum(m) FILTER (WHERE gn IS NOT NULL AND gp IS NOT NULL) AS mean_new,
+                        sum(m * gp) FILTER (WHERE gn IS NOT NULL AND gp IS NOT NULL) /
+                          sum(m) FILTER (WHERE gn IS NOT NULL AND gp IS NOT NULL) AS mean_pub,
+                        sum(m * abs(gn - gp)) FILTER (WHERE gn IS NOT NULL AND gp IS NOT NULL) /
+                          sum(m) FILTER (WHERE gn IS NOT NULL AND gp IS NOT NULL) AS mean_abs
+                 FROM o GROUP BY 1),
+           cn AS (SELECT watershed_group_code AS wsg, count(*) AS n_new, count(*) FILTER (WHERE accessible) AS acc_new
+                  FROM n GROUP BY 1),
+           cp AS (SELECT wsg, count(*) AS n_pub, count(*) FILTER (WHERE acc) AS acc_pub FROM pub GROUP BY 1)
+      SELECT cn.wsg, n_new, acc_new, coalesce(n_pub, 0) AS n_pub, coalesce(acc_pub, 0) AS acc_pub, km, km_new, km_pub,
+             mean_new, mean_pub, mean_abs
+      FROM cn LEFT JOIN cp USING (wsg) LEFT JOIN s USING (wsg) ORDER BY 1", k)
+    if (!setequal(r$wsg, wsg)) fail("%s: %d groups compared, not %d", k, nrow(r), length(wsg))
+    why <- .knw_review_moved(r)
     for (i in seq_len(nrow(r))) {
       x <- r[i, ]
-      # a missing value (nothing graded on one side) is a failure, not a pass
-      ok <- isTRUE(abs(x$mean_new - x$mean_pub) <= 0.1) && isTRUE(abs(x$km_new / x$km_pub - 1) <= 0.1)
+      if (why[i] %in% "none accessible") {
+        say("  %s %s: none of %.0f segments here, nor of %.0f published, is accessible: nothing to compare", k, x$wsg,
+            x$n_new, x$n_pub)
+        none <- c(none, paste(k, x$wsg))
+        next
+      }
       say("  %s %s: %.0f km accessible in both; graded %.0f km here, %.0f published; mean grade %.3f here, %.3f published; mean difference either way %.3f%s",
-          k, x$wsg, x$km, x$km_new, x$km_pub, x$mean_new, x$mean_pub, x$mean_abs, if (ok) "" else "  <- over the limit")
-      bad <- bad + !ok
+          k, x$wsg, x$km, x$km_new, x$km_pub, x$mean_new, x$mean_pub, x$mean_abs,
+          if (is.na(why[i])) "" else paste0("  <- ", why[i]))
+      bad <- bad + !is.na(why[i])
     }
   }
-  if (bad) fail("%d key and group pairs moved past the limits (0.1 in the mean grade, 10 %% in graded km)", bad)
+  if (bad) fail("%d key and group pairs failed (limits: 0.1 in the mean grade, 10 %% in graded km)", bad)
+  if (length(none)) say("  passed with nothing to compare: %s", paste(none, collapse = ", "))
 }
 
 if (stage == "export") {

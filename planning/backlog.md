@@ -422,7 +422,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 75 | #537 | 94: the public sweep's tree mode passes again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/542 | AB | — | sonnet |
 | - [x] 76 | #531 | 95: the comparison calls fresh's exported functions (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/545 | AH | — | sonnet |
 | - [x] 77 | #530 | 96: `research/fdis_export.md` consolidated again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/546 | Y | — | sonnet |
-| - [ ] 78 | #541 | 97: the low-flow flag on wet's new segment flow (1 issue) | open | AG | — | sonnet |
+| - [x] 78 | #541 | 97: the low-flow flag on wet's new segment flow (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/561 | AG | — | sonnet |
 | - [ ] 79 | #547 | 98: seven more sources on bull trout rearing's limits (1 issue) | open | AD | — | opus |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
@@ -2327,7 +2327,7 @@ umbrella: one issue, no umbrella filed. Members: #530.
 
 ### 97. The low-flow flag on wet's new segment flow
 
-- [ ] Carried by move 78, #541
+- [x] Carried by move 78, #541 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/561)
 
 #541 (filed 2026-12-27 from wet's side): since wet's flow build of 2026-12-27 the water balance's flow on a segment partway up
 a river is the flow there, not at the outlet of a watershed polygon further down. `data-raw/segment_low_flow_flag.R` reads
