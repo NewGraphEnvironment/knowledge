@@ -3,13 +3,16 @@
 # Whether chinook, coho, steelhead, westslope cutthroat and bull trout were caught on large rivers: FDIS electrofishing
 # visits by river size, above the upper flow limit link's `default` sets for the species' rearing against below it (100,
 # 40, 60 and 40 m3/s mean annual discharge; bull trout has none), and the size of the fish. Issues #549 (the first three)
-# and #564 (cutthroat and bull trout), members of #301. Each spec was fixed and committed before its counts were made here
-# (planning archives of both, findings.md, "Analysis specification"); the model is scripts/0291's.
+# and #564 (cutthroat and bull trout), members of #301. Each spec was committed before any ratio was fitted, and after first counts
+# had been seen: it fixes how they are read (planning archives of both, findings.md, "Analysis specification"). The model is
+# scripts/0291's.
 #
 # POPULATION: the tuning's own for each species' rearing (.tune_base(), .tune_population()) with its river-polygon filter
 #   lifted: edge types 1000, 1100, 2000, 2300, 1250 and 1350, not in a lake or wetland, 10 to 10,000 m2 fished, in the
 #   species' range, not blocked, no natural barrier to it downstream. Edge type 1450 stays out: a connector inside a river
 #   polygon carries its tributary's flow. Regulated visits are counted apart and never modelled: the flow is natural flow.
+# CAUGHT is the tuning's own response. For bull trout it counts Dolly Varden (DV) in the groups where link pools the two, so the log
+#   says how many catches recorded no bull trout, by class. The records script reads each code apart.
 # CLASSES of `mad_pick`, upper-inclusive as link's limit is: up to 1, 1-10, 10-30, 30 to the limit, the limit to twice it,
 #   above twice it. Coho's 30-40 joins 10-30 where it falls under the floor. Bull trout has no limit: 30-100, 100-200 and
 #   above 200, and nothing is split.
@@ -25,7 +28,8 @@
 #   visits alone. Steelhead, cutthroat and bull trout have counts only (`modelled`): steelhead has no catch above its limit,
 #   and nearly every catch of the other two on a large river is on one river, which no interval would say.
 # RIVERS: for cutthroat and bull trout, each river above 10 m3/s in the review map's groups by name, and where on it the
-#   visits above 30 are (log only): the map's own rivers answer for themselves.
+#   visits above 30 are (log only): the map's own rivers answer for themselves. A rate needs a fished area and a catch does not, so
+#   the visits the area range leaves out are listed the same way beside them.
 # INTERVALS: 200 bootstrap resamples of streams (blue_line_key), seed 549.
 # POWER: `ok` where the rows fitted hold, in the class, >= 30 visits, >= 10 catches, 5 streams and 3 groups.
 #
@@ -98,7 +102,7 @@ if (length(dirty) && !draft) stop("uncommitted changes: ", paste(trimws(dirty), 
 head_sha <- paste0(substr(git_out(c("rev-parse", "HEAD")), 1, 8), if (length(dirty)) " with uncommitted changes")
 
 vl <- read_csv(f_ev[1], show_col_types = FALSE, guess_max = 1e5, col_types = cols(site_visit = "c"),
-               col_select = c(site_visit, year, area_m2, data_set, gnis_name, blue_line_key, downstream_route_measure, distance_to_stream, edge_type, watershed_group_code,
+               col_select = c(site_visit, species_caught, year, area_m2, data_set, gnis_name, blue_line_key, downstream_route_measure, distance_to_stream, edge_type, watershed_group_code,
                               mad_pick, regulated, wb_river, wb_wetland, wb_lake, snap_confirmed, flag_ws50_mismatch,
                               all_of(paste0("barrier_dnstr_", tolower(names(limits))))))
 vs <- read_csv(f_ev[2], show_col_types = FALSE, col_types = cols(site_visit = "c"),
@@ -396,8 +400,19 @@ for (sp in names(limits)) {
                           paste(sprintf("%s on %d", names(table(k$age_code)), table(k$age_code)), collapse = ", "), ")") else "",
       sum(!v %in% g$site_visit))
 }
-for (sp in by_river) {
-  d <- pops[[sp]] |> filter(mad_pick > 10, wsg %in% map_groups)
+bt <- pops$BT |> filter(U == 1L) |>
+  mutate(named = vapply(strsplit(species_caught, "[^A-Za-z0-9/]+"), function(x) "BT" %in% x, TRUE))
+block("BT: catches by class that recorded no bull trout, only fish link pools with them (Dolly Varden)",
+      bt |> group_by(regulated, class = cls) |> summarise(caught = n(), no_bull_trout_code = sum(!named), .groups = "drop"))
+# the visits the area range alone leaves out, through the same steps: their area is set only to pass the range
+no_area <- vl[is.na(vl$area_m2) | vl$area_m2 < area_range[1] | vl$area_m2 > area_range[2], ]
+no_area$area_m2 <- area_range[1]
+base_no_area <- .tune_base(transform(no_area, wb_river = FALSE), c(edge_stream, edge_river), area_range)
+base_no_area$wb_river0 <- wb[match(base_no_area$site_visit, vl$site_visit)]
+for (sp in by_river) for (area in c("counted", "left out for their area")) {
+  d <- if (area == "counted") pops[[sp]] else prep(base_no_area, sp) |> mutate(cls = classify(mad_pick, limits[[sp]], FALSE))
+  d <- d |> filter(mad_pick > 10, wsg %in% map_groups)
+  say("%s: the visits %s, on rivers above 10 m3/s in the map's groups: %d, %d with a catch.", sp, area, nrow(d), sum(d$U))
   f <- fish[fish$species_code == sp & !is.na(fish$length_mm), c("site_visit", "length_mm")]
   f <- f[f$site_visit %in% d$site_visit[d$U == 1L], ]
   size <- f |> group_by(site_visit) |>
@@ -405,15 +420,15 @@ for (sp in by_river) {
               mm_150_up = sum(length_mm >= 150), min_mm = min(length_mm), max_mm = max(length_mm))
   one <- function(x, g) if (all(is.na(x))) NA_real_ else g(x, na.rm = TRUE)
   d <- left_join(d, size, by = "site_visit", relationship = "one-to-one")
-  block(sprintf("%s: each river above 10 m3/s in the review map's groups (%s), by flow class, with the lengths of the %s measured there",
-                sp, paste(map_groups, collapse = ", "), sp),
+  block(sprintf("%s: each river above 10 m3/s in the review map's groups (%s), by flow class, with the lengths of the %s measured there (visits %s)",
+                sp, paste(map_groups, collapse = ", "), sp, area),
         d |> group_by(group = as.character(wsg), river = coalesce(gnis_name, "unnamed"), regulated, class = cls) |>
           summarise(visits = n(), caught = sum(U), years = paste(range(year), collapse = "-"), mad_min = round(min(mad_pick), 1),
                     mad_max = round(max(mad_pick), 1), visits_measured = sum(!is.na(measured)),
                     across(c(measured, under_70, mm_70_149, mm_150_up), ~ sum(.x, na.rm = TRUE)),
                     min_mm = one(min_mm, min), max_mm = one(max_mm, max), .groups = "drop"))
   # crews go back to the same few places, and a river's visits can be fewer places than they look
-  block(sprintf("%s: where on those rivers the visits above 30 m3/s are, by whole kilometre above the mouth, and the fish measured there", sp),
+  block(sprintf("%s: where on those rivers the visits above 30 m3/s are, by whole kilometre above the mouth, and the fish measured there (visits %s)", sp, area),
         d |> filter(mad_pick > 30) |>
           group_by(group = as.character(wsg), river = coalesce(gnis_name, "unnamed"), regulated, km = floor(downstream_route_measure / 1000)) |>
           summarise(mad = round(median(mad_pick), 1), visits = n(), caught = sum(U), code_names_river = sum(snap_confirmed),
@@ -421,7 +436,7 @@ for (sp in by_river) {
                     across(c(measured, under_70, mm_70_149, mm_150_up), ~ sum(.x, na.rm = TRUE)), min_mm = one(min_mm, min),
                     max_mm = one(max_mm, max), years = paste(sort(unique(year)), collapse = " "), .groups = "drop"))
   none <- setdiff(map_groups, as.character(d$wsg))
-  if (length(none)) say("%s: no visit above 10 m3/s in %s.", sp, paste(none, collapse = ", "))
+  if (length(none)) say("%s: no visit %s above 10 m3/s in %s.", sp, area, paste(none, collapse = ", "))
 }
 # where a visit without the species says little: the groups where it was never caught, at any river size
 for (sp in by_river) {

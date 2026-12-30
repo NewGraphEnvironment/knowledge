@@ -57,12 +57,14 @@ block <- function(title, x) {
 conn <- DBI::dbConnect(RPostgres::Postgres())
 keys <- paste(rivers, collapse = ", ")
 seg <- DBI::dbGetQuery(conn, sprintf("
-  SELECT blue_line_key, linear_feature_id, gnis_name, length_metre
+  SELECT blue_line_key, linear_feature_id, gnis_name, edge_type, length_metre
   FROM whse_basemapping.fwa_stream_networks_sp WHERE blue_line_key IN (%s)", keys))
 river <- setNames(names(rivers), rivers)
 on_river <- seg$gnis_name %in% names(rivers) & seg$gnis_name == river[as.character(seg$blue_line_key)]
 if (!all(rivers %in% seg$blue_line_key[on_river])) stop("a blue line is not the river named")
-seg$on_river <- on_river %in% TRUE   # the rest is Morice Lake and its inlet, and the rivers' unnamed tops
+# the rest is Morice Lake and its inlet, the rivers' unnamed tops, and the connector (edge type 1450) that carries a river's name
+# from its mouth to the centreline of the water it joins, on that water's flow: 5.7 km of the Elk's, inside a reservoir
+seg$on_river <- on_river %in% TRUE & seg$edge_type != 1450
 flow <- knw_link_flow(conn, as.numeric(seg$linear_feature_id))
 seg$mad <- flow$mad_pick[match(as.numeric(seg$linear_feature_id), flow$linear_feature_id)]
 if (anyNA(seg$mad[seg$on_river])) stop(sum(is.na(seg$mad[seg$on_river])), " main-stem segments have no flow")
@@ -92,7 +94,7 @@ say("Fish observations on the %s main stems, knowledge#549 and knowledge#564, kn
 say("Flow load: %s", load)
 for (rv in names(look)) {
   o <- table(obs$species_code[off & obs$river == rv])
-  say("%s: %d records on its blue line; %d left out, off the named river (a lake, or the unnamed top)%s.", rv, sum(obs$river == rv),
+  say("%s: %d records on its blue line; %d left out, off the named river (a lake, the unnamed top, or the connector past the mouth)%s.", rv, sum(obs$river == rv),
       sum(o), if (length(o)) paste0(": ", paste(sprintf("%s %d", names(o), o), collapse = ", ")) else "")
 }
 obs <- obs[!off, ]
