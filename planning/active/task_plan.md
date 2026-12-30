@@ -165,7 +165,7 @@ public repo: the file and the issue bodies will be scanned before writing.
 
 ## Phase 2: Review and land
 
-- [ ] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's
+- [x] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's
   re-read with `MODE=round`, applying each new line before the round reads
 - [ ] Step 8 on this branch, never the default branch, with the re-read in `MODE=push` before each push
 - [ ] `/planning-archive`, then `/gh-pr-push`, with the push re-read between them over the archived `findings.md`; the PR body
@@ -173,9 +173,9 @@ public repo: the file and the issue bodies will be scanned before writing.
 
 ## Validation
 
-- [ ] Coverage check: every issue of the frozen set is placed
-- [ ] Every open move ticks cleanly on a copy
-- [ ] `/code-check` clean over the branch with `/code-check branch`
+- [x] Coverage check: every issue of the frozen set is placed
+- [x] Every open move ticks cleanly on a copy
+- [x] `/code-check` clean over the branch with `/code-check branch`
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
