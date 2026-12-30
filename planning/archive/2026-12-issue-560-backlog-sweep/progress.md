@@ -10,6 +10,10 @@
   move ticks on a copy, lanes with no new clash; five issue bodies written
 
 ### Resume into a fresh session
+- Phase 2: `/code-check branch`, six rounds. Round 1 clean, with two notes taken. Round 2: three findings in batch 46's new text. Round 3: four,
+  three of them inside round 2's fixes, so its step lists became a rule plus what is known. Round 4 gave all 144 sentences the pass wrote a
+  verdict: one false, one short, both in #491's body. Round 5, the 14 sentences of the passage they sat in: one false. Round 6, the last
+  two, one of them reworded: clean. PR #563 merged during round 2, and main is merged in
 
 ### Resume
 
