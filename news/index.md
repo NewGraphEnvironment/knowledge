@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.24.2
 
 - The upper Bulkley low-flow flag is rerun on `wet`’s flow of
   2026-12-27, which gives a segment measured further down its river its
