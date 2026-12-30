@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.24.1
 
 - The review map’s grades cover a fifth watershed group, the Elk River
   ([\#301](https://github.com/NewGraphEnvironment/knowledge/issues/301)),
