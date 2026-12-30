@@ -74,14 +74,14 @@ The expected values below are from a run of the unchanged script at planning, in
 
 ## Phase 2: Say what moved
 
-- [ ] `research/segment_low_flow.md`, header and table: Verified, #541 among its issues, the new log, commits, wet
+- [x] `research/segment_low_flow.md`, header and table: Verified, #541 among its issues, the new log, commits, wet
       version and flow build, what is now byte-identical to what; the row "balance, scaled to the gauge" becomes
       85.7, 19.8, 10.6, 0.
-- [ ] Same file, the paragraph "Five of the 24, 2.58 km, are in another size class": its "this run's areas equal
+- [x] Same file, the paragraph "Five of the 24, 2.58 km, are in another size class": its "this run's areas equal
       those ... and its reach table is byte-identical to that run's" is false after the rerun. Keep "0 km change
       outcome with them" only as far as the new run shows it (on the scaled balance those segments are under
       1 m³/s whatever the class; as published they are clear under either class: confirm both from the parquet).
-- [ ] Same file, the section's last paragraph: the balance's flow there is now the polygon's depth of runoff over the
+- [x] Same file, the section's last paragraph: the balance's flow there is now the polygon's depth of runoff over the
       segment's own area, and "what that does to the balance's km is not measured here" becomes the result (as
       published no class moves; scaled, 0.887 km goes from under in a typical September to under in a normal one). wet
       measured the depth assumption and kept the polygon's. Routed flow and the runoff depth beside the balance are
@@ -89,10 +89,10 @@ The expected values below are from a run of the unchanged script at planning, in
       use the polygon's area". Routed flow's mend is still open in wet and can move the routed figures again. Read each
       statement about wet in wet's files at tag v0.17.3 and link it there. Add no new quotation marks outside a cited
       PDF passage, which the quote gate would refuse.
-- [ ] `research/README.md`: the file's row no longer says their balance flow is that of a point further down.
-- [ ] A `NEWS.md` bullet under a new `# knowledge (development version)` heading above the latest release; no version
+- [x] `research/README.md`: the file's row no longer says their balance flow is that of a point further down.
+- [x] A `NEWS.md` bullet under a new `# knowledge (development version)` heading above the latest release; no version
       change.
-- [ ] The research quote gate passes:
+- [x] The research quote gate passes:
       `ONLY=research QUOTED=research/segment_low_flow.md LOG=<scratch>.csv Rscript scripts/0280-literature-verify.R`.
 - [ ] At the PR (`Bump: patch`), edit #541's body so the reload task reads as carried by the retune (#348) and
       link's reload, not by this PR.

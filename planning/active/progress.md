@@ -109,3 +109,9 @@ mandate; the merge stays with me.
 - Per segment, the old balance flows rebuilt as new times polygon area over tree area (areas from the 2026-12-25 log)
   reproduce the tracked balance rows of all four readings: as published 0 segments move, scaled 2 (0.887 km, 32.1 and
   32.6 km above the Morice). This database's older load (2026-10-24) is not the last run's flow and was not used
+- Phase 2: research file, index row and NEWS bullet written. One correction to the plan's wording: on the balance as
+  published, four of the five changed-class segments are clear and the fifth (97 km, 0.56 km) is under the need in a
+  normal September; each falls in the same year under its old and new size class on all four source and flow readings
+  (checked from the run's parquet). wet's decision to keep the polygon's depth is recorded on wet#388's closing comment;
+  its research file at v0.17.3 still calls it undecided
+- Research quote gate: 4 of 4 quotes verified
