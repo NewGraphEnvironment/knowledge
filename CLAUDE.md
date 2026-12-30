@@ -322,6 +322,17 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   is the write-up. `0325`, `0330` and `knw_thresholds_table()` never read it, and a chinook promotion stales the
   rearing tables (their run table names the tuning run they were scored beside); a new minimal build stales the
   spawning ones (their run table names the build).
+- `data/tune/access_gate/` (tracked, #131) — which visits link's access lets in on the published build, each judged
+  without its own records, for every species (`data-raw/access_gate_build.R`: `population`, `totals`, `slope`, `lifts`,
+  `checks`, `wct_gate`), and cutthroat rearing tuned on them beside today's population (`data-raw/access_gate_tune.R`:
+  `wct_*` and a directory per reading). `research/access_gate.md` is the write-up. The gate is off in every published path:
+  `knw_tune_run(gate = )` takes `knw_access_gate()`'s table in place of the `barrier_dnstr_<sp>` drop, and
+  `knw_link_lifts()` reads the lifted barriers and the records behind them. link's lift table holds measures rounded to the
+  metre and `barriers` does not, so join them within 1 m on one `blue_line_key`, as link's access view does (an exact join
+  finds 1 cutthroat lift in 50). The published build predates link's `barrier_override_evidence` (0.84.0; `lift_rule`
+  0.93.0), so the build script makes it with link's own function, in a scratch schema it drops, on inputs link's commit of
+  that build prepares. `0325`, `0330` and `knw_thresholds_table()` never read the directory, and a promotion or a new link
+  build stales it.
 
 ## One discipline: everything here is public
 
@@ -700,7 +711,8 @@ FDIS records, the same visits an FDIS use analysis counts. A visit that caught B
 put its own segment in code 2: on steep segments, 68 % of BT-caught visits against 2.6 % of the rest.
 Keep code 2 in the population, but never use it as a covariate, a stratum, or evidence about where BT
 live. #28 used it as evidence once, after the plan review had flagged it (archive
-`2026-10-issue-28-habitat-weights`). link segments also overlap by up to ~1.4 mm at breaks, so a
+`2026-10-issue-28-habitat-weights`). `knw_access_gate()` (#131) opens the population above lifted barriers without the
+circle, by leaving each visit's own survey out of the lift that admits it; no published run uses it yet. link segments also overlap by up to ~1.4 mm at breaks, so a
 point join needs a deterministic tiebreak (`0290`).
 
 ### link's access: gate on `streams_access`, not the habitat tables' `accessible`

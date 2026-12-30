@@ -1,0 +1,5 @@
+reading,seed,best,pick,recommended,default_in_region,main_rec_in_region,region_n
+drop,55,mad>=0.03|g<=0.25|none,mad>=0.03|g<=0.25|none,mad>=0.03|g<=0.25|none,FALSE,TRUE,134
+drop,56,mad>=0.03|g<=0.25|none,mad>=0.03|g<=0.25|none,mad>=0.03|g<=0.25|none,FALSE,TRUE,134
+drop,57,mad>=0.03|g<=0.25|none,mad>=0.03|g<=0.25|none,mad>=0.03|g<=0.25|none,FALSE,TRUE,117
+drop,58,mad>=0.03|g<=0.25|none,mad>=0.03|g<=0.25|none,mad>=0.03|g<=0.25|none,FALSE,TRUE,134
