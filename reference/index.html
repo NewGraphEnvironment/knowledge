@@ -284,7 +284,7 @@
       </dl></div><div class="section level2">
       <h2 id="evidence-on-link-s-segments">Evidence on link’s segments<a class="anchor" aria-label="anchor" href="#evidence-on-link-s-segments"></a></h2>
 
-      <div class="section-desc"><p>Place site visits on link’s segments with every species’ access and habitat flags; read a species’ segments, flow, width, regulated reaches, natural barriers downstream and the walks to rivers; count where link’s two access columns disagree; carry each segment’s minimal-network parent; and check that a database-bound run is on the database’s host.</p></div>
+      <div class="section-desc"><p>Place site visits on link’s segments with every species’ access and habitat flags; read a species’ segments, flow, width, regulated reaches, natural barriers downstream and the walks to rivers; read the records behind each barrier link lifts, and judge which visits its access lets in without their own; count where link’s two access columns disagree; carry each segment’s minimal-network parent; and check that a database-bound run is on the database’s host.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -353,6 +353,20 @@
 
         </dt>
         <dd>Whether a natural barrier to a species lies downstream of each point</dd>
+
+        <dt>
+
+          <code><a href="knw_link_lifts.html">knw_link_lifts()</a></code>
+
+        </dt>
+        <dd>The lifted natural barriers downstream of each point, and the records behind each lift</dd>
+
+        <dt>
+
+          <code><a href="knw_access_gate.html">knw_access_gate()</a></code>
+
+        </dt>
+        <dd>Which visits link's access lets in, each judged without its own records</dd>
 
         <dt>
 

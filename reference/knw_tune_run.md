@@ -41,7 +41,8 @@ knw_tune_run(
   prior_sd = 2.5,
   evidence_id = NULL,
   modelled = NULL,
-  cols = c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick")
+  cols = c(grad = "segment_gradient", width = "cw_deploy", mad = "mad_pick"),
+  gate = NULL
 )
 ```
 
@@ -189,6 +190,18 @@ knw_tune_run(
   Freshwater Atlas line's (`fwa_gradient`) is the sensitivity. The
   gradient column joins the cache's settings.
 
+- gate:
+
+  `NULL`, or
+  [`knw_access_gate()`](https://newgraphenvironment.github.io/knowledge/reference/knw_access_gate.md)'s
+  table (`site_visit`, `species_code`, `keep`), which replaces the
+  `barrier_dnstr_<sp>` filter: a visit in range is scored where `keep`
+  is `TRUE`, and one the table lacks is an error. The gate's rows for
+  the species join the cache's settings, `gate`, so a score made behind
+  another gate, or none, is not read back as this one's (a cache from
+  before the setting was made with none). No published run passes one
+  (#131).
+
 ## Value
 
 A list with one element per species × stage (`"<sp>_<stage>"`): a list
@@ -221,13 +234,15 @@ edge types `edge_stream`, not in a river polygon, a wetland of at least
 in groups where link's presence rule marks the species present, with no
 code blocking the species' absence, and no natural barrier to the
 species downstream before observation overrides (`barrier_dnstr_<sp>` is
-`FALSE`). Rearing's response is detection (`U`, the species caught);
-spawning's is spawner evidence (`S`) from `spawner`, which the export
-carries for char only, so a species × stage with no response, no stream
-rule in `default`, or fewer than `min_wsg` groups with both outcomes
-gets a one-row record saying so and is not fitted. A species × stage
-with fewer than `power_wsg` groups is fitted and labelled
-`underpowered`.
+`FALSE`), or, with `gate`, the visits link's access lets in with the
+overrides
+([`knw_access_gate()`](https://newgraphenvironment.github.io/knowledge/reference/knw_access_gate.md)).
+Rearing's response is detection (`U`, the species caught); spawning's is
+spawner evidence (`S`) from `spawner`, which the export carries for char
+only, so a species × stage with no response, no stream rule in
+`default`, or fewer than `min_wsg` groups with both outcomes gets a
+one-row record saying so and is not fitted. A species × stage with fewer
+than `power_wsg` groups is fitted and labelled `underpowered`.
 
 Before any grid is scored, every species × stage that would be fitted
 gets the smoke run

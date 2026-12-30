@@ -109,9 +109,11 @@ vocabularies.
 
 Place site visits on link’s segments with every species’ access and
 habitat flags; read a species’ segments, flow, width, regulated reaches,
-natural barriers downstream and the walks to rivers; count where link’s
-two access columns disagree; carry each segment’s minimal-network
-parent; and check that a database-bound run is on the database’s host.
+natural barriers downstream and the walks to rivers; read the records
+behind each barrier link lifts, and judge which visits its access lets
+in without their own; count where link’s two access columns disagree;
+carry each segment’s minimal-network parent; and check that a
+database-bound run is on the database’s host.
 
 - [`knw_link_place()`](https://newgraphenvironment.github.io/knowledge/reference/knw_link_place.md)
   : Place site visits on link's segments, with access and habitat for
@@ -136,6 +138,12 @@ parent; and check that a database-bound run is on the database’s host.
   : Points on the FWA network downstream of a regulating dam
 - [`knw_link_barrier_dnstr()`](https://newgraphenvironment.github.io/knowledge/reference/knw_link_barrier_dnstr.md)
   : Whether a natural barrier to a species lies downstream of each point
+- [`knw_link_lifts()`](https://newgraphenvironment.github.io/knowledge/reference/knw_link_lifts.md)
+  : The lifted natural barriers downstream of each point, and the
+  records behind each lift
+- [`knw_access_gate()`](https://newgraphenvironment.github.io/knowledge/reference/knw_access_gate.md)
+  : Which visits link's access lets in, each judged without its own
+  records
 - [`knw_link_walks()`](https://newgraphenvironment.github.io/knowledge/reference/knw_link_walks.md)
   : Network distance downstream to the first river of each size, on each
   flow source

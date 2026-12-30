@@ -92,7 +92,8 @@ the pick (<code><a href="knw_tune_curve.html">knw_tune_curve()</a></code>).</p>
 <span>  prior_sd <span class="op">=</span> <span class="fl">2.5</span>,</span>
 <span>  evidence_id <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  modelled <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>grad <span class="op">=</span> <span class="st">"segment_gradient"</span>, width <span class="op">=</span> <span class="st">"cw_deploy"</span>, mad <span class="op">=</span> <span class="st">"mad_pick"</span><span class="op">)</span></span>
+<span>  cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>grad <span class="op">=</span> <span class="st">"segment_gradient"</span>, width <span class="op">=</span> <span class="st">"cw_deploy"</span>, mad <span class="op">=</span> <span class="st">"mad_pick"</span><span class="op">)</span>,</span>
+<span>  gate <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -221,6 +222,16 @@ gradient is link's segment gradient (<code>segment_gradient</code>), the one lin
 applies a rule to (#92); the Freshwater Atlas line's (<code>fwa_gradient</code>) is the
 sensitivity. The gradient column joins the cache's settings.</p></dd>
 
+
+<dt id="arg-gate">gate<a class="anchor" aria-label="anchor" href="#arg-gate"></a></dt>
+<dd><p><code>NULL</code>, or <code><a href="knw_access_gate.html">knw_access_gate()</a></code>'s table (<code>site_visit</code>,
+<code>species_code</code>, <code>keep</code>), which replaces the <code>barrier_dnstr_&lt;sp&gt;</code> filter: a
+visit in range is scored where <code>keep</code> is <code>TRUE</code>, and one the table lacks is
+an error. The gate's rows for the species join the cache's settings, <code>gate</code>,
+so a score made behind another gate, or none, is not read back as this one's
+(a cache from before the setting was made with none). No published run
+passes one (#131).</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -248,7 +259,8 @@ types <code>edge_stream</code>, not in a river polygon, a wetland of at least 1 
 lake of at least 100 ha), with a fished area in <code>area_range</code>, in groups where
 link's presence rule marks the species present, with no code blocking the
 species' absence, and no natural barrier to the species downstream before
-observation overrides (<code>barrier_dnstr_&lt;sp&gt;</code> is <code>FALSE</code>). Rearing's response is
+observation overrides (<code>barrier_dnstr_&lt;sp&gt;</code> is <code>FALSE</code>), or, with <code>gate</code>, the
+visits link's access lets in with the overrides (<code><a href="knw_access_gate.html">knw_access_gate()</a></code>). Rearing's response is
 detection (<code>U</code>, the species caught); spawning's is spawner evidence (<code>S</code>) from
 <code>spawner</code>, which the export carries for char only, so a species × stage with no
 response, no stream rule in <code>default</code>, or fewer than <code>min_wsg</code> groups with both
