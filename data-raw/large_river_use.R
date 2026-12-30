@@ -404,20 +404,22 @@ for (sp in by_river) {
     summarise(measured = n(), under_70 = sum(length_mm < 70), mm_70_149 = sum(length_mm >= 70 & length_mm < 150),
               mm_150_up = sum(length_mm >= 150), min_mm = min(length_mm), max_mm = max(length_mm))
   one <- function(x, g) if (all(is.na(x))) NA_real_ else g(x, na.rm = TRUE)
+  d <- left_join(d, size, by = "site_visit", relationship = "one-to-one")
   block(sprintf("%s: each river above 10 m3/s in the review map's groups (%s), by flow class, with the lengths of the %s measured there",
                 sp, paste(map_groups, collapse = ", "), sp),
-        d |> left_join(size, by = "site_visit", relationship = "one-to-one") |>
-          group_by(group = as.character(wsg), river = coalesce(gnis_name, "unnamed"), regulated, class = cls) |>
+        d |> group_by(group = as.character(wsg), river = coalesce(gnis_name, "unnamed"), regulated, class = cls) |>
           summarise(visits = n(), caught = sum(U), years = paste(range(year), collapse = "-"), mad_min = round(min(mad_pick), 1),
                     mad_max = round(max(mad_pick), 1), visits_measured = sum(!is.na(measured)),
                     across(c(measured, under_70, mm_70_149, mm_150_up), ~ sum(.x, na.rm = TRUE)),
                     min_mm = one(min_mm, min), max_mm = one(max_mm, max), .groups = "drop"))
   # crews go back to the same few places, and a river's visits can be fewer places than they look
-  block(sprintf("%s: where on those rivers the visits above 30 m3/s are, by whole kilometre above the mouth", sp),
+  block(sprintf("%s: where on those rivers the visits above 30 m3/s are, by whole kilometre above the mouth, and the fish measured there", sp),
         d |> filter(mad_pick > 30) |>
           group_by(group = as.character(wsg), river = coalesce(gnis_name, "unnamed"), regulated, km = floor(downstream_route_measure / 1000)) |>
           summarise(mad = round(median(mad_pick), 1), visits = n(), caught = sum(U), code_names_river = sum(snap_confirmed),
-                    caught_and_named = sum(snap_confirmed & U == 1L), years = paste(sort(unique(year)), collapse = " "), .groups = "drop"))
+                    caught_and_named = sum(snap_confirmed & U == 1L), visits_measured = sum(!is.na(measured)),
+                    across(c(measured, under_70, mm_70_149, mm_150_up), ~ sum(.x, na.rm = TRUE)), min_mm = one(min_mm, min),
+                    max_mm = one(max_mm, max), years = paste(sort(unique(year)), collapse = " "), .groups = "drop"))
   none <- setdiff(map_groups, as.character(d$wsg))
   if (length(none)) say("%s: no visit above 10 m3/s in %s.", sp, paste(none, collapse = ", "))
 }
