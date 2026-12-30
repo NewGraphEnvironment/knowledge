@@ -1,5 +1,22 @@
 # Changelog
 
+## knowledge (development version)
+
+- The outcomes and methodology articles now say what six watershed
+  groups show about westslope cutthroat trout rearing, and what they
+  leave open, where they had said the choice was not to be trusted
+  ([\#557](https://github.com/NewGraphEnvironment/knowledge/issues/557)).
+  Crews caught cutthroat on 109 of the 317 visits the tuning scores on
+  segments steeper than `link`’s 8.49 % limit, in all six groups; a new
+  table gives the catch by slope. The records do not show where the
+  limit belongs: the definitions that score alike have limits of 4 % and
+  of 13 to 30 %, and the tuned 25 % and `link`’s 20 % barrier slope are
+  parted by three visits. The section adds
+  [\#131](https://github.com/NewGraphEnvironment/knowledge/issues/131)’s
+  check with visits above natural barriers let in, keeps the four checks
+  that point against the choice, and calls the ten-group floor a working
+  cutoff. No published definition, km or grade changes.
+
 ## knowledge 0.24.3
 
 - The starting values for bull trout rearing are read against five more

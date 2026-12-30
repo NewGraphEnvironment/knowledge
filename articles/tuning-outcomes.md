@@ -20,10 +20,11 @@ than `link`’s did when the tuning ran, and for bull trout spawning,
 grayling rearing and westslope cutthroat trout rearing it maps more. The
 choosing beat `link`’s definition on watershed groups it was not chosen
 from for all but grayling rearing, steelhead rearing and westslope
-cutthroat trout rearing, and westslope cutthroat trout rearing rests on
-6 watershed groups, too few to trust the choice. The other 15 species
-and life stages have no tuned definition, for the reasons in the [last
-section](#none).
+cutthroat trout rearing. For westslope cutthroat trout rearing, records
+from 6 watershed groups show the fish on streams steeper than `link`’s
+limit allows, but not [how steep the limit should
+be](#westslope-cutthroat). The other 15 species and life stages have no
+tuned definition, for the reasons in the [last section](#none).
 
 ## What changed for each species?
 
@@ -173,15 +174,82 @@ reaches of 2 to 4 % ideal for their juveniles ([Cope 2007,
 
 The tuning sizes a stream by its flow (at least 0.03 m³/s) instead of
 its width and raises the slope limit from 8.49 % to 25 %, which maps 18
-% more habitat. It rests on 6 watershed groups where the species was
-both caught and missed, fewer than the 10 the tuning asks for before it
-trusts a choice. Four more checks point against it: the choosing did not
-beat `link`’s definition on groups left out, no grade is published, the
-catch rate on `link`’s segments is lower outside the tuned habitat than
-outside `link`’s but lower inside it too, and the `bcfishobs`
-observations are not more frequent per km in it than in `link`’s. The
-tuned slope limit is much steeper than the reaches the upper Kootenay
-program describes.
+% more habitat.
+
+**What the records show.** Westslope cutthroat trout use streams steeper
+than `link`’s limit. In the 6 watershed groups the tuning could score,
+crews caught the species on 109 of the 317 visits it scores on stream
+segments that `link` maps as steeper than 8.49 %. That includes every
+one of the groups, though in the Kettle River only once.
+
+| slope          | visits | with cutthroat | share |
+|:---------------|-------:|---------------:|------:|
+| 0 to 3 %       |    470 |            279 |  59 % |
+| 3 to 5.49 %    |    208 |             96 |  46 % |
+| 5.49 to 8.49 % |    243 |             93 |  38 % |
+| 8.49 to 15 %   |    269 |             97 |  36 % |
+| 15 to 20 %     |     43 |             11 |  26 % |
+| 20 to 25 %     |      3 |              1 |       |
+| over 25 %      |      2 |              0 |       |
+
+Visits, and visits that caught westslope cutthroat trout, by the slope
+of the stream segment as `link` maps it, in the 6 watershed groups.
+{.table .chf-kable .table .table-condensed .table-responsive
+style="font-size: 13px; margin-left: auto; margin-right: auto;"}
+
+The table counts the visits the tuning scores. They leave out those it
+found above a natural barrier to the species ([every step that drops a
+visit](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html#lost)),
+and lie in groups where the visits left both caught and missed it. The
+shares are of visits, not corrected for how much stream each crew
+fished, and none is given for fewer than ten visits.
+
+The share falls as streams steepen, partly because of where crews went.
+The Elk River group, where catches are common, holds 48 % of the visits
+at or under `link`’s limit and 22 % of those above it. Within the
+groups, the share was much lower above the limit in two, the Elk River
+and the St. Mary River, and about the same or higher in the other four.
+
+**What they leave open.** The records do not show where the slope limit
+belongs. The 104 habitat definitions they cannot tell from the best have
+slope limits of 4, 13, 15, 20, 25 and 30 %, none of them `link`’s 8.49
+%. At the chosen flow floor, a limit of 25 % scores 1.1 better than one
+of 20 %, on scores of about 1,392, and that difference rests on 3
+visits, 1 of them with a catch. `link` itself reads a stretch steeper
+than 20 % as a barrier to the species unless records of the species, or
+habitat confirmed for it, lie above it. The tuning leaves out the sites
+it finds above a natural barrier, so few visits to very steep streams
+does not mean few fish there.
+
+[A later
+check](https://github.com/NewGraphEnvironment/knowledge/blob/main/research/access_gate.md)
+let those sites in where `link` would open the barrier without counting
+the site’s own survey. The visits with a catch that the tuning can use
+go from 577 to 1,121, and the watershed groups it can score from 6 to
+13. The tuned definition is still one the records cannot tell from the
+best, `link`’s is still not, and the slope limit is still not settled.
+This checks the published result, which itself rests on the 6 groups.
+
+**What weakens the choice.** Four checks point against it:
+
+- Choosing from the records did not beat `link`’s definition on groups
+  left out. In the published run, that check did not fully hold its test
+  data out
+  ([why](https://newgraphenvironment.github.io/knowledge/articles/tuning-method.html#bayes)).
+- No grade is published, because the model behind it does not predict
+  the catch on groups left out better than no habitat definition.
+- On `link`’s segments the catch rate is lower outside the tuned habitat
+  than outside `link`’s, but lower inside it too, where it should be
+  higher.
+- The `bcfishobs` observations are not more frequent per km in the tuned
+  habitat than in `link`’s.
+
+The tuned slope limit is also much steeper than the reaches the upper
+Kootenay program describes. And the tuning labels a choice underpowered
+when it rests on fewer than 10 watershed groups it can score: that is a
+working cutoff we set, not a calculation of how many groups are enough.
+`link`’s `default_tuned` keeps `default`’s definition for this species
+([above](#table)).
 
 ## Why do the other species and stages have none?
 
@@ -200,7 +268,7 @@ program describes.
 
 ## Software and citation
 
-This article’s data were written on 2026-12-24 at commit 567538c2. To
+This article’s data were written on 2026-12-29 at commit e0cf4d1f. To
 cite this package:
 
 Irvine A (2026). *knowledge: Tests Fish Habitat Definitions Against What

@@ -97,9 +97,16 @@ counts a stream as habitat if it is at least 1.5 m wide, no steeper than
 at least 0.75 m³/s, no steeper than 9 %; a smaller stream also counts if
 it passes the slope test and a river carrying at least 3 m³/s lies
 within 1 km downstream. We tested between 6,100 and 8,400 candidate
-habitat definitions for each of the 6 species and life stages with
-enough records. Westslope cutthroat trout rearing, with too few, has a
-definition chosen but not trusted, which makes 7 in [what the tuning
+habitat definitions for each of the 6 species and life stages the tuning
+could score on at least 10 watershed groups. It can score a group where
+the evidence it looks for, a catch for rearing and spawner evidence for
+spawning, was found at some of the sites it uses and not at others. The
+10 is a working cutoff we set, not a calculated one. Westslope cutthroat
+trout rearing could be scored on 6. Its definition was chosen the same
+way, and [its
+section](https://newgraphenvironment.github.io/knowledge/articles/tuning-outcomes.html#westslope-cutthroat)
+says what those groups show and what they leave open. That makes 7 in
+[what the tuning
 found](https://newgraphenvironment.github.io/knowledge/articles/tuning-outcomes.md).
 The [chinook rearing
 article](https://newgraphenvironment.github.io/knowledge/articles/tuning-chinook-rearing.md)
@@ -740,8 +747,8 @@ packages [`link`](https://newgraphenvironment.github.io/link/)
 [`fresh`](https://newgraphenvironment.github.io/fresh/) (the habitat
 tests) and
 [`knowledge`](https://newgraphenvironment.github.io/knowledge/) (the
-evidence and the tuning). This article’s data were written on 2026-12-24
-at commit 567538c2. To cite this package:
+evidence and the tuning). This article’s data were written on 2026-12-29
+at commit e0cf4d1f. To cite this package:
 
 Irvine A (2026). *knowledge: Tests Fish Habitat Definitions Against What
 is Known About Where Fish Live, and Tunes Them from the Fish Records*.
