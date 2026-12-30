@@ -1,0 +1,5 @@
+reading,seed,best,pick,recommended,default_in_region,main_rec_in_region,region_n
+gate_same_groups,55,mad>=0.28|g<=0.04|Q1@D1000,mad>=0.03|g<=0.0849|none,mad>=0.03|g<=0.0849|none,FALSE,TRUE,227
+gate_same_groups,56,mad>=0.28|g<=0.04|Q1@D1000,mad>=0.03|g<=0.0849|none,mad>=0.03|g<=0.0849|none,FALSE,TRUE,227
+gate_same_groups,57,mad>=0.28|g<=0.04|Q1@D1000,mad>=0.03|g<=0.0849|none,mad>=0.03|g<=0.0849|none,FALSE,TRUE,209
+gate_same_groups,58,mad>=0.28|g<=0.04|Q1@D1000,mad>=0.03|g<=0.0849|none,mad>=0.03|g<=0.0849|none,FALSE,TRUE,227
