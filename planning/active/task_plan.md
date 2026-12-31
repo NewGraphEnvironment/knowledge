@@ -31,77 +31,77 @@ included: the claim, `repo@ref:path:line` of the source read now, the build it i
 `not re-run (keeps its date)`. No `holds` without a line reference, and `not re-run` only after wet's research files were
 searched and nothing there contradicts the claim. Do not take the issue's list as the list: walk the file line by line. Starting facts and places to read are in `findings.md`, "Read at planning".
 
-- [ ] Walk the file and fill the claim table, from wet's `research/discharge_publish.md`, `monthly_error.md`,
+- [x] Walk the file and fill the claim table, from wet's `research/discharge_publish.md`, `monthly_error.md`,
       `water_balance_method.md`, `data/checks/segment_output_20260717.txt`, `pcic_routed_compare_20260717.txt`,
       `gauge_monthly_compare_20260717.txt`, `wb_validation_20260717.txt` and the live manifest
-- [ ] The older sections against wet's `research/pcic_hydrology.md`, `pcic_channel_scale.md` and `fwapg_mad_method.md`.
+- [x] The older sections against wet's `research/pcic_hydrology.md`, `pcic_channel_scale.md` and `fwapg_mad_method.md`.
       Known to contradict: "It is not the FWA" (PCIC wrote that the network is based on the FWA; a segment still carries
       no FWA key), water temperature and CMIP6 "not checked" (wet has checked both), "8 CMIP6 models, 51 series" (coast
       outlets only; 9 GCMs elsewhere), the subid prefix "not confirmed", and `discharge.sh` as written now saving a
       redirect page
-- [ ] "Weakest" items, each with its metric: under 100 km² and headwaters hold on annual error; lake outlets do not (22.4 %
+- [x] "Weakest" items, each with its metric: under 100 km² and headwaters hold on annual error; lake outlets do not (22.4 %
       against 27.8 % in `wb_validation_20260717.txt`; they are weak on monthly NSE only)
-- [ ] **Buck Creek (08EE013): the flattened peak still holds, though the issue calls it the old method.** Measured at
+- [x] **Buck Creek (08EE013): the flattened peak still holds, though the issue calls it the old method.** Measured at
       review on the live bundle: held out, the balance's highest month is 0.48 of the gauge's (49.8 mm in June against
       104.1 mm in May), so keep the sentence. Keep apart the held-out score (what an ungauged creek gets) and the
       published segment value at a calibration gauge (which borrows its own shares and is not flattened like this)
-- [ ] Balance in low winter where routed does not reach: January to March at the 19 Liard (10A–10C) gauges, held out,
+- [x] Balance in low winter where routed does not reach: January to March at the 19 Liard (10A–10C) gauges, held out,
       naming the statistic. At review the median per-gauge error was −0.7 to −2.2 % and the summed runoff depth −11 to −13 % (summed flow −3 to −5 %): print
       the median (wet's statistic) and say the other. Routed is absent at 25 gauges, not only the Liard's
-- [ ] The window comparison: rebuild the chinook timing-window table at 08EE013 and 08EE003 as the code of wet's
+- [x] The window comparison: rebuild the chinook timing-window table at 08EE013 and 08EE003 as the code of wet's
       `vignettes/segment-discharge.Rmd` does, for "within 5 % except fry migration, up to 27 % off" and "both sources miss
       by more". Give both bases (from months and from days), labelled as published values at calibration gauges, not
       held-out scores. The review's rough recomputation had the balance only +10 % at 08EE013 in fry migration from months,
       so "both sources miss by more" may not hold
-- [ ] The dry-year departures, from wet's `data/checks/station_departure_report.txt` (`ch_spawning_example`, 2023–2026,
+- [x] The dry-year departures, from wet's `data/checks/station_departure_report.txt` (`ch_spawning_example`, 2023–2026,
       both gauges), not `research/station_flow_departure.md`: window means 58.5 to 81.5 % below normal (58–82 holds), 7-day
       minima 51.6 to 86.4 % below (the file's 51–88 is wrong). 2025 and 2026 are wholly provisional, and 08EE003's normal
       has 18 years; say both
-- [ ] link at its current release tag: which bundles read wet's flow, inherited through `extends` included
+- [x] link at its current release tag: which bundles read wet's flow, inherited through `extends` included
       (`default_tuned_review` through `default_tuned_parent`), and which read fwapg's table; whether fresh reads either; and
       each bundle's method table and rules. `default` sizes all 188 groups by channel width, so do not say or imply that
       flow decides its habitat flags unless its rules show it
-- [ ] fwapg: what commit `8af59a4` changed in `extras/discharge` since `fbcb0a3`, and recount the order-5+ and order-8+
+- [x] fwapg: what commit `8af59a4` changed in `extras/discharge` since `fbcb0a3`, and recount the order-5+ and order-8+
       `mad` lines on a local database (read-only), or keep the 2026-10-27 count with its date
-- [ ] This repo's readers of wet's flow (the walks, the window walk, `data-raw/segment_low_flow_flag.R`, the functions
+- [x] This repo's readers of wet's flow (the walks, the window walk, `data-raw/segment_low_flow_flag.R`, the functions
       the file names), and the flow build the published thresholds and grades were made on
       (`data/tune/*_grades_record.csv`); the low-flow flags are on the 2026-12-27 build
-- [ ] The files that cite this one for a figure (`planning/backlog.md`, entry 99): `discharge_resolution.md`,
+- [x] The files that cite this one for a figure (`planning/backlog.md`, entry 99): `discharge_resolution.md`,
       `chinook_stream_size.md`, `chinook_window_flow.md`, `ip_models.md`, `habitat_thresholds_tuned.md`,
       `flow_requirements.md`. Edit one only if its figure moved
 
 ## Phase 2: revise the first section ("Use this")
 
-- [ ] "Which build": the live build of 2026-12-27 (wet `79ce4296`), and the 2026-10-24 build (wet `b4bbc50`) the
+- [x] "Which build": the live build of 2026-12-27 (wet `79ce4296`), and the 2026-10-24 build (wet `b4bbc50`) the
       published thresholds and grades were made on, which wet no longer publishes; drop what the database holds. Keep
       the advice to read the table comment or `discharge.wet_load` before comparing runs
-- [ ] The published layout (parts, datasets, columns with `area_source`), the two sources (the balance's monthly shares
+- [x] The published layout (parts, datasets, columns with `area_source`), the two sources (the balance's monthly shares
       from the five most similar gauges, its zone adjustment blended across zone lines, its flow on segments measured
       further down their river), `pick` and its counts. The 0.20 cut is against the balance **at the watershed's outlet**
-- [ ] **Routed flow is not yet at the segment**: on the 53,833 segments measured further down their river the routed rows
+- [x] **Routed flow is not yet at the segment**: on the 53,833 segments measured further down their river the routed rows
       are unadjusted, the pick on 33,314 of them, and wet's open work can move the routed figures again (`planning/backlog.md`
       entry 99 requires the file to say so; source the manifest's `pcic_routed` description and `segment_output`)
-- [ ] "How good it is": annual and monthly scores and where each source is weak, each naming the fit it is on and its
+- [x] "How good it is": annual and monthly scores and where each source is weak, each naming the fit it is on and its
       metric. Also: the balance median at 290 is 17.9, not 18.0; the "on matching periods" 11.5 / 15.8 % are now 12.4 /
       17.3 %, and the 1951–2012 comparison is kept only as dated history; the line saying monthly bias by region and season is
       still an open wet issue is out of date: it is measured, in wet's `monthly_error.md`
-- [ ] Windows, daily flow and dry years: day-of-year means are published for both sources; a mean day gives no dry
+- [x] Windows, daily flow and dry years: day-of-year means are published for both sources; a mean day gives no dry
       year's 7-day minimum
-- [ ] "Who reads it": link's bundles by name, and this repo's readers
+- [x] "Who reads it": link's bundles by name, and this repo's readers
 
 ## Phase 3: the older sections, the header and the index
 
-- [ ] "Where the flows come from", fwapg and hydromosaic: correct what has moved (the last section's "still what link
+- [x] "Where the flows come from", fwapg and hydromosaic: correct what has moved (the last section's "still what link
       and fresh read", the Houston section's gauge counts), and date what was not re-run
-- [ ] "Terms": read against wet's "Terms" in `research/pcic_hydrology.md` (verified 2026-11-25), which finds that PCIC's
+- [x] "Terms": read against wet's "Terms" in `research/pcic_hydrology.md` (verified 2026-11-25), which finds that PCIC's
       data portal pages do state terms
-- [ ] `beehive.pacificclimate.org` disallows **everything** in robots.txt (wet's record): say so, move the portal link to
+- [x] `beehive.pacificclimate.org` disallows **everything** in robots.txt (wet's record): say so, move the portal link to
       `services.pacificclimate.org/chyp`, keep the probe commands only as the dated record of what was run (not as the way to
       pull outlets), and point to wet's "Access and robots.txt" for reading
-- [ ] Header: a new `**Verified:**` date first on its line, what was and was not re-read, #554 and #541 in Issues,
+- [x] Header: a new `**Verified:**` date first on its line, what was and was not re-read, #554 and #541 in Issues,
       "Produced by" naming the releases, reports and build
-- [ ] The `research/README.md` row says what the file covers today
-- [ ] The research-file check reads the file OK (under 3,000 prose words); `data-raw/public_sweep.py` `tree` and
+- [x] The `research/README.md` row says what the file covers today
+- [x] The research-file check reads the file OK (under 3,000 prose words); `data-raw/public_sweep.py` `tree` and
       `commits` modes are clean
 
 ## Validation

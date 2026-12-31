@@ -108,3 +108,6 @@ mandate; the merge stays with me.
   updated, not yet held to a claim table: **next, write the claim table into `findings.md`, check the revised file
   sentence by sentence against it, then tick Phases 1-3**, run the research-file check and `data-raw/public_sweep.py`,
   `/code-check branch`, `/planning-archive`, `/gh-pr-push`. Merge stays with the owner.
+- Claim table written (`findings.md`, "Claim table") and the revised file held to it; Phases 1-3 ticked. Research-file
+  check OK (2826 prose words), `public_sweep.py tree` no hits. Next: tests, `/code-check branch`, `/planning-archive`,
+  `/gh-pr-push`.

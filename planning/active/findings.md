@@ -217,3 +217,102 @@ Closes "Still to read". `window_low_flow.md`'s 46-84 % and 42-68 % hold; no sent
 - **Gauge check section:** wet's routed score is now at 290 gauges, not 279.
 - **Citing files** (`discharge_resolution.md`, `chinook_stream_size.md`, `chinook_window_flow.md`, `ip_models.md`,
   `habitat_thresholds_tuned.md`, `flow_requirements.md`): the figures each takes from the file hold; no edits.
+
+## Claim table (2026-12-30): every factual statement of the revised file
+
+`L` is the line in `research/modelled_discharge.md` (from line 65 on, a line or two later than written here after the Liard
+bullet grew). Refs: `wet` is `@v0.17.3` (bare file names are its `research/` or
+`data/checks/`), `link` `@v0.127.0`, `fresh` `@v0.68.0`, `fwapg` `smnorris@88b5536` (`ed/` is `extras/discharge/`),
+`chyp` `@1596bf3`. `M` is the live manifest (built 2026-12-27T06:10:50Z, wet `79ce4296`), `here` this repo.
+Verdicts: **h** holds; **c** changed (what it was); **n** new to the file; **d** not re-run, keeps its date. A fit of
+20260717 is the gauge release every wet score below is on.
+
+### Use this
+
+| L | claim | source | build | |
+|---|---|---|---|---|
+| 14-15 | `pick`: 1981-2010 monthly and annual mean, routed else balance | `segment_output` 9-13; `discharge_publish` 170-180 | M | h |
+| 15-16 | annual error 23 % mean, 14 % median at 315 | `pcic_routed_compare` 29-33 (23.2, 14.0) | M, fit | c (new) |
+| 16-17 | normal years only; routed still the river's further down on some segments | `discharge_publish` 145 | M | n |
+| 19-21 | section is on 2026-12-27; thresholds and grades on 2026-10-24 (`b4bbc50`) | M; here `data/tune/*_grades_record.csv` | both | c (was 2026-10-19, `94deeb5`) |
+| 21 | wet has overwritten that build | M `built`; `discharge_publish` 7, 47 | M | c |
+| 21-22 | low-flow flags on 2026-12-27 | here `data/segment_low_flow_run.csv` | M | n |
+| 22-23 | read `wet_load` (0.4.36+) or the table comment | wet `NEWS.md` (0.4.36); `discharge_publish` 186 | - | c (added `wet_load`) |
+| 25-26 | bucket: reads, no listing; start at the manifest | `discharge_publish` 85 | M | h |
+| 26-27 | 512 parts, Hive by scenario, forcing, source; three datasets | `discharge_publish` 9-15, 56-80 | M | c (was 67) |
+| 28-31 | columns; month 0 annual; reader and loader; old table refused | crate `v0.28.0` `segment_monthly.yaml` 35-94; `discharge_publish` 182 | M | c (`watershed_group_code`, `area_source`) |
+| 34-35 | routed: VIC-GL, Raven, PCIC network, placed by fwapg#6; month 0 mean of 12 | M `sources`; `pcic_hydrology` 37-39 | fwapg 5d50cc1 | h |
+| 36-38 | balance: climr P less CGIAR AET floored by Fu-Budyko, zone adjustment blended, 315 gauges | `water_balance_method` 11, 15, 19, 28 | M, fit | c (blended) |
+| 38-39 | months from the five most similar gauges | M `sources`; `water_balance_method` 176-179 | M | c (was modelled from climate and snow) |
+| 41-42 | routed unless under 0.2 of the balance at the outlet; off own line keeps routed | `segment_output` 9-12 | M | c (at the outlet) |
+| 43-45 | 3,219,925 routed, 1,312,918 balance, 157,112 under the cut, 374,598 none, 369,217 no lut row | `segment_output` 14-21 | M | c (3,154,131; 1,378,712; 222,906) |
+| 47-50 | 53,833 further down; balance scaled, routed not bar outlets; pick routed on 33,314 | `discharge_publish` 137-147; `segment_output` 23-25 | M | n |
+| 50-51 | wet#387, after fwapg#68, can move routed figures | `discharge_publish` 145 | - | n |
+| 53-55 | 290: routed 23.1 (13.1), balance 27.6 (17.9), pick 23.0 (13.1); 315: pick 23.2, balance 27.5 (18.0) | `pcic_routed_compare` 11-16, 29-33 | M, fit | c (24.2; 18.0) |
+| 56-57 | under 100 km2 40.4 % (84); headwater 30.6, nested 17.8; dry interior 43.5 | `wb_validation` 106, 75-76; `water_balance_method` 215 | fit | h (figures n) |
+| 57 | routed 39.2 % under 100 km2 (80) | `pcic_routed_compare` 11-16 | M | n |
+| 57-58 | lake outlets 22.4 against 27.8 %, worse on monthly shape | `wb_validation` 110-111 | fit | c (was "weakest at lake outlets") |
+| 59-60 | routed -12 % March-April, +17 % July-August, 283 gauges | `gauge_monthly_compare` 26-36, 115 | M | c (-11.5, +15.8) |
+| 60-61 | the years explain part of the earlier shape; the rest PCIC's outflow | wet `NEWS.md` 281; `monthly_error` 50-55, 69 | - | h |
+| 61-62 | balance within 5 % by month bar April +8, May +6 | `gauge_monthly_compare` 29 | fit | c (April-May 7-11) |
+| 62-63 | Buck Creek held out: peak 50 mm against 104 | `monthly_values.rds` `gauges$wb_mm`, `obs_mm` | M | h |
+| 63-64 | a calibration gauge's segment borrows its own shares, not flattened | `water_balance_method` 179; `monthly_values.rds` `segments` (90 against 104) | M | n |
+| 65-68 | routed absent at 25; Liard Jan-Mar median -0.7 to -2.2 %, median absolute about 38 %, summed depth -11 to -13 %, flow -3 to -5 % | `monthly_values.rds` `gauges` (`heldout.R` below) | M | c (was "reads low in winter") |
+| 69 | by region and season in `monthly_error.md` | `monthly_error` 16-28 | - | c (was wet#6, closed) |
+| 70-71 | a window mean gives each day its month's mean | wet `segment-discharge.Rmd` 844-905 (`wet_flow_window()`) | - | h |
+| 71-72 | the article's chinook windows, from this repo's timing table | wet `data-raw/life_history_data.R` 8, 39 | - | h |
+| 73-74 | within 5 % bar fry migration, up to 27 % high; late July below July | `segment-discharge.Rmd` 862-900; `windows.R` below | M | h |
+| 74-75 | Buck Creek fry migration: from days -7.2 and -13.4 %, from months +39.0 and +9.8 % | `windows.R` below | M | c (was "both miss by more") |
+| 75-76 | Buck Creek in the fit, Houston not; balance several times the gauge there | `segment-discharge.Rmd` 416, 875-890; `monthly_values.rds` | M | n |
+| 78-79 | `segment_daily` is a day-of-year mean; not a dry year | `discharge_publish` 53-54 | M | c (was "not published") |
+| 79-80 | fwapg keeps per-year days per sub-basin | `pcic_hydrology` 73 (fwapg#42); `discharge_publish` 126 | - | c |
+| 82-85 | spawning 58-82 % below, 7-day 52-86 %, 2023-2026; 2025-26 provisional; 18 years | `station_departure_report` 46-49, 131-134 | HYDAT 20260717 | c (51-88) |
+| 85-87 | dry year 46-84 %, lowest week 42-68 % | here `window_low_flow.md` 13-15, 86-91 | - | h |
+| 90-91 | this repo's readers | here `R/link_flow.R`, `R/link_segments.R` 58, `R/compare_rules.R` 612, `R/link_walks.R`, `data-raw/segment_low_flow_flag.R` 113-133 | - | c (added walks, windows, flags) |
+| 92-93 | which bundles read wet | link `default_mad/config.yaml` 27, `default_minimal_mad` 29, `default_tuned` 65; `extends` in the three | v0.127.0 | c (was `default_tuned` alone) |
+| 93-94 | `default`, `bcfishpass` are `cw` in every group listed | link each bundle's method table (188 groups) | v0.127.0 | n |
+| 94-95 | no source set reads fwapg's table | link `R/lnk_discharge.R` 187-192 | v0.127.0 | h |
+| 96 | fresh joins fwapg's `mad_m3s` | fresh `R/frs_network_segment.R` 10-12, 157 | v0.68.0 | h |
+
+### Where the flows come from, fwapg, hydromosaic
+
+| L | claim | source | build | |
+|---|---|---|---|---|
+| 100-101 | both start from VIC-GL; differ in accumulation and network | fwapg `ed/discharge.sh` 13-14; `pcic_hydrology` 37 | - | h |
+| 104-107 | gridded: 1/16 degree, depth in mm, no rivers; PCIC uses RVIC or Raven | `pcic_hydrology` 11-33 | - | h |
+| 108-109 | hydromosaic: outlet by time, m3/s | read of the API | 2026-10-07 | d |
+| 113-115 | `mad` per line; bcfishpass's `mad` groups read it | fwapg `ed/discharge.sql`; bcfishpass `load_habitat_linear_ch.sql` 31, 42, 80 (`3bd2824c`) | - | h |
+| 117-119 | downloads, index slice, old host with no `-L` | fwapg `ed/discharge.sh` 13-14; `fwapg_mad_method` 7; `pcic_hydrology` 7-9 | 88b5536 | c (redirect) |
+| 120-121 | `yearsum` then `timmean`; monthly signal dropped | `ed/discharge.sh` 17-21 | 88b5536 | h |
+| 122-123 | centroid `ST_Value` | `ed/sql/discharge02_load.sql` 7, 16 | 88b5536 | h |
+| 124-126 | area-weighted mean upstream, times area | `ed/sql/discharge03_wsd.sql` 54-75 | 88b5536 | h |
+| 127-129 | order 8+ skipped, the comment's words | `ed/sql/discharge03_wsd.sql` 17-18, 27 | 88b5536 | h |
+| 130 | copied to streams through the lut | `ed/sql/discharge.sql` 4-12 | 88b5536 | h |
+| 132-134 | codes 100, 200, 300; Fraser, Peace, Columbia | `ed/discharge.sh` 8; `ed/README.md` | 88b5536 | h |
+| 135-136 | 0 of 99,808 outside; 128,482 of 188,849 and 79 of 18,796 inside | the recount above | local copy | c (87,492; 69 of 14,957) |
+| 138-141 | what a monthly version would change (a reading of the code) | as 117-130 | 88b5536 | h |
+| 145-147 | February 2026 update's "catchment discretization" | PCIC update (host answered 403) | 2026-10-07 | d |
+| 147-148 | three variables, naturalized; portal address | PCIC user guide (August 2026), "Available Data"; `pcic_hydrology` 37-40 | - | c |
+| 149-150 | six domains, BC Albers, no Liard | chyp `docker/data-import/import_data.sh` 130-171 | 1596bf3 | h |
+| 150-151 | Upper Bulkley present, so Skeena partly in `BC_Coast` | the 2026-10-07 gauge check | 2026-10-07 | d |
+| 152-153 | about 48,000 segments, 0.5-7 km; `subid`, `dowsubid` | read of 2026-10-07; chyp `import_data.sh` 197-203 | - | d / h |
+| 153-156 | based on the FWA with differences; no FWA key; name search only | `pcic_hydrology` 44-46; chyp `FwaNameSearch.jsx` 8-10, 113 | - | c (was "not the FWA") |
+| 157-159 | build inputs not public; `/data` mount; the db README's words | chyp `import_data.sh` 124; `hydromosaic-db` `README.md` 5; user guide silent | bf09282 | h |
+| 160-162 | runs, 9 GCMs, 8 at coast outlets, 51 series | user guide "Climate Scenarios", Table 1; `pcic_hydrology` 39, 50 | - | c (8 models everywhere) |
+| 162-164 | served series began 1950; guide says 1945-2012; day-1 artefact | read of 2026-10-07; user guide | - | c (guide's years) |
+| 167-192 | the Houston gauge check, its table and three bullets | the 2026-10-07 read; row 121 is line 122 of `data/literature_evidence.csv`; timing `life_history_timing.csv` BULK CH | 2026-10-07 | d |
+| 194-197 | wet's routed score at 290; CMIP6 close to PNWNAmet bar the Fraser | `pcic_routed_compare` 9; `pcic_hydrology` 50; `pcic_channel_scale` 48-55 | - | c (279; "not checked") |
+
+### Terms, use with habitat, probe record
+
+| L | claim | source | build | |
+|---|---|---|---|---|
+| 201-203 | portal pages' terms and "AS IS"; no data licence; citation form | `pcic_hydrology` 100 | 2026-11-25 | c (was "no data terms") |
+| 204-205 | re3data's licence line | re3data `r3d100014001`, read 2026-12-30 | - | h |
+| 206 | GPL-3.0 | `LICENSE` of the three repos | - | h |
+| 207-208 | fwapg redistributes a PCIC derivative and names PCIC | fwapg `load.sh` 154; `ed/README.md` | 88b5536 | h |
+| 209 | nothing read restricts publishing derived values | `pcic_hydrology` 100 | - | h |
+| 213-215 | crosswalk built, published by PR #22, loaded by `load.sh`; wet republishes; fwapg#68 open | fwapg (fork) PR #22; M `sources`; `discharge_publish` 145 | - | h |
+| 215-216 | fwapg's table unchanged; fresh and unset bundles read it | fresh and link rows above | - | c (was "link and fresh") |
+| 220-223 | robots rules; read wet's section first | `pcic_hydrology` 53-63 | 2026-12-17 | c (beehive disallows all) |
+| 224-239 | the commands and what they returned | run 2026-10-07; prefix 5 from `pcic_hydrology` 66 | 2026-10-07 | d (prefix c) |
