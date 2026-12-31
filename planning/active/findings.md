@@ -348,3 +348,9 @@ Cut for the owner: the Houston section's closing comparison of the CMIP6 runs' h
 was found short of its source twice (round 3: annual and medians only; round 4: the medians are signed and the spread,
 a tenth of Fraser gauges over 36 %, was missing), so it is cut rather than reworded again. wet's
 `pcic_channel_scale.md` holds the figures.
+
+### Added after the enumeration (round 5)
+
+| L | claim | source | build | |
+|---|---|---|---|---|
+| 17-19 | `pick` is natural flow: no dam or water use is modelled | wet `water_balance_method` 26, 335 (calibration gauges all unregulated in HYDAT); `pcic_hydrology` 40 (routed naturalized) | - | n |

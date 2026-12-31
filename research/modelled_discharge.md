@@ -15,7 +15,8 @@ fwapg's `extras/discharge/` and a count on a local fwapg; PCIC's public repos (`
 For flow on an FWA segment, take wet's `pick`: a 1981–2010 mean, monthly and annual, from PCIC's routed flow, or from
 wet's water balance where there is no routed flow or it is far below the balance's (rule below). At wet's 315
 calibration gauges its annual flow is off by 23 % on average (14 % at the median), though routed scores may be partly in
-sample. It describes normal years only, and on some segments routed flow is still the river's further down.
+sample. It is natural flow (no dam or water use is modelled) in normal years, and on some segments routed flow is still
+the river's further down.
 
 **Which build.** This section describes the build of 2026-12-27T06:10:50Z (wet `79ce4296`), read 2026-12-30. The
 habitat thresholds and grades published here were made on the build of 2026-10-24T12:23:01Z (wet `b4bbc50`,
