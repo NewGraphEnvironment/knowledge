@@ -34,7 +34,7 @@ Move 81 of `planning/backlog.md` (batch 100), its own umbrella. Start it with `/
 
 ## Phase 1: baseline
 
-Prose words at `1e257507`, the research-file check's counting (`research_check.sh`): 3,832, `FLAG words`. By section:
+Prose words at `1e257507`, the research-file check's counting: 3,832, `FLAG words`. By section:
 header and scope 349, "What these thresholds are" 91, "Where the modelled values come from" 140, chinook's baselines
 1,249, bull trout rearing's 1,436, bull trout literature 299, corrections 86, timing 62, quote check 120.
 

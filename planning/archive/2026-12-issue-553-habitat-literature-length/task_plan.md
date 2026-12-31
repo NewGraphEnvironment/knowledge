@@ -128,7 +128,7 @@ Compress a paragraph or keep it; drop one only where this list says so or the ru
 - [x] Prose words at or under 2,850, the research-file check `OK`
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 No test reads `research/habitat_literature.md`, and no evidence row or generated page changes, so the proof is the
 ledger, the guard, the fresh read and the research-file check.
