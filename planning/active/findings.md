@@ -316,3 +316,14 @@ Verdicts: **h** holds; **c** changed (what it was); **n** new to the file; **d**
 | 215-216 | fwapg's table unchanged; fresh and unset bundles read it | fresh and link rows above | - | c (was "link and fresh") |
 | 220-223 | robots rules (all paths named: round 1); read wet's section first | `pcic_hydrology` 53-63 | 2026-12-17 | c (beehive disallows all) |
 | 224-239 | the commands and what they returned | run 2026-10-07; prefix 5 from `pcic_hydrology` 66 | 2026-10-07 | d (prefix c) |
+
+### Rows added or changed in review round 2
+
+| L | claim | source | build | |
+|---|---|---|---|---|
+| 54-56 | off-line side channels and connectors not adjusted; balance another line's flow, `pick` only without routed; 72,242 routed rows without `runoff_mm` | `discharge_publish` 143; `segment_output` 20 | M | n |
+| 86-87 | no single dry year can be read from a day-of-year mean | `discharge_publish` 54 | M | c (round 2) |
+| 99-101 | this repo also reads fwapg's table: FDIS sites and parameter-set scoring | here `scripts/0230-fdis-load.R` 735-738, `scripts/0240-fdis-evidence.R` 256, `data-raw/parameter_sets_score.R` 24-25, `parameter_sets_spawn_score.R` 173 | - | n |
+| 110-112 | fwapg's MAD is not an input to wet's flow; routed is `pcic_routed` | M `sources` | M | c (round 2) |
+| 149-151 | a monthly version changes step 2 and step 4's per-year conversion | fwapg `ed/sql/discharge03_wsd.sql` 73 | 88b5536 | c (round 2) |
+

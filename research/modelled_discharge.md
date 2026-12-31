@@ -1,4 +1,4 @@
-# Modelled discharge in BC: wet's published flow per FWA segment, and what it is built from
+# Modelled discharge in BC: wet's published flow per FWA segment, and the products beside it
 
 **Verified:** 2026-12-30: the statements about wet, link, fresh, fwapg and PCIC's published pages, against wet `v0.17.3`
 and its live build, link `v0.127.0`, fresh `v0.68.0` and fwapg `88b5536`; not re-run: the reads of PCIC's API, the
@@ -51,6 +51,10 @@ gives the segment is coded further down the river. The balance is scaled to the 
 further down, and `pick` is routed on 33,314 of those segments. wet's open work (NewGraphEnvironment/wet#387, after
 fwapg#68) can move routed figures on these segments again.
 
+**Off the main line it can be another line's flow.** A side channel or connector off its watershed polygon's line is not
+adjusted. Its balance is another line's flow (`pick` only where routed has none), and on 72,242 such segments the routed
+rows rest on another line's area and carry no `runoff_mm`.
+
 **How good it is,** on the fit of 20260717, the balance scored held out:
 - **Annual,** mean absolute error (median). At the 290 gauges routed flow reaches: routed 23.1 % (13.1), balance 27.6 %
   (17.9), `pick` 23.0 % (13.1). At all 315: `pick` 23.2 %, balance 27.5 % (18.0). The comparison is not like for like:
@@ -80,8 +84,8 @@ are 7 % (routed) and 13 % (balance) under the gauge read from daily flow, and 39
 Buck Creek was used in the fit and Houston was not; at Houston the balance reads several times the gauge in late summer.
 
 **Daily flow.** `segment_daily` holds a day-of-year mean for both sources (`wet_segment_daily()`). It is an average
-year, so its lowest week is not a normal year's lowest week, and no dry year is in it. fwapg builds routed days year by
-year for PCIC's sub-basins (fwapg#42), not per segment.
+year, so its lowest week is not a normal year's lowest week, and no single dry year can be read from it. fwapg builds
+routed days year by year for PCIC's sub-basins (fwapg#42), not per segment.
 
 **These are normal-year flows.** How far a dry year falls comes from gauges. At 08EE013 and 08EE003 the chinook
 spawning window (1 Aug – 15 Sep) was 58 to 82 % below its 1981–2010 mean in every year 2023–2026, and its 7-day minimum
@@ -92,17 +96,20 @@ of the normal lowest week (the median over the gauges in each group's box), with
 
 **Who reads it.**
 - **This repo:** `knw_link_flow()`, `knw_link_segments()`, `knw_compare_rules()` and the walks read `pick` from
-  `discharge.fwa_v1_segment_monthly`; the window functions and the low-flow flags read a window's mean.
+  `discharge.fwa_v1_segment_monthly`; the window functions and the low-flow flags read a window's mean. It also reads
+  fwapg's annual table: `mad_m3s` in the FDIS site table (`fdis_sites`, published in `knowledge/fdis/v3`) and in the
+  parameter-set scoring (`data-raw/parameter_sets_score.R`, `parameter_sets_spawn_score.R`) is fwapg's.
 - **link** (`v0.127.0`): `default_mad`, `default_minimal_mad` and `default_tuned`, with the three bundles that extend
   `default_tuned`, set `discharge_source: wet` and size streams by mean annual discharge (`mad`). `default` and
   `bcfishpass` size every group they list by channel width, so flow decides none of their habitat flags. A bundle that
   sets no source reads fwapg's annual table.
 - **fresh** (`v0.68.0`): `frs_network_segment()` joins `mad_m3s` from fwapg's annual table.
 
-## Where the flows come from
+## fwapg's annual MAD and PCIC's routed flows
 
-Two older modelled-flow products sit under this. Both start from PCIC's VIC-GL runoff. They differ in how runoff
-becomes flow on a stream, and in whether that stream is the FWA.
+Two older modelled-flow products start from PCIC's VIC-GL runoff. fwapg's annual MAD is not an input to wet's published
+flow; PCIC's routed flow is what wet publishes as `pcic_routed`. They differ in how runoff becomes flow, and
+in whether the stream is the FWA.
 
 **What the .nc files hold.** The format is the same; the arrays are not.
 - **Gridded VIC-GL** (`allwsbc.*.RUNOFF.nc`, `BASEFLOW.nc`): time × lat × lon, 1/16° cells (~28 km² at 54° N).
@@ -139,10 +146,10 @@ the FWA**, and its method is public. PCIC supplies only a gridded runoff field. 
 table (2026-12-30), over every FWA stream line: none of the 99,808 lines of order 5 or more outside those three codes
 carries a MAD; inside them 128,482 of 188,849 do, and 79 of 18,796 of order 8 or more.
 
-A monthly version would change step 2 only: a monthly climatology (`cdo ymonmean` over monthly sums) instead of the
-annual mean, carried through the same accumulation. The limits stay the same: the same three basins, centroid sampling
-of ~30 km² cells, and no routing, which matters more month by month than for an annual mean, because lakes delay and
-flatten the hydrograph.
+A monthly version would change step 2, to a monthly climatology (`cdo ymonmean` over monthly sums) instead of the annual
+mean, and step 4's conversion from mm to m³/s, which divides by the seconds in a year. The accumulation would stay. The
+limits stay the same: the same three basins, centroid sampling of ~30 km² cells, and no routing, which matters more
+month by month than for an annual mean, because lakes delay and flatten the hydrograph.
 
 ## PCIC hydromosaic: VIC-GL runoff routed by Raven on its own network
 
