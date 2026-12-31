@@ -443,7 +443,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 77 | #530 | 96: `research/fdis_export.md` consolidated again (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/546 | Y | — | sonnet |
 | - [x] 78 | #541 | 97: the low-flow flag on wet's new segment flow (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/561 | AG | — | sonnet |
 | - [x] 79 | #547 | 98: seven more sources on bull trout rearing's limits (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/562 | AD | — | opus |
-| - [ ] 80 | #554 | 99: `research/modelled_discharge.md` re-verified (1 issue) | open | AI | — | sonnet |
+| - [x] 80 | #554 | 99: `research/modelled_discharge.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/570 | AI | — | sonnet |
 | - [x] 81 | #553 | 100: `research/habitat_literature.md` consolidated (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/569 | AD | 79 | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
@@ -2431,7 +2431,7 @@ a new `scripts/logs/rag/20261229_0270_habitat_modelling_547_live.log`
 
 ### 99. `research/modelled_discharge.md` re-verified
 
-- [ ] Carried by move 80, #554
+- [x] Carried by move 80, #554 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/570)
 
 #554 (filed 2026-12-28 from the research-file check): 2,327 prose words, last verified 2026-10-27, its older sections
 2026-10-07. The file says which modelled flow to use, and its first section describes wet's flow build of 2026-10-19. wet has
