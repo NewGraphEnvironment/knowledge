@@ -186,8 +186,8 @@ public repo: the file and the issue bodies will be scanned before writing.
 
 - [x] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's
   re-read with `MODE=round`, applying each new line before the round reads
-- [ ] Step 8 on this branch, never the default branch, with the re-read in `MODE=push` before each push
-- [ ] `/planning-archive`, then `/gh-pr-push`, with the push re-read between them over the archived `findings.md`; the PR body
+- [x] Step 8 on this branch, never the default branch, with the re-read in `MODE=push` before each push
+- [x] `/planning-archive`, then `/gh-pr-push`, with the push re-read between them over the archived `findings.md`; the PR body
   carries `Closes #572` outside any code span, and `Bump: none`
 
 ## Validation
@@ -195,8 +195,8 @@ public repo: the file and the issue bodies will be scanned before writing.
 - [x] Coverage check: every issue of the frozen set is placed
 - [x] Every open move ticks cleanly on a copy
 - [x] `/code-check` clean over the branch with `/code-check branch`
-- [ ] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] PWF checkboxes match landed work
+- [x] `/planning-archive` on completion
 
 How the change is proved: `backlog_edits.py` run over a copy of `main`'s file gives the draft this report was read from, and a
 second run refuses; the coverage, tick and lanes checks pass on the result; each sentence of the added text was read against its
