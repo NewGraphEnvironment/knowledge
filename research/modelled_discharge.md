@@ -86,14 +86,16 @@ Buck Creek was used in the fit and Houston was not; at Houston the balance reads
 
 **Daily flow.** `segment_daily` holds a day-of-year mean for both sources (`wet_segment_daily()`). It is an average
 year, so its lowest week is not a normal year's lowest week, and no single dry year can be read from it. fwapg builds
-routed days year by year for PCIC's sub-basins (fwapg#42), not per segment.
+routed days year by year for PCIC's sub-basins (fwapg#42), and `wet_routed_years()` routes them to segments, given
+fwapg's `pcic.segment_weights`. PCIC's own year-to-year departures did much worse at gauges than departures carried from
+donor gauges (median held-out NSE 0.48 against 0.67 or more, wet#122).
 
-**These are normal-year flows.** How far a dry year falls comes from gauges. At 08EE013 and 08EE003 the chinook
+**These are normal-year flows.** How far a dry year falls is better read from gauges. At 08EE013 and 08EE003 the chinook
 spawning window (1 Aug – 15 Sep) was 58 to 82 % below its 1981–2010 mean in every year 2023–2026, and its 7-day minimum
 52 to 86 % below (wet's `station_departure_report.txt`; 2025 and 2026 are provisional, and Houston's normal has 18
-years). `window_low_flow.md` (#227) reads every window of the timing table at the natural gauges around BULK, MORR,
-UFRA and COTR: in a dry year (one in ten) a window keeps 46 to 84 % of its normal mean, and its lowest week 42 to 68 %
-of the normal lowest week (the median over the gauges in each group's box), with small streams falling much further.
+years). `window_low_flow.md` (#227) reads every window of the timing table at the natural gauges around BULK, MORR, UFRA
+and COTR: in a dry year (one in ten) a window keeps 46 to 84 % of its normal mean, and its lowest week 42 to 68 % of the
+normal lowest week (the median over the gauges in each group's box), with small streams falling much further.
 
 **Who reads it.**
 - **This repo:** `knw_link_flow()`, `knw_link_segments()`, `knw_compare_rules()` and the walks read `pick` from
@@ -204,10 +206,8 @@ consistent with the gauge's area. The table compares the PNWNAmet run with WSC m
   table. This source's dry years should not be trusted without a gauge.
 
 One segment against one gauge, on monthly means only; daily timing was not checked. wet has since scored routed flow at
-290 calibration gauges (above) and read PCIC's water temperature and CMIP6 flow (`pcic_channel_scale.md`). There the
-climate models' 1981–2010 annual flow (median model and gauge) is within 3.3 % of observed flow of PNWNAmet's on the
-coast, Columbia and Peace, but 7 % below it in the Fraser. So this check now stands only for what it says about dry
-years.
+290 calibration gauges (above) and read PCIC's water temperature and CMIP6 flow (`pcic_channel_scale.md`). So this check
+now stands only for what it says about dry years.
 
 ## Terms
 

@@ -336,3 +336,15 @@ Verdicts: **h** holds; **c** changed (what it was); **n** new to the file; **d**
 | 37-38 | zones with fewer than 8 dominant gauges get no adjustment | `water_balance_method` 38 | M, fit | n |
 | 69-70 | balance monthly figures are medians; 34-50 % of the 283 gauges within ±20 % in a month | `gauge_monthly_compare` 26-32 | fit | c (round 3) |
 | CMIP6 | 9 models' annual flow against PNWNAmet's: coast 2.0, Columbia 3.3, Peace 1.5 above, Fraser 7.3 % below, of observed flow | `pcic_channel_scale` 17 (not 48-55, as first written) | - | c (round 3) |
+
+### Rows added or changed in review round 4
+
+| L | claim | source | build | |
+|---|---|---|---|---|
+| 88-91 | per-year routed days per segment from `wet_routed_years()`; PCIC's departures (NSE 0.48) worse than donors' (0.67, 0.72) | wet `R/wet_routed_years.R` 1-26; `NEWS.md` 236 | - | n |
+| 208-210 | wet read PCIC's CMIP6 flow | `pcic_channel_scale` 17 | - | c |
+
+Cut for the owner: the Houston section's closing comparison of the CMIP6 runs' historical annual flow with PNWNAmet's
+was found short of its source twice (round 3: annual and medians only; round 4: the medians are signed and the spread,
+a tenth of Fraser gauges over 36 %, was missing), so it is cut rather than reworded again. wet's
+`pcic_channel_scale.md` holds the figures.
