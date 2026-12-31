@@ -46,7 +46,7 @@ searched and nothing there contradicts the claim. Do not take the issue's list a
       104.1 mm in May), so keep the sentence. Keep apart the held-out score (what an ungauged creek gets) and the
       published segment value at a calibration gauge (which borrows its own shares and is not flattened like this)
 - [ ] Balance in low winter where routed does not reach: January to March at the 19 Liard (10A–10C) gauges, held out,
-      naming the statistic. At review the median per-gauge error was −0.7 to −2.2 % and the summed flow −11 to −13 %: print
+      naming the statistic. At review the median per-gauge error was −0.7 to −2.2 % and the summed runoff depth −11 to −13 % (summed flow −3 to −5 %): print
       the median (wet's statistic) and say the other. Routed is absent at 25 gauges, not only the Liard's
 - [ ] The window comparison: rebuild the chinook timing-window table at 08EE013 and 08EE003 as the code of wet's
       `vignettes/segment-discharge.Rmd` does, for "within 5 % except fry migration, up to 27 % off" and "both sources miss

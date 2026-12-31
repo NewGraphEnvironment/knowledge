@@ -72,11 +72,120 @@ tag, so none is needed.
 - wet's local checkout was at 0.13.1, 524 commits behind `origin/main`; link's at 0.114.1, 356 behind. Read by ref.
 - Held out on the live bundle (built 2026-12-27T06:10:50Z), 08EE013: balance's highest month 49.8 mm against the gauge's
   104.1 mm (0.48). **The issue's "of the old method" is wrong for this sentence**; "under half" holds.
-- Liard 10A–10C (19 gauges), January to March, held-out balance: median per-gauge error −2.0, −0.7, −2.2 %; summed flow
-  −11, −13, −13 %.
+- Liard 10A–10C (19 gauges), January to March, held-out balance: median per-gauge error −2.0, −0.7, −2.2 %; summed runoff
+  depth −11, −13, −13 %; summed flow −3.6, −2.7, −4.9 % (the plan and the issue first called the depth sum flow).
 - `station_departure_report.txt`, `ch_spawning_example` 2023–2026: window means −58.5 to −81.5 %, 7-day minima −51.6 to
   −86.4 %; `prov` 1.00 in 2025 and 2026.
 - `wb_validation_20260717.txt`: lake outlets MAE 22.4 % (19 gauges) against 27.8 %.
 - `segment_output_20260717.txt`: routed rows on the segments measured further down are not adjusted.
 - link's `default` method table is `cw` for all 188 groups; `default_mad`, `default_minimal_mad`, `default_tuned` are
   `mad` for all 246.
+
+## Phase 1 measurements (2026-12-30)
+
+Pinned: wet `v0.17.3` (21bdc39e), link `v0.127.0` (9004d316; no change under `inst/extdata/configs` or `R` up to
+`origin/main` 7d8559f2), fresh `v0.68.0`, fwapg `smnorris` `main` 88b5536. Live manifest read 2026-12-30: built
+`2026-12-27T06:10:50Z`, wet_version 0.15.1, wet_commit `79ce4296`, 512 parts; `monthly_values.rds` and
+`segment_values.rds` at `v0.17.3` carry the same `built` and commit. The claim table is still to be written from these.
+
+**Changed against the file** (wet@v0.17.3 unless said):
+- `research/discharge_publish.md` lines 9-15: 512 parts (43 `segment_monthly`, 24 `watershed_monthly`, 445
+  `segment_daily`), not 67. Lines 137-147: 53,833 segments measured further down; routed rows there are not adjusted.
+- `data/checks/segment_output_20260717.txt`: pick routed 3,219,925 / balance 1,312,918, of which 157,112 under the cut
+  (file says 222,906).
+- `data/checks/pcic_routed_compare_20260717.txt`, 290 gauges with routed: routed 23.1 % mean (13.1 median), balance
+  27.6 (17.9, file says 18.0), pick 23.0 (13.1); at 315: pick 23.2, balance 27.5 (18.0). 25 without routed flow.
+- `data/checks/gauge_monthly_compare_20260717.txt`: routed March-April −12.4 %, July-August +17.3 %; balance April
+  +8.1 %, May +6.1 % (283 shared gauges), other months within 5 %.
+- `data/checks/wb_validation_20260717.txt`: lake outlets are not weak on annual error (22.4 % against 27.8 %), only on
+  monthly NSE (0.64 against 0.82) and share NSE (0.87 against 0.94). Under 100 km2 40.4 %.
+- Windows against the daily record (below): "within 5 % except fry migration, up to 27 % off" holds (26.8 and 24.3 %);
+  "even there both sources miss by more" does not (08EE013 balance from months +9.8 %; from days routed −7.2 %).
+- Dry years, `data/checks/station_departure_report.txt` lines 46-49 and 131-134, `ch_spawning_example` (08-01 to
+  09-15, `scripts/station_departure.R`): means 58.5 to 81.5 % below, 7-day minima 51.6 to 86.4 % (file says 51-88);
+  2025 and 2026 wholly provisional; baseline 29 years at 08EE013, 18 at 08EE003.
+- Liard winter (below): median per-gauge error about −1 to −2 %, median absolute 38-39 %, so "reads low in winter"
+  does not hold at the median.
+- Buck Creek 08EE013 held out: balance peak 49.8 mm in June against the gauge's 104.1 mm in May (0.48): holds.
+
+**Holds, read this session:** PCIC gridded portal, hosts and robots.txt as wet's `research/pcic_hydrology.md` has them
+(its "Verified" line: `/data/` read 2026-12-28, services' robots.txt 2026-12-17); "Terms" 2026-11-25. fwapg's
+`extras/discharge` since `fbcb0a3`: `8af59a4` changes two README links only; the method (centroid sample, order >= 8
+skipped) is unchanged. bcfishpass `origin/main` reads `fwa_stream_networks_discharge` for groups on `mad`. fresh
+`v0.68.0` `frs_network_segment()` joins `mad_m3s` from fwapg's table. link: `default` and `bcfishpass` are `cw` for all
+188 groups; `default_mad`, `default_minimal_mad`, `default_tuned` are `mad` for all 246 and set
+`discharge_source: wet`. All seven `data/tune/*_grades_record.csv` name the build of 2026-10-24T12:23:01Z, wet
+`b4bbc50`; `data/segment_low_flow_run.csv` names 2026-12-27T06:10:50Z.
+
+**Still to read:** PCIC's `chyp` public repo (coverage and FWA sentences; head `1596bf3`, 2026-12-02); the order-5+ and
+order-8+ `mad` recount on a local database, or keep 2026-10-27's count with its date; `window_low_flow.md` and
+`segment_low_flow.md` sentences.
+
+### How the bundle figures were computed
+
+Export wet's bundles from the tag (in the wet checkout):
+`for f in $(git ls-tree --name-only v0.17.3 inst/vignette-data/); do git show v0.17.3:$f > <dir>/$(basename $f); done`,
+and the article the same way. Then, with wet 0.17.3 installed:
+`Rscript --vanilla windows.R <segment-discharge.Rmd> <dir>` and `Rscript --vanilla heldout.R <dir>`.
+
+```r
+# windows.R
+# Runs the chinook timing-window chunks of wet@v0.17.3 vignettes/segment-discharge.Rmd on its bundles.
+# Usage: Rscript --vanilla windows.R <segment-discharge.Rmd> <bundle dir>
+a <- commandArgs(TRUE); rmd <- readLines(a[1]); bd <- a[2]
+suppressMessages(library(wet))
+chunk <- function(label) {
+  i <- grep(paste0("^```\\{r ", label, "[,}]"), rmd); stopifnot(length(i) == 1)
+  j <- i + which(rmd[-seq_len(i)] == "```")[1]
+  rmd[(i + 1):(j - 1)]
+}
+vd <- function(f) file.path(bd, f)
+vm <- readRDS(vd("monthly_values.rds")); bmap <- readRDS(vd("monthly_map.rds"))
+daily <- readRDS(vd("station_daily.rds"))
+lh <- utils::read.csv(vd("life_history_bulk.csv"), stringsAsFactors = FALSE, na.strings = "")
+setup <- chunk("load")
+for (p in c("^signed <- ", "^and_text <- ", "^to_title <- ", "^one <- ")) {
+  i <- grep(p, setup); stopifnot(length(i) == 1)
+  k <- i; while (inherits(try(e <- parse(text = setup[i:k]), silent = TRUE), "try-error")) k <- k + 1
+  eval(e)
+}
+bs <- vm$segments; g <- vm$gauges
+days <- c(365.25, wet_month_days()); base <- 1981:2010
+stations <- c("08EE013", "08EE003", "08EE004"); min_years <- 10
+pal_src <- list(values = c(observed = 1, pcic_routed = 2, wet_balance = 3))
+eval(parse(text = chunk("bulkley")))
+eval(parse(text = chunk("bulkley-numbers")))
+eval(parse(text = chunk("windows")))   # includes the article's own stopifnot() on its prose
+cat("built", vm$provenance$published$built, "wet", vm$provenance$published$wet_commit, "\n")
+print(windows, row.names = FALSE)
+out <- data.frame(win[c("station_number", "window", "years")], daily = round(win$daily, 2),
+  months_vs_days = round(approx_err, 1), routed_m = round(err_of("routed"), 1), routed_d = round(err_of("routed_daily"), 1),
+  balance_m = round(err_of("balance"), 1), balance_d = round(err_of("balance_daily"), 1))
+print(out, row.names = FALSE)
+```
+
+```r
+# heldout.R
+# Held-out balance at gauges, from wet@v0.17.3 inst/vignette-data/monthly_values.rds ($gauges: obs_mm, wb_mm held out)
+g <- readRDS(file.path(commandArgs(TRUE)[1], "monthly_values.rds"))$gauges
+x <- g[g$station_number == "08EE013" & g$month > 0, c("month", "obs_mm", "wb_mm", "routed_mm")]
+print(x, row.names = FALSE)
+cat("peak: balance", max(x$wb_mm), "month", x$month[which.max(x$wb_mm)], "; gauge", max(x$obs_mm), "month", x$month[which.max(x$obs_mm)],
+    "; ratio", max(x$wb_mm) / max(x$obs_mm), "\n")
+u <- unique(g$station_number)
+li <- u[substr(u, 1, 3) %in% c("10A", "10B", "10C")]
+cat("Liard 10A-10C gauges:", length(li), "\n")
+for (m in 1:3) {
+  y <- g[g$station_number %in% li & g$month == m, ]
+  e <- 100 * (y$wb_mm / y$obs_mm - 1)
+  q <- function(v, a, mm) v * a * 1e6 / (c(31, 28.25, 31)[mm] * 86400 * 1000)
+  cat("month", m, "median per-gauge error", round(median(e, na.rm = TRUE), 2), "; summed flow", round(100 * (sum(q(y$wb_mm, y$area_km2, m)) / sum(q(y$obs_mm, y$area_km2, m)) - 1), 1),
+      "; summed depth", round(100 * (sum(y$wb_mm) / sum(y$obs_mm) - 1), 1), "; median abs", round(median(abs(e)), 1), "; n", nrow(y), "; non-finite", sum(!is.finite(e)), "\n")
+}
+dm <- c(31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+seas <- function(ids, months) { e <- vapply(ids, function(s) { y <- g[g$station_number == s & g$month %in% months, ]
+  100 * (sum(y$wb_mm) / sum(y$obs_mm) - 1) }, 0); c(median = median(e), low = mean(e < 0), median_abs = median(abs(e)), n = length(e)) }
+cat("Liard DJF:", round(seas(li, c(12, 1, 2)), 2), "\nLiard JFM:", round(seas(li, 1:3), 2), "\n")
+nort <- u[vapply(u, function(s) all(is.na(g$routed_mm[g$station_number == s])), NA)]
+cat("gauges with no routed flow:", length(nort), "; JFM:", round(seas(nort, 1:3), 2), "\n")
+```

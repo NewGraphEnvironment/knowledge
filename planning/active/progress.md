@@ -97,3 +97,10 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+### Resumed 2026-12-30
+
+- Ran the resume pre-flight; merged `origin/main` (30589856, only `scripts/README.md` moved). Issue body carries no
+  gate answers.
+- Phase 1 in progress: measurements in `findings.md`, "Phase 1 measurements". Next: the claim table, then Phase 2.
+  `research/modelled_discharge.md` is not yet edited.
