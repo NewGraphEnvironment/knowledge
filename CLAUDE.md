@@ -203,9 +203,10 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   the run record; `data-raw/segment_low_flow_flag.R`, `research/segment_low_flow.md`, #448),
   `gr_use.csv` (GR detection by gradient, channel width and MAD class on the tuning's own GR rearing population,
   effort-corrected, with stream-bootstrap intervals; `data-raw/grayling_use.R`, `research/grayling_habitat.md`, #140),
-  `large_river_use.csv` (CH, CO and ST catches by river size and above against below link's upper flow limits, on the
-  tuning's population with river polygons kept, regulated rivers apart; after a promotion onto new evidence the
-  script takes only that build, and nothing flags the old table; `data-raw/large_river_use.R`, `research/large_rivers.md`, #549),
+  `large_river_use.csv` (CH, CO, ST, WCT and BT catches by river size and, where link's `default` has an upper flow limit, above
+  against below it (BT has none), on the tuning's population with river polygons kept, regulated rivers apart; ratios for CH and
+  CO alone, and a new species goes last, or the random draws behind their rows move; after a promotion onto new evidence the
+  script takes only that build, and nothing flags the old table; `data-raw/large_river_use.R`, `research/large_rivers.md`, #549, #564),
   `ch_rule_{tune,curves,flips,compare,checks,change}.csv` (the tuned CH rearing rule: every rule's held-out
   score on the main reading, with each other reading's region and picks, the GAM curves, flow-source flips, and the rule beside `default` on link's segments; `0296`-`0298`,
   #54's record, archived at `planning/archive/2026-10-issue-54-chinook-rearing-tuned/chinook_rearing_tuned.md`),
@@ -1733,6 +1734,9 @@ Read a `cancelled` run's annotations before calling it superseded: its job ids f
 ## R workflows live in NewGraphEnvironment/flows
 Change a runner, timeout or step in flows, fast-forward `v1`, then re-run all jobs, since re-run failed reuses the old copy; a workflow marked at its top as its own is changed in its repo.
 
+## A workflow names an action by its commit
+Write `owner/action@<commit> # vX.Y.Z`, a version at least 7 days old; calls to our own `flows` workflows stay on `@v1`.
+
 ## A hung setup step holds the concurrency group for six hours
 A run `in_progress` long past its usual duration, a newer run `pending` behind, no step moving (`gh run view <id> --json jobs`) and no package compiling (`ℹ Building <pkg>`) is a hang: `gh run cancel <id>`; the lasting fix is `timeout-minutes:`.
 
@@ -1957,7 +1961,7 @@ A `warning =` handler is not a filter: it replaces the whole expression.
 `expect_equal(x, 12.529, tolerance = 2e-2)` accepts anything within **two percent**.
 
 ### `cli` reads `{.name}` as a STYLE, not a variable, and a fold can swallow an interpolation
-Three ways a `cli` message misleads: two lose a value, one runs code.
+A `cli` message can lose a value or run code.
 
 ### `[[` on a named ATOMIC vector with an absent key is an error, not `NULL`
 A list returns `NULL` for a missing `[[` key.
@@ -3784,6 +3788,9 @@ Place each site by the river it joins and the nearest town with a compass direct
 
 ### Write each article to stand alone
 Describe each method, bar and comparison on its own terms, never by a sibling article, and carry the sentence the reader needs rather than the sibling's figure or paragraph.
+
+### Organize several articles as hubs and spokes
+When a package has more than one article, answer each question briefly in a hub, link it to the spoke with the full story, and link the spoke back.
 
 ### A number says what it is of, in the sentence that carries it
 Write a difference of two shares in percentage points, and a transformed value as what it means.
