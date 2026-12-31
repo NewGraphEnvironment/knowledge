@@ -53,10 +53,10 @@ with #234, are read in `access_gradients.md`: observations (up to 30 %), not tes
 *Checked 2026-12-05 (#331), on link v0.106.0 and the published tuning run (`20261103_0838`, link's minimal network);
 link's values re-read at its tags v0.106.0 and v0.107.0 on 2026-12-19 (#462).*
 
-**What link holds.** link's `default` holds six limits on where chinook rear and spawn: for each stage a steepest
-gradient, a narrowest channel and a smallest mean annual discharge (MAD). (Its largest rearing MAD, and its near-river
-exception, which counts a small stream as rearing within 1000 m of a large river, are left alone here.) bcfishpass's
-configuration in link held the same six at v0.106.0, and all but the rearing MAD since 0.107.0.
+**What link holds.** Among its limits for chinook, link's `default` holds six on where they rear and spawn: for each
+stage a steepest gradient, a narrowest channel and a smallest mean annual discharge (MAD). (Its largest rearing MAD, and
+its near-river exception, which counts a small stream as rearing within 1000 m of a large river, are left alone here.)
+bcfishpass's configuration in link held the same six at v0.106.0, and all but the rearing MAD since 0.107.0.
 
 **What we asked.** Can each number rest on the literature we hold, and does tuning from those numbers change the pick? A
 number's **standing** says what it rests on: `grounded` (a source gives it), `borrowed` (another model uses it and no
@@ -88,34 +88,35 @@ are the region, and the tuning picks the one fewest parts from its starting rule
 Its two starts, link's width rule and the flow start (the same rule, a MAD floor in place of the width), leave out the
 near-river exception, since the grid counts parts from link's size and gradient alone (`R/tune_grid.R`).
 
-**What it shows.** Retuned from the proposed start (a development run; the same picks read on link's minimal network
-and #92's full network), the published pick does not move. The flow start's pick moves its MAD floor from 0.28 to 0.5
-m³/s, nearer the best and still one part (the size) from it (picks and distances: `baseline_anchoring.md`). The width start
-is three parts (size, gradient, exception) from all 102 rules in the region, so the tie goes to the best score. Those
-rules have MAD floors from 0.1 to 1 m³/s (16 at 0.5), so the records admit the literature's floor. Their gradients run from
-7 to 30 % and every one carries a near-river exception, which no start holds, so every start sits far outside them (the
-flow start on link's MAD floor before 0.107.0, 199 behind, SE 85). It steers the flow start's pick only, because link's
-`default` sizes rearing by width. A `default` sized by MAD, as link's plan for discharge in every group would make it
-(NewGraphEnvironment/link#389), takes the flow start's place, and its floor would then choose among the region's rules.
-Before 0.107.0 a pick from bcfishpass's values was the pick from link's `default` as run (the same numbers);
-bcfishpass's example parameter sets, different rules, are scored in `parameter_sets.md`.
+**What it shows.** Retuned from the proposed start (a development run, and the same picks read offline from the saved
+table on link's minimal network and #92's full network), the published pick does not move. The flow start's pick moves
+its MAD floor from 0.28 to 0.5 m³/s, nearer the best and still one part (the size) from it (picks and distances:
+`baseline_anchoring.md`). The width start is three parts (size, gradient, exception) from all 102 rules in the region,
+so the tie goes to the best score. Those rules have MAD floors from 0.1 to 1 m³/s (16 at 0.5), so the records admit the
+literature's floor. Their gradients run from 7 to 30 % and every one carries a near-river exception, which no start
+holds, so every start sits far outside them (the flow start on link's MAD floor before 0.107.0, 199 behind, SE 85). The
+literature's floor steers only the flow start's pick, because link's `default` sizes rearing by width. A `default` sized
+by MAD, as link's plan for discharge in every group would make it (NewGraphEnvironment/link#389), takes the flow start's
+place, and its floor would choose among the region's rules. Before 0.107.0 a pick from bcfishpass's values was the pick
+from link's `default` as run (the same numbers); bcfishpass's example parameter sets, different rules, are scored in
+`parameter_sets.md`.
 
 **Spawning, against bcfishpass's known spawning reaches.** The tuning has no spawning response for chinook, so the
 spawning numbers are read against #323's scores (`parameter_sets.md`, "Spawning"; the 116 groups all four rule sets can
 draw, stream lines). link's `default`, on its 4 m width floor, captures 0.935 of the known spawning lines on 0.184 of
 the reachable length (score 0.752); the same rule on the 0.46 m³/s MAD scores 0.761, level. The best rule keeps 0.46
 m³/s and lifts the gradient to 30 % (0.775, better), but the score is level with `default` up to 11 %, and the known
-reaches are mapped reaches, not redds, so they do not show chinook spawning above the 7 % the literature gives. No
-spawning number changes.
+reaches are mapped, not redds, so they do not show chinook spawning above the literature's 7 %. No spawning number
+changes.
 
 **What this is not.** It changes no published table; a promotion of the tuning waits on its own decision. It does not
 settle the near-river exception's size (`rear_river_discharge_min` 3 m³/s and `rear_river_channel_width_min` 15 m in
-link's `default`), left to a later piece of #139. And it reports no size-matched use rate beside the pick: #139 decided
+link's `default`), left to a later piece of #139. It reports no size-matched use rate beside the pick: #139 decided
 (2026-12-03) that the tuning's pick sets link's flow numbers, with link's use rate as a check, and link's use rates
 cover bull trout, grayling, kokanee and rainbow, not chinook.
 
 **The rows checked.** All 42 rows the register cites or names were read against their PDFs (#331): every quote is
-verbatim on its page, and fields were corrected in place to match their source.
+verbatim on its page, and fields were corrected to match their source.
 
 ## Bull trout rearing's baselines: what we propose, and what the retune shows
 
@@ -137,15 +138,15 @@ chose two parts of the published rule (`baseline_anchoring.md`).
 | MAD min | 0.021 m³/s | 0.021 m³/s | placeholder | no source gives one (row 124); it is link's width floor restated as flow |
 
 **Gradient.** link records no source for 10.49 %. The nearest is 10 % (10.49 % as link writes it), two papers' reading
-of two Idaho studies as bull trout rare or absent above it; neither study states one. The earlier plots no bull trout in
-its six reaches steeper than 10 % (row 1318); the later, adding 35 patches to the earlier one's 46, plots them in six
-reaches from about 11 to 16 % (row 1316). Morice rearing sites span 1 to 14.5 % (mean 3.2 %, n = 33; Bustard & Schell,
-row 190) and Bitterroot streams with bull trout 1 to 15.6 % (Rich 2003, row 1312); Porter et al. (2008) found bull trout
-catch per effort highest in steeper streams. Isaak et al. (2015) drew the 15 % line to keep nearly every record (under 1
-% of species occurrences in their fish database were steeper, row 95), not to test where young bull trout stop: their
-own figure puts about 2 % of juvenile sites above it (row 487). Their 2022 reuse of it, on patches from the same
-network, is not a second source (row 1336), and their 2022 model has occupancy falling as a patch steepens, but not to
-near zero at a mean slope of 10 % (row 1338).
+of two Idaho studies as bull trout rare or absent above it; neither study states a limit. The earlier plots no bull
+trout in its six reaches steeper than 10 % (row 1318); the later, adding 35 patches to the earlier one's 46, plots them
+in six reaches from about 11 to 16 % (row 1316). Morice rearing sites span 1 to 14.5 % (mean 3.2 %, n = 33; Bustard &
+Schell, row 190) and Bitterroot streams with bull trout 1 to 15.6 % (Rich 2003, row 1312); Porter et al. (2008) found
+bull trout catch per effort highest in steeper streams. Isaak et al. (2015) drew the 15 % line to keep nearly every
+record (under 1 % of species occurrences in their fish database were steeper, row 95), not to test where young bull
+trout stop: their own figure puts about 2 % of juvenile sites above it (row 487). Their 2022 reuse of it, on patches
+from the same network, is not a second source (row 1336), and their 2022 model has occupancy falling as a patch
+steepens, but not to near zero at a mean slope of 10 % (row 1338).
 
 Studies comparing reaches with and without bull trout disagree. Steeper reaches held them less often in Montana's
 Bitterroot, Glacier National Park and Alberta's Kakwa River (rows 1313, 1325, 1345; Kakwa from its abstract). Gradient
@@ -174,18 +175,18 @@ of the Idaho studies and kept 15 % (2026-12-28), before the Northwest Territorie
 **Size.** The 2 m figure's sources measure the wetted stream; link's is the wider modelled channel, so 2 m wetted does
 not translate to a channel width and 1.5 m stays a placeholder. The Morice record says bull trout reared in a 1.5 m
 channel, not that they stop there. Porter et al.'s BC model rates channels under about 3 m bankfull low, not empty (rows
-108, 474). In the Kakwa they were present more often in wider streams and less abundant in them (row 1346, from the
-abstract). At the 56 BC sites presence was not related to width, but no widths are given, so that says nothing of how
+108, 474). In the Kakwa bull trout were present more often in wider streams and less abundant in them (row 1346, from
+the abstract). At the 56 BC sites presence was not related to width, but with no widths given, that says nothing of how
 narrow a stream can be (row 1334). For flow, the nearest thing to a limit is Isaak et al.'s summer flow of 0.0057 m³/s
 (rows 122, 1339), not a MAD.
 
-**What it shows.** The start chooses only among the region's rules (on the published network 241, all sized by MAD, with
-gradients from 10.49 % to 30 %). Both starts pick the same rule each time (picks and distances: `baseline_anchoring.md`,
-`tuning/bull_trout_rearing.md`). On the published network the proposed start moves the pick from MAD 0.35 m³/s and 10.49
-% to 0.15 m³/s and 15 %, nearer the best, and admits every stream the published rule does, and more; on the older full
-network it moves further from the best. On both networks it keeps the 15 % it began with. On the published network
-neither start is among the accepted rules, since both size streams by width and every accepted rule reads flow. So the
-case for 15 % is the literature's, not the tuning's.
+**What it shows.** The start chooses only among the region's rules (on the published network 241, all sized by MAD,
+gradients 10.49 to 30 %). The width and flow starts pick the same rule each time (picks and distances:
+`baseline_anchoring.md`, `tuning/bull_trout_rearing.md`). On the published network the proposed numbers move the pick
+from MAD 0.35 m³/s and 10.49 % to 0.15 m³/s and 15 %, nearer the best; the new pick admits every stream the published
+rule does, and more. On the older full network the pick moves further from the best. On both networks it keeps the
+proposed 15 %. On the published network neither link's width rule nor the proposed one is accepted, since every accepted
+rule reads flow. So the case for 15 % is the literature's, not the tuning's.
 
 **What this is not.** The published rule stays at 0.35 m³/s and 10.49 % until the next full retune (#491), which starts
 from 15 % only if link's build holds it first. It is no finding that bull trout stop at 15 %, and says nothing about
@@ -205,7 +206,7 @@ Life history is in `bull_trout_forms.md`, `bull_trout_migration.md`, `bull_trout
 `bull_trout_juveniles.md`; rearing thresholds are above.
 
 - **Spawning gradient.** No review gives a numeric reach-scale maximum; they say "relatively low gradients"
-  (McPhail & Baxter 1996). Reach-scale BC data does exist:
+  (McPhail & Baxter 1996). Reach-scale BC data exist:
   - O'Brien 1999 (Duncan system, adfluvial): 1.3, 1.9 and 4 % section averages at reaches with redds;
   - Bustard & Schell 2002 (Morice): all spawning sites in reaches of 1–4 % and wider than 7 m;
   - Cope & Morris 2001 (Wigwam): 0.6–1.0 %.
@@ -227,7 +228,7 @@ gives 20.2 m.
 
 As of #19's search (2026-09-29, not repeated), no source in the store stated exactly any of the six unsourced CH/BT
 windows in `data/life_history_timing.csv` (BULK and MORR incubation; BULK BT migration and spawning). The stated pieces,
-mostly start dates, are timing rows in the evidence table.
+mostly start dates, are timing evidence rows.
 
 ## How a quote is verified
 

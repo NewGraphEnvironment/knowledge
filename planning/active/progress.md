@@ -107,3 +107,6 @@ mandate; the merge stays with me.
   section against `1e257507`) is in the session's scratch folder; rewrite it from Phase 1's description if gone.
 - Fold complete: 2,850 words, check `OK`; ledger written in `findings.md`; `research/README.md` row updated; Phase
   1 to 3 boxes ticked. Next: Phase 4.
+- `/code-check branch` round 1 (`review-round1.md`): four meaning errors in the fold and two false ledger entries,
+  all fixed; reading every machine-matched ledger entry found more to write by hand, and three more unclear
+  sentences in the file.

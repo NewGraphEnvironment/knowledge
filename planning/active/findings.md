@@ -79,13 +79,13 @@ What each citer takes (`git grep -n habitat_literature`, outside `planning/` and
 ## Ledger: every sentence and table cell of the `1e257507` text that changed
 
 Rules a, b, c are the plan's (superseded; stated elsewhere and pointed at; follows from a figure kept beside it).
-"reworded" quotes the nearest sentence of the new file, which may carry more than one old sentence. Table cells not
+"reworded" quotes the sentence of the new file that carries it, which may carry more than one old sentence. Table cells not
 listed are unchanged, bar Montgomery's (below).
 
 ### header
 
 - Old: **Verified:** 2026-12-05, re-read against the 1,304 rows of `data/literature_evidence.csv` (#311; first written 2026-09-30); "Chinook's baselines" 2026-12-05 (#331), link's values in it 2026-12-19 (#462); "Bull trout rearing's baselines" 2026-12-29 (#544, then #547), when the table held 1,346 rows
-  → reworded: "**Verified:** 2026-12-05, re-read against the 1,304 rows of `data/literature_evidence.csv` (#311; first written 2026-09-30); each baseline section dated under its heading; consolidated 2026-12-30, nothing re-measured (#553)"
+  → reworded: "**Verified:** 2026-12-05 ... each baseline section dated under its heading; consolidated 2026-12-30, nothing re-measured (#553)"; the two sections' dates removed (b): the italic line under each heading
 - Old: **Issues:** #19 (this); input to NewGraphEnvironment/link#284; #331 (chinook's baselines); #462; #544 and #547 (bull trout rearing's)
   → reworded: "**Issues:** #19 (this; input to NewGraphEnvironment/link#284), #331, #462, #544, #547, #553"
 - Old: **Produced by:** `data/literature_evidence.csv`, gated by `scripts/0280-literature-verify.R`: the 2026-12-01 run (`scripts/logs/habitat/20261201_literature_verify.csv`) found each of the 1,244 quotes in its PDF (1,237 rows) or, for 7 abstract-only rows, in the Zotero item's abstract and passed the other 60 `none` rows; the 2026-12-05 run (`20261205_literature_verify.csv`), after #331's corrections, found the same.
@@ -101,7 +101,7 @@ listed are unchanged, bar Montgomery's (below).
 - Old: What each of those says is in its own file: `thermal_requirements.md`, `flow_requirements.md`, `access_gradients.md`, the bull trout, grayling and coho life history files (`bull_trout_forms.md`, `grayling_forms.md` and `coho_spawning.md` with their siblings), `coho_upper_fraser.md` and the species' `*_tuned.md` files (`README.md` lists them).
   → removed (b): `research/README.md` lists each file; the scope paragraph points there
 - Old: The intrinsic-potential models behind several of these sources (Rebellato, Cooney & Holzer, Busch, Agrawal, Woll), and how each sized streams, are in `ip_models.md` (#29).
-  → reworded: "The intrinsic-potential models behind several of these sources are in `ip_models.md` (#29)."
+  → reworded: "The intrinsic-potential models behind several of these sources are in `ip_models.md` (#29)"; the sources named and how each sized streams removed (b): `research/ip_models.md`
 - Old: Their threshold rows here carry a `model_id`.
   → removed (b): `research/ip_models.md`, "Each model's thresholds are evidence rows carrying its `model_id`"
 - Old: The table is the record; this file keeps the conclusions someone would otherwise re-derive from it.
@@ -117,13 +117,13 @@ listed are unchanged, bar Montgomery's (below).
 - Old: cell [`spawn_gradient_max`] Rebellato gives 0–3 %, citing Busch 2013 and Cooney & Holzer 2006. Neither says 3 %: Busch scores 4–7 % at 0.05 and 0 above 7 %, and Cooney & Holzer exclude > 5 % (C-8) and rate > 7 % None (Table C-1). Montgomery 1999 puts the Chinook zone at < 1 %.
   → reworded: "cell [`spawn_gradient_max`] Rebellato gives 0–3 %, citing Busch 2013 and Cooney & Holzer 2006. Neither says 3 %: Busch scores 4–7 % at 0.05 and 0 above 7 %, and Cooney & Holzer exclude > 5 % (C-8) and rate > 7 % None (Table C-1). Montgomery 1999 puts almost all of the Chinook zone at < 1 %."
 - Old: Sources on where bull trout are found in steep reaches (Cannings & Ptolemy 1998, up to 30 %; the provincial guidebook, fish seen well above its 20 % default) were added with #234 and are read in `access_gradients.md`, with Washington's manual, whose 20 % is its own limit on where bull trout are expected to use.
-  → reworded: "Sources on bull trout in steep reaches, added with #234, are read in `access_gradients.md`: observations (up to 30 %), not tests of passage, and Washington's manual's 20 % limit on expected use."
+  → reworded: "Sources on bull trout in steep reaches, added with #234, are read in `access_gradients.md`: observations (up to 30 %), not tests of passage, and Washington's manual's 20 % limit on expected use"; Cannings and Ptolemy and the guidebook removed (b): `research/access_gradients.md`
 - Old: The first two are observations of where bull trout are, not tests of passage.
   → reworded: "observations (up to 30 %), not tests of passage"; the sources named and the guidebook's reading removed (b): `research/access_gradients.md`, the bull trout row of its table
 ### Chinook's baselines: what we
 
 - Old: Among its limits for chinook, link's `default` holds six numbers for where it rears and spawns: a steepest gradient, a narrowest channel and a smallest mean annual discharge (MAD) for each stage. (It also holds a largest rearing MAD and the near-river exception below, which this check leaves alone.) bcfishpass's own configuration in link held the same six at v0.106.0; since 0.107.0 it holds five of them, the rearing MAD differing (below).
-  → reworded: "**What link holds.** link's `default` holds six limits on where chinook rear and spawn: for each stage a steepest gradient, a narrowest channel and a smallest mean annual discharge (MAD). (Its largest rearing MAD, and its near-river exception, which counts a small stream as rearing within 1000 m of a large river, are left alone here.) bcfishpass's configuration in link held the same six at v0.106.0, and all but the rearing MAD since 0.107.0."
+  → reworded: "Among its limits for chinook, link's `default` holds six on where they rear and spawn: for each stage a steepest gradient, a narrowest channel and a smallest mean annual discharge (MAD). (Its largest rearing MAD, and its near-river exception, which counts a small stream as rearing within 1000 m of a large river, are left alone here.) bcfishpass's configuration in link held the same six at v0.106.0, and all but the rearing MAD since 0.107.0."
 - Old: Most of them trace to Rebellato et al.'s Table 1 (the table above), which cites sources that do not give them.
   → removed (b): said above in this file, under "Where the modelled values come from"
 - Old: Can each number rest on the literature we hold, and does starting the tuning from those numbers change what it picks?
@@ -135,7 +135,7 @@ listed are unchanged, bar Montgomery's (below).
 - Old: Only the rearing MAD changed, and link's `default` holds 0.5 m³/s since 0.107.0.
   → reworded: "Only the rearing MAD changed; link's `default` holds 0.5 m³/s since 0.107.0, from this proposal (NewGraphEnvironment/link#588)."
 - Old: Link writes a limit at the upper edge of its class, so 5 % is held as 5.49 % and 4 % as 4.49 %.
-  → reworded: "Link writes a limit at the upper edge of its class, so 5 % is 5.49 %."
+  → reworded: "Link writes a limit at the upper edge of its class, so 5 % is 5.49 %"; "4 % as 4.49 %" removed (c): the table's spawning gradient row
 - Old: The 0.5 m³/s floor is Woll's juvenile summer table: mean annual flow under 0.5 m³/s rates no rearing potential (row 412; the winter table the same, row 417).
   → reworded: "Woll's juvenile tables, summer and winter, rate a mean annual flow under 0.5 m³/s as no rearing potential (rows 412, 417), for chinook nearly all stream-type (a year in fresh water)."
 - Old: Woll's chinook are nearly all stream-type, spending a year in fresh water; 0.28 m³/s comes from a model of ocean-type fall-run chinook on the northern California coast.
@@ -151,9 +151,9 @@ listed are unchanged, bar Montgomery's (below).
 - Old: So a start never moves a score or the region: it chooses only among rules the records cannot tell apart.
   → reworded: "a start moves no score and no region"; the second half (c): it follows from picking within the region
 - Old: The tuning reads two starts, link's width rule and the same rule with a MAD floor in place of the width (the flow start), both without the near-river exception link's `default` carries (a small stream counts as rearing within 1000 m of a large river, its `rear_river_*` columns): the tuning's grid counts parts from link's size and gradient alone (`R/tune_grid.R`).
-  → reworded: "Its two starts, link's width rule and the flow start (the same rule, a MAD floor in place of the width), leave out the near-river exception, since the grid counts parts from link's size and gradient alone (`R/tune_grid.R`)."
+  → reworded: "Its two starts, link's width rule and the flow start (the same rule, a MAD floor in place of the width), leave out the near-river exception, since the grid counts parts from link's size and gradient alone (`R/tune_grid.R`)"; what the exception is removed (b): said in the same section, under "What link holds"
 - Old: Retuned from the proposed start (a development run, and the same picks read offline from the saved table on link's minimal network and on #92's full network), every rule scores as before, and:
-  → reworded: "Retuned from the proposed start (a development run; the same picks read on link's minimal network and #92's full network), the published pick does not move."
+  → reworded: "Retuned from the proposed start (a development run, and the same picks read offline from the saved table on link's minimal network and #92's full network), the published pick does not move"; "every rule scores as before" removed (b): `research/baseline_anchoring.md`, "every score the control's"
 - Old: cell [reading] pick from the width start
   → removed (b): `research/baseline_anchoring.md`, the section's table
 - Old: cell [reading] pick from the flow start, before link 0.107.0
@@ -173,19 +173,19 @@ listed are unchanged, bar Montgomery's (below).
 - Old: cell [#92's full network] MAD 0.5: 6.5 behind (SE 17.5)
   → removed (b): `research/baseline_anchoring.md`, the section's table
 - Old: The published pick does not move.
-  → reworded: "Retuned from the proposed start (a development run; the same picks read on link's minimal network and #92's full network), the published pick does not move."
+  → reworded: it closes the sentence "Retuned from the proposed start ..., the published pick does not move"
 - Old: The width start is three parts (size, gradient, exception) from every one of the 102 rules in the region, so none is nearer it than another and the tie goes to the best score.
-  → reworded: "The width start is three parts (size, gradient, exception) from all 102 rules in the region, so the tie goes to the best score."
+  → reworded: "The width start is three parts (size, gradient, exception) from all 102 rules in the region, so the tie goes to the best score"; "none is nearer it than another" removed (c)
 - Old: The flow start's pick moves its MAD floor from 0.28 to 0.5 m³/s and sits nearer the best, still one part (the size) from it.
   → reworded: "The flow start's pick moves its MAD floor from 0.28 to 0.5 m³/s, nearer the best and still one part (the size) from it (picks and distances: `baseline_anchoring.md`)."
 - Old: Every start sits far outside the region: the width start 238 behind (SE 95), the flow start on link's MAD floor before 0.107.0 199 (SE 85), on the baseline's 213 (SE 84).
-  → reworded: "Their gradients run from 7 to 30 % and every one carries a near-river exception, which no start holds, so every start sits far outside them (the flow start on link's MAD floor before 0.107.0, 199 behind, SE 85)."
+  → reworded: "every start sits far outside them (the flow start on link's MAD floor before 0.107.0, 199 behind, SE 85)"; the width start's 238 (95) and the baseline's 213 (84) removed (b): `research/baseline_anchoring.md`
 - Old: The 102 rules in the region carry MAD floors from 0.1 to 1 m³/s (16 of them at 0.5) and gradients from 7 % to 30 %, and every one of them carries a near-river exception, which no start holds.
   → reworded: "Those rules have MAD floors from 0.1 to 1 m³/s (16 at 0.5), so the records admit the literature's floor. Their gradients run from 7 to 30 % and every one carries a near-river exception, which no start holds"
 - Old: So the literature's floor is one the records admit.
-  → reworded: "So the case for 15 % is the literature's, not the tuning's."
+  → reworded: "so the records admit the literature's floor"
 - Old: It steers the flow start's pick and not the width start's, because link's `default` sizes rearing by width; a `default` sized by MAD, as link's plan for discharge in every group (NewGraphEnvironment/link#389) would make it, takes the flow start's place, and its MAD floor would then choose among the region's rules.
-  → reworded: "A `default` sized by MAD, as link's plan for discharge in every group would make it (NewGraphEnvironment/link#389), takes the flow start's place, and its floor would then choose among the region's rules."
+  → reworded: "The literature's floor steers only the flow start's pick, because link's `default` sizes rearing by width. A `default` sized by MAD ... takes the flow start's place, and its floor would choose among the region's rules"
 - Old: A pick from bcfishpass's values was the pick from link's `default` as the run read it, before 0.107.0, since they were the same numbers; bcfishpass's example parameter sets, which are different rules, are scored in `parameter_sets.md`.
   → reworded: "Before 0.107.0 a pick from bcfishpass's values was the pick from link's `default` as run (the same numbers); bcfishpass's example parameter sets, different rules, are scored in `parameter_sets.md`."
 - Old: The tuning has no spawning response for chinook, so the spawning numbers are read against #323's scores (`parameter_sets.md`, "Spawning"; the 116 groups all four rule sets can draw, stream lines). link's `default` spawns on its 4 m width floor, which captures 0.935 of the known spawning lines on 0.184 of the reachable length (score 0.752).
@@ -193,15 +193,17 @@ listed are unchanged, bar Montgomery's (below).
 - Old: The same rule on the 0.46 m³/s MAD scores 0.761, level with it.
   → reworded: "the same rule on the 0.46 m³/s MAD scores 0.761, level"
 - Old: The best rule keeps 0.46 m³/s and lifts the gradient to 30 % (0.775, better), but the score is level with `default` up to 11 % and the known reaches are mapped reaches, not redds, so they do not show chinook spawning above the 7 % the literature gives.
-  → reworded: "The best rule keeps 0.46 m³/s and lifts the gradient to 30 % (0.775, better), but the score is level with `default` up to 11 %, and the known reaches are mapped reaches, not redds, so they do not show chinook spawning above the 7 % the literature gives."
+  → reworded: "The best rule keeps 0.46 m³/s and lifts the gradient to 30 % (0.775, better), but the score is level with `default` up to 11 %, and the known reaches are mapped, not redds, so they do not show chinook spawning above the literature's 7 %."
 - Old: It is not a change to the published table: link took the 0.5 m³/s floor into `default` in 0.107.0, from this proposal (NewGraphEnvironment/link#588), and a promotion of the tuning waits on its own decision.
   → reworded: "It changes no published table; a promotion of the tuning waits on its own decision"; link taking the floor (link#588) is said in the rearing MAD paragraph
 - Old: It does not settle the near-river exception's own size (`rear_river_discharge_min` 3 m³/s and `rear_river_channel_width_min` 15 m, within 1000 m, in link's `default`), which a later piece of #139 takes.
-  → reworded: "It does not settle the near-river exception's size (`rear_river_discharge_min` 3 m³/s and `rear_river_channel_width_min` 15 m in link's `default`), left to a later piece of #139."
+  → reworded: "It does not settle the near-river exception's size (... 3 m³/s and ... 15 m in link's `default`), left to a later piece of #139"; "within 1000 m" removed (c): under "What link holds"
+- Old: And it reports no size-matched use rate beside the pick: #139 decided (2026-12-03) that the tuning's pick sets link's flow numbers, with link's use rate as a check, and link's use rates cover bull trout, grayling, kokanee and rainbow, not chinook.
+  → reworded: "It reports no size-matched use rate beside the pick: #139 decided (2026-12-03) that the tuning's pick sets link's flow numbers, with link's use rate as a check, and link's use rates cover bull trout, grayling, kokanee and rainbow, not chinook."
 - Old: Each of the 42 rows a register row cites or names was read against its PDF (#331).
-  → reworded: "All 42 rows the register cites or names were read against their PDFs (#331): every quote is verbatim on its page, and fields were corrected in place to match their source."
+  → reworded: "All 42 rows the register cites or names were read against their PDFs (#331): every quote is verbatim on its page, and fields were corrected to match their source."
 - Old: Every quote is verbatim on its page; the fields were corrected in place where they said more or less than the source:
-  → reworded: "All 42 rows the register cites or names were read against their PDFs (#331): every quote is verbatim on its page, and fields were corrected in place to match their source."
+  → reworded: "All 42 rows the register cites or names were read against their PDFs (#331): every quote is verbatim on its page, and fields were corrected to match their source."
 - Old: Woll 2015's chinook rows say stream-type (p. 35), as do its three chinook model-registry rows; its notes place the flow regression and the habitat mapping in Appendix B, as the PDF labels it (the main text calls it Appendix A).
   → removed (b): the `note` of row 412 (Appendix B, which the main text calls A), the rows' and registry rows' `life_history_form` (`stream_type`); p. 35 in `research/ip_models.md`
 - Old: Porter et al. 2008's p. 67 rules (rows 42-44, 101, 108, 468-478) were fitted on the Interior Freshwater Ecoregion's FDIS data, not the Thompson's alone (pp. 15-16).
@@ -217,13 +219,13 @@ listed are unchanged, bar Montgomery's (below).
 - Old: The tuning starts from these numbers, and on the network we publish from, that start chose two parts of the published rule (`baseline_anchoring.md`).
   → reworded: "The tuning starts there, and on the published network that start chose two parts of the published rule (`baseline_anchoring.md`)."
 - Old: Can each number rest on the literature, and does starting from better ones change what the tuning picks?
-  → reworded: "Can each number rest on the literature we hold, and does tuning from those numbers change the pick?"
+  → reworded: "The chinook questions, with the same standing and purpose"
 - Old: Standing and purpose mean what they do for chinook, above.
   → reworded: "with the same standing and purpose"
 - Old: **What we propose** (each a row of `inst/method/baselines.csv`):
   → reworded: "**What we propose** (rows of `inst/method/baselines.csv`):"
 - Old: The nearest is 10 %, which link's habit would write as 10.49 %: two papers read two Idaho studies as bull trout rare or absent above it (rows 1321, 1330).
-  → reworded: "The nearest is 10 % (10.49 % as link writes it), two papers' reading of two Idaho studies as bull trout rare or absent above it; neither study states one."
+  → reworded: "The nearest is 10 % (10.49 % as link writes it), two papers' reading of two Idaho studies as bull trout rare or absent above it; neither study states a limit."
 - Old: Neither study states a limit.
   → reworded: "neither study states one"
 - Old: The earlier plots no bull trout in its six reaches steeper than 10 % (row 1318); the later, which adds 35 patches to the earlier one's 46, plots them in six reaches from about 11 to 16 % (row 1316).
@@ -241,7 +243,7 @@ listed are unchanged, bar Montgomery's (below).
 - Old: Steeper reaches held them less often in Montana's Bitterroot streams, in Glacier National Park and in Alberta's Kakwa River (rows 1313, 1325, 1345).
   → reworded: "Steeper reaches held them less often in Montana's Bitterroot, Glacier National Park and Alberta's Kakwa River (rows 1313, 1325, 1345; Kakwa from its abstract)."
 - Old: Gradient made no difference in the two Boise basin papers (rows 1316, 1318), nor at 56 tributary sites in BC, on the North Thompson and two rivers above Williston Reservoir, where temperature did (row 1333); those sites were picked as good bull trout habitat, so the test is a weak one.
-  → reworded: "Gradient made no difference in the two Boise basin studies (rows 1316, 1318) or at 56 BC tributary sites, where temperature did (row 1333), a weak test since the sites were picked as good bull trout habitat."
+  → reworded: "Gradient made no difference in the two Boise basin studies (rows 1316, 1318) or at 56 BC tributary sites, where temperature did (row 1333), a weak test since the sites were picked as good bull trout habitat"; which rivers removed (b): row 1333's note
 - Old: A 2010 review lists five such studies, three of them among those above.
   → reworded: "Of five such studies in a 2010 review, three are above"
 - Old: The two it adds split the same way: fewer on steeper reaches in Watson and Hillman's three-state survey, no relation in the other (row 1343).
@@ -271,15 +273,15 @@ listed are unchanged, bar Montgomery's (below).
 - Old: The Morice record says bull trout reared in a channel 1.5 m wide, not that they stop there.
   → reworded: "The Morice record says bull trout reared in a 1.5 m channel, not that they stop there."
 - Old: In the Kakwa bull trout were present more often in wider streams and less abundant in them (row 1346).
-  → reworded: "In the Kakwa they were present more often in wider streams and less abundant in them (row 1346, from the abstract)."
+  → reworded: "In the Kakwa bull trout were present more often in wider streams and less abundant in them (row 1346, from the abstract)."
 - Old: Presence was not related to width at the 56 BC sites, but the widths are not given, so that says nothing of how narrow a stream can be (row 1334).
-  → reworded: "At the 56 BC sites presence was not related to width, but no widths are given, so that says nothing of how narrow a stream can be (row 1334)."
+  → reworded: "At the 56 BC sites presence was not related to width, but with no widths given, that says nothing of how narrow a stream can be (row 1334)."
 - Old: For flow, the nearest thing to a limit is Isaak et al.'s summer flow of 0.0057 m³/s (rows 122, 1339), which is not a MAD.
   → reworded: "For flow, the nearest thing to a limit is Isaak et al.'s summer flow of 0.0057 m³/s (rows 122, 1339), not a MAD."
 - Old: Changing the start changes no score.
   → removed (c): said in this file, "a start moves no score and no region"
 - Old: It chooses only among the rules the records cannot tell apart (on the published network 241 of them, all sized by MAD, with gradients from 10.49 % to 30 %).
-  → reworded: "The start chooses only among the region's rules (on the published network 241, all sized by MAD, with gradients from 10.49 % to 30 %)."
+  → reworded: "The start chooses only among the region's rules (on the published network 241, all sized by MAD, gradients 10.49 to 30 %)."
 - Old: Lower is better; "behind" is the distance from the best score:
   → removed (b): `research/baseline_anchoring.md`, which the sentence now points to; "the score; lower is better" is said under chinook
 - Old: cell [reading] pick from link's numbers
@@ -301,17 +303,17 @@ listed are unchanged, bar Montgomery's (below).
 - Old: cell [#92's full network] `mad>=0.1\|g<=0.3\|none`, 0.6 behind
   → removed (b): `research/baseline_anchoring.md`, the section's table
 - Old: The width start and the flow start pick the same rule each time.
-  → reworded: "Both starts pick the same rule each time (picks and distances: `baseline_anchoring.md`, `tuning/bull_trout_rearing.md`)."
+  → reworded: "The width and flow starts pick the same rule each time (picks and distances: `baseline_anchoring.md`, `tuning/bull_trout_rearing.md`)."
 - Old: On the network we publish from, the pick moves nearer the best rule: a steeper limit and a lower flow floor, so it admits every stream the published rule does, and more.
-  → reworded: "On the published network the proposed start moves the pick from MAD 0.35 m³/s and 10.49 % to 0.15 m³/s and 15 %, nearer the best, and admits every stream the published rule does, and more; on the older full network it moves further from the best."
+  → reworded: "On the published network the proposed numbers move the pick from MAD 0.35 m³/s and 10.49 % to 0.15 m³/s and 15 %, nearer the best; the new pick admits every stream the published rule does, and more."
 - Old: On the older full network it moves further from the best.
-  → reworded: "On the published network the proposed start moves the pick from MAD 0.35 m³/s and 10.49 % to 0.15 m³/s and 15 %, nearer the best, and admits every stream the published rule does, and more; on the older full network it moves further from the best."
+  → reworded: "On the older full network the pick moves further from the best."
 - Old: The start still chooses: on both networks the pick keeps the 15 % it began with.
-  → reworded: "On both networks it keeps the 15 % it began with."
+  → reworded: "On both networks it keeps the proposed 15 %"; "the start still chooses" removed (c): it follows from that
 - Old: On the published network it had kept the 10.49 % before.
   → removed (c): the pick from link's numbers is the 10.49 % the next sentence but one moves from
 - Old: There neither start is among the rules the records accept (link's is 224.9 behind, SE 77.4; the proposed one 236.9, SE 81.9), because both size streams by width and every accepted rule reads flow.
-  → reworded: "On the published network neither start is among the accepted rules, since both size streams by width and every accepted rule reads flow."
+  → reworded: "On the published network neither link's width rule nor the proposed one is accepted, since every accepted rule reads flow"; 224.9 (77.4) and 236.9 (81.9) removed (b): `research/baseline_anchoring.md`
 - Old: The published rule does not change.
   → reworded: "The published rule stays at 0.35 m³/s and 10.49 %"
 - Old: It stays at 0.35 m³/s and 10.49 % until the next full retune (#491), which starts from 15 % only if link's build holds it first.
@@ -342,6 +344,8 @@ listed are unchanged, bar Montgomery's (below).
 
 - Old: Bull trout's life history, quoted from the `bull_trout` store, is in `bull_trout_forms.md` (forms and listed units), `bull_trout_migration.md` (spawning runs and temperature), `bull_trout_redds.md` (redd sites and eggs) and `bull_trout_juveniles.md` (fry and juveniles); this section holds the habitat thresholds.
   → reworded: "Life history is in" the four files; what each holds and its store removed (b): their rows in `research/README.md`
+- Old: Reach-scale BC data does exist:
+  → reworded: "Reach-scale BC data exist:"
 - Old: **Rearing gradient.
   → removed: the bullet's label; its four statements are in the rearing baselines' gradient paragraph
 - Old: Morice rearing sites span 1–14.5 % (mean 3.2 %, n = 33; Bustard & Schell).
@@ -353,7 +357,7 @@ listed are unchanged, bar Montgomery's (below).
 - Old: Porter 2008 found BT CPUE highest in steeper streams.
   → moved: "Porter et al. (2008) found bull trout catch per effort highest in steeper streams" (the claim is row 102, not cited before or now)
 - Old: "< 2 m wetted" is the lower limit in two independent lines: Hagen et al. 2015 p. 23 (expert, migratory spawners) and Dunham & Chandler 2001 (any bull trout, relaying Dunham & Rieman 1999).
-  → reworded: "For migratory spawners, 2 m wetted is the lower limit in Hagen et al. 2015 p. 23 (expert); Hagen et al. 2020 p. 49, the same lead author and so one line of evidence, add that large-bodied migratory spawners have built redds in stream sections as small as 2 m wetted, a small share of a population's redds."
+  → reworded: "For migratory spawners, 2 m wetted is the lower limit in Hagen et al. 2015 p. 23 (expert)"; Dunham and Chandler as a second line for any bull trout removed (a): rows 1314 and 1320, in the rearing table
 - Old: Hagen et al. 2020 p. 49 add that large-bodied migratory spawners have built redds in stream sections as small as 2 m wetted, a small share of a population's redds.
   → reworded: "For migratory spawners, 2 m wetted is the lower limit in Hagen et al. 2015 p. 23 (expert); Hagen et al. 2020 p. 49, the same lead author and so one line of evidence, add that large-bodied migratory spawners have built redds in stream sections as small as 2 m wetted, a small share of a population's redds."
 ### Corrections to earlier readi
@@ -373,7 +377,7 @@ listed are unchanged, bar Montgomery's (below).
 - Old: None of the six unsourced CH/BT windows in `data/life_history_timing.csv` (BULK and MORR incubation; BULK BT migration and spawning) is stated exactly by any source in the store.
   → reworded: "As of #19's search (2026-09-29, not repeated), no source in the store stated exactly any of the six unsourced CH/BT windows in `data/life_history_timing.csv` (BULK and MORR incubation; BULK BT migration and spawning)."
 - Old: The pieces that are stated, mostly start dates, are timing rows in the evidence table.
-  → reworded: "The stated pieces, mostly start dates, are timing rows in the evidence table."
+  → reworded: "The stated pieces, mostly start dates, are timing evidence rows."
 - Old: The BULK coho migration row's key was a truncation of `officeofthewetsuweten2013WetsuwetenTitle`, which p. 24 supports ("early to mid-August").
   → removed (b): that row's `note` in `data/life_history_timing.csv`
 ### How a quote is verified
