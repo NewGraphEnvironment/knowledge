@@ -44,7 +44,7 @@ None.
 | 83 | #568 | 102: the published files read at their new address | #568 | — | sonnet: a mechanical change over named files, with a checksum as its proof |
 
 **Why 101:** the register proposes 15 %, and `link`'s `default` has held 13.49 % since 0.128.0. #491's instructions for the next full
-retune also name 15 %, and `link`'s runs for that retune start once its update to the latest fresh has merged (read 2026-12-31). From 13.49 % the saved tables pick MAD ≥ 0.35 m³/s
+retune also name 15 %, and `link`'s runs for that retune can start at any time (its last prerequisite merged 2026-12-31, 19:15 UTC). From 13.49 % the saved tables pick MAD ≥ 0.35 m³/s
 and 13.49 % on both networks (tried 2026-12-31).
 
 **Why 102:** the new address serves the same bytes (six public files compared, 2026-12-31) and refuses private ones, and readers of
@@ -59,7 +59,7 @@ which has a gate.
 2. **#426, the tuning pages track's next page (coho rearing):** the figures (move 44) and then the data bundles (move 49) wait on
    that track's last page.
 3. **#558's first question, on the access track:** whether its gate rides the retune (move 65) or follows it has to be answered
-   before that move's evidence build, and `link`'s runs for it are cleared to start once its update to the latest fresh has merged.
+   before that move's evidence build, and `link`'s runs for it can start at any time (its last prerequisite merged 2026-12-31, 19:15 UTC).
 
 No issue names a failure that has happened again.
 
@@ -67,8 +67,8 @@ No issue names a failure that has happened again.
 
 - **Move 11:** the owner's word (parked 2026-09-04; the row has waited since 2026-11-09). Left alone.
 - **Move 44:** #429 is open; waiting since 2026-12-17.
-- **Move 65:** since 2026-12-21. `link`'s move for the province-wide builds was claimed there on 2026-12-31 (UTC); its runs start
-  once its update to the latest fresh has merged. #162 is open.
+- **Move 65:** since 2026-12-21. `link`'s move for the province-wide builds was claimed there on 2026-12-31 (UTC); its last
+  prerequisite, the update to the latest fresh, merged at 19:15 UTC that day, and the builds had not been made then. #162 is open.
 - **Move 49:** open, behind moves 44 and 65.
 - **Single #239:** the database holding the published build still holds wet's load of 2026-10-24 and has no `discharge.wet_load`
   (read 2026-12-31).
@@ -118,8 +118,8 @@ cutthroat `_tuned` files by #426 to #429. Three need an issue (no open or closed
 > The research-file check reads 4,050 prose words against 3,000 (2026-12-31), since #564 added cutthroat and bull trout. Revise each
 > statement in place and delete what a later finding replaced. One is out of date: `link` 0.129.0 cleared the 40 m³/s limit on
 > westslope cutthroat rearing in `default` and `default_tuned`, where the answer's text and table, "Where the limits come from",
-> "What we recommend" and the file's row in `research/README.md` treat it as standing. #558's body says the same in its last
-> paragraph, and is corrected with it.
+> "What we recommend" and the file's row in `research/README.md` treat it as standing. The bodies of #558, #491 and #301 say the
+> same, and are corrected with it.
 >
 > - [ ] Under 3,000 words, with every number still traceable to its table or log
 > - [ ] The cutthroat limit described as `link` holds it now, with the version

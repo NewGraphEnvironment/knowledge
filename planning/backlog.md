@@ -352,8 +352,8 @@ closures
 rearing to 13.49 % from 0.128.0 and held 10.49 % at 0.127.0, while the baselines register still proposes 15 %; six public files
 of the `fresh-bc` bucket came back with the same bytes and ETags at the new address, and two private ones were refused at both ·
 the waits: move 44's is not met (#429 open), nor move 65's (link's move for the province-wide builds was claimed there on
-2026-12-31, and its runs start once link's update to the latest fresh has merged; #162 is open), nor move 11's (the owner's
-word); the database holding the published build still has no `discharge.wet_load`, so the single #239 still waits · no move was
+2026-12-31, its last prerequisite merged the same day, and the builds had not been made when this was read; #162 is open), nor
+move 11's (the owner's word); the database holding the published build still has no `discharge.wet_load`, so the single #239 still waits · no move was
 claimed and no pull request open when the list was read ·
 link's open work on the two subjects (its province-wide move, and nothing beyond it on bull trout's gradient; searched
 `repo:NewGraphEnvironment/link is:open province-wide` and `bull trout gradient`) · the research-file check, which flagged eight

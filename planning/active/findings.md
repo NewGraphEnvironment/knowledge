@@ -44,7 +44,7 @@ Start it with `/planning-init <this issue> park review`.
 | the retune reads its start from `link`'s `default` | `scripts/0320-tune-run.R:359`: the register is read only under `START=register`, DEV only |
 | three tuning pages keep the old address in their provenance lines | a search of `research/tuning/` |
 | `research/large_rivers.md` treats cutthroat's 40 m³/s as standing | its answer table and "Where the limits come from"; `link` holds 9999 at 0.129.2 and 40 at 0.121.0 |
-| `link`'s province-wide move is claimed; its runs start once its update to the latest fresh has merged | its umbrella's label, last comment and Decisions of 2026-12-31; that update's issue is open |
+| `link`'s province-wide move is claimed; its last prerequisite, the update to the latest fresh, merged 2026-12-31 at 19:15 UTC (after the park) | its umbrella's label and Decisions of 2026-12-31; `link` PR 733, merged |
 | the database has no `discharge.wet_load` | a read of the database holding the published build; its table comment names the build of 2026-10-24 |
 
 ## Checks run on the draft
