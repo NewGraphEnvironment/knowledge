@@ -20,7 +20,7 @@ each with its reason:
   moves can start now.
 - **#571's own question stays with its plan:** how the register records a value that rests on professional judgement. It changes a
   column that `link`'s notes quote, so it is the owner's, and it is written as batch 101's gate.
-- **#568 takes two places its body does not name:** the flow figure inside the methodology bundle, and the address in three
+- **#568 takes two places its body did not name before this pass:** the flow figure inside the methodology bundle, and the address in three
   bibliographies, which come from the group library.
 - **The provenance note is not uploaded by #568's move.** Its script uploads it with the tables, so it goes up with the next
   publication (move 65). The old address keeps working until then and after.
@@ -108,7 +108,7 @@ pass files nothing for them.
 ### Research issues, filed on the go and placed by the next pass
 
 Eight files are flagged. Five are carried: `research/field_gradient.md` by #329, and the coho, grayling, steelhead and westslope
-cutthroat `_tuned` files by #426 to #429. Three need an issue (no open or closed issue has them in its title):
+cutthroat `_tuned` files by #426 to #429. Three needed an issue (none had them in its title at planning), filed on the go as #573, #574 and #575:
 
 **1. `research/large_rivers.md`: consolidate under the length limit**
 
@@ -184,7 +184,7 @@ public repo: the file and the issue bodies will be scanned before writing.
 
 ## Phase 2: Review and land
 
-- [ ] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's
+- [x] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's
   re-read with `MODE=round`, applying each new line before the round reads
 - [ ] Step 8 on this branch, never the default branch, with the re-read in `MODE=push` before each push
 - [ ] `/planning-archive`, then `/gh-pr-push`, with the push re-read between them over the archived `findings.md`; the PR body
@@ -192,9 +192,9 @@ public repo: the file and the issue bodies will be scanned before writing.
 
 ## Validation
 
-- [ ] Coverage check: every issue of the frozen set is placed
-- [ ] Every open move ticks cleanly on a copy
-- [ ] `/code-check` clean over the branch with `/code-check branch`
+- [x] Coverage check: every issue of the frozen set is placed
+- [x] Every open move ticks cleanly on a copy
+- [x] `/code-check` clean over the branch with `/code-check branch`
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 

@@ -17,6 +17,9 @@
 - Filed #573, #574 and #575 for the three research files; the next pass places them
 - Bodies edited: #571, #568, #491, #464; `umbrellacheck` prints nothing for moves 82 and 83
 
+- Phase 2: three `/code-check branch` rounds. Round 1 found two stale statements (fixed in 3002b0bd), round 2 was clean with one
+  stale clause reworded (fbaf8c5a), round 3 was clean. No round found a defect inside an earlier fix
+
 ### Resume
 
 ```
