@@ -32,14 +32,15 @@ closures
 rearing to 13.49 % from 0.128.0 and held 10.49 % at 0.127.0, while the baselines register still proposes 15 %; six public files
 of the `fresh-bc` bucket came back with the same bytes and ETags at the new address, and two private ones were refused at both ·
 the waits: move 44's is not met (#429 open), nor move 65's (link's move for the province-wide builds was claimed there on
-2026-12-31, and its runs start once link's update to the latest fresh has merged; #162 is open), nor move 11's (the owner's word); the database holding the published build still has no
-`discharge.wet_load`, so the single #239 still waits · no move was claimed and no pull request open when the list was read ·
+2026-12-31, and its runs start once link's update to the latest fresh has merged; #162 is open), nor move 11's (the owner's
+word); the database holding the published build still has no `discharge.wet_load`, so the single #239 still waits · no move was
+claimed and no pull request open when the list was read ·
 link's open work on the two subjects (its province-wide move, and nothing beyond it on bull trout's gradient; searched
 `repo:NewGraphEnvironment/link is:open province-wide` and `bull trout gradient`) · the research-file check, which flagged eight
 files: five carried (`research/field_gradient.md` by #329, and the coho, grayling, steelhead and westslope cutthroat `_tuned`
-files by #426 to #429) and three for which this pass files an issue the next one places, `research/large_rivers.md` for length,
-and `research/run_archive.md` and `research/zotero_database.md` for age · the pass's own issue, #572 · moves 82 and 83; no
-closures
+files by #426 to #429) and three for which this pass filed an issue the next one places, `research/large_rivers.md` for length
+(#573), and `research/run_archive.md` (#574) and `research/zotero_database.md` (#575) for age · the pass's own issue, #572 ·
+moves 82 and 83; no closures
 """)
 
 # Anchored on the line below the table, which no tick changes.

@@ -8,6 +8,15 @@
 - Plan review: no blocker; its findings folded into the plan and the draft (`review-plan.md`)
 - Next: parked 2026-12-31; paste the block under ### Resume into a fresh session
 
+### Resumed 2026-12-31, 19:09 UTC
+
+- `main` had not moved since the park, and no issue had closed, been filed or been edited: the plan stood as written
+- Read again at the go: #429 and #162 open; `link`'s province-wide move still claimed and its fresh update still open;
+  `link`'s `default` holds 0.1349 for bull trout rearing and `default_tuned` 0.1049
+- Phase 1 done: the pass written to `planning/backlog.md`; coverage, tick, lanes, model and scan clean
+- Filed #573, #574 and #575 for the three research files; the next pass places them
+- Bodies edited: #571, #568, #491, #464; `umbrellacheck` prints nothing for moves 82 and 83
+
 ### Resume
 
 ```

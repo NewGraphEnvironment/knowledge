@@ -162,20 +162,20 @@ public repo: the file and the issue bodies will be scanned before writing.
 
 ## Phase 1: Write the pass
 
-- [ ] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there
-- [ ] `/backlog-sweep` step 0 again; write `findings.md`'s `## Frozen set` to the git directory's frozen list every time,
+- [x] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there
+- [x] `/backlog-sweep` step 0 again; write `findings.md`'s `## Frozen set` to the git directory's frozen list every time,
   replacing whatever is there, and refuse when that section is missing or empty
-- [ ] `/backlog-sweep` step 5, with this issue exempt (572): `planning/active/backlog_edits.py` makes the draft from `main`'s
+- [x] `/backlog-sweep` step 5, with this issue exempt (572): `planning/active/backlog_edits.py` makes the draft from `main`'s
   file. Apply each line the go prints as step 5 says, and read again what the pass states as of its date (#429, #162, `link`'s
   province-wide move and the fresh update its runs wait for, `link`'s `default` for bull trout). Make each fix in `backlog_edits.py`, not in the draft. Then the draft is
   the file, and the coverage check passes
-- [ ] Step 6: the scan over the file. No umbrella body is drafted (`UMBRELLAS=0`). The three research issues' bodies are scanned
+- [x] Step 6: the scan over the file. No umbrella body is drafted (`UMBRELLAS=0`). The three research issues' bodies are scanned
   the same way before they are filed
-- [ ] Step 7: file the three research issues, after a search for a duplicate; the pass does not place them. No closure to comment.
+- [x] Step 7: file the three research issues, after a search for a duplicate; the pass does not place them. No closure to comment.
   The tick check on a copy, the lanes check, the model check
-- [ ] Step 7's body block for moves 82 and 83. Their bodies are the issues' own and hold no batch section: where the block would
+- [x] Step 7's body block for moves 82 and 83. Their bodies are the issues' own and hold no batch section: where the block would
   add one, or reports text it would lose, leave the body and edit it as the next task says
-- [ ] Edit these issue bodies, each scanned first:
+- [x] Edit these issue bodies, each scanned first:
   - #571: the move that carries it and how to start it; its gate; the pick from 13.49 %, with the date it was read
   - #568: the move that carries it and how to start it; the two places batch 102 adds; that the provenance note goes up with move 65
   - #491: under "Bull trout rearing's start", one dated line: `link`'s `default` has held 13.49 % (0.1349) since 0.128.0, not
