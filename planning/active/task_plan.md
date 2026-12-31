@@ -36,13 +36,13 @@ and revised them the same day after the Plan review (`review-plan.md`). None cha
 
 ## Phase 1: Guard and ledger
 
-- [ ] Write a throwaway guard in the scratch folder (not committed). It compares the file as edited with the file
+- [x] Write a throwaway guard in the scratch folder (not committed). It compares the file as edited with the file
   at `1e257507`, never at `HEAD`, which holds the edits once a phase is committed. It prints numeric tokens added and
   removed as multisets (digits with `,` `.` `%`, en-dash ranges, hex ids), evidence data rows cited, `#N`
   references, tracked paths, quoted strings, the heading list, and prose words per section and in total
-- [ ] Record the baseline in `findings.md`: 3,832 words (header and scope 349, thresholds 91, values 140, chinook
+- [x] Record the baseline in `findings.md`: 3,832 words (header and scope 349, thresholds 91, values 140, chinook
   1,249, bull trout rearing 1,436, bull trout literature 299, corrections 86, timing 62, quote check 120)
-- [ ] `git grep -n habitat_literature` outside `planning/archive/` and `scripts/logs/`, and record what each citer
+- [x] `git grep -n habitat_literature` outside `planning/archive/` and `scripts/logs/`, and record what each citer
   takes: `inst/method/baselines.csv` (chinook's 4 m spawning width as a discharge surrogate),
   `research/access_gradients.md` (the quoted sentence), `research/baseline_anchoring.md` (both baseline headings),
   `research/bt_spawning.md` (Bustard and Schell 2002, 1 to 4 %), `research/bull_trout_redds.md` (the bull trout
