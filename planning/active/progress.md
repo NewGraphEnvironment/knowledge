@@ -115,3 +115,5 @@ mandate; the merge stays with me.
   against the file by script (108 entries, none missing).
 - Round 3 (`review-round3.md`), an enumeration of 85 new or changed sentences and cells and 64 removal entries: four
   findings, all fixed. Two sat inside the round-1 fix, so the changed items get one more enumeration.
+- Round 4 (`review-round4.md`), an enumeration of what round 3's fixes changed: one finding (a trim that read as the
+  floor holding under either flow model), fixed; round 5 reads that sentence.

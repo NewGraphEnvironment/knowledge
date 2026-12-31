@@ -77,8 +77,8 @@ chinook live (`biological`) or a screen for likely streams (`screening`).
 Only the rearing MAD changed; link's `default` holds 0.5 m³/s since 0.107.0, from this proposal
 (NewGraphEnvironment/link#588). Link writes a limit at the upper edge of its class, so 5 % is 5.49 %. Woll's juvenile
 tables, summer and winter, rate a mean annual flow under 0.5 m³/s as no rearing potential (rows 412, 417), for chinook
-nearly all stream-type (a year in fresh water). Woll's flows are a regional regression, not wet's model, so the floor
-carries across flow models (#137). Catch bears on it too, though no register row cites it: on FDIS visits, after effort,
+nearly all stream-type (a year in fresh water). Woll's flows are a regional regression, not wet's model, so the floor is
+carried across flow models (#137). Catch bears on it too, though no register row cites it: on FDIS visits, after effort,
 chinook were caught under 0.5 m³/s at 0.14 to 0.61 times the average size class's rate (`chinook_stream_size.md`, #52).
 
 **How the retune judged it.** The tuning scores every grid rule by how well it predicts chinook in groups it was not

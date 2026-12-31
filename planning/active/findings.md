@@ -141,7 +141,7 @@ listed are unchanged, bar Montgomery's (below).
 - Old: Woll's chinook are nearly all stream-type, spending a year in fresh water; 0.28 m³/s comes from a model of ocean-type fall-run chinook on the northern California coast.
   → reworded: "for chinook nearly all stream-type (a year in fresh water)"; where 0.28 comes from removed (b): the table above it (rows 118, 120) and the `rear_mad_min` row
 - Old: Woll's flows come from a regional regression on drainage area and precipitation, not from wet's model, so the floor is a value carried from one flow model to another (#137).
-  → reworded: "Woll's flows are a regional regression, not wet's model, so the floor carries across flow models (#137)."
+  → reworded: "Woll's flows are a regional regression, not wet's model, so the floor is carried across flow models (#137)."
 - Old: Where chinook were caught bears on it too, though no register row cites it: on FDIS visits, after effort, chinook were caught under 0.5 m³/s at 0.14 to 0.61 times the average size class's rate (`chinook_stream_size.md`, #52).
   → reworded: "Catch bears on it too, though no register row cites it: on FDIS visits, after effort, chinook were caught under 0.5 m³/s at 0.14 to 0.61 times the average size class's rate (`chinook_stream_size.md`, #52)."
 - Old: The tuning scores every rule on a grid by how well it predicts chinook in groups it was not fitted to (the score; lower is better).
