@@ -350,6 +350,14 @@ A report is reachable from more than one place; using only one axis misses repor
 - The ragnar stores live in `s3://fresh-bc/rag/` with a `log.json` provenance manifest;
   `.Rprofile` points `cred` at it. Pull: `Rscript -e 'cred::crd_store_connect("fraser", dir = "data/rag")'`
   (md5-verified against the manifest). Push: `ACTION=push STORE=fraser CONFIRM=TRUE Rscript scripts/0150-store.R`
+- **Pull with a profile that can only read the stores**, by setting `AWS_PROFILE` on the command:
+  `AWS_PROFILE=<read-only profile> Rscript -e 'cred::crd_store_connect("fraser", dir = "data/rag")'`, or
+  `AWS_PROFILE=<read-only profile> ACTION=query STORE=fraser QUERY="beaver dam culvert" VERIFY=TRUE Rscript scripts/0150-store.R`
+  (with no `QUERY` the store is pulled and the script then stops on the empty search). cred passes the profile to the AWS CLI
+  as `--profile`, which outranks access keys set in the environment, so none need unsetting. Without it the pull runs as the
+  default identity. A push needs an identity that can write.
+- **Offline, once a store is local**, pass both `verify = FALSE` and `check_model = FALSE` to `crd_store_connect()`:
+  `verify = FALSE` alone skips the bucket and still calls the store's embedding service
 - `ACTION=update` takes the same `COLLECTIONS` as the store's build line and calls cred's `crd_store_update()`: PDFs new or
   changed since the build are ingested, documents whose source no longer resolves (trashed, replaced, taken out of the
   collection) are dropped, the rest are kept without re-reading. Give the whole build list, or the documents of the
