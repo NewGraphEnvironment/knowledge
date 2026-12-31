@@ -1,3 +1,7 @@
+# knowledge (development version)
+
+* `research/modelled_discharge.md` is re-read against wet 0.17.3 and its published build of 2026-12-27, link 0.127.0 and fwapg, and now opens with which modelled flow to use: wet's published flow per stream segment, how good it is, and where it is another part of the river's (#554). No habitat definition, grade or code changes.
+
 # knowledge 0.24.5
 
 * `research/large_rivers.md` now says where young westslope cutthroat and bull trout are caught on the large rivers the review map draws (#564). Cutthroat were caught on 9 of the 28 electrofishing visits counted on the Elk River where it carries 45 to 55 m³/s, 5 of the 9 in the pond above Elko Dam and 4 at three places on the open river, and nearly all the fish measured were young. That contradicts, on one river, the 40 m³/s mean annual discharge at which `link` stops cutthroat rearing outside the review map; other rivers that size hardly test it. Bull trout have no upper limit: fish in their first year were caught on the Elk where it carries 32 to 45 m³/s and a few of 70 to 132 mm on the Pine, while reports put most of their young in smaller streams. `data/large_river_use.csv` gains both species, and its rows for chinook, coho and steelhead are unchanged. No published definition or grade changes.

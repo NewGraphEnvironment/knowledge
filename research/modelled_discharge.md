@@ -1,154 +1,188 @@
-# Modelled discharge in BC: wet's published flow per FWA segment, and what it is built from
+# Modelled discharge in BC: wet's published flow per FWA segment, and the products beside it
 
-**Verified:** 2026-10-27 for the first section, at the build the database holds; 2026-10-07 for the rest, bar the
-pointer to `window_low_flow.md` (2026-12-16) · **Issues:**
-#42, #227, #89, NewGraphEnvironment/fwapg#5, NewGraphEnvironment/fwapg#6, NewGraphEnvironment/link#331 · **Produced by:** the
-table comment and a count of `discharge.fwa_v1_segment_monthly` (build 2026-10-19T06:08:31Z from wet `94deeb5`, the
-wet#103 branch at 0.4.13, released as 0.4.14 at `42c3da7`), wet's `data/checks/pcic_routed_compare_20260717.txt` and `segment_output_20260717.txt` at that commit, and its
-`NEWS.md`; the first section's earlier reading was of wet `647767d` (v0.4.7) and build `acb820f`; before that, `fwapg/extras/discharge`
-(fwapg `fbcb0a3`), PCIC's public repos (`chyp`, `hydromosaic-db`, `hydromosaic-service`) and an API probe whose
-commands are at the end of this file.
+**Verified:** 2026-12-30: the statements about wet, link, fresh, fwapg and PCIC's published pages, against wet `v0.17.3`
+and its live build, link `v0.127.0`, fresh `v0.68.0` and fwapg `88b5536`; not re-run: the reads of PCIC's API, the
+Houston gauge check and the quoted PCIC update (all 2026-10-07; the update's host refused the fetch) · **Issues:** #554
+(this reading), #42, #227, #89, #541, NewGraphEnvironment/fwapg#5, NewGraphEnvironment/fwapg#6,
+NewGraphEnvironment/link#331 · **Produced by:** wet's `research/discharge_publish.md`, `monthly_error.md`,
+`water_balance_method.md`, `pcic_hydrology.md`, `pcic_channel_scale.md` and `fwapg_mad_method.md`, its `data/checks/`
+reports and vignette bundles, all at `v0.17.3`; the live manifest (built 2026-12-27); link's bundles at `v0.127.0`;
+fwapg's `extras/discharge/` and a count on a local fwapg; PCIC's public repos (`chyp`, `hydromosaic-db`,
+`hydromosaic-service`), its portal page and user guide for the channel-scale product (August 2026).
 
 ## Use this: wet's published flow per FWA segment
 
-**Which build.** The evidence #73 graded on (`scripts/0310`, 2026-10-22) read the build loaded on 2026-10-19 from wet
-`94deeb5`, and this section describes that build. wet has republished since: the live manifest read
-2026-10-20T18:40:10Z when the evidence was built and 2026-10-24T12:23:01Z on 2026-10-27, after wet 0.4.15 (monthly
-shares from donor gauges, wet#102), 0.4.16 (a daily product, wet#99) and later releases; the database still holds
-`94deeb5`. Read the table comment
-(`obj_description('discharge.fwa_v1_segment_monthly'::regclass)`) before comparing two runs.
+For flow on an FWA segment, take wet's `pick`: a 1981–2010 mean, monthly and annual, from PCIC's routed flow, or from
+wet's water balance where there is no routed flow or it is far below the balance's (rule below). At wet's 315
+calibration gauges its annual flow is off by 23 % on average (14 % at the median), though routed scores may be partly in
+sample. It is natural flow (no dam or water use is modelled) in normal years, and on some segments routed flow is still
+the river's further down.
 
-wet publishes mean monthly and annual flow for every FWA segment at `s3://fresh-bc/discharge/fwa/v1/`. The
-bucket allows reads but no listing, so start from `manifest.json` (`wet_catalog()`); 67 parquet parts,
-Hive-partitioned by `scenario`, `forcing` and `source`. `segment_monthly` holds
-`linear_feature_id, month, runoff_mm, q_m3s, coverage, source, period, pick`: month 0 is the annual mean,
-1–12 the calendar months. Read it with `wet_segment_monthly()`, or load it to Postgres as
-`discharge.fwa_v1_segment_monthly` with `wet_db_load()`.
+**Which build.** This section describes the build of 2026-12-27T06:10:50Z (wet `79ce4296`), read 2026-12-30. The
+habitat thresholds and grades published here were made on the build of 2026-10-24T12:23:01Z (wet `b4bbc50`,
+`data/tune/*_grades_record.csv`), which wet has since overwritten; the upper Bulkley low-flow flags are on the
+2026-12-27 build (`segment_low_flow.md`). Before comparing two runs, read which build each read: `discharge.wet_load`
+(wet 0.4.36 and later) or `obj_description('discharge.fwa_v1_segment_monthly'::regclass)`.
+
+**What is published,** at `s3://fresh-bc/discharge/fwa/v1/`. The bucket allows reads but no listing, so start from
+`manifest.json` (`wet_catalog()`). The historical scenario is in 512 parquet parts, Hive-partitioned by `scenario`,
+`forcing` and `source`, in three datasets: `segment_monthly`, `watershed_monthly` and `segment_daily`.
+`segment_monthly` holds `linear_feature_id, watershed_group_code, month, runoff_mm, q_m3s, coverage, area_source,
+period, pick`: month 0 is the annual mean, 1–12 the calendar months. Read it with `wet_segment_monthly()`, or load it
+to Postgres as `discharge.fwa_v1_segment_monthly` with `wet_db_load()`. A table loaded from an earlier build has no
+`area_source` column and is refused until dropped.
 
 **Two sources, each kept where it exists:**
-- `pcic_routed`, 1981–2010 (1951–2012 before wet#103): PCIC's VIC-GL runoff routed by Raven on PCIC's own network (the hydromosaic
-  section below), placed on FWA segments by NewGraphEnvironment/fwapg#6. Month 0 is the plain mean of the 12
-  months.
-- `wet_balance`, 1981–2010: wet's open water balance, province-wide, Liard included. Annual flow is climr
-  precipitation less CGIAR evapotranspiration (floored by Fu–Budyko, adjusted by hydrologic zone), fitted at
-  315 HYDAT gauges. Its months are shares of the annual volume, modelled from monthly climate, elevation,
-  location and two ERA5-Land snow terms (wet#16, wet#77).
+- `pcic_routed`: PCIC's VIC-GL runoff routed by Raven on PCIC's own network (the hydromosaic section below), placed on
+  FWA segments by NewGraphEnvironment/fwapg#6. Month 0 is the plain mean of the 12 months.
+- `wet_balance`: wet's open water balance, province-wide, Liard included. Annual flow is climr precipitation less CGIAR
+  evapotranspiration (floored by Fu–Budyko) with an adjustment by hydrologic zone (none where a zone has fewer than 8
+  dominant gauges), blended across zone lines, fitted at the 315 gauges. Each month's share of the year is the weighted
+  mean of the observed shares at the five most similar calibration gauges (elevation, location, snowmelt timing and
+  snowpack).
 
-**`pick` is the default, chosen once per segment on annual flow.** Routed PCIC, unless its annual flow is
-under 0.2 of the balance's on a segment that lies on its own watershed's line; otherwise whichever exists.
-Routed on 3,154,131 segments, the balance on 1,378,712 (222,906 of them where routed is under the cut) (all of the Liard, and most of the Nechako Reservoir
-groups, where PCIC's outlets are unplaced: NewGraphEnvironment/fwapg#24), neither on 374,598, almost all of
-them segments with no row in `fwa_streams_watersheds_lut` (369,217).
+**`pick` is the default, chosen once per segment on annual flow.** Routed PCIC, unless its annual flow is under 0.2 of
+the balance's at the outlet of the segment's watershed polygon; otherwise whichever exists. A segment off its
+watershed's own line (a side channel, say) keeps routed. It is routed on 3,219,925 segments and the balance on
+1,312,918 (157,112 of them where routed is under the cut). No value exists on 374,598 segments, 369,217 of them with
+no row in `fwa_streams_watersheds_lut`.
 
-**How good it is, at wet's calibration gauges:**
-- Annual, at the 290 of 315 gauges routed flow reaches: mean absolute error 24.2 % for routed, 27.6 % for
-  the balance scored held out (medians 13.1 and 18.0 %), 23.0 % for `pick`. The balance is weakest on small
-  basins, at headwaters, at lake outlets and in the dry interior (hydrologic zones 15, 17, 23, 24).
-- Monthly, the two fail differently. The balance reads high in April and May (median 7–11 %), within ±5 % in
-  the other months, and flattens the freshet: at Buck Creek (08EE013) its highest month is under half the
-  gauge's. Where routed flow does not reach, mostly the Liard, it reads low in winter. Routed PCIC reads low in
-  spring and high in summer: on matching periods, 11.5 % low in March–April and 15.8 % high in July–August (wet
-  0.4.14's NEWS; about 20 % and 19 % on the 1951–2012 run), so the period explains part of the shape and PCIC's
-  model the rest (wet#67).
+**Routed flow is not yet at the segment everywhere.** On 53,833 main-flow segments, the watershed polygon the Atlas
+gives the segment is coded further down the river. The balance is scaled to the segment there (`area_source` reads
+`mainflow_tree`); routed rows are not, except where the segment holds one of PCIC's outlets, so they read the river
+further down, and `pick` is routed on 33,314 of those segments. wet's open work (NewGraphEnvironment/wet#387, after
+fwapg#68) can move routed figures on these segments again.
 
-**Flow in a life-stage window.** `wet_flow_window()` gives a window's mean from the monthly values, each day
-taking its month's mean (`basis = "monthly"`). wet's monthly-flow article does this for the upper Bulkley
-Chinook windows, read from this repo's `life_history_timing.csv` (BULK rows at a pinned commit), at 08EE013
-and 08EE003. Against the gauges' daily records the approximation is within 5 % except in fry migration
-(Jul 15 – Sep 7), up to 27 % off, because the second half of July runs well below July's mean; even there
-both sources miss by more. A 7-day minimum per segment needs daily flow, which neither source publishes yet
-(wet#70; the routed side is NewGraphEnvironment/fwapg#25).
+**Off the main line it can be another line's flow.** A side channel or connector off its watershed polygon's line is not
+adjusted. Its balance is another line's flow (`pick` only where routed has none), and on 72,242 such segments the routed
+rows rest on another line's area and carry no `runoff_mm`.
 
-**These are normal-year flows.** Both sources are 30-year climatologies, so no single dry year is in them,
-and the Houston check below (the model 2–3× high in drought Septembers) is a property of PCIC's year-by-year
-series, not of the published means. How far a dry year falls below normal comes from gauges: wet's station
-path (`wet_station_daily()`, `wet_window_stats(stats = c("mean", "min7"))`, departures through cd). At
-08EE013 and 08EE003 the Chinook spawning window (1 Aug – 15 Sep) was 58–82 % below its 1981–2010 mean in
-every year 2023–2026, and the 7-day minima 51–88 % below (wet's `research/station_flow_departure.md`).
-Monthly bias by region and season is wet#6. `window_low_flow.md` (#227) reads every window of the timing table at
-every natural gauge around BULK, MORR, UFRA and COTR: in a dry year (one in ten) a window keeps 46 to 84 % of its
-normal mean, and its lowest week 42 to 68 % of the normal lowest week (the median over the gauges in each group's
-box), with small streams falling much further.
+**How good it is,** on the fit of 20260717, the balance scored held out:
+- **Annual,** mean absolute error (median). At the 290 gauges routed flow reaches: routed 23.1 % (13.1), balance 27.6 %
+  (17.9), `pick` 23.0 % (13.1). At all 315: `pick` 23.2 %, balance 27.5 % (18.0). The comparison is not like for like:
+  PCIC calibrated at gauges it does not publish, so routed scores may be partly in sample, while the balance's are out
+  of sample.
+- **Where the balance is weak.** Basins under 100 km² (40.4 %, 84 gauges), headwaters (30.6 %, against 17.8 % nested)
+  and the dry interior, zones 15, 17, 23 and 24 (43.5 %). Routed is as weak under 100 km² (39.2 %, 80 gauges). Lake
+  outlets are no worse on annual error (22.4 % against 27.8 %) but worse on monthly shape.
+- **Months.** Routed PCIC is low in spring and high in late summer: at 283 shared gauges, median error −12 % in
+  March–April and +17 % in July–August. With the years matched (wet#103), what remains is PCIC's own outflow (wet#67).
+  The balance's median monthly error over those gauges is within 5 % except in April (+8 %) and May (+6 %), but in any
+  month only 34 to 50 % of them are within ±20 %. It flattens some freshets badly: held out at Buck Creek (08EE013), its
+  highest month is 50 mm against the gauge's 104. A segment at a calibration gauge borrows that gauge's own shares and
+  does not show this.
+- **Winter where routed does not reach.** Routed flow is absent at 25 of the 315 gauges. At the 19 of them in the Liard
+  (10A–10C), held out, the balance's January to March median error is −0.7 to −2.2 % by month. Single gauges are often
+  far off (median absolute error about 38 %), and summed over the 19 the runoff depth is 11 to 13 % low (summed flow 3
+  to 5 % low).
+- By region and season: wet's `monthly_error.md`.
 
-**Who reads it.** This repo's evidence, grades and comparison read its `pick` (`knw_link_flow()`, `knw_link_segments()`,
-`knw_compare_rules()`). link reads it only for a bundle that sets `discharge_source: wet` (NewGraphEnvironment/link#331):
-`default_tuned` does; `default` sets none, so it reads fwapg's older annual table (next section), and the province-wide
-`default` run's flow flags were made on those flows.
+**Flow in a life-stage window.** `wet_flow_window()` gives a window's mean from daily or monthly means; from monthly
+means, each day takes its month's mean. wet's article `segment-discharge` does this for upper Bulkley chinook windows
+(from `life_history_timing.csv`) at Buck Creek (08EE013) and the Bulkley near Houston (08EE003). Against the gauges' own
+daily records the shortcut is within 5 % except in fry migration (15 Jul – 7 Sep), where it reads up to 27 % high,
+because late July runs well below July's mean. In that window at Buck Creek the published values (not held-out scores)
+are 7 % (routed) and 13 % (balance) under the gauge read from daily flow, and 39 % and 10 % over it read from monthly.
+Buck Creek was used in the fit and Houston was not; at Houston the balance reads several times the gauge in late summer.
 
-## Where the flows come from
+**Daily flow.** `segment_daily` holds a day-of-year mean for both sources (`wet_segment_daily()`). It is an average
+year, so its lowest week is not a normal year's lowest week, and no single dry year can be read from it. fwapg builds
+routed days year by year for PCIC's sub-basins (fwapg#42), and `wet_routed_years()` routes them to segments, given
+fwapg's `pcic.segment_weights`. PCIC's own year-to-year departures did much worse at gauges than departures carried from
+donor gauges (median held-out NSE 0.48 against 0.67 or more, wet#122).
 
-Two older modelled-flow products sit under this. Both start from PCIC's VIC-GL runoff. They differ in how
-runoff becomes flow on a stream, and in whether that stream is the FWA.
+**These are normal-year flows.** How far a dry year falls is better read from gauges. At 08EE013 and 08EE003 the chinook
+spawning window (1 Aug – 15 Sep) was 58 to 82 % below its 1981–2010 mean in every year 2023–2026, and its 7-day minimum
+52 to 86 % below (wet's `station_departure_report.txt`; 2025 and 2026 are provisional, and Houston's normal has 18
+years). `window_low_flow.md` (#227) reads every window of the timing table at the natural gauges around BULK, MORR, UFRA
+and COTR: in a dry year (one in ten) a window keeps 46 to 84 % of its normal mean, and its lowest week 42 to 68 % of the
+normal lowest week (the median over the gauges in each group's box), with small streams falling much further.
 
-**What the .nc files hold.** The format is the same; the arrays are not.
+**Who reads it.**
+- **This repo:** `knw_link_flow()`, `knw_link_segments()`, `knw_compare_rules()` and the walks read `pick` from
+  `discharge.fwa_v1_segment_monthly`; the window functions and the low-flow flags read a window's mean. It also reads
+  fwapg's annual table: `mad_m3s` in the FDIS site table (`fdis_sites`, published in `knowledge/fdis/v3`) and in the
+  parameter-set scoring (`data-raw/parameter_sets_score.R`, `parameter_sets_spawn_score.R`) is fwapg's.
+- **link** (`v0.127.0`): `default_mad`, `default_minimal_mad` and `default_tuned`, with the three bundles that extend
+  `default_tuned`, set `discharge_source: wet` and size streams by mean annual discharge (`mad`). `default` and
+  `bcfishpass` size every group they list by channel width, so flow decides none of their habitat flags. A bundle that
+  sets no source reads fwapg's annual table.
+- **fresh** (`v0.68.0`): `frs_network_segment()` joins `mad_m3s` from fwapg's annual table.
+
+## fwapg's annual MAD and PCIC's routed flows
+
+Two older modelled-flow products start from PCIC's VIC-GL runoff. fwapg's annual MAD is not an input to wet's published
+flow; PCIC's routed flow is what wet publishes as `pcic_routed`. They differ in how runoff becomes flow, and
+in whether the stream is the FWA.
+
+**What the .nc files hold.**
 - **Gridded VIC-GL** (`allwsbc.*.RUNOFF.nc`, `BASEFLOW.nc`): time × lat × lon, 1/16° cells (~28 km² at 54° N).
-  Each value is runoff **depth in mm** leaving that cell's land surface that day. VIC has no rivers, so a
-  cell's value is not the flow of the river crossing it. Someone has to gather it from everything upstream:
-  fwapg does that on the FWA; PCIC uses RVIC on the grid, or Raven on sub-basins.
-- **Hydromosaic** (served by the API): outlet (`nbasins`) × time, with no lat/lon. Each value is already
-  **flow in m³/s** at a sub-basin outlet, routed by Raven. Where each outlet sits is kept in the separate
-  network files.
+  Each value is runoff **depth in mm** leaving that cell's land surface that day. VIC has no rivers, so a cell's value
+  is not the flow of the river crossing it. Someone has to gather it from everything upstream: fwapg does that on the
+  FWA; PCIC uses RVIC on the grid, or Raven on sub-basins.
+- **Hydromosaic** (served by the API): outlet (`nbasins`) × time, with no lat/lon. Each value is already **flow in
+  m³/s** at a sub-basin outlet, routed by Raven. Where each outlet sits is kept in the separate network files.
 
 ## fwapg: VIC-GL runoff accumulated on the FWA
 
-`fwa_stream_networks_discharge` (`mad_mm`, `mad_m3s` per `linear_feature_id`) is the MAD that bcfishpass
-thresholds Chinook on (`load_habitat_linear_ch.sql`). `extras/discharge/discharge.sh` builds it:
+`fwa_stream_networks_discharge` (`mad_mm`, `mad_m3s` per `linear_feature_id`) is the mean annual discharge (MAD) that
+bcfishpass thresholds chinook on in the groups its method table sets to `mad`. `extras/discharge/discharge.sh` builds
+it:
 
-1. It downloads PCIC's gridded VIC-GL `BASEFLOW` and `RUNOFF` (`allwsbc.TPS_gridded_obs_init.1945to2099`,
-   about 1/16°), daily, for index slice `[13149:24105]`: 1981-01-01 to 2010-12-31.
-2. `cdo yearsum` then `timmean`: mean annual mm per grid cell, baseflow plus runoff. **The monthly signal is
-   discarded here.**
-3. It samples that raster at the **centroid** of each FWA fundamental watershed (`ST_Value`), a point sample
-   rather than an area overlay.
+1. It downloads PCIC's gridded VIC-GL `BASEFLOW` and `RUNOFF` (`allwsbc.TPS_gridded_obs_init.1945to2099`, about
+   1/16°), daily, for index slice `[13149:24105]`: 1981-01-01 to 2010-12-31. As written it asks PCIC's old host without
+   following the redirect, so today it would save the redirect page.
+2. `cdo yearsum` then `timmean`: mean annual mm per grid cell, baseflow plus runoff. **The monthly signal is discarded
+   here.**
+3. It samples that raster at the **centroid** of each FWA fundamental watershed (`ST_Value`), a point sample rather
+   than an area overlay.
 4. For each fundamental watershed, it takes the area-weighted mean mm over every FWA watershed upstream
-   (`FWA_Upstream` on the watershed codes), times the upstream area, giving m³/s. This is accumulation, not
-   routing: no travel time, no lake storage. That costs nothing for an annual mean.
-5. It skips watersheds along rivers of stream order 8 or more, so the largest mainstems have no MAD. The
-   reason was processing time: each mainstem watershed sums a very large upstream set. The code comment gives
-   both reasons, "we do not generally care about the discharge of these large rivers and modelling their
-   discharge can be very slow (so many records upstream)".
+   (`FWA_Upstream` on the watershed codes), times the upstream area, giving m³/s. This is accumulation, not routing: no
+   travel time, no lake storage. That costs nothing for an annual mean.
+5. It skips watersheds along rivers of stream order 8 or more, so the largest mainstems have no MAD. The code comment:
+   "we do not generally care about the discharge of these large rivers", and modelling them is slow.
 6. It copies each value to streams through `fwa_streams_watersheds_lut`.
 
-It covers the watershed groups whose FWA watershed codes fall under `100`, `200` or `300`, which together
-are the Fraser, Peace and Columbia, because the gridded product covers only those basins. So **fwapg's MAD is fully tied to the
-FWA**, and its method is public. PCIC supplies only a gridded runoff field.
-Counted on the database's copy of the table (2026-10-27): none of the 87,492 order-5+ lines outside those basins
-carries a MAD, and only 69 of the 14,957 order-8+ lines inside them do.
+It covers the watershed groups whose FWA watershed codes fall under `100`, `200` or `300` (the Fraser, Mackenzie and
+Columbia), for the basins the gridded product covers: the Fraser, Peace and Columbia. So **fwapg's MAD is fully tied to
+the FWA**, and its method is public. PCIC supplies only a gridded runoff field. Counted on a local fwapg's copy of the
+table (2026-12-30), over every FWA stream line: none of the 99,808 lines of order 5 or more outside those three codes
+carries a MAD; inside them 128,482 of 188,849 do, and 79 of 18,796 of order 8 or more.
 
-A monthly version would change step 2 only: a monthly climatology (`cdo ymonmean` over monthly sums) instead
-of the annual mean, carried through the same accumulation. The limits stay the same: the same three basins,
-centroid sampling of ~30 km² cells, and no routing, which matters more month by month than for an annual
-mean, because lakes delay and flatten the hydrograph.
+A monthly version would change step 2, to a monthly climatology (`cdo ymonmean` over monthly sums), and step 4's
+conversion from mm to m³/s, which divides by the seconds in a year. The basins, the sampling and the lack of routing
+would stay, and lakes delay and flatten a monthly hydrograph.
 
 ## PCIC hydromosaic: VIC-GL runoff routed by Raven on its own network
 
-PCIC's newer chain (Feb 2026 update) feeds VIC-GL runoff to Raven's routing, on a "catchment discretization
-where the river network is represented as individual sub-basins with discrete stream channels". It produces
-streamflow, water temperature and dissolved-oxygen saturation. The portal is `chyp`
-(<https://beehive.pacificclimate.org/chyp/>).
+PCIC's newer chain feeds VIC-GL runoff to Raven's routing; its February 2026 update described a "catchment
+discretization where the river network is represented as individual sub-basins with discrete stream channels" (quoted
+2026-10-07). It produces streamflow, water temperature and dissolved-oxygen saturation, naturalized where flow is
+regulated. The portal is `chyp` (<https://services.pacificclimate.org/chyp>).
 
-- **Coverage.** `chyp`'s import loads river and lake GeoPackages for `Fraser`, `BC_Coast`, `Peace`,
-  `Columbia`, `Kettle` and `Okanagan`, in BC Albers. That is most of BC, with no Liard. The upper Bulkley is
-  present, so the Skeena is at least partly inside `BC_Coast`.
-- **Network.** About 48,000 river segments, 0.5–7 km long near Houston. Each carries only `subid`, `dowsubid`
-  and `uid`. Those are BasinMaker's routing-product field names, so it is probably a BasinMaker network. **It
-  is not the FWA:** there is no FWA key, name or drainage area on a segment. FWA appears in `chyp` only as a
-  name search against the BC Geographic Warehouse.
-- **What is not public.** How the network was built (DEM and hydrography inputs), the Raven configuration, and
-  how runoff cells map to sub-basins. The GeoPackages come from a `/data` mount outside the repo, and
-  `hydromosaic-db` says "geography and mapping are handled by a separate database".
-- **Series.** 51 per segment:
-  - streamflow, water temperature and dissolved-oxygen saturation;
-  - for each, 16 CMIP6 runs (8 models × SSP2-4.5 and SSP5-8.5) and one PNWNAmet run driven by observed
-    historical weather;
-  - daily, 1950–2100 (the PNWNAmet run 1950–2012).
-  - Day 1 is a start-up artefact (18.6 m³/s, then 5.8 on day 2 at segment 8007139). Drop at least 1950.
+- **Coverage.** `chyp`'s import loads river and lake GeoPackages for `Fraser`, `BC_Coast`, `Peace`, `Columbia`,
+  `Kettle` and `Okanagan`, in BC Albers. That is most of BC, with no Liard. The upper Bulkley is present, so the
+  Skeena is at least partly inside `BC_Coast`.
+- **Network.** About 48,000 river segments, 0.5–7 km long near Houston (2026-10-07). They are keyed on `subid` and
+  `dowsubid`, BasinMaker's routing-product field names, so it is probably a BasinMaker network. PCIC wrote (2026-07-20,
+  recorded in wet's `pcic_hydrology.md`) that it is based on the FWA, with differences that routing needs. A segment
+  carried no FWA key, name or drainage area (2026-10-07), so it is not the FWA's segmentation: fwapg's crosswalk places
+  its outlets on FWA segments. `chyp` itself uses the FWA only for its name search.
+- **What is not public.** How the network was built (DEM and hydrography inputs), the Raven configuration, and how
+  runoff cells map to sub-basins. The GeoPackages come from a `/data` mount outside the repo, and `hydromosaic-db` says
+  "geography and mapping are handled by a separate database".
+- **Series.** Streamflow, water temperature and dissolved-oxygen saturation, each for a PNWNAmet run driven by observed
+  weather and CMIP6 runs under SSP2-4.5 and SSP5-8.5 (daily, 1950–2100): 9 climate models, 8 at coast outlets, which
+  lack TaiESM1. So a Bulkley segment lists 51 series. The PNWNAmet series the API served began in 1950 (2026-10-07);
+  PCIC's user guide gives the run as 1945–2012.
+- Day 1 of the served series is a start-up artefact (18.6 m³/s, then 5.8 on day 2 at segment 8007139, 2026-10-07). Drop
+  at least 1950.
 
 ### Check against a gauge: Bulkley River near Houston (08EE003)
 
-The gauge (2,319 km² gross drainage) is 18 m from segment `8015011`. That segment's upstream network has 136
-sub-basins against 134 at `8007139` above Houston, so it does not include the Morice, which is consistent
-with the gauge's area. The table compares the PNWNAmet run with WSC monthly means, over 156 shared months
+Read 2026-10-07 and not re-run. The gauge (2,319 km² gross drainage) is 18 m from segment `8015011`. That segment's
+upstream network has 136 sub-basins against 134 at `8007139` above Houston, so it does not include the Morice, which is
+consistent with the gauge's area. The table compares the PNWNAmet run with WSC monthly means, over 156 shared months
 (1971–2012). Most gauge years are open-water only, so winter months have n = 3–5.
 
 | month | gauge m³/s | model m³/s | model / gauge | n |
@@ -162,43 +196,44 @@ with the gauge's area. The table compares the PNWNAmet run with WSC monthly mean
 | Oct | 4.1 | 5.4 | 1.34 | 17 |
 
 - Monthly r = 0.88; mean 19.8 (gauge) vs 20.0 (model) over the shared months.
-- **The model does not reproduce drought low flows.** In the 23 shared Septembers, the gauge mean was below
-  1 m³/s in 9 and the model in 3. The model ran 2–3× high in the driest years: 1991 gauge 0.37 vs model 1.31;
-  1992 gauge 0.46 vs model 4.32.
-- Gottesfeld & Rabnett 2007 (evidence data row 121) give 1 m³/s as the flow below which salmon migration is
-  often blocked in the upper Bulkley. Below that line, the model overstates the flow that matters.
+- **The model does not reproduce drought low flows.** In the 23 shared Septembers, the gauge mean was below 1 m³/s in 9
+  and the model in 3. In two of the driest the model ran far high: 1991 gauge 0.37 vs model 1.31 (3.5×); 1992 gauge
+  0.46 vs model 4.32 (9×).
+- Gottesfeld & Rabnett 2007 (evidence data row 121) give 1 m³/s as the flow below which salmon migration is often
+  blocked in the upper Bulkley. Below that line, the model overstates the flow that matters.
 - The cited flow needs by species and stage (#44) are in `flow_requirements.md`, with how each kind of row compares
   with these monthly flows.
-- Upper Bulkley Chinook (`life_history_timing.csv`, `BULK`) spawn 08-01 to 09-15, which is the annual flow
-  minimum. Monthly flow against life stage is computable from this source. Its dry years should not be
-  trusted without a gauge.
+- Upper Bulkley chinook (`life_history_timing.csv`, `BULK`) spawn 08-01 to 09-15, which holds the lowest month in this
+  table. This source's dry years should not be trusted without a gauge.
 
-One segment against one gauge, on monthly means only. Daily timing, water temperature and the CMIP6 runs
-were not checked. wet has since scored routed flow at 279 gauges and the balance at 315 (first section), so
-this check now stands only for what it says about dry years.
+One segment against one gauge, on monthly means only; daily timing was not checked. wet has since scored routed flow at
+290 calibration gauges (above) and read PCIC's water temperature and CMIP6 flow (`pcic_channel_scale.md`). So this check
+now stands only for what it says about dry years.
 
 ## Terms
 
-- PCIC posts no data terms on `chyp`, the hydromosaic API or the portal pages. The UVic "terms of use" footer
-  link is the university's generic website policy, with nothing on reusing data.
-- re3data lists PCIC's data portal under a Public Domain data license: "publicly available with an open
-  license" (<https://www.re3data.org/repository/r3d100014001>, checked 2026-10-07).
-- The data is provided "AS IS".
+- Every PCIC data portal page says the data are "subject to PCIC's terms of use" and provided "AS IS". That terms page
+  covers the website and states no data licence; the portal pages give a citation form (wet's `pcic_hydrology.md`,
+  "Terms", read 2026-11-25).
+- re3data lists PCIC's data portal under a Public Domain data license: "publicly available with an open license"
+  (<https://www.re3data.org/repository/r3d100014001>, read 2026-12-30).
 - The software (`chyp`, `hydromosaic-*`) is GPL-3.0.
-- Precedent: fwapg already redistributes a PCIC derivative. Its `fwa_stream_networks_discharge.csv.gz` on the
-  BC object store is built from PCIC's gridded runoff and names PCIC as the source.
-- Cite PCIC as the source of anything derived. Nothing found restricts it.
+- Precedent: fwapg already redistributes a PCIC derivative. Its `fwa_stream_networks_discharge.csv.gz` on the BC object
+  store is built from PCIC's gridded runoff and names PCIC as the source.
+- Cite PCIC as the source of anything derived. Nothing read here restricts publishing derived values.
 
 ## Using either one with FWA-based habitat
 
-As of 2026-10-15 the crosswalk this section called for is built: NewGraphEnvironment/fwapg#6 placed the
-hydromosaic outlets on FWA segments, and NewGraphEnvironment/fwapg PR #22 publishes the result to fresh-bc and
-loads it in `load.sh`. wet republishes it beside its own balance (first section). The fwapg annual table is
-unchanged and is still what link and fresh read until NewGraphEnvironment/link#331.
+The crosswalk is built: NewGraphEnvironment/fwapg#6 placed the hydromosaic outlets on FWA segments, and
+NewGraphEnvironment/fwapg PR #22 publishes the result to fresh-bc and loads it in `load.sh`. wet republishes it beside
+its own balance (first section). How fwapg shares flow along a river between outlets is still open (fwapg#68). fwapg's
+annual table is unchanged, and fresh and any link bundle without `discharge_source: wet` still read it.
 
-## Probe recipe
+## Probe record
 
-Base `https://beehive.pacificclimate.org`, no key, as of 2026-10-07.
+What was run on 2026-10-07, kept as the record and not as a way to pull data. `beehive.pacificclimate.org` disallows
+everything in its `robots.txt`, and `services.pacificclimate.org` disallows `/data/`, `/bbox-server`, `/hydromosaic` and
+other map, tile and API paths. Read wet's `pcic_hydrology.md`, "Access and robots.txt", before any request to PCIC.
 
 ```bash
 B=https://beehive.pacificclimate.org
@@ -210,15 +245,9 @@ curl -s "$B/hydromosaic/outlets/8015011/timeseries/2098588/data"      # PNWNAmet
 curl -s "https://api.weather.gc.ca/collections/hydrometric-monthly-mean/items?STATION_NUMBER=08EE003&limit=2000&f=json"
 ```
 
-**Bulk download (the way to pull many outlets):**
-- `POST $B/hydromosaic/bulk-downloads` with JSON
-  `{"subids": [...], "model": "PNWNAmet", "scenario": "historical", "variable": "streamflow", "format": "netcdf"}`.
-  The `format` field is required.
-- It returns one netCDF (outlet × time). 1,000 outlets took 29 s and came to 159 MB (2026-10-07).
-- All the subids in one request must come from one of PCIC's data files, or the request returns 422. The
-  first digit of the subid looks like the region; that is not confirmed.
-- `GET $B/hydromosaic/outlets` lists 68,716 outlets. That is more than the ~48,000 river segments in
-  `chyp`, so the list includes lakes.
-
-The CSV has a short `Attribute, Value` header, then `Time, streamflow (m**3 s**-1)`. Monthly means were the
-mean of daily values per calendar month, from 1952 on.
+- A bulk endpoint, `POST $B/hydromosaic/bulk-downloads`, returned one netCDF for the subids asked (1,000 outlets:
+  29 s, 159 MB). All the subids in a request must come from one of PCIC's data files, or it returns 422; a subid's
+  first digit does not name one (prefix 5 holds both the Columbia and Kettle domains).
+- `GET $B/hydromosaic/outlets` listed 68,716 outlets, more than `chyp`'s river segments, so the list includes lakes.
+- The CSV has a short `Attribute, Value` header, then `Time, streamflow (m**3 s**-1)`. Monthly means were the mean of
+  daily values per calendar month, from 1952 on.
