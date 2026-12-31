@@ -353,8 +353,8 @@ rearing to 13.49 % from 0.128.0 and held 10.49 % at 0.127.0, while the baselines
 of the `fresh-bc` bucket came back with the same bytes and ETags at the new address, and two private ones were refused at both ·
 the waits: move 44's is not met (#429 open), nor move 65's (link's move for the province-wide builds was claimed there on
 2026-12-31, its last prerequisite merged the same day, and the builds had not been made when this was read; #162 is open), nor
-move 11's (the owner's word); the database holding the published build still has no `discharge.wet_load`, so the single #239 still waits · no move was
-claimed and no pull request open when the list was read ·
+move 11's (the owner's word); the database holding the published build still has no `discharge.wet_load`, so the single #239
+still waits · no move was claimed and no pull request open when the list was read ·
 link's open work on the two subjects (its province-wide move, and nothing beyond it on bull trout's gradient; searched
 `repo:NewGraphEnvironment/link is:open province-wide` and `bull trout gradient`) · the research-file check, which flagged eight
 files: five carried (`research/field_gradient.md` by #329, and the coho, grayling, steelhead and westslope cutthroat `_tuned`
@@ -2540,7 +2540,7 @@ a new `scripts/logs/habitat/20270101_baseline_repick-BT_rear.csv`, a new `script
 paths, same bytes. Point this repo's readers and links there: the base address in `data-raw/nuseds_dates_read.R`, the input headers of
 `data-raw/nuseds_dates_check.R` and `data-raw/timing_nuseds.R`, and the links in `README.md`, `inst/NOTICE.md`,
 `data/fdis_README.md` and `data-raw/vignette_method.R`. `s3://` paths stay, since the scripts that use them read and write the bucket itself,
-and so do the records of past runs. Two places the issue does not name carry the old address too. The methodology article's
+and so do the records of past runs. Two more places carry the old address. The methodology article's
 flow figure is drawn into `inst/vignette-data/method.rds`, so its link moves only when that bundle is built again: on a
 machine whose `data/fdis` holds the six files the bundle pins (`0336 PULL=TRUE` restores them), with a database, and with
 every element but the figure and the build stamp identical to today's. And three bibliographies cite the extract at another form of
