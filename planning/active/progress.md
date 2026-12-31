@@ -105,3 +105,5 @@ mandate; the merge stays with me.
   update the file's row in `research/README.md`; then tick, and run Phase 4.
 - The throwaway guard (numbers, row citations, issue references, paths, quoted strings, headings and words by
   section against `1e257507`) is in the session's scratch folder; rewrite it from Phase 1's description if gone.
+- Fold complete: 2,850 words, check `OK`; ledger written in `findings.md`; `research/README.md` row updated; Phase
+  1 to 3 boxes ticked. Next: Phase 4.
