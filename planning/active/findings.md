@@ -327,3 +327,12 @@ Verdicts: **h** holds; **c** changed (what it was); **n** new to the file; **d**
 | 110-112 | fwapg's MAD is not an input to wet's flow; routed is `pcic_routed` | M `sources` | M | c (round 2) |
 | 149-151 | a monthly version changes step 2 and step 4's per-year conversion | fwapg `ed/sql/discharge03_wsd.sql` 73 | 88b5536 | c (round 2) |
 
+
+### Rows added or changed in review round 3 (line numbers as of its fix)
+
+| L | claim | source | build | |
+|---|---|---|---|---|
+| 16-18 | `pick`'s 23 % may be partly in sample | `pcic_routed_compare` 74-76 | M | c (round 3) |
+| 37-38 | zones with fewer than 8 dominant gauges get no adjustment | `water_balance_method` 38 | M, fit | n |
+| 69-70 | balance monthly figures are medians; 34-50 % of the 283 gauges within ±20 % in a month | `gauge_monthly_compare` 26-32 | fit | c (round 3) |
+| CMIP6 | 9 models' annual flow against PNWNAmet's: coast 2.0, Columbia 3.3, Peace 1.5 above, Fraser 7.3 % below, of observed flow | `pcic_channel_scale` 17 (not 48-55, as first written) | - | c (round 3) |

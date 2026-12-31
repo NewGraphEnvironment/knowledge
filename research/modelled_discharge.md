@@ -14,8 +14,8 @@ fwapg's `extras/discharge/` and a count on a local fwapg; PCIC's public repos (`
 
 For flow on an FWA segment, take wet's `pick`: a 1981–2010 mean, monthly and annual, from PCIC's routed flow, or from
 wet's water balance where there is no routed flow or it is far below the balance's (rule below). At wet's 315
-calibration gauges its annual flow is off by 23 % on average (14 % at the median). It describes normal years only, and
-on some segments routed flow is still the river's further down.
+calibration gauges its annual flow is off by 23 % on average (14 % at the median), though routed scores may be partly in
+sample. It describes normal years only, and on some segments routed flow is still the river's further down.
 
 **Which build.** This section describes the build of 2026-12-27T06:10:50Z (wet `79ce4296`), read 2026-12-30. The
 habitat thresholds and grades published here were made on the build of 2026-10-24T12:23:01Z (wet `b4bbc50`,
@@ -34,10 +34,11 @@ to Postgres as `discharge.fwa_v1_segment_monthly` with `wet_db_load()`. A table 
 **Two sources, each kept where it exists:**
 - `pcic_routed`: PCIC's VIC-GL runoff routed by Raven on PCIC's own network (the hydromosaic section below), placed on
   FWA segments by NewGraphEnvironment/fwapg#6. Month 0 is the plain mean of the 12 months.
-- `wet_balance`: wet's open water balance, province-wide, Liard included. Annual flow is climr precipitation less
-  CGIAR evapotranspiration (floored by Fu–Budyko) with an adjustment by hydrologic zone, blended across zone lines,
-  fitted at the 315 gauges. Each month's share of the year is the weighted mean of the observed shares at the five most
-  similar calibration gauges (elevation, location, snowmelt timing and snowpack).
+- `wet_balance`: wet's open water balance, province-wide, Liard included. Annual flow is climr precipitation less CGIAR
+  evapotranspiration (floored by Fu–Budyko) with an adjustment by hydrologic zone (none where a zone has fewer than 8
+  dominant gauges), blended across zone lines, fitted at the 315 gauges. Each month's share of the year is the weighted
+  mean of the observed shares at the five most similar calibration gauges (elevation, location, snowmelt timing and
+  snowpack).
 
 **`pick` is the default, chosen once per segment on annual flow.** Routed PCIC, unless its annual flow is under 0.2 of
 the balance's at the outlet of the segment's watershed polygon; otherwise whichever exists. A segment off its
@@ -64,11 +65,11 @@ rows rest on another line's area and carry no `runoff_mm`.
   and the dry interior, zones 15, 17, 23 and 24 (43.5 %). Routed is as weak under 100 km² (39.2 %, 80 gauges). Lake
   outlets are no worse on annual error (22.4 % against 27.8 %) but worse on monthly shape.
 - **Months.** Routed PCIC is low in spring and high in late summer: at 283 shared gauges, median error −12 % in
-  March–April and +17 % in July–August. The years explain part of the shape wet measured on the 1951–2012 run it
-  published before wet#103; what remains is in PCIC's own outflow (wet#67). The balance is within 5 % by month except
-  April (+8 %) and May (+6 %). It flattens some freshets badly: held out at Buck Creek
-  (08EE013), its highest month is 50 mm against the gauge's 104. A segment at a calibration gauge borrows that gauge's
-  own shares and does not show this.
+  March–April and +17 % in July–August. With the years matched (wet#103), what remains is PCIC's own outflow (wet#67).
+  The balance's median monthly error over those gauges is within 5 % except in April (+8 %) and May (+6 %), but in any
+  month only 34 to 50 % of them are within ±20 %. It flattens some freshets badly: held out at Buck Creek (08EE013), its
+  highest month is 50 mm against the gauge's 104. A segment at a calibration gauge borrows that gauge's own shares and
+  does not show this.
 - **Winter where routed does not reach.** Routed flow is absent at 25 of the 315 gauges. At the 19 of them in the Liard
   (10A–10C), held out, the balance's January to March median error is −0.7 to −2.2 % by month. Single gauges are often
   far off (median absolute error about 38 %), and summed over the 19 the runoff depth is 11 to 13 % low (summed flow 3
@@ -111,7 +112,7 @@ Two older modelled-flow products start from PCIC's VIC-GL runoff. fwapg's annual
 flow; PCIC's routed flow is what wet publishes as `pcic_routed`. They differ in how runoff becomes flow, and
 in whether the stream is the FWA.
 
-**What the .nc files hold.** The format is the same; the arrays are not.
+**What the .nc files hold.**
 - **Gridded VIC-GL** (`allwsbc.*.RUNOFF.nc`, `BASEFLOW.nc`): time × lat × lon, 1/16° cells (~28 km² at 54° N).
   Each value is runoff **depth in mm** leaving that cell's land surface that day. VIC has no rivers, so a cell's value
   is not the flow of the river crossing it. Someone has to gather it from everything upstream: fwapg does that on the
@@ -135,9 +136,8 @@ it:
 4. For each fundamental watershed, it takes the area-weighted mean mm over every FWA watershed upstream
    (`FWA_Upstream` on the watershed codes), times the upstream area, giving m³/s. This is accumulation, not routing: no
    travel time, no lake storage. That costs nothing for an annual mean.
-5. It skips watersheds along rivers of stream order 8 or more, so the largest mainstems have no MAD. The code comment
-   gives both reasons, "we do not generally care about the discharge of these large rivers and modelling their
-   discharge can be very slow (so many records upstream)".
+5. It skips watersheds along rivers of stream order 8 or more, so the largest mainstems have no MAD. The code comment:
+   "we do not generally care about the discharge of these large rivers", and modelling them is slow.
 6. It copies each value to streams through `fwa_streams_watersheds_lut`.
 
 It covers the watershed groups whose FWA watershed codes fall under `100`, `200` or `300` (the Fraser, Mackenzie and
@@ -146,10 +146,9 @@ the FWA**, and its method is public. PCIC supplies only a gridded runoff field. 
 table (2026-12-30), over every FWA stream line: none of the 99,808 lines of order 5 or more outside those three codes
 carries a MAD; inside them 128,482 of 188,849 do, and 79 of 18,796 of order 8 or more.
 
-A monthly version would change step 2, to a monthly climatology (`cdo ymonmean` over monthly sums) instead of the annual
-mean, and step 4's conversion from mm to m³/s, which divides by the seconds in a year. The accumulation would stay. The
-limits stay the same: the same three basins, centroid sampling of ~30 km² cells, and no routing, which matters more
-month by month than for an annual mean, because lakes delay and flatten the hydrograph.
+A monthly version would change step 2, to a monthly climatology (`cdo ymonmean` over monthly sums), and step 4's
+conversion from mm to m³/s, which divides by the seconds in a year. The basins, the sampling and the lack of routing
+would stay, and lakes delay and flatten a monthly hydrograph.
 
 ## PCIC hydromosaic: VIC-GL runoff routed by Raven on its own network
 
@@ -202,13 +201,13 @@ consistent with the gauge's area. The table compares the PNWNAmet run with WSC m
 - The cited flow needs by species and stage (#44) are in `flow_requirements.md`, with how each kind of row compares
   with these monthly flows.
 - Upper Bulkley chinook (`life_history_timing.csv`, `BULK`) spawn 08-01 to 09-15, which holds the lowest month in this
-  table. Monthly flow against life stage is computable from this source. Its dry years should not be trusted without a
-  gauge.
+  table. This source's dry years should not be trusted without a gauge.
 
 One segment against one gauge, on monthly means only; daily timing was not checked. wet has since scored routed flow at
-290 calibration gauges (above) and read PCIC's water temperature and CMIP6 flow (`pcic_channel_scale.md`): the CMIP6
-runs' 1981–2010 flow is close to PNWNAmet's except in the Fraser. So this check now stands only for what it says about
-dry years.
+290 calibration gauges (above) and read PCIC's water temperature and CMIP6 flow (`pcic_channel_scale.md`). There the
+climate models' 1981–2010 annual flow (median model and gauge) is within 3.3 % of observed flow of PNWNAmet's on the
+coast, Columbia and Peace, but 7 % below it in the Fraser. So this check now stands only for what it says about dry
+years.
 
 ## Terms
 
