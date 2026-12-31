@@ -444,7 +444,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 78 | #541 | 97: the low-flow flag on wet's new segment flow (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/561 | AG | — | sonnet |
 | - [x] 79 | #547 | 98: seven more sources on bull trout rearing's limits (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/562 | AD | — | opus |
 | - [ ] 80 | #554 | 99: `research/modelled_discharge.md` re-verified (1 issue) | open | AI | — | sonnet |
-| - [ ] 81 | #553 | 100: `research/habitat_literature.md` consolidated (1 issue) | open | AD | 79 | sonnet |
+| - [x] 81 | #553 | 100: `research/habitat_literature.md` consolidated (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/569 | AD | 79 | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283; #462 done in PR #469, link 0.107.0 named on the register's three `proposed` rows; #544 done in PR #548, bull trout rearing's baselines; the seven sources it left unread were sought in move 79 (PR #562), which moved no baseline), speed (`track:speed`: #85,
@@ -2457,7 +2457,7 @@ the file says so. The move is its own umbrella: one issue, no umbrella filed. Me
 
 ### 100. `research/habitat_literature.md` consolidated
 
-- [ ] Carried by move 81, #553
+- [x] Carried by move 81, #553 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/569)
 
 #553 (filed 2026-12-28 from the research-file check): 3,832 prose words against the 3,000 limit, now that move 79 (PR #562) has
 added what its sources say, the merge this waited on. Seven in ten of them are the chinook and bull trout baseline
