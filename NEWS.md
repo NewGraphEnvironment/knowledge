@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.24.6
 
 * `research/modelled_discharge.md` is re-read against wet 0.17.3 and its published build of 2026-12-27, link 0.127.0 and fwapg, and now opens with which modelled flow to use: wet's published flow per stream segment, how good it is, and where it is another part of the river's (#554). No habitat definition, grade or code changes.
 
