@@ -189,3 +189,31 @@ cat("Liard DJF:", round(seas(li, c(12, 1, 2)), 2), "\nLiard JFM:", round(seas(li
 nort <- u[vapply(u, function(s) all(is.na(g$routed_mm[g$station_number == s])), NA)]
 cat("gauges with no routed flow:", length(nort), "; JFM:", round(seas(nort, 1:3), 2), "\n")
 ```
+
+## Phase 1, read after the measurements above (2026-12-30)
+
+Closes "Still to read". `window_low_flow.md`'s 46-84 % and 42-68 % hold; no sentence of the file depends on
+`segment_low_flow.md`.
+
+- **`mad` recount** (local fwapg, read-only): all rows of `whse_basemapping.fwa_stream_networks_sp` left-joined to
+  `fwa_stream_networks_discharge` on `linear_feature_id`; inside is
+  `coalesce(wscode_ltree <@ '100' or wscode_ltree <@ '200' or wscode_ltree <@ '300', false)`. Outside: 0 of 99,808 lines
+  of order 5 or more (0 of 6,874 of order 8 or more) carry a `mad`. Inside: 128,482 of 188,849, and 79 of 18,796.
+  The file's 87,492 and 69 of 14,957 could not be reproduced under any population tried, so they are replaced.
+- **PCIC's network** (wet@v0.17.3 `research/pcic_hydrology.md` lines 44-46): PCIC wrote on 2026-07-20 that it is based
+  on the FWA, with differences routing needs. The file's "It is not the FWA" overstates; a segment still carries no FWA
+  key.
+- **`chyp` at 1596bf3:** the domain list (`docker/data-import/import_data.sh` lines 137-171), the BCGW name search
+  (`FwaNameSearch.jsx`, layers 56 and 226; `app/public/fwa_index.json`) and `hydromosaic-db`'s README line 5 hold.
+- **Series:** 9 CMIP6 GCMs, 8 at coast outlets (no TaiESM1), so 51 series is the Bulkley's count only. A subid's first
+  digit does not name a domain (`pcic_hydrology.md` line 66).
+- **Terms** (`pcic_hydrology.md`, "Terms", 2026-11-25): every data portal page says "subject to PCIC's terms of use",
+  "AS IS"; the terms page states no data licence. re3data's phrase (read 2026-12-30) holds.
+- **fwapg:** `discharge.sh` asks `data.pacificclimate.org` without `-L`, which now 301s (wet `pcic_hydrology.md` line 7,
+  `fwapg_mad_method.md` line 7). `sql/discharge03_wsd.sql`'s comment quote holds.
+- **Daily flow:** wet publishes `segment_daily` day-of-year means for both sources (`discharge_publish.md` line 54);
+  routed days are made in wet from `pcic.subbasin_daily` (line 126, fwapg#25). The file's "neither source publishes"
+  is out of date.
+- **Gauge check section:** wet's routed score is now at 290 gauges, not 279.
+- **Citing files** (`discharge_resolution.md`, `chinook_stream_size.md`, `chinook_window_flow.md`, `ip_models.md`,
+  `habitat_thresholds_tuned.md`, `flow_requirements.md`): the figures each takes from the file hold; no edits.

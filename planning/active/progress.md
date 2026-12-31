@@ -104,3 +104,7 @@ mandate; the merge stays with me.
   gate answers.
 - Phase 1 in progress: measurements in `findings.md`, "Phase 1 measurements". Next: the claim table, then Phase 2.
   `research/modelled_discharge.md` is not yet edited.
+- Sources all read (`findings.md`). `research/modelled_discharge.md` revised in place and its `research/README.md` row
+  updated, not yet held to a claim table: **next, write the claim table into `findings.md`, check the revised file
+  sentence by sentence against it, then tick Phases 1-3**, run the research-file check and `data-raw/public_sweep.py`,
+  `/code-check branch`, `/planning-archive`, `/gh-pr-push`. Merge stays with the owner.
