@@ -110,24 +110,24 @@ Compress a paragraph or keep it; drop one only where this list says so or the ru
 
 ## Phase 4: Check
 
-- [ ] The prose count is at or under 2,850 (the research-file check, which `/planning-archive` also runs, counts the
+- [x] The prose count is at or under 2,850 (the research-file check, which `/planning-archive` also runs, counts the
   same way and reads `OK`)
-- [ ] Run the guard against `1e257507`. The only new numbers and references are the gate log's name and its status
+- [x] Run the guard against `1e257507`. The only new numbers and references are the gate log's name and its status
   counts, the consolidation date and #553; every removed number and row citation is in the ledger
-- [ ] A fresh reader who did not do the fold reads each changed section, old against new with the ledger, and says
+- [x] A fresh reader who did not do the fold reads each changed section, old against new with the ledger, and says
   which population, date, direction, qualifier, attribution or row citation changed, moved or vanished (put this in
   the `/code-check` brief). Fix what it finds
-- [ ] Read every reworded sentence against its evidence row, table or log (the evidence gate does not read this
+- [x] Read every reworded sentence against its evidence row, table or log (the evidence gate does not read this
   file's text), and every quoted string against its row
-- [ ] The three named headings and the quoted sentence are present; every citer from Phase 1 still reads true
-- [ ] `python3 data-raw/public_sweep.py tree` and `commits` pass
+- [x] The three named headings and the quoted sentence are present; every citer from Phase 1 still reads true
+- [x] `python3 data-raw/public_sweep.py tree` and `commits` pass
 
 ## Validation
 
-- [ ] `git diff --stat origin/main...HEAD` shows only `research/` and `planning/`
-- [ ] Prose words at or under 2,850, the research-file check `OK`
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] `git diff --stat origin/main...HEAD` shows only `research/` and `planning/`
+- [x] Prose words at or under 2,850, the research-file check `OK`
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 No test reads `research/habitat_literature.md`, and no evidence row or generated page changes, so the proof is the

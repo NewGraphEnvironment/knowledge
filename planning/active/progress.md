@@ -117,3 +117,5 @@ mandate; the merge stays with me.
   findings, all fixed. Two sat inside the round-1 fix, so the changed items get one more enumeration.
 - Round 4 (`review-round4.md`), an enumeration of what round 3's fixes changed: one finding (a trim that read as the
   floor holding under either flow model), fixed; round 5 reads that sentence.
+- Round 5 (`review-round5.md`): clean. Phase 4 and the validation checks pass on the final text (2,849 words; public
+  sweep `tree` and `commits` no hits). Next: review verdict, `/planning-archive`, `/gh-pr-push`.
