@@ -11,8 +11,8 @@ by OCR and 9 against an abstract, and passed the 60 `none` rows; only row notes 
 `Fisheries/habitat_modelling` collection (`scripts/0270`) and `habitat_modelling` store.
 
 **Scope.** This file's conclusions are about CH and BT, the first two species link needed sources for. The evidence
-table has grown to 17 species codes and many more variables, each read in its own file (`README.md` lists them). The
-intrinsic-potential models behind several of these sources are in `ip_models.md` (#29).
+table has grown to 17 species codes and many more variables, some read in other files (`README.md` lists them). The
+intrinsic-potential models behind several sources cited here are in `ip_models.md` (#29).
 
 The table is the record; this file keeps what would otherwise be re-derived. Every statement below has a gated row (a
 verbatim quote found in the cited PDF or abstract) or a `none` row saying what was searched. The gate checks those rows,
@@ -101,17 +101,16 @@ place, and its floor would choose among the region's rules. Before 0.107.0 a pic
 from link's `default` as run (the same numbers); bcfishpass's example parameter sets, different rules, are scored in
 `parameter_sets.md`.
 
-**Spawning, against bcfishpass's known spawning reaches.** The tuning has no spawning response for chinook, so the
-spawning numbers are read against #323's scores (`parameter_sets.md`, "Spawning"; the 116 groups all four rule sets can
-draw, stream lines). link's `default`, on its 4 m width floor, captures 0.935 of the known spawning lines on 0.184 of
-the reachable length (score 0.752); the same rule on the 0.46 m³/s MAD scores 0.761, level. The best rule keeps 0.46
-m³/s and lifts the gradient to 30 % (0.775, better), but the score is level with `default` up to 11 %, and the known
-reaches are mapped, not redds, so they do not show chinook spawning above the literature's 7 %. No spawning number
-changes.
+**Spawning, against bcfishpass's known spawning reaches.** The tuning has no spawning response for chinook, so spawning
+numbers are read against #323's scores (`parameter_sets.md`, "Spawning"; the 116 groups all four rule sets can draw,
+stream lines). link's `default`, on its 4 m width floor, captures 0.935 of the known spawning lines on 0.184 of the
+reachable length (score 0.752); the same rule on the 0.46 m³/s MAD scores 0.761, level. The best rule keeps 0.46 m³/s
+and lifts the gradient to 30 % (0.775, better), but the score is level with `default` up to 11 %, and the known reaches
+are mapped, not redds, so they do not show chinook spawning above the literature's 7 %. No spawning number changes.
 
-**What this is not.** It changes no published table; a promotion of the tuning waits on its own decision. It does not
-settle the near-river exception's size (`rear_river_discharge_min` 3 m³/s and `rear_river_channel_width_min` 15 m in
-link's `default`), left to a later piece of #139. It reports no size-matched use rate beside the pick: #139 decided
+**What this is not.** It changes no published table; a tuning promotion waits on its own decision. It does not settle
+the near-river exception's size (`rear_river_discharge_min` 3 m³/s and `rear_river_channel_width_min` 15 m in link's
+`default`), left to a later piece of #139. It reports no size-matched use rate beside the pick: #139 decided
 (2026-12-03) that the tuning's pick sets link's flow numbers, with link's use rate as a check, and link's use rates
 cover bull trout, grayling, kokanee and rainbow, not chinook.
 
@@ -142,10 +141,10 @@ of two Idaho studies as bull trout rare or absent above it; neither study states
 trout in its six reaches steeper than 10 % (row 1318); the later, adding 35 patches to the earlier one's 46, plots them
 in six reaches from about 11 to 16 % (row 1316). Morice rearing sites span 1 to 14.5 % (mean 3.2 %, n = 33; Bustard &
 Schell, row 190) and Bitterroot streams with bull trout 1 to 15.6 % (Rich 2003, row 1312); Porter et al. (2008) found
-bull trout catch per effort highest in steeper streams. Isaak et al. (2015) drew the 15 % line to keep nearly every
-record (under 1 % of species occurrences in their fish database were steeper, row 95), not to test where young bull
-trout stop: their own figure puts about 2 % of juvenile sites above it (row 487). Their 2022 reuse of it, on patches
-from the same network, is not a second source (row 1336), and their 2022 model has occupancy falling as a patch
+bull trout catch per effort highest in steeper streams. Isaak et al. (2015) drew the 15 % line in natal habitat to keep
+nearly every record (under 1 % of species occurrences in their fish database were steeper, row 95), not to test where
+young bull trout stop: their own figure puts about 2 % of juvenile sites above it (row 487). Their 2022 reuse of it, on
+patches from the same network, is not a second source (row 1336), and their 2022 model has occupancy falling as a patch
 steepens, but not to near zero at a mean slope of 10 % (row 1338).
 
 Studies comparing reaches with and without bull trout disagree. Steeper reaches held them less often in Montana's

@@ -110,3 +110,6 @@ mandate; the merge stays with me.
 - `/code-check branch` round 1 (`review-round1.md`): four meaning errors in the fold and two false ledger entries,
   all fixed; reading every machine-matched ledger entry found more to write by hand, and three more unclear
   sentences in the file.
+- Round 2 (`review-round2.md`): four findings, all fixed; one (a ledger entry quoting a sentence since changed) sat
+  inside the round-1 fix, so only an enumeration ends the loop. Every quoted wording in the ledger is now tested
+  against the file by script (108 entries, none missing).

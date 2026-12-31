@@ -97,11 +97,11 @@ listed are unchanged, bar Montgomery's (below).
 - Old: This file's conclusions are about CH and BT, the two species link's parameters first needed sources for.
   → reworded: "This file's conclusions are about CH and BT, the first two species link needed sources for."
 - Old: The evidence table itself has since grown to 17 species codes (CH 297 rows, BT 219, CO 174, ST 163, GR 145, RB 88, WCT 66 and fewer for the rest) and to temperature, flow, depth, velocity, fish length, groundwater, timing and passage variables.
-  → reworded: "The evidence table has grown to 17 species codes and many more variables, each read in its own file (`README.md` lists them)."
+  → reworded: "The evidence table has grown to 17 species codes and many more variables, some read in other files (`README.md` lists them)."
 - Old: What each of those says is in its own file: `thermal_requirements.md`, `flow_requirements.md`, `access_gradients.md`, the bull trout, grayling and coho life history files (`bull_trout_forms.md`, `grayling_forms.md` and `coho_spawning.md` with their siblings), `coho_upper_fraser.md` and the species' `*_tuned.md` files (`README.md` lists them).
   → removed (b): `research/README.md` lists each file; the scope paragraph points there
 - Old: The intrinsic-potential models behind several of these sources (Rebellato, Cooney & Holzer, Busch, Agrawal, Woll), and how each sized streams, are in `ip_models.md` (#29).
-  → reworded: "The intrinsic-potential models behind several of these sources are in `ip_models.md` (#29)"; the sources named and how each sized streams removed (b): `research/ip_models.md`
+  → reworded: "The intrinsic-potential models behind several sources cited here are in `ip_models.md` (#29)"; the sources named and how each sized streams removed (b): `research/ip_models.md`
 - Old: Their threshold rows here carry a `model_id`.
   → removed (b): `research/ip_models.md`, "Each model's thresholds are evidence rows carrying its `model_id`"
 - Old: The table is the record; this file keeps the conclusions someone would otherwise re-derive from it.
@@ -189,13 +189,13 @@ listed are unchanged, bar Montgomery's (below).
 - Old: A pick from bcfishpass's values was the pick from link's `default` as the run read it, before 0.107.0, since they were the same numbers; bcfishpass's example parameter sets, which are different rules, are scored in `parameter_sets.md`.
   → reworded: "Before 0.107.0 a pick from bcfishpass's values was the pick from link's `default` as run (the same numbers); bcfishpass's example parameter sets, different rules, are scored in `parameter_sets.md`."
 - Old: The tuning has no spawning response for chinook, so the spawning numbers are read against #323's scores (`parameter_sets.md`, "Spawning"; the 116 groups all four rule sets can draw, stream lines). link's `default` spawns on its 4 m width floor, which captures 0.935 of the known spawning lines on 0.184 of the reachable length (score 0.752).
-  → reworded: "The tuning has no spawning response for chinook, so the spawning numbers are read against #323's scores (`parameter_sets.md`, "Spawning"; the 116 groups all four rule sets can draw, stream lines). link's `default`, on its 4 m width floor, captures 0.935 of the known spawning lines on 0.184 of the reachable length (score 0.752); the same rule on the 0.46 m³/s MAD scores 0.761, level."
+  → reworded: "The tuning has no spawning response for chinook, so spawning numbers are read against #323's scores (`parameter_sets.md`, "Spawning"; the 116 groups all four rule sets can draw, stream lines). link's `default`, on its 4 m width floor, captures 0.935 of the known spawning lines on 0.184 of the reachable length (score 0.752); the same rule on the 0.46 m³/s MAD scores 0.761, level."
 - Old: The same rule on the 0.46 m³/s MAD scores 0.761, level with it.
   → reworded: "the same rule on the 0.46 m³/s MAD scores 0.761, level"
 - Old: The best rule keeps 0.46 m³/s and lifts the gradient to 30 % (0.775, better), but the score is level with `default` up to 11 % and the known reaches are mapped reaches, not redds, so they do not show chinook spawning above the 7 % the literature gives.
   → reworded: "The best rule keeps 0.46 m³/s and lifts the gradient to 30 % (0.775, better), but the score is level with `default` up to 11 %, and the known reaches are mapped, not redds, so they do not show chinook spawning above the literature's 7 %."
 - Old: It is not a change to the published table: link took the 0.5 m³/s floor into `default` in 0.107.0, from this proposal (NewGraphEnvironment/link#588), and a promotion of the tuning waits on its own decision.
-  → reworded: "It changes no published table; a promotion of the tuning waits on its own decision"; link taking the floor (link#588) is said in the rearing MAD paragraph
+  → reworded: "It changes no published table; a tuning promotion waits on its own decision"; link taking the floor (link#588) is said in the rearing MAD paragraph
 - Old: It does not settle the near-river exception's own size (`rear_river_discharge_min` 3 m³/s and `rear_river_channel_width_min` 15 m, within 1000 m, in link's `default`), which a later piece of #139 takes.
   → reworded: "It does not settle the near-river exception's size (... 3 m³/s and ... 15 m in link's `default`), left to a later piece of #139"; "within 1000 m" removed (c): under "What link holds"
 - Old: And it reports no size-matched use rate beside the pick: #139 decided (2026-12-03) that the tuning's pick sets link's flow numbers, with link's use rate as a check, and link's use rates cover bull trout, grayling, kokanee and rainbow, not chinook.
@@ -227,13 +227,13 @@ listed are unchanged, bar Montgomery's (below).
 - Old: The nearest is 10 %, which link's habit would write as 10.49 %: two papers read two Idaho studies as bull trout rare or absent above it (rows 1321, 1330).
   → reworded: "The nearest is 10 % (10.49 % as link writes it), two papers' reading of two Idaho studies as bull trout rare or absent above it; neither study states a limit."
 - Old: Neither study states a limit.
-  → reworded: "neither study states one"
+  → reworded: "neither study states a limit"; unchanged, joined to the sentence before
 - Old: The earlier plots no bull trout in its six reaches steeper than 10 % (row 1318); the later, which adds 35 patches to the earlier one's 46, plots them in six reaches from about 11 to 16 % (row 1316).
   → reworded: "The earlier plots no bull trout in its six reaches steeper than 10 % (row 1318); the later, adding 35 patches to the earlier one's 46, plots them in six reaches from about 11 to 16 % (row 1316)."
 - Old: Isaak et al. left out reaches steeper than 15 % because under 1 % of the species occurrences in their fish database were steeper (row 95).
-  → reworded: "Isaak et al. (2015) drew the 15 % line to keep nearly every record (under 1 % of species occurrences in their fish database were steeper, row 95), not to test where young bull trout stop: their own figure puts about 2 % of juvenile sites above it (row 487)."
+  → reworded: "Isaak et al. (2015) drew the 15 % line in natal habitat to keep nearly every record (under 1 % of species occurrences in their fish database were steeper, row 95), not to test where young bull trout stop: their own figure puts about 2 % of juvenile sites above it (row 487)."
 - Old: It is a line drawn to keep nearly every record, not a test of where young bull trout stop: their own figure puts about 2 % of juvenile bull trout sites above it (row 487).
-  → reworded: "Isaak et al. (2015) drew the 15 % line to keep nearly every record (under 1 % of species occurrences in their fish database were steeper, row 95), not to test where young bull trout stop: their own figure puts about 2 % of juvenile sites above it (row 487)."
+  → reworded: "Isaak et al. (2015) drew the 15 % line in natal habitat to keep nearly every record (under 1 % of species occurrences in their fish database were steeper, row 95), not to test where young bull trout stop: their own figure puts about 2 % of juvenile sites above it (row 487)."
 - Old: They kept the cut in 2022, on patches from the same network (row 1336), so it is the same evidence, not a second source.
   → reworded: "Their 2022 reuse of it, on patches from the same network, is not a second source (row 1336)"
 - Old: Their 2022 model has occupancy falling as a patch steepens, but not to near zero at a mean slope of 10 % (row 1338).
@@ -351,7 +351,7 @@ listed are unchanged, bar Montgomery's (below).
 - Old: Morice rearing sites span 1–14.5 % (mean 3.2 %, n = 33; Bustard & Schell).
   → moved: "Morice rearing sites span 1 to 14.5 % (mean 3.2 %, n = 33; Bustard & Schell, row 190)"
 - Old: Isaak 2015 trimmed natal habitat at 15 %, with < 1 % of occurrences above it.
-  → moved to the rearing baselines' gradient paragraph (rows 95, 487 and its table); "natal habitat" reads there as the line being "not ... a test of where young bull trout stop"
+  → moved to the rearing baselines' gradient paragraph (rows 95, 487 and its table): "Isaak et al. (2015) drew the 15 % line in natal habitat"
 - Old: Bitterroot streams with bull trout span 1–15.6 % (Rich 2003).
   → moved: "Bitterroot streams with bull trout 1 to 15.6 % (Rich 2003, row 1312)"
 - Old: Porter 2008 found BT CPUE highest in steeper streams.
