@@ -94,3 +94,14 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2026-12-30, resumed
+
+- Main merged (b1ff0e38); nothing the plan names had moved. Phase 1 baseline recorded (d8fde5e9).
+- Phases 2 and 3 are written in `research/habitat_literature.md`, committed as work in progress: 2,859 prose
+  words, check `OK`. No Phase 2 or 3 box is ticked, because the ledger is not written.
+- Next, in order: trim 9 words to 2,850; write the ledger in `findings.md` from `git diff 1e257507 --
+  research/habitat_literature.md` (every removed statement with its home under rule a, b or c, opened and read);
+  update the file's row in `research/README.md`; then tick, and run Phase 4.
+- The throwaway guard (numbers, row citations, issue references, paths, quoted strings, headings and words by
+  section against `1e257507`) is in the session's scratch folder; rewrite it from Phase 1's description if gone.

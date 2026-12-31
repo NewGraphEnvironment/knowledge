@@ -52,3 +52,27 @@ What each citer takes (`git grep -n habitat_literature`, outside `planning/` and
 | `research/bull_trout_forms.md`, `bull_trout_juveniles.md`, `bull_trout_migration.md` | spawning gradient and channel size |
 | `research/README.md` | the file's index row |
 | `NEWS.md` (two released bullets), `planning/backlog.md` | the two baseline headings and the file's name; history, not edited |
+
+## Fold, 2026-12-30: what it measured (ledger still owed)
+
+- Prose words 3,832 → 2,859, research-file check `OK` (2,850 ceiling: 9 over after the last restoring pass, so
+  one more trim is owed). By section: header and scope 349 → about 230, chinook 1,249 → about 850, bull trout
+  rearing 1,436 → about 1,200.
+- Light rewording of the two baseline sections saves little: 3,832 → 3,600 by folding the two picks tables,
+  → 3,526 by a sentence-level rewrite. The rest came from removing statements the file or a named file holds and
+  from cutting wording. The plan's chinook estimate (700 to 800) and bull trout's (1,000 to 1,150) were not met.
+- A first wording pass at 2,850 had lost meaning in several places (who a floor applies to, which start a pick
+  moved from, "mean annual" on Woll's flow, "no start holds" the exception); they were put back. The Phase 4
+  read of old against new is where the rest would show. A rewrap script also flattened the spawning-gradient
+  nested list; restored by hand, and check the rendered list again.
+- For the ledger:
+  - The 2026-12-29 gate log predates three #547 commits to `data/literature_evidence.csv`; only the `note`
+    field of rows 98, 124, 482, 486, 1335 and 1342 changed, so its pass still covers every quote and value.
+  - "Porter et al. (2008) found bull trout catch per effort highest in steeper streams" rests on evidence data
+    row 102 (p. 66), which the file never cited. The claim moved without adding the row (the plan allows no new
+    references).
+  - Porter 2008's page reference "pp. 15-16" for its Interior Freshwater Ecoregion fit leaves the file: the
+    rows' region field carries the correction and `ip_models.md` states the region without pages; the page
+    numbers are otherwise only in the #331 planning archive.
+  - The scope paragraph now says a quote was found in the cited PDF "or abstract": 9 rows are verified against
+    an abstract only.
