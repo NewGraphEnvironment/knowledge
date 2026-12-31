@@ -1,20 +1,21 @@
 # Modelled discharge in BC: wet's published flow per FWA segment, and what it is built from
 
-**Verified:** 2026-12-30: the statements about wet, link, fresh, fwapg and PCIC's published pages, against wet
-`v0.17.3` and its live build, link `v0.127.0`, fresh `v0.68.0` and fwapg `88b5536`; not re-run: the reads of PCIC's API, the
-Houston gauge check and the quoted PCIC update (all 2026-10-07; the update's host refused the fetch) · **Issues:** #554 (this reading), #42, #227, #89, #541, NewGraphEnvironment/fwapg#5,
-NewGraphEnvironment/fwapg#6, NewGraphEnvironment/link#331 · **Produced by:** wet's `research/discharge_publish.md`,
-`monthly_error.md`, `water_balance_method.md`, `pcic_hydrology.md`, `pcic_channel_scale.md` and
-`fwapg_mad_method.md`, its `data/checks/` reports and vignette bundles, all at `v0.17.3`; the live manifest (built 2026-12-27); link's
-bundles at `v0.127.0`; fwapg's `extras/discharge/` and a count on a local fwapg; PCIC's public repos (`chyp`,
-`hydromosaic-db`, `hydromosaic-service`), its portal page and user guide for the channel-scale product (August 2026).
+**Verified:** 2026-12-30: the statements about wet, link, fresh, fwapg and PCIC's published pages, against wet `v0.17.3`
+and its live build, link `v0.127.0`, fresh `v0.68.0` and fwapg `88b5536`; not re-run: the reads of PCIC's API, the
+Houston gauge check and the quoted PCIC update (all 2026-10-07; the update's host refused the fetch) · **Issues:** #554
+(this reading), #42, #227, #89, #541, NewGraphEnvironment/fwapg#5, NewGraphEnvironment/fwapg#6,
+NewGraphEnvironment/link#331 · **Produced by:** wet's `research/discharge_publish.md`, `monthly_error.md`,
+`water_balance_method.md`, `pcic_hydrology.md`, `pcic_channel_scale.md` and `fwapg_mad_method.md`, its `data/checks/`
+reports and vignette bundles, all at `v0.17.3`; the live manifest (built 2026-12-27); link's bundles at `v0.127.0`;
+fwapg's `extras/discharge/` and a count on a local fwapg; PCIC's public repos (`chyp`, `hydromosaic-db`,
+`hydromosaic-service`), its portal page and user guide for the channel-scale product (August 2026).
 
 ## Use this: wet's published flow per FWA segment
 
-For flow on an FWA segment, take wet's `pick`: a 1981–2010 mean, monthly and annual, from PCIC's routed flow where it
-has one and from wet's water balance elsewhere. At wet's 315 calibration gauges its annual flow is off by 23 % on
-average (14 % at the median). It describes normal years only, and on some segments routed flow is still the river's
-further down.
+For flow on an FWA segment, take wet's `pick`: a 1981–2010 mean, monthly and annual, from PCIC's routed flow, or from
+wet's water balance where there is no routed flow or it is far below the balance's (rule below). At wet's 315
+calibration gauges its annual flow is off by 23 % on average (14 % at the median). It describes normal years only, and
+on some segments routed flow is still the river's further down.
 
 **Which build.** This section describes the build of 2026-12-27T06:10:50Z (wet `79ce4296`), read 2026-12-30. The
 habitat thresholds and grades published here were made on the build of 2026-10-24T12:23:01Z (wet `b4bbc50`,
@@ -51,8 +52,10 @@ further down, and `pick` is routed on 33,314 of those segments. wet's open work 
 fwapg#68) can move routed figures on these segments again.
 
 **How good it is,** on the fit of 20260717, the balance scored held out:
-- **Annual,** mean absolute error (median). At the 290 gauges routed flow reaches: routed 23.1 % (13.1), balance
-  27.6 % (17.9), `pick` 23.0 % (13.1). At all 315: `pick` 23.2 %, balance 27.5 % (18.0).
+- **Annual,** mean absolute error (median). At the 290 gauges routed flow reaches: routed 23.1 % (13.1), balance 27.6 %
+  (17.9), `pick` 23.0 % (13.1). At all 315: `pick` 23.2 %, balance 27.5 % (18.0). The comparison is not like for like:
+  PCIC calibrated at gauges it does not publish, so routed scores may be partly in sample, while the balance's are out
+  of sample.
 - **Where the balance is weak.** Basins under 100 km² (40.4 %, 84 gauges), headwaters (30.6 %, against 17.8 % nested)
   and the dry interior, zones 15, 17, 23 and 24 (43.5 %). Routed is as weak under 100 km² (39.2 %, 80 gauges). Lake
   outlets are no worse on annual error (22.4 % against 27.8 %) but worse on monthly shape.
@@ -64,16 +67,16 @@ fwapg#68) can move routed figures on these segments again.
   own shares and does not show this.
 - **Winter where routed does not reach.** Routed flow is absent at 25 of the 315 gauges. At the 19 of them in the Liard
   (10A–10C), held out, the balance's January to March median error is −0.7 to −2.2 % by month. Single gauges are often
-  far off (median absolute error about 38 %), and summed over the 19 the runoff depth is 11 to 13 % low (summed flow 3 to
-  5 % low).
+  far off (median absolute error about 38 %), and summed over the 19 the runoff depth is 11 to 13 % low (summed flow 3
+  to 5 % low).
 - By region and season: wet's `monthly_error.md`.
 
-**Flow in a life-stage window.** `wet_flow_window()` gives a window's mean from the monthly values, each day taking its
-month's mean. wet's article `segment-discharge` does this for upper Bulkley chinook windows (from
-`life_history_timing.csv`) at Buck Creek (08EE013) and the Bulkley near Houston (08EE003). Against the gauges' own daily
-records the shortcut is within 5 % except in fry migration (15 Jul – 7 Sep), where it reads up to 27 % high, because
-late July runs well below July's mean. In that window at Buck Creek the published values (not held-out scores) are
-7 % (routed) and 13 % (balance) under the gauge read from daily flow, and 39 % and 10 % over it read from monthly.
+**Flow in a life-stage window.** `wet_flow_window()` gives a window's mean from daily or monthly means; from monthly
+means, each day takes its month's mean. wet's article `segment-discharge` does this for upper Bulkley chinook windows
+(from `life_history_timing.csv`) at Buck Creek (08EE013) and the Bulkley near Houston (08EE003). Against the gauges' own
+daily records the shortcut is within 5 % except in fry migration (15 Jul – 7 Sep), where it reads up to 27 % high,
+because late July runs well below July's mean. In that window at Buck Creek the published values (not held-out scores)
+are 7 % (routed) and 13 % (balance) under the gauge read from daily flow, and 39 % and 10 % over it read from monthly.
 Buck Creek was used in the fit and Houston was not; at Houston the balance reads several times the gauge in late summer.
 
 **Daily flow.** `segment_daily` holds a day-of-year mean for both sources (`wet_segment_daily()`). It is an average
@@ -185,8 +188,8 @@ consistent with the gauge's area. The table compares the PNWNAmet run with WSC m
 
 - Monthly r = 0.88; mean 19.8 (gauge) vs 20.0 (model) over the shared months.
 - **The model does not reproduce drought low flows.** In the 23 shared Septembers, the gauge mean was below 1 m³/s in 9
-  and the model in 3. The model ran 2–3× high in the driest years: 1991 gauge 0.37 vs model 1.31; 1992 gauge 0.46 vs
-  model 4.32.
+  and the model in 3. In two of the driest the model ran far high: 1991 gauge 0.37 vs model 1.31 (3.5×); 1992 gauge
+  0.46 vs model 4.32 (9×).
 - Gottesfeld & Rabnett 2007 (evidence data row 121) give 1 m³/s as the flow below which salmon migration is often
   blocked in the upper Bulkley. Below that line, the model overstates the flow that matters.
 - The cited flow needs by species and stage (#44) are in `flow_requirements.md`, with how each kind of row compares
@@ -222,8 +225,8 @@ annual table is unchanged, and fresh and any link bundle without `discharge_sour
 ## Probe record
 
 What was run on 2026-10-07, kept as the record and not as a way to pull data. `beehive.pacificclimate.org` disallows
-everything in its `robots.txt`, and `services.pacificclimate.org` disallows `/data/` and `/hydromosaic`. Read wet's
-`pcic_hydrology.md`, "Access and robots.txt", before any request to PCIC.
+everything in its `robots.txt`, and `services.pacificclimate.org` disallows `/data/`, `/bbox-server`, `/hydromosaic` and
+other map, tile and API paths. Read wet's `pcic_hydrology.md`, "Access and robots.txt", before any request to PCIC.
 
 ```bash
 B=https://beehive.pacificclimate.org

@@ -231,7 +231,7 @@ Verdicts: **h** holds; **c** changed (what it was); **n** new to the file; **d**
 
 | L | claim | source | build | |
 |---|---|---|---|---|
-| 14-15 | `pick`: 1981-2010 monthly and annual mean, routed else balance | `segment_output` 9-13; `discharge_publish` 170-180 | M | h |
+| 14-15 | `pick`: 1981-2010 monthly and annual mean, routed, else balance where routed is absent or far below it | `segment_output` 9-13; `discharge_publish` 170-180 | M | c (new; round 1) |
 | 15-16 | annual error 23 % mean, 14 % median at 315 | `pcic_routed_compare` 29-33 (23.2, 14.0) | M, fit | c (new) |
 | 16-17 | normal years only; routed still the river's further down on some segments | `discharge_publish` 145 | M | n |
 | 19-21 | section is on 2026-12-27; thresholds and grades on 2026-10-24 (`b4bbc50`) | M; here `data/tune/*_grades_record.csv` | both | c (was 2026-10-19, `94deeb5`) |
@@ -248,7 +248,7 @@ Verdicts: **h** holds; **c** changed (what it was); **n** new to the file; **d**
 | 43-45 | 3,219,925 routed, 1,312,918 balance, 157,112 under the cut, 374,598 none, 369,217 no lut row | `segment_output` 14-21 | M | c (3,154,131; 1,378,712; 222,906) |
 | 47-50 | 53,833 further down; balance scaled, routed not bar outlets; pick routed on 33,314 | `discharge_publish` 137-147; `segment_output` 23-25 | M | n |
 | 50-51 | wet#387, after fwapg#68, can move routed figures | `discharge_publish` 145 | - | n |
-| 53-55 | 290: routed 23.1 (13.1), balance 27.6 (17.9), pick 23.0 (13.1); 315: pick 23.2, balance 27.5 (18.0) | `pcic_routed_compare` 11-16, 29-33 | M, fit | c (24.2; 18.0) |
+| 53-55 | 290: routed 23.1 (13.1), balance 27.6 (17.9), pick 23.0 (13.1); 315: pick 23.2, balance 27.5 (18.0); routed may be partly in sample | `pcic_routed_compare` 11-16, 29-33, 74-76 | M, fit | c (24.2; 18.0) |
 | 56-57 | under 100 km2 40.4 % (84); headwater 30.6, nested 17.8; dry interior 43.5 | `wb_validation` 106, 75-76; `water_balance_method` 215 | fit | h (figures n) |
 | 57 | routed 39.2 % under 100 km2 (80) | `pcic_routed_compare` 11-16 | M | n |
 | 57-58 | lake outlets 22.4 against 27.8 %, worse on monthly shape | `wb_validation` 110-111 | fit | c (was "weakest at lake outlets") |
@@ -259,7 +259,7 @@ Verdicts: **h** holds; **c** changed (what it was); **n** new to the file; **d**
 | 63-64 | a calibration gauge's segment borrows its own shares, not flattened | `water_balance_method` 179; `monthly_values.rds` `segments` (90 against 104) | M | n |
 | 65-68 | routed absent at 25; Liard Jan-Mar median -0.7 to -2.2 %, median absolute about 38 %, summed depth -11 to -13 %, flow -3 to -5 % | `monthly_values.rds` `gauges` (`heldout.R` below) | M | c (was "reads low in winter") |
 | 69 | by region and season in `monthly_error.md` | `monthly_error` 16-28 | - | c (was wet#6, closed) |
-| 70-71 | a window mean gives each day its month's mean | wet `segment-discharge.Rmd` 844-905 (`wet_flow_window()`) | - | h |
+| 70-71 | a window mean from daily or monthly means; from monthly, each day its month's mean | wet `R/wet_flow_window.R` 1-10 | - | c (round 1) |
 | 71-72 | the article's chinook windows, from this repo's timing table | wet `data-raw/life_history_data.R` 8, 39 | - | h |
 | 73-74 | within 5 % bar fry migration, up to 27 % high; late July below July | `segment-discharge.Rmd` 862-900; `windows.R` below | M | h |
 | 74-75 | Buck Creek fry migration: from days -7.2 and -13.4 %, from months +39.0 and +9.8 % | `windows.R` below | M | c (was "both miss by more") |
@@ -300,7 +300,7 @@ Verdicts: **h** holds; **c** changed (what it was); **n** new to the file; **d**
 | 157-159 | build inputs not public; `/data` mount; the db README's words | chyp `import_data.sh` 124; `hydromosaic-db` `README.md` 5; user guide silent | bf09282 | h |
 | 160-162 | runs, 9 GCMs, 8 at coast outlets, 51 series | user guide "Climate Scenarios", Table 1; `pcic_hydrology` 39, 50 | - | c (8 models everywhere) |
 | 162-164 | served series began 1950; guide says 1945-2012; day-1 artefact | read of 2026-10-07; user guide | - | c (guide's years) |
-| 167-192 | the Houston gauge check, its table and three bullets | the 2026-10-07 read; row 121 is line 122 of `data/literature_evidence.csv`; timing `life_history_timing.csv` BULK CH | 2026-10-07 | d |
+| 167-192 | the Houston gauge check, its table and three bullets (drought ratios recomputed, gauge values re-read in HYDAT 2026-10-19: round 1) | the 2026-10-07 read; row 121 is line 122 of `data/literature_evidence.csv`; timing `life_history_timing.csv` BULK CH | 2026-10-07 | d |
 | 194-197 | wet's routed score at 290; CMIP6 close to PNWNAmet bar the Fraser | `pcic_routed_compare` 9; `pcic_hydrology` 50; `pcic_channel_scale` 48-55 | - | c (279; "not checked") |
 
 ### Terms, use with habitat, probe record
@@ -314,5 +314,5 @@ Verdicts: **h** holds; **c** changed (what it was); **n** new to the file; **d**
 | 209 | nothing read restricts publishing derived values | `pcic_hydrology` 100 | - | h |
 | 213-215 | crosswalk built, published by PR #22, loaded by `load.sh`; wet republishes; fwapg#68 open | fwapg (fork) PR #22; M `sources`; `discharge_publish` 145 | - | h |
 | 215-216 | fwapg's table unchanged; fresh and unset bundles read it | fresh and link rows above | - | c (was "link and fresh") |
-| 220-223 | robots rules; read wet's section first | `pcic_hydrology` 53-63 | 2026-12-17 | c (beehive disallows all) |
+| 220-223 | robots rules (all paths named: round 1); read wet's section first | `pcic_hydrology` 53-63 | 2026-12-17 | c (beehive disallows all) |
 | 224-239 | the commands and what they returned | run 2026-10-07; prefix 5 from `pcic_hydrology` 66 | 2026-10-07 | d (prefix c) |
