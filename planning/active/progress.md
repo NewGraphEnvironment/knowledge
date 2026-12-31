@@ -111,3 +111,9 @@ mandate; the merge stays with me.
 - Claim table written (`findings.md`, "Claim table") and the revised file held to it; Phases 1-3 ticked. Research-file
   check OK (2826 prose words), `public_sweep.py tree` no hits. Next: tests, `/code-check branch`, `/planning-archive`,
   `/gh-pr-push`.
+- Tests: 75 files, 4,778 expectations passed, 0 failed, 4 skipped (ignored data this checkout does not hold). No code
+  changed on the branch.
+- `/code-check branch`: five rounds, 5, 5, 4, 2 and 1 findings, all fixed. Round 4 found one inside round 3's fix (the
+  CMIP6 comparison, then cut), so the loop ended on round 5's enumeration of 177 sentence units. Round 5's one finding
+  (natural flow not said in the opening) was fixed by one clause checked against its sources here, not by a further
+  reviewer. Verdict in `review-verdict.md`.

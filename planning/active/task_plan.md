@@ -106,9 +106,9 @@ searched and nothing there contradicts the claim. Do not take the issue's list a
 
 ## Validation
 
-- [ ] Tests pass
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 **Proof.** No code changes, so the test is the claim table: every factual sentence in the revised file has a row in it
