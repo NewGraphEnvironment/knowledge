@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.24.6
 
 - `research/modelled_discharge.md` is re-read against wet 0.17.3 and its
   published build of 2026-12-27, link 0.127.0 and fwapg, and now opens
