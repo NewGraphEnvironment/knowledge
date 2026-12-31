@@ -113,3 +113,5 @@ mandate; the merge stays with me.
 - Round 2 (`review-round2.md`): four findings, all fixed; one (a ledger entry quoting a sentence since changed) sat
   inside the round-1 fix, so only an enumeration ends the loop. Every quoted wording in the ledger is now tested
   against the file by script (108 entries, none missing).
+- Round 3 (`review-round3.md`), an enumeration of 85 new or changed sentences and cells and 64 removal entries: four
+  findings, all fixed. Two sat inside the round-1 fix, so the changed items get one more enumeration.

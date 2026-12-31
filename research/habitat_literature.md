@@ -12,7 +12,7 @@ by OCR and 9 against an abstract, and passed the 60 `none` rows; only row notes 
 
 **Scope.** This file's conclusions are about CH and BT, the first two species link needed sources for. The evidence
 table has grown to 17 species codes and many more variables, some read in other files (`README.md` lists them). The
-intrinsic-potential models behind several sources cited here are in `ip_models.md` (#29).
+intrinsic-potential models behind several cited sources are in `ip_models.md` (#29).
 
 The table is the record; this file keeps what would otherwise be re-derived. Every statement below has a gated row (a
 verbatim quote found in the cited PDF or abstract) or a `none` row saying what was searched. The gate checks those rows,
@@ -77,10 +77,9 @@ chinook live (`biological`) or a screen for likely streams (`screening`).
 Only the rearing MAD changed; link's `default` holds 0.5 m³/s since 0.107.0, from this proposal
 (NewGraphEnvironment/link#588). Link writes a limit at the upper edge of its class, so 5 % is 5.49 %. Woll's juvenile
 tables, summer and winter, rate a mean annual flow under 0.5 m³/s as no rearing potential (rows 412, 417), for chinook
-nearly all stream-type (a year in fresh water). Woll's flows are a regional regression, not wet's model, so the floor is
-carried from one flow model to another (#137). Catch bears on it too, though no register row cites it: on FDIS visits,
-after effort, chinook were caught under 0.5 m³/s at 0.14 to 0.61 times the average size class's rate
-(`chinook_stream_size.md`, #52).
+nearly all stream-type (a year in fresh water). Woll's flows are a regional regression, not wet's model, so the floor
+carries across flow models (#137). Catch bears on it too, though no register row cites it: on FDIS visits, after effort,
+chinook were caught under 0.5 m³/s at 0.14 to 0.61 times the average size class's rate (`chinook_stream_size.md`, #52).
 
 **How the retune judged it.** The tuning scores every grid rule by how well it predicts chinook in groups it was not
 fitted to (the score; lower is better). The rules within one standard error of the best, which the records cannot rank,
@@ -126,7 +125,7 @@ seven more sources sought 2026-12-29 (#547), which moved no value.*
 in a group sized by flow, MAD at least 0.021 m³/s. The tuning starts there, and on the published network that start
 chose two parts of the published rule (`baseline_anchoring.md`).
 
-**What we asked.** The chinook questions, with the same standing and purpose.
+**What we asked.** The chinook questions; standing and purpose mean what they do there.
 
 **What we propose** (rows of `inst/method/baselines.csv`):
 
@@ -165,27 +164,27 @@ together it supports going past 10.49 % and stops short of 15 %; for bull trout 
 
 One steep sighting is uncertain: the 22.5 % (row 98) was read from map profiles of four Oregon streams, and the study
 that drew them also classes the sections with bull trout at 2 to 5 % by eye, puts the headwaters at 5 to 20 %, and gives
-elevations that work out to a mean of 6 to 9 % over the bull trout water (row 1335).
+elevations implying a mean of 6 to 9 % over the bull trout water (row 1335).
 
 We propose 15 % because bull trout were found between 10 and 16 % in the Morice, Montana and Idaho, so a 10 % limit
 would leave out streams they use. The case for 10 % is that few are found above it. The owner weighed the 10 % reading
 of the Idaho studies and kept 15 % (2026-12-28), before the Northwest Territories curve and link's test were read.
 
-**Size.** The 2 m figure's sources measure the wetted stream; link's is the wider modelled channel, so 2 m wetted does
-not translate to a channel width and 1.5 m stays a placeholder. The Morice record says bull trout reared in a 1.5 m
-channel, not that they stop there. Porter et al.'s BC model rates channels under about 3 m bankfull low, not empty (rows
-108, 474). In the Kakwa bull trout were present more often in wider streams and less abundant in them (row 1346, from
-the abstract). At the 56 BC sites presence was not related to width, but with no widths given, that says nothing of how
-narrow a stream can be (row 1334). For flow, the nearest thing to a limit is Isaak et al.'s summer flow of 0.0057 m³/s
-(rows 122, 1339), not a MAD.
+**Size.** The 2 m figure's sources measure the wetted stream; link's is the wider modelled channel, so 2 m wetted gives
+no channel width and 1.5 m stays a placeholder. The Morice record says bull trout reared in a 1.5 m channel, not that
+they stop there. Porter et al.'s BC model rates channels under about 3 m bankfull low, not empty (rows 108, 474). In the
+Kakwa bull trout were present more often in wider streams and less abundant in them (row 1346, from the abstract). At
+the 56 BC sites presence was not related to width, but with no widths given, that says nothing of how narrow a stream
+can be (row 1334). For flow, the nearest thing to a limit is Isaak et al.'s summer flow of 0.0057 m³/s (rows 122,
+1339), not a MAD.
 
 **What it shows.** The start chooses only among the region's rules (on the published network 241, all sized by MAD,
-gradients 10.49 to 30 %). The width and flow starts pick the same rule each time (picks and distances:
-`baseline_anchoring.md`, `tuning/bull_trout_rearing.md`). On the published network the proposed numbers move the pick
-from MAD 0.35 m³/s and 10.49 % to 0.15 m³/s and 15 %, nearer the best; the new pick admits every stream the published
-rule does, and more. On the older full network the pick moves further from the best. On both networks it keeps the
-proposed 15 %. On the published network neither link's width rule nor the proposed one is accepted, since every accepted
-rule reads flow. So the case for 15 % is the literature's, not the tuning's.
+gradients 10.49 to 30 %). From either link's or the proposed numbers, the width and flow starts pick the same rule
+(picks and distances: `baseline_anchoring.md`, `tuning/bull_trout_rearing.md`). On the published network the proposed
+numbers move the pick from MAD 0.35 m³/s and 10.49 % to 0.15 m³/s and 15 %, nearer the best; the new pick admits every
+stream the published rule does, and more. On the older full network the pick moves further from the best. On both
+networks it keeps the proposed 15 %. On the published network neither link's width rule nor the proposed one is accepted
+by the records, since every accepted rule reads flow. So the case for 15 % is the literature's, not the tuning's.
 
 **What this is not.** The published rule stays at 0.35 m³/s and 10.49 % until the next full retune (#491), which starts
 from 15 % only if link's build holds it first. It is no finding that bull trout stop at 15 %, and says nothing about

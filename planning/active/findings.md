@@ -101,7 +101,7 @@ listed are unchanged, bar Montgomery's (below).
 - Old: What each of those says is in its own file: `thermal_requirements.md`, `flow_requirements.md`, `access_gradients.md`, the bull trout, grayling and coho life history files (`bull_trout_forms.md`, `grayling_forms.md` and `coho_spawning.md` with their siblings), `coho_upper_fraser.md` and the species' `*_tuned.md` files (`README.md` lists them).
   → removed (b): `research/README.md` lists each file; the scope paragraph points there
 - Old: The intrinsic-potential models behind several of these sources (Rebellato, Cooney & Holzer, Busch, Agrawal, Woll), and how each sized streams, are in `ip_models.md` (#29).
-  → reworded: "The intrinsic-potential models behind several sources cited here are in `ip_models.md` (#29)"; the sources named and how each sized streams removed (b): `research/ip_models.md`
+  → reworded: "The intrinsic-potential models behind several cited sources are in `ip_models.md` (#29)"; the sources named and how each sized streams removed (b): `research/ip_models.md`
 - Old: Their threshold rows here carry a `model_id`.
   → removed (b): `research/ip_models.md`, "Each model's thresholds are evidence rows carrying its `model_id`"
 - Old: The table is the record; this file keeps the conclusions someone would otherwise re-derive from it.
@@ -141,7 +141,7 @@ listed are unchanged, bar Montgomery's (below).
 - Old: Woll's chinook are nearly all stream-type, spending a year in fresh water; 0.28 m³/s comes from a model of ocean-type fall-run chinook on the northern California coast.
   → reworded: "for chinook nearly all stream-type (a year in fresh water)"; where 0.28 comes from removed (b): the table above it (rows 118, 120) and the `rear_mad_min` row
 - Old: Woll's flows come from a regional regression on drainage area and precipitation, not from wet's model, so the floor is a value carried from one flow model to another (#137).
-  → reworded: "Woll's flows are a regional regression, not wet's model, so the floor is carried from one flow model to another (#137)."
+  → reworded: "Woll's flows are a regional regression, not wet's model, so the floor carries across flow models (#137)."
 - Old: Where chinook were caught bears on it too, though no register row cites it: on FDIS visits, after effort, chinook were caught under 0.5 m³/s at 0.14 to 0.61 times the average size class's rate (`chinook_stream_size.md`, #52).
   → reworded: "Catch bears on it too, though no register row cites it: on FDIS visits, after effort, chinook were caught under 0.5 m³/s at 0.14 to 0.61 times the average size class's rate (`chinook_stream_size.md`, #52)."
 - Old: The tuning scores every rule on a grid by how well it predicts chinook in groups it was not fitted to (the score; lower is better).
@@ -155,23 +155,23 @@ listed are unchanged, bar Montgomery's (below).
 - Old: Retuned from the proposed start (a development run, and the same picks read offline from the saved table on link's minimal network and on #92's full network), every rule scores as before, and:
   → reworded: "Retuned from the proposed start (a development run, and the same picks read offline from the saved table on link's minimal network and #92's full network), the published pick does not move"; "every rule scores as before" removed (b): `research/baseline_anchoring.md`, "every score the control's"
 - Old: cell [reading] pick from the width start
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [reading] pick from the flow start, before link 0.107.0
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [reading] pick from the flow start, baseline
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [minimal network (published)] `mad>=0.75\|g<=0.09\|Q3@D1000`, the best
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [minimal network (published)] MAD 0.28: 25.7 behind (SE 27.4)
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [minimal network (published)] MAD 0.5: 7.6 behind (SE 17.7)
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [#92's full network] `mad>=0.75\|g<=0.11\|Q3@D1000`, the best
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [#92's full network] MAD 0.28: 24.8 behind (SE 26.9)
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [#92's full network] MAD 0.5: 6.5 behind (SE 17.5)
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: The published pick does not move.
   → reworded: it closes the sentence "Retuned from the proposed start ..., the published pick does not move"
 - Old: The width start is three parts (size, gradient, exception) from every one of the 102 rules in the region, so none is nearer it than another and the tie goes to the best score.
@@ -219,9 +219,9 @@ listed are unchanged, bar Montgomery's (below).
 - Old: The tuning starts from these numbers, and on the network we publish from, that start chose two parts of the published rule (`baseline_anchoring.md`).
   → reworded: "The tuning starts there, and on the published network that start chose two parts of the published rule (`baseline_anchoring.md`)."
 - Old: Can each number rest on the literature, and does starting from better ones change what the tuning picks?
-  → reworded: "The chinook questions, with the same standing and purpose"
+  → reworded: "The chinook questions; standing and purpose mean what they do there"
 - Old: Standing and purpose mean what they do for chinook, above.
-  → reworded: "with the same standing and purpose"
+  → reworded: "standing and purpose mean what they do there"
 - Old: **What we propose** (each a row of `inst/method/baselines.csv`):
   → reworded: "**What we propose** (rows of `inst/method/baselines.csv`):"
 - Old: The nearest is 10 %, which link's habit would write as 10.49 %: two papers read two Idaho studies as bull trout rare or absent above it (rows 1321, 1330).
@@ -243,7 +243,7 @@ listed are unchanged, bar Montgomery's (below).
 - Old: Steeper reaches held them less often in Montana's Bitterroot streams, in Glacier National Park and in Alberta's Kakwa River (rows 1313, 1325, 1345).
   → reworded: "Steeper reaches held them less often in Montana's Bitterroot, Glacier National Park and Alberta's Kakwa River (rows 1313, 1325, 1345; Kakwa from its abstract)."
 - Old: Gradient made no difference in the two Boise basin papers (rows 1316, 1318), nor at 56 tributary sites in BC, on the North Thompson and two rivers above Williston Reservoir, where temperature did (row 1333); those sites were picked as good bull trout habitat, so the test is a weak one.
-  → reworded: "Gradient made no difference in the two Boise basin studies (rows 1316, 1318) or at 56 BC tributary sites, where temperature did (row 1333), a weak test since the sites were picked as good bull trout habitat"; which rivers removed (b): row 1333's note
+  → reworded: "Gradient made no difference in the two Boise basin studies (rows 1316, 1318) or at 56 BC tributary sites, where temperature did (row 1333), a weak test since the sites were picked as good bull trout habitat"; which rivers removed (b): row 1333's `region` field
 - Old: A 2010 review lists five such studies, three of them among those above.
   → reworded: "Of five such studies in a 2010 review, three are above"
 - Old: The two it adds split the same way: fewer on steeper reaches in Watson and Hillman's three-state survey, no relation in the other (row 1343).
@@ -261,15 +261,15 @@ listed are unchanged, bar Montgomery's (below).
 - Old: So for the two species together it supports going past 10.49 % and stops short of 15 %, and for bull trout alone it does not settle either.
   → reworded: "So for the two species together it supports going past 10.49 % and stops short of 15 %; for bull trout alone it settles neither."
 - Old: One of the steep sightings is uncertain: the 22.5 % (row 98) was read from map profiles of four Oregon streams, and the study that drew them gives several figures.
-  → reworded: "One steep sighting is uncertain: the 22.5 % (row 98) was read from map profiles of four Oregon streams, and the study that drew them also classes the sections with bull trout at 2 to 5 % by eye, puts the headwaters at 5 to 20 %, and gives elevations that work out to a mean of 6 to 9 % over the bull trout water (row 1335)."
+  → reworded: "One steep sighting is uncertain: the 22.5 % (row 98) was read from map profiles of four Oregon streams, and the study that drew them also classes the sections with bull trout at 2 to 5 % by eye, puts the headwaters at 5 to 20 %, and gives elevations implying a mean of 6 to 9 % over the bull trout water (row 1335)."
 - Old: By eye it classed the sections with bull trout at 2 to 5 %, it puts the headwaters at 5 to 20 %, and its elevations work out to a mean of 6 to 9 % over the bull trout water (row 1335).
-  → reworded: "One steep sighting is uncertain: the 22.5 % (row 98) was read from map profiles of four Oregon streams, and the study that drew them also classes the sections with bull trout at 2 to 5 % by eye, puts the headwaters at 5 to 20 %, and gives elevations that work out to a mean of 6 to 9 % over the bull trout water (row 1335)."
+  → reworded: "One steep sighting is uncertain: the 22.5 % (row 98) was read from map profiles of four Oregon streams, and the study that drew them also classes the sections with bull trout at 2 to 5 % by eye, puts the headwaters at 5 to 20 %, and gives elevations implying a mean of 6 to 9 % over the bull trout water (row 1335)."
 - Old: The owner weighed the 10 % reading of the Idaho studies and kept 15 % (2026-12-28); the Northwest Territories curve and link's test were read after that.
   → reworded: "The owner weighed the 10 % reading of the Idaho studies and kept 15 % (2026-12-28), before the Northwest Territories curve and link's test were read."
 - Old: The sources of the 2 m figure measure the wetted stream, and link's width is the modelled channel, which is wider.
-  → reworded: "The 2 m figure's sources measure the wetted stream; link's is the wider modelled channel, so 2 m wetted does not translate to a channel width and 1.5 m stays a placeholder."
+  → reworded: "The 2 m figure's sources measure the wetted stream; link's is the wider modelled channel, so 2 m wetted gives no channel width and 1.5 m stays a placeholder."
 - Old: So 2 m wetted does not translate to a channel width, and we leave 1.5 m as the placeholder it was.
-  → reworded: "The 2 m figure's sources measure the wetted stream; link's is the wider modelled channel, so 2 m wetted does not translate to a channel width and 1.5 m stays a placeholder."
+  → reworded: "-"
 - Old: The Morice record says bull trout reared in a channel 1.5 m wide, not that they stop there.
   → reworded: "The Morice record says bull trout reared in a 1.5 m channel, not that they stop there."
 - Old: In the Kakwa bull trout were present more often in wider streams and less abundant in them (row 1346).
@@ -285,25 +285,25 @@ listed are unchanged, bar Montgomery's (below).
 - Old: Lower is better; "behind" is the distance from the best score:
   → removed (b): `research/baseline_anchoring.md`, which the sentence now points to; "the score; lower is better" is said under chinook
 - Old: cell [reading] pick from link's numbers
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [reading] pick from the proposed ones
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [reading] best rule a pick may be
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [minimal network (published)] `mad>=0.35\|g<=0.1049\|none`, 65.3 behind (SE 73.7)
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [minimal network (published)] `mad>=0.15\|g<=0.15\|none`, 30.6 behind (SE 42.3)
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [minimal network (published)] `mad>=0.1\|g<=0.2\|none`, 0.7 behind
   → removed (b): the rule in `research/baseline_anchoring.md`; 0.7 behind in `research/tuning/bull_trout_rearing.md`, same run; the file now points to both
 - Old: cell [#92's full network] `mad>=0.1\|g<=0.3\|none`, 0.6 behind (SE 9.9)
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [#92's full network] `mad>=0.15\|g<=0.15\|none`, 39.8 behind (SE 43.2)
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: cell [#92's full network] `mad>=0.1\|g<=0.3\|none`, 0.6 behind
-  → removed (b): `research/baseline_anchoring.md`, the section's table
+  → removed (b): `research/baseline_anchoring.md`, that section's table and the prose above it
 - Old: The width start and the flow start pick the same rule each time.
-  → reworded: "The width and flow starts pick the same rule each time (picks and distances: `baseline_anchoring.md`, `tuning/bull_trout_rearing.md`)."
+  → reworded: "From either link's or the proposed numbers, the width and flow starts pick the same rule (picks and distances: `baseline_anchoring.md`, `tuning/bull_trout_rearing.md`)."
 - Old: On the network we publish from, the pick moves nearer the best rule: a steeper limit and a lower flow floor, so it admits every stream the published rule does, and more.
   → reworded: "On the published network the proposed numbers move the pick from MAD 0.35 m³/s and 10.49 % to 0.15 m³/s and 15 %, nearer the best; the new pick admits every stream the published rule does, and more."
 - Old: On the older full network it moves further from the best.
@@ -311,9 +311,9 @@ listed are unchanged, bar Montgomery's (below).
 - Old: The start still chooses: on both networks the pick keeps the 15 % it began with.
   → reworded: "On both networks it keeps the proposed 15 %"; "the start still chooses" removed (c): it follows from that
 - Old: On the published network it had kept the 10.49 % before.
-  → removed (c): the pick from link's numbers is the 10.49 % the next sentence but one moves from
+  → removed (c): the pick from link's numbers is the 10.49 % an earlier sentence of the paragraph moves from
 - Old: There neither start is among the rules the records accept (link's is 224.9 behind, SE 77.4; the proposed one 236.9, SE 81.9), because both size streams by width and every accepted rule reads flow.
-  → reworded: "On the published network neither link's width rule nor the proposed one is accepted, since every accepted rule reads flow"; 224.9 (77.4) and 236.9 (81.9) removed (b): `research/baseline_anchoring.md`
+  → reworded: "On the published network neither link's width rule nor the proposed one is accepted by the records, since every accepted rule reads flow"; 224.9 (77.4) and 236.9 (81.9) removed (b): `research/baseline_anchoring.md`
 - Old: The published rule does not change.
   → reworded: "The published rule stays at 0.35 m³/s and 10.49 %"
 - Old: It stays at 0.35 m³/s and 10.49 % until the next full retune (#491), which starts from 15 % only if link's build holds it first.
