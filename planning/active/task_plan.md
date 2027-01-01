@@ -19,16 +19,8 @@ drafting and reviewing, 2026-12-31:
   and this issue take either order: whichever merges second generates the pages again.
 - A fourth standing label, if taken, is spelled `judgement`, with no source-form rule of its own.
 - #139 is closed and its body is a record: it is not edited for the new label.
-
-## Open decisions
-
-1. **What label should the register give a starting value that rests on professional judgement?** The register labels
-   each value by what it rests on: a source (`grounded`), another model (`borrowed`), or nothing better known
-   (`placeholder`). The 13.49 % gradient is none of those. No answer changes a map, a pick or the retune.
-   - (a) Recommended: add a fourth label, `judgement`. A reader sees it is neither a source's number nor a stopgap.
-   - (b) use `placeholder`, with the basis in the note. Readers will take the value for a stopgap.
-   - (c) use `grounded`. Readers will take it that a source gives 13.49 %, and none does.
-   If not answered: the build adds `judgement`, as (a).
+- Answered at the plan gate, 2027-01-01 (the owner, in the issue body): the register gains a fourth standing label,
+  `judgement`, for a starting value that rests on professional judgement (option (a)).
 
 ## What each label answer changes in the build
 
@@ -49,20 +41,20 @@ The bull trout rearing page pins these register rows, so `test-tuning-report.R` 
 generates the page. That is expected. Do not generate the page early: the block would still say the register proposes
 15 %, and no expectation would catch it. (Review: ordering.)
 
-- [ ] Test first, in `tests/testthat/test-baselines-register.R`: a `judgement` row passes the row checks; a row with
+- [x] Test first, in `tests/testthat/test-baselines-register.R`: a `judgement` row passes the row checks; a row with
       `link_version` `proposed` still passes (after this change no real row is `proposed`); bull trout rearing's gradient
       row names a link version. Red against today's code and register where it should be
-- [ ] `R/baselines_register.R`: `judgement` joins the standing vocabulary; the header comment says what each of the four
+- [x] `R/baselines_register.R`: `judgement` joins the standing vocabulary; the header comment says what each of the four
       labels means
-- [ ] `inst/method/baselines.csv`, BT `rear_gradient_max`: value 0.1349, `link_version` 0.128.0, standing `judgement`
+- [x] `inst/method/baselines.csv`, BT `rear_gradient_max`: value 0.1349, `link_version` 0.128.0, standing `judgement`
       (or the owner's answer). Rewrite the note around 13.49 %, keeping every cited row: it replaced 0.1049, for which
       link records no source; 0.15 (Isaak's cut) was proposed and not adopted; 13.49 % rests on professional judgement
       from field experience with bull trout in British Columbia, taken with link's held-out check. Re-sort the evidence:
       the held-out test now supports the value, and Isaak's cut and the 14.5, 15.6 and 16 % records speak for a steeper
       limit, not for this one. Say the start is not fully independent of the visits the tuning scores, since some records
       in link's test are from them (as the grayling rearing row does for its own). Drop the "Written 0.15" sentence
-- [ ] `data-raw/baseline_repick.R`: its header and log line stop calling the register's values "proposed"
-- [ ] Verify with `LINK_REPO=../link`: the register's tests pass and the output shows no skip; 0.15 at 0.128.0 is refused
+- [x] `data-raw/baseline_repick.R`: its header and log line stop calling the register's values "proposed"
+- [x] Verify with `LINK_REPO=../link`: the register's tests pass and the output shows no skip; 0.15 at 0.128.0 is refused
 
 ## Phase 2: The pick from the new start
 
