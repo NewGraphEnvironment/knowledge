@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.24.8
 
 - The baselines register holds bull trout rearing’s gradient at 13.49 %,
   where `link`’s `default` has had it since 0.128.0, in place of the 15
