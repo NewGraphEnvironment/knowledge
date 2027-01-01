@@ -93,3 +93,13 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+## Session 2027-01-01 (UTC), the run to PR
+
+- Phases 1 to 4 done: 49f7023d baseline, 48bcc80e merge of origin/main, 1f78e245, ec9077dc, fe9cdc0c, 7dbce0cc.
+- `/code-check branch`: round 1 (ac7a37c8) found that link first read 0.1349 off fish records, now stated where the
+  text had said no source gives it, and in #571's body; round 2 (98406231) dated the limits `field_gradient.md` gives as
+  link's.
+- Next: round 3 and on, the verdict, the validation boxes, `/planning-archive`, `/gh-pr-push` with `Closes #571` and
+  `Bump: patch`. The merge is the owner's.
+
