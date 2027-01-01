@@ -122,7 +122,7 @@ the sentences that argue from it must be rewritten, since a judgement value is n
 - [x] `python3 data-raw/public_sweep.py tree` and `commits` are clean
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Verification, by change: the register and check by `test-baselines-register.R` against link at each row's tag, red
 before and green after; the pick by the repick script, which first reproduces the table's own picks and stops if it
