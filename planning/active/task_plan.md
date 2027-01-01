@@ -74,13 +74,13 @@ Key paths are unchanged throughout; `s3://` paths stay.
 
 ## Phase 4: Check what a reader gets
 
-- [ ] Render the three articles whose bibliography changed, from the source tree (`pkgload::load_all()` then
+- [x] Render the three articles whose bibliography changed, from the source tree (`pkgload::load_all()` then
       `rmarkdown::render()` into a scratch folder): each reference list, and the methodology article's flow figure,
       carry the new address and not the old
-- [ ] Search the tracked files for the old address in both forms, outside `planning/` and `scripts/logs/`. What is left
+- [x] Search the tracked files for the old address in both forms, outside `planning/` and `scripts/logs/`. What is left
       is only: records of past runs (`data/**/*_record.csv`, `*_run.csv`), the flow-load line in three
       `research/tuning/` pages and in `method.rds`'s `meta$flow_load`, and the S3 line of the refused-file check
-- [ ] A text search cannot read the compressed bundles (the review), so also walk every character value of every tracked
+- [x] A text search cannot read the compressed bundles (the review), so also walk every character value of every tracked
       `.rds` (`git ls-files '*.rds'`, eight today): the only hit for an `amazonaws` address of the bucket is
       `method.rds`'s `meta$flow_load`
 

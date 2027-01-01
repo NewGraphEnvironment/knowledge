@@ -121,3 +121,11 @@ built on 2027-01-01 by the plan session: PLAN-GATE pass 568-read-the-published-f
 - `vignette_bib.R` changed one line in each of the three named files and reproduced the other three byte for byte.
   Nothing to restore.
 
+## Phase 4 (2026-12-31)
+
+- The three articles rendered from the source tree carry the new address in their reference lists, and the methodology
+  article's flow figure links it; none carries an old form.
+- Tracked text naming an old form, outside `planning/` and `scripts/logs/`: the run records under `data/`, three
+  `research/tuning/` pages' provenance line and the refused-file check's S3 line. Of the eight tracked `.rds` files, only
+  `method.rds`'s `meta$flow_load` does.
+
