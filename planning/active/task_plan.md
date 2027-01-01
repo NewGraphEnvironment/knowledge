@@ -86,9 +86,9 @@ Key paths are unchanged throughout; `s3://` paths stay.
 
 ## Validation
 
-- [ ] Tests pass (`devtools::test()`, with Phase 2's inputs in place so the bundle's ignored sources are checked)
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] Tests pass (`devtools::test()`, with Phase 2's inputs in place so the bundle's ignored sources are checked)
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 The PR body carries `Bump: patch`.

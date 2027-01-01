@@ -129,3 +129,9 @@ built on 2027-01-01 by the plan session: PLAN-GATE pass 568-read-the-published-f
   `research/tuning/` pages' provenance line and the refused-file check's S3 line. Of the eight tracked `.rds` files, only
   `method.rds`'s `meta$flow_load` does.
 
+## Validation (2026-12-31)
+
+- `devtools::test()`: 4776 passed, none failed, 4 skipped (a link schema the database no longer holds, one that holds no
+  streams table, the opt-in grade-table md5s and the cut-points stage).
+- `/code-check branch`: three rounds, all clean.
+
