@@ -1,6 +1,6 @@
 # Changelog
 
-## knowledge (development version)
+## knowledge 0.24.7
 
 - The published `fresh-bc` files are read and linked at their new
   address, `https://fresh-bc.data.a11s.one/`, with the same paths and
