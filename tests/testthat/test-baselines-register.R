@@ -40,6 +40,21 @@ test_that("every value with a link version is link's default at that version", {
   if (length(no_tag)) skip(paste0("rows of tag(s) ", paste0("v", no_tag, collapse = ", "), " not checked: not in the checkout"))
 })
 
+test_that("the row checks pass a judgement standing and a row link does not yet hold", {
+  r <- reg()
+  expect_identical(.knw_baselines_check(mod(r, "standing", 1, "judgement")), character())
+  expect_identical(.knw_baselines_check(mod(r, "link_version", 1, "proposed")), character())
+})
+
+# a `proposed` row is held to nothing, so bull trout rearing's gradient, which link's default now holds (#571), must
+# name its version for the link check to compare it
+test_that("bull trout rearing's gradient row names a link version", {
+  r <- reg()
+  i <- which(r$species_code == "BT" & r$link_parameter == "rear_gradient_max")
+  expect_length(i, 1L)
+  expect_match(r$link_version[i], "^[0-9]+\\.[0-9]+\\.[0-9]+$")
+})
+
 # restore the bug: each check fails on a register carrying the defect it guards against
 test_that("the row checks refuse a bad standing, purpose, unit, part, gradient, version, source or duplicate", {
   r <- reg()

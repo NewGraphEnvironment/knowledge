@@ -1,6 +1,8 @@
 # The baselines register (`inst/method/baselines.csv`, #139, #280): one row per species x stage x part of link's
 # `default` rule, holding the baseline value, the link version it is in (or `proposed`), what it rests on, its
-# purpose and its standing. `.knw_baselines_check()` returns the problems it finds, one string each, so the test
+# purpose and its standing. The standing is what the value rests on: `grounded` (a source gives it), `borrowed`
+# (another model uses it and no source we hold gives it), `judgement` (professional judgement; no literature source
+# gives the figure) or `placeholder` (nothing better is known). `.knw_baselines_check()` returns the problems it finds, one string each, so the test
 # and a restore-the-bug run read the same verdict. Each group of checks runs only when its input is given: the
 # rows alone (always), the cited sources (`root`, a source tree holding `data/`), and link's values (`link_repo`, a
 # link checkout holding the tags `v<version>`).
@@ -62,7 +64,7 @@
       bad(i, "link_version `", reg$link_version[i], "` is neither a version nor `proposed`")
     }
     if (!reg$purpose[i] %in% c("biological", "screening")) bad(i, "purpose `", reg$purpose[i], "`")
-    if (!reg$standing[i] %in% c("grounded", "borrowed", "placeholder")) bad(i, "standing `", reg$standing[i], "`")
+    if (!reg$standing[i] %in% c("grounded", "borrowed", "judgement", "placeholder")) bad(i, "standing `", reg$standing[i], "`")
     src <- trimws(strsplit(reg$source[i], ";", fixed = TRUE)[[1]])
     # strsplit() drops a trailing empty field, so an empty source is also read off the text itself
     if (!length(src) || any(!nzchar(src)) || grepl("(^|;)\\s*(;|$)", reg$source[i])) bad(i, "an empty source")

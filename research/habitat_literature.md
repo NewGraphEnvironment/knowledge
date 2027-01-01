@@ -1,13 +1,14 @@
 # Habitat literature: what the sources say about CH and BT thresholds
 
 **Verified:** 2026-12-05, re-read against the 1,304 rows of `data/literature_evidence.csv` (#311; first written
-2026-09-30); each baseline section dated under its heading; consolidated 2026-12-30, nothing re-measured (#553) ·
-**Issues:** #19 (this; input to NewGraphEnvironment/link#284), #331, #462, #544, #547, #553 · **Produced by:**
+2026-09-30); each baseline section dated under its heading; consolidated 2026-12-30, nothing re-measured (#553); bull trout rearing's gradient revised 2027-01-01 (#571) ·
+**Issues:** #19 (this; input to NewGraphEnvironment/link#284), #331, #462, #544, #547, #553, #571 · **Produced by:**
 `data/literature_evidence.csv`, gated by `scripts/0280-literature-verify.R`: the 2026-12-29 run
 (`scripts/logs/habitat/20261229_literature_verify.csv`, 1,346 rows) verified 814 quotes in the text, 340 table rows, 123
 by OCR and 9 against an abstract, and passed the 60 `none` rows; only row notes have changed since. Retune logs:
 `scripts/logs/habitat/20261205_baseline_repick-CH_rear.*` and `20261205_tune_*-ch-*` (chinook), and
-`20261228_baseline_repick-BT_rear.*` and `20261228_tune_*-bt-*` (bull trout). Sources: the group library's
+`20270101_baseline_repick-BT_rear.*`, with `20261228_baseline_repick-BT_rear.*` and `20261228_tune_*-bt-*` for the
+15 % proposal (bull trout). Sources: the group library's
 `Fisheries/habitat_modelling` collection (`scripts/0270`) and `habitat_modelling` store.
 
 **Scope.** This file's conclusions are about CH and BT, the first two species link needed sources for. The evidence
@@ -60,7 +61,8 @@ bcfishpass's configuration in link held the same six at v0.106.0, and all but th
 
 **What we asked.** Can each number rest on the literature we hold, and does tuning from those numbers change the pick? A
 number's **standing** says what it rests on: `grounded` (a source gives it), `borrowed` (another model uses it and no
-source we hold gives it) or `placeholder` (nothing better is known). Its **purpose** says whether it is a limit on where
+source we hold gives it), `judgement` (professional judgement; no literature source gives the figure) or `placeholder`
+(nothing better is known). Its **purpose** says whether it is a limit on where
 chinook live (`biological`) or a screen for likely streams (`screening`).
 
 **What we proposed** (rows of `inst/method/baselines.csv`):
@@ -116,26 +118,27 @@ cover bull trout, grayling, kokanee and rainbow, not chinook.
 **The rows checked.** All 42 rows the register cites or names were read against their PDFs (#331): every quote is
 verbatim on its page, and fields were corrected to match their source.
 
-## Bull trout rearing's baselines: what we propose, and what the retune shows
+## Bull trout rearing's baselines: what the register holds, and what the retune shows
 
 *Checked 2026-12-28 (#544), on link v0.117.1 and the published tuning run (`20261103_0838`, link's minimal network);
-seven more sources sought 2026-12-29 (#547), which moved no value.*
+seven more sources sought 2026-12-29 (#547), which moved no value; link's gradient re-read at v0.128.0 on 2027-01-01
+(#571).*
 
-**What link holds.** For bull trout rearing, link's `default` holds gradient at most 10.49 %, width at least 1.5 m and,
-in a group sized by flow, MAD at least 0.021 m³/s. The tuning starts there, and on the published network that start
-chose two parts of the published rule (`baseline_anchoring.md`).
+**What link holds.** For bull trout rearing, link's `default` holds gradient at most 13.49 % (10.49 % before link
+0.128.0), width at least 1.5 m and, in a group sized by flow, MAD at least 0.021 m³/s. The published run tuned from
+10.49 %, and on the published network that start chose two parts of the published rule (`baseline_anchoring.md`).
 
 **What we asked.** The chinook questions; standing and purpose mean what they do there.
 
-**What we propose** (rows of `inst/method/baselines.csv`):
+**What the register holds** (rows of `inst/method/baselines.csv`):
 
-| number | link's | baseline | standing | the evidence, for and against |
+| number | before link 0.128.0 | baseline | standing | the evidence, for and against |
 |---|---|---|---|---|
-| gradient max | 10.49 % | **15 %** | grounded | for: Isaak et al. cut their stream network at 15 % (row 95), and bull trout were found to 14.5 % in the Morice (row 190), 15.6 % in Montana (row 1312) and about 16 % in Idaho (row 1316); against, lower: two papers read Idaho's bull trout as rare or absent above 10 % (rows 1321, 1330), a fitted curve from the Northwest Territories nears zero at 10 % (row 1332), link's held-out test in BC, on bull trout and Dolly Varden together, did not take the step from 13.49 to 14.49 %, about 95 % of Isaak's juvenile sites are at 12 % or less (row 487), and adfluvial production in the Arrow Lakes tributaries is put at 7 % or less (row 1323); against, higher: 20 % in Washington's manual (row 1324) and sightings to 30 % (rows 98, 99, 1156) |
+| gradient max | 10.49 % | **13.49 %** | judgement | no literature source gives it: professional judgement from field experience with bull trout in British Columbia, taken with link's held-out test (below). For a steeper limit: Isaak et al. cut their stream network at 15 % (row 95), bull trout were found to 14.5 % in the Morice (row 190), 15.6 % in Montana (row 1312) and about 16 % in Idaho (row 1316), Washington's manual gives 20 % (row 1324) and there are sightings to 30 % (rows 98, 99, 1156). For a lower one: two papers read Idaho's bull trout as rare or absent above 10 % (rows 1321, 1330), a fitted curve from the Northwest Territories nears zero at 10 % (row 1332), about 95 % of Isaak's juvenile sites are at 12 % or less (row 487), and adfluvial production in the Arrow Lakes tributaries is put at 7 % or less (row 1323) |
 | channel width min | 1.5 m | 1.5 m | placeholder | bull trout were not found under 2 m wetted in Idaho's Boise basin (rows 105, 1317, 1319) and were less likely there in Montana (row 1315), but were found from 1.0 m in Montana and at 1.5 m near the Boise basin (rows 1314, 1320); the narrowest channel among 33 rearing sites in the Morice was 1.5 m (row 1311) |
 | MAD min | 0.021 m³/s | 0.021 m³/s | placeholder | no source gives one (row 124); it is link's width floor restated as flow |
 
-**Gradient.** link records no source for 10.49 %. The nearest is 10 % (10.49 % as link writes it), two papers' reading
+**Gradient.** link recorded no source for 10.49 %. The nearest is 10 % (10.49 % as link writes it), two papers' reading
 of two Idaho studies as bull trout rare or absent above it; neither study states a limit. The earlier plots no bull
 trout in its six reaches steeper than 10 % (row 1318); the later, adding 35 patches to the earlier one's 46, plots them
 in six reaches from about 11 to 16 % (row 1316). Morice rearing sites span 1 to 14.5 % (mean 3.2 %, n = 33; Bustard &
@@ -160,15 +163,21 @@ trout and Dolly Varden records together, at any life stage. In the streams added
 0.60 to 0.71 of their rate in link's rearing habitat, above the test's bar of 0.5, but from 13.49 to 14.49 % there were
 8 records where about 25 were expected. Without the two Babine groups, where the records are nearly all Dolly Varden,
 the first two steps read 0.49 and 0.40, under the bar (recomputed from link's `bands.csv`). So for the two species
-together it supports going past 10.49 % and stops short of 15 %; for bull trout alone it settles neither.
+together it supports 13.49 % and not 14.49 %; for bull trout alone it does not settle going past 10.49 %. link's
+reading of what the change adds is in its `research/habitat_baselines.md`.
+
+link first read the figure off fish records (its `research/habitat_thresholds.md`): 0.1349 is the 95th percentile,
+0.131 snapped up, of the segment gradients of 3,988 pooled bull trout and Dolly Varden records on accessible segments.
+Bull trout records alone (2,443) gave 0.1249.
 
 One steep sighting is uncertain: the 22.5 % (row 98) was read from map profiles of four Oregon streams, and the study
 that drew them also classes the sections with bull trout at 2 to 5 % by eye, puts the headwaters at 5 to 20 %, and gives
 elevations implying a mean of 6 to 9 % over the bull trout water (row 1335).
 
-We propose 15 % because bull trout were found between 10 and 16 % in the Morice, Montana and Idaho, so a 10 % limit
-would leave out streams they use. The case for 10 % is that few are found above it. The owner weighed the 10 % reading
-of the Idaho studies and kept 15 % (2026-12-28), before the Northwest Territories curve and link's test were read.
+**Proposed, and what was adopted.** On 2026-12-28 we proposed 15 %, because bull trout were found between 10 and 16 %
+in the Morice, Montana and Idaho; the owner weighed the 10 % reading of the Idaho studies and kept 15 %, before the
+Northwest Territories curve and link's test were read. It was not adopted: on 2026-12-31 the owner set 13.49 % in link,
+on professional judgement and that test. The case for about 10 % is that few are found above it.
 
 **Size.** The 2 m figure's sources measure the wetted stream; link's is the wider modelled channel, so 2 m wetted gives
 no channel width and 1.5 m stays a placeholder. The Morice record says bull trout reared in a 1.5 m channel, not that
@@ -179,18 +188,21 @@ can be (row 1334). For flow, the nearest thing to a limit is Isaak et al.'s summ
 1339), not a MAD.
 
 **What it shows.** The start chooses only among the region's rules (on the published network 241, all sized by MAD,
-gradients 10.49 to 30 %). From either link's or the proposed numbers, the width and flow starts pick the same rule
-(picks and distances: `baseline_anchoring.md`, `tuning/bull_trout_rearing.md`). On the published network the proposed
-numbers move the pick from MAD 0.35 m³/s and 10.49 % to 0.15 m³/s and 15 %, nearer the best; the new pick admits every
-stream the published rule does, and more. On the older full network the pick moves further from the best. On both
-networks it keeps the proposed 15 %. On the published network neither link's width rule nor the proposed one is accepted
-by the records, since every accepted rule reads flow. So the case for 15 % is the literature's, not the tuning's.
+gradients 10.49 to 30 %). From either link's old numbers or the register's, the width and flow starts pick the same rule
+(picks and distances: `baseline_anchoring.md`, `tuning/bull_trout_rearing.md`). On the published network the register's
+numbers move the pick from MAD 0.35 m³/s and 10.49 % to the same floor and 13.49 %, nearer the best; the new pick admits
+every stream the published rule does, and more. On the older full network the pick moves further from the best. On both
+networks it keeps the register's 13.49 %. On the published network neither link's width rule nor the register's is
+accepted by the records, since every accepted rule reads flow. So the gradient rests on judgement and link's test, not
+on the tuning.
 
 **What this is not.** The published rule stays at 0.35 m³/s and 10.49 % until the next full retune (#491), which starts
-from 15 % only if link's build holds it first. It is no finding that bull trout stop at 15 %, and says nothing about
-spawning, which waits on redd evidence (#33), or nearness to a large river. Our own catch records are left out of the
-case, because the tuning scores the same visits: catch reads lower above 10.49 % (`data/bt_rear_use_curve.csv`, #28).
-Some records in link's test are from those visits, so it is not a source of the baseline either.
+from link's `default` at the build it scores, so from 13.49 % on link 0.128.0 or later. It is no finding that bull trout
+stop at 13.49 %, and says nothing about spawning, which waits on redd evidence (#33), or nearness to a large river. The
+start is not independent of the tuning: the records link read the figure from, and those its test counts, include catches
+from visits the tuning scores.
+For that reason our own catch records are otherwise left out of the case: catch reads lower above 10.49 %
+(`data/bt_rear_use_curve.csv`, #28).
 
 **The rows checked.** #544 read the 19 rows its plan named against their PDFs, bar row 124 (a recorded search), and
 added rows 1311 to 1332; every quote stood. #547 added rows 1333 to 1346 from Parkinson and Haas 1996, Ziller 1992,

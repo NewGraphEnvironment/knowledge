@@ -1,3 +1,7 @@
+# knowledge (development version)
+
+* The baselines register holds bull trout rearing's gradient at 13.49 %, where `link`'s `default` has had it since 0.128.0, in place of the 15 % we proposed (#571). It rests on professional judgement from field experience with bull trout in British Columbia, taken with `link`'s check against fish records, and the register gains a standing for that, `judgement`. `link` had first read the figure off bull trout and Dolly Varden records, which include catches from visits the tuning scores. The literature it cites reads both ways and stays. From 13.49 % the tuning would keep its published flow floor; the bull trout rearing page and research notes say what was adopted. No published definition, km or grade changes.
+
 # knowledge 0.24.7
 
 * The published `fresh-bc` files are read and linked at their new address, `https://fresh-bc.data.a11s.one/`, with the same paths and bytes (#568): the NuSEDS reader, the links in the README, the notice and the FDIS provenance note (whose published copy is updated with the next FDIS publication), the methodology article's flow figure, and the FDIS extract in three articles' reference lists. The old S3 address keeps working, and `s3://` paths are unchanged.

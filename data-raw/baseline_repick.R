@@ -1,6 +1,6 @@
 # data-raw/baseline_repick.R
 # ---------------------------------------------------------------------------
-# What would the tuning pick if it started from the baselines register's proposed `default` (#280)? Neither a rule's
+# What would the tuning pick if it started from the baselines register's values (#280)? Neither a rule's
 # held-out score nor the one-SE region depends on the start: the start sets only the departures each rule is counted
 # by, and so which region rule is picked. This reads a saved tuning table, counts every rule's departures from the
 # register's values for its species and stage (as knw_tune_grid() counts them from link's), and picks again from both
@@ -8,7 +8,7 @@
 # database. Before it reads the register, it repicks from the table's own start and stops unless that gives back the
 # table's picks, so the method is shown to reproduce the run before it says anything new.
 #
-# The DEV run from the proposed start (scripts/0320 START=register) must pick what this gives on the same table: the
+# The DEV run from the register's start (scripts/0320 START=register) must pick what this gives on the same table: the
 # two agree, or one of them is wrong.
 #
 # INPUT:  inst/method/baselines.csv; the tables READINGS names: the published minimal-network table
@@ -85,7 +85,7 @@ bad <- .knw_baselines_check(reg, root = ".")
 if (length(bad)) stop(reg_path, " fails its checks: ", paste(bad, collapse = "; "), call. = FALSE)
 # untracked files count: a new script's first run is not the commit's
 dirty <- length(system2("git", c("status", "--porcelain", "--", "R", "data-raw", "inst"), stdout = TRUE)) > 0
-say("Repick from the baselines register's proposed start (#280), %s, at knowledge %s%s; register %s md5 %s.", key,
+say("Repick from the baselines register's start (#280), %s, at knowledge %s%s; register %s md5 %s.", key,
     system2("git", c("rev-parse", "--short", "HEAD"), stdout = TRUE), if (dirty) " (uncommitted changes)" else "",
     reg_path, unname(tools::md5sum(reg_path)))
 
