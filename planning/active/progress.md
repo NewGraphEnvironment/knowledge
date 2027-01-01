@@ -100,6 +100,10 @@ mandate; the merge stays with me.
 - `/code-check branch`: round 1 (ac7a37c8) found that link first read 0.1349 off fish records, now stated where the
   text had said no source gives it, and in #571's body; round 2 (98406231) dated the limits `field_gradient.md` gives as
   link's.
-- Next: round 3 and on, the verdict, the validation boxes, `/planning-archive`, `/gh-pr-push` with `Closes #571` and
-  `Bump: patch`. The merge is the owner's.
+- Round 3 clean; the loop ended there. It noted that `vignettes/tuning-outcomes.Rmd`'s paragraph on later changes to
+  `default` names only link 0.107.0's; nothing in it is false and the article is outside this issue, so it stays.
+- Validation on the final code: `devtools::test()` 0 failed, 4,777 passed, 5 environment skips and none in the register
+  or page tests; the three research files under 3,000 prose words (`field_gradient.md`, touched in round 2, was over
+  before this branch); the public sweep's `tree` and `commits` modes clean.
+- Next: `/planning-archive`, `/gh-pr-push` with `Closes #571` and `Bump: patch`. The merge is the owner's.
 

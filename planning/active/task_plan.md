@@ -116,12 +116,12 @@ the sentences that argue from it must be rewritten, since a judgement value is n
 
 ## Validation
 
-- [ ] `devtools::test()` passes; the baselines and tuning-report files show no skip (read the skip count, with
+- [x] `devtools::test()` passes; the baselines and tuning-report files show no skip (read the skip count, with
       `LINK_REPO` set)
-- [ ] The research-file length check reads OK for the three research files touched (under 3,000 prose words)
-- [ ] `python3 data-raw/public_sweep.py tree` and `commits` are clean
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] The research-file length check reads OK for the three research files touched (under 3,000 prose words)
+- [x] `python3 data-raw/public_sweep.py tree` and `commits` are clean
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Verification, by change: the register and check by `test-baselines-register.R` against link at each row's tag, red
