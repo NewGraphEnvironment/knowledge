@@ -54,7 +54,7 @@
 #     the script stops unless the as-recorded reading reproduces them, and BULK chinook's pooled window as #240
 #     measured it.
 #
-# INPUT:  https://fresh-bc.s3.us-west-2.amazonaws.com/knowledge/nuseds/<VERSION>/ (manifest.json,
+# INPUT:  https://fresh-bc.data.a11s.one/knowledge/nuseds/<VERSION>/ (manifest.json,
 #         nuseds_records.parquet), data/nuseds_reach_groups.csv, data/life_history_timing.csv, a database holding
 #         whse_basemapping (PG*)
 # OUTPUT: the windows and the comparison, printed; with OUT= the windows as a CSV, one row per window: per group and

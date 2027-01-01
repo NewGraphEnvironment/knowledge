@@ -24,22 +24,22 @@ Nobody has approved this plan. Each line below is a choice of means, made while 
 
 Key paths are unchanged throughout; `s3://` paths stay.
 
-- [ ] `data-raw/nuseds_dates_read.R`: the base address. `data-raw/nuseds_dates_check.R` and
+- [x] `data-raw/nuseds_dates_read.R`: the base address. `data-raw/nuseds_dates_check.R` and
       `data-raw/timing_nuseds.R`: the `INPUT:` header lines
-- [ ] `README.md`, `inst/NOTICE.md` (two links) and `data/fdis_README.md`: the links
-- [ ] `data-raw/vignette_method.R`: the FDIS source box's link (committed before Phase 2, which the script requires)
-- [ ] `data-raw/review_grade_check.R`, `STAGE=readback`: ask for the private manifest at both addresses with no
+- [x] `README.md`, `inst/NOTICE.md` (two links) and `data/fdis_README.md`: the links
+- [x] `data-raw/vignette_method.R`: the FDIS source box's link (committed before Phase 2, which the script requires)
+- [x] `data-raw/review_grade_check.R`, `STAGE=readback`: ask for the private manifest at both addresses with no
       credentials, and fail unless each answers 403
-- [ ] `NEWS.md`: add a `# knowledge (development version)` heading above the top release (there is none yet; the
+- [x] `NEWS.md`: add a `# knowledge (development version)` heading above the top release (there is none yet; the
       review) and one bullet under it; no version change
-- [ ] Prove the NuSEDS reader. After `pkgload::load_all()` (the reader calls a package internal), run `nuseds_read()`
+- [x] Prove the NuSEDS reader. After `pkgload::load_all()` (the reader calls a package internal), run `nuseds_read()`
       as on `origin/main` (copied out of the repo to a scratch file) and as changed. The two addresses serve the same
       bytes, so equal sha256 alone passes an edit that was never made (the review): print each function's `base <-` line
       (`grep("base <-", deparse(nuseds_read), value = TRUE)`) and require the S3 host for the first, the new host for
       the second, and equal sha256 of the records file
-- [ ] Prove each changed link: take the new URLs from the added lines of `git diff`, not from memory; each answers 200
+- [x] Prove each changed link: take the new URLs from the added lines of `git diff`, not from memory; each answers 200
       with the ETag the old address gives
-- [ ] Prove the new check can fail. Run only its lines, taken from the file (`STAGE=readback` itself needs a built set
+- [x] Prove the new check can fail. Run only its lines, taken from the file (`STAGE=readback` itself needs a built set
       under `data/publish/`): as written both addresses answer 403 and it passes; with the new-address line pointed at a
       public object on the new address it fails
 

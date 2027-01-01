@@ -1,3 +1,7 @@
+# knowledge (development version)
+
+* The published `fresh-bc` files are read and linked at their new address, `https://fresh-bc.data.a11s.one/`, with the same paths and bytes (#568): the NuSEDS reader, and the links in the README, the notice and the FDIS provenance note, whose published copy is updated with the next FDIS publication. The old S3 address keeps working, and `s3://` paths are unchanged.
+
 # knowledge 0.24.6
 
 * `research/modelled_discharge.md` is re-read against wet 0.17.3 and its published build of 2026-12-27, link 0.127.0 and fwapg, and now opens with which modelled flow to use: wet's published flow per stream segment, how good it is, and where it is another part of the river's (#554). No habitat definition, grade or code changes.

@@ -454,7 +454,7 @@ url_pkg <- c(knowledge = "https://newgraphenvironment.github.io/knowledge/",
              wet = "https://newgraphenvironment.github.io/wet/", fresh = "https://newgraphenvironment.github.io/fresh/")
 src <- tribble(
   ~id, ~label, ~url,
-  "fdis", "FDIS electrofishing", "https://fresh-bc.s3.us-west-2.amazonaws.com/fdis/README.md",
+  "fdis", "FDIS electrofishing", "https://fresh-bc.data.a11s.one/fdis/README.md",
   "fwa", "Freshwater Atlas",
   "https://www2.gov.bc.ca/gov/content/data/geographic-data-services/topographic-data/freshwater",
   "pcic", "PCIC streamflow", "https://www.pacificclimate.org/",

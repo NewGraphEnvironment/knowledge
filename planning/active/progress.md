@@ -97,3 +97,13 @@ mandate; the merge stays with me.
 ```
 
 built on 2027-01-01 by the plan session: PLAN-GATE pass 568-read-the-published-fresh-bc-files-at-the base=main sha=b4997a01c5ddc920983cc0295492cb1688bb6925 n=568
+
+## Phase 1 (2026-12-31)
+
+- Readers and links point at the new address; the refused-file check asks at both addresses.
+- NuSEDS reader at both addresses: same sha256 of the records file (`ecc4716f…`, 421001 rows), each run showing its own
+  base address.
+- Every new link taken from the diff answers as the old one does (same status and ETag).
+- The refusal lines pass as written (403 and 403) and fail with the new-address line on a public object.
+- `test-review_grade.R`: 180 passed, none failed or skipped.
+
