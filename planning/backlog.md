@@ -460,7 +460,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 79 | #547 | 98: seven more sources on bull trout rearing's limits (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/562 | AD | — | opus |
 | - [x] 80 | #554 | 99: `research/modelled_discharge.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/570 | AI | — | sonnet |
 | - [x] 81 | #553 | 100: `research/habitat_literature.md` consolidated (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/569 | AD | 79 | sonnet |
-| - [ ] 82 | #571 | 101: bull trout rearing's gradient as link adopted it (1 issue) | open | AD | — | sonnet |
+| - [x] 82 | #571 | 101: bull trout rearing's gradient as link adopted it (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/578 | AD | — | sonnet |
 | - [x] 83 | #568 | 102: the published files read at their new address (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/577 | AJ | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
@@ -2499,7 +2499,7 @@ on. The move is its own umbrella: one issue, no umbrella filed. Members: #553.
 
 ### 101. Bull trout rearing's gradient as link adopted it
 
-- [ ] Carried by move 82, #571
+- [x] Carried by move 82, #571 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/578)
 
 #571 (filed 2026-12-31): the baselines register proposes 15 % as bull trout rearing's steepest gradient, and link's `default` has
 held 13.49 % since 0.128.0. That value rests on professional judgement from field experience with bull trout in British Columbia,
