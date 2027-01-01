@@ -214,11 +214,13 @@ if (stage == "readback") {
   }, "")
   want <- c(sha, .knw_sha256(file.path(dir_set, "manifest.json")), .knw_sha256(file.path(dir_set, "receipt.json")))
   if (!identical(unname(got), unname(want))) fail("the bucket's copy differs in %s", paste(names(got)[got != want], collapse = ", "))
-  # the public address of a file this prefix's reader needs credentials for
-  url <- "https://fresh-bc.s3.us-west-2.amazonaws.com/habitat/review_grade/manifest.json"
-  code <- curl::curl_fetch_memory(url)$status_code
-  say("  %d files read back with their sha256; a request with no credentials answers %d", length(got), code)
-  if (code != 403L) fail("the manifest is not refused to a request with no credentials")
+  # both public addresses of a file this prefix's reader needs credentials for: S3's own, and the one readers are given
+  urls <- c("https://fresh-bc.s3.us-west-2.amazonaws.com/habitat/review_grade/manifest.json",
+            "https://fresh-bc.data.a11s.one/habitat/review_grade/manifest.json")
+  codes <- vapply(urls, function(u) curl::curl_fetch_memory(u)$status_code, integer(1))
+  say("  %d files read back with their sha256; requests with no credentials answer %s", length(got),
+      paste(codes, collapse = " and "))
+  if (any(codes != 403L)) fail("the manifest is not refused to a request with no credentials")
 }
 DBI::dbDisconnect(duck, shutdown = TRUE)
 # the pass an upload asks for (0326): of this code, and of this set for the checks of a set

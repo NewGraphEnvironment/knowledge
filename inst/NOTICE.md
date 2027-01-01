@@ -36,7 +36,7 @@ its geonames service by `data-raw/vignette_context.R`. Contains information lice
 ## NuSEDS (Open Government Licence - Canada)
 
 The NuSEDS escapement records that `scripts/0340-nuseds-build.R` publishes to
-[`knowledge/nuseds/v1/`](https://fresh-bc.s3.us-west-2.amazonaws.com/knowledge/nuseds/v1/README.md) are Fisheries and
+[`knowledge/nuseds/v1/`](https://fresh-bc.data.a11s.one/knowledge/nuseds/v1/README.md) are Fisheries and
 Oceans Canada's [NuSEDS](https://open.canada.ca/data/en/dataset/c48669a3-045b-400d-b730-48aafe8c5ee6) All Areas file,
 read through crate with one column added; `data/nuseds_release.csv` records each release built, and
 `data/nuseds_README.md` is the published set's README. `data-raw/timing_nuseds.R` writes spawning windows computed from
@@ -101,7 +101,7 @@ is assigned the grade of the stream segment that owns it.
 
 The Province of British Columbia supplied FDIS electrofishing extracts (exported 2020-11-16 and 2022-03-22)
 and agreed on 2026-10-16 to their publication with a note of when and from where they were received:
-[`fdis/README.md`](https://fresh-bc.s3.us-west-2.amazonaws.com/fdis/README.md), whose source is
+[`fdis/README.md`](https://fresh-bc.data.a11s.one/fdis/README.md), whose source is
 `data/fdis_README.md`. The tables built from those visits (`data/fdis_*.csv`, the use, tuning and comparison
 tables, `data/thresholds*.csv`, the site visits in `inst/vignette-data/cut_points.rds`, and the coho visit in
 `scripts/logs/coho/*_upper_fraser_records.csv`) are New Graph Environment's

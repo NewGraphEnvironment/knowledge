@@ -42,7 +42,7 @@
 #     whether their survey overlapped the window they give: a window on a stream where no spawner was seen is the
 #     stream's expected timing, not an observation.
 #
-# INPUT:  https://fresh-bc.s3.us-west-2.amazonaws.com/knowledge/nuseds/<VERSION>/ (manifest.json,
+# INPUT:  https://fresh-bc.data.a11s.one/knowledge/nuseds/<VERSION>/ (manifest.json,
 #         nuseds_records.parquet), data/nuseds_reach_groups.csv, a database holding whse_basemapping (PG*)
 # OUTPUT: printed
 # RUN:    d=$(date -u +%Y%m%d); t=${TMPDIR:-/tmp}/${d}_nuseds_dates_check.txt
