@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.24.8
 
 * The baselines register holds bull trout rearing's gradient at 13.49 %, where `link`'s `default` has had it since 0.128.0, in place of the 15 % we proposed (#571). It rests on professional judgement from field experience with bull trout in British Columbia, taken with `link`'s check against fish records, and the register gains a standing for that, `judgement`. `link` had first read the figure off bull trout and Dolly Varden records, which include catches from visits the tuning scores. The literature it cites reads both ways and stays. From 13.49 % the tuning would keep its published flow floor; the bull trout rearing page and research notes say what was adopted. No published definition, km or grade changes.
 
