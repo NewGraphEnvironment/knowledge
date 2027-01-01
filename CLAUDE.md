@@ -72,7 +72,7 @@ Issue and PR numbers in the seeded history and in `planning/archive/2026-07-*` r
   no row). Beside it, `inst/method/baselines.csv` (#139, #280, #331, #544) is the baselines register: one row per species × stage × part
   of link's `default` rule we stand behind (grayling's and chinook's six each, bull trout rearing's three), with the link version that holds it (or `proposed`), its sources
   (`literature_evidence:<row>`, `gr_use:<response>:<variable>:<class>`, `hagen_segments`, `borrowed:`, `start`), purpose
-  and standing; `test-baselines-register.R` holds each row with a version to link's `default` at tag `v<version>` in the
+  and standing (`grounded`, `borrowed`, `judgement` or `placeholder`); `test-baselines-register.R` holds each row with a version to link's `default` at tag `v<version>` in the
   checkout `LINK_REPO` names (default `../link`), and `0320 START=register` (DEV only) reads the tuning's start from it. A cited literature row must match its register row's species, stage (an
   `overwintering` row is not rearing) and parameter, and every row it cites or names is read against its PDF first (#331).
   Beside them, `inst/method/checks.csv` is the check register (#232): the tuning's stability checks in the order every

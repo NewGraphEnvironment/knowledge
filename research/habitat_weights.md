@@ -24,8 +24,8 @@ and distance to a river on the province-wide run, graded against the best access
 below that rest on link's step-5 held-out split (the held-out elevation contrast, the step-5 classes) are
 history: one province-wide schema no longer carries that split.
 
-link draws BT rearing as on/off at a gradient cutoff (`rear_gradient_max`, 0.1049 in `default`, 0.1349 in
-`default_tuned`). link#284 step 5 showed sightings per km taper across that line rather than stop. This
+link draws BT rearing as on/off at a gradient cutoff (`rear_gradient_max`, at this file's link 0.55.0 build 0.1049 in
+`default`, 0.1349 in `default_tuned`). link#284 step 5 showed sightings per km taper across that line rather than stop. This
 file says what the taper is made of and what a weight in its place should mean.
 
 ## The short answer

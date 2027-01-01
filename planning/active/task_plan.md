@@ -70,7 +70,7 @@ generates the page. That is expected. Do not generate the page early: the block 
 History stays in every file: what was proposed, when, and what was adopted instead. Changing the number is not enough:
 the sentences that argue from it must be rewritten, since a judgement value is not "the literature's". (Review.)
 
-- [ ] `research/habitat_literature.md`, "Bull trout rearing's baselines" (keep the title's first words, which other
+- [x] `research/habitat_literature.md`, "Bull trout rearing's baselines" (keep the title's first words, which other
       files cite):
       - what link holds (10.49 % before 0.128.0, 13.49 % since); "link records no source for 10.49 %" goes to past tense
       - the table, its evidence sorted around 13.49 %, and the 15 % proposal of 2026-12-28 as not adopted
@@ -80,15 +80,15 @@ the sentences that argue from it must be rewritten, since a judgement value is n
         the basis; say what that means for independence
       - header `Verified`, `Issues` (#571) and `Retune logs` (the new log), and the section's "Checked" line
       - revise in place: about 150 words of room under the research-file length limit; put numbers in the table
-- [ ] `research/baseline_anchoring.md`, "Bull trout rearing: a steeper start": the adopted start with its table, region
+- [x] `research/baseline_anchoring.md`, "Bull trout rearing: a steeper start": the adopted start with its table, region
       distances and 1.96 SE picks from the new log, the 15 % reading kept as history. "What 15 % buys" is rewritten. The
       13.49 % reading is the offline repick only; the `tune_anchor_check` logs and the development run belong to 15 %.
       Header `Verified` and `Logs` lines
-- [ ] `research/README.md`: the rows for both files
-- [ ] `research/habitat_weights.md`: the sentence giving `default` 0.1049 and `default_tuned` 0.1349 names that file's
+- [x] `research/README.md`: the rows for both files
+- [x] `research/habitat_weights.md`: the sentence giving `default` 0.1049 and `default_tuned` 0.1349 names that file's
       link 0.55.0 build, where it was true. Do not write that `default_tuned` changed in 0.128.0: it moved earlier
-- [ ] `CLAUDE.md` (with `judgement`): the register sentence names the standing labels
-- [ ] `research/tuning/blocks/bull_trout_rearing.yml`:
+- [x] `CLAUDE.md` (with `judgement`): the register sentence names the standing labels
+- [x] `research/tuning/blocks/bull_trout_rearing.yml`:
       - `left_open`: what the register holds and from which link version, and what the tuning picks from it, as
         placeholders (`pct()` of the register row's `value`, its `link_version`, `rule()` of the repick row); a typed
         version or number stops the generator
@@ -101,7 +101,7 @@ the sentences that argue from it must be rewritten, since a judgement value is n
         `rule_recommended[m]` is the register's; `rule_recommended[m]` starts with `mad>=<facts$pick$size_min>|`; the
         register's gradient row names a version (as `chinook_rearing.yml` does for its MAD floor). Check that pointing
         `sources` at the 15 % log stops the generator
-- [ ] `KEYS=BT_rear Rscript data-raw/tuning_reports.R`; the diff touches only bull trout rearing's page (and
+- [x] `KEYS=BT_rear Rscript data-raw/tuning_reports.R`; the diff touches only bull trout rearing's page (and
       `research/tuning/README.md` only if the generator rewrites it), and `test-tuning-report.R` passes
 
 ## Phase 4: The retune's note and the release note
