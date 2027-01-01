@@ -268,7 +268,7 @@ working cutoff we set, not a calculation of how many groups are enough.
 
 ## Software and citation
 
-This article’s data were written on 2026-12-29 at commit e0cf4d1f. To
+This article’s data were written on 2026-12-31 at commit 75a425b5. To
 cite this package:
 
 Irvine A (2026). *knowledge: Tests Fish Habitat Definitions Against What

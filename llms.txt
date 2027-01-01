@@ -59,8 +59,8 @@ The FDIS electrofishing extract is public as the Province supplied it,
 under `s3://fresh-bc/fdis/`, and so are the visit tables built from it,
 as Parquet under `s3://fresh-bc/knowledge/fdis/`. The bucket does not
 list: start from the extract’s [provenance
-note](https://fresh-bc.s3.us-west-2.amazonaws.com/fdis/README.md), which
-links the published tables’ manifest.
+note](https://fresh-bc.data.a11s.one/fdis/README.md), which links the
+published tables’ manifest.
 
 ## Example
 
