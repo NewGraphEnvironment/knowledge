@@ -6,7 +6,7 @@
 - Created branch `568-read-the-published-fresh-bc-files-at-the` off origin/main
 - Scaffolded PWF baseline from issue #568 with the drafted phases
 - Plan review run before the baseline; its findings folded into `task_plan.md`
-- Next: parked 2026-12-31; paste the block under ### Resume into a fresh session
+- Next: the plan gate passed; the build goes on in this session
 
 ### Resume
 
@@ -95,3 +95,5 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+built on 2027-01-01 by the plan session: PLAN-GATE pass 568-read-the-published-fresh-bc-files-at-the base=main sha=b4997a01c5ddc920983cc0295492cb1688bb6925 n=568
