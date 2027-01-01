@@ -91,7 +91,7 @@ The timing table (`data/life_history_timing.csv`) holds 6 bull trout rows, none 
 | MORR | incubation | 08-23 | 04-30 |  |
 | MORR | spawning | 08-23 | 09-15 | bustard_schell2002ConservingMorice |
 
-Where the gradient limit belongs. The close calls run from 10.49 % to 30 %, and the best rule sits at 20 %: the records cannot tell those limits apart, and Isaak's cut and the steepest reaches Trotter and Bustard and Schell report are all above the scored build's. The baselines register holds 13.49 %, link's `default` from link 0.128.0, on professional judgement from field experience with bull trout in British Columbia, taken with link's held-out check against fish records (#571). Started from it, the tuning would pick MAD ≥ 0.35 m³/s, gradient ≤ 13.49 %, no near-a-river allowance: the published flow floor at that steeper limit (`research/baseline_anchoring.md`). The published rule stays as it is until the next full retune (#491). The check on link's segments points away: inside the tuned rule's habitat the catch rate is higher than inside `default`'s, and outside it, where the streams the rule drops now sit, it is higher than outside `default`'s too, so those streams still hold bull trout (`fdis_inside`, under "The checks"). The timing table sets no bull trout rearing window, and the rule reads mean annual discharge, not a season's flow. #28's gradient use curve on link's earlier build (`research/habitat_weights.md`) is history this page does not restate.
+Where the gradient limit belongs. The close calls run from 10.49 % to 30 %, and the best rule sits at 20 %: the records cannot tell those limits apart, and Isaak's cut and the steepest reaches Trotter and Bustard and Schell report are all above the scored build's. The baselines register holds 13.49 %, link's `default` from link 0.128.0, on professional judgement from field experience with bull trout in British Columbia, taken with link's held-out check against fish records (#571). link first read that figure off bull trout and Dolly Varden records, which include catches from visits this tuning scores. Started from it, the tuning would pick MAD ≥ 0.35 m³/s, gradient ≤ 13.49 %, no near-a-river allowance: the published flow floor at that steeper limit (`research/baseline_anchoring.md`). The published rule stays as it is until the next full retune (#491). The check on link's segments points away: inside the tuned rule's habitat the catch rate is higher than inside `default`'s, and outside it, where the streams the rule drops now sit, it is higher than outside `default`'s too, so those streams still hold bull trout (`fdis_inside`, under "The checks"). The timing table sets no bull trout rearing window, and the rule reads mean annual discharge, not a season's flow. #28's gradient use curve on link's earlier build (`research/habitat_weights.md`) is history this page does not restate.
 
 ## Specification
 
@@ -158,10 +158,10 @@ The generator refuses a summary whose tuning run, link build, evidence or rule i
 | `R/checks_register.R` | all | `40000c532d0c2b9c2fd66112458fd739` |
 | `R/rows_md5.R` | all | `6b6f03af4705a945a7e14ae305cd8ee8` |
 | `data/thresholds.csv` | BT rear | `12a92fe0227da7d86dcc45befa28e46d` |
-| `inst/method/baselines.csv` | BT rear | `94bc95127943669b5ff25e3147914a3a` |
+| `inst/method/baselines.csv` | BT rear | `f85f8daf36682013e75cddd54b79840c` |
 | `data/compare/floodplain.csv` | all | `2633d66add63f3e145dd1d622f15e72b` |
 | `vignettes/tuning-bull-trout-rearing.Rmd` | exists | `no` |
 | `data/life_history_timing.csv` | BT rows | `126f30384d69b3d45aba981c1a78bb8a` |
 | `data/literature_evidence.csv` | rows 95, 98, 105, 107, 124, 190 | `c25fab89b694f58072d7fff65178b2eb` |
 | `scripts/logs/habitat/20270101_baseline_repick-BT_rear.csv` | all | `d839254d36f68c37fadf34c1acc496ca` |
-| `research/tuning/blocks/bull_trout_rearing.yml` | all | `4ecd8303147f01fd3d03059e739f7b5c` |
+| `research/tuning/blocks/bull_trout_rearing.yml` | all | `d32213c8e9a4b4806d7d3da635d5be39` |

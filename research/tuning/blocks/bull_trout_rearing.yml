@@ -48,6 +48,8 @@ left_open: |-
   {pct(facts$baselines$value[facts$baselines$link_parameter == "rear_gradient_max"])}, link's `default` from link
   {facts$baselines$link_version[facts$baselines$link_parameter == "rear_gradient_max"]}, on professional judgement from
   field experience with bull trout in British Columbia, taken with link's held-out check against fish records (#571).
+  link first read that figure off bull trout and Dolly Varden records, which include catches from visits this tuning
+  scores.
   Started from it, the tuning would pick
   {rule(facts$src$repick$rule_recommended[facts$src$repick$reading == "minimal" & facts$src$repick$start == "register"])}:
   the published flow floor at that steeper limit (`research/baseline_anchoring.md`). The published rule stays as it is

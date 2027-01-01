@@ -160,7 +160,7 @@ same rule each time:
 
 A start resting on professional judgement does not make the start matter less. On the minimal network the pick is nearer
 the best, still two parts from it, and the flow floor does not move; on #92's tables, where the start chose nothing
-before, it now chooses two parts. On the minimal network the records do not choose the 13.49 %: the pick keeps the
+before, it now chooses two parts. On the minimal network the tuning does not choose the 13.49 %: the pick keeps the
 limit it starts from. The size it starts from is still a placeholder. The new pick is the same on both readings, where the old one was not. The two
 starts stay outside the region on the minimal network (link's 10.49 % 224.9 behind, SE 77.4; the register's 236.6,
 SE 84.8), because every region rule sizes streams by MAD. At 1.96 SE the minimal network's pick goes from
