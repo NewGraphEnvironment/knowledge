@@ -58,7 +58,7 @@ generates the page. That is expected. Do not generate the page early: the block 
 
 ## Phase 2: The pick from the new start
 
-- [ ] Commit Phase 1 first (the log records uncommitted changes under `R/`, `data-raw/` and `inst/`), then run
+- [x] Commit Phase 1 first (the log records uncommitted changes under `R/`, `data-raw/` and `inst/`), then run
       `KEY=BT_rear Rscript data-raw/baseline_repick.R` and commit its log pair. The script dates the files in UTC: use
       the names it wrote. Expected, checked in memory on 2026-12-31 on both tables: pick `mad>=0.35|g<=0.1349|none`,
       56.5 behind the best (SE 75.5) on the published network and 69.3 (SE 73.7) on #92's; the start itself 236.6 (SE
