@@ -114,3 +114,10 @@ built on 2027-01-01 by the plan session: PLAN-GATE pass 568-read-the-published-f
 - Rebuilt `method.rds` at `75a425b5`. Every element is `identical()` to the old bundle but `svg$flow`, which equals the
   old one with the URL replaced, and `meta$written` and `meta$commit`.
 
+## Phase 3 (2026-12-31)
+
+- The one-key export answered before the write. Set the `url` of item `243TD7QM` in the group library (version 14152 to
+  14902), that field only; it synced within a minute.
+- `vignette_bib.R` changed one line in each of the three named files and reproduced the other three byte for byte.
+  Nothing to restore.
+

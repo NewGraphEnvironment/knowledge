@@ -61,14 +61,14 @@ Key paths are unchanged throughout; `s3://` paths stay.
 
 ## Phase 3: The library item and the bibliographies
 
-- [ ] Before writing to the library, confirm Better BibTeX answers here (`rbbt::bbt_bib()` of that one key, library 9, returns the
+- [x] Before writing to the library, confirm Better BibTeX answers here (`rbbt::bbt_bib()` of that one key, library 9, returns the
       entry). If it does not, change nothing in the library and ask; do not quit or restart Zotero
-- [ ] In the group library (4733734), set the `url` of `provinceofbritishcolumbia2022FisheriesData` (item `243TD7QM`,
+- [x] In the group library (4733734), set the `url` of `provinceofbritishcolumbia2022FisheriesData` (item `243TD7QM`,
       the one item there citing the bucket) to `https://fresh-bc.data.a11s.one/fdis/README.md`, through the Web API,
       changing that field only
-- [ ] Once Zotero has synced (the local database shows the new URL), run `Rscript data-raw/vignette_bib.R`, after
+- [x] Once Zotero has synced (the local database shows the new URL), run `Rscript data-raw/vignette_bib.R`, after
       Phase 2, whose bundle it reads
-- [ ] Keep the three changed URL lines in `vignettes/{tuning-chinook-rearing,tuning-method,tuning-stream-splits}.bib`.
+- [x] Keep the three changed URL lines in `vignettes/{tuning-chinook-rearing,tuning-method,tuning-stream-splits}.bib`.
       The script rewrites six files: restore every other change and list it in the PR. Then `git diff --numstat --
       vignettes/` shows exactly those three files, one line added and one removed in each
 
