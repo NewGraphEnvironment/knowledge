@@ -1,4 +1,4 @@
-# knowledge (development version)
+# knowledge 0.24.7
 
 * The published `fresh-bc` files are read and linked at their new address, `https://fresh-bc.data.a11s.one/`, with the same paths and bytes (#568): the NuSEDS reader, the links in the README, the notice and the FDIS provenance note (whose published copy is updated with the next FDIS publication), the methodology article's flow figure, and the FDIS extract in three articles' reference lists. The old S3 address keeps working, and `s3://` paths are unchanged.
 
