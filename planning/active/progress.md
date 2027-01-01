@@ -107,3 +107,10 @@ built on 2027-01-01 by the plan session: PLAN-GATE pass 568-read-the-published-f
 - The refusal lines pass as written (403 and 403) and fail with the new-address line on a public object.
 - `test-review_grade.R`: 180 passed, none failed or skipped.
 
+## Phase 2 (2026-12-31)
+
+- Restored the inputs with `PULL=TRUE Rscript scripts/0336-archive.R`; the six pinned md5s and the ledger's
+  `md5_sites` match.
+- Rebuilt `method.rds` at `75a425b5`. Every element is `identical()` to the old bundle but `svg$flow`, which equals the
+  old one with the URL replaced, and `meta$written` and `meta$commit`.
+

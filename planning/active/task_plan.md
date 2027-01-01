@@ -45,17 +45,17 @@ Key paths are unchanged throughout; `s3://` paths stay.
 
 ## Phase 2: Rebuild the methodology bundle
 
-- [ ] Restore the ignored inputs with `PULL=TRUE Rscript scripts/0336-archive.R` (AWS credentials) into a checkout whose
+- [x] Restore the ignored inputs with `PULL=TRUE Rscript scripts/0336-archive.R` (AWS credentials) into a checkout whose
       `data/fdis` holds none of them yet: a restore refuses a file that is there with other bytes. The script needs seven,
       `data/fdis/build/{reconcile.csv,fish.rds,sites.rds}` and
       `data/fdis/derived/{visits_link,visits_species,walks,fdis_sites}.csv`. Do not copy them from another checkout's
       `data/` instead: one that looks complete can hold the older `fdis_sites.csv` below (the review)
-- [ ] Before building, hold six of them to the md5s in today's `method.rds` (`meta$md5_local`) and `sites.rds` to the
+- [x] Before building, hold six of them to the md5s in today's `method.rds` (`meta$md5_local`) and `sites.rds` to the
       ledger's `md5_sites`. An older copy of `fdis_sites.csv` (md5 `2de46c60…`, not `081ef5be…`) builds without error and
       silently drops two columns from the bundle's `examples`
-- [ ] Keep a copy of today's `method.rds` outside the repo, then `Rscript data-raw/vignette_method.R` (it needs the
+- [x] Keep a copy of today's `method.rds` outside the repo, then `Rscript data-raw/vignette_method.R` (it needs the
       fwapg database through `PG*` and the `link` and `wet` checkouts beside the repo, holding the run's commits)
-- [ ] Compare old and new element by element: `svg$flow` identical once the old URL is replaced by the new one,
+- [x] Compare old and new element by element: `svg$flow` identical once the old URL is replaced by the new one,
       `meta$written` and `meta$commit` free to differ, and every other element `identical()`. Anything else that differs
       stops the phase: commit no bundle, and report what moved
 
