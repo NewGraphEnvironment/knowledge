@@ -20,7 +20,7 @@ nuseds_species <- c(Chinook = "CH", Coho = "CO", Sockeye = "SK", Pink = "PK", Ch
 nuseds_season_start <- c(CH = "04-01", CO = "04-01", SK = "04-01", PK = "04-01", CM = "04-01", ST = "09-01")
 
 nuseds_read <- function(version = "v1", cols = NULL) {
-  base <- paste0("https://fresh-bc.s3.us-west-2.amazonaws.com/knowledge/nuseds/", version, "/")
+  base <- paste0("https://fresh-bc.data.a11s.one/knowledge/nuseds/", version, "/")
   fetch <- function(name) {
     dest <- tempfile(fileext = paste0(".", tools::file_ext(name)))
     r <- curl::curl_fetch_disk(paste0(base, name), dest)

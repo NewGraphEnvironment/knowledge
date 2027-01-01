@@ -461,7 +461,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 80 | #554 | 99: `research/modelled_discharge.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/570 | AI | — | sonnet |
 | - [x] 81 | #553 | 100: `research/habitat_literature.md` consolidated (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/569 | AD | 79 | sonnet |
 | - [ ] 82 | #571 | 101: bull trout rearing's gradient as link adopted it (1 issue) | open | AD | — | sonnet |
-| - [ ] 83 | #568 | 102: the published files read at their new address (1 issue) | open | AJ | — | sonnet |
+| - [x] 83 | #568 | 102: the published files read at their new address (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/577 | AJ | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283; #462 done in PR #469, link 0.107.0 named on the register's three `proposed` rows; #544 done in PR #548, bull trout rearing's baselines; the seven sources it left unread were sought in move 79 (PR #562), which moved no baseline; #139 closed 2026-12-31, and what link then adopted for bull trout's gradient is move 82), speed (`track:speed`: #85,
@@ -2534,7 +2534,7 @@ a new `scripts/logs/habitat/20270101_baseline_repick-BT_rear.csv`, a new `script
 
 ### 102. The published files read at their new address
 
-- [ ] Carried by move 83, #568
+- [x] Carried by move 83, #568 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/577)
 
 #568 (filed 2026-12-30): the public files of the `fresh-bc` bucket are also served at `https://fresh-bc.data.a11s.one/`, same
 paths, same bytes. Point this repo's readers and links there: the base address in `data-raw/nuseds_dates_read.R`, the input headers of
