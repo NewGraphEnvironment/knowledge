@@ -106,12 +106,12 @@ the sentences that argue from it must be rewritten, since a judgement value is n
 
 ## Phase 4: The retune's note and the release note
 
-- [ ] #491's body: rewrite the paragraph "Bull trout rearing's start" and its dated line with the pick from 13.49 %.
+- [x] #491's body: rewrite the paragraph "Bull trout rearing's start" and its dated line with the pick from 13.49 %.
       Save the body to a file, change only that paragraph, diff, then write it back. Until this merges,
       `research/baseline_anchoring.md` on main still reads 15 %, so cite the repick script and say the write-up lands
       with this issue's PR
-- [ ] `NEWS.md`: a bullet under a development heading, no version change (`Bump: patch` in the PR body)
-- [ ] Sweep again for `0.15`, `15 %`, the link proposal's issue number from the issue's search list, and "propose" near
+- [x] `NEWS.md`: a bullet under a development heading, no version change (`Bump: patch` in the PR body)
+- [x] Sweep again for `0.15`, `15 %`, the link proposal's issue number from the issue's search list, and "propose" near
       bull trout; record in `findings.md` what stays and why (past NEWS entries, logs, planning records)
 
 ## Validation

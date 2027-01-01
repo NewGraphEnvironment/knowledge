@@ -56,3 +56,17 @@ The retune reads its start from `link`'s `default`, never from the register, so 
   15 % it was MAD >= 0.15 and 15 % (30.6 behind).
 - The block's `left_open` says the register proposes Isaak's cut and that the tuning would then pick a steeper limit and
   a lower flow floor. From 13.49 % the flow floor does not move, so the second half becomes false.
+
+## Sweep after the text landed, 2027-01-01 (UTC)
+
+Searched tracked files outside `planning/`, `scripts/logs/`, `data/` and the bibliographies for `0.15`, `15 %`,
+`link#697` and "propose" near bull trout or the register. What stays, and why:
+
+- `NEWS.md`, the #544 and #547 entries: what was proposed then.
+- `research/habitat_literature.md`, `research/baseline_anchoring.md`: 15 % as the proposal not adopted, and the 15 %
+  Isaak et al. cut, which is the source's own number. `research/access_gradients.md` and the tuning page's prior cite
+  other 15 % figures.
+- `scripts/0320-tune-run.R`'s comments on `START=register` ("the baselines register's proposed start") and the
+  grayling and chinook sections' "proposed baseline": generic or other species, and history. Not edited.
+
+#491's paragraph was rewritten with the pick from 13.49 % and its dated line folded into it.
