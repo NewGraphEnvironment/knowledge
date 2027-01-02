@@ -61,15 +61,16 @@ after("batch 46: the published builds' names",
       """cutthroat section until its guards agree with the new run. The whole section is read again then, guarded or not; #491's body
 has what is known.
 """, """
-On 2027-01-01 link renamed the two builds the published tables were made on, as its new ones began: the minimal one, run
-`20261102_203300-60ab009d`, is now `fresh_default_minimal_20261102`, and the full one, run `20261103_163715-269b585a`, is
-`fresh_default_20261103`. The plain names `fresh_default_minimal` and `fresh_default` hold link's new builds, and the scripts that
-take `SCHEMA=` default to a plain name, so a run on the published build has to name the dated one. Two kinds of script cannot be
-pointed at it that way. Some write a plain name in their code
+On 2027-01-01 link renamed the two November builds this repo reads, as its new ones began: the minimal one, run
+`20261102_203300-60ab009d`, which the published tables are of, is now `fresh_default_minimal_20261102`, and the full one, run
+`20261103_163715-269b585a`, is `fresh_default_20261103`. The plain names `fresh_default_minimal` and `fresh_default` hold link's new
+builds. `0300`, `0310`, `0320` and `0330` take `SCHEMA=` and default to `fresh_default`, so a run on either November build has to
+name the dated one. Two kinds of script cannot be pointed at one that way. Some write a plain name in their code
 (`git grep -nE '<- "fresh_default|FROM fresh_default' -- data-raw 'scripts/*.R'`). And whatever
 calls `knw_parent_read()` stops on either name, since the renamed parent table still names the minimal build by its old one. The owner
 has decided that link deletes the dated builds once its new ones have passed their checks and nothing here reads them. The published
-tables are of those builds until this batch's promotion, so that is not before it. link has also measured three small faults in how its new builds
+tables are of the minimal one until this batch's promotion, so for that one it is not before then. The full one is read by scripts
+of those two kinds, the stream-splits article's stage (`data-raw/cut_points_stage.R`) among them. link has also measured three small faults in how its new builds
 cut and block streams (the largest, 52 km of bull trout stream read as blocked), whose fixes go into a later province-wide build: this
 batch's plan reads link's move for where that stands before it builds the evidence.
 """)
@@ -98,11 +99,11 @@ its log prints) and in the header of `data-raw/large_river_records.R`. The 40 in
 and neither is rerun. The entry in `NEWS.md` is a released one and stays.
 
 The move also corrects one passage of the instructions file that has nothing to do with rivers, since it is wrong now and the retune is not
-soon: the one that gives the published builds by the schema names link has since renamed (batch 46 has the new ones).
+soon: the one that gives the published minimal build and the full one by the schema names link has since renamed (batch 46 has the new ones).
 
 link's review map quotes the file's finding for the Elk River (45 to 55 m³/s, four places, one of them the pond above Elko Dam), so
-that stays as it is. The quotes are checked with `ONLY=research QUOTED=research/large_rivers.md LOG=<scratch>
-scripts/0280-literature-verify.R`, with a poppler other than 26.04.0, which stops on one of the PDFs the file quotes.
+that stays as it is. The quotes are checked with `ONLY=research QUOTED=research/large_rivers.md LOG=<scratch>.csv
+Rscript scripts/0280-literature-verify.R`, with a poppler other than 26.04.0, which stops on one of the PDFs the file quotes.
 
 Three issue bodies say the same and are corrected with it: the last paragraph of #558, "An upper flow limit cannot be scored as the
 tuning stands" in #491, and "Cutthroat and bull trout on the large rivers" in #301. The move is its own umbrella: one issue, no

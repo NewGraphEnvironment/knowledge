@@ -25,9 +25,9 @@ each with its reason:
   archived. Deleting or archiving is the owner's word.
 - **Move 65's state cell is left as it is.** One of the two builds it names has been made, but the wait as a whole is not met. The
   news goes into the pass's provenance and into batch 46.
-- **Batch 46 gains one paragraph:** `link` renamed the builds our published tables were made on, and some scripts cannot read them under
+- **Batch 46 gains one paragraph:** `link` renamed the two November builds we read, and some scripts cannot read them under
   the new names. The owner has decided `link` deletes them once nothing here reads them, and this plan takes that as not before the
-  promotion, since the published tables are of those builds until then. It asks `link` for nothing.
+  promotion, since the published tables are of the minimal one until then. It asks `link` for nothing.
 - **The pass's edits are a script**, `planning/active/backlog_edits.py`, so they survive `main` moving before the go.
 
 ## The report
