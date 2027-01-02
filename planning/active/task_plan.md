@@ -133,7 +133,7 @@ public repo: the file and the issue bodies will be scanned before writing.
 
 ## Phase 2: Review and land
 
-- [ ] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's
+- [x] `/code-check branch` after the last edit to `planning/backlog.md`: before each round, merge `origin/main` and run step 8's
   re-read with `MODE=round`, applying each new line before the round reads. After any fix to the file, run step 6's scan and the
   body block again (review)
 - [ ] Step 8 on this branch, never the default branch, with the re-read in `MODE=push` before each push
@@ -144,7 +144,7 @@ public repo: the file and the issue bodies will be scanned before writing.
 
 - [x] Coverage check: every issue of the frozen set is placed
 - [x] Every open move ticks cleanly on a copy
-- [ ] `/code-check` clean over the branch with `/code-check branch`
+- [x] `/code-check` clean over the branch with `/code-check branch`
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
