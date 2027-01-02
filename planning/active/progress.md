@@ -94,3 +94,10 @@ mandate; the merge stays with me.
 ```
 
 built on 2027-01-02 by the plan session: PLAN-GATE pass 575-research-zotero-database-md-re-verify-ag base=main sha=36cf4240e411b98b934059293d71e56faa55b4e2 n=575
+
+## Phase 1 (2027-01-02)
+
+- Copy check rerun on Zotero 10.0.11 and cred 0.17.0, `STRESS_SECS=90`: PASS, exit 0
+  (`scripts/logs/rag/20270102_zotero_copy_check.txt`). Live: five ways and three guards read 7997 items, `-wal`
+  346112 B, no live file changed during the reads.
+- Claim list (46 claims) in `findings.md`.

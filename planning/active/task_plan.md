@@ -48,24 +48,24 @@ Each is to be read again and recorded by the phase that uses it.
 
 ## Phase 1: the check, rerun
 
-- [ ] Confirm Zotero is running and open (`pgrep -x zotero`; if not, `open -g -a Zotero` and wait for its sync). Never
+- [x] Confirm Zotero is running and open (`pgrep -x zotero`; if not, `open -g -a Zotero` and wait for its sync). Never
       quit or restart it.
-- [ ] Record, before the run: Zotero's version (`application.ini`), the running process's start time
+- [x] Record, before the run: Zotero's version (`application.ini`), the running process's start time
       (`ps -o lstart= -p "$(pgrep -x zotero)"`), the app's `omni.ja` mtime, and the `python3` R's `system2()` resolves
       (`Rscript -e 'cat(Sys.which("python3"))'`, and its `sqlite3.sqlite_version`), which is the one the check uses. A
       process older than `omni.ja` is not the installed version: say so and stop for the owner. Put these at the top of the hand-read log.
-- [ ] `STRESS_SECS=90 Rscript data-raw/zotero_copy_check.R` from the repo root (90 s as in 2026-12-03, so the guard
+- [x] `STRESS_SECS=90 Rscript data-raw/zotero_copy_check.R` from the repo root (90 s as in 2026-12-03, so the guard
       figures compare), `> scripts/logs/rag/<yyyymmdd>_zotero_copy_check.txt 2>&1`; keep R's exit status (no pipe that
       loses it) and read that it ends on `PASS`.
-- [ ] `PASS` does not cover the live tables, which are only printed: read that all five live ways opened and what each
+- [x] `PASS` does not cover the live tables, which are only printed: read that all five live ways opened and what each
       counted, that every `pair_rows` equals its `guard_rows`, whether "a live file changed during the reads" printed,
       and the `-wal` size on the `== live:` line (at 0 bytes the live rows say nothing about WAL). If the `-wal` was 0
       bytes, a `pair_rows` differs from its `guard_rows`, or a live file changed, run it again later, keep both logs and
       say which one the file quotes.
-- [ ] The log holds no home path, temp path or host name: `grep -c` for `/Users/`, `/var/folders`, `/private/`, and
+- [x] The log holds no home path, temp path or host name: `grep -c` for `/Users/`, `/var/folders`, `/private/`, and
       `grep -ciw "$(hostname -s)"`, all 0. A failing run's traceback can carry paths: replace the home directory with
       `~` and a temp directory with `<tmp>` before committing.
-- [ ] Before any later reading, list in `findings.md`, numbered, every sentence-level claim of
+- [x] Before any later reading, list in `findings.md`, numbered, every sentence-level claim of
       `research/zotero_database.md` with the evidence that will settle it (this run's fixture, interference, stress or
       live table; a file and function; a line of Zotero's code; or dated history).
 
