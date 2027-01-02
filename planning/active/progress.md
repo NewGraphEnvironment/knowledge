@@ -8,6 +8,14 @@
 - Plan review: no blocker; its findings folded into the plan and the draft (`review-plan.md`)
 - Next: parked 2027-01-02; paste the block under ### Resume into a fresh session
 
+## Build, 2027-01-02 (UTC)
+
+- Resumed the parked plan: nothing had moved on `main` since the park, and the issue held no answers and the plan no open decisions
+- The go (05:15 UTC): 54 open against 54 frozen, no new claim, closure, edit or merge. The dated facts read again and unchanged: #429, #162,
+  `link`'s builds, faults and flow reload, the schema names, the upper flow limits, Zotero 10.0.11, cred 0.17.0. `link` has since started its
+  parent-slope build (18 rows logged), which the file does not speak of and #303 still waits for
+- Phase 1: the draft is the file. Coverage, tick, lanes, model and the public scan pass; the bodies of #491, #573, #574 and #575 written from it
+
 ### Resume
 
 ```

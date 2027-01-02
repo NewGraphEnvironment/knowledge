@@ -111,19 +111,19 @@ public repo: the file and the issue bodies will be scanned before writing.
 
 ## Phase 1: Write the pass
 
-- [ ] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there
-- [ ] `/backlog-sweep` step 0 again; write `findings.md`'s `## Frozen set` to the git directory's frozen list every time,
+- [x] Merge `origin/main` into the branch first: each move that merges ticks `planning/backlog.md` there
+- [x] `/backlog-sweep` step 0 again; write `findings.md`'s `## Frozen set` to the git directory's frozen list every time,
   replacing whatever is there, and refuse when that section is missing or empty
-- [ ] `/backlog-sweep` step 5, with this issue exempt (580): `planning/active/backlog_edits.py` makes the draft from `main`'s
+- [x] `/backlog-sweep` step 5, with this issue exempt (580): `planning/active/backlog_edits.py` makes the draft from `main`'s
   file. Apply each line the go prints as step 5 says, and read again what the pass states as of its date (#429, #162, `link`'s
   builds, their faults and the flow reload, the names of the published builds' schemas, `link`'s upper flow limits, the installed Zotero and
   cred). Make each fix in `backlog_edits.py`, not in the draft. Then the draft is the file, and the coverage check passes
-- [ ] Step 6: the scan over the file. No umbrella body is drafted (`UMBRELLAS=0`)
-- [ ] Step 7: nothing to file and no closure to comment. The tick check on a copy, the lanes check, the model check
-- [ ] Step 7's body block for moves 65, 84, 85 and 86. #491's batch section takes batch 46's new paragraph from the file. The bodies of
+- [x] Step 6: the scan over the file. No umbrella body is drafted (`UMBRELLAS=0`)
+- [x] Step 7: nothing to file and no closure to comment. The tick check on a copy, the lanes check, the model check
+- [x] Step 7's body block for moves 65, 84, 85 and 86. #491's batch section takes batch 46's new paragraph from the file. The bodies of
   #573, #574 and #575 are the issues' own and hold no batch section: where the block would add one, or reports text it would lose,
   leave the body and edit it as the next task says
-- [ ] Edit these issue bodies, each scanned first:
+- [x] Edit these issue bodies, each scanned first:
   - #573: the move that carries it and how to start it; the places batch 103 adds; that `default` still holds the limits of
     the other three species, which act in the two bundles that size by flow
   - #574: the move that carries it and how to start it; what each of the five folders is; that the move deletes and uploads nothing;
@@ -142,8 +142,8 @@ public repo: the file and the issue bodies will be scanned before writing.
 
 ## Validation
 
-- [ ] Coverage check: every issue of the frozen set is placed
-- [ ] Every open move ticks cleanly on a copy
+- [x] Coverage check: every issue of the frozen set is placed
+- [x] Every open move ticks cleanly on a copy
 - [ ] `/code-check` clean over the branch with `/code-check branch`
 - [ ] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
