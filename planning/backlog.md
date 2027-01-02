@@ -2622,8 +2622,8 @@ The move also corrects one passage of the instructions file that has nothing to 
 soon: the one that gives the published minimal build and the full one by the schema names link has since renamed (batch 46 has the new ones).
 
 link's review map quotes the file's finding for the Elk River (45 to 55 m³/s, four places, one of them the pond above Elko Dam), so
-that stays as it is. The quotes are checked with `ONLY=research QUOTED=research/large_rivers.md LOG=<scratch>.csv
-Rscript scripts/0280-literature-verify.R`, with a poppler other than 26.04.0, which stops on one of the PDFs the file quotes.
+that stays as it is. The quotes are checked with
+`ONLY=research QUOTED=research/large_rivers.md LOG=<scratch>.csv Rscript scripts/0280-literature-verify.R`, with a poppler other than 26.04.0, which stops on one of the PDFs the file quotes.
 
 Three issue bodies say the same and are corrected with it: the last paragraph of #558, "An upper flow limit cannot be scored as the
 tuning stands" in #491, and "Cutthroat and bull trout on the large rivers" in #301. The move is its own umbrella: one issue, no
@@ -2640,8 +2640,10 @@ the first archived run is pending. `data/archive_index.csv` has 285 rows: 249 st
 their evidence and one retired search store), the first stored on 2026-10-30, and 36 promotion events (read 2027-01-02). Read each statement against `R/archive.R`,
 `scripts/0336-archive.R`, `R/grade_receipt.R`, `R/evidence_receipt.R`, the declarations in
 `inst/receipt/` and the index, and revise it in place. "What is kept, and where" lists runs and evidence only, and the index also holds the retired
-search store. No receipt is in the index or
-under `data/tune/` yet, so the sentence that the first ones arrive with the next retune still holds; give it the date it was read.
+search store. Its
+sentence that the first receipts arrive with the next retune holds for a grade table's and an evidence build's: none of either is in
+the index or under `data/tune/`. But three published sets already have a `receipt.json` beside their manifest: `knowledge/nuseds/v1`,
+`knowledge/thresholds/v1` and `knowledge/fdis/v3` (read 2027-01-02). Say which there are and which are still to come, with the date it was read.
 
 The issue also asks about five ignored folders on one machine. None of them is archived, though
 two kinds of file in them match archived copies, and what each folder is was read on 2027-01-02. `data/tune/candidate/20261102_173001` and `20261102_173002` are the bull trout rearing runs of
