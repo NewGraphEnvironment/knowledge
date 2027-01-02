@@ -93,8 +93,8 @@ from Zotero 10.0.11's installed code on 2027-01-02 (what it does to a row is rea
   no file on the server ends at 2 (`storage/zfs.js`).
 - A row never uploaded arrives with no server `mtime`, so metadata sync leaves it at 0. Zotero's file check moves it: it
   looks at rows at 0 and 2 (on a full scan of a library whose files can be edited, and on folders its file watcher saw
-  change) and marks one whose file is missing 1. With files downloaded at sync time (the default) the same sync tries the
-  download, finds no file and sets 2; with files downloaded as needed, it stays at 1.
+  change) and marks one whose file is missing 1. With files downloaded at sync time (the default) the same sync tries
+  the download, finds no file and sets 2; with files downloaded as needed, it stays at 1.
 
 On the database on 2027-01-02, all 18 hashless stored-file rows (`linkMode` 0 or 1, 16 of them trashed) read
 `syncState` 2, with no `md5` or `mtime` in the server JSON Zotero had cached and no file on disk: stubs, as uploads that
