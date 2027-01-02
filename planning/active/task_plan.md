@@ -164,11 +164,11 @@ is committed). The installed file is the source; the upstream tags only say what
 
 ## Validation
 
-- [ ] Tests pass (no code changes: `git diff --name-only origin/main...HEAD` lists only `research/`,
+- [x] Tests pass (no code changes: `git diff --name-only origin/main...HEAD` lists only `research/`,
       `scripts/logs/`, `planning/`, `CLAUDE.md` and `scripts/README.md`, and `git status --short` is clean)
-- [ ] The first ISO date after `**Verified:**` in `research/zotero_database.md` is this run's
-- [ ] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
-- [ ] PWF checkboxes match landed work
+- [x] The first ISO date after `**Verified:**` in `research/zotero_database.md` is this run's
+- [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
+- [x] PWF checkboxes match landed work
 - [ ] `/planning-archive` on completion
 
 Proof of each change: a revised statement points at a line of the run's two logs, a file and function read, or a

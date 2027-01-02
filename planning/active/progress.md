@@ -122,3 +122,11 @@ built on 2027-01-02 by the plan session: PLAN-GATE pass 575-research-zotero-data
 - All 46 claims have a verdict (`findings.md`). `research/zotero_database.md` revised and dated 2027-01-02;
   `research/README.md`'s row and `CLAUDE.md`'s section follow it. `scripts/README.md`'s sentence holds as it stands.
 - Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`.
+
+## Branch review (2027-01-02)
+
+- Four rounds, ended by enumeration (`review-verdict.md`): 4, 3, 4 and 1 findings, all fixed. Rounds 2 to 4 each
+  found a defect inside an earlier fix.
+- The research file, the `CLAUDE.md` section and both filed issues were revised from those findings.
+- Next: `/planning-archive`, `/gh-pr-push`
+
