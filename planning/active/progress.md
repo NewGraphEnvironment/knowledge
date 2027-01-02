@@ -116,3 +116,9 @@ built on 2027-01-02 by the plan session: PLAN-GATE pass 575-research-zotero-data
 
 - Zotero 10.0.11's sync and database code read (`findings.md`). The sync-state and stub findings are knowledge#582;
   cred's immutable read, measured on a fixture, is NewGraphEnvironment/cred#85. No code changed.
+
+## Phase 4 (2027-01-02)
+
+- All 46 claims have a verdict (`findings.md`). `research/zotero_database.md` revised and dated 2027-01-02;
+  `research/README.md`'s row and `CLAUDE.md`'s section follow it. `scripts/README.md`'s sentence holds as it stands.
+- Next: `/code-check branch`, `/planning-archive`, `/gh-pr-push`.

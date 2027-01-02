@@ -417,14 +417,16 @@ Under its old rollback journal Zotero held the file in exclusive locking mode, s
 read-only connection blocked and an `immutable=1` read taken during a sync could fail with
 "database disk image is malformed" or see half a transaction (hit on every member right after
 `0270`'s own writes started a sync). Since Zotero 10 the file is in WAL mode (header bytes 18-19
-`02 02`; a plain read-only connection did not block on 2026-10-31, but the readers still copy,
-which keeps them off the live files in either mode): a commit sits in
+`02 02`; a plain read-only connection to the live file is refused as locked, 2027-01-02, so the scripts read a
+copy): a commit sits in
 `zotero.sqlite-wal` until a checkpoint folds it into the main file, so a copy of the main file
 alone, like an `immutable=1` read, opens, passes `quick_check` and silently misses it, and a sync
 moves the `-wal`'s mtime while the main file's stays put (#127). cred 0.12.0's `crd_zot_snapshot()`
 copies the main file with its `-wal`, keeps the pair only when both files' size and mtime held across the copy, and
 folds the log into the copy; a cred build, update or check takes it whenever the `-wal` holds anything (the keys
-`crd_search()` names fall back to the live file, with a warning, when the copy is refused), and `0150`'s
+`crd_search()` names fall back to the live file, with a warning, when the copy is refused; with an empty `-wal` cred
+reads the live file `immutable=1`, which a commit and checkpoint during the read can tear,
+NewGraphEnvironment/cred#85), and `0150`'s
 `collection_keys()` and `0280` read through it (#306, #337). `0270`'s `db()` (Python) alone keeps its
 own guard: the pair copied (not the `-shm`, which SQLite rebuilds), kept only when both files' mtime and size and the
 header's journal mode are unchanged across the copy, no rollback journal is open, and the copy opens and passes
@@ -436,8 +438,9 @@ from the three scripts' guards as they stood on 2026-10-31, and cred's guard mea
 build only once Zotero has synced it, the file as well as the item: a `replace` keeps the citation key, so a build before the sync takes the old
 attachment again and gives no sign (#217, 2026-11-21). A synced row whose file has not downloaded, or whose older
 file is still on disk (`syncState` 1 or 4), stops `0150 ACTION=build|update`, which names it (`R/zot_check_files.R`, #440). A stub (no file hash and `syncState` 0 or 2) is named and
-passed, and `ALLOW_MISSING_FILES=TRUE` passes the rest. Zotero writes a row's hash only when the file is downloaded or
-uploaded, so a hash alone does not tell a stub from a file still to come. From cred 0.9.0 a push's dry run prints only the pushed store's
+passed, and `ALLOW_MISSING_FILES=TRUE` passes the rest. Metadata sync writes no file hash, so a hash alone does not
+tell a stub from a file still to come. The check misses a file in conflict (`syncState` 5), and where files download
+only as needed a stub can be left at 1 (#582). From cred 0.9.0 a push's dry run prints only the pushed store's
 manifest entry and the names of the others, and the push itself only the names; `0150 ACTION=push CONFIRM=TRUE` prints
 its dry run first, so each push log holds its own store's entry and names no other repository (#290). The entry's `branch` and `head_sha` are read with `git -C` on the store file's directory, so push
 from a checkout or worktree of the issue's branch holding a real `data/rag/` (a symlinked one resolves to the checkout

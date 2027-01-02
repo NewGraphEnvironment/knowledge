@@ -143,22 +143,22 @@ is committed). The installed file is the source; the upstream tags only say what
 
 ## Phase 4: statement by statement, and the file
 
-- [ ] Every statement of `research/zotero_database.md` listed in `findings.md` with its evidence and verdict (holds,
+- [x] Every statement of `research/zotero_database.md` listed in `findings.md` with its evidence and verdict (holds,
       revised, dated and not re-measured). Code statements against `scripts/0150-store.R` (`collection_keys()`),
       `scripts/0280-literature-verify.R`, `scripts/0270-habitat-collection-build.py` (`db()`, and `file_state()` with its
       callers in `data-raw/zotero_library_triage.py` and `scripts/0276-zotero-libraries-merge.py`),
       `R/zot_check_files.R`, `R/literature_verify.R` and installed cred 0.17.0 (`crd_zot_snapshot()`,
       `.crd_zot_connect()`, the `crd_search()` fallback and its warning class, the reads in `crd_store_build()`,
       `crd_store_update()`, `crd_store_check()`).
-- [ ] Revise `research/zotero_database.md` to what was read: the measured guard figures from this run's log, dated
+- [x] Revise `research/zotero_database.md` to what was read: the measured guard figures from this run's log, dated
       counts, the Zotero version by number, and the header's `Produced by` and issues. The new date is the **first** ISO
       date after `**Verified:**` (the age check reads only that one), with the older dated parts after it.
-- [ ] Settle whatever the plain-open probe reads: "the readers here copy" against installed cred, in the file and in
+- [x] Settle whatever the plain-open probe reads: "the readers here copy" against installed cred, in the file and in
       `CLAUDE.md`.
-- [ ] The file says what each reader does with `syncState` 5 (in conflict), that 3 is an upload state, and names the
+- [x] The file says what each reader does with `syncState` 5 (in conflict), that 3 is an upload state, and names the
       issue where one was filed.
-- [ ] `research/README.md`'s row agrees with the file.
-- [ ] `CLAUDE.md`, "Read `zotero.sqlite` from a guarded copy while Zotero runs", and `scripts/README.md` ("because Zotero
+- [x] `research/README.md`'s row agrees with the file.
+- [x] `CLAUDE.md`, "Read `zotero.sqlite` from a guarded copy while Zotero runs", and `scripts/README.md` ("because Zotero
       locks the live file"), and any other line restating the file: change only where a reading did.
 - [ ] `/code-check branch`, then `/planning-archive`.
 

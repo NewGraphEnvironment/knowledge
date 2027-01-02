@@ -126,3 +126,42 @@ Probe on a fixture (RSQLite 3.53.3): a WAL database with an empty `-wal`, opened
 one transaction updated all 50,000 and `wal_checkpoint(TRUNCATE)` ran. The rest of the read returned new values: 114
 old, 49,886 new, no error. So the hazard is measured on a fixture, not observed against Zotero. Filed as
 NewGraphEnvironment/cred#85.
+
+## Phase 4: verdict on each claim (2027-01-02)
+
+"Log" is `20270102_zotero_copy_check.txt`, "hand" is `20270102_zotero_hand_read.txt`.
+
+| # | verdict | evidence |
+|---|---|---|
+| 1 | holds | hand: `0202` |
+| 2 | holds, extended | log: rollback fixture; `db.js` goes back to rollback where WAL cannot be used |
+| 3 | holds | log: fixtures |
+| 4 | revised | `db.js`: truncates in the idle observer and at close, not after every checkpoint |
+| 5 | revised | same; hand: main file mtime older than the `-wal`'s |
+| 6, 7, 9, 10 | holds | log: fixtures |
+| 8 | holds, extended | cred still reads `immutable` when the `-wal` is empty (cred#85) |
+| 11 | revised | hand: refused as locked |
+| 12 | holds | `db.js`: exclusive locking mode |
+| 13 | revised | `.crd_zot_connect()` reads the live file when the `-wal` is empty; the repo's scripts copy |
+| 14, 15, 16, 19 | holds | installed cred 0.17.0: `crd_zot_snapshot()`, `.crd_zot_connect()` (reached by build, update, check), `.crd_zot_key_from_path()` |
+| 17, 20, 21 | holds | `0150` and `0280`: `tries = 6` in a loop of 6, 15 s apart; `0270` is Python |
+| 18, 28, 32 | dated, not re-measured | history |
+| 22 | holds | cred's function body; "found to matter" is 2026-10-31's |
+| 23 | revised | `db.js`: rollback only where WAL cannot be used |
+| 24, 25 | holds | log: guards, interference |
+| 26 | revised figures | log: 773 of 773 for each of the three, none gave up |
+| 27 | holds, new date | log: 7,997 both ways |
+| 29 | re-measured | log: `main_rw` on `wal_pending` reads 5 |
+| 30, 31 | dated, not re-measured | the removals; the refusal of a written file and the later state hold in the log |
+| 33, 43 | dated | history |
+| 34 | revised | installed code and hand readings of this date |
+| 35 | revised | also conflict resolution and the local API; an mtime-matched skip writes none |
+| 36 | holds, extended | 3 and 5 added |
+| 37 | holds | `storage/zfs.js` |
+| 38 | revised | the file check moves it to 1 |
+| 39 | holds, new date | hand: 18, all at 2 |
+| 40 | revised count | hand: 2,160 |
+| 41 | holds as code, qualified | `R/zot_check_files.R`, `R/literature_verify.R`; knowledge#582 |
+| 42 | holds | `R/zot_check_files.R` |
+| 44 | holds | no server `mtime` until the upload is registered |
+| 45, 46 | holds | cred's and `0270`'s size and mtime comparison; the check's interference cases |
