@@ -1,6 +1,6 @@
 # Reading Zotero's local database while Zotero runs
 
-**Verified:** 2027-01-02, on Zotero 10.0.11 and cred 0.17.0, bar what is dated 2026-10-31 below, which was not measured
+**Verified:** 2027-01-02, on Zotero 10.0.11 and cred 0.17.0; a reading dated earlier below was not taken
 again · **Issues:** #127 (built here), #575 (re-verified), #582 (sync states the readers miss),
 NewGraphEnvironment/cred#45 (cred's reads), NewGraphEnvironment/cred#85 (cred's `immutable` read), #306 (`0150` moved
 to cred's guard), #337 (`0280` moved to cred's guard), #440 (a row before its file), #122 (where WAL mode was met) ·
@@ -36,30 +36,30 @@ read while Zotero runs. The scripts here read a copy; cred takes one only when t
 
 - **cred** (0.12.0 on): `crd_zot_snapshot()` copies the pair, keeps it only when both files' size and mtime (to the
   microsecond) held across the copy, unlinks a refused try's copies, and folds the `-wal` into the copy
-  (`wal_checkpoint(TRUNCATE)`, then `journal_mode = DELETE`), so it returns one ordinary file. cred's own reads
-  in `crd_store_build()`, `crd_store_update()` and `crd_store_check()` take that copy whenever the `-wal` holds
-  anything (and stop when every try is refused), and read the live file `immutable=1` when it is 0 bytes. The keys
-  `crd_search()` names fall back instead: on a refused copy cred warns (`cred_zot_snapshot_fallback`) and reads the
-  live file `immutable=1`, so during a sync a key added since the last checkpoint reads `NA`. An `immutable=1` read
-  takes no lock: one that spans a commit and checkpoint can return a state that was never committed, with no error (on a
-  fixture with an empty `-wal`, 114 old rows and 49,886 new; not observed against Zotero; cred#85). `0150` reads
-  through the copy since #306: `collection_keys()` calls `crd_zot_snapshot(tries = 6)` up to 6 times, 15 s apart, while
-  it is refused (`cred_zot_snapshot_unstable`), where its own copy tried 6 times, waiting 15 s after each refusal;
-  cred's own reads in a build take cred's 3 tries 0.5 s apart.
+  (`wal_checkpoint(TRUNCATE)`, then `journal_mode = DELETE`), so it returns one ordinary file. cred's own reads in
+  `crd_store_build()`, `crd_store_update()` and `crd_store_check()` take that copy whenever the `-wal` holds anything
+  (and stop when every try is refused), and read the live file `immutable=1` when it is empty or absent. The keys
+  `crd_search()` names fall back instead: on a refused copy cred warns (`cred_zot_snapshot_fallback`) and reads the live
+  file `immutable=1`, so during a sync a key added since the last checkpoint reads `NA`. An `immutable=1` read takes no
+  lock: one that spans a commit and checkpoint can return a state that was never committed, with no error (on a fixture
+  with an empty `-wal`, 114 old rows and 49,886 new; not observed against Zotero; cred#85). `0150` reads through the
+  copy since #306: `collection_keys()` calls `crd_zot_snapshot(tries = 6)` up to 6 times, 15 s apart, while it is
+  refused (`cred_zot_snapshot_unstable`), where its own copy tried 6 times, waiting 15 s after each refusal; cred's own
+  reads in a build take cred's 3 tries 0.5 s apart.
   `0280` reads through it the same way since #337, and its three logs came out byte-identical to its own guard's on
   one Zotero state (2026-12-06).
 - **`0270`'s `db()`**, which stays: `0270` is Python, and cred is an R package.
 
 cred's guard has no `quick_check` and no check for an open rollback journal. Neither piece was found to matter in WAL
-mode on 2026-10-31. An open journal exists only in rollback mode, which Zotero 10 uses only where WAL cannot; there the
-journal check would be needed again.
+mode on 2026-10-31. An open journal exists only in rollback mode, which Zotero 10 uses only where WAL cannot; there is
+then no `-wal`, so cred takes no copy and reads the live file `immutable=1` (cred#85).
 
 **The guards, measured (2027-01-02, cred 0.17.0):** cred's reads every fixture's rows; it refuses a try during which
 the main file or the `-wal` was written, and after a checkpoint between two tries reads the later state (its copy
 seam hooked to copy the two files one at a time). In 90 s against a writer committing in bursts it accepted 773 of 773
 copies, every one a committed state; cred's read path (the snapshot, or the live file immutable when the `-wal` is
-empty) and `0270`'s `db()` did the same. On the live database (7,997 items, `-wal` 346,112 bytes) every guard read what
-a pair read taken in the same run read.
+empty or absent) and `0270`'s `db()` did the same. On the live database (7,997 items, `-wal` 346,112 bytes) every guard
+read what a pair read taken in the same run read.
 
 ## What a guarded copy needs
 

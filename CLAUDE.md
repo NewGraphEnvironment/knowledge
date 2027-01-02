@@ -424,8 +424,8 @@ alone, like an `immutable=1` read, opens, passes `quick_check` and silently miss
 moves the `-wal`'s mtime while the main file's stays put (#127). cred 0.12.0's `crd_zot_snapshot()`
 copies the main file with its `-wal`, keeps the pair only when both files' size and mtime held across the copy, and
 folds the log into the copy; a cred build, update or check takes it whenever the `-wal` holds anything (the keys
-`crd_search()` names fall back to the live file, with a warning, when the copy is refused; with an empty `-wal` cred
-reads the live file `immutable=1`, which a commit and checkpoint during the read can tear,
+`crd_search()` names fall back to the live file, with a warning, when the copy is refused; with the `-wal` empty or
+absent cred reads the live file `immutable=1`, which a commit and checkpoint during the read can tear,
 NewGraphEnvironment/cred#85), and `0150`'s
 `collection_keys()` and `0280` read through it (#306, #337). `0270`'s `db()` (Python) alone keeps its
 own guard: the pair copied (not the `-shm`, which SQLite rebuilds), kept only when both files' mtime and size and the
