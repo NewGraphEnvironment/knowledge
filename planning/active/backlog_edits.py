@@ -147,8 +147,8 @@ The move is its own umbrella: one issue, no umbrella filed. Members: #574.
 `data-raw/zotero_copy_check.R` with Zotero open, since its live reads are of a database in use, and keep its log,
 with the file naming the Zotero version this time. Then read each statement
 against that log, `scripts/0150-store.R`, `scripts/0270-habitat-collection-build.py`, `scripts/0280-literature-verify.R`, `R/zot_check_files.R` and
-`R/literature_verify.R`. What the check does not reach is read by hand. Its live
-part never reads the live file's header bytes, which say the file is in WAL mode, nor opens that file with a plain read-only connection. What the
+`R/literature_verify.R`. What the check does not reach is read by hand. Its log
+does not show the live file's header bytes, which say the file is in WAL mode, and it does not open that file with a plain read-only connection. What the
 file says of an attachment whose file has not arrived was read from Zotero's own sync code, so it is read again in the installed version, and
 its counts of stored files are given as of a date. Three of those scripts act on that reading, so if it has changed, the change to the code is
 filed as an issue of its own. The instructions file repeats the main findings, and its lines change only where a

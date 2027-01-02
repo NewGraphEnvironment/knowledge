@@ -17,6 +17,7 @@
 - Phase 1: the draft is the file. Coverage, tick, lanes, model and the public scan pass; the bodies of #491, #573, #574 and #575 written from it
 - Phase 2, `/code-check branch`: round 1 found three defects, round 2 two (one inside round 1's fix), and round 3, an enumeration of the 110
   sentences and rows the pass adds by two reviewers, three (two on sentences reworded once). All fixed; the two sentences found short twice were cut, not reworded
+- Round 4, over those fixes and every count and list the pass states: one, a wrong verb inside round 3's fix (the Zotero check reads the header and does not show it). Fixed
 
 ### Resume
 
