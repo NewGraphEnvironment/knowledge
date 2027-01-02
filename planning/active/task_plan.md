@@ -78,13 +78,13 @@ as "group 4733734", "personal", "other"). The same rule and greps hold for `find
 issue body filed from this work. Replace the home directory with `~` in any error text. `unlink(dirname(snap),
 recursive = TRUE)` after each snapshot: it is a full copy of the library. Never open the live file without read-only.
 
-- [ ] Versions: Zotero, cred, RSQLite's SQLite, the check's `python3` SQLite, and the SQLite version that last wrote the
+- [x] Versions: Zotero, cred, RSQLite's SQLite, the check's `python3` SQLite, and the SQLite version that last wrote the
       file (header bytes 96-99: a 4-byte number, X*1000000 + Y*1000 + Z for version X.Y.Z; `xxd -s 96 -l 4`).
-- [ ] The live file's header bytes 18-19 (`xxd -s 18 -l 2`).
-- [ ] This machine's `sync.storage.downloadMode.personal`, `.groups` and `sync.storage.groups.enabled`: grep the
+- [x] The live file's header bytes 18-19 (`xxd -s 18 -l 2`).
+- [x] This machine's `sync.storage.downloadMode.personal`, `.groups` and `sync.storage.groups.enabled`: grep the
       profile's `prefs.js` for those three keys only, and never print the file (it holds account details and paths). An
       unset key takes the default in `omni.ja`'s `defaults/preferences/zotero.js` (`on-sync`, enabled).
-- [ ] A plain read-only open of the live file, three times some seconds apart, while nothing syncs: the `-wal`'s size
+- [x] A plain read-only open of the live file, three times some seconds apart, while nothing syncs: the `-wal`'s size
       and mtime unchanged for 60 s before the first open and across all three (record both readings). One autocommit
       `SELECT count(*), max(clientDateModified) FROM items`, then close; no `quick_check` (it holds a read lock on the
       live file). Record the `-wal` size beside each. Both ways:
@@ -95,8 +95,8 @@ recursive = TRUE)` after each snapshot: it is a full copy of the library. Never 
       Only "database is locked" counts as blocked; any other error is recorded and looked into. Take the same two
       values from a `cred::crd_zot_snapshot()` at the same moment. The file claims only "blocked or not": equal counts
       do not show a read is current.
-- [ ] Sizes and mtimes of `zotero.sqlite`, `-wal`, `-shm` (and whether a `-journal` exists).
-- [ ] From a `crd_zot_snapshot()`, as of the run:
+- [x] Sizes and mtimes of `zotero.sqlite`, `-wal`, `-shm` (and whether a `-journal` exists).
+- [x] From a `crd_zot_snapshot()`, as of the run:
       - stored-file rows (`linkMode` 0 or 1) with no `storageHash`, all libraries, live or trashed, split by library and
         `syncState`; for each, the latest `syncCache` version (joined on libraryID, key and the item object type):
         count "has `data.md5`", "no `md5`" and "no cache row" separately, and for each whether `data.mtime` is there
@@ -104,8 +104,8 @@ recursive = TRUE)` after each snapshot: it is a full copy of the library. Never 
       - the group library's live PDFs (groupID 4733734, `contentType = 'application/pdf'`, `linkMode` 0 or 1, neither
         the attachment nor its parent in `deletedItems`): how many, how many with a hash, how many with a file on disk;
       - stored-file rows (`linkMode` 0, 1 and 4) at each `syncState`, split by library the same way.
-- [ ] Run the Phase 1 greps on this log before committing it.
-- [ ] Read Zotero's version and process start time again; they must match Phase 1's.
+- [x] Run the Phase 1 greps on this log before committing it.
+- [x] Read Zotero's version and process start time again; they must match Phase 1's.
 
 ## Phase 3: Zotero's own code, installed version
 

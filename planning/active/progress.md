@@ -101,3 +101,13 @@ built on 2027-01-02 by the plan session: PLAN-GATE pass 575-research-zotero-data
   (`scripts/logs/rag/20270102_zotero_copy_check.txt`). Live: five ways and three guards read 7997 items, `-wal`
   346112 B, no live file changed during the reads.
 - Claim list (46 claims) in `findings.md`.
+
+## Phase 2 (2027-01-02)
+
+- Hand readings in `scripts/logs/rag/20270102_zotero_hand_read.txt`.
+- **A plain read-only open of the live file is blocked** ("database is locked", RSQLite and `python3`, three times
+  each), with the `-wal` unchanged for 60 s and across them. The file's 2026-10-31 reading (not blocked, 10.0.7) does
+  not hold now. It is recorded only in the #127 plan review's fold, not in a log.
+- Header bytes `02 02`; last writer SQLite 3.49.2; download mode unset (so `on-sync`).
+- 18 hashless stored rows (16 trashed), all at `syncState` 2, no cached `md5` or `mtime`, no file on disk; 2,160 live
+  group PDFs, all hashed and on disk; no stored row at any state but 2.
