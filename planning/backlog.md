@@ -1327,12 +1327,14 @@ On 2027-01-01 link renamed the two November builds this repo reads, as its new o
 `20261102_203300-60ab009d`, which the published tables are of, is now `fresh_default_minimal_20261102`, and the full one, run
 `20261103_163715-269b585a`, is `fresh_default_20261103`. The plain names `fresh_default_minimal` and `fresh_default` hold link's new
 builds. `0300`, `0310`, `0320` and `0330` take `SCHEMA=` and default to `fresh_default`, so a run on either November build has to
-name the dated one. Two kinds of script cannot be pointed at one that way. Some write a plain name in their code
+name the dated one. Some scripts cannot be pointed at one that way. Some of them write a plain name in their code
 (`git grep -nE '<- "fresh_default|FROM fresh_default' -- data-raw 'scripts/*.R'`). And whatever
-calls `knw_parent_read()` stops on either name, since the renamed parent table still names the minimal build by its old one. The owner
+calls `knw_parent_read()` stops on either name, since the renamed parent table still names the minimal build by its old one.
+`data-raw/minimal_network_check.R` with `STORED=TRUE` takes the names from the ledgers of the evidence it is given and checks no run,
+so on the November evidence it would read link's new builds, with no error. The owner
 has decided that link deletes the dated builds once its new ones have passed their checks and nothing here reads them. The published
-tables are of the minimal one until this batch's promotion, so for that one it is not before then. The full one is read by scripts
-of those two kinds, the stream-splits article's stage (`data-raw/cut_points_stage.R`) among them. link has also measured three small faults in how its new builds
+tables are of the minimal one until this batch's promotion, so for that one it is not before then. The full one is read by several
+of the scripts above, the stream-splits article's stage (`data-raw/cut_points_stage.R`) among them. link has also measured three small faults in how its new builds
 cut and block streams (the largest, 52 km of bull trout stream read as blocked), whose fixes go into a later province-wide build: this
 batch's plan reads link's move for where that stands before it builds the evidence.
 
@@ -2641,15 +2643,14 @@ their evidence and one retired search store), the first stored on 2026-10-30, an
 `scripts/0336-archive.R`, `R/grade_receipt.R`, `R/evidence_receipt.R`, the declarations in
 `inst/receipt/` and the index, and revise it in place. "What is kept, and where" lists runs and evidence only, and the index also holds the retired
 search store. Its
-sentence that the first receipts arrive with the next retune holds for a grade table's and an evidence build's: none of either is in
-the index or under `data/tune/`. But three published sets already have a `receipt.json` beside their manifest: `knowledge/nuseds/v1`,
-`knowledge/thresholds/v1` and `knowledge/fdis/v3` (read 2027-01-02). Say which there are and which are still to come, with the date it was read.
+sentence that the first receipts arrive with the next retune is out of date, since some published sets already have a `receipt.json`
+beside their manifest. List the bucket for the sets that have one, and say what is still to come, with the date it was read.
 
 The issue also asks about five ignored folders on one machine. None of them is archived, though
 two kinds of file in them match archived copies, and what each folder is was read on 2027-01-02. `data/tune/candidate/20261102_173001` and `20261102_173002` are the bull trout rearing runs of
 the test on four watershed groups that came before the province-wide minimal run, and
 `data/fdis/derived_zz415_default` and `derived_zz415_minimal` the evidence they were scored on: no threshold rests on them, and
-`research/minimal_network_tuning.md` holds what they found, but `data-raw/minimal_network_check.R` reads the two evidence folders by
+`research/minimal_network_tuning.md` holds what they found (each run's comparison is in the folder of the same name under `data/compare/candidate/`), but `data-raw/minimal_network_check.R` reads the two evidence folders by
 default. `data/fdis/derived_window` is the input of `data-raw/chinook_window_tune.R`, made on the flow load wet no longer publishes, so once
 the kept copy of that load is gone it cannot be made again. The file says of each what it is for and whether it is worth keeping. This move
 deletes and uploads nothing: its pull request lists what could go or be archived, for the owner to decide.
@@ -2666,7 +2667,8 @@ The move is its own umbrella: one issue, no umbrella filed. Members: #574.
 `data-raw/zotero_copy_check.R` with Zotero open, since its live reads are of a database in use, and keep its log,
 with the file naming the Zotero version this time. Then read each statement
 against that log, `scripts/0150-store.R`, `scripts/0270-habitat-collection-build.py`, `scripts/0280-literature-verify.R`, `R/zot_check_files.R` and
-`R/literature_verify.R`. Two parts the check does not reach: what the
+`R/literature_verify.R`. What the check does not reach is read by hand. Its live
+part never reads the live file's header bytes, which say the file is in WAL mode, nor opens that file with a plain read-only connection. What the
 file says of an attachment whose file has not arrived was read from Zotero's own sync code, so it is read again in the installed version, and
 its counts of stored files are given as of a date. Three of those scripts act on that reading, so if it has changed, the change to the code is
 filed as an issue of its own. The instructions file repeats the main findings, and its lines change only where a
