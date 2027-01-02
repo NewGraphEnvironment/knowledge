@@ -160,7 +160,7 @@ is committed). The installed file is the source; the upstream tags only say what
 - [x] `research/README.md`'s row agrees with the file.
 - [x] `CLAUDE.md`, "Read `zotero.sqlite` from a guarded copy while Zotero runs", and `scripts/README.md` ("because Zotero
       locks the live file"), and any other line restating the file: change only where a reading did.
-- [ ] `/code-check branch`, then `/planning-archive`.
+- [x] `/code-check branch`, then `/planning-archive`.
 
 ## Validation
 
@@ -169,7 +169,7 @@ is committed). The installed file is the source; the upstream tags only say what
 - [x] The first ISO date after `**Verified:**` in `research/zotero_database.md` is this run's
 - [x] `/code-check` clean (each commit, or once over the branch with `/code-check branch`)
 - [x] PWF checkboxes match landed work
-- [ ] `/planning-archive` on completion
+- [x] `/planning-archive` on completion
 
 Proof of each change: a revised statement points at a line of the run's two logs, a file and function read, or a
 line of Zotero's installed code named in `findings.md`.
