@@ -96,3 +96,12 @@ sit beside them (the `replaced_*` candidates are tens of GB); the issue asks abo
 - `knowledge/thresholds/v1/manifest.json` has one version, 2026-12-04.
 - A read of the default database by the reviewer: it holds the 2026-10-24 flow load and `knw.walk_cache_window`, and
   no `zz415` schema.
+
+## Found after the park, 2027-01-02
+
+- A local build of the grade set with its receipt, dated 2026-11-13, sits ignored under `data/publish/habitat_grade_v1/`
+  in the checkout that built it. It was never uploaded.
+- Stored versions of `discharge/fwa/v1/segment_monthly`, listed 2027-01-02: 43 parts, of which 41 have a version dated
+  2026-10-24 or earlier and 2 have none. Those older versions are noncurrent and expire 30 days after they were
+  superseded, so do not count on the bucket alone to give the 2026-10-24 load back. Whether they make up that load was
+  not checked.
