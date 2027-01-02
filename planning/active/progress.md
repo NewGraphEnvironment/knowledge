@@ -5,7 +5,7 @@
 - Explored and drafted the phases; no plan gate in this pane: parked for the coordinator's plan gate
 - Created branch `575-research-zotero-database-md-re-verify-ag` off origin/main
 - Scaffolded PWF baseline from issue #575 with the drafted phases
-- Next: parked 2027-01-02; paste the block under ### Resume into a fresh session
+- Next: the plan gate passed; the build goes on in this session
 
 ### Resume
 
@@ -92,3 +92,5 @@ Start Phase 1 and run every phase to the PR (/code-check branch, /planning-archi
 /gh-pr-push). This message is the resume instruction that starts the run-to-PR
 mandate; the merge stays with me.
 ```
+
+built on 2027-01-02 by the plan session: PLAN-GATE pass 575-research-zotero-database-md-re-verify-ag base=main sha=36cf4240e411b98b934059293d71e56faa55b4e2 n=575
