@@ -51,8 +51,9 @@ read while Zotero runs. The scripts here read a copy; cred takes one only when t
 - **`0270`'s `db()`**, which stays: `0270` is Python, and cred is an R package.
 
 cred's guard has no `quick_check` and no check for an open rollback journal. Neither piece was found to matter in WAL
-mode on 2026-10-31. An open journal exists only in rollback mode, which Zotero 10 uses only where WAL cannot; there is
-then no `-wal`, so cred takes no copy and reads the live file `immutable=1` (cred#85).
+mode on 2026-10-31. In rollback mode, which Zotero 10 uses only where WAL cannot, the missing journal check does: on a
+fixture with an open transaction, `crd_zot_snapshot()` accepted a copy holding rows that were then rolled back
+(2027-01-02, cred#85).
 
 **The guards, measured (2027-01-02, cred 0.17.0):** cred's reads every fixture's rows; it refuses a try during which
 the main file or the `-wal` was written, and after a checkpoint between two tries reads the later state (its copy
@@ -94,24 +95,25 @@ from Zotero 10.0.11's installed code on 2027-01-02 (what it does to a row is rea
 - A row never uploaded arrives with no server `mtime`, so metadata sync leaves it at 0. Zotero's file check moves it: it
   looks at rows at 0 and 2 (on a full scan of a library whose files can be edited, and on folders its file watcher saw
   change) and marks one whose file is missing 1. With files downloaded at sync time (the default) the same sync tries
-  the download, finds no file and sets 2; with files downloaded as needed, it stays at 1.
+  the download, finds no file and sets 2; with files downloaded as needed, it stays at 1 until the attachment is opened,
+  which tries the download.
 
 On the database on 2027-01-02, all 18 hashless stored-file rows (`linkMode` 0 or 1, 16 of them trashed) read
 `syncState` 2, with no `md5` or `mtime` in the server JSON Zotero had cached and no file on disk: stubs, as uploads that
 never finished leave them. The 2,160 live PDFs of the group library all had a hash and a file.
 
-So "Zotero expects no file here" is `storageHash IS NULL AND syncState IN (0, 2)` with no file on disk, which is what
-`0150` passes (`R/zot_check_files.R`, #440), and what `0280` reads as an item with no PDF when it holds an abstract-only
-row to its abstract (`.knw_zot_pdf_held()`, #471). A file replaced elsewhere is the other case: its row goes to 4 while
-the old file is still on disk, so `0150` stops on a row at 1 or 4 whether or not a file is there. Observed on
-2026-12-19, during a run that uploaded 67 attachments: a row whose file had not arrived read hashless with `syncState`
-1, and those whose files had arrived read hashed with 2. A row synced between an upload's item creation and its file's
-registration would read as a stub until the next sync.
+So `0150` passes a row as one Zotero expects no file for where `storageHash IS NULL AND syncState IN (0, 2)` with no
+file on disk (`R/zot_check_files.R`, #440), and `0280` reads such a row as an item with no PDF when it holds an
+abstract-only row to its abstract (`.knw_zot_pdf_held()`, #471). A file replaced elsewhere is the other case: its row
+goes to 4 while the old file is still on disk, so `0150` stops on a row at 1 or 4 whether or not a file is there.
+Observed on 2026-12-19, during a run that uploaded 67 attachments: a row whose file had not arrived read hashless with
+`syncState` 1, and those whose files had arrived read hashed with 2. A row synced between an upload's item creation and
+its file's registration would read as a stub until the next sync.
 
 Two readings go further than the code that acts on them (#582). `R/literature_verify.R` counts a row at 5 as owed;
 `R/zot_check_files.R` and `0270`'s `file_state()` do not, so the local copy of a file in conflict passes them. And where
 files are downloaded as needed, a stub the file check has moved to 1 stops `0150` with advice to let Zotero sync, which
-does not clear it.
+does not clear it; opening the attachment does.
 
 ## What a guarded copy cannot see
 

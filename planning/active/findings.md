@@ -165,3 +165,11 @@ NewGraphEnvironment/cred#85.
 | 42 | holds | `R/zot_check_files.R` |
 | 44 | holds | no server `mtime` until the upload is registered |
 | 45, 46 | holds | cred's and `0270`'s size and mtime comparison; the check's interference cases |
+
+### Added by the branch review (2027-01-02)
+
+- In rollback mode `crd_zot_snapshot()` has no journal check either: on a fixture with an open, spilled transaction it
+  accepted a copy holding 19,893 rows that were then rolled back. cred#85 now says so.
+- A row left at 1 under as-needed downloading is tried when the attachment is opened (`zoteroPane.js` calls
+  `Zotero.Sync.Runner.downloadFile()`), and the 404 sets 2.
+- Claim 23's revision is superseded by the first point.
