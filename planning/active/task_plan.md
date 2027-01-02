@@ -112,31 +112,31 @@ recursive = TRUE)` after each snapshot: it is a full copy of the library. Never 
 Read from `/Applications/Zotero.app/Contents/Resources/app/omni.ja` (`unzip -p` into the scratch folder; no upstream code
 is committed). The installed file is the source; the upstream tags only say what changed.
 
-- [ ] "An attachment row can be there before its file", each sentence: `fromJSON` and `md5`; where `storageHash` is
+- [x] "An attachment row can be there before its file", each sentence: `fromJSON` and `md5`; where `storageHash` is
       written; what `syncState` 0 to 5 mean and when each is set (`storageLocal.js`, `zfs.js`, `syncLocal.js`,
       `data/item.js`, `data/items.js`, and `_checkAttachmentForDownload()`, which marks a row from the server's `mtime`);
       where a download that finds no file on the server ends; where a row never uploaded
       stays.
-- [ ] The file check, which can move a row the scripts call a stub: `checkForUpdatedFiles()`, `_checkForUpdatedFile()`
+- [x] The file check, which can move a row the scripts call a stub: `checkForUpdatedFiles()`, `_checkForUpdatedFile()`
       and what calls them (`storageEngine.js`, `fileChangeWatcher.js`, `syncLocal.js`). State what happens to a
       hashless row at 0 or at 2 whose file is missing, under each download mode (`sync.storage.downloadMode.*`: at sync,
       or as needed), and whether it can stay at 1, where `0150` would stop on a stub that waiting never clears. This
       is read from code, not observed: say so in the file. Revise the file and each script's verdict from it.
-- [ ] Where else `storageHash` is written: conflict resolution sets it from the server's `md5` (`storageLocal.js`, about
+- [x] Where else `storageHash` is written: conflict resolution sets it from the server's `md5` (`storageLocal.js`, about
       line 1133), so "written when this client downloads or uploads" (the file, `CLAUDE.md`) is incomplete.
-- [ ] `schema.js` and `userdata.sql`, 10.0.7 to 10.0.11 (only 10.0.11 is installed:
+- [x] `schema.js` and `userdata.sql`, 10.0.7 to 10.0.11 (only 10.0.11 is installed:
       `gh api repos/zotero/zotero/compare/10.0.7...10.0.11`): no change to `items`, `itemAttachments`, `deletedItems` or the
       columns the readers here query.
-- [ ] `db.js`: the locking mode, when WAL is used and when a rollback journal is (`_canUseWAL`,
+- [x] `db.js`: the locking mode, when WAL is used and when a rollback journal is (`_canUseWAL`,
       `_downgradeDatabaseFromWAL`), and when the `-wal` is truncated.
-- [ ] State 5: what each reader does with a row in conflict, and whether that is right. The readers are
+- [x] State 5: what each reader does with a row in conflict, and whether that is right. The readers are
       `R/zot_check_files.R`, `R/literature_verify.R`, and `0270`'s `file_state()`, which `0270` itself never calls: its
       callers are `data-raw/zotero_library_triage.py` and `scripts/0276-zotero-libraries-merge.py` (which writes to
       Zotero), so give each of those two a verdict. If the stub or
       download reading changed, or a script is wrong, file one issue in this repo with the lines; change no code here.
       The same issue carries any comment in code the readings contradict (`0270`'s `db()` docstring, the check's
       header).
-- [ ] Whether cred's `immutable` read when the `-wal` is empty needs an issue in cred's repo: in rollback mode, which
+- [x] Whether cred's `immutable` read when the `-wal` is empty needs an issue in cred's repo: in rollback mode, which
       `db.js` may still use, that read would have no guard at all; in WAL mode, a commit and checkpoint during the read
       would rewrite pages under a reader that ignores locks and the log. The second follows from SQLite's rules and is
       not measured: say so wherever it is written.

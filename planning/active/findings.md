@@ -69,3 +69,60 @@ Listed 2027-01-02, before any reading. Line numbers are the file's at 36cf4240. 
 | 44 | 89-90 | a row synced mid-upload would read as a stub | code |
 | 45 | 94 | a rewrite leaving mtime and size unchanged is not seen | code (cred, `0270`) |
 | 46 | 95-96 | a failed copy coinciding with an expected refusal | code (check, `0270`, cred) |
+
+## Phase 2 readings (2027-01-02)
+
+From `scripts/logs/rag/20270102_zotero_hand_read.txt`.
+
+- A plain read-only open of the live file was refused as locked, three times each from RSQLite and `python3`, with the
+  `-wal` unchanged for 60 s before and across them. NewGraphEnvironment/cred#45 records the same refusal from late
+  November 2026. The file's "did not block" (2026-10-31) is in no log; only the #127 plan review's fold records it.
+  `xpcom/db.js` did not change between 10.0.7 and 10.0.11, so the difference is unexplained.
+
+## Phase 3: Zotero 10.0.11's installed code (`omni.ja`, paths under `chrome/content/zotero/xpcom/`)
+
+Read from code, not observed.
+
+- `data/item.js` `fromJSON`: `md5` and `mtime` fall to the ignored cases, so metadata sync sets neither column.
+- `storageHash` (`attachmentSyncedHash`) is written at: `storage/storageLocal.js` on a processed download and on a
+  conflict resolved for the local copy (the server's `md5`); `storage/zfs.js` (a download skipped because the hash
+  matches, an upload that finds the server's file the same, a finished upload); `storage/webdav.js` (same two kinds);
+  `server/server_localAPI.js` (a file uploaded through the local API). A download skipped because the mtime matches
+  (`zfs.js`) sets `syncState` 2 and no hash.
+- States (`storageLocal.js`): 0 to upload, 1 to download, 2 in sync, 3 force upload, 4 force download, 5 in conflict.
+  - 0: the schema default, and `resetAllSyncStates()` for a file on disk.
+  - 1: `sync/syncLocal.js` `_checkAttachmentForDownload()` (a server `mtime` and no local file);
+    `_checkForUpdatedFile()` (file missing); `storage/storageEngine.js` (an upload with no file);
+    `data/item.js` `deleteAttachmentFile()`; `resetAllSyncStates()` for a missing file.
+  - 2: a download or upload done; a 404 on download (`zfs.js` line ~97); a pathless row.
+  - 3 and 4: a conflict resolved for the local or the server copy; 4 also `_checkAttachmentForDownload()` (server
+    `mtime` differs and a file is here).
+  - 5: an upload that finds the server holds another file (`zfs.js`, `webdav.js`).
+- `_checkAttachmentForDownload()` returns early where the server sends no `mtime`, so a row never uploaded is not
+  marked by metadata sync.
+- `storageLocal.js` `checkForUpdatedFiles()` selects imported files and URLs at `syncState` 0 or 2;
+  `_checkForUpdatedFile()` returns 1 for one whose file is missing, and 2 for one with no path.
+- It runs from `storageEngine.js` (a files-editable library: a full scan when `needsFullScan()` asks; on macOS that is
+  once per library until the file event journal resets) and from `fileChangeWatcher.js` for items whose storage folder
+  changed.
+- `storageEngine.js` then downloads rows at 1 and 4 under at-sync downloading (`on-sync`); as needed, only 4.
+  So a hashless row with no file at 0 or 2 that a check reaches goes to 1, and at-sync ends at 2 (404) in the same file
+  sync; as needed it stays at 1 until the file is opened, and `0150` would stop on it.
+- All 18 hashless rows have a `storage:` file name, sit in files-editable libraries and read 2.
+- `schema.js` and `resource/schema/userdata.sql`, 10.0.7 to 10.0.11: a migration step renumbered (130 to 131), a
+  full-text table drop made conditional, a markup-marker cleanup and a build-mismatch report. No change to the tables or
+  columns the readers query. `db.js` and everything under `storage/` and `sync/` that handles these columns: unchanged
+  (the one new file under `sync/` is the marker cleanup).
+- `db.js`: `PRAGMA main.locking_mode=EXCLUSIVE`, then `journal_mode=WAL`. `_canUseWAL()` is false on macOS for
+  afpfs, smbfs, webdav and nfs, a read-only volume or no byte-range locks, and `_downgradeDatabaseFromWAL()` then sets a
+  rollback journal. `wal_checkpoint(TRUNCATE)` runs in the idle observer (300 s) and at close; an automatic checkpoint
+  does not truncate, so the `-wal` is not 0 bytes after every checkpoint.
+- State 5 in the readers: `R/zot_check_files.R` and `0270` `file_state()` do not count it; `R/literature_verify.R`
+  does. Filed as knowledge#582, with the stub rule and the comments the readings contradict.
+
+### cred's immutable read
+
+Probe on a fixture (RSQLite 3.53.3): a WAL database with an empty `-wal`, opened `immutable=1`; 100 rows fetched, then
+one transaction updated all 50,000 and `wal_checkpoint(TRUNCATE)` ran. The rest of the read returned new values: 114
+old, 49,886 new, no error. So the hazard is measured on a fixture, not observed against Zotero. Filed as
+NewGraphEnvironment/cred#85.

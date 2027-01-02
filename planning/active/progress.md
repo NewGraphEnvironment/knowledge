@@ -111,3 +111,8 @@ built on 2027-01-02 by the plan session: PLAN-GATE pass 575-research-zotero-data
 - Header bytes `02 02`; last writer SQLite 3.49.2; download mode unset (so `on-sync`).
 - 18 hashless stored rows (16 trashed), all at `syncState` 2, no cached `md5` or `mtime`, no file on disk; 2,160 live
   group PDFs, all hashed and on disk; no stored row at any state but 2.
+
+## Phase 3 (2027-01-02)
+
+- Zotero 10.0.11's sync and database code read (`findings.md`). The sync-state and stub findings are knowledge#582;
+  cred's immutable read, measured on a fixture, is NewGraphEnvironment/cred#85. No code changed.
