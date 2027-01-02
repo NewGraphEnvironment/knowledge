@@ -481,7 +481,7 @@ split piece, or one filed since the last pass): run `/backlog-sweep` to place it
 | - [x] 83 | #568 | 102: the published files read at their new address (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/577 | AJ | — | sonnet |
 | - [ ] 84 | #573 | 103: `research/large_rivers.md` consolidated, with cutthroat's limit as link holds it (1 issue) | open | AK | — | sonnet |
 | - [ ] 85 | #574 | 104: `research/run_archive.md` re-verified (1 issue) | open | AL | — | sonnet |
-| - [ ] 86 | #575 | 105: `research/zotero_database.md` re-verified (1 issue) | open | AM | — | sonnet |
+| - [x] 86 | #575 | 105: `research/zotero_database.md` re-verified (1 issue) | done: https://github.com/NewGraphEnvironment/knowledge/pull/583 | AM | — | sonnet |
 Tracks are separate efforts, not moves: baselines (#139, `track:baselines`: #280 done in PR #341; #281 done in PR #347; #323 done in PR #362, chinook spawning scored against bcfishpass's known
 spawning reaches, extending the parameter-set tables the habitat-map track's #276 landed in PR #325 (bcfishpass-derived, and
 so under #361's open terms); #331 done in PR #367, chinook's baselines, written into the register #280 started (`inst/method/baselines.csv`); #140 done in PR #283; #462 done in PR #469, link 0.107.0 named on the register's three `proposed` rows; #544 done in PR #548, bull trout rearing's baselines; the seven sources it left unread were sought in move 79 (PR #562), which moved no baseline; #139 closed 2026-12-31, and what link then adopted for bull trout's gradient is move 82), speed (`track:speed`: #85,
@@ -2660,7 +2660,7 @@ The move is its own umbrella: one issue, no umbrella filed. Members: #574.
 
 ### 105. `research/zotero_database.md` re-verified
 
-- [ ] Carried by move 86, #575
+- [x] Carried by move 86, #575 (merged in https://github.com/NewGraphEnvironment/knowledge/pull/583)
 
 #575 (filed 2026-12-31 from the research-file check): 1,224 prose words, verified 2026-10-31 with later readings to 2026-12-19. Zotero was
 10.0.7 at the first measurement (2026-10-31), the later logs do not name their version, and 10.0.11 is installed now; cred is still 0.17.0, the version measured, and its latest (read 2027-01-02). Rerun
